@@ -333,6 +333,12 @@ public class escfiles extends EscBaseFiles {
     }
 
     @Test
+    public void binaryRecord() {
+        // Calling an accessor of a record known only from its class file crashed attribution
+        helpEscFile("test/binaryRecord/C.java","test/binaryRecord","-classpath","test/binaryRecord");
+    }
+
+    @Test
     public void escSeparateJml() {
         helpEscFile("test/escSeparateJml/BankingExample.java","test/escSeparateJml","-classpath","test/escSeparateJml");
     }
