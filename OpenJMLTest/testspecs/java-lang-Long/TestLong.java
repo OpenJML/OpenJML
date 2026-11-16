@@ -4,6 +4,7 @@ public class TestLong {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         esc(10L, -42L);
+        escCounts(0x1234_5678_9abc_def0L);
         escBits(0x1234_5678_9abc_def0L);
     }
 
@@ -21,12 +22,8 @@ public class TestLong {
         //@ check Long.signum(Long.MIN_VALUE) == -1;
     }
 
-    // Bit-level specs: the proof of this method uses bit-vector arithmetic
-    @org.jmlspecs.annotation.CodeJavaMath
-    public static void escBits(long i) {
-        //@ check Long.hashCode(5L) == 5;
-        //@ check Long.hashCode(-1L) == 0;
-        //@ check Long.hashCode(1L << 32) == 1;
+    // Stated arithmetically: no bit-vector reasoning needed
+    public static void escCounts(long i) {
         //@ check Long.bitCount(0L) == 0;
         //@ check Long.bitCount(-1L) == 64;
         //@ check 0 <= Long.bitCount(i) <= 64;
@@ -39,6 +36,14 @@ public class TestLong {
         //@ check Long.numberOfLeadingZeros(-1L) == 0;
         //@ check Long.numberOfTrailingZeros(0L) == 64;
         //@ check Long.numberOfTrailingZeros(8L) == 3;
+    }
+
+    // Bit-level specs: the proof of this method uses bit-vector arithmetic
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void escBits(long i) {
+        //@ check Long.hashCode(5L) == 5;
+        //@ check Long.hashCode(-1L) == 0;
+        //@ check Long.hashCode(1L << 32) == 1;
         //@ check Long.rotateLeft(i, 64) == i;
         //@ check Long.rotateRight(1L, 1) == Long.MIN_VALUE;
         //@ check Long.rotateRight(Long.rotateLeft(i, 9), 9) == i;

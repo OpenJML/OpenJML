@@ -5,6 +5,7 @@ public class TestInteger {
     public static void main(String... args) {
         esc(10,42,-7);
         escUnsigned(3, -5);
+        escCounts();
         escBits(0x1234_5678);
     }
 
@@ -89,9 +90,8 @@ public class TestInteger {
         //@ check Integer.remainderUnsigned(7, 2) == 1;
     }
 
-    // Bit-level specs: the proof of this method uses bit-vector arithmetic
-    @org.jmlspecs.annotation.CodeJavaMath
-    public static void escBits(int i) {
+    // Stated arithmetically: no bit-vector reasoning needed
+    public static void escCounts() {
         //@ check Integer.lowestOneBit(12) == 4;
         //@ check Integer.lowestOneBit(0) == 0;
         //@ check Integer.lowestOneBit(Integer.MIN_VALUE) == Integer.MIN_VALUE;
@@ -102,6 +102,11 @@ public class TestInteger {
         //@ check Integer.numberOfTrailingZeros(0) == 32;
         //@ check Integer.numberOfTrailingZeros(8) == 3;
         //@ check Integer.numberOfTrailingZeros(Integer.MIN_VALUE) == 31;
+    }
+
+    // Bit-level specs: the proof of this method uses bit-vector arithmetic
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void escBits(int i) {
         //@ check Integer.rotateLeft(i, 32) == i;
         //@ check Integer.rotateLeft(1, 1) == 2;
         //@ check Integer.rotateRight(1, 1) == Integer.MIN_VALUE;

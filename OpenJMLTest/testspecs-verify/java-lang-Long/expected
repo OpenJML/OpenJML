@@ -68,11 +68,9 @@ Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of Long.lowestOneBit(long) with prover !!!! - no warnings
 Starting proof of Long.numberOfLeadingZeros(long) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of Long.numberOfLeadingZeros(long) with prover !!!! - no warnings
 Starting proof of Long.numberOfTrailingZeros(long) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of Long.numberOfTrailingZeros(long) with prover !!!! - no warnings
 Starting proof of Long.bitCount(long) with prover !!!!
