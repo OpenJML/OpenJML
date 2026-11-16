@@ -2464,6 +2464,33 @@ public class esc1 extends EscBase {
                 );
     }
 
+    /** Java masks a shift distance to its low 5 (int) or 6 (long) bits; bit-vector ESC must too */
+    @Test
+    public void testShiftBV() {
+        helpEsc("tt.TestJava", """
+                package tt;
+                import org.jmlspecs.annotation.*;
+                public class TestJava {
+                    //@ code_java_math
+                    public void m1(int k) { /*@ assume k == 33; */ int b = 1 << k; /*@ assert b == 2; */ }
+                    //@ code_java_math
+                    public void m2(int k) { /*@ assume k == -1; */ int b = 1 << k; /*@ assert b == Integer.MIN_VALUE; */ }
+                    //@ code_java_math
+                    public void m3(int k) { /*@ assume k == 65; */ long b = 1L << k; /*@ assert b == 2; */ }
+                    //@ code_java_math
+                    public void m4(int k) { /*@ assume k == 33; */ int b = -8 >> k; /*@ assert b == -4; */ }
+                    //@ code_java_math
+                    public void m5(int k) { /*@ assume k == 33; */ int b = -8 >>> k; /*@ assert b == 0x7fff_fffc; */ }
+                    //@ code_java_math
+                    public void m6(long k) { /*@ assume k == 33; */ int b = 1 << k; /*@ assert b == 2; */ }
+                    //@ code_java_math
+                    public void m7(int k) { /*@ assume k == 33; */ int b = 1 << k; /*@ assert b == 0; */ } // ERROR
+                }
+                """
+                ,"/tt/TestJava.java:17: verify: The prover cannot establish an assertion (Assert) in method m7",72
+                );
+    }
+
 
 
     @Test
