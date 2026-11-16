@@ -1,0 +1,3 @@
+--method=.*Character\.isEmpty.*
+--no-show-skipped
+--timeout=120
