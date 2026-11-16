@@ -2957,7 +2957,7 @@ public class SMTTranslator extends JmlTreeScanner {
                 break;
             case SL:
                 if (useBV) {
-                    result = F.fcn(F.symbol("bvshl"), args);
+                    result = F.fcn(F.symbol("bvshl"), lhs, maskShiftDistance(tree, rhs));
                 } else if (tree.rhs instanceof JCLiteral || (tree.rhs instanceof JCTypeCast cast && cast.expr instanceof JCLiteral)) {
                     // FIXME - if the cast actually changes the value of the RHS, the code below is incorrect
                     JCLiteral lit = null;
@@ -2987,7 +2987,7 @@ public class SMTTranslator extends JmlTreeScanner {
                 break;
             case SR:
                 if (useBV) {
-                    result = F.fcn(F.symbol("bvashr"), args);
+                    result = F.fcn(F.symbol("bvashr"), lhs, maskShiftDistance(tree, rhs));
                 } else if (tree.rhs instanceof JCLiteral || (tree.rhs instanceof JCTypeCast cast && cast.expr instanceof JCLiteral)) {
                     JCLiteral lit = null;
                     if (tree.rhs instanceof JCLiteral) lit = (JCLiteral)tree.rhs;
@@ -3015,7 +3015,7 @@ public class SMTTranslator extends JmlTreeScanner {
                 break;
             case USR:
                 if (useBV) {
-                    result = F.fcn(F.symbol("bvlshr"), args);
+                    result = F.fcn(F.symbol("bvlshr"), lhs, maskShiftDistance(tree, rhs));
                 } else if (tree.rhs instanceof JCLiteral || (tree.rhs instanceof JCTypeCast cast && cast.expr instanceof JCLiteral)) {
                     JCLiteral lit = null;
                     if (tree.rhs instanceof JCLiteral) lit = (JCLiteral)tree.rhs;
@@ -3608,6 +3608,13 @@ public class SMTTranslator extends JmlTreeScanner {
             for (var p: ms.params()) if (!isFloating(p.type.getTag())) return null;
         }
         return fpr.method(owner, msym.name.toString(), args);
+    }
+
+    /** The bit-vector shift distance d of a shift expression, masked as Java does to its low 5 (int) or 6 (long) bits */
+    protected IExpr maskShiftDistance(JCBinary tree, IExpr d) {
+        TypeTag t = tree.type.getTag();
+        if (t != TypeTag.INT && t != TypeTag.LONG) return d;
+        return F.fcn(F.symbol("bvand"), d, integralConstant(t, bits(t) - 1));
     }
 
     /** The SMT constant for the value k of the integral type t */
