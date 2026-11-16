@@ -1109,7 +1109,7 @@ public class JmlSpecs {
                 Symbol field = sym.owner.members().findFirst(sym.name, s->!(s instanceof MethodSymbol));
                 if (field != null) {
                     var cspecs = getAttrSpecs((ClassSymbol)sym.owner);
-                    var thissym = cspecs.javaDecl.thisSymbol;
+                    var thissym = cspecs.javaDecl == null ? null : cspecs.javaDecl.thisSymbol; // null for a binary record (#1144)
                     ListBuffer<JmlMethodClause> clauses = new ListBuffer<>();
                     if (utils.esc) { 
                         // Note: This code is executed before the record class is attributed and thissym computed and stored
