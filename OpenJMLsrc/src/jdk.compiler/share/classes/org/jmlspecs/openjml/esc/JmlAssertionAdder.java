@@ -16097,7 +16097,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		            addCheck(that, Label.POSSIBLY_LARGESHIFT, expr);
 		        }
 		    }
-		    // FIXME - need to export the adjusted rhs
 		}
 		// FIXME - add a command-line switch to enable the above?
 		// FIXME - add checks for numeric overflow
