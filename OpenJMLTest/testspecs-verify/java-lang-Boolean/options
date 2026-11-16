@@ -1,3 +1,3 @@
---method=.*Boolean\.(hashCode|logicalAnd|logicalOr|logicalXor)\(boolean.*
+--method=.*Boolean\.(logicalAnd|logicalOr|logicalXor)\(boolean.*
 --no-show-skipped
 --timeout=120

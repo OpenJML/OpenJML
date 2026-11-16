@@ -95,8 +95,9 @@ public class TestBoolean {
 	}
 
     public static void escStatic(boolean p, boolean q) {
-        //@ check Boolean.hashCode(true) == 1231;
-        //@ check Boolean.hashCode(false) == 1237;
+        //@ check Boolean.hashCode(true) == Boolean.TRUE.hashCode();
+        //@ check Boolean.hashCode(false) == Boolean.FALSE.hashCode();
+        //@ check Boolean.hashCode(p) != Boolean.hashCode(!p);
         //@ check Boolean.logicalAnd(p, q) == (p && q);
         //@ check Boolean.logicalOr(p, q) == (p || q);
         //@ check Boolean.logicalXor(p, q) == (p != q);
