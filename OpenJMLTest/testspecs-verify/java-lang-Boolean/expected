@@ -1,0 +1,14 @@
+Proving methods in java.lang.Boolean
+Starting proof of Boolean.hashCode(boolean) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of Boolean.hashCode(boolean) with prover !!!! - no warnings
+Starting proof of Boolean.logicalAnd(boolean,boolean) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of Boolean.logicalAnd(boolean,boolean) with prover !!!! - no warnings
+Starting proof of Boolean.logicalOr(boolean,boolean) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of Boolean.logicalOr(boolean,boolean) with prover !!!! - no warnings
+Starting proof of Boolean.logicalXor(boolean,boolean) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of Boolean.logicalXor(boolean,boolean) with prover !!!! - no warnings
+Completed proving methods in java.lang.Boolean

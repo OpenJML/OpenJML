@@ -2,4 +2,7 @@ Proving methods in TestBoolean
 Starting proof of TestBoolean.esc(boolean,boolean) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestBoolean.esc(boolean,boolean) with prover !!!! - no warnings
+Starting proof of TestBoolean.escStatic(boolean,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBoolean.escStatic(boolean,boolean) with prover !!!! - no warnings
 Completed proving methods in TestBoolean

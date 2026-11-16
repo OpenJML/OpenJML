@@ -1,0 +1,8 @@
+Proving methods in java.lang.OutOfMemoryError
+Starting proof of OutOfMemoryError.OutOfMemoryError() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of OutOfMemoryError.OutOfMemoryError() with prover !!!! - no warnings
+Starting proof of OutOfMemoryError.OutOfMemoryError(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of OutOfMemoryError.OutOfMemoryError(String) with prover !!!! - no warnings
+Completed proving methods in java.lang.OutOfMemoryError

@@ -1,0 +1,8 @@
+Proving methods in TestShort
+Starting proof of TestShort.esc(short,short) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestShort.esc(short,short) with prover !!!! - no warnings
+Starting proof of TestShort.escBits() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestShort.escBits() with prover !!!! - no warnings
+Completed proving methods in TestShort

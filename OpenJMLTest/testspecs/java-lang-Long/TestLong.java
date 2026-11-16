@@ -1,0 +1,48 @@
+@org.jmlspecs.annotation.NullableByDefault
+public class TestLong {
+
+    @org.jmlspecs.annotation.SkipEsc
+    public static void main(String... args) {
+        esc(10L, -42L);
+        escBits(0x1234_5678_9abc_def0L);
+    }
+
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void esc(long x, long y) {
+        //@ check Long.compare(x, y) == (x < y ? -1 : x == y ? 0 : 1);
+        //@ check Long.compareUnsigned(-1L, 1L) == 1;
+        //@ check Long.compareUnsigned(1L, -1L) == -1;
+        //@ check Long.compareUnsigned(x, x) == 0;
+        long s = x + y;
+        //@ check Long.sum(x, y) == s;
+        //@ check Long.max(x, y) == (x > y ? x : y);
+        //@ check Long.min(x, y) == (x < y ? x : y);
+        //@ check Long.signum(x) == (x > 0 ? 1 : x == 0 ? 0 : -1);
+        //@ check Long.signum(Long.MIN_VALUE) == -1;
+    }
+
+    // Bit-level specs: the proof of this method uses bit-vector arithmetic
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void escBits(long i) {
+        //@ check Long.hashCode(5L) == 5;
+        //@ check Long.hashCode(-1L) == 0;
+        //@ check Long.hashCode(1L << 32) == 1;
+        //@ check Long.bitCount(0L) == 0;
+        //@ check Long.bitCount(-1L) == 64;
+        //@ check 0 <= Long.bitCount(i) <= 64;
+        //@ check Long.highestOneBit(0L) == 0L;
+        //@ check Long.highestOneBit(-5L) == Long.MIN_VALUE;
+        //@ check Long.highestOneBit(12L) == 8L;
+        //@ check Long.lowestOneBit(12L) == 4L;
+        //@ check Long.numberOfLeadingZeros(0L) == 64;
+        //@ check Long.numberOfLeadingZeros(1L) == 63;
+        //@ check Long.numberOfLeadingZeros(-1L) == 0;
+        //@ check Long.numberOfTrailingZeros(0L) == 64;
+        //@ check Long.numberOfTrailingZeros(8L) == 3;
+        //@ check Long.rotateLeft(i, 64) == i;
+        //@ check Long.rotateRight(1L, 1) == Long.MIN_VALUE;
+        //@ check Long.rotateRight(Long.rotateLeft(i, 9), 9) == i;
+        //@ check Long.reverseBytes(0x0102_0304_0506_0708L) == 0x0807_0605_0403_0201L;
+        //@ check Long.reverse(1L) == Long.MIN_VALUE;
+    }
+}

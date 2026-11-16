@@ -4,6 +4,7 @@ public class TestBoolean {
 	@org.jmlspecs.annotation.SkipEsc
 	public static void main(String... args) {
 		esc(true,true);
+		escStatic(true, false);
 	}
 	
 	public static void esc(boolean p, boolean q) {
@@ -92,4 +93,13 @@ public class TestBoolean {
 		//@ assert f.compareTo(t) < 0;
 		
 	}
+
+    public static void escStatic(boolean p, boolean q) {
+        //@ check Boolean.hashCode(true) == 1231;
+        //@ check Boolean.hashCode(false) == 1237;
+        //@ check Boolean.logicalAnd(p, q) == (p && q);
+        //@ check Boolean.logicalOr(p, q) == (p || q);
+        //@ check Boolean.logicalXor(p, q) == (p != q);
+        //@ check Boolean.logicalXor(p, p) == false;
+    }
 }

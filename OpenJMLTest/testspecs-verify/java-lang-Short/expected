@@ -1,0 +1,30 @@
+../OpenJMLsrc/src/java.base/share/classes/java/lang/Short.java:237: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Short.ShortCache.cache (translating java.lang.Short.hashCode(short))
+        static final Short[] cache;
+                             ^
+../OpenJMLsrc/src/java.base/share/classes/java/lang/Short.java:237: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Short.ShortCache.cache (translating java.lang.Short.compare(short,short))
+        static final Short[] cache;
+                             ^
+../OpenJMLsrc/src/java.base/share/classes/java/lang/Short.java:237: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Short.ShortCache.cache (translating java.lang.Short.compareUnsigned(short,short))
+        static final Short[] cache;
+                             ^
+../OpenJMLsrc/src/java.base/share/classes/java/lang/Short.java:237: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Short.ShortCache.cache (translating java.lang.Short.reverseBytes(short))
+        static final Short[] cache;
+                             ^
+Proving methods in java.lang.Short
+Proving methods in java.lang.Short.ShortCache
+Completed proving methods in java.lang.Short.ShortCache
+Starting proof of Short.hashCode(short) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of Short.hashCode(short) with prover !!!! - no warnings
+Starting proof of Short.compare(short,short) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of Short.compare(short,short) with prover !!!! - no warnings
+Starting proof of Short.compareUnsigned(short,short) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of Short.compareUnsigned(short,short) with prover !!!! - no warnings
+Starting proof of Short.reverseBytes(short) with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at return statement : OK
+Completed proof of Short.reverseBytes(short) with prover !!!! - no warnings
+Completed proving methods in java.lang.Short
+4 warnings
