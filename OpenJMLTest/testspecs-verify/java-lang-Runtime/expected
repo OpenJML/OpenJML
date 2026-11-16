@@ -1,0 +1,13 @@
+../OpenJMLsrc/src/java.base/share/classes/java/lang/Runtime.java:1576: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Runtime.VersionPattern.VSTR_PATTERN (translating java.lang.Runtime.version())
+        static final Pattern VSTR_PATTERN = Pattern.compile(VSTR_FORMAT);
+                             ^
+Proving methods in java.lang.Runtime
+Starting proof of Runtime.version() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of Runtime.version() with prover !!!! - no warnings
+Proving methods in java.lang.Runtime.Version
+Completed proving methods in java.lang.Runtime.Version
+Proving methods in java.lang.Runtime.VersionPattern
+Completed proving methods in java.lang.Runtime.VersionPattern
+Completed proving methods in java.lang.Runtime
+1 warning

@@ -1,0 +1,3 @@
+--method=.*Thread\.(stop|suspend|resume|countStackFrames|onSpinWait|isVirtual|threadId|getId)\(.*
+--no-show-skipped
+--timeout=120
