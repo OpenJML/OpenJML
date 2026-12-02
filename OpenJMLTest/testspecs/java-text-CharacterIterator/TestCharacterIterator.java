@@ -15,10 +15,10 @@ public class TestCharacterIterator {
 
     public static void ends(CharacterIterator it) {
         char c = it.first();
-        //@ assert it.getIndex() == it.getBeginIndex() && c == it.current();
+        //@ check it.getIndex() == it.getBeginIndex() && c == it.current();
         char d = it.last();
-        //@ assert it.getBeginIndex() == it.getEndIndex() ==> (it.getIndex() == it.getEndIndex() && d == CharacterIterator.DONE);
-        //@ assert it.getBeginIndex() != it.getEndIndex() ==> it.getIndex() == it.getEndIndex() - 1;
+        //@ check it.getBeginIndex() == it.getEndIndex() ==> (it.getIndex() == it.getEndIndex() && d == CharacterIterator.DONE);
+        //@ check it.getBeginIndex() != it.getEndIndex() ==> it.getIndex() == it.getEndIndex() - 1;
     }
 
     public static void stepping(CharacterIterator it) {
@@ -26,19 +26,19 @@ public class TestCharacterIterator {
         int b = it.getBeginIndex();
         int e = it.getEndIndex();
         char c = it.next();
-        //@ assert b < e - 1 ==> it.getIndex() == b + 1;
-        //@ assert b >= e - 1 ==> (it.getIndex() == e && c == CharacterIterator.DONE);
+        //@ check b < e - 1 ==> it.getIndex() == b + 1;
+        //@ check b >= e - 1 ==> (it.getIndex() == e && c == CharacterIterator.DONE);
         it.setIndex(b);
         c = it.previous();
-        //@ assert c == CharacterIterator.DONE && it.getIndex() == b;
+        //@ check c == CharacterIterator.DONE && it.getIndex() == b;
     }
 
     public static void positions(CharacterIterator it) {
         int b = it.getBeginIndex();
         int e = it.getEndIndex();
-        //@ assert b <= it.getIndex() && it.getIndex() <= e;
+        //@ check b <= it.getIndex() && it.getIndex() <= e;
         it.setIndex(e);
-        //@ assert it.current() == CharacterIterator.DONE;
+        //@ check it.current() == CharacterIterator.DONE;
         if (e < Integer.MAX_VALUE) {
             try {
                 it.setIndex(e + 1);
@@ -46,6 +46,6 @@ public class TestCharacterIterator {
             } catch (IllegalArgumentException ex) {
             }
         }
-        //@ assert it.getIndex() == e;
+        //@ check it.getIndex() == e;
     }
 }

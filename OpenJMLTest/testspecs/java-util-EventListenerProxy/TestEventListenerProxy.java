@@ -26,12 +26,12 @@ public class TestEventListenerProxy {
     public static void listener() {
         Listener l = new Listener();
         Proxy p = new Proxy(l);
-        //@ assert p.getListener() == l;
+        //@ check p.getListener() == l;
         EventListener e = p;
     }
 
     public static void nullListener() {
         Proxy p = new Proxy(null);
-        //@ assert p.getListener() == null;
+        //@ check p.getListener() == null;
     }
 }

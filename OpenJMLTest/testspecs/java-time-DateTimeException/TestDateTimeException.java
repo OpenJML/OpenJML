@@ -11,17 +11,17 @@ public class TestDateTimeException {
 
     public static void construct() {
         DateTimeException e = new DateTimeException("bad date");
-        //@ assert e.getMessage() == "bad date";
-        //@ assert e.getCause() == null;
+        //@ check e.getMessage() == "bad date";
+        //@ check e.getCause() == null;
         RuntimeException r = e;
     }
 
     public static void withCause() {
         ArithmeticException c = new ArithmeticException();
         DateTimeException e = new DateTimeException("overflow", c);
-        //@ assert e.getMessage() == "overflow";
-        //@ assert e.getCause() == c;
+        //@ check e.getMessage() == "overflow";
+        //@ check e.getCause() == c;
         DateTimeException f = new DateTimeException("x", null);
-        //@ assert f.getCause() == null;
+        //@ check f.getCause() == null;
     }
 }

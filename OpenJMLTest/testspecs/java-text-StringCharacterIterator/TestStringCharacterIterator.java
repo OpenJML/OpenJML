@@ -17,58 +17,58 @@ public class TestStringCharacterIterator {
 
     public static void construct() {
         StringCharacterIterator it = new StringCharacterIterator("abcd");
-        //@ assert it.getBeginIndex() == 0 && it.getEndIndex() == 4 && it.getIndex() == 0;
+        //@ check it.getBeginIndex() == 0 && it.getEndIndex() == 4 && it.getIndex() == 0;
         StringCharacterIterator it2 = new StringCharacterIterator("abcd", 1, 3, 2);
-        //@ assert it2.getBeginIndex() == 1 && it2.getEndIndex() == 3 && it2.getIndex() == 2;
+        //@ check it2.getBeginIndex() == 1 && it2.getEndIndex() == 3 && it2.getIndex() == 2;
         StringCharacterIterator it3 = new StringCharacterIterator("abcd", 4);
-        //@ assert it3.getIndex() == 4 && it3.current() == CharacterIterator.DONE;
+        //@ check it3.getIndex() == 4 && it3.current() == CharacterIterator.DONE;
     }
 
     public static void walkForward() {
         StringCharacterIterator it = new StringCharacterIterator("xyz");
         char c = it.first();
-        //@ assert c == 'x' && it.getIndex() == 0;
+        //@ check c == 'x' && it.getIndex() == 0;
         c = it.next();
-        //@ assert c == 'y' && it.getIndex() == 1;
+        //@ check c == 'y' && it.getIndex() == 1;
         c = it.next();
-        //@ assert c == 'z' && it.getIndex() == 2;
+        //@ check c == 'z' && it.getIndex() == 2;
         c = it.next();
-        //@ assert c == CharacterIterator.DONE && it.getIndex() == 3;
+        //@ check c == CharacterIterator.DONE && it.getIndex() == 3;
         c = it.next();
-        //@ assert c == CharacterIterator.DONE && it.getIndex() == 3;
+        //@ check c == CharacterIterator.DONE && it.getIndex() == 3;
     }
 
     public static void walkBack() {
         StringCharacterIterator it = new StringCharacterIterator("xyz", 3);
         char c = it.previous();
-        //@ assert c == 'z' && it.getIndex() == 2;
+        //@ check c == 'z' && it.getIndex() == 2;
         c = it.last();
-        //@ assert c == 'z' && it.getIndex() == 2;
+        //@ check c == 'z' && it.getIndex() == 2;
         c = it.setIndex(0);
-        //@ assert c == 'x';
+        //@ check c == 'x';
         c = it.previous();
-        //@ assert c == CharacterIterator.DONE && it.getIndex() == 0;
+        //@ check c == CharacterIterator.DONE && it.getIndex() == 0;
     }
 
     public static void empty() {
         StringCharacterIterator it = new StringCharacterIterator("");
         char c = it.first();
-        //@ assert c == CharacterIterator.DONE;
+        //@ check c == CharacterIterator.DONE;
         c = it.last();
-        //@ assert c == CharacterIterator.DONE && it.getIndex() == 0;
+        //@ check c == CharacterIterator.DONE && it.getIndex() == 0;
     }
 
     public static void setText() {
         StringCharacterIterator it = new StringCharacterIterator("abc", 2);
         it.setText("hello");
-        //@ assert it.getBeginIndex() == 0 && it.getEndIndex() == 5 && it.getIndex() == 0;
-        //@ assert it.current() == 'h';
+        //@ check it.getBeginIndex() == 0 && it.getEndIndex() == 5 && it.getIndex() == 0;
+        //@ check it.current() == 'h';
     }
 
     public static void equality() {
         StringCharacterIterator it = new StringCharacterIterator("abc");
-        //@ assert it.equals(it);
-        //@ assert !it.equals("abc");
+        //@ check it.equals(it);
+        //@ check !it.equals("abc");
     }
 
     public static void exceptions() {
@@ -93,6 +93,6 @@ public class TestStringCharacterIterator {
             //@ unreachable;
         } catch (IllegalArgumentException e) {
         }
-        //@ assert it.getIndex() == 0;
+        //@ check it.getIndex() == 0;
     }
 }

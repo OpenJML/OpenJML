@@ -13,23 +13,23 @@ public class TestRoundingMode {
     }
 
     public static void valueOfInt() {
-        //@ assert RoundingMode.valueOf(0) == RoundingMode.UP;
-        //@ assert RoundingMode.valueOf(3) == RoundingMode.FLOOR;
-        //@ assert RoundingMode.valueOf(6) == RoundingMode.HALF_EVEN;
-        //@ assert RoundingMode.valueOf(7) == RoundingMode.UNNECESSARY;
+        //@ check RoundingMode.valueOf(0) == RoundingMode.UP;
+        //@ check RoundingMode.valueOf(3) == RoundingMode.FLOOR;
+        //@ check RoundingMode.valueOf(6) == RoundingMode.HALF_EVEN;
+        //@ check RoundingMode.valueOf(7) == RoundingMode.UNNECESSARY;
     }
 
     @SuppressWarnings("deprecation")
     public static void legacyConstants() {
-        //@ assert RoundingMode.valueOf(BigDecimal.ROUND_HALF_UP) == RoundingMode.HALF_UP;
-        //@ assert RoundingMode.valueOf(BigDecimal.ROUND_CEILING) == RoundingMode.CEILING;
+        //@ check RoundingMode.valueOf(BigDecimal.ROUND_HALF_UP) == RoundingMode.HALF_UP;
+        //@ check RoundingMode.valueOf(BigDecimal.ROUND_CEILING) == RoundingMode.CEILING;
     }
 
     public static void enumMethods() {
         RoundingMode m = RoundingMode.HALF_DOWN;
-        //@ assert m != RoundingMode.HALF_UP;
-        //@ assert m.ordinal() == 5;
-        //@ assert RoundingMode.values().length == 8;
+        //@ check m != RoundingMode.HALF_UP;
+        //@ check m.ordinal() == 5;
+        //@ check RoundingMode.values().length == 8;
     }
 
     public static void badValue() {

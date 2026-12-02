@@ -13,30 +13,30 @@ public class TestMathContext {
     }
 
     public static void constants() {
-        //@ assert MathContext.UNLIMITED.getPrecision() == 0;
-        //@ assert MathContext.UNLIMITED.getRoundingMode() == RoundingMode.HALF_UP;
-        //@ assert MathContext.DECIMAL32.getPrecision() == 7;
-        //@ assert MathContext.DECIMAL64.getPrecision() == 16;
-        //@ assert MathContext.DECIMAL128.getPrecision() == 34;
-        //@ assert MathContext.DECIMAL128.getRoundingMode() == RoundingMode.HALF_EVEN;
+        //@ check MathContext.UNLIMITED.getPrecision() == 0;
+        //@ check MathContext.UNLIMITED.getRoundingMode() == RoundingMode.HALF_UP;
+        //@ check MathContext.DECIMAL32.getPrecision() == 7;
+        //@ check MathContext.DECIMAL64.getPrecision() == 16;
+        //@ check MathContext.DECIMAL128.getPrecision() == 34;
+        //@ check MathContext.DECIMAL128.getRoundingMode() == RoundingMode.HALF_EVEN;
     }
 
     public static void construct() {
         MathContext a = new MathContext(5);
-        //@ assert a.getPrecision() == 5 && a.getRoundingMode() == RoundingMode.HALF_UP;
+        //@ check a.getPrecision() == 5 && a.getRoundingMode() == RoundingMode.HALF_UP;
         MathContext b = new MathContext(3, RoundingMode.FLOOR);
-        //@ assert b.getPrecision() == 3 && b.getRoundingMode() == RoundingMode.FLOOR;
+        //@ check b.getPrecision() == 3 && b.getRoundingMode() == RoundingMode.FLOOR;
         MathContext c = new MathContext("precision=7 roundingMode=HALF_EVEN");
-        //@ assert c.getPrecision() >= 0;
+        //@ check c.getPrecision() >= 0;
     }
 
     public static void equality() {
         MathContext a = new MathContext(7, RoundingMode.HALF_EVEN);
-        //@ assert a.equals(MathContext.DECIMAL32);
+        //@ check a.equals(MathContext.DECIMAL32);
         MathContext b = new MathContext(7);
-        //@ assert !b.equals(MathContext.DECIMAL32);
-        //@ assert !a.equals("precision=7");
-        //@ assert a.hashCode() == MathContext.DECIMAL32.hashCode();
+        //@ check !b.equals(MathContext.DECIMAL32);
+        //@ check !a.equals("precision=7");
+        //@ check a.hashCode() == MathContext.DECIMAL32.hashCode();
     }
 
     public static void exceptions() {
