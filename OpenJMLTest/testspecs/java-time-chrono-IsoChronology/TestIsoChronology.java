@@ -10,8 +10,8 @@ public class TestIsoChronology {
 
     public static void leap() {
         IsoChronology c = IsoChronology.INSTANCE;
-        //@ assert c.isLeapYear(2024) && !c.isLeapYear(2023);
-        //@ assert !c.isLeapYear(1900) && c.isLeapYear(2000);
-        //@ assert c.isLeapYear(-4) && !c.isLeapYear(-1);
+        //@ check c.isLeapYear(2024) && !c.isLeapYear(2023);
+        //@ check !c.isLeapYear(1900) && c.isLeapYear(2000);
+        //@ check c.isLeapYear(-4) && !c.isLeapYear(-1);
     }
 }

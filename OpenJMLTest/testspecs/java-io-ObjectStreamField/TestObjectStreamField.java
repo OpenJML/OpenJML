@@ -11,11 +11,11 @@ public class TestObjectStreamField {
 
     public static void construct() {
         ObjectStreamField f = new ObjectStreamField("count", int.class);
-        //@ assert f.getName() == "count";
-        //@ assert !f.isUnshared();
+        //@ check f.getName() == "count";
+        //@ check !f.isUnshared();
         ObjectStreamField g = new ObjectStreamField("next", Object.class, true);
-        //@ assert g.getName() == "next";
-        //@ assert g.isUnshared();
+        //@ check g.getName() == "next";
+        //@ check g.isUnshared();
     }
 
     public static void exceptions() {

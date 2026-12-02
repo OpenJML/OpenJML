@@ -10,13 +10,13 @@ public class TestMath {
     }
 
     public static void exact() {
-        //@ assert Math.addExact(2, 3) == 5;
-        //@ assert Math.subtractExact(2L, 3L) == -1;
-        //@ assert Math.multiplyExact(-4L, 5) == -20;
-        //@ assert Math.multiplyExact(6, 7) == 42;
-        //@ assert Math.incrementExact(Integer.MAX_VALUE - 1) == Integer.MAX_VALUE;
-        //@ assert Math.negateExact(-5L) == 5;
-        //@ assert Math.toIntExact(-7L) == -7;
+        //@ check Math.addExact(2, 3) == 5;
+        //@ check Math.subtractExact(2L, 3L) == -1;
+        //@ check Math.multiplyExact(-4L, 5) == -20;
+        //@ check Math.multiplyExact(6, 7) == 42;
+        //@ check Math.incrementExact(Integer.MAX_VALUE - 1) == Integer.MAX_VALUE;
+        //@ check Math.negateExact(-5L) == 5;
+        //@ check Math.toIntExact(-7L) == -7;
     }
 
     public static void exactOverflow() {
@@ -43,18 +43,18 @@ public class TestMath {
     }
 
     public static void floor() {
-        //@ assert Math.floorDiv(7, 2) == 3;
-        //@ assert Math.floorMod(7, 2) == 1;
-        //@ assert Math.floorDiv(Long.MIN_VALUE, -1L) == Long.MIN_VALUE;
-        //@ assert Math.floorMod(10L, 5L) == 0;
+        //@ check Math.floorDiv(7, 2) == 3;
+        //@ check Math.floorMod(7, 2) == 1;
+        //@ check Math.floorDiv(Long.MIN_VALUE, -1L) == Long.MIN_VALUE;
+        //@ check Math.floorMod(10L, 5L) == 0;
     }
 
     public static void floorNegative() {
-        //@ assert Math.floorDiv(-7, 2) == -4;
-        //@ assert Math.floorMod(-7, 2) == 1;
-        //@ assert Math.floorDiv(7L, -2) == -4;
-        //@ assert Math.floorMod(7L, -2) == -1;
-        //@ assert Math.floorMod(-1_500_000_000L, 1_000_000_000L) == 500_000_000L;
+        //@ check Math.floorDiv(-7, 2) == -4;
+        //@ check Math.floorMod(-7, 2) == 1;
+        //@ check Math.floorDiv(7L, -2) == -4;
+        //@ check Math.floorMod(7L, -2) == -1;
+        //@ check Math.floorMod(-1_500_000_000L, 1_000_000_000L) == 500_000_000L;
         try {
             Math.floorMod(3, 0);
             //@ unreachable;

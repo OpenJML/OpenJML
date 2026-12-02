@@ -5,8 +5,8 @@ public class TestMap {
         Integer i1 = 1;
         Object o1 = new Object();
         Integer i2 = 2;
-        //@ assert i1 != null && i1 != null;
-        //-RAC@ assert i1.uniqueHash != i2.uniqueHash;
+        //@ check i1 != null && i1 != null;
+        //-RAC@ check i1.uniqueHash != i2.uniqueHash;
         Map<Integer,Object> map = new HashMap<>();
         //@ check map.isEmpty();
         /*@ nullable */ Object o = map.get(i1);

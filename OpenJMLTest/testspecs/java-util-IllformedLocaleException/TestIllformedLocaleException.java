@@ -10,15 +10,15 @@ public class TestIllformedLocaleException {
 
     public static void construct() {
         IllformedLocaleException e1 = new IllformedLocaleException("bad", 3);
-        //@ assert e1.getErrorIndex() == 3;
-        //@ assert e1.getCause() == null;
+        //@ check e1.getErrorIndex() == 3;
+        //@ check e1.getCause() == null;
         IllformedLocaleException e2 = new IllformedLocaleException("bad");
-        //@ assert e2.getErrorIndex() == -1;
-        //@ assert e2.getMessage() == "bad";
-        //@ assert e2.getCause() == null;
+        //@ check e2.getErrorIndex() == -1;
+        //@ check e2.getMessage() == "bad";
+        //@ check e2.getCause() == null;
         IllformedLocaleException e3 = new IllformedLocaleException();
-        //@ assert e3.getErrorIndex() == -1;
-        //@ assert e3.getMessage() == null;
+        //@ check e3.getErrorIndex() == -1;
+        //@ check e3.getMessage() == null;
         RuntimeException r = e3;
     }
 }

@@ -10,12 +10,12 @@ public class TestServiceConfigurationError {
 
     public static void construct() {
         ServiceConfigurationError e1 = new ServiceConfigurationError("s");
-        //@ assert e1.getMessage() == "s";
-        //@ assert e1.getCause() == null;
+        //@ check e1.getMessage() == "s";
+        //@ check e1.getCause() == null;
         RuntimeException r = new RuntimeException();
         ServiceConfigurationError e2 = new ServiceConfigurationError("t", r);
-        //@ assert e2.getMessage() == "t";
-        //@ assert e2.getCause() == r;
+        //@ check e2.getMessage() == "t";
+        //@ check e2.getCause() == r;
         Error er = e2;
     }
 }

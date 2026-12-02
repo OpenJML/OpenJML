@@ -12,11 +12,11 @@ public class TestFormatFlagsConversionMismatchException {
     public static void construct() {
         String f = "#";
         FormatFlagsConversionMismatchException e = new FormatFlagsConversionMismatchException(f, 'd');
-        //@ assert e.getFlags() == f;
-        //@ assert e.getConversion() == 'd';
-        //@ assert e.getCause() == null;
+        //@ check e.getFlags() == f;
+        //@ check e.getConversion() == 'd';
+        //@ check e.getCause() == null;
         String m = e.getMessage();
-        //@ assert m != null;
+        //@ check m != null;
         IllegalFormatException s = e;
     }
 

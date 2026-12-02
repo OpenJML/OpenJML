@@ -10,10 +10,10 @@ public class TestIllegalFormatWidthException {
 
     public static void construct() {
         IllegalFormatWidthException e = new IllegalFormatWidthException(7);
-        //@ assert e.getWidth() == 7;
-        //@ assert e.getCause() == null;
+        //@ check e.getWidth() == 7;
+        //@ check e.getCause() == null;
         String m = e.getMessage();
-        //@ assert m != null;
+        //@ check m != null;
         IllegalFormatException s = e;
     }
 }

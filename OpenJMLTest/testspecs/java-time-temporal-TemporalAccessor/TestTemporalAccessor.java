@@ -20,11 +20,11 @@ public class TestTemporalAccessor {
     public static void repeatable(TemporalAccessor t, TemporalField f) {
         boolean a = t.isSupported(f);
         boolean b = t.isSupported(f);
-        //@ assert a == b;
+        //@ check a == b;
         try {
             long x = t.getLong(f);
             long y = t.getLong(f);
-            //@ assert x == y;
+            //@ check x == y;
         } catch (DateTimeException | ArithmeticException e) {
         }
     }
@@ -33,7 +33,7 @@ public class TestTemporalAccessor {
         try {
             int x = t.get(f);
             int y = t.get(f);
-            //@ assert x == y;
+            //@ check x == y;
         } catch (DateTimeException | ArithmeticException e) {
         }
     }

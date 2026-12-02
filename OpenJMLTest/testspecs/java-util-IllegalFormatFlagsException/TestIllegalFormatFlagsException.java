@@ -12,10 +12,10 @@ public class TestIllegalFormatFlagsException {
     public static void construct() {
         String f = "-#";
         IllegalFormatFlagsException e = new IllegalFormatFlagsException(f);
-        //@ assert e.getFlags() == f;
-        //@ assert e.getCause() == null;
+        //@ check e.getFlags() == f;
+        //@ check e.getCause() == null;
         String m = e.getMessage();
-        //@ assert m != null;
+        //@ check m != null;
         IllegalFormatException s = e;
         IllegalArgumentException ia = e;
     }
