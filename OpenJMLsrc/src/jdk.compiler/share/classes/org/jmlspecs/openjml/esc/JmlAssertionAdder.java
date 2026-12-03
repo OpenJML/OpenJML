@@ -2414,7 +2414,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					&& callStack.size() > 1) {
 				String cat = String.join("\n", callStack);
 				cat = "Call stack\n" + cat + "\n";
-				callStacks.put(assertname, cat);
+				callStacks.put(assertDecl.sym, cat);
 			}
 
 			if (trace) {
@@ -10358,7 +10358,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	java.util.List<String> callStack = new LinkedList<>();
 	java.util.List<Symbol> callStackSym = new LinkedList<>();
-	Map<Name, String> callStacks = new HashMap<>();
+	/** Call-stack notes, keyed by assertion variable: assertion names are reused across methods */
+	Map<Symbol, String> callStacks = new HashMap<>();
 
 	public boolean checkCodeModifier(MethodSymbol calleeMethodSym, MethodSymbol mpsym, JmlSpecificationCase cs) {
 		return !(mpsym != calleeMethodSym && cs.code);

@@ -1327,8 +1327,7 @@ public class MethodProverSMT {
                             tracer.appendln(loc + " Invalid assertion (" + label + ")");
                             if (label == Label.UNDEFINED_PRECONDITION || label == Label.UNDEFINED_NULL_PRECONDITION || label == Label.NULL_ARGUMENT_LOC || label == Label.NULL_ARGUMENT) {
                                 try {
-                                    Name nm = ((JCIdent)assertStat.expression).sym.name;                                    // FIXME - need to fix why assertion names are getting invocation suffixes
-                                    String s = jmlesc.assertionAdder.callStacks.get(nm);
+                                    String s = jmlesc.assertionAdder.callStacks.get(((JCIdent)assertStat.expression).sym);
                                     if (s != null) utils.note(s);
                                 } catch (Exception ex) {}
                             }
