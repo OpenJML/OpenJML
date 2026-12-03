@@ -612,6 +612,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	public int topHeapCount = 0;
 
+	/** Nesting depth of method-body translations: methods of local and anonymous classes are translated
+	 *  within their enclosing method, whose heap numbering they must continue */
+	protected int methodTranslationDepth = 0;
+
 	public int nextHeapCount() {
 		return ++topHeapCount;
 	}
@@ -902,6 +906,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		int prevAssumeCheckCount = feasibilityCheckCount;
 		JmlMethodDecl prevMethodDecl = this.methodDecl;
 		JmlClassDecl prevClass = this.classDecl;
+		// Heap states are numbered per outermost method, so a method's SMT does not depend on the methods before it;
+		// state keyed by heap number restarts with the numbering
+		if (methodTranslationDepth == 0) {
+			topHeapCount = 0;
+			currentHeap = new HeapInfo(0, null, null);
+			methodEnv.allHeaps.clear();
+			heapMethods.clear();
+			axiomsAdded.clear();
+		}
 		JCIdent savedExplicitThisId = this.explicitThisId;
 		JCExpression savedThisExpr = this.currentEnv.currentReceiver;
 		VarSymbol savedExceptionSym = this.exceptionSym;
@@ -974,6 +987,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		typevarMapping = typemapping(pclassDecl.type, null, null, null);
 
 		boolean undoLabels = false; // TODO - explain why this is used
+		methodTranslationDepth++;
 		try {
 			topEnclosingMethod = enclosingMethod = pmethodDecl.sym;
 			topEnclosingClass = enclosingClass = (ClassSymbol)pmethodDecl.sym.owner;
@@ -1464,6 +1478,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				labelPropertiesStore.pop(attr.preLabel);
 			}
 
+			methodTranslationDepth--;
 			this.feasibilityCheckCount = prevAssumeCheckCount;
 			this.methodDecl = prevMethodDecl;
 			this.classDecl = prevClass;
@@ -19546,7 +19561,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			this.classDefs = new ListBuffer<JCTree>();
 			this.currentStatements = null;
 
-			if (esc || infer) {
+			// One heap for everything this adder translates (nested and sibling classes included): the heap counts
+			// global heap states, and the prover (BasicBlocker2) uses this one symbol for every method
+			if ((esc || infer) && heapSym == null) {
 				JCVariableDecl d = treeutils.makeStaticVarDef(syms.intType, heapVarName, classDecl.sym,
 						treeutils.makeIntLiteral(0, 0));
 				heapSym = d.sym;
