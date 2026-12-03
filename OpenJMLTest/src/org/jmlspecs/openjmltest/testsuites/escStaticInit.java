@@ -593,4 +593,277 @@ public class escStaticInit extends EscBase {
                 ,"/tt/TestJava.java:4: verify: The prover cannot establish an assertion (PossiblyDivideByZero) in method <clinit>",23
                 );
     }
+
+    // {static, static final} x {Java, ghost} fields and a static block; each class has one failure after a passing twin
+    @Test
+    public void testMatrixDivideByZero() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {}
+                class Div {
+                  static int z;
+                  static int good = 10 / (z + 1);
+                  static int bad = 10 / z;
+                }
+                class DivF {
+                  static int z;
+                  static final int good = 10 / (z + 1);
+                  static final int bad = 10 / z;
+                }
+                class DivG {
+                  static int z;
+                  //@ static ghost int good = 10 / (z + 1);
+                  //@ static ghost int bad = 10 / z;
+                }
+                class DivGF {
+                  static int z;
+                  //@ static ghost final int good = 10 / (z + 1);
+                  //@ static ghost final int bad = 10 / z;
+                }
+                class DivB {
+                  static int z;
+                  static { int good = 10 / (z + 1); }
+                  static { int bad = 10 / z; }
+                }
+                """
+                ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (PossiblyDivideByZero) in method <clinit>",23
+                ,"/tt/TestJava.java:11: verify: The prover cannot establish an assertion (PossiblyDivideByZero) in method <clinit>",29
+                ,"/tt/TestJava.java:16: verify: The prover cannot establish an assertion (PossiblyDivideByZero) in method <clinit>",33
+                ,"/tt/TestJava.java:21: verify: The prover cannot establish an assertion (PossiblyDivideByZero) in method <clinit>",39
+                ,"/tt/TestJava.java:26: verify: The prover cannot establish an assertion (PossiblyDivideByZero) in method <clinit>",25
+                );
+    }
+
+    // {static, static final} x {Java, ghost} fields and a static block; each class has one failure after a passing twin
+    @Test
+    public void testMatrixPrecondition() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {}
+                class Pre {
+                  //@ normal_behavior
+                  //@   requires i > 0;
+                  static /*@ pure */ int pos(int i) { return i; }
+                  static int good = pos(1);
+                  static int bad = pos(0);
+                }
+                class PreF {
+                  //@ normal_behavior
+                  //@   requires i > 0;
+                  static /*@ pure */ int pos(int i) { return i; }
+                  static final int good = pos(1);
+                  static final int bad = pos(0);
+                }
+                class PreG {
+                  //@ normal_behavior
+                  //@   requires i > 0;
+                  static /*@ pure */ int pos(int i) { return i; }
+                  //@ static ghost int good = pos(1);
+                  //@ static ghost int bad = pos(0);
+                }
+                class PreGF {
+                  //@ normal_behavior
+                  //@   requires i > 0;
+                  static /*@ pure */ int pos(int i) { return i; }
+                  //@ static ghost final int good = pos(1);
+                  //@ static ghost final int bad = pos(0);
+                }
+                class PreB {
+                  //@ normal_behavior
+                  //@   requires i > 0;
+                  static /*@ pure */ int pos(int i) { return i; }
+                  static { int good = pos(1); }
+                  static { int bad = pos(0); }
+                }
+                """
+                ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:6:) in method <clinit>",23
+                ,"/tt/TestJava.java:6: verify: Associated declaration: /tt/TestJava.java:8:",26
+                ,"/tt/TestJava.java:5: verify: Precondition conjunct is false: i > 0",20
+                ,"/tt/TestJava.java:15: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:13:) in method <clinit>",29
+                ,"/tt/TestJava.java:13: verify: Associated declaration: /tt/TestJava.java:15:",26
+                ,"/tt/TestJava.java:12: verify: Precondition conjunct is false: i > 0",20
+                ,"/tt/TestJava.java:22: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:20:) in method <clinit>",33
+                ,"/tt/TestJava.java:20: verify: Associated declaration: /tt/TestJava.java:22:",26
+                ,"/tt/TestJava.java:19: verify: Precondition conjunct is false: i > 0",20
+                ,"/tt/TestJava.java:29: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:27:) in method <clinit>",39
+                ,"/tt/TestJava.java:27: verify: Associated declaration: /tt/TestJava.java:29:",26
+                ,"/tt/TestJava.java:26: verify: Precondition conjunct is false: i > 0",20
+                ,"/tt/TestJava.java:36: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:34:) in method <clinit>",25
+                ,"/tt/TestJava.java:34: verify: Associated declaration: /tt/TestJava.java:36:",26
+                ,"/tt/TestJava.java:33: verify: Precondition conjunct is false: i > 0",20
+                );
+    }
+
+    // {static, static final} x {Java, ghost} fields and a static block; each class has one failure after a passing twin
+    @Test
+    public void testMatrixNullDereference() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {}
+                class Nul {
+                  static /*@ nullable */ Object o;
+                  static final Object p = new Object();
+                  static int good = p.hashCode();
+                  static int bad = o.hashCode();
+                }
+                class NulF {
+                  static /*@ nullable */ Object o;
+                  static final Object p = new Object();
+                  static final int good = p.hashCode();
+                  static final int bad = o.hashCode();
+                }
+                class NulG {
+                  static /*@ nullable */ Object o;
+                  static final Object p = new Object();
+                  //@ static ghost int good = p.hashCode();
+                  //@ static ghost int bad = o.hashCode();
+                }
+                class NulGF {
+                  static /*@ nullable */ Object o;
+                  static final Object p = new Object();
+                  //@ static ghost final int good = p.hashCode();
+                  //@ static ghost final int bad = o.hashCode();
+                }
+                class NulB {
+                  static /*@ nullable */ Object o;
+                  static final Object p = new Object();
+                  static { int good = p.hashCode(); }
+                  static { int bad = o.hashCode(); }
+                }
+                """
+                ,"/tt/TestJava.java:7: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method <clinit>",21
+                ,"/tt/TestJava.java:13: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method <clinit>",27
+                ,"/tt/TestJava.java:19: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method <clinit>",31
+                ,"/tt/TestJava.java:25: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method <clinit>",37
+                ,"/tt/TestJava.java:31: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method <clinit>",23
+                );
+    }
+
+    // {static, static final} x {Java, ghost} fields and a static block; each class has one failure after a passing twin
+    @Test
+    public void testMatrixOverflow() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {}
+                class Ovf {
+                  static int m = Integer.MAX_VALUE;
+                  static int good = m - 1;
+                  static int bad = m + 1;
+                }
+                class OvfF {
+                  static int m = Integer.MAX_VALUE;
+                  static final int good = m - 1;
+                  static final int bad = m + 1;
+                }
+                class OvfG {
+                  static int m = Integer.MAX_VALUE;
+                  //@ static ghost int good = m - 1;
+                  //@ static ghost int bad = (int)(m + 1);
+                }
+                class OvfGF {
+                  static int m = Integer.MAX_VALUE;
+                  //@ static ghost final int good = m - 1;
+                  //@ static ghost final int bad = (int)(m + 1);
+                }
+                class OvfB {
+                  static int m = Integer.MAX_VALUE;
+                  static { int good = m - 1; }
+                  static { int bad = m + 1; }
+                }
+                """
+                ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method <clinit>: overflow in int sum",22
+                ,"/tt/TestJava.java:11: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method <clinit>: overflow in int sum",28
+                ,"/tt/TestJava.java:16: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method <clinit>: overflow in int sum",38
+                ,"/tt/TestJava.java:21: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method <clinit>: overflow in int sum",44
+                ,"/tt/TestJava.java:26: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method <clinit>: overflow in int sum",24
+                );
+    }
+
+    // {static, static final} x {Java, ghost} fields and a static block; each class has one failure after a passing twin
+    @Test
+    public void testMatrixNullIntoNonNull() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {}
+                class NN {
+                  static /*@ nullable */ Object o;
+                  static Object good = new Object();
+                  static Object bad = o;
+                }
+                class NNF {
+                  static /*@ nullable */ Object o;
+                  static final Object good = new Object();
+                  static final Object bad = o;
+                }
+                class NNG {
+                  static /*@ nullable */ Object o;
+                  //@ static ghost Object good = new Object();
+                  //@ static ghost Object bad = o;
+                }
+                class NNGF {
+                  static /*@ nullable */ Object o;
+                  //@ static ghost final Object good = new Object();
+                  //@ static ghost final Object bad = o;
+                }
+                class NNB {
+                  static /*@ nullable */ Object o;
+                  static Object good2;
+                  static Object bad2;
+                  static { good2 = new Object(); }
+                  static { bad2 = o; }
+                }
+                """
+                ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (PossiblyNullAssignment) in method <clinit>",17
+                ,"/tt/TestJava.java:11: verify: The prover cannot establish an assertion (PossiblyNullAssignment) in method <clinit>",23
+                ,"/tt/TestJava.java:16: verify: The prover cannot establish an assertion (PossiblyNullAssignment) in method <clinit>",27
+                ,"/tt/TestJava.java:21: verify: The prover cannot establish an assertion (PossiblyNullAssignment) in method <clinit>",33
+                ,"/tt/TestJava.java:28: verify: The prover cannot establish an assertion (PossiblyNullAssignment) in method <clinit>",17
+                );
+    }
+
+    // {static, static final} x {Java, ghost} fields and a static block; each class has one failure after a passing twin
+    @Test
+    public void testMatrixNegativeArraySize() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {}
+                class Neg {
+                  static int z;
+                  static int[] good = new int[z];
+                  static int[] bad = new int[z - 1];
+                }
+                class NegF {
+                  static int z;
+                  static final int[] good = new int[z];
+                  static final int[] bad = new int[z - 1];
+                }
+                class NegG {
+                  static int z;
+                  //@ static ghost int[] good = new int[z];
+                  //@ static ghost int[] bad = new int[z - 1];
+                }
+                class NegGF {
+                  static int z;
+                  //@ static ghost final int[] good = new int[z];
+                  //@ static ghost final int[] bad = new int[z - 1];
+                }
+                class NegB {
+                  static int z;
+                  static { int[] good = new int[z]; }
+                  static { int[] bad = new int[z - 1]; }
+                }
+                """
+                ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (PossiblyNegativeSize) in method <clinit>",32
+                ,"/tt/TestJava.java:11: verify: The prover cannot establish an assertion (PossiblyNegativeSize) in method <clinit>",38
+                ,"/tt/TestJava.java:16: verify: The prover cannot establish an assertion (PossiblyNegativeSize) in method <clinit>",42
+                ,"/tt/TestJava.java:21: verify: The prover cannot establish an assertion (PossiblyNegativeSize) in method <clinit>",48
+                ,"/tt/TestJava.java:26: verify: The prover cannot establish an assertion (PossiblyNegativeSize) in method <clinit>",34
+                );
+    }
 }
