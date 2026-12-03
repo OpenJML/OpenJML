@@ -67,6 +67,37 @@ public class escfunction extends EscBase {
                 );
     }
 
+    /** The SMT text for a method is the same in two compilations in one JVM, where identity hash codes
+     *  differ; symbol order that depended on them made testMethodAxioms2 intermittent. */
+    @Test
+    public void testDeterministicSmt() throws Exception {
+        java.io.File smt = java.io.File.createTempFile("escfunction", ".smt2");
+        smt.deleteOnExit();
+        main.addOptions("--smt=" + smt.getPath());
+        String source = """
+                package tt;
+                 //@ code_java_math spec_java_math
+                public class TestJava  {
+                  //@ normal_behavior
+                  //@ ensures \\result == (i > 0 && i < 10);
+                  //@ pure
+                  //@ model public boolean m(int i);
+                  //@ pure
+                  public void mm() {
+                  //@ assert m(5);
+                  }
+                }
+                """;
+        helpEsc("tt.TestJava", source);
+        String first = java.nio.file.Files.readString(smt.toPath());
+        tearDown(); setUp(); // a fresh compiler, in the same JVM
+        main.addOptions("--smt=" + smt.getPath());
+        helpEsc("tt.TestJava", source);
+        String second = java.nio.file.Files.readString(smt.toPath());
+        Assert.assertFalse("No SMT written", first.isEmpty());
+        Assert.assertEquals("SMT differs between compilations", first, second);
+    }
+
     @Test
     public void testFunction() {
         helpEsc("tt.TestJava",
