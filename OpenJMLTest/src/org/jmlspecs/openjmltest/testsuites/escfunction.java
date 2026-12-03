@@ -128,16 +128,10 @@ public class escfunction extends EscBase {
         tearDown(); setUp(); // a fresh compiler, verifying only m2
         main.addOptions("--smt=" + one + "/%_.smt2", "--method=m2");
         helpEsc("tt.TestJava", source);
-        // Precondition-conjunct labels stay numbered per translation (they are looked up by name among all its trees)
+        String expected = java.nio.file.Files.readString(one.resolve("m2.smt2"));
+        Assert.assertFalse("No SMT written", expected.isEmpty());
         Assert.assertEquals("SMT for m2 differs when other methods precede it",
-                smtText(one.resolve("m2.smt2")), smtText(all.resolve("m2.smt2")));
-    }
-
-    /** The SMT text of a file, with precondition-conjunct label numbers removed */
-    private static String smtText(java.nio.file.Path smt) throws java.io.IOException {
-        String text = java.nio.file.Files.readString(smt);
-        Assert.assertFalse("No SMT in " + smt, text.isEmpty());
-        return text.replaceAll("_\\$CPRE__\\d+", "_\\$CPRE__");
+                expected, java.nio.file.Files.readString(all.resolve("m2.smt2")));
     }
 
     @Test

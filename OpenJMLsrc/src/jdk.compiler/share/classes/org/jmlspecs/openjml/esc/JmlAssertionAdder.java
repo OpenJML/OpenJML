@@ -715,6 +715,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         this.currentPreLabel = attr.preLabel;
 		this.topHeapCount = 0;
 		this.displayText.clear();
+		this.cpreLabelsByMethod.clear();
+		this.classCpreLabels.labels.clear();
+		this.classCpreLabels.clauses.clear();
+		this.cpreLabels = classCpreLabels;
 		this.heapVarName = names.fromString(Strings.heap); // FIXME - cf. BasicBlocker2
 		this.applyNesting = 0;
 		racMessages.clear();
@@ -912,7 +916,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			uniqueCount = 0;
 			assertCount = 0;
 			precount = 0;
-			// not preconditionDetail: its labels are looked up by name, at proof time, among all methods' trees
+			preconditionDetail = 0;
+			cpreLabels = new CpreLabels();
 			lblUnique = 0;
 			topHeapCount = 0;
 			currentHeap = new HeapInfo(0, null, null);
@@ -992,6 +997,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		typevarMapping = typemapping(pclassDecl.type, null, null, null);
 
 		boolean undoLabels = false; // TODO - explain why this is used
+		cpreLabelsByMethod.put(pmethodDecl.sym, cpreLabels);
 		methodTranslationDepth++;
 		try {
 			topEnclosingMethod = enclosingMethod = pmethodDecl.sym;
@@ -1484,6 +1490,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 
 			methodTranslationDepth--;
+			if (methodTranslationDepth == 0) cpreLabels = classCpreLabels;
 			this.feasibilityCheckCount = prevAssumeCheckCount;
 			this.methodDecl = prevMethodDecl;
 			this.classDecl = prevClass;
@@ -2407,7 +2414,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					&& callStack.size() > 1) {
 				String cat = String.join("\n", callStack);
 				cat = "Call stack\n" + cat + "\n";
-				callStacks.put(assertname, cat);
+				callStacks.put(assertDecl.sym, cat);
 			}
 
 			if (trace) {
@@ -10351,7 +10358,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	java.util.List<String> callStack = new LinkedList<>();
 	java.util.List<Symbol> callStackSym = new LinkedList<>();
-	Map<Name, String> callStacks = new HashMap<>();
+	/** Call-stack notes, keyed by assertion variable: assertion names are reused across methods */
+	Map<Symbol, String> callStacks = new HashMap<>();
 
 	public boolean checkCodeModifier(MethodSymbol calleeMethodSym, MethodSymbol mpsym, JmlSpecificationCase cs) {
 		return !(mpsym != calleeMethodSym && cs.code);
@@ -10668,7 +10676,28 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return treeutils.makeOr(pos.getPreferredPosition(), treeutils.makeEqNull(pos.getPreferredPosition(), expr), e);
 	}
 
-	Map<String, JavaFileObject> preconditionDetailClauses = new HashMap<>();
+	/** The precondition-conjunct labels (_$CPRE__...) of one outermost method, which the methods of local and
+	 *  anonymous classes within it share: each label's expression and the source file of its clause. Label numbers
+	 *  restart per outermost method, so the prover looks a label name up only among its method's labels. */
+	public static class CpreLabels {
+		public final Map<String, JmlLblExpression> labels = new HashMap<>();
+		public final Map<String, JavaFileObject> clauses = new HashMap<>();
+	}
+
+	/** Labels created outside any method translation */
+	protected final CpreLabels classCpreLabels = new CpreLabels();
+
+	/** The labels being recorded: those of the outermost method being translated, else classCpreLabels */
+	protected CpreLabels cpreLabels = classCpreLabels;
+
+	/** The labels for each translated method, keyed by method symbol */
+	protected final Map<Symbol, CpreLabels> cpreLabelsByMethod = new HashMap<>();
+
+	/** The precondition-conjunct labels a proof of the given method can refer to */
+	public CpreLabels cpreLabels(Symbol method) {
+		CpreLabels c = method == null ? null : cpreLabelsByMethod.get(method);
+		return c != null ? c : classCpreLabels;
+	}
 
 	/** Source-level text for synthesized check expressions whose own text is in translated terms. A diagnostic
 	 *  about such an expression (e.g. a false non-null precondition conjunct, whose check is on the translated
@@ -10748,7 +10777,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //            String nm = "_$CPRE__" + index + "_" + index2 + "_" + index3;
 //            int localIndex3 = index3;
 //            JCExpression e = convertJML(expr, condition, false);
-//            preconditionDetailClauses.put(nm,source);
+//            cpreLabels.clauses.put(nm,source);
 //            JCIdent id = newTemp(expr.pos, nm, e);
 //            saveMappingOverride(convertCopy(expr),id);
 //            index3 = localIndex3;
@@ -11959,7 +11988,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //                                                    String nm = "_$CPRE__" + preconditionDetailLocal + "_" + cpreindex2 + "_" + cpreindex3;
 //                                                    JCIdent vd = newTemp(nm, idcpre);
 //                                                    saveMapping(treeutils.makeIdent(conjunct, vd.sym), conjunct);
-//                                                    preconditionDetailClauses.put(nm,clause.sourcefile);
+//                                                    cpreLabels.clauses.put(nm,clause.sourcefile);
 //                                                }
 //                                            }
 										continue; // Don't reevaluate if we have nested specs
@@ -12099,7 +12128,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							String nm = "_$CPRE__" + preconditionDetailLocal + "_" + preconditionDetail2;
 							JCIdent cpreId = newTemp(cs.pos, nm, pre);
 							saveMapping(cpreId, cpreId);
-							preconditionDetailClauses.put(nm, cs.sourcefile);
+							cpreLabels.clauses.put(nm, cs.sourcefile);
 						}
 					}
 					clauseIds.clear();
@@ -12123,7 +12152,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					ListBuffer<JCStatement> check3 = pushBlock();
 					if (splitExpressions) {
 						String nm = "_$CPRE__" + preconditionDetailLocal;
-						preconditionDetailClauses.put(nm, log.currentSourceFile()); // methodDecl might be null, so no methodDecl.sourcefile
+						cpreLabels.clauses.put(nm, log.currentSourceFile()); // methodDecl might be null, so no methodDecl.sourcefile
 						JCExpression temp = newTemp(combinedPrecondition.pos, nm, combinedPrecondition);
 						saveMapping(temp, temp);
 						combinedPrecondition = temp;
@@ -21051,7 +21080,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		String nm;
 		if (that.label.toString().contains("CPRE")) {
 			nm = that.label.toString();
-			preconditionDetailClauses.put(nm, log.currentSourceFile());
+			cpreLabels.clauses.put(nm, log.currentSourceFile());
+			cpreLabels.labels.put(nm, that);
 		} else {
 			nm = Strings.labelVarString + that.kind.keyword().substring(1) + "_" + that.label + "_" + (++lblUnique);
 		}
