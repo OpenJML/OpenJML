@@ -191,6 +191,15 @@ echo RAC-SIMPLE with source
 java -classpath "rac${ZJ}${RT}" A 1 2  > racactual
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' | diff - ../releaseTests/testRac/expected-simple-source || { RES=$(($RES+1)); }
 
+## RAC code using JML math types (\bigint) runs on a stock JDK with jmlruntime.jar (#1165)
+echo RAC-MATH with stock java
+rm -rf racmath
+mkdir -p racmath
+${RTH} testRac "$JML -rac --rac-show-source=line -d racmath -classpath ./src/testRacMath ./src/testRacMath/Counter.java" || { RES=$(($RES+1)); }
+java -classpath "racmath${ZJ}${RT}" Counter > racactual 2> racstderr
+tr -d '\r' < racactual | sed -e 'sx\\x/xg' | diff - ../releaseTests/testRacMath/expected || { RES=$(($RES+1)); }
+diff racstderr ../releaseTests/testRac/expected-empty || { RES=$(($RES+1)); }
+
 ## Checks using annotations with built-in java - should be OK; annotations are not actually needed at runtime
 echo RAC java with annotations
 java -cp rac D > racactual
