@@ -3077,13 +3077,13 @@ public class racnew extends RacBase {
                     }
                 }
                 """
-                ,"/tt/A.java:4: JML null initialization of non_null field oo"
-                ,"/tt/A.java:6: JML null initialization of non_null field oooo"
+                ,"/tt/A.java:4: JML null initialization of non_null variable oo"
+                ,"/tt/A.java:6: JML null initialization of non_null variable oooo"
                 ,"/tt/A.java:4: JML static initialization may be incorrect: non-null static field has null value: o"
                 ,"/tt/A.java:4: JML static initialization may be incorrect: non-null static field has null value: oo"
                 ,"/tt/A.java:6: JML static initialization may be incorrect: non-null static field has null value: oooo"
-                ,"/tt/A.java:8: JML null initialization of non_null field local"
-                ,"/tt/A.java:9: JML null initialization of non_null field loc"
+                ,"/tt/A.java:8: JML null initialization of non_null variable local"
+                ,"/tt/A.java:9: JML null initialization of non_null variable loc"
                 ,"END"
                 ,"/tt/A.java:4: JML non-null field is null" // FIXME - add the name of the field
                 ,"/tt/A.java:4: JML non-null field is null"
@@ -3108,10 +3108,10 @@ public class racnew extends RacBase {
                 class B {
                 }
                 """
-                ,"/tt/A.java:4: JML null initialization of non_null field ooo"
+                ,"/tt/A.java:4: JML null initialization of non_null variable ooo"
                 ,"/tt/A.java:4: JML static initialization may be incorrect: non-null static field has null value: ooo"
                 ,"/tt/A.java:7: JML non-null field is null"
-                ,"/tt/A.java:8: JML null initialization of non_null field loc"
+                ,"/tt/A.java:8: JML null initialization of non_null variable loc"
                 ,"END"
                 ,"/tt/A.java:4: JML non-null field is null"
                 );
@@ -3133,14 +3133,14 @@ public class racnew extends RacBase {
                     }
                 }
                 """
-                ,"/tt/A.java:4: JML null initialization of non_null field ooo"
+                ,"/tt/A.java:4: JML null initialization of non_null variable ooo"
                 ,"/tt/A.java:4: JML static initialization may be incorrect: non-null static field has null value: ooo"
                 ,"/tt/A.java:2: JML static invariant is false"
                 ,"/tt/A.java:5: Associated declaration: /tt/A.java:2:"
                 ,"/tt/A.java:7: JML assumed invariant is false on entering method tt.A.main(java.lang.String[])"
                 ,"/tt/A.java:5: Associated declaration: /tt/A.java:7:"
                 ,"/tt/A.java:8: JML non-null field is null"
-                ,"/tt/A.java:9: JML null initialization of non_null field loc"
+                ,"/tt/A.java:9: JML null initialization of non_null variable loc"
                 ,"END"
                 ,"/tt/A.java:7: JML invariant is false on leaving method tt.A.main(java.lang.String[])"
                 ,"/tt/A.java:5: Associated declaration: /tt/A.java:7:"

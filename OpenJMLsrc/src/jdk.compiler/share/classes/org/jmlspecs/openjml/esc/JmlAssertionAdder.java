@@ -8164,10 +8164,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		    decl.mods.flags |= Flags.FINAL; // implicitly final
 		    resourceSym = decl.sym;
 	        stats.add(decl);
-        } else if (resource instanceof JCIdent id) {
-            resourceSym = (VarSymbol)id.sym;
-        } else if (resource instanceof JCFieldAccess fa) {
-            resourceSym = (VarSymbol)fa.sym;
+        } else if (resource instanceof JCIdent || resource instanceof JCFieldAccess) {
+            // As in JLS 14.20.3, an expression resource is evaluated once, on entry, into a final local, which
+            // is the variable closed; using the field directly would drop the qualifier of o.f (#489)
+            Symbol owner = methodDecl != null ? methodDecl.sym : classDecl.sym;
+            JCVariableDecl rdecl = treeutils.makeVarDef(resource.type, names.fromString("__JMLresource_" + resource.pos), owner, pos);
+            rdecl.mods.flags |= Flags.FINAL;
+            rdecl.init = (JCExpression)resource;
+            if (owner instanceof MethodSymbol ms && rdecl instanceof JmlVariableDecl jd) {
+                specs.putSpecs(rdecl.sym, jd, new JmlSpecs.LocalSpecs(jd, false, ms)); // nullable, as is any resource
+            }
+            resourceSym = rdecl.sym;
+            stats.add(rdecl);
 		} else {
 		    utils.error(that, "jml.internal", "Try expression has unexpected type: " + resource + " " + resource.getClass());
 		}

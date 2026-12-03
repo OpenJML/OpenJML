@@ -1,6 +1,6 @@
 COMPILING
 RUNNING
-Test.java:3: verify: JML null initialization of non_null field o
+Test.java:3: verify: JML null initialization of non_null variable o
     Object o = null;
            ^
 Test.java:4: verify: JML precondition is false
