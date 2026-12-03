@@ -69,9 +69,9 @@ public class escfilesTrace extends EscBaseFiles {
 
     @Test
     public void escTrace() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTrace","test/escTrace",
-                "--method=m","-escMaxWarnings=1",enableSubexpressions ? "--subexpressions" : "");
+                "--method=m","-escMaxWarnings=1","--subexpressions");
     }
 
     @Test
