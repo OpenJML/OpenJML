@@ -14,7 +14,7 @@ test/jmlrange/Trange.java:28: verify: The prover cannot establish an assertion (
 $SPECS/org/jmlspecs/lang/internal/range.jml:83: verify: Associated declaration: test/jmlrange/Trange.java:28:
     public boolean equals(Object o);
                    ^
-test/jmlrange/Trange.java:28: verify: Precondition conjunct is false: null != null
+test/jmlrange/Trange.java:28: verify: Precondition conjunct is false: o != null
             //@ check r1.equals(null); // ERROR
                                 ^
 Completed proof of Trange.misc() with prover !!!! - with warnings
