@@ -55,12 +55,10 @@ public class escfilesTrace extends EscBaseFiles {
         return args;
     }
 
-    String OpenJMLDemoNonPublicPath = "../OpenJMLDemo"; // FIXME - get rid of this - wrong anyway
-
     @Test 
     public void escDMZCashTrace() {
-        expectedExit = 0;
-        helpEscFile(OpenJMLDemoNonPublicPath + "/src/dmz2","test/escDMZCashTrace","--subexpressions","--method=dmz2.Cash.Cash","-escMaxWarnings=1","-jmltesting");
+        expectedExit = 6;
+        helpEscFile("test/escDMZCashTrace","test/escDMZCashTrace","--subexpressions","--method=dmz2.Cash.Cash","-escMaxWarnings=1","-jmltesting");
     }
 
 
