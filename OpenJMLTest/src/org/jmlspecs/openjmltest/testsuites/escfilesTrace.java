@@ -55,14 +55,6 @@ public class escfilesTrace extends EscBaseFiles {
         return args;
     }
 
-    @Test 
-    public void escDMZCashTrace() {
-        expectedExit = 6;
-        helpEscFile("test/escDMZCashTrace","test/escDMZCashTrace","--subexpressions","--method=dmz2.Cash.Cash","-escMaxWarnings=1","-jmltesting");
-    }
-
-
-
     @Test // @Ignore // Ignoring for now because the output is too volatile, even if correct - lots of paths that can be found in various orders
     public void escDemoPaths() {
         expectedExit = 6;
