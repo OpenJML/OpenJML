@@ -8199,13 +8199,23 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		Name closeCatchName = names.fromString("__JMLcloseCatch_" + resource.pos);
 		JCVariableDecl closeCatchDecl = treeutils.makeVarDef(syms.throwableType, closeCatchName,
 				esc ? null : methodDecl != null ? methodDecl.sym : classDecl.sym, resource.pos);
-		JCCatch resourceCloseCatch = M.at(pos).Catch(closeCatchDecl, M.Block(0L, List.<JCStatement>nil())); // FIXME
-																													// -
-																													// should
-																													// save
-																													// the
-																													// suppressed
-																													// exception
+		// Java adds an exception from close() as a suppressed exception of the pending one. That is done here only
+		// for RAC: for ESC, Throwable.addSuppressed is specified as 'assignable \\everything', so the call would
+		// havoc the heap; ESC drops the suppressed exception until that spec is made precise (#489)
+		List<JCStatement> closeCatchStats = List.<JCStatement>nil();
+		if (rac) {
+			MethodSymbol addSuppressed = null;
+			for (Symbol sym : syms.throwableType.tsym.members().getSymbolsByName(names.fromString("addSuppressed"))) {
+				if (sym instanceof MethodSymbol m && m.getParameters().size() == 1) addSuppressed = m;
+			}
+			JCFieldAccess fcn = M.at(pos).Select(treeutils.makeIdent(pos, throwableDecl.sym), addSuppressed);
+			fcn.type = addSuppressed.type;
+			JCMethodInvocation call = M.at(pos).Apply(List.<JCExpression>nil(), fcn,
+					List.<JCExpression>of(treeutils.makeIdent(pos, closeCatchDecl.sym)));
+			call.type = syms.voidType;
+			closeCatchStats = List.<JCStatement>of(M.at(pos).Exec(call));
+		}
+		JCCatch resourceCloseCatch = M.at(pos).Catch(closeCatchDecl, M.Block(0L, closeCatchStats));
 		JCTry closetry = M.at(pos).Try(List.<JCTree>nil(), M.Block(0L, List.<JCStatement>of(closeCall1)),
 				List.<JCCatch>of(resourceCloseCatch), null);
 
