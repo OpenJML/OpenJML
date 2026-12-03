@@ -141,6 +141,10 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
     /** Suffix for the name of a basic block which is the exit path after a
      * finally block when there is an outstanding return or exception */
     public static final String TRYFINALLYEXIT = "finallyExit"; //$NON-NLS-1$
+
+    /** Suffix for the name of a basic block which is the exit path after a
+     * finally block for a break or continue whose target is outside the try statement */
+    public static final String TRYFINALLYJUMP = "finallyJump"; //$NON-NLS-1$
     
     /** Suffix for the name of a basic block which holds the body of a catch clause */
     public static final String CATCH = "catch"; //$NON-NLS-1$
@@ -629,6 +633,9 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
         this.breakStack.clear();
         this.catchStack.clear();
         this.finallyStack.clear();
+        this.finallyJumps.clear();
+        this.jumpTargetDepth.clear();
+        this.jumpCount = 0;
         this.blockCount = 0;
         // Fields that do not need initialization: result, remainingStatements, currentBlock
     }
@@ -790,7 +797,7 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
             // Now create an (unprocessed) block for everything that follows the
             // switch statement
             blockAfter = newBlockWithRest(AFTERSWITCH,pos);// it gets all the followers of the current block
-            breakBlocks.put(names.empty, blockAfter);
+            breakBlocks.put(names.empty, jumpTarget(blockAfter));
             
             // Now we need to make a block for each of the case statements,
             // adding them to the todo list to be processed at the end
@@ -945,6 +952,46 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
     /** Stack to hold Blocks for finally clauses, when try statements are nested */
     final protected java.util.List<T> finallyStack = new java.util.LinkedList<T>();
 
+    /** Parallel to finallyStack: for each enclosing try statement, the termination codes and target blocks
+     * of the breaks and continues whose target lies just outside it (#489) */
+    final protected java.util.List<java.util.List<com.sun.tools.javac.util.Pair<Integer,T>>> finallyJumps = new java.util.LinkedList<>();
+
+    /** The size of finallyStack when each break or continue target block was created */
+    final protected java.util.Map<T,Integer> jumpTargetDepth = new java.util.HashMap<>();
+
+    /** Number of termination codes allocated for breaks and continues that leave a try statement */
+    protected int jumpCount;
+
+    /** Records the try-statement depth of a break or continue target */
+    protected T jumpTarget(T b) {
+        jumpTargetDepth.put(b, finallyStack.size());
+        return b;
+    }
+
+    /** Ends the current block with a jump to the target of a break or continue. If the jump leaves try
+     * statements, it goes through their finally blocks: terminationSym holds a code (distinct from the
+     * return and throw codes) that the finally block of the outermost try left dispatches on (#489). */
+    protected void jumpTo(JCTree that, T target) {
+        Integer depth = jumpTargetDepth.get(target);
+        int crossed = depth == null || terminationSym == null ? 0 : finallyStack.size() - depth;
+        if (crossed <= 0) {
+            // (JmlAssertionAdder resets terminationSym for a jump out of a finally block)
+            replaceFollows(currentBlock,target);
+        } else {
+            JCIdent term = treeutils.makeIdent(that.pos, terminationSym);
+            int code = Integer.MIN_VALUE + (++jumpCount);
+            scan(treeutils.makeAssignStat(that.pos, term, treeutils.makeIntLiteral(that.pos, code)));
+            finallyJumps.get(crossed-1).add(new com.sun.tools.javac.util.Pair<>(code, target));
+            replaceFollows(currentBlock,finallyStack.get(0));
+        }
+    }
+
+    /** Statements left after a break or continue in a finally block are the restores of the saved
+     * exception and termination values, which the jump discards */
+    protected void dropSavedRestores() {
+        remainingStatements.removeIf(st -> st.toString().contains("JMLsaved"));
+    }
+
     // This sets up a complicated arrangement of blocks
     //
     // currentBlock:    try statement
@@ -1088,6 +1135,7 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
         // Put targetBlock on the finallyStack - it is the destination for 
         // any return or throw during the try statement body
         finallyStack.add(0,targetBlock);
+        finallyJumps.add(0,new LinkedList<>());
         
         Stack<T> savedTodo = pushTodo();
         
@@ -1106,9 +1154,26 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
         finallyStack.remove(0);
 
         savedTodo = popTodo(savedTodo);
+
+        // Exits from the finally block for breaks and continues whose target is just outside this try
+        List<T> jumpBlocks = new LinkedList<T>();
+        for (var jump: finallyJumps.remove(0)) {
+            T jumpBlock = newBlock(TRYFINALLYJUMP,pos);
+            JCIdent t = treeutils.makeIdent(pos, terminationSym);
+            JCExpression code = treeutils.makeIntLiteral(pos, jump.fst);
+            addAssume(pos,Label.IMPLICIT_ASSUME,treeutils.makeBinary(pos,JCTree.Tag.EQ,treeutils.inteqSymbol,t,code),jumpBlock.statements);
+            jumpBlock.statements.add(treeutils.makeAssignStat(pos, treeutils.makeIdent(pos, terminationSym), treeutils.zero));
+            follows(finallyBlock,jumpBlock);
+            follows(jumpBlock,jump.snd);
+            t = treeutils.makeIdent(pos, terminationSym);
+            code = treeutils.makeIntLiteral(pos, jump.fst);
+            addAssume(pos,Label.IMPLICIT_ASSUME,treeutils.makeBinary(pos,JCTree.Tag.NE,treeutils.intneqSymbol,t,code),finallyExitBlock.statements);
+            jumpBlocks.add(jumpBlock);
+        }
         
         // Blocks pushed in reverse order
         todo.push(afterTry);
+        for (T b: jumpBlocks) todo.push(b);
         todo.push(finallyExitBlock);
         todo.push(finallyNormalBlock);
         todo.push(finallyBlock);
@@ -1170,46 +1235,29 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
     
     @Override // OK
     public void visitBreak(JCBreak that) { 
+        T target = null;
         if (that.label != null) {
             // Note that a break with a label exits the labelled statement, even
             // if we are currently in a switch
-            T breakBlock = breakBlocks.get(that.label);
-            if (breakBlock == null) {
+            target = breakBlocks.get(that.label);
+            if (target == null) {
                 utils.error(that.pos(),"jml.internal","No target found for break label " + that.label);
-            } else {
-                replaceFollows(currentBlock,breakBlock);
             }
         } else if (breakStack.isEmpty()) {
         	utils.error(that.pos(),"jml.internal","Empty break stack");
-
         } else {
-            JCTree tree = breakStack.get(0);
-            if (tree instanceof JCSwitch) {
-                // Don't need to do anything.  If the break is not at the end of a block,
-                // the compiler would not have passed this.  If it is at the end of a block
-                // the logic in handling JCSwitch has taken care of everything.
-                T b = breakBlocks.get(names.empty);
-                if (b == null) {
-                	utils.error(that.pos(),"jml.internal","Corresponding break target is not found"); //$NON-NLS-1$ //$NON-NLS-2$
-                } else {
-                    replaceFollows(currentBlock,b);
-                }
-
-            } else {
-                T b = breakBlocks.get(names.empty);
-                if (b == null) {
-                	utils.error(that.pos(),"jml.internal","Corresponding break target is not found");  //$NON-NLS-1$//$NON-NLS-2$
-                } else {
-                    replaceFollows(currentBlock,b);
-                }
+            target = breakBlocks.get(names.empty);
+            if (target == null) {
+            	utils.error(that.pos(),"jml.internal","Corresponding break target is not found"); //$NON-NLS-1$ //$NON-NLS-2$
             }
         }
+        if (target != null) jumpTo(that, target);
+        dropSavedRestores();
         if (!remainingStatements.isEmpty()) {
         	utils.warning(remainingStatements.get(0),"jml.internal.notsobad","Statements after a break statement are unreachable and are ignored"); //$NON-NLS-1$ //$NON-NLS-2$
         }
     }
     
-    // FIXME - implement: intervening finally blocks
     public void visitContinue(JCContinue that) {
         currentBlock.statements.add(comment(that));
         if (loopStack.isEmpty()) {
@@ -1219,15 +1267,16 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
             String blockName = blockNamePrefix(t.pos,LOOPCONTINUE);
             T b = blockLookup.get(blockName);
             if (b == null) utils.error(that,"jml.internal","No continue block found to match this continue statement");  //$NON-NLS-1$//$NON-NLS-2$
-            else replaceFollows(currentBlock,b);
+            else jumpTo(that,b);
         } else {
             Name label2 = names.fromString("_$"+that.label.toString());
             JCTree t = continueMap.get(label2);
             String blockName = blockNamePrefix(t.pos,LOOPCONTINUE);
             T b = blockLookup.get(blockName);
             if (b == null) utils.error(that,"jml.internal","No continue block found to match this continue statement, with label ", that.label); //$NON-NLS-1$ //$NON-NLS-2$
-            else replaceFollows(currentBlock,b);
+            else jumpTo(that,b);
         }
+        dropSavedRestores();
         if (!remainingStatements.isEmpty()) {
         	utils.warning(remainingStatements.get(0),"jml.internal.notsobad","Statements after a continue statement are unreachable and are ignored"); //$NON-NLS-1$ //$NON-NLS-2$
         }
@@ -1395,13 +1444,13 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
         breakStack.add(0,that);
         int pos = that.pos;
         T bloopBody = newBlock(LOOPBODY,pos);
-        T bloopContinue = newBlock(LOOPCONTINUE,pos);
+        T bloopContinue = jumpTarget(newBlock(LOOPCONTINUE,pos));
         T bloopEnd = newBlock(LOOPEND,pos);
 
         // Now create a block for everything that follows the
         // loop statement
         T bloopAfter = newBlockWithRest(LOOPAFTER,pos);// it gets all the followers and statements of the current block
-        T previousBreakBlock = breakBlocks.put(names.empty, bloopAfter);
+        T previousBreakBlock = breakBlocks.put(names.empty, jumpTarget(bloopAfter));
         
         if (init != null) remainingStatements.addAll(init);
         scan(test);
@@ -1554,7 +1603,7 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
         breakStack.add(0,that);
         int pos = that.pos;
         T bloopBody = newBlock(LOOPBODY,pos);
-        T bloopContinue = newBlock(LOOPCONTINUE,pos);
+        T bloopContinue = jumpTarget(newBlock(LOOPCONTINUE,pos));
         T bloopEnd = newBlock(LOOPEND,pos);
         T bloopBreak = newBlock(LOOPBREAK,pos);
         follows(currentBlock,bloopBody);
@@ -1566,7 +1615,7 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
         // loop statement
         T bloopAfter = newBlockWithRest(LOOPAFTERDO,pos);// it gets all the followers of the current block
         follows(bloopBreak,bloopAfter);
-        T previousBreakBlock = breakBlocks.put(names.empty, bloopBreak);
+        T previousBreakBlock = breakBlocks.put(names.empty, jumpTarget(bloopBreak));
         
         Stack<T> savedTodo = pushTodo();
         try {
@@ -1636,7 +1685,7 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
         processStats(copy);
         T nextBlock = newBlockWithRest(AFTERLABEL,that.pos);
         follows(currentBlock,nextBlock);
-        breakBlocks.put(that.label, nextBlock);
+        breakBlocks.put(that.label, jumpTarget(nextBlock));
         continueMap.put(that.label, stripLabels(that));
         try {
             Stack<T> savedTodo = pushTodo();

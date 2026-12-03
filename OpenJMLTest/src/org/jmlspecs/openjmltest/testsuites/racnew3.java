@@ -960,6 +960,36 @@ public class racnew3 extends RacBase {
                 );
     }
 
+    // Exceptions from close calls are added as suppressed exceptions of the primary exception (#489)
+    @Test public void testTryResourcesSuppressed() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    public static class RR implements AutoCloseable {
+                       public final String name;
+                       public RR(String name) { this.name = name; }
+                       public void close() { throw new IllegalStateException(name); }
+                    }
+                  static void report(String m, RuntimeException e) {
+                    String s = m + " " + e.getMessage() + ":";
+                    for (Throwable t: e.getSuppressed()) s = s + " " + t.getMessage();
+                    System.out.println(s);
+                  }
+                  public static void main(String ... args) {
+                    try (RR r1 = new RR("c1"); RR r2 = new RR("c2")) {
+                       throw new IllegalArgumentException("body");
+                    } catch (RuntimeException e) { report("bodyThrows", e); }
+                    try (RR r1 = new RR("c1"); RR r2 = new RR("c2")) {
+                    } catch (RuntimeException e) { report("bodyNormal", e); }
+                  }
+                }
+                """
+                ,"bodyThrows body: c2 c1"
+                ,"bodyNormal c2: c1"
+                );
+    }
+
     @Test
     public void testInstanceOfA() {
         helpRacText("tt.TestJava",
