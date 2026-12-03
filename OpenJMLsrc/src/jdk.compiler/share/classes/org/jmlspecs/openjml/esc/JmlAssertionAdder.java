@@ -906,9 +906,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		int prevAssumeCheckCount = feasibilityCheckCount;
 		JmlMethodDecl prevMethodDecl = this.methodDecl;
 		JmlClassDecl prevClass = this.classDecl;
-		// Heap states are numbered per outermost method, so a method's SMT does not depend on the methods before it;
-		// state keyed by heap number restarts with the numbering
+		// Heap states and generated names are numbered per outermost method, so a method's SMT does not depend
+		// on the methods before it; state keyed by heap number restarts with the numbering
 		if (methodTranslationDepth == 0) {
+			uniqueCount = 0;
+			assertCount = 0;
+			precount = 0;
+			// not preconditionDetail: its labels are looked up by name, at proof time, among all methods' trees
+			lblUnique = 0;
 			topHeapCount = 0;
 			currentHeap = new HeapInfo(0, null, null);
 			methodEnv.allHeaps.clear();
