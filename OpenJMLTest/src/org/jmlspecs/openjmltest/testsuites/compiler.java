@@ -1222,4 +1222,38 @@ public class compiler extends JmlTestSuite{
         assertTrue(bout.toString().contains("DUMP redirected"));
         assertFalse(output().contains("DUMP redirected"));
     }
+
+    /** A plain javac context in the same JVM (javax.tools, as the source launcher and jshell use)
+     *  compiles Java without OpenJML's tools (#1140) */
+    @Test
+    public void testPlainJavacContext() throws Exception {
+        if (capture) collectSystemOutput(false);
+        String source = """
+                import java.util.*;
+                import java.util.function.*;
+                public class P extends ArrayList<String> {
+                    static <T> T id(T t) { return t; }
+                    @SuppressWarnings("unchecked") @Deprecated
+                    public static void main(String[] args) {
+                        List<String> l = new ArrayList<>();
+                        l.add(id("x"));
+                        Supplier<List<String>> s = () -> l;
+                        Comparator<String> c = new Comparator<>() { public int compare(String a, String b) { return 0; } };
+                        System.out.println(s.get() + " " + c.compare("a", "b"));
+                    }
+                }
+                """;
+        var file = new javax.tools.SimpleJavaFileObject(java.net.URI.create("string:///P.java"),
+                javax.tools.JavaFileObject.Kind.SOURCE) {
+            @Override public CharSequence getCharContent(boolean ignore) { return source; }
+        };
+        var out = java.nio.file.Files.createTempDirectory("plainjavac");
+        var diags = new java.io.StringWriter();
+        var compiler = javax.tools.ToolProvider.getSystemJavaCompiler();
+        boolean ok = compiler.getTask(diags, null, null, java.util.List.of("-d", out.toString()), null,
+                java.util.List.of(file)).call();
+        assertTrue("Compile failed: " + diags, ok);
+        assertEquals("", diags.toString());
+        assertTrue(java.nio.file.Files.exists(out.resolve("P.class")));
+    }
 }

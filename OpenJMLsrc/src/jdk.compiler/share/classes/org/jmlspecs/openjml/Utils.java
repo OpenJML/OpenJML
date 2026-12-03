@@ -124,6 +124,16 @@ public class Utils {
         return isjml;
     }
     
+    /** Marks a context set up for JML by Main.register; javac contexts that other tools (source launcher,
+     * javax.tools, jshell) create in the same JVM do not have it (#1140) */
+    public static final Context.Key<Boolean> jmlContextKey = new Context.Key<>();
+
+    /** true if JML processing is on and the context was set up for JML; use this, not isJML(),
+     * in javac code that a plain javac context can also run (#1140) */
+    static public boolean isJML(Context context) {
+        return isjml && context.get(jmlContextKey) != null;
+    }
+
     static public void setNoJML(boolean noJML) {
         isjml = !noJML;
     }

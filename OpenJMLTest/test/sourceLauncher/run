@@ -1,0 +1,9 @@
+#! /usr/bin/env bash
+
+LOCAL=$(dirname "$BASH_SOURCE[0]" )
+. "$LOCAL/../setup-script"
+
+## The OpenJML JDK's source launcher (java File.java) compiles with plain javac (#1140)
+rm -f actual
+"$JDKBIN/java$EXE" L.java >& actual
+expected_output expected | diff actual - && rm -f actual

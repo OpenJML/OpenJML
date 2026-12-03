@@ -730,8 +730,8 @@ public class TypeEnter implements Completer {
             Type supertype;
             JCExpression extending;
             
-            var save = org.jmlspecs.openjml.Utils.isJML() && ((JmlResolve)Resolve.instance(context)).allowJML(); // OPENJML
-            if (org.jmlspecs.openjml.Utils.isJML() && org.jmlspecs.openjml.Utils.isJML(sym.flags())) ((JmlResolve)Resolve.instance(context)).setAllowJML(true); // OPENJML
+            var save = org.jmlspecs.openjml.Utils.isJML(context) && ((JmlResolve)Resolve.instance(context)).allowJML(); // OPENJML -- cf Issue 1140
+            if (org.jmlspecs.openjml.Utils.isJML(context) && org.jmlspecs.openjml.Utils.isJML(sym.flags())) ((JmlResolve)Resolve.instance(context)).setAllowJML(true); // OPENJML -- cf Issue 1140
             if (tree.extending != null) {
                 extending = clearTypeParams(tree.extending);
                 supertype = attr.attribBase(extending, baseEnv, true, false, true);
@@ -777,7 +777,7 @@ public class TypeEnter implements Completer {
                 ct.all_interfaces_field = (all_interfaces == null)
                         ? ct.interfaces_field : all_interfaces.toList();
             }
-            if (org.jmlspecs.openjml.Utils.isJML()) ((JmlResolve)Resolve.instance(context)).setAllowJML(save); // OPENJML
+            if (org.jmlspecs.openjml.Utils.isJML(context)) ((JmlResolve)Resolve.instance(context)).setAllowJML(save); // OPENJML -- cf Issue 1140
         }
             //where:
             protected JCExpression clearTypeParams(JCExpression superType) {
@@ -1150,7 +1150,7 @@ public class TypeEnter implements Completer {
                 tree.sym.setAnnotationTypeMetadata(new AnnotationTypeMetadata(tree.sym, annotate.annotationTypeSourceCompleter()));
             }
             // OPENJML - could use  derived class for the following block, but it would be the only reason
-            if (org.jmlspecs.openjml.Utils.isJML() && org.jmlspecs.openjml.Utils.instance(context).rac) {
+            if (org.jmlspecs.openjml.Utils.isJML(context) && org.jmlspecs.openjml.Utils.instance(context).rac) { // OPENJML -- cf Issue 1140
                 ((JmlMemberEnter)memberEnter).addRacMethods(tree.sym, env);
             }
         }
