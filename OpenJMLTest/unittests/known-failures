@@ -66,39 +66,7 @@ QuerySecret.testSameDG
 QuerySecret.testSameDG2
 QuerySecret.testSameDG3
 QuerySecret.testSameDG4
-escfilesTrace.escDMZCashTrace
-escfilesTrace.escDemoChangeCase
-escfilesTrace.escDemoPaths
 escfilesTrace.escTrace
-escfilesTrace.escTrace2
-escfilesTrace.escTrace3
-escfilesTrace.escTrace4
-escfilesTrace.escTrace5
-escfilesTrace.escTrace6
-escfilesTrace.escTraceBS
-escfilesTrace.escTraceDo
-escfilesTrace.escTraceDo1
-escfilesTrace.escTraceDo2
-escfilesTrace.escTraceForeach
-escfilesTrace.escTraceForeach1
-escfilesTrace.escTraceForeach2
-escfilesTrace.escTraceForeach3
-escfilesTrace.escTraceForeach4
-escfilesTrace.escTraceForeach5
-escfilesTrace.escTraceLoops
-escfilesTrace.escTraceLoops1
-escfilesTrace.escTraceLoops2
-escfilesTrace.escTraceLoops3
-escfilesTrace.escTraceLoops4
-escfilesTrace.escTraceLoops5
-escfilesTrace.escTraceLoops6
-escfilesTrace.escTraceWhile
-escfilesTrace.escTraceWhile1
-escfilesTrace.escTraceWhile2
-escTrace.testEnsuresSafeTrace
-escTrace.testEnsuresTrace
-escTrace.testFieldTrace
-escTrace.testSimpleTrace
 # escTraceTests - need work, but are successful at the moment
 
 

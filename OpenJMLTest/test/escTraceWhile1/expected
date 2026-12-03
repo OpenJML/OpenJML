@@ -1,18 +1,30 @@
 Proving methods in trace
-Starting proof of trace.mwhile1() with prover z3_4_3
+Skipping proof of trace.trace() (Skipping trace.trace because it does not match mwhile1)
+Skipping proof of trace.mgood() (Skipping trace.mgood because it does not match mwhile1)
+Skipping proof of trace.m1() (Skipping trace.m1 because it does not match mwhile1)
+Skipping proof of trace.m2() (Skipping trace.m2 because it does not match mwhile1)
+Skipping proof of trace.m3() (Skipping trace.m3 because it does not match mwhile1)
+Skipping proof of trace.m4() (Skipping trace.m4 because it does not match mwhile1)
+Skipping proof of trace.m5() (Skipping trace.m5 because it does not match mwhile1)
+Skipping proof of trace.m6() (Skipping trace.m6 because it does not match mwhile1)
+Skipping proof of trace.mwhile() (Skipping trace.mwhile because it does not match mwhile1)
+Starting proof of trace.mwhile1() with prover !!!!
+test/escTraceLoops/trace.java:98: verify: The prover cannot establish an assertion (LoopInvariantBeforeLoop) in method mwhile1
+        //@ loop_invariant j == 2*i && 0 <= i && i <= k;
+            ^
 
 TRACE of trace.mwhile1()
-
-test\escTraceLoops\trace.java:95:  	int k = 5
+test/escTraceLoops/trace.java:94: 	Specification case: precondition true
+test/escTraceLoops/trace.java:95: 	int k = 5
 			VALUE: 5	 === 5
 			VALUE: k	 === 5
-test\escTraceLoops\trace.java:96:  	int j = 1
+test/escTraceLoops/trace.java:96: 	int j = 1
 			VALUE: 1	 === 1
 			VALUE: j	 === 1
-test\escTraceLoops\trace.java:97:  	int i = 0
+test/escTraceLoops/trace.java:97: 	int i = 0
 			VALUE: 0	 === 0
 			VALUE: i	 === 0
-test\escTraceLoops\trace.java:98:  	//@ loop_invariant j == 2 * i && 0 <= i && i <= k;
+test/escTraceLoops/trace.java:98: 	//@ loop_invariant j == 2 * i && 0 <= i && i <= k;
 			VALUE: j	 === 1
 			VALUE: 2	 === 2
 			VALUE: i	 === 0
@@ -20,9 +32,19 @@ test\escTraceLoops\trace.java:98:  	//@ loop_invariant j == 2 * i && 0 <= i && i
 			VALUE: j == 2 * i	 === false
 			VALUE: j == 2 * i && 0 <= i	 === false
 			VALUE: j == 2 * i && 0 <= i && i <= k	 === false
-test\escTraceLoops\trace.java:98: verify: The prover cannot establish an assertion (LoopInvariantBeforeLoop) in method mwhile1
-        //@ loop_invariant j == 2*i && 0 <= i && i <= k;
-            ^
-Completed proof of trace.mwhile1() with prover z3_4_3 - with warnings
+test/escTraceLoops/trace.java:98: 	LoopInvariantBeforeLoop assertion: `conditionalResult_7
+test/escTraceLoops/trace.java:98: Invalid assertion (LoopInvariantBeforeLoop)
+
+Completed proof of trace.mwhile1() with prover !!!! - with warnings
+Skipping proof of trace.mwhile2() (Skipping trace.mwhile2 because it does not match mwhile1)
+Skipping proof of trace.mdo() (Skipping trace.mdo because it does not match mwhile1)
+Skipping proof of trace.mdo1() (Skipping trace.mdo1 because it does not match mwhile1)
+Skipping proof of trace.mdo2() (Skipping trace.mdo2 because it does not match mwhile1)
+Skipping proof of trace.mforeach(int[]) (Skipping trace.mforeach because it does not match mwhile1)
+Skipping proof of trace.mforeach1(int[]) (Skipping trace.mforeach1 because it does not match mwhile1)
+Skipping proof of trace.mforeach2(int[]) (Skipping trace.mforeach2 because it does not match mwhile1)
+Skipping proof of trace.mforeach3(int[]) (Skipping trace.mforeach3 because it does not match mwhile1)
+Skipping proof of trace.mforeach4(int[]) (Skipping trace.mforeach4 because it does not match mwhile1)
+Skipping proof of trace.mforeach5(int[]) (Skipping trace.mforeach5 because it does not match mwhile1)
 Completed proving methods in trace
-1 warning
+1 verification failure

@@ -1,7 +1,6 @@
 
 TRACE of tt.TestJava.m1(int)
-/tt/TestJava.java:1: 	requires true; 
-			VALUE: true	 === true
+/tt/TestJava.java:4: 	Specification case: precondition true
 /tt/TestJava.java:4: 	requires i == Integer.MAX_VALUE; 
 			VALUE: i	 === 2147483647
 			VALUE: Integer.MAX_VALUE	 === 2147483647
@@ -9,9 +8,13 @@ TRACE of tt.TestJava.m1(int)
 /tt/TestJava.java:7: 	k = 5 + i
 			VALUE: 5	 === 5
 			VALUE: i	 === 2147483647
-			VALUE: 5 + i	 === ( - 2147483644 )
+			VALUE: 5 + i	 === (- 2147483644)
 			VALUE: k = 5 + i	 === 0
-/tt/TestJava.java:7: 	ArithmeticOperationRange assertion: _JML__tmp`7 || (!(0 < 5 && 0 < _JML__tmp`5) || 5 <= 2147483647 - _JML__tmp`5)
-			VALUE: !(0 < 5 && 0 < _JML__tmp`5) || 5 <= 2147483647 - _JML__tmp`5	 === false
+/tt/TestJava.java:2: 	PossiblyNullDeReference assertion: `THIS != null
+			VALUE: `THIS	 === |`THIS|
+/tt/TestJava.java:2: 	UndefinedNullDeReference assertion: `THIS != null
+/tt/TestJava.java:7: 	Accessible assertion: _JML__tmp`10 || (`conditionalResult_7 || true)
+/tt/TestJava.java:7: 	ArithmeticOperationRange assertion: _JML__tmp`14 || (!(0 < 5 && 0 < _JML__tmp`12) || 5 <= 2147483647 - _JML__tmp`12)
+			VALUE: !(0 < 5 && 0 < _JML__tmp`12) || 5 <= 2147483647 - _JML__tmp`12	 === false
 /tt/TestJava.java:7: Invalid assertion (ArithmeticOperationRange)
 
