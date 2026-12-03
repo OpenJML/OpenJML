@@ -1379,10 +1379,10 @@ public class escall2 extends EscBase {
                 """
                 ,"/tt/TestJava.java:17: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: /tt/TestJava.java:10:) in method m2",17
                 ,"/tt/TestJava.java:10: verify: Associated declaration: /tt/TestJava.java:17:",20
-                ,optional("/tt/TestJava.java:9: verify: Precondition conjunct is false: b",18)
+                ,optional("/tt/TestJava.java:8: verify: Precondition conjunct is false: b",18)
                 ,"/tt/TestJava.java:20: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: /tt/TestJava.java:10:) in method m1a",17
                 ,"/tt/TestJava.java:10: verify: Associated declaration: /tt/TestJava.java:20:",20
-                ,optional("/tt/TestJava.java:9: verify: Precondition conjunct is false: b",18)
+                ,optional("/tt/TestJava.java:8: verify: Precondition conjunct is false: b",18)
                 ,"/tt/TestJava.java:23: verify: The prover cannot establish an assertion (Assert) in method m1b",9
                  );
     }
