@@ -106,36 +106,13 @@ public class Utils {
     
     // Static debugging flags -- do not use in any environment that multi-threads openjml
 
-    /** cf isJML() */
-    static private boolean isjml = System.getenv("NOJML")==null;
-
-    /** true if openjml is set to process JML (rather than only java).
-     * Recall that the openjdk/openjml has a bootstrap compilation cycle.
-     * 'isjml' must be false for the bootstrap compilation and then 'true' to actually run openjml
-     * See the use in the Makefile.
-     * 
-     * Utils.isJML() is also used to guard output statements in OpenJML that should not be output when in
-     * usual Java-only mode.
-     * 
-     * Note that isjml is a static field -- it cannot be changed in a multi-threaded environment.
-     * It is meant to be always true during regular OpenJML execution.
-     */
-    static public boolean isJML() {
-        return isjml;
-    }
-    
-    /** Marks a context set up for JML by Main.register; javac contexts that other tools (source launcher,
-     * javax.tools, jshell) create in the same JVM do not have it (#1140) */
+    /** Marks a context set up for JML by Main.register. Plain javac contexts lack it: those of the
+     * bootstrap build and of javac with NOJML set, -java, the source launcher, javax.tools, jshell (#1140) */
     public static final Context.Key<Boolean> jmlContextKey = new Context.Key<>();
 
-    /** true if JML processing is on and the context was set up for JML; use this, not isJML(),
-     * in javac code that a plain javac context can also run (#1140) */
-    static public boolean isJML(Context context) {
-        return isjml && context.get(jmlContextKey) != null;
-    }
-
-    static public void setNoJML(boolean noJML) {
-        isjml = !noJML;
+    /** true if the context was set up for JML, so javac code shared with plain contexts may use JML tools (#1140) */
+    static public boolean isJMLContext(Context context) {
+        return context.get(jmlContextKey) != null;
     }
 
     // The order of the next several stastements is important-- OJ has to be read first. 
@@ -147,7 +124,7 @@ public class Utils {
      * are selectively enabled by setting the OJ environment variable.
      */
     static public boolean debugOptions = Utils.debug("options");
-    static public boolean debugInst = Utils.debug("register") && isJML();
+    static public boolean debugInst = Utils.debug("register");
     
     static public final JavaFileObject NULL_SOURCE = null;
     

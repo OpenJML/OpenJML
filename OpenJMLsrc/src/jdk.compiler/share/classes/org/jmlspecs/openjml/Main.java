@@ -279,7 +279,6 @@ public class Main extends com.sun.tools.javac.main.Main {
                     String[] newargs = new String[args.length-1];
                     System.arraycopy(args,1,newargs,0,newargs.length);
                     // Pure java compile -- ignores the options, writer, diagListener parameters
-                    Utils.setNoJML(true);
                     errorcode = com.sun.tools.javac.Main.compile(newargs);
                 } else {
                     // We create an instance of main through which to call the

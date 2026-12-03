@@ -540,8 +540,7 @@ public class compiler extends JmlTestSuite{
                 );
     }
 
-    // Tests of -java are in runscripts.javaOnly. They cannot be part of a 
-    // test suite because they set the static field Utils.isjml
+    // Tests of -java are in runscripts.javaOnly; -java no longer affects later runs in the JVM (#1140, testJavaThenJml)
 
     /** Tests an invalid use of key */
     @Test
@@ -1221,6 +1220,23 @@ public class compiler extends JmlTestSuite{
         if (capture) collectSystemOutput(false);
         assertTrue(bout.toString().contains("DUMP redirected"));
         assertFalse(output().contains("DUMP redirected"));
+    }
+
+    /** A -java compile does not switch off JML processing for later runs in the same JVM (#1140) */
+    @Test
+    public void testJavaThenJml() throws Exception {
+        String dir = src + "testJavaThenJml";
+        var out = java.nio.file.Files.createTempDirectory("javathenjml").toString();
+        var sw1 = new java.io.StringWriter();
+        int rc1 = org.jmlspecs.openjml.Main.execute(new java.io.PrintWriter(sw1, true), null, null,
+                new String[] {"-java", "-d", out, dir + "/L.java"});
+        var sw2 = new java.io.StringWriter();
+        int rc2 = org.jmlspecs.openjml.Main.execute(new java.io.PrintWriter(sw2, true), null, null,
+                new String[] {"--esc", "-d", out, dir + "/L.java"});
+        if (capture) collectSystemOutput(false);
+        assertEquals("-java: " + sw1, 0, rc1);
+        assertEquals("--esc: " + sw2, 6, rc2);
+        assertTrue("--esc: " + sw2, sw2.toString().contains("L.java:9: verify: The prover cannot establish an assertion (Assert)"));
     }
 
     /** A plain javac context in the same JVM (javax.tools, as the source launcher and jshell use)

@@ -866,7 +866,7 @@ public abstract class Scope {
                                                      LookupKind lookupKind) {
                 //if (org.jmlspecs.openjml.Utils.isJML() && name.toString().equals("X")) System.out.println("LOOKING-SE " + name + " " + sym + " " + isModelImport + " " + com.sun.tools.javac.comp.JmlResolve.instance(context).allowJML());
                 //if (org.jmlspecs.openjml.Utils.isJML() && name.toString().equals("Q")) System.out.println("LOOKING-SE " + name + " " + sym + " " + isModelImport + " " + com.sun.tools.javac.comp.JmlResolve.instance(context).allowJML());
-                if (org.jmlspecs.openjml.Utils.isJML() && isModelImport && !com.sun.tools.javac.comp.JmlResolve.instance(context).allowJML()) return Collections.emptyList(); // OPENJML
+                if (isModelImport && org.jmlspecs.openjml.Utils.isJMLContext(context) && !com.sun.tools.javac.comp.JmlResolve.instance(context).allowJML()) return Collections.emptyList(); // OPENJML -- cf Issue 1140
                 return sym.name == name &&
                        (sf == null || sf.test(sym)) ? content : Collections.emptyList();
             }
@@ -974,7 +974,7 @@ public abstract class Scope {
                                                  final LookupKind lookupKind) {
             if (filterName != null && filterName != name)
                 return Collections.emptyList();
-            if (org.jmlspecs.openjml.Utils.isJML() && isModelImport && !com.sun.tools.javac.comp.JmlResolve.instance(context).allowJML()) return Collections.emptyList(); // OPENJML
+            if (isModelImport && org.jmlspecs.openjml.Utils.isJMLContext(context) && !com.sun.tools.javac.comp.JmlResolve.instance(context).allowJML()) return Collections.emptyList(); // OPENJML -- cf Issue 1140
             try {
                 SymbolImporter si = new SymbolImporter(imp.staticImport) {
                     @Override

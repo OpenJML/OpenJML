@@ -1043,7 +1043,7 @@ public class Annotate {
             DiagnosticPosition deferPos)
     {
         Assert.checkNonNull(sym);
-        if (org.jmlspecs.openjml.Utils.isJML(context)) { // OPENJML -- cf Issue 1140
+        if (org.jmlspecs.openjml.Utils.isJMLContext(context)) { // OPENJML -- cf Issue 1140
         	normal(() -> tree.accept(new JmlTypeAnnotate(this, env, sym, deferPos))); // OPENJML
         } else {
         	normal(() -> tree.accept(new TypeAnnotate(env, sym, deferPos)));
