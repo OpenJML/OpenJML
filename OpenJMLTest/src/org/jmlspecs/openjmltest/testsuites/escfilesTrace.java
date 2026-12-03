@@ -30,7 +30,6 @@ import org.openjml.runners.ParameterizedWithNames;
 
 @org.junit.FixMethodOrder(org.junit.runners.MethodSorters.NAME_ASCENDING)
 @RunWith(ParameterizedWithNames.class)
-@Ignore // FIXME - improve and stabilize trace output
 public class escfilesTrace extends EscBaseFiles {
 
     boolean enableSubexpressions = false;
