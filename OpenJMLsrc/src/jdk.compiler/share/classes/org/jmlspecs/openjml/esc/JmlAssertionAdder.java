@@ -567,6 +567,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 */
 	public BiMap<JCTree, JCTree> exprBiMap = new BiMap<JCTree, JCTree>();
 
+	/** The id of the comment that heads a specification case's preconditions in a trace */
+	public static final String specCaseTraceId = "SpecificationCase";
+
 	/**
 	 * A bi-map used to record statement mappings for reporting counterexample paths
 	 */
@@ -1752,6 +1755,25 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return copier.copy(tree,null);
 	}
 
+	/** Copies the tree, recording each original -> copy pair in 'pairs' */
+	public /* @nullable */ <T extends JCTree> T copyRecording(/* @nullable */ T tree, java.util.Map<JCTree,JCTree> pairs) {
+		var saved = copier.copyPairs;
+		copier.copyPairs = pairs;
+		try {
+			return copier.copy(tree,null);
+		} finally {
+			copier.copyPairs = saved;
+		}
+	}
+
+	/** Maps each original to the translation of its copy, so counterexample traces of the original find values */
+	protected void saveCopyMappings(java.util.Map<JCTree,JCTree> pairs) {
+		for (var e: pairs.entrySet()) {
+			JCTree t = getMapping(e.getValue());
+			if (t != null) saveMapping(e.getKey(), t);
+		}
+	}
+
 	/** Does a pure copy of the list of trees */
 	public <T extends JCTree> List<T> copy(List<T> trees) {
 		return copier.copy(trees,null);
@@ -2368,7 +2390,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 
 			if (trace) {
-				JCExpression newexpr = copy(translatedExpr);
+				var copies = new java.util.HashMap<JCTree,JCTree>();
+				JCExpression newexpr = copyRecording(translatedExpr, copies);
+				// The copy, not translatedExpr, is what reaches the basic-block program
+				for (var e: copies.entrySet()) {
+					JCTree src = exprBiMap.getr(e.getKey());
+					if (src != null && exprBiMap.getf(src) == e.getKey()) saveMappingOverride(src, e.getValue());
+				}
 				assertDecl.init = newexpr;
 				if (label != Label.POSTCONDITION)
 					addTraceableComment(st, translatedExpr, label + " assertion: " + translatedExpr.toString());
@@ -5192,6 +5220,20 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						if (req != null) {
 						    clauses = clauses.prepend(req);
 						}
+						JmlStatementExpr caseHeader = null;
+						JCTree casePos = scase;
+						if (esc) {
+							// Traced with the case's precondition value; positioned at the first requires (or recommends) clause
+							for (var cl: scase.clauses) {
+								if (cl.clauseKind == requiresClauseKind && ((JmlMethodClauseExpr) cl).expression != treeutils.trueLit) {
+									casePos = cl;
+									break;
+								}
+							}
+							caseHeader = comment(casePos, "Specification case", scase.source());
+							caseHeader.id = specCaseTraceId;
+							addStat(caseHeader);
+						}
 						for (JmlMethodClause clause : clauses) {
 							IJmlClauseKind ct = clause.clauseKind;
 							if (ct == MethodDeclClauseExtension.oldClause) {
@@ -5260,9 +5302,20 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								diverges = diverges == null ? ex : treeutils.makeAndSimp(ex, diverges, ex);
 							} else if (ct == requiresClauseKind) {
 								JCExpression ex = ((JmlMethodClauseExpr) clause).expression;
-								addTraceableComment(ex, clause.toString());
+								// The synthesized first requires clause (cf. JmlAttr.addDefaultClauses) is not traced
+								boolean traced = ex != treeutils.trueLit;
 								JCIdent nextPreExpr;
 								if (clauseIds.containsKey(clause)) {
+									// Nested specs: already evaluated; traced again only where reached in this case
+									if (traced) {
+										if (preexpr == null) {
+											addTraceableComment(ex, clause.toString());
+										} else {
+											ListBuffer<JCStatement> chk = pushBlock();
+											addTraceableComment(ex, clause.toString());
+											addStat(M.at(ex.pos).If(preexpr, popBlock(ex, chk), null));
+										}
+									}
 									preexpr = clauseIds.get(clause);
 									continue; // Don't reevaluate if we have nested specs
 								}
@@ -5282,6 +5335,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										d.init = treeutils.makeZeroEquivalentLit(ex, ex.type);
 										addStat(d);
 										check2 = pushBlock();
+										if (traced) addTraceableComment(ex, clause.toString());
 										JCExpression convertedEx = convertJML(ex);
 										nextPreExpr = treeutils.makeIdent(ex.pos, d.sym);
 										addStat(treeutils.makeAssignStat(ex.pos, nextPreExpr, convertedEx));
@@ -5294,6 +5348,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									} else {
 										nextPreExpr = newTemp(ex, syms.booleanType);
 										check2 = pushBlock();
+										if (traced) addTraceableComment(ex, clause.toString()); // only where evaluated
 										JCExpression convertedEx = convertJML(ex);
 										convertedEx = addImplicitConversion(ex, syms.booleanType, convertedEx);
 										addAssume(ex, Label.IMPLICIT_ASSUME,
@@ -5347,6 +5402,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							dx.pos = scase.pos;
 							addStat(dx);
 							preident = treeutils.makeIdent(scase.pos, dx.sym);
+							if (caseHeader != null) {
+								JCIdent key = treeutils.makeIdent(casePos.pos, dx.sym);
+								saveMapping(key, dx.init);
+								pathMap.put(key, caseHeader);
+							}
 						}
 						//System.out.println("CALLER PUT " + preident + " " + scase + " " + scase.hashCode());
 						prelist.add(scase);
@@ -16360,11 +16420,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// same for unary checks
 				if (optag == JCTree.Tag.AND) {
 					if (splitExpressions) {
-                        var lhs = rac ? that.lhs : M.at(that.lhs).TypeCast(syms.booleanType, copy(that.lhs)).setType(that.type);
-                        var rhs = rac ? that.rhs : M.at(that.rhs).TypeCast(syms.booleanType, copy(that.rhs)).setType(that.type);
+                        var copies = new java.util.HashMap<JCTree,JCTree>();
+                        var lhs = rac ? that.lhs : M.at(that.lhs).TypeCast(syms.booleanType, copyRecording(that.lhs, copies)).setType(that.type);
+                        var rhs = rac ? that.rhs : M.at(that.rhs).TypeCast(syms.booleanType, copyRecording(that.rhs, copies)).setType(that.type);
 						JCConditional cond = M.at(that).Conditional(lhs, rhs, treeutils.falseLit);
 						cond.setType(that.type);
 						visitConditional(cond);
+                        saveCopyMappings(copies);
 						return;
 					} else {
 						JCExpression lhs = convertExpr(that.getLeftOperand());
@@ -16385,11 +16447,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					}
 				} else if (optag == JCTree.Tag.OR) {
 					if (splitExpressions) {
-                        var lhs = rac ? that.lhs : M.at(that.lhs).TypeCast(syms.booleanType, copy(that.lhs)).setType(that.type);
-                        var rhs = rac ? that.rhs : M.at(that.rhs).TypeCast(syms.booleanType, copy(that.rhs)).setType(that.type);
+                        var copies = new java.util.HashMap<JCTree,JCTree>();
+                        var lhs = rac ? that.lhs : M.at(that.lhs).TypeCast(syms.booleanType, copyRecording(that.lhs, copies)).setType(that.type);
+                        var rhs = rac ? that.rhs : M.at(that.rhs).TypeCast(syms.booleanType, copyRecording(that.rhs, copies)).setType(that.type);
                         JCConditional cond = M.at(that).Conditional(lhs, treeutils.trueLit, rhs);
 						cond.setType(that.type);
 						visitConditional(cond);
+                        saveCopyMappings(copies);
 						return;
 					} else {
 						JCExpression lhs = convertExpr(that.getLeftOperand());
@@ -25234,7 +25298,17 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		public Copier(Context context, JmlTree.Maker maker) {
 			super(context, maker);
 		}
-		
+
+		/** When non-null, each original -> copy pair is recorded here (cf. copyRecording) */
+		java.util.Map<JCTree,JCTree> copyPairs = null;
+
+		@Override
+		public <T extends JCTree> T copy(T tree, Void p) {
+			T c = super.copy(tree, p);
+			if (copyPairs != null && tree != null) copyPairs.put(tree, c);
+			return c;
+		}
+
 //		public JCTree copy(JCTree that) {
 //			return copy(that,null);
 //		}
