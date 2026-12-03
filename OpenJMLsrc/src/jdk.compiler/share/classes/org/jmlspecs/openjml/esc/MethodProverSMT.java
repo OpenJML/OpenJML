@@ -1398,7 +1398,7 @@ public class MethodProverSMT {
                                                 if (!vvv) {
                                                     JCTree s = findPreExpr(nmmm);
                                                     JavaFileObject prevv = log.useSource(jmlesc.assertionAdder.preconditionDetailClauses.get(nmmm));
-                                                    utils.verify(s.pos,"esc.false.precondition.conjunct", s.toString());
+                                                    utils.verify(s.pos,"esc.false.precondition.conjunct", jmlesc.assertionAdder.displayString(s));
                                                     log.useSource(prevv);
                                                     break;
                                                 } else {
@@ -1766,7 +1766,7 @@ public class MethodProverSMT {
                                             if (!vvv) {
                                                 JCExpression s = findPreExpr(nmmm);
                                                 JavaFileObject prevv = log.useSource(jmlesc.assertionAdder.preconditionDetailClauses.get(nmmm));
-                                                utils.verify(s.pos,"esc.false.precondition.conjunct", s.toString());
+                                                utils.verify(s.pos,"esc.false.precondition.conjunct", jmlesc.assertionAdder.displayString(s));
                                                 log.useSource(prevv);
                                                 break;
                                             } else {

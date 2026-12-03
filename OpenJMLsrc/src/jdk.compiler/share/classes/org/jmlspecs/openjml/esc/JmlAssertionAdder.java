@@ -710,6 +710,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         this.currentOldLabel = attr.preLabel;
         this.currentPreLabel = attr.preLabel;
 		this.topHeapCount = 0;
+		this.displayText.clear();
 		this.heapVarName = names.fromString(Strings.heap); // FIXME - cf. BasicBlocker2
 		this.applyNesting = 0;
 		racMessages.clear();
@@ -10649,6 +10650,25 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	Map<String, JavaFileObject> preconditionDetailClauses = new HashMap<>();
 
+	/** Source-level text for synthesized check expressions whose own text is in translated terms. A diagnostic
+	 *  about such an expression (e.g. a false non-null precondition conjunct, whose check is on the translated
+	 *  argument) uses this text, so the message is in terms of source code (the callee's formal name) rather
+	 *  than temporaries; keyed by identity, cleared per method by initialize(). */
+	protected final Map<JCTree, String> displayText = new java.util.IdentityHashMap<>();
+
+	/** Makes 'expr != null', reported in diagnostics as 'display != null' (see displayText) */
+	public JCBinary makeNotNull(int pos, JCExpression expr, String display) {
+		JCBinary e = treeutils.makeNotNull(pos, expr);
+		displayText.put(e, display + " != null");
+		return e;
+	}
+
+	/** The text with which to report 'expr' in a diagnostic: its source-level text if recorded, else its own */
+	public String displayString(JCTree expr) {
+		String s = displayText.get(expr);
+		return s != null ? s : expr.toString();
+	}
+
 	protected JCExpression insertLabelsOnConjunctions(JCExpression expr, String prefix) {
 		if (expr instanceof JCBinary) {
 			JCBinary e = (JCBinary) expr;
@@ -11684,7 +11704,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                             if (nn) {
                                 var arg = trArgs.get(i);
                                 // FIXME - why this if?
-                                nnFormals = treeutils.makeBitAndSimp(nnFormals.pos, nnFormals, treeutils.makeNotNull(arg.pos, arg));
+                                var formalName = calleeSpecs.decl == null ? v.name : calleeSpecs.decl.params.get(i).name;
+                                nnFormals = treeutils.makeBitAndSimp(nnFormals.pos, nnFormals, makeNotNull(arg.pos, arg, formalName.toString()));
 //                                if (mpsym.decl == null) {
 //                                    // There are no specs to point to
 ////                                    addAssert(arg, Label.NULL_ARGUMENT_LOC,
