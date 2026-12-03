@@ -2428,9 +2428,10 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
     // The class is intentionally not static - so it can use encodedName
     public class VarMap {
         // The maps allow VarSymbol or TypeSymbol (for TypeVar)
-        private Map<VarSymbol,Long> mapSAVersion = new HashMap<VarSymbol,Long>();
-        private Map<TypeSymbol,Long> maptypeSAVersion = new HashMap<TypeSymbol,Long>();
-        private Map<Symbol,Name> mapname = new HashMap<Symbol,Name>();
+        // Linked: symbols hash by identity, and iteration order (havoc \everything, DSA joins) must not vary between runs
+        private Map<VarSymbol,Long> mapSAVersion = new java.util.LinkedHashMap<VarSymbol,Long>();
+        private Map<TypeSymbol,Long> maptypeSAVersion = new java.util.LinkedHashMap<TypeSymbol,Long>();
+        private Map<Symbol,Name> mapname = new java.util.LinkedHashMap<Symbol,Name>();
         
         /** Returns a copy of the map */
         public VarMap copy() {
@@ -2623,7 +2624,8 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
             return gs.syms;
         }
         
-        private Set<VarSymbol> syms = new HashSet<VarSymbol>();
+        // Linked: the iteration order sets incarnation numbers and declaration order, which must not vary between runs
+        private Set<VarSymbol> syms = new java.util.LinkedHashSet<VarSymbol>();
         
         public GetSymbols() {
         	super(null);
