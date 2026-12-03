@@ -8147,6 +8147,20 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         return change ? ntypes.toList() : args;
     }
 
+    /** The resource declarations of the try statements being attributed */
+    protected Set<JCVariableDecl> resourceDecls = new HashSet<>();
+
+    @Override
+    public void visitTry(JCTry tree) {
+        List<JCVariableDecl> added = List.nil();
+        for (JCTree r: tree.resources) if (r instanceof JCVariableDecl d && resourceDecls.add(d)) added = added.prepend(d);
+        try {
+            super.visitTry(tree);
+        } finally {
+            for (JCVariableDecl d: added) resourceDecls.remove(d);
+        }
+    }
+
     // FIXME - is this only ghost declarations
     // and don't the modifiers get checked twice - does the super.visitVarDef actually work?
     /** Attributes a variable declared within a JML spec - that is a ghost
@@ -8241,7 +8255,9 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             // We do the checking of in and maps clauses after all fields and methods have been attributed
             //if (fspecs != null) for (JmlTypeClause spec:  fspecs.list) spec.accept(this);
 
-            ModifierKind nullness = specs.defaultNullity(enclosingClassEnv.enclClass.sym);
+            // Resource variables are nullable by default: Java permits a null resource, which is not closed (#489)
+            ModifierKind nullness = !resourceDecls.contains(that) ? specs.defaultNullity(enclosingClassEnv.enclClass.sym)
+                    : utils.hasModOrAnn((JmlModifiers)that.mods, Modifiers.NON_NULL) ? Modifiers.NON_NULL : Modifiers.NULLABLE;
             if (!that.type.isPrimitive()) {
 //                if (that.name.toString().equals("oooo")) System.out.println("OOOO " + that.type + " :: " + that.type.isAnnotated() + " $$ " + that.type.getAnnotationMirrors() + " $$ " + that.type.getClass()
 //                + " " + ((Type.ArrayType)that.type).elemtype + " " + ((Type.ArrayType)that.type).elemtype.getClass());

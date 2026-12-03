@@ -1071,6 +1071,21 @@ public class JmlParser extends JavacParser {
         return stats.head;
     }
     
+    /** Allows JML modifiers on a resource declaration, such as nullable or non_null (#489) */
+    @Override
+    protected JCTree resource() {
+        if (token.kind == FINAL || token.kind == MONKEYS_AT || S.jml()) {
+            JCModifiers mods = optFinal(0);
+            JCExpression type = parseType(true);
+            if (type != null) {
+                var typeannotations = extractTypeAnnotations(mods);
+                type = insertAnnotationsToMostInner(type, typeannotations, false);
+            }
+            return variableDeclaratorRest(token.pos, mods, type, identOrUnderscore(), true, null, true, false);
+        }
+        return super.resource();
+    }
+
     @Override
     List<JCStatement> forInit() {
         ListBuffer<JCStatement> stats = new ListBuffer<>();

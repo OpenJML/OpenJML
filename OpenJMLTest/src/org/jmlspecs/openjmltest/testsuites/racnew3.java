@@ -990,6 +990,53 @@ public class racnew3 extends RacBase {
                 );
     }
 
+    // A null resource is not closed and is not a JML error: resource variables are nullable by default (#489)
+    @Test public void testTryResourcesNull() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    public static class RR implements AutoCloseable {
+                       public void close() { System.out.println("close"); }
+                    }
+                  public static void main(String ... args) {
+                    try (RR r = null) { System.out.println("body"); }
+                  }
+                }
+                """
+                ,"body"
+                );
+    }
+
+    // An expression resource is evaluated once, on entry: the qualified object is the one closed,
+    // and a null qualifier throws before the body runs (#489)
+    @Test public void testTryResourcesQualifiedField() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    public static class RR implements AutoCloseable {
+                       public final String n;
+                       public RR(String n) { this.n = n; }
+                       public void close() { System.out.println("close " + n); }
+                    }
+                  public final RR f;
+                  public TestJava(String n) { f = new RR(n); }
+                  public void m(TestJava o) { try (o.f) { System.out.println("body"); } }
+                  public static void s(/*@ nullable */ TestJava o) { try (o.f) { System.out.println("body"); } }
+                  public static void main(String ... args) {
+                    new TestJava("this").m(new TestJava("other"));
+                    try { s(null); } catch (NullPointerException e) { System.out.println("NPE"); }
+                  }
+                }
+                """
+                ,"body"
+                ,"close other"
+                ,"/tt/TestJava.java:11: JML A null object is dereferenced"
+                ,"NPE"
+                );
+    }
+
     @Test
     public void testInstanceOfA() {
         helpRacText("tt.TestJava",
