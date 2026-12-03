@@ -99,8 +99,8 @@ public class escfunction extends EscBase {
     }
 
     /** The SMT text for a method does not depend on the methods translated before it in its class
-     *  (heap-state numbering restarts for each outermost method), even when an earlier method
-     *  contains an anonymous class, whose methods are translated within it. */
+     *  (heap states and generated names are numbered per outermost method), even when an earlier
+     *  method contains an anonymous class, whose methods are translated within it. */
     @Test
     public void testSmtIndependentOfMethodOrder() throws Exception {
         java.nio.file.Path all = java.nio.file.Files.createTempDirectory("escfunctionAll");
@@ -128,18 +128,16 @@ public class escfunction extends EscBase {
         tearDown(); setUp(); // a fresh compiler, verifying only m2
         main.addOptions("--smt=" + one + "/%_.smt2", "--method=m2");
         helpEsc("tt.TestJava", source);
-        // Temporary names differ between the two runs, so compare the heap variables and heap values only
-        Assert.assertEquals("Heap terms for m2 differ when other methods precede it",
-                heapTerms(one.resolve("m2.smt2")), heapTerms(all.resolve("m2.smt2")));
+        // Precondition-conjunct labels stay numbered per translation (they are looked up by name among all its trees)
+        Assert.assertEquals("SMT for m2 differs when other methods precede it",
+                smtText(one.resolve("m2.smt2")), smtText(all.resolve("m2.smt2")));
     }
 
-    /** The heap variables and the heap-value constants in an SMT file, in order */
-    private static java.util.List<String> heapTerms(java.nio.file.Path smt) throws java.io.IOException {
-        var terms = new java.util.ArrayList<String>();
-        var m = java.util.regex.Pattern.compile("\\|[^|]*heap[^|]*\\|( \\d+\\))?").matcher(java.nio.file.Files.readString(smt));
-        while (m.find()) terms.add(m.group());
-        Assert.assertFalse("No heap terms in " + smt, terms.isEmpty());
-        return terms;
+    /** The SMT text of a file, with precondition-conjunct label numbers removed */
+    private static String smtText(java.nio.file.Path smt) throws java.io.IOException {
+        String text = java.nio.file.Files.readString(smt);
+        Assert.assertFalse("No SMT in " + smt, text.isEmpty());
+        return text.replaceAll("_\\$CPRE__\\d+", "_\\$CPRE__");
     }
 
     @Test
