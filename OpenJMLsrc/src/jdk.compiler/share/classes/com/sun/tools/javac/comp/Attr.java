@@ -5309,7 +5309,7 @@ public class Attr extends JCTree.Visitor {
 
         	// In JML mode the type of a new expression is annotated here too (its annotations are attributed by then); // OPENJML -- cf Issue 1016
         	// in plain-javac mode they are not yet, and are handled later, as in javac // OPENJML -- cf Issue 1016
-        	if (!env.info.isNewClass || org.jmlspecs.openjml.Utils.isJML()) // OPENJML -- cf Issue 1016
+        	if (!env.info.isNewClass || org.jmlspecs.openjml.Utils.isJMLContext(annotate.context)) // OPENJML -- cf Issue 1016, 1140
         		annotate.annotateTypeSecondStage(tree, tree.annotations, annotatedType);
         	result = tree.type = annotatedType;
         }
