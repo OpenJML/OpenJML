@@ -163,7 +163,7 @@ public class escsf3 extends SFBugsBase {
         helpEscSimple();
     }
     
-    @Test @Ignore // FIXME - this seems to be an incompleteness or bug in Z3 non-linear computations
+    @Test
     public void gitbug677() {
         helpEscSimple("--code-math=safe");//,"-show","-method=calculateArea","-subexpressions","-ce"); // The problem manifests with safe math
     }
