@@ -1396,8 +1396,8 @@ public class MethodProverSMT {
 //                                                }
                                                 if (vvv == null) break;
                                                 if (!vvv) {
-                                                    JCTree s = findPreExpr(nmmm);
-                                                    JavaFileObject prevv = log.useSource(jmlesc.assertionAdder.preconditionDetailClauses.get(nmmm));
+                                                    JCTree s = findPreExpr(nmmm,info);
+                                                    JavaFileObject prevv = log.useSource(findPreSource(nmmm,info));
                                                     utils.verify(s.pos,"esc.false.precondition.conjunct", jmlesc.assertionAdder.displayString(s));
                                                     log.useSource(prevv);
                                                     break;
@@ -1764,8 +1764,8 @@ public class MethodProverSMT {
 //                                            }
                                             if (vvv == null) break;
                                             if (!vvv) {
-                                                JCExpression s = findPreExpr(nmmm);
-                                                JavaFileObject prevv = log.useSource(jmlesc.assertionAdder.preconditionDetailClauses.get(nmmm));
+                                                JCExpression s = findPreExpr(nmmm,info);
+                                                JavaFileObject prevv = log.useSource(findPreSource(nmmm,info));
                                                 utils.verify(s.pos,"esc.false.precondition.conjunct", jmlesc.assertionAdder.displayString(s));
                                                 log.useSource(prevv);
                                                 break;
@@ -1816,33 +1816,26 @@ public class MethodProverSMT {
     }
 
     protected Boolean findPreValue(String preid, Info info) {
-        BiMap<JCTree,JCTree> bimap = jmlesc.assertionAdder.exprBiMap;
-        for (JCTree t: bimap.forward.keySet()) { 
-            if (t instanceof JmlLblExpression && ((JmlLblExpression)t).label.toString().equals(preid)) { 
-                JCTree s = bimap.getf(t); 
-                String vvv = info.cemap.get(t);
-                Boolean v;
-                if (vvv == null) {
-                    v = getBoolValue(preid,info.smt,info.solver);
-                } else {
-                    v = "true".equals(vvv);
-                }
-                return v;
-            }
-        }
-        return null;
+        JmlLblExpression t = findPreLabel(preid, info);
+        if (t == null) return null;
+        String vvv = info.cemap.get(t);
+        return vvv == null ? getBoolValue(preid,info.smt,info.solver) : "true".equals(vvv);
     }
 
-    protected JCExpression findPreExpr(String preid) {
-        BiMap<JCTree,JCTree> bimap = jmlesc.assertionAdder.exprBiMap;
-        JCExpression s = null;
-        for (JCTree t: bimap.forward.keySet()) { 
-            if (t instanceof JmlLblExpression && ((JmlLblExpression)t).label.toString().equals(preid)) { 
-                s = ((JmlLblExpression)t).expression; 
-                break; 
-            }
-        }
-        return s;
+    /** The translated precondition-conjunct label with the given name in the method being proved, or null */
+    protected JmlLblExpression findPreLabel(String preid, Info info) {
+        JmlLblExpression t = jmlesc.assertionAdder.cpreLabels(info.decl == null ? null : info.decl.sym).labels.get(preid);
+        return t != null && jmlesc.assertionAdder.exprBiMap.forward.containsKey(t) ? t : null;
+    }
+
+    /** The source file of the clause of the given precondition-conjunct label in the method being proved */
+    protected JavaFileObject findPreSource(String preid, Info info) {
+        return jmlesc.assertionAdder.cpreLabels(info.decl == null ? null : info.decl.sym).clauses.get(preid);
+    }
+
+    protected JCExpression findPreExpr(String preid, Info info) {
+        JmlLblExpression t = findPreLabel(preid, info);
+        return t == null ? null : t.expression;
     }
 
     /** Query the solver for the (boolean) value of an id in the current model */
