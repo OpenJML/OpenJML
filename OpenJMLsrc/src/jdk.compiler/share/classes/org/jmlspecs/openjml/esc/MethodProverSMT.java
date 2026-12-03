@@ -967,6 +967,15 @@ public class MethodProverSMT {
         
     }
     
+    /** Traces a specification-case header (cf. JmlAssertionAdder.specCaseTraceId) with the value of the case's
+     *  precondition; returns false if bbstat is not such a header. */
+    protected boolean traceSpecCaseHeader(JCStatement bbstat, JCTree origStat, String loc, String comment, Info info) {
+        if (origStat == null || !(bbstat instanceof JmlStatementExpr s) || !JmlAssertionAdder.specCaseTraceId.equals(s.id)) return false;
+        String v = info.cemap.get(origStat);
+        tracer.appendln(loc + " \t" + comment + ": precondition " + (v == null ? "unknown" : v));
+        return true;
+    }
+
     String transResult(IProverResult.Kind k) {
         return k == IProverResult.UNSAT ? "Verified" : (k == IProverResult.SAT || k == IProverResult.POSSIBLY_SAT) ? "Not verified" : k.toString(); 
     }
@@ -1143,6 +1152,7 @@ public class MethodProverSMT {
                     ifstat: if (origStat != null || stat instanceof JmlStatementExpr) {
                         //System.out.println("TRACING " + stat + " " + stat.getClass() + " " + (stat instanceof JmlStatementExpr estat ? (estat.sourcefile == null ? "null" : estat.toString()) : ""));
                         String loc = origStat == null ? "" :utils.locationString(origStat.getStartPosition());
+                        if (traceSpecCaseHeader(bbstat, origStat, loc, comment, info)) break ifstat;
 //                        String loc = origStat == null ? "" :
 //                            origStat instanceof JmlStatementExpr sstat ? utils.locationString(origStat.getStartPosition(), sstat.sourcefile)
 //                                    : utils.locationString(origStat.getStartPosition());
@@ -1528,6 +1538,7 @@ public class MethodProverSMT {
                                 : null;
                 ifstat: if (origStat != null || stat instanceof JmlStatementExpr){
                     String loc = origStat == null ? "" :utils.locationString(origStat.getStartPosition());
+                    if (traceSpecCaseHeader(bbstat, origStat, loc, comment, info)) break ifstat;
                     //String comment = ((JCLiteral)((JmlStatementExpr)bbstat).expression).value.toString();
                     int sp=-2,ep=-2; // The -2 is different from NOPOS and (presumably) any other value that might be generated below
                     int spanType = Span.NORMAL;
