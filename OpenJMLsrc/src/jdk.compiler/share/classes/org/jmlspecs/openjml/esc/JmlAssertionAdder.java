@@ -8085,6 +8085,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	protected Name closeName;
 
+	/** Prefix of the parameter name of the rethrowing catch clause in the try-with-resources translation */
+	protected static final String throwableCatchPrefix = "__JMLthrowableCatch_";
+
 	// This translation follows
 	// https://docs.oracle.com/javase/specs/jls/se8/html/jls-14.html#jls-ResourceList
 	protected void transformTryWithResources(JCTry that) {
@@ -8121,7 +8124,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		throwableDecl.init = treeutils.nullLit;
 		stats.add(throwableDecl);
 
-		Name catchName = names.fromString("__JMLthrowableCatch_" + resource.pos);
+		Name catchName = names.fromString(throwableCatchPrefix + resource.pos);
 		JCVariableDecl catchDecl = treeutils.makeVarDef(syms.throwableType, catchName,
 				methodDecl != null ? methodDecl.sym : classDecl.sym, resource.pos);
 
@@ -8285,12 +8288,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	@Override
 	public void visitTry(JCTry that) {
 		Set<Type> savedActiveExceptions = activeExceptions;
-		activeExceptions = new HashSet<>();
-		activeExceptions.addAll(savedActiveExceptions);
+		// The catch clauses catch exceptions from the try body only, not from the catch blocks or the
+		// finally block. The catch that the try-with-resources translation adds rethrows, so it catches nothing (#489)
+		Set<Type> bodyActiveExceptions = new HashSet<>(savedActiveExceptions);
 		if (that.catchers != null)
 			for (JCCatch catcher : that.catchers) {
-				// FIXME - what about multiple types in one declaration
-				activeExceptions.add(catcher.getParameter().type);
+				if (catcher.param.name.toString().startsWith(throwableCatchPrefix)) continue;
+				Type ct = catcher.getParameter().type;
+				if (ct.isUnion()) {
+					for (TypeMirror t : ((Type.UnionClassType) ct).getAlternatives()) bodyActiveExceptions.add((Type) t);
+				} else {
+					bodyActiveExceptions.add(ct);
+				}
 			}
 
 		try {
@@ -8299,7 +8308,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (that.resources != null && !that.resources.isEmpty())
 				transformTryWithResources(that);
 			addStat(comment(that, "try ...", null)); // Don't need to trace the try keyword
+			activeExceptions = bodyActiveExceptions;
 			JCBlock body = convertBlock(that.body);
+			activeExceptions = savedActiveExceptions;
 
 			List<JCCatch> catchers = null;
 			if (that.catchers != null) {
@@ -8370,7 +8381,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				catchers = ncatchers.toList();
 			}
 			continuation = Continuation.CONTINUE;
-			JCBlock finalizer = convertBlock(that.finalizer);
+			if (that.finalizer != null) finalizerStack.push(that.finalizer);
+			JCBlock finalizer;
+			try {
+				finalizer = convertBlock(that.finalizer);
+			} finally {
+				if (that.finalizer != null) finalizerStack.pop();
+			}
 			if (that.finalizer != null) addFeasibilityCheck(that.finalizer, finalizer, Strings.feas_finally, "at beginning of finally block");
 			List<JCTree> newResources = copy(that.resources);
 			// FIXME - no checks implemented on the resources
@@ -8379,10 +8396,25 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			result = addStat(st);
 			return;
 		} finally {
-			activeExceptions.clear();
 			activeExceptions = savedActiveExceptions;
 			continuation = Continuation.CONTINUE; // TODO _ can do better than this, e.g. using
 													// finallyCanCompleteNormally
+		}
+	}
+
+	/** The (original) finally blocks being translated, innermost first */
+	protected java.util.Deque<JCBlock> finalizerStack = new java.util.ArrayDeque<>();
+
+	/** A break or continue that leaves the innermost enclosing finally block discards a pending return
+	 * or exception, so it resets the termination value (#489) */
+	protected void discardPendingTermination(JCTree jump, JCTree target) {
+		if (finalizerStack.isEmpty() || terminationSym == null || target == null) return;
+		boolean[] inside = { false };
+		new org.jmlspecs.openjml.visitors.JmlTreeScanner() {
+			@Override public void scan(JCTree t) { if (t == target) inside[0] = true; else if (!inside[0]) super.scan(t); }
+		}.scan(finalizerStack.peek());
+		if (!inside[0]) {
+			addStat(treeutils.makeAssignStat(jump.pos, treeutils.makeIdent(jump.pos, terminationSym), treeutils.zero));
 		}
 	}
 
@@ -8699,6 +8731,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			JCStatement stat = treeutils.makeAssignStat(that.pos, id, treeutils.nullLit);
 			addStat(stat);
 		}
+		discardPendingTermination(that, that.target);
 		addFeasibilityCheck(that, currentStatements, Strings.feas_break, "at break statement");
 		JCBreak st = M.at(that).Break(that.label);
 		st.target = treeMap.get(that.target);
@@ -8723,6 +8756,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JCIdent id = treeutils.makeIdent(that, exceptionSym);
 		JCStatement stat = treeutils.makeAssignStat(that.pos, id, treeutils.nullLit);
 		addStat(stat);
+		discardPendingTermination(that, that.target);
 		if (that.label == null) {
 			// The translation of loops puts the body of a loop in its own
 			// block so that continue statements can break out of it and go
