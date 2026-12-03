@@ -25,7 +25,7 @@ public class escfunction extends EscBase {
  
     
     
-    @Test // FIXME - for reasons unknown, this test appears to be non-deterministic - sometimes succeeding sometimes failing
+    @Test
     public void testMethodAxioms() {
         helpEsc("tt.TestJava",
                 """
