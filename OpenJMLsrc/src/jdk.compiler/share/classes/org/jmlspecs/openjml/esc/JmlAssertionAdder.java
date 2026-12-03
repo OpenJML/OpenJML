@@ -18826,7 +18826,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 if (print) Utils.debugOut().println("NEWTEMP-A " + eresult + " " + eresult.type);
 			    JCIdent nm = newTemp(eresult);
 			    if (print) Utils.debugOut().println("NEWTEMP " + nm + " " + nm.type + " " + eresult + " " + eresult.type);
-				saveMapping(that, nm);
+				// Override: the access check above may already have mapped 'that' to an ident not in the program
+				saveMappingOverride(that, nm);
 				// Can't set eresult = nm generally because this ident might be an LHS.
 				if (!translatingLHS || eresult instanceof JmlMethodInvocation)
 					result = eresult = nm;

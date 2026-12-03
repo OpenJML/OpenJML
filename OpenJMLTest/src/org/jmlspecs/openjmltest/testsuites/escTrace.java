@@ -242,4 +242,29 @@ public class escTrace extends EscBase {
             Assert.assertFalse("Unexpected trace line: " + s + "\n" + trace, trace.contains(s));
         }
     }
+
+    /** Variables read in Java code are traced with their values at that point (#488): j is 5 in its
+     *  declaration and in j + i, then 7 in j > i and in the assert. */
+    @Test
+    public void testCodeVariableTrace() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  /*@ code_java_math */ public void m1(int i) {
+                    int j = 5;
+                    j = j + i;
+                    boolean b = j > i;
+                    //@ assert j != 7;
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:7: verify: The prover cannot establish an assertion (Assert) in method m1",9
+                );
+        String output = output();
+        Assert.assertEquals("Mismatched error output","",errorOutput());
+        Assert.assertTrue(output, output.contains("VALUE: i\t === 2"));
+        Assert.assertEquals(output, 2, output.split("VALUE: j\t === 5", -1).length - 1);
+        Assert.assertEquals(output, 2, output.split("VALUE: j\t === 7", -1).length - 1);
+    }
 }
