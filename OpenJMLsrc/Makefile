@@ -317,10 +317,12 @@ jmlruntime.jar: .FORCE
 	@mkdir -p $(TEMPLIB)/org/jmlspecs/runtime
 	@mkdir -p $(TEMPLIB)/org/jmlspecs/annotation
 	@cp build/*/jdk/modules/java.base/org/jmlspecs/runtime/*.class $(TEMPLIB)/org/jmlspecs/runtime
+	@ ## RAC code uses the JML math types (bigint, real, ...) in org.jmlspecs.lang (#1165)
+	@cp -R build/*/jdk/modules/java.base/org/jmlspecs/lang $(TEMPLIB)/org/jmlspecs/
 	@ ## Annotations are generally not needed at runtime, but they are included just in case one is executed in the future
 	@cp build/*/jdk/modules/java.base/org/jmlspecs/annotation/*.class $(TEMPLIB)/org/jmlspecs/annotation
 	@touch $(TEMPLIB)/JMLRUNTIME_MARKER
-	@## jmlruntime.jar has bin-runtime, the annotations, and the marker file JMLRUNTIME_MARKER
+	@## jmlruntime.jar has bin-runtime, org.jmlspecs.lang, the annotations, and the marker file JMLRUNTIME_MARKER
 	@## If Java is incorrectly setup, the jar command fails - so we check it this first time
 	@(cd $(TEMPLIB); $(JAR) -cf ../jmlruntime.jar . ) || exit 1
 	@rm -rf $(TEMPLIB)
