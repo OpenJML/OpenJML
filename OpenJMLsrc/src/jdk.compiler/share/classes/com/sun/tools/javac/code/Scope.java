@@ -757,7 +757,8 @@ public abstract class Scope {
         protected Scope finalizeSingleScope(Scope impScope) {
             if (impScope instanceof FilterImportScope filterImportScope
                     && impScope.owner.kind == Kind.TYP
-                    && filterImportScope.isStaticallyImported()) {
+                    && filterImportScope.isStaticallyImported()
+                    && !filterImportScope.isModelImport) { // OPENJML -- cf Issue 848: the snapshot would lose the model-import filter
                 WriteableScope finalized = WriteableScope.create(impScope.owner);
 
                 for (Symbol sym : impScope.getSymbols()) {

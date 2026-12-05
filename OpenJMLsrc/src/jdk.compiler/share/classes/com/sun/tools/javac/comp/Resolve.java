@@ -1483,6 +1483,15 @@ public class Resolve {
                  diags.fragment(Fragments.FatalErrCantLocateField(name)));
     }
 
+    // OPENJML -- cf Issue 848: the import scopes searched for fields and methods; JmlResolve overrides them
+    protected Scope namedImportScope(Env<AttrContext> env) {
+        return env.toplevel.namedImportScope;
+    }
+
+    protected Scope starImportScope(Env<AttrContext> env) {
+        return env.toplevel.starImportScope;
+    }
+
     /** Find unqualified variable or field with given name.
      *  Synthetic fields always skipped.
      *  @param env     The current environment.
@@ -1532,12 +1541,7 @@ public class Resolve {
 
         //if (org.jmlspecs.openjml.Utils.isJML() && name.toString().equals("Q")) System.out.println("FINDING VAR IN TOPLEVELS " + name + " " + ((JmlResolve)this).allowJML());
         Symbol origin = null;
-        for (Scope sc : new Scope[] { env.toplevel.namedImportScope, env.toplevel.starImportScope }) {
-            boolean isModelImport = false;
-            if (sc instanceof Scope.NamedImportScope.SingleEntryScope sec) isModelImport = sec.isModelImport;
-            else if (sc instanceof Scope.FilterImportScope fis) isModelImport = ((org.jmlspecs.openjml.JmlTree.JmlImport)fis.imp).isModel;
-            //if (org.jmlspecs.openjml.Utils.isJML() && name.toString().equals("Q")) System.out.println("SC " + isModelImport + " " + ((JmlResolve)this).allowJML() + " " + sc.getClass());
-            if (isModelImport && !((JmlResolve)this).allowJML()) continue;
+        for (Scope sc : new Scope[] { namedImportScope(env), starImportScope(env) }) { // OPENJML -- cf Issue 848
             for (Symbol currentSymbol : sc.getSymbolsByName(name)) {
                 if (!symbolOK(currentSymbol)) continue;  // OPENJML
                 if (currentSymbol.kind != VAR)
@@ -2044,8 +2048,8 @@ public class Resolve {
         if (sym.exists())
             return sym;
 
-        for (Symbol currentSym : env.toplevel.namedImportScope.getSymbolsByName(name)) {
-            Symbol origin = env.toplevel.namedImportScope.getOrigin(currentSym).owner;
+        for (Symbol currentSym : namedImportScope(env).getSymbolsByName(name)) { // OPENJML -- cf Issue 848
+            Symbol origin = namedImportScope(env).getOrigin(currentSym).owner; // OPENJML -- cf Issue 848
             if (currentSym.kind == MTH) {
                 if (currentSym.owner.type != origin.type)
                     currentSym = currentSym.clone(origin);
@@ -2060,8 +2064,8 @@ public class Resolve {
         if (bestSoFar.exists())
             return bestSoFar;
 
-        for (Symbol currentSym : env.toplevel.starImportScope.getSymbolsByName(name)) {
-            Symbol origin = env.toplevel.starImportScope.getOrigin(currentSym).owner;
+        for (Symbol currentSym : starImportScope(env).getSymbolsByName(name)) { // OPENJML -- cf Issue 848
+            Symbol origin = starImportScope(env).getOrigin(currentSym).owner; // OPENJML -- cf Issue 848
             if (currentSym.kind == MTH) {
                 if (currentSym.owner.type != origin.type)
                     currentSym = currentSym.clone(origin);

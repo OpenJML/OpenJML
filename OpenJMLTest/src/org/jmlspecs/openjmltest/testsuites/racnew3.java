@@ -1172,4 +1172,23 @@ public class racnew3 extends RacBase {
                 ,"/tt/TestJava.java:12: JML assertion is false"
                 );
     }
+
+    // Static model imports are usable in JML under RAC (#848)
+    @Test public void testStaticModelImport() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                //@ model import static java.lang.Math.abs;
+                //@ model import static java.lang.Integer.*;
+                public class TestJava {
+                    public static void main(String... args) {
+                        //@ assert abs(-3) == 3;
+                        //@ assert MAX_VALUE > 0;
+                        //@ assert abs(-3) == 4;  // ERROR - line 8
+                    }
+                }
+                """
+                ,"/tt/TestJava.java:8: JML assertion is false"
+                );
+    }
 }
