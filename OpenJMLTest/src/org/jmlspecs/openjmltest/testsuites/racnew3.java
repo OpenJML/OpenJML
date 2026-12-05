@@ -1191,7 +1191,8 @@ public class racnew3 extends RacBase {
                 ,"/tt/TestJava.java:8: JML assertion is false"
                 );
     }
-    // A working user-defined JML primitive type (#848): RAC needs public static empty(), eq and ne
+    // A working user-defined JML primitive type (#848): like \\bigint, its values are declared and computed, not
+    // allocated. RAC needs public static empty(), eq and ne.
     @Test public void testUserPrimitive() {
         helpRacText("tt.TestJava",
                 """
@@ -1200,7 +1201,9 @@ public class racnew3 extends RacBase {
                 //@ pure immutable
                 final class Money implements IJmlPrimitiveType {
                     public final long cents;
-                    public Money(long cents) { this.cents = cents; }
+                    private Money(long cents) { this.cents = cents; }
+                    //@ ensures \\result.cents == c;
+                    public static Money of(long c) { return new Money(c); }
                     public static Money empty() { return new Money(0); }
                     public boolean eq(Money m) { return cents == m.cents; }
                     public boolean ne(Money m) { return cents != m.cents; }
@@ -1209,16 +1212,16 @@ public class racnew3 extends RacBase {
                 }
                 public class TestJava {
                     public static void main(String... args) {
-                        Money a = new Money(150), b = new Money(250), c = new Money(400);
+                        //@ ghost Money a = Money.of(150), b = Money.of(250);
                         //@ ghost Money sum = a.plus(b);
-                        //@ check sum == c;
+                        //@ check sum == Money.of(400);
                         //@ check sum != a;
-                        //@ check sum == a; // ERROR - line 19
+                        //@ check sum == a; // ERROR - line 21
                         System.out.println("END");
                     }
                 }
                 """
-                ,"/tt/TestJava.java:19: JML assertion is false"
+                ,"/tt/TestJava.java:21: JML assertion is false"
                 ,"END"
                 );
     }
