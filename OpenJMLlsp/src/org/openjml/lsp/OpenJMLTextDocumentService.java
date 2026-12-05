@@ -1171,17 +1171,22 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
      * Triggers an ESC run on a list of OS paths (files or directories), grouped
      * under one session key.  Called from the {@code openjml.runEsc} command and
      * from {@link #scheduleEscFile} for single-file auto-ESC.
+     * {@code uris}, if not null, gives the client URI of each path (or null), used in
+     * place of {@code Path.toUri()}, which on Windows adds a drive to an in-memory
+     * URI such as {@code file:///A.java} (Issue #1177).
      */
-    private void scheduleEscForPaths(List<String> paths, OpenJMLSettings s, String projectId) {
+    private void scheduleEscForPaths(List<String> paths, List<String> uris, OpenJMLSettings s, String projectId) {
         if (paths == null || paths.isEmpty()) return;
+        java.util.function.BiFunction<Integer, java.nio.file.Path, String> uriOf = (i, p) ->
+                uris != null && uris.get(i) != null ? uris.get(i) : p.toUri().toString();
 
         // Pre-mark open single files as UNKNOWN before submitting so lenses
         // immediately show idle state.  Directory paths are handled after the run.
-        for (String path : paths) {
+        for (int i = 0; i < paths.size(); i++) {
             try {
-                java.nio.file.Path p = java.nio.file.Path.of(path);
+                java.nio.file.Path p = java.nio.file.Path.of(paths.get(i));
                 if (!java.nio.file.Files.isDirectory(p)) {
-                    String uri = p.toUri().toString();
+                    String uri = uriOf.apply(i, p);
                     if (lastContent.containsKey(uri)) {
                         long pendingGen = sessionCounter.get() + 1;
                         markAllMethodStatus(uri, MethodStatus.UNKNOWN, pendingGen, projectId);
@@ -1196,11 +1201,11 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
         Map<String, String> escSnapshot;
         {
             Map<String, String> snap = new java.util.HashMap<>(dirtySnapshot());
-            for (String path : paths) {
+            for (int i = 0; i < paths.size(); i++) {
                 try {
-                    java.nio.file.Path pp = java.nio.file.Path.of(path);
+                    java.nio.file.Path pp = java.nio.file.Path.of(paths.get(i));
                     if (!java.nio.file.Files.isDirectory(pp) && !java.nio.file.Files.exists(pp)) {
-                        String uri = pp.toUri().toString();
+                        String uri = uriOf.apply(i, pp);
                         String content = lastContent.get(uri);
                         if (content != null) snap.putIfAbsent(uri, content);
                     }
@@ -1260,11 +1265,11 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
                 for (java.nio.file.Path javaFile : collectJavaFiles(paths)) {
                     urisToUpdate.add(javaFile.toUri().toString());
                 }
-                for (String p : paths) {
+                for (int i = 0; i < paths.size(); i++) {
                     try {
-                        java.nio.file.Path pp = java.nio.file.Path.of(p);
+                        java.nio.file.Path pp = java.nio.file.Path.of(paths.get(i));
                         if (!java.nio.file.Files.isDirectory(pp)) {
-                            String uri = pp.toUri().toString();
+                            String uri = uriOf.apply(i, pp);
                             if (lastContent.containsKey(uri)) urisToUpdate.add(uri);
                         }
                     } catch (Exception ignored) {}
@@ -1284,7 +1289,11 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
     }
 
     void scheduleEscForPaths(List<String> paths, String projectId) {
-        scheduleEscForPaths(paths, settingsForProject(projectId), projectId);
+        scheduleEscForPaths(paths, null, projectId);
+    }
+
+    void scheduleEscForPaths(List<String> paths, List<String> uris, String projectId) {
+        scheduleEscForPaths(paths, uris, settingsForProject(projectId), projectId);
     }
 
     /**
@@ -1318,7 +1327,7 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
         // scheduleEscForPaths immediately submits to escPool via submitEscJob, so all
         // files are queued before any begin running, and each gets incremental updates.
         for (java.nio.file.Path javaFile : javaFiles) {
-            scheduleEscForPaths(List.of(javaFile.toString()), s, projectId);
+            scheduleEscForPaths(List.of(javaFile.toString()), null, s, projectId);
         }
     }
 
@@ -2424,7 +2433,7 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
     private void scheduleEscFile(String uri, OpenJMLSettings s, String projectId) {
         String filePath = CheckRunner.uriToPath(uri);
         if (filePath == null) return;
-        scheduleEscForPaths(List.of(filePath), s, projectId);
+        scheduleEscForPaths(List.of(filePath), List.of(uri), s, projectId);
     }
 
     private void onEscMethodCompleted(String uri,

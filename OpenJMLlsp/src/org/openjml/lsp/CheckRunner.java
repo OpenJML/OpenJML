@@ -727,9 +727,11 @@ public class CheckRunner {
                     }
                 });
             } else {
+                // putIfAbsent: keep a snapshot entry's URI; on Windows p.toUri() adds a drive
+                // to an in-memory URI such as file:///A.java (Issue #1177).
                 String diskUri = p.toUri().toString();
-                if (path.endsWith(".jml")) allPathToRealUri.put(path, diskUri);
-                else { fileList.add(path); allPathToRealUri.put(path, diskUri); }
+                if (path.endsWith(".jml")) allPathToRealUri.putIfAbsent(path, diskUri);
+                else { fileList.add(path); allPathToRealUri.putIfAbsent(path, diskUri); }
             }
         }
 
@@ -1611,10 +1613,12 @@ public class CheckRunner {
      * if the URI is not a file URI or cannot be parsed.
      * Returns the path component of {@code uri} without resolving symlinks,
      * so that the path matches whatever key the client and AST listener used.
+     * On Windows a drive path {@code /C:/x} becomes {@code C:/x}, which
+     * {@code Path.of} and the command line accept (Issue #1177).
      */
     public static String uriToPath(String uri) {
         try {
-            return URI.create(uri).getPath();
+            return Utils.toNativePath(URI.create(uri).getPath());
         } catch (Exception e) {
             return null;
         }

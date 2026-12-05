@@ -407,7 +407,7 @@ public class JmlSpecs {
         for (int i = 0; i<specsPathArray.length; i++) {
             String s = specsPathArray[i];
             if (s == null || s.length() == 0) continue;
-            todo.add(s);
+            todo.add(Utils.toNativePath(s));
         }
         String dir;
         boolean checkDirectories = WarningCategory.isNotQuiet(context, WarningCategory.MISSING_SPECS_PATH);
