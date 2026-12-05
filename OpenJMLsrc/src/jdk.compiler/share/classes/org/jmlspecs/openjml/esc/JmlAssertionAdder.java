@@ -5133,8 +5133,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 				// FIXME - for the isConstructor case, it should be newly allocated
 				if (isConstructor) {
-				} else if (!utils.isJMLStatic(methodDecl.sym)) {
-					// Assume that 'this' is allocated
+				} else if (!utils.isJMLStatic(methodDecl.sym) && !jmltypes.isJmlType(methodDecl.sym.owner.type)) {
+					// Assume that 'this' is allocated (values of a JML primitive type are not heap objects, #848)
 					JCFieldAccess fa = treeutils.makeSelect(pos, copy(currentEnv.currentReceiver), isAllocSym);
 					addAssume(methodDecl, Label.IMPLICIT_ASSUME, fa);
 

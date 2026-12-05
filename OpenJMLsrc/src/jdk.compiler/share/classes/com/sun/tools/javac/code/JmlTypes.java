@@ -404,15 +404,25 @@ public class JmlTypes extends Types {
         }
     }
     
+    /** Returns true for the built-in JML primitive types (e.g. \bigint), which have JML operators; a user-defined
+     *  primitive type uses Java's operators (#848). */
+    public boolean isBuiltinJmlType(Type ty) {
+        return ty instanceof Type.ClassType ct && ct.tsym.packge().toString().equals("org.jmlspecs.lang.internal") && isJmlType(ty);
+    }
+
     /** Returns true if the given type is any JML primitive type. */
     public boolean isJmlType(Type ty) {
         if (!(ty instanceof Type.ClassType ct)) return false;
         if (ty.isErroneous()) return false;
-        // All JML types are in org.jmlspecs.lang.internal, so test that first. This method is called while specs are
-        // entered, possibly before a class's supertypes are; calling interfaces() then would cache an empty list in
-        // the class's erased type, which later makes subtype tests wrong (#1103).
-        if (!ct.tsym.packge().toString().equals("org.jmlspecs.lang.internal")) return false;
+        // This method is called while specs are entered, possibly before a class's supertypes are; calling
+        // interfaces() then would cache an empty list in the class's erased type, which later makes subtype tests
+        // wrong (#1103). So interfaces() is called only for the built-in JML types in org.jmlspecs.lang.internal.
         var prim = Symtab.instance(context).jmlPrimitiveType;
+        if (!ct.tsym.packge().toString().equals("org.jmlspecs.lang.internal")) {
+            // A user-defined primitive type (#848): read the declared interfaces, which are null until entered.
+            var declared = ((Type.ClassType)ct.tsym.type).interfaces_field;
+            return declared != null && declared.stream().anyMatch(t -> t.tsym == prim.tsym);
+        }
         // It is simpler and quicker to test the interfaces directly rather than using isSubType. This test presumes that
         // any JML types have IJmlPrimitiveType as a direct interface.
         for (var t: interfaces(ct)) {
