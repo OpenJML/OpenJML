@@ -273,6 +273,7 @@ release-test: .FORCE
 	@ "$(topdir)/../OpenJMLTest/scripttests/install-vscode-test"
 	@ "$(topdir)/../OpenJMLTest/scripttests/setup-jvm-test"
 	@ "$(topdir)/../OpenJMLTest/scripttests/coverage-space-test"
+	@ "$(topdir)/../OpenJMLTest/scripttests/jacoco-marker-test"
 	@ "$(topdir)/../OpenJMLTest/scripttests/space-path-test" "$(topdir)/$(TEMP)/openjml.zip" "$(topdir)/temp space/oj (1)"
 	@ if grep -qi microsoft /proc/version 2>/dev/null; then echo "lsp-smoke: skipped under WSL (runtests.ps1 runs it natively)"; \
 	  elif ! command -v node > /dev/null; then echo "lsp-smoke: skipped, no node"; \
