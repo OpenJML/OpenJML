@@ -620,7 +620,7 @@ public class CheckRunner {
                     ? methodDecl.sym.enclClass().sourcefile : methodDecl.sourcefile;
             if (src == null) { log("[runEscDir callback] src is null for " + methodDecl.name); return; }
             String uri;
-            try { uri = java.nio.file.Path.of(src.getName()).toUri().toString(); }
+            try { uri = java.nio.file.Path.of(Utils.toNativePath(src.getName())).toUri().toString(); }
             catch (Exception e) { log("[runEscDir callback] URI conversion failed: " + e); return; }
             List<org.eclipse.lsp4j.Diagnostic> diags = listener.getLspDiagnosticsForUri(uri);
             perFileCallback.accept(uri, methodDecl.name.toString(), diags,
@@ -635,7 +635,7 @@ public class CheckRunner {
                         ? methodDecl.sym.enclClass().sourcefile : methodDecl.sourcefile;
                 if (src == null) return;
                 String onUri;
-                try { onUri = java.nio.file.Path.of(src.getName()).toUri().toString(); }
+                try { onUri = java.nio.file.Path.of(Utils.toNativePath(src.getName())).toUri().toString(); }
                 catch (Exception e) { return; }
                 perFileCallback.accept(onUri, methodDecl.name.toString(), null, null, null);
             });
@@ -753,7 +753,7 @@ public class CheckRunner {
             if (src == null) { log("[runEscDirWithContext callback] src is null for " + methodDecl.name); return; }
             String srcName = src.getName();
             String lookupUri;
-            try { lookupUri = java.nio.file.Path.of(srcName).toUri().toString(); }
+            try { lookupUri = java.nio.file.Path.of(Utils.toNativePath(srcName)).toUri().toString(); }
             catch (Exception ex) { log("[runEscDirWithContext callback] URI failed: " + ex); return; }
             String realUri = finalAllPathToRealUri.getOrDefault(srcName, lookupUri);
             List<org.eclipse.lsp4j.Diagnostic> diags = listener.getLspDiagnosticsForUri(lookupUri);
@@ -771,7 +771,7 @@ public class CheckRunner {
                 String srcName = src.getName();
                 String onUri;
                 try { onUri = finalAllPathToRealUri.getOrDefault(srcName,
-                        java.nio.file.Path.of(srcName).toUri().toString()); }
+                        java.nio.file.Path.of(Utils.toNativePath(srcName)).toUri().toString()); }
                 catch (Exception ex) { return; }
                 perFileCallback.accept(onUri, methodDecl.name.toString(), null, null, null);
             });
@@ -879,7 +879,7 @@ public class CheckRunner {
                 if (src == null) { log("[runEscDirWithContextLegacy callback] src is null for " + methodDecl.name); return; }
                 String srcName = src.getName();
                 String lookupUri;
-                try { lookupUri = java.nio.file.Path.of(srcName).toUri().toString(); }
+                try { lookupUri = java.nio.file.Path.of(Utils.toNativePath(srcName)).toUri().toString(); }
                 catch (Exception ex) { log("[runEscDirWithContextLegacy callback] URI failed: " + ex); return; }
                 String realUri = finalAllPathToRealUri.getOrDefault(srcName, lookupUri);
                 List<org.eclipse.lsp4j.Diagnostic> diags = listener.getLspDiagnosticsForUri(lookupUri);
@@ -897,7 +897,7 @@ public class CheckRunner {
                     String srcName = src.getName();
                     String onUri;
                     try { onUri = finalAllPathToRealUri.getOrDefault(srcName,
-                            java.nio.file.Path.of(srcName).toUri().toString()); }
+                            java.nio.file.Path.of(Utils.toNativePath(srcName)).toUri().toString()); }
                     catch (Exception ex) { return; }
                     perFileCallback.accept(onUri, methodDecl.name.toString(), null, null, null);
                 });

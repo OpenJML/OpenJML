@@ -92,7 +92,7 @@ public class LspDiagnosticListener implements DiagnosticListener<JavaFileObject>
             String srcPath = d.getSource().getName();
             if (srcPath == null || srcPath.isEmpty()) continue;
             String uri;
-            try { uri = java.nio.file.Path.of(srcPath).toUri().toString(); }
+            try { uri = java.nio.file.Path.of(org.jmlspecs.openjml.Utils.toNativePath(srcPath)).toUri().toString(); }
             catch (Exception e) { continue; }
             result.computeIfAbsent(uri, k -> new java.util.ArrayList<>())
                   .add(DiagnosticConverter.convert(d, uri, null, sourceTag));
@@ -225,7 +225,7 @@ public class LspDiagnosticListener implements DiagnosticListener<JavaFileObject>
             if (srcPath.isEmpty()) continue;
             String uri;
             try {
-                uri = java.nio.file.Path.of(srcPath).toUri().toString();
+                uri = java.nio.file.Path.of(org.jmlspecs.openjml.Utils.toNativePath(srcPath)).toUri().toString();
             } catch (Exception e) {
                 continue;
             }
@@ -277,7 +277,7 @@ public class LspDiagnosticListener implements DiagnosticListener<JavaFileObject>
             String srcPath = d.getSource().getName();
             if (srcPath.isEmpty()) continue;
             String srcUri;
-            try { srcUri = java.nio.file.Path.of(srcPath).toUri().toString(); }
+            try { srcUri = java.nio.file.Path.of(org.jmlspecs.openjml.Utils.toNativePath(srcPath)).toUri().toString(); }
             catch (Exception e) { continue; }
             if (uri.equals(srcUri))
                 result.add(DiagnosticConverter.convert(d, uri, null, sourceTag));
