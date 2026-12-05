@@ -175,6 +175,9 @@ cov-test:
 	- COV= time ./unittests/runpar
 	- COV= $(MAKE) -C lsp run-tests
 
+# The built JDK's exploded modules, whatever the OS/arch build directory
+COV_MODULES = $(firstword $(wildcard ../OpenJMLsrc/build/*/jdk/modules))
+
 # Creates or updates html files based on coverage data
 cov-report:
 	@rm -rf "./cov/html"
@@ -184,8 +187,8 @@ cov-report:
 	    --sourcefiles ./../OpenJMLsrc/src/jdk.compiler/share/classes \
             --sourcefiles ./../OpenJMLTest/src/ \
             --classfiles ./../OpenJMLTest/src/ \
-            --classfiles ./../OpenJMLsrc/build/macosx-x86_64-server-release/jdk/modules/java.base \
-            --classfiles ./../OpenJMLsrc/build/macosx-x86_64-server-release/jdk/modules/jdk.compiler \
+            --classfiles $(COV_MODULES)/java.base \
+            --classfiles $(COV_MODULES)/jdk.compiler \
             --sourcefiles ./../OpenJMLlsp/src \
             --classfiles ./../OpenJMLlsp/build/classes )
 
