@@ -52,10 +52,15 @@ COV_AGENT := $(LSPTEST)/../jacoco/lib/jacocoagent.jar
 COV_CLI   := $(LSPTEST)/../jacoco/lib/jacococli.jar
 ## JAVA_AGENT is intentionally a recursively-expanded variable (=, not :=) so
 ## that $* (the test-class stem) is substituted at rule-firing time.
+## The options are those of ../setup-coverage: only OpenJML's packages, including the RAC runtime in java.base.
+## Servers that a test starts through the openjml-lsp script (LauncherIntegrationTest) get the same agent,
+## through OPENJML_JVM, and add their coverage to the test class's file.
 ifneq ($(origin COV),undefined)
-  JAVA_AGENT = "-javaagent:$(call wp,$(COV_AGENT))=destfile=$(call wp,$(COV_DIR))/lsp-$*.exec"
+  JAVA_AGENT = "-javaagent:$(call wp,$(COV_AGENT))=destfile=$(call wp,$(COV_DIR))/lsp-$*.exec,inclbootstrapclasses=true,includes=org.jmlspecs.*:org.openjml.*:com.sun.tools.*:com.sun.source.*"
+  CHILD_JVM = export OPENJML_JVM='$(JAVA_AGENT)';
 else
   JAVA_AGENT =
+  CHILD_JVM =
 endif
 
 ## Source and test trees (infrastructure in src/, test cases in test/)
@@ -179,6 +184,7 @@ $(RESULT_DIR)/%.log: $(RESULT_DIR)/.compiled
 	if ( cd $(LSPTEST); \
 	      . $(SRC)/setup-exports; \
 	      . $(SRC)/setup-jvm; \
+	      $(CHILD_JVM) \
 	      OPENJML_INSTALL="$(BUILDJDK)" \
 	      OPENJML_SPECS="$(SRC)/../../Specs/specs" \
 	      SMT_SOLVER_DIR="$${SMT_SOLVER_DIR:-$(SRC)/../../Solvers/Solvers-$$($(SRC)/os-name.sh)}" \

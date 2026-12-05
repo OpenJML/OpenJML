@@ -38,7 +38,11 @@ export OPENJML_JVM=
 if [ -n "${COV++}" ]; then  ## Checks whether COV is set, to any value including empty
     # COV set, but may be empty
     mkdir -p "$TEST/cov"
-    export AGENT="\"-javaagent:$TEST/jacoco/lib/jacocoagent.jar=destfile=$TEST/cov/$1.exec\""
+    ## Only OpenJML's packages are instrumented -- including those in java.base (the RAC runtime,
+    ## org.jmlspecs.runtime and org.jmlspecs.lang), which JaCoCo skips unless told to include
+    ## bootstrap classes. Instrumenting all of java.base would slow every run.
+    COV_OPTS="inclbootstrapclasses=true,includes=org.jmlspecs.*:org.openjml.*:com.sun.tools.*:com.sun.source.*"
+    export AGENT="\"-javaagent:$TEST/jacoco/lib/jacocoagent.jar=destfile=$TEST/cov/$1.exec,$COV_OPTS\""
     export OPENJML_JVM="$AGENT"
 
     ## Per-test mode (make cov-test-by-test sets COV_BY_TEST): instead of one destfile for the
@@ -57,8 +61,8 @@ if [ -n "${COV++}" ]; then  ## Checks whether COV is set, to any value including
         mkdir -p "$BY_TEST_DIR"
         export COV_BY_TEST_DIR="$BY_TEST_DIR"
         export COV_BY_TEST_INDEX="$BY_TEST_DIR/index-$1.tsv"
-        export COV_MAIN_AGENT="\"-javaagent:$TEST/jacoco/lib/jacocoagent.jar=destfile=$BY_TEST_DIR/_outside-tests.exec\""
-        export OPENJML_JVM="\"-javaagent:$TEST/jacoco/lib/jacocoagent.jar=destfile=$BY_TEST_DIR/@COV_TEST@.exec,sessionid=@COV_TEST@\""
+        export COV_MAIN_AGENT="\"-javaagent:$TEST/jacoco/lib/jacocoagent.jar=destfile=$BY_TEST_DIR/_outside-tests.exec,$COV_OPTS\""
+        export OPENJML_JVM="\"-javaagent:$TEST/jacoco/lib/jacocoagent.jar=destfile=$BY_TEST_DIR/@COV_TEST@.exec,sessionid=@COV_TEST@,$COV_OPTS\""
     fi
 fi
 

@@ -83,9 +83,9 @@ temp-release:
 	echo "import org.jmlspecs.annotation.*; public class D { @Pure int m() { return 0; } }" > $T/D.java
 
 ## FIXME: Always successful for now until all the tutorial examples are complete and working
+## With COV set, the tutorial's test script writes coverage data for each example (cov/tutorial-<name>.exec)
 tutorial-tests: 
 	@ ( echo Testing tutorial files ;\
-	    . "$(TEST)/setup-coverage" tutorialtests ; \
 	    cd ${TEST}/../../openjml.github.io/tutorial; \
 	    ./test  || true\
 	)
@@ -187,7 +187,9 @@ cov-report:
 	    --sourcefiles ./../OpenJMLsrc/src/jdk.compiler/share/classes \
             --sourcefiles ./../OpenJMLTest/src/ \
             --classfiles ./../OpenJMLTest/src/ \
-            --classfiles $(COV_MODULES)/java.base \
+            --sourcefiles ./../OpenJMLsrc/src/java.base/share/classes \
+            --classfiles $(COV_MODULES)/java.base/org/jmlspecs/runtime \
+            --classfiles $(COV_MODULES)/java.base/org/jmlspecs/lang \
             --classfiles $(COV_MODULES)/jdk.compiler \
             --sourcefiles ./../OpenJMLlsp/src \
             --classfiles ./../OpenJMLlsp/build/classes )
@@ -225,13 +227,14 @@ endif
 COV_EMPTY :=
 COV_SPACE := $(COV_EMPTY) $(COV_EMPTY)
 COV_ANALYZER_CP := $(subst $(COV_SPACE),$(COV_CP_SEP),$(patsubst %,jacoco/lib/%.jar,$(COV_ANALYZER_JARS)))
-## The OpenJML compiler as built: the jdk.compiler module of the development build
-COV_CLASSES ?= $(firstword $(wildcard ../OpenJMLsrc/build/*/jdk/modules/jdk.compiler))
+## The OpenJML compiler as built (the jdk.compiler module of the development build) and the RAC runtime
+COV_CLASSES ?= $(addprefix $(COV_MODULES)/,jdk.compiler java.base/org/jmlspecs/runtime java.base/org/jmlspecs/lang)
 ## OpenJML's own code and the javac code it extends -- the rest of jdk.compiler (com.sun.source,
 ## jdk.internal, ...) and the test harness are left out. Override to analyze differently, e.g.
 ##   make cov-analyze-by-test COV_ANALYZER_ARGS="--include 'org.jmlspecs.openjml.**' --granularity line"
 COV_ANALYZER_ARGS ?= --include 'org.jmlspecs.openjml.**' --include 'org.openjml.**' \
-	--include 'com.sun.tools.javac.**' --only-classfiles
+	--include 'com.sun.tools.javac.**' --include 'org.jmlspecs.runtime.**' --include 'org.jmlspecs.lang.**' \
+	--only-classfiles
 
 ## Analyze the data from the last cov-test-by-test run (without re-running the tests): summary
 ## to the terminal and cov/by-test-report.txt, full results as CSV files in cov/by-test-report/.
@@ -242,7 +245,7 @@ cov-analyze-by-test:
 	    if [ $$first = 1 ]; then cat "$$f"; first=0; else tail -n +2 "$$f"; fi; \
 	done > index.tsv
 	java -cp "$(COV_ANALYZER_CP)" com.sigillogic.coverage.analyzer.Main \
-		--index cov/by-test/index.tsv --classfiles $(COV_CLASSES) --strip "$(CURDIR)/" \
+		--index cov/by-test/index.tsv $(addprefix --classfiles ,$(COV_CLASSES)) --strip "$(CURDIR)/" \
 		$(COV_ANALYZER_ARGS) --out cov/by-test-report > cov/by-test-report.txt; \
 	status=$$?; cat cov/by-test-report.txt; exit $$status
 
@@ -251,7 +254,7 @@ cov-analyze-by-test:
 cov-report-by-test:
 	java -jar jacoco/lib/jacococli.jar merge --quiet cov/by-test/*.exec --destfile cov/by-test-merged.exec
 	java -jar jacoco/lib/jacococli.jar report --quiet cov/by-test-merged.exec \
-		--classfiles $(COV_CLASSES) \
+		$(addprefix --classfiles ,$(COV_CLASSES)) \
 		--sourcefiles ../OpenJMLsrc/src/jdk.compiler/share/classes \
 		--html cov/html-by-test \
 		--xml cov/coverage-by-test.xml
