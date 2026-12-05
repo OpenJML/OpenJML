@@ -7,7 +7,10 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 /** Splits JaCoCo coverage by test case (make cov-test-by-test): each test's own coverage is
@@ -141,6 +144,45 @@ public class PerTestCoverage {
         PerTestCoverage p = instance;
         String stem = p != null && p.currentStem != null ? p.currentStem : "_unattributed";
         return agentString.replace(PLACEHOLDER, stem);
+    }
+
+    /** [command] (a java executable and its arguments) with the coverage agent options from
+     *  OPENJML_JVM, as {@link #childAgent} gives them, inserted after the executable; [command]
+     *  itself when OPENJML_JVM is unset or empty. For child JVMs started directly rather than
+     *  through the openjml scripts, such as the runs of RAC-compiled programs. */
+    public static String[] withChildAgent(String[] command) {
+        String jvm = childAgent(System.getenv("OPENJML_JVM"));
+        if (jvm == null || jvm.isBlank()) return command;
+        List<String> args = new ArrayList<String>();
+        args.add(command[0]);
+        args.addAll(splitJvmOptions(jvm));
+        args.addAll(Arrays.asList(command).subList(1, command.length));
+        return args.toArray(new String[0]);
+    }
+
+    /** Splits [s] at blanks except within "..." or '...', as setup-jvm splits OPENJML_JVM. */
+    static List<String> splitJvmOptions(String s) {
+        List<String> result = new ArrayList<String>();
+        StringBuilder arg = new StringBuilder();
+        char quote = 0;
+        boolean in = false;
+        for (char c : s.toCharArray()) {
+            if (quote != 0) {
+                if (c == quote) quote = 0; else arg.append(c);
+            } else if (c == '"' || c == '\'') {
+                quote = c;
+                in = true;
+            } else if (Character.isWhitespace(c)) {
+                if (in) result.add(arg.toString());
+                arg.setLength(0);
+                in = false;
+            } else {
+                arg.append(c);
+                in = true;
+            }
+        }
+        if (in) result.add(arg.toString());
+        return result;
     }
 
     /** A file stem for the test, unique within this run: the test class's simple name plus the

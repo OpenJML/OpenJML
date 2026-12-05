@@ -53,11 +53,11 @@ openjml-clean: .FORCE
 openjml: .FORCE
 	(cd ${SRC}; $(MAKE) version && $(MAKE) openjml && $(MAKE) jmlruntime.jar )
 
-## Deletes all temporary files
+## Deletes all temporary files (class files only if untracked: some tests use checked-in class files)
 ## Many more to delete
 clean: cov-clean
 	$(MAKE) -C unittests clean
-	find . -name '*.class' -delete
+	git ls-files -z --others -- '*.class' | xargs -0 rm -f
 	find . -name '*actual*' -delete
 	find . -name 'log*' -type f ! -path './test/gitbug785/guava/*' -delete
 	rm -f smt/*.smt*
@@ -83,9 +83,9 @@ temp-release:
 	echo "import org.jmlspecs.annotation.*; public class D { @Pure int m() { return 0; } }" > $T/D.java
 
 ## FIXME: Always successful for now until all the tutorial examples are complete and working
+## With COV set, the tutorial's test script writes coverage data for each example (cov/tutorial-<name>.exec)
 tutorial-tests: 
 	@ ( echo Testing tutorial files ;\
-	    . "$(TEST)/setup-coverage" tutorialtests ; \
 	    cd ${TEST}/../../openjml.github.io/tutorial; \
 	    ./test  || true\
 	)
@@ -158,11 +158,20 @@ codeql: .FORCE
 
 ### The following are for coverage measurement
 
-# Deletes all coverage data and html files
+# Measures the whole suite from scratch: clears old data, runs every piece with coverage, makes the HTML report and opens it
+cov: .FORCE
+	$(MAKE) cov-clean
+	$(MAKE) cov-test
+	$(MAKE) cov-report
+	$(MAKE) cov-show
+
+# Deletes all coverage data and html files, and untracked class files (with the stamp that says the
+# test framework's are up to date)
 cov-clean:
 	rm -rf ./cov
 	mkdir ./cov
-	find . -name '*.class' -delete
+	git ls-files -z --others -- '*.class' | xargs -0 rm -f
+	rm -f unittests/unittestframework
 
 # Runs all tests to produce coverage data.
 # Setting COV to any value (including empty) enables coverage measurement; leaving COV unset disables it.
@@ -175,6 +184,9 @@ cov-test:
 	- COV= time ./unittests/runpar
 	- COV= $(MAKE) -C lsp run-tests
 
+# The built JDK's exploded modules, whatever the OS/arch build directory
+COV_MODULES = $(firstword $(wildcard ../OpenJMLsrc/build/*/jdk/modules))
+
 # Creates or updates html files based on coverage data
 cov-report:
 	@rm -rf "./cov/html"
@@ -184,26 +196,38 @@ cov-report:
 	    --sourcefiles ./../OpenJMLsrc/src/jdk.compiler/share/classes \
             --sourcefiles ./../OpenJMLTest/src/ \
             --classfiles ./../OpenJMLTest/src/ \
-            --classfiles ./../OpenJMLsrc/build/macosx-x86_64-server-release/jdk/modules/java.base \
-            --classfiles ./../OpenJMLsrc/build/macosx-x86_64-server-release/jdk/modules/jdk.compiler \
+            --sourcefiles ./../OpenJMLsrc/src/java.base/share/classes \
+            --classfiles $(COV_MODULES)/java.base/org/jmlspecs/runtime \
+            --classfiles $(COV_MODULES)/java.base/org/jmlspecs/lang \
+            --classfiles $(COV_MODULES)/jdk.compiler \
             --sourcefiles ./../OpenJMLlsp/src \
             --classfiles ./../OpenJMLlsp/build/classes )
 
-## Per-test coverage: like cov-test for the unit tests (runpar), but split by test case. Each
-## test's coverage (including that of any openjml child JVM its ./run script starts) goes to its
-## own cov/by-test/<TestSuite>.<method>.exec; each test JVM's index-unit-<suite>.tsv maps each
-## file back to its test (class, display name, PASS/FAIL/TIMEOUT, wall-clock ms). Whatever runs
-## outside any test (class init, @BeforeClass, @Parameters) goes to cov/by-test/_outside-tests.exec.
-## See PerTestCoverage.java and setup-coverage for the mechanism; the same as jSMTLIB's and
-## KotlinSL's per-test coverage. cov-test and its cov/*.exec are untouched. The directory is
-## cleared first: per-test files are appended to during a run, so stale ones from an earlier
-## run would silently mix in. SUITES limits the run to some test suites (all by default), e.g.
-##   make cov-test-by-test SUITES="escfiles3 typechecking"
-## and JOBS sets runpar's number of concurrent test JVMs, as usual. The analysis
-## (cov-analyze-by-test) then runs on the result, even if some tests failed.
+## Per-test coverage: like cov-test, but split by test case. Each test's coverage (including that of the
+## child JVMs it starts) goes to its own cov/by-test/<test>.exec, and index-*.tsv files map each file back
+## to its test (class, display name, status, wall-clock ms).
+##  - unit tests (runpar): files <TestSuite>.<method>.exec, one index per test JVM; whatever runs outside
+##    any test (class init, @BeforeClass, @Parameters) goes to _outside-tests.exec. See PerTestCoverage.java.
+##  - LSP tests: the same, per test method (PerTestCoverageRunner).
+##  - json, release, tutorial and user guide tests: one file per test (input file, release test, example),
+##    named after its piece (json-..., release-..., tutorial-..., userguide-...); see setup-coverage.
+##    The user guide's scripts do not report outcomes, so its tests have status UNKNOWN.
+## The same mechanism as jSMTLIB's and KotlinSL's per-test coverage. cov-test and its cov/*.exec are
+## untouched. The directory is cleared first: per-test files are appended to during a run, so stale ones
+## from an earlier run would silently mix in. COV_PIECES chooses the pieces (all by default) and SUITES
+## the unit test suites (all by default), e.g.
+##   make cov-test-by-test COV_PIECES="unittests json" SUITES="escfiles3 typechecking"
+## and JOBS sets runpar's number of concurrent test JVMs, as usual. The analysis (cov-analyze-by-test)
+## then runs on the result, even if some tests failed.
+COV_PIECES ?= unittests lsp json release tutorial userguide
 cov-test-by-test:
 	rm -rf cov/by-test
-	- COV= COV_BY_TEST= time ./unittests/runpar $(SUITES)
+	$(if $(filter json,$(COV_PIECES)),- COV= COV_BY_TEST= $(MAKE) json-tests)
+	$(if $(filter release,$(COV_PIECES)),- COV= COV_BY_TEST= $(MAKE) release-tests)
+	$(if $(filter tutorial,$(COV_PIECES)),- COV= COV_BY_TEST= $(MAKE) tutorial-tests)
+	$(if $(filter userguide,$(COV_PIECES)),- COV= COV_BY_TEST= $(MAKE) userguide-tests)
+	$(if $(filter lsp,$(COV_PIECES)),- COV= COV_BY_TEST= $(MAKE) -C lsp run-tests)
+	$(if $(filter unittests,$(COV_PIECES)),- COV= COV_BY_TEST= time ./unittests/runpar $(SUITES))
 	$(MAKE) cov-analyze-by-test
 
 ## coverage-analyzer (github.com/davidcok/coverage-analyzer): finds tests that add nothing to
@@ -222,24 +246,33 @@ endif
 COV_EMPTY :=
 COV_SPACE := $(COV_EMPTY) $(COV_EMPTY)
 COV_ANALYZER_CP := $(subst $(COV_SPACE),$(COV_CP_SEP),$(patsubst %,jacoco/lib/%.jar,$(COV_ANALYZER_JARS)))
-## The OpenJML compiler as built: the jdk.compiler module of the development build
-COV_CLASSES ?= $(firstword $(wildcard ../OpenJMLsrc/build/*/jdk/modules/jdk.compiler))
+## The OpenJML compiler as built (the jdk.compiler module of the development build) and the RAC runtime
+COV_CLASSES ?= $(addprefix $(COV_MODULES)/,jdk.compiler java.base/org/jmlspecs/runtime java.base/org/jmlspecs/lang)
 ## OpenJML's own code and the javac code it extends -- the rest of jdk.compiler (com.sun.source,
 ## jdk.internal, ...) and the test harness are left out. Override to analyze differently, e.g.
 ##   make cov-analyze-by-test COV_ANALYZER_ARGS="--include 'org.jmlspecs.openjml.**' --granularity line"
 COV_ANALYZER_ARGS ?= --include 'org.jmlspecs.openjml.**' --include 'org.openjml.**' \
-	--include 'com.sun.tools.javac.**' --only-classfiles
+	--include 'com.sun.tools.javac.**' --include 'org.jmlspecs.runtime.**' --include 'org.jmlspecs.lang.**' \
+	--only-classfiles
+
+## Writes index-unrecorded.tsv: a row (status UNKNOWN) for each script-run test that did not report its
+## outcome, i.e. still has its <file>.start (start time, ms); its run time is up to its .exec's last write.
+COV_INDEX_UNRECORDED = perl -e 'my @s = glob "*.start"; exit unless @s; \
+	open my $$o, ">", "index-unrecorded.tsv" or die; print $$o "file\tclass\tdisplayName\tstatus\tmillis\n"; \
+	for my $$s (@s) { (my $$f = $$s) =~ s/\.start$$//; open my $$i, "<", $$s; my $$t = <$$i>; chomp $$t; \
+	  open my $$e, ">>", "$$f.exec"; close $$e; my $$m = int((stat "$$f.exec")[9]*1000) - $$t; $$m = 0 if $$m < 0; \
+	  (my $$n = $$f) =~ s/~\d+$$//; (my $$c = $$n) =~ s/-.*//; print $$o "$$f.exec\t$$c\t$$n\tUNKNOWN\t$$m\n"; }'
 
 ## Analyze the data from the last cov-test-by-test run (without re-running the tests): summary
 ## to the terminal and cov/by-test-report.txt, full results as CSV files in cov/by-test-report/.
 ## The per-JVM indexes are first concatenated into cov/by-test/index.tsv (one header).
 ## --strip removes this directory's absolute path from test names that carry it.
 cov-analyze-by-test:
-	@cd cov/by-test && first=1 && for f in index-*.tsv; do \
+	@cd cov/by-test && $(COV_INDEX_UNRECORDED) && first=1 && for f in index-*.tsv; do \
 	    if [ $$first = 1 ]; then cat "$$f"; first=0; else tail -n +2 "$$f"; fi; \
 	done > index.tsv
 	java -cp "$(COV_ANALYZER_CP)" com.sigillogic.coverage.analyzer.Main \
-		--index cov/by-test/index.tsv --classfiles $(COV_CLASSES) --strip "$(CURDIR)/" \
+		--index cov/by-test/index.tsv $(addprefix --classfiles ,$(COV_CLASSES)) --strip "$(CURDIR)/" \
 		$(COV_ANALYZER_ARGS) --out cov/by-test-report > cov/by-test-report.txt; \
 	status=$$?; cat cov/by-test-report.txt; exit $$status
 
@@ -248,7 +281,7 @@ cov-analyze-by-test:
 cov-report-by-test:
 	java -jar jacoco/lib/jacococli.jar merge --quiet cov/by-test/*.exec --destfile cov/by-test-merged.exec
 	java -jar jacoco/lib/jacococli.jar report --quiet cov/by-test-merged.exec \
-		--classfiles $(COV_CLASSES) \
+		$(addprefix --classfiles ,$(COV_CLASSES)) \
 		--sourcefiles ../OpenJMLsrc/src/jdk.compiler/share/classes \
 		--html cov/html-by-test \
 		--xml cov/coverage-by-test.xml

@@ -1505,7 +1505,16 @@ public class Utils {
     public static void stop() {
         return;
     }
-    
+
+    /** Marks the block it begins as dead code in a correct program: OpenJML's customized JaCoCo leaves that
+     *  block out of the coverage counts (see the wiki page Coverage-Measurement). Must be the first statement
+     *  of the block. If it is called anyway, it prints a message and stack trace, as jSMTLIB's does. */
+    public static void jacocoNeverExecuted() {
+        RuntimeException e = new RuntimeException("Utils.jacocoNeverExecuted is unexpectedly called");
+        System.out.println(e.getMessage());
+        e.printStackTrace(System.out);
+    }
+
     /** Returns true if the JDK -deprecation option is set */
     public boolean isDeprecationSet() {
         return Options.instance(context).isSet("-Xlint:deprecation");
