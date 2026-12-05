@@ -73,7 +73,7 @@ public class LspDiagnosticListener implements DiagnosticListener<JavaFileObject>
     /**
      * Close the window and return diagnostics emitted since {@link #startMethodWindow()},
      * grouped by their source URI. Each diagnostic's URI is derived from
-     * {@code d.getSource().getName()} → {@code Path.of(srcPath).toUri().toString()}.
+     * {@code d.getSource().toUri()} (for a mock, the client's URI; Issue #1177).
      * Diagnostics with null source are skipped. Resets the window to closed.
      */
     public Map<String, List<org.eclipse.lsp4j.Diagnostic>> stopMethodWindow() {
@@ -92,7 +92,7 @@ public class LspDiagnosticListener implements DiagnosticListener<JavaFileObject>
             String srcPath = d.getSource().getName();
             if (srcPath == null || srcPath.isEmpty()) continue;
             String uri;
-            try { uri = java.nio.file.Path.of(org.jmlspecs.openjml.Utils.toNativePath(srcPath)).toUri().toString(); }
+            try { uri = d.getSource().toUri().toString(); }
             catch (Exception e) { continue; }
             result.computeIfAbsent(uri, k -> new java.util.ArrayList<>())
                   .add(DiagnosticConverter.convert(d, uri, null, sourceTag));
@@ -225,7 +225,7 @@ public class LspDiagnosticListener implements DiagnosticListener<JavaFileObject>
             if (srcPath.isEmpty()) continue;
             String uri;
             try {
-                uri = java.nio.file.Path.of(org.jmlspecs.openjml.Utils.toNativePath(srcPath)).toUri().toString();
+                uri = d.getSource().toUri().toString();
             } catch (Exception e) {
                 continue;
             }
@@ -277,7 +277,7 @@ public class LspDiagnosticListener implements DiagnosticListener<JavaFileObject>
             String srcPath = d.getSource().getName();
             if (srcPath.isEmpty()) continue;
             String srcUri;
-            try { srcUri = java.nio.file.Path.of(org.jmlspecs.openjml.Utils.toNativePath(srcPath)).toUri().toString(); }
+            try { srcUri = d.getSource().toUri().toString(); }
             catch (Exception e) { continue; }
             if (uri.equals(srcUri))
                 result.add(DiagnosticConverter.convert(d, uri, null, sourceTag));
