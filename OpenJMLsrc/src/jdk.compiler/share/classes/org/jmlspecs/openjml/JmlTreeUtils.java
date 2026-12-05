@@ -635,6 +635,32 @@ public class JmlTreeUtils {
         
     }
 
+    private final java.util.Set<String> racMethodsChecked = new java.util.HashSet<>();
+
+    /** RAC calls empty(), eq and ne of a user-defined JML primitive type (#848). Returns whether the type declares the
+     *  named method with the given parameter types; reports, once per method, an error if it is missing and a warning
+     *  if it is not public. */
+    public boolean checkRacMethod(DiagnosticPosition pos, Type type, String name, boolean isStatic, Type res, Type... params) {
+        MethodSymbol found = null;
+        for (var s: type.tsym.members().getSymbolsByName(names.fromString(name), s -> s instanceof MethodSymbol)) {
+            var ps = ((MethodSymbol)s).params();
+            if (ps.size() != params.length) continue;
+            int k = 0;
+            for (var p: ps) if (p.type.tsym != params[k++].tsym) { k = -1; break; }
+            if (k >= 0) { found = (MethodSymbol)s; break; }
+        }
+        String sig = name + "(" + Arrays.stream(params).map(Type::toString).collect(java.util.stream.Collectors.joining(",")) + ")";
+        if (racMethodsChecked.add(type.tsym + "." + sig)) {
+            if (found == null) {
+                utils.error(pos, "jml.message", "RAC requires the JML primitive type " + type + " to declare public "
+                        + (isStatic ? "static " : "") + res + " " + sig);
+            } else if ((found.flags() & PUBLIC) == 0) {
+                utils.warning(pos, "jml.message", "RAC expects " + type + "." + sig + " of a JML primitive type to be public");
+            }
+        }
+        return found != null;
+    }
+
     /** Make a zero-equivalent constant node of the given type
      * @param type the type of the node, e.g. syms.intType
      * @return the AST node
@@ -670,6 +696,11 @@ public class JmlTreeUtils {
                 // These all call empty()
                 // FIXME - calling empty is fine for RAC, but does it work for ESC?
                 var ct = (ClassType)type;
+                if (types.isUserJmlType(type) && !checkRacMethod(dpos, type, "empty", true, type)) {
+                    var e = makeNullLiteral(dpos); // an error was reported
+                    e.type = type;
+                    return e;
+                }
                 if (ct.getTypeArguments().size() == 0) {
                     JCMethodInvocation call = makeMethodInvocation(dpos, makeType(dpos, type), emp);
                     return call;

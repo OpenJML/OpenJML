@@ -404,13 +404,18 @@ public class JmlTypes extends Types {
         }
     }
     
+    /** Returns true for a user-defined JML primitive type, that is, one not built in (#848). */
+    public boolean isUserJmlType(Type ty) {
+        return isJmlType(ty) && !ty.tsym.packge().toString().equals("org.jmlspecs.lang.internal");
+    }
+
     private final java.util.Set<Symbol.TypeSymbol> userJmlTypesWithOps = new java.util.HashSet<>();
 
     /** Returns whether ty is a JML primitive type; for a user-defined one (#848), first enters its == and != operators,
      *  as a built-in JML type has. */
     public boolean isJmlTypeWithOps(Type ty) {
         if (!isJmlType(ty)) return false;
-        if (!ty.tsym.packge().toString().equals("org.jmlspecs.lang.internal") && userJmlTypesWithOps.add(ty.tsym)) {
+        if (isUserJmlType(ty) && userJmlTypesWithOps.add(ty.tsym)) {
             Type t = erasure(ty);
             enterBinop("==", t, t, syms.booleanType);
             enterBinop("!=", t, t, syms.booleanType);
