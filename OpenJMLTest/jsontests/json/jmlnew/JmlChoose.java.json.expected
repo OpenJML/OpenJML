@@ -416,6 +416,11 @@
                       }
                     }
                   }
+                },
+                "loopSpecs": [],
+                "split": {
+                  "@class": "boolean",
+                  "primitive": "false"
                 }
               },
               {
@@ -487,7 +492,12 @@
                     }
                   }
                 ],
-                "elseBlock": null
+                "elseBlock": null,
+                "loopSpecs": [],
+                "split": {
+                  "@class": "boolean",
+                  "primitive": "false"
+                }
               },
               {
                 "@class": "org.jmlspecs.openjml.JmlTree$JmlChoose",
@@ -629,7 +639,89 @@
                     }
                   }
                 ],
-                "elseBlock": null
+                "elseBlock": null,
+                "loopSpecs": [
+                  {
+                    "@class": "org.jmlspecs.openjml.JmlTree$JmlStatementLoopExpr",
+                    "@id": "87",
+                    "name": null,
+                    "clauseType": {
+                      "@class": "org.jmlspecs.openjml.IJmlClauseKind",
+                      "@id": "88",
+                      "primitive": "loop_invariant"
+                    },
+                    "expression": {
+                      "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
+                      "@id": "89",
+                      "lhs": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$JCIdent",
+                        "@id": "90",
+                        "name": {
+                          "@class": "com.sun.tools.javac.util.Name",
+                          "@ref": "29",
+                          "primitive": "g"
+                        }
+                      },
+                      "opcode": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$Tag",
+                        "@id": "91",
+                        "primitive": "GE"
+                      },
+                      "rhs": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$JCLiteral",
+                        "@id": "92",
+                        "typetag": {
+                          "@class": "com.sun.tools.javac.code.TypeTag",
+                          "@ref": "24",
+                          "primitive": "INT"
+                        },
+                        "value": -5
+                      }
+                    }
+                  },
+                  {
+                    "@class": "org.jmlspecs.openjml.JmlTree$JmlStatementLoopExpr",
+                    "@id": "93",
+                    "name": null,
+                    "clauseType": {
+                      "@class": "org.jmlspecs.openjml.IJmlClauseKind",
+                      "@id": "94",
+                      "primitive": "loop_decreases"
+                    },
+                    "expression": {
+                      "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
+                      "@id": "95",
+                      "lhs": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$JCIdent",
+                        "@id": "96",
+                        "name": {
+                          "@class": "com.sun.tools.javac.util.Name",
+                          "@ref": "29",
+                          "primitive": "g"
+                        }
+                      },
+                      "opcode": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$Tag",
+                        "@id": "97",
+                        "primitive": "PLUS"
+                      },
+                      "rhs": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$JCLiteral",
+                        "@id": "98",
+                        "typetag": {
+                          "@class": "com.sun.tools.javac.code.TypeTag",
+                          "@ref": "24",
+                          "primitive": "INT"
+                        },
+                        "value": 5
+                      }
+                    }
+                  }
+                ],
+                "split": {
+                  "@class": "boolean",
+                  "primitive": "false"
+                }
               }
             ]
           },
