@@ -464,7 +464,7 @@ public class escfiles extends EscBaseFiles {
         helpEscSimple();
     }
 
-    @Test  // FIXME - not yet working
+    @Test
     public void customPrimitiveTypes() {
         expectedExit = 0;
         helpEscSimple();
