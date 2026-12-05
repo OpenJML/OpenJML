@@ -3,35 +3,34 @@
 ## Internal to runtests: brings the test framework (make target unittestframework) up to date.
 ## Arguments are the testsuite names, for messages only. NJAVAC CP MODPATH OPENJML_EXPORTS ROOT must be
 ## exported (see runtests). Exits 2 if compilation fails.
-
-trap ctrl_c INT
-
-function ctrl_c() {
-    rm -f the.jml.lock unittestframework
-    echo Aborted
-    exit 1
-}
+## Concurrent runtests compile once: the process compiling holds the.jml.lock, which contains its PID.
 
 cd "$(dirname "$0")"
+LOCK=the.jml.lock
 
-while true; do
-  if make -q unittestframework ; then break; fi  ## make is up to date so go on to execute the compiled program
-
-  if ! (( set -o noclobber; echo x > the.jml.lock ) &> /dev/null ) ; then echo "Waiting for the.jml.lock" ; sleep 3; continue; fi ## Check until the temp file does not exist
-
-  ## Have the lock and last I checked the make was not up to date, so do the compile
-
-  ## Use make instead of the explicit compile to use make's up-to-date-ness checking
-  ## Make needs NJAVAC CP OPENJML_EXPORTS ROOT (hence these are exported)
-  echo Compiling for $@
-  make unittestframework
-  MAKERR=$?
-
-  rm -f the.jml.lock ## Release the lock
-
-  ## Exit 2 (no results), rather than run stale .class files
-  if [ $MAKERR -ne 0 ]; then echo "Compilation failed for $@"; exit 2; fi
-
-  echo Compilation complete
-  break
+while ! make -q unittestframework; do
+    if ( set -o noclobber; echo $$ > $LOCK ) 2> /dev/null; then
+        trap 'rm -f $LOCK; echo Aborted; exit 1' INT TERM HUP
+        ## Another process may have compiled since the check above
+        if make -q unittestframework; then rm -f $LOCK; break; fi
+        ## make (rather than javac directly) for its up-to-date check
+        echo Compiling for $@
+        make unittestframework
+        MAKERR=$?
+        rm -f $LOCK
+        trap - INT TERM HUP
+        ## Exit 2 (no results), rather than run stale .class files
+        if [ $MAKERR -ne 0 ]; then echo "Compilation failed for $@"; exit 2; fi
+        echo Compilation complete
+        break
+    fi
+    ## A lock whose process is gone (killed while compiling) is stale. An empty lock is being written.
+    owner=$(cat $LOCK 2> /dev/null)
+    if [ -n "$owner" ] && ! kill -0 "$owner" 2> /dev/null; then
+        echo "Removing stale $LOCK (process $owner is gone)"
+        [ "$(cat $LOCK 2> /dev/null)" = "$owner" ] && rm -f $LOCK
+        continue
+    fi
+    echo "Waiting for $LOCK"
+    sleep 3
 done

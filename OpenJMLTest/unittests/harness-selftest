@@ -59,18 +59,18 @@ if ! waitfor $p 10; then fail "stale: waits forever on a lock whose owner is gon
 if ! grep -qx 'unittestframework' "$D/make.log"; then fail "stale: did not compile"; fi
 if [ -e "$D/the.jml.lock" ]; then fail "stale: lock left behind"; fi
 
-## 3. Aborting a process that waits for the lock leaves the owner's lock (and the stamp) alone
+## 3. Ctrl-C on a process waiting for the lock leaves the owner's lock and the stamp alone
 D="$T/abort"; setup "$D"
 sleep 60 & owner=$!
 echo $owner > "$D/the.jml.lock"
 "$D/compile-framework" > "$D/out" 2>&1 &
 p=$!
 sleep 1
-kill -INT $p
+kill -INT -$p
 if ! waitfor $p 10; then fail "abort: waiter did not stop on SIGINT"; kill $p; fi
 if [ ! -e "$D/the.jml.lock" ]; then fail "abort: an aborted waiter removed another process's lock"; fi
 if [ ! -e "$D/unittestframework" ]; then fail "abort: an aborted waiter removed the framework stamp"; fi
-kill $owner
+{ kill $owner; wait $owner; } 2> /dev/null
 
 ## 4. Ctrl-C (SIGINT to the process group) on runpar also stops the testsuites it started
 D="$T/runpar"; mkdir "$D"; cp "$R/runpar" "$D/"
@@ -86,7 +86,7 @@ chmod +x "$D/run-summary"
 p=$!
 i=0
 while [ $(cat "$D/pids" 2>/dev/null | wc -w) -lt 4 ] && [ $i -lt 100 ]; do sleep 0.1; i=$(( i + 1 )); done
-kill -INT -$p
+kill -INT -$p 2> /dev/null
 if ! waitfor $p 10; then fail "runpar: did not stop on SIGINT"; kill -TERM -$p; fi
 sleep 0.5
 left=""

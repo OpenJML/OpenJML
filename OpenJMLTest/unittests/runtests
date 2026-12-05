@@ -11,14 +11,6 @@
 ## $R is the location of the directory containing this script, with
 ## $R/.. expected to be OpenJMLTest, which should be a sibling of OpenJMLsrc
 
-trap ctrl_c INT
-
-function ctrl_c() {
-    rm -f the.jml.lock unittestframework
-    echo Aborted
-    exit 1
-}
-
 F=$(realpath "$BASH_SOURCE")
 R=$(dirname "$F")
 export ROOT=$(cd "$R/../../OpenJMLsrc" && pwd -P)
