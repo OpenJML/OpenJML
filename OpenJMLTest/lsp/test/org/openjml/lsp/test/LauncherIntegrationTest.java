@@ -78,8 +78,12 @@ public class LauncherIntegrationTest {
     /** Temp directories created during a test — deleted recursively in {@link #tearDown()}. */
     private final List<Path> tempDirs = new ArrayList<>();
 
+    /** True on Windows, where the bash launcher cannot be run; {@link LauncherBatIntegrationTest} covers it there. */
+    static final boolean IS_WINDOWS = System.getProperty("os.name").startsWith("Windows");
+
     @Before
     public void checkPrerequisites() {
+        Assume.assumeFalse("bash launcher; openjml-lsp.bat is tested by LauncherBatIntegrationTest", IS_WINDOWS);
         assertNotNull("System property lsp.testdata must be set", LSP_ROOT);
         assertTrue("openjml-lsp script must exist: " + LAUNCHER_SCRIPT,
                 LAUNCHER_SCRIPT != null && Files.exists(LAUNCHER_SCRIPT));
@@ -247,7 +251,7 @@ public class LauncherIntegrationTest {
      * <p>The LSP wire must be actively consumed or the Java process will block
      * once its stdout pipe buffer fills.
      */
-    private void doHandshakeAndShutdown(Process proc) throws Exception {
+    static void doHandshakeAndShutdown(Process proc) throws Exception {
         RawLspClient client = new RawLspClient(proc.getOutputStream(), proc.getInputStream());
         try {
             client.sendRequest("initialize",
@@ -343,11 +347,11 @@ public class LauncherIntegrationTest {
      * (e.g. {@code OpenJMLsrc/build/macosx-x86_64-server-release/jdk}).  If the
      * variable is absent or stale, a glob fallback scans {@code OpenJMLsrc/build/}.
      */
-    private static Path resolveBuiltJdk() {
+    static Path resolveBuiltJdk() {
         String envInstall = System.getenv("OPENJML_INSTALL");
         if (envInstall != null) {
             Path p = Paths.get(envInstall);
-            if (Files.isDirectory(p) && Files.exists(p.resolve("bin/java"))) {
+            if (Files.isDirectory(p) && hasJava(p)) {
                 return p.toAbsolutePath();
             }
         }
@@ -356,7 +360,7 @@ public class LauncherIntegrationTest {
                 Files.newDirectoryStream(SRC_ROOT.resolve("build"))) {
             for (Path entry : builds) {
                 Path jdk = entry.resolve("jdk");
-                if (Files.isDirectory(jdk) && Files.exists(jdk.resolve("bin/java"))) {
+                if (Files.isDirectory(jdk) && hasJava(jdk)) {
                     return jdk.toAbsolutePath();
                 }
             }
@@ -366,6 +370,10 @@ public class LauncherIntegrationTest {
                 + "or run 'make openjml' in OpenJMLsrc/ first.");
     }
 
+    private static boolean hasJava(Path jdk) {
+        return Files.exists(jdk.resolve("bin/java")) || Files.exists(jdk.resolve("bin/java.exe"));
+    }
+
     private Path createTempDir(String prefix) throws IOException {
         Path dir = Files.createTempDirectory(prefix);
         tempDirs.add(dir);
@@ -373,7 +381,7 @@ public class LauncherIntegrationTest {
     }
 
     /** Recursively delete {@code path} (best-effort; ignores individual errors). */
-    private static void deleteRecursive(Path path) {
+    static void deleteRecursive(Path path) {
         if (path == null || !Files.exists(path)) return;
         try (var walk = Files.walk(path)) {
             walk.sorted(Comparator.reverseOrder())
