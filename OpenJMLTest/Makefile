@@ -159,7 +159,7 @@ codeql: .FORCE
 ### The following are for coverage measurement
 
 # Measures the whole suite from scratch: clears old data, runs every piece with coverage, makes the HTML report and opens it
-cov: .FORCE
+cov-all: .FORCE
 	$(MAKE) cov-clean
 	$(MAKE) cov-test
 	$(MAKE) cov-report
