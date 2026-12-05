@@ -730,7 +730,7 @@ public class JmlJson {
     }
     
     class JmlChooseAdapter extends Adapter<JmlChoose> {
-        public static final String[] fields = { "keyword", "clauseType", "orBlocks", "elseBlock" };
+        public static final String[] fields = { "keyword", "clauseType", "orBlocks", "elseBlock", "loopSpecs", "split" };
 
         // JmlChoose.Item is not a JCTree subtype, so handle its serialization inline (#868)
         @Override
@@ -747,6 +747,8 @@ public class JmlJson {
             }
             obj.add("orBlocks", items);
             obj.add("elseBlock", context.serialize(src.elseBlock));
+            obj.add("loopSpecs", context.serialize(src.loopSpecs));
+            obj.add("split", primitive(boolean.class, src.split));
             return obj;
         }
 
@@ -761,6 +763,9 @@ public class JmlJson {
                                              (JCStatement)fromJsonElement(itemObj.get("action"))));
             }
             var result = M.JmlChoose(jsonField(jo, "keyword", String.class), jsonField(jo, "clauseType", IJmlClauseKind.class), items.toList(), jsonField(jo, "elseBlock", JCStatement.class));
+            List<JmlStatementLoop> loopSpecs = JmlJson.<JmlStatementLoop>toList(jsonField(jo, "loopSpecs", List.class));
+            if (loopSpecs != null) result.loopSpecs = loopSpecs;
+            result.split = jsonField(jo, "split", Boolean.class);
             common(json, result, context);
             return result;
         }

@@ -7946,6 +7946,14 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     /** The choose and repeat statements (not the \choose quantifier). Guards are pure boolean
      *  expressions; each action is a ghost statement in its own scope (#868). */
     public void visitJmlChoose(JmlChoose that) {
+        boolean isRepeat = that.clauseType == ChooseClause.repeatStatement;
+        if (isRepeat) {
+            // As in visitJmlWhileLoop
+            loopStack.add(0,treeutils.makeIdent(that.pos, "loopIndex_" + (++loopIndexCount), syms.intType));
+            saveEnvForLabel(names.fromString(Strings.loopinitLabelBuiltin), env.dup(that, env.info.dupUnshared()));
+            saveEnvForLabel(names.fromString(Strings.loopbodyLabelBuiltin), env);
+            attribLoopSpecs(that.loopSpecs, env);
+        }
         boolean prevAllowJML = jmlresolve.setAllowJML(true);
         jmlenv = jmlenv.pushCopy();
         jmlenv.currentClauseKind = that.clauseType;
@@ -7963,6 +7971,11 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         } finally {
             jmlenv = jmlenv.pop();
             jmlresolve.setAllowJML(prevAllowJML);
+            if (isRepeat) {
+                popLabelEnv(names.fromString(Strings.loopbodyLabelBuiltin));
+                popLabelEnv(names.fromString(Strings.loopinitLabelBuiltin));
+                loopStack.remove(0);
+            }
         }
         result = null;
     }

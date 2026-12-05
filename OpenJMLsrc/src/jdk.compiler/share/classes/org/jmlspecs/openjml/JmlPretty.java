@@ -1219,6 +1219,7 @@ public class JmlPretty extends Pretty implements IJmlVisitor {
         boolean saveComments = useJMLComments;
         boolean saveInBlock = inJmlBlockComment;
         try {
+            printStatementSpecs(that.loopSpecs);
             if (useJMLComments) {
                 print("/*@ ");
                 inJmlBlockComment = true;

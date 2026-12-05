@@ -112,6 +112,9 @@ public class Label {
     /** Used to assert well-defindeness of \choose expressions */
     /*@ non_null*/ public final static Label CHOOSE = new Label("ChooseNotDefined");
     
+    /** Used to assert that some guard of a choose statement without an else holds (#868) */
+    /*@ non_null*/ public final static Label CHOOSE_ALTERNATIVE = new Label("ChooseNoAlternative");
+
     /** Used to assert well-defindeness of \choosex expressions */
     /*@ non_null*/ public final static Label CHOOSEX = new Label("ChoosexNotDefined");
 

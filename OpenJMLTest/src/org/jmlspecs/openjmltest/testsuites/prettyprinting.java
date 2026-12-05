@@ -600,6 +600,8 @@ public class prettyprinting extends ParseBase {
                  \s
                   void m(int i) {
                     //@ ghost int g = i;
+                    //@ loop_invariant g >= -5;
+                    //@ loop_decreases g + 5;
                     /*@ repeat {
                       g > 0 -> set g = g - 1;
                       or g < 0 -> {

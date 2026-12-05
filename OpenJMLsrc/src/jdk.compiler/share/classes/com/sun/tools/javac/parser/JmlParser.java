@@ -23,6 +23,7 @@ import org.jmlspecs.openjml.IJmlClauseKind.TypeAnnotationKind;
 import org.jmlspecs.openjml.JmlSpecs.FieldSpecs;
 import org.jmlspecs.openjml.JmlTree.*;
 import org.jmlspecs.openjml.ext.AssignableClauseExtension;
+import org.jmlspecs.openjml.ext.ChooseClause;
 import org.jmlspecs.openjml.ext.DatatypeExt.JmlDatatypeDecl;
 import org.jmlspecs.openjml.ext.Refining;
 import org.jmlspecs.openjml.ext.Operators;
@@ -1116,7 +1117,8 @@ public class JmlParser extends JavacParser {
     		if (!(S.jml() && token.kind == TokenKind.IDENTIFIER)) break;
     		String id = token.name().toString();
     		IJmlClauseKind anyext = extensions.findKeyword(id);
-    		if (anyext == InlinedLoopStatement.inlinedLoopStatement || anyext == splitClause) {
+    		if (anyext == InlinedLoopStatement.inlinedLoopStatement || anyext == splitClause
+    		        || anyext == ChooseClause.repeatStatement || anyext == ChooseClause.chooseStatement) {
     			break;
     		} else if (!isLoopSpec(anyext)) {
                 utils.error(token.pos, "jml.message", "Expected loop specifications while in JML: " + id + " is not a loop specification keyword");
@@ -1128,7 +1130,7 @@ public class JmlParser extends JavacParser {
     		while (isEndJml()) nextToken();
     	}
     	JCStatement stat = parseStatement();
-    	if (stat instanceof IJmlLoop loop) {
+    	if (stat instanceof IJmlLoop loop && !(stat instanceof JmlChoose c && c.clauseType != ChooseClause.repeatStatement)) {
     		loop.setLoopSpecs(loopSpecs.toList());
         } else {
             utils.error(loopSpecs.isEmpty() ? stat : loopSpecs.first(), "jml.message", "Loop specifications must immediately precede a loop statement");

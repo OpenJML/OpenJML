@@ -445,5 +445,34 @@ public class statements extends TCBase {
                 );
     }
 
+    // A repeat takes loop specifications, as a while loop does
+    @Test public void testRepeatLoopSpecs() {
+        helpTCText("A.java", """
+                public class A { void m(int i) {
+                  //@ ghost int g = i;
+                  //@ loop_invariant g >= 0 && \\old(g, LoopInit) >= g;
+                  //@ loop_decreases g;
+                  //@ loop_modifies g;
+                  //@ repeat { g > 0 -> set g = g - 1; }
+                  //@ loop_invariant h >= 0;
+                  //@ repeat { g > 0 -> set g = g - 1; }
+                }}
+                """
+                ,"/A.java:7: error: cannot find symbol\n  symbol:   variable h\n  location: class A",22
+                );
+    }
+
+    @Test public void testChooseLoopSpecs() {
+        helpTCText("A.java", """
+                public class A { void m(int i) {
+                  //@ ghost int g = i;
+                  //@ loop_invariant g >= 0;
+                  //@ choose { g > 0 -> set g = g - 1; }
+                }}
+                """
+                ,"/A.java:3: error: Loop specifications must immediately precede a loop statement",7
+                );
+    }
+
 // TODO - need tests for hence_by; test for local specification cases; tests for pure methods in expressions
 }

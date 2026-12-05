@@ -137,6 +137,8 @@ public class JmlTreeCopier extends TreeCopier<Void> implements JmlTreeVisitor<JC
         ListBuffer<JmlChoose.Item> items = new ListBuffer<>();
         for (var item: that.orBlocks) items.add(new JmlChoose.Item(copy(item.guard), copy(item.action)));
         JmlChoose copy = M.at(that.pos).JmlChoose(that.keyword, that.clauseType, items.toList(), copy(that.elseBlock));
+        copy.loopSpecs = copy(that.loopSpecs,p);
+        copy.split = that.split;
         return copy;
     }
 

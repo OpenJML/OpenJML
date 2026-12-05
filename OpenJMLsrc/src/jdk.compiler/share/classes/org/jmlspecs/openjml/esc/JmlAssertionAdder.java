@@ -19497,12 +19497,81 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		treeutils.copyEndPosition(eresult, that);
 	}
 
-	// OK // FIXME - needs work
+	/** The choose statements made from repeat statements: their loop condition ensures some guard holds */
+	protected final Set<JmlChoose> chooseFromRepeat = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+
+	/** Translates choose and repeat statements (#868), by lowering them to source-level statements. After
+	 *  checking that every guard is well-defined, and, without an else block, asserting that some guard holds,
+	 *  <pre>choose { G0 -> A0 or G1 -> A1 ... else E }</pre> becomes, with a fresh unconstrained k,
+	 *  <pre>int k; if (k == 0 &amp;&amp; G0) A0 else if (k == 1 &amp;&amp; G1) A1 ... else { assume !(G0 || G1 ...); E }</pre>
+	 *  where the last else is 'assume false' when there is no else block. A repeat is a while loop, with the
+	 *  repeat's loop specifications, whose condition is the disjunction of the guards and whose body is the
+	 *  choose of the same alternatives. */
 	@Override
 	public void visitJmlChoose(JmlChoose that) {
-        error(that, "choose/repeat statements are not yet implemented");
-//		result = M.at(that).JmlChoose(that.keyword, that.clauseType, convert(that.orBlocks), convert(that.elseBlock))
-//				.setType(that.type);
+	    if (!esc) {
+	        error(that, "choose/repeat statements are not yet implemented for RAC");
+	        return;
+	    }
+	    if (that.clauseType == ChooseClause.repeatStatement) {
+	        convertRepeat(that);
+	        return;
+	    }
+	    addTraceableComment(that, null, that.keyword + " statement");
+	    int pos = that.pos;
+	    java.util.List<JCExpression> guards = new java.util.ArrayList<>();
+	    for (var item: that.orBlocks) guards.add(item.guard == null ? treeutils.trueLit : item.guard);
+	    JCExpression someGuard = null;
+	    for (var g: guards) {
+	        JCExpression c = newTempIfNeeded(convertJML(g));
+	        someGuard = someGuard == null ? c : treeutils.makeOr(pos, someGuard, c);
+	    }
+	    if (that.elseBlock == null) {
+	        if (chooseFromRepeat.contains(that)) addAssume(that, Label.IMPLICIT_ASSUME, someGuard);
+	        else addAssert(that, Label.CHOOSE_ALTERNATIVE, someGuard);
+	    }
+	    JCVariableDecl kdecl = treeutils.makeVarDef(syms.intType, names.fromString("_choose_" + nextUnique()), methodDecl.sym, pos);
+	    ((JmlVariableDecl)kdecl).sourcefile = log.currentSourceFile();
+	    JCStatement tail;
+	    if (that.elseBlock == null) {
+	        tail = treeutils.makeAssume(that, Label.IMPLICIT_ASSUME, treeutils.falseLit);
+	    } else {
+	        JCExpression anySource = null;
+	        for (var g: guards) anySource = anySource == null ? g : treeutils.makeOr(pos, anySource, g);
+	        tail = M.at(pos).Block(0, List.of(treeutils.makeAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeNot(pos, anySource)), that.elseBlock));
+	    }
+	    for (int i = guards.size() - 1; i >= 0; --i) {
+	        JCExpression sel = treeutils.makeEquality(pos, treeutils.makeIdent(pos, kdecl.sym), treeutils.makeIntLiteral(pos, i));
+	        tail = M.at(pos).If(treeutils.makeAnd(pos, sel, guards.get(i)), that.orBlocks.get(i).action, tail);
+	    }
+	    scan(M.at(pos).Block(0, List.of(kdecl, tail)));
+	}
+
+	protected void convertRepeat(JmlChoose that) {
+	    int pos = that.pos;
+	    JCExpression anySource = null;
+	    for (var item: that.orBlocks) anySource = anySource == null ? item.guard : treeutils.makeOr(pos, anySource, item.guard);
+	    JmlChoose body = M.at(pos).JmlChoose(ChooseClause.chooseID, ChooseClause.chooseStatement, that.orBlocks, null);
+	    JmlWhileLoop loop = M.at(pos).WhileLoop(anySource, body);
+	    loop.loopSpecs = that.loopSpecs;
+	    loop.split = that.split;
+	    // break and continue statements that end or repeat the repeat now target the loop
+	    java.util.List<JCTree> jumps = new java.util.ArrayList<>();
+	    new JmlTreeScanner() {
+	        @Override public void visitBreak(JCBreak b) { if (b.target == that) { jumps.add(b); b.target = loop; } }
+	        @Override public void visitContinue(JCContinue c) { if (c.target == that) { jumps.add(c); c.target = loop; } }
+	        @Override public void visitClassDef(JCClassDecl t) {}
+	        @Override public void visitLambda(JCLambda t) {}
+	    }.scan(body);
+	    chooseFromRepeat.add(body);
+	    try {
+	        scan(loop);
+	    } finally {
+	        chooseFromRepeat.remove(body);
+	        for (var j: jumps) {
+	            if (j instanceof JCBreak b) b.target = that; else ((JCContinue)j).target = that;
+	        }
+	    }
 	}
 
 	// FIXME - review this
