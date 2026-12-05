@@ -134,7 +134,7 @@ public class OutputCompare {
         }
         if (print) System.out.println("START " + expectedErrors.length + " " + nDiags);
         if (!compareResultsX(expectedErrors)) {
-            if (diagListPos < nDiags-diagListPos) {
+            if (diagListPos < nDiags) {
                 Diagnostic<? extends JavaFileObject> d = collector.getDiagnostics().get(diagListPos);
                 String reason = switch (itemThatDiffers) { case 0 -> " (text)"; case 1 -> " (col)"; case 2 -> " (start)"; case 3 -> " (pos)"; case 4 -> " (end)"; default -> ""; };
                 fail("Failed to match diagnostic " + diagListPos + reason+ ": " + JmlTestSuite.diagnosticToString(d));
@@ -142,7 +142,7 @@ public class OutputCompare {
                 Assert.fail("Fewer errors observed (" + nDiags + ") than expected. First extra: " + expectedErrors[expectedUsed]);
             }
         } else {
-            if (diagListPos < nDiags-diagListPos) {
+            if (diagListPos < nDiags) {
                 Diagnostic<? extends JavaFileObject> d = collector.getDiagnostics().get(diagListPos);
                 Assert.fail("More errors observed (" + nDiags + ") than expected. First extra: " + JmlTestSuite.diagnosticToString(d));
             } else if (compareAll && expectedUsed < expectedErrors.length) {
