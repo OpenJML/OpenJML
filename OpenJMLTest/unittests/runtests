@@ -11,14 +11,6 @@
 ## $R is the location of the directory containing this script, with
 ## $R/.. expected to be OpenJMLTest, which should be a sibling of OpenJMLsrc
 
-trap ctrl_c INT
-
-function ctrl_c() {
-    rm -f the.jml.lock unittestframework
-    echo Aborted
-    exit 1
-}
-
 F=$(realpath "$BASH_SOURCE")
 R=$(dirname "$F")
 export ROOT=$(cd "$R/../../OpenJMLsrc" && pwd -P)
@@ -60,27 +52,7 @@ CL=""
 for m in $(echo "$ROOT"/build/*/jdk/modules/* | tr ' ' '\n' | grep -v META); do CL="$CL${CL:+$S}$(wp "$m")"; done
 export CP=".$S../src$S$JUNIT$S$CL"
 
-while true; do
-  if make -q unittestframework ; then break; fi  ## make is up to date so go on to execute the compiled program
-
-  if ! (( set -o noclobber; echo x > the.jml.lock ) &> /dev/null ) ; then echo "Waiting for the.jml.lock" ; sleep 3; continue; fi ## Check until the temp file does not exist
-
-  ## Have the lock and last I checked the make was not up to date, so do the compile
-
-  ## Use make instead of the explicit compile to use make's up-to-date-ness checking
-  ## Make needs NJAVAC CP OPENJML_EXPORTS ROOT (hence these are exported)
-  echo Compiling for $@
-  make unittestframework
-  MAKERR=$?
-
-  rm -f the.jml.lock ## Release the lock
-
-  ## Exit 2 (no results), rather than run stale .class files
-  if [ $MAKERR -ne 0 ]; then echo "Compilation failed for $@"; exit 2; fi
-
-  echo Compilation complete
-  break
-done
+./compile-framework "$@" || exit $?
 
 SPECS=$(cd "$ROOT/../../Specs/specs" && pwd -P)
 ## Now run the compiled Test program -- stdout and stderr output are combined into one output
