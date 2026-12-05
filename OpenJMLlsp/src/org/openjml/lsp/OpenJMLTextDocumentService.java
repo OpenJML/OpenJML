@@ -1810,39 +1810,47 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
      * non-JML-natured Eclipse project); callers should skip processing.
      */
     OpenJMLSettings settingsForUri(String uri) {
-        String filePath;
-        try { filePath = java.net.URI.create(uri).getPath(); }
-        catch (Exception e) { return null; }
-        String sep = java.io.File.separator;
+        java.nio.file.Path filePath = filePathOf(uri);
+        if (filePath == null) return null;
         OpenJMLSettings wildcard = null;
         for (OpenJMLSettings s : projectSettings.values()) {
             if (s.rootPaths == null || s.rootPaths.isEmpty()) {
                 wildcard = s;   // catch-all: matches anything not claimed by a specific project
                 continue;
             }
-            for (String root : s.rootPaths) {
-                if (root == null || root.isBlank()) continue;
-                String r = root.endsWith(sep) ? root : root + sep;
-                if (filePath.startsWith(r)) return s;
-            }
+            if (underAnyRoot(filePath, s.rootPaths)) return s;
         }
         return wildcard;   // null if no wildcard project is registered
     }
 
+    /** The OS path of a {@code file:} URI ({@code C:\x} on Windows, not {@code /C:/x}), or null (Issue #1177). */
+    private static java.nio.file.Path filePathOf(String uri) {
+        String p = CheckRunner.uriToPath(uri);
+        if (p == null) return null;
+        try { return java.nio.file.Path.of(p).normalize(); }
+        catch (Exception e) { return null; }
+    }
+
+    /** True if {@code filePath} is under one of {@code roots}, compared by path components. */
+    private static boolean underAnyRoot(java.nio.file.Path filePath, List<String> roots) {
+        for (String root : roots) {
+            if (root == null || root.isBlank()) continue;
+            try {
+                java.nio.file.Path r = java.nio.file.Path.of(root).normalize();
+                if (filePath.startsWith(r) && !filePath.equals(r)) return true;
+            } catch (Exception ignored) {}
+        }
+        return false;
+    }
+
     /** Returns the project ID whose rootPaths cover {@code uri}, or null if none match. */
     String projectIdForUri(String uri) {
-        String filePath;
-        try { filePath = java.net.URI.create(uri).getPath(); }
-        catch (Exception e) { return null; }
-        String sep = java.io.File.separator;
+        java.nio.file.Path filePath = filePathOf(uri);
+        if (filePath == null) return null;
         for (Map.Entry<String, OpenJMLSettings> e : projectSettings.entrySet()) {
             OpenJMLSettings s = e.getValue();
             if (s.rootPaths == null || s.rootPaths.isEmpty()) continue;
-            for (String root : s.rootPaths) {
-                if (root == null || root.isBlank()) continue;
-                String r = root.endsWith(sep) ? root : root + sep;
-                if (filePath.startsWith(r)) return e.getKey();
-            }
+            if (underAnyRoot(filePath, s.rootPaths)) return e.getKey();
         }
         return null;
     }
