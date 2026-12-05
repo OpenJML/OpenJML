@@ -210,6 +210,11 @@ public class JmlParser extends JavacParser {
     }
 
     /** Returns true if the token matches any one of the ids */
+    /** Parses an expression in which '->' does not begin a lambda, as for a choose or repeat guard (#868) */
+    public JCExpression parseExpressionNoLambda() {
+        return term(EXPR | NOLAMBDA);
+    }
+
     public boolean tokenIsId(String ... ids) {
         if (token.kind != TokenKind.IDENTIFIER) return false;
         Name n = token.name();

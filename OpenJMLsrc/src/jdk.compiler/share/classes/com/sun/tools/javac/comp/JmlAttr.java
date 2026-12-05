@@ -7938,9 +7938,143 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         for (JCExpression st: that.storerefs) attribExpr(st,env);
     }
 
-    // This is the model program choose, not the quanitifier
+    /** The choose and repeat statements (not the \choose quantifier). Guards are pure boolean
+     *  expressions; each action is a ghost statement in its own scope (#868). */
     public void visitJmlChoose(JmlChoose that) {
-        // FIXME - fill in
+        boolean prevAllowJML = jmlresolve.setAllowJML(true);
+        jmlenv = jmlenv.pushCopy();
+        jmlenv.currentClauseKind = that.clauseType;
+        try {
+            for (var item: that.orBlocks) {
+                if (item.guard != null) {
+                    jmlenv = jmlenv.pushCopy();
+                    jmlenv.inPureEnvironment = true;
+                    attribExpr(item.guard, env, syms.booleanType);
+                    jmlenv = jmlenv.pop();
+                }
+                attribChooseAction(that, item.action);
+            }
+            if (that.elseBlock != null) attribChooseAction(that, that.elseBlock);
+        } finally {
+            jmlenv = jmlenv.pop();
+            jmlresolve.setAllowJML(prevAllowJML);
+        }
+        result = null;
+    }
+
+    private void attribChooseAction(JmlChoose that, JCStatement action) {
+        Env<AttrContext> localEnv = env.dup(that, env.info.dup(env.info.scope.dup()));
+        jmlenv = jmlenv.pushCopy();
+        jmlenv.inPureEnvironment = false;
+        try {
+            attribStat(action, localEnv);
+        } finally {
+            jmlenv = jmlenv.pop();
+            localEnv.info.scope.leave();
+        }
+        new ChooseEffectsChecker(that.keyword).scan(action);
+    }
+
+    /** Reports effects not allowed in a choose or repeat action: assignments to non-ghost
+     *  variables, calls of non-pure methods, return and throw. Nested choose statements are
+     *  checked when they are attributed. */
+    private class ChooseEffectsChecker extends JmlTreeScanner {
+        final String keyword;
+        ChooseEffectsChecker(String keyword) { this.keyword = keyword; }
+
+        void checkTarget(JCExpression lhs) {
+            lhs = TreeInfo.skipParens(lhs);
+            if (TreeInfo.symbol(lhs) == null) return; // already an attribution error
+            if (!isGhost(lhs)) utils.error(lhs, "jml.message", "Only ghost variables may be assigned in a " + keyword + " statement");
+        }
+
+        @Override public void visitJmlChoose(JmlChoose tree) {}
+        @Override public void visitClassDef(JCClassDecl tree) {}
+        @Override public void visitLambda(JCLambda tree) {}
+
+        @Override public void visitJmlStatement(JmlStatement tree) {
+            // A set statement checks its own target
+            if (tree.statement instanceof JCExpressionStatement es) {
+                if (es.expr instanceof JCAssign a) { scan(a.rhs); return; }
+                if (es.expr instanceof JCAssignOp a) { scan(a.rhs); return; }
+            }
+            super.visitJmlStatement(tree);
+        }
+
+        @Override public void visitAssign(JCAssign tree) { checkTarget(tree.lhs); super.visitAssign(tree); }
+        @Override public void visitAssignop(JCAssignOp tree) { checkTarget(tree.lhs); super.visitAssignop(tree); }
+        @Override public void visitUnary(JCUnary tree) {
+            switch (tree.getTag()) {
+                case PREINC, POSTINC, PREDEC, POSTDEC -> checkTarget(tree.arg);
+                default -> {}
+            }
+            super.visitUnary(tree);
+        }
+
+        @Override public void visitApply(JCMethodInvocation tree) {
+            if (TreeInfo.symbol(tree.meth) instanceof MethodSymbol msym && !isPureMethod(msym)) {
+                utils.error(tree, "jml.message", "Only pure methods may be called in a " + keyword + " statement: " + msym.owner + "." + msym);
+            }
+            super.visitApply(tree);
+        }
+
+        @Override public void visitNewClass(JCNewClass tree) {
+            if (tree.constructor instanceof MethodSymbol msym && !isPureMethod(msym)) {
+                utils.error(tree, "jml.message", "Only pure constructors may be called in a " + keyword + " statement: " + msym.owner + "." + msym);
+            }
+            scan(tree.encl);
+            scan(tree.args);
+        }
+
+        @Override public void visitReturn(JCReturn tree) {
+            utils.error(tree, "jml.message", "A return statement is not allowed in a " + keyword + " statement");
+        }
+
+        @Override public void visitThrow(JCThrow tree) {
+            utils.error(tree, "jml.message", "A throw statement is not allowed in a " + keyword + " statement");
+        }
+    }
+
+    @Override
+    public void visitBreak(JCBreak tree) {
+        if (!chooseJumpTarget(tree, tree.label)) super.visitBreak(tree);
+    }
+
+    @Override
+    public void visitContinue(JCContinue tree) {
+        if (!chooseJumpTarget(tree, tree.label)) super.visitContinue(tree);
+    }
+
+    /** Sets the target of a break or continue that is within a choose or repeat statement:
+     *  the jump may only end or repeat the innermost repeat statement, or stay within the action.
+     *  Returns false if the jump is not within a choose or repeat, or stays within the action,
+     *  so that Java resolves it. */
+    private boolean chooseJumpTarget(JCTree jump, Name label) {
+        JmlChoose firstChoose = null;
+        for (Env<AttrContext> e = env; e != null; e = e.next) {
+            JCTree t = e.tree;
+            if (t instanceof JmlChoose ch) {
+                if (label == null && ch.clauseType == ChooseClause.repeatStatement) {
+                    if (jump instanceof JCBreak b) b.target = ch; else ((JCContinue)jump).target = ch;
+                    result = null;
+                    return true;
+                }
+                if (firstChoose == null) firstChoose = ch;
+                continue;
+            }
+            boolean stop = switch (t.getTag()) {
+                case LABELLED -> ((JCLabeledStatement)t).label == label;
+                case DOLOOP, WHILELOOP, FORLOOP, FOREACHLOOP -> label == null;
+                case SWITCH -> label == null && jump instanceof JCBreak;
+                case LAMBDA, METHODDEF, CLASSDEF -> true;
+                default -> false;
+            };
+            if (stop) break;
+        }
+        if (firstChoose == null) return false;
+        utils.error(jump, "jml.message", "A break or continue statement may not exit a " + firstChoose.keyword + " statement");
+        result = null;
+        return true;
     }
 
 //    public void visitJmlClassDecl(JmlClassDecl that) {

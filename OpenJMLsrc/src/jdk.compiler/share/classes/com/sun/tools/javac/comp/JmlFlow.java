@@ -14,6 +14,7 @@ import org.jmlspecs.openjml.IJmlClauseKind;
 import org.jmlspecs.openjml.JmlSpecs;
 import org.jmlspecs.openjml.JmlTree.*;
 import org.jmlspecs.openjml.Utils;
+import org.jmlspecs.openjml.ext.ChooseClause;
 import org.jmlspecs.openjml.ext.MiscExpressions;
 import org.jmlspecs.openjml.ext.StateExpressions.StateExpression;
 import org.jmlspecs.openjml.visitors.IJmlVisitor;
@@ -129,11 +130,29 @@ public class JmlFlow extends Flow  {
         
         @Override
         public void visitJmlChoose(JmlChoose that) {
+            // A choose without else aborts when no guard holds; a repeat ends when no guard holds (#868)
+            boolean isRepeat = that.clauseType == ChooseClause.repeatStatement;
+            ListBuffer<PendingExit> prevPendingExits = pendingExits;
+            if (isRepeat) pendingExits = new ListBuffer<>();
+            Liveness entry = alive;
+            Liveness after = Liveness.DEAD;
             for (var item: that.orBlocks) {
+                alive = entry;
                 scan(item.guard);
-                scan(item.action);
+                scanStat(item.action);
+                after = after.or(alive);
             }
-            scan(that.elseBlock);
+            if (that.elseBlock != null) {
+                alive = entry;
+                scanStat(that.elseBlock);
+                after = after.or(alive);
+            }
+            if (isRepeat) {
+                resolveContinues(that);
+                alive = resolveBreaks(that, prevPendingExits).or(entry);
+            } else {
+                alive = after;
+            }
         }
 
 //        @Override
@@ -551,11 +570,75 @@ public class JmlFlow extends Flow  {
         
         @Override
         public void visitJmlChoose(JmlChoose that) {
-            for (var item: that.orBlocks) {
-                scan(item.guard);
-                scan(item.action);
+            // Like an if-else chain whose final else, absent an else block, aborts;
+            // a repeat is like a while loop with that chain as its body (#868)
+            if (that.clauseType != ChooseClause.repeatStatement) {
+                scanChooseBranches(that);
+                return;
             }
-            scan(that.elseBlock);
+            ListBuffer<PendingExit> prevPendingExits = pendingExits;
+            FlowKind prevFlowKind = flowKind;
+            flowKind = FlowKind.NORMAL;
+            final Bits initsSkip = new Bits(true);
+            final Bits uninitsSkip = new Bits(true);
+            pendingExits = new ListBuffer<>();
+            int prevErrors = log.nerrors;
+            final Bits uninitsEntry = new Bits(uninits);
+            uninitsEntry.excludeFrom(nextadr);
+            do {
+                // The guards are pure, so the loop exits in the state at its head
+                if (!flowKind.isFinal()) {
+                    initsSkip.assign(inits);
+                    uninitsSkip.assign(uninits);
+                }
+                scanChooseBranches(that);
+                resolveContinues(that);
+                if (log.nerrors != prevErrors ||
+                    flowKind.isFinal() ||
+                    new Bits(uninitsEntry).diffSet(uninits).nextBit(firstadr) == -1) {
+                    break;
+                }
+                uninits.assign(uninitsEntry.andSet(uninits));
+                flowKind = FlowKind.SPECULATIVE_LOOP;
+            } while (true);
+            flowKind = prevFlowKind;
+            inits.assign(initsSkip);
+            uninits.assign(uninitsSkip);
+            resolveBreaks(that, prevPendingExits);
+        }
+
+        /** Scans each guarded action (and any else block) from the current state, leaving the
+         *  state after them all: the meet of the states after each one. */
+        private void scanChooseBranches(JmlChoose that) {
+            final Bits initsEntry = new Bits(inits);
+            final Bits uninitsEntry = new Bits(uninits);
+            Bits initsAfter = null;
+            Bits uninitsAfter = null;
+            var actions = new ListBuffer<JCStatement>();
+            for (var item: that.orBlocks) actions.add(item.action);
+            if (that.elseBlock != null) actions.add(that.elseBlock);
+            int i = 0;
+            for (JCStatement action: actions) {
+                inits.assign(initsEntry);
+                uninits.assign(uninitsEntry);
+                JCExpression guard = i < that.orBlocks.size() ? that.orBlocks.get(i).guard : null;
+                i++;
+                if (guard != null) {
+                    scanCond(guard);
+                    inits.assign(initsWhenTrue);
+                    uninits.assign(uninitsWhenTrue);
+                }
+                scan(action);
+                if (initsAfter == null) {
+                    initsAfter = new Bits(inits);
+                    uninitsAfter = new Bits(uninits);
+                } else {
+                    initsAfter.andSet(inits);
+                    uninitsAfter.andSet(uninits);
+                }
+            }
+            inits.assign(initsAfter);
+            uninits.assign(uninitsAfter);
         }
 
         @Override
@@ -980,11 +1063,18 @@ public class JmlFlow extends Flow  {
         
        @Override
         public void visitJmlChoose(JmlChoose that) {
+            boolean isRepeat = that.clauseType == ChooseClause.repeatStatement;
+            ListBuffer<PendingExit> prevPendingExits = pendingExits;
+            if (isRepeat) pendingExits = new ListBuffer<>();
             for (var item: that.orBlocks) {
                 scan(item.guard);
                 scan(item.action);
             }
             scan(that.elseBlock);
+            if (isRepeat) {
+                resolveContinues(that);
+                resolveBreaks(that, prevPendingExits);
+            }
         }
 
 //        @Override
