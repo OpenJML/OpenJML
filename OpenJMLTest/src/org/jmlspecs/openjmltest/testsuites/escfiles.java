@@ -471,6 +471,12 @@ public class escfiles extends EscBaseFiles {
     }
 
     @Test
+    public void customPrimitiveTypes2() {
+        expectedExit = 1;
+        helpEscFile("test/customPrimitiveTypes2/T.java","test/customPrimitiveTypes2","--check");
+    }
+
+    @Test
     public void enums() {
         expectedExit = 6;
         helpEscSimple();
