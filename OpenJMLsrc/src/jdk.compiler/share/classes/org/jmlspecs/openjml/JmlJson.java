@@ -731,11 +731,36 @@ public class JmlJson {
     
     class JmlChooseAdapter extends Adapter<JmlChoose> {
         public static final String[] fields = { "keyword", "clauseType", "orBlocks", "elseBlock" };
+
+        // JmlChoose.Item is not a JCTree subtype, so handle its serialization inline (#868)
+        @Override
+        public JsonElement serialize(JmlChoose src, java.lang.reflect.Type type, JsonSerializationContext context) {
+            var obj = newgson(src, context);
+            obj.add("keyword", primitive(String.class, src.keyword));
+            obj.add("clauseType", primitive(IJmlClauseKind.class, src.clauseType));
+            var items = new JsonArray();
+            for (var item: src.orBlocks) {
+                var itemObj = new JsonObject();
+                itemObj.add("guard", context.serialize(item.guard));
+                itemObj.add("action", context.serialize(item.action));
+                items.add(itemObj);
+            }
+            obj.add("orBlocks", items);
+            obj.add("elseBlock", context.serialize(src.elseBlock));
+            return obj;
+        }
+
         @Override
         public JmlChoose deserialize(JsonElement json, java.lang.reflect.Type typeOfT, JsonDeserializationContext context)
                 throws JsonParseException {
             var jo = json.getAsJsonObject();
-            var result = M.JmlChoose(jsonField(jo, "keyword", String.class), jsonField(jo, "clauseType", IJmlClauseKind.class), JmlJson.<JmlChoose.Item>toList(jsonField(jo, "orBlocks", List.class)), jsonField(jo, "elseBlock", JCStatement.class));
+            ListBuffer<JmlChoose.Item> items = new ListBuffer<>();
+            for (var elem: jo.get("orBlocks").getAsJsonArray()) {
+                var itemObj = elem.getAsJsonObject();
+                items.add(new JmlChoose.Item((JCExpression)fromJsonElement(itemObj.get("guard")),
+                                             (JCStatement)fromJsonElement(itemObj.get("action"))));
+            }
+            var result = M.JmlChoose(jsonField(jo, "keyword", String.class), jsonField(jo, "clauseType", IJmlClauseKind.class), items.toList(), jsonField(jo, "elseBlock", JCStatement.class));
             common(json, result, context);
             return result;
         }

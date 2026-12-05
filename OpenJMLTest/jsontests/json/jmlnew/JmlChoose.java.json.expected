@@ -1,0 +1,641 @@
+{
+  "@class": "org.jmlspecs.openjml.JmlTree$JmlCompilationUnit",
+  "@id": "1",
+  "sourcefile": {
+    "@class": "javax.tools.JavaFileObject",
+    "@id": "2",
+    "primitive": "jmlnew/JmlChoose.java"
+  },
+  "pid": null,
+  "defs": [
+    {
+      "@class": "org.jmlspecs.openjml.JmlTree$JmlImport",
+      "@id": "3",
+      "qualid": {
+        "@class": "com.sun.tools.javac.tree.JCTree$JCFieldAccess",
+        "@id": "4",
+        "selected": {
+          "@class": "com.sun.tools.javac.tree.JCTree$JCFieldAccess",
+          "@id": "5",
+          "selected": {
+            "@class": "com.sun.tools.javac.tree.JCTree$JCFieldAccess",
+            "@id": "6",
+            "selected": {
+              "@class": "com.sun.tools.javac.tree.JCTree$JCIdent",
+              "@id": "7",
+              "name": {
+                "@class": "com.sun.tools.javac.util.Name",
+                "@id": "8",
+                "primitive": "org"
+              }
+            },
+            "name": {
+              "@class": "com.sun.tools.javac.util.Name",
+              "@id": "9",
+              "primitive": "jmlspecs"
+            }
+          },
+          "name": {
+            "@class": "com.sun.tools.javac.util.Name",
+            "@id": "10",
+            "primitive": "lang"
+          }
+        },
+        "name": {
+          "@class": "com.sun.tools.javac.util.Name",
+          "@id": "11",
+          "primitive": "*"
+        }
+      },
+      "staticImport": {
+        "@class": "boolean",
+        "primitive": "false"
+      },
+      "isModel": {
+        "@class": "boolean",
+        "primitive": "true"
+      }
+    },
+    {
+      "@class": "org.jmlspecs.openjml.JmlTree$JmlClassDecl",
+      "@id": "12",
+      "sourcefile": {
+        "@class": "javax.tools.JavaFileObject",
+        "@ref": "2",
+        "primitive": "jmlnew/JmlChoose.java"
+      },
+      "mods": {
+        "@class": "org.jmlspecs.openjml.JmlTree$JmlModifiers",
+        "@id": "13",
+        "annotations": [],
+        "flags": {
+          "@class": "long",
+          "primitive": "1"
+        },
+        "jmlmods": []
+      },
+      "name": {
+        "@class": "com.sun.tools.javac.util.Name",
+        "@id": "14",
+        "primitive": "JmlChoose"
+      },
+      "typarams": [],
+      "extending": null,
+      "implementing": [],
+      "permitting": [],
+      "defs": [
+        {
+          "@class": "org.jmlspecs.openjml.JmlTree$JmlMethodDecl",
+          "@id": "15",
+          "sourcefile": {
+            "@class": "javax.tools.JavaFileObject",
+            "@ref": "2",
+            "primitive": "jmlnew/JmlChoose.java"
+          },
+          "mods": {
+            "@class": "org.jmlspecs.openjml.JmlTree$JmlModifiers",
+            "@id": "16",
+            "annotations": [],
+            "flags": {
+              "@class": "long",
+              "primitive": "0"
+            },
+            "jmlmods": []
+          },
+          "name": {
+            "@class": "com.sun.tools.javac.util.Name",
+            "@id": "17",
+            "primitive": "m"
+          },
+          "restype": {
+            "@class": "com.sun.tools.javac.tree.JCTree$JCPrimitiveTypeTree",
+            "@id": "18",
+            "typetag": {
+              "@class": "com.sun.tools.javac.code.TypeTag",
+              "@id": "19",
+              "primitive": "VOID"
+            }
+          },
+          "typarams": [],
+          "recvparam": null,
+          "params": [
+            {
+              "@class": "org.jmlspecs.openjml.JmlTree$JmlVariableDecl",
+              "@id": "20",
+              "sourcefile": {
+                "@class": "javax.tools.JavaFileObject",
+                "@ref": "2",
+                "primitive": "jmlnew/JmlChoose.java"
+              },
+              "mods": {
+                "@class": "org.jmlspecs.openjml.JmlTree$JmlModifiers",
+                "@id": "21",
+                "annotations": [],
+                "flags": {
+                  "@class": "long",
+                  "primitive": "8589934592"
+                },
+                "jmlmods": []
+              },
+              "name": {
+                "@class": "com.sun.tools.javac.util.Name",
+                "@id": "22",
+                "primitive": "i"
+              },
+              "vartype": {
+                "@class": "com.sun.tools.javac.tree.JCTree$JCPrimitiveTypeTree",
+                "@id": "23",
+                "typetag": {
+                  "@class": "com.sun.tools.javac.code.TypeTag",
+                  "@id": "24",
+                  "primitive": "INT"
+                }
+              },
+              "init": null
+            }
+          ],
+          "thrown": [],
+          "methodSpecs": null,
+          "body": {
+            "@class": "org.jmlspecs.openjml.JmlTree$JmlBlock",
+            "@id": "25",
+            "sourcefile": null,
+            "flags": {
+              "@class": "long",
+              "primitive": "0"
+            },
+            "stats": [
+              {
+                "@class": "org.jmlspecs.openjml.JmlTree$JmlVariableDecl",
+                "@id": "26",
+                "sourcefile": {
+                  "@class": "javax.tools.JavaFileObject",
+                  "@ref": "2",
+                  "primitive": "jmlnew/JmlChoose.java"
+                },
+                "mods": {
+                  "@class": "org.jmlspecs.openjml.JmlTree$JmlModifiers",
+                  "@id": "27",
+                  "annotations": [],
+                  "flags": {
+                    "@class": "long",
+                    "primitive": "65536"
+                  },
+                  "jmlmods": [
+                    {
+                      "@class": "com.sun.tools.javac.parser.JmlToken",
+                      "@id": "28",
+                      "primitive": "ghost"
+                    }
+                  ]
+                },
+                "name": {
+                  "@class": "com.sun.tools.javac.util.Name",
+                  "@id": "29",
+                  "primitive": "g"
+                },
+                "vartype": {
+                  "@class": "com.sun.tools.javac.tree.JCTree$JCPrimitiveTypeTree",
+                  "@id": "30",
+                  "typetag": {
+                    "@class": "com.sun.tools.javac.code.TypeTag",
+                    "@ref": "24",
+                    "primitive": "INT"
+                  }
+                },
+                "init": null
+              },
+              {
+                "@class": "org.jmlspecs.openjml.JmlTree$JmlChoose",
+                "@id": "31",
+                "keyword": {
+                  "@class": "java.lang.String",
+                  "@id": "32",
+                  "primitive": "choose"
+                },
+                "clauseType": {
+                  "@class": "org.jmlspecs.openjml.IJmlClauseKind",
+                  "@id": "33",
+                  "primitive": "choose"
+                },
+                "orBlocks": [
+                  {
+                    "guard": {
+                      "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
+                      "@id": "34",
+                      "lhs": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$JCIdent",
+                        "@id": "35",
+                        "name": {
+                          "@class": "com.sun.tools.javac.util.Name",
+                          "@ref": "22",
+                          "primitive": "i"
+                        }
+                      },
+                      "opcode": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$Tag",
+                        "@id": "36",
+                        "primitive": "LT"
+                      },
+                      "rhs": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$JCLiteral",
+                        "@id": "37",
+                        "typetag": {
+                          "@class": "com.sun.tools.javac.code.TypeTag",
+                          "@ref": "24",
+                          "primitive": "INT"
+                        },
+                        "value": 0
+                      }
+                    },
+                    "action": {
+                      "@class": "org.jmlspecs.openjml.JmlTree$JmlStatement",
+                      "@id": "38",
+                      "name": null,
+                      "keyword": {
+                        "@class": "java.lang.String",
+                        "@id": "39",
+                        "primitive": "set"
+                      },
+                      "clauseType": {
+                        "@class": "org.jmlspecs.openjml.IJmlClauseKind",
+                        "@id": "40",
+                        "primitive": "set"
+                      },
+                      "statement": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$JCExpressionStatement",
+                        "@id": "41",
+                        "expr": {
+                          "@class": "com.sun.tools.javac.tree.JCTree$JCAssign",
+                          "@id": "42",
+                          "lhs": {
+                            "@class": "com.sun.tools.javac.tree.JCTree$JCIdent",
+                            "@id": "43",
+                            "name": {
+                              "@class": "com.sun.tools.javac.util.Name",
+                              "@ref": "29",
+                              "primitive": "g"
+                            }
+                          },
+                          "rhs": {
+                            "@class": "com.sun.tools.javac.tree.JCTree$JCLiteral",
+                            "@id": "44",
+                            "typetag": {
+                              "@class": "com.sun.tools.javac.code.TypeTag",
+                              "@ref": "24",
+                              "primitive": "INT"
+                            },
+                            "value": -1
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "guard": {
+                      "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
+                      "@id": "45",
+                      "lhs": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$JCIdent",
+                        "@id": "46",
+                        "name": {
+                          "@class": "com.sun.tools.javac.util.Name",
+                          "@ref": "22",
+                          "primitive": "i"
+                        }
+                      },
+                      "opcode": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$Tag",
+                        "@id": "47",
+                        "primitive": "GT"
+                      },
+                      "rhs": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$JCLiteral",
+                        "@id": "48",
+                        "typetag": {
+                          "@class": "com.sun.tools.javac.code.TypeTag",
+                          "@ref": "24",
+                          "primitive": "INT"
+                        },
+                        "value": 0
+                      }
+                    },
+                    "action": {
+                      "@class": "org.jmlspecs.openjml.JmlTree$JmlBlock",
+                      "@id": "49",
+                      "sourcefile": null,
+                      "flags": {
+                        "@class": "long",
+                        "primitive": "0"
+                      },
+                      "stats": [
+                        {
+                          "@class": "org.jmlspecs.openjml.JmlTree$JmlStatement",
+                          "@id": "50",
+                          "name": null,
+                          "keyword": {
+                            "@class": "java.lang.String",
+                            "@ref": "39",
+                            "primitive": "set"
+                          },
+                          "clauseType": {
+                            "@class": "org.jmlspecs.openjml.IJmlClauseKind",
+                            "@ref": "40",
+                            "primitive": "set"
+                          },
+                          "statement": {
+                            "@class": "com.sun.tools.javac.tree.JCTree$JCExpressionStatement",
+                            "@id": "51",
+                            "expr": {
+                              "@class": "com.sun.tools.javac.tree.JCTree$JCAssign",
+                              "@id": "52",
+                              "lhs": {
+                                "@class": "com.sun.tools.javac.tree.JCTree$JCIdent",
+                                "@id": "53",
+                                "name": {
+                                  "@class": "com.sun.tools.javac.util.Name",
+                                  "@ref": "29",
+                                  "primitive": "g"
+                                }
+                              },
+                              "rhs": {
+                                "@class": "com.sun.tools.javac.tree.JCTree$JCLiteral",
+                                "@id": "54",
+                                "typetag": {
+                                  "@class": "com.sun.tools.javac.code.TypeTag",
+                                  "@ref": "24",
+                                  "primitive": "INT"
+                                },
+                                "value": 1
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "elseBlock": {
+                  "@class": "org.jmlspecs.openjml.JmlTree$JmlStatement",
+                  "@id": "55",
+                  "name": null,
+                  "keyword": {
+                    "@class": "java.lang.String",
+                    "@ref": "39",
+                    "primitive": "set"
+                  },
+                  "clauseType": {
+                    "@class": "org.jmlspecs.openjml.IJmlClauseKind",
+                    "@ref": "40",
+                    "primitive": "set"
+                  },
+                  "statement": {
+                    "@class": "com.sun.tools.javac.tree.JCTree$JCExpressionStatement",
+                    "@id": "56",
+                    "expr": {
+                      "@class": "com.sun.tools.javac.tree.JCTree$JCAssign",
+                      "@id": "57",
+                      "lhs": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$JCIdent",
+                        "@id": "58",
+                        "name": {
+                          "@class": "com.sun.tools.javac.util.Name",
+                          "@ref": "29",
+                          "primitive": "g"
+                        }
+                      },
+                      "rhs": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$JCLiteral",
+                        "@id": "59",
+                        "typetag": {
+                          "@class": "com.sun.tools.javac.code.TypeTag",
+                          "@ref": "24",
+                          "primitive": "INT"
+                        },
+                        "value": 0
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "@class": "org.jmlspecs.openjml.JmlTree$JmlChoose",
+                "@id": "60",
+                "keyword": {
+                  "@class": "java.lang.String",
+                  "@id": "61",
+                  "primitive": "choose"
+                },
+                "clauseType": {
+                  "@class": "org.jmlspecs.openjml.IJmlClauseKind",
+                  "@ref": "33",
+                  "primitive": "choose"
+                },
+                "orBlocks": [
+                  {
+                    "guard": {
+                      "@class": "com.sun.tools.javac.tree.JCTree$JCLiteral",
+                      "@id": "62",
+                      "typetag": {
+                        "@class": "com.sun.tools.javac.code.TypeTag",
+                        "@id": "63",
+                        "primitive": "BOOLEAN"
+                      },
+                      "value": 1
+                    },
+                    "action": {
+                      "@class": "org.jmlspecs.openjml.JmlTree$JmlStatement",
+                      "@id": "64",
+                      "name": null,
+                      "keyword": {
+                        "@class": "java.lang.String",
+                        "@ref": "39",
+                        "primitive": "set"
+                      },
+                      "clauseType": {
+                        "@class": "org.jmlspecs.openjml.IJmlClauseKind",
+                        "@ref": "40",
+                        "primitive": "set"
+                      },
+                      "statement": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$JCExpressionStatement",
+                        "@id": "65",
+                        "expr": {
+                          "@class": "com.sun.tools.javac.tree.JCTree$JCAssign",
+                          "@id": "66",
+                          "lhs": {
+                            "@class": "com.sun.tools.javac.tree.JCTree$JCIdent",
+                            "@id": "67",
+                            "name": {
+                              "@class": "com.sun.tools.javac.util.Name",
+                              "@ref": "29",
+                              "primitive": "g"
+                            }
+                          },
+                          "rhs": {
+                            "@class": "com.sun.tools.javac.tree.JCTree$JCLiteral",
+                            "@id": "68",
+                            "typetag": {
+                              "@class": "com.sun.tools.javac.code.TypeTag",
+                              "@ref": "24",
+                              "primitive": "INT"
+                            },
+                            "value": 2
+                          }
+                        }
+                      }
+                    }
+                  }
+                ],
+                "elseBlock": null
+              },
+              {
+                "@class": "org.jmlspecs.openjml.JmlTree$JmlChoose",
+                "@id": "69",
+                "keyword": {
+                  "@class": "java.lang.String",
+                  "@id": "70",
+                  "primitive": "repeat"
+                },
+                "clauseType": {
+                  "@class": "org.jmlspecs.openjml.IJmlClauseKind",
+                  "@id": "71",
+                  "primitive": "repeat"
+                },
+                "orBlocks": [
+                  {
+                    "guard": {
+                      "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
+                      "@id": "72",
+                      "lhs": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$JCIdent",
+                        "@id": "73",
+                        "name": {
+                          "@class": "com.sun.tools.javac.util.Name",
+                          "@ref": "29",
+                          "primitive": "g"
+                        }
+                      },
+                      "opcode": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$Tag",
+                        "@ref": "47",
+                        "primitive": "GT"
+                      },
+                      "rhs": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$JCLiteral",
+                        "@id": "74",
+                        "typetag": {
+                          "@class": "com.sun.tools.javac.code.TypeTag",
+                          "@ref": "24",
+                          "primitive": "INT"
+                        },
+                        "value": 0
+                      }
+                    },
+                    "action": {
+                      "@class": "org.jmlspecs.openjml.JmlTree$JmlStatement",
+                      "@id": "75",
+                      "name": null,
+                      "keyword": {
+                        "@class": "java.lang.String",
+                        "@ref": "39",
+                        "primitive": "set"
+                      },
+                      "clauseType": {
+                        "@class": "org.jmlspecs.openjml.IJmlClauseKind",
+                        "@ref": "40",
+                        "primitive": "set"
+                      },
+                      "statement": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$JCExpressionStatement",
+                        "@id": "76",
+                        "expr": {
+                          "@class": "com.sun.tools.javac.tree.JCTree$JCAssign",
+                          "@id": "77",
+                          "lhs": {
+                            "@class": "com.sun.tools.javac.tree.JCTree$JCIdent",
+                            "@id": "78",
+                            "name": {
+                              "@class": "com.sun.tools.javac.util.Name",
+                              "@ref": "29",
+                              "primitive": "g"
+                            }
+                          },
+                          "rhs": {
+                            "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
+                            "@id": "79",
+                            "lhs": {
+                              "@class": "com.sun.tools.javac.tree.JCTree$JCIdent",
+                              "@id": "80",
+                              "name": {
+                                "@class": "com.sun.tools.javac.util.Name",
+                                "@ref": "29",
+                                "primitive": "g"
+                              }
+                            },
+                            "opcode": {
+                              "@class": "com.sun.tools.javac.tree.JCTree$Tag",
+                              "@id": "81",
+                              "primitive": "MINUS"
+                            },
+                            "rhs": {
+                              "@class": "com.sun.tools.javac.tree.JCTree$JCLiteral",
+                              "@id": "82",
+                              "typetag": {
+                                "@class": "com.sun.tools.javac.code.TypeTag",
+                                "@ref": "24",
+                                "primitive": "INT"
+                              },
+                              "value": 1
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "guard": {
+                      "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
+                      "@id": "83",
+                      "lhs": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$JCIdent",
+                        "@id": "84",
+                        "name": {
+                          "@class": "com.sun.tools.javac.util.Name",
+                          "@ref": "29",
+                          "primitive": "g"
+                        }
+                      },
+                      "opcode": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$Tag",
+                        "@ref": "36",
+                        "primitive": "LT"
+                      },
+                      "rhs": {
+                        "@class": "com.sun.tools.javac.tree.JCTree$JCLiteral",
+                        "@id": "85",
+                        "typetag": {
+                          "@class": "com.sun.tools.javac.code.TypeTag",
+                          "@ref": "24",
+                          "primitive": "INT"
+                        },
+                        "value": -5
+                      }
+                    },
+                    "action": {
+                      "@class": "com.sun.tools.javac.tree.JCTree$JCBreak",
+                      "@id": "86",
+                      "label": null
+                    }
+                  }
+                ],
+                "elseBlock": null
+              }
+            ]
+          },
+          "defaultValue": null
+        }
+      ]
+    }
+  ]
+}
