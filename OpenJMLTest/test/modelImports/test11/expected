@@ -1,0 +1,16 @@
+test/modelImports/Test11.jml:4: error: cannot find symbol
+  //@ ghost N n; // ERROR
+            ^
+  symbol:   class N
+  location: class Test11
+test/modelImports/Test11.jml:3: error: cannot find symbol
+  //@ ghost int g = sx + sm(); // ERROR x2
+                    ^
+  symbol:   variable sx
+  location: class Test11
+test/modelImports/Test11.jml:3: error: cannot find symbol
+  //@ ghost int g = sx + sm(); // ERROR x2
+                         ^
+  symbol:   method sm()
+  location: class Test11
+3 errors

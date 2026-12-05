@@ -1,0 +1,16 @@
+test/modelImports/Test8.java:11: error: cannot find symbol
+    return sx + sm(); // ERROR x2
+           ^
+  symbol:   variable sx
+  location: class Test8
+test/modelImports/Test8.java:11: error: cannot find symbol
+    return sx + sm(); // ERROR x2
+                ^
+  symbol:   method sm()
+  location: class Test8
+test/modelImports/Test8.java:14: error: cannot find symbol
+    N n = null; // ERROR
+    ^
+  symbol:   class N
+  location: class Test8
+3 errors

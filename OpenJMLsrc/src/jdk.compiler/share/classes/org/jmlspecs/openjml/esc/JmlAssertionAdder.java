@@ -5133,8 +5133,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 				// FIXME - for the isConstructor case, it should be newly allocated
 				if (isConstructor) {
-				} else if (!utils.isJMLStatic(methodDecl.sym)) {
-					// Assume that 'this' is allocated
+				} else if (!utils.isJMLStatic(methodDecl.sym) && !jmltypes.isJmlType(methodDecl.sym.owner.type)) {
+					// Assume that 'this' is allocated (values of a JML primitive type are not heap objects, #848)
 					JCFieldAccess fa = treeutils.makeSelect(pos, copy(currentEnv.currentReceiver), isAllocSym);
 					addAssume(methodDecl, Label.IMPLICIT_ASSUME, fa);
 
@@ -16460,7 +16460,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             JCExpression e;
             if (utils.rac) {
                 var nm = names.fromString(optag == JCTree.Tag.EQ ? "eq" : "ne");
-                e = makeMethodInvocation(that, lhs, nm, rhs);
+                if (jmltypes.isUserJmlType(lhs.type)
+                        && !treeutils.checkRacMethod(that, lhs.type, nm.toString(), false, syms.booleanType, lhs.type)) {
+                    e = treeutils.makeBooleanLiteral(that, false); // an error was reported (#848)
+                } else {
+                    e = makeMethodInvocation(that, lhs, nm, rhs);
+                }
                 //System.out.println("EQUALITY " + that + " " + e);
 //            } else if (lhs.type == rhs.type && lhs.type == JmlPrimitiveTypes.rangeTypeKind.getType(context)) {
 //                if (lhs instanceof JCParens p) lhs = p.expr;
@@ -21245,7 +21250,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			return;
 		if (esc && utils.filter(that) != null)
 			return;
-		if (rac && (JmlEsc.instance(context).skipRac(that) || that.body == null)) {
+		// RAC calls empty() of a user-defined JML primitive type to initialize temporaries; instrumenting its own
+		// body would make it call itself (#848)
+		boolean userEmpty = rac && that.name.toString().equals("empty") && that.params.isEmpty()
+		        && (that.mods.flags & Flags.STATIC) != 0 && jmltypes.isUserJmlType(that.sym.owner.type);
+		if (rac && (JmlEsc.instance(context).skipRac(that) || that.body == null || userEmpty)) {
 			if (that.body == null && that.sym.owner.isInterface() && (that.mods.flags & Flags.DEFAULT) != 0) {
 				// A default was put on a method with no body, presumably because it was a model
 				// method in an interface
