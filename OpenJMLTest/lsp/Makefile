@@ -55,9 +55,23 @@ COV_CLI   := $(LSPTEST)/../jacoco/lib/jacococli.jar
 ## The options are those of ../setup-coverage: only OpenJML's packages, including the RAC runtime in java.base.
 ## Servers that a test starts through the openjml-lsp script (LauncherIntegrationTest) get the same agent,
 ## through OPENJML_JVM, and add their coverage to the test class's file.
+## With per-test coverage (COV_BY_TEST set too, by make cov-test-by-test) each test method's coverage goes to
+## its own file in ../cov/by-test, through PerTestCoverageRunner, as for the unit tests (../setup-coverage).
+COV_OPTS := inclbootstrapclasses=true,includes=org.jmlspecs.*:org.openjml.*:com.sun.tools.*:com.sun.source.*
+TEST_RUNNER := org.junit.runner.JUnitCore
 ifneq ($(origin COV),undefined)
-  JAVA_AGENT = "-javaagent:$(call wp,$(COV_AGENT))=destfile=$(call wp,$(COV_DIR))/lsp-$*.exec,inclbootstrapclasses=true,includes=org.jmlspecs.*:org.openjml.*:com.sun.tools.*:com.sun.source.*"
+ifneq ($(origin COV_BY_TEST),undefined)
+  BY_TEST_DIR := $(COV_DIR)/by-test
+  JAVA_AGENT = "-javaagent:$(call wp,$(COV_AGENT))=destfile=$(call wp,$(BY_TEST_DIR))/_outside-tests.exec,$(COV_OPTS)"
+  CHILD_JVM = mkdir -p $(BY_TEST_DIR); \
+	export COV_BY_TEST_DIR=$(call wp,$(BY_TEST_DIR)) COV_BY_TEST_INDEX=$(call wp,$(BY_TEST_DIR))/index-lsp-$*.tsv; \
+	export WSLENV="$${WSLENV:+$$WSLENV:}COV_BY_TEST_DIR:COV_BY_TEST_INDEX:OPENJML_JVM"; \
+	export OPENJML_JVM='"-javaagent:$(call wp,$(COV_AGENT))=destfile=$(call wp,$(BY_TEST_DIR))/@COV_TEST@.exec,sessionid=@COV_TEST@,$(COV_OPTS)"';
+  TEST_RUNNER := org.openjml.lsp.test.PerTestCoverageRunner
+else
+  JAVA_AGENT = "-javaagent:$(call wp,$(COV_AGENT))=destfile=$(call wp,$(COV_DIR))/lsp-$*.exec,$(COV_OPTS)"
   CHILD_JVM = export OPENJML_JVM='$(JAVA_AGENT)';
+endif
 else
   JAVA_AGENT =
   CHILD_JVM =
@@ -65,6 +79,8 @@ endif
 
 ## Source and test trees (infrastructure in src/, test cases in test/)
 INFRA_SRCS := $(shell find $(LSPTEST)/src  -name '*.java')
+## PerTestCoverage (shared with the unit tests) is compiled in for PerTestCoverageRunner
+INFRA_SRCS += $(LSPTEST)/../src/org/jmlspecs/openjmltest/PerTestCoverage.java
 TEST_SRCS  := $(shell find $(LSPTEST)/test -name '*.java')
 
 ## All test classes — each runs in its own JVM process.
@@ -194,7 +210,7 @@ $(RESULT_DIR)/%.log: $(RESULT_DIR)/.compiled
 	        -Djml.grammar.lsp=$(call wp,$(LSPROOT)/vscode-extension/syntaxes/jml.tmLanguage.json) \
 	        -Djml.grammar.ui=$(call wp,$(LSPTEST)/../../OpenJMLUI/syntaxes/jml.tmLanguage.json) \
 	        -cp "$(call cp,$(CLASSES) $(LSP_JAR) $(LSP4J_JARS) $(JUNIT_JARS))" \
-	        org.junit.runner.JUnitCore \
+	        $(TEST_RUNNER) \
 	        org.openjml.lsp.test.$* \
 	    ) > $@ 2>&1; \
 	then \

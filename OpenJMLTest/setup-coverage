@@ -13,7 +13,10 @@ if [ -z "$1" ]; then
     exit 1
 fi
 
-## The one argument provides the rootname of the $1.exec file, which will hold the coverage data
+## The one argument provides the rootname of the $1.exec file, which will hold the coverage data.
+## With per-test coverage (COV_BY_TEST set) a second argument 'junit' means the caller is a JUnit test JVM
+## (unittests/runtests), which splits its coverage by test itself (PerTestCoverage.java); otherwise $1 names
+## one script-run test, and the caller reports its outcome with 'cov_record <class> <status>' when it ends.
 
 ## In order to obtain coverage data when running openjml, use include $OPENJML_JVM in the command-line
 ## The coverage agent ($AGENT) is a command-line option for 'java', whereas openjml is a version of 'javac'.
@@ -25,6 +28,23 @@ TEST=$(dirname "$FILE")
 
 INSTALL="$TEST"/../OpenJMLsrc
 . "$INSTALL/setup-vars" ## uses INSTALL, sets BINJAVA
+
+## cov_record <class> <status>: ends the script-run test that the last sourcing of this file started, adding its
+## row to cov/by-test/index-<class>.tsv (the test's run time is measured from its .start file). Does nothing
+## unless per-test coverage is on. A test that never calls it (e.g. the user guide examples, whose scripts live
+## in the user guide's repo) keeps its .start file, from which cov-analyze-by-test makes a row with status UNKNOWN.
+cov_millis() { perl -MTime::HiRes=time -e 'printf "%d\n", time*1000'; }
+cov_record() {
+    [ -n "$COV_TEST_FILE" ] || return 0
+    local d="$COV_BY_TEST_DIR" idx="$COV_BY_TEST_DIR/index-$1.tsv" start
+    start=$(cat "$d/$COV_TEST_FILE.start")
+    touch "$d/$COV_TEST_FILE.exec" ## a test that started no JVM is still listed, with no coverage
+    [ -e "$idx" ] || printf 'file\tclass\tdisplayName\tstatus\tmillis\n' > "$idx"
+    printf '%s\t%s\t%s\t%s\t%s\n' "$COV_TEST_FILE.exec" "$1" "$COV_TEST_NAME" "$2" $(( $(cov_millis) - start )) >> "$idx"
+    rm -f "$d/$COV_TEST_FILE.start"
+    COV_TEST_FILE=
+}
+COV_TEST_FILE=
 
 export AGENT=
 export PR=
@@ -60,9 +80,22 @@ if [ -n "${COV++}" ]; then  ## Checks whether COV is set, to any value including
         BY_TEST_DIR="$TEST/cov/by-test"
         mkdir -p "$BY_TEST_DIR"
         export COV_BY_TEST_DIR="$BY_TEST_DIR"
-        export COV_BY_TEST_INDEX="$BY_TEST_DIR/index-$1.tsv"
-        export COV_MAIN_AGENT="\"-javaagent:$TEST/jacoco/lib/jacocoagent.jar=destfile=$BY_TEST_DIR/_outside-tests.exec,$COV_OPTS\""
-        export OPENJML_JVM="\"-javaagent:$TEST/jacoco/lib/jacocoagent.jar=destfile=$BY_TEST_DIR/@COV_TEST@.exec,sessionid=@COV_TEST@,$COV_OPTS\""
+        if [ "$2" = "junit" ]; then
+            export COV_BY_TEST_INDEX="$BY_TEST_DIR/index-$1.tsv"
+            export COV_MAIN_AGENT="\"-javaagent:$TEST/jacoco/lib/jacocoagent.jar=destfile=$BY_TEST_DIR/_outside-tests.exec,$COV_OPTS\""
+            export OPENJML_JVM="\"-javaagent:$TEST/jacoco/lib/jacocoagent.jar=destfile=$BY_TEST_DIR/@COV_TEST@.exec,sessionid=@COV_TEST@,$COV_OPTS\""
+        else
+            ## A script-run test: all its JVMs write to <name>.exec, or <name>~2.exec, ... when a test of that
+            ## name already ran in this run (rows with the same name are merged by the analyzer)
+            COV_TEST_NAME=$(printf '%s' "$1" | tr -c 'A-Za-z0-9._-' '_')
+            COV_TEST_FILE="$COV_TEST_NAME"
+            n=2
+            while [ -e "$BY_TEST_DIR/$COV_TEST_FILE.exec" ] || [ -e "$BY_TEST_DIR/$COV_TEST_FILE.start" ]; do
+                COV_TEST_FILE="$COV_TEST_NAME~$n"; n=$((n+1))
+            done
+            cov_millis > "$BY_TEST_DIR/$COV_TEST_FILE.start"
+            export OPENJML_JVM="\"-javaagent:$TEST/jacoco/lib/jacocoagent.jar=destfile=$BY_TEST_DIR/$COV_TEST_FILE.exec,sessionid=$COV_TEST_FILE,$COV_OPTS\""
+        fi
     fi
 fi
 

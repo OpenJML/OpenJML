@@ -8,6 +8,13 @@ EXPECTED_EXIT=${3:-}
 
 echo TESTING ${TESTNAME}
 
+## Coverage (COV set; development build only): this test's JVMs write their own data, cov/release-<test>.exec
+if [ -n "${COV++}" ] && [ -z "${ZIPARCHIVE+x}" ]; then
+  . "$(dirname "${BASH_SOURCE[0]}")/../setup-coverage" "release-${TESTNAME}"
+else
+  cov_record() { :; }
+fi
+
 mkdir -p ${TESTLOC}/${TESTNAME}
 
 bash -c "${CMD//;/\\;}" 2>&1 | grep -v "Note: " | tr -d '\r' | tr '\\' '/' > ${TESTLOC}/${TESTNAME}/actual
@@ -25,4 +32,5 @@ fi
 
 [ -n "$EXPECTED_EXIT" ] && [ "${CMD_EXIT}" != "$EXPECTED_EXIT" ] && echo "${TESTNAME}: exit ${CMD_EXIT} (expected $EXPECTED_EXIT)"
 
+if [ $LRES = 0 ]; then cov_record releaseTests PASS; else cov_record releaseTests FAIL; fi
 exit $LRES

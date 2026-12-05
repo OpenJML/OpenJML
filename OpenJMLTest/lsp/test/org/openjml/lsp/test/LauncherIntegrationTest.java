@@ -233,6 +233,9 @@ public class LauncherIntegrationTest {
     private Process spawnScript(Path script, Map<String, String> envOverrides)
             throws IOException {
         ProcessBuilder pb = new ProcessBuilder(script.toAbsolutePath().toString());
+        // Per-test coverage: the server's coverage goes to the file of the test running now
+        pb.environment().computeIfPresent("OPENJML_JVM",
+                (k, v) -> org.jmlspecs.openjmltest.PerTestCoverage.childAgent(v));
         pb.environment().putAll(envOverrides);
         pb.redirectError(ProcessBuilder.Redirect.DISCARD);
         Process proc = pb.start();

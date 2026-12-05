@@ -50,7 +50,7 @@ fi
 cd "$R"
 ## Now in OpenJMLTest/unittests
 
-. "../setup-coverage" "unit-$1"
+. "../setup-coverage" "unit-$1" junit
 
 . "$ROOT/setup-exports"
 export OPENJML_EXPORTS ## for the make below

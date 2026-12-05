@@ -3,8 +3,7 @@
 ## Might have trouble with symbolic links
 cd $(dirname "${BASH_SOURCE[0]}")
 
-. ../../setup-coverage json
-mkdir -p ../../cov
+## With COV set, each input file is a test with its own coverage data, cov/json-<dir>-<name>.exec
 
 ERR=0
 DIRS=$@
@@ -14,13 +13,16 @@ for d in $DIRS ; do
   if [ -d $d ]; then
     echo DIR $d
     for j in $d/*.java; do
+      . ../../setup-coverage "json-$d-$(basename $j .java)"
+      R=PASS
       if [ "$d" == "error" ]; then
         openjml -jmltesting --command=parse --show=json $j > /dev/null
       else
         openjml -jmltesting --command=parse --show=json $j
       fi
       ## File names use the platform's separator ("decl1\\Test.java" on Windows); the goldens use '/'
-      ( sed -E '/"primitive": "[^"]*\.java"/ s#\\\\#/#g' $j.json | diff - $j.json.expected && rm $j.json ) || ERR=1
+      ( sed -E '/"primitive": "[^"]*\.java"/ s#\\\\#/#g' $j.json | diff - $j.json.expected && rm $j.json ) || { ERR=1; R=FAIL; }
+      cov_record jsontests $R
     done
   fi
 done

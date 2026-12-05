@@ -194,21 +194,31 @@ cov-report:
             --sourcefiles ./../OpenJMLlsp/src \
             --classfiles ./../OpenJMLlsp/build/classes )
 
-## Per-test coverage: like cov-test for the unit tests (runpar), but split by test case. Each
-## test's coverage (including that of any openjml child JVM its ./run script starts) goes to its
-## own cov/by-test/<TestSuite>.<method>.exec; each test JVM's index-unit-<suite>.tsv maps each
-## file back to its test (class, display name, PASS/FAIL/TIMEOUT, wall-clock ms). Whatever runs
-## outside any test (class init, @BeforeClass, @Parameters) goes to cov/by-test/_outside-tests.exec.
-## See PerTestCoverage.java and setup-coverage for the mechanism; the same as jSMTLIB's and
-## KotlinSL's per-test coverage. cov-test and its cov/*.exec are untouched. The directory is
-## cleared first: per-test files are appended to during a run, so stale ones from an earlier
-## run would silently mix in. SUITES limits the run to some test suites (all by default), e.g.
-##   make cov-test-by-test SUITES="escfiles3 typechecking"
-## and JOBS sets runpar's number of concurrent test JVMs, as usual. The analysis
-## (cov-analyze-by-test) then runs on the result, even if some tests failed.
+## Per-test coverage: like cov-test, but split by test case. Each test's coverage (including that of the
+## child JVMs it starts) goes to its own cov/by-test/<test>.exec, and index-*.tsv files map each file back
+## to its test (class, display name, status, wall-clock ms).
+##  - unit tests (runpar): files <TestSuite>.<method>.exec, one index per test JVM; whatever runs outside
+##    any test (class init, @BeforeClass, @Parameters) goes to _outside-tests.exec. See PerTestCoverage.java.
+##  - LSP tests: the same, per test method (PerTestCoverageRunner).
+##  - json, release, tutorial and user guide tests: one file per test (input file, release test, example),
+##    named after its piece (json-..., release-..., tutorial-..., userguide-...); see setup-coverage.
+##    The user guide's scripts do not report outcomes, so its tests have status UNKNOWN.
+## The same mechanism as jSMTLIB's and KotlinSL's per-test coverage. cov-test and its cov/*.exec are
+## untouched. The directory is cleared first: per-test files are appended to during a run, so stale ones
+## from an earlier run would silently mix in. COV_PIECES chooses the pieces (all by default) and SUITES
+## the unit test suites (all by default), e.g.
+##   make cov-test-by-test COV_PIECES="unittests json" SUITES="escfiles3 typechecking"
+## and JOBS sets runpar's number of concurrent test JVMs, as usual. The analysis (cov-analyze-by-test)
+## then runs on the result, even if some tests failed.
+COV_PIECES ?= unittests lsp json release tutorial userguide
 cov-test-by-test:
 	rm -rf cov/by-test
-	- COV= COV_BY_TEST= time ./unittests/runpar $(SUITES)
+	$(if $(filter json,$(COV_PIECES)),- COV= COV_BY_TEST= $(MAKE) json-tests)
+	$(if $(filter release,$(COV_PIECES)),- COV= COV_BY_TEST= $(MAKE) release-tests)
+	$(if $(filter tutorial,$(COV_PIECES)),- COV= COV_BY_TEST= $(MAKE) tutorial-tests)
+	$(if $(filter userguide,$(COV_PIECES)),- COV= COV_BY_TEST= $(MAKE) userguide-tests)
+	$(if $(filter lsp,$(COV_PIECES)),- COV= COV_BY_TEST= $(MAKE) -C lsp run-tests)
+	$(if $(filter unittests,$(COV_PIECES)),- COV= COV_BY_TEST= time ./unittests/runpar $(SUITES))
 	$(MAKE) cov-analyze-by-test
 
 ## coverage-analyzer (github.com/davidcok/coverage-analyzer): finds tests that add nothing to
@@ -236,12 +246,20 @@ COV_ANALYZER_ARGS ?= --include 'org.jmlspecs.openjml.**' --include 'org.openjml.
 	--include 'com.sun.tools.javac.**' --include 'org.jmlspecs.runtime.**' --include 'org.jmlspecs.lang.**' \
 	--only-classfiles
 
+## Writes index-unrecorded.tsv: a row (status UNKNOWN) for each script-run test that did not report its
+## outcome, i.e. still has its <file>.start (start time, ms); its run time is up to its .exec's last write.
+COV_INDEX_UNRECORDED = perl -e 'my @s = glob "*.start"; exit unless @s; \
+	open my $$o, ">", "index-unrecorded.tsv" or die; print $$o "file\tclass\tdisplayName\tstatus\tmillis\n"; \
+	for my $$s (@s) { (my $$f = $$s) =~ s/\.start$$//; open my $$i, "<", $$s; my $$t = <$$i>; chomp $$t; \
+	  open my $$e, ">>", "$$f.exec"; close $$e; my $$m = int((stat "$$f.exec")[9]*1000) - $$t; $$m = 0 if $$m < 0; \
+	  (my $$n = $$f) =~ s/~\d+$$//; (my $$c = $$n) =~ s/-.*//; print $$o "$$f.exec\t$$c\t$$n\tUNKNOWN\t$$m\n"; }'
+
 ## Analyze the data from the last cov-test-by-test run (without re-running the tests): summary
 ## to the terminal and cov/by-test-report.txt, full results as CSV files in cov/by-test-report/.
 ## The per-JVM indexes are first concatenated into cov/by-test/index.tsv (one header).
 ## --strip removes this directory's absolute path from test names that carry it.
 cov-analyze-by-test:
-	@cd cov/by-test && first=1 && for f in index-*.tsv; do \
+	@cd cov/by-test && $(COV_INDEX_UNRECORDED) && first=1 && for f in index-*.tsv; do \
 	    if [ $$first = 1 ]; then cat "$$f"; first=0; else tail -n +2 "$$f"; fi; \
 	done > index.tsv
 	java -cp "$(COV_ANALYZER_CP)" com.sigillogic.coverage.analyzer.Main \
