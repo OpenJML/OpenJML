@@ -321,6 +321,7 @@ public class statements extends TCBase {
                 );
     }
 
+    // Guards must be spec_pure: a non-spec_pure call is an error, not the usual warning
     @Test public void testChooseGuardEffects() {
         helpTCText("A.java", """
                 public class A { //@ ghost int g;
@@ -330,7 +331,7 @@ public class statements extends TCBase {
                 }}
                 """
                 ,"/A.java:4: error: Assignments are not allowed where pure expressions are expected",19
-                ,"/A.java:4: warning: A non-spec_pure method is being called where it is not permitted: A.n()",38
+                ,"/A.java:4: error: A non-spec_pure method is being called where it is not permitted: A.n()",38
                 );
     }
 

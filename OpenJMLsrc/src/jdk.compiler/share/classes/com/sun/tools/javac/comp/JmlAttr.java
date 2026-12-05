@@ -1336,6 +1336,11 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     }
     
     protected void nonPureWarning(DiagnosticPosition pos, MethodSymbol msym) {
+        // The guards of choose and repeat statements must be spec_pure (#868)
+        if (jmlenv.currentClauseKind == ChooseClause.chooseStatement || jmlenv.currentClauseKind == ChooseClause.repeatStatement) {
+            nonPureError(pos, msym);
+            return;
+        }
         utils.warning(pos,"jml.non.pure.method",utils.qualifiedMethodSig(msym));
     }
    
