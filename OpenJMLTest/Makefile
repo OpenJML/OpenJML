@@ -53,11 +53,11 @@ openjml-clean: .FORCE
 openjml: .FORCE
 	(cd ${SRC}; $(MAKE) version && $(MAKE) openjml && $(MAKE) jmlruntime.jar )
 
-## Deletes all temporary files
+## Deletes all temporary files (class files only if untracked: some tests use checked-in class files)
 ## Many more to delete
 clean: cov-clean
 	$(MAKE) -C unittests clean
-	find . -name '*.class' -delete
+	git ls-files -z --others -- '*.class' | xargs -0 rm -f
 	find . -name '*actual*' -delete
 	find . -name 'log*' -type f ! -path './test/gitbug785/guava/*' -delete
 	rm -f smt/*.smt*
@@ -158,11 +158,13 @@ codeql: .FORCE
 
 ### The following are for coverage measurement
 
-# Deletes all coverage data and html files
+# Deletes all coverage data and html files, and untracked class files (with the stamp that says the
+# test framework's are up to date)
 cov-clean:
 	rm -rf ./cov
 	mkdir ./cov
-	find . -name '*.class' -delete
+	git ls-files -z --others -- '*.class' | xargs -0 rm -f
+	rm -f unittests/unittestframework
 
 # Runs all tests to produce coverage data.
 # Setting COV to any value (including empty) enables coverage measurement; leaving COV unset disables it.
