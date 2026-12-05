@@ -24,5 +24,11 @@ test/imports/A.jml:15: error: Type of field A.ccc in specification differs from 
 test/imports/A.java:13: error: Associated declaration: test/imports/A.jml:15:
   K ccc;
     ^
+test/imports/A.jml:6: error: The specification declaration must declare the same supertype as the source declaration: q.K vs. p.K
+public class A extends K {
+                       ^
+test/imports/A.java:4: error: Associated declaration: test/imports/A.jml:6:
+public class A extends K {
+                       ^
 Operation not performed because of parse or type errors
-6 errors
+8 errors
