@@ -181,7 +181,7 @@ public class JmlTree {
         public Maker(Context context) {
             super(context);
             this.shared = null;
-            this.fixesPositions = false;
+            this.fixedCopy = false;
             this.context = context;
         }
         
@@ -213,42 +213,40 @@ public class JmlTree {
         public static JmlTree.Maker fixedPosInstance(Context context) {
             JmlTree.Maker instance = context.get(fixedPosMakerKey);
             if (instance == null) {
-                var m = instance(context);
-                instance = new JmlTree.Maker(m, true);
+                instance = new JmlTree.Maker(instance(context), false, Position.NOPOS);
                 context.put(fixedPosMakerKey, instance);
             }
             return instance;
         }
 
-        /** True for the fixedPosInstance and the copies its at() returns */
-        private final boolean fixesPositions;
-
-        /** In a copy returned by at(), the factory it came from; null otherwise */
+        /** For the fixedPosInstance and the copies its at() returns, the context's shared factory,
+         * whose position they set and (except in copies) use; otherwise null */
         private final Maker shared;
 
-        /** Creates the fixedPosInstance, if 'fixed', from the context's factory 'm'; otherwise
-         * the copy of 'm' (itself fixesPositions) returned by at() */
-        private Maker(Maker m, boolean fixed) {
-            super(m.toplevel, m.names, m.types, m.syms);
-            this.fixesPositions = true;
-            this.shared = fixed ? null : m;
-            this.context = m.context;
-            this.pos = m.pos;
+        /** True for a copy returned by at() of the fixedPosInstance */
+        private final boolean fixedCopy;
+
+        /** Creates the fixedPosInstance (if !copy) or a copy fixed at 'pos', given the shared factory */
+        private Maker(Maker shared, boolean copy, int pos) {
+            super(shared.toplevel, shared.names, shared.types, shared.syms);
+            this.shared = shared;
+            this.fixedCopy = copy;
+            this.context = shared.context;
+            this.pos = pos;
         }
 
-        /** Sets the position for subsequent factory-produced nodes, as in javac. In a factory
-         * from fixedPosInstance, also returns a copy fixed at that position, so that in
-         * maker.at(pos).X(args) the node X gets position pos even if evaluating args calls at()
-         * on the same factory again (Issue #905).
+        /** Sets the position for subsequent factory-produced nodes, as in javac. The fixedPosInstance
+         * and its copies set the shared factory's position, as before, and also return a copy fixed
+         * at 'pos', so that in maker.at(pos).X(args) the node X gets position pos even if evaluating
+         * args calls at() again (Issue #905).
          * @param pos the 0-based character position from the beginning of the input file
          */
         @Override
         public Maker at(int pos) {
             this.pos = pos;
-            if (!fixesPositions) return this;
-            Maker base = shared == null ? this : shared;
-            base.pos = pos;
-            return new Maker(base, false);
+            if (shared == null) return this;
+            shared.pos = pos;
+            return new Maker(shared, true, pos);
         }
 
         @Override
@@ -268,7 +266,8 @@ public class JmlTree {
 
         @Override
         protected int posForNewNode() {
-            if (shared == null || shared.pos == pos) return pos;
+            if (shared == null) return pos;
+            if (!fixedCopy || shared.pos == pos) return shared.pos;
             var reporter = posMismatchReporter;
             if (reporter != null) reporter.accept(mismatchSite() + " old=" + shared.pos + " new=" + pos);
             return useSharedPos ? shared.pos : pos;
@@ -309,7 +308,7 @@ public class JmlTree {
         protected Maker(JCCompilationUnit toplevel, Names names, Types types, Symtab syms, Context context) {
         	super(toplevel, names, types, syms);
         	this.shared = null;
-        	this.fixesPositions = false;
+        	this.fixedCopy = false;
         	this.context = context;
         }
 

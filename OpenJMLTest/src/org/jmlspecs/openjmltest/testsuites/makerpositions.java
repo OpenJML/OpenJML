@@ -62,6 +62,15 @@ public class makerpositions extends ParseBase {
     }
 
     @Test
+    public void testSharedPositionKept() {
+        var shared = JmlTree.Maker.instance(context);
+        M.at(42);
+        assertEquals(42, shared.Ident(x).pos);
+        shared.at(50);
+        assertEquals(50, M.Ident(x).pos);
+    }
+
+    @Test
     public void testNestedJmlNode() {
         JmlMethodClauseExpr c = M.at(10).JmlMethodClauseExpr("requires", null, M.at(30).Ident(x));
         assertEquals(10, c.pos);
