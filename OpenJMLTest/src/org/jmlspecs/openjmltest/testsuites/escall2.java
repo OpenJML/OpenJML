@@ -1460,15 +1460,15 @@ public class escall2 extends EscBase {
                 ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:11:) in method m", 23
                 ,"/tt/TestJava.java:11: verify: Associated declaration: /tt/TestJava.java:8:", 15
                 ,"/tt/TestJava.java:8: verify: Precondition conjunct is false: t != null", 38
-                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:11:) in method m", 18
-                ,"/tt/TestJava.java:11: verify: Associated declaration: /tt/TestJava.java:5:", 15
-                ,"/tt/TestJava.java:5: verify: Precondition conjunct is false: s != null", 19
                 ,"/tt/TestJava.java:7: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:11:) in method m", 23
                 ,"/tt/TestJava.java:11: verify: Associated declaration: /tt/TestJava.java:7:", 15
                 ,"/tt/TestJava.java:7: verify: Precondition conjunct is false: s != null", 30
                 ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:11:) in method m", 23
                 ,"/tt/TestJava.java:11: verify: Associated declaration: /tt/TestJava.java:6:", 15
                 ,"/tt/TestJava.java:6: verify: Precondition conjunct is false: s != null", 24
+                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:11:) in method m", 18
+                ,"/tt/TestJava.java:11: verify: Associated declaration: /tt/TestJava.java:5:", 15
+                ,"/tt/TestJava.java:5: verify: Precondition conjunct is false: s != null", 19
                 );
         // The comparison above accepts any conjunct text, so check it here
         var conjuncts = collector.getDiagnostics().stream().map(d -> noSource(d))

@@ -40,56 +40,56 @@ test/escTraceLoops/trace.java:197: 	//@ loop_invariant j == \count && 0 <= \coun
 			VALUE: 0 <= \count	 === true
 			VALUE: j == \count && 0 <= \count	 === true
 			VALUE: \count	 === 0
-			VALUE: a.length	 === 25907
+			VALUE: a.length	 === 9726
 			VALUE: \count <= a.length	 === true
 			VALUE: j == \count && 0 <= \count && \count <= a.length	 === true
 test/escTraceLoops/trace.java:197: 	UndefinedNullDeReference assertion: !(a != null) || a != null
-test/escTraceLoops/trace.java:197: 	LoopInvariantBeforeLoop assertion: `conditionalResult_10
+test/escTraceLoops/trace.java:197: 	LoopInvariantBeforeLoop assertion: `conditionalResult_9
 test/escTraceLoops/trace.java:197: 	//@ loop_invariant j == \count && 0 <= \count && \count <= a.length;
-			VALUE: j	 === 25906
-			VALUE: \count	 === 25906
+			VALUE: j	 === 9725
+			VALUE: \count	 === 9725
 			VALUE: j == \count	 === true
 			VALUE: 0	 === 0
-			VALUE: \count	 === 25906
+			VALUE: \count	 === 9725
 			VALUE: 0 <= \count	 === true
 			VALUE: j == \count && 0 <= \count	 === true
-			VALUE: \count	 === 25906
-			VALUE: a.length	 === 25907
+			VALUE: \count	 === 9725
+			VALUE: a.length	 === 9726
 			VALUE: \count <= a.length	 === true
 			VALUE: j == \count && 0 <= \count && \count <= a.length	 === true
 test/escTraceLoops/trace.java:197: 	UndefinedNullDeReference assertion: !(a != null) || a != null
 test/escTraceLoops/trace.java:198: 	//@ loop_decreases j;
-			VALUE: j	 === 25906
-				Initial value of Loop Decreases expression = 25906
+			VALUE: j	 === 9725
+				Initial value of Loop Decreases expression = 9725
 test/escTraceLoops/trace.java:199: 	Loop test
-			VALUE: \count	 === 25906
-			VALUE: _JML__tmp`5	 === 25907
+			VALUE: \count	 === 9725
+			VALUE: _JML__tmp`5	 === 9726
 			VALUE: \count < _JML__tmp`5	 === true
-test/escTraceLoops/trace.java:1: 	LoopDecreasesNonNegative assertion: 0 <= _JML__tmp`21
+test/escTraceLoops/trace.java:1: 	LoopDecreasesNonNegative assertion: 0 <= _JML__tmp`19
 test/escTraceLoops/trace.java:200: 	j += 1
 			VALUE: 1	 === 1
-			VALUE: j += 1	 === 25907
-test/escTraceLoops/trace.java:200: 	ArithmeticOperationRange assertion: _JML__tmp`34 || (!(0 < _JML__tmp`32 && 0 < 1) || _JML__tmp`32 <= 2147483647 - 1)
-			VALUE: !(0 < _JML__tmp`32 && 0 < 1) || _JML__tmp`32 <= 2147483647 - 1	 === true
-test/escTraceLoops/trace.java:200: 	ArithmeticOperationRange assertion: _JML__tmp`36 || (!(_JML__tmp`32 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`32)
-			VALUE: !(_JML__tmp`32 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`32	 === true
+			VALUE: j += 1	 === 9726
+test/escTraceLoops/trace.java:200: 	ArithmeticOperationRange assertion: _JML__tmp`31 || (!(0 < _JML__tmp`29 && 0 < 1) || _JML__tmp`29 <= 2147483647 - 1)
+			VALUE: !(0 < _JML__tmp`29 && 0 < 1) || _JML__tmp`29 <= 2147483647 - 1	 === true
+test/escTraceLoops/trace.java:200: 	ArithmeticOperationRange assertion: _JML__tmp`33 || (!(_JML__tmp`29 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`29)
+			VALUE: !(_JML__tmp`29 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`29	 === true
 test/escTraceLoops/trace.java:197: 	//@ loop_invariant j == \count && 0 <= \count && \count <= a.length;
-			VALUE: j	 === 25907
-			VALUE: \count	 === 25907
+			VALUE: j	 === 9726
+			VALUE: \count	 === 9726
 			VALUE: j == \count	 === true
 			VALUE: 0	 === 0
-			VALUE: \count	 === 25907
+			VALUE: \count	 === 9726
 			VALUE: 0 <= \count	 === true
 			VALUE: j == \count && 0 <= \count	 === true
-			VALUE: \count	 === 25907
-			VALUE: a.length	 === 25907
+			VALUE: \count	 === 9726
+			VALUE: a.length	 === 9726
 			VALUE: \count <= a.length	 === true
 			VALUE: j == \count && 0 <= \count && \count <= a.length	 === true
 test/escTraceLoops/trace.java:197: 	UndefinedNullDeReference assertion: !(a != null) || a != null
-test/escTraceLoops/trace.java:197: 	LoopInvariant assertion: `conditionalResult_43
+test/escTraceLoops/trace.java:197: 	LoopInvariant assertion: `conditionalResult_39
 test/escTraceLoops/trace.java:198: 	//@ loop_decreases j;
-			VALUE: j	 === 25907
-test/escTraceLoops/trace.java:198: 	LoopDecreases assertion: _JML__tmp`46 < _JML__tmp`21
+			VALUE: j	 === 9726
+test/escTraceLoops/trace.java:198: 	LoopDecreases assertion: _JML__tmp`42 < _JML__tmp`19
 test/escTraceLoops/trace.java:198: Invalid assertion (LoopDecreases)
 
 Completed proof of trace.mforeach4(int[]) with prover !!!! - with warnings

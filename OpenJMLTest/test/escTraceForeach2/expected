@@ -38,50 +38,50 @@ test/escTraceLoops/trace.java:179: 	//@ loop_invariant j == \count && 0 <= \coun
 			VALUE: 0 <= \count	 === true
 			VALUE: j == \count && 0 <= \count	 === true
 			VALUE: \count	 === 0
-			VALUE: a.length	 === 26287
+			VALUE: a.length	 === 32280
 			VALUE: \count <= a.length	 === true
 			VALUE: j == \count && 0 <= \count && \count <= a.length	 === true
 test/escTraceLoops/trace.java:179: 	UndefinedNullDeReference assertion: !(a != null) || a != null
-test/escTraceLoops/trace.java:179: 	LoopInvariantBeforeLoop assertion: `conditionalResult_10
+test/escTraceLoops/trace.java:179: 	LoopInvariantBeforeLoop assertion: `conditionalResult_9
 test/escTraceLoops/trace.java:179: 	//@ loop_invariant j == \count && 0 <= \count && \count <= a.length;
-			VALUE: j	 === 26286
-			VALUE: \count	 === 26286
+			VALUE: j	 === 32279
+			VALUE: \count	 === 32279
 			VALUE: j == \count	 === true
 			VALUE: 0	 === 0
-			VALUE: \count	 === 26286
+			VALUE: \count	 === 32279
 			VALUE: 0 <= \count	 === true
 			VALUE: j == \count && 0 <= \count	 === true
-			VALUE: \count	 === 26286
-			VALUE: a.length	 === 26287
+			VALUE: \count	 === 32279
+			VALUE: a.length	 === 32280
 			VALUE: \count <= a.length	 === true
 			VALUE: j == \count && 0 <= \count && \count <= a.length	 === true
 test/escTraceLoops/trace.java:179: 	UndefinedNullDeReference assertion: !(a != null) || a != null
 test/escTraceLoops/trace.java:180: 	Loop test
-			VALUE: \count	 === 26286
-			VALUE: _JML__tmp`5	 === 26287
+			VALUE: \count	 === 32279
+			VALUE: _JML__tmp`5	 === 32280
 			VALUE: \count < _JML__tmp`5	 === true
 test/escTraceLoops/trace.java:181: 	j = j + j + 1
-			VALUE: j	 === 26286
-			VALUE: j	 === 26286
-			VALUE: j + j	 === 52572
+			VALUE: j	 === 32279
+			VALUE: j	 === 32279
+			VALUE: j + j	 === 64558
 			VALUE: 1	 === 1
-			VALUE: j + j + 1	 === 52573
-			VALUE: j = j + j + 1	 === 52573
-test/escTraceLoops/trace.java:181: 	ArithmeticOperationRange assertion: _JML__tmp`34 || (!(0 < _JML__tmp`31 && 0 < _JML__tmp`32) || _JML__tmp`31 <= 2147483647 - _JML__tmp`32)
-			VALUE: !(0 < _JML__tmp`31 && 0 < _JML__tmp`32) || _JML__tmp`31 <= 2147483647 - _JML__tmp`32	 === true
-test/escTraceLoops/trace.java:181: 	ArithmeticOperationRange assertion: _JML__tmp`36 || (!(_JML__tmp`31 < 0 && _JML__tmp`32 < 0) || -2147483648 - _JML__tmp`32 <= _JML__tmp`31)
-			VALUE: !(_JML__tmp`31 < 0 && _JML__tmp`32 < 0) || -2147483648 - _JML__tmp`32 <= _JML__tmp`31	 === true
-test/escTraceLoops/trace.java:181: 	ArithmeticOperationRange assertion: _JML__tmp`39 || (!(0 < _JML__tmp`37 && 0 < 1) || _JML__tmp`37 <= 2147483647 - 1)
-			VALUE: !(0 < _JML__tmp`37 && 0 < 1) || _JML__tmp`37 <= 2147483647 - 1	 === true
-test/escTraceLoops/trace.java:181: 	ArithmeticOperationRange assertion: _JML__tmp`41 || (!(_JML__tmp`37 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`37)
-			VALUE: !(_JML__tmp`37 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`37	 === true
+			VALUE: j + j + 1	 === 64559
+			VALUE: j = j + j + 1	 === 64559
+test/escTraceLoops/trace.java:181: 	ArithmeticOperationRange assertion: _JML__tmp`31 || (!(0 < _JML__tmp`28 && 0 < _JML__tmp`29) || _JML__tmp`28 <= 2147483647 - _JML__tmp`29)
+			VALUE: !(0 < _JML__tmp`28 && 0 < _JML__tmp`29) || _JML__tmp`28 <= 2147483647 - _JML__tmp`29	 === true
+test/escTraceLoops/trace.java:181: 	ArithmeticOperationRange assertion: _JML__tmp`33 || (!(_JML__tmp`28 < 0 && _JML__tmp`29 < 0) || -2147483648 - _JML__tmp`29 <= _JML__tmp`28)
+			VALUE: !(_JML__tmp`28 < 0 && _JML__tmp`29 < 0) || -2147483648 - _JML__tmp`29 <= _JML__tmp`28	 === true
+test/escTraceLoops/trace.java:181: 	ArithmeticOperationRange assertion: _JML__tmp`36 || (!(0 < _JML__tmp`34 && 0 < 1) || _JML__tmp`34 <= 2147483647 - 1)
+			VALUE: !(0 < _JML__tmp`34 && 0 < 1) || _JML__tmp`34 <= 2147483647 - 1	 === true
+test/escTraceLoops/trace.java:181: 	ArithmeticOperationRange assertion: _JML__tmp`38 || (!(_JML__tmp`34 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`34)
+			VALUE: !(_JML__tmp`34 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`34	 === true
 test/escTraceLoops/trace.java:179: 	//@ loop_invariant j == \count && 0 <= \count && \count <= a.length;
-			VALUE: j	 === 52573
-			VALUE: \count	 === 26287
+			VALUE: j	 === 64559
+			VALUE: \count	 === 32280
 			VALUE: j == \count	 === false
 			VALUE: j == \count && 0 <= \count	 === false
 			VALUE: j == \count && 0 <= \count && \count <= a.length	 === false
-test/escTraceLoops/trace.java:179: 	LoopInvariant assertion: `conditionalResult_48
+test/escTraceLoops/trace.java:179: 	LoopInvariant assertion: `conditionalResult_44
 test/escTraceLoops/trace.java:179: Invalid assertion (LoopInvariant)
 
 test/escTraceLoops/trace.java:181: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method mforeach2: overflow in int sum
@@ -106,37 +106,37 @@ test/escTraceLoops/trace.java:179: 	//@ loop_invariant j == \count && 0 <= \coun
 			VALUE: 0 <= \count	 === true
 			VALUE: j == \count && 0 <= \count	 === true
 			VALUE: \count	 === 0
-			VALUE: a.length	 === 2147483647
+			VALUE: a.length	 === 1073741825
 			VALUE: \count <= a.length	 === true
 			VALUE: j == \count && 0 <= \count && \count <= a.length	 === true
 test/escTraceLoops/trace.java:179: 	UndefinedNullDeReference assertion: !(a != null) || a != null
-test/escTraceLoops/trace.java:179: 	LoopInvariantBeforeLoop assertion: `conditionalResult_10
+test/escTraceLoops/trace.java:179: 	LoopInvariantBeforeLoop assertion: `conditionalResult_9
 test/escTraceLoops/trace.java:179: 	//@ loop_invariant j == \count && 0 <= \count && \count <= a.length;
-			VALUE: j	 === 2147483646
-			VALUE: \count	 === 2147483646
+			VALUE: j	 === 1073741824
+			VALUE: \count	 === 1073741824
 			VALUE: j == \count	 === true
 			VALUE: 0	 === 0
-			VALUE: \count	 === 2147483646
+			VALUE: \count	 === 1073741824
 			VALUE: 0 <= \count	 === true
 			VALUE: j == \count && 0 <= \count	 === true
-			VALUE: \count	 === 2147483646
-			VALUE: a.length	 === 2147483647
+			VALUE: \count	 === 1073741824
+			VALUE: a.length	 === 1073741825
 			VALUE: \count <= a.length	 === true
 			VALUE: j == \count && 0 <= \count && \count <= a.length	 === true
 test/escTraceLoops/trace.java:179: 	UndefinedNullDeReference assertion: !(a != null) || a != null
 test/escTraceLoops/trace.java:180: 	Loop test
-			VALUE: \count	 === 2147483646
-			VALUE: _JML__tmp`5	 === 2147483647
+			VALUE: \count	 === 1073741824
+			VALUE: _JML__tmp`5	 === 1073741825
 			VALUE: \count < _JML__tmp`5	 === true
 test/escTraceLoops/trace.java:181: 	j = j + j + 1
-			VALUE: j	 === 2147483646
-			VALUE: j	 === 2147483646
-			VALUE: j + j	 === (- 4)
+			VALUE: j	 === 1073741824
+			VALUE: j	 === 1073741824
+			VALUE: j + j	 === (- 2147483648)
 			VALUE: 1	 === 1
-			VALUE: j + j + 1	 === (- 3)
+			VALUE: j + j + 1	 === (- 2147483647)
 			VALUE: j = j + j + 1	 === 0
-test/escTraceLoops/trace.java:181: 	ArithmeticOperationRange assertion: _JML__tmp`34 || (!(0 < _JML__tmp`31 && 0 < _JML__tmp`32) || _JML__tmp`31 <= 2147483647 - _JML__tmp`32)
-			VALUE: !(0 < _JML__tmp`31 && 0 < _JML__tmp`32) || _JML__tmp`31 <= 2147483647 - _JML__tmp`32	 === false
+test/escTraceLoops/trace.java:181: 	ArithmeticOperationRange assertion: _JML__tmp`31 || (!(0 < _JML__tmp`28 && 0 < _JML__tmp`29) || _JML__tmp`28 <= 2147483647 - _JML__tmp`29)
+			VALUE: !(0 < _JML__tmp`28 && 0 < _JML__tmp`29) || _JML__tmp`28 <= 2147483647 - _JML__tmp`29	 === false
 test/escTraceLoops/trace.java:181: Invalid assertion (ArithmeticOperationRange)
 
 Completed proof of trace.mforeach2(int[]) with prover !!!! - with warnings

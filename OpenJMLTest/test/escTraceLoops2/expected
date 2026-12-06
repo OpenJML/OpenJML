@@ -30,7 +30,7 @@ test/escTraceLoops/trace.java:26: 	//@ loop_invariant j == i && 0 <= i && i <= k
 			VALUE: k	 === 5
 			VALUE: i <= k	 === true
 			VALUE: j == i && 0 <= i && i <= k	 === true
-test/escTraceLoops/trace.java:26: 	LoopInvariantBeforeLoop assertion: `conditionalResult_6
+test/escTraceLoops/trace.java:26: 	LoopInvariantBeforeLoop assertion: `conditionalResult_5
 test/escTraceLoops/trace.java:26: 	//@ loop_invariant j == i && 0 <= i && i <= k;
 			VALUE: j	 === 2
 			VALUE: i	 === 2
@@ -50,10 +50,10 @@ test/escTraceLoops/trace.java:27: 	Loop test
 test/escTraceLoops/trace.java:28: 	++j
 			VALUE: j	 === 2
 			VALUE: ++j	 === 3
-test/escTraceLoops/trace.java:28: 	ArithmeticOperationRange assertion: _JML__tmp`28 || (!(0 < _JML__tmp`26 && 0 < 1) || _JML__tmp`26 <= 2147483647 - 1)
-			VALUE: !(0 < _JML__tmp`26 && 0 < 1) || _JML__tmp`26 <= 2147483647 - 1	 === true
-test/escTraceLoops/trace.java:28: 	ArithmeticOperationRange assertion: _JML__tmp`30 || (!(_JML__tmp`26 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`26)
-			VALUE: !(_JML__tmp`26 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`26	 === true
+test/escTraceLoops/trace.java:28: 	ArithmeticOperationRange assertion: _JML__tmp`25 || (!(0 < _JML__tmp`23 && 0 < 1) || _JML__tmp`23 <= 2147483647 - 1)
+			VALUE: !(0 < _JML__tmp`23 && 0 < 1) || _JML__tmp`23 <= 2147483647 - 1	 === true
+test/escTraceLoops/trace.java:28: 	ArithmeticOperationRange assertion: _JML__tmp`27 || (!(_JML__tmp`23 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`23)
+			VALUE: !(_JML__tmp`23 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`23	 === true
 test/escTraceLoops/trace.java:29: 	if (j == 3) ...
 			VALUE: j	 === 3
 			VALUE: 3	 === 3

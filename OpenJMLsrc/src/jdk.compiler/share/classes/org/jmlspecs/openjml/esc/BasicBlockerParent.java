@@ -1177,6 +1177,9 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
     void pushMap() {}
     void popMap() {}
     
+    /** Records that 'copy' stands for 'original' in the basic block program; a no-op here */
+    protected void recordCopy(JCExpression original, JCExpression copy) {}
+
     // OK
     public void visitIf(JCIf that) {
         int pos = that.pos;
@@ -1191,6 +1194,7 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
         // Now make the then block
         T thenBlock = newBlock(THENSUFFIX,pos);
         JCExpression c = copier.copy(that.cond);
+        recordCopy(that.cond, c);
         addAssume(posc, Label.BRANCHT, c, thenBlock.statements);
         thenBlock.statements.add(that.thenpart);
         follows(thenBlock,afterIf);

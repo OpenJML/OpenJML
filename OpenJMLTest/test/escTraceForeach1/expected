@@ -41,7 +41,7 @@ test/escTraceLoops/trace.java:170: 	//@ loop_invariant j == 0 && 0 <= \count && 
 			VALUE: \count <= a.length	 === true
 			VALUE: j == 0 && 0 <= \count && \count <= a.length	 === true
 test/escTraceLoops/trace.java:170: 	UndefinedNullDeReference assertion: !(a != null) || a != null
-test/escTraceLoops/trace.java:170: 	LoopInvariantBeforeLoop assertion: `conditionalResult_10
+test/escTraceLoops/trace.java:170: 	LoopInvariantBeforeLoop assertion: `conditionalResult_9
 test/escTraceLoops/trace.java:170: 	//@ loop_invariant j == 0 && 0 <= \count && \count <= a.length;
 			VALUE: j	 === 0
 			VALUE: 0	 === 0
@@ -62,17 +62,17 @@ test/escTraceLoops/trace.java:171: 	Loop test
 test/escTraceLoops/trace.java:172: 	j += 1
 			VALUE: 1	 === 1
 			VALUE: j += 1	 === 1
-test/escTraceLoops/trace.java:172: 	ArithmeticOperationRange assertion: _JML__tmp`33 || (!(0 < _JML__tmp`31 && 0 < 1) || _JML__tmp`31 <= 2147483647 - 1)
-			VALUE: !(0 < _JML__tmp`31 && 0 < 1) || _JML__tmp`31 <= 2147483647 - 1	 === true
-test/escTraceLoops/trace.java:172: 	ArithmeticOperationRange assertion: _JML__tmp`35 || (!(_JML__tmp`31 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`31)
-			VALUE: !(_JML__tmp`31 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`31	 === true
+test/escTraceLoops/trace.java:172: 	ArithmeticOperationRange assertion: _JML__tmp`30 || (!(0 < _JML__tmp`28 && 0 < 1) || _JML__tmp`28 <= 2147483647 - 1)
+			VALUE: !(0 < _JML__tmp`28 && 0 < 1) || _JML__tmp`28 <= 2147483647 - 1	 === true
+test/escTraceLoops/trace.java:172: 	ArithmeticOperationRange assertion: _JML__tmp`32 || (!(_JML__tmp`28 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`28)
+			VALUE: !(_JML__tmp`28 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`28	 === true
 test/escTraceLoops/trace.java:170: 	//@ loop_invariant j == 0 && 0 <= \count && \count <= a.length;
 			VALUE: j	 === 1
 			VALUE: 0	 === 0
 			VALUE: j == 0	 === false
 			VALUE: j == 0 && 0 <= \count	 === false
 			VALUE: j == 0 && 0 <= \count && \count <= a.length	 === false
-test/escTraceLoops/trace.java:170: 	LoopInvariant assertion: `conditionalResult_42
+test/escTraceLoops/trace.java:170: 	LoopInvariant assertion: `conditionalResult_38
 test/escTraceLoops/trace.java:170: Invalid assertion (LoopInvariant)
 
 test/escTraceLoops/trace.java:174: verify: The prover cannot establish an assertion (Assert) in method mforeach1
@@ -101,7 +101,7 @@ test/escTraceLoops/trace.java:170: 	//@ loop_invariant j == 0 && 0 <= \count && 
 			VALUE: \count <= a.length	 === true
 			VALUE: j == 0 && 0 <= \count && \count <= a.length	 === true
 test/escTraceLoops/trace.java:170: 	UndefinedNullDeReference assertion: !(a != null) || a != null
-test/escTraceLoops/trace.java:170: 	LoopInvariantBeforeLoop assertion: `conditionalResult_10
+test/escTraceLoops/trace.java:170: 	LoopInvariantBeforeLoop assertion: `conditionalResult_9
 test/escTraceLoops/trace.java:170: 	//@ loop_invariant j == 0 && 0 <= \count && \count <= a.length;
 			VALUE: j	 === 0
 			VALUE: 0	 === 0
@@ -132,7 +132,7 @@ test/escTraceLoops/trace.java:170: 	//@ loop_invariant j == 0 && 0 <= \count && 
 			VALUE: \count <= a.length	 === true
 			VALUE: j == 0 && 0 <= \count && \count <= a.length	 === true
 test/escTraceLoops/trace.java:170: 	UndefinedNullDeReference assertion: !(a != null) || a != null
-test/escTraceLoops/trace.java:170: 	LoopInvariantAfterLoop assertion: `conditionalResult_26
+test/escTraceLoops/trace.java:170: 	LoopInvariantAfterLoop assertion: `conditionalResult_23
 test/escTraceLoops/trace.java:174: 	assert Assert j == a.length;
 			VALUE: j	 === 0
 			VALUE: a.length	 === 1

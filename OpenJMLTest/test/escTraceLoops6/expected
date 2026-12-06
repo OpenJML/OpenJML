@@ -34,7 +34,7 @@ test/escTraceLoops/trace.java:73: 	//@ loop_invariant j == i && 0 <= i && i <= k
 			VALUE: k	 === 5
 			VALUE: i <= k	 === true
 			VALUE: j == i && 0 <= i && i <= k	 === true
-test/escTraceLoops/trace.java:73: 	LoopInvariantBeforeLoop assertion: `conditionalResult_6
+test/escTraceLoops/trace.java:73: 	LoopInvariantBeforeLoop assertion: `conditionalResult_5
 test/escTraceLoops/trace.java:73: 	//@ loop_invariant j == i && 0 <= i && i <= k;
 			VALUE: j	 === 4
 			VALUE: i	 === 4
@@ -58,7 +58,7 @@ test/escTraceLoops/trace.java:75: 	Loop test
 			VALUE: i	 === 4
 			VALUE: k	 === 5
 			VALUE: i < k	 === true
-test/escTraceLoops/trace.java:1: 	LoopDecreasesNonNegative assertion: 0 <= _JML__tmp`17
+test/escTraceLoops/trace.java:1: 	LoopDecreasesNonNegative assertion: 0 <= _JML__tmp`15
 test/escTraceLoops/trace.java:74: Invalid assertion (LoopDecreasesNonNegative)
 
 Completed proof of trace.m6() with prover !!!! - with warnings
