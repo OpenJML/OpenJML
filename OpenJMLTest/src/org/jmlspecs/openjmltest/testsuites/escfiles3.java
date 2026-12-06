@@ -150,6 +150,11 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug969b() {
         helpEscSimple();
     }
+
+    @Test
+    public void gitbug1162() {
+        helpEscSimple();
+    }
     
     @Test
     public void gitbug971() {

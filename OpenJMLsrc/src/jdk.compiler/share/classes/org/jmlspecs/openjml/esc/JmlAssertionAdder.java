@@ -10587,8 +10587,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return startInvariants(csym, pos, true);
 	}
 
+	/** Source positions already warned about as recursive invariants, so each is reported once */
+	protected java.util.Set<String> recursiveInvariantWarnings = new HashSet<>();
+
 	/** Returns true if the invariants of csym are to be skipped: because they are in process, i.e. a
-	 * recursive cycle, which is warned about; or, if useCompleted, because they were already generated
+	 * recursive cycle, which is warned about once per position; or, if useCompleted, because they were already generated
 	 * since the last clearInvariants(). Otherwise marks csym as in process.
 	 */
 	protected boolean startInvariants(Symbol csym, DiagnosticPosition pos, boolean useCompleted) {
@@ -10596,24 +10599,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			return true; // skip processing
 		if (inProcessInvariants.add(csym))
 			return false; // ok to do processing
-		utils.warning(pos, "jml.recursive.invariants", csym.getQualifiedName());
-		MethodSymbol msym = null;
-		if (pos instanceof JCMethodInvocation) {
-			msym = (MethodSymbol) treeutils.getSym(((JCMethodInvocation) pos).meth);
-		} else if (pos instanceof JmlMethodDecl) {
-			msym = ((JmlMethodDecl) pos).sym;
-		}
+		// Skipping only this occurrence keeps the specs unchanged; marking the method helper
+		// instead was global and order-dependent (#1162)
+		if (recursiveInvariantWarnings.add(log.currentSourceFile() + ":" + pos.getPreferredPosition()))
+			utils.warning(pos, "jml.recursive.invariants", csym.getQualifiedName());
 		// utils.warning(pos, "jml.recursive.invariants", msym.toString());
 		// Utils.dumpStack();
-		if (msym != null) {
-			// We add helper to avoid further recursive loops; it is unsound, but we have
-			// already given the error message
-			utils.setHelper(msym);
-			if (!utils.isHelper(msym)) {
-				utils.warning("jml.internal",
-						"Internal problem: isHelper failed after adding HELPER annotation: " + msym);
-			}
-		}
 		return true; // skip processing
 	}
 
