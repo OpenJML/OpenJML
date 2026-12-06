@@ -550,4 +550,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1176() {
         helpEscSimple();
     }
+
+    // Generic method call as a statement, T fixed by a Class<T> argument, lambda argument (#1169)
+    @Test
+    public void gitbug1169() {
+        helpEscSimple();
+    }
 }
