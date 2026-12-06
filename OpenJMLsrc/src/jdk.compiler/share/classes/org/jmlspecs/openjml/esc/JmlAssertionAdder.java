@@ -749,8 +749,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 		exceptionSym = exceptionSymbols.get(methodDecl);
 		if (exceptionSym == null) {
-			JCVariableDecl d = treeutils.makeVarDef(syms.exceptionType, exceptionName, msym,
-					treeutils.makeNullLiteral(methodDecl.pos));
+			JCVariableDecl d = treeutils.makeVarDef(errorMayEscape(methodDecl) ? syms.throwableType : syms.exceptionType,
+					exceptionName, msym, treeutils.makeNullLiteral(methodDecl.pos));
 			exceptionSym = d.sym;
 			exceptionSymbols.put(methodDecl, exceptionSym);
 			currentStatements.add(d);
@@ -1249,7 +1249,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				JCCatch c;
 				{
 					// global catch block
-					JCVariableDecl ex = treeutils.makeVarDef(syms.exceptionType, names.fromString("_JML__ex"),
+					JCVariableDecl ex = treeutils.makeVarDef(syms.throwableType, names.fromString("_JML__ex"),
 							methodDecl.sym, methodDecl.pos);
 					ListBuffer<JCStatement> check2 = pushBlock();
 					addStat(treeutils.makeAssignStat(methodDecl.pos, treeutils.makeIdent(methodDecl.pos, exceptionSym),
@@ -1432,7 +1432,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			JCCatch c;
 			{
 				// global catch block
-				JCVariableDecl ex = treeutils.makeVarDef(syms.exceptionType, names.fromString("_JML__ex"),
+				JCVariableDecl ex = treeutils.makeVarDef(syms.throwableType, names.fromString("_JML__ex"),
 						methodDecl.sym, methodDecl.pos);
 				ListBuffer<JCStatement> check4 = pushBlock();
 				addStat(treeutils.makeAssignStat(methodDecl.pos, treeutils.makeIdent(methodDecl.pos, exceptionSym),
@@ -1582,7 +1582,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		    JCCatch c;
 		    {
 		        // global catch block
-		        JCVariableDecl ex = treeutils.makeVarDef(syms.exceptionType, names.fromString("_JML__ex"), methodDecl.sym,
+		        JCVariableDecl ex = treeutils.makeVarDef(syms.throwableType, names.fromString("_JML__ex"), methodDecl.sym,
 		                methodDecl.pos);
 		        ListBuffer<JCStatement> check6 = pushBlock();
 		        addStat(treeutils.makeAssignStat(methodDecl.pos, treeutils.makeIdent(methodDecl.pos, exceptionSym),
@@ -6054,6 +6054,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             currentEnv.currentReceiver = receiver;
             var saved = currentStatements;
             currentStatements = finalizeStats;
+            ListBuffer<JCStatement> check = pushBlock(); // the exit checks, skipped if an Error escapes (#1191)
             pushBlock();
             if (!isHelper(methodDecl.sym)) {
                 for (JCTree dd : classDecl.defs) { // FIXME - review isHelper here, and visibility
@@ -6146,6 +6147,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             if (esc) {
                 addInvariantsClauseItems(methodDecl, methodDecl.sym, receiver, true, false, true, false,
                         Label.INVARIANT_EXIT, utils.qualifiedMethodSig(methodDecl.sym) + " (invariants clause)");
+            }
+            JCBlock exitBlock = popBlock(methodDecl, check);
+            if (errorMayEscape(methodDecl)) {
+                JCExpression noError = treeutils.makeOr(methodDecl.pos, treeutils.makeEqObject(methodDecl.pos,
+                        treeutils.makeIdent(methodDecl.pos, exceptionSym), treeutils.nullLit), makeIsException(methodDecl.pos));
+                addStat(M.at(methodDecl.pos).If(noError, exitBlock, null));
+            } else {
+                currentStatements.addAll(exitBlock.stats);
             }
             currentStatements = saved;
         }
@@ -6712,8 +6721,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			pushBlock(finalizeStats);
 			noException = newTempIfNeeded(noException);
 			popBlock();
-			JCStatement ifstat = M.at(methodPos).If(noException, M.Block(0, ensuresStats.toList()),
-					M.Block(0, exsuresStats.toList()));
+			// JML does not constrain Errors (non-Exception throwables), so they skip the exceptional checks (#1191)
+			JCStatement exsures = M.Block(0, exsuresStats.toList());
+			if (errorMayEscape(methodDecl)) exsures = M.at(methodPos).If(makeIsException(methodDecl.pos), exsures, null);
+			JCStatement ifstat = M.at(methodPos).If(noException, M.Block(0, ensuresStats.toList()), exsures);
 			finalizeStats.add(ifstat);
 		}
 //		paramActuals_ = null;
@@ -6722,6 +6733,29 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		axiomBlock = null;
 		assumingPostConditions = true;
 		condition = savedCondition;
+	}
+
+	/** Whether an Error (a non-Exception throwable) may be the method's \exception (#1191): always in RAC; in ESC
+	 *  only through a throw statement in the body (callees' Errors are not modeled), so other methods' VCs are
+	 *  unchanged */
+	protected boolean errorMayEscape(JCMethodDecl md) {
+		if (rac) return true;
+		if (md == null || md.body == null) return false;
+		boolean[] found = { false };
+		new TreeScanner() {
+			@Override public void visitThrow(JCThrow t) {
+				if (t.expr.type != null && !types.isSubtype(types.erasure(t.expr.type), syms.exceptionType)) found[0] = true;
+			}
+			@Override public void visitClassDef(JCClassDecl t) {} // other methods' throws
+			@Override public void visitLambda(JCLambda t) {}
+		}.scan(md.body);
+		return found[0];
+	}
+
+	/** \exception instanceof Exception, i.e., false for an Error (#1191) */
+	protected JCExpression makeIsException(int pos) {
+		return M.at(pos).TypeTest(treeutils.makeIdent(pos, exceptionSym), treeutils.makeType(pos, syms.exceptionType))
+				.setType(syms.booleanType);
 	}
 
 	protected void addInstanceInitialization(Symbol methodSym) {
@@ -24828,8 +24862,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										null, msym);
 						methodDecl.isInitializer = true;
 
-						JCVariableDecl d = treeutils.makeVarDef(syms.exceptionType, exceptionName, msym,
-						        treeutils.makeNullLiteral(methodDecl.pos));
+						JCVariableDecl d = treeutils.makeVarDef(rac ? syms.throwableType : syms.exceptionType, exceptionName,
+						        msym, treeutils.makeNullLiteral(methodDecl.pos)); // an Error may escape (#1191)
 						exceptionSym = d.sym;
 						exceptionSymbols.put(methodDecl, exceptionSym);
 						currentStatements.add(d);
