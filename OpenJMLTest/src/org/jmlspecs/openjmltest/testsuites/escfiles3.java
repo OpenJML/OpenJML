@@ -526,4 +526,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1095() {
         helpEscSimple("--check-feasibility=none");
     }
+
+    // <clinit> diagnostics name the .java when the static_initializer clause is in a .jml (#1192)
+    @Test
+    public void gitbug1192() {
+        helpEscSimple();
+    }
 }
