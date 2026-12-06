@@ -1,0 +1,19 @@
+OUT:
+test/gitbug1151/A.java:15: verify: JML assertion is false
+        //@ check false; // reported
+            ^
+test/gitbug1151/A.java:12: verify: JML postcondition is false
+    public static int m3() {
+                      ^
+test/gitbug1151/A.java:11: verify: Associated declaration: test/gitbug1151/A.java:12:
+    //@ ensures \result == 1;
+        ^
+test/gitbug1151/A.java:22: verify: JML postcondition is false
+        m3();
+          ^
+test/gitbug1151/A.java:11: verify: Associated declaration: test/gitbug1151/A.java:22:
+    //@ ensures \result == 1;
+        ^
+END
+
+ERR:

@@ -2303,6 +2303,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	static Set<String> racMessages = new HashSet<String>();
 	static Set<String> escMessages = new HashSet<String>();
 
+	/** RAC: ghost locals whose initializer could not be translated; JML that uses them is skipped too (#1151) */
+	protected Set<Symbol> racUninitializedGhosts = new HashSet<>();
+
 	/**
 	 * Issues a diagnostic message (note) containing the message in the given
 	 * exception.
@@ -10863,6 +10866,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		try {
 			action.run();
             return currentStatements.toList();
+		} catch (JmlNotImplementedException e) {
+		    throw e; // reported by the enclosing clause (#1151)
 		} catch (Exception e) {
 		    utils.error("jml.internal","Exception while collecting stats");
 		    Utils.conditionalPrintStack(e);
@@ -18643,6 +18648,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			String message = "quantifier variable inside a \\old or \\pre expression: " + that.toString();
 			throw new JmlNotImplementedException.Quantifier(that, message);
 		}
+		if (rac && racUninitializedGhosts.contains(that.sym)) {
+			throw new JmlNotImplementedException(that, "ghost variable " + that.name + ", whose initializer is not implemented");
+		}
 		//System.out.println("VISITIDENT " + that + " " + oldenv + " " + translatingJML);
 		var sym = that.sym;
 		if (rac) sym = convertSymbol(that.sym);
@@ -22926,8 +22934,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				java.util.List<Bound> bounds = new java.util.LinkedList<Bound>();
 				JCExpression innerexpr = determineRacBounds(that.decls, that.range != null ? that.range : that.value, bounds);
 				if (innerexpr == null && rac) {
-					utils.warning(that, "rac.not.implemented.quantified");
-					return;
+					// Skip the enclosing clause; returning would leave a stale result (#1151)
+					throw new JmlNotImplementedException(that, "a quantified expression whose bounds cannot be determined");
 				}
 				// The accumulator variable
 				Type t = that.type;
@@ -24910,6 +24918,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     if (attr.isGhost(that.mods)) notImplemented("ghost declaration containing ", e, that.source());
                     else  notImplemented("declaration initialization containing ", e, that.source());
                     init = null;
+                    if (rac && statementStack.get(0) != null) racUninitializedGhosts.add(that.sym);
 				} catch (PropagatedException e) {
 					throw e;
 				} catch (Exception e) {

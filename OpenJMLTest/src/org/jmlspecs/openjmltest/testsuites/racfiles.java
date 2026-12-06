@@ -461,7 +461,7 @@ public class racfiles extends RacBase {
     }
 
     // Not supported by RAC: the range of the inner \exists gives no bound for z2 (the bound is in the body),
-    // so RAC warns and does not check the clause (cf. #1151); gitbug766a is the supported form
+    // so RAC notes that it does not check the clause (#1151); gitbug766a is the supported form
     @Test
     public void gitbug766() {
         helpCompileOnly();
@@ -777,5 +777,11 @@ public class racfiles extends RacBase {
     @Test
     public void gitbug1189() {
         helpRac("test/gitbug1189/A.java", "test/gitbug1189", "A");
+    }
+
+    // A quantifier RAC cannot bound skips its clause rather than taking a stale value (#1151)
+    @Test
+    public void gitbug1151() {
+        helpRac("test/gitbug1151/A.java", "test/gitbug1151", "A");
     }
 }
