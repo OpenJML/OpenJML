@@ -317,7 +317,9 @@ public class JmlOptions extends Options {
                 negate = false;
             }
             if (!hasEqual) {
-                if (o.enabledDefault != null) {
+                if (negate && o == JmlOption.SPLIT) {
+                    // --no-split takes no value (#1180)
+                } else if (o.enabledDefault != null) {
                     res = o.enabledDefault;
                 } else if (iter.hasNext()) {
                     res = iter.next();
