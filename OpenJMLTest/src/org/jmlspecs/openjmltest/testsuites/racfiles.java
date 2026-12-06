@@ -699,6 +699,18 @@ public class racfiles extends RacBase {
     }
 
     @Test
+    public void gitbug1156rac() {
+        // A pure constructor does not check its own class's static invariants, so <clinit> may call it (#1156)
+        helpCompileRun("R");
+    }
+
+    @Test
+    public void gitbug1156rac2() {
+        // A pure (here implicit) constructor does not check its class's non-null static fields (#1156)
+        helpCompileRun("DM");
+    }
+
+    @Test
     public void racInvariantAccess() {
         // Library invariants naming members inaccessible to the caller are not inlined by RAC
         helpCompileRun("Main");

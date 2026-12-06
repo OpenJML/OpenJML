@@ -1,2 +1,2 @@
---method=.*ParsePosition\.(ParsePosition|getIndex|setIndex|setErrorIndex|getErrorIndex|equals|hashCode)
+--method=.*ParsePosition\.(ParsePosition|getIndex|setIndex|setErrorIndex|getErrorIndex|equals|hashCode)|.*ParsePosition\.<clinit>
 --no-show-skipped
