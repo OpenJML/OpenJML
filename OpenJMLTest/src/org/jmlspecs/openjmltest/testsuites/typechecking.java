@@ -932,6 +932,39 @@ public class typechecking extends TCBase {
                         + "  second type: boolean",59);
     }
 
+    // #1101: a \let initializer may use ghost and model fields
+    @Test public void testLetGhost1() {
+        helpTCText("A.java","public class A { int f; //@ ghost int g; model int m; static ghost int s;\n"
+                + "//@ ensures (\\let int a = f; a == f);\n"
+                + "//@ ensures (\\let int b = g; b == g);\n"
+                + "//@ ensures (\\let int c = this.g; c == g);\n"
+                + "//@ ensures (\\let int d = m, int e = s; d == m && e == s);\n"
+                + "//@ pure\n"
+                + "void p() {} }"
+                );
+    }
+
+    @Test public void testLetGhost2() {
+        helpTCText("A.java","public class A { //@ ghost int g;\n"
+                + "void m() { //@ assert (\\let int z = g; z == g);\n"
+                + "//@ assert (\\forall int i; 0 <= i && i < 1; (\\let int w = g; w == g));\n"
+                + "}}"
+                );
+    }
+
+    @Test public void testLetGhost3() {
+        helpTCText("A.java","public class A { //@ ghost int g; invariant (\\let int k = g; k == g);\n }"
+                );
+    }
+
+    // #1101: a Java local still may not use a ghost field
+    @Test public void testLetGhost4() {
+        helpTCText("A.java","public class A { //@ ghost int g;\n"
+                + "void m() { int bad = g; }}"
+                ,"/A.java:2: error: cannot find symbol\n  symbol:   variable g\n  location: class A",22
+                );
+    }
+
 
     @Ignore  // FIXME - what is \same?
     @Test public void testSame() {
