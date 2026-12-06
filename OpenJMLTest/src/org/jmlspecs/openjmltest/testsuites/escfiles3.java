@@ -509,4 +509,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug774f() {
         helpEscSimple("--spec-math=safe");
     }
+
+    // z3-4.10.2 answers 'unknown' with an internal error as reason, and a model that is no counterexample (#870)
+    @Test
+    public void gitbug870() {
+        helpEscSimple("--prover=z3-4.10.2", "--check-feasibility=none");
+    }
 }

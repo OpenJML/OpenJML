@@ -792,19 +792,21 @@ public class MethodProverSMT {
                         } else if (unknownReason instanceof IResponse.IAttributeList) {
                             IResponse.IAttributeList attrList = (IResponse.IAttributeList)unknownReason;
                             IAttributeValue value = attrList.attributes().get(0).attrValue();
-                            if (value.toString().contains("incomplete")) { // FIXME - this might be solver-specific
-                                // continue on
-                            } else if (value.toString().equals("ok")) { // FIXME - this might be only Z3
-                                    // continue on
+                            String reason = smt.smtConfig.defaultPrinter.toString(value).replace("\"", "");
+                            String lcReason = reason.toLowerCase();
+                            if (lcReason.contains("incomplete") || lcReason.equals("ok") || lcReason.equals("unknown")) { // FIXME - this might be solver-specific
+                                // The search was incomplete: the model may still be a counterexample
+                            } else if (lcReason.contains("timeout")) {
+                                utils.verify(methodDecl,"esc.resourceout",": Aborted proof: " + reason);
+                                if (!haveFailedAssertion) proofResult = factory.makeProverResult(methodDecl,proverToUse,IProverResult.TIMEOUT,start);
+                                break b;
                             } else {
-                                String msg = "Aborted proof: " + smt.smtConfig.defaultPrinter.toString(value);
-                                unknownReason = smt.smtConfig.responseFactory.error(msg);
-                                boolean timeout = msg.contains("timeout");
-                                if (timeout) {
-                                	utils.verify(methodDecl,"esc.resourceout",": " + msg);
-                                	if (!haveFailedAssertion) proofResult = factory.makeProverResult(methodDecl,proverToUse,IProverResult.TIMEOUT,start);
-                                    break b;
+                                // The prover failed (e.g. an internal error, #870): any model it offers is no counterexample
+                                if (!haveFailedAssertion) {
+                                    utils.verify(methodDecl,"esc.unknown.reason",reason,"method " + utils.qualifiedName(methodDecl.sym));
+                                    proofResult = factory.makeProverResult(methodDecl,proverToUse,IProverResult.UNKNOWN,start);
                                 }
+                                break b;
                             }
                         } else {
                             // Unexpected result
