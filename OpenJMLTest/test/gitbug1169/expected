@@ -1,0 +1,19 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Executable
+Starting proof of TestJava.Executable.execute() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.Executable.execute() with prover !!!! - no warnings
+Completed proving methods in TestJava.Executable
+Starting proof of TestJava.<T>assertThrows(Class<T>,TestJava.Executable) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.<T>assertThrows(Class<T>,TestJava.Executable) with prover !!!! - no warnings
+Starting proof of TestJava.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.m() with prover !!!! - no warnings
+Completed proving methods in TestJava
