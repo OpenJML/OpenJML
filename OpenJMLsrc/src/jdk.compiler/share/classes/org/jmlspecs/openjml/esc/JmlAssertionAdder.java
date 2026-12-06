@@ -414,7 +414,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	/** A counter that ensures unique variable names (within a method body). */
 	protected int uniqueCount = 0;
-	public int nextUnique() { if (uniqueCount == uniqueCountCheck) Utils.dumpStack("TMP UNIQUE " + uniqueCount); return uniqueCount++; }
+	public int nextUnique() {
+		if (uniqueCount == uniqueCountCheck) Utils.dumpStack("TMP UNIQUE " + uniqueCount);
+		return uniqueCount++;
+	}
 
 	public boolean useBV;
 	/** Whether \string is translated with the SMT Strings theory (#1043) */

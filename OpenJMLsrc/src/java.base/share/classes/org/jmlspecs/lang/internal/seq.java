@@ -17,7 +17,11 @@ public class seq<T> implements IJmlPrimitiveType, IJmlIntArrayLike {
     
     static public <T> seq<T> empty() { return new seq<T>(); }
 
-    static public seq<Integer> of(int[] t) { var al = new ArrayList<Integer>(); for (int k=0; k<t.length; k++) al.add(t[k]); return new seq<Integer>(al); }
+    static public seq<Integer> of(int[] t) {
+        var al = new ArrayList<Integer>();
+        for (int k=0; k<t.length; k++) al.add(t[k]);
+        return new seq<Integer>(al);
+    }
     
     @SuppressWarnings("unchecked")
     static public <T> seq<T> of(T ... data) { 
