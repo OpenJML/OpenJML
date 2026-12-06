@@ -226,6 +226,9 @@ public class JmlParser extends JavacParser {
     }
 
     /** Returns the scanner being used by the parser */
+    /** The throws clause keyword, a Java keyword token rather than an identifier */
+    public static final String throwsID = "throws";
+
     public JmlScanner getScanner() {
         return S;
     }
@@ -1251,6 +1254,7 @@ public class JmlParser extends JavacParser {
      * method specs, after any modifiers */
     protected boolean startOfMethodSpecs(Token possibleKeyword) {
         if (!(S.jml())) return false;
+        if (possibleKeyword.kind == TokenKind.THROWS) return true; // the throws clause, a synonym of signals
         if (possibleKeyword.kind == TokenKind.IDENTIFIER) {
             if (possibleKeyword.name().toString().equals("code")) return true;
             IJmlClauseKind ext = extensions.findKeyword(possibleKeyword);
@@ -1324,6 +1328,9 @@ public class JmlParser extends JavacParser {
             // Look up the keyword
             if (S.jml() && token.kind == TokenKind.IDENTIFIER) {
                 id = token.name().toString();
+                ct = extensions.findTM(id);
+            } else if (S.jml() && token.kind == TokenKind.THROWS) {
+                id = throwsID;
                 ct = extensions.findTM(id);
             }
             if (ct != null) {
@@ -1773,6 +1780,7 @@ public class JmlParser extends JavacParser {
         int pos = pos();
         int lastPos = Position.NOPOS;
         while ((c = parseSpecificationCase(mods, false)) != null) {
+            checkAlso(c, cases);
             cases.append(c);
             lastPos = getEndPos(c);
             mods = modifiersOpt();
@@ -1805,6 +1813,7 @@ public class JmlParser extends JavacParser {
             mods = modifiersOpt();
             cases = new ListBuffer<JmlSpecificationCase>();
             while ((c = parseSpecificationCase(mods, false)) != null) {
+                checkAlso(c, cases);
                 cases.append(c);
                 lastPos = getEndPos(c);
                 mods = modifiersOpt();
@@ -1822,6 +1831,7 @@ public class JmlParser extends JavacParser {
             mods = modifiersOpt();
             cases = new ListBuffer<JmlSpecificationCase>();
             while ((c = parseSpecificationCase(mods, true)) != null) {
+                checkAlso(c, cases);
                 cases.append(c);
                 lastPos = getEndPos(c);
                 mods = modifiersOpt();
@@ -1868,7 +1878,21 @@ public class JmlParser extends JavacParser {
 
     // [ also ] [ modifiers ] [ | behavior | normal_behavior |
     // exceptional_behavior ] [ clause ]*
+    /** Warns if a specification case that follows another does not begin with also */
+    private void checkAlso(JmlSpecificationCase c, ListBuffer<JmlSpecificationCase> previous) {
+        if (!previous.isEmpty() && c.also == null) {
+            utils.warning(c.pos, "jml.message", "A specification case following another should begin with 'also'");
+        }
+    }
+
+    /** True when the next specification case parsed is an alternative within a {| |} group */
+    private boolean inSpecGroup = false;
+
     public JmlSpecificationCase parseSpecificationCase(JCModifiers mods, boolean exampleSection) {
+        // An alternative in a {| |} group only nests clauses within the enclosing case, which carries
+        // any behavior keyword, modifiers and code token
+        boolean nested = inSpecGroup;
+        inSpecGroup = false;
         IJmlClauseKind also = null;
         int alsoPos = Position.NOPOS;
         IJmlClauseKind ext = methodSpecKeyword();
@@ -1897,9 +1921,25 @@ public class JmlParser extends JavacParser {
             ext = methodSpecKeywordS();
         }
 
+        if (nested) {
+            if (!isNone(mods)) {
+                utils.error(mods, "jml.message", "A specification case nested within {| |} may not have modifiers");
+                mods = null;
+            }
+            if (code) {
+                utils.error(codePos, "jml.message", "A specification case nested within {| |} may not have a code token");
+                code = false;
+            }
+            if (ext == behaviorClause || ext == normalBehaviorClause || ext == exceptionalBehaviorClause
+                    || ext == exampleClause || ext == normalExampleClause || ext == exceptionalExampleClause || ext == modelprogramClause) {
+                utils.error(pos(), "jml.message", "A specification case nested within {| |} may not have a behavior keyword");
+                nextToken();
+                ext = null;
+            }
+        }
         int pos = pos();
         if (ext == behaviorClause || ext == normalBehaviorClause || ext == exceptionalBehaviorClause
-                || (ext == abruptBehaviorClause || inModelProgram))
+                || inModelProgram)
         {
             if (exampleSection) {
                 utils.warning(pos(), "jml.example.keyword", "must not",
@@ -2031,6 +2071,7 @@ public class JmlParser extends JavacParser {
         ListBuffer<JmlSpecificationCase> list = new ListBuffer<JmlSpecificationCase>();
         nextToken();
         do {
+            inSpecGroup = true;
             JmlSpecificationCase g = parseSpecificationCase(null, false);
             if (g == null) {
                 // Empty specification group
@@ -2071,6 +2112,7 @@ public class JmlParser extends JavacParser {
         JmlMethodClause res = null;
         String keyword = null;
         if (token().kind == IDENTIFIER) keyword = token().name().toString();
+        else if (token().kind == TokenKind.THROWS) keyword = throwsID; // the Java keyword, as a JML clause keyword
         if (keyword != null) {
             IJmlClauseKind clauseType = extensions.findTM(keyword);
             if (clauseType == org.jmlspecs.openjml.ext.MethodExprClauseExtensions.behaviorsClauseKind) return null; // 'behaviors' clauses not allowed in specification cases

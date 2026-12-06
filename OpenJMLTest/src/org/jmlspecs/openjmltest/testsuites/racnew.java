@@ -4246,17 +4246,19 @@ public class racnew extends RacBase {
                 package tt;
                 public class TestJava {
                   public static void main(String ... args) {
-                    //@ refining
-                    //@   returns true;
-                    //@   continues false;
-                    //@   breaks true;
-                    {}
+                    while (true) {
+                      //@ refining
+                      //@   returns true;
+                      //@   throws true;
+                      //@   continues false;
+                      //@   breaks true;
+                      {}
+                      break;
+                    }
                   }
                 }
                 """
-                ,"/tt/TestJava.java:5: warning: Not implemented for runtime assertion checking: returns clause", 11
-                ,"/tt/TestJava.java:6: warning: Not implemented for runtime assertion checking: continues clause", 11
-                ,"/tt/TestJava.java:7: warning: Not implemented for runtime assertion checking: breaks clause", 11
+                ,"/tt/TestJava.java:6: warning: Not implemented for runtime assertion checking: refining statement specification", 13
                 );
         
     }

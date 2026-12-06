@@ -2038,16 +2038,18 @@ public class typechecking extends TCBase {
                 """
                 public class TestJava {
                   public static void m1() {
-                    //@ refining
-                    //@   returns 0;
-                    //@   continues "";
-                    //@   breaks true;
-                    {}
+                    while (true) {
+                      //@ refining
+                      //@   returns 0;
+                      //@   continues "";
+                      //@   breaks true;
+                      {}
+                    }
                   }
                 }
                 """
-                ,"/TestJava.java:4: error: incompatible types: int cannot be converted to boolean", 19
-                ,"/TestJava.java:5: error: incompatible types: java.lang.String cannot be converted to boolean", 21
+                ,"/TestJava.java:5: error: incompatible types: int cannot be converted to boolean", 21
+                ,"/TestJava.java:6: error: incompatible types: java.lang.String cannot be converted to boolean", 23
                 );
         
     }

@@ -2562,6 +2562,8 @@ public class JmlTree {
 
         public JCTree.JCExpression expression;
         public JCTree.JCExpression exception; // just for clauses with 'else' suffixes
+        /*@ nullable */ public JCTree.JCIdent label; // target label of a breaks or continues clause; never attributed
+        /*@ nullable */ public JCTree target; // the statement a breaks or continues clause refers to; set by attribution
 
         /** The constructor for the AST node - but use the factory to get new nodes, not this */
         protected JmlMethodClauseExpr(int pos, String keyword, IJmlClauseKind clauseType, JCTree.JCExpression expression) {

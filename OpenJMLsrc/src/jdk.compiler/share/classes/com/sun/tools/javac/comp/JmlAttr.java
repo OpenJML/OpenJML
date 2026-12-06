@@ -4565,6 +4565,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 toRemove = null;
                 for (JmlMethodClause c: tree.clauses) {
                     jmlenv.currentClauseKind = c.clauseKind;
+                    jmlenv.currentClause = c;
                     c.accept(this);
                 }
                 if (toRemove != null) {
@@ -4981,12 +4982,79 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             if (tree.statementSpecs != null) {
                 Env<AttrContext> localEnv = localEnv(env,tree);
             	attribStat(tree.statementSpecs,localEnv);
+            	checkBlockExitClauses(tree.statementSpecs);
+            	if (utils.rac) utils.notImplemented(tree.statementSpecs, "refining statement specification"); // cf. #867
             }
+            checkNoYieldExit(tree);
         } finally {
             isRefining = saved;
         }
         jmlenv = jmlenv.pop();
         jmlresolve.setAllowJML(prevAllowJML);
+    }
+    
+    /** The keyword of the current clause as written in the source, if known, else its canonical keyword */
+    public String currentClauseKeyword() {
+        var c = jmlenv.currentClause;
+        return c != null && c.clauseKind == jmlenv.currentClauseKind ? c.keyword : jmlenv.currentClauseKind.keyword();
+    }
+    
+    /** Checks the returns, throws (signals), breaks and continues clauses of a refining specification (cf. #867):
+     * normal_behavior allows none of them, exceptional_behavior only throws; at most one returns and one throws clause per case, and one breaks and one continues
+     * clause per target. Under ESC, reports these clauses as not implemented. */
+    protected void checkBlockExitClauses(JmlMethodSpecs specs) {
+        for (JmlSpecificationCase c: specs.cases) checkBlockExitClauses(c.clauses, c.token, new java.util.HashMap<>());
+    }
+    
+    // 'behavior' is the case's behavior keyword (null if lightweight);
+    // 'seen' maps a clause kind (with its target, for breaks and continues) to the first such clause on this path
+    private void checkBlockExitClauses(List<JmlMethodClause> clauses, IJmlClauseKind behavior, java.util.Map<Object,JmlMethodClause> seen) {
+        for (JmlMethodClause cl: clauses) {
+            var kind = cl.clauseKind;
+            if (cl instanceof JmlMethodClauseGroup g) {
+                for (JmlSpecificationCase c: g.cases) {
+                    checkBlockExitClauses(c.clauses, behavior, new java.util.HashMap<>(seen)); // nested cases have no keyword of their own
+                }
+                continue;
+            }
+            Object key;
+            if (kind == returnsClauseKind || kind == signalsClauseKind) {
+                key = kind;
+            } else if (kind == breaksClauseKind || kind == continuesClauseKind) {
+                var target = ((JmlMethodClauseExpr)cl).target;
+                if (target == null) continue; // error already reported
+                key = java.util.List.of(kind, target);
+            } else {
+                continue;
+            }
+            boolean allowed = behavior == null || behavior == behaviorClause
+                    || (kind == signalsClauseKind && behavior == exceptionalBehaviorClause);
+            if (!allowed) {
+                utils.error(cl, "jml.message", "A " + cl.keyword + " clause is not permitted in a " + behavior.keyword() + " specification case");
+                continue;
+            }
+            if (utils.esc) utils.notImplemented(cl, cl.keyword + " clause in a refining specification");
+            if (seen.putIfAbsent(key, cl) != null) {
+                utils.error(cl, "jml.message", "A refining specification case may have at most one " + cl.keyword + " clause"
+                        + (key instanceof java.util.List ? " for each target" : ""));
+            }
+        }
+    }
+    
+    /** A yield that leaves a refining statement is not supported (#1182). */
+    protected void checkNoYieldExit(JmlStatementSpec tree) {
+        new org.jmlspecs.openjml.visitors.JmlTreeScanner() {
+            java.util.Set<JCTree> inner = new java.util.HashSet<>();
+            @Override public void visitSwitchExpression(JCSwitchExpression t) { inner.add(t); super.visitSwitchExpression(t); }
+            @Override public void visitYield(JCYield t) {
+                if (t.target != null && !inner.contains(t.target)) {
+                    utils.error(t, "jml.message", "A yield statement may not leave a refining statement");
+                }
+                super.visitYield(t);
+            }
+            @Override public void visitLambda(JCLambda t) {}
+            @Override public void visitClassDef(JCClassDecl t) {}
+        }.scan(tree.statements);
     }
     
     /** This handles JML declarations (method and ghost fields, methods, types) */
@@ -9578,6 +9646,10 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         //@ nullable
         public JmlMethodDecl enclosingMethodDecl = null;
         
+        /** The method spec clause being attributed, for its keyword as written (e.g. throws or signals) */
+        //@ nullable
+        public JmlMethodClause currentClause = null;
+        
     	public JmlEnv() {
     		previous = null;
     		currentLabel = null;
@@ -9596,6 +9668,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     		currentLabel = e.currentLabel;
     		currentOldLabel = e.currentOldLabel;
     		currentClauseKind = e.currentClauseKind;
+    		currentClause = e.currentClause;
     		inPureEnvironment = e.inPureEnvironment;
     		inExpressionScope = e.inExpressionScope;
     		inRefinementSpec = e.inRefinementSpec;

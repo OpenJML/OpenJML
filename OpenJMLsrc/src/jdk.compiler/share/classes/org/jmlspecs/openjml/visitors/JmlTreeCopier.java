@@ -395,6 +395,7 @@ public class JmlTreeCopier extends TreeCopier<Void> implements JmlTreeVisitor<JC
                 that.clauseKind,
                 copy(that.expression,p));
         copy.exception = copy(that.exception);
+        copy.label = copy(that.label);
         copy.sourcefile = that.sourcefile;
         copy.type = that.type;
         copyEndPos(copy,that,copy.sourcefile);
