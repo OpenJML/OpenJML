@@ -23,7 +23,7 @@ test/escTraceLoops/trace.java:16: 	//@ loop_invariant j == i && 0 <= i && i <= k
 			VALUE: j == i	 === false
 			VALUE: j == i && 0 <= i	 === false
 			VALUE: j == i && 0 <= i && i <= k	 === false
-test/escTraceLoops/trace.java:16: 	LoopInvariantBeforeLoop assertion: `conditionalResult_6
+test/escTraceLoops/trace.java:16: 	LoopInvariantBeforeLoop assertion: `conditionalResult_5
 test/escTraceLoops/trace.java:16: Invalid assertion (LoopInvariantBeforeLoop)
 
 Completed proof of trace.m1() with prover !!!! - with warnings

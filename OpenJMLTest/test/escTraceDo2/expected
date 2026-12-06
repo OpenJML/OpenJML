@@ -42,7 +42,7 @@ test/escTraceLoops/trace.java:150: 	//@ loop_invariant j == 2 * i && 0 <= i && i
 			VALUE: k	 === 5
 			VALUE: i < k	 === true
 			VALUE: j == 2 * i && 0 <= i && i < k	 === true
-test/escTraceLoops/trace.java:150: 	LoopInvariantBeforeLoop assertion: `conditionalResult_7
+test/escTraceLoops/trace.java:150: 	LoopInvariantBeforeLoop assertion: `conditionalResult_6
 test/escTraceLoops/trace.java:150: 	//@ loop_invariant j == 2 * i && 0 <= i && i < k;
 			VALUE: j	 === 6
 			VALUE: 2	 === 2
@@ -60,17 +60,17 @@ test/escTraceLoops/trace.java:150: 	//@ loop_invariant j == 2 * i && 0 <= i && i
 test/escTraceLoops/trace.java:152: 	j += 3
 			VALUE: 3	 === 3
 			VALUE: j += 3	 === 9
-test/escTraceLoops/trace.java:152: 	ArithmeticOperationRange assertion: _JML__tmp`28 || (!(0 < _JML__tmp`26 && 0 < 3) || _JML__tmp`26 <= 2147483647 - 3)
-			VALUE: !(0 < _JML__tmp`26 && 0 < 3) || _JML__tmp`26 <= 2147483647 - 3	 === true
-test/escTraceLoops/trace.java:152: 	ArithmeticOperationRange assertion: _JML__tmp`30 || (!(_JML__tmp`26 < 0 && 3 < 0) || -2147483648 - 3 <= _JML__tmp`26)
-			VALUE: !(_JML__tmp`26 < 0 && 3 < 0) || -2147483648 - 3 <= _JML__tmp`26	 === true
+test/escTraceLoops/trace.java:152: 	ArithmeticOperationRange assertion: _JML__tmp`26 || (!(0 < _JML__tmp`24 && 0 < 3) || _JML__tmp`24 <= 2147483647 - 3)
+			VALUE: !(0 < _JML__tmp`24 && 0 < 3) || _JML__tmp`24 <= 2147483647 - 3	 === true
+test/escTraceLoops/trace.java:152: 	ArithmeticOperationRange assertion: _JML__tmp`28 || (!(_JML__tmp`24 < 0 && 3 < 0) || -2147483648 - 3 <= _JML__tmp`24)
+			VALUE: !(_JML__tmp`24 < 0 && 3 < 0) || -2147483648 - 3 <= _JML__tmp`24	 === true
 test/escTraceLoops/trace.java:153: 	++i
 			VALUE: i	 === 3
 			VALUE: ++i	 === 4
-test/escTraceLoops/trace.java:153: 	ArithmeticOperationRange assertion: _JML__tmp`36 || (!(0 < _JML__tmp`34 && 0 < 1) || _JML__tmp`34 <= 2147483647 - 1)
-			VALUE: !(0 < _JML__tmp`34 && 0 < 1) || _JML__tmp`34 <= 2147483647 - 1	 === true
-test/escTraceLoops/trace.java:153: 	ArithmeticOperationRange assertion: _JML__tmp`38 || (!(_JML__tmp`34 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`34)
-			VALUE: !(_JML__tmp`34 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`34	 === true
+test/escTraceLoops/trace.java:153: 	ArithmeticOperationRange assertion: _JML__tmp`34 || (!(0 < _JML__tmp`32 && 0 < 1) || _JML__tmp`32 <= 2147483647 - 1)
+			VALUE: !(0 < _JML__tmp`32 && 0 < 1) || _JML__tmp`32 <= 2147483647 - 1	 === true
+test/escTraceLoops/trace.java:153: 	ArithmeticOperationRange assertion: _JML__tmp`36 || (!(_JML__tmp`32 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`32)
+			VALUE: !(_JML__tmp`32 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`32	 === true
 test/escTraceLoops/trace.java:154: 	Loop test
 			VALUE: i	 === 4
 			VALUE: k	 === 5
@@ -84,7 +84,7 @@ test/escTraceLoops/trace.java:150: 	//@ loop_invariant j == 2 * i && 0 <= i && i
 			VALUE: j == 2 * i	 === false
 			VALUE: j == 2 * i && 0 <= i	 === false
 			VALUE: j == 2 * i && 0 <= i && i < k	 === false
-test/escTraceLoops/trace.java:150: 	LoopInvariant assertion: `conditionalResult_56
+test/escTraceLoops/trace.java:150: 	LoopInvariant assertion: `conditionalResult_52
 test/escTraceLoops/trace.java:150: Invalid assertion (LoopInvariant)
 
 test/escTraceLoops/trace.java:150: verify: The prover cannot establish an assertion (LoopInvariantAfterLoop) in method mdo2
@@ -116,7 +116,7 @@ test/escTraceLoops/trace.java:150: 	//@ loop_invariant j == 2 * i && 0 <= i && i
 			VALUE: k	 === 5
 			VALUE: i < k	 === true
 			VALUE: j == 2 * i && 0 <= i && i < k	 === true
-test/escTraceLoops/trace.java:150: 	LoopInvariantBeforeLoop assertion: `conditionalResult_7
+test/escTraceLoops/trace.java:150: 	LoopInvariantBeforeLoop assertion: `conditionalResult_6
 test/escTraceLoops/trace.java:150: 	//@ loop_invariant j == 2 * i && 0 <= i && i < k;
 			VALUE: j	 === 8
 			VALUE: 2	 === 2
@@ -134,17 +134,17 @@ test/escTraceLoops/trace.java:150: 	//@ loop_invariant j == 2 * i && 0 <= i && i
 test/escTraceLoops/trace.java:152: 	j += 3
 			VALUE: 3	 === 3
 			VALUE: j += 3	 === 11
-test/escTraceLoops/trace.java:152: 	ArithmeticOperationRange assertion: _JML__tmp`28 || (!(0 < _JML__tmp`26 && 0 < 3) || _JML__tmp`26 <= 2147483647 - 3)
-			VALUE: !(0 < _JML__tmp`26 && 0 < 3) || _JML__tmp`26 <= 2147483647 - 3	 === true
-test/escTraceLoops/trace.java:152: 	ArithmeticOperationRange assertion: _JML__tmp`30 || (!(_JML__tmp`26 < 0 && 3 < 0) || -2147483648 - 3 <= _JML__tmp`26)
-			VALUE: !(_JML__tmp`26 < 0 && 3 < 0) || -2147483648 - 3 <= _JML__tmp`26	 === true
+test/escTraceLoops/trace.java:152: 	ArithmeticOperationRange assertion: _JML__tmp`26 || (!(0 < _JML__tmp`24 && 0 < 3) || _JML__tmp`24 <= 2147483647 - 3)
+			VALUE: !(0 < _JML__tmp`24 && 0 < 3) || _JML__tmp`24 <= 2147483647 - 3	 === true
+test/escTraceLoops/trace.java:152: 	ArithmeticOperationRange assertion: _JML__tmp`28 || (!(_JML__tmp`24 < 0 && 3 < 0) || -2147483648 - 3 <= _JML__tmp`24)
+			VALUE: !(_JML__tmp`24 < 0 && 3 < 0) || -2147483648 - 3 <= _JML__tmp`24	 === true
 test/escTraceLoops/trace.java:153: 	++i
 			VALUE: i	 === 4
 			VALUE: ++i	 === 5
-test/escTraceLoops/trace.java:153: 	ArithmeticOperationRange assertion: _JML__tmp`36 || (!(0 < _JML__tmp`34 && 0 < 1) || _JML__tmp`34 <= 2147483647 - 1)
-			VALUE: !(0 < _JML__tmp`34 && 0 < 1) || _JML__tmp`34 <= 2147483647 - 1	 === true
-test/escTraceLoops/trace.java:153: 	ArithmeticOperationRange assertion: _JML__tmp`38 || (!(_JML__tmp`34 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`34)
-			VALUE: !(_JML__tmp`34 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`34	 === true
+test/escTraceLoops/trace.java:153: 	ArithmeticOperationRange assertion: _JML__tmp`34 || (!(0 < _JML__tmp`32 && 0 < 1) || _JML__tmp`32 <= 2147483647 - 1)
+			VALUE: !(0 < _JML__tmp`32 && 0 < 1) || _JML__tmp`32 <= 2147483647 - 1	 === true
+test/escTraceLoops/trace.java:153: 	ArithmeticOperationRange assertion: _JML__tmp`36 || (!(_JML__tmp`32 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`32)
+			VALUE: !(_JML__tmp`32 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`32	 === true
 test/escTraceLoops/trace.java:154: 	Loop test
 			VALUE: i	 === 5
 			VALUE: k	 === 5
@@ -158,7 +158,7 @@ test/escTraceLoops/trace.java:150: 	//@ loop_invariant j == 2 * i && 0 <= i && i
 			VALUE: j == 2 * i	 === false
 			VALUE: j == 2 * i && 0 <= i	 === false
 			VALUE: j == 2 * i && 0 <= i && i < k	 === false
-test/escTraceLoops/trace.java:150: 	LoopInvariantAfterLoop assertion: `conditionalResult_49
+test/escTraceLoops/trace.java:150: 	LoopInvariantAfterLoop assertion: `conditionalResult_46
 test/escTraceLoops/trace.java:150: Invalid assertion (LoopInvariantAfterLoop)
 
 Completed proof of trace.mdo2() with prover !!!! - with warnings
