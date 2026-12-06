@@ -1,0 +1,15 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.mif(int) with prover !!!!
+Feasibility check - at then branch : infeasible
+test/infeasibleResult/Test.java:8: verify: There is no feasible path to program point at then branch in method Test.mif(int)
+        if (i < 0) { j = 1; } // then branch infeasible
+                   ^
+Completed proof of Test.mif(int) with prover !!!! - INFEASIBLE
+Starting proof of Test.mok(int) with prover !!!!
+Feasibility check - at then branch : OK
+Feasibility check - at else branch : OK
+Completed proof of Test.mok(int) with prover !!!! - no warnings
+Completed proving methods in Test
+1 verification failure

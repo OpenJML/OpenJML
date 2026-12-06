@@ -1410,10 +1410,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			JCBlock newMainBody = popBlock(methodDecl.body == null ? methodDecl : methodDecl.body, check);
 
 			if (esc && feasibilityContains(Strings.feas_exit)) {
-				String vv = JmlOption.SPLIT.value(context);
-				if (vv == null || vv.isEmpty() || vv.endsWith("->")) {
-					addFeasibilityCheck(endpos(methodDecl), outerFinalizeStats, Strings.atExitFeasCheckDescription);
-				}
+				addFeasibilityCheck(endpos(methodDecl), outerFinalizeStats, Strings.atExitFeasCheckDescription);
 			}
 
 			// The outerTryStatement just has a finally clause in which the
@@ -2583,9 +2580,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	public static boolean useAssertCount = true;
 
+    /** True while translating code synthesized to throw an implicit exception; such code gets no
+     *  feasibility checks, since whether it is reachable says nothing about dead user code */
+    protected boolean noFeasibilityChecks = false;
+
 	/** Creates a statement at which we can check feasibility */
 	protected void addFeasibilityCheck(DiagnosticPosition item, ListBuffer<JCStatement> list, String description) {
-		if (!esc) return;
+		if (!esc || noFeasibilityChecks) return;
 		// We create feasibility check points by adding assertions of the
 		// form feasCheckVar != n, for different values of n > 0.
 		// Then for normal checking of the method, we assert feasCheckVar == 0
@@ -17960,7 +17961,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 		JCStatement th = M.at(p).Throw(ap);
 		JCStatement iff = M.at(p).If(treeutils.makeNot(p, cond), th, null);
-		iff.accept(this);
+        boolean saved = noFeasibilityChecks;
+        noFeasibilityChecks = true;
+        try {
+            iff.accept(this);
+        } finally {
+            noFeasibilityChecks = saved;
+        }
 	}
 
 

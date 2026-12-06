@@ -711,7 +711,9 @@ public class MethodProverSMT {
                                 break;
                             } else {
                             	utils.verify(stat, "esc.infeasible.assumption", description, utils.qualifiedMethodSig(methodDecl.sym));
-                                if (Strings.feasibilityContains(stat.description,context)) proofResult = factory.makeProverResult(methodDecl,proverToUse,IProverResult.INFEASIBLE,start);
+                                // Checks are emitted only for enabled feasibility keys, so any infeasible one counts (it
+                                // used to be matched by key-in-description, which missed e.g. the if and loop checks)
+                                proofResult = factory.makeProverResult(methodDecl,proverToUse,IProverResult.INFEASIBLE,start);
                             }
                         } else if (solverResponse.isError()) {
                             if (usePushPop) solver.exit();
