@@ -232,7 +232,7 @@ public class escstrings extends EscBase {
                 """
                 ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/lang/String.jml:288:) in method m",27
                 ,"$SPECS/java/lang/String.jml:288: verify: Associated declaration: /tt/TestJava.java:8:",46
-                ,optional(seq("$SPECS/java/lang/CharSequence.jml:65: verify: Precondition conjunct is false: 0 <= index < chars.length",34))
+                ,optional(seq("$SPECS/java/lang/CharSequence.jml:67: verify: Precondition conjunct is false: 0 <= index < chars.length",34))
                 );
     }
 
