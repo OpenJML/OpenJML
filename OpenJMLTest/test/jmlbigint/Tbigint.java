@@ -84,7 +84,7 @@ public class Tbigint {
       var c = a * b;
       var d = c / a;
       //+ESC@ show a, b, c, d;
-      //-ESC@ check d == b;   // FIXME -- the counterexample is inaccurate -- cf Github Issue #870
+      check d == b;
     }
     pure model public static void divzero() {
       var a = (\bigint)10;

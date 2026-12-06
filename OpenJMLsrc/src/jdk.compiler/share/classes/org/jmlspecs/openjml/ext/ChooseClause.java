@@ -76,7 +76,7 @@ public class ChooseClause extends JmlExtension {
         JmlChoose.Item parseGuardedBlock(JmlParser parser) {
             JCTree.JCExpression ex;
             if (parser.token().kind != Tokens.TokenKind.ARROW) {
-                ex = parser.parseExpression();
+                ex = parser.parseExpressionNoLambda();
             } else {
                 ex = parser.jmlF.at(parser.token().pos).Literal(TypeTag.BOOLEAN,1); // true
             }
@@ -136,7 +136,7 @@ public class ChooseClause extends JmlExtension {
                 parser.log.error(parser.token().pos, "jml.message", "In a repeat statement, all blocks must have guards");
                 ex = null;
             } else {
-                ex = parser.parseExpression();
+                ex = parser.parseExpressionNoLambda();
                 
                 var tutils = JmlTreeUtils.instance(parser.context);
                 if (tutils.isTrueLit(ex)) {

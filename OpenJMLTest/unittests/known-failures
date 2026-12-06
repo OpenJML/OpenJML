@@ -94,7 +94,6 @@ escfiles.bag                     # warning order nondeterministic under --esc-ma
 escfiles3.gitbug1018             # nondeterministic: the order of the four ArithmeticCastRange warnings in safeMode varies (#1028); expected/expected2 hold two orders
 escfiles2.gitbug450b		#	ArrayList contains
 escfiles2.gitbug763		#	times out in the test runner (2026-10-21 full run); not yet investigated
-escfileslist1.test[choose-repeat]
 escfileslist1.test[dynamicFrames]
 escfileslist2.test[gitbug489]   # try with resources and exceptions in finally block
 escfileslist2.test[escchoose]   # variable output: with --z3=mbqi, T.m's \choose well-definedness is sometimes not proved (z3 MBQI)

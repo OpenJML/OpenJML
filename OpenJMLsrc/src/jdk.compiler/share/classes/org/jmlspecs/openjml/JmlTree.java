@@ -1212,8 +1212,8 @@ public class JmlTree {
 //        }    
     }
     
-    /** This class represents model program choose and choose_if statements. */
-    public static class JmlChoose extends JmlAbstractStatement {
+    /** This class represents choose and repeat statements. A repeat may have loop specifications (#868). */
+    public static class JmlChoose extends JmlAbstractStatement implements IJmlLoop {
         
         public static class Item {
             final public JCExpression guard;
@@ -1228,6 +1228,14 @@ public class JmlTree {
         public IJmlClauseKind clauseType;
         public List<Item> orBlocks;
         /*@Nullable*/ public JCStatement elseBlock;
+
+        public List<JmlStatementLoop> loopSpecs = List.nil();
+        public boolean split;
+        public List<JmlStatementLoop> loopSpecs() { return loopSpecs; }
+        public void setLoopSpecs(List<JmlStatementLoop> loopSpecs) { this.loopSpecs = loopSpecs; }
+        public boolean isSplit() { return split; }
+        public void setSplit(boolean s) { split = s; }
+        public JCStatement body() { return null; }
 
         /** The constructor for the AST node - but use the factory to get new nodes, not this */
         protected JmlChoose(int pos, String keyword, IJmlClauseKind clauseType, List<Item> orBlocks, /*@Nullable*/ JCStatement elseBlock) {
