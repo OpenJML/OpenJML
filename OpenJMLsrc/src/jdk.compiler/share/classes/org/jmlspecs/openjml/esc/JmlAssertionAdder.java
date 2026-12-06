@@ -6742,7 +6742,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		if (rac) return true;
 		if (md == null || md.body == null) return false;
 		boolean[] found = { false };
-		new TreeScanner() {
+		new JmlTreeScanner() {
 			@Override public void visitThrow(JCThrow t) {
 				if (t.expr.type != null && !types.isSubtype(types.erasure(t.expr.type), syms.exceptionType)) found[0] = true;
 			}
