@@ -741,6 +741,11 @@ public class racfiles extends RacBase {
     }
 
     @Test
+    public void gitbug905() {
+        helpRac("test/gitbug905/A.java", "test/gitbug905", "A");
+    }
+
+    @Test
     public void gitbug774d() {
         helpRac("test/gitbug774d/A.java", "test/gitbug774d", "A", "--specs-path=test/gitbug774d");
     }
