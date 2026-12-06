@@ -538,4 +538,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1194() {
         helpEscSimple("--check-feasibility=all");
     }
+
+    // \real 0.0 and -0.0 are equal (#1189)
+    @Test
+    public void gitbug1189() {
+        helpEscSimple();
+    }
 }
