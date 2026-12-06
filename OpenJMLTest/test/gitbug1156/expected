@@ -1,0 +1,71 @@
+test/gitbug1156/Factory.java:8: warning: [jml-lint] There is no point to a specification case having more visibility than its method
+    //@ public normal_behavior
+        ^
+Proving methods in Factory
+Starting proof of Factory.Factory(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Factory.Factory(int) with prover !!!! - no warnings
+Starting proof of Factory.make(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Factory.make(int) with prover !!!! - no warnings
+Starting proof of Factory.<clinit>() with prover !!!!
+test/gitbug1156/Factory.java:5: verify: The prover cannot establish an assertion (InvariantEntrance: test/gitbug1156/Factory.java:6:) in method <clinit>: (Caller: Factory.<clinit>(), Callee: Factory.make(int))
+    public static final Factory ONE = make(1);
+                                          ^
+test/gitbug1156/Factory.java:6: verify: Associated declaration: test/gitbug1156/Factory.java:5:
+    //@ public static invariant ONE != null && ONE.v == 1;
+                      ^
+Completed proof of Factory.<clinit>() with prover !!!! - with warnings
+Completed proving methods in Factory
+Proving methods in ImpureCtor
+Starting proof of ImpureCtor.ImpureCtor() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of ImpureCtor.ImpureCtor() with prover !!!! - no warnings
+Starting proof of ImpureCtor.<clinit>() with prover !!!!
+test/gitbug1156/ImpureCtor.java:4: verify: The prover cannot establish an assertion (InvariantEntrance: test/gitbug1156/ImpureCtor.java:5:) in method <clinit>: (Caller: ImpureCtor.<clinit>(), Callee: ImpureCtor.ImpureCtor())
+    public static final ImpureCtor K = new ImpureCtor();
+                                       ^
+test/gitbug1156/ImpureCtor.java:5: verify: Associated declaration: test/gitbug1156/ImpureCtor.java:4:
+    //@ public static invariant K != null;
+                      ^
+Completed proof of ImpureCtor.<clinit>() with prover !!!! - with warnings
+Completed proving methods in ImpureCtor
+Proving methods in OtherStatic
+Starting proof of OtherStatic.OtherStatic() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of OtherStatic.OtherStatic() with prover !!!! - no warnings
+Completed proving methods in OtherStatic
+Proving methods in PureCtor
+Starting proof of PureCtor.PureCtor(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of PureCtor.PureCtor(int) with prover !!!! - no warnings
+Starting proof of PureCtor.use() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of PureCtor.use() with prover !!!! - no warnings
+Starting proof of PureCtor.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of PureCtor.<clinit>() with prover !!!! - no warnings
+Completed proving methods in PureCtor
+Proving methods in ReadsOwnStatic
+Starting proof of ReadsOwnStatic.ReadsOwnStatic() with prover !!!!
+test/gitbug1156/ReadsOwnStatic.java:11: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1156/ReadsOwnStatic.java:9:) in method ReadsOwnStatic
+    public ReadsOwnStatic() { v = DEFAULT; }
+           ^
+test/gitbug1156/ReadsOwnStatic.java:9: verify: Associated declaration: test/gitbug1156/ReadsOwnStatic.java:11:
+    //@   ensures v == 7;
+          ^
+Completed proof of ReadsOwnStatic.ReadsOwnStatic() with prover !!!! - with warnings
+Starting proof of ReadsOwnStatic.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of ReadsOwnStatic.<clinit>() with prover !!!! - no warnings
+Completed proving methods in ReadsOwnStatic
+1 warning
+6 verification failures

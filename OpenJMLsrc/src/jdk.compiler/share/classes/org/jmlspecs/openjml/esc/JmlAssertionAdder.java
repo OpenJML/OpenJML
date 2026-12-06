@@ -2982,6 +2982,17 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return utils.hasModifier(symbol, Modifiers.HELPER);
 	}
 
+	/** Whether symbol is a constructor of any purity kind: it cannot assign static fields, so it neither
+	 * assumes nor asserts the static invariants and static field conditions of its own class (#1156) */
+	public boolean isPureConstructor(MethodSymbol symbol) {
+		return symbol.isConstructor() && isPure(symbol);
+	}
+
+	/** Whether symbol neither assumes nor asserts the static invariants of its own class (#1156) */
+	public boolean isStaticHelper(MethodSymbol symbol) {
+		return isHelper(symbol) || isPureConstructor(symbol);
+	}
+
 	// Returns true if the symbol is a formal parameter of the given method,
 	// or of any method if msym is null
 	// not a local variable or a field
@@ -3262,13 +3273,30 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	protected void addInvariants(DiagnosticPosition pos, Type basetype, JCExpression receiver,
 			ListBuffer<JCStatement> stats, boolean prepost, boolean isConstructor, boolean isSuper, boolean isHelper,
 			boolean isPost, boolean assume, Label invariantLabel, Object... invariantDescription) {
-		addInvariants(pos, basetype, receiver, stats, prepost, isConstructor, isSuper, isHelper, isPost, assume, false,
-				invariantLabel, invariantDescription);
+		addInvariants(pos, basetype, receiver, stats, prepost, isConstructor, isSuper, isHelper, isHelper, isPost,
+				assume, false, invariantLabel, invariantDescription);
 	}
 
 	protected void addInvariants(DiagnosticPosition pos, Type basetype, JCExpression receiver,
 			ListBuffer<JCStatement> stats, boolean prepost, boolean isConstructor, boolean isSuper, boolean isHelper,
 			boolean isPost, boolean assume, boolean isReturn, Label invariantLabel, Object... invariantDescription) {
+		addInvariants(pos, basetype, receiver, stats, prepost, isConstructor, isSuper, isHelper, isHelper, isPost,
+				assume, isReturn, invariantLabel, invariantDescription);
+	}
+
+	/** The invariants of basetype at entry to or exit from msym, a method of basetype, or a call of it */
+	protected void addInvariants(DiagnosticPosition pos, Type basetype, JCExpression receiver,
+			ListBuffer<JCStatement> stats, boolean prepost, MethodSymbol msym, boolean isSuper,
+			boolean isPost, boolean assume, Label invariantLabel, Object... invariantDescription) {
+		addInvariants(pos, basetype, receiver, stats, prepost, msym.isConstructor(), isSuper, isHelper(msym),
+				isStaticHelper(msym), isPost, assume, false, invariantLabel, invariantDescription);
+	}
+
+	/** isStaticHelper: whether the static invariants of basetype's own class are omitted (#1156) */
+	protected void addInvariants(DiagnosticPosition pos, Type basetype, JCExpression receiver,
+			ListBuffer<JCStatement> stats, boolean prepost, boolean isConstructor, boolean isSuper, boolean isHelper,
+			boolean isStaticHelper, boolean isPost, boolean assume, boolean isReturn, Label invariantLabel,
+			Object... invariantDescription) {
 		TypeSymbol basecsym = basetype.tsym;
 		ListBuffer<JCStatement> prevStats = currentStatements;
 		if (types.isJmlType(basetype)) {
@@ -3422,6 +3450,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								if (clauseIsFinal && !contextIsStatic && clauseIsStatic)
 									continue;
 								if (isHelper && (!clauseIsFinal || !assume))
+									continue;
+								if (isStaticHelper && clauseIsStatic && csym == basecsym && (!clauseIsFinal || !assume))
 									continue;
 								if (isSuper && !isPost)
 									continue;
@@ -4792,6 +4822,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					continue;
 				if (!utils.isJMLStatic(t.modifiers, csym))
 					continue;
+				if (csym == methodDecl.sym.owner && isPureConstructor(methodDecl.sym))
+					continue; // #1156
 				if (!utils.jmlvisible(null, methodDecl.sym.owner, csym, t.modifiers.flags, methodDecl.mods.flags))
 					continue;
 				addAssume(methodDecl, Label.INVARIANT_ENTRANCE_ASSUMED,
@@ -5172,8 +5204,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 			// Assuming invariants
             addStat(comment(methodDecl, "Adding instance invariants for method receiver " + methodDecl.sym.owner + "." + methodDecl.sym + " helper?: " + isHelper(methodDecl.sym), null));
-            addInvariants(methodDecl, owner.type, receiver, currentStatements, true, methodDecl.sym.isConstructor(),
-					false, isHelper(methodDecl.sym), false, true, Label.INVARIANT_ENTRANCE_ASSUMED,
+            addInvariants(methodDecl, owner.type, receiver, currentStatements, true, methodDecl.sym,
+					false, false, true, Label.INVARIANT_ENTRANCE_ASSUMED,
 					utils.qualifiedMethodSig(methodDecl.sym));
             addFeasibilityCheck(methodDecl, currentStatements, Strings.feas_methodaxioms, "after invariants for receiver of " + methodDecl.sym);
             addStat(comment(methodDecl, "End instance invariants for method receiver " + methodDecl.sym.owner + "." + methodDecl.sym, null));
@@ -5697,6 +5729,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			JCVariableDecl d = (JCVariableDecl) dd;
 			if (utils.isJavaOrJmlPrimitiveType(d.sym.type)) continue;
 			if (!utils.isJMLStatic(d.sym) && utils.isJMLStatic(methodDecl.sym)) continue;
+			if (utils.isJMLStatic(d.sym) && isPureConstructor(methodDecl.sym)) continue; // #1156
 			if (isHelper(methodDecl.sym) && d.sym.type.tsym == methodDecl.sym.owner.type.tsym) continue;
             if (attr.isHelper(d.sym)) continue;
             
@@ -5794,7 +5827,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	protected void assumeStaticInitialState(TypeSymbol sym) {
 		if (isClinit(methodDecl)) return; // <clinit> starts from default values (#1152)
 		boolean helper = isHelper(methodDecl.sym);
-		addRecInvariants(true, true, true, helper, methodDecl, sym, null);
+		JCExpression saved = currentEnv.currentReceiver;
+		currentEnv.currentReceiver = null;
+		for (ClassSymbol csym : utils.parents(sym, false)) {
+			boolean h = helper || (csym == methodDecl.sym.owner && isPureConstructor(methodDecl.sym)); // #1156
+			addInvariants(true, methodDecl, true, true, h, csym, null);
+		}
+		currentEnv.currentReceiver = saved;
 //        for (ClassSymbol csym: utils.parents(sym, false)) { // FIXME - ??? false or true
 //            addStat(comment(null,"Adding static initial state for " + sym + " from " + csym,null));
 //
@@ -6017,6 +6056,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         continue;
                     if (!utils.isJMLStatic(d.sym) && utils.isJMLStatic(methodDecl.sym))
                         continue;
+                    if (utils.isJMLStatic(d.sym) && isPureConstructor(methodDecl.sym))
+                        continue; // #1156
                     if (specs.isNonNull(d.sym, d)) {
                         //System.out.println("NNFIELD " + d + " " + d.sym + " " + d.sym.type + " " + specs.isNonNull(d.sym, d));
                         JCExpression id = treeutils.makeIdent(d.pos, d.sym);
@@ -6038,8 +6079,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             }
             currentEnv.currentReceiver = savedThis;
             if (!isPure || isConstructor)
-                addInvariants(methodDecl, owner.type, receiver, currentStatements, true, methodDecl.sym.isConstructor(),
-                        false, isHelper(methodDecl.sym), true, false, Label.INVARIANT_EXIT);
+                addInvariants(methodDecl, owner.type, receiver, currentStatements, true, methodDecl.sym,
+                        false, true, false, Label.INVARIANT_EXIT);
             addConstraintInitiallyChecks(methodDecl, owner, receiver, currentStatements, true,
                     methodDecl.sym.isConstructor(), false, isHelper(methodDecl.sym), true, false, null);
             var bl = popBlock(methodDecl);
@@ -6084,8 +6125,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         }
                     }
                     if (!isPure || isConstructor)
-                        addInvariants(methodDecl, owner.type, null, currentStatements, true, methodDecl.sym.isConstructor(),
-                                false, isHelper(methodDecl.sym), true, false, Label.INVARIANT_EXIT);
+                        addInvariants(methodDecl, owner.type, null, currentStatements, true, methodDecl.sym,
+                                false, true, false, Label.INVARIANT_EXIT);
                     addConstraintInitiallyChecks(methodDecl, owner, null, currentStatements, true,
                             methodDecl.sym.isConstructor(), false, isHelper(methodDecl.sym), true, false, null);
 
@@ -6113,15 +6154,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		clearInvariants();
 		if (rac) {
             if (!isPure || isConstructor)
-                addInvariants(methodDecl, owner.type, receiver, ensuresStats, true, methodDecl.sym.isConstructor(),
-                        false, isHelper(methodDecl.sym), true, false, Label.INVARIANT_EXIT,
+                addInvariants(methodDecl, owner.type, receiver, ensuresStats, true, methodDecl.sym,
+                        false, true, false, Label.INVARIANT_EXIT,
                         utils.qualifiedMethodSig(methodDecl.sym));
             addConstraintInitiallyChecks(methodDecl, owner, receiver, ensuresStats, true,
                     methodDecl.sym.isConstructor(), false, isHelper(methodDecl.sym), true, false, null,
                     utils.qualifiedMethodSig(methodDecl.sym));
             if (!isPure || isConstructor)
-                addInvariants(methodDecl, owner.type, receiver, exsuresStats, true, methodDecl.sym.isConstructor(),
-                        false, isHelper(methodDecl.sym), true, false, Label.INVARIANT_EXIT,
+                addInvariants(methodDecl, owner.type, receiver, exsuresStats, true, methodDecl.sym,
+                        false, true, false, Label.INVARIANT_EXIT,
                         utils.qualifiedMethodSig(methodDecl.sym));
             addConstraintInitiallyChecks(methodDecl, owner, receiver, exsuresStats, true,
                     methodDecl.sym.isConstructor(), false, isHelper(methodDecl.sym), true, false, null,
@@ -6215,6 +6256,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						continue;
 					if (!utils.isJMLStatic(d.sym) && utils.isJMLStatic(methodDecl.sym))
 						continue;
+					if (utils.isJMLStatic(d.sym) && isPureConstructor(methodDecl.sym))
+						continue; // #1156
 					if (kk == 0 && specs.isNonNull(d.sym)) {
 						JCExpression id = treeutils.makeIdent(d.pos, d.sym);
 						addAssert(d.sourcefile, d, Label.NULL_FIELD, convertJML(treeutils.makeNotNull(d.pos, id)), null, null); // d may be in a .jml file (#1006)
@@ -12970,7 +13013,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				
 				if (!isHelper(calleeMethodSym) && !isObjectConstructor) {
 					addInvariants(that, calleeClass.type, newThisExpr, currentStatements, false,
-							calleeMethodSym.isConstructor(), false, isHelper(calleeMethodSym), true, true,
+							calleeMethodSym, false, true, true,
 							Label.INVARIANT_EXIT_ASSUMED, msg);
 				}
                 if (print) Utils.debugOut().println("APPLYHELPER-WB " + calleeMethodSym.owner + " " + calleeMethodSym);
@@ -13911,7 +13954,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			// isHelper(calleeMethodSym) + " " + calleeClass);
 			addStat(comment(that, "RECEIVER = " + newThisExpr + " " + that, null));
 			addInvariants(that, calleeClass.type, newThisExpr, currentStatements, false,
-					calleeMethodSym.isConstructor(), false, isHelper(calleeMethodSym), false, false, Label.INVARIANT_ENTRANCE,
+					calleeMethodSym, false, false, false, Label.INVARIANT_ENTRANCE,
 					msg);
 			// System.out.println("FINISHED Checking callee invariants by the caller " +
 			// utils.qualifiedMethodSig(methodDecl.sym) + " before calling method " +
