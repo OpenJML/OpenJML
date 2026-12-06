@@ -268,8 +268,6 @@ public class escswitch extends EscBase {
                     }
                 }
                 """
-                // The harness ignores only a leading "not yet sound" warning; this is the one for the second switch
-                ,"/tt/A.java:14: warning: --esc is not yet sound for pattern-matching switch statements and expressions",16
                 );
     }
 
@@ -300,8 +298,6 @@ public class escswitch extends EscBase {
                     }
                 }
                 """
-                // The harness ignores only a leading "not yet sound" warning; this is the one for the second switch
-                ,"/tt/A.java:17: warning: --esc is not yet sound for pattern-matching switch statements and expressions",16
                 );
     }
 
