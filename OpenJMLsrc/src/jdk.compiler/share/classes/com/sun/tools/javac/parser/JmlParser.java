@@ -513,7 +513,8 @@ public class JmlParser extends JavacParser {
                             // ('int /*@ nullable */ [] a', not '/*@ nullable */ int[] a'). Warn, and use it
                             // there (#996).
                             for (var an: talist) {
-                                String written = an instanceof JmlAnnotation ja && ja.kind != null
+                                // Named as written: JML modifier (token set) or Java annotation (#1070)
+                                String written = an instanceof JmlAnnotation ja && ja.token != null
                                         ? "/*@ " + ja.kind.keyword() + " */"
                                         : "@" + an.annotationType.toString().replaceFirst(".*\\.", "");
                                 utils.warning(an.pos, "jml.message", "the annotation " + written
