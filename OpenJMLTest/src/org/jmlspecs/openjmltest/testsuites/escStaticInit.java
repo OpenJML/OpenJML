@@ -173,6 +173,61 @@ public class escStaticInit extends EscBase {
                 );
     }
 
+    // With the static_initializer clause in a .jml, diagnostics in <clinit>'s body still name the .java (#1192)
+    @Test
+    public void testStaticInitializerInJmlBodyLocation() {
+        addMockFile("$A/tt/TestJava.jml",
+                """
+                package tt;
+                public class TestJava {
+                  public static int z;
+                  //@ public normal_behavior
+                  //@   ensures true;
+                  //@ static_initializer
+
+                  public static final int[] bad;
+                }
+                """
+                );
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  public static int z;
+                  public static final int[] bad = new int[z - 1];
+                }
+                """
+                ,"/tt/TestJava.java:4: verify: The prover cannot establish an assertion (PossiblyNegativeSize) in method <clinit>",45
+                );
+    }
+
+    // With the static_initializer clause in a .jml, a postcondition failure is reported at the .java class, with
+    // the clause as the associated declaration, as for a method whose specs are in a .jml (#1192)
+    @Test
+    public void testStaticInitializerInJmlPostcondition() {
+        addMockFile("$A/tt/TestJava.jml",
+                """
+                package tt;
+                public class TestJava {
+                  public static int k;
+                  //@ public normal_behavior
+                  //@   ensures k == 6;
+                  //@ static_initializer
+                }
+                """
+                );
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  public static int k = 5;
+                }
+                """
+                ,"/tt/TestJava.java:2: verify: The prover cannot establish an assertion (Postcondition: /$A/tt/TestJava.jml:5:) in method <clinit>",8
+                ,"/$A/tt/TestJava.jml:5: verify: Associated declaration: /tt/TestJava.java:2:",9
+                );
+    }
+
     // The requires clause of a static_initializer is assumed at the start of <clinit>
     @Test
     public void testStaticInitializerRequires() {

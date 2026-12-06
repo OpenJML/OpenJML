@@ -2559,10 +2559,7 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
         // Counted until the task has run or been skipped as cancelled, for awaitIdle
         activeTaskCount.incrementAndGet();
         try {
-            pool.execute(() -> {
-                try { f.run(); }
-                finally { activeTaskCount.decrementAndGet(); }
-            });
+            pool.execute(new EscPoolTask(f));
         } catch (RuntimeException e) {
             activeTaskCount.decrementAndGet();
             throw e;
@@ -3744,10 +3741,51 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
         executor.submit(() -> requestNavUpdate(effectiveId));
     }
 
-    /** Shut down all executor services. Called from the language server's shutdown sequence. */
+    /** A {@link #submitEscJob} task on the ESC pool, counted in {@link #activeTaskCount} until it has run. */
+    private final class EscPoolTask implements Runnable {
+        private final Runnable task;
+        EscPoolTask(Runnable task) { this.task = task; }
+        @Override public void run() {
+            try { task.run(); }
+            finally { activeTaskCount.decrementAndGet(); }
+        }
+    }
+
+    /** The longest {@link #stopEsc} waits for cancelled proofs to unwind. */
+    private static final long ESC_STOP_WAIT_SECONDS = 10;
+
+    /** Shut down all executor services and stop ESC. Called from the language server's shutdown sequence. */
     void shutdown() {
         scheduler.shutdownNow();
+        stopEsc();
+        // Last: ESC that is unwinding still hands work to the executor
         executor.shutdownNow();
+    }
+
+    /**
+     * Stops ESC so that no solver runs or starts after shutdown: the ESC pool takes no new work, its
+     * queued tasks are dropped and running sessions are cancelled, which kills their solvers. Threads
+     * are not interrupted (see {@link #abortEscForKey}). Waits, within a bound, for the pool to finish.
+     */
+    private void stopEsc() {
+        ExecutorService pool = globalSettings.escPool;
+        pool.shutdown();
+        if (pool instanceof java.util.concurrent.ThreadPoolExecutor tpe) {
+            List<Runnable> dropped = new ArrayList<>();
+            tpe.getQueue().drainTo(dropped);
+            for (Runnable r : dropped) {
+                if (r instanceof EscPoolTask) activeTaskCount.decrementAndGet();
+            }
+        }
+        new ArrayList<>(runningSessions.keySet()).forEach(this::abortEscForKey);
+        try {
+            if (!pool.awaitTermination(ESC_STOP_WAIT_SECONDS, TimeUnit.SECONDS)) {
+                ServerLog.serverLog("[OpenJML] shutdown: ESC still running after "
+                        + ESC_STOP_WAIT_SECONDS + " s");
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     /**

@@ -150,6 +150,7 @@ TEST_CLASSES := \
   EscSessionGenTest \
   SymbolsForProjectTest \
   EscPerMethodMarkerTest \
+  ShutdownEscTest \
   EscAtLineTest \
   EscInvocationVariantsTest \
   ClearAndReescTest \

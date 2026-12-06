@@ -772,4 +772,10 @@ public class racfiles extends RacBase {
     public void gitbug774f() {
         helpRac("test/gitbug774f/A.java", "test/gitbug774f", "A", "--specs-path=test/gitbug774f", "--spec-math=safe");
     }
+
+    // \real 0.0 and -0.0 are equal (#1189)
+    @Test
+    public void gitbug1189() {
+        helpRac("test/gitbug1189/A.java", "test/gitbug1189", "A");
+    }
 }

@@ -75,6 +75,7 @@ import org.junit.runners.Suite;
     EscSessionGenTest.class,
     SymbolsForProjectTest.class,
     EscPerMethodMarkerTest.class,
+    ShutdownEscTest.class,
     EscAtLineTest.class,
     EscInvocationVariantsTest.class,
     ClearAndReescTest.class,

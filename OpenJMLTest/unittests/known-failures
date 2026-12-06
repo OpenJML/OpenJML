@@ -94,7 +94,6 @@ escfiles2.gitbug763		#	times out in the test runner (2026-10-21 full run); not y
 escfileslist1.test[dynamicFrames]
 escfileslist2.test[gitbug489]   # try with resources and exceptions in finally block
 escfileslist2.test[escchoose]   # variable output: with --z3=mbqi, T.m's \choose well-definedness is sometimes not proved (z3 MBQI)
-escfileslist2.test[gitbug1010]	#	#1010: every toString override fails the inherited Object.toString postcondition
 escfileslist3.test[gitbug778a]  #   Needs to handle bit-vector and Int together
 escfileslist3.test[gitbug785]   #   Google guava library
 #escfileslist3.test[gitbug882]	#	Java complaint about uninitialized variable
@@ -104,7 +103,6 @@ escfileslist3.test[locsetTests]
 escfileslist3.test[record2]
 escfileslist3.test[gitbug908]   # THe weird OJ= problem
 
-escgeneric.testTypeOf
 esclambdas.testIdentity
 esclambdas.testIdentity2
 

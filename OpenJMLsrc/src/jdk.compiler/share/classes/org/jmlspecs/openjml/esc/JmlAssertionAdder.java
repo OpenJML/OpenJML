@@ -6931,12 +6931,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		MethodSymbol msym = new MethodSymbol(Flags.STATIC | Flags.PRIVATE, names.clinit,
 				new Type.MethodType(List.nil(), syms.voidType, List.nil(), syms.methodClass), cd.sym);
 		msym.params = List.nil();
-		// Diagnostics about the method as a whole (e.g. a postcondition) point to the static_initializer clause
-		int pos = hasSpec ? tci.pos : cd.pos;
+		// Diagnostics about the method as a whole (e.g. a postcondition) point to the static_initializer clause if it
+		// is in the class's own file; the body's diagnostics use md.sourcefile, so that is always the class's file (#1192)
+		JCTree posTree = hasSpec && tci.source() == cd.sourcefile ? tci : cd;
+		int pos = posTree.pos;
 		JmlMethodDecl md = (JmlMethodDecl) M.at(pos).MethodDef(msym, M.at(pos).Block(0L, stats.toList()));
-		md.sourcefile = hasSpec ? tci.source() : cd.sourcefile;
-		treeutils.copyEndPosition(md, hasSpec ? tci : cd); // e.g. for the feasibility check at the end
-		treeutils.copyEndPosition(md.body, hasSpec ? tci : cd);
+		md.sourcefile = cd.sourcefile;
+		treeutils.copyEndPosition(md, posTree); // e.g. for the feasibility check at the end
+		treeutils.copyEndPosition(md.body, posTree);
 		// A case with no assignable clause has the default frame of static initialization: the static fields of the
 		// class, i.e. C.* and, since C.* omits final fields, each static final field (#1152)
 		ListBuffer<JCExpression> locs = new ListBuffer<>();

@@ -527,6 +527,24 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--check-feasibility=none");
     }
 
+    // <clinit> diagnostics name the .java when the static_initializer clause is in a .jml (#1192)
+    @Test
+    public void gitbug1192() {
+        helpEscSimple();
+    }
+
+    // With --check-feasibility=all, the implicit return and program exit of an infeasible method are at its closing brace (#1194)
+    @Test
+    public void gitbug1194() {
+        helpEscSimple("--check-feasibility=all");
+    }
+
+    // \real 0.0 and -0.0 are equal (#1189)
+    @Test
+    public void gitbug1189() {
+        helpEscSimple();
+    }
+
     // An escaping Error is not constrained by JML: no signals_only or exit-invariant failures (#1191)
     @Test
     public void gitbug1191() {
