@@ -2424,7 +2424,7 @@ public class JmlJson {
             var o = json.getAsJsonObject().get(primitiveTag);
             if (o.isJsonNull()) return null;
             var str = o.getAsJsonPrimitive().getAsString();
-            var kind = Extensions.allKinds.get(str);
+            var kind = Extensions.instance(JmlJson.this.context).findKeyword(str);
             var token = new JmlToken(kind, null, 0, 0, null);
             return token;
         }
@@ -2492,7 +2492,7 @@ public class JmlJson {
             var o = json.getAsJsonObject().get(primitiveTag);
             if (o.isJsonNull()) return null;
             var str = o.getAsJsonPrimitive().getAsString();
-            return Extensions.allKinds.get(str);
+            return Extensions.instance(JmlJson.this.context).findKeyword(str);
         }
    }
     
