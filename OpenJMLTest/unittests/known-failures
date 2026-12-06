@@ -82,9 +82,6 @@ escsf1.gitbug481c                    # #1120
 #escArithmeticModes2.testModJavaB
 escfiles.customPrimitiveTypes	# <<<<< test of user-defined custom JML primitive type
 escfiles.datatype		#       test of not yet implemented recursive data types (cf. Java records also)
-escfiles.modelImport5 		#	static model import needs implementation
-escfiles.modelImport6           #	static model import needs implementation
-escfiles.modelImport7           #	static model import needs implementation
 escfiles3.sfbug420X
 escfiles3.sfbug420e                   # overflow warning in push reported instead of PossiblyTooLargeIndex
 escfiles3.sfbug420eOK
