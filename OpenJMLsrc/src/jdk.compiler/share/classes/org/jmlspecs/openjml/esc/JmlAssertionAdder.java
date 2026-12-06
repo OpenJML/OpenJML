@@ -10135,7 +10135,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		if (!translatingJML)
 			checkThatMethodIsCallable(that, treeutils.getSym(that.meth));
 
-		int actualVarArgsCount = -1;
 		if (methsym.isVarArgs()) {
 		    // If the method is varargs, we collect the argument list into an array of the varargs element type.
 		    // We do this here so that (1) we don't have to have special cases in applyHelper
@@ -10144,14 +10143,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		    // OpenJDK's code generation will also do the wrapping into a NewArray (again), leading to a crash 
 		    // when executing the generated code (the crash is an attempt to cast the T[] (the constructed array) 
 		    // into the T expected as a varargs argument).
-		    int actualLength = that.args.length();
 		    int formalLength = methsym.type.asMethodType().argtypes.length(); // msym.params can be null if there are varargs
 		    Type varargType = that.varargsElement; // methtype.getParameterTypes().last();
 		    if (varargType != null) {
 		        if (print) Utils.debugOut().println("VARARGS " + varargType + " " + methtype.getParameterTypes().last());
 		        int p = that.meth.pos;
-		        JCExpression len = treeutils.makeIntLiteral(p, actualLength + 1 - formalLength);
-		        Type varargArrayType = methtype.getParameterTypes().last();
 		        Type compType = varargType; // ((Type.ArrayType) varargType).getComponentType();
 		        JCExpression ty = treeutils.makeType(p, compType);
 		        ListBuffer<JCExpression> newargs = new ListBuffer<JCExpression>();
@@ -10168,12 +10164,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		        newargs.add(array);
 		        that.args = newargs.toList();
 		        that.varargsElement = null;
-		        //actualVarArgsCount = actualLength - formalLength + 1;
-		        //System.out.println("VARARGS-Z " + that + " " + actualVarArgsCount);
-		    } else if (that.args.length() > 0) {
-		        // Need to do this for the converted actual argument
-//		        var nn = treeutils.makeNotNull(that.args.last(), that.args.last());
-//		        addJavaCheck(that.args.last(), nn, Label.NULL_FORMAL, Label.NULL_FORMAL, "java.lang.NullPointerException", "varargs argument");
 		    }
 		}
 
@@ -10282,15 +10272,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		        popMapSymbols(saved);
 		    }
 		}
-        if (eresult != null && actualVarArgsCount >= 0 && types.isJmlType(eresult.type) && eresult.type.tsym == types.ARRAYsym()) {
-            JCFieldAccess fa = treeutils.makeSelect(that.pos, eresult, names.length);
-            fa.sym = eresult.type.tsym.members().findFirst(names.length);
-            fa.type = syms.intType;
-            if (!rac) {
-                var lengthAssumption = treeutils.makeEquality(that.pos, fa, treeutils.makeIntLiteral(that.pos, actualVarArgsCount));
-                addAssume(that, Label.IMPLICIT_ASSUME, lengthAssumption);
-            }
-        }
         return;
         
 	    } finally {

@@ -2015,4 +2015,38 @@ public class escall3 extends EscBase {
                 )
         );
     }
+
+    @Test
+    public void testVarargsArrayLength() {
+        // Lengths of \array.of and \seq.of results come from their specs; a varargs method
+        // returning \array whose spec says nothing about the length must not be given one (#1190)
+        helpEsc("VA",
+            """
+            public class VA {
+                //@ requires arr.length == 4;
+                public void m(Integer a, Integer b, Integer[] arr) {
+                    //@ ghost \\array<Integer> e = \\array.<Integer>of();
+                    //@ check e.length == 0;
+                    //@ ghost \\array<Integer> x = \\array.<Integer>of(a, b, a);
+                    //@ check x.length == 3;
+                    //@ check x[1] == b;
+                    //@ ghost \\array<Integer> xa = \\array.<Integer>of(arr);
+                    //@ check xa.length == 4;
+                    //@ ghost \\seq<Integer> s = \\seq.<Integer>of(a, b);
+                    //@ check s.length == 2;
+                    //@ ghost \\seq<Integer> sa = \\seq.<Integer>of(arr);
+                    //@ check sa.length == 4;
+                    //@ ghost \\array<Integer> y = f(a, b);
+                    //@ check y.length == 2; // FAILS - f's spec says nothing about the length
+                }
+
+                //@ public normal_behavior
+                //@   ensures true;
+                //@ pure helper
+                //@ model public static \\array<Integer> f(Integer ... v);
+            }
+            """
+            ,"/VA.java:16: verify: The prover cannot establish an assertion (Assert) in method m", 13
+        );
+    }
 }
