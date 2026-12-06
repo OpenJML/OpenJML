@@ -446,6 +446,42 @@ public class Utils {
         if (sp.contains("win") || sp.contains("Win")) return "windows";
         return sp;
     }
+
+    /** /C:/x (URI path), /cygdrive/c/x (Cygwin) or /mnt/c/x (WSL); the drive is group 1 or 2, the rest group 3. */
+    private static final Pattern unixStyleDrivePath =
+            Pattern.compile("^/(?:([A-Za-z]):|(?:cygdrive|mnt)/([A-Za-z])(?=/|$))(.*)$");
+
+    /** On Windows, rewrites an absolute path written in URI-path, Cygwin or WSL form
+     *  (/C:/x, /cygdrive/c/x, /mnt/c/x) as C:/x, so that users can write paths either
+     *  natively or with forward slashes (Issue #1177). Other paths, and all paths on
+     *  other platforms, are returned unchanged. */
+    public static String toNativePath(String path) {
+        return toNativePath(path, File.separatorChar == '\\');
+    }
+
+    /** As {@link #toNativePath(String)}, with the platform given; public for testing. */
+    public static String toNativePath(String path, boolean windows) {
+        if (!windows || path == null) return path;
+        var m = unixStyleDrivePath.matcher(path);
+        if (!m.matches()) return path;
+        String drive = m.group(1) != null ? m.group(1) : m.group(2).toUpperCase();
+        String rest = m.group(3);
+        return drive + ":" + (rest.isEmpty() ? "/" : rest);
+    }
+
+    /** Applies {@link #toNativePath(String)} to each element of a path list. */
+    public static String toNativePathList(String paths) {
+        return toNativePathList(paths, File.separatorChar == '\\');
+    }
+
+    /** As {@link #toNativePathList(String)}, with the platform given; public for testing.
+     *  The list separator is ';' on Windows, so Cygwin-style ':' lists are not recognized. */
+    public static String toNativePathList(String paths, boolean windows) {
+        if (!windows || paths == null) return paths;
+        String[] parts = paths.split(";", -1);
+        for (int i = 0; i < parts.length; i++) parts[i] = toNativePath(parts[i], true);
+        return String.join(";", parts);
+    }
     
     /** Returns true if the given symbol is marked static or is a member of a JML interface
      * that is not marked as 'instance'
