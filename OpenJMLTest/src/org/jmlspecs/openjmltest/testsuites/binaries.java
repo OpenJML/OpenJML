@@ -169,4 +169,40 @@ public class binaries extends TCBase {
                 ,"/$A/java/io/File.jml:4: warning: [jml-lint] Specification method declaration contains an annotation that the Java declaration does not have: java.lang.Deprecated",3
         );
     }
+
+    /** A model method with the signature of a binary method is an error (#1079) */
+    @Test
+    public void testBinaryModelDup() {
+        addMockFile("$A/java/io/File.jml",
+                "package java.io; \n" +
+                "public class File implements Serializable, Comparable<File> { \n" +
+                "  //@ model public boolean exists();\n" +
+                "}\n");
+        helpTCText("/A.java",
+                """
+                class A {
+                    java.io.File file;
+                }
+                """
+                ,"/$A/java/io/File.jml:3: error: This JML method declaration conflicts with an existing binary method with the same signature: java.io.File.exists()",28
+        );
+    }
+
+    /** ... also when the return types differ (#1079) */
+    @Test
+    public void testBinaryModelDupReturnType() {
+        addMockFile("$A/java/io/File.jml",
+                "package java.io; \n" +
+                "public class File implements Serializable, Comparable<File> { \n" +
+                "  //@ model public int exists();\n" +
+                "}\n");
+        helpTCText("/A.java",
+                """
+                class A {
+                    java.io.File file;
+                }
+                """
+                ,"/$A/java/io/File.jml:3: error: This JML method declaration conflicts with an existing binary method with the same signature: java.io.File.exists()",24
+        );
+    }
 }
