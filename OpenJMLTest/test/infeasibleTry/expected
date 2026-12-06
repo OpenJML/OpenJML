@@ -1,0 +1,16 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.deadcatch() with prover !!!!
+Feasibility check - at beginning of catch block : infeasible
+test/infeasibleTry/Test.java:9: verify: There is no feasible path to program point at beginning of catch block in method Test.deadcatch()
+        try { j = 3; } catch (RuntimeException e) { j = 2; }
+                       ^
+Completed proof of Test.deadcatch() with prover !!!! - INFEASIBLE
+Starting proof of Test.livecatch(int[]) with prover !!!!
+Feasibility check - at beginning of catch block : OK
+Completed proof of Test.livecatch(int[]) with prover !!!! - no warnings
+Completed proving methods in Test
+1 verification failure

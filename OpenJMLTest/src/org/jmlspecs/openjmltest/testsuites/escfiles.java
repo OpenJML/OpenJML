@@ -533,6 +533,18 @@ public class escfiles extends EscBaseFiles {
         expectedExit = 0;
         helpEscSimple("--check-feasibility=exit,loopcondition");
     }
+
+    @Test
+    public void infeasibleResult() {
+        expectedExit = 6;
+        helpEscSimple("--check-feasibility=if");
+    }
+
+    @Test
+    public void infeasibleTry() {
+        expectedExit = 6;
+        helpEscSimple("--check-feasibility=if,call,throw,catch");
+    }
     
     @Test
     public void Dzmz() {
