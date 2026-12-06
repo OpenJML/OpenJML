@@ -2856,6 +2856,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return newTemp(uniqueTempString(), expr);
     }
 
+    /** Owner of a conditionalResult temporary. In ESC it is null, like other temporaries, so BasicBlocker2
+     * gives it the same name in every map: it is assigned once on each path, and inside \old it then reads the
+     * value computed from the pre-state (#1095). */
+    protected Symbol conditionalResultOwner() {
+        return (esc || infer) ? null : methodDecl == null ? classDecl.sym : methodDecl.sym;
+    }
+
 	public Map<Symbol, JCLiteral> constants = new HashMap<>();
 
 	public JCExpression simplifyAndSave(JmlVariableDecl d, JCExpression expr) {
@@ -7642,7 +7649,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            // The guard may use the case's bindings and is evaluated only if the labels match
 	            Name name = names.fromString(Strings.conditionalResult + nextUnique());
 	            JCVariableDecl vdecl = treeutils.makeVarDef(syms.booleanType, name,
-	                    methodDecl == null ? classDecl.sym : methodDecl.sym, c.guard.pos);
+	                    conditionalResultOwner(), c.guard.pos);
 	            addStat(vdecl);
 	            ListBuffer<JCStatement> check = pushBlock();
 	            JCBlock thenBlock;
@@ -7756,7 +7763,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	        Type recordType = types.erasure(recPat.record.type);
 	        JCVariableDecl vdecl = treeutils.makeVarDef(syms.booleanType,
 	                names.fromString(Strings.conditionalResult + nextUnique()),
-	                methodDecl == null ? classDecl.sym : methodDecl.sym, recPat.pos);
+	                conditionalResultOwner(), recPat.pos);
 	        addStat(vdecl);
 	        ListBuffer<JCStatement> check = pushBlock();
 	        JCBlock thenBlock;
@@ -8598,7 +8605,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	                Name resultname = names.fromString(Strings.conditionalResult + nextUnique());
 	                JCVariableDecl vdecl = treeutils.makeVarDef(that.type, resultname,
-	                    methodDecl == null ? classDecl.sym : methodDecl.sym, that.pos);
+	                    conditionalResultOwner(), that.pos);
 	                addStat(vdecl);
 
 	                ListBuffer<JCStatement> checkA = pushBlock();

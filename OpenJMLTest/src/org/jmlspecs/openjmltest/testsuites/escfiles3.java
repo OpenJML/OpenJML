@@ -515,4 +515,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug870() {
         helpEscSimple("--prover=z3-4.10.2", "--check-feasibility=none");
     }
+
+    // A conditional or short-circuit expression inside \old in a postcondition (#1095)
+    @Test
+    public void gitbug1095() {
+        helpEscSimple("--check-feasibility=none");
+    }
 }

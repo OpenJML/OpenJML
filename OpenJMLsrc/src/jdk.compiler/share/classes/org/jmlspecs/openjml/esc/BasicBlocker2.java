@@ -340,6 +340,14 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
 
     // METHODS
     
+    /** The branch condition of an if appears in the program only as copies, so map the original to one of
+     * them; otherwise a condition that is a temporary (e.g. a conditionalResult) gets no counterexample value
+     * (#1095). */
+    @Override
+    protected void recordCopy(JCExpression original, JCExpression copy) {
+        bimap.putf(original, copy);
+    }
+
     /** Visits the argument, returning the result as the value of 'result',
      * and records the mapping from old to new JCTree in the bimap.
      * @param tree

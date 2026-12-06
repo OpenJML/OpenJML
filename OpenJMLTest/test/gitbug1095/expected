@@ -1,0 +1,32 @@
+Proving methods in R
+Starting proof of R.R() with prover !!!!
+Completed proof of R.R() with prover !!!! - no warnings
+Starting proof of R.m5() with prover !!!!
+Completed proof of R.m5() with prover !!!! - no warnings
+Starting proof of R.m6() with prover !!!!
+test/gitbug1095/R.java:15: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1095/R.java:14:) in method m6
+    public long m6() { b = !b; return b ? 5 : 6; } // ERROR: postcondition
+                               ^
+test/gitbug1095/R.java:14: verify: Associated declaration: test/gitbug1095/R.java:15:
+    //@   ensures \result == \old(b ? 5 : 6);
+          ^
+Completed proof of R.m6() with prover !!!! - with warnings
+Starting proof of R.t5() with prover !!!!
+test/gitbug1095/R.java:21: verify: The prover cannot establish an assertion (Assert) in method t5
+        //@ assert r == 6; // ERROR
+            ^
+Completed proof of R.t5() with prover !!!! - with warnings
+Skipping proof of R.mf() (excluded by skipesc)
+Starting proof of R.tf(R) with prover !!!!
+Completed proof of R.tf(R) with prover !!!! - no warnings
+Skipping proof of R.mm() (excluded by skipesc)
+Starting proof of R.tm(R) with prover !!!!
+Completed proof of R.tm(R) with prover !!!! - no warnings
+Skipping proof of R.mo() (excluded by skipesc)
+Starting proof of R.to(R) with prover !!!!
+Completed proof of R.to(R) with prover !!!! - no warnings
+Skipping proof of R.ma() (excluded by skipesc)
+Starting proof of R.ta(R) with prover !!!!
+Completed proof of R.ta(R) with prover !!!! - no warnings
+Completed proving methods in R
+3 verification failures
