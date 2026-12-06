@@ -129,6 +129,8 @@ public class escConstantFields extends EscBase {
                 // z() is not a helper, so it asserts the static invariant as a precondition, which does not yet hold
                 ,"/tt/TestJava.java:3: verify: The prover cannot establish an assertion (InvariantEntrance: /tt/TestJava.java:5:) in method <clinit>: (Caller: tt.TestJava.<clinit>(), Callee: tt.TestJava.z())",32
                 ,"/tt/TestJava.java:5: verify: Associated declaration: /tt/TestJava.java:3:",21
+                // z() has a lightweight specification, so it may throw
+                ,"/tt/TestJava.java:3: verify: The prover cannot establish an assertion (ExceptionInInitializer) in method <clinit>",32
                 );
     }
 
@@ -155,6 +157,8 @@ public class escConstantFields extends EscBase {
                 """
                 ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (Assert) in method TestJava",10
                 ,"/tt/TestJava.java:9: verify: The prover cannot establish an assertion (Assert) in method m",10
+                // z() has a lightweight specification, so it may throw
+                ,"/tt/TestJava.java:3: verify: The prover cannot establish an assertion (ExceptionInInitializer) in method <clinit>",32
                 );
     }
 
@@ -505,6 +509,8 @@ public class escConstantFields extends EscBase {
                 }
                 """
                 ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Assert) in method m",10
+                // z() has a lightweight specification, so it may throw
+                ,"/tt/TestJava.java:3: verify: The prover cannot establish an assertion (ExceptionInInitializer) in method <clinit>",32
                 );
         } finally {
             org.jmlspecs.openjml.Utils.setDebugOut(null);

@@ -267,7 +267,8 @@ public class escswitch extends EscBase {
                         };
                     }
                 }
-                """);
+                """
+                );
     }
 
     /** A record-pattern binding is the value of the record's accessor (#1044) */
@@ -296,7 +297,8 @@ public class escswitch extends EscBase {
                         };
                     }
                 }
-                """);
+                """
+                );
     }
 
     /** The exclusion of earlier guarded cases is not too strong (#1044) */

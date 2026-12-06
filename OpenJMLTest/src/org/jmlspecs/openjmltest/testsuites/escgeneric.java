@@ -199,6 +199,8 @@ public class escgeneric extends EscBase {
                 ,"/tt/TestJava.java:12: verify: The prover cannot establish an assertion (Assert) in method ma",9
                 ,"/tt/TestJava.java:15: verify: The prover cannot establish an assertion (Assert) in method mb",9
                 ,"/tt/TestJava.java:18: verify: The prover cannot establish an assertion (Assert) in method mc",9
+                // Should verify: the erasure of T is its bound B (#1185)
+                ,"/tt/TestJava.java:21: verify: The prover cannot establish an assertion (Assert) in method mz1",9
         );
     }
 
