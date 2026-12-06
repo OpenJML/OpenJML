@@ -104,6 +104,7 @@ public class JmlTreeTranslator extends TreeTranslator implements IJmlVisitor {
         }
         r.orBlocks = newitems.toList();
         r.elseBlock = translate(that.elseBlock);
+        r.loopSpecs = translate(that.loopSpecs);
         result = r;
     }
     
