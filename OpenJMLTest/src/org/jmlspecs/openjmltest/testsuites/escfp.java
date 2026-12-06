@@ -1092,7 +1092,8 @@ public class escfp extends EscBase {
 
     @Test
     public void testLetRealConversion() {
-        // #1096: a \let initializer of type double is converted to the declared \real
+        // #1096: a \let initializer of type double is converted to the declared \real,
+        // both in an assert and in the postcondition of a called method (translated without splitting)
         helpEsc("tt.TestJava",
                 """
                 package tt;
@@ -1105,6 +1106,15 @@ public class escfp extends EscBase {
                   }
                   public void n(double a) {
                     //@ assert (\\let \\real q = a; q == 1);
+                  }
+                  //@ requires x == 0.5;
+                  //@ ensures (\\let \\real q = x; \\result == q + q);
+                  //@ pure
+                  public static double d(double x) { return x + x; }
+                  //@ requires a == 0.5;
+                  public void p(double a) {
+                    double r = d(a);
+                    //@ assert (\\real)r == 1;
                   }
                 }
                 """
