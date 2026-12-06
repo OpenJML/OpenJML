@@ -544,4 +544,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1189() {
         helpEscSimple();
     }
+
+    // Keywords from extension classes once missing from the fallback list: recommends, <==>, ==> (#1176)
+    @Test
+    public void gitbug1176() {
+        helpEscSimple();
+    }
 }
