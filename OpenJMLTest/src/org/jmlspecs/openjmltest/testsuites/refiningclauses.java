@@ -252,7 +252,8 @@ public class refiningclauses extends TCBase {
     }
 
     @Test public void testBehaviorKinds() {
-        // no abrupt exits in normal_behavior; only throws in exceptional_behavior; abrupt_behavior not (yet) allowed
+        // normal_behavior: no abrupt exits; exceptional_behavior: only throws;
+        // abrupt_behavior: only returns, breaks and continues (no ensures or throws)
         helpTCText("A.java",
                 """
                 public class A {
@@ -268,11 +269,11 @@ public class refiningclauses extends TCBase {
                       //@   returns; throws; breaks; continues;
                       { i--; }
                       //@ refining abrupt_behavior
-                      //@   returns;
+                      //@   returns; throws; breaks; continues; ensures true;
                       { i--; }
                       //@ refining normal_behavior
                       //@   requires i > 0;
-                      //@   {| requires i > 1; continues; also behavior requires i == 1; continues; |}
+                      //@   {| requires i > 1; continues; also requires i == 1; |}
                       { i--; }
                     }
                   }
@@ -285,9 +286,31 @@ public class refiningclauses extends TCBase {
                 ,"/A.java:8: error: A returns clause is not permitted in a exceptional_behavior specification case", 13
                 ,"/A.java:8: error: A breaks clause is not permitted in a exceptional_behavior specification case", 30
                 ,"/A.java:8: error: A continues clause is not permitted in a exceptional_behavior specification case", 38
-                ,"/A.java:14: error: A returns clause is not permitted in a abrupt_behavior specification case", 13
+                ,"/A.java:14: error: A throws clause is not permitted in a abrupt_behavior specification case", 22
+                ,"/A.java:14: error: A ensures clause is not permitted in a abrupt_behavior specification case", 49
                 ,"/A.java:18: error: A continues clause is not permitted in a normal_behavior specification case", 32
-                ,"/A.java:18: error: A continues clause is not permitted in a normal_behavior specification case", 74
+                );
+    }
+
+    @Test public void testNestedKeyword() {
+        // a {| |} group nests clause sequences within the enclosing case; it has no behavior keywords of its own
+        helpTCText("A.java",
+                """
+                public class A {
+                  //@ normal_behavior
+                  //@   requires true;
+                  //@   {| requires true; also behavior requires true; |}
+                  void m(int i) {
+                    while (i > 0) {
+                      //@ refining
+                      //@   {| normal_behavior requires i > 1; |}
+                      { i--; }
+                    }
+                  }
+                }
+                """
+                ,"/A.java:4: error: A specification case nested within {| |} may not have a behavior keyword", 32
+                ,"/A.java:8: error: A specification case nested within {| |} may not have a behavior keyword", 16
                 );
     }
 

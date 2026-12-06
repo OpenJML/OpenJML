@@ -2036,6 +2036,11 @@ public class JmlParser extends JavacParser {
                 // Empty specification group
                 // Warning happens below as an invalid specification group end
             } else {
+                if (g.token != null) {
+                    // The group only nests clauses within the enclosing case, which carries the behavior keyword
+                    utils.error(g.pos, "jml.message", "A specification case nested within {| |} may not have a behavior keyword");
+                    g.token = null;
+                }
                 list.append(g);
             }
             while (isEndJml()) nextToken();
