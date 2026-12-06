@@ -19970,7 +19970,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
         loopHelperFinish(loop, that);
 		addStat(popBlock(that, loopBlockCheck));
-        continuation = splitInfo != null && splitInfo ? Continuation.HALT : loopContinuation(that, that.cond);
+        continuation = loopHelperSplitHalt(that, splitInfo) ? Continuation.HALT : loopContinuation(that, that.cond);
 
         currentEnv = currentEnv.popEnv();
         resetState(savedExitHeap); // FIXME - only if no break statements targeted the end of the loop
@@ -20369,7 +20369,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         loopHelperFinish(loop, that); // Does a popBlock operation
 		JCBlock bl = popBlock(that, loopBlockCheck);
 		addStat(bl);
-		continuation = splitInfo != null && splitInfo ? Continuation.HALT : Continuation.CONTINUE;
+		continuation = loopHelperSplitHalt(that, splitInfo) ? Continuation.HALT : Continuation.CONTINUE;
 //        if (doRemainderOfLoop) labelPropertiesStore.pop(loopbodyLabelName);
 //        labelPropertiesStore.pop(loopinitLabelName);
         currentEnv = currentEnv.popEnv();
@@ -20686,9 +20686,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 		//System.out.println("LOOP " + loop.getClass() + " " + ((IJmlLoop)loop).body() + " " + loop);
 		// FIXME - use ((IJmlLoop)loop).body() but it is unexpectedly null
-        addFeasibilityCheck(loopbody, currentStatements, Strings.feas_loopcondition, "at beginning of loop body");
+        // For the split that takes the exit branch, the loop body is not reached (#853)
+        if (res == null || res) addFeasibilityCheck(loopbody, currentStatements, Strings.feas_loopcondition, "at beginning of loop body");
 		return res;
 	}
+
+    /** For the split that takes only the loop body (splitInfo true), ends the path after the loop with a
+     *  halt, so that nothing after the loop, such as the exit feasibility check, is reachable that way (#853).
+     *  Returns whether a halt was added. */
+    protected boolean loopHelperSplitHalt(JCTree loop, Boolean splitInfo) {
+        if (splitInfo == null || !splitInfo) return false;
+        addStat(M.at(loop).JmlStatementExpr(ReachableStatement.haltID, ReachableStatement.haltClause, null, null));
+        return true;
+    }
 
 	/** Convert the loop body */
 	protected void loopHelperMakeBody(JCStatement body) {
@@ -21052,7 +21062,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		loopHelperFinish(loop, that); // pops the loop body block
 		JCBlock bl = popBlock(that, loopBlockCheck);
 		addStat(bl);
-		continuation = splitInfo != null && splitInfo ? Continuation.HALT : loopContinuation(that, that.cond);
+		continuation = loopHelperSplitHalt(that, splitInfo) ? Continuation.HALT : loopContinuation(that, that.cond);
 //		if (doRemainderOfLoop) labelPropertiesStore.pop(loopbodyLabelName);
 //		labelPropertiesStore.pop(loopinitLabelName);
 		currentEnv = currentEnv.popEnv();
@@ -24938,7 +24948,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         loopHelperFinish(loop, that);
         JCBlock bl = popBlock(that, loopBlockCheck);
         addStat(bl);
-        continuation = splitInfo != null && splitInfo ? Continuation.HALT : loopContinuation(that, that.cond);
+        continuation = loopHelperSplitHalt(that, splitInfo) ? Continuation.HALT : loopContinuation(that, that.cond);
 
         currentEnv = currentEnv.popEnv();
         resetState(savedExitHeap); // FIXME - only if no break statements targeted the end of the loop
