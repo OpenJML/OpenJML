@@ -185,7 +185,7 @@ public class JmlTreeUtils {
         this.attr = JmlAttr.instance(context);
         this.log = Log.instance(context);
         this.utils = Utils.instance(context);
-        this.factory = JmlTree.Maker.instance(context);
+        this.factory = JmlTree.Maker.fixedPosInstance(context); // Issue #905
         this.names = Names.instance(context);
         this.rs = JmlResolve.instance(context);
         this.syms = Symtab.instance(context);
