@@ -73,6 +73,8 @@ public class escStaticInit extends EscBase {
                 ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:4:) in method <clinit>",23
                 ,"/tt/TestJava.java:4: verify: Associated declaration: /tt/TestJava.java:6:",26
                 ,"/tt/TestJava.java:3: verify: Precondition conjunct is false: i > 0",18
+                // pos has a lightweight specification, so it may throw
+                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (ExceptionInInitializer) in method <clinit>",24
                 );
     }
 
@@ -243,6 +245,8 @@ public class escStaticInit extends EscBase {
                 }
                 """
                 ,"/tt/TestJava.java:21: verify: The prover cannot establish an assertion (Assert) in method m",9
+                // The constructor of P has a lightweight specification, so it may throw
+                ,"/tt/TestJava.java:12: verify: The prover cannot establish an assertion (ExceptionInInitializer) in method <clinit>",30
                 );
     }
 
