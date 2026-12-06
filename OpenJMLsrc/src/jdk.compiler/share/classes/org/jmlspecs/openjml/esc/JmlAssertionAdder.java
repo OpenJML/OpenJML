@@ -2650,6 +2650,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		if (rac && label == Label.PRECONDITION && JmlOption.RAC_PRECONDITION_ENTRY.isSet(context)) {
 			n = "PreconditionEntry";
 			m = findUtilsMethod(pos, "assertionFailureE");
+		} else if (rac && label == Label.CHOOSE_ALTERNATIVE) {
+			// A choose with no enabled alternative aborts (#868)
+			m = findUtilsMethod(pos, "assertionFailureE");
 		} else {
 			m = findUtilsMethod(pos, "assertionFailureL");
 		}
@@ -19506,11 +19509,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 *  <pre>int k; if (k == 0 &amp;&amp; G0) A0 else if (k == 1 &amp;&amp; G1) A1 ... else { assume !(G0 || G1 ...); E }</pre>
 	 *  where the last else is 'assume false' when there is no else block. A repeat is a while loop, with the
 	 *  repeat's loop specifications, whose condition is the disjunction of the guards and whose body is the
-	 *  choose of the same alternatives. */
+	 *  choose of the same alternatives. RAC takes the first alternative whose guard holds:
+	 *  <pre>if (G0) A0 else if (G1) A1 ... else E</pre> and aborts when no guard holds and there is no else block. */
 	@Override
 	public void visitJmlChoose(JmlChoose that) {
-	    if (!esc) {
-	        error(that, "choose/repeat statements are not yet implemented for RAC");
+	    if (!esc && !rac) {
+	        error(that, "choose/repeat statements are not yet implemented for inference");
 	        return;
 	    }
 	    if (that.clauseType == ChooseClause.repeatStatement) {
@@ -19529,6 +19533,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    if (that.elseBlock == null) {
 	        if (chooseFromRepeat.contains(that)) addAssume(that, Label.IMPLICIT_ASSUME, someGuard);
 	        else addAssert(that, Label.CHOOSE_ALTERNATIVE, someGuard);
+	    }
+	    if (rac) {
+	        JCStatement chain = that.elseBlock;
+	        for (int i = guards.size() - 1; i >= 0; --i) {
+	            chain = M.at(pos).If(guards.get(i), that.orBlocks.get(i).action, chain);
+	        }
+	        scan(chain);
+	        return;
 	    }
 	    JCVariableDecl kdecl = treeutils.makeVarDef(syms.intType, names.fromString("_choose_" + nextUnique()), methodDecl.sym, pos);
 	    ((JmlVariableDecl)kdecl).sourcefile = log.currentSourceFile();

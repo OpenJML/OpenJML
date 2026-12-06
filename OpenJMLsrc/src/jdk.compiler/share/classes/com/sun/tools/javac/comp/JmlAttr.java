@@ -7994,8 +7994,9 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     }
 
     /** Reports effects not allowed in a choose or repeat action: assignments to non-ghost
-     *  variables, calls of non-pure methods, return and throw. Nested choose statements are
-     *  checked when they are attributed. */
+     *  variables, return and throw. A call of a non-pure method or constructor gets a warning,
+     *  since checking that its effects are only on ghost memory is not implemented (#1183).
+     *  Nested choose statements are checked when they are attributed. */
     private class ChooseEffectsChecker extends JmlTreeScanner {
         final String keyword;
         ChooseEffectsChecker(String keyword) { this.keyword = keyword; }
@@ -8031,14 +8032,14 @@ public class JmlAttr extends Attr implements IJmlVisitor {
 
         @Override public void visitApply(JCMethodInvocation tree) {
             if (TreeInfo.symbol(tree.meth) instanceof MethodSymbol msym && !isPureMethod(msym)) {
-                utils.error(tree, "jml.message", "Only pure methods may be called in a " + keyword + " statement: " + msym.owner + "." + msym);
+                utils.warning(tree, "jml.message", "Not yet implemented: checking that a non-pure method called in a " + keyword + " statement has only ghost side effects: " + msym.owner + "." + msym);
             }
             super.visitApply(tree);
         }
 
         @Override public void visitNewClass(JCNewClass tree) {
             if (tree.constructor instanceof MethodSymbol msym && !isPureMethod(msym)) {
-                utils.error(tree, "jml.message", "Only pure constructors may be called in a " + keyword + " statement: " + msym.owner + "." + msym);
+                utils.warning(tree, "jml.message", "Not yet implemented: checking that a non-pure constructor called in a " + keyword + " statement has only ghost side effects: " + msym.owner + "." + msym);
             }
             scan(tree.encl);
             scan(tree.args);

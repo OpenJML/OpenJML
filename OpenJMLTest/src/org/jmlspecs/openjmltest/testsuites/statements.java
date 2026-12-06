@@ -359,7 +359,8 @@ public class statements extends TCBase {
                 );
     }
 
-    // choose and repeat are ghost statements: their effects must be on ghost memory
+    // choose and repeat are ghost statements: their effects must be on ghost memory; calls of non-pure methods are
+    // allowed with a warning until their effects can be checked (#1183)
     @Test public void testChooseNonGhostEffects() {
         helpTCText("A.java", """
                 public class A { int f; //@ ghost int gf;
@@ -376,7 +377,7 @@ public class statements extends TCBase {
                 ,"/A.java:7: error: Only ghost variables may be assigned in a choose statement",25
                 ,"/A.java:7: error: Only ghost variables may be assigned in a choose statement",48
                 ,"/A.java:7: error: Only ghost variables may be assigned in a choose statement",63
-                ,"/A.java:8: error: Only pure methods may be called in a choose statement: A.n()",26
+                ,"/A.java:8: warning: Not yet implemented: checking that a non-pure method called in a choose statement has only ghost side effects: A.n()",26
                 ,"/A.java:9: error: The LHS in a set statement must be a ghost variable",29
                 );
     }
