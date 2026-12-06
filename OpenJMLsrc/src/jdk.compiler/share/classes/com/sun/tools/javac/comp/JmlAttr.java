@@ -6979,7 +6979,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         annotationPackageName = names.fromString(Strings.jmlAnnotationPackage);
         Name n = names.fromString("jdk.compiler");
         Symbol.ModuleSymbol mod = syms.unnamedModule;
-        for (IJmlClauseKind kk: Extensions.allKinds.values()) {
+        for (IJmlClauseKind kk: Extensions.kinds()) {
             if (!(kk instanceof ModifierKind)) continue;
             ModifierKind k = (ModifierKind)kk;
             ClassSymbol sym = syms.enterClass(mod, names.fromString(k.fullAnnotation));

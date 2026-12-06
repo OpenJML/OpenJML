@@ -545,6 +545,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Keywords from extension classes once missing from the fallback list: recommends, <==>, ==> (#1176)
+    @Test
+    public void gitbug1176() {
+        helpEscSimple();
+    }
+
     // An escaping Error is not constrained by JML: no signals_only or exit-invariant failures (#1191)
     @Test
     public void gitbug1191() {
