@@ -16230,7 +16230,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (that.type.getTag() == TypeTag.INT) {
 				res = ((Number) lhsv).intValue() | ((Number) rhsv).intValue();
 			} else if (that.type.getTag() == TypeTag.LONG) {
-				res = ((Number) lhsv).longValue() & ((Number) rhsv).longValue();
+				res = ((Number) lhsv).longValue() | ((Number) rhsv).longValue();
 			} else if (that.type.getTag() == TypeTag.BOOLEAN) {
 				res = ((Boolean) lhsv).booleanValue() | ((Boolean) rhsv).booleanValue();
 			} // bigint
@@ -16241,7 +16241,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (that.type.getTag() == TypeTag.INT) {
 				res = ((Number) lhsv).intValue() ^ ((Number) rhsv).intValue();
 			} else if (that.type.getTag() == TypeTag.LONG) {
-				res = ((Number) lhsv).longValue() & ((Number) rhsv).longValue();
+				res = ((Number) lhsv).longValue() ^ ((Number) rhsv).longValue();
 			} else if (that.type.getTag() == TypeTag.BOOLEAN) {
 				res = ((Boolean) lhsv).booleanValue() != ((Boolean) rhsv).booleanValue();
 			} // bigint
