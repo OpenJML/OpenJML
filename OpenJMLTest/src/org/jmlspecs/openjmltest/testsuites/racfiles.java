@@ -705,6 +705,12 @@ public class racfiles extends RacBase {
     }
 
     @Test
+    public void gitbug1156rac2() {
+        // A pure (here implicit) constructor does not check its class's non-null static fields (#1156)
+        helpCompileRun("DM");
+    }
+
+    @Test
     public void racInvariantAccess() {
         // Library invariants naming members inaccessible to the caller are not inlined by RAC
         helpCompileRun("Main");
