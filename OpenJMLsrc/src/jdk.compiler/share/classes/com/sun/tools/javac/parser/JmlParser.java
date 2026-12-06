@@ -1773,6 +1773,7 @@ public class JmlParser extends JavacParser {
         int pos = pos();
         int lastPos = Position.NOPOS;
         while ((c = parseSpecificationCase(mods, false)) != null) {
+            checkAlso(c, cases);
             cases.append(c);
             lastPos = getEndPos(c);
             mods = modifiersOpt();
@@ -1805,6 +1806,7 @@ public class JmlParser extends JavacParser {
             mods = modifiersOpt();
             cases = new ListBuffer<JmlSpecificationCase>();
             while ((c = parseSpecificationCase(mods, false)) != null) {
+                checkAlso(c, cases);
                 cases.append(c);
                 lastPos = getEndPos(c);
                 mods = modifiersOpt();
@@ -1822,6 +1824,7 @@ public class JmlParser extends JavacParser {
             mods = modifiersOpt();
             cases = new ListBuffer<JmlSpecificationCase>();
             while ((c = parseSpecificationCase(mods, true)) != null) {
+                checkAlso(c, cases);
                 cases.append(c);
                 lastPos = getEndPos(c);
                 mods = modifiersOpt();
@@ -1868,6 +1871,13 @@ public class JmlParser extends JavacParser {
 
     // [ also ] [ modifiers ] [ | behavior | normal_behavior |
     // exceptional_behavior ] [ clause ]*
+    /** Warns if a specification case that follows another does not begin with also */
+    private void checkAlso(JmlSpecificationCase c, ListBuffer<JmlSpecificationCase> previous) {
+        if (!previous.isEmpty() && c.also == null) {
+            utils.warning(c.pos, "jml.message", "A specification case following another should begin with 'also'");
+        }
+    }
+
     /** True when the next specification case parsed is an alternative within a {| |} group */
     private boolean inSpecGroup = false;
 
@@ -1913,7 +1923,7 @@ public class JmlParser extends JavacParser {
                 utils.error(codePos, "jml.message", "A specification case nested within {| |} may not have a code token");
                 code = false;
             }
-            if (ext == behaviorClause || ext == normalBehaviorClause || ext == exceptionalBehaviorClause || ext == abruptBehaviorClause
+            if (ext == behaviorClause || ext == normalBehaviorClause || ext == exceptionalBehaviorClause
                     || ext == exampleClause || ext == normalExampleClause || ext == exceptionalExampleClause || ext == modelprogramClause) {
                 utils.error(pos(), "jml.message", "A specification case nested within {| |} may not have a behavior keyword");
                 nextToken();
@@ -1922,7 +1932,7 @@ public class JmlParser extends JavacParser {
         }
         int pos = pos();
         if (ext == behaviorClause || ext == normalBehaviorClause || ext == exceptionalBehaviorClause
-                || (ext == abruptBehaviorClause || inModelProgram))
+                || inModelProgram)
         {
             if (exampleSection) {
                 utils.warning(pos(), "jml.example.keyword", "must not",

@@ -4995,8 +4995,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     }
     
     /** Checks the returns, throws (signals), breaks and continues clauses of a refining specification (cf. #867):
-     * normal_behavior allows none of them, exceptional_behavior only throws, abrupt_behavior all but throws
-     * (and no ensures); at most one returns and one throws clause per case, and one breaks and one continues
+     * normal_behavior allows none of them, exceptional_behavior only throws; at most one returns and one throws clause per case, and one breaks and one continues
      * clause per target. Under ESC, reports these clauses as not implemented. */
     protected void checkBlockExitClauses(JmlMethodSpecs specs) {
         for (JmlSpecificationCase c: specs.cases) checkBlockExitClauses(c.clauses, c.token, new java.util.HashMap<>());
@@ -5013,10 +5012,6 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 }
                 continue;
             }
-            if (kind == ensuresClauseKind && behavior == abruptBehaviorClause) {
-                utils.error(cl, "jml.message", "A " + cl.keyword + " clause is not permitted in a " + behavior.keyword() + " specification case");
-                continue;
-            }
             Object key;
             if (kind == returnsClauseKind || kind == signalsClauseKind) {
                 key = kind;
@@ -5028,7 +5023,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 continue;
             }
             boolean allowed = behavior == null || behavior == behaviorClause
-                    || (kind == signalsClauseKind ? behavior == exceptionalBehaviorClause : behavior == abruptBehaviorClause);
+                    || (kind == signalsClauseKind && behavior == exceptionalBehaviorClause);
             if (!allowed) {
                 utils.error(cl, "jml.message", "A " + cl.keyword + " clause is not permitted in a " + behavior.keyword() + " specification case");
                 continue;

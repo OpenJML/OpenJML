@@ -252,8 +252,7 @@ public class refiningclauses extends TCBase {
     }
 
     @Test public void testBehaviorKinds() {
-        // normal_behavior: no abrupt exits; exceptional_behavior: only throws;
-        // abrupt_behavior: only returns, breaks and continues (no ensures or throws)
+        // normal_behavior: no abrupt exits; exceptional_behavior: only throws
         helpTCText("A.java",
                 """
                 public class A {
@@ -267,9 +266,6 @@ public class refiningclauses extends TCBase {
                       { i--; }
                       //@ refining behavior
                       //@   returns; throws; breaks; continues;
-                      { i--; }
-                      //@ refining abrupt_behavior
-                      //@   returns; throws; breaks; continues; ensures true;
                       { i--; }
                       //@ refining normal_behavior
                       //@   requires i > 0;
@@ -286,9 +282,7 @@ public class refiningclauses extends TCBase {
                 ,"/A.java:8: error: A returns clause is not permitted in a exceptional_behavior specification case", 13
                 ,"/A.java:8: error: A breaks clause is not permitted in a exceptional_behavior specification case", 30
                 ,"/A.java:8: error: A continues clause is not permitted in a exceptional_behavior specification case", 38
-                ,"/A.java:14: error: A throws clause is not permitted in a abrupt_behavior specification case", 22
-                ,"/A.java:14: error: A ensures clause is not permitted in a abrupt_behavior specification case", 49
-                ,"/A.java:18: error: A continues clause is not permitted in a normal_behavior specification case", 32
+                ,"/A.java:15: error: A continues clause is not permitted in a normal_behavior specification case", 32
                 );
     }
 
@@ -323,6 +317,45 @@ public class refiningclauses extends TCBase {
                 ,"/A.java:16: error: A specification case nested within {| |} may not have a code token", 10
                 ,"/A.java:16: error: A specification case nested within {| |} may not have a code token", 35
                 ,"/A.java:16: error: A specification case nested within {| |} may not have a behavior keyword", 40
+                );
+    }
+
+    @Test public void testNoAbruptBehavior() {
+        // abrupt_behavior is not a JML keyword
+        helpTCText("A.java",
+                """
+                public class A {
+                  //@ abrupt_behavior
+                  //@   requires true;
+                  void n() {}
+                }
+                """
+                ,"/A.java:3: error: ';' expected", 17
+                ,"/A.java:3: error: illegal start of type", 18
+                ,"/A.java:3: error: <identifier> expected", 22
+                );
+    }
+
+    @Test public void testMissingAlso() {
+        // a specification case that follows another without 'also' is accepted, with a warning
+        expectedExit = 0;
+        helpTCText("A.java",
+                """
+                public class A {
+                  //@ requires true;
+                  //@ normal_behavior {| requires true; |}
+                  void m(int i) {
+                    while (i > 0) {
+                      //@ refining
+                      //@   requires i > 1;
+                      //@   behavior continues;
+                      { i--; }
+                    }
+                  }
+                }
+                """
+                ,"/A.java:3: warning: A specification case following another should begin with 'also'", 7
+                ,"/A.java:8: warning: A specification case following another should begin with 'also'", 13
                 );
     }
 

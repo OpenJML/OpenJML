@@ -18,7 +18,6 @@ public class MethodSimpleClauseExtensions extends JmlExtension {
     public static final String exceptionalBehaviorID = "exceptional_behavior";
     public static final String behaviorID = "behavior";
     public static final String feasibleBehaviorID = "feasible_behavior";
-    public static final String abruptBehaviorID = "abrupt_behavior";
     public static final String normalExampleID = "normal_example";
     public static final String exceptionalExampleID = "exceptional_example";
     public static final String forExampleID = "for_example";
@@ -38,7 +37,6 @@ public class MethodSimpleClauseExtensions extends JmlExtension {
     public static final IJmlClauseKind exceptionalBehaviorClause = new MethodKeywordClauseType(exceptionalBehaviorID);
     public static final IJmlClauseKind behaviorClause = new MethodKeywordClauseType(behaviorID);
     public static final IJmlClauseKind feasibleBehaviorClause = new MethodKeywordClauseType(feasibleBehaviorID);
-    public static final IJmlClauseKind abruptBehaviorClause = new MethodKeywordClauseType(abruptBehaviorID);
     public static final IJmlClauseKind normalExampleClause = new MethodKeywordClauseType(normalExampleID);
     public static final IJmlClauseKind exceptionalExampleClause = new MethodKeywordClauseType(exceptionalExampleID);
     public static final IJmlClauseKind forExampleClause = new MethodKeywordClauseType(forExampleID);
@@ -56,7 +54,6 @@ public class MethodSimpleClauseExtensions extends JmlExtension {
     static {
         synonym("normal_behaviour",normalBehaviorClause);
         synonym("exceptional_behaviour",exceptionalBehaviorClause);
-        synonym("abrupt_behaviour",abruptBehaviorClause);
         synonym("feasible_behaviour",feasibleBehaviorClause);
         synonym("behaviour",behaviorClause);
     }
