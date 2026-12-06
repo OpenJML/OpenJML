@@ -99,6 +99,24 @@ public class escObjectMethods extends EscBase {
                 );
     }
 
+    /** #1010: Object.getClass is a helper, so a represents clause can use getClass().getName() */
+    @Test
+    public void testToStringGetClassRepresents() {
+        main.addOptions("--check-feasibility=exit");
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    private final String tag; //@ in modelString;
+                    //@ private represents modelString = getClass().getName().chars + tag.chars;
+                    public TestJava(String tag) { this.tag = tag; }
+                    @Override
+                    public String toString() { return getClass().getName() + tag; }
+                }
+                """
+                );
+    }
+
     /** #1130: Class.getName does not throw, so only the modelString postcondition fails (no ExceptionalPostcondition) */
     @Test
     public void testToStringGetName() {
