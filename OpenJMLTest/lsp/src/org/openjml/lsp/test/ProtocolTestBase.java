@@ -8,8 +8,6 @@ import org.junit.Before;
 import org.openjml.lsp.DiagnosticConverter;
 import org.openjml.lsp.OpenJMLLanguageServer;
 
-import java.nio.channels.Channels;
-import java.nio.channels.Pipe;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -61,18 +59,14 @@ public abstract class ProtocolTestBase extends LspTestBase {
      * Use this when individual tests need to control the initialize exchange themselves.
      */
     protected void createServerAndClient() throws Exception {
-        // java.nio pipes, not PipedInputStream: that fails a read once the last thread to write
-        // to it has ended, as an ESC pool thread does when the server shuts down
-        Pipe toServer = Pipe.open();
-        Pipe toClient = Pipe.open();
+        MemoryPipe toServer = new MemoryPipe();
+        MemoryPipe toClient = new MemoryPipe();
         server = new OpenJMLLanguageServer();
-        var launcher = LSPLauncher.createServerLauncher(server,
-                Channels.newInputStream(toServer.source()), Channels.newOutputStream(toClient.sink()));
+        var launcher = LSPLauncher.createServerLauncher(server, toServer.in, toClient.out);
         server.connect(launcher.getRemoteProxy());
         launcher.startListening();
 
-        client = new RawLspClient(Channels.newOutputStream(toServer.sink()),
-                Channels.newInputStream(toClient.source()));
+        client = new RawLspClient(toServer.out, toClient.in);
     }
 
     /** Start an in-process LSP server with no workspace root. */
