@@ -301,6 +301,11 @@ public class OpenJMLLanguageServer implements LanguageServer, LanguageClientAwar
         textDocumentService.awaitIdle(timeout, unit);
     }
 
+    /** Whether the ESC pool has terminated, so no proof is running or can start. For use in tests. */
+    public boolean isEscStopped() {
+        return globalSettings.escPool.isTerminated();
+    }
+
     @Override
     public void exit() {
         System.exit(exitCode);
