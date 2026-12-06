@@ -8204,7 +8204,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
 //                if (access == Flags.PRIVATE && sym != csym) continue;
                 var literal = treeutils.makeLit(Position.NOPOS, vsym.type, o);
                 if (vsym.type == syms.booleanType && o instanceof Integer i) literal = treeutils.makeBooleanLiteral(Position.NOPOS, 0 != (int)i);
-                JCBinary e = treeutils.makeEquality(Position.NOPOS, M.Ident(vsym), literal); // FIXME - should put in positions
+                JCBinary e = treeutils.makeEquality(Position.NOPOS, M.at(Position.NOPOS).Ident(vsym), literal); // FIXME - should put in positions
                 e.lhs.type = vsym.type;
                 e.type = syms.booleanType;
                 int k = access;
@@ -8217,6 +8217,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
 //        }
         var id = org.jmlspecs.openjml.ext.TypeExprClauseExtension.invariantID;
         var kind = org.jmlspecs.openjml.ext.TypeExprClauseExtension.invariantClause;
+        M.at(Position.NOPOS); // inferred clauses have no source position (#905)
         if (initclauses[Flags.PUBLIC] != null) {
             var cl = M.JmlTypeClauseExpr(M.Modifiers(Flags.PUBLIC|Flags.FINAL), id, kind, initclauses[Flags.PUBLIC]);
             cspec.clauses.add(cl);
