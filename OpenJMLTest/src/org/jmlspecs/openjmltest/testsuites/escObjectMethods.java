@@ -6,7 +6,8 @@ import org.junit.runner.RunWith;
 import org.openjml.runners.ParameterizedWithNames;
 
 /** ESC of user overrides of toString and hashCode against Object.jml, whose postconditions refer to the model
- * fields modelString and theHashCode: an override verifies once its class represents the model field */
+ * fields modelString and theHashCode: an override verifies once its class represents the model field (or, for
+ * toString, declares toStringModeled false) */
 @org.junit.FixMethodOrder(org.junit.runners.MethodSorters.NAME_ASCENDING)
 @RunWith(ParameterizedWithNames.class)
 public class escObjectMethods extends EscBase {
@@ -42,6 +43,59 @@ public class escObjectMethods extends EscBase {
                     public String toString() { return "" + a; }
                 }
                 """
+                );
+    }
+
+    /** #1010: a class can opt out of modelString with toStringModeled = false and give toString a weaker spec */
+    @Test
+    public void testToStringNotModeled() {
+        main.addOptions("--check-feasibility=exit");
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    int a, b;
+                    //@ public represents toStringModeled = false;
+
+                    //@ also public normal_behavior
+                    //@   ensures \\result.length() > 2;
+                    @Override
+                    public String toString() { return "<" + a + "," + b + ">"; }
+                }
+                """
+                );
+    }
+
+    /** #1010: callers cannot relate toString's result to modelString for a class that opted out, but can for one
+     * that represents modelString */
+    @Test
+    public void testToStringModeledCallers() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    static class B {
+                        //@ public represents toStringModeled = false;
+                        @Override
+                        public String toString() { return "b"; }
+                    }
+                    static class C {
+                        int a; //@ in modelString;
+                        //@ private represents modelString = ("" + a).chars;
+                        @Override
+                        public String toString() { return "" + a; }
+                    }
+                    public void viaB(B b) {
+                        String s = b.toString();
+                        //@ check s.chars == b.modelString;
+                    }
+                    public void viaC(C c) {
+                        String s = c.toString();
+                        //@ check s.chars == c.modelString;
+                    }
+                }
+                """
+                ,"/tt/TestJava.java:16: verify: The prover cannot establish an assertion (Assert) in method viaB",13
                 );
     }
 
