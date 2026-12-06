@@ -973,6 +973,8 @@ public class JmlEnter extends Enter {
 		boolean print =  false;//mdecl.name.toString().equals("charAt");
 		boolean hasTypeParams = mdecl.typarams.length() != 0;
 		boolean useStringComparison = false;
+		// A JML declaration conflicts with any method of the same parameter types, whatever its return type (#1079)
+		boolean isJML = utils.isJML(mdecl);
 		if (print)
 			Utils.debugOut().println("SEEKING " + csym + " " + mdecl.name + " " + mdecl.sym + " " + mdecl.type + " "
 					+ hasTypeParams + " " + csym.members());
@@ -1042,7 +1044,7 @@ public class JmlEnter extends Enter {
 //				var atypes = m.type.getTypeArguments();
 //				var btypes = mdecl.sym.type.getTypeArguments();
 //				var ntype = types.subst(m.type, atypes, btypes);
-				if (!types.isSameType(m.type, mdecl.sym.type))
+				if (isJML ? !types.hasSameArgs(m.type, mdecl.sym.type) : !types.isSameType(m.type, mdecl.sym.type))
 					continue x;
 //				for (int i=0; i<m.params.length(); i++) {
 //					// FIXME - When there are type parameters, the type resolution above is not working
@@ -1055,7 +1057,7 @@ public class JmlEnter extends Enter {
 				if (print)
 					Utils.debugOut().println("COMPARING-T " + m.type + " " + mdecl.sym.type + " "
 							+ types.isSameType(m.type, mdecl.sym.type));
-				if (!types.isSameType(m.type, mdecl.sym.type))
+				if (isJML ? !types.hasSameArgs(m.type, mdecl.sym.type) : !types.isSameType(m.type, mdecl.sym.type))
 					continue x;
 			}
 			if (msym != null) {
