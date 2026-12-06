@@ -17,10 +17,10 @@ Feasibility check - at program exit : OK
 Completed proof of FirstTest.toString() with prover !!!! - no warnings
 Starting proof of FirstTest.main(String[]) with prover !!!!
 test/gitbug1010/FirstTest.java:17: verify: The prover cannot establish an assertion (Precondition: test/gitbug1010/FirstTest.java:7:) in method main
-        x.setA(10);
+        x.setA(10); // ERROR: Precondition failure
               ^
 test/gitbug1010/FirstTest.java:7: verify: Associated declaration: test/gitbug1010/FirstTest.java:17:
-    public void setA(int a) {
+    public void setA(int a) { // ERROR: expcts an invariant failure at end of constructor
                 ^
 test/gitbug1010/FirstTest.java:6: verify: Precondition conjunct is false: a < 0
     //@ requires a < 0;
