@@ -1223,7 +1223,7 @@ public class JmlJson {
     }
 
     class JmlMethodClauseExprAdapter extends Adapter<JmlMethodClauseExpr> {
-        public static final String[] fields = { "name", "keyword", "clauseKind", "expression", "exception" };
+        public static final String[] fields = { "name", "keyword", "clauseKind", "label", "expression", "exception" };
         @Override
         public JmlMethodClauseExpr deserialize(JsonElement json, java.lang.reflect.Type typeOfT, JsonDeserializationContext context)
                 throws JsonParseException {
@@ -1235,6 +1235,7 @@ public class JmlJson {
                     );
             result.name = jsonField(jo, "name", Name.class);
             result.exception = jsonField(jo, "exception", JCExpression.class);
+            result.label = jsonField(jo, "label", JCIdent.class);
             common(json, result, context);
             return result;
         }

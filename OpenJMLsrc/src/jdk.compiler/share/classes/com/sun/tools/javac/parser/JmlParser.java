@@ -220,6 +220,9 @@ public class JmlParser extends JavacParser {
     }
 
     /** Returns the scanner being used by the parser */
+    /** The throws clause keyword, a Java keyword token rather than an identifier */
+    public static final String throwsID = "throws";
+
     public JmlScanner getScanner() {
         return S;
     }
@@ -1244,6 +1247,7 @@ public class JmlParser extends JavacParser {
      * method specs, after any modifiers */
     protected boolean startOfMethodSpecs(Token possibleKeyword) {
         if (!(S.jml())) return false;
+        if (possibleKeyword.kind == TokenKind.THROWS) return true; // the throws clause, a synonym of signals
         if (possibleKeyword.kind == TokenKind.IDENTIFIER) {
             if (possibleKeyword.name().toString().equals("code")) return true;
             IJmlClauseKind ext = extensions.findKeyword(possibleKeyword);
@@ -1317,6 +1321,9 @@ public class JmlParser extends JavacParser {
             // Look up the keyword
             if (S.jml() && token.kind == TokenKind.IDENTIFIER) {
                 id = token.name().toString();
+                ct = extensions.findTM(id);
+            } else if (S.jml() && token.kind == TokenKind.THROWS) {
+                id = throwsID;
                 ct = extensions.findTM(id);
             }
             if (ct != null) {
@@ -2064,6 +2071,7 @@ public class JmlParser extends JavacParser {
         JmlMethodClause res = null;
         String keyword = null;
         if (token().kind == IDENTIFIER) keyword = token().name().toString();
+        else if (token().kind == TokenKind.THROWS) keyword = throwsID; // the Java keyword, as a JML clause keyword
         if (keyword != null) {
             IJmlClauseKind clauseType = extensions.findTM(keyword);
             if (clauseType == org.jmlspecs.openjml.ext.MethodExprClauseExtensions.behaviorsClauseKind) return null; // 'behaviors' clauses not allowed in specification cases

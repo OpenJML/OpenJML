@@ -478,6 +478,30 @@ public class prettyprinting extends ParseBase {
                 }""");
     }
 
+    @Test
+    public void testRefiningClauses() {
+        // the refining keyword and breaks/continues labels are printed
+        precise = false;
+        helpPP("""
+
+                class A {
+                  void m(int i) {
+                    lp:while (i > 0) {
+                      /*@
+                      refining
+                        returns true;
+                        signals (RuntimeException e) true;
+                        breaks lp: i > 0;
+                        continues true;
+                       */
+                      {
+                        i--;
+                      }
+                    }
+                  }
+                }""");
+    }
+
     // -----------------------------------------------------------------------
     // JML type clauses
     // JmlPretty uses the //@ line-comment form for type-level clauses.

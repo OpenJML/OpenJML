@@ -401,6 +401,10 @@ public class JmlPretty extends Pretty implements IJmlVisitor {
         try {
             print(useCanonicalName ? that.clauseKind.keyword() : that.keyword);
             print(" ");
+            if (that.label != null) {
+                print(that.label.name);
+                print(": ");
+            }
             printExpr(that.expression);  // noPrec
             if (that.exception != null) {
                 print(" else ");
@@ -516,11 +520,15 @@ public class JmlPretty extends Pretty implements IJmlVisitor {
         } catch (IOException e) { perr(that,e); }
     }
 
+    /** Printed before the specification cases of a refining statement */
+    private String specsPrefix = null;
+
     public void visitJmlMethodSpecs(JmlMethodSpecs that) {
         if (that.invariants != null) that.invariants.accept(this);
         if (that.cases.isEmpty()) return;
         try {
             if (useJMLComments) { align(); print("/*@"); println(); }
+            if (specsPrefix != null) { align(); print(specsPrefix); println(); specsPrefix = null; }
             boolean first = true;
             for (JmlSpecificationCase c: that.cases) {
                 if (first) first = false;
@@ -761,7 +769,19 @@ public class JmlPretty extends Pretty implements IJmlVisitor {
     }
 
     public void visitJmlStatementSpec(JmlStatementSpec that) {
-        that.statementSpecs.accept(this);  // FIXME - need to print exports
+        String saved = specsPrefix;
+        StringBuilder sb = new StringBuilder("refining");
+        if (that.exports != null && !that.exports.isEmpty()) {
+            sb.append(": ");
+            sb.append(String.join(", ", that.exports.stream().map(id -> id.name.toString()).toList()));
+            sb.append(";");
+        }
+        specsPrefix = sb.toString();
+        try {
+            that.statementSpecs.accept(this);
+        } finally {
+            specsPrefix = saved;
+        }
         if (that.statements != null) {
             try {
                 printStats(that.statements);
