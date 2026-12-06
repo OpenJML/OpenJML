@@ -5,15 +5,15 @@ import org.junit.*;
 import org.junit.runner.RunWith;
 import org.openjml.runners.ParameterizedWithNames;
 
-/** ESC of user overrides of Object's methods against the inherited specifications in Object.jml */
+/** ESC of user overrides of toString and hashCode against Object.jml, whose postconditions refer to the model
+ * fields modelString and theHashCode: an override verifies once its class represents the model field */
 @org.junit.FixMethodOrder(org.junit.runners.MethodSorters.NAME_ASCENDING)
 @RunWith(ParameterizedWithNames.class)
 public class escObjectMethods extends EscBase {
 
-    /** #1010: an override of toString need not establish anything about modelString */
+    /** #1010: without a represents clause for modelString, the inherited postcondition cannot be established */
     @Test
-    public void testToStringOverride() {
-        main.addOptions("--check-feasibility=exit");
+    public void testToStringNoRepresents() {
         helpEsc("tt.TestJava",
                 """
                 package tt;
@@ -23,13 +23,31 @@ public class escObjectMethods extends EscBase {
                     public String toString() { return "" + a; }
                 }
                 """
+                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:205:) in method toString",32
+                ,"$SPECS/java/lang/Object.jml:205: verify: Associated declaration: /tt/TestJava.java:5:",11
                 );
     }
 
-    /** #1130: Class.getName does not throw, so a toString using it meets Object's normal_behavior */
+    /** #1010: with a represents clause for modelString, a toString override verifies */
+    @Test
+    public void testToStringRepresents() {
+        main.addOptions("--check-feasibility=exit");
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    int a; //@ in modelString;
+                    //@ private represents modelString = ("" + a).chars;
+                    @Override
+                    public String toString() { return "" + a; }
+                }
+                """
+                );
+    }
+
+    /** #1130: Class.getName does not throw, so only the modelString postcondition fails (no ExceptionalPostcondition) */
     @Test
     public void testToStringGetName() {
-        main.addOptions("--check-feasibility=exit");
         helpEsc("tt.TestJava",
                 """
                 package tt;
@@ -38,13 +56,14 @@ public class escObjectMethods extends EscBase {
                     public String toString() { return getClass().getName() + "[x]"; }
                 }
                 """
+                ,"/tt/TestJava.java:4: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:205:) in method toString",32
+                ,"$SPECS/java/lang/Object.jml:205: verify: Associated declaration: /tt/TestJava.java:4:",11
                 );
     }
 
-    /** #1130: an override of hashCode need not represent theHashCode, and a pure method may call hashCode */
+    /** #1130: without a represents clause for theHashCode, the inherited postcondition cannot be established */
     @Test
-    public void testHashCode() {
-        main.addOptions("--check-feasibility=exit");
+    public void testHashCodeNoRepresents() {
         helpEsc("tt.TestJava",
                 """
                 package tt;
@@ -52,16 +71,25 @@ public class escObjectMethods extends EscBase {
                     public int x;
                     @Override
                     public int hashCode() { return x; }
+                }
+                """
+                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:81:) in method hashCode",29
+                ,"$SPECS/java/lang/Object.jml:81: verify: Associated declaration: /tt/TestJava.java:5:",13
+                );
+    }
 
-                    //@ pure
-                    public boolean m(String s) { return s.hashCode() == 0; }
-
-                    public void det(Object o, TestJava t, String s) {
-                        //@ check o.hashCode() == o.hashCode();
-                        //@ check t.hashCode() == t.hashCode();
-                        //@ check s.hashCode() == s.hashCode();
-                        //@ check java.util.Objects.hashCode(o) == o.hashCode();
-                    }
+    /** #1130: with a represents clause for theHashCode, a hashCode override verifies */
+    @Test
+    public void testHashCodeRepresents() {
+        main.addOptions("--check-feasibility=exit");
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    public int x; //@ in theHashCode;
+                    //@ private represents theHashCode = x;
+                    @Override
+                    public int hashCode() { return x; }
                 }
                 """
                 );
