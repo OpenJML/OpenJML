@@ -1,0 +1,4 @@
+public class A {
+    //@ public static model class M { public pure int g(int y) { int z = y; return z; } }
+    public int m();
+}

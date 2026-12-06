@@ -519,23 +519,49 @@ public class JmlFlow extends Flow  {
             return super.trackable(sym) && !(sym.owner.kind == TYP && utils.isModel(sym));
         }
 
-        /** A method declared in a .jml file (a model method with a body) has positions in that file, so the
-         * position test in trackable() does not apply to its variables: track them all (#1100). */
+        /** The file of the compilation unit being analyzed, to which startPos refers */
+        private JavaFileObject startFile;
+
+        @Override
+        public void analyzeTree(Env<?> env, JCTree tree, TreeMaker make) {
+            var savedFile = startFile;
+            startFile = env.toplevel == null ? null : env.toplevel.sourcefile;
+            try {
+                super.analyzeTree(env, tree, make);
+            } finally {
+                startFile = savedFile;
+            }
+        }
+
+        /** A class or method declared in a .jml file (a model class, or a model method with a body) has
+         * positions in that file, so the position test in trackable() does not apply to its variables:
+         * this runs the analysis of such a declaration with no position limit (#1100). */
+        private void analyzeFrom(JavaFileObject file, Runnable analysis) {
+            if (startPos < 0 || file == null || startFile == null || file == startFile) {
+                analysis.run();
+                return;
+            }
+            int savedStart = startPos;
+            startPos = -1;
+            try {
+                analysis.run();
+            } finally {
+                startPos = savedStart;
+            }
+        }
+
         @Override
         public void visitMethodDef(JCMethodDecl that) {
             var file = ((JmlMethodDecl)that).sourcefile;
-            if (file != null && classDef instanceof JmlClassDecl cd && file != cd.sourcefile) {
-                int savedStart = startPos;
-                var prev = log.useSource(file);
-                startPos = -1;
-                try {
-                    super.visitMethodDef(that);
-                } finally {
-                    startPos = savedStart;
-                    log.useSource(prev);
-                }
-            } else {
+            if (file == null) {
                 super.visitMethodDef(that);
+                return;
+            }
+            var prev = log.useSource(file);
+            try {
+                analyzeFrom(file, () -> super.visitMethodDef(that));
+            } finally {
+                log.useSource(prev);
             }
         }
 
@@ -643,9 +669,10 @@ public class JmlFlow extends Flow  {
 
         @Override
         public void visitClassDef(JCClassDecl that) {
-            var prev = log.useSource(((JmlClassDecl)that).sourcefile);
+            var file = ((JmlClassDecl)that).sourcefile;
+            var prev = log.useSource(file);
             try {
-                super.visitClassDef(that);
+                analyzeFrom(file, () -> super.visitClassDef(that));
             } finally {
                 log.useSource(prev);
             }
