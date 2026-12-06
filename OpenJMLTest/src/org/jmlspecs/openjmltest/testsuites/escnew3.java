@@ -2407,7 +2407,7 @@ public class escnew3 extends EscBase {
                   public void m(long[] a) { int n = a.length; }
                 }
                 """
-                ,"/$A/tt/TestJava.jml:3: warning: the annotation /*@ nullable */ is in the wrong position: the element type long cannot take it; it is used as if written on the array type: long /*@ nullable */ []", 19
+                ,"/$A/tt/TestJava.jml:3: warning: the annotation @Nullable is in the wrong position: the element type long cannot take it; it is used as if written on the array type: long @Nullable []", 19
                 ,"/$A/tt/TestJava.jml:4: warning: the annotation /*@ nullable */ is in the wrong position: the element type long cannot take it; it is used as if written on the array type: long /*@ nullable */ []", 21
                 ,"/tt/TestJava.java:3: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method TestJava", 40
                 ,"/tt/TestJava.java:4: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method m", 38
