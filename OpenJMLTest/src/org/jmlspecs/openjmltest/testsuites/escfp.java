@@ -1091,6 +1091,28 @@ public class escfp extends EscBase {
     }
 
     @Test
+    public void testLetRealConversion() {
+        // #1096: a \let initializer of type double is converted to the declared \real
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  //@ requires a == 0.5;
+                  public void m(double a) {
+                    //@ assert (\\let \\real q = 2.0; q == 2);
+                    //@ assert (\\let \\real q = a; q + q == 1);
+                    //@ assert (\\let \\real q = a, \\real r = q + 0.25; r == 0.75);
+                  }
+                  public void n(double a) {
+                    //@ assert (\\let \\real q = a; q == 1);
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:10: verify: The prover cannot establish an assertion (Assert) in method n",9
+                );
+    }
+
+    @Test
     public void testBoxed() {
         helpEsc("tt.TestJava",
                 """

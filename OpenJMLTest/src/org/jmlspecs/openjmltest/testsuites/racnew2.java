@@ -1195,6 +1195,26 @@ public class racnew2 extends RacBase {
                 );
     }
 
+    @Test public void testLetRealConversion() {
+        // #1096: a \let initializer of type double is converted to the declared \real
+        helpRacText("tt.A",
+                """
+                package tt;
+                public class A {
+                public static void main(String[] args) {
+                double a = 0.5;
+                //@ assert (\\let \\real q = 2.0; q == 2);
+                //@ assert (\\let \\real q = a; q + q == 1);
+                //@ assert (\\let \\real q = a; q == 1);
+                System.out.println("END");
+                }
+                }
+                """
+                ,"/tt/A.java:7: JML assertion is false"
+                ,"END"
+                );
+    }
+
     @Test public void testLet2() {
         helpRacText("tt.A",
                 """

@@ -19280,7 +19280,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			for (JCStatement st : that.defs) {
 				if (st instanceof JCVariableDecl) {
 					var d = (JCVariableDecl) st;
-					d.init = convert(d.init);
+					d.init = addImplicitConversion(d.init, d.type, convert(d.init));
 				}
 			}
 			for (JCStatement st : that.defs) {
@@ -24765,6 +24765,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (localVariables.containsKey(that.sym)) {
 				JmlVariableDecl stat = M.at(that).VarDef(that.sym, null);
 				JCExpression init = convertExpr(that.init);
+				if (init != null) init = addImplicitConversion(that.init, that.type, init); // \let bindings (#1096)
 				stat.init = init;
 				stat.ident = newident;
 				if (inClassDecl)
