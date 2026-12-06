@@ -119,6 +119,12 @@ public class TreeMaker implements JCTree.Factory {
         return this;
     }
 
+    // OPENJML -- cf Issue 905
+    /** The position given to each node this factory creates. */
+    protected int posForNewNode() {
+        return pos;
+    }
+
     /**
      * Create given tree node at current position.
      * @param defs a list of PackageDef, ClassDef, Import, and Skip
@@ -137,7 +143,7 @@ public class TreeMaker implements JCTree.Factory {
                     && expressionStatement.expr instanceof JCErroneous),
                     () -> node.getClass().getSimpleName());
         JCCompilationUnit tree = new JCCompilationUnit(defs);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
@@ -146,13 +152,13 @@ public class TreeMaker implements JCTree.Factory {
         Assert.checkNonNull(annotations);
         Assert.checkNonNull(pid);
         JCPackageDecl tree = new JCPackageDecl(annotations, pid);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCImport Import(JCFieldAccess qualid, boolean importStatic) {
         JCImport tree = new JCImport(qualid, importStatic);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
@@ -182,7 +188,7 @@ public class TreeMaker implements JCTree.Factory {
                                      permitting,
                                      defs,
                                      null);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
@@ -219,49 +225,49 @@ public class TreeMaker implements JCTree.Factory {
                                        body,
                                        defaultValue,
                                        null);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCVariableDecl VarDef(JCModifiers mods, Name name, JCExpression vartype, JCExpression init) {
         JCVariableDecl tree = new JCVariableDecl(mods, name, vartype, init, null);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCVariableDecl VarDef(JCModifiers mods, Name name, JCExpression vartype, JCExpression init, boolean declaredUsingVar) {
         JCVariableDecl tree = new JCVariableDecl(mods, name, vartype, init, null, declaredUsingVar);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCVariableDecl ReceiverVarDef(JCModifiers mods, JCExpression name, JCExpression vartype) {
         JCVariableDecl tree = new JCVariableDecl(mods, name, vartype);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCSkip Skip() {
         JCSkip tree = new JCSkip();
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCBlock Block(long flags, List<JCStatement> stats) {
         JCBlock tree = new JCBlock(flags, stats);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCDoWhileLoop DoLoop(JCStatement body, JCExpression cond) {
         JCDoWhileLoop tree = new JCDoWhileLoop(body, cond);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCWhileLoop WhileLoop(JCExpression cond, JCStatement body) {
         JCWhileLoop tree = new JCWhileLoop(cond, body);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
@@ -271,44 +277,44 @@ public class TreeMaker implements JCTree.Factory {
                            JCStatement body)
     {
         JCForLoop tree = new JCForLoop(init, cond, step, body);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCEnhancedForLoop ForeachLoop(JCVariableDecl var, JCExpression expr, JCStatement body) {
         JCEnhancedForLoop tree = new JCEnhancedForLoop(var, expr, body);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCLabeledStatement Labelled(Name label, JCStatement body) {
         JCLabeledStatement tree = new JCLabeledStatement(label, body);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCSwitch Switch(JCExpression selector, List<JCCase> cases) {
         JCSwitch tree = new JCSwitch(selector, cases);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCCase Case(CaseTree.CaseKind caseKind, List<JCCaseLabel> labels,
                        JCExpression guard, List<JCStatement> stats, JCTree body) {
         JCCase tree = new JCCase(caseKind, labels, guard, stats, body);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCSwitchExpression SwitchExpression(JCExpression selector, List<JCCase> cases) {
         JCSwitchExpression tree = new JCSwitchExpression(selector, cases);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCSynchronized Synchronized(JCExpression lock, JCBlock body) {
         JCSynchronized tree = new JCSynchronized(lock, body);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
@@ -321,13 +327,13 @@ public class TreeMaker implements JCTree.Factory {
                      List<JCCatch> catchers,
                      JCBlock finalizer) {
         JCTry tree = new JCTry(resources, body, catchers, finalizer);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCCatch Catch(JCVariableDecl param, JCBlock body) {
         JCCatch tree = new JCCatch(param, body);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
@@ -336,55 +342,55 @@ public class TreeMaker implements JCTree.Factory {
                                    JCExpression elsepart)
     {
         JCConditional tree = new JCConditional(cond, thenpart, elsepart);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCIf If(JCExpression cond, JCStatement thenpart, JCStatement elsepart) {
         JCIf tree = new JCIf(cond, thenpart, elsepart);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCExpressionStatement Exec(JCExpression expr) {
         JCExpressionStatement tree = new JCExpressionStatement(expr);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCBreak Break(Name label) {
         JCBreak tree = new JCBreak(label, null);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCYield Yield(JCExpression value) {
         JCYield tree = new JCYield(value, null);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCContinue Continue(Name label) {
         JCContinue tree = new JCContinue(label, null);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCReturn Return(JCExpression expr) {
         JCReturn tree = new JCReturn(expr);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCThrow Throw(JCExpression expr) {
         JCThrow tree = new JCThrow(expr);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCAssert Assert(JCExpression cond, JCExpression detail) {
         JCAssert tree = new JCAssert(cond, detail);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
@@ -393,7 +399,7 @@ public class TreeMaker implements JCTree.Factory {
                        List<JCExpression> args)
     {
         JCMethodInvocation tree = new JCMethodInvocation(typeargs, fn, args);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
@@ -421,7 +427,7 @@ public class TreeMaker implements JCTree.Factory {
                     }
                 } :
                 new JCNewClass(encl, typeargs, clazz, args, def);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
@@ -430,7 +436,7 @@ public class TreeMaker implements JCTree.Factory {
                              List<JCExpression> elems)
     {
         JCNewArray tree = new JCNewArray(elemtype, dims, elems);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
@@ -438,116 +444,116 @@ public class TreeMaker implements JCTree.Factory {
                            JCTree body)
     {
         JCLambda tree = new JCLambda(params, body);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCParens Parens(JCExpression expr) {
         JCParens tree = new JCParens(expr);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCAssign Assign(JCExpression lhs, JCExpression rhs) {
         JCAssign tree = new JCAssign(lhs, rhs);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCAssignOp Assignop(JCTree.Tag opcode, JCTree lhs, JCTree rhs) {
         JCAssignOp tree = new JCAssignOp(opcode, lhs, rhs, null);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCUnary Unary(JCTree.Tag opcode, JCExpression arg) {
         JCUnary tree = new JCUnary(opcode, arg);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCBinary Binary(JCTree.Tag opcode, JCExpression lhs, JCExpression rhs) {
         JCBinary tree = new JCBinary(opcode, lhs, rhs, null);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCTypeCast TypeCast(JCTree clazz, JCExpression expr) {
         JCTypeCast tree = new JCTypeCast(clazz, expr);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCInstanceOf TypeTest(JCExpression expr, JCTree clazz) {
         JCInstanceOf tree = new JCInstanceOf(expr, clazz);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCAnyPattern AnyPattern() {
         JCAnyPattern tree = new JCAnyPattern();
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCBindingPattern BindingPattern(JCVariableDecl var) {
         JCBindingPattern tree = new JCBindingPattern(var);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCDefaultCaseLabel DefaultCaseLabel() {
         JCDefaultCaseLabel tree = new JCDefaultCaseLabel();
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCConstantCaseLabel ConstantCaseLabel(JCExpression expr) {
         JCConstantCaseLabel tree = new JCConstantCaseLabel(expr);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCPatternCaseLabel PatternCaseLabel(JCPattern pat) {
         JCPatternCaseLabel tree = new JCPatternCaseLabel(pat);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCRecordPattern RecordPattern(JCExpression deconstructor, List<JCPattern> nested) {
         JCRecordPattern tree = new JCRecordPattern(deconstructor, nested);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCArrayAccess Indexed(JCExpression indexed, JCExpression index) {
         JCArrayAccess tree = new JCArrayAccess(indexed, index);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCFieldAccess Select(JCExpression selected, Name selector) {
         JCFieldAccess tree = new JCFieldAccess(selected, selector, null);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCMemberReference Reference(JCMemberReference.ReferenceMode mode, Name name,
             JCExpression expr, List<JCExpression> typeargs) {
         JCMemberReference tree = new JCMemberReference(mode, name, expr, typeargs);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCIdent Ident(Name name) {
         JCIdent tree = new JCIdent(name, null);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCLiteral Literal(TypeTag tag, Object value) {
         JCLiteral tree = new JCLiteral(tag, value);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
@@ -555,37 +561,37 @@ public class TreeMaker implements JCTree.Factory {
                                            List<String> fragments,
                                            List<JCExpression> expressions) {
         JCStringTemplate tree = new JCStringTemplate(processor, fragments, expressions);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCPrimitiveTypeTree TypeIdent(TypeTag typetag) {
         JCPrimitiveTypeTree tree = new JCPrimitiveTypeTree(typetag);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCArrayTypeTree TypeArray(JCExpression elemtype) {
         JCArrayTypeTree tree = new JCArrayTypeTree(elemtype);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCTypeApply TypeApply(JCExpression clazz, List<JCExpression> arguments) {
         JCTypeApply tree = new JCTypeApply(clazz, arguments);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCTypeUnion TypeUnion(List<JCExpression> components) {
         JCTypeUnion tree = new JCTypeUnion(components);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCTypeIntersection TypeIntersection(List<JCExpression> components) {
         JCTypeIntersection tree = new JCTypeIntersection(components);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
@@ -595,38 +601,38 @@ public class TreeMaker implements JCTree.Factory {
 
     public JCTypeParameter TypeParameter(Name name, List<JCExpression> bounds, List<JCAnnotation> annos) {
         JCTypeParameter tree = new JCTypeParameter(name, bounds, annos);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCWildcard Wildcard(TypeBoundKind kind, JCTree type) {
         JCWildcard tree = new JCWildcard(kind, type);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public TypeBoundKind TypeBoundKind(BoundKind kind) {
         TypeBoundKind tree = new TypeBoundKind(kind);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCAnnotation Annotation(JCTree annotationType, List<JCExpression> args) {
         JCAnnotation tree = new JCAnnotation(Tag.ANNOTATION, annotationType, args);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCAnnotation TypeAnnotation(JCTree annotationType, List<JCExpression> args) {
         JCAnnotation tree = new JCAnnotation(Tag.TYPE_ANNOTATION, annotationType, args);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCModifiers Modifiers(long flags, List<JCAnnotation> annotations) {
         JCModifiers tree = new JCModifiers(flags, annotations);
         boolean noFlags = (flags & (Flags.ModifierFlags | Flags.ANNOTATION)) == 0;
-        tree.pos = (noFlags && annotations.isEmpty()) ? Position.NOPOS : pos;
+        tree.pos = (noFlags && annotations.isEmpty()) ? Position.NOPOS : posForNewNode();
         return tree;
     }
 
@@ -638,48 +644,48 @@ public class TreeMaker implements JCTree.Factory {
     public JCModuleDecl ModuleDef(JCModifiers mods, ModuleKind kind,
             JCExpression qualid, List<JCDirective> directives) {
         JCModuleDecl tree = new JCModuleDecl(mods, kind, qualid, directives);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     @Override
     public JCExports Exports(JCExpression qualId, List<JCExpression> moduleNames) {
         JCExports tree = new JCExports(qualId, moduleNames);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     @Override
     public JCOpens Opens(JCExpression qualId, List<JCExpression> moduleNames) {
         JCOpens tree = new JCOpens(qualId, moduleNames);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     @Override
     public JCProvides Provides(JCExpression serviceName, List<JCExpression> implNames) {
         JCProvides tree = new JCProvides(serviceName, implNames);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     @Override
     public JCRequires Requires(boolean isTransitive, boolean isStaticPhase, JCExpression qualId) {
         JCRequires tree = new JCRequires(isTransitive, isStaticPhase, qualId);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     @Override
     public JCUses Uses(JCExpression qualId) {
         JCUses tree = new JCUses(qualId);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public JCAnnotatedType AnnotatedType(List<JCAnnotation> annotations, JCExpression underlyingType) {
         JCAnnotatedType tree = new JCAnnotatedType(annotations, underlyingType);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
@@ -689,13 +695,13 @@ public class TreeMaker implements JCTree.Factory {
 
     public JCErroneous Erroneous(List<? extends JCTree> errs) {
         JCErroneous tree = new JCErroneous(errs);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
     public LetExpr LetExpr(List<JCStatement> defs, JCExpression expr) {
         LetExpr tree = new LetExpr(defs, expr);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
@@ -716,7 +722,7 @@ public class TreeMaker implements JCTree.Factory {
 
     public LetExpr LetExpr(JCVariableDecl def, JCExpression expr) {
         LetExpr tree = new LetExpr(List.of(def), expr);
-        tree.pos = pos;
+        tree.pos = posForNewNode();
         return tree;
     }
 
@@ -726,7 +732,7 @@ public class TreeMaker implements JCTree.Factory {
         return (JCIdent)new JCIdent((sym.name != names.empty)
                                 ? sym.name
                                 : sym.flatName(), sym)
-            .setPos(pos)
+            .setPos(posForNewNode())
             .setType(sym.type);
     }
 
@@ -734,7 +740,7 @@ public class TreeMaker implements JCTree.Factory {
      *  @param base   The qualifier tree.
      */
     public JCFieldAccess Select(JCExpression base, Symbol sym) {
-        return (JCFieldAccess)new JCFieldAccess(base, sym.name, sym).setPos(pos).setType(sym.type);
+        return (JCFieldAccess)new JCFieldAccess(base, sym.name, sym).setPos(posForNewNode()).setType(sym.type);
     }
 
     /** Create a qualified identifier from a symbol, adding enough qualifications
@@ -903,7 +909,7 @@ public class TreeMaker implements JCTree.Factory {
                 v.name,
                 Type(v.type),
                 init,
-                v).setPos(pos).setType(v.type);
+                v).setPos(posForNewNode()).setType(v.type);
     }
 
     /** Create annotation trees from annotations.
@@ -1049,14 +1055,14 @@ public class TreeMaker implements JCTree.Factory {
                 Types(mtype.getThrownTypes()),
                 body,
                 null,
-                m).setPos(pos).setType(mtype);
+                m).setPos(posForNewNode()).setType(mtype);
     }
 
     /** Create a type parameter tree from its name and type.
      */
     public JCTypeParameter TypeParam(Name name, TypeVar tvar) {
         return (JCTypeParameter)
-            TypeParameter(name, Types(types.getBounds(tvar))).setPos(pos).setType(tvar);
+            TypeParameter(name, Types(types.getBounds(tvar))).setPos(posForNewNode()).setType(tvar);
     }
 
     /** Create a list of type parameter trees from a list of type variables.
