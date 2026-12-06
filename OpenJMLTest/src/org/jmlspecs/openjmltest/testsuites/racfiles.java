@@ -752,6 +752,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1152/A.java", "test/gitbug1152", "A");
     }
 
+    // An Error thrown under RAC propagates unchanged (#1191)
+    @Test
+    public void gitbug1191() {
+        helpRac("test/gitbug1191/A.java", "test/gitbug1191", "A");
+    }
+
     @Test
     public void gitbug905() {
         helpRac("test/gitbug905/A.java", "test/gitbug905", "A");

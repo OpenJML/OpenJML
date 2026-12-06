@@ -550,4 +550,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1176() {
         helpEscSimple();
     }
+
+    // An escaping Error is not constrained by JML: no signals_only or exit-invariant failures (#1191)
+    @Test
+    public void gitbug1191() {
+        helpEscSimple();
+    }
 }
