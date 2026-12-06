@@ -289,7 +289,7 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
     protected BasicBlockerParent(/*@non_null*/ Context context) {
     	super(context);
         this.log = Log.instance(context);
-        this.M = JmlTree.Maker.instance(context);
+        this.M = JmlTree.Maker.fixedPosInstance(context);
         this.names = Names.instance(context);
         this.syms = Symtab.instance(context);
         this.specs = JmlSpecs.instance(context);

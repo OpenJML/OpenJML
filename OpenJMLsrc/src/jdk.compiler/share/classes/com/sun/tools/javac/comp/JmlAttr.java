@@ -336,7 +336,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         this.names = Names.instance(context);
         this.utils = Utils.instance(context);
         this.specs = JmlSpecs.instance(context);
-        this.jmlMaker = (JmlTree.Maker)super.make; // same as super.make
+        this.jmlMaker = JmlTree.Maker.fixedPosInstance(context); // Issue #905; shares its position with super.make
         //this.names = Names.instance(context);
         this.classReader = ClassReader.instance(context);
         this.jmltypes = (JmlTypes)super.types;  // same as super.types
@@ -2399,7 +2399,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
      * @return the AST node
      */
     protected JCVariableDecl makeVariableDecl(Name name, Type type, /*@Nullable*/ JCExpression init, int pos) {
-        JmlTree.Maker factory = JmlTree.Maker.instance(context);
+        JmlTree.Maker factory = JmlTree.Maker.fixedPosInstance(context);
         VarSymbol vsym = new VarSymbol(0, name, type, null);
         vsym.pos = pos;
         JCVariableDecl decl = factory.at(pos).VarDef(vsym,init);
@@ -8190,7 +8190,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         // Add inferred/default clauses
         var cspec = specs.get(csym);
         JCExpression[] initclauses = new JCExpression[5];
-        var M = JmlTree.Maker.instance(context);
+        var M = JmlTree.Maker.fixedPosInstance(context);
         var parent = csym;
 //        for (var parent: utils.parents(csym, true)) {
             for (var sym: parent.getEnclosedElements()) {
@@ -9280,7 +9280,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         if (utils.rac) return;
         JmlTypeClauseInitializer tci = tspecs.staticInitializerSpec;
         if (tci == null || tci.specs == null) return;
-        var M = JmlTree.Maker.instance(context);
+        var M = JmlTree.Maker.fixedPosInstance(context);
         // Static fields an explicit invariant already pins with a conjunct 'field == e' (or 'e == field'), where field
         // may also be a path of final instance fields, model or not, from the static field (ZERO.seconds == 0); facts
         // about them are not inferred

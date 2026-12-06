@@ -293,7 +293,7 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
         
         // Note - some fields are initialized here, others in the initialize() method
         
-        this.factory = JmlTree.Maker.instance(context);
+        this.factory = JmlTree.Maker.fixedPosInstance(context);
         this.utils = Utils.instance(context);
         this.types = JmlTypes.instance(context);
         this.names = Names.instance(context);
