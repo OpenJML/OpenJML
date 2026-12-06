@@ -3751,14 +3751,24 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
         }
     }
 
-    /** The longest {@link #stopEsc} waits for cancelled proofs to unwind. */
-    private static final long ESC_STOP_WAIT_SECONDS = 10;
+    /** The longest shutdown waits for cancelled proofs to unwind, and then for running checks to finish. */
+    private static final long SHUTDOWN_WAIT_SECONDS = 10;
 
     /** Shut down all executor services and stop ESC. Called from the language server's shutdown sequence. */
     void shutdown() {
         scheduler.shutdownNow();
         stopEsc();
-        // Last: ESC that is unwinding still hands work to the executor
+        // Last: ESC that is unwinding still hands work to the executor. Checks already
+        // under way finish, so nothing is published after the shutdown response.
+        executor.shutdown();
+        try {
+            if (!executor.awaitTermination(SHUTDOWN_WAIT_SECONDS, TimeUnit.SECONDS)) {
+                ServerLog.serverLog("[OpenJML] shutdown: checks still running after "
+                        + SHUTDOWN_WAIT_SECONDS + " s");
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         executor.shutdownNow();
     }
 
@@ -3779,9 +3789,9 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
         }
         new ArrayList<>(runningSessions.keySet()).forEach(this::abortEscForKey);
         try {
-            if (!pool.awaitTermination(ESC_STOP_WAIT_SECONDS, TimeUnit.SECONDS)) {
+            if (!pool.awaitTermination(SHUTDOWN_WAIT_SECONDS, TimeUnit.SECONDS)) {
                 ServerLog.serverLog("[OpenJML] shutdown: ESC still running after "
-                        + ESC_STOP_WAIT_SECONDS + " s");
+                        + SHUTDOWN_WAIT_SECONDS + " s");
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
