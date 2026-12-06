@@ -1,0 +1,10 @@
+Proving methods in T
+Starting proof of T.T() with prover !!!!
+Completed proof of T.T() with prover !!!! - no warnings
+Starting proof of T.mul(\bigint,\bigint) with prover !!!!
+test/gitbug870/T.java:5: verify: Validity is unknown - the prover gave up (Sort mismatch at argument #2 for function (declare-fun * (Real Real) Real) supplied sort is Int): method T.mul
+    //@ pure model public static void mul(\bigint a, \bigint b) {
+                                      ^
+Completed proof of T.mul(\bigint,\bigint) with prover !!!! - UNKNOWN
+Completed proving methods in T
+1 verification failure

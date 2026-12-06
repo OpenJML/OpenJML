@@ -620,7 +620,7 @@ public class CheckRunner {
                     ? methodDecl.sym.enclClass().sourcefile : methodDecl.sourcefile;
             if (src == null) { log("[runEscDir callback] src is null for " + methodDecl.name); return; }
             String uri;
-            try { uri = java.nio.file.Path.of(src.getName()).toUri().toString(); }
+            try { uri = src.toUri().toString(); }
             catch (Exception e) { log("[runEscDir callback] URI conversion failed: " + e); return; }
             List<org.eclipse.lsp4j.Diagnostic> diags = listener.getLspDiagnosticsForUri(uri);
             perFileCallback.accept(uri, methodDecl.name.toString(), diags,
@@ -635,7 +635,7 @@ public class CheckRunner {
                         ? methodDecl.sym.enclClass().sourcefile : methodDecl.sourcefile;
                 if (src == null) return;
                 String onUri;
-                try { onUri = java.nio.file.Path.of(src.getName()).toUri().toString(); }
+                try { onUri = src.toUri().toString(); }
                 catch (Exception e) { return; }
                 perFileCallback.accept(onUri, methodDecl.name.toString(), null, null, null);
             });
@@ -727,9 +727,11 @@ public class CheckRunner {
                     }
                 });
             } else {
+                // putIfAbsent: keep a snapshot entry's URI; on Windows p.toUri() adds a drive
+                // to an in-memory URI such as file:///A.java (Issue #1177).
                 String diskUri = p.toUri().toString();
-                if (path.endsWith(".jml")) allPathToRealUri.put(path, diskUri);
-                else { fileList.add(path); allPathToRealUri.put(path, diskUri); }
+                if (path.endsWith(".jml")) allPathToRealUri.putIfAbsent(path, diskUri);
+                else { fileList.add(path); allPathToRealUri.putIfAbsent(path, diskUri); }
             }
         }
 
@@ -751,7 +753,7 @@ public class CheckRunner {
             if (src == null) { log("[runEscDirWithContext callback] src is null for " + methodDecl.name); return; }
             String srcName = src.getName();
             String lookupUri;
-            try { lookupUri = java.nio.file.Path.of(srcName).toUri().toString(); }
+            try { lookupUri = src.toUri().toString(); }
             catch (Exception ex) { log("[runEscDirWithContext callback] URI failed: " + ex); return; }
             String realUri = finalAllPathToRealUri.getOrDefault(srcName, lookupUri);
             List<org.eclipse.lsp4j.Diagnostic> diags = listener.getLspDiagnosticsForUri(lookupUri);
@@ -769,7 +771,7 @@ public class CheckRunner {
                 String srcName = src.getName();
                 String onUri;
                 try { onUri = finalAllPathToRealUri.getOrDefault(srcName,
-                        java.nio.file.Path.of(srcName).toUri().toString()); }
+                        src.toUri().toString()); }
                 catch (Exception ex) { return; }
                 perFileCallback.accept(onUri, methodDecl.name.toString(), null, null, null);
             });
@@ -877,7 +879,7 @@ public class CheckRunner {
                 if (src == null) { log("[runEscDirWithContextLegacy callback] src is null for " + methodDecl.name); return; }
                 String srcName = src.getName();
                 String lookupUri;
-                try { lookupUri = java.nio.file.Path.of(srcName).toUri().toString(); }
+                try { lookupUri = src.toUri().toString(); }
                 catch (Exception ex) { log("[runEscDirWithContextLegacy callback] URI failed: " + ex); return; }
                 String realUri = finalAllPathToRealUri.getOrDefault(srcName, lookupUri);
                 List<org.eclipse.lsp4j.Diagnostic> diags = listener.getLspDiagnosticsForUri(lookupUri);
@@ -895,7 +897,7 @@ public class CheckRunner {
                     String srcName = src.getName();
                     String onUri;
                     try { onUri = finalAllPathToRealUri.getOrDefault(srcName,
-                            java.nio.file.Path.of(srcName).toUri().toString()); }
+                            src.toUri().toString()); }
                     catch (Exception ex) { return; }
                     perFileCallback.accept(onUri, methodDecl.name.toString(), null, null, null);
                 });
@@ -1611,10 +1613,12 @@ public class CheckRunner {
      * if the URI is not a file URI or cannot be parsed.
      * Returns the path component of {@code uri} without resolving symlinks,
      * so that the path matches whatever key the client and AST listener used.
+     * On Windows a drive path {@code /C:/x} becomes {@code C:/x}, which
+     * {@code Path.of} and the command line accept (Issue #1177).
      */
     public static String uriToPath(String uri) {
         try {
-            return URI.create(uri).getPath();
+            return Utils.toNativePath(URI.create(uri).getPath());
         } catch (Exception e) {
             return null;
         }

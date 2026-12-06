@@ -307,7 +307,7 @@ public class OpenJMLWorkspaceService implements WorkspaceService {
     private boolean isUnderEffectiveRoot(String uri) {
         List<String> roots = globalSettings.effectiveRoots();
         if (roots.isEmpty()) return true;   // no filter configured — accept everything
-        String path = CheckRunner.uriToPath(uri);
+        String path = uriToOsPath(uri);  // native form, as roots are (Issue #1177)
         if (path == null) return false;
         for (String root : roots) {
             if (path.startsWith(root)) return true;

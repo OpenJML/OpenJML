@@ -527,6 +527,12 @@ public class escfiles extends EscBaseFiles {
         expectedExit = 6;
         helpEscSimple("--no-split");
     }
+
+    @Test
+    public void splits4() {
+        expectedExit = 0;
+        helpEscSimple("--check-feasibility=exit,loopcondition");
+    }
     
     @Test
     public void Dzmz() {

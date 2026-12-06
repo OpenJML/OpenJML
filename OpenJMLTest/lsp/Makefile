@@ -139,6 +139,7 @@ TEST_CLASSES := \
   ModelMethodEscTest \
   MultiClassEscTest \
   LauncherIntegrationTest \
+  LauncherBatIntegrationTest \
   PerMethodEscStatusTest \
   JmlCompanionSemanticTokensTest \
   GoToDefinitionCrossFileTest \

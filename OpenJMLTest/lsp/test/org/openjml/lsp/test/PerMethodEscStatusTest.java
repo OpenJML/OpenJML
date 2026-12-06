@@ -277,4 +277,31 @@ public class PerMethodEscStatusTest extends ProtocolTestBase {
         assertTrue("VERIFIED title must contain '✓' or 'Verified'; got: " + title,
                 title.contains("\u2713") || title.contains("Verified"));
     }
+
+    /**
+     * Per-method ESC diagnostics are published under the client's URI even when it differs
+     * from {@code Path.of(path).toUri()}: here a percent-encoded drive colon, as VS Code
+     * sends on Windows (Issue #1177).
+     */
+    @Test
+    public void testRunEscForMethod_EncodedUri_NotVerified() throws Exception {
+        String uri    = "file:///c%3A/PerMethodEncodedUri.java";
+        String source =
+                "public class PerMethodEncodedUri {\n"
+                + "    //@ ensures false;\n"
+                + "    public int fail(int x) { return x; }\n"
+                + "}\n";
+
+        didOpen(uri, source);
+        nextDiagsFor("PerMethodEncodedUri", TIMEOUT_SECONDS, TimeUnit.SECONDS);
+
+        String argsJson = "[\"" + DEFAULT_PROJECT + "\",\"" + uri + "\",\"@2\"]";
+        client.sendRequest("workspace/executeCommand",
+                "{\"command\":\"" + OpenJMLCommands.RUN_ESC_FOR_METHOD
+                + "\",\"arguments\":" + argsJson + "}");
+        client.nextResponse(SHORT_TIMEOUT, TimeUnit.SECONDS);
+
+        JsonObject note = nextNonEmptyDiagsForUri(uri, TIMEOUT_SECONDS, TimeUnit.SECONDS);
+        assertNotNull("Expected non-empty diagnostics for the client's URI after per-method ESC", note);
+    }
 }

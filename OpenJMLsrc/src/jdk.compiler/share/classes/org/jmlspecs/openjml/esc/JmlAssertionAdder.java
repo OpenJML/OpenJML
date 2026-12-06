@@ -2650,6 +2650,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		if (rac && label == Label.PRECONDITION && JmlOption.RAC_PRECONDITION_ENTRY.isSet(context)) {
 			n = "PreconditionEntry";
 			m = findUtilsMethod(pos, "assertionFailureE");
+		} else if (rac && label == Label.CHOOSE_ALTERNATIVE) {
+			// A choose with no enabled alternative aborts (#868)
+			m = findUtilsMethod(pos, "assertionFailureE");
 		} else {
 			m = findUtilsMethod(pos, "assertionFailureL");
 		}
@@ -19497,12 +19500,90 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		treeutils.copyEndPosition(eresult, that);
 	}
 
-	// OK // FIXME - needs work
+	/** The choose statements made from repeat statements: their loop condition ensures some guard holds */
+	protected final Set<JmlChoose> chooseFromRepeat = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+
+	/** Translates choose and repeat statements (#868), by lowering them to source-level statements. After
+	 *  checking that every guard is well-defined, and, without an else block, asserting that some guard holds,
+	 *  <pre>choose { G0 -> A0 or G1 -> A1 ... else E }</pre> becomes, with a fresh unconstrained k,
+	 *  <pre>int k; if (k == 0 &amp;&amp; G0) A0 else if (k == 1 &amp;&amp; G1) A1 ... else { assume !(G0 || G1 ...); E }</pre>
+	 *  where the last else is 'assume false' when there is no else block. A repeat is a while loop, with the
+	 *  repeat's loop specifications, whose condition is the disjunction of the guards and whose body is the
+	 *  choose of the same alternatives. RAC takes the first alternative whose guard holds:
+	 *  <pre>if (G0) A0 else if (G1) A1 ... else E</pre> and aborts when no guard holds and there is no else block. */
 	@Override
 	public void visitJmlChoose(JmlChoose that) {
-        error(that, "choose/repeat statements are not yet implemented");
-//		result = M.at(that).JmlChoose(that.keyword, that.clauseType, convert(that.orBlocks), convert(that.elseBlock))
-//				.setType(that.type);
+	    if (!esc && !rac) {
+	        error(that, "choose/repeat statements are not yet implemented for inference");
+	        return;
+	    }
+	    if (that.clauseType == ChooseClause.repeatStatement) {
+	        convertRepeat(that);
+	        return;
+	    }
+	    addTraceableComment(that, null, that.keyword + " statement");
+	    int pos = that.pos;
+	    java.util.List<JCExpression> guards = new java.util.ArrayList<>();
+	    for (var item: that.orBlocks) guards.add(item.guard == null ? treeutils.trueLit : item.guard);
+	    JCExpression someGuard = null;
+	    for (var g: guards) {
+	        JCExpression c = newTempIfNeeded(convertJML(g));
+	        someGuard = someGuard == null ? c : treeutils.makeOr(pos, someGuard, c);
+	    }
+	    if (that.elseBlock == null) {
+	        if (chooseFromRepeat.contains(that)) addAssume(that, Label.IMPLICIT_ASSUME, someGuard);
+	        else addAssert(that, Label.CHOOSE_ALTERNATIVE, someGuard);
+	    }
+	    if (rac) {
+	        JCStatement chain = that.elseBlock;
+	        for (int i = guards.size() - 1; i >= 0; --i) {
+	            chain = M.at(pos).If(guards.get(i), that.orBlocks.get(i).action, chain);
+	        }
+	        scan(chain);
+	        return;
+	    }
+	    JCVariableDecl kdecl = treeutils.makeVarDef(syms.intType, names.fromString("_choose_" + nextUnique()), methodDecl.sym, pos);
+	    ((JmlVariableDecl)kdecl).sourcefile = log.currentSourceFile();
+	    JCStatement tail;
+	    if (that.elseBlock == null) {
+	        tail = treeutils.makeAssume(that, Label.IMPLICIT_ASSUME, treeutils.falseLit);
+	    } else {
+	        JCExpression anySource = null;
+	        for (var g: guards) anySource = anySource == null ? g : treeutils.makeOr(pos, anySource, g);
+	        tail = M.at(pos).Block(0, List.of(treeutils.makeAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeNot(pos, anySource)), that.elseBlock));
+	    }
+	    for (int i = guards.size() - 1; i >= 0; --i) {
+	        JCExpression sel = treeutils.makeEquality(pos, treeutils.makeIdent(pos, kdecl.sym), treeutils.makeIntLiteral(pos, i));
+	        tail = M.at(pos).If(treeutils.makeAnd(pos, sel, guards.get(i)), that.orBlocks.get(i).action, tail);
+	    }
+	    scan(M.at(pos).Block(0, List.of(kdecl, tail)));
+	}
+
+	protected void convertRepeat(JmlChoose that) {
+	    int pos = that.pos;
+	    JCExpression anySource = null;
+	    for (var item: that.orBlocks) anySource = anySource == null ? item.guard : treeutils.makeOr(pos, anySource, item.guard);
+	    JmlChoose body = M.at(pos).JmlChoose(ChooseClause.chooseID, ChooseClause.chooseStatement, that.orBlocks, null);
+	    JmlWhileLoop loop = M.at(pos).WhileLoop(anySource, body);
+	    loop.loopSpecs = that.loopSpecs;
+	    loop.split = that.split;
+	    // break and continue statements that end or repeat the repeat now target the loop
+	    java.util.List<JCTree> jumps = new java.util.ArrayList<>();
+	    new JmlTreeScanner() {
+	        @Override public void visitBreak(JCBreak b) { if (b.target == that) { jumps.add(b); b.target = loop; } }
+	        @Override public void visitContinue(JCContinue c) { if (c.target == that) { jumps.add(c); c.target = loop; } }
+	        @Override public void visitClassDef(JCClassDecl t) {}
+	        @Override public void visitLambda(JCLambda t) {}
+	    }.scan(body);
+	    chooseFromRepeat.add(body);
+	    try {
+	        scan(loop);
+	    } finally {
+	        chooseFromRepeat.remove(body);
+	        for (var j: jumps) {
+	            if (j instanceof JCBreak b) b.target = that; else ((JCContinue)j).target = that;
+	        }
+	    }
 	}
 
 	// FIXME - review this
@@ -19970,7 +20051,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
         loopHelperFinish(loop, that);
 		addStat(popBlock(that, loopBlockCheck));
-        continuation = splitInfo != null && splitInfo ? Continuation.HALT : loopContinuation(that, that.cond);
+        continuation = loopHelperSplitHalt(that, splitInfo) ? Continuation.HALT : loopContinuation(that, that.cond);
 
         currentEnv = currentEnv.popEnv();
         resetState(savedExitHeap); // FIXME - only if no break statements targeted the end of the loop
@@ -20369,7 +20450,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         loopHelperFinish(loop, that); // Does a popBlock operation
 		JCBlock bl = popBlock(that, loopBlockCheck);
 		addStat(bl);
-		continuation = splitInfo != null && splitInfo ? Continuation.HALT : Continuation.CONTINUE;
+		continuation = loopHelperSplitHalt(that, splitInfo) ? Continuation.HALT : Continuation.CONTINUE;
 //        if (doRemainderOfLoop) labelPropertiesStore.pop(loopbodyLabelName);
 //        labelPropertiesStore.pop(loopinitLabelName);
         currentEnv = currentEnv.popEnv();
@@ -20686,9 +20767,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 		//System.out.println("LOOP " + loop.getClass() + " " + ((IJmlLoop)loop).body() + " " + loop);
 		// FIXME - use ((IJmlLoop)loop).body() but it is unexpectedly null
-        addFeasibilityCheck(loopbody, currentStatements, Strings.feas_loopcondition, "at beginning of loop body");
+        // For the split that takes the exit branch, the loop body is not reached (#853)
+        if (res == null || res) addFeasibilityCheck(loopbody, currentStatements, Strings.feas_loopcondition, "at beginning of loop body");
 		return res;
 	}
+
+    /** For the split that takes only the loop body (splitInfo true), ends the path after the loop with a
+     *  halt, so that nothing after the loop, such as the exit feasibility check, is reachable that way (#853).
+     *  Returns whether a halt was added. */
+    protected boolean loopHelperSplitHalt(JCTree loop, Boolean splitInfo) {
+        if (splitInfo == null || !splitInfo) return false;
+        addStat(M.at(loop).JmlStatementExpr(ReachableStatement.haltID, ReachableStatement.haltClause, null, null));
+        return true;
+    }
 
 	/** Convert the loop body */
 	protected void loopHelperMakeBody(JCStatement body) {
@@ -21052,7 +21143,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		loopHelperFinish(loop, that); // pops the loop body block
 		JCBlock bl = popBlock(that, loopBlockCheck);
 		addStat(bl);
-		continuation = splitInfo != null && splitInfo ? Continuation.HALT : loopContinuation(that, that.cond);
+		continuation = loopHelperSplitHalt(that, splitInfo) ? Continuation.HALT : loopContinuation(that, that.cond);
 //		if (doRemainderOfLoop) labelPropertiesStore.pop(loopbodyLabelName);
 //		labelPropertiesStore.pop(loopinitLabelName);
 		currentEnv = currentEnv.popEnv();
@@ -24938,7 +25029,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         loopHelperFinish(loop, that);
         JCBlock bl = popBlock(that, loopBlockCheck);
         addStat(bl);
-        continuation = splitInfo != null && splitInfo ? Continuation.HALT : loopContinuation(that, that.cond);
+        continuation = loopHelperSplitHalt(that, splitInfo) ? Continuation.HALT : loopContinuation(that, that.cond);
 
         currentEnv = currentEnv.popEnv();
         resetState(savedExitHeap); // FIXME - only if no break statements targeted the end of the loop

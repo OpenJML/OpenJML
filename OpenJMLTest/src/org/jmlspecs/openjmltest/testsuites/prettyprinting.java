@@ -589,6 +589,54 @@ public class prettyprinting extends ParseBase {
                 }""");
     }
 
+    // choose and repeat (#868): one alternative per line; a block action keeps its own layout
+    @Test
+    public void testChoose() {
+        precise = true;
+        helpPP("""
+
+                class A {
+                 \s
+                  void m(int i) {
+                    //@ ghost int g;
+                    /*@ choose {
+                      i < 0 -> set g = -1;
+                      or i > 0 -> {
+                        ghost int k = 1;
+                        set g = k;
+                      }
+                      or i == 0 -> set g = 0;
+                      else set g = 2;
+                    }*/
+                    /*@ choose {
+                      true -> set g = 3;
+                    }*/
+                  }
+                }""");
+    }
+
+    @Test
+    public void testRepeat() {
+        precise = true;
+        helpPP("""
+
+                class A {
+                 \s
+                  void m(int i) {
+                    //@ ghost int g = i;
+                    //@ loop_invariant g >= -5;
+                    //@ loop_decreases g + 5;
+                    /*@ repeat {
+                      g > 0 -> set g = g - 1;
+                      or g < 0 -> {
+                        set g = g + 1;
+                        if (g == -5) break;
+                      }
+                    }*/
+                  }
+                }""");
+    }
+
     @Test
     public void testModelMethod() {
         precise = false;
