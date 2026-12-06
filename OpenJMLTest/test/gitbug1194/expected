@@ -13,6 +13,7 @@ Feasibility check - at program exit : OK
 Completed proof of TestJava.TestJava() with prover !!!! - no warnings
 Starting proof of TestJava.ma(Object) with prover !!!!
 Feasibility check - after static initialization : OK
+Feasibility check - after field assumption: java.lang.Object toStringModeled : OK
 Feasibility check - after field assumption: java.lang.Object theHashCode : OK
 Feasibility check - after field assumption: java.lang.Object uniqueHash : OK
 Feasibility check - after field assumption: java.lang.Object __owner : OK
