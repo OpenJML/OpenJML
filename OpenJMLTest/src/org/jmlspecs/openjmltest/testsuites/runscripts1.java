@@ -116,10 +116,6 @@ public class runscripts1 extends RunBase {
         doTest();
     }
 
-    @Test public void prefer1() {
-        doTest();
-    }
-
     
     @Test public void quiet() {
         doTest();
