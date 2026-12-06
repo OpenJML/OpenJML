@@ -270,6 +270,7 @@ release-test: .FORCE
 	@ echo Running release tests on newly created trial release
 	@ ZIPARCHIVE="$(topdir)/$(TEMP)/openjml.zip" "$(topdir)/../OpenJMLTest/releaseTests/runtests"
 	@ "$(topdir)/../OpenJMLTest/scripttests/launcher-jdk-test"
+	@ "$(topdir)/../OpenJMLTest/scripttests/plain-javac-test" "$(topdir)/$(TEMP)/jdk/bin"
 	@ "$(topdir)/../OpenJMLTest/scripttests/install-vscode-test"
 	@ "$(topdir)/../OpenJMLTest/scripttests/setup-jvm-test"
 	@ "$(topdir)/../OpenJMLTest/scripttests/coverage-space-test"
