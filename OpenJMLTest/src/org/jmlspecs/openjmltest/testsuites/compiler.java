@@ -838,6 +838,21 @@ public class compiler extends JmlTestSuite{
                 """);
     }
 
+    // --no-split takes no value, so it must not consume the next argument (#1180)
+    @Test
+    public void testOptionNoSplitBeforeFile() {
+        helper(new String[] {"--no-split",src + "testNoErrors/A.java"}, 0, 0,
+                """
+                """);
+    }
+
+    @Test
+    public void testOptionNoSplitBeforeOption() {
+        helper(new String[] {"--no-split","-sourcepath",src + "testNoErrors",src + "testNoErrors/A.java"}, 0, 0,
+                """
+                """);
+    }
+
     @Test
     public void testOptionBV() {
         helper(new String[] {"--esc-bv=","-sourcepath",src + "testNoErrors",src + "testNoErrors/A.java"}, 0, 0,
