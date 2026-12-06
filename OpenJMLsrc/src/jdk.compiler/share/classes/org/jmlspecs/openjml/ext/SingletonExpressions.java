@@ -54,10 +54,10 @@ public class SingletonExpressions extends JmlExtension {
             if (!isReturns && !attr.resultClauses.contains(attr.jmlenv.currentClauseKind)) {
                 // The +1 is to fool the error reporting mechanism into 
                 // allowing other error reports about the same token
-                Utils.instance(attr.context).error(that.pos+1, "jml.misplaced.result", attr.jmlenv.currentClauseKind.keyword());
+                Utils.instance(attr.context).error(that.pos+1, "jml.misplaced.result", attr.currentClauseKeyword());
                 t = attr.syms.errType;
             } else if (attr.jmlenv.inRefinementSpec && !isReturns) {
-                Utils.instance(attr.context).error(that.pos+1, "jml.misplaced.result.refining", attr.jmlenv.currentClauseKind.keyword());
+                Utils.instance(attr.context).error(that.pos+1, "jml.misplaced.result.refining", attr.currentClauseKeyword());
                 t = attr.syms.errType;
             }
             that.type = t;
@@ -150,7 +150,7 @@ public class SingletonExpressions extends JmlExtension {
             if (!attr.exceptionClauses.contains(attr.jmlenv.currentClauseKind)) {
                 // The +1 is to fool the error reporting mechanism into 
                 // allowing other error reports about the same token
-                Utils.instance(attr.context).error(that.pos+1, "jml.misplaced.exception", attr.jmlenv.currentClauseKind.keyword());
+                Utils.instance(attr.context).error(that.pos+1, "jml.misplaced.exception", attr.currentClauseKeyword());
                 t = attr.syms.errType;
             } else {
                 t = attr.jmlenv.currentExceptionType;

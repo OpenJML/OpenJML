@@ -4560,6 +4560,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 toRemove = null;
                 for (JmlMethodClause c: tree.clauses) {
                     jmlenv.currentClauseKind = c.clauseKind;
+                    jmlenv.currentClause = c;
                     c.accept(this);
                 }
                 if (toRemove != null) {
@@ -4987,18 +4988,29 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         jmlresolve.setAllowJML(prevAllowJML);
     }
     
-    /** Checks that each case of a refining specification has at most one returns and one signals clause,
-     * and one breaks and one continues clause per target; under ESC, reports these clauses as not implemented (cf. #867). */
-    protected void checkBlockExitClauses(JmlMethodSpecs specs) {
-        for (JmlSpecificationCase c: specs.cases) checkBlockExitClauses(c.clauses, new java.util.HashMap<>());
+    /** The keyword of the current clause as written in the source, if known, else its canonical keyword */
+    public String currentClauseKeyword() {
+        var c = jmlenv.currentClause;
+        return c != null && c.clauseKind == jmlenv.currentClauseKind ? c.keyword : jmlenv.currentClauseKind.keyword();
     }
     
+    /** Checks the returns, throws (signals), breaks and continues clauses of a refining specification (cf. #867):
+     * returns, breaks and continues only in behavior (or lightweight) cases, throws also in exceptional_behavior;
+     * at most one returns and one throws clause per case, and one breaks and one continues clause per target.
+     * Under ESC, reports these clauses as not implemented. */
+    protected void checkBlockExitClauses(JmlMethodSpecs specs) {
+        for (JmlSpecificationCase c: specs.cases) checkBlockExitClauses(c.clauses, c.token, new java.util.HashMap<>());
+    }
+    
+    // 'behavior' is the case's behavior keyword (null if lightweight);
     // 'seen' maps a clause kind (with its target, for breaks and continues) to the first such clause on this path
-    private void checkBlockExitClauses(List<JmlMethodClause> clauses, java.util.Map<Object,JmlMethodClause> seen) {
+    private void checkBlockExitClauses(List<JmlMethodClause> clauses, IJmlClauseKind behavior, java.util.Map<Object,JmlMethodClause> seen) {
         for (JmlMethodClause cl: clauses) {
             var kind = cl.clauseKind;
             if (cl instanceof JmlMethodClauseGroup g) {
-                for (JmlSpecificationCase c: g.cases) checkBlockExitClauses(c.clauses, new java.util.HashMap<>(seen));
+                for (JmlSpecificationCase c: g.cases) {
+                    checkBlockExitClauses(c.clauses, behavior != null ? behavior : c.token, new java.util.HashMap<>(seen)); // the outer keyword governs
+                }
                 continue;
             }
             Object key;
@@ -5009,6 +5021,12 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 if (target == null) continue; // error already reported
                 key = java.util.List.of(kind, target);
             } else {
+                continue;
+            }
+            boolean allowed = behavior == null || behavior == behaviorClause
+                    || (kind == signalsClauseKind && behavior == exceptionalBehaviorClause);
+            if (!allowed) {
+                utils.error(cl, "jml.message", "A " + cl.keyword + " clause is not permitted in a " + behavior.keyword() + " specification case");
                 continue;
             }
             if (utils.esc) utils.notImplemented(cl, cl.keyword + " clause in a refining specification");
@@ -9476,6 +9494,10 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         //@ nullable
         public JmlMethodDecl enclosingMethodDecl = null;
         
+        /** The method spec clause being attributed, for its keyword as written (e.g. throws or signals) */
+        //@ nullable
+        public JmlMethodClause currentClause = null;
+        
     	public JmlEnv() {
     		previous = null;
     		currentLabel = null;
@@ -9494,6 +9516,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     		currentLabel = e.currentLabel;
     		currentOldLabel = e.currentOldLabel;
     		currentClauseKind = e.currentClauseKind;
+    		currentClause = e.currentClause;
     		inPureEnvironment = e.inPureEnvironment;
     		inExpressionScope = e.inExpressionScope;
     		inRefinementSpec = e.inRefinementSpec;

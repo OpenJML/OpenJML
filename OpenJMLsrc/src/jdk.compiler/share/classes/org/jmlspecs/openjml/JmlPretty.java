@@ -502,7 +502,8 @@ public class JmlPretty extends Pretty implements IJmlVisitor {
 
     public void visitJmlMethodClauseSignals(JmlMethodClauseSignals that) {
         try {
-            print(useCanonicalName ? that.clauseKind.keyword() : that.keyword);
+            // throws, as written, is kept: it is the preferred synonym of signals
+            print(useCanonicalName && !"throws".equals(that.keyword) ? that.clauseKind.keyword() : that.keyword);
             print(" (");
             if (that.vardef != null) {
                 that.vardef.vartype.accept(this);

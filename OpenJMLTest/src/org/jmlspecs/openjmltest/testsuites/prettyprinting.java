@@ -490,7 +490,7 @@ public class prettyprinting extends ParseBase {
                       /*@
                       refining
                         returns true;
-                        signals (RuntimeException e) true;
+                        throws (RuntimeException e) true;
                         breaks lp: i > 0;
                         continues true;
                        */

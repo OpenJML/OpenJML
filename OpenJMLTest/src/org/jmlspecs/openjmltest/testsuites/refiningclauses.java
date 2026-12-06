@@ -96,12 +96,16 @@ public class refiningclauses extends TCBase {
                     //@   ensures \\result == 0;
                     //@   throws \\result == 0;
                     { }
+                    //@ refining
+                    //@   signals \\result == 0;
+                    { }
                     return 0;
                   }
                 }
                 """
                 ,"/A.java:4: error: A \\result expression may not be in a ensures clause in a statement specification", 20
-                ,"/A.java:5: error: A \\result expression may not be in a signals clause", 19
+                ,"/A.java:5: error: A \\result expression may not be in a throws clause", 19
+                ,"/A.java:8: error: A \\result expression may not be in a signals clause", 20
                 );
     }
 
@@ -244,6 +248,46 @@ public class refiningclauses extends TCBase {
                 }
                 """
                 ,"/A.java:7: error: A yield statement may not leave a refining statement", 11
+                );
+    }
+
+    @Test public void testBehaviorKinds() {
+        // no abrupt exits in normal_behavior; only throws in exceptional_behavior; abrupt_behavior not (yet) allowed
+        helpTCText("A.java",
+                """
+                public class A {
+                  void m(int i) {
+                    while (i > 0) {
+                      //@ refining normal_behavior
+                      //@   returns; throws; breaks; continues;
+                      { i--; }
+                      //@ refining exceptional_behavior
+                      //@   returns; throws; breaks; continues;
+                      { i--; }
+                      //@ refining behavior
+                      //@   returns; throws; breaks; continues;
+                      { i--; }
+                      //@ refining abrupt_behavior
+                      //@   returns;
+                      { i--; }
+                      //@ refining normal_behavior
+                      //@   requires i > 0;
+                      //@   {| requires i > 1; continues; also behavior requires i == 1; continues; |}
+                      { i--; }
+                    }
+                  }
+                }
+                """
+                ,"/A.java:5: error: A returns clause is not permitted in a normal_behavior specification case", 13
+                ,"/A.java:5: error: A throws clause is not permitted in a normal_behavior specification case", 22
+                ,"/A.java:5: error: A breaks clause is not permitted in a normal_behavior specification case", 30
+                ,"/A.java:5: error: A continues clause is not permitted in a normal_behavior specification case", 38
+                ,"/A.java:8: error: A returns clause is not permitted in a exceptional_behavior specification case", 13
+                ,"/A.java:8: error: A breaks clause is not permitted in a exceptional_behavior specification case", 30
+                ,"/A.java:8: error: A continues clause is not permitted in a exceptional_behavior specification case", 38
+                ,"/A.java:14: error: A returns clause is not permitted in a abrupt_behavior specification case", 13
+                ,"/A.java:18: error: A continues clause is not permitted in a normal_behavior specification case", 32
+                ,"/A.java:18: error: A continues clause is not permitted in a normal_behavior specification case", 74
                 );
     }
 

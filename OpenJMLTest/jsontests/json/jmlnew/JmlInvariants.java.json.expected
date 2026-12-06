@@ -322,6 +322,7 @@
                       "@id": "46",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCLiteral",
                       "@id": "47",
@@ -533,6 +534,7 @@
                       "@ref": "46",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "67",
