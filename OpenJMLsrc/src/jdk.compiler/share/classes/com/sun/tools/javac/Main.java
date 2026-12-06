@@ -50,6 +50,7 @@ public class Main {
         if (System.getenv("NOJML") != null) {  // OPENJML
             System.exit(compile(args));
         } else {
+            org.jmlspecs.openjml.Main.javacLauncher = true; // OPENJML -- cf Issue 1174
             org.jmlspecs.openjml.Main.main(args);
         }
     }

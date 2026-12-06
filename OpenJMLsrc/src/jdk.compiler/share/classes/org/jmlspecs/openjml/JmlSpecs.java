@@ -432,7 +432,9 @@ public class JmlSpecs {
                     if (dirs != null) pushback(dirs,todo);
                     else {
                         if (!appendInternalSpecs(verbose,getSpecsPath())) {
-                            utils.warning("jml.no.internal.specs");
+                            // javac run directly rather than through the openjml script, which sets OPENJML_INSTALL
+                            if (Main.javacLauncher && Main.install == null) utils.error("jml.javac.not.openjml");
+                            else utils.warning("jml.no.internal.specs");
                         }
                     }
                 }
