@@ -8409,7 +8409,9 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         }
         JavaFileObject prevSource = null;
         boolean isReplacementType = that.jmltype;
-        boolean prev = ((JmlResolve)rs).setAllowJML(Utils.isJML(that.mods) || isReplacementType);
+        // A \let binding is already in a JML context: leave JML names visible (#1101)
+        boolean prev = jmlenv.inExpressionScope ? ((JmlResolve)rs).allowJML()
+                : ((JmlResolve)rs).setAllowJML(Utils.isJML(that.mods) || isReplacementType);
         try {
             if (that.source() != null) prevSource = log.useSource(that.source());
 

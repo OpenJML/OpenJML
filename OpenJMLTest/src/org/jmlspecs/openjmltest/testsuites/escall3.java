@@ -771,7 +771,33 @@ public class escall3 extends EscBase {
                 ,"/tt/TestJava.java:7: verify: Associated declaration: /tt/TestJava.java:9:",7
                 );
     }
-    
+
+    // #1101: a \let initializer may use ghost fields
+    @Test
+    public void testLetGhost() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  //@ ghost public int g;
+                  //@ ensures (\\let int k = g; \\result == k);
+                  public int m1(int i) {
+                     //@ set g = i;
+                     //@ assert (\\let int j = this.g; j == i);
+                     return i;
+                  }
+                  //@ ensures (\\let int k = g; \\result == k);
+                  public int m1bad(int i) {
+                     //@ set g = 1;
+                     return 0;
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:13: verify: The prover cannot establish an assertion (Postcondition: /tt/TestJava.java:10:) in method m1bad",6
+                ,"/tt/TestJava.java:10: verify: Associated declaration: /tt/TestJava.java:13:",7
+                );
+    }
+
 // TODO - are these tests duplicated elsewhere?
     
     
