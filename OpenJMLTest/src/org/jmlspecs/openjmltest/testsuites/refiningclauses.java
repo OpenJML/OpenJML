@@ -293,7 +293,8 @@ public class refiningclauses extends TCBase {
     }
 
     @Test public void testNestedKeyword() {
-        // a {| |} group nests clause sequences within the enclosing case; it has no behavior keywords of its own
+        // a {| |} group nests clause sequences within the enclosing case: its alternatives have no
+        // behavior keyword, modifiers or code token of their own
         helpTCText("A.java",
                 """
                 public class A {
@@ -307,10 +308,21 @@ public class refiningclauses extends TCBase {
                       { i--; }
                     }
                   }
+                  //@ requires true;
+                  //@ {| requires true; also public requires true; also code requires true; |}
+                  void n() {}
+                  //@ requires true;
+                  //@ {| code requires true; also code normal_behavior requires true; |}
+                  void p() {}
                 }
                 """
                 ,"/A.java:4: error: A specification case nested within {| |} may not have a behavior keyword", 32
                 ,"/A.java:8: error: A specification case nested within {| |} may not have a behavior keyword", 16
+                ,"/A.java:13: error: A specification case nested within {| |} may not have modifiers", 30
+                ,"/A.java:13: error: A specification case nested within {| |} may not have a code token", 57
+                ,"/A.java:16: error: A specification case nested within {| |} may not have a code token", 10
+                ,"/A.java:16: error: A specification case nested within {| |} may not have a code token", 35
+                ,"/A.java:16: error: A specification case nested within {| |} may not have a behavior keyword", 40
                 );
     }
 

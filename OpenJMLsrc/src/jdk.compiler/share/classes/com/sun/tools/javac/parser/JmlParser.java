@@ -1868,7 +1868,14 @@ public class JmlParser extends JavacParser {
 
     // [ also ] [ modifiers ] [ | behavior | normal_behavior |
     // exceptional_behavior ] [ clause ]*
+    /** True when the next specification case parsed is an alternative within a {| |} group */
+    private boolean inSpecGroup = false;
+
     public JmlSpecificationCase parseSpecificationCase(JCModifiers mods, boolean exampleSection) {
+        // An alternative in a {| |} group only nests clauses within the enclosing case, which carries
+        // any behavior keyword, modifiers and code token
+        boolean nested = inSpecGroup;
+        inSpecGroup = false;
         IJmlClauseKind also = null;
         int alsoPos = Position.NOPOS;
         IJmlClauseKind ext = methodSpecKeyword();
@@ -1897,6 +1904,22 @@ public class JmlParser extends JavacParser {
             ext = methodSpecKeywordS();
         }
 
+        if (nested) {
+            if (!isNone(mods)) {
+                utils.error(mods, "jml.message", "A specification case nested within {| |} may not have modifiers");
+                mods = null;
+            }
+            if (code) {
+                utils.error(codePos, "jml.message", "A specification case nested within {| |} may not have a code token");
+                code = false;
+            }
+            if (ext == behaviorClause || ext == normalBehaviorClause || ext == exceptionalBehaviorClause || ext == abruptBehaviorClause
+                    || ext == exampleClause || ext == normalExampleClause || ext == exceptionalExampleClause || ext == modelprogramClause) {
+                utils.error(pos(), "jml.message", "A specification case nested within {| |} may not have a behavior keyword");
+                nextToken();
+                ext = null;
+            }
+        }
         int pos = pos();
         if (ext == behaviorClause || ext == normalBehaviorClause || ext == exceptionalBehaviorClause
                 || (ext == abruptBehaviorClause || inModelProgram))
@@ -2031,16 +2054,12 @@ public class JmlParser extends JavacParser {
         ListBuffer<JmlSpecificationCase> list = new ListBuffer<JmlSpecificationCase>();
         nextToken();
         do {
+            inSpecGroup = true;
             JmlSpecificationCase g = parseSpecificationCase(null, false);
             if (g == null) {
                 // Empty specification group
                 // Warning happens below as an invalid specification group end
             } else {
-                if (g.token != null) {
-                    // The group only nests clauses within the enclosing case, which carries the behavior keyword
-                    utils.error(g.pos, "jml.message", "A specification case nested within {| |} may not have a behavior keyword");
-                    g.token = null;
-                }
                 list.append(g);
             }
             while (isEndJml()) nextToken();
