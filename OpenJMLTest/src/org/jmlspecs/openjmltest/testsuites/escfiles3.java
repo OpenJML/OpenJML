@@ -532,4 +532,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1192() {
         helpEscSimple();
     }
+
+    // With --check-feasibility=all, the implicit return and program exit of an infeasible method are at its closing brace (#1194)
+    @Test
+    public void gitbug1194() {
+        helpEscSimple("--check-feasibility=all");
+    }
 }

@@ -103,7 +103,6 @@ escfileslist3.test[locsetTests]
 escfileslist3.test[record2]
 escfileslist3.test[gitbug908]   # THe weird OJ= problem
 
-escgeneric.testTypeOf
 esclambdas.testIdentity
 esclambdas.testIdentity2
 
