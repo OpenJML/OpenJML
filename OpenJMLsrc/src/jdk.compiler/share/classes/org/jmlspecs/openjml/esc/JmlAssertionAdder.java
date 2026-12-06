@@ -674,7 +674,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		this.rac = rac;
 		this.infer = infer;
 		this.log = Log.instance(context);
-		this.M = JmlTree.Maker.instance(context);
+		this.M = JmlTree.Maker.fixedPosInstance(context); // Issue #905
 		this.names = Names.instance(context);
 		this.syms = Symtab.instance(context);
 		this.types = JmlTypes.instance(context);

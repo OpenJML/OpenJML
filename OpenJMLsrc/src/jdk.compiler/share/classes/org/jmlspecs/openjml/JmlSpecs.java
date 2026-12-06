@@ -1007,7 +1007,7 @@ public class JmlSpecs {
     // TODO - document
     public MethodSpecs defaultSpecs(/*@ nullable */ JmlMethodDecl decl, MethodSymbol sym, int pos) {
         // decl can be null in the case of Enum.values(), and others
-        JmlTree.Maker M = JmlTree.Maker.instance(context);
+        JmlTree.Maker M = JmlTree.Maker.fixedPosInstance(context);
         Symtab syms = Symtab.instance(context);
         JmlTreeUtils treeutils = JmlTreeUtils.instance(context);
         JmlMethodSpecs ms = M.at(pos).JmlMethodSpecs(com.sun.tools.javac.util.List.<JmlSpecificationCase>nil());

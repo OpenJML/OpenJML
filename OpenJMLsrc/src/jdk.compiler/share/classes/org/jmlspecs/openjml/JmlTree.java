@@ -180,6 +180,8 @@ public class JmlTree {
          */
         public Maker(Context context) {
             super(context);
+            this.shared = null;
+            this.fixedCopy = false;
             this.context = context;
         }
         
@@ -204,27 +206,110 @@ public class JmlTree {
             return instance;
         }
         
-        /** Sets the preferred token position to be used for subsequent
-         * factory produced nodes, typically used like this, for example:
-         * maker.at(pos).JmlPrimitiveTypeTree(token); overridden simply to 
-         * return the derived type
+        protected static final Context.Key<Maker> fixedPosMakerKey = new Context.Key<>();
+
+        /** The context's factory whose at() fixes positions (see at(int)). OpenJML code uses it;
+         * javac's code, including its parser, relies on the shared instance's behavior. */
+        public static JmlTree.Maker fixedPosInstance(Context context) {
+            JmlTree.Maker instance = context.get(fixedPosMakerKey);
+            if (instance == null) {
+                instance = new JmlTree.Maker(instance(context), false, Position.NOPOS);
+                context.put(fixedPosMakerKey, instance);
+            }
+            return instance;
+        }
+
+        /** For the fixedPosInstance and the copies its at() returns, the context's shared factory,
+         * whose position they set and (except in copies) use; otherwise null */
+        private final Maker shared;
+
+        /** True for a copy returned by at() of the fixedPosInstance */
+        private final boolean fixedCopy;
+
+        /** Creates the fixedPosInstance (if !copy) or a copy fixed at 'pos', given the shared factory */
+        private Maker(Maker shared, boolean copy, int pos) {
+            super(shared.toplevel, shared.names, shared.types, shared.syms);
+            this.shared = shared;
+            this.fixedCopy = copy;
+            this.context = shared.context;
+            this.pos = pos;
+        }
+
+        /** Sets the position for subsequent factory-produced nodes, as in javac. The fixedPosInstance
+         * and its copies set the shared factory's position, as before, and also return a copy fixed
+         * at 'pos', so that in maker.at(pos).X(args) the node X gets position pos even if evaluating
+         * args calls at() again (Issue #905).
          * @param pos the 0-based character position from the beginning of the input file
          */
         @Override
         public Maker at(int pos) {
-            super.at(pos);
-            return this;
+            this.pos = pos;
+            if (shared == null) return this;
+            shared.pos = pos;
+            return new Maker(shared, true, pos);
         }
-        
+
         @Override
         public Maker at(DiagnosticPosition pos) {
-            this.pos = (pos == null ? Position.NOPOS : pos.getPreferredPosition()); // FIXME - decide on preferred or start position
+            return at(pos == null ? Position.NOPOS : pos.getPreferredPosition()); // FIXME - decide on preferred or start position
             //super.at(pos);
-            return this;
         }
-        
-        protected Maker(JCCompilationUnit toplevel, Names names, Types types, Symtab syms) {
+
+        /** If non-null, receives a description of each node whose position differs from what the
+         * shared factory would have given it (before #905); initialized from the environment
+         * variable OPENJML_MAKERPOS_LOG, naming a file to which distinct reports are appended */
+        public static java.util.function.Consumer<String> posMismatchReporter = fileReporter(System.getenv("OPENJML_MAKERPOS_LOG"));
+
+        /** If true, nodes get the shared factory's position, as before #905; initialized from
+         * the environment variable OPENJML_MAKERPOS_OLD */
+        public static boolean useSharedPos = System.getenv("OPENJML_MAKERPOS_OLD") != null;
+
+        @Override
+        protected int posForNewNode() {
+            if (shared == null) return pos;
+            if (!fixedCopy || shared.pos == pos) return shared.pos;
+            var reporter = posMismatchReporter;
+            if (reporter != null) reporter.accept(mismatchSite() + " old=" + shared.pos + " new=" + pos);
+            return useSharedPos ? shared.pos : pos;
+        }
+
+        /** The caller of the factory method, then the factory method */
+        private static String mismatchSite() {
+            return StackWalker.getInstance().walk(frames -> {
+                String factory = "?";
+                for (var f: (Iterable<StackWalker.StackFrame>)frames::iterator) {
+                    String c = f.getClassName();
+                    if (c.equals(TreeMaker.class.getName()) || c.equals(Maker.class.getName())) {
+                        factory = f.getMethodName();
+                    } else {
+                        return f.getClassName() + "." + f.getMethodName() + "(" + f.getFileName() + ":" + f.getLineNumber() + ") " + factory;
+                    }
+                }
+                return factory;
+            });
+        }
+
+        private static java.util.function.Consumer<String> fileReporter(String file) {
+            if (file == null || file.isEmpty()) return null;
+            var seen = new java.util.HashSet<String>();
+            return line -> {
+                synchronized (seen) {
+                    if (!seen.add(line)) return;
+                    try {
+                        java.nio.file.Files.writeString(java.nio.file.Path.of(file), line + System.lineSeparator(),
+                            java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
+                    } catch (java.io.IOException e) {
+                        // a diagnostic aid only
+                    }
+                }
+            };
+        }
+
+        protected Maker(JCCompilationUnit toplevel, Names names, Types types, Symtab syms, Context context) {
         	super(toplevel, names, types, syms);
+        	this.shared = null;
+        	this.fixedCopy = false;
+        	this.context = context;
         }
 
         
@@ -232,7 +317,7 @@ public class JmlTree {
          */
         @Override
         public TreeMaker forToplevel(JCCompilationUnit toplevel) {
-            return new JmlTree.Maker(toplevel, names, types, syms);
+            return new JmlTree.Maker(toplevel, names, types, syms, context);
         }
 
         
@@ -240,13 +325,13 @@ public class JmlTree {
         @Override
         public JmlCompilationUnit TopLevel(List<JCTree> defs) {
             JmlCompilationUnit t = new JmlCompilationUnit(defs,null,null,null,null);
-            t.pos = this.pos;
+            t.pos = posForNewNode();
             return t;
         }
         
         public JmlBlock Block(long flags, List<JCStatement> stats) {
             JmlBlock t = new JmlBlock(flags,stats);
-            t.pos = this.pos;
+            t.pos = posForNewNode();
             return t;
         }
 
@@ -283,14 +368,14 @@ public class JmlTree {
         @Override
         public JmlAnnotation Annotation(JCTree type, List<JCExpression> args) {
             JmlAnnotation a = new JmlAnnotation(JCTree.Tag.ANNOTATION,type,args);
-            a.pos = pos;
+            a.pos = posForNewNode();
             return a;
         }
         
         @Override
         public JmlAnnotation TypeAnnotation(JCTree annotationType, List<JCExpression> args) {
             JmlAnnotation tree = new JmlAnnotation(Tag.TYPE_ANNOTATION, annotationType, args);
-            tree.pos = pos;
+            tree.pos = posForNewNode();
             return tree;
         }
         
@@ -301,7 +386,7 @@ public class JmlTree {
  
         public JmlModifiers Modifiers(long flags, List<JCAnnotation> annotations, java.util.List<JmlToken> jmlmods) {
         	JmlModifiers m = new JmlModifiers(flags, annotations, jmlmods);
-        	m.pos = pos;
+        	m.pos = posForNewNode();
         	return m;
         }
 
@@ -348,7 +433,7 @@ public class JmlTree {
                 List<JCExpression> permitting,
                 List<JCTree> defs) {
             JmlClassDecl tree = new JmlClassDecl(mods,name,typarams,extending,implementing,permitting,defs,null);
-            tree.pos = pos;
+            tree.pos = posForNewNode();
             tree.sourcefile = context == null ? null : Log.instance(context).currentSourceFile();
             // In the normal course of things, context is never null, but there is a circular dependency of
             // instantiating tools that can occur in the constructors of the various tools.  In particular
@@ -382,7 +467,7 @@ public class JmlTree {
                 JCBlock body,
                 JCExpression defaultValue) {
             JmlMethodDecl tree = new JmlMethodDecl(mods,name,restype,typarams,receiver,params,thrown,body,defaultValue,null); // DRC Introduced null parameter to deal with new/evolved signature.
-            tree.pos = pos;
+            tree.pos = posForNewNode();
             tree.sourcefile = context == null ? null : Log.instance(context).currentSourceFile();
             return tree;
         }
@@ -401,7 +486,7 @@ public class JmlTree {
                     Types(mtype.getThrownTypes()),
                     body,
                     null,
-                    m).setPos(pos).setType(mtype);
+                    m).setPos(posForNewNode()).setType(mtype);
             tree.sourcefile = context == null ? null : Log.instance(context).currentSourceFile();
             return tree;
         }
@@ -416,7 +501,7 @@ public class JmlTree {
                 Type(v.type),
                 init,
                 v);
-            tree.pos = pos;
+            tree.pos = posForNewNode();
             tree.setType(v.type);
             tree.sourcefile = context == null ? null : Log.instance(context).currentSourceFile();
             // Not filled in: docComment, fieldSpecs, fieldSpecsCombined, specsDecl
@@ -426,7 +511,7 @@ public class JmlTree {
         @Override
         public JmlVariableDecl ReceiverVarDef(JCModifiers mods, JCExpression nameexpr, JCExpression vartype) {
             JmlVariableDecl tree = new JmlVariableDecl(mods, nameexpr, vartype);
-            tree.pos = pos;
+            tree.pos = posForNewNode();
             tree.sourcefile = context == null ? null : Log.instance(context).currentSourceFile();
             return tree;
         }
@@ -439,7 +524,7 @@ public class JmlTree {
                 /*@ nullable */ JCExpression vartype, // null if we are in a lambda expression
                 JCExpression init, boolean declaredUsingVar) {
             JmlVariableDecl tree =  new JmlVariableDecl(mods,name,vartype,init,null, declaredUsingVar);
-            tree.pos = pos;
+            tree.pos = posForNewNode();
             if (vartype != null) tree.type = vartype.type; // attribute if the type is known
             tree.sourcefile = context == null ? null : Log.instance(context).currentSourceFile();
             // Not filled in: symbol, docComment, fieldSpecs, fieldSpecsCombined, specsDecl
@@ -454,7 +539,7 @@ public class JmlTree {
         /** Creates an expression for a JML type (such as \TYPE or \real or \bigint).*/
         @Override
         public JmlPrimitiveTypeTree JmlPrimitiveTypeTree(IJmlClauseKind kind, Name id) {
-            return new JmlPrimitiveTypeTree(pos,kind,id);
+            return new JmlPrimitiveTypeTree(posForNewNode(),kind,id);
         }
         
 //        @Override
@@ -465,46 +550,46 @@ public class JmlTree {
 
         @Override
         public JmlRange JmlRange(JCExpression lo, JCExpression hi) {
-        	return new JmlRange(pos, lo, hi);
+        	return new JmlRange(posForNewNode(), lo, hi);
         }
         
         /** Creates JML expressions from tokens without arguments (e.g. \result)*/
         @Override
         public JmlSingleton JmlSingleton(IJmlClauseKind jt) {
-            return new JmlSingleton(pos,jt);
+            return new JmlSingleton(posForNewNode(),jt);
         }
         
         /** Creates a JML import statement (possibly a model import) */
         @Override
         public JmlImport JmlImport(JCTree qualid, boolean staticImport, boolean isModel) {
-            return (JmlImport)new JmlImport(qualid, staticImport,isModel).setPos(pos);
+            return (JmlImport)new JmlImport(qualid, staticImport,isModel).setPos(posForNewNode());
         }
         
         /** Creates a regular import, but using a JmlImport AST node */
         @Override
         public JmlImport Import(JCFieldAccess qualid, boolean staticImport) {
-            return (JmlImport)new JmlImport(qualid,staticImport,false).setPos(pos);
+            return (JmlImport)new JmlImport(qualid,staticImport,false).setPos(posForNewNode());
         }
         
         @Override
         public JmlCase Case(CaseKind caseKind, List<JCCaseLabel> labels, JCExpression guard,
                             List<JCStatement> stats, JCTree body) {
             var r = new JmlCase(caseKind, labels, guard, stats, body);
-            r.pos = pos;
+            r.pos = posForNewNode();
             return r;
         }
         
         /** Creates a JML binary operation */
         @Override
         public JmlBinary JmlBinary(Operators.Operator t, JCTree.JCExpression left, JCTree.JCExpression right) {
-            return new JmlBinary(pos,t,left,right);
+            return new JmlBinary(posForNewNode(),t,left,right);
         }
         
         /** Creates a JML chained operation */
         @Override
         public JmlChained JmlChained(List<JCBinary> conjuncts) {
             JmlChained c = new JmlChained(conjuncts);
-            c.pos = pos;
+            c.pos = posForNewNode();
             return c;
         }
        /* 
@@ -513,7 +598,7 @@ public class JmlTree {
                 JCExpression fn,
                 List<JCExpression> args)
 		{
-        	return new JmlMethodInvocation(pos, typeargs, fn, args);
+        	return new JmlMethodInvocation(posForNewNode(), typeargs, fn, args);
 		}
 */
 		        
@@ -525,12 +610,12 @@ public class JmlTree {
 //        
         @Override
         public JmlMethodInvocation JmlMethodInvocation(String token, List<JCExpression> args) {
-            return new JmlMethodInvocation(pos,token,args);
+            return new JmlMethodInvocation(posForNewNode(),token,args);
         }
         
         /** Creates a method invocation from a method name expression (e.g. o.name) */
         public JmlMethodInvocation JmlMethodInvocation(JCExpression method, List<JCExpression> args) {
-            return new JmlMethodInvocation(pos,method,args);
+            return new JmlMethodInvocation(posForNewNode(),method,args);
         }
         
 //        /** Creates a JML method invocation for the special case of one argument (e.g. for JmlTokens with arguments, such as \typeof) */
@@ -545,36 +630,36 @@ public class JmlTree {
         
         /** Creates a JML method invocation for the special case of one argument (e.g. for JmlTokens with arguments, such as \typeof) */
         public JmlMethodInvocation JmlMethodInvocation(IJmlClauseKind kind, JCExpression arg) {
-            return new JmlMethodInvocation(pos,kind,List.<JCExpression>of(arg));
+            return new JmlMethodInvocation(posForNewNode(),kind,List.<JCExpression>of(arg));
         }
         
         /** Creates a JML method invocation for the special case of two arguments */
         public JmlMethodInvocation JmlMethodInvocation(IJmlClauseKind kind, JCExpression arg, JCExpression arg2) {
-            return new JmlMethodInvocation(pos,kind,List.<JCExpression>of(arg,arg2));
+            return new JmlMethodInvocation(posForNewNode(),kind,List.<JCExpression>of(arg,arg2));
         }
 
         /** Creates a JML method invocation */
         @Override
         public org.jmlspecs.openjml.JmlTree.JmlMethodInvocation JmlMethodInvocation(IJmlClauseKind kind, List<JCExpression> args) {
-            return new JmlMethodInvocation(pos,kind,args);
+            return new JmlMethodInvocation(posForNewNode(),kind,args);
         }
 
         /** Creates a JML quantified expression */
         @Override
         public JmlQuantifiedExpr JmlQuantifiedExpr(IJmlClauseKind kind, List<JCTree.JCVariableDecl> decls, JCTree.JCExpression range, JCTree.JCExpression value) {
-            return new JmlQuantifiedExpr(pos,kind,decls,range,value);
+            return new JmlQuantifiedExpr(posForNewNode(),kind,decls,range,value);
         }
         
         /** Creates a JML set-comprehension expression */
         @Override
         public JmlSetComprehension JmlSetComprehension(JCTree.JCExpression type, JCTree.JCVariableDecl varDecl, JCTree.JCExpression value) {
-            return new JmlSetComprehension(pos,type,varDecl,value);
+            return new JmlSetComprehension(posForNewNode(),type,varDecl,value);
         }
         
         /** Creates a JML inlined loop statement */
         @Override
         public JmlInlinedLoop JmlInlinedLoop(List<JmlStatementLoop>  loopSpecs) {
-            JmlInlinedLoop p = new JmlInlinedLoop(pos,loopSpecs);
+            JmlInlinedLoop p = new JmlInlinedLoop(posForNewNode(),loopSpecs);
             return p;
         }
         
@@ -586,7 +671,7 @@ public class JmlTree {
         @Override
         public JmlNewClass NewClass(JCExpression encl, List<JCExpression> typeargs,
                 JCExpression clazz, List<JCExpression> args, JCClassDecl def) {
-            return new JmlNewClass(pos,encl,typeargs,clazz,args,def);
+            return new JmlNewClass(posForNewNode(),encl,typeargs,clazz,args,def);
         }
 
         /** Creates a JML labeled statement */
@@ -603,7 +688,7 @@ public class JmlTree {
         public JmlLabeledStatement Labelled(Name label, JCStatement body) {
             if (body == null) body = JmlTree.Maker.instance(context).Block(0L, List.<JCStatement>nil());
             JmlLabeledStatement p = new JmlLabeledStatement(label,body);
-            p.pos = pos;
+            p.pos = posForNewNode();
             p.extraStatements = new ListBuffer<JCStatement>();
             return p;
         }
@@ -611,7 +696,7 @@ public class JmlTree {
         /** Creates a JML labeled expression */
         @Override
         public JmlLblExpression JmlLblExpression(int labelPosition, IJmlClauseKind kind, Name label, JCTree.JCExpression expr) {
-            JmlLblExpression p = new JmlLblExpression(pos,labelPosition,kind,label,expr);
+            JmlLblExpression p = new JmlLblExpression(posForNewNode(),labelPosition,kind,label,expr);
             return p;
         }
         
@@ -626,59 +711,59 @@ public class JmlTree {
         @Override
         public JmlLetExpr JmlLetExpr(List<JCStatement> defs, JCExpression expr, boolean explicit) {
         	JmlLetExpr p = new JmlLetExpr(defs,expr,explicit);
-        	p.pos = pos;
+        	p.pos = posForNewNode();
             return p;
         }
         
         /** Creates a JML match expression */
         @Override
         public JmlMatchExpression JmlMatchExpression(JCTree.JCExpression expr, List<JmlMatchExpression.MatchCase> cases) {
-            JmlMatchExpression p = new JmlMatchExpression(pos,expr,cases);
+            JmlMatchExpression p = new JmlMatchExpression(posForNewNode(),expr,cases);
             return p;
         }
         
         /** Creates a JML expression statement (e.g. assert) */
         @Override
         public JmlStatementExpr JmlStatementExpr(String keyword, IJmlClauseKind t, Label label, JCTree.JCExpression e) {
-            return new JmlStatementExpr(pos,t,label,e);
+            return new JmlStatementExpr(posForNewNode(),t,label,e);
         }
         
         @Override
         public JmlIfStatement If(JCExpression cond, JCStatement t, JCStatement e) {
             var tree = new JmlIfStatement(cond,t,e);
-            tree.pos = pos;
+            tree.pos = posForNewNode();
             return tree;
         }
         
         @Override
         public JmlSwitchStatement Switch(JCExpression selector, List<JCCase> cases) {
             var tree = new JmlSwitchStatement(selector,cases);
-            tree.pos = pos;
+            tree.pos = posForNewNode();
             return tree;
         }
         
         /** Creates a JML havoc statement */
         @Override
         public JmlStatementHavoc JmlHavocStatement(List<JCTree.JCExpression> e) {
-            return new JmlStatementHavoc(pos,e);
+            return new JmlStatementHavoc(posForNewNode(),e);
         }
         
         /** This creates a pseudo-statement in a method body that is actually a block of method specifications */
         @Override
         public JmlStatementSpec JmlStatementSpec(JmlMethodSpecs specs) {
-            return new JmlStatementSpec(pos,specs);
+            return new JmlStatementSpec(posForNewNode(),specs);
         }
         
         /** Creates a JML loop specification statement (e.g. loop_invariant, decreases, ... )*/
         @Override
         public JmlStatementLoopExpr JmlStatementLoopExpr(IJmlClauseKind t, JCTree.JCExpression e) {
-            return new JmlStatementLoopExpr(pos,t,e);
+            return new JmlStatementLoopExpr(posForNewNode(),t,e);
         }
 
         /** Creates a JML loop specification statement (e.g. loop_invariant, decreases, ... )*/
         @Override
         public JmlStatementLoopModifies JmlStatementLoopModifies(IJmlClauseKind t, List<JCTree.JCExpression> e) {
-            return new JmlStatementLoopModifies(pos,t,e);
+            return new JmlStatementLoopModifies(posForNewNode(),t,e);
         }
 
         /** Creates a JML do-while loop node that wraps a Java loop statement and a set of loop specifications */
@@ -703,7 +788,7 @@ public class JmlTree {
                 JCStatement body)
         {
             JCForLoop tree = super.ForLoop(init, cond, step, body);
-            tree.pos = pos;
+            tree.pos = posForNewNode();
             return JmlForLoop(tree, List.<JmlStatementLoop>nil());
         }
         
@@ -711,7 +796,7 @@ public class JmlTree {
         @Override
         public JCEnhancedForLoop ForeachLoop(JCVariableDecl var, JCExpression expr, JCStatement body) {
             JCEnhancedForLoop tree = super.ForeachLoop(var, expr, body);
-            tree.pos = pos;
+            tree.pos = posForNewNode();
             return JmlEnhancedForLoop(tree,List.<JmlStatementLoop>nil());
         }
         
@@ -719,7 +804,7 @@ public class JmlTree {
         @Override
         public JmlDoWhileLoop DoLoop(JCStatement body, JCExpression cond) {
             JCDoWhileLoop tree = super.DoLoop(body, cond);
-            tree.pos = pos;
+            tree.pos = posForNewNode();
             return JmlDoWhileLoop(tree,List.<JmlStatementLoop>nil());
         }
 
@@ -727,7 +812,7 @@ public class JmlTree {
         @Override
         public JmlWhileLoop WhileLoop(JCExpression cond, JCStatement body) {
             JCWhileLoop tree = super.WhileLoop(cond, body);
-            tree.pos = pos;
+            tree.pos = posForNewNode();
             return JmlWhileLoop(tree,List.<JmlStatementLoop>nil());
         }
 
@@ -752,34 +837,34 @@ public class JmlTree {
         /** Creates a JML statement such as ghost declarations */
         @Override
         public JmlStatementDecls JmlStatementDecls(List<JCTree.JCStatement> list) {
-            return new JmlStatementDecls(pos,list);
+            return new JmlStatementDecls(posForNewNode(),list);
         }
         
         /** Creates a JML havoc statement */
         @Override
         public JmlStatementHavoc JmlStatementHavoc(List<JCTree.JCExpression> storerefs) {
-            return new JmlStatementHavoc(pos,storerefs);
+            return new JmlStatementHavoc(posForNewNode(),storerefs);
         }
         
         /** Creates JML statements such as set and debug and end */
         @Override
         public JmlStatement JmlStatement(IJmlClauseKind t, JCStatement e) {
-            return new JmlStatement(pos,t.keyword().toString(),t,e);
+            return new JmlStatement(posForNewNode(),t.keyword().toString(),t,e);
         }
 
         @Override
         public JmlStatementExprList JmlStatementExprList(IJmlClauseKind t, List<JCExpression> expressions) {
-            return new JmlStatementExprList(pos,t,expressions);
+            return new JmlStatementExprList(posForNewNode(),t,expressions);
         }
 
         @Override
         public JmlStoreRefListExpression JmlStoreRefListExpression(IJmlClauseKind t, List<JCExpression> list) {
-            return new JmlStoreRefListExpression(pos,t,list);
+            return new JmlStoreRefListExpression(posForNewNode(),t,list);
         }
 
         @Override
         public JmlStoreRef JmlStoreRef(boolean isEverything, Symbol local, JCExpression expression, JCExpression receiver, JmlRange range, VarSymbol field, JCExpression originalStoreRef) {
-            return new JmlStoreRef(pos,isEverything, local, expression, receiver, range, field, originalStoreRef);
+            return new JmlStoreRef(posForNewNode(),isEverything, local, expression, receiver, range, field, originalStoreRef);
         }
 
         public JmlStoreRef JmlStoreRef(JmlStoreRef that) {
@@ -791,7 +876,7 @@ public class JmlTree {
 
         @Override
         public JmlTuple JmlTuple(java.util.List<JCExpression> list) {
-            return new JmlTuple(pos,list);
+            return new JmlTuple(posForNewNode(),list);
         }
 
 //        @Override
@@ -806,21 +891,21 @@ public class JmlTree {
 
         @Override
         public JmlTypeClauseExpr JmlTypeClauseExpr(JCModifiers mods, String keyword, IJmlClauseKind token, JCTree.JCExpression e) {
-            JmlTypeClauseExpr t = new JmlTypeClauseExpr(pos,mods,keyword,token,e);
+            JmlTypeClauseExpr t = new JmlTypeClauseExpr(posForNewNode(),mods,keyword,token,e);
             t.sourcefile = context == null ? null : Log.instance(context).currentSourceFile();
             return t;
         }
         
         @Override
         public JmlTypeClauseInitializer JmlTypeClauseInitializer(IJmlClauseKind token, JCModifiers mods) {
-            JmlTypeClauseInitializer t = new JmlTypeClauseInitializer(pos, token, mods);
+            JmlTypeClauseInitializer t = new JmlTypeClauseInitializer(posForNewNode(), token, mods);
             t.sourcefile = context == null ? null : Log.instance(context).currentSourceFile();
             return t;
         }
         
         @Override
         public JmlTypeClauseConstraint JmlTypeClauseConstraint(JCModifiers mods, JCTree.JCExpression e, List<JmlMethodSig> sigs) {
-            JmlTypeClauseConstraint t = new JmlTypeClauseConstraint(pos,mods,e,sigs);
+            JmlTypeClauseConstraint t = new JmlTypeClauseConstraint(posForNewNode(),mods,e,sigs);
             t.sourcefile = context == null ? null : Log.instance(context).currentSourceFile();
             return t;
         }
@@ -832,98 +917,98 @@ public class JmlTree {
         
         @Override
         public JmlChoose JmlChoose(String keyword, IJmlClauseKind clauseType, List<JmlChoose.Item> orBlocks, /*@Nullable*/JCStatement elseBlock) {
-            return new JmlChoose(pos,keyword,clauseType,orBlocks,elseBlock);
+            return new JmlChoose(posForNewNode(),keyword,clauseType,orBlocks,elseBlock);
         }
         
         @Override
         public JmlMethodSig JmlMethodSig(JCExpression expr, List<JCExpression> argtypes) {
-            return new JmlMethodSig(pos,expr,argtypes);
+            return new JmlMethodSig(posForNewNode(),expr,argtypes);
         }
 
         @Override
         public JmlTypeClauseRepresents JmlTypeClauseRepresents(JCModifiers mods, JCTree.JCExpression ident, boolean suchThat, JCTree.JCExpression e) {
-            JmlTypeClauseRepresents t = new JmlTypeClauseRepresents(pos, mods, ident,suchThat,e);
+            JmlTypeClauseRepresents t = new JmlTypeClauseRepresents(posForNewNode(), mods, ident,suchThat,e);
             t.sourcefile = context == null ? null : Log.instance(context).currentSourceFile();
             return t;
         }
 
         @Override
         public JmlTypeClauseConditional JmlTypeClauseConditional(JCModifiers mods, IJmlClauseKind token, JCTree.JCIdent ident, JCTree.JCExpression p) {
-            JmlTypeClauseConditional t = new JmlTypeClauseConditional(pos, mods, token,ident,p);
+            JmlTypeClauseConditional t = new JmlTypeClauseConditional(posForNewNode(), mods, token,ident,p);
             t.sourcefile = context == null ? null : Log.instance(context).currentSourceFile();
             return t;
         }
 
         @Override
         public JmlTypeClauseMonitorsFor JmlTypeClauseMonitorsFor(JCModifiers mods, JCTree.JCIdent ident, List<JCTree.JCExpression> list) {
-            JmlTypeClauseMonitorsFor t = new JmlTypeClauseMonitorsFor(pos, mods, ident, list);
+            JmlTypeClauseMonitorsFor t = new JmlTypeClauseMonitorsFor(posForNewNode(), mods, ident, list);
             t.sourcefile = context == null ? null : Log.instance(context).currentSourceFile();
             return t;
         }
 
         @Override
         public JmlMethodClauseGroup JmlMethodClauseGroup(List<JmlSpecificationCase> list) {
-            return new JmlMethodClauseGroup(pos,"",null,list); // FIXME
+            return new JmlMethodClauseGroup(posForNewNode(),"",null,list); // FIXME
         }
         
         @Override
         public JmlMethodClauseDecl JmlMethodClauseDecl(String keyword, IJmlClauseKind clauseKind, List<JCTree.JCVariableDecl> decls) {
-            return new JmlMethodClauseDecl(pos,clauseKind,decls);
+            return new JmlMethodClauseDecl(posForNewNode(),clauseKind,decls);
         }
         
         @Override
         public JmlMethodClauseExpr JmlMethodClauseExpr(String keyword, IJmlClauseKind clauseKind, JCTree.JCExpression expression) {
-            return new JmlMethodClauseExpr(pos,keyword,clauseKind,expression);
+            return new JmlMethodClauseExpr(posForNewNode(),keyword,clauseKind,expression);
         }
         
         @Override
         public JmlMethodClauseBehaviors JmlMethodClauseBehaviors(String command) {
-            return new JmlMethodClauseBehaviors(pos,command);
+            return new JmlMethodClauseBehaviors(posForNewNode(),command);
         }
         
         @Override
         public JmlMethodClauseCallable JmlMethodClauseCallable(JmlSingleton singleton) {
-            return new JmlMethodClauseCallable(pos,singleton,null);
+            return new JmlMethodClauseCallable(posForNewNode(),singleton,null);
         }
         
         @Override
         public JmlMethodClauseCallable JmlMethodClauseCallable(List<JmlMethodSig> methodSignatures) {
-        	return new JmlMethodClauseCallable(pos,null,methodSignatures);
+        	return new JmlMethodClauseCallable(posForNewNode(),null,methodSignatures);
         }
         
         @Override
         public JmlMethodClauseConditional JmlMethodClauseConditional(String keyword, IJmlClauseKind t, JCTree.JCExpression e, JCTree.JCExpression p) {
-            return new JmlMethodClauseConditional(pos,keyword,t,e,p);
+            return new JmlMethodClauseConditional(posForNewNode(),keyword,t,e,p);
         }
         
         @Override
         public JmlMethodClauseInvariants JmlMethodClauseInvariants(List<JCTree.JCExpression> e) {
-            return new JmlMethodClauseInvariants(pos,e);
+            return new JmlMethodClauseInvariants(posForNewNode(),e);
         }
         
         @Override
         public JmlMethodClauseSignals JmlMethodClauseSignals(String keyword, IJmlClauseKind t, JCTree.JCVariableDecl var, JCTree.JCExpression e) {
-            return new JmlMethodClauseSignals(pos,keyword,t,var,e);
+            return new JmlMethodClauseSignals(posForNewNode(),keyword,t,var,e);
         }
         
         @Override
         public JmlMethodClauseSignalsOnly JmlMethodClauseSignalsOnly(String keyword, IJmlClauseKind t, List<JCTree.JCExpression> e) {
-            return new JmlMethodClauseSignalsOnly(pos,keyword,t,e);
+            return new JmlMethodClauseSignalsOnly(posForNewNode(),keyword,t,e);
         }
 
         @Override
         public JmlMethodClauseStoreRef JmlMethodClauseStoreRef(String keyword, IJmlClauseKind t, List<JCExpression> list) {
-            return new JmlMethodClauseStoreRef(pos, keyword, t, list);
+            return new JmlMethodClauseStoreRef(posForNewNode(), keyword, t, list);
         }
 
         @Override
         public JmlModelProgramStatement JmlModelProgramStatement(JCTree item) {
-            return new JmlModelProgramStatement(pos, item);
+            return new JmlModelProgramStatement(posForNewNode(), item);
         }
 
         @Override
         public JmlSpecificationCase JmlSpecificationCase(JCModifiers mods, boolean code, IJmlClauseKind t, IJmlClauseKind also, List<JmlMethodClause> clauses, JCBlock block) {
-            JmlSpecificationCase jcase = new JmlSpecificationCase(pos,mods,code,t,also,clauses,block);
+            JmlSpecificationCase jcase = new JmlSpecificationCase(posForNewNode(),mods,code,t,also,clauses,block);
             jcase.sourcefile = context == null ? null : Log.instance(context).currentSourceFile();
             return jcase;
         }
@@ -935,24 +1020,24 @@ public class JmlTree {
         
         @Override
         public JmlMethodSpecs JmlMethodSpecs(List<JmlSpecificationCase> cases) {
-            return new JmlMethodSpecs(pos,cases);
+            return new JmlMethodSpecs(posForNewNode(),cases);
         }
         
         @Override
         public JmlGroupName JmlGroupName(JCExpression selection) {
-            return new JmlGroupName(pos,selection);
+            return new JmlGroupName(posForNewNode(),selection);
         }
         
         @Override
         public JmlTypeClauseIn JmlTypeClauseIn(List<JmlGroupName> list) {
-            JmlTypeClauseIn r = new JmlTypeClauseIn(pos,list);
+            JmlTypeClauseIn r = new JmlTypeClauseIn(posForNewNode(),list);
             r.sourcefile = context == null ? null : Log.instance(context).currentSourceFile();
             return r;
         }
         
         @Override
         public JmlTypeClauseMaps JmlTypeClauseMaps(List<JCExpression> exprs, List<JmlGroupName> list) {
-            JmlTypeClauseMaps r = new JmlTypeClauseMaps(pos,exprs,list);
+            JmlTypeClauseMaps r = new JmlTypeClauseMaps(posForNewNode(),exprs,list);
             r.sourcefile = context == null ? null : Log.instance(context).currentSourceFile();
             return r;
         }
