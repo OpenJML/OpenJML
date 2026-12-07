@@ -14,6 +14,9 @@ test/gitbug1139/A.java:55: verify: JML result of numeric operation is out of ran
 test/gitbug1139/A.java:66: verify: JML result of numeric operation is out of range of the target type
         x <<= 31; // reported
           ^
+test/gitbug1139/A.java:74: verify: JML shift amount is out of expected range
+        int x = k >> n; // reported: n may be 32
+                  ^
 END
 
 ERR:

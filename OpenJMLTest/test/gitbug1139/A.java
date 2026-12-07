@@ -67,6 +67,20 @@ public class A {
         //@ check x == Integer.MIN_VALUE;
     }
 
+    // Safe math reports a shift distance not proved to be in 0..31 (int) or 0..63 (long)
+    //@ requires 0 <= k <= 1 && 0 <= n <= 32;
+    //@ code_safe_math
+    public static void distance(int k, int n) {
+        int x = k >> n; // reported: n may be 32
+    }
+
+    //@ requires 0 <= k <= 1 && 0 <= n < 32;
+    //@ code_safe_math
+    public static void distanceOK(int k, long kl, int n) {
+        int y = k >> n;
+        long z = kl >> n;
+    }
+
     //@ requires k == 1 && m == -1 && h == 0x4000_0000;
     public static void bigint(int k, int m, int h) {
         //@ check ((\bigint)k << 33) == 8589934592L;
@@ -86,6 +100,8 @@ public class A {
         java(1, -1, 0x4000_0000, 1L);
         safe(1, -1, 0x4000_0000, 1L);
         compound(1);
+        distance(1, 32);
+        distanceOK(1, 1L, 31);
         bigint(1, -1, 0x4000_0000);
         specJava(1, 0x4000_0000);
         System.out.println("END");
