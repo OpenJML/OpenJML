@@ -5,13 +5,13 @@ import java.util.Observer;
 public class TestObservable {
 
     static class Subject extends Observable {
-        //@ public normal_behavior
+        //@ normal_behavior
         //-RAC@   ensures _count == 0 && !_changed;
         //+RAC@   ensures countObservers() == 0 && !hasChanged();
         //@ pure
         Subject() {}
 
-        //@ public normal_behavior
+        //@ normal_behavior
         //-RAC@   assignable _changed;
         //-RAC@   ensures _changed;
         //+RAC@   ensures hasChanged();
