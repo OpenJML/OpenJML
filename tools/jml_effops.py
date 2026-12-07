@@ -269,7 +269,46 @@ def call_receivers(units):
             res.add(fl[k].t)
     return res
 
-def guard_reason(P, C):
+def arith_idents(units):
+    """Identifiers in int/long arithmetic (binary + - *, or unary -) that could overflow; none if \\bigint or \\real appears."""
+    fl = list(flat(units))
+    if any(t.t in ("\\bigint", "\\real") for t in fl): return set()
+    res = set()
+    def operand(u): return isinstance(u, Group) and u.open.t in "([" or not isinstance(u, Group) and (ident(u.t) or re.match(r"\d", u.t))
+    def walk(us):
+        nonlocal res
+        for k, u in enumerate(us):
+            if isinstance(u, Group):
+                walk(u.inner); continue
+            if u.t in ("+", "-", "*") and k + 1 < len(us):
+                binary = k > 0 and operand(us[k-1])
+                if binary or u.t == "-":
+                    side = ([us[k-1]] if binary else []) + [us[k+1]]
+                    res |= {t.t for t in flat(side) if ident(t.t)}
+    walk(units)
+    return res - {"this", "length"}
+
+def is_comparison(units):
+    return any(o in REL or o in ("==", "!=") for o in top_ops(units))
+
+def compared_idents(units):
+    """Identifiers that are a whole side of a top-level comparison (x >= 0, 0 <= x < n)."""
+    if len(units) == 1 and isinstance(units[0], Group) and units[0].open.t == "(":
+        res, part = set(), []
+        for u in units[0].inner + [None]:
+            if u is None or is_tok(u, "&&", "||", "&", "|"):
+                res |= compared_idents(part); part = []
+            else: part.append(u)
+        return res
+    sides, cur = [], []
+    for u in units:
+        if is_tok(u, *REL, "==", "!="): sides.append(cur); cur = []
+        else: cur.append(u)
+    sides.append(cur)
+    if len(sides) < 2: return set()
+    return {s[0].t for s in sides if len(s) == 1 and not isinstance(s[0], Group) and ident(s[0].t)}
+
+def guard_reason(P, C, overflow=True):
     """Return a reason if operand C may need operands P for well-definedness, else None."""
     c_risky = has_call_or_index(C) or has_cast(C)
     c_deref = any(t.t in (".", "(", "[") for t in flat(C)) or c_risky
@@ -279,6 +318,9 @@ def guard_reason(P, C):
             return "null/type guard"
         shared = standalone_idents(p) & call_receivers(C)
         if shared: return "receiver " + ",".join(sorted(shared))
+        if overflow:
+            shared = compared_idents(p) & arith_idents(C)
+            if shared: return "overflow " + ",".join(sorted(shared))
         if not c_risky: continue
         if boolean_guard(p):
             return "boolean-term guard"
@@ -428,7 +470,7 @@ class Rewriter:
                     span_s, span_e = first[0].s, o[-1].e
                     if "\n" in self.src[span_s:span_e]:
                         self.log.append(f"NOMERGE-multiline {self.fname}:{self.line(span_s)} {self.snippet(first + o)}")
-                    elif guard_reason([sum((ops[i] for i in merged[-1][2]), [])], o):
+                    elif guard_reason([sum((ops[i] for i in merged[-1][2]), [])], o, overflow=False):
                         self.log.append(f"NOMERGE-guard {self.fname}:{self.line(span_s)} {self.snippet(first + o)}")
                     else:
                         dels = merged[-1][3] + [(terms[-1][-1].e, t2[0][-1].e)] if simple else None
