@@ -1,6 +1,0 @@
-test/prefer1/Test.java:5: error: cannot find symbol
-    a.g = 0;
-     ^
-  symbol:   variable g
-  location: variable a of type A
-1 error
