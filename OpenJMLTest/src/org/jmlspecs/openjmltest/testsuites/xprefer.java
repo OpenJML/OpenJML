@@ -8,53 +8,36 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.jmlspecs.openjml.Main;
-import org.jmlspecs.openjmltest.JmlTestSuite;
+import org.jmlspecs.openjmltest.EscBaseFiles;
 import org.junit.AfterClass;
 import org.junit.Assert;
-import org.junit.Before;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.openjml.runners.ParameterizedWithNames;
 
-/** -Xprefer:newer and -Xprefer:source, in JML and -java modes (#1150).
+/** -Xprefer:newer and -Xprefer:source, in JML (--check) and -java modes (#1150): the scenarios of the former
+ * script test test/prefer1/run, run in-process.
  * <P>
  * test/prefer1/A.java declares field h and test/prefer1/src/A.java field g; Test.java uses both, so the
  * error a compilation reports tells which A it used. test/prefer1/A.class, compiled from src/A.java,
- * is newer than test/prefer1/A.java. The compilations run in one JVM with different -Xprefer values,
- * which separate launches could not check (ClassFinder once cached -Xprefer across compilations).
+ * is newer than test/prefer1/A.java. Each scenario's expected output is in test/prefer1/(scenario name).
+ * Running the compilations in one JVM also checks that -Xprefer is not cached across compilations.
  * <P>
- * Each compilation writes its class files to a scratch folder: a compilation with errors still writes
- * those of its error-free classes, which next to A.java would replace A.class.
+ * -java compilations write class files, even of the error-free classes of a compilation with errors, so they
+ * go to a scratch folder; otherwise they would replace A.class.
  */
 @org.junit.FixMethodOrder(org.junit.runners.MethodSorters.NAME_ASCENDING)
-public class xprefer extends JmlTestSuite {
+@RunWith(ParameterizedWithNames.class)
+public class xprefer extends EscBaseFiles {
 
     static final String DIR = "test/prefer1/";
-
-    /** The output when A is test/prefer1/src/A.java or the A.class compiled from it */
-    static final String USED_SRC_A = """
-            test/prefer1/Test.java:6: error: cannot find symbol
-                a.h = 0;
-                 ^
-              symbol:   variable h
-              location: variable a of type A
-            1 error
-            """;
-
-    /** The output when A is test/prefer1/A.java */
-    static final String USED_A = """
-            test/prefer1/Test.java:5: error: cannot find symbol
-                a.g = 0;
-                 ^
-              symbol:   variable g
-              location: variable a of type A
-            1 error
-            """;
 
     static boolean classFileBuilt = false;
 
     static String scratch;
 
     /** Compiles src/A.java into test/prefer1/A.class (not committed) and makes it newer than A.java. */
-    static synchronized void buildClassFile() {
+    static synchronized void buildClassFile() throws Exception {
         if (classFileBuilt) return;
         File classFile = new File(DIR + "A.class");
         classFile.delete();
@@ -63,11 +46,7 @@ public class xprefer extends JmlTestSuite {
         if (ex != 0 || !classFile.exists()) Assert.fail("Compiling " + DIR + "src/A.java failed:\n" + sw);
         long source = new File(DIR + "A.java").lastModified();
         if (classFile.lastModified() <= source) classFile.setLastModified(source + 10000);
-        try {
-            scratch = Files.createTempDirectory("xprefer").toString();
-        } catch (java.io.IOException e) {
-            Assert.fail(e.toString());
-        }
+        scratch = Files.createTempDirectory("xprefer").toString();
         classFileBuilt = true;
     }
 
@@ -78,16 +57,26 @@ public class xprefer extends JmlTestSuite {
         new File(scratch).delete();
     }
 
-    @Before
+    @Override
     public void setUp() throws Exception {
         super.setUp();
         buildClassFile();
     }
 
-    /** Runs one compilation, with class files going to the scratch folder; -java mode writes to System.out/err. */
-    void check(String expected, String... args) {
-        List<String> a = new ArrayList<>(List.of(args));
-        a.addAll(List.of("-d", scratch));
+    /** Runs --check on test/prefer1/Test.java with the given options, comparing with the scenario's expected output. */
+    void check(String... opts) {
+        List<String> a = new ArrayList<>(List.of("--check"));
+        a.addAll(List.of(opts));
+        helpEscFile(DIR + "Test.java", DIR + getTestName(), a.toArray(new String[0]));
+    }
+
+    /** Runs a -java compilation of test/prefer1/Test.java with the given options, writing the output to the
+     * scenario's 'actual' file and comparing it with its 'expected' file. -java mode writes to System.out/err. */
+    void java(String... opts) throws Exception {
+        String outDir = DIR + getTestName();
+        List<String> a = new ArrayList<>(List.of("-java", "-d", scratch));
+        a.addAll(List.of(opts));
+        a.add(DIR + "Test.java");
         StringWriter sw = new StringWriter();
         int ex;
         collectSystemOutput(true);
@@ -96,31 +85,35 @@ public class xprefer extends JmlTestSuite {
         } finally {
             collectSystemOutput(false);
         }
-        String actual = (sw.toString() + output() + errorOutput()).replace("\r", "").replace('\\', '/');
-        Assert.assertEquals(expected, actual);
+        String actualFile = outDir + "/actual";
+        Files.writeString(new File(actualFile).toPath(),
+                (sw.toString() + output() + errorOutput()).replace("\r", "").replace('\\', '/'));
+        String diffs = outputCompare.compareFiles(outDir + "/expected", actualFile);
+        if (diffs != null) Assert.fail("Files differ: " + actualFile + "\n" + diffs.substring(0, Math.min(500, diffs.length())));
+        new File(actualFile).delete();
         Assert.assertEquals(1, ex);
     }
 
     // -java mode
 
-    @Test public void java1SrcA() { check(USED_SRC_A, "-java", "-cp", DIR, DIR + "src/A.java", DIR + "Test.java"); }
+    @Test public void java1SrcA() throws Exception { java("-cp", DIR, DIR + "src/A.java"); }
 
-    @Test public void java2A() { check(USED_A, "-java", "-cp", DIR, DIR + "A.java", DIR + "Test.java"); }
+    @Test public void java2A() throws Exception { java("-cp", DIR, DIR + "A.java"); }
 
-    @Test public void java3Newer() { check(USED_SRC_A, "-java", "-cp", DIR, "-Xprefer:newer", DIR + "Test.java"); }
+    @Test public void java3Newer() throws Exception { java("-cp", DIR, "-Xprefer:newer"); }
 
-    @Test public void java4Source() { check(USED_A, "-java", "-cp", DIR, "-Xprefer:source", DIR + "Test.java"); }
+    @Test public void java4Source() throws Exception { java("-cp", DIR, "-Xprefer:source"); }
 
     // JML mode
 
-    @Test public void jml1SrcA() { check(USED_SRC_A, "--compile", DIR + "src/A.java", DIR + "Test.java"); }
+    @Test public void jml1SrcA() { check(DIR + "src/A.java"); }
 
-    @Test public void jml2A() { check(USED_A, DIR + "A.java", DIR + "Test.java"); }
+    @Test public void jml2A() { check(DIR + "A.java"); }
 
-    @Test public void jml3Newer() { check(USED_SRC_A, "-cp", DIR, "-Xprefer:newer", DIR + "Test.java"); }
+    @Test public void jml3Newer() { check("-cp", DIR, "-Xprefer:newer"); }
 
-    @Test public void jml4Source() { check(USED_A, "-cp", DIR, "-Xprefer:source", DIR + "Test.java"); }
+    @Test public void jml4Source() { check("-cp", DIR, "-Xprefer:source"); }
 
     // Back to newer after source, in the same JVM
-    @Test public void jml5Newer() { check(USED_SRC_A, "-cp", DIR, "-Xprefer:newer", DIR + "Test.java"); }
+    @Test public void jml5Newer() { check("-cp", DIR, "-Xprefer:newer"); }
 }
