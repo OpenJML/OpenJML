@@ -1,0 +1,26 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.set() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.set() with prover !!!! - no warnings
+Starting proof of TestJava.nullValue() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.nullValue() with prover !!!! - no warnings
+Starting proof of TestJava.nullKey() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.nullKey() with prover !!!! - no warnings
+Starting proof of TestJava.emptyKey() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.emptyKey() with prover !!!! - no warnings
+Starting proof of TestJava.emptyKeyNullValue() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.emptyKeyNullValue() with prover !!!! - no warnings
+Completed proving methods in TestJava
