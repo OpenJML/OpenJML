@@ -339,9 +339,9 @@ public class escfiles extends EscBaseFiles {
     }
 
     @Test
-    public void binaryRecord() {
+    public void gitbug1144_binaryRecord() {
         // Calling an accessor of a record known only from its class file crashed attribution
-        helpEscFile("test/binaryRecord/C.java","test/binaryRecord","-classpath","test/binaryRecord");
+        helpEscFile("test/gitbug1144_binaryRecord/C.java","test/gitbug1144_binaryRecord","-classpath","test/gitbug1144_binaryRecord");
     }
 
     @Test

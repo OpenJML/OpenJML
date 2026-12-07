@@ -840,14 +840,14 @@ public class compiler extends JmlTestSuite{
 
     // --no-split takes no value, so it must not consume the next argument (#1180)
     @Test
-    public void testOptionNoSplitBeforeFile() {
+    public void gitbug1180_OptionNoSplitBeforeFile() {
         helper(new String[] {"--no-split",src + "testNoErrors/A.java"}, 0, 0,
                 """
                 """);
     }
 
     @Test
-    public void testOptionNoSplitBeforeOption() {
+    public void gitbug1180_OptionNoSplitBeforeOption() {
         helper(new String[] {"--no-split","-sourcepath",src + "testNoErrors",src + "testNoErrors/A.java"}, 0, 0,
                 """
                 """);
@@ -1239,7 +1239,7 @@ public class compiler extends JmlTestSuite{
 
     /** A -java compile does not switch off JML processing for later runs in the same JVM (#1140) */
     @Test
-    public void testJavaThenJml() throws Exception {
+    public void gitbug1140_JavaThenJml() throws Exception {
         String dir = src + "testJavaThenJml";
         var out = java.nio.file.Files.createTempDirectory("javathenjml").toString();
         var sw1 = new java.io.StringWriter();
@@ -1257,7 +1257,7 @@ public class compiler extends JmlTestSuite{
     /** A plain javac context in the same JVM (javax.tools, as the source launcher and jshell use)
      *  compiles Java without OpenJML's tools (#1140) */
     @Test
-    public void testPlainJavacContext() throws Exception {
+    public void gitbug1140_PlainJavacContext() throws Exception {
         if (capture) collectSystemOutput(false);
         String source = """
                 import java.util.*;

@@ -933,7 +933,7 @@ public class typechecking extends TCBase {
     }
 
     // #1101: a \let initializer may use ghost and model fields
-    @Test public void testLetGhost1() {
+    @Test public void gitbug1101_LetGhost1() {
         helpTCText("A.java","public class A { int f; //@ ghost int g; model int m; static ghost int s;\n"
                 + "//@ ensures (\\let int a = f; a == f);\n"
                 + "//@ ensures (\\let int b = g; b == g);\n"
@@ -944,7 +944,7 @@ public class typechecking extends TCBase {
                 );
     }
 
-    @Test public void testLetGhost2() {
+    @Test public void gitbug1101_LetGhost2() {
         helpTCText("A.java","public class A { //@ ghost int g;\n"
                 + "void m() { //@ assert (\\let int z = g; z == g);\n"
                 + "//@ assert (\\forall int i; 0 <= i && i < 1; (\\let int w = g; w == g));\n"
@@ -952,13 +952,13 @@ public class typechecking extends TCBase {
                 );
     }
 
-    @Test public void testLetGhost3() {
+    @Test public void gitbug1101_LetGhost3() {
         helpTCText("A.java","public class A { //@ ghost int g; invariant (\\let int k = g; k == g);\n }"
                 );
     }
 
     // #1101: a Java local still may not use a ghost field
-    @Test public void testLetGhost4() {
+    @Test public void gitbug1101_LetGhost4() {
         helpTCText("A.java","public class A { //@ ghost int g;\n"
                 + "void m() { int bad = g; }}"
                 ,"/A.java:2: error: cannot find symbol\n  symbol:   variable g\n  location: class A",22

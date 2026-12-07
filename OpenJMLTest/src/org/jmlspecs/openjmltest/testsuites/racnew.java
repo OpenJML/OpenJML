@@ -518,7 +518,7 @@ public class racnew extends RacBase {
     }
 
     // #1050: at a call site, a callee's signals (E e) P applies only to exceptions of type E, even when P folds to false
-    @Test public void testSignalsCallSite() {
+    @Test public void gitbug1050_SignalsCallSite() {
         helpRacText("tt.TestJava",
                 """
                 package tt;
@@ -565,7 +565,7 @@ public class racnew extends RacBase {
     }
 
     // #1050: a clause skipped for an uncompiled model method is reported once, without a stack trace
-    @Test public void testSkippedClauseOnce() {
+    @Test public void gitbug1050_SkippedClauseOnce() {
         helpRacText("tt.TestJava",
                 """
                 package tt;
