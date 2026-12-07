@@ -784,4 +784,10 @@ public class racfiles extends RacBase {
     public void gitbug1151() {
         helpRac("test/gitbug1151/A.java", "test/gitbug1151", "A");
     }
+
+    // Shifts mask the distance and wrap, as Java does; safe math reports a shift that changes the value (#1139)
+    @Test
+    public void gitbug1139() {
+        helpRac("test/gitbug1139/A.java", "test/gitbug1139", "A");
+    }
 }

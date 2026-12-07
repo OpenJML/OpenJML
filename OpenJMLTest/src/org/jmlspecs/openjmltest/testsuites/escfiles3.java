@@ -545,6 +545,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Shifts mask the distance and wrap, as Java does; safe math reports a shift that changes the value (#1139)
+    @Test
+    public void gitbug1139() {
+        helpEscSimple();
+    }
+
     // Keywords from extension classes once missing from the fallback list: recommends, <==>, ==> (#1176)
     @Test
     public void gitbug1176() {

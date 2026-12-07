@@ -591,7 +591,7 @@ abstract public class Arithmetic extends JmlExtension {
 
     }
 
-    private void checkIt(JmlAssertionAdder rewriter, JCTree pos, String str,
+    public void checkIt(JmlAssertionAdder rewriter, JCTree pos, String str,
             JCExpression x) {
         x = condition(rewriter, x);
         if (!rac) {
