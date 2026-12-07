@@ -188,7 +188,8 @@ public class SpecsBase extends TCBase {
                     foundError = "No test output but there is an expected output file";
                 }
             }
-            String declError = checkDeclarations(className);
+            // After compile errors the specs may not be loaded, and loading them would need the closed compiler (#1142)
+            String declError = anyErrors ? null : checkDeclarations(className);
             if (foundError != null && declError != null) foundError += "; " + declError;
             else if (foundError == null) foundError = declError;
             assertTrue("Found errors checking specs for " + foundError, foundError == null);
@@ -305,7 +306,7 @@ public class SpecsBase extends TCBase {
     static {
        // donttest.add("org.junit.Assert"); // (FIXME) Turn this off because the test does not find the junit library 
         donttest.add("java.lang.AbstractStringBuilder"); // FIXME - not public
-        donttest.add("java.lang.StringCoding");
+        donttest.add("java.lang.StringCoding"); // not public; cf. SpecsCompileError
         donttest.add("org.hamcrest.Matchers");
         donttest.add("org.jmlspecs.lang.internal.range"); // See specialized test below
     }
