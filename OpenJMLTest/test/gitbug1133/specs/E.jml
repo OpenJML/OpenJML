@@ -1,0 +1,1 @@
+public enum E { A("a"), B("b"); E(String label); }
