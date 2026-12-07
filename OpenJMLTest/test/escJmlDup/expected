@@ -1,13 +1,13 @@
-test/escJmlDup/StorageParameters.jml:6: warning: the annotation /*@ nullable */ is in the wrong position: the element type long cannot take it; it is used as if written on the array type: long /*@ nullable */ []
+test/escJmlDup/StorageParameters.jml:6: warning: the annotation @Nullable is in the wrong position: the element type long cannot take it; it is used as if written on the array type: long @Nullable []
     private @org.jmlspecs.annotation.Nullable long[] configurationSizes;
             ^
 test/escJmlDup/StorageParameters.jml:7: warning: the annotation /*@ non_null */ is in the wrong position: the element type long cannot take it; it is used as if written on the array type: long /*@ non_null */ []
     //@ ghost private non_null long[] x;
                       ^
-test/escJmlDup/StorageParameters.jml:9: warning: the annotation /*@ nullable */ is in the wrong position: the element type long cannot take it; it is used as if written on the array type: long /*@ nullable */ []
+test/escJmlDup/StorageParameters.jml:9: warning: the annotation @Nullable is in the wrong position: the element type long cannot take it; it is used as if written on the array type: long @Nullable []
 	public StorageParameters( @org.jmlspecs.annotation.Nullable long[] sizes );
 	                          ^
-test/escJmlDup/StorageParameters.jml:12: warning: the annotation /*@ nullable */ is in the wrong position: the element type long cannot take it; it is used as if written on the array type: long /*@ nullable */ []
+test/escJmlDup/StorageParameters.jml:12: warning: the annotation @Nullable is in the wrong position: the element type long cannot take it; it is used as if written on the array type: long @Nullable []
 	/*@ spec_public @*/ @org.jmlspecs.annotation.Nullable long[] getConfigurationSizes();
 	                    ^
 test/escJmlDup/StorageParameters.jml:17: warning: the annotation /*@ non_null */ is in the wrong position: the element type long cannot take it; it is used as if written on the array type: long /*@ non_null */ []

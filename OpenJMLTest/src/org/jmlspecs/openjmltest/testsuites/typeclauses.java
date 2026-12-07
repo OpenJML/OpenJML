@@ -518,9 +518,8 @@ public class typeclauses extends TCBase {
     }
 
     @Test
-    public void testSignals3() { //Bad syntax
-        helpTCText("A.java","public class A {\n//@ signals true; \n void m(){}}",
-                "/A.java:2: error: Expected a left parenthesis after a signals keyword",13);
+    public void testSignals3() { // the parenthesized part is optional (#867)
+        helpTCText("A.java","public class A {\n//@ signals true; \n void m(){}}");
     }
 
     @Test

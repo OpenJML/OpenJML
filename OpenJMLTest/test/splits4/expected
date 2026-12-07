@@ -1,0 +1,51 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.dowhile() with prover !!!!
+Proof attempt for split A
+Feasibility check - at beginning of loop body : OK
+Result of split A is Verified
+Proof attempt for split B
+Feasibility check - at program exit : OK
+Result of split B is Verified
+Composite result Verified
+Completed proof of Test.dowhile() with prover !!!! - no warnings
+Starting proof of Test.whileloop() with prover !!!!
+Proof attempt for split A
+Feasibility check - at beginning of loop body : OK
+Result of split A is Verified
+Proof attempt for split B
+Feasibility check - at program exit : OK
+Result of split B is Verified
+Composite result Verified
+Completed proof of Test.whileloop() with prover !!!! - no warnings
+Starting proof of Test.forloop() with prover !!!!
+Proof attempt for split A
+Feasibility check - at beginning of loop body : OK
+Result of split A is Verified
+Proof attempt for split B
+Feasibility check - at program exit : OK
+Result of split B is Verified
+Composite result Verified
+Completed proof of Test.forloop() with prover !!!! - no warnings
+Starting proof of Test.foreach(int[]) with prover !!!!
+Proof attempt for split A
+Feasibility check - at beginning of loop body : OK
+Result of split A is Verified
+Proof attempt for split B
+Feasibility check - at program exit : OK
+Result of split B is Verified
+Composite result Verified
+Completed proof of Test.foreach(int[]) with prover !!!! - no warnings
+Starting proof of Test.bodyreturns(int) with prover !!!!
+Proof attempt for split A
+Feasibility check - at beginning of loop body : OK
+Feasibility check - at program exit : OK
+Result of split A is Verified
+Proof attempt for split B
+Feasibility check - at program exit : OK
+Result of split B is Verified
+Composite result Verified
+Completed proof of Test.bodyreturns(int) with prover !!!! - no warnings
+Completed proving methods in Test

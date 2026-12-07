@@ -1,0 +1,6 @@
+// The model imports in Test11.java do not apply in this .jml file
+public class Test11 {
+  //@ ghost int g = sx + sm(); // ERROR x2
+  //@ ghost N n; // ERROR
+  public int m();
+}

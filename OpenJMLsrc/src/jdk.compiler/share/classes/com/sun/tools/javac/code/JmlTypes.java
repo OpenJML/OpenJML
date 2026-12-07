@@ -404,15 +404,38 @@ public class JmlTypes extends Types {
         }
     }
     
+    /** Returns true for a user-defined JML primitive type, that is, one not built in (#848). */
+    public boolean isUserJmlType(Type ty) {
+        return isJmlType(ty) && !ty.tsym.packge().toString().equals("org.jmlspecs.lang.internal");
+    }
+
+    private final java.util.Set<Symbol.TypeSymbol> userJmlTypesWithOps = new java.util.HashSet<>();
+
+    /** Returns whether ty is a JML primitive type; for a user-defined one (#848), first enters its == and != operators,
+     *  as a built-in JML type has. */
+    public boolean isJmlTypeWithOps(Type ty) {
+        if (!isJmlType(ty)) return false;
+        if (isUserJmlType(ty) && userJmlTypesWithOps.add(ty.tsym)) {
+            Type t = erasure(ty);
+            enterBinop("==", t, t, syms.booleanType);
+            enterBinop("!=", t, t, syms.booleanType);
+        }
+        return true;
+    }
+
     /** Returns true if the given type is any JML primitive type. */
     public boolean isJmlType(Type ty) {
         if (!(ty instanceof Type.ClassType ct)) return false;
         if (ty.isErroneous()) return false;
-        // All JML types are in org.jmlspecs.lang.internal, so test that first. This method is called while specs are
-        // entered, possibly before a class's supertypes are; calling interfaces() then would cache an empty list in
-        // the class's erased type, which later makes subtype tests wrong (#1103).
-        if (!ct.tsym.packge().toString().equals("org.jmlspecs.lang.internal")) return false;
+        // This method is called while specs are entered, possibly before a class's supertypes are; calling
+        // interfaces() then would cache an empty list in the class's erased type, which later makes subtype tests
+        // wrong (#1103). So interfaces() is called only for the built-in JML types in org.jmlspecs.lang.internal.
         var prim = Symtab.instance(context).jmlPrimitiveType;
+        if (!ct.tsym.packge().toString().equals("org.jmlspecs.lang.internal")) {
+            // A user-defined primitive type (#848): read the declared interfaces, which are null until entered.
+            var declared = ((Type.ClassType)ct.tsym.type).interfaces_field;
+            return declared != null && declared.stream().anyMatch(t -> t.tsym == prim.tsym);
+        }
         // It is simpler and quicker to test the interfaces directly rather than using isSubType. This test presumes that
         // any JML types have IJmlPrimitiveType as a direct interface.
         for (var t: interfaces(ct)) {

@@ -1,0 +1,25 @@
+Proving methods in p.S
+Starting proof of p.S.S() with prover !!!!
+Completed proof of p.S.S() with prover !!!! - no warnings
+Starting proof of p.S.sm() with prover !!!!
+Completed proof of p.S.sm() with prover !!!! - no warnings
+Proving methods in p.S.N
+Starting proof of p.S.N.N() with prover !!!!
+Completed proof of p.S.N.N() with prover !!!! - no warnings
+Completed proving methods in p.S.N
+Completed proving methods in p.S
+Proving methods in Test12
+Starting proof of Test12.Test12() with prover !!!!
+Completed proof of Test12.Test12() with prover !!!! - no warnings
+Starting proof of Test12.m() with prover !!!!
+Completed proof of Test12.m() with prover !!!! - no warnings
+Starting proof of Test12.k() with prover !!!!
+test/modelImports/Test12.java:11: verify: The prover cannot establish an assertion (Postcondition: test/modelImports/Test12.java:9:) in method k
+    return p.S.sm() + p.S.sx;
+    ^
+test/modelImports/Test12.java:9: verify: Associated declaration: test/modelImports/Test12.java:11:
+  //@ ensures \result == sm() + sx + 1; // ERROR - not established
+      ^
+Completed proof of Test12.k() with prover !!!! - with warnings
+Completed proving methods in Test12
+2 verification failures

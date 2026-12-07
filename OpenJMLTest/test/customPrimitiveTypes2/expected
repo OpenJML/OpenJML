@@ -1,0 +1,7 @@
+test/customPrimitiveTypes2/T.java:10: error: No operator for tt + tt
+        //@ ghost boolean x = a + b; // ERROR
+                                ^
+test/customPrimitiveTypes2/T.java:11: error: No operator for - tt
+        //@ ghost boolean y = -a; // ERROR
+                              ^
+2 errors

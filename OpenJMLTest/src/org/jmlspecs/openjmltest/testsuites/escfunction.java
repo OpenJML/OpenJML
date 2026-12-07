@@ -25,7 +25,7 @@ public class escfunction extends EscBase {
  
     
     
-    @Test // FIXME - for reasons unknown, this test appears to be non-deterministic - sometimes succeeding sometimes failing
+    @Test
     public void testMethodAxioms() {
         helpEsc("tt.TestJava",
                 """
@@ -65,6 +65,73 @@ public class escfunction extends EscBase {
                 }
                 """
                 );
+    }
+
+    /** The SMT text for a method is the same in two compilations in one JVM, where identity hash codes
+     *  differ; symbol order that depended on them made testMethodAxioms2 intermittent. */
+    @Test
+    public void testDeterministicSmt() throws Exception {
+        java.io.File smt = java.io.File.createTempFile("escfunction", ".smt2");
+        smt.deleteOnExit();
+        main.addOptions("--smt=" + smt.getPath());
+        String source = """
+                package tt;
+                 //@ code_java_math spec_java_math
+                public class TestJava  {
+                  //@ normal_behavior
+                  //@ ensures \\result == (i > 0 && i < 10);
+                  //@ pure
+                  //@ model public boolean m(int i);
+                  //@ pure
+                  public void mm() {
+                  //@ assert m(5);
+                  }
+                }
+                """;
+        helpEsc("tt.TestJava", source);
+        String first = java.nio.file.Files.readString(smt.toPath());
+        tearDown(); setUp(); // a fresh compiler, in the same JVM
+        main.addOptions("--smt=" + smt.getPath());
+        helpEsc("tt.TestJava", source);
+        String second = java.nio.file.Files.readString(smt.toPath());
+        Assert.assertFalse("No SMT written", first.isEmpty());
+        Assert.assertEquals("SMT differs between compilations", first, second);
+    }
+
+    /** The SMT text for a method does not depend on the methods translated before it in its class
+     *  (heap states and generated names are numbered per outermost method), even when an earlier
+     *  method contains an anonymous class, whose methods are translated within it. */
+    @Test
+    public void testSmtIndependentOfMethodOrder() throws Exception {
+        java.nio.file.Path all = java.nio.file.Files.createTempDirectory("escfunctionAll");
+        java.nio.file.Path one = java.nio.file.Files.createTempDirectory("escfunctionOne");
+        String source = """
+                package tt;
+                /*@ code_java_math spec_java_math */ public class TestJava  {
+                  public int f;
+                  //@ assignable f;
+                  //@ ensures f == \\old(f) + 1;
+                  public void inc() { f++; }
+                  public void m1() {
+                    inc(); inc();
+                    Runnable r = new Runnable() { public void run() { inc(); } };
+                    inc();
+                  }
+                  //@ ensures f == \\old(f) + 1;
+                  public void m2() {
+                    inc();
+                  }
+                }
+                """;
+        main.addOptions("--smt=" + all + "/%_.smt2");
+        helpEsc("tt.TestJava", source);
+        tearDown(); setUp(); // a fresh compiler, verifying only m2
+        main.addOptions("--smt=" + one + "/%_.smt2", "--method=m2");
+        helpEsc("tt.TestJava", source);
+        String expected = java.nio.file.Files.readString(one.resolve("m2.smt2"));
+        Assert.assertFalse("No SMT written", expected.isEmpty());
+        Assert.assertEquals("SMT for m2 differs when other methods precede it",
+                expected, java.nio.file.Files.readString(all.resolve("m2.smt2")));
     }
 
     @Test

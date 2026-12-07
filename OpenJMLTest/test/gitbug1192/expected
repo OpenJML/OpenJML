@@ -1,0 +1,19 @@
+Proving methods in P
+Starting proof of P.P(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of P.P(int) with prover !!!! - no warnings
+Starting proof of P.make(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of P.make(int) with prover !!!! - no warnings
+Starting proof of P.<clinit>() with prover !!!!
+test/gitbug1192/P.java:8: verify: The prover cannot establish an assertion (InvariantEntrance: test/gitbug1192/P.jml:3:) in method <clinit>: (Caller: P.<clinit>(), Callee: P.make(int))
+    public static final P ONE = make(1);
+                                    ^
+test/gitbug1192/P.jml:3: verify: Associated declaration: test/gitbug1192/P.java:8:
+    //@ public static invariant ONE != null && ONE.v == 1;
+                      ^
+Completed proof of P.<clinit>() with prover !!!! - with warnings
+Completed proving methods in P
+2 verification failures

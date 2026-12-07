@@ -332,6 +332,18 @@ public class escfiles extends EscBaseFiles {
         helpEscFile("test/patchModuleInfo/java/lang/PatchTiny.java","test/patchModuleInfo","--patch-module=java.base=test/patchModuleInfo");
     }
 
+    // An enum with both a .java and a .jml: the implicit enum declarations were entered twice
+    @Test
+    public void escEnumJml() {
+        helpEscFile("test/escEnumJml/E.java","test/escEnumJml","-classpath","test/escEnumJml");
+    }
+
+    @Test
+    public void gitbug1144_binaryRecord() {
+        // Calling an accessor of a record known only from its class file crashed attribution
+        helpEscFile("test/gitbug1144_binaryRecord/C.java","test/gitbug1144_binaryRecord","-classpath","test/gitbug1144_binaryRecord");
+    }
+
     @Test
     public void binaryRecord() {
         // Calling an accessor of a record known only from its class file crashed attribution
@@ -458,10 +470,16 @@ public class escfiles extends EscBaseFiles {
         helpEscSimple();
     }
 
-    @Test  // FIXME - not yet working
+    @Test
     public void customPrimitiveTypes() {
         expectedExit = 0;
         helpEscSimple();
+    }
+
+    @Test
+    public void customPrimitiveTypes2() {
+        expectedExit = 1;
+        helpEscFile("test/customPrimitiveTypes2/T.java","test/customPrimitiveTypes2","--check");
     }
 
     @Test
@@ -514,6 +532,24 @@ public class escfiles extends EscBaseFiles {
     public void splits3() {
         expectedExit = 6;
         helpEscSimple("--no-split");
+    }
+
+    @Test
+    public void splits4() {
+        expectedExit = 0;
+        helpEscSimple("--check-feasibility=exit,loopcondition");
+    }
+
+    @Test
+    public void infeasibleResult() {
+        expectedExit = 6;
+        helpEscSimple("--check-feasibility=if");
+    }
+
+    @Test
+    public void infeasibleTry() {
+        expectedExit = 6;
+        helpEscSimple("--check-feasibility=if,call,throw,catch");
     }
     
     @Test
@@ -636,6 +672,7 @@ public class escfiles extends EscBaseFiles {
     // Tests static imports
     @Test
     public void modelImport5() {
+        expectedExit = 1;
         helpEscFile("test/modelImports/Test5.java","test/modelImports/test5","--check","-cp","test/modelImports");
     }
     
@@ -648,7 +685,42 @@ public class escfiles extends EscBaseFiles {
     // Tests static imports
     @Test
     public void modelImport7() {
+        expectedExit = 1;
         helpEscFile("test/modelImports/Test7.java","test/modelImports/test7","--check","-cp","test/modelImports");
+    }
+
+    // Named static model imports (#848)
+    @Test
+    public void modelImport8() {
+        expectedExit = 1;
+        helpEscFile("test/modelImports/Test8.java","test/modelImports/test8","--check","-cp","test/modelImports");
+    }
+
+    // Star static model import (#848)
+    @Test
+    public void modelImport9() {
+        expectedExit = 1;
+        helpEscFile("test/modelImports/Test9.java","test/modelImports/test9","--check","-cp","test/modelImports");
+    }
+
+    // Static model imports in a .jml file (#848)
+    @Test
+    public void modelImport10() {
+        expectedExit = 1;
+        helpEscFile("test/modelImports/Test10.java","test/modelImports/test10","--check","-cp","test/modelImports");
+    }
+
+    // Static model imports in the .java file do not apply in the .jml file (#848)
+    @Test
+    public void modelImport11() {
+        expectedExit = 1;
+        helpEscFile("test/modelImports/Test11.java","test/modelImports/test11","--check","-cp","test/modelImports");
+    }
+
+    // ESC with statically model-imported members (#848)
+    @Test
+    public void modelImport12() {
+        helpEscFile("test/modelImports/Test12.java","test/modelImports/test12","-cp","test/modelImports");
     }
 
 }

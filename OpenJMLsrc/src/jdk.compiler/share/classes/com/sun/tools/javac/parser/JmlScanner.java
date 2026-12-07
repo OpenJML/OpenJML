@@ -283,7 +283,7 @@ public class JmlScanner extends Scanner {
     		}
     	}
     	if (scannerDebug) {
-    		Utils.debugOut().println("TOKEN " + Utils.isJML() + " " + jmlForCurrentToken + " " + token.toStringDetail());
+    		Utils.debugOut().println("TOKEN " + jmlForCurrentToken + " " + token.toStringDetail());
     	}
     }
 

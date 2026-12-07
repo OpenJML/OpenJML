@@ -1,0 +1,32 @@
+Proving methods in C
+Starting proof of C.C() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.C() with prover !!!! - no warnings
+Starting proof of C.m() with prover !!!!
+test/gitbug1206pos/specs/L.jml:18: verify: The prover cannot establish an assertion (Precondition: test/gitbug1206pos/specs/L.jml:7:) in method m
+    //@ { return get3(-1); }
+                     ^
+test/gitbug1206pos/specs/L.jml:7: verify: Associated declaration: test/gitbug1206pos/specs/L.jml:18:
+    public static int get3(int x);
+                      ^
+test/gitbug1206pos/specs/L.jml:4: verify: Precondition conjunct is false: x >= 0
+    //@   requires x >= 0;
+                     ^
+Completed proof of C.m() with prover !!!! - with warnings
+Completed proving methods in C
+Proving methods in L
+Starting proof of L.L() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of L.L() with prover !!!! - no warnings
+Starting proof of L.get3(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of L.get3(int) with prover !!!! - no warnings
+Starting proof of L.get0() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of L.get0() with prover !!!! - no warnings
+Completed proving methods in L
+3 verification failures

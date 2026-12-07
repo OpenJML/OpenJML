@@ -81,4 +81,13 @@ public class tcharness extends TCBase {
         helpFailure("Failed to match diagnostic 0 (text): /TEST.java:1: error: <identifier> expected line=1 col=14 start=13 pos=13 end=13",
                 " class A { QQ }","X");
     }
+
+    /** Test that harness reports a wrong column on a diagnostic after the first */
+    @Test
+    public void testHarness6() {
+        helpFailure("Failed to match diagnostic 1 (col): /TEST.java:1: error: cannot find symbol\n  symbol:   class RR\n  location: class A line=1 col=18 start=17 pos=17 end=19",
+                " class A { QQ a; RR b; }",
+                "/TEST.java:1: error: cannot find symbol\n  symbol:   class QQ\n  location: class A", 12,
+                "/TEST.java:1: error: cannot find symbol\n  symbol:   class RR\n  location: class A", 1);
+    }
 }

@@ -4,6 +4,15 @@ Starting proof of testtype.testtype() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of testtype.testtype() with prover !!!! - no warnings
+Starting proof of testtype.suc() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of testtype.suc() with prover !!!! - no warnings
+Starting proof of testtype.prev() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of testtype.prev() with prover !!!! - no warnings
+Starting proof of testtype.lemma() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of testtype.lemma() with prover !!!! - no warnings
 Completed proving methods in testtype
 Proving methods in Test
 Starting proof of Test.Test() with prover !!!!
@@ -33,6 +42,16 @@ Starting proof of testcol.testcol() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of testcol.testcol() with prover !!!! - no warnings
+Skipping proof of testcol.<S>empty() (excluded by skipesc)
+Starting proof of testcol.size() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of testcol.size() with prover !!!! - no warnings
+Starting proof of testcol.add(T) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of testcol.add(T) with prover !!!! - no warnings
+Starting proof of testcol.contains(T) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of testcol.contains(T) with prover !!!! - no warnings
 Completed proving methods in testcol
 Proving methods in Test2
 Starting proof of Test2.Test2() with prover !!!!

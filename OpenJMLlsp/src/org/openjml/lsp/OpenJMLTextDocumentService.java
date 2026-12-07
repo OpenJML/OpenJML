@@ -1171,17 +1171,22 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
      * Triggers an ESC run on a list of OS paths (files or directories), grouped
      * under one session key.  Called from the {@code openjml.runEsc} command and
      * from {@link #scheduleEscFile} for single-file auto-ESC.
+     * {@code uris}, if not null, gives the client URI of each path (or null), used in
+     * place of {@code Path.toUri()}, which on Windows adds a drive to an in-memory
+     * URI such as {@code file:///A.java} (Issue #1177).
      */
-    private void scheduleEscForPaths(List<String> paths, OpenJMLSettings s, String projectId) {
+    private void scheduleEscForPaths(List<String> paths, List<String> uris, OpenJMLSettings s, String projectId) {
         if (paths == null || paths.isEmpty()) return;
+        java.util.function.BiFunction<Integer, java.nio.file.Path, String> uriOf = (i, p) ->
+                uris != null && uris.get(i) != null ? uris.get(i) : p.toUri().toString();
 
         // Pre-mark open single files as UNKNOWN before submitting so lenses
         // immediately show idle state.  Directory paths are handled after the run.
-        for (String path : paths) {
+        for (int i = 0; i < paths.size(); i++) {
             try {
-                java.nio.file.Path p = java.nio.file.Path.of(path);
+                java.nio.file.Path p = java.nio.file.Path.of(paths.get(i));
                 if (!java.nio.file.Files.isDirectory(p)) {
-                    String uri = p.toUri().toString();
+                    String uri = uriOf.apply(i, p);
                     if (lastContent.containsKey(uri)) {
                         long pendingGen = sessionCounter.get() + 1;
                         markAllMethodStatus(uri, MethodStatus.UNKNOWN, pendingGen, projectId);
@@ -1196,11 +1201,11 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
         Map<String, String> escSnapshot;
         {
             Map<String, String> snap = new java.util.HashMap<>(dirtySnapshot());
-            for (String path : paths) {
+            for (int i = 0; i < paths.size(); i++) {
                 try {
-                    java.nio.file.Path pp = java.nio.file.Path.of(path);
+                    java.nio.file.Path pp = java.nio.file.Path.of(paths.get(i));
                     if (!java.nio.file.Files.isDirectory(pp) && !java.nio.file.Files.exists(pp)) {
-                        String uri = pp.toUri().toString();
+                        String uri = uriOf.apply(i, pp);
                         String content = lastContent.get(uri);
                         if (content != null) snap.putIfAbsent(uri, content);
                     }
@@ -1260,11 +1265,11 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
                 for (java.nio.file.Path javaFile : collectJavaFiles(paths)) {
                     urisToUpdate.add(javaFile.toUri().toString());
                 }
-                for (String p : paths) {
+                for (int i = 0; i < paths.size(); i++) {
                     try {
-                        java.nio.file.Path pp = java.nio.file.Path.of(p);
+                        java.nio.file.Path pp = java.nio.file.Path.of(paths.get(i));
                         if (!java.nio.file.Files.isDirectory(pp)) {
-                            String uri = pp.toUri().toString();
+                            String uri = uriOf.apply(i, pp);
                             if (lastContent.containsKey(uri)) urisToUpdate.add(uri);
                         }
                     } catch (Exception ignored) {}
@@ -1284,7 +1289,11 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
     }
 
     void scheduleEscForPaths(List<String> paths, String projectId) {
-        scheduleEscForPaths(paths, settingsForProject(projectId), projectId);
+        scheduleEscForPaths(paths, null, projectId);
+    }
+
+    void scheduleEscForPaths(List<String> paths, List<String> uris, String projectId) {
+        scheduleEscForPaths(paths, uris, settingsForProject(projectId), projectId);
     }
 
     /**
@@ -1318,7 +1327,7 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
         // scheduleEscForPaths immediately submits to escPool via submitEscJob, so all
         // files are queued before any begin running, and each gets incremental updates.
         for (java.nio.file.Path javaFile : javaFiles) {
-            scheduleEscForPaths(List.of(javaFile.toString()), s, projectId);
+            scheduleEscForPaths(List.of(javaFile.toString()), null, s, projectId);
         }
     }
 
@@ -1801,39 +1810,47 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
      * non-JML-natured Eclipse project); callers should skip processing.
      */
     OpenJMLSettings settingsForUri(String uri) {
-        String filePath;
-        try { filePath = java.net.URI.create(uri).getPath(); }
-        catch (Exception e) { return null; }
-        String sep = java.io.File.separator;
+        java.nio.file.Path filePath = filePathOf(uri);
+        if (filePath == null) return null;
         OpenJMLSettings wildcard = null;
         for (OpenJMLSettings s : projectSettings.values()) {
             if (s.rootPaths == null || s.rootPaths.isEmpty()) {
                 wildcard = s;   // catch-all: matches anything not claimed by a specific project
                 continue;
             }
-            for (String root : s.rootPaths) {
-                if (root == null || root.isBlank()) continue;
-                String r = root.endsWith(sep) ? root : root + sep;
-                if (filePath.startsWith(r)) return s;
-            }
+            if (underAnyRoot(filePath, s.rootPaths)) return s;
         }
         return wildcard;   // null if no wildcard project is registered
     }
 
+    /** The OS path of a {@code file:} URI ({@code C:\x} on Windows, not {@code /C:/x}), or null (Issue #1177). */
+    private static java.nio.file.Path filePathOf(String uri) {
+        String p = CheckRunner.uriToPath(uri);
+        if (p == null) return null;
+        try { return java.nio.file.Path.of(p).normalize(); }
+        catch (Exception e) { return null; }
+    }
+
+    /** True if {@code filePath} is under one of {@code roots}, compared by path components. */
+    private static boolean underAnyRoot(java.nio.file.Path filePath, List<String> roots) {
+        for (String root : roots) {
+            if (root == null || root.isBlank()) continue;
+            try {
+                java.nio.file.Path r = java.nio.file.Path.of(root).normalize();
+                if (filePath.startsWith(r) && !filePath.equals(r)) return true;
+            } catch (Exception ignored) {}
+        }
+        return false;
+    }
+
     /** Returns the project ID whose rootPaths cover {@code uri}, or null if none match. */
     String projectIdForUri(String uri) {
-        String filePath;
-        try { filePath = java.net.URI.create(uri).getPath(); }
-        catch (Exception e) { return null; }
-        String sep = java.io.File.separator;
+        java.nio.file.Path filePath = filePathOf(uri);
+        if (filePath == null) return null;
         for (Map.Entry<String, OpenJMLSettings> e : projectSettings.entrySet()) {
             OpenJMLSettings s = e.getValue();
             if (s.rootPaths == null || s.rootPaths.isEmpty()) continue;
-            for (String root : s.rootPaths) {
-                if (root == null || root.isBlank()) continue;
-                String r = root.endsWith(sep) ? root : root + sep;
-                if (filePath.startsWith(r)) return e.getKey();
-            }
+            if (underAnyRoot(filePath, s.rootPaths)) return e.getKey();
         }
         return null;
     }
@@ -2424,7 +2441,7 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
     private void scheduleEscFile(String uri, OpenJMLSettings s, String projectId) {
         String filePath = CheckRunner.uriToPath(uri);
         if (filePath == null) return;
-        scheduleEscForPaths(List.of(filePath), s, projectId);
+        scheduleEscForPaths(List.of(filePath), List.of(uri), s, projectId);
     }
 
     private void onEscMethodCompleted(String uri,
@@ -2542,10 +2559,7 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
         // Counted until the task has run or been skipped as cancelled, for awaitIdle
         activeTaskCount.incrementAndGet();
         try {
-            pool.execute(() -> {
-                try { f.run(); }
-                finally { activeTaskCount.decrementAndGet(); }
-            });
+            pool.execute(new EscPoolTask(f));
         } catch (RuntimeException e) {
             activeTaskCount.decrementAndGet();
             throw e;
@@ -3727,10 +3741,61 @@ public class OpenJMLTextDocumentService implements TextDocumentService {
         executor.submit(() -> requestNavUpdate(effectiveId));
     }
 
-    /** Shut down all executor services. Called from the language server's shutdown sequence. */
+    /** A {@link #submitEscJob} task on the ESC pool, counted in {@link #activeTaskCount} until it has run. */
+    private final class EscPoolTask implements Runnable {
+        private final Runnable task;
+        EscPoolTask(Runnable task) { this.task = task; }
+        @Override public void run() {
+            try { task.run(); }
+            finally { activeTaskCount.decrementAndGet(); }
+        }
+    }
+
+    /** The longest shutdown waits for cancelled proofs to unwind, and then for running checks to finish. */
+    private static final long SHUTDOWN_WAIT_SECONDS = 10;
+
+    /** Shut down all executor services and stop ESC. Called from the language server's shutdown sequence. */
     void shutdown() {
         scheduler.shutdownNow();
+        stopEsc();
+        // Last: ESC that is unwinding still hands work to the executor. Checks already
+        // under way finish, so nothing is published after the shutdown response.
+        executor.shutdown();
+        try {
+            if (!executor.awaitTermination(SHUTDOWN_WAIT_SECONDS, TimeUnit.SECONDS)) {
+                ServerLog.serverLog("[OpenJML] shutdown: checks still running after "
+                        + SHUTDOWN_WAIT_SECONDS + " s");
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         executor.shutdownNow();
+    }
+
+    /**
+     * Stops ESC so that no solver runs or starts after shutdown: the ESC pool takes no new work, its
+     * queued tasks are dropped and running sessions are cancelled, which kills their solvers. Threads
+     * are not interrupted (see {@link #abortEscForKey}). Waits, within a bound, for the pool to finish.
+     */
+    private void stopEsc() {
+        ExecutorService pool = globalSettings.escPool;
+        pool.shutdown();
+        if (pool instanceof java.util.concurrent.ThreadPoolExecutor tpe) {
+            List<Runnable> dropped = new ArrayList<>();
+            tpe.getQueue().drainTo(dropped);
+            for (Runnable r : dropped) {
+                if (r instanceof EscPoolTask) activeTaskCount.decrementAndGet();
+            }
+        }
+        new ArrayList<>(runningSessions.keySet()).forEach(this::abortEscForKey);
+        try {
+            if (!pool.awaitTermination(SHUTDOWN_WAIT_SECONDS, TimeUnit.SECONDS)) {
+                ServerLog.serverLog("[OpenJML] shutdown: ESC still running after "
+                        + SHUTDOWN_WAIT_SECONDS + " s");
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     /**

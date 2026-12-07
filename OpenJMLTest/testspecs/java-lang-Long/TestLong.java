@@ -6,6 +6,8 @@ public class TestLong {
         esc(10L, -42L);
         escCounts(0x1234_5678_9abc_def0L);
         escBits(0x1234_5678_9abc_def0L);
+        compare();
+        System.out.println("DONE");
     }
 
     @org.jmlspecs.annotation.CodeJavaMath
@@ -49,5 +51,10 @@ public class TestLong {
         //@ check Long.rotateRight(Long.rotateLeft(i, 9), 9) == i;
         //@ check Long.reverseBytes(0x0102_0304_0506_0708L) == 0x0807_0605_0403_0201L;
         //@ check Long.reverse(1L) == Long.MIN_VALUE;
+    }
+
+    public static void compare() {
+        //@ check Long.compare(3L, 5L) == -1 && Long.compare(5L, 5L) == 0 && Long.compare(5L, 3L) == 1;
+        //@ check Long.compare(Long.MIN_VALUE, Long.MAX_VALUE) == -1 && Long.compare(-1L, Long.MIN_VALUE) == 1;
     }
 }

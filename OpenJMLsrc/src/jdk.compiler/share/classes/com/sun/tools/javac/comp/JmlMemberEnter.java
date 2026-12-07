@@ -43,6 +43,7 @@ import org.jmlspecs.openjml.JmlTreeUtils;
 import org.jmlspecs.openjml.Strings;
 import org.jmlspecs.openjml.Utils;
 import org.jmlspecs.openjml.ext.Modifiers;
+import org.jmlspecs.openjml.ext.TypeExprClauseExtension;
 import org.jmlspecs.openjml.ext.TypeInitializerClauseExtension;
 
 import com.sun.tools.javac.code.Attribute.Compound;
@@ -72,6 +73,7 @@ import com.sun.tools.javac.tree.JCTree.JCModifiers;
 import com.sun.tools.javac.tree.JCTree.JCStatement;
 import com.sun.tools.javac.tree.JCTree.JCTypeParameter;
 import com.sun.tools.javac.tree.JCTree.JCVariableDecl;
+import com.sun.tools.javac.tree.TreeInfo;
 import com.sun.tools.javac.util.Assert;
 import com.sun.tools.javac.util.Context;
 import com.sun.tools.javac.util.FatalError;
@@ -183,7 +185,6 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
     	JmlClassDecl sourceDecl = (JmlClassDecl)env.enclClass;
         JmlClassDecl specsDecl = sourceDecl.specsDecl;
         if (specsDecl == null) throw new AssertionError("UNEXPECTED NULL SPECSDECL");
-        
         TypeEnter.instance(context).new MembersPhase().enterThisAndSuper(sourceDecl.sym, env);
 		
     	// It would be easier if we could match all the members, and then give a resolved list to super.memberEnter
@@ -349,8 +350,16 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
     				    boolean print = false;//specMethodDecl.name.toString().equals("of");
     				    if (print) Utils.debugOut().println("SME " + matchSym + (javaMethodDecl.specsDecl == null));
     					if (javaMethodDecl.specsDecl == null) {
-                        	// FIXME - fix matching of method types
-    						Type specResultType = (specMethodDecl.restype == null) ? null : attr.attribType(specMethodDecl.restype, env); // FIXME - should use the env for the specCU
+                        	// matchMethod attributed the spec result type in the spec method's env; rename its type
+                        	// parameters to the Java method's before comparing (#1136)
+    						Type specResultType = specMethodDecl.restype == null ? null
+    						        : specMethodDecl.restype.type != null ? specMethodDecl.restype.type
+    						        : attr.attribType(specMethodDecl.restype, env);
+    						if (specResultType != null && !specMethodDecl.typarams.isEmpty()
+    						        && specMethodDecl.typarams.size() == javaMethodDecl.typarams.size()) {
+    						    specResultType = types.subst(specResultType,
+    						            TreeInfo.types(specMethodDecl.typarams), TreeInfo.types(javaMethodDecl.typarams));
+    						}
                         	if (specResultType != null && !types.isSameType(javaMethodDecl.restype.type, specResultType)) {
     							String msg = "The result type of method " + specMethodDecl.sym.owner + "." + specMethodDecl.sym 
     							                        + " in the specification differs from the type in the source/binary: " 

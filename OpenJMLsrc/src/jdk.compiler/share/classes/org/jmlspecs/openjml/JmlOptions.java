@@ -167,7 +167,7 @@ public class JmlOptions extends Options {
     
     public void addFilesRecursively(String s,  /*@ non_null */ java.util.List<String> files) {
         java.util.List<File> todo = new LinkedList<File>();
-        todo.add(new File(s));
+        todo.add(new File(Utils.toNativePath(s)));
         Utils utils = Utils.instance(context);
         while (!todo.isEmpty()) {
             File file = todo.remove(0);
@@ -317,7 +317,9 @@ public class JmlOptions extends Options {
                 negate = false;
             }
             if (!hasEqual) {
-                if (o.enabledDefault != null) {
+                if (negate && o == JmlOption.SPLIT) {
+                    // --no-split takes no value (#1180)
+                } else if (o.enabledDefault != null) {
                     res = o.enabledDefault;
                 } else if (iter.hasNext()) {
                     res = iter.next();
@@ -610,6 +612,31 @@ public class JmlOptions extends Options {
             this.context = context;
         }
 
+        /** javac options whose value is a path list. */
+        private static final java.util.Set<String> pathListOptions = java.util.Set.of(
+                "-sourcepath", "--source-path", "-classpath", "-cp", "--class-path");
+
+        /** Applies {@link Utils#toNativePath} to source-file arguments and to the values
+         *  of path-list options (Issue #1177); a no-op except on Windows. */
+        private static java.util.List<String> nativePathArgs(Iterable<String> args) {
+            java.util.List<String> result = new ArrayList<>();
+            boolean pathValue = false;
+            for (String arg : args) {
+                int k;
+                if (pathValue) {
+                    arg = Utils.toNativePathList(arg);
+                } else if (arg.startsWith("-") && (k = arg.indexOf('=')) != -1
+                        && pathListOptions.contains(arg.substring(0, k))) {
+                    arg = arg.substring(0, k+1) + Utils.toNativePathList(arg.substring(k+1));
+                } else if (!arg.startsWith("-") && arg.endsWith(".java")) {
+                    arg = Utils.toNativePath(arg);
+                }
+                pathValue = !pathValue && pathListOptions.contains(arg);
+                result.add(arg);
+            }
+            return result;
+        }
+
         /** Pre-filters any {@code .java} args whose URI is registered in
          * {@code mockFiles.uriMap} so that {@code Option.SOURCEFILE.process}
          * never calls {@code Files.exists()} on them.  The mock objects are
@@ -622,6 +649,7 @@ public class JmlOptions extends Options {
          * result of {@code Path.toUri().normalize()}. */
         @Override
         public void init(String ownName, Iterable<String> args) {
+            args = nativePathArgs(args);
             pendingMockFiles.clear();
             var main = context.get(Main.key);
             if (main != null && main.mockFiles.hasUriEntries()) {

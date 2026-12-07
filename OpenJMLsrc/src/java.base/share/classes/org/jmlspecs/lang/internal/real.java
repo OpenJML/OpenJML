@@ -106,7 +106,7 @@ public abstract class real extends Number implements org.jmlspecs.lang.IJmlPrimi
             value = 0;
         }
         private RealUsingDouble(double r) {
-            value = r;
+            value = r + 0.0; // -0.0 becomes 0.0: they are the same real (#1189)
         }
         
         @Override
@@ -330,7 +330,7 @@ public abstract class real extends Number implements org.jmlspecs.lang.IJmlPrimi
         
         @Override
         public int hashCode() {
-            return value.hashCode();
+            return value.stripTrailingZeros().hashCode(); // consistent with equals, which uses compareTo
         }
     }
 

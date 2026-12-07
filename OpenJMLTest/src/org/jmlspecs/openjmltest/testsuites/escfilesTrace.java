@@ -30,7 +30,6 @@ import org.openjml.runners.ParameterizedWithNames;
 
 @org.junit.FixMethodOrder(org.junit.runners.MethodSorters.NAME_ASCENDING)
 @RunWith(ParameterizedWithNames.class)
-@Ignore // FIXME - improve and stabilize trace output
 public class escfilesTrace extends EscBaseFiles {
 
     boolean enableSubexpressions = false;
@@ -55,62 +54,52 @@ public class escfilesTrace extends EscBaseFiles {
         return args;
     }
 
-    String OpenJMLDemoNonPublicPath = "../OpenJMLDemo"; // FIXME - get rid of this - wrong anyway
-
-    @Test 
-    public void escDMZCashTrace() {
-        expectedExit = 0;
-        helpEscFile(OpenJMLDemoNonPublicPath + "/src/dmz2","test/escDMZCashTrace","--subexpressions","--method=dmz2.Cash.Cash","-escMaxWarnings=1","-jmltesting");
-    }
-
-
-
     @Test // @Ignore // Ignoring for now because the output is too volatile, even if correct - lots of paths that can be found in various orders
     public void escDemoPaths() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile(OpenJMLDemoPath + "/src/openjml/demo/Paths.java","test/escDemoPaths","--subexpressions","--progress");
     }
 
     @Test 
     public void escDemoChangeCase() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile(OpenJMLDemoPath + "/src/openjml/demo/ChangeCase.java","test/escDemoChangeCase","--progress","--method=changeCase","-escMaxWarnings=1","--subexpressions","-jmltesting");
     }
 
     @Test
     public void escTrace() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTrace","test/escTrace",
-                "--method=m","-escMaxWarnings=1",enableSubexpressions ? "--subexpressions" : "");
+                "--method=m","-escMaxWarnings=1","--subexpressions");
     }
 
     @Test
     public void escTrace2() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTrace2","test/escTrace2","--method=m", enableSubexpressions ? "--subexpressions" : "");
     }
 
     @Test
     public void escTrace3() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTrace3","test/escTrace3","--progress", enableSubexpressions ? "--subexpressions" : "", "-jmltesting");
     }
 
     @Test
     public void escTrace4() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTrace4","test/escTrace4","--method=m","--subexpressions","--progress");
     }
 
     @Test
     public void escTrace5() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTrace5","test/escTrace5","--method=m","--progress", enableSubexpressions ? "--subexpressions" : "","-jmltesting");
     }
 
     @Test
     public void escTrace6() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTrace6","test/escTrace6","--progress", "--subexpressions","-jmltesting");
     }
 
@@ -122,25 +111,25 @@ public class escfilesTrace extends EscBaseFiles {
 
     @Test
     public void escTraceLoops1() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTraceLoops","test/escTraceLoops1","--method=m1","--subexpressions","--progress","-jmltesting");
     }
 
     @Test
     public void escTraceLoops2() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTraceLoops","test/escTraceLoops2","--method=m2","--subexpressions","--progress");
     }
 
     @Test
     public void escTraceLoops3() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTraceLoops","test/escTraceLoops3","--method=m3","--progress", enableSubexpressions ? "--subexpressions" : "");
     }
 
     @Test
     public void escTraceLoops4() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTraceLoops","test/escTraceLoops4","--method=m4","--progress", enableSubexpressions ? "--subexpressions" : "");
     }
 
@@ -152,7 +141,7 @@ public class escfilesTrace extends EscBaseFiles {
 
     @Test
     public void escTraceLoops6() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTraceLoops","test/escTraceLoops6","--method=m6","--subexpressions","--progress");
     }
 
@@ -164,31 +153,31 @@ public class escfilesTrace extends EscBaseFiles {
 
     @Test
     public void escTraceWhile1() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTraceLoops","test/escTraceWhile1","--method=mwhile1","--subexpressions","--progress");
     }
 
     @Test
     public void escTraceWhile2() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTraceLoops","test/escTraceWhile2","--method=mwhile2","--subexpressions","--progress");
     }
 
     @Test
     public void escTraceDo() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTraceLoops","test/escTraceDo","--method=mdo","--subexpressions","--progress","-jmltesting");
     }
 
     @Test
     public void escTraceDo1() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTraceLoops","test/escTraceDo1","--method=mdo1","--subexpressions","--progress","-jmltesting");
     }
 
     @Test
     public void escTraceDo2() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTraceLoops","test/escTraceDo2","--method=mdo2","--subexpressions","--progress");
     }
 
@@ -200,13 +189,13 @@ public class escfilesTrace extends EscBaseFiles {
 
     @Test
     public void escTraceForeach1() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTraceLoops","test/escTraceForeach1","--method=mforeach1","--subexpressions","--progress");
     }
 
     @Test
     public void escTraceForeach2() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTraceLoops","test/escTraceForeach2","--method=mforeach2","--subexpressions","--progress");
     }
 
@@ -218,19 +207,19 @@ public class escfilesTrace extends EscBaseFiles {
 
     @Test
     public void escTraceForeach4() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTraceLoops","test/escTraceForeach4","--method=mforeach4","--subexpressions","--progress");
     }
 
     @Test
     public void escTraceForeach5() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTraceLoops","test/escTraceForeach5","--method=mforeach5","--subexpressions","--progress");
     }
 
     @Test
     public void escTraceBS() {
-        expectedExit = 0;
+        expectedExit = 6;
         helpEscFile("test/escTraceBS","test/escTraceBS","--subexpressions","--progress");
     }
 }

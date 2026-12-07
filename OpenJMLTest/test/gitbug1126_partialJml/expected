@@ -1,0 +1,22 @@
+Proving methods in E
+Starting proof of E.E() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of E.E() with prover !!!! - no warnings
+Completed proving methods in E
+Proving methods in U
+Starting proof of U.U() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of U.U() with prover !!!! - no warnings
+Starting proof of U.ordinal() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of U.ordinal() with prover !!!! - no warnings
+Starting proof of U.wrongOrdinal() with prover !!!!
+test/gitbug1126_partialJml/U.java:8: verify: The prover cannot establish an assertion (Assert) in method wrongOrdinal
+        //@ assert E.B.ordinal() == 0; // ERROR
+            ^
+Completed proof of U.wrongOrdinal() with prover !!!! - with warnings
+Completed proving methods in U
+1 verification failure

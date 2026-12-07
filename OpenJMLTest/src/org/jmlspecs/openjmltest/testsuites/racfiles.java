@@ -460,9 +460,16 @@ public class racfiles extends RacBase {
         helpCompileRun("Foo","-Xlint:none");
     }
 
+    // Not supported by RAC: the range of the inner \exists gives no bound for z2 (the bound is in the body),
+    // so RAC notes that it does not check the clause (#1151); gitbug766a is the supported form
     @Test
     public void gitbug766() {
         helpCompileOnly();
+    }
+
+    @Test
+    public void gitbug766a() {
+        helpCompileRun("Test");
     }
 
     @Test
@@ -477,9 +484,10 @@ public class racfiles extends RacBase {
         helpCompileRun("Test");
     }
     
+    // An out-of-range cast in a static constant initializer (#861); java code math does not check casts
     @Test
     public void gitbug861() {
-        helpCompileRun("Test");
+        helpCompileRun("Test", "--code-math=safe");
     }
 
     @Test
@@ -691,6 +699,18 @@ public class racfiles extends RacBase {
     }
 
     @Test
+    public void gitbug1156rac() {
+        // A pure constructor does not check its own class's static invariants, so <clinit> may call it (#1156)
+        helpCompileRun("R");
+    }
+
+    @Test
+    public void gitbug1156rac2() {
+        // A pure (here implicit) constructor does not check its class's non-null static fields (#1156)
+        helpCompileRun("DM");
+    }
+
+    @Test
     public void racInvariantAccess() {
         // Library invariants naming members inaccessible to the caller are not inlined by RAC
         helpCompileRun("Main");
@@ -705,5 +725,75 @@ public class racfiles extends RacBase {
     @Test
     public void textRac() {
         helpCompileRun("BL");
+    }
+
+    // .jml field initializers (#774), checked at the end of initialization
+    @Test
+    public void gitbug774() {
+        helpRac("test/gitbug774/A.java", "test/gitbug774", "A", "--specs-path=test/gitbug774");
+    }
+
+    @Test
+    public void gitbug774a() {
+        helpRac("test/gitbug774a/A.java", "test/gitbug774a", "A", "--specs-path=test/gitbug774a");
+    }
+
+    // Without --rac-java-checks, RAC does not check that the .jml initializer is defined: the program
+    // stops with the Java exception. Safe spec math keeps runtime-library frames out of the trace.
+    @Test
+    public void gitbug774c() {
+        expectedRACExit = 1;
+        helpRac("test/gitbug774c/A.java", "test/gitbug774c", "A", "--specs-path=test/gitbug774c", "--spec-math=safe");
+    }
+
+    // An exception thrown by static initialization is reported (ExceptionInInitializer) before it propagates (#1152)
+    @Test
+    public void gitbug1152() {
+        helpRac("test/gitbug1152/A.java", "test/gitbug1152", "A");
+    }
+
+    // An Error thrown under RAC propagates unchanged (#1191)
+    @Test
+    public void gitbug1191() {
+        helpRac("test/gitbug1191/A.java", "test/gitbug1191", "A");
+    }
+
+    @Test
+    public void gitbug905() {
+        helpRac("test/gitbug905/A.java", "test/gitbug905", "A");
+    }
+
+    @Test
+    public void gitbug774d() {
+        helpRac("test/gitbug774d/A.java", "test/gitbug774d", "A", "--specs-path=test/gitbug774d");
+    }
+
+    @Test
+    public void gitbug774f() {
+        helpRac("test/gitbug774f/A.java", "test/gitbug774f", "A", "--specs-path=test/gitbug774f", "--spec-math=safe");
+    }
+
+    // \real 0.0 and -0.0 are equal (#1189)
+    @Test
+    public void gitbug1189() {
+        helpRac("test/gitbug1189/A.java", "test/gitbug1189", "A");
+    }
+
+    // A quantifier RAC cannot bound skips its clause rather than taking a stale value (#1151)
+    @Test
+    public void gitbug1151() {
+        helpRac("test/gitbug1151/A.java", "test/gitbug1151", "A");
+    }
+
+    // Shifts mask the distance and wrap, as Java does; safe math reports an out-of-range distance (#1139)
+    @Test
+    public void gitbug1139() {
+        helpRac("test/gitbug1139/A.java", "test/gitbug1139", "A");
+    }
+
+    // A call to a method specified by a model program (#1206)
+    @Test
+    public void gitbug1206rac() {
+        helpRac("test/gitbug1206rac/A.java", "test/gitbug1206rac", "A");
     }
 }

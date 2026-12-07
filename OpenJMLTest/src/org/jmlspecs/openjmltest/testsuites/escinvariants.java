@@ -7,7 +7,7 @@ import org.openjml.runners.ParameterizedWithNames;
 
 /** ESC tests of invariants, in particular the 'invariants' method-spec clause (#651). Each test is a
  * directory under OpenJMLTest/test with the same name, compared against its 'expected' file.
- * The RAC counterparts are racfiles.invariantsClauseRac and racfiles.gitbug1105rac.
+ * The RAC counterparts are racfiles.invariantsClauseRac, racfiles.gitbug1105rac and racfiles.gitbug1156rac.
  */
 @org.junit.FixMethodOrder(org.junit.runners.MethodSorters.NAME_ASCENDING)
 @RunWith(ParameterizedWithNames.class)
@@ -28,6 +28,12 @@ public class escinvariants extends EscBaseFiles {
     /** Invariants of objects in fields are checked at exit, as they are assumed at entry (#1105) */
     @Test
     public void gitbug1105() {
+        helpEscSimple();
+    }
+
+    /** A pure constructor neither assumes nor asserts its own class's static invariants (#1156) */
+    @Test
+    public void gitbug1156() {
         helpEscSimple();
     }
 

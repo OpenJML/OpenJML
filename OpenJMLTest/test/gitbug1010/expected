@@ -12,19 +12,23 @@ test/gitbug1010/FirstTest.java:4: verify: Associated declaration: test/gitbug101
                ^
 Completed proof of FirstTest.setA(int) with prover !!!! - with warnings
 Starting proof of FirstTest.toString() with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of FirstTest.toString() with prover !!!! - no warnings
+test/gitbug1010/FirstTest.java:12: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:205:) in method toString
+        return ""+a;
+        ^
+$SPECS/java/lang/Object.jml:205: verify: Associated declaration: test/gitbug1010/FirstTest.java:12:
+    @     ensures toStringModeled ==> \result.chars == modelString; // Overrides: represent modelString, or toStringModeled = false
+          ^
+Completed proof of FirstTest.toString() with prover !!!! - with warnings
 Starting proof of FirstTest.main(String[]) with prover !!!!
 test/gitbug1010/FirstTest.java:17: verify: The prover cannot establish an assertion (Precondition: test/gitbug1010/FirstTest.java:7:) in method main
-        x.setA(10);
+        x.setA(10); // ERROR: Precondition failure
               ^
 test/gitbug1010/FirstTest.java:7: verify: Associated declaration: test/gitbug1010/FirstTest.java:17:
-    public void setA(int a) {
+    public void setA(int a) { // ERROR: expcts an invariant failure at end of constructor
                 ^
 test/gitbug1010/FirstTest.java:6: verify: Precondition conjunct is false: a < 0
     //@ requires a < 0;
                    ^
 Completed proof of FirstTest.main(String[]) with prover !!!! - with warnings
 Completed proving methods in FirstTest
-5 verification failures
+7 verification failures

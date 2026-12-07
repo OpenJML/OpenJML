@@ -1,0 +1,36 @@
+#! /bin/bash
+
+## Internal to runtests: brings the test framework (make target unittestframework) up to date.
+## Arguments are the testsuite names, for messages only. NJAVAC CP MODPATH OPENJML_EXPORTS ROOT must be
+## exported (see runtests). Exits 2 if compilation fails.
+## Concurrent runtests compile once: the process compiling holds the.jml.lock, which contains its PID.
+
+cd "$(dirname "$0")"
+LOCK=the.jml.lock
+
+while ! make -q unittestframework; do
+    if ( set -o noclobber; echo $$ > $LOCK ) 2> /dev/null; then
+        trap 'rm -f $LOCK; echo Aborted; exit 1' INT TERM HUP
+        ## Another process may have compiled since the check above
+        if make -q unittestframework; then rm -f $LOCK; break; fi
+        ## make (rather than javac directly) for its up-to-date check
+        echo Compiling for $@
+        make unittestframework
+        MAKERR=$?
+        rm -f $LOCK
+        trap - INT TERM HUP
+        ## Exit 2 (no results), rather than run stale .class files
+        if [ $MAKERR -ne 0 ]; then echo "Compilation failed for $@"; exit 2; fi
+        echo Compilation complete
+        break
+    fi
+    ## A lock whose process is gone (killed while compiling) is stale. An empty lock is being written.
+    owner=$(cat $LOCK 2> /dev/null)
+    if [ -n "$owner" ] && ! kill -0 "$owner" 2> /dev/null; then
+        echo "Removing stale $LOCK (process $owner is gone)"
+        [ "$(cat $LOCK 2> /dev/null)" = "$owner" ] && rm -f $LOCK
+        continue
+    fi
+    echo "Waiting for $LOCK"
+    sleep 3
+done

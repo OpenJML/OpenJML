@@ -27,7 +27,7 @@ test/gitbug998/Test.java:11: verify: The prover cannot establish an assertion (P
 test/gitbug998/Test.java:6: verify: Associated declaration: test/gitbug998/Test.java:11:
         public void mma(int /*@ non_null @*/[] x) {}
                     ^
-test/gitbug998/Test.java:11: verify: Precondition conjunct is false: null != null
+test/gitbug998/Test.java:11: verify: Precondition conjunct is false: x != null
             mma(null); // ERROR
                 ^
 Completed proof of Test.A.mm1() with prover !!!! - with warnings
@@ -42,7 +42,7 @@ test/gitbug998/Test.java:19: verify: The prover cannot establish an assertion (P
 test/gitbug998/Test.java:8: verify: Associated declaration: test/gitbug998/Test.java:19:
         public void mmc(int                 [] x) {}
                     ^
-test/gitbug998/Test.java:19: verify: Precondition conjunct is false: null != null
+test/gitbug998/Test.java:19: verify: Precondition conjunct is false: x != null
             mmc(null); // ERROR
                 ^
 Completed proof of Test.A.mm3() with prover !!!! - with warnings
@@ -71,7 +71,7 @@ test/gitbug998/Test.java:31: verify: The prover cannot establish an assertion (P
 test/gitbug998/Test.java:26: verify: Associated declaration: test/gitbug998/Test.java:31:
         public void nna(int /*@ non_null @*/[] x) {}
                     ^
-test/gitbug998/Test.java:31: verify: Precondition conjunct is false: null != null
+test/gitbug998/Test.java:31: verify: Precondition conjunct is false: x != null
             nna(null); // ERROR
                 ^
 Completed proof of Test.B.nn1() with prover !!!! - with warnings

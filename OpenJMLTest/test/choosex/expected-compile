@@ -1,7 +1,12 @@
-test/choosex/Demo.java:12: warning: Runtime assertion checking is not implemented for this type or number of declarations in a quantified expression
+test/choosex/Demo.java:12: Note: Not implemented for runtime assertion checking: ghost declaration containing a quantified expression whose bounds cannot be determined
   //@ ghost int i = \choose short k;;true;
                     ^
-test/choosex/Demo.java:18: warning: Runtime assertion checking is not implemented for this type or number of declarations in a quantified expression
+test/choosex/Demo.java:13: Note: Not implemented for runtime assertion checking: assert statement containing ghost variable i, whose initializer is not implemented
+  //@ assert i <= Short.MAX_VALUE;
+             ^
+test/choosex/Demo.java:18: Note: Not implemented for runtime assertion checking: ghost declaration containing a quantified expression whose bounds cannot be determined
   //@ ghost boolean bb = \choosex short k;; k <= Short.MAX_VALUE;
                          ^
-2 warnings
+test/choosex/Demo.java:19: Note: Not implemented for runtime assertion checking: assert statement containing ghost variable bb, whose initializer is not implemented
+  //@ assert bb; // OK
+             ^

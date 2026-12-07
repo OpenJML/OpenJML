@@ -25,15 +25,16 @@ all: build test
 build:
 	$(MAKE) -C $(LSPROOT) jar
 
-## Install npm dependencies for the test harness and for the extension itself.
+## Install npm dependencies for the test harness and for the extension itself,
+## exactly as locked in package-lock.json (use npm install only to update dependencies).
 install: node_modules $(EXTENSION)/node_modules
 
-node_modules: package.json
-	$(NPM) install
+node_modules: package.json package-lock.json
+	$(NPM) ci
 	@touch node_modules
 
-$(EXTENSION)/node_modules: $(EXTENSION)/package.json
-	cd $(EXTENSION) && $(NPM) install
+$(EXTENSION)/node_modules: $(EXTENSION)/package.json $(EXTENSION)/package-lock.json
+	cd $(EXTENSION) && $(NPM) ci
 	@touch $(EXTENSION)/node_modules
 
 ## Run all VS Code UI test suites.

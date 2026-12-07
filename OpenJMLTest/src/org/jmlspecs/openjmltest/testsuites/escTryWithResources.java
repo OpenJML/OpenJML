@@ -891,4 +891,71 @@ public class escTryWithResources extends EscBase {
                 }
                 """);
     }
+    // Resource variables are nullable by default: Java permits a null resource, which is not closed (#489)
+    @Test public void testTryResourcesNullableDefault() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    public static class R implements AutoCloseable {
+                        //@ public normal_behavior pure
+                        public R() {}
+                        //@ also public normal_behavior assignable \\nothing;
+                        public void close() {}
+                        //@ public normal_behavior pure
+                        public int get() { return 0; }
+                    }
+                    //@ public normal_behavior ensures true; pure
+                    public static /*@ nullable */ R mk() { return null; }
+                    public void nullResource() { try (R r = null) { } }
+                    public void deref() { try (R r = mk()) { r.get(); } }
+                    public void explicitNonNull() { try (@org.jmlspecs.annotation.NonNull R r = mk()) { r.get(); } }
+                    public void jmlNonNull() { try (/*@ non_null */ R r = mk()) { r.get(); } }
+                    public void jmlNullable() { try (/*@ nullable */ R r = null) { } }
+                }
+                """
+                ,"/tt/TestJava.java:14: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method deref",47
+                ,"/tt/TestJava.java:15: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method explicitNonNull: r",77
+                ,"/tt/TestJava.java:16: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method jmlNonNull: r",55
+                );
+    }
+
+    // An expression resource is evaluated once, on entry; a field access keeps its qualifier (#489)
+    @Test public void testTryResourcesQualifiedFieldResource() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    public static int log;
+                    public static class R implements AutoCloseable {
+                        public final int id;
+                        //@ public normal_behavior requires 0 <= id < 10; ensures this.id == id; pure
+                        public R(int id) { this.id = id; }
+                        //@ also public normal_behavior assignable TestJava.log; ensures TestJava.log == id;
+                        public void close() { TestJava.log = id; }
+                    }
+                    public final R f;
+                    //@ public normal_behavior requires 0 <= id < 10; ensures f.id == id; pure
+                    public TestJava(int id) { f = new R(id); }
+                    //@ requires o.f.id == 2;
+                    //@ assignable log;
+                    public static void staticQualified(TestJava o) {
+                        try (o.f) { }
+                        //@ assert log == 2;
+                    }
+                    //@ requires o.f.id == 2 && f.id == 1;
+                    //@ assignable log;
+                    public void otherObject(TestJava o) {
+                        try (o.f) { }
+                        //@ assert log == 2;
+                    }
+                    //@ assignable log;
+                    public static void nullQualifier(/*@ nullable */ TestJava o) {
+                        try (o.f) { }
+                    }
+                }
+                """
+                ,"/tt/TestJava.java:28: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method nullQualifier",15
+                );
+    }
 }

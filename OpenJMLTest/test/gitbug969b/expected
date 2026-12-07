@@ -7,18 +7,15 @@ test/gitbug969b/Node.java:8: warning: Recursive attempt to assert or assume inva
 test/gitbug969b/Node.java:8: warning: Recursive attempt to assert or assume invariants - use pure helper methods: Node
     //@ public invariant self(next) == next;
                               ^
-test/gitbug969b/Node.java:8: warning: Recursive attempt to assert or assume invariants - use pure helper methods: Node
-    //@ public invariant self(next) == next;
-                             ^
-test/gitbug969b/Node.java:8: warning: Recursive attempt to assert or assume invariants - use pure helper methods: Node
-    //@ public invariant self(next) == next;
-                             ^
 test/gitbug969b/Node.java:7: warning: Recursive attempt to assert or assume invariants - use pure helper methods: Node
     public /*@ nullable */ Node next;
                                 ^
-test/gitbug969b/Node.java:8: warning: Recursive attempt to assert or assume invariants - use pure helper methods: Node
-    //@ public invariant self(next) == next;
-                             ^
+test/gitbug969b/Node.java:9: warning: Recursive attempt to assert or assume invariants - use pure helper methods: Node
+    public /*@ nullable */ Node self(/*@ nullable */ Node s) { return s; }
+                                                          ^
+test/gitbug969b/Node.java:9: warning: Recursive attempt to assert or assume invariants - use pure helper methods: Node
+    public /*@ nullable */ Node self(/*@ nullable */ Node s) { return s; }
+                                ^
 Proving methods in Node
 Starting proof of Node.Node() with prover !!!!
 test/gitbug969b/Node.java:6: verify: The prover cannot establish an assertion (InvariantExit: test/gitbug969b/Node.java:8:) in method Node
@@ -35,7 +32,25 @@ public class Node {
        ^
 Completed proof of Node.Node() with prover !!!! - with warnings
 Starting proof of Node.self(@Nullable Node) with prover !!!!
+test/gitbug969b/Node.java:9: verify: The prover cannot establish an assertion (InvariantExit: test/gitbug969b/Node.java:8:) in method self
+    public /*@ nullable */ Node self(/*@ nullable */ Node s) { return s; }
+                                                               ^
+test/gitbug969b/Node.java:8: verify: Associated declaration: test/gitbug969b/Node.java:9:
+    //@ public invariant self(next) == next;
+               ^
 test/gitbug969b/Node.java:9: verify: The prover cannot establish an assertion (InvariantExit: test/gitbug969b/Node.java:8:) in method self: Node.self(@Nullable Node) (for result type)
+    public /*@ nullable */ Node self(/*@ nullable */ Node s) { return s; }
+                                                               ^
+test/gitbug969b/Node.java:8: verify: Associated declaration: test/gitbug969b/Node.java:9:
+    //@ public invariant self(next) == next;
+               ^
+test/gitbug969b/Node.java:9: verify: The prover cannot establish an assertion (InvariantExit: test/gitbug969b/Node.java:8:) in method self: Node.self(@Nullable Node) (parameter s)
+    public /*@ nullable */ Node self(/*@ nullable */ Node s) { return s; }
+                                                          ^
+test/gitbug969b/Node.java:8: verify: Associated declaration: test/gitbug969b/Node.java:9:
+    //@ public invariant self(next) == next;
+               ^
+test/gitbug969b/Node.java:9: verify: The prover cannot establish an assertion (InvariantExit: test/gitbug969b/Node.java:8:) in method self: Node.self(@Nullable Node) (field next)
     public /*@ nullable */ Node self(/*@ nullable */ Node s) { return s; }
                                                                ^
 test/gitbug969b/Node.java:8: verify: Associated declaration: test/gitbug969b/Node.java:9:
@@ -43,5 +58,5 @@ test/gitbug969b/Node.java:8: verify: Associated declaration: test/gitbug969b/Nod
                ^
 Completed proof of Node.self(@Nullable Node) with prover !!!! - with warnings
 Completed proving methods in Node
-7 warnings
-6 verification failures
+6 warnings
+12 verification failures

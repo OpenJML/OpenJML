@@ -56,9 +56,10 @@ public class trace {
         //@ assert !((k != 7) ==> (k == 7));
         //@ ghost int x = 9;
         //@ set x = x + 9;
-        //@ debug x = 0;
+        //+DEBUG@ set x = 0;
         //@ set x = (\lbl AAA k+1);
-        //-ESC@ set x = (\lbl BBB k+1);  //@ maintaining m == 14 + z && 0 <= z && z <= 4;
+        //-ESC@ set x = (\lbl BBB k+1);
+        //@ maintaining m == 16 + z && 0 <= z && z <= 4;
         for (int z = 0; z<4; z = z + 1) {
             m = m + 1;
         }

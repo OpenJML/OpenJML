@@ -7,6 +7,7 @@ public class TestInteger {
         escUnsigned(3, -5);
         escCounts();
         escBits(0x1234_5678);
+        compare();
     }
 
     @org.jmlspecs.annotation.CodeJavaMath
@@ -114,5 +115,10 @@ public class TestInteger {
         //@ check Integer.reverseBytes(0x0102_0304) == 0x0403_0201;
         //@ check Integer.reverse(1) == Integer.MIN_VALUE;
         //@ check Integer.reverse(0x0000_000f) == 0xf000_0000;
+    }
+
+    public static void compare() {
+        //@ check Integer.compare(3, 5) == -1 && Integer.compare(5, 5) == 0 && Integer.compare(Integer.MAX_VALUE, -1) == 1;
+        //@ check Long.compare(-1L, Long.MIN_VALUE) == 1 && Long.compare(0L, 0L) == 0;
     }
 }

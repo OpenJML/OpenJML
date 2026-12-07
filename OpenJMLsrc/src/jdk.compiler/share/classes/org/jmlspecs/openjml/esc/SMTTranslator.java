@@ -2956,90 +2956,18 @@ public class SMTTranslator extends JmlTreeScanner {
                 }
                 break;
             case SL:
-                if (useBV) {
-                    result = F.fcn(F.symbol("bvshl"), lhs, maskShiftDistance(tree, rhs));
-                } else if (tree.rhs instanceof JCLiteral || (tree.rhs instanceof JCTypeCast cast && cast.expr instanceof JCLiteral)) {
-                    // FIXME - if the cast actually changes the value of the RHS, the code below is incorrect
-                    JCLiteral lit = null;
-                    if (tree.rhs instanceof JCLiteral) lit = (JCLiteral)tree.rhs;
-                    if (tree.rhs instanceof JCTypeCast cast) lit = (JCLiteral)cast.expr;
-                    long i = ((Number)lit.getValue()).longValue();
-                    args = new LinkedList<IExpr>();
-                    args.add(lhs);
-                    if (tree.lhs.type == syms.intType) {
-                        i = i&31;
-                    } else if (tree.lhs.type == syms.longType) {
-                        i = i&63;
-                    } else {
-                        // \bigint - no change to i
-                    }
-                    if (i >= 0) {
-                        args.add(powToNumeral((int)i));
-                        result = F.fcn(F.symbol("*"), args);
-                    } else {
-                        args.add(powToNumeral((int)-i)); // Only for \bigint
-                        result = F.fcn(F.symbol("div"), args);
-                    }
-                } else {
-                    Utils.debugOut().println("SMT SL BAD " + tree);
-                    notImplBV(tree, "Bit-operation " + op);
-                }
-                break;
             case SR:
-                if (useBV) {
-                    result = F.fcn(F.symbol("bvashr"), lhs, maskShiftDistance(tree, rhs));
-                } else if (tree.rhs instanceof JCLiteral || (tree.rhs instanceof JCTypeCast cast && cast.expr instanceof JCLiteral)) {
-                    JCLiteral lit = null;
-                    if (tree.rhs instanceof JCLiteral) lit = (JCLiteral)tree.rhs;
-                    if (tree.rhs instanceof JCTypeCast cast) lit = (JCLiteral)cast.expr;
-                    long i = ((Number)lit.getValue()).longValue();
-                    args = new LinkedList<IExpr>();
-                    args.add(lhs);
-                    if (tree.lhs.type == syms.intType) {
-                        i = i&31;
-                    } else if (tree.lhs.type == syms.longType) {
-                        i = i&63;
-                    } else {
-                        // \bigint - no change to i
-                    }
-                    if (i >= 0) {
-                        args.add(powToNumeral((int)i));
-                        result = F.fcn(F.symbol("div"), args);
-                    } else {
-                        args.add(powToNumeral((int)-i));
-                        result = F.fcn(F.symbol("*"), args);
-                    }
-                } else {
-                    notImplBV(tree, "Bit-operation " + op);
-                }
-                break;
             case USR:
                 if (useBV) {
-                    result = F.fcn(F.symbol("bvlshr"), lhs, maskShiftDistance(tree, rhs));
-                } else if (tree.rhs instanceof JCLiteral || (tree.rhs instanceof JCTypeCast cast && cast.expr instanceof JCLiteral)) {
-                    JCLiteral lit = null;
-                    if (tree.rhs instanceof JCLiteral) lit = (JCLiteral)tree.rhs;
-                    if (tree.rhs instanceof JCTypeCast cast) lit = (JCLiteral)cast.expr;
-                    long i = ((Number)lit.getValue()).longValue();
-                    args = new LinkedList<IExpr>();
-                    List<IExpr> args2 = new LinkedList<IExpr>();
-                    if (tree.lhs.type == syms.intType) {
-                        i = i&31;
-                    } else if (tree.lhs.type == syms.longType) {
-                        i = i&63;
-                    } else {
-                        // \bigint - no change to i
-                        // FIXME - what if i is negative or bigger than an int
-                    }
-                    args.add(lhs);
-                    args.add(powToNumeral((int)i));
-                    args2.add(F.fcn(F.symbol("+"), lhs, F.fcn(F.symbol("*"), F.numeral(1L<<32), F.numeral(1L<<32)) ));
-                    args2.add(F.numeral(1L<<i));
-                    result = F.fcn(iteSym, F.fcn(F.symbol(">="), lhs, F.numeral(0)), 
-                            F.fcn(F.symbol("div"), args),  // LHS / (1<<SHIFT)
-                            F.fcn(F.symbol("div"), args2)); // (LHS + (1<<64)) / (1<<SHIFT)
+                    String fn = op == JCTree.Tag.SL ? "bvshl" : op == JCTree.Tag.SR ? "bvashr" : "bvlshr";
+                    result = F.fcn(F.symbol(fn), lhs, maskShiftDistance(tree, rhs));
                 } else {
-                    notImplBV(tree, "Bit-operation " + op);
+                    Long dist = literalShiftDistance(tree.rhs);
+                    if (dist == null) {
+                        if (op == JCTree.Tag.SL) Utils.debugOut().println("SMT SL BAD " + tree);
+                        notImplBV(tree, "Bit-operation " + op);
+                    }
+                    result = shiftByLiteral(op, tree.lhs.type, lhs, dist);
                 }
                 break;
             default:
@@ -3060,6 +2988,58 @@ public class SMTTranslator extends JmlTreeScanner {
         if (i < 63) return F.numeral(1L<<i);
         else return F.numeral(java.math.BigInteger.ONE.shiftLeft(i).toString());
 
+    }
+
+    /** The value of a shift distance that is a literal, possibly negated or cast; null otherwise */
+    private /*@nullable*/ Long literalShiftDistance(JCExpression e) {
+        if (e instanceof JCLiteral lit && lit.getValue() instanceof Number n) return n.longValue();
+        if (e instanceof JCTree.JCUnary u && u.getTag() == JCTree.Tag.NEG) {
+            Long v = literalShiftDistance(u.arg);
+            return v == null ? null : -v;
+        }
+        if (e instanceof JCTypeCast cast) {
+            Long v = literalShiftDistance(cast.expr);
+            if (v == null) return null;
+            return switch (cast.type.getTag()) {
+                case INT -> (long)v.intValue();
+                case SHORT -> (long)v.shortValue();
+                case BYTE -> (long)v.byteValue();
+                case CHAR -> (long)(char)v.longValue();
+                default -> v;
+            };
+        }
+        return null;
+    }
+
+    /** A shift by a literal distance in mathematical integers. An int or long lhs follows Java: the distance
+     *  is masked and the result wraps (#1139); a \bigint lhs does neither, and a negative distance reverses
+     *  the shift. */
+    private IExpr shiftByLiteral(JCTree.Tag op, Type lhsType, IExpr lhs, long dist) {
+        TypeTag tag = lhsType.getTag();
+        int width = tag == TypeTag.INT ? 32 : tag == TypeTag.LONG ? 64 : 0;
+        if (width != 0) dist &= width - 1;
+        if (dist == 0) return lhs;
+        if (dist < 0) { // only for \bigint
+            op = op == JCTree.Tag.SL ? JCTree.Tag.SR : JCTree.Tag.SL;
+            dist = -dist;
+        }
+        IExpr pow = powToNumeral((int)dist); // FIXME - a \bigint distance beyond int range
+        switch (op) {
+            case SL: {
+                IExpr v = F.fcn(F.symbol("*"), lhs, pow);
+                if (width == 0) return v;
+                // ((v + 2^(w-1)) mod 2^w) - 2^(w-1)
+                IExpr half = powToNumeral(width - 1);
+                return F.fcn(F.symbol("-"), F.fcn(F.symbol("mod"), F.fcn(F.symbol("+"), v, half), powToNumeral(width)), half);
+            }
+            case SR:
+                return F.fcn(F.symbol("div"), lhs, pow); // div by a positive divisor rounds down, as >> does
+            default: // USR
+                if (width == 0) return F.fcn(F.symbol("div"), lhs, pow); // lhs >= 0 is asserted
+                return F.fcn(iteSym, F.fcn(F.symbol(">="), lhs, F.numeral(0)),
+                        F.fcn(F.symbol("div"), lhs, pow),
+                        F.fcn(F.symbol("div"), F.fcn(F.symbol("+"), lhs, powToNumeral(width)), pow));
+        }
     }
 
     @Override

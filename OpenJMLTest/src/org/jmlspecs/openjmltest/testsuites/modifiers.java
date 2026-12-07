@@ -581,10 +581,10 @@ public class modifiers extends TCBase {
                 );
     }
 
+    // A .jml initializer is permitted; it is compared with the value at the end of initialization by ESC and RAC (#774)
     @Test public void testMatchField4() {
         addMockFile("$A/A.jml","public class A { int k=0; }");
-        helpTCText("A.java","public class A{ int k; }",
-                "/$A/A.jml:1: error: Field initializers are not permitted in specification files: A.k", 24);
+        helpTCText("A.java","public class A{ int k; }");
     }
 
     @Test public void testMatchField5() {
@@ -1743,6 +1743,7 @@ public class modifiers extends TCBase {
                 ,"/$A/java/lang/Math.jml:2: error: Associated declaration: /$A/java/lang/Math.jml:2:", 17
                 ,"/$A/java/lang/Math.jml:2: warning: [jml-lint] There is no point to a declaration being both public and spec_protected",17
                 ,"/$A/java/lang/Math.jml:2: warning: [jml-lint] There is no point to a declaration being both public and spec_public",5
+                ,"/$A/java/lang/Math.jml:3: error: The method java.lang.Math.addExact(int,int) in the specification matches a Java method with different modifiers: static",12
                 );
     }
 
@@ -1757,6 +1758,7 @@ public class modifiers extends TCBase {
                 """
                 ,"/$A/java/lang/Math.jml:1: error: The type java.lang.Math in the specification matches a Java type with different modifiers: final", 43
                 ,"/$A/java/lang/Math.jml:1: error: This JML modifier is not allowed for a type declaration",24
+                ,"/$A/java/lang/Math.jml:2: error: The method java.lang.Math.addExact(int,int) in the specification matches a Java method with different modifiers: static",12
                 );
     }
 

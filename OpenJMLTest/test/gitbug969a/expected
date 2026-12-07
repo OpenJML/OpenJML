@@ -4,9 +4,6 @@ test/gitbug969a/A.java:7: warning: A non-spec_pure method is being called where 
 test/gitbug969a/A.java:5: warning: Recursive attempt to assert or assume invariants - use pure helper methods: A
 public class A {
        ^
-test/gitbug969a/A.java:5: warning: Recursive attempt to assert or assume invariants - use pure helper methods: A
-public class A {
-       ^
 Proving methods in A
 Starting proof of A.A() with prover !!!!
 test/gitbug969a/A.java:7: verify: The prover cannot establish an assertion (Assignable: test/gitbug969a/A.java:5:) in method A: \everything
@@ -26,21 +23,6 @@ Completed proving methods in A
 test/gitbug969a/A.java:10: warning: Recursive attempt to assert or assume invariants - use pure helper methods: A
     public boolean ok(A x) { return x != null; }
                         ^
-test/gitbug969a/A.java:10: warning: Recursive attempt to assert or assume invariants - use pure helper methods: A
-    public boolean ok(A x) { return x != null; }
-                        ^
-test/gitbug969a/A.java:10: warning: Recursive attempt to assert or assume invariants - use pure helper methods: A
-    public boolean ok(A x) { return x != null; }
-                        ^
-test/gitbug969a/A.java:10: warning: Recursive attempt to assert or assume invariants - use pure helper methods: A
-    public boolean ok(A x) { return x != null; }
-                        ^
-test/gitbug969a/A.java:10: warning: Recursive attempt to assert or assume invariants - use pure helper methods: A
-    public boolean ok(A x) { return x != null; }
-                        ^
-test/gitbug969a/A.java:10: warning: Recursive attempt to assert or assume invariants - use pure helper methods: A
-    public boolean ok(A x) { return x != null; }
-                        ^
 Proving methods in B
 Starting proof of B.B() with prover !!!!
 Feasibility check - end of preconditions : OK
@@ -55,5 +37,5 @@ test/gitbug969a/A.java:7: verify: Associated declaration: test/gitbug969a/A.java
                ^
 Completed proof of B.ok(A) with prover !!!! - with warnings
 Completed proving methods in B
-9 warnings
+3 warnings
 6 verification failures

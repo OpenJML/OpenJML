@@ -1,0 +1,6 @@
+COUNT 1
+./src/testRacMath/Counter.java:11: verify: JML precondition is false
+./src/testRacMath/Counter.java:5: verify: Associated declaration: ./src/testRacMath/Counter.java:11:
+./src/testRacMath/Counter.java:3: verify: JML precondition is false
+./src/testRacMath/Counter.java:5: verify: JML result of numeric operation is out of range of the target type
+END

@@ -30,7 +30,7 @@ public class JmlCheckParsedAST extends JmlTreeScanner {
     boolean ok = true;
     
     public static boolean check(Context context, JmlCompilationUnit cu, JavaFileObject file) {
-        if (!Utils.isJML()) return true; // Only do checks when acting as openJML
+        if (!Utils.isJMLContext(context)) return true; // Only do checks when acting as openJML
         var prev = Log.instance(context).useSource(file);
         try {
             var visitor = new JmlCheckParsedAST(context);

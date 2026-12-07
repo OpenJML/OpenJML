@@ -73,7 +73,8 @@ public class escgeneric extends EscBase {
                 """
                 ,"/tt/TestJava.java:7: verify: There is no feasible path to program point after explicit assume statement in method tt.TestJava.ma(java.lang.Object)",9
                 ,"/tt/TestJava.java:8: verify: There is no feasible path to program point before explicit assert statement in method tt.TestJava.ma(java.lang.Object)",9
-                ,"/tt/TestJava.java:6: verify: There is no feasible path to program point at program exit in method tt.TestJava.ma(java.lang.Object)",15
+                ,"/tt/TestJava.java:9: verify: There is no feasible path to program point at implicit return in method tt.TestJava.ma(java.lang.Object)",3
+                ,"/tt/TestJava.java:9: verify: There is no feasible path to program point at program exit in method tt.TestJava.ma(java.lang.Object)",3
                 ,"/tt/TestJava.java:11: verify: The prover cannot establish an assertion (Assert) in method mb",9
                 );
     }
@@ -199,6 +200,8 @@ public class escgeneric extends EscBase {
                 ,"/tt/TestJava.java:12: verify: The prover cannot establish an assertion (Assert) in method ma",9
                 ,"/tt/TestJava.java:15: verify: The prover cannot establish an assertion (Assert) in method mb",9
                 ,"/tt/TestJava.java:18: verify: The prover cannot establish an assertion (Assert) in method mc",9
+                // Should verify: the erasure of T is its bound B (#1185)
+                ,"/tt/TestJava.java:21: verify: The prover cannot establish an assertion (Assert) in method mz1",9
         );
     }
 
