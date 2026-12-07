@@ -2272,8 +2272,8 @@ public class racnew extends RacBase {
                     }
                 }
                 """
-                ,"/tt/A.java:4: warning: Runtime assertion checking is not implemented for this type or number of declarations in a quantified expression",32
-                ,"A false"
+                ,"/tt/A.java:4: Note: Not implemented for runtime assertion checking: ghost declaration containing a quantified expression whose bounds cannot be determined",32
+                ,"/tt/A.java:5: Note: Not implemented for runtime assertion checking: set statement containing ghost variable n, whose initializer is not implemented",43
                 ,"END"
         );
     }
@@ -2469,8 +2469,8 @@ public class racnew extends RacBase {
                     }
                 }
                 """
-                ,"/tt/A.java:4: warning: Runtime assertion checking is not implemented for this type or number of declarations in a quantified expression",30
-                ,"A 0"
+                ,"/tt/A.java:4: Note: Not implemented for runtime assertion checking: ghost declaration containing a quantified expression whose bounds cannot be determined",30
+                ,"/tt/A.java:5: Note: Not implemented for runtime assertion checking: set statement containing ghost variable n1, whose initializer is not implemented",43
                 ,"END"
         );
     }
@@ -3177,8 +3177,8 @@ public class racnew extends RacBase {
                 ,"/tt/A.java:11: Note: Not implemented for runtime assertion checking: assert statement containing \\duration",29
                 ,"/tt/A.java:12: Note: Not implemented for runtime assertion checking: assume statement containing \\duration",29
                 ,"/tt/A.java:13: Note: Not implemented for runtime assertion checking: ghost declaration containing \\duration",37
-                ,"/tt/A.java:14: Note: Not implemented for runtime assertion checking: set statement containing \\duration",30
-                ,"/tt/A.java:15: Note: Not implemented for runtime assertion checking: set statement containing \\duration",30   // FIXME - should say debug not set
+                ,"/tt/A.java:14: Note: Not implemented for runtime assertion checking: set statement containing ghost variable k, whose initializer is not implemented",17
+                ,"/tt/A.java:15: Note: Not implemented for runtime assertion checking: set statement containing ghost variable k, whose initializer is not implemented",17   // FIXME - should say debug not set
                 ,"/tt/A.java:18: Note: Not implemented for runtime assertion checking: ghost declaration containing \\duration",33
                 ,"/tt/A.java:19: Note: Not implemented for runtime assertion checking: ghost declaration containing \\duration",38
                 ,"/tt/A.java:20: Note: Not implemented for runtime assertion checking: requires clause containing \\duration",27
