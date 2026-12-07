@@ -1,8 +1,8 @@
 Proving methods in java.lang.VerifyError
-Starting proof of VerifyError.VerifyError() with prover !!!!
+Starting proof of java.lang.VerifyError.VerifyError() with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of VerifyError.VerifyError() with prover !!!! - no warnings
-Starting proof of VerifyError.VerifyError(String) with prover !!!!
+Completed proof of java.lang.VerifyError.VerifyError() with prover !!!! - no warnings
+Starting proof of java.lang.VerifyError.VerifyError(String) with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of VerifyError.VerifyError(String) with prover !!!! - no warnings
+Completed proof of java.lang.VerifyError.VerifyError(String) with prover !!!! - no warnings
 Completed proving methods in java.lang.VerifyError

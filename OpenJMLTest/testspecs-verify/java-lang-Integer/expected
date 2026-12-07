@@ -1,113 +1,46 @@
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1010: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.high (translating java.lang.Integer.compare(int,int))
-        static final int high;
-                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1011: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.cache (translating java.lang.Integer.compare(int,int))
-        static final Integer[] cache;
-                               ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1010: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.high (translating java.lang.Integer.compareUnsigned(int,int))
-        static final int high;
-                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1011: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.cache (translating java.lang.Integer.compareUnsigned(int,int))
-        static final Integer[] cache;
-                               ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1010: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.high (translating java.lang.Integer.divideUnsigned(int,int))
-        static final int high;
-                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1011: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.cache (translating java.lang.Integer.divideUnsigned(int,int))
-        static final Integer[] cache;
-                               ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1010: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.high (translating java.lang.Integer.remainderUnsigned(int,int))
-        static final int high;
-                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1011: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.cache (translating java.lang.Integer.remainderUnsigned(int,int))
-        static final Integer[] cache;
-                               ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1010: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.high (translating java.lang.Integer.lowestOneBit(int))
-        static final int high;
-                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1011: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.cache (translating java.lang.Integer.lowestOneBit(int))
-        static final Integer[] cache;
-                               ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1010: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.high (translating java.lang.Integer.numberOfLeadingZeros(int))
-        static final int high;
-                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1011: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.cache (translating java.lang.Integer.numberOfLeadingZeros(int))
-        static final Integer[] cache;
-                               ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1010: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.high (translating java.lang.Integer.numberOfTrailingZeros(int))
-        static final int high;
-                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1011: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.cache (translating java.lang.Integer.numberOfTrailingZeros(int))
-        static final Integer[] cache;
-                               ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1010: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.high (translating java.lang.Integer.rotateLeft(int,int))
-        static final int high;
-                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1011: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.cache (translating java.lang.Integer.rotateLeft(int,int))
-        static final Integer[] cache;
-                               ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1010: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.high (translating java.lang.Integer.rotateRight(int,int))
-        static final int high;
-                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1011: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.cache (translating java.lang.Integer.rotateRight(int,int))
-        static final Integer[] cache;
-                               ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1010: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.high (translating java.lang.Integer.reverse(int))
-        static final int high;
-                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1011: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.cache (translating java.lang.Integer.reverse(int))
-        static final Integer[] cache;
-                               ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1010: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.high (translating java.lang.Integer.reverseBytes(int))
-        static final int high;
-                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Integer.java:1011: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Integer.IntegerCache.cache (translating java.lang.Integer.reverseBytes(int))
-        static final Integer[] cache;
-                               ^
 Proving methods in java.lang.Integer
 Proving methods in java.lang.Integer.IntegerCache
 Completed proving methods in java.lang.Integer.IntegerCache
-Starting proof of Integer.compare(int,int) with prover !!!!
+Starting proof of java.lang.Integer.compare(int,int) with prover !!!!
 Feasibility check - at return statement : OK
-Completed proof of Integer.compare(int,int) with prover !!!! - no warnings
-Starting proof of Integer.compareUnsigned(int,int) with prover !!!!
+Completed proof of java.lang.Integer.compare(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.compareUnsigned(int,int) with prover !!!!
 Feasibility check - at return statement : OK
-Completed proof of Integer.compareUnsigned(int,int) with prover !!!! - no warnings
-Starting proof of Integer.divideUnsigned(int,int) with prover !!!!
+Completed proof of java.lang.Integer.compareUnsigned(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.divideUnsigned(int,int) with prover !!!!
 Feasibility check - at return statement : OK
-Completed proof of Integer.divideUnsigned(int,int) with prover !!!! - no warnings
-Starting proof of Integer.remainderUnsigned(int,int) with prover !!!!
+Completed proof of java.lang.Integer.divideUnsigned(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.remainderUnsigned(int,int) with prover !!!!
 Feasibility check - at return statement : OK
-Completed proof of Integer.remainderUnsigned(int,int) with prover !!!! - no warnings
-Starting proof of Integer.lowestOneBit(int) with prover !!!!
+Completed proof of java.lang.Integer.remainderUnsigned(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.lowestOneBit(int) with prover !!!!
 Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
-Completed proof of Integer.lowestOneBit(int) with prover !!!! - no warnings
-Starting proof of Integer.numberOfLeadingZeros(int) with prover !!!!
-Note: Using bit-vector arithmetic
-Feasibility check - at return statement : OK
-Feasibility check - at return statement : OK
-Completed proof of Integer.numberOfLeadingZeros(int) with prover !!!! - no warnings
-Starting proof of Integer.numberOfTrailingZeros(int) with prover !!!!
+Completed proof of java.lang.Integer.lowestOneBit(int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.numberOfLeadingZeros(int) with prover !!!!
 Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Feasibility check - at return statement : OK
-Completed proof of Integer.numberOfTrailingZeros(int) with prover !!!! - no warnings
-Starting proof of Integer.rotateLeft(int,int) with prover !!!!
+Completed proof of java.lang.Integer.numberOfLeadingZeros(int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.numberOfTrailingZeros(int) with prover !!!!
 Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
-Completed proof of Integer.rotateLeft(int,int) with prover !!!! - no warnings
-Starting proof of Integer.rotateRight(int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Integer.numberOfTrailingZeros(int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.rotateLeft(int,int) with prover !!!!
 Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
-Completed proof of Integer.rotateRight(int,int) with prover !!!! - no warnings
-Starting proof of Integer.reverse(int) with prover !!!!
+Completed proof of java.lang.Integer.rotateLeft(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.rotateRight(int,int) with prover !!!!
 Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
-Completed proof of Integer.reverse(int) with prover !!!! - no warnings
-Starting proof of Integer.reverseBytes(int) with prover !!!!
+Completed proof of java.lang.Integer.rotateRight(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.reverse(int) with prover !!!!
 Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
-Completed proof of Integer.reverseBytes(int) with prover !!!! - no warnings
+Completed proof of java.lang.Integer.reverse(int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.reverseBytes(int) with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Integer.reverseBytes(int) with prover !!!! - no warnings
 Completed proving methods in java.lang.Integer
-22 warnings

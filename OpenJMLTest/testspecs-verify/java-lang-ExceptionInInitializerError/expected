@@ -1,16 +1,19 @@
 Proving methods in java.lang.ExceptionInInitializerError
-Starting proof of ExceptionInInitializerError.ExceptionInInitializerError() with prover !!!!
+Starting proof of java.lang.ExceptionInInitializerError.ExceptionInInitializerError() with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of ExceptionInInitializerError.ExceptionInInitializerError() with prover !!!! - no warnings
-Starting proof of ExceptionInInitializerError.ExceptionInInitializerError(Throwable) with prover !!!!
+Completed proof of java.lang.ExceptionInInitializerError.ExceptionInInitializerError() with prover !!!! - no warnings
+Starting proof of java.lang.ExceptionInInitializerError.ExceptionInInitializerError(Throwable) with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of ExceptionInInitializerError.ExceptionInInitializerError(Throwable) with prover !!!! - no warnings
-Starting proof of ExceptionInInitializerError.ExceptionInInitializerError(String) with prover !!!!
+Completed proof of java.lang.ExceptionInInitializerError.ExceptionInInitializerError(Throwable) with prover !!!! - no warnings
+Starting proof of java.lang.ExceptionInInitializerError.ExceptionInInitializerError(String) with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of ExceptionInInitializerError.ExceptionInInitializerError(String) with prover !!!! - no warnings
-Starting proof of ExceptionInInitializerError.getException() with prover !!!!
+Completed proof of java.lang.ExceptionInInitializerError.ExceptionInInitializerError(String) with prover !!!! - no warnings
+Starting proof of java.lang.ExceptionInInitializerError.getException() with prover !!!!
 Feasibility check - at return statement : OK
-Completed proof of ExceptionInInitializerError.getException() with prover !!!! - no warnings
-Skipping proof of ExceptionInInitializerError.readObject(java.io.ObjectInputStream) (Skipping java.lang.ExceptionInInitializerError.readObject because it matches the exclusion readObject)
-Skipping proof of ExceptionInInitializerError.writeObject(java.io.ObjectOutputStream) (Skipping java.lang.ExceptionInInitializerError.writeObject because it matches the exclusion writeObject)
+Completed proof of java.lang.ExceptionInInitializerError.getException() with prover !!!! - no warnings
+Skipping proof of java.lang.ExceptionInInitializerError.readObject(java.io.ObjectInputStream) (Skipping java.lang.ExceptionInInitializerError.readObject because it matches the exclusion readObject)
+Skipping proof of java.lang.ExceptionInInitializerError.writeObject(java.io.ObjectOutputStream) (Skipping java.lang.ExceptionInInitializerError.writeObject because it matches the exclusion writeObject)
+Starting proof of java.lang.ExceptionInInitializerError.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.ExceptionInInitializerError.<clinit>() with prover !!!! - no warnings
 Completed proving methods in java.lang.ExceptionInInitializerError
