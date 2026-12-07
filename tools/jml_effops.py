@@ -296,14 +296,19 @@ def arith_idents(units):
 def is_comparison(units):
     return any(o in REL or o in ("==", "!=") for o in top_ops(units))
 
-def compared_idents(units):
-    """Identifiers that are a whole side of a top-level comparison (x >= 0, 0 <= x < n)."""
+def compared_idents(units, mode="and"):
+    """Identifiers that are a whole side of a top-level comparison (x >= 0, 0 <= x < n). A parenthesized
+    conjunction bounds its variables when true (mode "and"), a disjunction when false (mode "or")."""
     if len(units) == 1 and isinstance(units[0], Group) and units[0].open.t == "(":
-        res, part = set(), []
+        parts, conns, part = [], set(), []
         for u in units[0].inner + [None]:
             if u is None or is_tok(u, "&&", "||", "&", "|"):
-                res |= compared_idents(part); part = []
+                parts.append(part); part = []
+                if u is not None: conns.add("and" if u.t in ("&&", "&") else "or")
             else: part.append(u)
+        if conns and conns != {mode}: return set()
+        res = set()
+        for part in parts: res |= compared_idents(part, mode)
         return res
     sides, cur = [], []
     for u in units:
@@ -313,7 +318,7 @@ def compared_idents(units):
     if len(sides) < 2: return set()
     return {s[0].t for s in sides if len(s) == 1 and not isinstance(s[0], Group) and ident(s[0].t)}
 
-def guard_reason(P, C, overflow=True):
+def guard_reason(P, C, overflow=True, mode="and"):
     """Return a reason if operand C may need operands P for well-definedness, else None."""
     c_risky = has_call_or_index(C) or has_cast(C)
     c_deref = any(t.t in (".", "(", "[") for t in flat(C)) or c_risky
@@ -325,7 +330,7 @@ def guard_reason(P, C, overflow=True):
         shared = standalone_idents(p) & call_receivers(C)
         if shared: return "receiver " + ",".join(sorted(shared))
         if overflow:
-            shared = compared_idents(p) & arith_idents(C)
+            shared = compared_idents(p, mode) & arith_idents(C)
             if shared: return "overflow " + ",".join(sorted(shared))
         if not c_risky: continue
         if boolean_guard(p):
@@ -429,7 +434,7 @@ class Rewriter:
         conv = []
         for g in range(len(orseps)):
             P = ors[start:g+1]; C = ors[g+1]
-            why = guard_reason(P, C)
+            why = guard_reason(P, C, mode="or")
             if why:
                 self.stats["kept_or"] += 1
                 self.log.append(f"KEEP || {self.fname}:{self.line(orseps[g].s)} [{why}] {self.snippet(units)}")
