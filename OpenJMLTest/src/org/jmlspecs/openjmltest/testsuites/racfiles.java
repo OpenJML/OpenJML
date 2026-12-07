@@ -790,4 +790,10 @@ public class racfiles extends RacBase {
     public void gitbug1139() {
         helpRac("test/gitbug1139/A.java", "test/gitbug1139", "A");
     }
+
+    // A call to a method specified by a model program (#1206)
+    @Test
+    public void gitbug1206rac() {
+        helpRac("test/gitbug1206rac/A.java", "test/gitbug1206rac", "A");
+    }
 }

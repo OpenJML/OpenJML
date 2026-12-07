@@ -615,4 +615,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1206() {
         helpEscSimple();
     }
+
+    // A failed precondition of a call in an inlined model program is reported in the model program's file (#1206)
+    @Test
+    public void gitbug1206pos() {
+        helpEscSimple("--specs-path", "test/gitbug1206pos/specs");
+    }
 }
