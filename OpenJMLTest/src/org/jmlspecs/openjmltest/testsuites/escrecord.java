@@ -447,7 +447,7 @@ public class escrecord extends EscBase {
 
     /** A postcondition of a public record method that calls the implicit accessors (#954, was a crash) */
     @Test
-    public void testAccessorsInPostcondition() {
+    public void gitbug954_AccessorsInPostcondition() {
         helpEsc("tt.Pt", """
                 package tt;
                 public record Pt(int x, int y) {
@@ -467,7 +467,7 @@ public class escrecord extends EscBase {
 
     /** Record patterns in instanceof, including nested and conditional nested patterns (#1062) */
     @Test
-    public void testInstanceofRecordPattern() {
+    public void gitbug1062_InstanceofRecordPattern() {
         helpEsc("tt.R2", """
                 package tt;
                 public class R2 {
@@ -496,7 +496,7 @@ public class escrecord extends EscBase {
 
     /** A nullable record component: its field, its accessor and a record pattern binding may be null (#1061) */
     @Test
-    public void testNullableComponent() {
+    public void gitbug1061_NullableComponent() {
         helpEsc("tt.N", """
                 package tt;
                 public class N {

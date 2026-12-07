@@ -22,7 +22,7 @@ public class InitOptionsClassPathTest extends ProtocolTestBase {
     public TemporaryFolder tmp = new TemporaryFolder();
 
     @Test
-    public void classPathFromInitializationOptionsIsUsed() throws Exception {
+    public void gitbug1089_classPathFromInitializationOptionsIsUsed() throws Exception {
         // A compiled library class, reachable only through the class path.
         File libSrc = tmp.newFolder("libsrc");
         File libClasses = tmp.newFolder("libclasses");

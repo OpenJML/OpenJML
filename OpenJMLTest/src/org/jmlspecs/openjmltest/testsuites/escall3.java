@@ -774,7 +774,7 @@ public class escall3 extends EscBase {
 
     // #1101: a \let initializer may use ghost fields
     @Test
-    public void testLetGhost() {
+    public void gitbug1101_LetGhost() {
         helpEsc("tt.TestJava",
                 """
                 package tt;
