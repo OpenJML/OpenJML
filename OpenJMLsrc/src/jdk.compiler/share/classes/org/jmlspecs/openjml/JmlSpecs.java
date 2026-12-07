@@ -737,15 +737,16 @@ public class JmlSpecs {
     /** Enters into an enum the model field _JMLvalues, an array of its constants (the contents of values()),
      *  for use in specifications; ESC assumes its contents as axioms (#1126). Done here, for every enum,
      *  so that an enum known only from its class file has it too. Not when class files are written, which
-     *  would include the field. */
+     *  would include the field. Uses flags_field and members_field: completing the class here, while
+     *  classes are being entered, would be premature. */
     public void addEnumValuesField(ClassSymbol csym) {
-        if (!csym.isEnum() || !(utils.esc || utils.infer || utils.check)) return;
+        if ((csym.flags_field & Flags.ENUM) == 0 || csym.members_field == null || !(utils.esc || utils.infer || utils.check)) return;
         Name n = names.fromString(Strings.enumValuesField);
-        if (csym.members().findFirst(n) != null) return;
+        if (csym.members_field.findFirst(n) != null) return;
         Type t = new Type.ArrayType(csym.type, Symtab.instance(context).arrayClass);
         var decl = (JmlVariableDecl)JmlTreeUtils.instance(context).makeVarDef(t, n, csym, Flags.PUBLIC|Flags.STATIC|Flags.FINAL|Utils.JMLBIT, Position.NOPOS);
         addModifier(Position.NOPOS, Modifiers.MODEL, decl.mods);
-        csym.members().enter(decl.sym);
+        csym.members_field.enter(decl.sym);
         putSpecs(decl.sym, new FieldSpecs(decl));
         setStatus(decl.sym, SpecsStatus.SPECS_ATTR); // nothing to attribute
     }
