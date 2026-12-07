@@ -3514,13 +3514,21 @@ public class SMTTranslator extends JmlTreeScanner {
         return null;
     }
 
-    /** The method of which sym is the logical function (with the same arguments), else sym. A call of a logical
-     * function (e.g. in a quantifier) of a method that fpPredicate or fprMethod knows is then translated exactly, as
-     * a direct call is (#1209); for the raw-bits methods this also keeps every NaN from having the same bits (see
-     * fpBits, FpRealModel.rawBits). */
+    /** The method of which sym is the logical function (with the same arguments), if that method is one of the
+     * classification predicates or raw-bits methods of Float or Double; otherwise sym. A call of the logical function
+     * (e.g. in a quantifier) is then translated exactly, as a direct call is (#1209); for the raw-bits methods this
+     * also keeps every NaN from having the same bits (see fpBits, FpRealModel.rawBits). Not the Math methods: their
+     * axioms, made exact, overwhelm the solver. */
     protected Symbol fpCallee(Symbol sym, List<IExpr> args) {
         Symbol.MethodSymbol orig = treeutils.calleeOriginals.get(sym);
-        return orig == null || orig.params().size() != args.size() ? sym : orig;
+        if (orig == null || orig.params().size() != args.size()) return sym;
+        String owner = orig.owner.getQualifiedName().toString();
+        if (!owner.equals("java.lang.Float") && !owner.equals("java.lang.Double")) return sym;
+        return switch (orig.name.toString()) {
+            case "isNaN", "isInfinite", "isFinite", "isPositiveZero", "isNegativeZero",
+                 "floatToRawIntBits", "doubleToRawLongBits" -> orig;
+            default -> sym;
+        };
     }
 
     /** The bit pattern of the float or double (type t) value e, as Double.doubleToRawLongBits and
