@@ -47,13 +47,17 @@ public class SignalsClauseExtension extends JmlExtension {
             Name ident = null;
             int rpos = pp;
             if (parser.token().kind != LPAREN) {
+                // throws P; or throws; -- the exception type is java.lang.Exception, referred to as \exception
                 int pos = parser.pos();
                 Maker M = parser.maker().at(pos);
-                parser.syntaxError(pos, null, "jml.expected.lparen.signals");
                 t = parser.to(M.Ident(parser.names.fromString("java")));
                 t = parser.to(M.Select(t, parser.names.fromString("lang")));
                 t = parser.to(M.Select(t, parser.names.fromString("Exception")));
-                e = parser.parseExpression();
+                if (parser.token().kind == SEMI || parser.isEndJml()) {
+                    e = parser.toP(parser.maker().at(pos).Literal(TypeTag.BOOLEAN, 1));
+                } else {
+                    e = parser.parseExpression();
+                }
             } else {
                 parser.nextToken();
                 // Get type

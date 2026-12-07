@@ -9,4 +9,7 @@ Starting proof of TestLong.escBits(long) with prover !!!!
 Note: Using bit-vector arithmetic
 Feasibility check - at implicit return : OK
 Completed proof of TestLong.escBits(long) with prover !!!! - no warnings
+Starting proof of TestLong.compare() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLong.compare() with prover !!!! - no warnings
 Completed proving methods in TestLong

@@ -401,6 +401,10 @@ public class JmlPretty extends Pretty implements IJmlVisitor {
         try {
             print(useCanonicalName ? that.clauseKind.keyword() : that.keyword);
             print(" ");
+            if (that.label != null) {
+                print(that.label.name);
+                print(": ");
+            }
             printExpr(that.expression);  // noPrec
             if (that.exception != null) {
                 print(" else ");
@@ -498,7 +502,8 @@ public class JmlPretty extends Pretty implements IJmlVisitor {
 
     public void visitJmlMethodClauseSignals(JmlMethodClauseSignals that) {
         try {
-            print(useCanonicalName ? that.clauseKind.keyword() : that.keyword);
+            // throws, as written, is kept: it is the preferred synonym of signals
+            print(useCanonicalName && !"throws".equals(that.keyword) ? that.clauseKind.keyword() : that.keyword);
             print(" (");
             if (that.vardef != null) {
                 that.vardef.vartype.accept(this);
@@ -516,11 +521,15 @@ public class JmlPretty extends Pretty implements IJmlVisitor {
         } catch (IOException e) { perr(that,e); }
     }
 
+    /** Printed before the specification cases of a refining statement */
+    private String specsPrefix = null;
+
     public void visitJmlMethodSpecs(JmlMethodSpecs that) {
         if (that.invariants != null) that.invariants.accept(this);
         if (that.cases.isEmpty()) return;
         try {
             if (useJMLComments) { align(); print("/*@"); println(); }
+            if (specsPrefix != null) { align(); print(specsPrefix); println(); specsPrefix = null; }
             boolean first = true;
             for (JmlSpecificationCase c: that.cases) {
                 if (first) first = false;
@@ -761,7 +770,19 @@ public class JmlPretty extends Pretty implements IJmlVisitor {
     }
 
     public void visitJmlStatementSpec(JmlStatementSpec that) {
-        that.statementSpecs.accept(this);  // FIXME - need to print exports
+        String saved = specsPrefix;
+        StringBuilder sb = new StringBuilder("refining");
+        if (that.exports != null && !that.exports.isEmpty()) {
+            sb.append(": ");
+            sb.append(String.join(", ", that.exports.stream().map(id -> id.name.toString()).toList()));
+            sb.append(";");
+        }
+        specsPrefix = sb.toString();
+        try {
+            that.statementSpecs.accept(this);
+        } finally {
+            specsPrefix = saved;
+        }
         if (that.statements != null) {
             try {
                 printStats(that.statements);
@@ -1210,49 +1231,54 @@ public class JmlPretty extends Pretty implements IJmlVisitor {
         } catch (IOException e) { perr(that,e); }
     }
 
+    /** True while printing inside a choose or repeat that is in a JML block comment,
+     *  where a ghost declaration must not begin with //@ */
+    private boolean inJmlBlockComment = false;
+
+    /** Prints a choose or repeat statement, one alternative per line (#868) */
     public void visitJmlChoose(JmlChoose that) {
-        try { // FIXME - this needs testing
-            align();
-            boolean save = useJMLComments;
-            if (useJMLComments) print ("/*@ ");
+        boolean saveComments = useJMLComments;
+        boolean saveInBlock = inJmlBlockComment;
+        try {
+            printStatementSpecs(that.loopSpecs);
+            if (useJMLComments) {
+                print("/*@ ");
+                inJmlBlockComment = true;
+            }
             useJMLComments = false;
             print(that.keyword);
-            print("{");
+            print(" {");
             println();
             indent();
-            var iter = that.orBlocks.iterator();
-            align();
-            var item = iter.next();
-            item.guard.accept(this);
-            print(" -> ");
-            item.action.accept(this);
-            while (iter.hasNext()) {
-                println();
+            boolean first = true;
+            for (var item: that.orBlocks) {
                 align();
-                print("or");
+                if (!first) print("or ");
+                first = false;
+                if (item.guard != null) {
+                    printExpr(item.guard);
+                    print(" ");
+                }
+                print("-> ");
+                printStat(item.action);
                 println();
-                align();
-                item = iter.next();
-                item.guard.accept(this);
-                print(" -> ");
-                item.action.accept(this);
             }
-            println();
-            align();
             if (that.elseBlock != null) {
-                print("else");
-                println();
                 align();
-                that.elseBlock.accept(this);
+                print("else ");
+                printStat(that.elseBlock);
+                println();
             }
+            undent();
             align();
             print("}");
-            if (save) print (" */");
-            useJMLComments = save;
-            println();
-            undent();
-
-        } catch (IOException e) { perr(that,e); }
+            if (saveComments) print("*/");
+        } catch (IOException e) {
+            perr(that,e);
+        } finally {
+            useJMLComments = saveComments;
+            inJmlBlockComment = saveInBlock;
+        }
     }
 
     // FIXME - clean this up
@@ -1460,7 +1486,7 @@ public class JmlPretty extends Pretty implements IJmlVisitor {
         try {
             boolean wasInJmlDecl = inJmlDecl;
             if (isJML(that.mods)) {
-                print("//@ ");
+                if (!inJmlBlockComment) print("//@ ");
                 inJmlDecl = true;
             }
             try {

@@ -20,6 +20,10 @@ name: Nightly test of OpenJML
 
 on:
   workflow_dispatch:
+    inputs:
+      specs-branch:
+        description: 'Specs branch, if not the same-named branch (e.g. dev-21 for a CI-only OpenJML branch)'
+        default: ''
   push:
     branches: [ dev-21 ]
 #  schedule:
@@ -66,6 +70,7 @@ jobs:
       uses: ./ACTIONS/.github/actions/openjml-checkout/
       with:
         branch: ${{ github.ref_name }}
+        specs-branch: ${{ inputs.specs-branch }}
         os-label: ${{ matrix.label }}
     - name: Build OpenJML and upload artifact
       uses: ./ACTIONS/.github/actions/openjml-build/
@@ -102,6 +107,7 @@ jobs:
       uses: ./ACTIONS/.github/actions/openjml-checkout/
       with:
         branch: ${{ github.ref_name }}
+        specs-branch: ${{ inputs.specs-branch }}
         os-label: ${{ matrix.label }}
 
     #- name: Build OpenJML  ## uncomment (and remove Download step) to revert to self-contained
@@ -180,6 +186,7 @@ jobs:
       uses: ./ACTIONS/.github/actions/openjml-checkout/
       with:
         branch: ${{ github.ref_name }}
+        specs-branch: ${{ inputs.specs-branch }}
         os-label: ${{ matrix.label }}
     #- name: Build OpenJML  ## uncomment (and remove Download step) to revert to self-contained
     #  uses: ./ACTIONS/.github/actions/openjml-build/
@@ -191,6 +198,9 @@ jobs:
     - name: Run unit tests
       run: |
         cd OpenJML/OpenJMLTest
+        ## One test JVM per core: more jobs than cores slow proofs into solver timeouts
+        export JOBS=$(getconf _NPROCESSORS_ONLN)
+        echo "JOBS=$JOBS; memory: $( (free -h 2>/dev/null || sysctl -n hw.memsize) | head -2 | tr '\n' ' ')"
         PATH="$(cd ../OpenJMLsrc && pwd):$PATH" START=1 LINES=40 make unittests-par
 
     ## Reports the failed tests in this job's log and uploads the test logs, whether or not the tests passed
@@ -227,6 +237,7 @@ jobs:
       uses: ./ACTIONS/.github/actions/openjml-checkout/
       with:
         branch: ${{ github.ref_name }}
+        specs-branch: ${{ inputs.specs-branch }}
         os-label: ${{ matrix.label }}
     #- name: Build OpenJML  ## uncomment (and remove Download step) to revert to self-contained
     #  uses: ./ACTIONS/.github/actions/openjml-build/
@@ -238,6 +249,9 @@ jobs:
     - name: Run unit tests
       run: |
         cd OpenJML/OpenJMLTest
+        ## One test JVM per core: more jobs than cores slow proofs into solver timeouts
+        export JOBS=$(getconf _NPROCESSORS_ONLN)
+        echo "JOBS=$JOBS; memory: $( (free -h 2>/dev/null || sysctl -n hw.memsize) | head -2 | tr '\n' ' ')"
         PATH="$(cd ../OpenJMLsrc && pwd):$PATH" START=41 LINES=30 make unittests-par
 
     ## Reports the failed tests in this job's log and uploads the test logs, whether or not the tests passed
@@ -274,6 +288,7 @@ jobs:
       uses: ./ACTIONS/.github/actions/openjml-checkout/
       with:
         branch: ${{ github.ref_name }}
+        specs-branch: ${{ inputs.specs-branch }}
         os-label: ${{ matrix.label }}
     #- name: Build OpenJML  ## uncomment (and remove Download step) to revert to self-contained
     #  uses: ./ACTIONS/.github/actions/openjml-build/
@@ -285,6 +300,9 @@ jobs:
     - name: Run unit tests
       run: |
         cd OpenJML/OpenJMLTest
+        ## One test JVM per core: more jobs than cores slow proofs into solver timeouts
+        export JOBS=$(getconf _NPROCESSORS_ONLN)
+        echo "JOBS=$JOBS; memory: $( (free -h 2>/dev/null || sysctl -n hw.memsize) | head -2 | tr '\n' ' ')"
         PATH="$(cd ../OpenJMLsrc && pwd):$PATH" START=71 LINES=60 make unittests-par
 
     ## Reports the failed tests in this job's log and uploads the test logs, whether or not the tests passed

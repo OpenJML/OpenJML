@@ -771,7 +771,33 @@ public class escall3 extends EscBase {
                 ,"/tt/TestJava.java:7: verify: Associated declaration: /tt/TestJava.java:9:",7
                 );
     }
-    
+
+    // #1101: a \let initializer may use ghost fields
+    @Test
+    public void gitbug1101_LetGhost() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  //@ ghost public int g;
+                  //@ ensures (\\let int k = g; \\result == k);
+                  public int m1(int i) {
+                     //@ set g = i;
+                     //@ assert (\\let int j = this.g; j == i);
+                     return i;
+                  }
+                  //@ ensures (\\let int k = g; \\result == k);
+                  public int m1bad(int i) {
+                     //@ set g = 1;
+                     return 0;
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:13: verify: The prover cannot establish an assertion (Postcondition: /tt/TestJava.java:10:) in method m1bad",6
+                ,"/tt/TestJava.java:10: verify: Associated declaration: /tt/TestJava.java:13:",7
+                );
+    }
+
 // TODO - are these tests duplicated elsewhere?
     
     
@@ -2013,6 +2039,40 @@ public class escall3 extends EscBase {
                 ,seq("/RET.java:22: verify: The prover cannot establish an assertion (Assert) in method z",11)
                 ,seq("/RET.java:24: verify: The prover cannot establish an assertion (Assert) in method z",11)
                 )
+        );
+    }
+
+    @Test
+    public void testVarargsArrayLength() {
+        // Lengths of \array.of and \seq.of results come from their specs; a varargs method
+        // returning \array whose spec says nothing about the length must not be given one (#1190)
+        helpEsc("VA",
+            """
+            public class VA {
+                //@ requires arr.length == 4;
+                public void m(Integer a, Integer b, Integer[] arr) {
+                    //@ ghost \\array<Integer> e = \\array.<Integer>of();
+                    //@ check e.length == 0;
+                    //@ ghost \\array<Integer> x = \\array.<Integer>of(a, b, a);
+                    //@ check x.length == 3;
+                    //@ check x[1] == b;
+                    //@ ghost \\array<Integer> xa = \\array.<Integer>of(arr);
+                    //@ check xa.length == 4;
+                    //@ ghost \\seq<Integer> s = \\seq.<Integer>of(a, b);
+                    //@ check s.length == 2;
+                    //@ ghost \\seq<Integer> sa = \\seq.<Integer>of(arr);
+                    //@ check sa.length == 4;
+                    //@ ghost \\array<Integer> y = f(a, b);
+                    //@ check y.length == 2; // FAILS - f's spec says nothing about the length
+                }
+
+                //@ public normal_behavior
+                //@   ensures true;
+                //@ pure helper
+                //@ model public static \\array<Integer> f(Integer ... v);
+            }
+            """
+            ,"/VA.java:16: verify: The prover cannot establish an assertion (Assert) in method m", 13
         );
     }
 }

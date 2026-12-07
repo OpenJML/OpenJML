@@ -407,7 +407,7 @@ public class JmlSpecs {
         for (int i = 0; i<specsPathArray.length; i++) {
             String s = specsPathArray[i];
             if (s == null || s.length() == 0) continue;
-            todo.add(s);
+            todo.add(Utils.toNativePath(s));
         }
         String dir;
         boolean checkDirectories = WarningCategory.isNotQuiet(context, WarningCategory.MISSING_SPECS_PATH);
@@ -432,7 +432,9 @@ public class JmlSpecs {
                     if (dirs != null) pushback(dirs,todo);
                     else {
                         if (!appendInternalSpecs(verbose,getSpecsPath())) {
-                            utils.warning("jml.no.internal.specs");
+                            // javac run directly rather than through the openjml script, which sets OPENJML_INSTALL
+                            if (Main.javacLauncher && Main.install == null) utils.error("jml.javac.not.openjml");
+                            else utils.warning("jml.no.internal.specs");
                         }
                     }
                 }
@@ -682,6 +684,7 @@ public class JmlSpecs {
             ts = new TypeSpecs(classSym, null, (JmlModifiers)JmlTree.Maker.instance(context).Modifiers(classSym.flags()), null);
             utils.note(true,"      inserting default class specs for " + classSym.flatname);
             specsTypes.put(classSym,  ts);
+            addEnumValuesField(classSym);
         }
         return ts;
     }
@@ -722,14 +725,32 @@ public class JmlSpecs {
      * @param spec the specs to associate with the type
      */
     public void putSpecs(ClassSymbol type, TypeSpecs spec) {
-        if (utils.verbose()) Utils.debugOut().println("PUTSPECS " + type + " " + type.hashCode() +  " " + spec);
+        //if (utils.verbose()) Utils.debugOut().println("PUTSPECS " + type + " " + type.hashCode() +  " " + spec);
         //if (type.toString().contains("Shape")) { System.out.println("PUTSPECS " + type + " " + type.hashCode() +  " " + spec); Utils.dumpStack(); }
         spec.csymbol = type;
         specsTypes.put(type,spec);
         setStatus(type, SpecsStatus.SPECS_LOADED);
+        addEnumValuesField(type);
         if (utils.verbose()) utils.note("      Saving class specs for " + type + " " + type.flatname + (spec.specDecl == null ? " (null declaration)": " (non-null declaration)"));
     }
     
+    /** Enters into an enum the model field _JMLvalues, an array of its constants (the contents of values()),
+     *  for use in specifications; ESC assumes its contents as axioms (#1126). Done here, for every enum,
+     *  so that an enum known only from its class file has it too. Not when class files are written, which
+     *  would include the field. Uses flags_field and members_field: completing the class here, while
+     *  classes are being entered, would be premature. */
+    public void addEnumValuesField(ClassSymbol csym) {
+        if ((csym.flags_field & Flags.ENUM) == 0 || csym.members_field == null || !(utils.esc || utils.infer || utils.check)) return;
+        Name n = names.fromString(Strings.enumValuesField);
+        if (csym.members_field.findFirst(n) != null) return;
+        Type t = new Type.ArrayType(csym.type, Symtab.instance(context).arrayClass);
+        var decl = (JmlVariableDecl)JmlTreeUtils.instance(context).makeVarDef(t, n, csym, Flags.PUBLIC|Flags.STATIC|Flags.FINAL|Utils.JMLBIT, Position.NOPOS);
+        addModifier(Position.NOPOS, Modifiers.MODEL, decl.mods);
+        csym.members_field.enter(decl.sym);
+        putSpecs(decl.sym, new FieldSpecs(decl));
+        setStatus(decl.sym, SpecsStatus.SPECS_ATTR); // nothing to attribute
+    }
+
     public void removeSpecs(ClassSymbol type) {
         specsTypes.remove(type);
     }
@@ -1007,7 +1028,7 @@ public class JmlSpecs {
     // TODO - document
     public MethodSpecs defaultSpecs(/*@ nullable */ JmlMethodDecl decl, MethodSymbol sym, int pos) {
         // decl can be null in the case of Enum.values(), and others
-        JmlTree.Maker M = JmlTree.Maker.instance(context);
+        JmlTree.Maker M = JmlTree.Maker.fixedPosInstance(context);
         Symtab syms = Symtab.instance(context);
         JmlTreeUtils treeutils = JmlTreeUtils.instance(context);
         JmlMethodSpecs ms = M.at(pos).JmlMethodSpecs(com.sun.tools.javac.util.List.<JmlSpecificationCase>nil());
@@ -1109,7 +1130,7 @@ public class JmlSpecs {
                 Symbol field = sym.owner.members().findFirst(sym.name, s->!(s instanceof MethodSymbol));
                 if (field != null) {
                     var cspecs = getAttrSpecs((ClassSymbol)sym.owner);
-                    var thissym = cspecs.javaDecl.thisSymbol;
+                    var thissym = cspecs.javaDecl == null ? null : cspecs.javaDecl.thisSymbol; // null for a binary record (#1144)
                     ListBuffer<JmlMethodClause> clauses = new ListBuffer<>();
                     if (utils.esc) { 
                         // Note: This code is executed before the record class is attributed and thissym computed and stored
@@ -1160,37 +1181,31 @@ public class JmlSpecs {
             if (sym.name.equals(names.values)) {
                 clauses = com.sun.tools.javac.util.List.<JmlMethodClause>nil();
 
-                // Default specs for the values() method of an Enum
+                // Default specs for the values() method of an Enum: a new array of the constants (#1126)
                 // public behavior
-                //    [requires true;]
-                //    ensures \result == <Enum>._JMLvalues;
-                //    assignable \nothing;
-                //    accessible \nothing;
-                //    signals() false;
-                //    ensures \result != null;
-                //    ensures \result.length == <number of elements in enum>
-                //    for the ith enum item    ensures _JMLvalues[i] == item   // TODO
-                
-                Name nv = names.fromString("_JMLvalues");
-                JCFieldAccess valf = treeutils.makeSelect(pos, treeutils.makeIdent(pos, sym.owner), nv);
-                valf.type = res.type;
-                for (Symbol s: sym.owner.getEnclosedElements()) {
-                    if (s.name == nv) {
-                        valf.sym = s;
-                    }
-                }
+                //    ensures \result != null && \fresh(\result);
+                //    ensures \result.length == <number of constants>;
+                //    ensures \result[k] == <the k-th constant>;   for each k
+                //    assignable \nothing; accessible \nothing; signals () false;
                 JCExpression fa = treeutils.makeArrayLength(pos, res); // \result.length
                 JCBinary len = M.at(pos).Binary(JCTree.Tag.EQ, fa, treeutils.makeIntLiteral(pos,count).setType(syms.intType));
                 len.operator = treeutils.inteqSymbol;
                 len.setType(syms.booleanType);  // len: // \result.length == [[count]]
                 JmlMethodClauseExpr enn = new JmlTree.JmlMethodClauseExpr(pos, ensuresID, ensuresClauseKind,len); // ensures \result.length == [[count]]
-                JCExpression val = treeutils.makeEqObject(pos, res, valf);
-                // ensures \result == <Enum>._JMLvalues;
-                JmlMethodClause cval = M.at(pos).JmlMethodClauseExpr(ensuresID, ensuresClauseKind,val);
-                clauses = com.sun.tools.javac.util.List.<JmlMethodClause>of(en,enn,clp,clpa,sig,cval);
-                // FIXME - need to add a helper, pure annotation
+                JCExpression fresh = treeutils.makeJmlMethodInvocation(new com.sun.tools.javac.util.JCDiagnostic.SimpleDiagnosticPosition(pos), org.jmlspecs.openjml.ext.MiscExpressions.freshKind, syms.booleanType, res);
+                var cl = new ListBuffer<JmlMethodClause>();
+                cl.add(en); cl.add(enn); cl.add(clp); cl.add(clpa); cl.add(sig);
+                cl.add(M.at(pos).JmlMethodClauseExpr(ensuresID, ensuresClauseKind, fresh));
+                int k = 0;
+                for (Symbol s: elems) if ((s.flags() & Flags.ENUM) != 0 && s instanceof VarSymbol) {
+                    JCExpression elem = treeutils.makeArrayElement(pos, res, treeutils.makeIntLiteral(pos, k++));
+                    JCExpression c = treeutils.makeSelect(pos, treeutils.makeType(pos, sym.owner.type), s);
+                    cl.add(M.at(pos).JmlMethodClauseExpr(ensuresID, ensuresClauseKind, treeutils.makeEqObject(pos, elem, c)));
+                }
+                clauses = cl.toList();
+                // pure, not spec_pure: the result is a new array
                 var mdef = (JmlMethodDecl)M.at(pos).MethodDef(sym,null);
-                addModifier(pos, Modifiers.SPEC_PURE, mdef.mods);
+                addModifier(pos, Modifiers.PURE, mdef.mods);
                 addModifier(pos, Modifiers.HELPER, mdef.mods);
                 addModifier(pos, Modifiers.NON_NULL, mdef.mods);
                 mspecs.specDecl = mdef;
@@ -1248,7 +1263,7 @@ public class JmlSpecs {
             JmlSpecificationCase cs = M.at(pos).JmlSpecificationCase( csm, false, MethodSimpleClauseExtensions.behaviorClause,null,clauses,null);
             mspecs.cases.cases = com.sun.tools.javac.util.List.<JmlSpecificationCase>of(cs);
             //System.out.println("ADDING SPEC_PURE " + sym.owner + " " + sym + " " + (decl!=null));
-            addModifier(pos, Modifiers.SPEC_PURE, mspecs.mods);
+            addModifier(pos, sym.name.equals(names.values) ? Modifiers.PURE : Modifiers.SPEC_PURE, mspecs.mods);
 //            if (sym.name.equals(names.valueOf)) {
 //                System.out.println("VALUEOF MSPECS " + mspecs);
 //                System.out.println("VALUEOF DECL " + mspecs.specDecl);
@@ -2283,6 +2298,10 @@ public class JmlSpecs {
         
         //@ nullable
         public JmlVariableDecl decl; // The textual origin of the field specifications, if any
+
+        /** RAC: whether this ghost field's initializer translates; null until first tried (#1203) */
+        //@ nullable
+        public Boolean racInitTranslates;
         
         // FIXME - should this be initialized with the specsDecl? and are the clauses already present?
         /** Creates a FieldSpecs object initialized with only the given modifiers */

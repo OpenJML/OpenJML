@@ -960,6 +960,83 @@ public class racnew3 extends RacBase {
                 );
     }
 
+    // Exceptions from close calls are added as suppressed exceptions of the primary exception (#489)
+    @Test public void testTryResourcesSuppressed() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    public static class RR implements AutoCloseable {
+                       public final String name;
+                       public RR(String name) { this.name = name; }
+                       public void close() { throw new IllegalStateException(name); }
+                    }
+                  static void report(String m, RuntimeException e) {
+                    String s = m + " " + e.getMessage() + ":";
+                    for (Throwable t: e.getSuppressed()) s = s + " " + t.getMessage();
+                    System.out.println(s);
+                  }
+                  public static void main(String ... args) {
+                    try (RR r1 = new RR("c1"); RR r2 = new RR("c2")) {
+                       throw new IllegalArgumentException("body");
+                    } catch (RuntimeException e) { report("bodyThrows", e); }
+                    try (RR r1 = new RR("c1"); RR r2 = new RR("c2")) {
+                    } catch (RuntimeException e) { report("bodyNormal", e); }
+                  }
+                }
+                """
+                ,"bodyThrows body: c2 c1"
+                ,"bodyNormal c2: c1"
+                );
+    }
+
+    // A null resource is not closed and is not a JML error: resource variables are nullable by default (#489)
+    @Test public void testTryResourcesNull() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    public static class RR implements AutoCloseable {
+                       public void close() { System.out.println("close"); }
+                    }
+                  public static void main(String ... args) {
+                    try (RR r = null) { System.out.println("body"); }
+                  }
+                }
+                """
+                ,"body"
+                );
+    }
+
+    // An expression resource is evaluated once, on entry: the qualified object is the one closed,
+    // and a null qualifier throws before the body runs (#489)
+    @Test public void testTryResourcesQualifiedField() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    public static class RR implements AutoCloseable {
+                       public final String n;
+                       public RR(String n) { this.n = n; }
+                       public void close() { System.out.println("close " + n); }
+                    }
+                  public final RR f;
+                  public TestJava(String n) { f = new RR(n); }
+                  public void m(TestJava o) { try (o.f) { System.out.println("body"); } }
+                  public static void s(/*@ nullable */ TestJava o) { try (o.f) { System.out.println("body"); } }
+                  public static void main(String ... args) {
+                    new TestJava("this").m(new TestJava("other"));
+                    try { s(null); } catch (NullPointerException e) { System.out.println("NPE"); }
+                  }
+                }
+                """
+                ,"body"
+                ,"close other"
+                ,"/tt/TestJava.java:11: JML A null object is dereferenced"
+                ,"NPE"
+                );
+    }
+
     @Test
     public void testInstanceOfA() {
         helpRacText("tt.TestJava",
@@ -1093,6 +1170,141 @@ public class racnew3 extends RacBase {
                 }
                 """
                 ,"/tt/TestJava.java:12: JML assertion is false"
+                );
+    }
+
+    // Static model imports are usable in JML under RAC (#848)
+    @Test public void testStaticModelImport() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                //@ model import static java.lang.Math.abs;
+                //@ model import static java.lang.Integer.*;
+                public class TestJava {
+                    public static void main(String... args) {
+                        //@ assert abs(-3) == 3;
+                        //@ assert MAX_VALUE > 0;
+                        //@ assert abs(-3) == 4;  // ERROR - line 8
+                    }
+                }
+                """
+                ,"/tt/TestJava.java:8: JML assertion is false"
+                );
+    }
+    // A working user-defined JML primitive type (#848): like \\bigint, its values are declared and computed, not
+    // allocated. RAC needs public static empty(), eq and ne.
+    @Test public void testUserPrimitive() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                import org.jmlspecs.lang.IJmlPrimitiveType;
+                //@ pure immutable
+                final class Money implements IJmlPrimitiveType {
+                    public final long cents;
+                    private Money(long cents) { this.cents = cents; }
+                    //@ ensures \\result.cents == c;
+                    public static Money of(long c) { return new Money(c); }
+                    public static Money empty() { return new Money(0); }
+                    public boolean eq(Money m) { return cents == m.cents; }
+                    public boolean ne(Money m) { return cents != m.cents; }
+                    //@ ensures \\result.cents == cents + m.cents;
+                    public Money plus(Money m) { return new Money(cents + m.cents); }
+                }
+                public class TestJava {
+                    public static void main(String... args) {
+                        //@ ghost Money a = Money.of(150), b = Money.of(250);
+                        //@ ghost Money sum = a.plus(b);
+                        //@ check sum == Money.of(400);
+                        //@ check sum != a;
+                        //@ check sum == a; // ERROR - line 21
+                        System.out.println("END");
+                    }
+                }
+                """
+                ,"/tt/TestJava.java:21: JML assertion is false"
+                ,"END"
+                );
+    }
+
+    // RAC of a user-defined JML primitive type without empty() (#848)
+    @Test public void testUserPrimitiveNoEmpty() {
+        expectedExit = 1;
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                import org.jmlspecs.lang.IJmlPrimitiveType;
+                //@ pure immutable
+                final class Money implements IJmlPrimitiveType {
+                    final long cents;
+                    public Money(long cents) { this.cents = cents; }
+                    public boolean eq(Money m) { return cents == m.cents; }
+                    public boolean ne(Money m) { return cents != m.cents; }
+                }
+                public class TestJava {
+                    public static void main(String... args) {
+                        Money a = new Money(150);
+                        //@ check a == a;
+                    }
+                }
+                """
+                ,"/tt/TestJava.java:12: error: RAC requires the JML primitive type tt.Money to declare public static tt.Money empty()",19
+                );
+    }
+
+    // RAC of a user-defined JML primitive type without eq and ne (#848)
+    @Test public void testUserPrimitiveNoEqNe() {
+        expectedExit = 1;
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                import org.jmlspecs.lang.IJmlPrimitiveType;
+                //@ pure immutable
+                final class Money implements IJmlPrimitiveType {
+                    final long cents;
+                    public Money(long cents) { this.cents = cents; }
+                    public static Money empty() { return new Money(0); }
+                }
+                public class TestJava {
+                    public static void main(String... args) {
+                        Money a = new Money(150);
+                        //@ check a == a;
+                        //@ check a != a;
+                    }
+                }
+                """
+                ,"/tt/TestJava.java:12: error: RAC requires the JML primitive type tt.Money to declare public boolean eq(tt.Money)",21
+                ,"/tt/TestJava.java:13: error: RAC requires the JML primitive type tt.Money to declare public boolean ne(tt.Money)",21
+                );
+    }
+
+    // RAC of a user-defined JML primitive type whose empty(), eq and ne are not public (#848)
+    @Test public void testUserPrimitiveNotPublic() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                import org.jmlspecs.lang.IJmlPrimitiveType;
+                //@ pure immutable
+                final class Money implements IJmlPrimitiveType {
+                    final long cents;
+                    public Money(long cents) { this.cents = cents; }
+                    static Money empty() { return new Money(0); }
+                    boolean eq(Money m) { return cents == m.cents; }
+                    boolean ne(Money m) { return cents != m.cents; }
+                }
+                public class TestJava {
+                    public static void main(String... args) {
+                        Money a = new Money(150);
+                        //@ check a == a;
+                        //@ check a != a; // ERROR - line 15
+                        System.out.println("END");
+                    }
+                }
+                """
+                ,"/tt/TestJava.java:13: warning: RAC expects tt.Money.empty() of a JML primitive type to be public",19
+                ,"/tt/TestJava.java:14: warning: RAC expects tt.Money.eq(tt.Money) of a JML primitive type to be public",21
+                ,"/tt/TestJava.java:15: warning: RAC expects tt.Money.ne(tt.Money) of a JML primitive type to be public",21
+                ,"/tt/TestJava.java:15: JML assertion is false"
+                ,"END"
                 );
     }
 }

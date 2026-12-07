@@ -45,8 +45,13 @@ public class WorkspaceFoldersTest extends ProtocolTestBase {
 
     private static final String FOLDER_A_URI  = "file:///tmp/wftest-folderA";
     private static final String FOLDER_B_URI  = "file:///tmp/wftest-folderB";
-    private static final String FOLDER_A_PATH = "/tmp/wftest-folderA";
-    private static final String FOLDER_B_PATH = "/tmp/wftest-folderB";
+    private static final String FOLDER_A_PATH = osPath(FOLDER_A_URI);
+    private static final String FOLDER_B_PATH = osPath(FOLDER_B_URI);
+
+    /** The server keeps workspace roots as OS paths (\\tmp\\x on Windows). */
+    private static String osPath(String uri) {
+        return java.nio.file.Path.of(java.net.URI.create(uri)).toString();
+    }
 
     @Before
     @Override

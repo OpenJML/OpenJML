@@ -248,6 +248,7 @@
                       "@id": "36",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "org.jmlspecs.openjml.JmlTree$JmlMatchExpression",
                       "@id": "37",
@@ -420,6 +421,7 @@
                       "@ref": "36",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "org.jmlspecs.openjml.JmlTree$JmlMatchExpression",
                       "@id": "55",

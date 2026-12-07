@@ -1,0 +1,20 @@
+public class P {
+    public final int v;
+    //@ public static invariant ONE != null && ONE.v == 1;
+
+    //@ public normal_behavior
+    //@   ensures ONE != null;
+    //@ static_initializer
+
+    public static final P ONE;
+
+    //@ private normal_behavior
+    //@   ensures this.v == v;
+    //@ pure
+    private P(int v);
+
+    //@ public normal_behavior
+    //@   ensures \result != null && \result.v == v;
+    //@ pure
+    public static P make(int v);
+}

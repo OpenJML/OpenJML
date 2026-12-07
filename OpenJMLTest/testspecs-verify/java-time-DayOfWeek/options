@@ -1,0 +1,2 @@
+--method=.*DayOfWeek\.(of|getValue|plus|minus)|.*DayOfWeek\.<clinit>
+--no-show-skipped

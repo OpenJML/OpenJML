@@ -506,7 +506,7 @@ public class racnewLoops extends RacBase {
     }
 
     /** A labeled continue out of a nested loop, and a labeled for loop (#1065) */
-    @Test public void testLabeledContinue() {
+    @Test public void gitbug1069_LabeledContinue() {
         helpRacText("tt.TestJava",
                 """
                 package tt;

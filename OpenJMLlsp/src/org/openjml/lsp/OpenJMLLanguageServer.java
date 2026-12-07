@@ -301,6 +301,11 @@ public class OpenJMLLanguageServer implements LanguageServer, LanguageClientAwar
         textDocumentService.awaitIdle(timeout, unit);
     }
 
+    /** Whether the ESC pool has terminated, so no proof is running or can start. For use in tests. */
+    public boolean isEscStopped() {
+        return globalSettings.escPool.isTerminated();
+    }
+
     @Override
     public void exit() {
         System.exit(exitCode);
@@ -350,12 +355,16 @@ public class OpenJMLLanguageServer implements LanguageServer, LanguageClientAwar
     private Object handleRunEsc(java.util.List<?> args) {
         String proj = cmdProject(args);
         List<String> paths = new java.util.ArrayList<>();
+        List<String> uris = new java.util.ArrayList<>();
         for (String p : cmdPaths(args)) {
             if (p == null || p.isEmpty()) continue;
-            if (p.startsWith("file://")) paths.add(p.substring("file://".length()));
-            else paths.add(p);
+            boolean isUri = p.startsWith("file://");
+            String path = isUri ? CheckRunner.uriToPath(p) : p;
+            if (path == null) path = p.substring("file://".length());
+            paths.add(path);
+            uris.add(isUri ? p : null);
         }
-        if (!paths.isEmpty()) textDocumentService.scheduleEscForPaths(paths, proj);
+        if (!paths.isEmpty()) textDocumentService.scheduleEscForPaths(paths, uris, proj);
         return null;
     }
 

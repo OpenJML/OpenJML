@@ -1,7 +1,6 @@
 
 TRACE of tt.TestJava.m1(int)
-/tt/TestJava.java:1: 	requires true; 
-			VALUE: true	 === true
+/tt/TestJava.java:3: 	Specification case: precondition true
 /tt/TestJava.java:4: 	int j = 5
 			VALUE: 5	 === 5
 			VALUE: j	 === 5

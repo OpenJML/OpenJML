@@ -1,4 +1,4 @@
-
+import org.jmlspecs.lang.IJmlPrimitiveType;
 //@ pure immutable nullable_by_default
 abstract class testtype implements IJmlPrimitiveType {
     

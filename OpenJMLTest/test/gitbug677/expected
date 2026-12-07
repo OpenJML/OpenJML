@@ -1,11 +1,32 @@
 Proving methods in CircleArea
-Skipping proof of CircleArea.CircleArea() (excluded by -method)
+Starting proof of CircleArea.CircleArea() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of CircleArea.CircleArea() with prover !!!! - no warnings
+Starting proof of CircleArea.lemma(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of CircleArea.lemma(int) with prover !!!! - no warnings
 Starting proof of CircleArea.calculateArea(int) with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of CircleArea.calculateArea(int) with prover !!!! - no warnings
+Starting proof of CircleArea.calculateAreaJava(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of CircleArea.calculateAreaJava(int) with prover !!!! - no warnings
+Starting proof of CircleArea.calculateAreaMath(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of CircleArea.calculateAreaMath(int) with prover !!!! - no warnings
 Completed proving methods in CircleArea
 Proving methods in CircleAreaNoWarning
-Skipping proof of CircleAreaNoWarning.CircleAreaNoWarning() (excluded by -method)
-Skipping proof of CircleAreaNoWarning.calculateAreaNoWarning(int) (excluded by -method)
+Starting proof of CircleAreaNoWarning.CircleAreaNoWarning() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of CircleAreaNoWarning.CircleAreaNoWarning() with prover !!!! - no warnings
+Starting proof of CircleAreaNoWarning.calculateAreaNoWarning(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of CircleAreaNoWarning.calculateAreaNoWarning(int) with prover !!!! - no warnings
 Completed proving methods in CircleAreaNoWarning

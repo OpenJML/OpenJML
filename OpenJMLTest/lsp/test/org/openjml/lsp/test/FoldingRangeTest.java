@@ -550,6 +550,26 @@ public class FoldingRangeTest {
     }
 
     @Test
+    public void testTextBlockWithEscapedQuotes() {
+        // An escaped \""" does not close the text block; escaped backslashes and a
+        // line continuation (backslash at end of line) keep the line count right.
+        String source =
+                "String s = \"\"\"\n" +       // line 0 -- opening """
+                "    a \\\"\"\" b\n" +        // line 1 -- escaped \"""
+                "    c \\\\ d\n" +            // line 2 -- escaped backslash
+                "    e \\\n" +                // line 3 -- line continuation
+                "    \"\"\";\n" +            // line 4 -- closing """
+                "//@ requires x > 0;\n" +   // line 5 -- JML
+                "//@ ensures true;\n";       // line 6
+        List<FoldingRange> fs = folds(source);
+        assertEquals(2, fs.size());
+        assertEquals(0, fs.get(0).getStartLine());
+        assertEquals(4, fs.get(0).getEndLine());
+        assertEquals(5, fs.get(1).getStartLine());
+        assertEquals(6, fs.get(1).getEndLine());
+    }
+
+    @Test
     public void testTextBlockAndJmlAreIndependentFolds() {
         // A text block and a JML block produce two independent folds.
         String source =

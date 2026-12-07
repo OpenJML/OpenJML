@@ -167,7 +167,7 @@ public abstract class RacBase extends JmlTestSuite {
             if (rac == null) rac = defrac;
             rac[rac.length-2] = destdir;
             rac[rac.length-1] = classname;
-            Process p = Runtime.getRuntime().exec(rac);
+            Process p = Runtime.getRuntime().exec(PerTestCoverage.withChildAgent(rac));
 
             outs = new StreamGobbler(p.getInputStream());
             errs = new StreamGobbler(p.getErrorStream());
@@ -356,7 +356,7 @@ public abstract class RacBase extends JmlTestSuite {
             if (runrac && ex == 0 && mainClassname != null) {
                 if (rac == null) rac = defrac;
                 rac[rac.length-1] = mainClassname;
-                Process p = Runtime.getRuntime().exec(rac);
+                Process p = Runtime.getRuntime().exec(PerTestCoverage.withChildAgent(rac));
 
                 out = new StreamGobbler(p.getInputStream());
                 err = new StreamGobbler(p.getErrorStream());

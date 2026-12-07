@@ -215,6 +215,7 @@
                       "@id": "32",
                       "primitive": "requires"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCIdent",
                       "@id": "33",
@@ -245,6 +246,7 @@
                       "@ref": "32",
                       "primitive": "requires"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCIdent",
                       "@id": "37",
@@ -565,6 +567,7 @@
                       "@id": "84",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCIdent",
                       "@id": "85",
@@ -739,6 +742,7 @@
                               "@ref": "84",
                               "primitive": "ensures"
                             },
+                            "label": null,
                             "expression": {
                               "@class": "com.sun.tools.javac.tree.JCTree$JCLiteral",
                               "@id": "100",
@@ -809,6 +813,7 @@
                               "@ref": "84",
                               "primitive": "ensures"
                             },
+                            "label": null,
                             "expression": {
                               "@class": "com.sun.tools.javac.tree.JCTree$JCLiteral",
                               "@id": "106",

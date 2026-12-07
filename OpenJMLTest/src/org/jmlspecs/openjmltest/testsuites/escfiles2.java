@@ -116,6 +116,11 @@ public class escfiles2 extends EscBaseFiles {
     public void gitbug766() {
         helpEscSimple();
     }
+
+    @Test
+    public void gitbug766a() {
+        helpEscSimple();
+    }
     
     @Test
     public void gitbug777() {
@@ -147,9 +152,10 @@ public class escfiles2 extends EscBaseFiles {
         helpEscSimple();
     }
     
+    // An out-of-range cast in a static constant initializer, checked in <clinit> (#861, #1152)
     @Test
     public void gitbug861() {
-        helpEscSimple();
+        helpEscSimple("--code-math=safe");
     }
     
     @Test

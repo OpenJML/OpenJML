@@ -1,0 +1,46 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - after static initialization : OK
+Feasibility check - after static initial state assumption : OK
+Feasibility check - after inherited fields : OK
+Feasibility check - after allocation assumption : OK
+Feasibility check - after invariants for receiver of TestJava() : OK
+Feasibility check - end of preconditions : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - at implicit return : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.ma(Object) with prover !!!!
+Feasibility check - after static initialization : OK
+Feasibility check - after field assumption: java.lang.Object toStringModeled : OK
+Feasibility check - after field assumption: java.lang.Object theHashCode : OK
+Feasibility check - after field assumption: java.lang.Object uniqueHash : OK
+Feasibility check - after field assumption: java.lang.Object __owner : OK
+Feasibility check - after field assumption: java.lang.Object chars : OK
+Feasibility check - after field assumption: java.lang.Object modelString : OK
+Feasibility check - after inherited fields : OK
+Feasibility check - after field ma(java.lang.Object).o : OK
+Feasibility check - after allocation assumption : OK
+Feasibility check - after invariants for receiver of ma(java.lang.Object) : OK
+Feasibility check - after invariants for ma(java.lang.Object).o (java.lang.Object) : OK
+Feasibility check - end of preconditions : OK
+Feasibility check - after explicit assume statement : infeasible
+test/gitbug1194/TestJava.java:5: verify: There is no feasible path to program point after explicit assume statement in method TestJava.ma(java.lang.Object)
+    //@ assume \typeof(this) == \type(Object);
+        ^
+Feasibility check - before explicit assert statement : infeasible
+test/gitbug1194/TestJava.java:6: verify: There is no feasible path to program point before explicit assert statement in method TestJava.ma(java.lang.Object)
+    //@ assert false;
+        ^
+Feasibility check - at implicit return : infeasible
+test/gitbug1194/TestJava.java:7: verify: There is no feasible path to program point at implicit return in method TestJava.ma(java.lang.Object)
+  }
+  ^
+Feasibility check - at program exit : infeasible
+test/gitbug1194/TestJava.java:7: verify: There is no feasible path to program point at program exit in method TestJava.ma(java.lang.Object)
+  }
+  ^
+Completed proof of TestJava.ma(Object) with prover !!!! - INFEASIBLE
+Completed proving methods in TestJava
+4 verification failures

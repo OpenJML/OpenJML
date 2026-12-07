@@ -2225,7 +2225,7 @@ public class escnew3 extends EscBase {
 
     /** An object of a class type is not an array, so Object.clone's array cases do not apply to an override (#743) */
     @Test
-    public void testCloneOverrideNotArray() {
+    public void gitbug743_CloneOverrideNotArray() {
         helpEsc("tt.TestJava",
                 """
                 package tt;
@@ -2252,7 +2252,7 @@ public class escnew3 extends EscBase {
     /** Code after a loop is checked even if the loop body ends in a return, and a loop exited by a labeled break
      *  can complete normally (#1058) */
     @Test
-    public void testCodeAfterLoopChecked() {
+    public void gitbug1058_CodeAfterLoopChecked() {
         helpEsc("tt.TestJava",
                 """
                 package tt;
@@ -2290,7 +2290,7 @@ public class escnew3 extends EscBase {
     /** A signals_only clause naming NullPointerException does not make the field assumptions made before the body
      *  throw outside the method's try statement (#1056) */
     @Test
-    public void testSignalsOnlyFieldAssumptions() {
+    public void gitbug1056_SignalsOnlyFieldAssumptions() {
         helpEsc("tt.TestJava",
                 """
                 package tt;
@@ -2407,7 +2407,7 @@ public class escnew3 extends EscBase {
                   public void m(long[] a) { int n = a.length; }
                 }
                 """
-                ,"/$A/tt/TestJava.jml:3: warning: the annotation /*@ nullable */ is in the wrong position: the element type long cannot take it; it is used as if written on the array type: long /*@ nullable */ []", 19
+                ,"/$A/tt/TestJava.jml:3: warning: the annotation @Nullable is in the wrong position: the element type long cannot take it; it is used as if written on the array type: long @Nullable []", 19
                 ,"/$A/tt/TestJava.jml:4: warning: the annotation /*@ nullable */ is in the wrong position: the element type long cannot take it; it is used as if written on the array type: long /*@ nullable */ []", 21
                 ,"/tt/TestJava.java:3: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method TestJava", 40
                 ,"/tt/TestJava.java:4: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method m", 38
@@ -2416,7 +2416,7 @@ public class escnew3 extends EscBase {
 
     /** A labeled continue out of a nested loop runs the step of the labeled loop (#1065) */
     @Test
-    public void testLabeledContinue() {
+    public void gitbug1069_LabeledContinue() {
         helpEsc("tt.TestJava",
                 """
                 package tt;

@@ -63,6 +63,14 @@ else
 endif
 topdir := $(strip $(patsubst %/, %, $(dir $(makefile_path))))
 
+# OPENJML: for 'make openjml', stop on a configuration that cannot work (#1148). This runs before Init.gmk,
+# which would otherwise first run the configured (possibly missing) tools. Not repeated when make restarts.
+ifeq ($(filter openjml, $(MAKECMDGOALS))$(MAKE_RESTARTS), openjml)
+  ifneq ($(shell $(topdir)/../tools/check-toolchain $(topdir) >&2 || echo failed), )
+    $(error Fix the configuration problem reported above)
+  endif
+endif
+
 # ... and then we can include the real makefile
 include $(topdir)/make/Init.gmk
 
@@ -123,17 +131,27 @@ clean-jml:
 	rm -rf release-temp temp-release "temp space" $(TEMPLIB) jmlruntime.jar $(USERGUIDE)
 	$(MAKE) -C ../OpenJMLTest clean
 	$(MAKE) -C ../OpenJMLlsp clean
-	$(MAKE) -C ../OpenJMLUI clean
+	# FIXME - OpenJMLUI has no Makefile, so its clean always fails; restore when it has one
+	# $(MAKE) -C ../OpenJMLUI clean
 	$(MAKE) -C ../OpenJMLGUITests clean
 
+## The options of the existing configuration, which clean-release reconfigures with (e.g. --with-xcode-path);
+## override with 'CONFIGURE_ARGS=... make clean-release'
+ifeq ($(origin CONFIGURE_ARGS), undefined)
+  CONFIGURE_ARGS := $(shell sed -n 's/^CONFIGURE_COMMAND_LINE:=//p' $(firstword $(wildcard $(topdir)/build/*/spec.gmk)) /dev/null)
+endif
+
 ## Cleans and makes release
+## (clean-jml separately and rm -rf build: clean and dist-clean fail for a configuration whose tools no longer exist)
 clean-release:
-	-$(MAKE) clean dist-clean clean-jml
+	-$(MAKE) clean-jml
+	-$(MAKE) clean dist-clean
+	rm -rf build
 	rm -rf $(makefile_path)/html
 	rm -rf $(TEMP)
 	rm -rf src/java.base/share/classes/org/jmlspecs/annotation
 	rm -rf $(RELFILES)/tutorial
-	./configure
+	./configure $(CONFIGURE_ARGS)
 	$(MAKE) release
 
 ## Creates/updates the version.properties source file from ../version.txt
@@ -252,9 +270,11 @@ release-test: .FORCE
 	@ echo Running release tests on newly created trial release
 	@ ZIPARCHIVE="$(topdir)/$(TEMP)/openjml.zip" "$(topdir)/../OpenJMLTest/releaseTests/runtests"
 	@ "$(topdir)/../OpenJMLTest/scripttests/launcher-jdk-test"
+	@ "$(topdir)/../OpenJMLTest/scripttests/plain-javac-test" "$(topdir)/temp-release/jdk/bin"
 	@ "$(topdir)/../OpenJMLTest/scripttests/install-vscode-test"
 	@ "$(topdir)/../OpenJMLTest/scripttests/setup-jvm-test"
 	@ "$(topdir)/../OpenJMLTest/scripttests/coverage-space-test"
+	@ "$(topdir)/../OpenJMLTest/scripttests/jacoco-marker-test"
 	@ "$(topdir)/../OpenJMLTest/scripttests/space-path-test" "$(topdir)/$(TEMP)/openjml.zip" "$(topdir)/temp space/oj (1)"
 	@ if grep -qi microsoft /proc/version 2>/dev/null; then echo "lsp-smoke: skipped under WSL (runtests.ps1 runs it natively)"; \
 	  elif ! command -v node > /dev/null; then echo "lsp-smoke: skipped, no node"; \
@@ -264,6 +284,7 @@ release-test: .FORCE
 
 ## Builds the openjml executable (without updating version, annotation and tutorial files)
 ## NOJML= disables JML during the build of OpenJML itself (since the openjml executable is the javac executable)
+## The configuration is checked near the top of this file (#1148)
 openjml: git-hooks .FORCE
 	NOJML= $(MAKE)
 
@@ -298,10 +319,12 @@ jmlruntime.jar: .FORCE
 	@mkdir -p $(TEMPLIB)/org/jmlspecs/runtime
 	@mkdir -p $(TEMPLIB)/org/jmlspecs/annotation
 	@cp build/*/jdk/modules/java.base/org/jmlspecs/runtime/*.class $(TEMPLIB)/org/jmlspecs/runtime
+	@ ## RAC code uses the JML math types (bigint, real, ...) in org.jmlspecs.lang (#1165)
+	@cp -R build/*/jdk/modules/java.base/org/jmlspecs/lang $(TEMPLIB)/org/jmlspecs/
 	@ ## Annotations are generally not needed at runtime, but they are included just in case one is executed in the future
 	@cp build/*/jdk/modules/java.base/org/jmlspecs/annotation/*.class $(TEMPLIB)/org/jmlspecs/annotation
 	@touch $(TEMPLIB)/JMLRUNTIME_MARKER
-	@## jmlruntime.jar has bin-runtime, the annotations, and the marker file JMLRUNTIME_MARKER
+	@## jmlruntime.jar has bin-runtime, org.jmlspecs.lang, the annotations, and the marker file JMLRUNTIME_MARKER
 	@## If Java is incorrectly setup, the jar command fails - so we check it this first time
 	@(cd $(TEMPLIB); $(JAR) -cf ../jmlruntime.jar . ) || exit 1
 	@rm -rf $(TEMPLIB)

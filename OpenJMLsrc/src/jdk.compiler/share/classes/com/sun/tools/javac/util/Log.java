@@ -667,7 +667,7 @@ public class Log extends AbstractLog {
      */
     @Override
     public void report(JCDiagnostic diagnostic) {
-        if (org.jmlspecs.openjml.Utils.isJML() && ((System.getenv("ERROR") != null && diagnostic.getKind() == Diagnostic.Kind.ERROR) || (System.getenv("WARNING") != null && diagnostic.getKind() == Diagnostic.Kind.WARNING))) { // OPENJML
+        if (((System.getenv("ERROR") != null && diagnostic.getKind() == Diagnostic.Kind.ERROR) || (System.getenv("WARNING") != null && diagnostic.getKind() == Diagnostic.Kind.WARNING))) { // OPENJML
             System.out.println(diagnostic.toString());
             org.jmlspecs.openjml.Utils.dumpStack(); // OPENJML - for debugging
         }

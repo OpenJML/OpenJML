@@ -12,4 +12,7 @@ Starting proof of TestInteger.escBits(int) with prover !!!!
 Note: Using bit-vector arithmetic
 Feasibility check - at implicit return : OK
 Completed proof of TestInteger.escBits(int) with prover !!!! - no warnings
+Starting proof of TestInteger.compare() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInteger.compare() with prover !!!! - no warnings
 Completed proving methods in TestInteger

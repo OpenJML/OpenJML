@@ -1,47 +1,134 @@
 Proving methods in trace
-Starting proof of trace.m(int) with prover z3_4_3
+Skipping proof of trace.trace() (Skipping trace.trace because it does not match m)
+Skipping proof of trace.mm(int,boolean) (Skipping trace.mm because it does not match m)
+Skipping proof of trace.mmm(int) (Skipping trace.mmm because it does not match m)
+Starting proof of trace.m(int) with prover !!!!
+test/escTrace4/trace.java:16: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method m: overflow in int sum
+        mm(k+k,k==0);
+            ^
 
 TRACE of trace.m(int)
-
-test\escTrace4\trace.java:12:  	requires true; 
+test/escTrace4/trace.java:12: 	Specification case: precondition true
+test/escTrace4/trace.java:12: 	requires true; 
 			VALUE: true	 === true
-test\escTrace4\trace.java:15:  	int j = 0
+test/escTrace4/trace.java:15: 	int j = 0
 			VALUE: 0	 === 0
 			VALUE: j	 === 0
-test\escTrace4\trace.java:16:  	mm(k + k, k == 0)
-			VALUE: k	 === 0
-			VALUE: k	 === 0
-			VALUE: k + k	 === ???
-			VALUE: k	 === 0
+test/escTrace4/trace.java:16: 	mm(k + k, k == 0)
+			VALUE: k	 === 1073741824
+			VALUE: k	 === 1073741824
+			VALUE: k + k	 === (- 2147483648)
+			VALUE: k	 === 1073741824
 			VALUE: 0	 === 0
-			VALUE: k == 0	 === ???
-test\escTrace4\trace.java:17:  	mmm(9)
-			VALUE: 9	 === 9
-			VALUE: mmm(9)	 === ???
-test\escTrace4\trace.java:18:  	j = mmm(j + 1) + mmm(10) + mmm(j)
+			VALUE: k == 0	 === false
+test/escTrace4/trace.java:16: 	ArithmeticOperationRange assertion: _JML__tmp`5 || (!(0 < _JML__tmp`2 && 0 < _JML__tmp`3) || _JML__tmp`2 <= 2147483647 - _JML__tmp`3)
+			VALUE: !(0 < _JML__tmp`2 && 0 < _JML__tmp`3) || _JML__tmp`2 <= 2147483647 - _JML__tmp`3	 === false
+test/escTrace4/trace.java:16: Invalid assertion (ArithmeticOperationRange)
+
+test/escTrace4/trace.java:16: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method m: underflow in int sum
+        mm(k+k,k==0);
+            ^
+
+TRACE of trace.m(int)
+test/escTrace4/trace.java:12: 	Specification case: precondition true
+test/escTrace4/trace.java:12: 	requires true; 
+			VALUE: true	 === true
+test/escTrace4/trace.java:15: 	int j = 0
+			VALUE: 0	 === 0
+			VALUE: j	 === 0
+test/escTrace4/trace.java:16: 	mm(k + k, k == 0)
+			VALUE: k	 === (- 1073741825)
+			VALUE: k	 === (- 1073741825)
+			VALUE: k + k	 === 2147483646
+			VALUE: k	 === (- 1073741825)
+			VALUE: 0	 === 0
+			VALUE: k == 0	 === false
+test/escTrace4/trace.java:16: 	ArithmeticOperationRange assertion: _JML__tmp`5 || (!(0 < _JML__tmp`2 && 0 < _JML__tmp`3) || _JML__tmp`2 <= 2147483647 - _JML__tmp`3)
+			VALUE: !(0 < _JML__tmp`2 && 0 < _JML__tmp`3) || _JML__tmp`2 <= 2147483647 - _JML__tmp`3	 === true
+test/escTrace4/trace.java:16: 	ArithmeticOperationRange assertion: _JML__tmp`7 || (!(_JML__tmp`2 < 0 && _JML__tmp`3 < 0) || -2147483648 - _JML__tmp`3 <= _JML__tmp`2)
+			VALUE: !(_JML__tmp`2 < 0 && _JML__tmp`3 < 0) || -2147483648 - _JML__tmp`3 <= _JML__tmp`2	 === false
+test/escTrace4/trace.java:16: Invalid assertion (ArithmeticOperationRange)
+
+test/escTrace4/trace.java:19: verify: The prover cannot establish an assertion (Postcondition: test/escTrace4/trace.java:13:) in method m
+        return 0;
+        ^
+test/escTrace4/trace.java:13: verify: Associated declaration: test/escTrace4/trace.java:19:
+    //@ ensures \result != 0;
+        ^
+
+TRACE of trace.m(int)
+test/escTrace4/trace.java:12: 	Specification case: precondition true
+test/escTrace4/trace.java:12: 	requires true; 
+			VALUE: true	 === true
+test/escTrace4/trace.java:15: 	int j = 0
+			VALUE: 0	 === 0
+			VALUE: j	 === 0
+test/escTrace4/trace.java:16: 	mm(k + k, k == 0)
+			VALUE: k	 === (- 1073741825)
+			VALUE: k	 === (- 1073741825)
+			VALUE: k + k	 === 2147483646
+			VALUE: k	 === (- 1073741825)
+			VALUE: 0	 === 0
+			VALUE: k == 0	 === false
+test/escTrace4/trace.java:16: 	ArithmeticOperationRange assertion: _JML__tmp`5 || (!(0 < _JML__tmp`2 && 0 < _JML__tmp`3) || _JML__tmp`2 <= 2147483647 - _JML__tmp`3)
+			VALUE: !(0 < _JML__tmp`2 && 0 < _JML__tmp`3) || _JML__tmp`2 <= 2147483647 - _JML__tmp`3	 === true
+test/escTrace4/trace.java:16: 	ArithmeticOperationRange assertion: _JML__tmp`7 || (!(_JML__tmp`2 < 0 && _JML__tmp`3 < 0) || -2147483648 - _JML__tmp`3 <= _JML__tmp`2)
+			VALUE: !(_JML__tmp`2 < 0 && _JML__tmp`3 < 0) || -2147483648 - _JML__tmp`3 <= _JML__tmp`2	 === false
+test/escTrace4/trace.java:1: 	requires true; 
+			VALUE: true	 === true
+test/escTrace4/trace.java:1: 	Precondition assertion: _$CPRE__1
+			VALUE: _$CPRE__1	 === true
+test/escTrace4/trace.java:17: 	mmm(9)
+test/escTrace4/trace.java:1: 	requires true; 
+			VALUE: true	 === true
+test/escTrace4/trace.java:1: 	Precondition assertion: _$CPRE__2
+			VALUE: _$CPRE__2	 === true
+test/escTrace4/trace.java:18: 	j = mmm(j + 1) + mmm(10) + mmm(j)
 			VALUE: j	 === 0
 			VALUE: 1	 === 1
-			VALUE: j + 1	 === ???
+			VALUE: j + 1	 === 1
 			VALUE: mmm(j + 1)	 === 41
-			VALUE: 10	 === 10
 			VALUE: mmm(10)	 === 41
 			VALUE: mmm(j + 1) + mmm(10)	 === 82
 			VALUE: j	 === 0
 			VALUE: mmm(j)	 === 41
 			VALUE: mmm(j + 1) + mmm(10) + mmm(j)	 === 123
 			VALUE: j = mmm(j + 1) + mmm(10) + mmm(j)	 === 123
-test\escTrace4\trace.java:19:  	return 0;
+test/escTrace4/trace.java:18: 	ArithmeticOperationRange assertion: _JML__tmp`23 || (!(0 < _JML__tmp`21 && 0 < 1) || _JML__tmp`21 <= 2147483647 - 1)
+			VALUE: !(0 < _JML__tmp`21 && 0 < 1) || _JML__tmp`21 <= 2147483647 - 1	 === true
+test/escTrace4/trace.java:18: 	ArithmeticOperationRange assertion: _JML__tmp`25 || (!(_JML__tmp`21 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`21)
+			VALUE: !(_JML__tmp`21 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`21	 === true
+test/escTrace4/trace.java:1: 	requires true; 
+			VALUE: true	 === true
+test/escTrace4/trace.java:1: 	Precondition assertion: _$CPRE__3
+			VALUE: _$CPRE__3	 === true
+test/escTrace4/trace.java:1: 	requires true; 
+			VALUE: true	 === true
+test/escTrace4/trace.java:1: 	Precondition assertion: _$CPRE__4
+			VALUE: _$CPRE__4	 === true
+test/escTrace4/trace.java:18: 	ArithmeticOperationRange assertion: _JML__tmp`40 || (!(0 < _JML__tmp`27 && 0 < _JML__tmp`33) || _JML__tmp`27 <= 2147483647 - _JML__tmp`33)
+			VALUE: !(0 < _JML__tmp`27 && 0 < _JML__tmp`33) || _JML__tmp`27 <= 2147483647 - _JML__tmp`33	 === true
+test/escTrace4/trace.java:18: 	ArithmeticOperationRange assertion: _JML__tmp`42 || (!(_JML__tmp`27 < 0 && _JML__tmp`33 < 0) || -2147483648 - _JML__tmp`33 <= _JML__tmp`27)
+			VALUE: !(_JML__tmp`27 < 0 && _JML__tmp`33 < 0) || -2147483648 - _JML__tmp`33 <= _JML__tmp`27	 === true
+test/escTrace4/trace.java:1: 	requires true; 
+			VALUE: true	 === true
+test/escTrace4/trace.java:1: 	Precondition assertion: _$CPRE__5
+			VALUE: _$CPRE__5	 === true
+test/escTrace4/trace.java:18: 	ArithmeticOperationRange assertion: _JML__tmp`52 || (!(0 < _JML__tmp`43 && 0 < _JML__tmp`45) || _JML__tmp`43 <= 2147483647 - _JML__tmp`45)
+			VALUE: !(0 < _JML__tmp`43 && 0 < _JML__tmp`45) || _JML__tmp`43 <= 2147483647 - _JML__tmp`45	 === true
+test/escTrace4/trace.java:18: 	ArithmeticOperationRange assertion: _JML__tmp`54 || (!(_JML__tmp`43 < 0 && _JML__tmp`45 < 0) || -2147483648 - _JML__tmp`45 <= _JML__tmp`43)
+			VALUE: !(_JML__tmp`43 < 0 && _JML__tmp`45 < 0) || -2147483648 - _JML__tmp`45 <= _JML__tmp`43	 === true
+test/escTrace4/trace.java:19: 	return 0;
 			VALUE: 0	 === 0
-test\escTrace4\trace.java:13:  	ensures \result != 0; 
+test/escTrace4/trace.java:5: 	NullField assertion: _JML__tmp`57
+test/escTrace4/trace.java:5: 	NullField assertion: _JML__tmp`58
+test/escTrace4/trace.java:13: 	ensures \result != 0; 
 			VALUE: \result	 === 0
 			VALUE: 0	 === 0
 			VALUE: \result != 0	 === false
-test\escTrace4\trace.java:19: verify: The prover cannot establish an assertion (Postcondition) in method m
-        return 0;
-        ^
-test\escTrace4\trace.java:13: verify: Associated declaration: test\escTrace4\trace.java:19: 
-    //@ ensures \result != 0;
-        ^
-Completed proof of trace.m(int) with prover z3_4_3 - with warnings
+test/escTrace4/trace.java:19: Invalid assertion (Postcondition)
+: test/escTrace4/trace.java:13: Associated location
+
+Completed proof of trace.m(int) with prover !!!! - with warnings
 Completed proving methods in trace
-2 verification failures
+4 verification failures

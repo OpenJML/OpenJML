@@ -1,92 +1,34 @@
 Proving methods in trace
-Skipping proof of trace.trace() (excluded by -method)
-Skipping proof of trace.mgood() (excluded by -method)
-Skipping proof of trace.m1() (excluded by -method)
-Skipping proof of trace.m2() (excluded by -method)
-Skipping proof of trace.m3() (excluded by -method)
-Skipping proof of trace.m4() (excluded by -method)
-Skipping proof of trace.m5() (excluded by -method)
-Skipping proof of trace.m6() (excluded by -method)
-Skipping proof of trace.mwhile() (excluded by -method)
-Skipping proof of trace.mwhile1() (excluded by -method)
-Skipping proof of trace.mwhile2() (excluded by -method)
-Skipping proof of trace.mdo() (excluded by -method)
-Skipping proof of trace.mdo1() (excluded by -method)
+Skipping proof of trace.trace() (Skipping trace.trace because it does not match mdo2)
+Skipping proof of trace.mgood() (Skipping trace.mgood because it does not match mdo2)
+Skipping proof of trace.m1() (Skipping trace.m1 because it does not match mdo2)
+Skipping proof of trace.m2() (Skipping trace.m2 because it does not match mdo2)
+Skipping proof of trace.m3() (Skipping trace.m3 because it does not match mdo2)
+Skipping proof of trace.m4() (Skipping trace.m4 because it does not match mdo2)
+Skipping proof of trace.m5() (Skipping trace.m5 because it does not match mdo2)
+Skipping proof of trace.m6() (Skipping trace.m6 because it does not match mdo2)
+Skipping proof of trace.mwhile() (Skipping trace.mwhile because it does not match mdo2)
+Skipping proof of trace.mwhile1() (Skipping trace.mwhile1 because it does not match mdo2)
+Skipping proof of trace.mwhile2() (Skipping trace.mwhile2 because it does not match mdo2)
+Skipping proof of trace.mdo() (Skipping trace.mdo because it does not match mdo2)
+Skipping proof of trace.mdo1() (Skipping trace.mdo1 because it does not match mdo2)
 Starting proof of trace.mdo2() with prover !!!!
-test\escTraceLoops\trace.java:150: verify: The prover cannot establish an assertion (LoopInvariant) in method mdo2
+test/escTraceLoops/trace.java:150: verify: The prover cannot establish an assertion (LoopInvariant) in method mdo2
         //@ loop_invariant j == 2*i && 0 <= i && i < k;
             ^
 
 TRACE of trace.mdo2()
- 	//Assume axioms
- 	//Assume static final constant fields
- 	//Assume field type, allocation, and nullness
-test\escTraceLoops\trace.java:146:  	assume ImplicitAssume -2147483648 <= THIS.objectTimesFinalized && THIS.objectTimesFinalized <= 2147483647; ...
-			VALUE: -2147483648	 === ???
-			VALUE: THIS	 === THIS
-			VALUE: THIS.java.lang.Object_objectTimesFinalized_10263	 === ???
-			VALUE: -2147483648 <= THIS.java.lang.Object_objectTimesFinalized_10263	 === ???
-			VALUE: -2147483648 <= THIS.java.lang.Object_objectTimesFinalized_10263 && THIS.java.lang.Object_objectTimesFinalized_10263 <= 2147483647	 === ???
-test\escTraceLoops\trace.java:1:  	assume ImplicitAssume (THIS.theString == null || THIS.theString instanceof java.lang.Object && <:(\typeof(THIS.theString), \type(java.lang.Object))) && (THIS.theString == null || THIS.theString instanceof java.lang.CharSequence && <:(\typeof(THIS.theString), \type(java.lang.CharSequence))) && (THIS.theString == null || THIS.theString instanceof java.lang.Comparable && <:(\typeof(THIS.theString), \type(java.lang.Comparable<java.lang.String>))) && (THIS.theString == null || THIS.theString instanceof java.io.Serializable && <:(\typeof(THIS.theString), \type(java.io.Serializable))) && (THIS.theString == null || THIS.theString instanceof java.lang.String && <:(\typeof(THIS.theString), \type(java.lang.String))); ...
-			VALUE: THIS	 === THIS
-			VALUE: THIS.java.lang.Object_theString_8073	 === ???
-			VALUE: null	 === NULL
-			VALUE: THIS.java.lang.Object_theString_8073 == null	 === ???
-			VALUE: THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.Object && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.Object))	 === ???
-			VALUE: (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.Object && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.Object))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.CharSequence && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.CharSequence)))	 === ???
-			VALUE: (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.Object && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.Object))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.CharSequence && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.CharSequence))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.Comparable && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.Comparable<java.lang.String>)))	 === ???
-			VALUE: (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.Object && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.Object))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.CharSequence && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.CharSequence))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.Comparable && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.Comparable<java.lang.String>))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.io.Serializable && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.io.Serializable)))	 === ???
-			VALUE: (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.Object && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.Object))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.CharSequence && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.CharSequence))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.Comparable && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.Comparable<java.lang.String>))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.io.Serializable && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.io.Serializable))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.String && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.String)))	 === ???
-test\escTraceLoops\trace.java:146:  	assume ImplicitAssume -2147483648 <= THIS.theHashCode && THIS.theHashCode <= 2147483647; ...
-			VALUE: -2147483648	 === ???
-			VALUE: THIS	 === THIS
-			VALUE: THIS.java.lang.Object_theHashCode_2057	 === ???
-			VALUE: -2147483648 <= THIS.java.lang.Object_theHashCode_2057	 === ???
-			VALUE: -2147483648 <= THIS.java.lang.Object_theHashCode_2057 && THIS.java.lang.Object_theHashCode_2057 <= 2147483647	 === ???
-test\escTraceLoops\trace.java:1:  	assume ImplicitAssume THIS.owner == null || THIS.owner instanceof java.lang.Object && <:(\typeof(THIS.owner), \type(java.lang.Object)); ...
-			VALUE: THIS	 === THIS
-			VALUE: THIS.java.lang.Object_owner_1530	 === ???
-			VALUE: null	 === NULL
-			VALUE: THIS.java.lang.Object_owner_1530 == null	 === ???
-			VALUE: THIS.java.lang.Object_owner_1530 == null || THIS.java.lang.Object_owner_1530 instanceof java.lang.Object && <:(\typeof(THIS.java.lang.Object_owner_1530), \type(java.lang.Object))	 === ???
-test\escTraceLoops\trace.java:1:  	assume ImplicitAssume THIS.privateState == null || THIS.privateState instanceof java.lang.Object && <:(\typeof(THIS.privateState), \type(java.lang.Object)); ...
-			VALUE: THIS	 === THIS
-			VALUE: THIS.java.lang.Object_privateState_1296	 === ???
-			VALUE: null	 === NULL
-			VALUE: THIS.java.lang.Object_privateState_1296 == null	 === ???
-			VALUE: THIS.java.lang.Object_privateState_1296 == null || THIS.java.lang.Object_privateState_1296 instanceof java.lang.Object && <:(\typeof(THIS.java.lang.Object_privateState_1296), \type(java.lang.Object))	 === ???
-test\escTraceLoops\trace.java:1:  	assume ImplicitAssume THIS.objectState == null || THIS.objectState instanceof java.lang.Object && <:(\typeof(THIS.objectState), \type(java.lang.Object)); ...
-			VALUE: THIS	 === THIS
-			VALUE: THIS.java.lang.Object_objectState_1171	 === ???
-			VALUE: null	 === NULL
-			VALUE: THIS.java.lang.Object_objectState_1171 == null	 === ???
-			VALUE: THIS.java.lang.Object_objectState_1171 == null || THIS.java.lang.Object_objectState_1171 instanceof java.lang.Object && <:(\typeof(THIS.java.lang.Object_objectState_1171), \type(java.lang.Object))	 === ???
- 	//Assume parameter type, allocation, and nullness
- 	//Assume invariants for java.lang.Object
- 	//if...
- 	//Assume final field invariants for java.lang.Object
- 	//Assume invariants for trace
- 	//Assume Preconditions
- 	//try...
- 	//Method Body
-test\escTraceLoops\trace.java:147:  	int k = 5
+test/escTraceLoops/trace.java:146: 	Specification case: precondition true
+test/escTraceLoops/trace.java:147: 	int k = 5
 			VALUE: 5	 === 5
 			VALUE: k	 === 5
-test\escTraceLoops\trace.java:148:  	int j = 0
+test/escTraceLoops/trace.java:148: 	int j = 0
 			VALUE: 0	 === 0
 			VALUE: j	 === 0
-test\escTraceLoops\trace.java:149:  	int i = 0
+test/escTraceLoops/trace.java:149: 	int i = 0
 			VALUE: 0	 === 0
 			VALUE: i	 === 0
-test\escTraceLoops\trace.java:150:  	//@ loop_invariant j == 2 * i && 0 <= i && i < k;
-			VALUE: j	 === ???
-			VALUE: 2	 === ???
-			VALUE: i	 === ???
-			VALUE: 2 * i	 === ???
-			VALUE: j == 2 * i	 === ???
-			VALUE: j == 2 * i && 0 <= i	 === ???
-			VALUE: j == 2 * i && 0 <= i && i < k	 === ???
-test\escTraceLoops\trace.java:150:  	LoopInvariantBeforeLoop assertion: j == 2 * i && 0 <= i && i < k
+test/escTraceLoops/trace.java:150: 	//@ loop_invariant j == 2 * i && 0 <= i && i < k;
 			VALUE: j	 === 0
 			VALUE: 2	 === 2
 			VALUE: i	 === 0
@@ -100,10 +42,8 @@ test\escTraceLoops\trace.java:150:  	LoopInvariantBeforeLoop assertion: j == 2 *
 			VALUE: k	 === 5
 			VALUE: i < k	 === true
 			VALUE: j == 2 * i && 0 <= i && i < k	 === true
- 	//while...
- 	//1
-test\escTraceLoops\trace.java:151:  	Begin loop check
-test\escTraceLoops\trace.java:150:  	//@ loop_invariant j == 2 * i && 0 <= i && i < k;
+test/escTraceLoops/trace.java:150: 	LoopInvariantBeforeLoop assertion: `conditionalResult_6
+test/escTraceLoops/trace.java:150: 	//@ loop_invariant j == 2 * i && 0 <= i && i < k;
 			VALUE: j	 === 6
 			VALUE: 2	 === 2
 			VALUE: i	 === 3
@@ -117,28 +57,26 @@ test\escTraceLoops\trace.java:150:  	//@ loop_invariant j == 2 * i && 0 <= i && 
 			VALUE: k	 === 5
 			VALUE: i < k	 === true
 			VALUE: j == 2 * i && 0 <= i && i < k	 === true
-test\escTraceLoops\trace.java:151:  	Begin loop body
-test\escTraceLoops\trace.java:152:  	j += 3
+test/escTraceLoops/trace.java:152: 	j += 3
 			VALUE: 3	 === 3
 			VALUE: j += 3	 === 9
-test\escTraceLoops\trace.java:153:  	++i
-			VALUE: i	 === 4
+test/escTraceLoops/trace.java:152: 	ArithmeticOperationRange assertion: _JML__tmp`26 || (!(0 < _JML__tmp`24 && 0 < 3) || _JML__tmp`24 <= 2147483647 - 3)
+			VALUE: !(0 < _JML__tmp`24 && 0 < 3) || _JML__tmp`24 <= 2147483647 - 3	 === true
+test/escTraceLoops/trace.java:152: 	ArithmeticOperationRange assertion: _JML__tmp`28 || (!(_JML__tmp`24 < 0 && 3 < 0) || -2147483648 - 3 <= _JML__tmp`24)
+			VALUE: !(_JML__tmp`24 < 0 && 3 < 0) || -2147483648 - 3 <= _JML__tmp`24	 === true
+test/escTraceLoops/trace.java:153: 	++i
+			VALUE: i	 === 3
 			VALUE: ++i	 === 4
-test\escTraceLoops\trace.java:154:  	Loop test
+test/escTraceLoops/trace.java:153: 	ArithmeticOperationRange assertion: _JML__tmp`34 || (!(0 < _JML__tmp`32 && 0 < 1) || _JML__tmp`32 <= 2147483647 - 1)
+			VALUE: !(0 < _JML__tmp`32 && 0 < 1) || _JML__tmp`32 <= 2147483647 - 1	 === true
+test/escTraceLoops/trace.java:153: 	ArithmeticOperationRange assertion: _JML__tmp`36 || (!(_JML__tmp`32 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`32)
+			VALUE: !(_JML__tmp`32 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`32	 === true
+test/escTraceLoops/trace.java:154: 	Loop test
 			VALUE: i	 === 4
 			VALUE: k	 === 5
 			VALUE: i < k	 === true
 			VALUE: (i < k)	 === true
- 	//if...
-test\escTraceLoops\trace.java:150:  	//@ loop_invariant j == 2 * i && 0 <= i && i < k;
-			VALUE: j	 === ???
-			VALUE: 2	 === ???
-			VALUE: i	 === ???
-			VALUE: 2 * i	 === ???
-			VALUE: j == 2 * i	 === ???
-			VALUE: j == 2 * i && 0 <= i	 === ???
-			VALUE: j == 2 * i && 0 <= i && i < k	 === ???
-test\escTraceLoops\trace.java:150:  	LoopInvariant assertion: j == 2 * i && 0 <= i && i < k
+test/escTraceLoops/trace.java:150: 	//@ loop_invariant j == 2 * i && 0 <= i && i < k;
 			VALUE: j	 === 9
 			VALUE: 2	 === 2
 			VALUE: i	 === 4
@@ -146,82 +84,25 @@ test\escTraceLoops\trace.java:150:  	LoopInvariant assertion: j == 2 * i && 0 <=
 			VALUE: j == 2 * i	 === false
 			VALUE: j == 2 * i && 0 <= i	 === false
 			VALUE: j == 2 * i && 0 <= i && i < k	 === false
-test\escTraceLoops\trace.java:150:  Invalid assertion (LoopInvariant)
+test/escTraceLoops/trace.java:150: 	LoopInvariant assertion: `conditionalResult_52
+test/escTraceLoops/trace.java:150: Invalid assertion (LoopInvariant)
 
-test\escTraceLoops\trace.java:155: verify: The prover cannot establish an assertion (Assert) in method mdo2
-        //@ assert j == k+k;
+test/escTraceLoops/trace.java:150: verify: The prover cannot establish an assertion (LoopInvariantAfterLoop) in method mdo2
+        //@ loop_invariant j == 2*i && 0 <= i && i < k;
             ^
 
 TRACE of trace.mdo2()
- 	//Assume axioms
- 	//Assume static final constant fields
- 	//Assume field type, allocation, and nullness
-test\escTraceLoops\trace.java:146:  	assume ImplicitAssume -2147483648 <= THIS.objectTimesFinalized && THIS.objectTimesFinalized <= 2147483647; ...
-			VALUE: -2147483648	 === ???
-			VALUE: THIS	 === THIS
-			VALUE: THIS.java.lang.Object_objectTimesFinalized_10263	 === ???
-			VALUE: -2147483648 <= THIS.java.lang.Object_objectTimesFinalized_10263	 === ???
-			VALUE: -2147483648 <= THIS.java.lang.Object_objectTimesFinalized_10263 && THIS.java.lang.Object_objectTimesFinalized_10263 <= 2147483647	 === ???
-test\escTraceLoops\trace.java:1:  	assume ImplicitAssume (THIS.theString == null || THIS.theString instanceof java.lang.Object && <:(\typeof(THIS.theString), \type(java.lang.Object))) && (THIS.theString == null || THIS.theString instanceof java.lang.CharSequence && <:(\typeof(THIS.theString), \type(java.lang.CharSequence))) && (THIS.theString == null || THIS.theString instanceof java.lang.Comparable && <:(\typeof(THIS.theString), \type(java.lang.Comparable<java.lang.String>))) && (THIS.theString == null || THIS.theString instanceof java.io.Serializable && <:(\typeof(THIS.theString), \type(java.io.Serializable))) && (THIS.theString == null || THIS.theString instanceof java.lang.String && <:(\typeof(THIS.theString), \type(java.lang.String))); ...
-			VALUE: THIS	 === THIS
-			VALUE: THIS.java.lang.Object_theString_8073	 === ???
-			VALUE: null	 === NULL
-			VALUE: THIS.java.lang.Object_theString_8073 == null	 === ???
-			VALUE: THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.Object && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.Object))	 === ???
-			VALUE: (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.Object && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.Object))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.CharSequence && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.CharSequence)))	 === ???
-			VALUE: (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.Object && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.Object))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.CharSequence && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.CharSequence))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.Comparable && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.Comparable<java.lang.String>)))	 === ???
-			VALUE: (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.Object && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.Object))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.CharSequence && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.CharSequence))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.Comparable && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.Comparable<java.lang.String>))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.io.Serializable && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.io.Serializable)))	 === ???
-			VALUE: (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.Object && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.Object))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.CharSequence && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.CharSequence))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.Comparable && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.Comparable<java.lang.String>))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.io.Serializable && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.io.Serializable))) && (THIS.java.lang.Object_theString_8073 == null || THIS.java.lang.Object_theString_8073 instanceof java.lang.String && <:(\typeof(THIS.java.lang.Object_theString_8073), \type(java.lang.String)))	 === ???
-test\escTraceLoops\trace.java:146:  	assume ImplicitAssume -2147483648 <= THIS.theHashCode && THIS.theHashCode <= 2147483647; ...
-			VALUE: -2147483648	 === ???
-			VALUE: THIS	 === THIS
-			VALUE: THIS.java.lang.Object_theHashCode_2057	 === ???
-			VALUE: -2147483648 <= THIS.java.lang.Object_theHashCode_2057	 === ???
-			VALUE: -2147483648 <= THIS.java.lang.Object_theHashCode_2057 && THIS.java.lang.Object_theHashCode_2057 <= 2147483647	 === ???
-test\escTraceLoops\trace.java:1:  	assume ImplicitAssume THIS.owner == null || THIS.owner instanceof java.lang.Object && <:(\typeof(THIS.owner), \type(java.lang.Object)); ...
-			VALUE: THIS	 === THIS
-			VALUE: THIS.java.lang.Object_owner_1530	 === ???
-			VALUE: null	 === NULL
-			VALUE: THIS.java.lang.Object_owner_1530 == null	 === ???
-			VALUE: THIS.java.lang.Object_owner_1530 == null || THIS.java.lang.Object_owner_1530 instanceof java.lang.Object && <:(\typeof(THIS.java.lang.Object_owner_1530), \type(java.lang.Object))	 === ???
-test\escTraceLoops\trace.java:1:  	assume ImplicitAssume THIS.privateState == null || THIS.privateState instanceof java.lang.Object && <:(\typeof(THIS.privateState), \type(java.lang.Object)); ...
-			VALUE: THIS	 === THIS
-			VALUE: THIS.java.lang.Object_privateState_1296	 === ???
-			VALUE: null	 === NULL
-			VALUE: THIS.java.lang.Object_privateState_1296 == null	 === ???
-			VALUE: THIS.java.lang.Object_privateState_1296 == null || THIS.java.lang.Object_privateState_1296 instanceof java.lang.Object && <:(\typeof(THIS.java.lang.Object_privateState_1296), \type(java.lang.Object))	 === ???
-test\escTraceLoops\trace.java:1:  	assume ImplicitAssume THIS.objectState == null || THIS.objectState instanceof java.lang.Object && <:(\typeof(THIS.objectState), \type(java.lang.Object)); ...
-			VALUE: THIS	 === THIS
-			VALUE: THIS.java.lang.Object_objectState_1171	 === ???
-			VALUE: null	 === NULL
-			VALUE: THIS.java.lang.Object_objectState_1171 == null	 === ???
-			VALUE: THIS.java.lang.Object_objectState_1171 == null || THIS.java.lang.Object_objectState_1171 instanceof java.lang.Object && <:(\typeof(THIS.java.lang.Object_objectState_1171), \type(java.lang.Object))	 === ???
- 	//Assume parameter type, allocation, and nullness
- 	//Assume invariants for java.lang.Object
- 	//if...
- 	//Assume final field invariants for java.lang.Object
- 	//Assume invariants for trace
- 	//Assume Preconditions
- 	//try...
- 	//Method Body
-test\escTraceLoops\trace.java:147:  	int k = 5
+test/escTraceLoops/trace.java:146: 	Specification case: precondition true
+test/escTraceLoops/trace.java:147: 	int k = 5
 			VALUE: 5	 === 5
 			VALUE: k	 === 5
-test\escTraceLoops\trace.java:148:  	int j = 0
+test/escTraceLoops/trace.java:148: 	int j = 0
 			VALUE: 0	 === 0
 			VALUE: j	 === 0
-test\escTraceLoops\trace.java:149:  	int i = 0
+test/escTraceLoops/trace.java:149: 	int i = 0
 			VALUE: 0	 === 0
 			VALUE: i	 === 0
-test\escTraceLoops\trace.java:150:  	//@ loop_invariant j == 2 * i && 0 <= i && i < k;
-			VALUE: j	 === ???
-			VALUE: 2	 === ???
-			VALUE: i	 === ???
-			VALUE: 2 * i	 === ???
-			VALUE: j == 2 * i	 === ???
-			VALUE: j == 2 * i && 0 <= i	 === ???
-			VALUE: j == 2 * i && 0 <= i && i < k	 === ???
-test\escTraceLoops\trace.java:150:  	LoopInvariantBeforeLoop assertion: j == 2 * i && 0 <= i && i < k
+test/escTraceLoops/trace.java:150: 	//@ loop_invariant j == 2 * i && 0 <= i && i < k;
 			VALUE: j	 === 0
 			VALUE: 2	 === 2
 			VALUE: i	 === 0
@@ -235,10 +116,8 @@ test\escTraceLoops\trace.java:150:  	LoopInvariantBeforeLoop assertion: j == 2 *
 			VALUE: k	 === 5
 			VALUE: i < k	 === true
 			VALUE: j == 2 * i && 0 <= i && i < k	 === true
- 	//while...
- 	//1
-test\escTraceLoops\trace.java:151:  	Begin loop check
-test\escTraceLoops\trace.java:150:  	//@ loop_invariant j == 2 * i && 0 <= i && i < k;
+test/escTraceLoops/trace.java:150: 	LoopInvariantBeforeLoop assertion: `conditionalResult_6
+test/escTraceLoops/trace.java:150: 	//@ loop_invariant j == 2 * i && 0 <= i && i < k;
 			VALUE: j	 === 8
 			VALUE: 2	 === 2
 			VALUE: i	 === 4
@@ -252,33 +131,42 @@ test\escTraceLoops\trace.java:150:  	//@ loop_invariant j == 2 * i && 0 <= i && 
 			VALUE: k	 === 5
 			VALUE: i < k	 === true
 			VALUE: j == 2 * i && 0 <= i && i < k	 === true
-test\escTraceLoops\trace.java:151:  	Begin loop body
-test\escTraceLoops\trace.java:152:  	j += 3
+test/escTraceLoops/trace.java:152: 	j += 3
 			VALUE: 3	 === 3
 			VALUE: j += 3	 === 11
-test\escTraceLoops\trace.java:153:  	++i
-			VALUE: i	 === 5
+test/escTraceLoops/trace.java:152: 	ArithmeticOperationRange assertion: _JML__tmp`26 || (!(0 < _JML__tmp`24 && 0 < 3) || _JML__tmp`24 <= 2147483647 - 3)
+			VALUE: !(0 < _JML__tmp`24 && 0 < 3) || _JML__tmp`24 <= 2147483647 - 3	 === true
+test/escTraceLoops/trace.java:152: 	ArithmeticOperationRange assertion: _JML__tmp`28 || (!(_JML__tmp`24 < 0 && 3 < 0) || -2147483648 - 3 <= _JML__tmp`24)
+			VALUE: !(_JML__tmp`24 < 0 && 3 < 0) || -2147483648 - 3 <= _JML__tmp`24	 === true
+test/escTraceLoops/trace.java:153: 	++i
+			VALUE: i	 === 4
 			VALUE: ++i	 === 5
-test\escTraceLoops\trace.java:154:  	Loop test
+test/escTraceLoops/trace.java:153: 	ArithmeticOperationRange assertion: _JML__tmp`34 || (!(0 < _JML__tmp`32 && 0 < 1) || _JML__tmp`32 <= 2147483647 - 1)
+			VALUE: !(0 < _JML__tmp`32 && 0 < 1) || _JML__tmp`32 <= 2147483647 - 1	 === true
+test/escTraceLoops/trace.java:153: 	ArithmeticOperationRange assertion: _JML__tmp`36 || (!(_JML__tmp`32 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`32)
+			VALUE: !(_JML__tmp`32 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`32	 === true
+test/escTraceLoops/trace.java:154: 	Loop test
 			VALUE: i	 === 5
 			VALUE: k	 === 5
-			VALUE: i < k	 === false
-			VALUE: (i < k)	 === false
- 	//if...
-test\escTraceLoops\trace.java:155:  	assert Assert j == k + k;
+			VALUE: i < k	 === true
+			VALUE: (i < k)	 === true
+test/escTraceLoops/trace.java:150: 	//@ loop_invariant j == 2 * i && 0 <= i && i < k;
 			VALUE: j	 === 11
-			VALUE: k	 === 5
-			VALUE: k	 === 5
-			VALUE: k + k	 === 10
-			VALUE: j == k + k	 === false
-test\escTraceLoops\trace.java:155:  Invalid assertion (Assert)
+			VALUE: 2	 === 2
+			VALUE: i	 === 5
+			VALUE: 2 * i	 === 10
+			VALUE: j == 2 * i	 === false
+			VALUE: j == 2 * i && 0 <= i	 === false
+			VALUE: j == 2 * i && 0 <= i && i < k	 === false
+test/escTraceLoops/trace.java:150: 	LoopInvariantAfterLoop assertion: `conditionalResult_46
+test/escTraceLoops/trace.java:150: Invalid assertion (LoopInvariantAfterLoop)
 
 Completed proof of trace.mdo2() with prover !!!! - with warnings
-Skipping proof of trace.mforeach(int[]) (excluded by -method)
-Skipping proof of trace.mforeach1(int[]) (excluded by -method)
-Skipping proof of trace.mforeach2(int[]) (excluded by -method)
-Skipping proof of trace.mforeach3(int[]) (excluded by -method)
-Skipping proof of trace.mforeach4(int[]) (excluded by -method)
-Skipping proof of trace.mforeach5(int[]) (excluded by -method)
+Skipping proof of trace.mforeach(int[]) (Skipping trace.mforeach because it does not match mdo2)
+Skipping proof of trace.mforeach1(int[]) (Skipping trace.mforeach1 because it does not match mdo2)
+Skipping proof of trace.mforeach2(int[]) (Skipping trace.mforeach2 because it does not match mdo2)
+Skipping proof of trace.mforeach3(int[]) (Skipping trace.mforeach3 because it does not match mdo2)
+Skipping proof of trace.mforeach4(int[]) (Skipping trace.mforeach4 because it does not match mdo2)
+Skipping proof of trace.mforeach5(int[]) (Skipping trace.mforeach5 because it does not match mdo2)
 Completed proving methods in trace
 2 verification failures

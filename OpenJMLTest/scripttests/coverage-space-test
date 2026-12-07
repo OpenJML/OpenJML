@@ -35,11 +35,16 @@ run_agent() {
 run_agent "OPENJML_JVM" "$OPENJML_JVM" "$COV_DIR/one.exec"
 [ "$OJA" = "$R/OpenJMLTest/../OpenJMLsrc/openjml" ] || { echo "FAIL coverage-space-test: OJA is not the openjml launcher: $OJA"; FAILS=$((FAILS+1)); }
 
-( COV= ; COV_BY_TEST= ; . "$R/OpenJMLTest/setup-coverage" two; declare -p OPENJML_JVM COV_MAIN_AGENT ) > "$T/vars" 2> /dev/null
+( COV= ; COV_BY_TEST= ; . "$R/OpenJMLTest/setup-coverage" two junit; declare -p OPENJML_JVM COV_MAIN_AGENT ) > "$T/vars" 2> /dev/null
 . "$T/vars"
 run_agent "COV_MAIN_AGENT" "$COV_MAIN_AGENT" "$COV_DIR/by-test/_outside-tests.exec"
 ## RunBase replaces @COV_TEST@ with the test's name (PerTestCoverage.childAgent)
 run_agent "per-test OPENJML_JVM" "${OPENJML_JVM//@COV_TEST@/t1}" "$COV_DIR/by-test/t1.exec"
+
+## A script-run test (no 'junit'): its JVMs write to by-test/<name>.exec
+( COV= ; COV_BY_TEST= ; . "$R/OpenJMLTest/setup-coverage" three; declare -p OPENJML_JVM ) > "$T/vars" 2> /dev/null
+. "$T/vars"
+run_agent "script-test OPENJML_JVM" "$OPENJML_JVM" "$COV_DIR/by-test/three.exec"
 
 [ $FAILS = 0 ] && echo "coverage-space-test OK"
 exit $FAILS

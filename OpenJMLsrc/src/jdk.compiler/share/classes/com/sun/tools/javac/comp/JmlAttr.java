@@ -336,7 +336,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         this.names = Names.instance(context);
         this.utils = Utils.instance(context);
         this.specs = JmlSpecs.instance(context);
-        this.jmlMaker = (JmlTree.Maker)super.make; // same as super.make
+        this.jmlMaker = JmlTree.Maker.fixedPosInstance(context); // Issue #905; shares its position with super.make
         //this.names = Names.instance(context);
         this.classReader = ClassReader.instance(context);
         this.jmltypes = (JmlTypes)super.types;  // same as super.types
@@ -456,6 +456,13 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             
             // Loading the specs makes sure that modifiers are present when nested declarations are attributed
             JmlSpecs.instance(context).getLoadedSpecs(c);
+            // Class files do not record non-sealed: a binary class with a sealed direct supertype
+            // that is neither sealed nor final is non-sealed, as javac's sealed-subclass check requires
+            if (isUnattributed && c.classfile != null && c.classfile.getKind() == JavaFileObject.Kind.CLASS
+                    && (c.flags_field & (Flags.FINAL | Flags.SEALED | Flags.NON_SEALED)) == 0
+                    && types.directSupertypes(c.type).stream().anyMatch(s -> s.tsym.isSealed())) {
+                c.flags_field |= Flags.NON_SEALED;
+            }
         	super.attribClass(c);
 
             // thisSymbol is needed in some cases (e.g. in creating default specs) before attributing the whiole class
@@ -1329,6 +1336,11 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     }
     
     protected void nonPureWarning(DiagnosticPosition pos, MethodSymbol msym) {
+        // The guards of choose and repeat statements must be spec_pure (#868)
+        if (jmlenv.currentClauseKind == ChooseClause.chooseStatement || jmlenv.currentClauseKind == ChooseClause.repeatStatement) {
+            nonPureError(pos, msym);
+            return;
+        }
         utils.warning(pos,"jml.non.pure.method",utils.qualifiedMethodSig(msym));
     }
    
@@ -2387,7 +2399,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
      * @return the AST node
      */
     protected JCVariableDecl makeVariableDecl(Name name, Type type, /*@Nullable*/ JCExpression init, int pos) {
-        JmlTree.Maker factory = JmlTree.Maker.instance(context);
+        JmlTree.Maker factory = JmlTree.Maker.fixedPosInstance(context);
         VarSymbol vsym = new VarSymbol(0, name, type, null);
         vsym.pos = pos;
         JCVariableDecl decl = factory.at(pos).VarDef(vsym,init);
@@ -3009,10 +3021,23 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     	
     	boolean allowForwardRefSaved = allowForwardRef;
     	allowForwardRef = !(jmlenv.currentClauseKind == null || jmlenv.currentClauseKind == declClause); // FIXME - is this OK for oldClause - when is it ever needed?
+    	// Positions are comparable only within one file: v.pos is in the file declaring v, which for a reference in a
+    	// .jml initializer may be the .java file (#774)
+    	if (!allowForwardRef && log.currentSourceFile() != declarationFile(v)) allowForwardRef = true;
     	super.checkInit(tree,env,v,onlyWarning);
     	allowForwardRef = allowForwardRefSaved;
     }
     
+    /** The file whose positions v.pos refers to: a JML field's declaring file, else its class's source file */
+    protected JavaFileObject declarationFile(VarSymbol v) {
+        if (Utils.isJML(v.flags())) {
+            var fspecs = specs.getLoadedSpecs(v);
+            if (fspecs != null && fspecs.decl != null) return fspecs.decl.sourcefile;
+        }
+        var c = v.enclClass();
+        return c == null ? null : c.sourcefile;
+    }
+
     protected void checkEnumInitializer(JCTree tree, Env<AttrContext> env, VarSymbol v) {
         if (isStaticEnumField(v)) {
             if (jmlenv.currentClauseKind != null) return;  // ASWemahy reference enums in specificatinos.  FIXME: always? everywhere?  interaction with JLS restriction?
@@ -3074,16 +3099,6 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             annotationsToModifiers(fspecs.mods);
             if (fspecs.mods != fspecs.decl.mods) annotationsToModifiers(fspecs.mods); // FIXME - figure out which of these we actually need
             var specField = fspecs.decl;
-            // check for no initializer
-            if (specField.getInitializer() != null && // There is an initializer
-                                    utils.isSpecFile(specField.sourcefile) && // Not in a .java file
-                                    javaField != specField && // But there is a .java file
-                                    !Utils.isJML(specField.mods) && // The decl is not in JML
-                                    specField.sym.owner.kind != Kinds.Kind.MTH && // The decl is not a local decl in a method body
-                                    !specField.sym.owner.isEnum() // We are not an enum
-                                    ) {
-                utils.error(specField.sourcefile,specField.getInitializer(),"jml.no.initializer.in.specs",specField.sym.owner+"."+specField.name);
-            }
             //if (javaField != null && javaField != specField) checkAnnotations(javaField.mods, specField.mods, javaField.sym.owner);
         } else {
             // Spec fields, such as old declarations in method specs and declarations in quantifiers and the like,
@@ -3092,6 +3107,34 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         }
         checkVarMods(javaField);
         // Type modifiers are checked when the type itself is attributed
+    }
+
+    /** True if d declares, in a specification file, a Java (non-JML) field with an initializer: the initializer
+     *  states the field's value at the end of initialization, so it must be pure (#774) */
+    public boolean isSpecFieldInitializer(JmlVariableDecl d) {
+        return d.init != null && utils.isSpecFile(d.sourcefile) && !Utils.isJML(d.mods)
+                && d.sym != null && d.sym.owner.kind == Kinds.Kind.TYP && !d.sym.owner.isEnum();
+    }
+
+    /** Reports a specification-file initializer whose constant value differs from the field's constant value (#774) */
+    protected void checkSpecInitializerValue(JmlVariableDecl d) {
+        Object javaValue = d.sym.getConstValue();
+        Type it = d.init.type;
+        if (javaValue == null || it == null || it.isErroneous() || it.constValue() == null) return;
+        Object specValue = cfolder.coerce(it, d.sym.type).constValue();
+        if (specValue == null || specValue.equals(javaValue)) return;
+        utils.error(d.sourcefile, d, "jml.mismatched.initializer", d.sym.owner + "." + d.name,
+                constantText(specValue, d.sym.type), constantText(javaValue, d.sym.type));
+    }
+
+    /** A constant value (as javac stores it) written as Java source for type t */
+    protected static String constantText(Object v, Type t) {
+        if (t.hasTag(com.sun.tools.javac.code.TypeTag.BOOLEAN)) return ((Integer)v) != 0 ? "true" : "false";
+        if (t.hasTag(com.sun.tools.javac.code.TypeTag.CHAR)) return "'" + com.sun.tools.javac.util.Convert.quote(String.valueOf((char)(int)(Integer)v)) + "'";
+        if (t.hasTag(com.sun.tools.javac.code.TypeTag.LONG)) return v + "L";
+        if (t.hasTag(com.sun.tools.javac.code.TypeTag.FLOAT)) return v + "f";
+        if (v instanceof String s) return "\"" + com.sun.tools.javac.util.Convert.quote(s) + "\"";
+        return v.toString();
     }
     
     public void checkJavaFlags(long javaFlags, JmlSource javaTree, long specflags, JmlSource specTree, Symbol symForFlags) {
@@ -4522,6 +4565,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 toRemove = null;
                 for (JmlMethodClause c: tree.clauses) {
                     jmlenv.currentClauseKind = c.clauseKind;
+                    jmlenv.currentClause = c;
                     c.accept(this);
                 }
                 if (toRemove != null) {
@@ -4938,12 +4982,79 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             if (tree.statementSpecs != null) {
                 Env<AttrContext> localEnv = localEnv(env,tree);
             	attribStat(tree.statementSpecs,localEnv);
+            	checkBlockExitClauses(tree.statementSpecs);
+            	if (utils.rac) utils.notImplemented(tree.statementSpecs, "refining statement specification"); // cf. #867
             }
+            checkNoYieldExit(tree);
         } finally {
             isRefining = saved;
         }
         jmlenv = jmlenv.pop();
         jmlresolve.setAllowJML(prevAllowJML);
+    }
+    
+    /** The keyword of the current clause as written in the source, if known, else its canonical keyword */
+    public String currentClauseKeyword() {
+        var c = jmlenv.currentClause;
+        return c != null && c.clauseKind == jmlenv.currentClauseKind ? c.keyword : jmlenv.currentClauseKind.keyword();
+    }
+    
+    /** Checks the returns, throws (signals), breaks and continues clauses of a refining specification (cf. #867):
+     * normal_behavior allows none of them, exceptional_behavior only throws; at most one returns and one throws clause per case, and one breaks and one continues
+     * clause per target. Under ESC, reports these clauses as not implemented. */
+    protected void checkBlockExitClauses(JmlMethodSpecs specs) {
+        for (JmlSpecificationCase c: specs.cases) checkBlockExitClauses(c.clauses, c.token, new java.util.HashMap<>());
+    }
+    
+    // 'behavior' is the case's behavior keyword (null if lightweight);
+    // 'seen' maps a clause kind (with its target, for breaks and continues) to the first such clause on this path
+    private void checkBlockExitClauses(List<JmlMethodClause> clauses, IJmlClauseKind behavior, java.util.Map<Object,JmlMethodClause> seen) {
+        for (JmlMethodClause cl: clauses) {
+            var kind = cl.clauseKind;
+            if (cl instanceof JmlMethodClauseGroup g) {
+                for (JmlSpecificationCase c: g.cases) {
+                    checkBlockExitClauses(c.clauses, behavior, new java.util.HashMap<>(seen)); // nested cases have no keyword of their own
+                }
+                continue;
+            }
+            Object key;
+            if (kind == returnsClauseKind || kind == signalsClauseKind) {
+                key = kind;
+            } else if (kind == breaksClauseKind || kind == continuesClauseKind) {
+                var target = ((JmlMethodClauseExpr)cl).target;
+                if (target == null) continue; // error already reported
+                key = java.util.List.of(kind, target);
+            } else {
+                continue;
+            }
+            boolean allowed = behavior == null || behavior == behaviorClause
+                    || (kind == signalsClauseKind && behavior == exceptionalBehaviorClause);
+            if (!allowed) {
+                utils.error(cl, "jml.message", "A " + cl.keyword + " clause is not permitted in a " + behavior.keyword() + " specification case");
+                continue;
+            }
+            if (utils.esc) utils.notImplemented(cl, cl.keyword + " clause in a refining specification");
+            if (seen.putIfAbsent(key, cl) != null) {
+                utils.error(cl, "jml.message", "A refining specification case may have at most one " + cl.keyword + " clause"
+                        + (key instanceof java.util.List ? " for each target" : ""));
+            }
+        }
+    }
+    
+    /** A yield that leaves a refining statement is not supported (#1182). */
+    protected void checkNoYieldExit(JmlStatementSpec tree) {
+        new org.jmlspecs.openjml.visitors.JmlTreeScanner() {
+            java.util.Set<JCTree> inner = new java.util.HashSet<>();
+            @Override public void visitSwitchExpression(JCSwitchExpression t) { inner.add(t); super.visitSwitchExpression(t); }
+            @Override public void visitYield(JCYield t) {
+                if (t.target != null && !inner.contains(t.target)) {
+                    utils.error(t, "jml.message", "A yield statement may not leave a refining statement");
+                }
+                super.visitYield(t);
+            }
+            @Override public void visitLambda(JCLambda t) {}
+            @Override public void visitClassDef(JCClassDecl t) {}
+        }.scan(tree.statements);
     }
     
     /** This handles JML declarations (method and ghost fields, methods, types) */
@@ -6868,7 +6979,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         annotationPackageName = names.fromString(Strings.jmlAnnotationPackage);
         Name n = names.fromString("jdk.compiler");
         Symbol.ModuleSymbol mod = syms.unnamedModule;
-        for (IJmlClauseKind kk: Extensions.allKinds.values()) {
+        for (IJmlClauseKind kk: Extensions.kinds()) {
             if (!(kk instanceof ModifierKind)) continue;
             ModifierKind k = (ModifierKind)kk;
             ClassSymbol sym = syms.enterClass(mod, names.fromString(k.fullAnnotation));
@@ -7900,9 +8011,157 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         for (JCExpression st: that.storerefs) attribExpr(st,env);
     }
 
-    // This is the model program choose, not the quanitifier
+    /** The choose and repeat statements (not the \choose quantifier). Guards are pure boolean
+     *  expressions; each action is a ghost statement in its own scope (#868). */
     public void visitJmlChoose(JmlChoose that) {
-        // FIXME - fill in
+        boolean isRepeat = that.clauseType == ChooseClause.repeatStatement;
+        if (isRepeat) {
+            // As in visitJmlWhileLoop
+            loopStack.add(0,treeutils.makeIdent(that.pos, "loopIndex_" + (++loopIndexCount), syms.intType));
+            saveEnvForLabel(names.fromString(Strings.loopinitLabelBuiltin), env.dup(that, env.info.dupUnshared()));
+            saveEnvForLabel(names.fromString(Strings.loopbodyLabelBuiltin), env);
+            attribLoopSpecs(that.loopSpecs, env);
+        }
+        boolean prevAllowJML = jmlresolve.setAllowJML(true);
+        jmlenv = jmlenv.pushCopy();
+        jmlenv.currentClauseKind = that.clauseType;
+        try {
+            for (var item: that.orBlocks) {
+                if (item.guard != null) {
+                    jmlenv = jmlenv.pushCopy();
+                    jmlenv.inPureEnvironment = true;
+                    attribExpr(item.guard, env, syms.booleanType);
+                    jmlenv = jmlenv.pop();
+                }
+                attribChooseAction(that, item.action);
+            }
+            if (that.elseBlock != null) attribChooseAction(that, that.elseBlock);
+        } finally {
+            jmlenv = jmlenv.pop();
+            jmlresolve.setAllowJML(prevAllowJML);
+            if (isRepeat) {
+                popLabelEnv(names.fromString(Strings.loopbodyLabelBuiltin));
+                popLabelEnv(names.fromString(Strings.loopinitLabelBuiltin));
+                loopStack.remove(0);
+            }
+        }
+        result = null;
+    }
+
+    private void attribChooseAction(JmlChoose that, JCStatement action) {
+        Env<AttrContext> localEnv = env.dup(that, env.info.dup(env.info.scope.dup()));
+        jmlenv = jmlenv.pushCopy();
+        jmlenv.inPureEnvironment = false;
+        try {
+            attribStat(action, localEnv);
+        } finally {
+            jmlenv = jmlenv.pop();
+            localEnv.info.scope.leave();
+        }
+        new ChooseEffectsChecker(that.keyword).scan(action);
+    }
+
+    /** Reports effects not allowed in a choose or repeat action: assignments to non-ghost
+     *  variables, return and throw. A call of a non-pure method or constructor gets a warning,
+     *  since checking that its effects are only on ghost memory is not implemented (#1183).
+     *  Nested choose statements are checked when they are attributed. */
+    private class ChooseEffectsChecker extends JmlTreeScanner {
+        final String keyword;
+        ChooseEffectsChecker(String keyword) { this.keyword = keyword; }
+
+        void checkTarget(JCExpression lhs) {
+            lhs = TreeInfo.skipParens(lhs);
+            if (TreeInfo.symbol(lhs) == null) return; // already an attribution error
+            if (!isGhost(lhs)) utils.error(lhs, "jml.message", "Only ghost variables may be assigned in a " + keyword + " statement");
+        }
+
+        @Override public void visitJmlChoose(JmlChoose tree) {}
+        @Override public void visitClassDef(JCClassDecl tree) {}
+        @Override public void visitLambda(JCLambda tree) {}
+
+        @Override public void visitJmlStatement(JmlStatement tree) {
+            // A set statement checks its own target
+            if (tree.statement instanceof JCExpressionStatement es) {
+                if (es.expr instanceof JCAssign a) { scan(a.rhs); return; }
+                if (es.expr instanceof JCAssignOp a) { scan(a.rhs); return; }
+            }
+            super.visitJmlStatement(tree);
+        }
+
+        @Override public void visitAssign(JCAssign tree) { checkTarget(tree.lhs); super.visitAssign(tree); }
+        @Override public void visitAssignop(JCAssignOp tree) { checkTarget(tree.lhs); super.visitAssignop(tree); }
+        @Override public void visitUnary(JCUnary tree) {
+            switch (tree.getTag()) {
+                case PREINC, POSTINC, PREDEC, POSTDEC -> checkTarget(tree.arg);
+                default -> {}
+            }
+            super.visitUnary(tree);
+        }
+
+        @Override public void visitApply(JCMethodInvocation tree) {
+            if (TreeInfo.symbol(tree.meth) instanceof MethodSymbol msym && !isPureMethod(msym)) {
+                utils.warning(tree, "jml.message", "Not yet implemented: checking that a non-pure method called in a " + keyword + " statement has only ghost side effects: " + msym.owner + "." + msym);
+            }
+            super.visitApply(tree);
+        }
+
+        @Override public void visitNewClass(JCNewClass tree) {
+            if (tree.constructor instanceof MethodSymbol msym && !isPureMethod(msym)) {
+                utils.warning(tree, "jml.message", "Not yet implemented: checking that a non-pure constructor called in a " + keyword + " statement has only ghost side effects: " + msym.owner + "." + msym);
+            }
+            scan(tree.encl);
+            scan(tree.args);
+        }
+
+        @Override public void visitReturn(JCReturn tree) {
+            utils.error(tree, "jml.message", "A return statement is not allowed in a " + keyword + " statement");
+        }
+
+        @Override public void visitThrow(JCThrow tree) {
+            utils.error(tree, "jml.message", "A throw statement is not allowed in a " + keyword + " statement");
+        }
+    }
+
+    @Override
+    public void visitBreak(JCBreak tree) {
+        if (!chooseJumpTarget(tree, tree.label)) super.visitBreak(tree);
+    }
+
+    @Override
+    public void visitContinue(JCContinue tree) {
+        if (!chooseJumpTarget(tree, tree.label)) super.visitContinue(tree);
+    }
+
+    /** Sets the target of a break or continue that is within a choose or repeat statement:
+     *  the jump may only end or repeat the innermost repeat statement, or stay within the action.
+     *  Returns false if the jump is not within a choose or repeat, or stays within the action,
+     *  so that Java resolves it. */
+    private boolean chooseJumpTarget(JCTree jump, Name label) {
+        JmlChoose firstChoose = null;
+        for (Env<AttrContext> e = env; e != null; e = e.next) {
+            JCTree t = e.tree;
+            if (t instanceof JmlChoose ch) {
+                if (label == null && ch.clauseType == ChooseClause.repeatStatement) {
+                    if (jump instanceof JCBreak b) b.target = ch; else ((JCContinue)jump).target = ch;
+                    result = null;
+                    return true;
+                }
+                if (firstChoose == null) firstChoose = ch;
+                continue;
+            }
+            boolean stop = switch (t.getTag()) {
+                case LABELLED -> ((JCLabeledStatement)t).label == label;
+                case DOLOOP, WHILELOOP, FORLOOP, FOREACHLOOP -> label == null;
+                case SWITCH -> label == null && jump instanceof JCBreak;
+                case LAMBDA, METHODDEF, CLASSDEF -> true;
+                default -> false;
+            };
+            if (stop) break;
+        }
+        if (firstChoose == null) return false;
+        utils.error(jump, "jml.message", "A break or continue statement may not exit a " + firstChoose.keyword + " statement");
+        result = null;
+        return true;
     }
 
 //    public void visitJmlClassDecl(JmlClassDecl that) {
@@ -7999,7 +8258,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         // Add inferred/default clauses
         var cspec = specs.get(csym);
         JCExpression[] initclauses = new JCExpression[5];
-        var M = JmlTree.Maker.instance(context);
+        var M = JmlTree.Maker.fixedPosInstance(context);
         var parent = csym;
 //        for (var parent: utils.parents(csym, true)) {
             for (var sym: parent.getEnclosedElements()) {
@@ -8013,7 +8272,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
 //                if (access == Flags.PRIVATE && sym != csym) continue;
                 var literal = treeutils.makeLit(Position.NOPOS, vsym.type, o);
                 if (vsym.type == syms.booleanType && o instanceof Integer i) literal = treeutils.makeBooleanLiteral(Position.NOPOS, 0 != (int)i);
-                JCBinary e = treeutils.makeEquality(Position.NOPOS, M.Ident(vsym), literal); // FIXME - should put in positions
+                JCBinary e = treeutils.makeEquality(Position.NOPOS, M.at(Position.NOPOS).Ident(vsym), literal); // FIXME - should put in positions
                 e.lhs.type = vsym.type;
                 e.type = syms.booleanType;
                 int k = access;
@@ -8026,6 +8285,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
 //        }
         var id = org.jmlspecs.openjml.ext.TypeExprClauseExtension.invariantID;
         var kind = org.jmlspecs.openjml.ext.TypeExprClauseExtension.invariantClause;
+        M.at(Position.NOPOS); // inferred clauses have no source position (#905)
         if (initclauses[Flags.PUBLIC] != null) {
             var cl = M.JmlTypeClauseExpr(M.Modifiers(Flags.PUBLIC|Flags.FINAL), id, kind, initclauses[Flags.PUBLIC]);
             cspec.clauses.add(cl);
@@ -8109,6 +8369,20 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         return change ? ntypes.toList() : args;
     }
 
+    /** The resource declarations of the try statements being attributed */
+    protected Set<JCVariableDecl> resourceDecls = new HashSet<>();
+
+    @Override
+    public void visitTry(JCTry tree) {
+        List<JCVariableDecl> added = List.nil();
+        for (JCTree r: tree.resources) if (r instanceof JCVariableDecl d && resourceDecls.add(d)) added = added.prepend(d);
+        try {
+            super.visitTry(tree);
+        } finally {
+            for (JCVariableDecl d: added) resourceDecls.remove(d);
+        }
+    }
+
     // FIXME - is this only ghost declarations
     // and don't the modifiers get checked twice - does the super.visitVarDef actually work?
     /** Attributes a variable declared within a JML spec - that is a ghost
@@ -8135,7 +8409,9 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         }
         JavaFileObject prevSource = null;
         boolean isReplacementType = that.jmltype;
-        boolean prev = ((JmlResolve)rs).setAllowJML(Utils.isJML(that.mods) || isReplacementType);
+        // A \let binding is already in a JML context: leave JML names visible (#1101)
+        boolean prev = jmlenv.inExpressionScope ? ((JmlResolve)rs).allowJML()
+                : ((JmlResolve)rs).setAllowJML(Utils.isJML(that.mods) || isReplacementType);
         try {
             if (that.source() != null) prevSource = log.useSource(that.source());
 
@@ -8159,8 +8435,16 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                     lintEnv = lintEnv.next;
                 env.info.lint = lintEnv.info.lint;
             }
-            super.visitVarDef(that);
-            
+            boolean specInit = isSpecFieldInitializer(that); // e.g. a .jml for a binary class
+            boolean prevPure = jmlenv.inPureEnvironment;
+            if (specInit) jmlenv.inPureEnvironment = true;
+            try {
+                super.visitVarDef(that);
+            } finally {
+                jmlenv.inPureEnvironment = prevPure;
+            }
+            if (specInit) checkSpecInitializerValue(that);
+
             checkVarDecl(that); // FIXME - why isn't this part of visitVarDef?
             
 
@@ -8195,7 +8479,9 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             // We do the checking of in and maps clauses after all fields and methods have been attributed
             //if (fspecs != null) for (JmlTypeClause spec:  fspecs.list) spec.accept(this);
 
-            ModifierKind nullness = specs.defaultNullity(enclosingClassEnv.enclClass.sym);
+            // Resource variables are nullable by default: Java permits a null resource, which is not closed (#489)
+            ModifierKind nullness = !resourceDecls.contains(that) ? specs.defaultNullity(enclosingClassEnv.enclClass.sym)
+                    : utils.hasModOrAnn((JmlModifiers)that.mods, Modifiers.NON_NULL) ? Modifiers.NON_NULL : Modifiers.NULLABLE;
             if (!that.type.isPrimitive()) {
 //                if (that.name.toString().equals("oooo")) System.out.println("OOOO " + that.type + " :: " + that.type.isAnnotated() + " $$ " + that.type.getAnnotationMirrors() + " $$ " + that.type.getClass()
 //                + " " + ((Type.ArrayType)that.type).elemtype + " " + ((Type.ArrayType)that.type).elemtype.getClass());
@@ -8302,18 +8588,10 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 utils.error(that, "jml.message", "\\datagroup declarations may not have initializers");
             }
 
-            if (that.init != null && !Utils.isJML(that.mods.flags)) {
-                Object v = that.sym.getConstValue();
-                JCExpression initExpr = that.init;
-                if (v != null && initExpr instanceof JCLiteral lit) {
-                    if (!v.equals(lit.value)) {
-                        //System.out.println("INIT " + v.getClass() + " " + v + " " + lit.value.getClass() + " " + lit.value + " " + v.equals(lit.value));
-                        utils.error(that, "jml.message", "Initializer does not match compiled value: " + lit + " vs. " + v);
-                    }
-                }
-                //if (v instanceof Double) System.out.println("NAN " + String.format("0x%16X", Double.doubleToLongBits(Double.NaN)));
-                //if (v instanceof Float) System.out.println("NAN " + String.format("0x%08X", Float.floatToIntBits(Float.NaN)));
-            }
+            // The comparison of a specification initializer with the constant value is checkSpecInitializerValue (#774)
+            //System.out.println("INIT " + v.getClass() + " " + v + " " + lit.value.getClass() + " " + lit.value + " " + v.equals(lit.value));
+            //if (v instanceof Double) System.out.println("NAN " + String.format("0x%16X", Double.doubleToLongBits(Double.NaN)));
+            //if (v instanceof Float) System.out.println("NAN " + String.format("0x%08X", Float.floatToIntBits(Float.NaN)));
             if (that.originalType != null) {
                 var ok = types.isSubtype(that.type, that.originalType);
                 if (!ok) utils.error(that.vartype, "jml.message", "a replacement type must be a subtype of the source type: "
@@ -9044,6 +9322,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     		}
     		attrTypeClause(tspecs.initializerSpec, tspecs.specsEnv, ri);
     		attrTypeClause(tspecs.staticInitializerSpec, tspecs.specsEnv, ri);
+    		inferStaticInitializerInvariants(tspecs);
 		} catch (PropagatedException e) {
 		    throw e;
     	} catch (Exception e) {
@@ -9058,6 +9337,126 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     		jmlenv = jmlenv.pop();
     		if (utils.verbose()) utils.note("    Attributed specs for " + csym + specs.status(csym));
     	}
+    }
+
+    /** For ESC: each conjunct of an unconditional ensures clause of the static_initializer that cannot change after
+     *  static initialization becomes an assume-only (FINAL) static invariant. <clinit> proves the clause; methods and
+     *  constructors assume the invariant. A conjunct qualifies if it reads at least one static field, every field it
+     *  reads is final and not a model field, an instance field only through final fields from a static final field
+     *  (ORIGIN.next.x), it calls
+     *  only effectively spec_pure (deterministic) helper methods (a non-helper one is warned about), it reads no array
+     *  elements and allocates nothing, and it mentions no static field that an explicit invariant pins with
+     *  'field == e' (#1152; #1153 for objects of immutable classes) */
+    protected void inferStaticInitializerInvariants(TypeSpecs tspecs) {
+        if (utils.rac) return;
+        JmlTypeClauseInitializer tci = tspecs.staticInitializerSpec;
+        if (tci == null || tci.specs == null) return;
+        var M = JmlTree.Maker.fixedPosInstance(context);
+        // Static fields an explicit invariant already pins with a conjunct 'field == e' (or 'e == field'), where field
+        // may also be a path of final instance fields, model or not, from the static field (ZERO.seconds == 0); facts
+        // about them are not inferred
+        java.util.Set<Symbol> pinned = new java.util.HashSet<>();
+        for (JmlTypeClause t : tspecs.clauses) {
+            if (t.clauseType != invariantClause || !(t instanceof JmlTypeClauseExpr te)) continue;
+            for (JCExpression e : conjuncts(te.expression, new ListBuffer<>())) {
+                if (TreeInfo.skipParens(e) instanceof JCBinary b && b.getTag() == JCTree.Tag.EQ) {
+                    for (JCExpression side : List.of(b.lhs, b.rhs)) {
+                        JCExpression x = TreeInfo.skipParens(side);
+                        while (x instanceof JCFieldAccess fa && TreeInfo.symbol(fa) instanceof VarSymbol v && !v.isStatic()
+                                && (v.flags() & Flags.FINAL) != 0) x = TreeInfo.skipParens(fa.selected);
+                        if (TreeInfo.symbol(x) instanceof VarSymbol v && v.isStatic()
+                                && v.owner instanceof TypeSymbol) pinned.add(v);
+                    }
+                }
+            }
+        }
+        for (JmlSpecificationCase cs : tci.specs.cases) {
+            if (cs.clauses == null) continue;
+            boolean conditional = false;
+            for (JmlMethodClause c : cs.clauses) {
+                if (c.clauseKind == requiresClauseKind && !treeutils.isTrueLit(((JmlMethodClauseExpr)c).expression)) conditional = true;
+            }
+            if (conditional) continue;
+            // A lightweight case states facts about the fields it names; it is public like them
+            long access = cs.token == null || cs.modifiers == null ? Flags.PUBLIC : (cs.modifiers.flags & Flags.AccessFlags);
+            for (JmlMethodClause c : cs.clauses) {
+                if (c.clauseKind != ensuresClauseKind) continue;
+                for (JCExpression e : conjuncts(((JmlMethodClauseExpr)c).expression, new ListBuffer<>())) {
+                    JCMethodInvocation[] nonHelper = { null };
+                    if (!isDurableStaticFact(e, pinned, nonHelper)) continue;
+                    if (nonHelper[0] != null) {
+                        // The axioms of a non-helper method are guarded by its class's invariants, which would then
+                        // include this fact about the method's own results
+                        JavaFileObject prev = log.useSource(cs.sourcefile != null ? cs.sourcefile : tci.source());
+                        try {
+                            utils.warning(nonHelper[0], "jml.message", "This static_initializer fact is not assumed as a static invariant, because "
+                                    + TreeInfo.symbol(nonHelper[0].meth) + " is not a helper method");
+                        } finally {
+                            log.useSource(prev);
+                        }
+                        continue;
+                    }
+                    var cl = M.at(e.pos).JmlTypeClauseExpr(M.Modifiers(access | Flags.STATIC | Flags.FINAL),
+                            invariantID, invariantClause, e);
+                    cl.sourcefile = cs.sourcefile != null ? cs.sourcefile : tci.source();
+                    tspecs.clauses.add(cl);
+                }
+            }
+        }
+    }
+
+    private static ListBuffer<JCExpression> conjuncts(JCExpression e, ListBuffer<JCExpression> out) {
+        JCExpression x = TreeInfo.skipParens(e);
+        if (x instanceof JCBinary b && (b.getTag() == JCTree.Tag.AND
+                || (b.getTag() == JCTree.Tag.BITAND && b.type != null && b.type.getTag() == TypeTag.BOOLEAN))) {
+            conjuncts(b.lhs, out);
+            conjuncts(b.rhs, out);
+        } else {
+            out.add(e);
+        }
+        return out;
+    }
+
+    /** Whether e is a static final field, or a final instance field of such a path */
+    private boolean isFinalPath(JCExpression e) {
+        JCExpression x = TreeInfo.skipParens(e);
+        if (!(TreeInfo.symbol(x) instanceof VarSymbol v) || !(v.owner instanceof TypeSymbol) || (v.flags() & Flags.FINAL) == 0
+                || utils.isModel(v)) return false;
+        if (v.isStatic()) return true;
+        return x instanceof JCFieldAccess fa && isFinalPath(fa.selected);
+    }
+
+    /** Whether e depends only on state fixed at the end of static initialization and mentions no pinned field (see
+     *  inferStaticInitializerInvariants); nonHelper[0] is set to a call of a method that is not a helper, if any */
+    protected boolean isDurableStaticFact(JCExpression e, java.util.Set<Symbol> pinned, JCMethodInvocation[] nonHelper) {
+        boolean[] ok = { true };
+        boolean[] readsStatic = { false };
+        new JmlTreeScanner() {
+            void field(Symbol s) {
+                if (!(s instanceof VarSymbol v) || !(v.owner instanceof TypeSymbol)) return; // locals, bound variables
+                if (v == syms.lengthVar) return;
+                if ((v.flags() & Flags.FINAL) == 0 || utils.isModel(v) || pinned.contains(v)) ok[0] = false;
+                if (v.isStatic()) readsStatic[0] = true;
+            }
+            @Override public void visitIdent(JCIdent t) { field(t.sym); }
+            @Override public void visitSelect(JCFieldAccess t) {
+                field(t.sym);
+                // An instance field is read only through a chain of final fields from a static final field: ORIGIN.next.x
+                if (t.sym instanceof VarSymbol v && v.owner instanceof TypeSymbol && !v.isStatic() && v != syms.lengthVar
+                        && !isFinalPath(t.selected)) ok[0] = false;
+                super.visitSelect(t);
+            }
+            @Override public void visitApply(JCMethodInvocation t) {
+                if (!(TreeInfo.symbol(t.meth) instanceof MethodSymbol m) || !specs.isEffectivelySpecPureMethod(m)) ok[0] = false;
+                else if (!utils.isHelper(m) && nonHelper[0] == null) nonHelper[0] = t;
+                super.visitApply(t);
+            }
+            @Override public void visitJmlMethodInvocation(JmlMethodInvocation t) { ok[0] = false; }
+            @Override public void visitIndexed(JCArrayAccess t) { ok[0] = false; }
+            @Override public void visitNewClass(JCNewClass t) { ok[0] = false; }
+            @Override public void visitNewArray(JCNewArray t) { ok[0] = false; }
+        }.scan(e);
+        return ok[0] && readsStatic[0];
     }
 
     public void attrSpecs(VarSymbol vsym) {
@@ -9083,9 +9482,11 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             boolean prevAllow = ((JmlResolve)rs).setAllowJML(Utils.isJML(vsym.flags()));
             if (fspecs.decl != null && fspecs.decl.init != null && fspecs.decl.init.type == null) {
         		ResultInfo rri = new ResultInfo(KindSelector.VAL_TYP, vsym.type);
-        		jmlenv.inPureEnvironment = Utils.isJML(fspecs.decl.mods);
+        		boolean specInit = isSpecFieldInitializer(fspecs.decl);
+        		jmlenv.inPureEnvironment = Utils.isJML(fspecs.decl.mods) || specInit;
             	Type t = fspecs.decl.init.type = attribTree(fspecs.decl.init, initEnv, rri);
             	if (t.isErroneous()) stat = JmlSpecs.SpecsStatus.ERROR;
+            	else if (specInit) checkSpecInitializerValue(fspecs.decl);
             }
             ((JmlResolve)rs).setAllowJML(prevAllow);
 
@@ -9248,6 +9649,10 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         //@ nullable
         public JmlMethodDecl enclosingMethodDecl = null;
         
+        /** The method spec clause being attributed, for its keyword as written (e.g. throws or signals) */
+        //@ nullable
+        public JmlMethodClause currentClause = null;
+        
     	public JmlEnv() {
     		previous = null;
     		currentLabel = null;
@@ -9266,6 +9671,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     		currentLabel = e.currentLabel;
     		currentOldLabel = e.currentOldLabel;
     		currentClauseKind = e.currentClauseKind;
+    		currentClause = e.currentClause;
     		inPureEnvironment = e.inPureEnvironment;
     		inExpressionScope = e.inExpressionScope;
     		inRefinementSpec = e.inRefinementSpec;

@@ -10,41 +10,41 @@ public class TestBoolean {
 	public static void esc(boolean p, boolean q) {
 		Boolean t = Boolean.TRUE;
 		Boolean f = Boolean.FALSE;
-		//@ assert p ==> t == Boolean.TRUE;
-		// @ assert q ==> f == Boolean.FALSE;
-		//@ assert t != null;
-		//@ assert f != null;
+		//@ check p ==> t == Boolean.TRUE;
+		// @ check q ==> f == Boolean.FALSE;
+		//@ check t != null;
+		//@ check f != null;
 		
-		//@ assert t.booleanValue();
-		//@ assert !f.booleanValue();
+		//@ check t.booleanValue();
+		//@ check !f.booleanValue();
 		
         //-RAC@ show t.theBoolean, f.theBoolean, Boolean.TRUE.theBoolean, Boolean.FALSE.theBoolean;
         //-RAC@ show Boolean.TRUE_HC, Boolean.FALSE_HC;
 		//-RAC@ show t.hashCode(), f.hashCode(), Boolean.TRUE.hashCode(), Boolean.FALSE.hashCode();
-		//@ assert t.hashCode() != f.hashCode();
-		//@ assert t.hashCode() == Boolean.TRUE.hashCode();
-		//@ assert f.hashCode() == Boolean.FALSE.hashCode();
+		//@ check t.hashCode() != f.hashCode();
+		//@ check t.hashCode() == Boolean.TRUE.hashCode();
+		//@ check f.hashCode() == Boolean.FALSE.hashCode();
 		
-		//@ assert t.equals(t);
-		//@ assert f.equals(f);
-		//@ assert !t.equals(f);
-		//@ assert !t.equals(null);
-		//@ assert !f.equals(null);
+		//@ check t.equals(t);
+		//@ check f.equals(f);
+		//@ check !t.equals(f);
+		//@ check !t.equals(null);
+		//@ check !f.equals(null);
 		
 		// FIXME - behavior of toString()
 		// FIXME - behavior of Boolean(String)
 		
 		/*+RAC@
-		 @ assert t.toString().equals("true");
-		 @ assert f.toString().equals("false");
-		 @ assert Boolean.valueOf("true");
-		 @ assert Boolean.valueOf("True");
-		 @ assert Boolean.valueOf("TRUE");
-		 @ assert Boolean.valueOf("truE");
-		 @ assert !Boolean.valueOf("false");
-		 @ assert !Boolean.valueOf(null);
-		 @ assert !Boolean.valueOf("");
-		 @ assert !Boolean.valueOf("abc");
+		 @ check t.toString().equals("true");
+		 @ check f.toString().equals("false");
+		 @ check Boolean.valueOf("true");
+		 @ check Boolean.valueOf("True");
+		 @ check Boolean.valueOf("TRUE");
+		 @ check Boolean.valueOf("truE");
+		 @ check !Boolean.valueOf("false");
+		 @ check !Boolean.valueOf(null);
+		 @ check !Boolean.valueOf("");
+		 @ check !Boolean.valueOf("abc");
 		 */
 		
 		// static operations
@@ -54,43 +54,43 @@ public class TestBoolean {
 		Boolean ff = Boolean.valueOf(false);
 		Boolean fff = Boolean.valueOf(false);
 		
-		//@ assert tt.booleanValue();
-		//@ assert !ff.booleanValue();
+		//@ check tt.booleanValue();
+		//@ check !ff.booleanValue();
 		
-		//@ assert tt == ttt;
-		//@ assert ff == fff;
+		//@ check tt == ttt;
+		//@ check ff == fff;
 		
 		// FIXME behavior of valueOf(String)
 		// FIXME behavior of getBoolean(String) -- applies to system properties
 		// FIXME behavior of toString(boolean)
 		
 		/*+RAC@
-		 @ assert Boolean.valueOf("true");
-		 @ assert Boolean.valueOf("True");
-		 @ assert !Boolean.valueOf("false");
-		 @ assert !Boolean.valueOf(null);
-		 @ assert Boolean.toString(true).equals("true");
-		 @ assert Boolean.toString(false).equals("false");
+		 @ check Boolean.valueOf("true");
+		 @ check Boolean.valueOf("True");
+		 @ check !Boolean.valueOf("false");
+		 @ check !Boolean.valueOf(null);
+		 @ check Boolean.toString(true).equals("true");
+		 @ check Boolean.toString(false).equals("false");
 		 */
 		
 		// Types
 		
-		//@ assert \typeof(tt) == \type(Boolean);
-		//@ assert \typeof(ff) != \type(Integer);
-		//@ assert \typeof(t) != \type(Object);
-		//@ assert Boolean.TYPE == boolean.class;
+		//@ check \typeof(tt) == \type(Boolean);
+		//@ check \typeof(ff) != \type(Integer);
+		//@ check \typeof(t) != \type(Object);
+		//@ check Boolean.TYPE == boolean.class;
 		
 		// Comparison
 		
-		//@ assert Boolean.compare(true,true) == 0;
-		//@ assert Boolean.compare(false,false) == 0;
-		//@ assert Boolean.compare(true,false) > 0;
-		//@ assert Boolean.compare(false,true) < 0;
+		//@ check Boolean.compare(true,true) == 0;
+		//@ check Boolean.compare(false,false) == 0;
+		//@ check Boolean.compare(true,false) > 0;
+		//@ check Boolean.compare(false,true) < 0;
 		
-		//@ assert t.compareTo(t) == 0;
-		//@ assert f.compareTo(f) == 0;
-		//@ assert t.compareTo(f) > 0;
-		//@ assert f.compareTo(t) < 0;
+		//@ check t.compareTo(t) == 0;
+		//@ check f.compareTo(f) == 0;
+		//@ check t.compareTo(f) > 0;
+		//@ check f.compareTo(t) < 0;
 		
 	}
 

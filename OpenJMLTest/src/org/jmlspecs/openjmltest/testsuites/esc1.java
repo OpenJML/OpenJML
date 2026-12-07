@@ -2432,7 +2432,7 @@ public class esc1 extends EscBase {
                 public class TestJava {
                     //@ ensures k == 1 ==> \\result == 256;
                     public int inst1(int k) { return k << 40; }
-                    //@ ensures k == 1 ==> \\result == 0x8000_0000L; // CAUTION: No negative int value
+                    //@ ensures k == 1 ==> \\result == Integer.MIN_VALUE;
                     public int inst2(int k) { return k << -1; }
                     //@ ensures k == 1 ==> \\result == 64;
                     public long inst3(long k) { return k << 6; }
@@ -2442,7 +2442,7 @@ public class esc1 extends EscBase {
                     public long inst3b(long k) { return k << 6; }
                     //@ ensures k == 1 ==> \\result == 65; // ERROR
                     public long inst3c(long k) { return k << 70; }
-                    //@ ensures k == 1 ==> \\result == 2 * 0x4000_0000_0000_0000L; // CAUTION: Avoid negative value
+                    //@ ensures k == 1 ==> \\result == Long.MIN_VALUE;
                     public long inst4(long k) { return k << -1; }
                     public void inst5(long k) { /*@ assert 0 == (\\bigint)27 << -1; */} // ERROR
                     public void inst6(long k) { /*@ assert 13 == (\\bigint)27 << -1; */} // OK
@@ -2466,7 +2466,7 @@ public class esc1 extends EscBase {
 
     /** Java masks a shift distance to its low 5 (int) or 6 (long) bits; bit-vector ESC must too */
     @Test
-    public void testShiftBV() {
+    public void gitbug1137_ShiftBV() {
         helpEsc("tt.TestJava", """
                 package tt;
                 import org.jmlspecs.annotation.*;
@@ -2879,7 +2879,7 @@ public class esc1 extends EscBase {
 
     // #1050: a callee's signals (E e) P constrains only exceptions of type E, even when P folds to false
     @Test
-    public void testSignalsCallSite() {
+    public void gitbug1050_SignalsCallSite() {
         helpEsc("tt.TestJava",
                 """
                 package tt;

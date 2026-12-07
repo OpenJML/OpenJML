@@ -77,10 +77,10 @@ public class racsystem extends RacBase {
                 """
                 
                 ,"Exception in thread \"main\" org.jmlspecs.runtime.JmlAssertionError: verify: JML signals condition is false"
-                ,"Associated declaration: /tt/TestJava.java:14:"
+                ,"Associated declaration: /tt/TestJava.java:15:"
                 ,"\tat java.base/org.jmlspecs.runtime.Utils.createException"+locA
                 ,"\tat java.base/org.jmlspecs.runtime.Utils.assertionFailureL"+locB
-                ,"\tat tt.TestJava.m(TestJava.java:14)"
+                ,"\tat tt.TestJava.m(TestJava.java:15)"
                 ,"\tat tt.TestJava.main(TestJava.java:6)"       
                 );
     }
@@ -148,10 +148,10 @@ public class racsystem extends RacBase {
                 """
                 ,"CAUGHT ASSERTION"
                 ,"org.jmlspecs.runtime.JmlAssertionError: verify: JML signals condition is false"
-                ,"verify: Associated declaration: /tt/TestJava.java:14:"
+                ,"verify: Associated declaration: /tt/TestJava.java:16:"
                 ,"\tat java.base/org.jmlspecs.runtime.Utils.createException"+locA
                 ,"\tat java.base/org.jmlspecs.runtime.Utils.assertionFailureL"+locB
-                ,"\tat tt.TestJava.m(TestJava.java:14)"
+                ,"\tat tt.TestJava.m(TestJava.java:16)"
                 ,"\tat tt.TestJava.main(TestJava.java:6)"
                 ,"END"
                 );

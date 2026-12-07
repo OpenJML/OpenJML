@@ -1,0 +1,2 @@
+/AJDK.java:1: error: java.lang.StringCoding is not public in java.lang; cannot be accessed from outside package line=1 col=30 start=20 pos=29 end=42
+/AJDK.java:1: error: java.lang.StringCoding is not public in java.lang; cannot be accessed from outside package line=1 col=30 start=20 pos=29 end=42

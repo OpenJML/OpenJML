@@ -1,18 +1,31 @@
 Proving methods in trace
-Starting proof of trace.mwhile2() with prover z3_4_3
+Skipping proof of trace.trace() (Skipping trace.trace because it does not match mwhile2)
+Skipping proof of trace.mgood() (Skipping trace.mgood because it does not match mwhile2)
+Skipping proof of trace.m1() (Skipping trace.m1 because it does not match mwhile2)
+Skipping proof of trace.m2() (Skipping trace.m2 because it does not match mwhile2)
+Skipping proof of trace.m3() (Skipping trace.m3 because it does not match mwhile2)
+Skipping proof of trace.m4() (Skipping trace.m4 because it does not match mwhile2)
+Skipping proof of trace.m5() (Skipping trace.m5 because it does not match mwhile2)
+Skipping proof of trace.m6() (Skipping trace.m6 because it does not match mwhile2)
+Skipping proof of trace.mwhile() (Skipping trace.mwhile because it does not match mwhile2)
+Skipping proof of trace.mwhile1() (Skipping trace.mwhile1 because it does not match mwhile2)
+Starting proof of trace.mwhile2() with prover !!!!
+test/escTraceLoops/trace.java:110: verify: The prover cannot establish an assertion (LoopInvariant) in method mwhile2
+        //@ loop_invariant j == 2*i && 0 <= i && i <= k;
+            ^
 
 TRACE of trace.mwhile2()
-
-test\escTraceLoops\trace.java:107:  	int k = 5
+test/escTraceLoops/trace.java:106: 	Specification case: precondition true
+test/escTraceLoops/trace.java:107: 	int k = 5
 			VALUE: 5	 === 5
 			VALUE: k	 === 5
-test\escTraceLoops\trace.java:108:  	int j = 0
+test/escTraceLoops/trace.java:108: 	int j = 0
 			VALUE: 0	 === 0
 			VALUE: j	 === 0
-test\escTraceLoops\trace.java:109:  	int i = 0
+test/escTraceLoops/trace.java:109: 	int i = 0
 			VALUE: 0	 === 0
 			VALUE: i	 === 0
-test\escTraceLoops\trace.java:110:  	//@ loop_invariant j == 2 * i && 0 <= i && i <= k;
+test/escTraceLoops/trace.java:110: 	//@ loop_invariant j == 2 * i && 0 <= i && i <= k;
 			VALUE: j	 === 0
 			VALUE: 2	 === 2
 			VALUE: i	 === 0
@@ -26,8 +39,8 @@ test\escTraceLoops\trace.java:110:  	//@ loop_invariant j == 2 * i && 0 <= i && 
 			VALUE: k	 === 5
 			VALUE: i <= k	 === true
 			VALUE: j == 2 * i && 0 <= i && i <= k	 === true
-test\escTraceLoops\trace.java:111:  	Begin loop check
-test\escTraceLoops\trace.java:110:  	//@ loop_invariant j == 2 * i && 0 <= i && i <= k;
+test/escTraceLoops/trace.java:110: 	LoopInvariantBeforeLoop assertion: `conditionalResult_6
+test/escTraceLoops/trace.java:110: 	//@ loop_invariant j == 2 * i && 0 <= i && i <= k;
 			VALUE: j	 === 8
 			VALUE: 2	 === 2
 			VALUE: i	 === 4
@@ -41,19 +54,26 @@ test\escTraceLoops\trace.java:110:  	//@ loop_invariant j == 2 * i && 0 <= i && 
 			VALUE: k	 === 5
 			VALUE: i <= k	 === true
 			VALUE: j == 2 * i && 0 <= i && i <= k	 === true
-test\escTraceLoops\trace.java:111:  	Loop test
+test/escTraceLoops/trace.java:111: 	Loop test
 			VALUE: i	 === 4
 			VALUE: k	 === 5
 			VALUE: i < k	 === true
 			VALUE: (i < k)	 === true
-test\escTraceLoops\trace.java:111:  	Begin loop body
-test\escTraceLoops\trace.java:112:  	j += 3
+test/escTraceLoops/trace.java:112: 	j += 3
 			VALUE: 3	 === 3
 			VALUE: j += 3	 === 11
-test\escTraceLoops\trace.java:113:  	++i
-			VALUE: i	 === 5
+test/escTraceLoops/trace.java:112: 	ArithmeticOperationRange assertion: _JML__tmp`28 || (!(0 < _JML__tmp`26 && 0 < 3) || _JML__tmp`26 <= 2147483647 - 3)
+			VALUE: !(0 < _JML__tmp`26 && 0 < 3) || _JML__tmp`26 <= 2147483647 - 3	 === true
+test/escTraceLoops/trace.java:112: 	ArithmeticOperationRange assertion: _JML__tmp`30 || (!(_JML__tmp`26 < 0 && 3 < 0) || -2147483648 - 3 <= _JML__tmp`26)
+			VALUE: !(_JML__tmp`26 < 0 && 3 < 0) || -2147483648 - 3 <= _JML__tmp`26	 === true
+test/escTraceLoops/trace.java:113: 	++i
+			VALUE: i	 === 4
 			VALUE: ++i	 === 5
-test\escTraceLoops\trace.java:110:  	//@ loop_invariant j == 2 * i && 0 <= i && i <= k;
+test/escTraceLoops/trace.java:113: 	ArithmeticOperationRange assertion: _JML__tmp`36 || (!(0 < _JML__tmp`34 && 0 < 1) || _JML__tmp`34 <= 2147483647 - 1)
+			VALUE: !(0 < _JML__tmp`34 && 0 < 1) || _JML__tmp`34 <= 2147483647 - 1	 === true
+test/escTraceLoops/trace.java:113: 	ArithmeticOperationRange assertion: _JML__tmp`38 || (!(_JML__tmp`34 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`34)
+			VALUE: !(_JML__tmp`34 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`34	 === true
+test/escTraceLoops/trace.java:110: 	//@ loop_invariant j == 2 * i && 0 <= i && i <= k;
 			VALUE: j	 === 11
 			VALUE: 2	 === 2
 			VALUE: i	 === 5
@@ -61,9 +81,18 @@ test\escTraceLoops\trace.java:110:  	//@ loop_invariant j == 2 * i && 0 <= i && 
 			VALUE: j == 2 * i	 === false
 			VALUE: j == 2 * i && 0 <= i	 === false
 			VALUE: j == 2 * i && 0 <= i && i <= k	 === false
-test\escTraceLoops\trace.java:110: verify: The prover cannot establish an assertion (LoopInvariant) in method mwhile2
-        //@ loop_invariant j == 2*i && 0 <= i && i <= k;
-            ^
-Completed proof of trace.mwhile2() with prover z3_4_3 - with warnings
+test/escTraceLoops/trace.java:110: 	LoopInvariant assertion: `conditionalResult_45
+test/escTraceLoops/trace.java:110: Invalid assertion (LoopInvariant)
+
+Completed proof of trace.mwhile2() with prover !!!! - with warnings
+Skipping proof of trace.mdo() (Skipping trace.mdo because it does not match mwhile2)
+Skipping proof of trace.mdo1() (Skipping trace.mdo1 because it does not match mwhile2)
+Skipping proof of trace.mdo2() (Skipping trace.mdo2 because it does not match mwhile2)
+Skipping proof of trace.mforeach(int[]) (Skipping trace.mforeach because it does not match mwhile2)
+Skipping proof of trace.mforeach1(int[]) (Skipping trace.mforeach1 because it does not match mwhile2)
+Skipping proof of trace.mforeach2(int[]) (Skipping trace.mforeach2 because it does not match mwhile2)
+Skipping proof of trace.mforeach3(int[]) (Skipping trace.mforeach3 because it does not match mwhile2)
+Skipping proof of trace.mforeach4(int[]) (Skipping trace.mforeach4 because it does not match mwhile2)
+Skipping proof of trace.mforeach5(int[]) (Skipping trace.mforeach5 because it does not match mwhile2)
 Completed proving methods in trace
-1 warning
+1 verification failure

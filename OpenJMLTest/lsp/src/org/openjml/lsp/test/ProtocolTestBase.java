@@ -8,8 +8,6 @@ import org.junit.Before;
 import org.openjml.lsp.DiagnosticConverter;
 import org.openjml.lsp.OpenJMLLanguageServer;
 
-import java.io.PipedInputStream;
-import java.io.PipedOutputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -47,6 +45,8 @@ public abstract class ProtocolTestBase extends LspTestBase {
 
     @After
     public void tearDown() {
+        // Stops the server's ESC, so that no proof outlives its test and reaches the JVM's exit
+        if (server != null) server.shutdown().join();
         if (client != null) client.stop();
     }
 
@@ -59,17 +59,14 @@ public abstract class ProtocolTestBase extends LspTestBase {
      * Use this when individual tests need to control the initialize exchange themselves.
      */
     protected void createServerAndClient() throws Exception {
-        PipedInputStream  serverIn  = new PipedInputStream(65536);
-        PipedOutputStream clientOut = new PipedOutputStream(serverIn);
-        PipedInputStream  clientIn  = new PipedInputStream(65536);
-        PipedOutputStream serverOut = new PipedOutputStream(clientIn);
-
+        MemoryPipe toServer = new MemoryPipe();
+        MemoryPipe toClient = new MemoryPipe();
         server = new OpenJMLLanguageServer();
-        var launcher = LSPLauncher.createServerLauncher(server, serverIn, serverOut);
+        var launcher = LSPLauncher.createServerLauncher(server, toServer.in, toClient.out);
         server.connect(launcher.getRemoteProxy());
         launcher.startListening();
 
-        client = new RawLspClient(clientOut, clientIn);
+        client = new RawLspClient(toServer.out, toClient.in);
     }
 
     /** Start an in-process LSP server with no workspace root. */
@@ -83,17 +80,7 @@ public abstract class ProtocolTestBase extends LspTestBase {
      * @param rootUri workspace root URI, or {@code null} for no workspace
      */
     protected void startServer(String rootUri) throws Exception {
-        PipedInputStream  serverIn  = new PipedInputStream(65536);
-        PipedOutputStream clientOut = new PipedOutputStream(serverIn);
-        PipedInputStream  clientIn  = new PipedInputStream(65536);
-        PipedOutputStream serverOut = new PipedOutputStream(clientIn);
-
-        server = new OpenJMLLanguageServer();
-        var launcher = LSPLauncher.createServerLauncher(server, serverIn, serverOut);
-        server.connect(launcher.getRemoteProxy());
-        launcher.startListening();
-
-        client = new RawLspClient(clientOut, clientIn);
+        createServerAndClient();
         String rootParam = rootUri == null ? "null" : "\"" + rootUri + "\"";
         client.sendRequest("initialize",
                 "{\"processId\":null,\"rootUri\":" + rootParam + ",\"capabilities\":{}}");

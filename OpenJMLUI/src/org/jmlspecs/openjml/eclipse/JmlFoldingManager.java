@@ -285,7 +285,12 @@ public class JmlFoldingManager {
         while (pos < n) {
             char c = source.charAt(pos);
             if (c == '\n') { pos++; line++; continue; }
-            if (c == '\r') { pos++; if (pos < n && source.charAt(pos) == '\n') pos++; line++; continue; }
+            if (c == '\r') {
+                pos++;
+                if (pos < n && source.charAt(pos) == '\n') pos++;
+                line++;
+                continue;
+            }
             if (c == '*' && pos + 1 < n && source.charAt(pos + 1) == '/') {
                 return new int[]{pos + 2, line};
             }
@@ -304,8 +309,19 @@ public class JmlFoldingManager {
         pos += 3; // skip opening """
         while (pos < n) {
             char c = source.charAt(pos);
+            if (c == '\\') {
+                // Skip the escaped character (e.g. \""" or \\), but not a line break (a line continuation)
+                pos++;
+                if (pos < n && source.charAt(pos) != '\n' && source.charAt(pos) != '\r') pos++;
+                continue;
+            }
             if (c == '\n') { pos++; line++; continue; }
-            if (c == '\r') { pos++; if (pos < n && source.charAt(pos) == '\n') pos++; line++; continue; }
+            if (c == '\r') {
+                pos++;
+                if (pos < n && source.charAt(pos) == '\n') pos++;
+                line++;
+                continue;
+            }
             if (c == '"' && pos + 2 < n
                     && source.charAt(pos + 1) == '"' && source.charAt(pos + 2) == '"') {
                 return new int[]{pos + 3, line};
