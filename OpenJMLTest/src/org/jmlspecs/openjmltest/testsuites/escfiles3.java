@@ -580,4 +580,33 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1136() {
         helpEscSimple();
     }
+    // Enum axioms for an enum known only from its class file (#1126)
+    @Test
+    public void gitbug1126_binaryEnum() {
+        helpEscSimple();
+    }
+
+    // Enum ordinals follow the .java even when the .jml declares only some constants (#1126)
+    @Test
+    public void gitbug1126_partialJml() {
+        helpEscSimple();
+    }
+
+    // values() returns a new array on each call (#1126)
+    @Test
+    public void gitbug1126_values() {
+        helpEscSimple();
+    }
+
+    // Enum axioms use java.lang.Enum's name and ordinal, not fields the enum declares (#1127)
+    @Test
+    public void gitbug1127_enumFields() {
+        helpEscSimple();
+    }
+
+    // No warnings about an omitted private field 'name' of a binary enum's .jml (#1127)
+    @Test
+    public void gitbug1127_binaryEnumJml() {
+        helpEscSimple("--specs-path", "test/gitbug1127_binaryEnumJml/specs");
+    }
 }

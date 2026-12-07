@@ -1,0 +1,38 @@
+Proving methods in N
+Starting proof of N.N() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of N.N() with prover !!!! - no warnings
+Proving methods in N.G
+Starting proof of N.G.G(String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of N.G.G(String) with prover !!!! - no warnings
+Completed proving methods in N.G
+Proving methods in N.H
+Starting proof of N.H.H(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of N.H.H(int) with prover !!!! - no warnings
+Completed proving methods in N.H
+Starting proof of N.enumName() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of N.enumName() with prover !!!! - no warnings
+Starting proof of N.sameName() with prover !!!!
+test/gitbug1127_enumFields/N.java:20: verify: The prover cannot establish an assertion (Assert) in method sameName
+        //@ assert false; // ERROR
+            ^
+Completed proof of N.sameName() with prover !!!! - with warnings
+Starting proof of N.fieldName() with prover !!!!
+test/gitbug1127_enumFields/N.java:23: verify: The prover cannot establish an assertion (Assert) in method fieldName
+        //@ assert G.A.name == "A"; // ERROR
+            ^
+Completed proof of N.fieldName() with prover !!!! - with warnings
+Starting proof of N.fieldOrdinal() with prover !!!!
+test/gitbug1127_enumFields/N.java:26: verify: The prover cannot establish an assertion (Assert) in method fieldOrdinal
+        //@ assert H.A.ordinal == 0; // ERROR
+            ^
+Completed proof of N.fieldOrdinal() with prover !!!! - with warnings
+Completed proving methods in N
+3 verification failures

@@ -29,7 +29,8 @@ public class TestRoundingMode {
         RoundingMode m = RoundingMode.HALF_DOWN;
         //@ check m != RoundingMode.HALF_UP;
         //@ check m.ordinal() == 5;
-        //@ check RoundingMode.values().length == 8;
+        RoundingMode[] v = RoundingMode.values();
+        //@ check v.length == 8 && v[5] == m;
     }
 
     public static void badValue() {

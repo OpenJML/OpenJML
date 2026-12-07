@@ -684,6 +684,7 @@ public class JmlSpecs {
             ts = new TypeSpecs(classSym, null, (JmlModifiers)JmlTree.Maker.instance(context).Modifiers(classSym.flags()), null);
             utils.note(true,"      inserting default class specs for " + classSym.flatname);
             specsTypes.put(classSym,  ts);
+            addEnumValuesField(classSym);
         }
         return ts;
     }
@@ -729,9 +730,27 @@ public class JmlSpecs {
         spec.csymbol = type;
         specsTypes.put(type,spec);
         setStatus(type, SpecsStatus.SPECS_LOADED);
+        addEnumValuesField(type);
         if (utils.verbose()) utils.note("      Saving class specs for " + type + " " + type.flatname + (spec.specDecl == null ? " (null declaration)": " (non-null declaration)"));
     }
     
+    /** Enters into an enum the model field _JMLvalues, an array of its constants (the contents of values()),
+     *  for use in specifications; ESC assumes its contents as axioms (#1126). Done here, for every enum,
+     *  so that an enum known only from its class file has it too. Not when class files are written, which
+     *  would include the field. Uses flags_field and members_field: completing the class here, while
+     *  classes are being entered, would be premature. */
+    public void addEnumValuesField(ClassSymbol csym) {
+        if ((csym.flags_field & Flags.ENUM) == 0 || csym.members_field == null || !(utils.esc || utils.infer || utils.check)) return;
+        Name n = names.fromString(Strings.enumValuesField);
+        if (csym.members_field.findFirst(n) != null) return;
+        Type t = new Type.ArrayType(csym.type, Symtab.instance(context).arrayClass);
+        var decl = (JmlVariableDecl)JmlTreeUtils.instance(context).makeVarDef(t, n, csym, Flags.PUBLIC|Flags.STATIC|Flags.FINAL|Utils.JMLBIT, Position.NOPOS);
+        addModifier(Position.NOPOS, Modifiers.MODEL, decl.mods);
+        csym.members_field.enter(decl.sym);
+        putSpecs(decl.sym, new FieldSpecs(decl));
+        setStatus(decl.sym, SpecsStatus.SPECS_ATTR); // nothing to attribute
+    }
+
     public void removeSpecs(ClassSymbol type) {
         specsTypes.remove(type);
     }
@@ -1162,37 +1181,31 @@ public class JmlSpecs {
             if (sym.name.equals(names.values)) {
                 clauses = com.sun.tools.javac.util.List.<JmlMethodClause>nil();
 
-                // Default specs for the values() method of an Enum
+                // Default specs for the values() method of an Enum: a new array of the constants (#1126)
                 // public behavior
-                //    [requires true;]
-                //    ensures \result == <Enum>._JMLvalues;
-                //    assignable \nothing;
-                //    accessible \nothing;
-                //    signals() false;
-                //    ensures \result != null;
-                //    ensures \result.length == <number of elements in enum>
-                //    for the ith enum item    ensures _JMLvalues[i] == item   // TODO
-                
-                Name nv = names.fromString("_JMLvalues");
-                JCFieldAccess valf = treeutils.makeSelect(pos, treeutils.makeIdent(pos, sym.owner), nv);
-                valf.type = res.type;
-                for (Symbol s: sym.owner.getEnclosedElements()) {
-                    if (s.name == nv) {
-                        valf.sym = s;
-                    }
-                }
+                //    ensures \result != null && \fresh(\result);
+                //    ensures \result.length == <number of constants>;
+                //    ensures \result[k] == <the k-th constant>;   for each k
+                //    assignable \nothing; accessible \nothing; signals () false;
                 JCExpression fa = treeutils.makeArrayLength(pos, res); // \result.length
                 JCBinary len = M.at(pos).Binary(JCTree.Tag.EQ, fa, treeutils.makeIntLiteral(pos,count).setType(syms.intType));
                 len.operator = treeutils.inteqSymbol;
                 len.setType(syms.booleanType);  // len: // \result.length == [[count]]
                 JmlMethodClauseExpr enn = new JmlTree.JmlMethodClauseExpr(pos, ensuresID, ensuresClauseKind,len); // ensures \result.length == [[count]]
-                JCExpression val = treeutils.makeEqObject(pos, res, valf);
-                // ensures \result == <Enum>._JMLvalues;
-                JmlMethodClause cval = M.at(pos).JmlMethodClauseExpr(ensuresID, ensuresClauseKind,val);
-                clauses = com.sun.tools.javac.util.List.<JmlMethodClause>of(en,enn,clp,clpa,sig,cval);
-                // FIXME - need to add a helper, pure annotation
+                JCExpression fresh = treeutils.makeJmlMethodInvocation(new com.sun.tools.javac.util.JCDiagnostic.SimpleDiagnosticPosition(pos), org.jmlspecs.openjml.ext.MiscExpressions.freshKind, syms.booleanType, res);
+                var cl = new ListBuffer<JmlMethodClause>();
+                cl.add(en); cl.add(enn); cl.add(clp); cl.add(clpa); cl.add(sig);
+                cl.add(M.at(pos).JmlMethodClauseExpr(ensuresID, ensuresClauseKind, fresh));
+                int k = 0;
+                for (Symbol s: elems) if ((s.flags() & Flags.ENUM) != 0 && s instanceof VarSymbol) {
+                    JCExpression elem = treeutils.makeArrayElement(pos, res, treeutils.makeIntLiteral(pos, k++));
+                    JCExpression c = treeutils.makeSelect(pos, treeutils.makeType(pos, sym.owner.type), s);
+                    cl.add(M.at(pos).JmlMethodClauseExpr(ensuresID, ensuresClauseKind, treeutils.makeEqObject(pos, elem, c)));
+                }
+                clauses = cl.toList();
+                // pure, not spec_pure: the result is a new array
                 var mdef = (JmlMethodDecl)M.at(pos).MethodDef(sym,null);
-                addModifier(pos, Modifiers.SPEC_PURE, mdef.mods);
+                addModifier(pos, Modifiers.PURE, mdef.mods);
                 addModifier(pos, Modifiers.HELPER, mdef.mods);
                 addModifier(pos, Modifiers.NON_NULL, mdef.mods);
                 mspecs.specDecl = mdef;
@@ -1250,7 +1263,7 @@ public class JmlSpecs {
             JmlSpecificationCase cs = M.at(pos).JmlSpecificationCase( csm, false, MethodSimpleClauseExtensions.behaviorClause,null,clauses,null);
             mspecs.cases.cases = com.sun.tools.javac.util.List.<JmlSpecificationCase>of(cs);
             //System.out.println("ADDING SPEC_PURE " + sym.owner + " " + sym + " " + (decl!=null));
-            addModifier(pos, Modifiers.SPEC_PURE, mspecs.mods);
+            addModifier(pos, sym.name.equals(names.values) ? Modifiers.PURE : Modifiers.SPEC_PURE, mspecs.mods);
 //            if (sym.name.equals(names.valueOf)) {
 //                System.out.println("VALUEOF MSPECS " + mspecs);
 //                System.out.println("VALUEOF DECL " + mspecs.specDecl);
