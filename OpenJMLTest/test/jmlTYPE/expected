@@ -31,7 +31,7 @@ test/jmlTYPE/Test.java:79: verify: The prover cannot establish an assertion (Und
 $SPECS/org/jmlspecs/lang/internal/TYPE.jml:145: verify: Associated declaration: test/jmlTYPE/Test.java:79:
     public boolean equals(Object o);
                    ^
-test/jmlTYPE/Test.java:79: verify: Precondition conjunct is false: null != null
+test/jmlTYPE/Test.java:79: verify: Precondition conjunct is false: o != null
             //@ check \type(Integer).equals(null); // ERROR
                                             ^
 Completed proof of Test.errors5() with prover !!!! - with warnings
@@ -89,7 +89,7 @@ test/jmlTYPE/Test.java:168: verify: The prover cannot establish an assertion (Un
 $SPECS/org/jmlspecs/lang/internal/TYPE.jml:23: verify: Associated declaration: test/jmlTYPE/Test.java:168:
     public static TYPE of(Class<?> h);
                        ^
-test/jmlTYPE/Test.java:168: verify: Precondition conjunct is false: _JML__tmp`2672 != null
+test/jmlTYPE/Test.java:168: verify: Precondition conjunct is false: h != null
             //@ ghost \TYPE tt = \TYPE.of(c); // ERROR -- c is null
                                           ^
 Completed proof of Test.misc2() with prover !!!! - with warnings

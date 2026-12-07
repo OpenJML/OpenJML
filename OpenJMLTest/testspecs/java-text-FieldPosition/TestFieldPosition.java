@@ -13,26 +13,26 @@ public class TestFieldPosition {
 
     public static void construct() {
         FieldPosition p = new FieldPosition(3);
-        //@ assert p.getField() == 3 && p.getFieldAttribute() == null;
-        //@ assert p.getBeginIndex() == 0 && p.getEndIndex() == 0;
+        //@ check p.getField() == 3 && p.getFieldAttribute() == null;
+        //@ check p.getBeginIndex() == 0 && p.getEndIndex() == 0;
         FieldPosition q = new FieldPosition(null, 5);
-        //@ assert q.getField() == 5 && q.getFieldAttribute() == null;
+        //@ check q.getField() == 5 && q.getFieldAttribute() == null;
     }
 
     public static void setters() {
         FieldPosition p = new FieldPosition(1);
         p.setBeginIndex(4);
         p.setEndIndex(9);
-        //@ assert p.getBeginIndex() == 4 && p.getEndIndex() == 9 && p.getField() == 1;
+        //@ check p.getBeginIndex() == 4 && p.getEndIndex() == 9 && p.getField() == 1;
     }
 
     public static void equality() {
         FieldPosition p = new FieldPosition(2);
         FieldPosition q = new FieldPosition(2);
-        //@ assert p.equals(q);
-        //@ assert p.hashCode() == (2 << 24);
+        //@ check p.equals(q);
+        //@ check p.hashCode() == (2 << 24);
         q.setEndIndex(1);
-        //@ assert !p.equals(q);
-        //@ assert !p.equals("x");
+        //@ check !p.equals(q);
+        //@ check !p.equals("x");
     }
 }

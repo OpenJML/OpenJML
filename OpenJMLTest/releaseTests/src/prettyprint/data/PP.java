@@ -171,7 +171,6 @@ public class PP extends QQ {
             choose { x = 1; } or { x = 2; }
             choose_if { x = 1; } or { x = 2; } else { x = 3; }
             behavior requires true; ensures false;
-            abrupt_behavior requires false; continues true; breaks true; returns true;
             invariant false;
 
             // FIXME - add loop invariants, refining statements, try catch finally blocks,

@@ -48,8 +48,8 @@ public class Test {
     public void m5(EEE e) {
         EEE[] ev = EEE.values();
         //@ assert ev.length == 4 ;
-        //@ assert EEE.values() == EEE.values();
-        //@ assert EEE.values() == e.values();
+        //@ assert ev != EEE._JMLvalues && ev.length == EEE._JMLvalues.length; // values() returns a new array
+        //@ assert ev[3] == EEE._JMLvalues[3];
     }
     
     //@ pure
@@ -69,7 +69,7 @@ public class Test {
         //@ assume (\forall EEE ee; ee != null ==> (\exists int i; 0<=i && i<ev.length; ev[i] == ee)); // FIXME - failig
         //@ assert ev.length == 4 ;
         boolean b = EEE.values() == e.values();
-        //@ assert b;
+        //@ assert !b; // values() returns a new array on each call
     }
         
     //@ pure
@@ -106,12 +106,12 @@ public class Test {
     
     //@ pure
     public void m7(EEE ee) {
-        // @ assert EEE.AA.ordinal() == 0; // FIXME - can these be proved
-        // @ assert EEE.BB.ordinal() == 1;
-        // @ assert EEE.CC.ordinal() == 2;
-        // @ assert EEE.DD.ordinal() == 3;
-        // @ assert ee.ordinal() >= 0;
-        //@ assert ee.ordinal() < EEE.values().length;
+        //@ assert EEE.AA.ordinal() == 0;
+        //@ assert EEE.BB.ordinal() == 1;
+        //@ assert EEE.CC.ordinal() == 2;
+        //@ assert EEE.DD.ordinal() == 3;
+        //@ assert ee.ordinal() >= 0;
+        //@ assert ee.ordinal() < EEE._JMLvalues.length;
     }
     
     //@ ensures !\fresh(\result);

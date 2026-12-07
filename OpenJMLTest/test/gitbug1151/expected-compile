@@ -1,0 +1,12 @@
+test/gitbug1151/A.java:3: Note: Not implemented for runtime assertion checking: ensures clause containing a quantified expression whose bounds cannot be determined
+    //@ ensures (\exists int z; z % 2 == 0; z == 0);
+                 ^
+test/gitbug1151/A.java:6: Note: Not implemented for runtime assertion checking: ensures clause containing a quantified expression whose bounds cannot be determined
+    //@ ensures !(\exists int z; z % 2 == 0; z == 0);
+                  ^
+test/gitbug1151/A.java:13: Note: Not implemented for runtime assertion checking: ghost declaration containing a quantified expression whose bounds cannot be determined
+        //@ ghost boolean b = (\forall int i; ; i >= 0);
+                               ^
+test/gitbug1151/A.java:14: Note: Not implemented for runtime assertion checking: check statement containing ghost variable b, whose initializer is not implemented
+        //@ check b; // skipped
+                  ^

@@ -16,6 +16,7 @@ import org.junit.runners.Suite;
 @RunWith(Suite.class)
 @Suite.SuiteClasses({
     FoldingRangeTest.class,
+    MemoryPipeTest.class,
     LspProtocolTest.class,
     SemanticTokensTest.class,
     SemanticTokensAstTest.class,

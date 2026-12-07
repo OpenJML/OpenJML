@@ -1,0 +1,35 @@
+test/gitbug1162/C.java:7: warning: Recursive attempt to assert or assume invariants - use pure helper methods: C
+    //@ public invariant pos();
+                            ^
+Proving methods in C
+Starting proof of C.pos() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.pos() with prover !!!! - no warnings
+Starting proof of C.C(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.C(int) with prover !!!! - no warnings
+Completed proving methods in C
+test/gitbug1162/C.java:7: warning: Recursive attempt to assert or assume invariants - use pure helper methods: C
+    //@ public invariant pos();
+                            ^
+Proving methods in E
+Starting proof of E.E() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of E.E() with prover !!!! - no warnings
+Starting proof of E.h(C) with prover !!!!
+test/gitbug1162/C.java:7: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1162/C.java:10:) in method h
+    //@ public invariant pos();
+                            ^
+Note: Call stack
+  test/gitbug1162/C.java:7: C.pos
+  test/gitbug1162/C.java:19: C.pos
+test/gitbug1162/C.java:10: verify: Associated declaration: test/gitbug1162/C.java:7:
+    public /*@ pure */ boolean pos() { return f > 0; }
+                               ^
+Completed proof of E.h(C) with prover !!!! - with warnings
+Completed proving methods in E
+2 warnings
+2 verification failures

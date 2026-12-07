@@ -1,1 +1,12 @@
-Needs work
+test/modelImports/Test5.java:6: error: reference to Q is ambiguous
+  //@ ghost int qqq = Q; // ERROR - ambiguous: both are named imports
+                      ^
+  both variable Q in p.X and variable Q in q.X match
+test/modelImports/Test5.java:6: error: incompatible types: boolean cannot be converted to int
+  //@ ghost int qqq = Q; // ERROR - ambiguous: both are named imports
+                      ^
+test/modelImports/Test5.java:7: error: reference to Q is ambiguous
+  //@ ghost boolean b = Q; // ERROR - ambiguous
+                        ^
+  both variable Q in p.X and variable Q in q.X match
+3 errors

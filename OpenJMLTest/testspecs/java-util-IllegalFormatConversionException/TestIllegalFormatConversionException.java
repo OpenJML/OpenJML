@@ -11,11 +11,11 @@ public class TestIllegalFormatConversionException {
 
     public static void construct() {
         IllegalFormatConversionException e = new IllegalFormatConversionException('d', String.class);
-        //@ assert e.getConversion() == 'd';
-        //@ assert e.getArgumentClass() == String.class;
-        //@ assert e.getCause() == null;
+        //@ check e.getConversion() == 'd';
+        //@ check e.getArgumentClass() == String.class;
+        //@ check e.getCause() == null;
         String m = e.getMessage();
-        //@ assert m != null;
+        //@ check m != null;
         IllegalFormatException s = e;
     }
 

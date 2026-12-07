@@ -1,0 +1,7 @@
+test/gitbug1100c/specs/A.jml:2: error: variable z might not have been initialized
+    //@ public static model class M { public pure int g() { int z; return z; } }
+                                                                          ^
+test/gitbug1100c/specs/A.jml:3: error: variable k might not have been initialized
+    //@ public static model class N { final int k; pure N() { } }
+                                                              ^
+2 errors

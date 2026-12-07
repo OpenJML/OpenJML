@@ -1,0 +1,95 @@
+#! /usr/bin/env bash
+
+## Checks Utils.jacocoNeverExecuted with OpenJML's customized JaCoCo (jacoco/lib):
+##  - a block whose first statement calls it (an if body, a catch block) is left out of the coverage counts,
+##    so a run that never enters those blocks shows no missed lines or branches;
+##  - the same program with another call (Utils.stop) in its place does show missed lines and branches;
+##  - calling it prints its message.
+## Uses the development build's java. Skipped under WSL, where a Windows JDK would also need Windows paths.
+## Exits non-zero if a check fails.
+
+if grep -qi microsoft /proc/version 2>/dev/null; then echo "jacoco-marker-test: skipped under WSL"; exit 0; fi
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+SRC="$HERE/../OpenJMLsrc"
+INSTALL="$SRC"
+. "$SRC/setup-vars" 2> /dev/null ## sets BINJAVA, BINJAVAC
+. "$SRC/setup-exports" ## sets OPENJML_EXPORTS
+JACOCO="$HERE/jacoco/lib"
+T=$(cd "$(mktemp -d)" && pwd -P)
+trap 'rm -rf "$T"' EXIT
+
+## fixture <dir> <call>: writes <dir>/Marker.java, whose dead blocks begin with Utils.<call>()
+fixture() {
+    mkdir -p "$1"
+    cat > "$1/Marker.java" <<EOF
+import org.jmlspecs.openjml.Utils;
+
+public class Marker {
+    int check(int x) {
+        if (x < 0) {
+            Utils.$2();
+            System.out.println("negative");
+            return -1;
+        }
+        return x;
+    }
+
+    int parse(String s) {
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            Utils.$2();
+            return 0;
+        }
+    }
+
+    public static void main(String[] args) {
+        if (args.length > 0) {
+            Utils.jacocoNeverExecuted();
+            return;
+        }
+        Marker m = new Marker();
+        System.out.println(m.check(1) + m.parse("2"));
+    }
+}
+EOF
+}
+
+## run <dir>: compiles and runs <dir>'s fixture with the agent, and writes its JaCoCo XML report, <dir>/r.xml
+run() {
+    mkdir -p "$1/classes"
+    NOJML=1 "$BINJAVAC" $OPENJML_EXPORTS -d "$1/classes" "$1/Marker.java" &&
+    "$BINJAVA" "-javaagent:$JACOCO/jacocoagent.jar=destfile=$1/m.exec,includes=Marker" $OPENJML_EXPORTS \
+        -cp "$1/classes" Marker > "$1/out" &&
+    java -jar "$JACOCO/jacococli.jar" report "$1/m.exec" --classfiles "$1/classes" --xml "$1/r.xml" --quiet
+}
+
+## missed <dir> <LINE|BRANCH>: the report's missed count for the whole class -- the last counter of that type;
+## 0 if there is none (a class with no branches has no BRANCH counter); nothing if there is no report
+missed() {
+    [ -f "$1/r.xml" ] || return
+    local m
+    m=$(grep -o "<counter type=\"$2\" missed=\"[0-9]*\"" "$1/r.xml" | tail -1 | grep -o '[0-9][0-9]*')
+    echo "${m:-0}"
+}
+
+FAILS=0
+fixture "$T/marked" jacocoNeverExecuted
+fixture "$T/control" stop
+run "$T/marked"
+run "$T/control"
+for type in LINE BRANCH; do
+    m=$(missed "$T/marked" $type)
+    [ "$m" = 0 ] || { echo "FAIL jacoco-marker-test: marked dead blocks show missed $type count '$m'"; FAILS=$((FAILS+1)); }
+    c=$(missed "$T/control" $type)
+    [ -n "$c" ] && [ "$c" -gt 0 ] || { echo "FAIL jacoco-marker-test: control shows missed $type count '$c', expected > 0"; FAILS=$((FAILS+1)); }
+done
+
+## Calling the marker anyway reports it
+"$BINJAVA" $OPENJML_EXPORTS -cp "$T/marked/classes" Marker call > "$T/called" 2>&1
+grep -q "Utils.jacocoNeverExecuted is unexpectedly called" "$T/called" \
+    || { echo "FAIL jacoco-marker-test: calling jacocoNeverExecuted printed no message:"; cat "$T/called"; FAILS=$((FAILS+1)); }
+
+[ $FAILS = 0 ] && echo "jacoco-marker-test OK"
+exit $FAILS

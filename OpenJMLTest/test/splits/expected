@@ -133,6 +133,7 @@ Completed proof of Test.mcombined(int) with prover !!!! - INFEASIBLE
 Starting proof of Test.splitx(int) with prover !!!!
 Proof attempt for split A
 Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
 Result of split A is Verified
 Skipping proof attempt for split B
 Completed proof of Test.splitx(int) with prover !!!! - no warnings
@@ -175,17 +176,13 @@ Completed proof of Test.halt3(int) with prover !!!! - no warnings
 Starting proof of Test.dowhile() with prover !!!!
 Proof attempt for split A
 Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : infeasible
-test/splits/Test.java:166: verify: There is no feasible path to program point at program exit in method Test.dowhile()
-    }
-    ^
-Result of split A is INFEASIBLE
+Result of split A is Verified
 Proof attempt for split B
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Result of split B is Verified
-Composite result INFEASIBLE
-Completed proof of Test.dowhile() with prover !!!! - INFEASIBLE
+Composite result Verified
+Completed proof of Test.dowhile() with prover !!!! - no warnings
 Completed proving methods in Test
 2 warnings
-22 verification failures
+21 verification failures

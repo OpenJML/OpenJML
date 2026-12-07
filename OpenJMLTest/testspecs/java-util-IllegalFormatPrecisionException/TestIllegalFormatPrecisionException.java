@@ -10,10 +10,10 @@ public class TestIllegalFormatPrecisionException {
 
     public static void construct() {
         IllegalFormatPrecisionException e = new IllegalFormatPrecisionException(-3);
-        //@ assert e.getPrecision() == -3;
-        //@ assert e.getCause() == null;
+        //@ check e.getPrecision() == -3;
+        //@ check e.getCause() == null;
         String m = e.getMessage();
-        //@ assert m != null;
+        //@ check m != null;
         IllegalFormatException s = e;
     }
 }

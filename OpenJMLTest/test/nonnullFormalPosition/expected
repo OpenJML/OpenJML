@@ -7,7 +7,7 @@ test/nonnullFormalPosition/TestJava.java:5: verify: The prover cannot establish 
 test/nonnullFormalPosition/B.jml:3: verify: Associated declaration: test/nonnullFormalPosition/TestJava.java:5:
   public static void f(int i, Integer x);
                      ^
-test/nonnullFormalPosition/TestJava.java:5: verify: Precondition conjunct is false: null != null
+test/nonnullFormalPosition/TestJava.java:5: verify: Precondition conjunct is false: x != null
     B.f(1, null);
            ^
 Completed proof of TestJava.m() with prover !!!! - with warnings

@@ -15,34 +15,34 @@ public class TestDayOfWeek {
     }
 
     public static void values() {
-        //@ assert DayOfWeek.MONDAY.getValue() == 1;
-        //@ assert DayOfWeek.WEDNESDAY.getValue() == 3;
-        //@ assert DayOfWeek.SUNDAY.getValue() == 7;
+        //@ check DayOfWeek.MONDAY.getValue() == 1;
+        //@ check DayOfWeek.WEDNESDAY.getValue() == 3;
+        //@ check DayOfWeek.SUNDAY.getValue() == 7;
     }
 
     public static void of() {
         DayOfWeek d = DayOfWeek.of(5);
-        //@ assert d == DayOfWeek.FRIDAY;
-        //@ assert DayOfWeek.from(d) == d;
+        //@ check d == DayOfWeek.FRIDAY;
+        //@ check DayOfWeek.from(d) == d;
     }
 
     public static void arithmetic() {
         DayOfWeek d = DayOfWeek.SATURDAY.plus(3);
-        //@ assert d == DayOfWeek.TUESDAY;
+        //@ check d == DayOfWeek.TUESDAY;
         DayOfWeek e = DayOfWeek.MONDAY.minus(1);
-        //@ assert e == DayOfWeek.SUNDAY;
+        //@ check e == DayOfWeek.SUNDAY;
         DayOfWeek f = DayOfWeek.THURSDAY.plus(-15);
-        //@ assert f == DayOfWeek.WEDNESDAY;
+        //@ check f == DayOfWeek.WEDNESDAY;
         DayOfWeek g = DayOfWeek.FRIDAY.plus(Long.MIN_VALUE);
-        //@ assert g == DayOfWeek.THURSDAY; // Long.MIN_VALUE % 7 == -1
+        //@ check g == DayOfWeek.THURSDAY; // Long.MIN_VALUE % 7 == -1
     }
 
     public static void fields() {
-        //@ assert DayOfWeek.TUESDAY.isSupported(ChronoField.DAY_OF_WEEK);
-        //@ assert !DayOfWeek.TUESDAY.isSupported(ChronoField.MONTH_OF_YEAR);
-        //@ assert !DayOfWeek.TUESDAY.isSupported(null);
-        //@ assert DayOfWeek.TUESDAY.get(ChronoField.DAY_OF_WEEK) == 2;
-        //@ assert DayOfWeek.TUESDAY.getLong(ChronoField.DAY_OF_WEEK) == 2;
+        //@ check DayOfWeek.TUESDAY.isSupported(ChronoField.DAY_OF_WEEK);
+        //@ check !DayOfWeek.TUESDAY.isSupported(ChronoField.MONTH_OF_YEAR);
+        //@ check !DayOfWeek.TUESDAY.isSupported(null);
+        //@ check DayOfWeek.TUESDAY.get(ChronoField.DAY_OF_WEEK) == 2;
+        //@ check DayOfWeek.TUESDAY.getLong(ChronoField.DAY_OF_WEEK) == 2;
     }
 
     public static void exceptions() {

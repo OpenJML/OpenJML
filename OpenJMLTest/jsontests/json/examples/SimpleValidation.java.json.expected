@@ -591,6 +591,7 @@
                       "@id": "79",
                       "primitive": "requires"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "80",
@@ -640,6 +641,7 @@
                       "@ref": "79",
                       "primitive": "requires"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "87",
@@ -689,6 +691,7 @@
                       "@id": "92",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCMethodInvocation",
                       "@id": "93",
@@ -783,6 +786,7 @@
                       "@ref": "92",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCMethodInvocation",
                       "@id": "107",
@@ -886,6 +890,7 @@
                       "@ref": "92",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "119",
@@ -961,6 +966,7 @@
                       "@ref": "92",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "127",
@@ -1096,6 +1102,7 @@
                       "@ref": "92",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "144",
@@ -1171,6 +1178,7 @@
                       "@ref": "92",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "151",
@@ -1220,6 +1228,7 @@
                       "@ref": "92",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "156",
@@ -1278,6 +1287,7 @@
                       "@ref": "92",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "162",
@@ -1534,6 +1544,7 @@
                       "@ref": "79",
                       "primitive": "requires"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "190",
@@ -1651,6 +1662,7 @@
                       "@ref": "92",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "205",
@@ -1735,6 +1747,7 @@
                       "@ref": "92",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "213",
@@ -1879,6 +1892,7 @@
                       "@ref": "92",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "229",
@@ -1963,6 +1977,7 @@
                       "@ref": "92",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCMethodInvocation",
                       "@id": "237",
@@ -2066,6 +2081,7 @@
                       "@ref": "92",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCMethodInvocation",
                       "@id": "250",
@@ -2187,6 +2203,7 @@
                       "@ref": "92",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "263",
@@ -2236,6 +2253,7 @@
                       "@ref": "92",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "268",
@@ -2294,6 +2312,7 @@
                       "@ref": "92",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "275",

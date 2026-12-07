@@ -10,8 +10,8 @@ public class TestFormatterClosedException {
 
     public static void construct() {
         FormatterClosedException e = new FormatterClosedException();
-        //@ assert e.getMessage() == null;
-        //@ assert e.getCause() == null;
+        //@ check e.getMessage() == null;
+        //@ check e.getCause() == null;
         IllegalStateException is = e;
     }
 }

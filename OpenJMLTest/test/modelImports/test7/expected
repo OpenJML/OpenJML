@@ -1,1 +1,5 @@
-Needs work
+test/modelImports/Test7.java:12: error: reference to Q is ambiguous
+  //@ ghost int qq = Q; // ERROR - ambiguous: both are star imports
+                     ^
+  both variable Q in q.X and variable Q in p.X match
+1 error

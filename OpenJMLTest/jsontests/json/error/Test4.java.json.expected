@@ -214,6 +214,7 @@
                       "@id": "31",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "32",

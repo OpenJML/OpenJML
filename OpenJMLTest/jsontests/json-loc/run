@@ -7,8 +7,8 @@ cd $(dirname "${BASH_SOURCE[0]}")
 
 ERR=0
 
+## With COV set, the whole script is one test, with coverage data cov/jsonloc.exec
 . ../../setup-coverage jsonloc
-mkdir -p ../../cov
 
 echo JSON output location tests
 rm -rf *.json
@@ -38,7 +38,7 @@ diff xx/yy/p/TestP.java.json TestP.java.json.expected || ERR=1
 diff xx/yy/q/r/TestPP.java.json TestPP.java.json.expected || ERR=1
 
 rm -rf xx
-if [ $ERR == 1 ]; then echo "JSON LOCATION TESTS FAILED "; fi
+if [ $ERR == 1 ]; then echo "JSON LOCATION TESTS FAILED "; cov_record jsontests FAIL; else cov_record jsontests PASS; fi
 exit $ERR
 
 ################### Not testing typed ASTs yet

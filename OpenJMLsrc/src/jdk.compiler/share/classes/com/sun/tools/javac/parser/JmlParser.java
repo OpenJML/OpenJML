@@ -23,6 +23,7 @@ import org.jmlspecs.openjml.IJmlClauseKind.TypeAnnotationKind;
 import org.jmlspecs.openjml.JmlSpecs.FieldSpecs;
 import org.jmlspecs.openjml.JmlTree.*;
 import org.jmlspecs.openjml.ext.AssignableClauseExtension;
+import org.jmlspecs.openjml.ext.ChooseClause;
 import org.jmlspecs.openjml.ext.DatatypeExt.JmlDatatypeDecl;
 import org.jmlspecs.openjml.ext.Refining;
 import org.jmlspecs.openjml.ext.Operators;
@@ -210,6 +211,11 @@ public class JmlParser extends JavacParser {
     }
 
     /** Returns true if the token matches any one of the ids */
+    /** Parses an expression in which '->' does not begin a lambda, as for a choose or repeat guard (#868) */
+    public JCExpression parseExpressionNoLambda() {
+        return term(EXPR | NOLAMBDA);
+    }
+
     public boolean tokenIsId(String ... ids) {
         if (token.kind != TokenKind.IDENTIFIER) return false;
         Name n = token.name();
@@ -220,6 +226,9 @@ public class JmlParser extends JavacParser {
     }
 
     /** Returns the scanner being used by the parser */
+    /** The throws clause keyword, a Java keyword token rather than an identifier */
+    public static final String throwsID = "throws";
+
     public JmlScanner getScanner() {
         return S;
     }
@@ -504,7 +513,8 @@ public class JmlParser extends JavacParser {
                             // ('int /*@ nullable */ [] a', not '/*@ nullable */ int[] a'). Warn, and use it
                             // there (#996).
                             for (var an: talist) {
-                                String written = an instanceof JmlAnnotation ja && ja.kind != null
+                                // Named as written: JML modifier (token set) or Java annotation (#1070)
+                                String written = an instanceof JmlAnnotation ja && ja.token != null
                                         ? "/*@ " + ja.kind.keyword() + " */"
                                         : "@" + an.annotationType.toString().replaceFirst(".*\\.", "");
                                 utils.warning(an.pos, "jml.message", "the annotation " + written
@@ -725,9 +735,6 @@ public class JmlParser extends JavacParser {
                     cl.mods = jmlF.at(Position.NOPOS).Modifiers(0);
                     storeEnd(cl.mods, Position.NOPOS);
                 }
-                if ((cl.mods.flags & Flags.ENUM) != 0 && JmlOption.JML.isSet(context)) {
-                    addImplicitEnumAxioms((JCClassDecl)s); // FIXME - causes compile errors in module system
-                }
             }
             while (isEndJml()) {
                 nextToken();
@@ -737,121 +744,6 @@ public class JmlParser extends JavacParser {
             inJmlDeclaration = prevInJmlDeclaration;
         }
         return s;
-    }
-
-    // TODO: THese should be moved to JmlAssertionAdder, so that
-    // they work for binary Enums aas well.
-    void addImplicitEnumAxioms(JCClassDecl cd) {
-        // Only ESC (and inference, which proves with ESC) uses these; in other modes they are left in
-        // the class's defs, which crashes javac's Lower for an enum in --compile (#1082)
-        if (!utils.esc && !utils.infer) return;
-        ListBuffer<JCExpression> args = new ListBuffer<JCExpression>();
-        ListBuffer<JCExpression> argsn = new ListBuffer<JCExpression>();
-        Name n = jmlF.Name(Strings.enumVar);
-        JCExpression disj = null;
-        int num = 0;
-        java.util.List<JCExpression> axiomExpressions = new java.util.LinkedList<>();
-        long expected = Flags.PUBLIC | Flags.STATIC | Flags.FINAL;
-        for (JCTree d: cd.defs) {
-            if (!(d instanceof JCVariableDecl)) continue;
-            JCVariableDecl decl = (JCVariableDecl)d;
-            long flags = decl.mods.flags;
-            if ((flags & expected) != expected || decl.init == null) continue;
-            if (!(decl.vartype instanceof JCIdent && ((JCIdent)decl.vartype).name.equals(cd.name))) continue;
-            JCExpression id = jmlF.at(d.pos).Ident(decl.getName());
-            args.add(id);
-            id = jmlF.at(d.pos).Ident(decl.getName());
-            JCExpression ide = jmlF.at(d.pos).Ident(n);
-            jmlF.at(id);
-            JCExpression ex = jmlF.Binary(JCTree.Tag.EQ, ide, id);
-            disj = disj == null ? ex : jmlF.Binary(JCTree.Tag.OR,disj,ex);
-            ex = jmlF.Select(id, names.ordinal);
-            ex = jmlF.Binary(JCTree.Tag.EQ,ex,jmlF.Literal(num));
-            axiomExpressions.add(ex); // <e>.ordinal == [[num]]
-            ex = jmlF.Indexed(jmlF.Ident("_JMLvalues"), jmlF.Literal(num));
-            ex = jmlF.Binary(JCTree.Tag.EQ,ex,id);
-            axiomExpressions.add(ex); // _JMLvalues[ [[num]] ] = <e>
-            ex = jmlF.Select(id, names._name);
-            ex = jmlF.Binary(JCTree.Tag.EQ,ex,jmlF.Literal(decl.getName().toString()));
-            axiomExpressions.add(ex); // <e>.names == <name>
-            argsn.add(jmlF.Select(jmlF.Ident(decl.getName()), names._name));
-            num++;
-        }
-//        {
-//        	var pos = cd;
-//        	JCExpression restype = jmlF.at(pos).Ident(cd.name);
-//        	JCVariableDecl param = jmlF.at(pos).VarDef(jmlF.Modifiers(0L), names.fromString("x"), jmlF.at(pos).Ident(names.fromString("String")), null);
-//        	param.mods.annotations = param.mods.annotations.append(utils.modToAnnotationAST(Modifiers.NULLABLE, pos.pos, pos.pos));
-//        	JCExpression thrown = jmlF.at(pos).Ident("NullPointerException");
-//            var mdef = (JmlMethodDecl)jmlF.at(pos).MethodDef(jmlF.at(pos).Modifiers(Flags.PUBLIC|Flags.STATIC), names.valueOf, restype,
-//            		List.<JCTypeParameter>nil(), List.<JCVariableDecl>of(param), List.<JCExpression>of(thrown), null,null);
-//            mdef.mods.annotations = mdef.mods.annotations.append(utils.modToAnnotationAST(Modifiers.PURE, pos.pos, pos.pos));
-//            mdef.mods.annotations = mdef.mods.annotations.append(utils.modToAnnotationAST(Modifiers.HELPER, pos.pos, pos.pos));
-//            mdef.mods.annotations = mdef.mods.annotations.append(utils.modToAnnotationAST(Modifiers.NON_NULL, pos.pos, pos.pos));
-//            cd.defs = cd.defs.append(mdef);
-//        }
-        if (disj != null) { // Must be at least one value
-            args.add(F.Literal(TypeTag.BOT,null));
-            argsn.add(F.Literal(TypeTag.BOT,null));
-            jmlF.at(cd.pos);
-            ListBuffer<JCTree> newdefs = new ListBuffer<>();
-            JCVariableDecl vd = jmlF.VarDef(jmlF.Modifiers(Flags.PUBLIC|Flags.STATIC),names.fromString("_JMLvalues"),jmlF.TypeArray(jmlF.Ident(cd.name)),null);
-            Utils.setJML(vd.mods);
-//            JCAnnotation a = utils.modToAnnotationAST(Modifiers.MODEL, cd.pos, cd.pos);  // FIXME -is position correct?
-//            vd.mods.annotations =  vd.mods.annotations.append(a);
-            ((JmlModifiers)vd.mods).jmlmods.add(new JmlToken(Modifiers.MODEL, log.currentSourceFile(), cd.pos, cd.pos, null));
-            // declare _JMLvalues as model field
-            newdefs.add(vd);
-            JCExpression ex = jmlF.Binary(Tag.NE, jmlF.Ident(vd.name), F.Literal(TypeTag.BOT,null));
-            // _JMLvalues is not null
-            JmlTypeClauseExpr axiom = jmlF.JmlTypeClauseExpr(jmlF.Modifiers(0), axiomID,axiomClause,ex);
-            newdefs.add(axiom);
-            ex = jmlF.JmlMethodInvocation(distinctKind,args.toList());
-            //((JmlMethodInvocation)ex).kind = FunctionLikeExpressions.distinctKind;
-            // The enum constants are all distinct and distinct from NULL.
-            //axiom = jmlF.JmlTypeClauseExpr(jmlF.Modifiers(0),axiomID,axiomClause,ex);
-            //newdefs.add(axiom);
-            ex = jmlF.JmlMethodInvocation(distinctKind,argsn.toList());
-            ((JmlMethodInvocation)ex).kind = FunctionLikeExpressions.distinctKind;
-            // The enum names are all distinct and distinct from NULL.
-            axiom = jmlF.JmlTypeClauseExpr(jmlF.Modifiers(0),axiomID,axiomClause,ex);
-            newdefs.add(axiom);
-            // Any non-null enum is one of the declared values
-            JCVariableDecl decl = jmlF.VarDef(jmlF.Modifiers(0),n,jmlF.Ident(jmlF.Name("Object")),null);
-            ex = jmlF.JmlQuantifiedExpr(QuantifiedExpressions.qforallKind,List.<JCVariableDecl>of(decl), null,
-                    jmlF.JmlBinary(Operators.equivalenceKind, jmlF.TypeTest(jmlF.Ident(n), jmlF.Ident(cd.getSimpleName())),disj));
-            axiom = jmlF.JmlTypeClauseExpr(jmlF.Modifiers(Flags.ENUM),axiomID,axiomClause,ex);
-            newdefs.add(axiom);
-            decl = jmlF.VarDef(jmlF.Modifiers(0),n,jmlF.Ident(cd.name),null);
-            JCVariableDecl decl2 = jmlF.VarDef(jmlF.Modifiers(0),jmlF.Name("i"),jmlF.TypeIdent(TypeTag.INT),null);
-            JCExpression le = jmlF.Binary(JCTree.Tag.LE, jmlF.Literal(0), jmlF.Ident("i"));
-            JCExpression lt = jmlF.Binary(JCTree.Tag.LT, jmlF.Ident("i"), jmlF.Select(jmlF.Ident("_JMLvalues"),names.length));
-            ex = jmlF.Binary(JCTree.Tag.AND, le, lt);
-            JCExpression exists = jmlF.JmlQuantifiedExpr(QuantifiedExpressions.qexistsKind, List.<JCVariableDecl>of(decl2), ex,
-                    jmlF.Binary(JCTree.Tag.EQ, jmlF.Indexed(jmlF.Ident("_JMLvalues"), jmlF.Ident("i")), jmlF.Ident(n))  );
-            // The guard is 'instanceof' rather than '!= null' because the SMT translation of a quantifier
-            // over a reference type does not restrict the bound variable to that type; with just '!= null'
-            // this axiom claims every non-null object is an enum value, which is contradictory.
-            ex = jmlF.JmlQuantifiedExpr(QuantifiedExpressions.qforallKind,List.<JCVariableDecl>of(decl), null,
-                    jmlF.JmlBinary(Operators.impliesKind, jmlF.TypeTest(jmlF.Ident(n), jmlF.Ident(cd.getSimpleName())),exists));
-            axiom = jmlF.JmlTypeClauseExpr(jmlF.Modifiers(Flags.ENUM),axiomID,axiomClause,ex);
-            newdefs.add(axiom);
-            ex = jmlF.Select(jmlF.Ident("_JMLvalues"), names.length);
-            ex = jmlF.Binary(JCTree.Tag.EQ, ex, jmlF.Literal(num));
-            axiom = jmlF.JmlTypeClauseExpr(jmlF.Modifiers(Flags.ENUM),axiomID,axiomClause,ex);
-            newdefs.add(axiom);
-            for (JCExpression expr: axiomExpressions) {
-                axiom = jmlF.JmlTypeClauseExpr(jmlF.Modifiers(Flags.ENUM),axiomID,axiomClause,expr);
-                newdefs.add(axiom);
-            }
-            cd.defs = cd.defs.appendList(newdefs);
-        }
-//        if (org.jmlspecs.openjml.Main.useJML) {
-//        	System.out.println("ENUM " + cd.name);
-//        	for (var t: cd.defs) {
-//            	System.out.println("ENUMDEF " + JmlPretty.write(t));
-//        	}
-//        }
     }
 
     @Override
@@ -1071,6 +963,21 @@ public class JmlParser extends JavacParser {
         return stats.head;
     }
     
+    /** Allows JML modifiers on a resource declaration, such as nullable or non_null (#489) */
+    @Override
+    protected JCTree resource() {
+        if (token.kind == FINAL || token.kind == MONKEYS_AT || S.jml()) {
+            JCModifiers mods = optFinal(0);
+            JCExpression type = parseType(true);
+            if (type != null) {
+                var typeannotations = extractTypeAnnotations(mods);
+                type = insertAnnotationsToMostInner(type, typeannotations, false);
+            }
+            return variableDeclaratorRest(token.pos, mods, type, identOrUnderscore(), true, null, true, false);
+        }
+        return super.resource();
+    }
+
     @Override
     List<JCStatement> forInit() {
         ListBuffer<JCStatement> stats = new ListBuffer<>();
@@ -1096,7 +1003,8 @@ public class JmlParser extends JavacParser {
     		if (!(S.jml() && token.kind == TokenKind.IDENTIFIER)) break;
     		String id = token.name().toString();
     		IJmlClauseKind anyext = extensions.findKeyword(id);
-    		if (anyext == InlinedLoopStatement.inlinedLoopStatement || anyext == splitClause) {
+    		if (anyext == InlinedLoopStatement.inlinedLoopStatement || anyext == splitClause
+    		        || anyext == ChooseClause.repeatStatement || anyext == ChooseClause.chooseStatement) {
     			break;
     		} else if (!isLoopSpec(anyext)) {
                 utils.error(token.pos, "jml.message", "Expected loop specifications while in JML: " + id + " is not a loop specification keyword");
@@ -1108,7 +1016,7 @@ public class JmlParser extends JavacParser {
     		while (isEndJml()) nextToken();
     	}
     	JCStatement stat = parseStatement();
-    	if (stat instanceof IJmlLoop loop) {
+    	if (stat instanceof IJmlLoop loop && !(stat instanceof JmlChoose c && c.clauseType != ChooseClause.repeatStatement)) {
     		loop.setLoopSpecs(loopSpecs.toList());
         } else {
             utils.error(loopSpecs.isEmpty() ? stat : loopSpecs.first(), "jml.message", "Loop specifications must immediately precede a loop statement");
@@ -1229,6 +1137,7 @@ public class JmlParser extends JavacParser {
      * method specs, after any modifiers */
     protected boolean startOfMethodSpecs(Token possibleKeyword) {
         if (!(S.jml())) return false;
+        if (possibleKeyword.kind == TokenKind.THROWS) return true; // the throws clause, a synonym of signals
         if (possibleKeyword.kind == TokenKind.IDENTIFIER) {
             if (possibleKeyword.name().toString().equals("code")) return true;
             IJmlClauseKind ext = extensions.findKeyword(possibleKeyword);
@@ -1302,6 +1211,9 @@ public class JmlParser extends JavacParser {
             // Look up the keyword
             if (S.jml() && token.kind == TokenKind.IDENTIFIER) {
                 id = token.name().toString();
+                ct = extensions.findTM(id);
+            } else if (S.jml() && token.kind == TokenKind.THROWS) {
+                id = throwsID;
                 ct = extensions.findTM(id);
             }
             if (ct != null) {
@@ -1751,6 +1663,7 @@ public class JmlParser extends JavacParser {
         int pos = pos();
         int lastPos = Position.NOPOS;
         while ((c = parseSpecificationCase(mods, false)) != null) {
+            checkAlso(c, cases);
             cases.append(c);
             lastPos = getEndPos(c);
             mods = modifiersOpt();
@@ -1783,6 +1696,7 @@ public class JmlParser extends JavacParser {
             mods = modifiersOpt();
             cases = new ListBuffer<JmlSpecificationCase>();
             while ((c = parseSpecificationCase(mods, false)) != null) {
+                checkAlso(c, cases);
                 cases.append(c);
                 lastPos = getEndPos(c);
                 mods = modifiersOpt();
@@ -1800,6 +1714,7 @@ public class JmlParser extends JavacParser {
             mods = modifiersOpt();
             cases = new ListBuffer<JmlSpecificationCase>();
             while ((c = parseSpecificationCase(mods, true)) != null) {
+                checkAlso(c, cases);
                 cases.append(c);
                 lastPos = getEndPos(c);
                 mods = modifiersOpt();
@@ -1846,7 +1761,21 @@ public class JmlParser extends JavacParser {
 
     // [ also ] [ modifiers ] [ | behavior | normal_behavior |
     // exceptional_behavior ] [ clause ]*
+    /** Warns if a specification case that follows another does not begin with also */
+    private void checkAlso(JmlSpecificationCase c, ListBuffer<JmlSpecificationCase> previous) {
+        if (!previous.isEmpty() && c.also == null) {
+            utils.warning(c.pos, "jml.message", "A specification case following another should begin with 'also'");
+        }
+    }
+
+    /** True when the next specification case parsed is an alternative within a {| |} group */
+    private boolean inSpecGroup = false;
+
     public JmlSpecificationCase parseSpecificationCase(JCModifiers mods, boolean exampleSection) {
+        // An alternative in a {| |} group only nests clauses within the enclosing case, which carries
+        // any behavior keyword, modifiers and code token
+        boolean nested = inSpecGroup;
+        inSpecGroup = false;
         IJmlClauseKind also = null;
         int alsoPos = Position.NOPOS;
         IJmlClauseKind ext = methodSpecKeyword();
@@ -1875,9 +1804,25 @@ public class JmlParser extends JavacParser {
             ext = methodSpecKeywordS();
         }
 
+        if (nested) {
+            if (!isNone(mods)) {
+                utils.error(mods, "jml.message", "A specification case nested within {| |} may not have modifiers");
+                mods = null;
+            }
+            if (code) {
+                utils.error(codePos, "jml.message", "A specification case nested within {| |} may not have a code token");
+                code = false;
+            }
+            if (ext == behaviorClause || ext == normalBehaviorClause || ext == exceptionalBehaviorClause
+                    || ext == exampleClause || ext == normalExampleClause || ext == exceptionalExampleClause || ext == modelprogramClause) {
+                utils.error(pos(), "jml.message", "A specification case nested within {| |} may not have a behavior keyword");
+                nextToken();
+                ext = null;
+            }
+        }
         int pos = pos();
         if (ext == behaviorClause || ext == normalBehaviorClause || ext == exceptionalBehaviorClause
-                || (ext == abruptBehaviorClause || inModelProgram))
+                || inModelProgram)
         {
             if (exampleSection) {
                 utils.warning(pos(), "jml.example.keyword", "must not",
@@ -2009,6 +1954,7 @@ public class JmlParser extends JavacParser {
         ListBuffer<JmlSpecificationCase> list = new ListBuffer<JmlSpecificationCase>();
         nextToken();
         do {
+            inSpecGroup = true;
             JmlSpecificationCase g = parseSpecificationCase(null, false);
             if (g == null) {
                 // Empty specification group
@@ -2049,6 +1995,7 @@ public class JmlParser extends JavacParser {
         JmlMethodClause res = null;
         String keyword = null;
         if (token().kind == IDENTIFIER) keyword = token().name().toString();
+        else if (token().kind == TokenKind.THROWS) keyword = throwsID; // the Java keyword, as a JML clause keyword
         if (keyword != null) {
             IJmlClauseKind clauseType = extensions.findTM(keyword);
             if (clauseType == org.jmlspecs.openjml.ext.MethodExprClauseExtensions.behaviorsClauseKind) return null; // 'behaviors' clauses not allowed in specification cases

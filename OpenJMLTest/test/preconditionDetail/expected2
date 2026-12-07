@@ -35,13 +35,13 @@ test/preconditionDetail/TestA.java:22: verify: The prover cannot establish an as
 test/preconditionDetail/TestA.java:11: verify: Associated declaration: test/preconditionDetail/TestA.java:22:
     public void m( /*@ non_null */Integer pq, int q,  /*@ non_null */Integer r) {
                 ^
-test/preconditionDetail/TestA.java:22: verify: Precondition conjunct is false: _JML__tmp`20 != null
+test/preconditionDetail/TestA.java:22: verify: Precondition conjunct is false: p != null
         a.m(k,100,100);
             ^
-test/preconditionDetail/TestA.java:22: verify: Precondition conjunct is false: _JML__tmp`20 != null
+test/preconditionDetail/TestA.java:22: verify: Precondition conjunct is false: p != null
         a.m(k,100,100);
             ^
-test/preconditionDetail/TestA.java:22: verify: Precondition conjunct is false: _JML__tmp`20 != null
+test/preconditionDetail/TestA.java:22: verify: Precondition conjunct is false: pq != null
         a.m(k,100,100);
             ^
 Completed proof of TestA.m1(TestAA,@Nullable Integer) with prover !!!! - with warnings
@@ -52,13 +52,13 @@ test/preconditionDetail/TestA.java:27: verify: The prover cannot establish an as
 test/preconditionDetail/TestA.java:11: verify: Associated declaration: test/preconditionDetail/TestA.java:27:
     public void m( /*@ non_null */Integer pq, int q,  /*@ non_null */Integer r) {
                 ^
-test/preconditionDetail/TestA.java:27: verify: Precondition conjunct is false: _JML__tmp`112 != null
+test/preconditionDetail/TestA.java:27: verify: Precondition conjunct is false: r != null
         a.m(100,100,kk);
                     ^
-test/preconditionDetail/TestA.java:27: verify: Precondition conjunct is false: _JML__tmp`112 != null
+test/preconditionDetail/TestA.java:27: verify: Precondition conjunct is false: r != null
         a.m(100,100,kk);
                     ^
-test/preconditionDetail/TestA.java:27: verify: Precondition conjunct is false: _JML__tmp`112 != null
+test/preconditionDetail/TestA.java:27: verify: Precondition conjunct is false: r != null
         a.m(100,100,kk);
                     ^
 Completed proof of TestA.m2(TestAA,@Nullable Integer) with prover !!!! - with warnings

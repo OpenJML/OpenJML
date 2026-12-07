@@ -1,0 +1,9 @@
+//@ model import static p.S.sx;
+//@ model import static p.S.*;
+
+public class Test10 {
+  //@ ghost int g = sx + sm(); // OK
+  //@ ghost N n; // OK
+  //@ ensures \result == sx + sm(); // OK
+  public int m();
+}

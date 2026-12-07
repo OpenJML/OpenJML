@@ -558,7 +558,7 @@ public class feasibility extends EscBase {
                 );
     }
     @Test
-    public void freturnInfiniteLoopVoid() {
+    public void gitbug1058_freturnInfiniteLoopVoid() {
         // The end of a void method that follows a loop that cannot complete normally is unreachable (#1058)
         helpFeas("return",
                 """

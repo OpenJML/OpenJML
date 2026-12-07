@@ -8,13 +8,13 @@ if [ -z "$OJBIN" ] ; then
   OJBIN=../../../OpenJMLsrc
 fi
 INSTALL=$(cd "$OJBIN" && pwd -P)
-. "$INSTALL/setup-vars"
+. "$INSTALL/setup-vars" ## also sets JVMARGS, the coverage agent options (from OPENJML_JVM) when COV is set
 
 rm -rf out
 export NOJML=1
 export WSLENV="${WSLENV:+$WSLENV:}NOJML"
-"$BINJAVAC" -XDrawDiagnostics -d out AnnoTypeVarBounds.java
+"$BINJAVAC" "${JVMARGS[@]/#/-J}" -XDrawDiagnostics -d out AnnoTypeVarBounds.java
 echo "exit $?"
-"$BINJAVAC" -XDrawDiagnostics -d out TypeOnAnonClass.java
+"$BINJAVAC" "${JVMARGS[@]/#/-J}" -XDrawDiagnostics -d out TypeOnAnonClass.java
 echo "exit $?"
 rm -rf out

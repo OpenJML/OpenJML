@@ -486,7 +486,7 @@ public class Flow {
         /** A flag that indicates whether the last statement could
          *  complete normally.
          */
-        private Liveness alive;
+        /*private*/ Liveness alive; // OPENJML -- cf Issue 868
 
         @Override
         void markDead() {

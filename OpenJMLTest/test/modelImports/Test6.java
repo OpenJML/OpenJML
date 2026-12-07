@@ -6,8 +6,8 @@ import static p.X.*;
 public class Test6 {
   X x;
   p.X xx = x; // OK
-  boolean q = Q; // ERROR
+  boolean q = Q; // OK - Java sees only p.X.*
   //@ ghost X y;
   //@ ghost q.X yy = y; // OK
-  //@ ghost int qq = Q; // OK // Bug - does not see the static import
+  //@ ghost int qq = Q; // OK - named model import beats the star import
 }

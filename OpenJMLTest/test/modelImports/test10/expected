@@ -1,0 +1,11 @@
+test/modelImports/Test10.java:3: error: cannot find symbol
+    return sx + sm(); // ERROR x2 - the .jml imports are not visible to Java
+           ^
+  symbol:   variable sx
+  location: class Test10
+test/modelImports/Test10.java:3: error: cannot find symbol
+    return sx + sm(); // ERROR x2 - the .jml imports are not visible to Java
+                ^
+  symbol:   method sm()
+  location: class Test10
+2 errors

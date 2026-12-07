@@ -10,10 +10,10 @@ public class TestIllegalFormatCodePointException {
 
     public static void construct() {
         IllegalFormatCodePointException e = new IllegalFormatCodePointException(0x110000);
-        //@ assert e.getCodePoint() == 0x110000;
-        //@ assert e.getCause() == null;
+        //@ check e.getCodePoint() == 0x110000;
+        //@ check e.getCause() == null;
         String m = e.getMessage();
-        //@ assert m != null;
+        //@ check m != null;
         IllegalFormatException s = e;
     }
 }

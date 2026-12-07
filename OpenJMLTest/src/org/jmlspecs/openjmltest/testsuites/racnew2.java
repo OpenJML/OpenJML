@@ -1195,6 +1195,54 @@ public class racnew2 extends RacBase {
                 );
     }
 
+    @Test public void gitbug1096_LetRealConversion() {
+        // #1096: a \let initializer of type double is converted to the declared \real
+        helpRacText("tt.A",
+                """
+                package tt;
+                public class A {
+                public static void main(String[] args) {
+                double a = 0.5;
+                //@ assert (\\let \\real q = 2.0; q == 2);
+                //@ assert (\\let \\real q = a; q + q == 1);
+                //@ assert (\\let \\real q = a; q == 1);
+                System.out.println("END");
+                }
+                }
+                """
+                ,"/tt/A.java:7: JML assertion is false"
+                ,"END"
+                );
+    }
+
+    // #1101: a \let initializer may use ghost fields
+    @Test public void gitbug1101_LetGhost() {
+        helpRacText("tt.A",
+                """
+                package tt;
+                public class A {
+                //@ static ghost public int g;
+                //@ ensures (\\let int k = g; \\result == k + i) ;
+                 public static int m(int i) { //@ set g = 1;
+                   return i + 1; }
+                //@ ensures (\\let int k = g; \\result == k - i) ;
+                 public static int mm(int i) { //@ set g = 1;
+                   return i + 1; }
+                public static void main(String[] args) {
+                m(1);
+                mm(1);
+                System.out.println("END");
+                }
+                }
+                """
+                ,"/tt/A.java:8: JML postcondition is false"
+                ,"/tt/A.java:7: Associated declaration: /tt/A.java:8:"
+                ,"/tt/A.java:12: JML postcondition is false"
+                ,"/tt/A.java:7: Associated declaration: /tt/A.java:12:"
+                ,"END"
+                );
+    }
+
     @Test public void testLet2() {
         helpRacText("tt.A",
                 """
@@ -1655,6 +1703,7 @@ public class racnew2 extends RacBase {
                 """
                     ,"/tt/A.java:12: verify: JML Attempt to unbox a null object"
                     ,"/tt/A.java:15: verify: JML Attempt to unbox a null object"
+                    ,"/tt/A.java:15: verify: JML static initialization threw an exception"
                     ,"java.lang.ExceptionInInitializerError"
                     ,"Caused by: java.lang.NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\" because \"tt.A.ii\" is null"
                     ,"\tat tt.A.<clinit>(A.java:15)"

@@ -12,10 +12,10 @@ public class TestMissingFormatArgumentException {
     public static void construct() {
         String f = "-#";
         MissingFormatArgumentException e = new MissingFormatArgumentException(f);
-        //@ assert e.getFormatSpecifier() == f;
-        //@ assert e.getCause() == null;
+        //@ check e.getFormatSpecifier() == f;
+        //@ check e.getCause() == null;
         String m = e.getMessage();
-        //@ assert m != null;
+        //@ check m != null;
         IllegalFormatException s = e;
         IllegalArgumentException ia = e;
     }

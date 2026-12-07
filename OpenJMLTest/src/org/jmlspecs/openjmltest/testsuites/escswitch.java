@@ -246,7 +246,7 @@ public class escswitch extends EscBase {
 
     /** A later case is reached only when the guards of earlier matching cases are false (#1044) */
     @Test
-    public void testGuardExcludesLaterCase() {
+    public void gitbug1044_GuardExcludesLaterCase() {
         helpEsc("tt.A", """
                 package tt;
                 public class A {
@@ -267,12 +267,13 @@ public class escswitch extends EscBase {
                         };
                     }
                 }
-                """);
+                """
+                );
     }
 
     /** A record-pattern binding is the value of the record's accessor (#1044) */
     @Test
-    public void testRecordPatternBindingIsAccessor() {
+    public void gitbug1044_RecordPatternBindingIsAccessor() {
         helpEsc("tt.A", """
                 package tt;
                 public class A {
@@ -296,12 +297,13 @@ public class escswitch extends EscBase {
                         };
                     }
                 }
-                """);
+                """
+                );
     }
 
     /** The exclusion of earlier guarded cases is not too strong (#1044) */
     @Test
-    public void testGuardExcludesLaterCaseFail() {
+    public void gitbug1044_GuardExcludesLaterCaseFail() {
         helpEsc("tt.A", """
                 package tt;
                 public class A {

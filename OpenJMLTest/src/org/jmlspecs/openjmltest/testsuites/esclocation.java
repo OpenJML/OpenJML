@@ -202,7 +202,7 @@ public class esclocation extends EscBase {
     }
 
     @Test
-    public void testLocationCalleeFalsePrecondition() {
+    public void gitbug1046_LocationCalleeFalsePrecondition() {
         // A callee spec case with a false precondition must not leave the callee's spec file as the
         // reported source of a failed assert containing the call (#1046)
         addMockFile("$A/tt/TestJava.jml",

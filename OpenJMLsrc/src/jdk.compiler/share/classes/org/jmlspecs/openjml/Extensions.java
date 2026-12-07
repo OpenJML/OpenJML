@@ -13,10 +13,12 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Enumeration;
-import java.util.HashMap;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.TreeSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
@@ -89,24 +91,17 @@ public class Extensions {
     }
     
     public static void synonym(String name, IJmlClauseKind kind) {
-        synchronized (Extensions.class) {
-            allKinds.put(name, kind);
-        }
+        allKinds.put(name, kind);
     }
     
     /** Finds the clause kind for the given keyword, if any */
     public @Nullable IJmlClauseKind findKeyword(Name name) {
-        synchronized (Extensions.class) {
-            String id = name.toString();
-            return allKinds.get(id);
-        }
+        return allKinds.get(name.toString());
     }
     
     /** Finds the clause kind for the given keyword, if any */
     public @Nullable IJmlClauseKind findKeyword(String name) {
-        synchronized (Extensions.class) {
-            return allKinds.get(name);
-        }
+        return allKinds.get(name);
     }
     
     /** Finds a type or method clause kind for the given keyword, if any */
@@ -126,30 +121,26 @@ public class Extensions {
     public @Nullable IJmlClauseKind.ModifierKind findModifier(String name) {
         String dotName = name;
         if (name.indexOf('.') == -1) dotName = "." + name;
-        synchronized (Extensions.class) {
-            for (var k: allKinds.values()) {
-                if (k instanceof IJmlClauseKind.ModifierKind mk && mk.fullAnnotation.endsWith(dotName)) return mk;
-            }
-            return null;
+        for (var k: allKinds.values()) {
+            if (k instanceof IJmlClauseKind.ModifierKind mk && mk.fullAnnotation.endsWith(dotName)) return mk;
         }
+        return null;
     }
     
-    /** Last resort list of classes that add extensions to the Parser.
-     *  Typically these are found by listing all the classes in
-     *  the org.jmlspecs.openjml.ext package */  // TODO - fix this list
-    static final Class<?>[] extensions = { 
+    /** Last resort list of the extension classes in org.jmlspecs.openjml.ext, used when
+     *  findClasses cannot list that package; must name every concrete JmlExtension there */
+    public static final java.util.List<Class<?>> fallbackExtensions = java.util.List.of(
             // Expressions
-            Arithmetic.class,
             FrameExpressions.class,
             Functional.class,
             FunctionLikeExpressions.class,
+            LocsetExtensions.class,
             MiscExpressions.class,
+            MiscExtensions.class,
+            Operators.class,
             QuantifiedExpressions.class,
             SingletonExpressions.class,
             StateExpressions.class,
-            //Erasure.class, 
-            //Key.class, 
-            ProgramLocation.class, 
             
             // Modifiers
             Modifiers.class,
@@ -163,6 +154,7 @@ public class Extensions {
             MethodExprClauseExtensions.class, 
             MethodExprListClauseExtensions.class, 
             MethodSimpleClauseExtensions.class, 
+            RecommendsClause.class,
             SignalsClauseExtension.class, 
             SignalsOnlyClauseExtension.class, 
             
@@ -196,11 +188,17 @@ public class Extensions {
             
             LineAnnotationClauses.class,
             MatchExt.class,
-            StatementLocationsExtension.class,
-            
-            };
+            StatementLocationsExtension.class
+            );
     
-    public static final Map<String,IJmlClauseKind> allKinds = new HashMap<>();
+    /** All clause kinds by keyword, shared by all contexts. Concurrent, so it may be read (and
+     *  iterated) while an extension class registers kinds, whichever thread does so (#1176). */
+    private static final Map<String,IJmlClauseKind> allKinds = new ConcurrentHashMap<>();
+
+    /** A live, read-only view of all registered clause kinds */
+    public static Collection<IJmlClauseKind> kinds() {
+        return Collections.unmodifiableCollection(allKinds.values());
+    }
 
     /** Guards one-time registration of the built-in extensions. Volatile so the flag write is
      *  visible to all threads without acquiring the lock on the fast path. */
@@ -214,7 +212,7 @@ public class Extensions {
     protected static final Context.Key<String> checkedExtensionsKey = new Context.Key<>();
 
     // This static method runs through all the extension classes and adds
-    // appropriate information to the HashMap above, so extensions can be
+    // appropriate information to allKinds above, so extensions can be
     // looked up at runtime. The extension classes include the predefined
     // package org.jmlspecs.openjml.ext and any classes or packages given in the
     // extensions option.
@@ -452,7 +450,7 @@ public class Extensions {
         if (foundClassNames.isEmpty()) {
             // Last resort
             //Utils.instance(context).note("Last resort loading of extensions");
-            for (Class<?> cl : extensions) {
+            for (Class<?> cl : fallbackExtensions) {
                  classes.add(cl);
             }
             methodThatWorked = 4;

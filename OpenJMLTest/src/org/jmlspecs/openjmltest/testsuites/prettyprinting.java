@@ -478,6 +478,30 @@ public class prettyprinting extends ParseBase {
                 }""");
     }
 
+    @Test
+    public void testRefiningClauses() {
+        // the refining keyword and breaks/continues labels are printed
+        precise = false;
+        helpPP("""
+
+                class A {
+                  void m(int i) {
+                    lp:while (i > 0) {
+                      /*@
+                      refining
+                        returns true;
+                        throws (RuntimeException e) true;
+                        breaks lp: i > 0;
+                        continues true;
+                       */
+                      {
+                        i--;
+                      }
+                    }
+                  }
+                }""");
+    }
+
     // -----------------------------------------------------------------------
     // JML type clauses
     // JmlPretty uses the //@ line-comment form for type-level clauses.
@@ -561,6 +585,54 @@ public class prettyprinting extends ParseBase {
                     //@ ghost int g = 0;
                     /*@ set g = 1;*/
                     /*@ show g;*/
+                  }
+                }""");
+    }
+
+    // choose and repeat (#868): one alternative per line; a block action keeps its own layout
+    @Test
+    public void testChoose() {
+        precise = true;
+        helpPP("""
+
+                class A {
+                 \s
+                  void m(int i) {
+                    //@ ghost int g;
+                    /*@ choose {
+                      i < 0 -> set g = -1;
+                      or i > 0 -> {
+                        ghost int k = 1;
+                        set g = k;
+                      }
+                      or i == 0 -> set g = 0;
+                      else set g = 2;
+                    }*/
+                    /*@ choose {
+                      true -> set g = 3;
+                    }*/
+                  }
+                }""");
+    }
+
+    @Test
+    public void testRepeat() {
+        precise = true;
+        helpPP("""
+
+                class A {
+                 \s
+                  void m(int i) {
+                    //@ ghost int g = i;
+                    //@ loop_invariant g >= -5;
+                    //@ loop_decreases g + 5;
+                    /*@ repeat {
+                      g > 0 -> set g = g - 1;
+                      or g < 0 -> {
+                        set g = g + 1;
+                        if (g == -5) break;
+                      }
+                    }*/
                   }
                 }""");
     }

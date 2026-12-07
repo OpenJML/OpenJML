@@ -128,6 +128,10 @@ public class RawLspClient {
 
     public void stop() {
         running = false;
+        // Closing ends the reader and the server's listener; an interrupt alone may not
+        // wake a blocked read
+        try { in.close(); } catch (IOException e) { /* already closed */ }
+        try { out.close(); } catch (IOException e) { /* already closed */ }
         reader.interrupt();
     }
 
