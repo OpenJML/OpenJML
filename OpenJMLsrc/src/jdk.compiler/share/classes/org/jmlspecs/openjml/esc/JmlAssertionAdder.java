@@ -2306,6 +2306,57 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** RAC: ghost locals whose initializer could not be translated; JML that uses them is skipped too (#1151) */
 	protected Set<Symbol> racUninitializedGhosts = new HashSet<>();
 
+	/** RAC: true in an adder that only probes a ghost field's initializer; it reports nothing (#1203) */
+	protected boolean racProbe = false;
+
+	/** RAC: whether sym is a ghost local or field whose initializer RAC cannot translate, so JML using it is
+	 *  skipped (#1151, #1203). A field's verdict comes from the first translation of its declaration, which is a
+	 *  probe if JML reads the field before the declaration is translated. */
+	protected boolean racUntranslatedGhost(Symbol sym) {
+		if (racUninitializedGhosts.contains(sym)) return true;
+		if (!(sym instanceof VarSymbol v) || !(v.owner instanceof ClassSymbol c) || !utils.isGhost(v)) return false;
+		var fs = specs.get(v);
+		if (fs == null) return false;
+		if (fs.racInitTranslates == null) racProbeFieldInit(v, c, fs);
+		return fs.racInitTranslates == Boolean.FALSE;
+	}
+
+	/** RAC: records whether the initializer of v, if a field, translates (#1203) */
+	protected void racSetFieldInitTranslates(VarSymbol v, boolean ok) {
+		if (v.owner instanceof ClassSymbol) {
+			var fs = specs.get(v);
+			if (fs != null) fs.racInitTranslates = ok;
+		}
+	}
+
+	/** RAC: translates, and discards, the declaration of ghost field v to set fs.racInitTranslates (#1203) */
+	protected void racProbeFieldInit(VarSymbol v, ClassSymbol c, JmlSpecs.FieldSpecs fs) {
+		fs.racInitTranslates = true; // while probing, and if there is no source declaration
+		var env = JmlEnter.instance(context).getEnv(c);
+		if (env == null || !(env.tree instanceof JmlClassDecl cd) || utils.isSpecFile(env.toplevel.sourcefile)) return;
+		for (var t: cd.defs) {
+			if (t instanceof JmlVariableDecl d && d.sym == v) {
+				if (d.init == null) return;
+				var probe = new JmlAssertionAdder(context, false, true);
+				probe.racProbe = true;
+				var handler = new Log.DiscardDiagnosticHandler(log);
+				try {
+					probe.classDecl = cd;
+					probe.enclosingClass = c;
+					probe.currentEnv.arithmeticMode = Arithmetic.Math.instance(context).defaultArithmeticMode(c, false);
+					probe.currentEnv.currentReceiver = treeutils.makeIdent(cd.pos, cd.thisSymbol);
+					probe.enclosingExpr = probe.currentEnv.currentReceiver;
+					probe.classDefs = new ListBuffer<JCTree>();
+					probe.currentStatements = null;
+					probe.scan(d);
+				} finally {
+					log.popDiagnosticHandler(handler);
+				}
+				return;
+			}
+		}
+	}
+
 	/**
 	 * Issues a diagnostic message (note) containing the message in the given
 	 * exception.
@@ -2315,6 +2366,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 
 	public void notImplemented(String location, JmlNotImplementedException source, JavaFileObject file) {
+		if (racProbe) return;
 		String message = location + source.getMessage();
 		String key = source.pos.getPreferredPosition() + message;
 		JavaFileObject prev = file == null ? null : log.useSource(file);
@@ -2328,6 +2380,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 * Issues a diagnostic message (note) containing the given message.
 	 */
     public void notImplemented(DiagnosticPosition pos, String message, JavaFileObject file) {
+        if (racProbe) return;
         String key = pos.getPreferredPosition() + message;
         if (rac ? !racMessages.add(key) : !escMessages.add(key)) return;
         JavaFileObject prev = file == null ? null : log.useSource(file);
@@ -2336,6 +2389,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     }
 
     public void notImplementedW(DiagnosticPosition pos, String message, JavaFileObject file) {
+        if (racProbe) return;
         String key = pos.getPreferredPosition() + message;
         if (rac ? !racMessages.add(key) : !escMessages.add(key)) return;
         JavaFileObject prev = file == null ? null : log.useSource(file);
@@ -3173,6 +3227,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			for (Symbol s : csym.getEnclosedElements()) {
 				if (s instanceof VarSymbol) {
 					boolean stat = utils.isJMLStatic(s);
+					if (rac && racUntranslatedGhost(s)) continue; // its value is only the default (#1203)
 					if (!utils.visible(classDecl.sym, csym, s.flags()/* , methodDecl.mods.flags */))
 						continue;
 					if (!stat && contextIsStatic)
@@ -3631,6 +3686,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			return;
 		for (Symbol s : csym.getEnclosedElements()) {
 			if (s instanceof VarSymbol) {
+				if (rac && racUntranslatedGhost(s)) continue; // its value is only the default (#1203)
 				if (!utils.visible(classDecl.sym, csym, s.flags()/* , methodDecl.mods.flags */))
 					continue;
 				if (!utils.isJMLStatic(s) && contextIsStatic)
@@ -5773,6 +5829,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (utils.isJMLStatic(d.sym) && isPureConstructor(methodDecl.sym)) continue; // #1156
 			if (isHelper(methodDecl.sym) && d.sym.type.tsym == methodDecl.sym.owner.type.tsym) continue;
             if (attr.isHelper(d.sym)) continue;
+            if (rac && racUntranslatedGhost(d.sym)) continue; // its value is only the default (#1203)
             
 			if (dd.type.isParameterized()) {
 				List<Type> argtypes = dd.type.getTypeArguments();
@@ -5825,6 +5882,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (staticOnly && !utils.isJMLStatic(d.sym)) continue;
 			if (noFinal && isFinal(d.sym)) continue; // No need to repeat final invariants
 			if (attr.isHelper(d.sym)) continue;
+			if (rac && racUntranslatedGhost(d.sym)) continue; // its value is only the default (#1203)
 
 			// if (isHelper(methodDecl.sym) && d.sym.type.tsym ==
 			// methodDecl.sym.owner.type.tsym) continue;
@@ -6100,6 +6158,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         continue;
                     if (utils.isJMLStatic(d.sym) && isPureConstructor(methodDecl.sym))
                         continue; // #1156
+                    if (rac && racUntranslatedGhost(d.sym)) continue; // its value is only the default (#1203)
                     if (specs.isNonNull(d.sym, d)) {
                         //System.out.println("NNFIELD " + d + " " + d.sym + " " + d.sym.type + " " + specs.isNonNull(d.sym, d));
                         JCExpression id = treeutils.makeIdent(d.pos, d.sym);
@@ -6148,6 +6207,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                 continue;
                             if (!utils.isJMLStatic(d.sym))
                                 continue;
+                            if (rac && racUntranslatedGhost(d.sym)) continue; // its value is only the default (#1203)
                             if (specs.isNonNull(d.sym)) {
                                 JCExpression id = treeutils.makeIdent(d.pos, d.sym);
                                 addAssert(d.sourcefile, d, Label.NULL_FIELD, convertJML(treeutils.makeNotNull(d.pos, id)), null, null); // d may be in a .jml file (#1006)
@@ -6308,6 +6368,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						continue;
 					if (utils.isJMLStatic(d.sym) && isPureConstructor(methodDecl.sym))
 						continue; // #1156
+					if (rac && racUntranslatedGhost(d.sym)) continue; // its value is only the default (#1203)
 					if (kk == 0 && specs.isNonNull(d.sym)) {
 						JCExpression id = treeutils.makeIdent(d.pos, d.sym);
 						addAssert(d.sourcefile, d, Label.NULL_FIELD, convertJML(treeutils.makeNotNull(d.pos, id)), null, null); // d may be in a .jml file (#1006)
@@ -7021,6 +7082,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		for (JCTree t : classDecl.defs) {
 			if (!(t instanceof JmlVariableDecl vd) || vd.sym == null || !utils.isJMLStatic(vd.sym)) continue;
 			if (isModel(vd.sym)) continue;
+			if (rac && racUntranslatedGhost(vd.sym)) continue; // its value is only the default (#1203)
 			if (isFinal(vd.sym) && (vd.init != null || assigned.contains(vd.sym))) continue;
 			JCExpression field = convertJML(treeutils.makeIdent(vd.pos, vd.sym));
 			addAssumeEqual(vd.pos(), Label.IMPLICIT_ASSUME, field, treeutils.makeZeroEquivalentLit(vd, vd.type));
@@ -7035,6 +7097,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		for (JCTree t : classDecl.defs) {
 			if (!(t instanceof JmlVariableDecl vd) || vd.sym == null || !utils.isJMLStatic(vd.sym)) continue;
 			if (isModel(vd.sym) || utils.isJavaOrJmlPrimitiveType(vd.sym.type) || !specs.isNonNull(vd.sym)) continue;
+			if (rac && racUntranslatedGhost(vd.sym)) continue; // its value is only the default (#1203)
 			JCExpression field = treeutils.makeIdent(vd.pos, vd.sym);
 			addAssert(vd.sourcefile, vd, Label.NULL_FIELD, convertJML(treeutils.makeNotNull(vd.pos, field)), null, null);
 		}
@@ -18342,6 +18405,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         boolean print = false; // that.toString().contains("append");
         JCExpression selected;
 
+        if (rac && racUntranslatedGhost(that.sym)) {
+            throw new JmlNotImplementedException(that, "ghost variable " + that.name + ", whose initializer is not implemented");
+        }
         Symbol s = convertSymbol(that.sym);
         JCExpression trexpr = that.getExpression();
         if (!(s instanceof Symbol.TypeSymbol)) trexpr = convertExpr(trexpr);
@@ -18687,7 +18753,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			String message = "quantifier variable inside a \\old or \\pre expression: " + that.toString();
 			throw new JmlNotImplementedException.Quantifier(that, message);
 		}
-		if (rac && racUninitializedGhosts.contains(that.sym)) {
+		if (rac && racUntranslatedGhost(that.sym)) {
 			throw new JmlNotImplementedException(that, "ghost variable " + that.name + ", whose initializer is not implemented");
 		}
 		//System.out.println("VISITIDENT " + that + " " + oldenv + " " + translatingJML);
@@ -19988,6 +20054,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		for (Symbol s : classDecl.sym.getEnclosedElements()) {
 			if (utils.isJMLStatic(s) && s instanceof VarSymbol && !utils.isJavaOrJmlPrimitiveType(s.type)) {
 				VarSymbol v = (VarSymbol) s;
+				if (rac && racUntranslatedGhost(v)) continue; // its value is only the default (#1203)
 				if (specs.isNonNull(v)) {
 					JCIdent id = treeutils.makeIdent(v.pos, v);
 					JCExpression e = treeutils.makeNeqObject(v.pos, id, treeutils.nullLit);
@@ -24923,6 +24990,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					// initialization of class fields
 //					try {
 					init = attr.isGhost(that.mods) ? convertJML(that.init) : convertExpr(that.init);
+					if (rac) racSetFieldInitTranslates(that.sym, true);
 //					} catch (Utils.JmlNotImplementedException e) {
 //					    throw e;
 //					} catch (Exception e) {
@@ -24958,6 +25026,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     else  notImplemented("declaration initialization containing ", e, that.source());
                     init = null;
                     if (rac && statementStack.get(0) != null) racUninitializedGhosts.add(that.sym);
+                    if (rac) racSetFieldInitTranslates(that.sym, false);
 				} catch (PropagatedException e) {
 					throw e;
 				} catch (Exception e) {
@@ -24985,7 +25054,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							// Create a initializer block
 							if (nn != null)
 								addAssert(that, Label.POSSIBLY_NULL_INITIALIZATION, nn, that.name);
-							addStat(treeutils.makeAssignStat(that.pos, treeutils.makeIdent(that.pos, stat.sym), init));
+							// init is null when it could not be translated: the field keeps its default (#1203)
+							if (init != null) addStat(treeutils.makeAssignStat(that.pos, treeutils.makeIdent(that.pos, stat.sym), init));
 							if (esc && !utils.isJavaOrJmlPrimitiveType(that.type)) {
 								addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeDynamicTypeInEquality(that,
 										treeutils.makeIdent(that.pos, that.sym), that.type));

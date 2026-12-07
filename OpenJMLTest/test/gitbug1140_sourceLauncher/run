@@ -3,7 +3,8 @@
 LOCAL=$(dirname "$BASH_SOURCE[0]" )
 . "$LOCAL/../setup-script"
 
-## The OpenJML JDK's source launcher (java File.java) compiles with plain javac (#1140)
+## The OpenJML JDK's source launcher (java File.java) compiles with plain javac (#1140),
+## warning that openjml is the intended entry point; NOJML=1 suppresses the warning
 rm -f actual
-"$JDKBIN/java$EXE" L.java >& actual
+("$JDKBIN/java$EXE" L.java && NOJML=1 WSLENV="${WSLENV:+$WSLENV:}NOJML" "$JDKBIN/java$EXE" L.java) >& actual
 expected_output expected | diff actual - && rm -f actual
