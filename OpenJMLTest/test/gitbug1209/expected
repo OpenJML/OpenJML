@@ -1,0 +1,24 @@
+Proving methods in Q
+Starting proof of Q.Q() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.Q() with prover !!!! - no warnings
+Starting proof of Q.m1(double[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.m1(double[]) with prover !!!! - no warnings
+Starting proof of Q.m2(double[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.m2(double[]) with prover !!!! - no warnings
+Starting proof of Q.m3(float[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.m3(float[]) with prover !!!! - no warnings
+Starting proof of Q.m4(double[]) with prover !!!!
+test/gitbug1209/Q.java:20: verify: The prover cannot establish an assertion (Assert) in method m4
+        //@ check (\exists int i; 0 <= i < g.length; Double.isInfinite(g[i])); // ERROR
+            ^
+Completed proof of Q.m4(double[]) with prover !!!! - with warnings
+Completed proving methods in Q
+1 verification failure
