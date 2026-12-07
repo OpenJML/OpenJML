@@ -15,8 +15,9 @@ T=$(cd "$(mktemp -d)" && pwd -P)
 trap 'rm -rf "$T"' EXIT
 
 ## $1 = description, $2 = output, $3 = extended regex the output must match
+## (carriage returns dropped: a Windows JDK writes CRLF lines)
 check() {
-    if echo "$2" | grep -Eq -- "$3"; then echo "PASS $1"
+    if echo "$2" | tr -d '\r' | grep -Eq -- "$3"; then echo "PASS $1"
     else echo "FAIL $1: expected /$3/ in: $2"; FAILS=$((FAILS+1)); fi
 }
 
