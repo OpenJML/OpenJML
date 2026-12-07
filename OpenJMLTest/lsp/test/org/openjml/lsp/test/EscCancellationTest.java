@@ -110,7 +110,7 @@ public class EscCancellationTest extends LspTestBase {
 
     /** A cancel made after the IAPI exists but before execute starts is honored by that run (#1048) */
     @Test
-    public void testEscCancelBeforeExecute() throws Exception {
+    public void gitbug1048_EscCancelBeforeExecute() throws Exception {
         String source = "public class EscCancellation {\n"
                 + "    public void m(int a) {\n"
                 + "        //@ assert a == a;\n"

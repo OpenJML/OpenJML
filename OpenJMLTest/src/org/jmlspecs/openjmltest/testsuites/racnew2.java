@@ -1195,7 +1195,7 @@ public class racnew2 extends RacBase {
                 );
     }
 
-    @Test public void testLetRealConversion() {
+    @Test public void gitbug1096_LetRealConversion() {
         // #1096: a \let initializer of type double is converted to the declared \real
         helpRacText("tt.A",
                 """
@@ -1216,7 +1216,7 @@ public class racnew2 extends RacBase {
     }
 
     // #1101: a \let initializer may use ghost fields
-    @Test public void testLetGhost() {
+    @Test public void gitbug1101_LetGhost() {
         helpRacText("tt.A",
                 """
                 package tt;

@@ -2466,7 +2466,7 @@ public class esc1 extends EscBase {
 
     /** Java masks a shift distance to its low 5 (int) or 6 (long) bits; bit-vector ESC must too */
     @Test
-    public void testShiftBV() {
+    public void gitbug1137_ShiftBV() {
         helpEsc("tt.TestJava", """
                 package tt;
                 import org.jmlspecs.annotation.*;
@@ -2879,7 +2879,7 @@ public class esc1 extends EscBase {
 
     // #1050: a callee's signals (E e) P constrains only exceptions of type E, even when P folds to false
     @Test
-    public void testSignalsCallSite() {
+    public void gitbug1050_SignalsCallSite() {
         helpEsc("tt.TestJava",
                 """
                 package tt;
