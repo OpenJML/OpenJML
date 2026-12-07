@@ -1947,6 +1947,18 @@ public class JmlEnter extends Enter {
 
 	/** As completeBinaryEnterTodo(), but if 'until' is not null, stops once the specs of 'until' are loaded */
 	private void completeBinaryEnterTodo(/*@ nullable */ ClassSymbol until) {
+	    // Specs may be requested in the middle of attributing an expression; entering them attributes
+	    // other trees, so keep the result of the interrupted attribution (#1128)
+	    Attr attr = JmlAttr.instance(context);
+	    Type savedResult = attr.result;
+	    try {
+	        completeBinaryEnterTodoInternal(until);
+	    } finally {
+	        attr.result = savedResult;
+	    }
+	}
+
+	private void completeBinaryEnterTodoInternal(/*@ nullable */ ClassSymbol until) {
         if (debugSpecs) Utils.debugOut().println("specs: Starting completeBinaryEnterTodo " + binaryEnterTodo.size());
 		JmlSpecs specs = JmlSpecs.instance(context);
 		while (!binaryEnterTodo.isEmpty() && (until == null || !JmlSpecs.SpecsStatus.QUEUED.less(specs.status(until)))) {
