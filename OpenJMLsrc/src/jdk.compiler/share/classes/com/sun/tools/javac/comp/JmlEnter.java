@@ -1851,6 +1851,8 @@ public class JmlEnter extends Enter {
 	    // Synthetic intersection class symbols (e.g. from <R extends A & B>) have no
 	    // source or spec file; there is nothing to load and they must not enter the queue.
 	    if (csymbol.type instanceof Type.IntersectionClassType) return true;
+	    // An unresolved name has an error class symbol; a same-named .jml must not be loaded for it (#1133)
+	    if (csymbol.type.isErroneous()) return true;
 	    // Requests for nested classes are changed to a request for their outermost class
 		while (csymbol.owner instanceof ClassSymbol)
 			csymbol = (ClassSymbol) csymbol.owner;

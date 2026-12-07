@@ -1,0 +1,6 @@
+test/gitbug1133/C.java:5: error: cannot find symbol
+        //@ assert E.A != null;
+                   ^
+  symbol:   variable E
+  location: class C
+1 error
