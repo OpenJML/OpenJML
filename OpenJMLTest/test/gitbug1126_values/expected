@@ -1,0 +1,30 @@
+Proving methods in V
+Starting proof of V.V() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of V.V() with prover !!!! - no warnings
+Proving methods in V.F
+Starting proof of V.F.F() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of V.F.F() with prover !!!! - no warnings
+Completed proving methods in V.F
+Starting proof of V.fresh() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of V.fresh() with prover !!!! - no warnings
+Starting proof of V.unaffected() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of V.unaffected() with prover !!!! - no warnings
+Starting proof of V.model() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of V.model() with prover !!!! - no warnings
+Starting proof of V.aliased() with prover !!!!
+test/gitbug1126_values/V.java:25: verify: The prover cannot establish an assertion (Assert) in method aliased
+        //@ assert b[0] == F.Y; // ERROR
+            ^
+Completed proof of V.aliased() with prover !!!! - with warnings
+Completed proving methods in V
+1 verification failure

@@ -3992,6 +3992,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			for (ClassSymbol csym : parents) {
 				if (!addAxioms(currentHeap.heapID, csym))
 					continue;
+				if (esc || infer) addEnumAxioms(pos, csym);
 				JmlSpecs.TypeSpecs tspecs = specs.getAttrSpecs(csym);
 				if (tspecs == null)
 					continue; // FIXME - why might this happen - see racnew.testElemtype & Cloneable
@@ -4562,6 +4563,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		boolean prevAddingAxioms = addingAxioms;
 		addingAxioms = true;
 		try {
+			addEnumAxioms(methodDecl, csym);
 			JmlSpecs.TypeSpecs tspecs = specs.getAttrSpecs(csym);
 			if (tspecs == null)
 				return; // FIXME - why might this happen - see racnew.testElemtype & Cloneable
@@ -4571,14 +4573,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					// Note: axioms have no modifiers but nonetheless must always be effectively
 					// static
 					if (clause.clauseType == axiomClause) {
-						if (!classDecl.sym.isEnum() || !methodDecl.sym.isConstructor()
-								|| (clause.modifiers.flags & Flags.ENUM) == 0) {
-							addStat(comment(clause));
-							JmlTypeClauseExpr t = (JmlTypeClauseExpr) clause;
-							JCExpression e = convertJML(t.expression);
-							addAssume(cpos, Label.AXIOM, e, cpos, clause.sourcefile);
-				            addFeasibilityCheck(clause, currentStatements, Strings.feas_methodaxioms, "after axiom " + t.expression);
-						}
+						addStat(comment(clause));
+						JmlTypeClauseExpr t = (JmlTypeClauseExpr) clause;
+						JCExpression e = convertJML(t.expression);
+						addAssume(cpos, Label.AXIOM, e, cpos, clause.sourcefile);
+						addFeasibilityCheck(clause, currentStatements, Strings.feas_methodaxioms, "after axiom " + t.expression);
 					}
 				} catch (NoModelMethod e) {
 					// FIXME - what to do.
@@ -4589,43 +4588,76 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					// FIXME - what to do -
 				}
 			}
-			int pos = 0;
-			if (false && csym.isEnum()) { // FIXME - these are already added in the parser?
-				ListBuffer<JCExpression> newargs = new ListBuffer<JCExpression>();
-				JCVariableDecl fdecl = newTempDecl(tspecs.specDecl, csym.type);
-				JCIdent fid = treeutils.makeIdent(pos, fdecl.sym);
-				JCExpression or = treeutils.makeEqNull(pos, fid);
-				JCExpression ort = null;
-				JCIdent tid = treeutils.makeIdent(pos, "this", csym.type);
-				tid.sym.owner = csym;
-				for (Symbol s : csym.getEnclosedElements()) {
-
-					if (s instanceof VarSymbol && s.isEnum()) {
-						JCIdent id = treeutils.makeIdent(pos, csym);
-						JCFieldAccess fa = treeutils.makeSelect(pos, id, s);
-						fa = treeutils.makeSelect(pos, fa, allocSym);
-						JCExpression bin = treeutils.makeBinary(pos, JCTree.Tag.LE, fa, treeutils.zero);
-						addAssume(tspecs.specDecl, Label.AXIOM, bin, null, null);
-						id = treeutils.makeIdent(pos, csym);
-						fa = treeutils.makeSelect(pos, id, s);
-						newargs.add(fa);
-						bin = treeutils.makeBinary(pos, JCTree.Tag.EQ, fid, fa);
-						or = or == null ? bin : treeutils.makeBitOr(pos, or, bin);
-						bin = treeutils.makeBinary(pos, JCTree.Tag.EQ, tid, fa);
-						ort = ort == null ? bin : treeutils.makeBitOr(pos, ort, bin);
-					}
-				}
-				newargs.add(treeutils.nullLit);
-				JCExpression dist = M.at(pos).JmlMethodInvocation(distinctKind, newargs.toList());
-				addAssume(tspecs.specDecl, Label.AXIOM, dist, null, null);
-				or = M.at(pos).JmlQuantifiedExpr(qforallKind, List.<JCVariableDecl>of(fdecl), treeutils.trueLit, or);
-				addAssume(tspecs.specDecl, Label.AXIOM, or, null, null);
-				tspecs.clauses = tspecs.clauses.append(M.JmlTypeClauseExpr(M.Modifiers(Flags.PUBLIC | Flags.FINAL),
-						TypeExprClauseExtension.invariantID, TypeExprClauseExtension.invariantClause, ort));
-			}
 		} finally {
 			addingAxioms = prevAddingAxioms;
 		}
+	}
+
+	/** Assumes the implicit axioms of an enum, built from its class symbol, so that they hold for an enum
+	 *  known only from its class file and do not depend on which constants a .jml declares (#1126): the
+	 *  constants are distinct and not null; the k-th declared constant has java.lang.Enum's ordinal k and
+	 *  name equal to its own name (Enum's fields, not fields an enum declares itself, #1127); the
+	 *  constants are the enum's only instances; and the model field _JMLvalues holds them in order.
+	 *  Not in the enum's own constructors and static initializer, where they do not yet hold. */
+	protected void addEnumAxioms(DiagnosticPosition pos, ClassSymbol csym) {
+		if (!csym.isEnum() || methodDecl == null) return;
+		if ((methodDecl.sym.isConstructor() || isClinit(methodDecl))
+				&& types.isSubtype(types.erasure(methodDecl.sym.owner.type), types.erasure(csym.type))) return;
+		java.util.List<VarSymbol> constants = new java.util.ArrayList<>();
+		for (Symbol s : csym.getEnclosedElements()) {
+			if (s instanceof VarSymbol v && (v.flags() & Flags.ENUM) != 0) constants.add(v);
+		}
+		if (constants.isEmpty()) return;
+		int p = pos.getPreferredPosition();
+		Symbol nameSym = syms.enumSym.members().findFirst(names._name, s -> s instanceof VarSymbol);
+		Symbol ordinalSym = syms.enumSym.members().findFirst(names.ordinal, s -> s instanceof VarSymbol);
+		java.util.List<JCExpression> axioms = new java.util.ArrayList<>();
+		ListBuffer<JCExpression> objs = new ListBuffer<>();
+		ListBuffer<JCExpression> nms = new ListBuffer<>();
+		JmlVariableDecl x = newTempDecl(pos, syms.objectType);
+		JCExpression oneOf = null;
+		int k = 0;
+		for (VarSymbol c : constants) {
+			objs.add(constant(p, csym, c));
+			nms.add(treeutils.makeSelect(p, constant(p, csym, c), nameSym));
+			axioms.add(treeutils.makeEquality(p, treeutils.makeSelect(p, constant(p, csym, c), ordinalSym), treeutils.makeIntLiteral(p, k++)));
+			axioms.add(treeutils.makeEqObject(p, treeutils.makeSelect(p, constant(p, csym, c), nameSym), treeutils.makeStringLiteral(p, c.name.toString())));
+			JCExpression eq = treeutils.makeEqObject(p, treeutils.makeIdent(p, x.sym), constant(p, csym, c));
+			oneOf = oneOf == null ? eq : treeutils.makeOr(p, oneOf, eq);
+		}
+		objs.add(treeutils.nullLit);
+		nms.add(treeutils.nullLit);
+		axioms.add(0, treeutils.makeJmlMethodInvocation(pos, distinctKind, syms.booleanType, objs.toArray(new JCExpression[0])));
+		axioms.add(1, treeutils.makeJmlMethodInvocation(pos, distinctKind, syms.booleanType, nms.toArray(new JCExpression[0])));
+		// The guard is 'instanceof' because the SMT translation of a quantifier over a reference type does not
+		// restrict the bound variable to that type
+		JCExpression body = treeutils.makeEquality(p, treeutils.makeInstanceOf(p, treeutils.makeIdent(p, x.sym), csym.type), oneOf);
+		JCExpression all = M.at(p).JmlQuantifiedExpr(qforallKind, List.<JCVariableDecl>of(x), null, body);
+		all.type = syms.booleanType;
+		axioms.add(all);
+		// The model field _JMLvalues holds the constants in order (see JmlSpecs.addEnumValuesField)
+		if (csym.members().findFirst(names.fromString(Strings.enumValuesField)) instanceof VarSymbol vals) {
+			JCExpression v = treeutils.makeSelect(p, treeutils.makeType(p, csym.type), vals);
+			axioms.add(treeutils.makeNotNull(p, v));
+			axioms.add(treeutils.makeEquality(p, treeutils.makeArrayLength(p, v), treeutils.makeIntLiteral(p, constants.size())));
+			k = 0;
+			for (VarSymbol c : constants) {
+				JCExpression elem = treeutils.makeArrayElement(p, treeutils.makeSelect(p, treeutils.makeType(p, csym.type), vals), treeutils.makeIntLiteral(p, k++));
+				axioms.add(treeutils.makeEqObject(p, elem, constant(p, csym, c)));
+			}
+		}
+		boolean pv = checkAccessEnabled;
+		checkAccessEnabled = false;
+		try {
+			for (JCExpression a : axioms) addAssume(pos, Label.AXIOM, convertJML(a));
+		} finally {
+			checkAccessEnabled = pv;
+		}
+	}
+
+	/** The enum constant c of csym, as csym.c */
+	private JCExpression constant(int p, ClassSymbol csym, VarSymbol c) {
+		return treeutils.makeSelect(p, treeutils.makeType(p, csym.type), c);
 	}
 
 	protected void addLocalVar(JCIdent id) {

@@ -1,0 +1,4 @@
+// Does not declare W's private field 'name' (#1127)
+public enum W {
+    P("p"), Q("q");
+}
