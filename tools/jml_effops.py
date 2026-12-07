@@ -229,22 +229,25 @@ def boolean_guard(p):
     """True if operand p is a boolean term that might establish a precondition of a later operand."""
     if len(p) == 1 and isinstance(p[0], Group) and p[0].open.t == "(":
         inner = p[0].inner
-        if inner and not isinstance(inner[0], Group) and inner[0].t in QUANTS: return False
+        if inner and not isinstance(inner[0], Group) and inner[0].t in QUANTS: return 0
         parts = [[]]
         for u in inner:
             if is_tok(u, "&&", "||", "&", "|"): parts.append([])
             else: parts[-1].append(u)
-        return any(part and boolean_guard(part) for part in parts)
-    if not is_boolean_term(p): return False
+        return max([boolean_guard(part) for part in parts if part] or [0])
+    if not is_boolean_term(p): return 0
     q = p[1:] if p and is_tok(p[0], "!") else p
     if len(q) == 1 and isinstance(q[0], Group): return boolean_guard(q)
     calls = []
     for k, u in enumerate(q):
-        if isinstance(u, Group) and u.open.t == "[": return True
+        if isinstance(u, Group) and u.open.t == "[": return 1
         if isinstance(u, Group) and u.open.t == "(" and k > 0 and not isinstance(q[k-1], Group) and ident(q[k-1].t):
             calls.append(q[k-1].t)
-    if not calls: return True
-    return not all(c in TOTAL_PREDICATES or c == "\\fresh" for c in calls)
+    if not calls: return 1
+    calls = [c for c in calls if c not in TOTAL_PREDICATES and not c.startswith("\\")]
+    if not calls: return 0
+    if all(re.match(r"(is|has|can|contains)([A-Z]|$)", c) for c in calls): return 1
+    return 2
 
 def standalone_idents(units):
     """Identifiers used as values themselves (not as a receiver, array, or callee), outside call arguments."""
@@ -310,18 +313,6 @@ def compared_idents(units):
     if len(sides) < 2: return set()
     return {s[0].t for s in sides if len(s) == 1 and not isinstance(s[0], Group) and ident(s[0].t)}
 
-def simple_predicate(C):
-    """A boolean field or argument-free predicate call, possibly negated (isEmpty(), !_open, x.isOpen())."""
-    q = C[1:] if C and is_tok(C[0], "!") else C
-    if not q or not is_boolean_term(q): return False
-    for k, u in enumerate(q):
-        if isinstance(u, Group):
-            if u.open.t != "(" or u.inner or k == 0 or isinstance(q[k-1], Group) or not ident(q[k-1].t):
-                return False
-        elif not (ident(u.t) or u.t == "."):
-            return False
-    return True
-
 def guard_reason(P, C, overflow=True):
     """Return a reason if operand C may need operands P for well-definedness, else None."""
     c_risky = has_call_or_index(C) or has_cast(C)
@@ -330,13 +321,14 @@ def guard_reason(P, C, overflow=True):
         words = {t.t for t in flat(p)}
         if words & {"null", "instanceof", "\\typeof", "<:", "\\nonnullelements", "\\elemtype"} and c_deref:
             return "null/type guard"
+        if boolean_guard(p) == 2: return "model predicate"
         shared = standalone_idents(p) & call_receivers(C)
         if shared: return "receiver " + ",".join(sorted(shared))
         if overflow:
             shared = compared_idents(p) & arith_idents(C)
             if shared: return "overflow " + ",".join(sorted(shared))
         if not c_risky: continue
-        if boolean_guard(p) and not simple_predicate(C):
+        if boolean_guard(p):
             return "boolean-term guard"
         if any(re.match(r'(is|has|can|contains)[A-Z]|contains$|length$|size$', w) for w in words):
             return "size/predicate guard"
