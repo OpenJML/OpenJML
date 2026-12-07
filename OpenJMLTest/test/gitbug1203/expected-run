@@ -1,6 +1,9 @@
 OUT:
-test/gitbug1203/A.java:10: verify: JML assertion is false
-        //@ check false; // reported
+test/gitbug1203/A.java:30: verify: JML assertion is false
+        //@ check ok == 6; // reported
+            ^
+test/gitbug1203/A.java:6: verify: JML assertion is false
+        //@ check A.ok == 6; // reported
             ^
 END
 
