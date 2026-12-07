@@ -1,0 +1,21 @@
+// A failed precondition inside a model program is reported in this file, not the caller's (#1206)
+public class L {
+    //@ public normal_behavior
+    //@   requires x >= 0;
+    //@   ensures \result == 3;
+    //@ pure
+    public static int get3(int x);
+
+    // Padding, so that the call below lies past the end of C.java
+
+
+
+
+
+
+
+    //@ public normal_behavior
+    //@ { return get3(-1); }
+    //@ pure
+    public static int get0();
+}

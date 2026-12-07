@@ -609,4 +609,16 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1127_binaryEnumJml() {
         helpEscSimple("--specs-path", "test/gitbug1127_binaryEnumJml/specs");
     }
+
+    // System.setProperty: NullPointerException for a null key or value, IllegalArgumentException for an empty key (#1206)
+    @Test
+    public void gitbug1206() {
+        helpEscSimple();
+    }
+
+    // A failed precondition of a call in an inlined model program is reported in the model program's file (#1206)
+    @Test
+    public void gitbug1206pos() {
+        helpEscSimple("--specs-path", "test/gitbug1206pos/specs");
+    }
 }

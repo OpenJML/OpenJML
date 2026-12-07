@@ -2727,8 +2727,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 * to 'currentStatements'.
 	 */
 	public JCStatement addAssumeEqual(DiagnosticPosition pos, Label label, JCExpression lhs, JCExpression rhs) {
-		return addAssume(pos, label, treeutils.makeBinary(pos.getPreferredPosition(), JCTree.Tag.EQ, lhs, rhs), null,
-				null, (Object[]) null);
+		return addAssume(pos, label, treeutils.makeBinary(pos.getPreferredPosition(), JCTree.Tag.EQ, lhs, rhs), null, null);
 	}
 
 	/** Creates an assumption, adding it to 'currentStatements' */
@@ -11019,6 +11018,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		ListBuffer<JCStatement> outerDeclarations = new ListBuffer<JCStatement>();
 
 		JCExpression savedCondition = this.condition;
+		// The file containing the call, which need not be the caller's, e.g. in an inlined model program (#1206)
+		JavaFileObject callSource = log.currentSourceFile();
 		// This is the logical context in which this method is called - only used for
 		// JML expressions
 		/* @ nullable */ VarSymbol savedResultSym = this.resultSym;
@@ -12339,7 +12340,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							loc = clauseToReference;
 						// addStat(treeutils.makeUtilsMethodStat(that.pos, "reportBoolean",
 						// treeutils.makeStringLiteral(that.pos, "D"), combinedPrecondition));
-						var prev = log.useSource(methodDecl != null ? methodDecl.sourcefile : classDecl.sourcefile); // FIXME - probably should be the containing clause sourcefile
+						var prev = log.useSource(callSource);
 						//var prev = log.useSource(loc != null ? loc.source() : methodDecl != null ? methodDecl.sourcefile : classDecl.sourcefile);
 						//if (loc != null) System.out.println("ADDASSERT " + loc + " " + loc.source());
 						JCStatement stat = loc != null
@@ -14298,7 +14299,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 				LinkedList<ListBuffer<JCStatement>> temptt = markBlock();
 				for (JmlSpecificationCase cs : calleeSpecs.cases) {
-                    if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) continue; 
+                    if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) continue;
+                    // RAC makes the actual call; it does not check the result against the callee's model program (#1206)
+                    if (rac && cs.block != null) continue;
 //					if (!utils.jmlvisible(mpsym, classDecl.sym, mpsym.owner, cs.modifiers.flags, methodDecl.mods.flags))
 //						continue;
 //					if (translatingJML && cs.token == exceptionalBehaviorClause)
