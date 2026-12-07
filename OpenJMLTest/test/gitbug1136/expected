@@ -1,0 +1,30 @@
+Proving methods in G
+Starting proof of G.G() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of G.G() with prover !!!! - no warnings
+Starting proof of G.<T>id(T) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of G.<T>id(T) with prover !!!! - no warnings
+Starting proof of G.<T>wrap(java.util.List<T>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of G.<T>wrap(java.util.List<T>) with prover !!!! - no warnings
+Starting proof of G.<T>arr(T[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of G.<T>arr(T[]) with prover !!!! - no warnings
+Starting proof of G.<T>max(T,T) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of G.<T>max(T,T) with prover !!!! - no warnings
+Starting proof of G.<T>ren(T) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of G.<T>ren(T) with prover !!!! - no warnings
+Starting proof of G.client(String,Integer[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of G.client(String,Integer[]) with prover !!!! - no warnings
+Completed proving methods in G
