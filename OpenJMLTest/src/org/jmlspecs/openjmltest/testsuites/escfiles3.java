@@ -545,6 +545,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A non-public library class with a .jml: the access error is reported, nothing crashes (#1142)
+    @Test
+    public void gitbug1142() {
+        helpEscSimple();
+    }
+
     // Keywords from extension classes once missing from the fallback list: recommends, <==>, ==> (#1176)
     @Test
     public void gitbug1176() {

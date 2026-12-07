@@ -1,0 +1,8 @@
+test/gitbug1142/TestJava.java:3: error: StringCoding is not public in java.lang; cannot be accessed from outside package
+  java.lang.StringCoding o;
+           ^
+test/gitbug1142/TestJava.java:3: error: StringCoding is not public in java.lang; cannot be accessed from outside package
+  java.lang.StringCoding o;
+           ^
+Operation not performed because of parse or type errors
+2 errors
