@@ -1,8 +1,8 @@
 Proving methods in java.lang.NoClassDefFoundError
-Starting proof of NoClassDefFoundError.NoClassDefFoundError() with prover !!!!
+Starting proof of java.lang.NoClassDefFoundError.NoClassDefFoundError() with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of NoClassDefFoundError.NoClassDefFoundError() with prover !!!! - no warnings
-Starting proof of NoClassDefFoundError.NoClassDefFoundError(String) with prover !!!!
+Completed proof of java.lang.NoClassDefFoundError.NoClassDefFoundError() with prover !!!! - no warnings
+Starting proof of java.lang.NoClassDefFoundError.NoClassDefFoundError(String) with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of NoClassDefFoundError.NoClassDefFoundError(String) with prover !!!! - no warnings
+Completed proof of java.lang.NoClassDefFoundError.NoClassDefFoundError(String) with prover !!!! - no warnings
 Completed proving methods in java.lang.NoClassDefFoundError

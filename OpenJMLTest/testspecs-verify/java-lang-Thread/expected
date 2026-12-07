@@ -1,81 +1,9 @@
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2910: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Constants.VTHREAD_GROUP (translating java.lang.Thread.onSpinWait())
-        static final ThreadGroup VTHREAD_GROUP;
-                                 ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2914: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Constants.NO_PERMISSIONS_ACC (translating java.lang.Thread.onSpinWait())
-        static final AccessControlContext NO_PERMISSIONS_ACC;
-                                          ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2536: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Caches.subclassAudits (translating java.lang.Thread.onSpinWait())
-        static final ClassValue<Boolean> subclassAudits =
-                                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2910: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Constants.VTHREAD_GROUP (translating java.lang.Thread.isVirtual())
-        static final ThreadGroup VTHREAD_GROUP;
-                                 ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2914: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Constants.NO_PERMISSIONS_ACC (translating java.lang.Thread.isVirtual())
-        static final AccessControlContext NO_PERMISSIONS_ACC;
-                                          ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2536: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Caches.subclassAudits (translating java.lang.Thread.isVirtual())
-        static final ClassValue<Boolean> subclassAudits =
-                                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2910: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Constants.VTHREAD_GROUP (translating java.lang.Thread.stop())
-        static final ThreadGroup VTHREAD_GROUP;
-                                 ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2914: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Constants.NO_PERMISSIONS_ACC (translating java.lang.Thread.stop())
-        static final AccessControlContext NO_PERMISSIONS_ACC;
-                                          ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2536: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Caches.subclassAudits (translating java.lang.Thread.stop())
-        static final ClassValue<Boolean> subclassAudits =
-                                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2910: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Constants.VTHREAD_GROUP (translating java.lang.Thread.suspend())
-        static final ThreadGroup VTHREAD_GROUP;
-                                 ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2914: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Constants.NO_PERMISSIONS_ACC (translating java.lang.Thread.suspend())
-        static final AccessControlContext NO_PERMISSIONS_ACC;
-                                          ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2536: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Caches.subclassAudits (translating java.lang.Thread.suspend())
-        static final ClassValue<Boolean> subclassAudits =
-                                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2910: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Constants.VTHREAD_GROUP (translating java.lang.Thread.resume())
-        static final ThreadGroup VTHREAD_GROUP;
-                                 ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2914: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Constants.NO_PERMISSIONS_ACC (translating java.lang.Thread.resume())
-        static final AccessControlContext NO_PERMISSIONS_ACC;
-                                          ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2536: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Caches.subclassAudits (translating java.lang.Thread.resume())
-        static final ClassValue<Boolean> subclassAudits =
-                                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2910: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Constants.VTHREAD_GROUP (translating java.lang.Thread.countStackFrames())
-        static final ThreadGroup VTHREAD_GROUP;
-                                 ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2914: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Constants.NO_PERMISSIONS_ACC (translating java.lang.Thread.countStackFrames())
-        static final AccessControlContext NO_PERMISSIONS_ACC;
-                                          ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2536: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Caches.subclassAudits (translating java.lang.Thread.countStackFrames())
-        static final ClassValue<Boolean> subclassAudits =
-                                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2910: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Constants.VTHREAD_GROUP (translating java.lang.Thread.getId())
-        static final ThreadGroup VTHREAD_GROUP;
-                                 ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2914: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Constants.NO_PERMISSIONS_ACC (translating java.lang.Thread.getId())
-        static final AccessControlContext NO_PERMISSIONS_ACC;
-                                          ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2536: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Caches.subclassAudits (translating java.lang.Thread.getId())
-        static final ClassValue<Boolean> subclassAudits =
-                                         ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2910: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Constants.VTHREAD_GROUP (translating java.lang.Thread.threadId())
-        static final ThreadGroup VTHREAD_GROUP;
-                                 ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2914: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Constants.NO_PERMISSIONS_ACC (translating java.lang.Thread.threadId())
-        static final AccessControlContext NO_PERMISSIONS_ACC;
-                                          ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java:2536: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.Thread.Caches.subclassAudits (translating java.lang.Thread.threadId())
-        static final ClassValue<Boolean> subclassAudits =
-                                         ^
 Proving methods in java.lang.Thread
 Proving methods in java.lang.Thread.FieldHolder
 Completed proving methods in java.lang.Thread.FieldHolder
-Starting proof of Thread.onSpinWait() with prover !!!!
+Starting proof of java.lang.Thread.onSpinWait() with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of Thread.onSpinWait() with prover !!!! - no warnings
+Completed proof of java.lang.Thread.onSpinWait() with prover !!!! - no warnings
 Proving methods in java.lang.Thread.ThreadIdentifiers
 Completed proving methods in java.lang.Thread.ThreadIdentifiers
 Proving methods in java.lang.Thread.Builder
@@ -86,29 +14,29 @@ Completed proving methods in java.lang.Thread.Builder.OfVirtual
 Completed proving methods in java.lang.Thread.Builder
 Proving methods in java.lang.Thread.ThreadNumbering
 Completed proving methods in java.lang.Thread.ThreadNumbering
-Starting proof of Thread.isVirtual() with prover !!!!
+Starting proof of java.lang.Thread.isVirtual() with prover !!!!
 Feasibility check - at return statement : OK
-Completed proof of Thread.isVirtual() with prover !!!! - no warnings
-Starting proof of Thread.stop() with prover !!!!
-Completed proof of Thread.stop() with prover !!!! - no warnings
-Starting proof of Thread.suspend() with prover !!!!
-Completed proof of Thread.suspend() with prover !!!! - no warnings
-Starting proof of Thread.resume() with prover !!!!
-Completed proof of Thread.resume() with prover !!!! - no warnings
-Starting proof of Thread.countStackFrames() with prover !!!!
-Completed proof of Thread.countStackFrames() with prover !!!! - no warnings
+Completed proof of java.lang.Thread.isVirtual() with prover !!!! - no warnings
+Starting proof of java.lang.Thread.stop() with prover !!!!
+Completed proof of java.lang.Thread.stop() with prover !!!! - no warnings
+Starting proof of java.lang.Thread.suspend() with prover !!!!
+Completed proof of java.lang.Thread.suspend() with prover !!!! - no warnings
+Starting proof of java.lang.Thread.resume() with prover !!!!
+Completed proof of java.lang.Thread.resume() with prover !!!! - no warnings
+Starting proof of java.lang.Thread.countStackFrames() with prover !!!!
+Completed proof of java.lang.Thread.countStackFrames() with prover !!!! - no warnings
 Proving methods in java.lang.Thread.Caches
 Proving methods in java.lang.Thread.Caches.1
 Completed proving methods in java.lang.Thread.Caches.1
 Completed proving methods in java.lang.Thread.Caches
 Proving methods in java.lang.Thread.1
 Completed proving methods in java.lang.Thread.1
-Starting proof of Thread.getId() with prover !!!!
+Starting proof of java.lang.Thread.getId() with prover !!!!
 Feasibility check - at return statement : OK
-Completed proof of Thread.getId() with prover !!!! - no warnings
-Starting proof of Thread.threadId() with prover !!!!
+Completed proof of java.lang.Thread.getId() with prover !!!! - no warnings
+Starting proof of java.lang.Thread.threadId() with prover !!!!
 Feasibility check - at return statement : OK
-Completed proof of Thread.threadId() with prover !!!! - no warnings
+Completed proof of java.lang.Thread.threadId() with prover !!!! - no warnings
 Proving methods in java.lang.Thread.State
 Completed proving methods in java.lang.Thread.State
 Proving methods in java.lang.Thread.UncaughtExceptionHandler
@@ -120,4 +48,3 @@ Completed proving methods in java.lang.Thread.Constants
 Completed proving methods in java.lang.Thread
 Note: ../OpenJMLsrc/src/java.base/share/classes/java/lang/Thread.java uses or overrides a deprecated API that is marked for removal.
 Note: Recompile with -Xlint:removal for details.
-24 warnings

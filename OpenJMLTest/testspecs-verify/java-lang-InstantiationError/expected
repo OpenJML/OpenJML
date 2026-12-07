@@ -1,8 +1,8 @@
 Proving methods in java.lang.InstantiationError
-Starting proof of InstantiationError.InstantiationError() with prover !!!!
+Starting proof of java.lang.InstantiationError.InstantiationError() with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of InstantiationError.InstantiationError() with prover !!!! - no warnings
-Starting proof of InstantiationError.InstantiationError(String) with prover !!!!
+Completed proof of java.lang.InstantiationError.InstantiationError() with prover !!!! - no warnings
+Starting proof of java.lang.InstantiationError.InstantiationError(String) with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of InstantiationError.InstantiationError(String) with prover !!!! - no warnings
+Completed proof of java.lang.InstantiationError.InstantiationError(String) with prover !!!! - no warnings
 Completed proving methods in java.lang.InstantiationError

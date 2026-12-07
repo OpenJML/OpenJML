@@ -1,17 +1,11 @@
-../OpenJMLsrc/src/java.base/share/classes/java/lang/System.java:352: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.System.CallersHolder.callers (translating java.lang.System.lineSeparator())
-        static final Map<Class<?>, Boolean> callers
-                                            ^
-../OpenJMLsrc/src/java.base/share/classes/java/lang/System.java:1646: warning: Use a static_initializer clause to specify the values of static final fields: java.lang.System.LoggerFinder.LOGGERFINDER_PERMISSION (translating java.lang.System.lineSeparator())
-        static final RuntimePermission LOGGERFINDER_PERMISSION =
-                                       ^
 Proving methods in java.lang.System
 Proving methods in java.lang.System.CallersHolder
 Completed proving methods in java.lang.System.CallersHolder
 Proving methods in java.lang.System.1
 Completed proving methods in java.lang.System.1
-Starting proof of System.lineSeparator() with prover !!!!
+Starting proof of java.lang.System.lineSeparator() with prover !!!!
 Feasibility check - at return statement : OK
-Completed proof of System.lineSeparator() with prover !!!! - no warnings
+Completed proof of java.lang.System.lineSeparator() with prover !!!! - no warnings
 Proving methods in java.lang.System.Logger
 Proving methods in java.lang.System.Logger.Level
 Completed proving methods in java.lang.System.Logger.Level
@@ -23,4 +17,3 @@ Completed proving methods in java.lang.System.2
 Completed proving methods in java.lang.System
 Note: ../OpenJMLsrc/src/java.base/share/classes/java/lang/System.java uses or overrides a deprecated API that is marked for removal.
 Note: Recompile with -Xlint:removal for details.
-2 warnings

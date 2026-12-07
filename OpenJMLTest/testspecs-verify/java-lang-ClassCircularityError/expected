@@ -1,8 +1,8 @@
 Proving methods in java.lang.ClassCircularityError
-Starting proof of ClassCircularityError.ClassCircularityError() with prover !!!!
+Starting proof of java.lang.ClassCircularityError.ClassCircularityError() with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of ClassCircularityError.ClassCircularityError() with prover !!!! - no warnings
-Starting proof of ClassCircularityError.ClassCircularityError(String) with prover !!!!
+Completed proof of java.lang.ClassCircularityError.ClassCircularityError() with prover !!!! - no warnings
+Starting proof of java.lang.ClassCircularityError.ClassCircularityError(String) with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of ClassCircularityError.ClassCircularityError(String) with prover !!!! - no warnings
+Completed proof of java.lang.ClassCircularityError.ClassCircularityError(String) with prover !!!! - no warnings
 Completed proving methods in java.lang.ClassCircularityError

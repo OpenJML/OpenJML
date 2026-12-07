@@ -1,8 +1,8 @@
 Proving methods in java.lang.ClassFormatError
-Starting proof of ClassFormatError.ClassFormatError() with prover !!!!
+Starting proof of java.lang.ClassFormatError.ClassFormatError() with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of ClassFormatError.ClassFormatError() with prover !!!! - no warnings
-Starting proof of ClassFormatError.ClassFormatError(String) with prover !!!!
+Completed proof of java.lang.ClassFormatError.ClassFormatError() with prover !!!! - no warnings
+Starting proof of java.lang.ClassFormatError.ClassFormatError(String) with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of ClassFormatError.ClassFormatError(String) with prover !!!! - no warnings
+Completed proof of java.lang.ClassFormatError.ClassFormatError(String) with prover !!!! - no warnings
 Completed proving methods in java.lang.ClassFormatError

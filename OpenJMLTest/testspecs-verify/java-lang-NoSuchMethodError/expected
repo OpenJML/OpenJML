@@ -1,8 +1,8 @@
 Proving methods in java.lang.NoSuchMethodError
-Starting proof of NoSuchMethodError.NoSuchMethodError() with prover !!!!
+Starting proof of java.lang.NoSuchMethodError.NoSuchMethodError() with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of NoSuchMethodError.NoSuchMethodError() with prover !!!! - no warnings
-Starting proof of NoSuchMethodError.NoSuchMethodError(String) with prover !!!!
+Completed proof of java.lang.NoSuchMethodError.NoSuchMethodError() with prover !!!! - no warnings
+Starting proof of java.lang.NoSuchMethodError.NoSuchMethodError(String) with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of NoSuchMethodError.NoSuchMethodError(String) with prover !!!! - no warnings
+Completed proof of java.lang.NoSuchMethodError.NoSuchMethodError(String) with prover !!!! - no warnings
 Completed proving methods in java.lang.NoSuchMethodError
