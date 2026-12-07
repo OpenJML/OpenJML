@@ -324,7 +324,7 @@ def guard_reason(P, C, overflow=True, mode="and"):
     c_deref = any(t.t in (".", "(", "[") for t in flat(C)) or c_risky
     for p in P:
         words = {t.t for t in flat(p)}
-        if words & {"null", "instanceof", "\\typeof", "<:", "\\nonnullelements", "\\elemtype"} and c_deref:
+        if words & {"null", "instanceof", "\\typeof", "<:", "\\nonnullelements", "\\elemtype", "\\fresh"} and c_deref:
             return "null/type guard"
         if boolean_guard(p) == 2: return "model predicate"
         shared = standalone_idents(p) & call_receivers(C)
