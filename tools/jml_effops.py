@@ -310,6 +310,18 @@ def compared_idents(units):
     if len(sides) < 2: return set()
     return {s[0].t for s in sides if len(s) == 1 and not isinstance(s[0], Group) and ident(s[0].t)}
 
+def simple_predicate(C):
+    """A boolean field or argument-free predicate call, possibly negated (isEmpty(), !_open, x.isOpen())."""
+    q = C[1:] if C and is_tok(C[0], "!") else C
+    if not q or not is_boolean_term(q): return False
+    for k, u in enumerate(q):
+        if isinstance(u, Group):
+            if u.open.t != "(" or u.inner or k == 0 or isinstance(q[k-1], Group) or not ident(q[k-1].t):
+                return False
+        elif not (ident(u.t) or u.t == "."):
+            return False
+    return True
+
 def guard_reason(P, C, overflow=True):
     """Return a reason if operand C may need operands P for well-definedness, else None."""
     c_risky = has_call_or_index(C) or has_cast(C)
@@ -324,7 +336,7 @@ def guard_reason(P, C, overflow=True):
             shared = compared_idents(p) & arith_idents(C)
             if shared: return "overflow " + ",".join(sorted(shared))
         if not c_risky: continue
-        if boolean_guard(p):
+        if boolean_guard(p) and not simple_predicate(C):
             return "boolean-term guard"
         if any(re.match(r'(is|has|can|contains)[A-Z]|contains$|length$|size$', w) for w in words):
             return "size/predicate guard"
