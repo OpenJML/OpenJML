@@ -2298,6 +2298,10 @@ public class JmlSpecs {
         
         //@ nullable
         public JmlVariableDecl decl; // The textual origin of the field specifications, if any
+
+        /** RAC: whether this ghost field's initializer translates; null until first tried (#1203) */
+        //@ nullable
+        public Boolean racInitTranslates;
         
         // FIXME - should this be initialized with the specsDecl? and are the clauses already present?
         /** Creates a FieldSpecs object initialized with only the given modifiers */

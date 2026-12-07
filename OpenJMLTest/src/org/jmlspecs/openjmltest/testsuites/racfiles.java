@@ -791,6 +791,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1139/A.java", "test/gitbug1139", "A");
     }
 
+    // A ghost field whose initializer RAC cannot translate does not crash code generation (#1203)
+    @Test
+    public void gitbug1203() {
+        helpRac("test/gitbug1203/A.java", "test/gitbug1203", "A");
+    }
+
     // A call to a method specified by a model program (#1206)
     @Test
     public void gitbug1206rac() {
