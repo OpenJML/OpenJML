@@ -16153,17 +16153,21 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		if (op == JCTree.Tag.SL || op == JCTree.Tag.SR || op == JCTree.Tag.USR) {
 		    if (currentEnv.arithmeticMode instanceof Arithmetic.Safe) {
 		        int mask = (lhs.type.getTag() == TypeTag.LONG) ? 63 : 31;
-		        JCTree.JCBinary bin = (JCBinary) that;
-		        if (bin.rhs instanceof JCLiteral literal) {
+		        JCExpression rhsTree = that instanceof JCBinary bin ? bin.rhs : ((JCAssignOp) that).rhs; // also <<= (#1139)
+		        if (rhsTree instanceof JCLiteral literal) {
 		            long bits = ((Number) literal.getValue()).longValue();
 		            if (bits < 0 || bits > mask) {
 		                addCheck(that, Label.POSSIBLY_LARGESHIFT, treeutils.falseLit);
 		            }
 		        } else {
-		            JCExpression expr = treeutils.makeBinary(that.pos, JCTree.Tag.BITAND,
-		                    mask == 31 ? treeutils.intbitandSymbol : treeutils.longbitandSymbol, rhs,
-		                            treeutils.makeIntLiteral(that.pos, mask));
-		            expr = treeutils.makeBinary(that.pos, JCTree.Tag.EQ, rhs, expr);
+		            // A range check rather than a bit operation, which would force bit-vector arithmetic (#1139)
+		            int p = that.pos;
+		            boolean isLong = rhs.type.getTag() == TypeTag.LONG;
+		            JCExpression zero = isLong ? treeutils.makeLongLiteral(p, 0L) : treeutils.makeIntLiteral(p, 0);
+		            JCExpression max = isLong ? treeutils.makeLongLiteral(p, mask) : treeutils.makeIntLiteral(p, mask);
+		            JCExpression expr = treeutils.makeBinary(p, JCTree.Tag.BITAND, treeutils.bitandSymbol,
+		                    treeutils.makeBinary(p, JCTree.Tag.LE, treeutils.findBinOpSymbol(JCTree.Tag.LE, rhs.type), zero, rhs),
+		                    treeutils.makeBinary(p, JCTree.Tag.LE, treeutils.findBinOpSymbol(JCTree.Tag.LE, rhs.type), rhs, max));
 		            addCheck(that, Label.POSSIBLY_LARGESHIFT, expr);
 		        }
 		    }
