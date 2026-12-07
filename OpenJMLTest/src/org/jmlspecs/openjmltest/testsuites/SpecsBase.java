@@ -306,6 +306,7 @@ public class SpecsBase extends TCBase {
     static {
        // donttest.add("org.junit.Assert"); // (FIXME) Turn this off because the test does not find the junit library 
         donttest.add("java.lang.AbstractStringBuilder"); // FIXME - not public
+        donttest.add("java.lang.StringCoding"); // not public; cf. SpecsCompileError
         donttest.add("org.hamcrest.Matchers");
         donttest.add("org.jmlspecs.lang.internal.range"); // See specialized test below
     }
