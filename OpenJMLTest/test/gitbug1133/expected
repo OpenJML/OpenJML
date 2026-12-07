@@ -3,4 +3,5 @@ test/gitbug1133/C.java:5: error: cannot find symbol
                    ^
   symbol:   variable E
   location: class C
+Operation not performed because of parse or type errors
 1 error
