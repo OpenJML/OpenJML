@@ -317,7 +317,7 @@ public class matchClasses  extends TCBase {
     }
     
     // Result types using the method's own type parameters match, including under a different name (#1136)
-    @Test public void testJmlGenericMethodResult() {
+    @Test public void gitbug1136_JmlGenericMethodResult() {
         addMockFile("$A/A.jml", "import java.util.List; public class A<E> { <T> T id(T x); <T> List<T> wrap(T x); <T> T[] arr(T[] a); "
                 + "<T extends Comparable<T>> T max(T a, T b); <S> S ren(S x); <T> E cls(T x); }");
         helpTCText("$A/A.java",
@@ -327,7 +327,7 @@ public class matchClasses  extends TCBase {
     }
 
     // A result type that differs only in which type parameter or type argument it uses is still an error (#1136)
-    @Test public void testJmlGenericMethodResultError() {
+    @Test public void gitbug1136_JmlGenericMethodResultError() {
         addMockFile("$A/A.jml", "import java.util.List; public class A { <T,U> U first(T x, U y); <T> List<String> wrap(T x); }");
         helpTCText("$A/A.java",
                 "import java.util.List; public class A { <T,U> T first(T x, U y){return x;} <T> List<T> wrap(T x){return null;} } "
