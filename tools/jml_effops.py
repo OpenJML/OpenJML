@@ -323,6 +323,7 @@ class Rewriter:
     def __init__(self, src, fname, log):
         self.src, self.fname, self.log = src, fname, log
         self.edits = []
+        self.cons_has_cast = False
         self.stats = dict(amp=0, bar=0, merge=0, kept_and=0, kept_or=0)
 
     def line(self, pos): return self.src.count("\n", 0, pos) + 1
@@ -350,7 +351,15 @@ class Rewriter:
                 or is_tok(prv, ".") if prv is not None else False
             if not isinstance(u, Group) and (u.t in STOPS or
                     ((u.t in KEYWORDS or u.t.endswith("_redundantly")) and not used_as_name)):
+                self.cons_has_cast = False
+                if u.t == "==>":
+                    cons = []
+                    for v in units[idx+1:]:
+                        if is_tok(v, ";", ",", "BOUNDARY"): break
+                        cons.append(v)
+                    self.cons_has_cast = has_cast(cons)
                 self.segment(seg); seg = []
+                self.cons_has_cast = False
                 if u.t in SIGNALS: skip_next_group = True
                 continue
             seg.append(u)
@@ -450,6 +459,8 @@ class Rewriter:
         for g in range(len(gapseps)):
             P = operands[start:g+1]; C = operands[g+1]
             why = guard_reason(P, C)
+            if not why and self.cons_has_cast and any("instanceof" in text_of(o) for o in P + [C]):
+                why = "instanceof guards a cast after ==>"
             if why:
                 kept_any = True; start = g + 1; conv.append(False)
                 self.stats["kept_and"] += 1
