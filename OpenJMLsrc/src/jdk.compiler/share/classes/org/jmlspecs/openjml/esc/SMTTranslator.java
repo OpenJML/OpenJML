@@ -3514,14 +3514,13 @@ public class SMTTranslator extends JmlTreeScanner {
         return null;
     }
 
-    /** The method of which sym is the logical function, if that method is Float.floatToRawIntBits or
-     * Double.doubleToRawLongBits (with the same arguments); otherwise sym. These are then translated as a direct
-     * call is, so that the logical function cannot give every NaN the same bits (see fpBits, FpRealModel.rawBits). */
+    /** The method of which sym is the logical function (with the same arguments), else sym. A call of a logical
+     * function (e.g. in a quantifier) of a method that fpPredicate or fprMethod knows is then translated exactly, as
+     * a direct call is (#1209); for the raw-bits methods this also keeps every NaN from having the same bits (see
+     * fpBits, FpRealModel.rawBits). */
     protected Symbol fpCallee(Symbol sym, List<IExpr> args) {
         Symbol.MethodSymbol orig = treeutils.calleeOriginals.get(sym);
-        if (orig == null || orig.params().size() != args.size()) return sym;
-        String name = orig.owner.getQualifiedName() + "." + orig.name;
-        return name.equals("java.lang.Float.floatToRawIntBits") || name.equals("java.lang.Double.doubleToRawLongBits") ? orig : sym;
+        return orig == null || orig.params().size() != args.size() ? sym : orig;
     }
 
     /** The bit pattern of the float or double (type t) value e, as Double.doubleToRawLongBits and
