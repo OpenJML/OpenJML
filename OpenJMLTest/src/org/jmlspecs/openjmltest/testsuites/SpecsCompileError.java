@@ -9,7 +9,9 @@ import org.junit.runners.Parameterized.Parameters;
 import org.openjml.runners.ParameterizedWithNames;
 
 /** Runs SpecsBase's check on a class whose test program does not compile (a non-public class), whose
- * expected output is the compile error: the check must report the diagnostics, not crash (#1142). */
+ * expected output is the compile error: the check must report the diagnostics, not crash (#1142).
+ * Side effect: the inherited SpecsBase.clean() also runs here, so when runpar runs this suite alongside
+ * SpecsBase it can delete testspecs/*-actual files that a failing SpecsBase run just wrote. */
 @RunWith(ParameterizedWithNames.class)
 public class SpecsCompileError extends SpecsBase {
 
