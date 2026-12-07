@@ -283,10 +283,12 @@ def arith_idents(units):
             if u.t in ("+", "-", "*") and k + 1 < len(us):
                 binary = k > 0 and operand(us[k-1])
                 if binary or u.t == "-":
-                    side = ([us[k-1]] if binary else []) + [us[k+1]]
-                    res |= {t.t for t in flat(side) if ident(t.t)}
+                    # a field selected with '.' (b.length) is not a variable a comparison can bound
+                    if binary and not (k > 1 and is_tok(us[k-2], ".")):
+                        res |= {t.t for t in flat([us[k-1]]) if ident(t.t)}
+                    res |= {t.t for t in flat([us[k+1]]) if ident(t.t)}
     walk(units)
-    return res - {"this", "length"}
+    return res - {"this"}
 
 def is_comparison(units):
     return any(o in REL or o in ("==", "!=") for o in top_ops(units))
