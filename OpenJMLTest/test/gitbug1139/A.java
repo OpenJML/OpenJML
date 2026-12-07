@@ -1,5 +1,5 @@
 // Shifts (#1139): java and safe math mask the shift distance and wrap the result, as Java does; safe math
-// also reports a shift whose Java value differs from the mathematical one; a \bigint lhs neither masks nor wraps
+// reports a distance not proved to be in range, but not bits shifted off; a \bigint lhs neither masks nor wraps
 public class A {
 
     //@ requires k == 1 && m == -1 && h == 0x4000_0000 && kl == 1;
@@ -42,28 +42,28 @@ public class A {
         //@ check s1 == 0x4000_0000;
         int s2 = m << 31; // -2^31 fits
         //@ check s2 == Integer.MIN_VALUE;
-        int s3 = k << 31; // reported
+        int s3 = k << 31;
         //@ check s3 == Integer.MIN_VALUE;
-        int s4 = h << 1; // reported
+        int s4 = h << 1;
         //@ check s4 == Integer.MIN_VALUE;
-        long s5 = kl << 63; // reported
+        long s5 = kl << 63;
         //@ check s5 == Long.MIN_VALUE;
         int s6 = m >> 3;
         //@ check s6 == -1;
         int s7 = m >>> 0;
         //@ check s7 == -1;
-        int s8 = m >>> 1; // reported
+        int s8 = m >>> 1;
         //@ check s8 == Integer.MAX_VALUE;
         int s9 = k >>> 1;
         //@ check s9 == 0;
     }
 
-    // A compound shift is translated with bit-vectors
+    // A compound shift in safe math once crashed
     //@ requires k == 1;
     //@ code_safe_math
     public static void compound(int k) {
         int x = k;
-        x <<= 31; // reported
+        x <<= 31;
         //@ check x == Integer.MIN_VALUE;
     }
 
@@ -79,6 +79,8 @@ public class A {
     public static void distanceOK(int k, long kl, int n) {
         int y = k >> n;
         long z = kl >> n;
+        int w = k;
+        w <<= n;
     }
 
     //@ requires k == 1 && m == -1 && h == 0x4000_0000;

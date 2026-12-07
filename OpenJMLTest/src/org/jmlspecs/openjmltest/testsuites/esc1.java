@@ -2430,50 +2430,37 @@ public class esc1 extends EscBase {
                 package tt;
                 import org.jmlspecs.annotation.*;
                 public class TestJava {
-                    //@ requires 0 <= k <= 1;
                     //@ ensures k == 1 ==> \\result == 256;
                     public int inst1(int k) { return k << 40; }
-                    //@ requires 0 <= k <= 1;
                     //@ ensures k == 1 ==> \\result == Integer.MIN_VALUE;
                     public int inst2(int k) { return k << -1; }
-                    //@ requires 0 <= k <= 1;
                     //@ ensures k == 1 ==> \\result == 64;
                     public long inst3(long k) { return k << 6; }
-                    //@ requires 0 <= k <= 1;
                     //@ ensures k == 1 ==> \\result == 64;
                     public long inst3a(long k) { return k << 70; }
-                    //@ requires 0 <= k <= 1;
                     //@ ensures k == 1 ==> \\result == 65; // ERROR
                     public long inst3b(long k) { return k << 6; }
-                    //@ requires 0 <= k <= 1;
                     //@ ensures k == 1 ==> \\result == 65; // ERROR
                     public long inst3c(long k) { return k << 70; }
-                    //@ requires 0 <= k <= 1;
                     //@ ensures k == 1 ==> \\result == Long.MIN_VALUE;
                     public long inst4(long k) { return k << -1; }
                     public void inst5(long k) { /*@ assert 0 == (\\bigint)27 << -1; */} // ERROR
                     public void inst6(long k) { /*@ assert 13 == (\\bigint)27 << -1; */} // OK
                 }
                 """
-                ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (PossiblyLargeShift) in method inst1",40
+                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (PossiblyLargeShift) in method inst1",40
+                ,"/tt/TestJava.java:7: verify: The prover cannot establish an assertion (PossiblyLargeShift) in method inst2",40
+                ,"/tt/TestJava.java:11: verify: The prover cannot establish an assertion (PossiblyLargeShift) in method inst3a",43
+                ,"/tt/TestJava.java:13: verify: The prover cannot establish an assertion (Postcondition: /tt/TestJava.java:12:) in method inst3b",34
+                ,"/tt/TestJava.java:12: verify: Associated declaration: /tt/TestJava.java:13:",9
                 ,anyorder(
-                    seq("/tt/TestJava.java:9: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method inst2: overflow in int shift",40)
-                    ,seq("/tt/TestJava.java:9: verify: The prover cannot establish an assertion (PossiblyLargeShift) in method inst2",40)
-                    )
-                ,"/tt/TestJava.java:15: verify: The prover cannot establish an assertion (PossiblyLargeShift) in method inst3a",43
-                ,"/tt/TestJava.java:18: verify: The prover cannot establish an assertion (Postcondition: /tt/TestJava.java:17:) in method inst3b",34
-                ,"/tt/TestJava.java:17: verify: Associated declaration: /tt/TestJava.java:18:",9
-                ,anyorder(
-                    seq("/tt/TestJava.java:21: verify: The prover cannot establish an assertion (PossiblyLargeShift) in method inst3c",43)
+                    seq("/tt/TestJava.java:15: verify: The prover cannot establish an assertion (PossiblyLargeShift) in method inst3c",43)
                     ,seq(
-                            "/tt/TestJava.java:21: verify: The prover cannot establish an assertion (Postcondition: /tt/TestJava.java:20:) in method inst3c",34
-                            ,"/tt/TestJava.java:20: verify: Associated declaration: /tt/TestJava.java:21:",9
+                            "/tt/TestJava.java:15: verify: The prover cannot establish an assertion (Postcondition: /tt/TestJava.java:14:) in method inst3c",34
+                            ,"/tt/TestJava.java:14: verify: Associated declaration: /tt/TestJava.java:15:",9
                     ))
-                ,anyorder(
-                    seq("/tt/TestJava.java:24: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method inst4: overflow in long shift",42)
-                    ,seq("/tt/TestJava.java:24: verify: The prover cannot establish an assertion (PossiblyLargeShift) in method inst4",42)
-                    )
-                ,"/tt/TestJava.java:25: verify: The prover cannot establish an assertion (Assert) in method inst5",37
+                ,"/tt/TestJava.java:17: verify: The prover cannot establish an assertion (PossiblyLargeShift) in method inst4",42
+                ,"/tt/TestJava.java:18: verify: The prover cannot establish an assertion (Assert) in method inst5",37
                 );
     }
 

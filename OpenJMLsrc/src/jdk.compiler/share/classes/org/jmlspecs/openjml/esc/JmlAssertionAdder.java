@@ -16160,34 +16160,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		                addCheck(that, Label.POSSIBLY_LARGESHIFT, treeutils.falseLit);
 		            }
 		        } else {
-		            JCExpression expr = treeutils.makeBinary(that.pos, JCTree.Tag.BITAND,
-		                    mask == 31 ? treeutils.intbitandSymbol : treeutils.longbitandSymbol, rhs,
-		                            treeutils.makeIntLiteral(that.pos, mask));
-		            expr = treeutils.makeBinary(that.pos, JCTree.Tag.EQ, rhs, expr);
+		            // A range check rather than a bit operation, which would force bit-vector arithmetic (#1139)
+		            int p = that.pos;
+		            boolean isLong = rhs.type.getTag() == TypeTag.LONG;
+		            JCExpression zero = isLong ? treeutils.makeLongLiteral(p, 0L) : treeutils.makeIntLiteral(p, 0);
+		            JCExpression max = isLong ? treeutils.makeLongLiteral(p, mask) : treeutils.makeIntLiteral(p, mask);
+		            JCExpression expr = treeutils.makeBinary(p, JCTree.Tag.BITAND, treeutils.bitandSymbol,
+		                    treeutils.makeBinary(p, JCTree.Tag.LE, treeutils.findBinOpSymbol(JCTree.Tag.LE, rhs.type), zero, rhs),
+		                    treeutils.makeBinary(p, JCTree.Tag.LE, treeutils.findBinOpSymbol(JCTree.Tag.LE, rhs.type), rhs, max));
 		            addCheck(that, Label.POSSIBLY_LARGESHIFT, expr);
-		        }
-		        // Safe math also reports a shift whose Java value is not the mathematical one (#1139):
-		        // << must not lose bits or change sign; >>> of a negative value by a nonzero distance
-		        int p = that.pos;
-		        JCExpression same = null;
-		        if (op == JCTree.Tag.SL) {
-		            JCExpression shl = treeutils.makeBinary(p, JCTree.Tag.SL,
-		                    treeutils.findBinOpSymbol(JCTree.Tag.SL, lhs.type, rhs.type), lhs, rhs);
-		            JCExpression back = treeutils.makeBinary(p, JCTree.Tag.SR,
-		                    treeutils.findBinOpSymbol(JCTree.Tag.SR, lhs.type, rhs.type), shl, rhs);
-		            same = treeutils.makeBinary(p, JCTree.Tag.EQ, back, lhs);
-		        } else if (op == JCTree.Tag.USR) {
-		            JCExpression nonneg = treeutils.makeBinary(p, JCTree.Tag.GE,
-		                    treeutils.findBinOpSymbol(JCTree.Tag.GE, lhs.type), lhs, treeutils.makeZeroEquivalentLit(that, lhs.type));
-		            JCExpression masked = treeutils.makeBinary(p, JCTree.Tag.BITAND,
-		                    treeutils.findBinOpSymbol(JCTree.Tag.BITAND, rhs.type), rhs,
-		                    rhs.type.getTag() == TypeTag.LONG ? treeutils.makeLongLiteral(p, mask) : treeutils.makeIntLiteral(p, mask));
-		            JCExpression noShift = treeutils.makeBinary(p, JCTree.Tag.EQ, masked, treeutils.makeZeroEquivalentLit(that, rhs.type));
-		            same = treeutils.makeOr(p, nonneg, noShift);
-		        }
-		        if (same != null) {
-		            String t = lhs.type.getTag() == TypeTag.LONG ? "long" : "int";
-		            ((Arithmetic)currentEnv.arithmeticMode).checkIt(this, that, "overflow in " + t + " shift", same);
 		        }
 		    }
 		}

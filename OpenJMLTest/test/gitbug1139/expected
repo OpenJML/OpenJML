@@ -8,25 +8,14 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of A.java(int,int,int,long) with prover !!!! - no warnings
 Starting proof of A.safe(int,int,int,long) with prover !!!!
-test/gitbug1139/A.java:55: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method safe: overflow in int shift
-        int s8 = m >>> 1; // reported
-                   ^
-test/gitbug1139/A.java:49: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method safe: overflow in long shift
-        long s5 = kl << 63; // reported
-                     ^
-test/gitbug1139/A.java:47: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method safe: overflow in int shift
-        int s4 = h << 1; // reported
-                   ^
-test/gitbug1139/A.java:45: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method safe: overflow in int shift
-        int s3 = k << 31; // reported
-                   ^
-Completed proof of A.safe(int,int,int,long) with prover !!!! - with warnings
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.safe(int,int,int,long) with prover !!!! - no warnings
 Starting proof of A.compound(int) with prover !!!!
 Note: Using bit-vector arithmetic
-test/gitbug1139/A.java:66: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method compound: overflow in int shift
-        x <<= 31; // reported
-          ^
-Completed proof of A.compound(int) with prover !!!! - with warnings
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.compound(int) with prover !!!! - no warnings
 Starting proof of A.distance(int,int) with prover !!!!
 Note: Using bit-vector arithmetic
 test/gitbug1139/A.java:74: verify: The prover cannot establish an assertion (PossiblyLargeShift) in method distance
@@ -51,4 +40,4 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of A.main(String...) with prover !!!! - no warnings
 Completed proving methods in A
-6 verification failures
+1 verification failure

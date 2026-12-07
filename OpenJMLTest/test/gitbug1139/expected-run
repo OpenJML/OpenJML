@@ -1,19 +1,4 @@
 OUT:
-test/gitbug1139/A.java:45: verify: JML result of numeric operation is out of range of the target type
-        int s3 = k << 31; // reported
-                   ^
-test/gitbug1139/A.java:47: verify: JML result of numeric operation is out of range of the target type
-        int s4 = h << 1; // reported
-                   ^
-test/gitbug1139/A.java:49: verify: JML result of numeric operation is out of range of the target type
-        long s5 = kl << 63; // reported
-                     ^
-test/gitbug1139/A.java:55: verify: JML result of numeric operation is out of range of the target type
-        int s8 = m >>> 1; // reported
-                   ^
-test/gitbug1139/A.java:66: verify: JML result of numeric operation is out of range of the target type
-        x <<= 31; // reported
-          ^
 test/gitbug1139/A.java:74: verify: JML shift amount is out of expected range
         int x = k >> n; // reported: n may be 32
                   ^
