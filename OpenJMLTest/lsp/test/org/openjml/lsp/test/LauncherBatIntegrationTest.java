@@ -70,7 +70,7 @@ public class LauncherBatIntegrationTest {
 
     /** OPENJML_LSP_LOG names the log, which the script starts and the server writes to. */
     @Test
-    public void testLogOverrideHonored() throws Exception {
+    public void gitbug1177_LogOverrideHonored() throws Exception {
         Path dir = createTempDir("openjml-bat-override-");
         Path log = dir.resolve("custom.log");
 
@@ -85,7 +85,7 @@ public class LauncherBatIntegrationTest {
 
     /** In the development layout the default log goes to %TEMP%. */
     @Test
-    public void testDevModeDefaultLogInTemp() throws Exception {
+    public void gitbug1177_DevModeDefaultLogInTemp() throws Exception {
         Path temp = createTempDir("openjml-bat-temp-");
 
         Process proc = spawn(LAUNCHER_BAT, Map.of("TEMP", temp.toString(), "TMP", temp.toString()));
@@ -98,7 +98,7 @@ public class LauncherBatIntegrationTest {
 
     /** In the release layout the default log goes to %USERPROFILE%\.openjml\logs. */
     @Test
-    public void testReleaseModeLogInUserProfile() throws Exception {
+    public void gitbug1177_ReleaseModeLogInUserProfile() throws Exception {
         Path home = createTempDir("openjml-bat-home-");
         Path install = createReleaseInstall();
 
@@ -112,7 +112,7 @@ public class LauncherBatIntegrationTest {
 
     /** At startup, logs older than a day are deleted and recent ones kept. */
     @Test
-    public void testStaleLogCleanup() throws Exception {
+    public void gitbug1177_StaleLogCleanup() throws Exception {
         Path home = createTempDir("openjml-bat-home-");
         Path logDir = home.resolve(".openjml").resolve("logs");
         Files.createDirectories(logDir);

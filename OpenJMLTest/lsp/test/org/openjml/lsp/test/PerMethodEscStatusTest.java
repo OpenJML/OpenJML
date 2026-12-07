@@ -284,7 +284,7 @@ public class PerMethodEscStatusTest extends ProtocolTestBase {
      * sends on Windows (Issue #1177).
      */
     @Test
-    public void testRunEscForMethod_EncodedUri_NotVerified() throws Exception {
+    public void gitbug1177_RunEscForMethod_EncodedUri_NotVerified() throws Exception {
         String uri    = "file:///c%3A/PerMethodEncodedUri.java";
         String source =
                 "public class PerMethodEncodedUri {\n"
