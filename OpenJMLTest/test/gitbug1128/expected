@@ -1,0 +1,10 @@
+Proving methods in U
+Starting proof of U.U(java.text.Format.Field) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of U.U(java.text.Format.Field) with prover !!!! - no warnings
+Starting proof of U.equals(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of U.equals(Object) with prover !!!! - no warnings
+Completed proving methods in U
