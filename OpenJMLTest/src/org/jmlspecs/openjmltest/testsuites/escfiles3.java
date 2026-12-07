@@ -574,4 +574,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1169() {
         helpEscSimple();
     }
+
+    // .jml result types that use the method's own type parameters match the source class (#1136)
+    @Test
+    public void gitbug1136() {
+        helpEscSimple();
+    }
 }

@@ -73,6 +73,7 @@ import com.sun.tools.javac.tree.JCTree.JCModifiers;
 import com.sun.tools.javac.tree.JCTree.JCStatement;
 import com.sun.tools.javac.tree.JCTree.JCTypeParameter;
 import com.sun.tools.javac.tree.JCTree.JCVariableDecl;
+import com.sun.tools.javac.tree.TreeInfo;
 import com.sun.tools.javac.util.Assert;
 import com.sun.tools.javac.util.Context;
 import com.sun.tools.javac.util.FatalError;
@@ -363,8 +364,16 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
     				    boolean print = false;//specMethodDecl.name.toString().equals("of");
     				    if (print) Utils.debugOut().println("SME " + matchSym + (javaMethodDecl.specsDecl == null));
     					if (javaMethodDecl.specsDecl == null) {
-                        	// FIXME - fix matching of method types
-    						Type specResultType = (specMethodDecl.restype == null) ? null : attr.attribType(specMethodDecl.restype, env); // FIXME - should use the env for the specCU
+                        	// matchMethod attributed the spec result type in the spec method's env; rename its type
+                        	// parameters to the Java method's before comparing (#1136)
+    						Type specResultType = specMethodDecl.restype == null ? null
+    						        : specMethodDecl.restype.type != null ? specMethodDecl.restype.type
+    						        : attr.attribType(specMethodDecl.restype, env);
+    						if (specResultType != null && !specMethodDecl.typarams.isEmpty()
+    						        && specMethodDecl.typarams.size() == javaMethodDecl.typarams.size()) {
+    						    specResultType = types.subst(specResultType,
+    						            TreeInfo.types(specMethodDecl.typarams), TreeInfo.types(javaMethodDecl.typarams));
+    						}
                         	if (specResultType != null && !types.isSameType(javaMethodDecl.restype.type, specResultType)) {
     							String msg = "The result type of method " + specMethodDecl.sym.owner + "." + specMethodDecl.sym 
     							                        + " in the specification differs from the type in the source/binary: " 
