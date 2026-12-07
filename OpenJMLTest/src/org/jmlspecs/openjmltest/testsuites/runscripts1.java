@@ -78,6 +78,11 @@ public class runscripts1 extends RunBase {
         doTest();
     }
 
+    // the JDK's source launcher compiles with plain javac (#1140)
+    @Test public void gitbug1140_sourceLauncher() {
+        doTest();
+    }
+
     // gitbug857
     @Test public void crashXlint() {
         doTest();
@@ -91,7 +96,7 @@ public class runscripts1 extends RunBase {
         doTest();
     }
 
-    @Test public void nestedmodelbinary() {
+    @Test public void gitbug1110_nestedmodelbinary() {
         doTest();
     }
 

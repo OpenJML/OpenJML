@@ -216,6 +216,7 @@ public class assignable extends TCBase {
     public void testAssignableBad7() {
         helpTCText("A.java","public class A { int k;  \n//@ assignable k[*];\n void m(){} }"
                 ,"/A.java:2: error: array required, but int found",16
+                ,"/A.java:2: error: k[*] is not a location: k has type int, which is not an array; in a frame clause only an array, or a model field, may be indexed",16
                 );
     }
 

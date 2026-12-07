@@ -150,6 +150,26 @@ public class JmlResolve extends Resolve {
     }
 
     
+    /** In a .jml file, only that file's imports apply (#848). inJMLCU is set during member entry;
+     *  during attribution, the log's current source tells which file the text came from. */
+    private JCTree.JCCompilationUnit importingCU(Env<AttrContext> env) {
+        if (env.toplevel instanceof org.jmlspecs.openjml.JmlTree.JmlCompilationUnit cu && cu.specsCompilationUnit != null
+                && (inJMLCU || log.currentSourceFile() == cu.specsCompilationUnit.sourcefile)) {
+            return cu.specsCompilationUnit;
+        }
+        return env.toplevel;
+    }
+
+    @Override
+    protected Scope namedImportScope(Env<AttrContext> env) {
+        return importingCU(env).namedImportScope;
+    }
+
+    @Override
+    protected Scope starImportScope(Env<AttrContext> env) {
+        return importingCU(env).starImportScope;
+    }
+
     @Override
     Symbol findTypeGlobalDetails(Env<AttrContext> env, Name name, Symbol bestSoFar) {
         if (!env.tree.hasTag(Tag.IMPORT)) {
@@ -160,11 +180,7 @@ public class JmlResolve extends Resolve {
             boolean deb2 = false; // name.toString().equals("X") || name.toString().equals("Q");
             if (deb2) Utils.debugOut().println("SEARCHING FOR GLOBAL: " + name + "  allowJML=" + allowJML + "  inJMLCU=" + inJMLCU + " " + (speccu == null) + " " + (speccu == cu));
 
-            if (inJMLCU) {
-                sym = findGlobalType(env, speccu.namedImportScope, name, namedImportScopeRecovery);
-            } else {
-                sym = findGlobalType(env, cu.namedImportScope, name, namedImportScopeRecovery);
-            }
+            sym = findGlobalType(env, namedImportScope(env), name, namedImportScopeRecovery);
             if (deb2 && sym.exists()) Utils.debugOut().println("Name " + name + " is matched to a named import");
             if (sym.exists()) return sym;
             else bestSoFar = bestOf(bestSoFar, sym);
@@ -179,11 +195,7 @@ public class JmlResolve extends Resolve {
             if (sym.exists()) return sym;
             else bestSoFar = bestOf(bestSoFar, sym);
 
-            if (inJMLCU) {
-                sym = findGlobalType(env, speccu.starImportScope, name, starImportScopeRecovery);
-            } else {
-                sym = findGlobalType(env, cu.starImportScope, name, starImportScopeRecovery);
-            }
+            sym = findGlobalType(env, starImportScope(env), name, starImportScopeRecovery);
             if (deb2 && sym.exists()) Utils.debugOut().println("Name " + name + " is matched to a star import");
             if (sym.exists()) return sym;
             else bestSoFar = bestOf(bestSoFar, sym);

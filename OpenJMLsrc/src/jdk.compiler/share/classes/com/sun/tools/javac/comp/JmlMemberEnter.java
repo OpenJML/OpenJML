@@ -73,6 +73,7 @@ import com.sun.tools.javac.tree.JCTree.JCModifiers;
 import com.sun.tools.javac.tree.JCTree.JCStatement;
 import com.sun.tools.javac.tree.JCTree.JCTypeParameter;
 import com.sun.tools.javac.tree.JCTree.JCVariableDecl;
+import com.sun.tools.javac.tree.TreeInfo;
 import com.sun.tools.javac.util.Assert;
 import com.sun.tools.javac.util.Context;
 import com.sun.tools.javac.util.FatalError;
@@ -184,20 +185,6 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
     	JmlClassDecl sourceDecl = (JmlClassDecl)env.enclClass;
         JmlClassDecl specsDecl = sourceDecl.specsDecl;
         if (specsDecl == null) throw new AssertionError("UNEXPECTED NULL SPECSDECL");
-        if (specsDecl != sourceDecl && sourceDecl.sym.isEnum()) {
-            // The parser adds the implicit enum declarations (_JMLvalues and its axioms) to both the .java and
-            // the .jml; only the .jml's are used, so drop the .java's, which would otherwise duplicate _JMLvalues
-            // and be left unattributed
-            var defs = new ListBuffer<JCTree>();
-            for (var t: sourceDecl.defs) {
-                if (t instanceof JmlVariableDecl vd && utils.isJML(vd) && vd.name.toString().equals("_JMLvalues")) continue;
-                if (t instanceof JmlTree.JmlTypeClauseExpr tc && tc.clauseType == TypeExprClauseExtension.axiomClause) continue;
-                defs.add(t);
-            }
-            sourceDecl.defs = defs.toList();
-            trees = sourceDecl.defs;
-        }
-        
         TypeEnter.instance(context).new MembersPhase().enterThisAndSuper(sourceDecl.sym, env);
 		
     	// It would be easier if we could match all the members, and then give a resolved list to super.memberEnter
@@ -363,8 +350,16 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
     				    boolean print = false;//specMethodDecl.name.toString().equals("of");
     				    if (print) Utils.debugOut().println("SME " + matchSym + (javaMethodDecl.specsDecl == null));
     					if (javaMethodDecl.specsDecl == null) {
-                        	// FIXME - fix matching of method types
-    						Type specResultType = (specMethodDecl.restype == null) ? null : attr.attribType(specMethodDecl.restype, env); // FIXME - should use the env for the specCU
+                        	// matchMethod attributed the spec result type in the spec method's env; rename its type
+                        	// parameters to the Java method's before comparing (#1136)
+    						Type specResultType = specMethodDecl.restype == null ? null
+    						        : specMethodDecl.restype.type != null ? specMethodDecl.restype.type
+    						        : attr.attribType(specMethodDecl.restype, env);
+    						if (specResultType != null && !specMethodDecl.typarams.isEmpty()
+    						        && specMethodDecl.typarams.size() == javaMethodDecl.typarams.size()) {
+    						    specResultType = types.subst(specResultType,
+    						            TreeInfo.types(specMethodDecl.typarams), TreeInfo.types(javaMethodDecl.typarams));
+    						}
                         	if (specResultType != null && !types.isSameType(javaMethodDecl.restype.type, specResultType)) {
     							String msg = "The result type of method " + specMethodDecl.sym.owner + "." + specMethodDecl.sym 
     							                        + " in the specification differs from the type in the source/binary: " 

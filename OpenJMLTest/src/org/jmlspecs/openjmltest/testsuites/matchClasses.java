@@ -316,6 +316,28 @@ public class matchClasses  extends TCBase {
                 );
     }
     
+    // Result types using the method's own type parameters match, including under a different name (#1136)
+    @Test public void gitbug1136_JmlGenericMethodResult() {
+        addMockFile("$A/A.jml", "import java.util.List; public class A<E> { <T> T id(T x); <T> List<T> wrap(T x); <T> T[] arr(T[] a); "
+                + "<T extends Comparable<T>> T max(T a, T b); <S> S ren(S x); <T> E cls(T x); }");
+        helpTCText("$A/A.java",
+                "import java.util.List; public class A<E> { <T> T id(T x){return x;} <T> List<T> wrap(T x){return null;} <T> T[] arr(T[] a){return a;} "
+                + "<T extends Comparable<T>> T max(T a, T b){return a;} <T> T ren(T x){return x;} <T> E cls(T x){return null;} } "
+                );
+    }
+
+    // A result type that differs only in which type parameter or type argument it uses is still an error (#1136)
+    @Test public void gitbug1136_JmlGenericMethodResultError() {
+        addMockFile("$A/A.jml", "import java.util.List; public class A { <T,U> U first(T x, U y); <T> List<String> wrap(T x); }");
+        helpTCText("$A/A.java",
+                "import java.util.List; public class A { <T,U> T first(T x, U y){return x;} <T> List<T> wrap(T x){return null;} } "
+                ,"/$A/A.jml:1: error: The result type of method A.<T,U>first(T,U) in the specification differs from the type in the source/binary: U vs. T",47
+                ,"/$A/A.java:1: error: Associated declaration: /$A/A.jml:1:", 49
+                ,"/$A/A.jml:1: error: The result type of method A.<T>wrap(T) in the specification differs from the type in the source/binary: java.util.List<java.lang.String> vs. java.util.List<T>",74
+                ,"/$A/A.java:1: error: Associated declaration: /$A/A.jml:1:", 88
+                );
+    }
+
     @Test public void testJmlSimpleMethodTypeError2() {
         addMockFile("$A/A.jml", "public class A { int j(int k);  }");
         helpTCText("$A/A.java",

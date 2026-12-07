@@ -540,8 +540,7 @@ public class compiler extends JmlTestSuite{
                 );
     }
 
-    // Tests of -java are in runscripts.javaOnly. They cannot be part of a 
-    // test suite because they set the static field Utils.isjml
+    // Tests of -java are in runscripts.javaOnly; -java no longer affects later runs in the JVM (#1140, testJavaThenJml)
 
     /** Tests an invalid use of key */
     @Test
@@ -836,6 +835,21 @@ public class compiler extends JmlTestSuite{
                 """
                 warning: no- is not permitted with set-to-default (empty string after = character)
                 1 warning
+                """);
+    }
+
+    // --no-split takes no value, so it must not consume the next argument (#1180)
+    @Test
+    public void gitbug1180_OptionNoSplitBeforeFile() {
+        helper(new String[] {"--no-split",src + "testNoErrors/A.java"}, 0, 0,
+                """
+                """);
+    }
+
+    @Test
+    public void gitbug1180_OptionNoSplitBeforeOption() {
+        helper(new String[] {"--no-split","-sourcepath",src + "testNoErrors",src + "testNoErrors/A.java"}, 0, 0,
+                """
                 """);
     }
 
@@ -1221,5 +1235,56 @@ public class compiler extends JmlTestSuite{
         if (capture) collectSystemOutput(false);
         assertTrue(bout.toString().contains("DUMP redirected"));
         assertFalse(output().contains("DUMP redirected"));
+    }
+
+    /** A -java compile does not switch off JML processing for later runs in the same JVM (#1140) */
+    @Test
+    public void gitbug1140_JavaThenJml() throws Exception {
+        String dir = src + "testJavaThenJml";
+        var out = java.nio.file.Files.createTempDirectory("javathenjml").toString();
+        var sw1 = new java.io.StringWriter();
+        int rc1 = org.jmlspecs.openjml.Main.execute(new java.io.PrintWriter(sw1, true), null, null,
+                new String[] {"-java", "-d", out, dir + "/L.java"});
+        var sw2 = new java.io.StringWriter();
+        int rc2 = org.jmlspecs.openjml.Main.execute(new java.io.PrintWriter(sw2, true), null, null,
+                new String[] {"--esc", "-d", out, dir + "/L.java"});
+        if (capture) collectSystemOutput(false);
+        assertEquals("-java: " + sw1, 0, rc1);
+        assertEquals("--esc: " + sw2, 6, rc2);
+        assertTrue("--esc: " + sw2, sw2.toString().contains("L.java:9: verify: The prover cannot establish an assertion (Assert)"));
+    }
+
+    /** A plain javac context in the same JVM (javax.tools, as the source launcher and jshell use)
+     *  compiles Java without OpenJML's tools (#1140) */
+    @Test
+    public void gitbug1140_PlainJavacContext() throws Exception {
+        if (capture) collectSystemOutput(false);
+        String source = """
+                import java.util.*;
+                import java.util.function.*;
+                public class P extends ArrayList<String> {
+                    static <T> T id(T t) { return t; }
+                    @SuppressWarnings("unchecked") @Deprecated
+                    public static void main(String[] args) {
+                        List<String> l = new ArrayList<>();
+                        l.add(id("x"));
+                        Supplier<List<String>> s = () -> l;
+                        Comparator<String> c = new Comparator<>() { public int compare(String a, String b) { return 0; } };
+                        System.out.println(s.get() + " " + c.compare("a", "b"));
+                    }
+                }
+                """;
+        var file = new javax.tools.SimpleJavaFileObject(java.net.URI.create("string:///P.java"),
+                javax.tools.JavaFileObject.Kind.SOURCE) {
+            @Override public CharSequence getCharContent(boolean ignore) { return source; }
+        };
+        var out = java.nio.file.Files.createTempDirectory("plainjavac");
+        var diags = new java.io.StringWriter();
+        var compiler = javax.tools.ToolProvider.getSystemJavaCompiler();
+        boolean ok = compiler.getTask(diags, null, null, java.util.List.of("-d", out.toString()), null,
+                java.util.List.of(file)).call();
+        assertTrue("Compile failed: " + diags, ok);
+        assertEquals("", diags.toString());
+        assertTrue(java.nio.file.Files.exists(out.resolve("P.class")));
     }
 }

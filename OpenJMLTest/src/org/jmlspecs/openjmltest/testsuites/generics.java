@@ -186,4 +186,21 @@ public class generics extends TCBase {
                 """
                 );
     }
+
+    /** JUnit-style assertThrows as a statement: T fixed by Class<T>, lambda argument (#1169) */
+    @Test
+    public void testInferReturnTypeVarLambda() {
+        helpTCText("A.java",
+                """
+                import java.io.IOException;
+                public class A {
+                    interface Executable { void execute() throws Throwable; }
+                    static <T extends Throwable> T assertThrows(Class<T> c, Executable e) { return null; }
+                    void m() {
+                        assertThrows(IOException.class, () -> { throw new IOException(); });
+                    }
+                }
+                """
+                );
+    }
 }

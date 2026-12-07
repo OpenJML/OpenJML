@@ -150,7 +150,7 @@ public class DeferredAttr extends JCTree.Visitor {
 
         // For speculative attribution, skip the class definition in <>.
             // OPENJML - duplicated to be able to call Jml versions
-        if (!org.jmlspecs.openjml.Utils.isJML()) treeCopier =  // OPENJML -- adding test here and alternate branch below
+        if (!org.jmlspecs.openjml.Utils.isJMLContext(context)) treeCopier =  // OPENJML -- adding test here and alternate branch below; cf Issue 1140
             new TreeCopier<Void>(TreeMaker.instance(context)) {
                 @Override @DefinedBy(Api.COMPILER_TREE)
                 public JCTree visitNewClass(NewClassTree node, Void p) {

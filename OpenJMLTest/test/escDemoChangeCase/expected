@@ -1,9 +1,16 @@
-Proving methods in openjml.demo.ChangeCase
-Starting proof of openjml.demo.ChangeCase.changeCase(char) with prover !!!!
+Proving methods in ChangeCase
+Skipping proof of ChangeCase.ChangeCase() (Skipping ChangeCase.ChangeCase because it does not match changeCase)
+Starting proof of ChangeCase.changeCase(char) with prover !!!!
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:26: verify: The prover cannot establish an assertion (Postcondition: ../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:6:) in method changeCase
+    return result;
+    ^
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:6: verify: Associated declaration: ../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:26:
+  //@   ensures \result >= 'a' && \result <= 'z';
+        ^
 
-TRACE of openjml.demo.ChangeCase.changeCase(char)
-
-..\..\OpenJMLDemo\src\openjml\demo\ChangeCase.java:5:  	requires c >= 'A' && c <= 'Z'; 
+TRACE of ChangeCase.changeCase(char)
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:5: 	Specification case: precondition true
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:5: 	requires c >= 'A' && c <= 'Z'; 
 			VALUE: c	 === 'Z' (90)
 			VALUE: 'A'	 === 'A' (65)
 			VALUE: c >= 'A'	 === true
@@ -11,12 +18,14 @@ TRACE of openjml.demo.ChangeCase.changeCase(char)
 			VALUE: 'Z'	 === 'Z' (90)
 			VALUE: c <= 'Z'	 === true
 			VALUE: c >= 'A' && c <= 'Z'	 === true
-..\..\OpenJMLDemo\src\openjml\demo\ChangeCase.java:8:  	requires c >= 'a' && c <= 'z'; 
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:8: 	Specification case: precondition false
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:8: 	requires c >= 'a' && c <= 'z'; 
 			VALUE: c	 === 'Z' (90)
 			VALUE: 'a'	 === 'a' (97)
 			VALUE: c >= 'a'	 === false
 			VALUE: c >= 'a' && c <= 'z'	 === false
-..\..\OpenJMLDemo\src\openjml\demo\ChangeCase.java:11:  	requires !(c >= 'A' && c <= 'Z') && !(c >= 'a' && c <= 'z'); 
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:11: 	Specification case: precondition false
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:11: 	requires !(c >= 'A' && c <= 'Z') && !(c >= 'a' && c <= 'z'); 
 			VALUE: c	 === 'Z' (90)
 			VALUE: 'A'	 === 'A' (65)
 			VALUE: c >= 'A'	 === true
@@ -27,31 +36,40 @@ TRACE of openjml.demo.ChangeCase.changeCase(char)
 			VALUE: (c >= 'A' && c <= 'Z')	 === true
 			VALUE: !(c >= 'A' && c <= 'Z')	 === false
 			VALUE: !(c >= 'A' && c <= 'Z') && !(c >= 'a' && c <= 'z')	 === false
-..\..\OpenJMLDemo\src\openjml\demo\ChangeCase.java:14:  	char result = ' '
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:14: 	char result = ' '
 			VALUE: ' '	 === ' ' (32)
 			VALUE: result	 === ' ' (32)
-..\..\OpenJMLDemo\src\openjml\demo\ChangeCase.java:15:  	if (c >= 'Z') ...
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:15: 	if (c >= 'z') ...
+			VALUE: c	 === 'Z' (90)
+			VALUE: 'z'	 === 'z' (122)
+			VALUE: c >= 'z'	 === false
+			VALUE: (c >= 'z')	 === false
+				Condition = false
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:17: 	if (c >= 'a') ...
+			VALUE: c	 === 'Z' (90)
+			VALUE: 'a'	 === 'a' (97)
+			VALUE: c >= 'a'	 === false
+			VALUE: (c >= 'a')	 === false
+				Condition = false
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:19: 	if (c >= 'Z') ...
 			VALUE: c	 === 'Z' (90)
 			VALUE: 'Z'	 === 'Z' (90)
 			VALUE: c >= 'Z'	 === true
 			VALUE: (c >= 'Z')	 === true
 				Condition = true
-..\..\OpenJMLDemo\src\openjml\demo\ChangeCase.java:16:  	result = c
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:20: 	result = c
 			VALUE: c	 === 'Z' (90)
 			VALUE: result = c	 === 'Z' (90)
-..\..\OpenJMLDemo\src\openjml\demo\ChangeCase.java:26:  	return result;
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:26: 	return result;
 			VALUE: result	 === 'Z' (90)
-..\..\OpenJMLDemo\src\openjml\demo\ChangeCase.java:6:  	ensures \result >= 'a' && \result <= 'z'; 
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:6: 	ensures \result >= 'a' && \result <= 'z'; 
 			VALUE: \result	 === 'Z' (90)
 			VALUE: 'a'	 === 'a' (97)
 			VALUE: \result >= 'a'	 === false
 			VALUE: \result >= 'a' && \result <= 'z'	 === false
-..\..\OpenJMLDemo\src\openjml\demo\ChangeCase.java:26: verify: The prover cannot establish an assertion (Postcondition) in method changeCase
-		return result;
-		^
-..\..\OpenJMLDemo\src\openjml\demo\ChangeCase.java:6: verify: Associated declaration: ..\..\OpenJMLDemo\src\openjml\demo\ChangeCase.java:26: 
-	//@   ensures \result >= 'a' && \result <= 'z';
-	      ^
-Completed proof of openjml.demo.ChangeCase.changeCase(char) with prover !!!! - with warnings
-Completed proving methods in openjml.demo.ChangeCase
-2 warnings
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:26: Invalid assertion (Postcondition)
+: ../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:6: Associated location
+
+Completed proof of ChangeCase.changeCase(char) with prover !!!! - with warnings
+Completed proving methods in ChangeCase
+2 verification failures

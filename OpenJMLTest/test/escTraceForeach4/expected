@@ -1,71 +1,98 @@
 Proving methods in trace
-Starting proof of trace.mforeach4(int[]) with prover z3_4_3
-
-TRACE of trace.mforeach4(int[])
-
-test\escTraceLoops\trace.java:195:  	requires a != null; 
-			VALUE: a	 === REF!val!2
-			VALUE: null	 === NULL
-			VALUE: a != null	 === true
-test\escTraceLoops\trace.java:196:  	int j = 0
-			VALUE: 0	 === 0
-			VALUE: j	 === 0
-test\escTraceLoops\trace.java:197:  	//@ loop_invariant j == \count && 0 <= \count && \count <= a.length;
-			VALUE: j	 === 0
-			VALUE: \count	 === 0
-			VALUE: j == \count	 === true
-			VALUE: 0	 === 0
-			VALUE: \count	 === 0
-			VALUE: 0 <= \count	 === true
-			VALUE: j == \count && 0 <= \count	 === true
-			VALUE: \count	 === 0
-			VALUE: a	 === REF!val!2
-			VALUE: a.length	 === 2438
-			VALUE: \count <= a.length	 === true
-			VALUE: j == \count && 0 <= \count && \count <= a.length	 === true
-test\escTraceLoops\trace.java:199:  	Begin loop check
-test\escTraceLoops\trace.java:197:  	//@ loop_invariant j == \count && 0 <= \count && \count <= a.length;
-			VALUE: j	 === 2437
-			VALUE: \count	 === 2437
-			VALUE: j == \count	 === true
-			VALUE: 0	 === 0
-			VALUE: \count	 === 2437
-			VALUE: 0 <= \count	 === true
-			VALUE: j == \count && 0 <= \count	 === true
-			VALUE: \count	 === 2437
-			VALUE: a	 === REF!val!2
-			VALUE: a.length	 === 2438
-			VALUE: \count <= a.length	 === true
-			VALUE: j == \count && 0 <= \count && \count <= a.length	 === true
-test\escTraceLoops\trace.java:198:  	//@ decreases j;
-			VALUE: j	 === 2437
-				Initial Value of Loop Decreases Expression = 2437
-test\escTraceLoops\trace.java:199:  	Loop test
-			VALUE: \count	 === 2437
-			VALUE: _JML__tmp105	 === 2438
-			VALUE: \count < _JML__tmp105	 === true
-test\escTraceLoops\trace.java:199:  	Begin loop body
-test\escTraceLoops\trace.java:200:  	j += 1
-			VALUE: 1	 === 1
-			VALUE: j += 1	 === 2438
-test\escTraceLoops\trace.java:197:  	//@ loop_invariant j == \count && 0 <= \count && \count <= a.length;
-			VALUE: j	 === 2438
-			VALUE: \count	 === 2438
-			VALUE: j == \count	 === true
-			VALUE: 0	 === 0
-			VALUE: \count	 === 2438
-			VALUE: 0 <= \count	 === true
-			VALUE: j == \count && 0 <= \count	 === true
-			VALUE: \count	 === 2438
-			VALUE: a	 === REF!val!2
-			VALUE: a.length	 === 2438
-			VALUE: \count <= a.length	 === true
-			VALUE: j == \count && 0 <= \count && \count <= a.length	 === true
-test\escTraceLoops\trace.java:198:  	//@ decreases j;
-			VALUE: j	 === 2438
-test\escTraceLoops\trace.java:198: verify: The prover cannot establish an assertion (LoopDecreases) in method mforeach4
+Skipping proof of trace.trace() (Skipping trace.trace because it does not match mforeach4)
+Skipping proof of trace.mgood() (Skipping trace.mgood because it does not match mforeach4)
+Skipping proof of trace.m1() (Skipping trace.m1 because it does not match mforeach4)
+Skipping proof of trace.m2() (Skipping trace.m2 because it does not match mforeach4)
+Skipping proof of trace.m3() (Skipping trace.m3 because it does not match mforeach4)
+Skipping proof of trace.m4() (Skipping trace.m4 because it does not match mforeach4)
+Skipping proof of trace.m5() (Skipping trace.m5 because it does not match mforeach4)
+Skipping proof of trace.m6() (Skipping trace.m6 because it does not match mforeach4)
+Skipping proof of trace.mwhile() (Skipping trace.mwhile because it does not match mforeach4)
+Skipping proof of trace.mwhile1() (Skipping trace.mwhile1 because it does not match mforeach4)
+Skipping proof of trace.mwhile2() (Skipping trace.mwhile2 because it does not match mforeach4)
+Skipping proof of trace.mdo() (Skipping trace.mdo because it does not match mforeach4)
+Skipping proof of trace.mdo1() (Skipping trace.mdo1 because it does not match mforeach4)
+Skipping proof of trace.mdo2() (Skipping trace.mdo2 because it does not match mforeach4)
+Skipping proof of trace.mforeach(int[]) (Skipping trace.mforeach because it does not match mforeach4)
+Skipping proof of trace.mforeach1(int[]) (Skipping trace.mforeach1 because it does not match mforeach4)
+Skipping proof of trace.mforeach2(int[]) (Skipping trace.mforeach2 because it does not match mforeach4)
+Skipping proof of trace.mforeach3(int[]) (Skipping trace.mforeach3 because it does not match mforeach4)
+Starting proof of trace.mforeach4(int[]) with prover !!!!
+test/escTraceLoops/trace.java:198: verify: The prover cannot establish an assertion (LoopDecreases) in method mforeach4
         //@ decreases j;
             ^
-Completed proof of trace.mforeach4(int[]) with prover z3_4_3 - with warnings
+
+TRACE of trace.mforeach4(int[])
+test/escTraceLoops/trace.java:195: 	Specification case: precondition true
+test/escTraceLoops/trace.java:195: 	requires a != null; 
+			VALUE: a	 === REF!val!7
+			VALUE: null	 === NULL
+			VALUE: a != null	 === true
+test/escTraceLoops/trace.java:196: 	int j = 0
+			VALUE: 0	 === 0
+			VALUE: j	 === 0
+test/escTraceLoops/trace.java:197: 	//@ loop_invariant j == \count && 0 <= \count && \count <= a.length;
+			VALUE: j	 === 0
+			VALUE: \count	 === 0
+			VALUE: j == \count	 === true
+			VALUE: 0	 === 0
+			VALUE: \count	 === 0
+			VALUE: 0 <= \count	 === true
+			VALUE: j == \count && 0 <= \count	 === true
+			VALUE: \count	 === 0
+			VALUE: a.length	 === 9726
+			VALUE: \count <= a.length	 === true
+			VALUE: j == \count && 0 <= \count && \count <= a.length	 === true
+test/escTraceLoops/trace.java:197: 	UndefinedNullDeReference assertion: !(a != null) || a != null
+test/escTraceLoops/trace.java:197: 	LoopInvariantBeforeLoop assertion: `conditionalResult_9
+test/escTraceLoops/trace.java:197: 	//@ loop_invariant j == \count && 0 <= \count && \count <= a.length;
+			VALUE: j	 === 9725
+			VALUE: \count	 === 9725
+			VALUE: j == \count	 === true
+			VALUE: 0	 === 0
+			VALUE: \count	 === 9725
+			VALUE: 0 <= \count	 === true
+			VALUE: j == \count && 0 <= \count	 === true
+			VALUE: \count	 === 9725
+			VALUE: a.length	 === 9726
+			VALUE: \count <= a.length	 === true
+			VALUE: j == \count && 0 <= \count && \count <= a.length	 === true
+test/escTraceLoops/trace.java:197: 	UndefinedNullDeReference assertion: !(a != null) || a != null
+test/escTraceLoops/trace.java:198: 	//@ loop_decreases j;
+			VALUE: j	 === 9725
+				Initial value of Loop Decreases expression = 9725
+test/escTraceLoops/trace.java:199: 	Loop test
+			VALUE: \count	 === 9725
+			VALUE: _JML__tmp`5	 === 9726
+			VALUE: \count < _JML__tmp`5	 === true
+test/escTraceLoops/trace.java:1: 	LoopDecreasesNonNegative assertion: 0 <= _JML__tmp`19
+test/escTraceLoops/trace.java:200: 	j += 1
+			VALUE: 1	 === 1
+			VALUE: j += 1	 === 9726
+test/escTraceLoops/trace.java:200: 	ArithmeticOperationRange assertion: _JML__tmp`31 || (!(0 < _JML__tmp`29 && 0 < 1) || _JML__tmp`29 <= 2147483647 - 1)
+			VALUE: !(0 < _JML__tmp`29 && 0 < 1) || _JML__tmp`29 <= 2147483647 - 1	 === true
+test/escTraceLoops/trace.java:200: 	ArithmeticOperationRange assertion: _JML__tmp`33 || (!(_JML__tmp`29 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`29)
+			VALUE: !(_JML__tmp`29 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`29	 === true
+test/escTraceLoops/trace.java:197: 	//@ loop_invariant j == \count && 0 <= \count && \count <= a.length;
+			VALUE: j	 === 9726
+			VALUE: \count	 === 9726
+			VALUE: j == \count	 === true
+			VALUE: 0	 === 0
+			VALUE: \count	 === 9726
+			VALUE: 0 <= \count	 === true
+			VALUE: j == \count && 0 <= \count	 === true
+			VALUE: \count	 === 9726
+			VALUE: a.length	 === 9726
+			VALUE: \count <= a.length	 === true
+			VALUE: j == \count && 0 <= \count && \count <= a.length	 === true
+test/escTraceLoops/trace.java:197: 	UndefinedNullDeReference assertion: !(a != null) || a != null
+test/escTraceLoops/trace.java:197: 	LoopInvariant assertion: `conditionalResult_39
+test/escTraceLoops/trace.java:198: 	//@ loop_decreases j;
+			VALUE: j	 === 9726
+test/escTraceLoops/trace.java:198: 	LoopDecreases assertion: _JML__tmp`42 < _JML__tmp`19
+test/escTraceLoops/trace.java:198: Invalid assertion (LoopDecreases)
+
+Completed proof of trace.mforeach4(int[]) with prover !!!! - with warnings
+Skipping proof of trace.mforeach5(int[]) (Skipping trace.mforeach5 because it does not match mforeach4)
 Completed proving methods in trace
-1 warning
+1 verification failure

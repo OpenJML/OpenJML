@@ -1,0 +1,38 @@
+#! /usr/bin/env bash
+
+## Checks the javac of the OpenJML JDK when run directly, not through the openjml script (#1174):
+## it runs OpenJML, so without the script's environment it must say to use the openjml script;
+## with NOJML set it is the plain OpenJDK javac.
+## $1 (optional) = the OpenJML JDK's bin folder; default: the development build.
+## Exits non-zero if a check fails.
+
+SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../OpenJMLsrc" && pwd -P)"
+BIN="${1:-$(echo "$SRC"/build/*/jdk/bin)}"
+## Under WSL the JDK may be a Windows build; WSLENV passes NOJML to it
+EXE=""; [ -e "$BIN/javac.exe" ] && EXE=".exe" && export WSLENV="${WSLENV:+$WSLENV:}NOJML"
+FAILS=0
+T=$(cd "$(mktemp -d)" && pwd -P)
+trap 'rm -rf "$T"' EXIT
+
+## $1 = description, $2 = output, $3 = extended regex the output must match
+## (carriage returns dropped: a Windows JDK writes CRLF lines)
+check() {
+    if echo "$2" | tr -d '\r' | grep -Eq -- "$3"; then echo "PASS $1"
+    else echo "FAIL $1: expected /$3/ in: $2"; FAILS=$((FAILS+1)); fi
+}
+
+printf 'public class P { public static void main(String[] a) { System.out.println("ok"); } }\n' > "$T/P.java"
+plain() { env -u OPENJML_INSTALL -u OPENJML_SPECS -u NOJML "$@"; }
+
+OUT=$(cd "$T" && plain "$BIN/javac$EXE" -d out P.java 2>&1)
+check "javac without the openjml script says to use the script" "$OUT" "openjml script"
+check "javac without the openjml script does not show a null path" "$(echo "$OUT" | grep -c 'null/specs')" "^0$"
+
+OUT=$(cd "$T" && plain NOJML=1 "$BIN/javac$EXE" -d out2 P.java 2>&1 && "$BIN/java$EXE" -cp out2 P 2>&1)
+check "NOJML javac compiles plain Java" "$OUT" "^ok$"
+
+OUT=$(cd "$T" && plain "$BIN/javac$EXE" -java -d out3 P.java 2>&1 && "$BIN/java$EXE" -cp out3 P 2>&1)
+check "javac -java compiles plain Java" "$OUT" "^ok$"
+
+[ $FAILS -eq 0 ] && echo "All plain-javac checks passed" || echo "$FAILS plain-javac check(s) failed"
+exit $FAILS

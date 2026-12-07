@@ -57,7 +57,10 @@ public class Main extends com.sun.tools.javac.main.Main {
      */
     public static final String install = System.getenv("OPENJML_INSTALL");
     /** Absolute path to the folder that holds the library specifications */
-    public static final String specs = (System.getenv("OPENJML_SPECS") != null ? System.getenv("OPENJML_SPECS") : System.getenv("OPENJML_INSTALL") + "/specs");
+    public static final String specs = System.getenv("OPENJML_SPECS") != null ? System.getenv("OPENJML_SPECS")
+                                        : install != null ? install + "/specs" : null;
+    /** True if OpenJML was started by the JDK's javac launcher (the openjml script or a direct javac run) */
+    public static boolean javacLauncher = false;
     /** The folder in which jSMTLIB finds the solver executables (set by the openjml scripts) */
     public static final String solvers = System.getenv("SMT_SOLVER_DIR");
 
@@ -279,7 +282,6 @@ public class Main extends com.sun.tools.javac.main.Main {
                     String[] newargs = new String[args.length-1];
                     System.arraycopy(args,1,newargs,0,newargs.length);
                     // Pure java compile -- ignores the options, writer, diagListener parameters
-                    Utils.setNoJML(true);
                     errorcode = com.sun.tools.javac.Main.compile(newargs);
                 } else {
                     // We create an instance of main through which to call the
@@ -559,6 +561,7 @@ public class Main extends com.sun.tools.javac.main.Main {
      * @param context the compilation context into which to register the tools
      */
     public static void register(/*@ non_null @*/ Context context, PrintWriter stdOut) {
+        context.put(Utils.jmlContextKey, Boolean.TRUE); // must precede creating any tool (#1140)
 
         // Notes on tool instantiation:
         // JavacMessages is needed in order to write out any (javac) error messages, such as might happen in processing options

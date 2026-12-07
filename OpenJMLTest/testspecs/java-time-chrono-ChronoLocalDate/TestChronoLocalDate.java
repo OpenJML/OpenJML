@@ -22,26 +22,26 @@ public class TestChronoLocalDate {
         boolean after = x.isAfter(y);
         boolean before = x.isBefore(y);
         boolean same = x.isEqual(y);
-        //@ assert after == (x.toEpochDay() > y.toEpochDay());
-        //@ assert before == (x.toEpochDay() < y.toEpochDay());
-        //@ assert same == (x.toEpochDay() == y.toEpochDay());
-        //@ assert after || before || same;
+        //@ check after == (x.toEpochDay() > y.toEpochDay());
+        //@ check before == (x.toEpochDay() < y.toEpochDay());
+        //@ check same == (x.toEpochDay() == y.toEpochDay());
+        //@ check after || before || same;
         int c = x.compareTo(y);
-        //@ assert before ==> c < 0;
-        //@ assert after ==> c > 0;
+        //@ check before ==> c < 0;
+        //@ check after ==> c > 0;
     }
 
     public static void equality(ChronoLocalDate x, Object o) {
         boolean e = x.equals(o);
-        //@ assert e ==> o instanceof ChronoLocalDate && x.toEpochDay() == ((ChronoLocalDate)o).toEpochDay();
+        //@ check e ==> o instanceof ChronoLocalDate && x.toEpochDay() == ((ChronoLocalDate)o).toEpochDay();
         boolean n = x.equals(null);
-        //@ assert !n;
+        //@ check !n;
     }
 
     public static void lengths(ChronoLocalDate x) {
         int m = x.lengthOfMonth();
         int y = x.lengthOfYear();
-        //@ assert m > 0 && y > 0;
-        //@ assert x.toEpochDay() == x.toEpochDay();
+        //@ check m > 0 && y > 0;
+        //@ check x.toEpochDay() == x.toEpochDay();
     }
 }

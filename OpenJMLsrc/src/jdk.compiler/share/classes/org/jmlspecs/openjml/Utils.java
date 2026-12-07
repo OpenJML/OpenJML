@@ -106,26 +106,13 @@ public class Utils {
     
     // Static debugging flags -- do not use in any environment that multi-threads openjml
 
-    /** cf isJML() */
-    static private boolean isjml = System.getenv("NOJML")==null;
+    /** Marks a context set up for JML by Main.register. Plain javac contexts lack it: those of the
+     * bootstrap build and of javac with NOJML set, -java, the source launcher, javax.tools, jshell (#1140) */
+    public static final Context.Key<Boolean> jmlContextKey = new Context.Key<>();
 
-    /** true if openjml is set to process JML (rather than only java).
-     * Recall that the openjdk/openjml has a bootstrap compilation cycle.
-     * 'isjml' must be false for the bootstrap compilation and then 'true' to actually run openjml
-     * See the use in the Makefile.
-     * 
-     * Utils.isJML() is also used to guard output statements in OpenJML that should not be output when in
-     * usual Java-only mode.
-     * 
-     * Note that isjml is a static field -- it cannot be changed in a multi-threaded environment.
-     * It is meant to be always true during regular OpenJML execution.
-     */
-    static public boolean isJML() {
-        return isjml;
-    }
-    
-    static public void setNoJML(boolean noJML) {
-        isjml = !noJML;
+    /** true if the context was set up for JML, so javac code shared with plain contexts may use JML tools (#1140) */
+    static public boolean isJMLContext(Context context) {
+        return context.get(jmlContextKey) != null;
     }
 
     // The order of the next several stastements is important-- OJ has to be read first. 
@@ -137,7 +124,7 @@ public class Utils {
      * are selectively enabled by setting the OJ environment variable.
      */
     static public boolean debugOptions = Utils.debug("options");
-    static public boolean debugInst = Utils.debug("register") && isJML();
+    static public boolean debugInst = Utils.debug("register");
     
     static public final JavaFileObject NULL_SOURCE = null;
     
@@ -458,6 +445,42 @@ public class Utils {
         }
         if (sp.contains("win") || sp.contains("Win")) return "windows";
         return sp;
+    }
+
+    /** /C:/x (URI path), /cygdrive/c/x (Cygwin) or /mnt/c/x (WSL); the drive is group 1 or 2, the rest group 3. */
+    private static final Pattern unixStyleDrivePath =
+            Pattern.compile("^/(?:([A-Za-z]):|(?:cygdrive|mnt)/([A-Za-z])(?=/|$))(.*)$");
+
+    /** On Windows, rewrites an absolute path written in URI-path, Cygwin or WSL form
+     *  (/C:/x, /cygdrive/c/x, /mnt/c/x) as C:/x, so that users can write paths either
+     *  natively or with forward slashes (Issue #1177). Other paths, and all paths on
+     *  other platforms, are returned unchanged. */
+    public static String toNativePath(String path) {
+        return toNativePath(path, File.separatorChar == '\\');
+    }
+
+    /** As {@link #toNativePath(String)}, with the platform given; public for testing. */
+    public static String toNativePath(String path, boolean windows) {
+        if (!windows || path == null) return path;
+        var m = unixStyleDrivePath.matcher(path);
+        if (!m.matches()) return path;
+        String drive = m.group(1) != null ? m.group(1) : m.group(2).toUpperCase();
+        String rest = m.group(3);
+        return drive + ":" + (rest.isEmpty() ? "/" : rest);
+    }
+
+    /** Applies {@link #toNativePath(String)} to each element of a path list. */
+    public static String toNativePathList(String paths) {
+        return toNativePathList(paths, File.separatorChar == '\\');
+    }
+
+    /** As {@link #toNativePathList(String)}, with the platform given; public for testing.
+     *  The list separator is ';' on Windows, so Cygwin-style ':' lists are not recognized. */
+    public static String toNativePathList(String paths, boolean windows) {
+        if (!windows || paths == null) return paths;
+        String[] parts = paths.split(";", -1);
+        for (int i = 0; i < parts.length; i++) parts[i] = toNativePath(parts[i], true);
+        return String.join(";", parts);
     }
     
     /** Returns true if the given symbol is marked static or is a member of a JML interface
@@ -1518,7 +1541,16 @@ public class Utils {
     public static void stop() {
         return;
     }
-    
+
+    /** Marks the block it begins as dead code in a correct program: OpenJML's customized JaCoCo leaves that
+     *  block out of the coverage counts (see the wiki page Coverage-Measurement). Must be the first statement
+     *  of the block. If it is called anyway, it prints a message and stack trace, as jSMTLIB's does. */
+    public static void jacocoNeverExecuted() {
+        RuntimeException e = new RuntimeException("Utils.jacocoNeverExecuted is unexpectedly called");
+        System.out.println(e.getMessage());
+        e.printStackTrace(System.out);
+    }
+
     /** Returns true if the JDK -deprecation option is set */
     public boolean isDeprecationSet() {
         return Options.instance(context).isSet("-Xlint:deprecation");

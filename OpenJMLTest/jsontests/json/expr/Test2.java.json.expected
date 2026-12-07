@@ -214,6 +214,7 @@
                       "@id": "31",
                       "primitive": "requires"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "org.jmlspecs.openjml.JmlTree$JmlBinary",
                       "@id": "32",
@@ -264,6 +265,7 @@
                       "@ref": "31",
                       "primitive": "requires"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "org.jmlspecs.openjml.JmlTree$JmlBinary",
                       "@id": "39",
@@ -314,6 +316,7 @@
                       "@ref": "31",
                       "primitive": "requires"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "org.jmlspecs.openjml.JmlTree$JmlBinary",
                       "@id": "45",
@@ -364,6 +367,7 @@
                       "@ref": "31",
                       "primitive": "requires"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCUnary",
                       "@id": "51",
@@ -404,6 +408,7 @@
                       "@id": "56",
                       "primitive": "ensures"
                     },
+                    "label": null,
                     "expression": {
                       "@class": "com.sun.tools.javac.tree.JCTree$JCBinary",
                       "@id": "57",

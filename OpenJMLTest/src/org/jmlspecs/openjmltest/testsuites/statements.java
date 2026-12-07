@@ -273,5 +273,207 @@ public class statements extends TCBase {
                 );
     }
 
+    // choose and repeat statements (#868)
+
+    // With no else, a choose aborts when no guard holds, so g is definitely assigned after it
+    @Test public void testChoose() {
+        helpTCText("A.java", """
+                public class A { void m(int i) {
+                  //@ ghost int g;
+                  //@ choose { i < 0 -> set g = -1; or i > 0 -> { ghost int k = 1; set g = k; } or -> set g = 0; }
+                  //@ ghost int h = g;
+                }}
+                """
+                );
+    }
+
+    @Test public void testChooseElse() {
+        helpTCText("A.java", """
+                public class A { void m(int i) {
+                  //@ ghost int g;
+                  //@ choose { i < 0 -> set g = -1; else set g = 0; }
+                  //@ ghost int h = g;
+                }}
+                """
+                );
+    }
+
+    @Test public void testChooseNotAssigned() {
+        helpTCText("A.java", """
+                public class A { void m(int i) {
+                  //@ ghost int g;
+                  //@ choose { i < 0 -> set g = -1; or i > 0 -> {} }
+                  //@ ghost int h = g;
+                }}
+                """
+                ,"/A.java:4: error: variable g might not have been initialized",21
+                );
+    }
+
+    @Test public void testChooseGuardType() {
+        helpTCText("A.java", """
+                public class A { void m(int i) {
+                  //@ ghost int g;
+                  //@ choose { i -> set g = -1; }
+                }}
+                """
+                ,"/A.java:3: error: incompatible types: int cannot be converted to boolean",16
+                );
+    }
+
+    // Guards must be spec_pure: a non-spec_pure call is an error, not the usual warning
+    @Test public void testChooseGuardEffects() {
+        helpTCText("A.java", """
+                public class A { //@ ghost int g;
+                  int n() { return 0; }
+                  void m(int i) {
+                  //@ choose { (g = i) > 0 -> {} or n() > 0 -> {} }
+                }}
+                """
+                ,"/A.java:4: error: Assignments are not allowed where pure expressions are expected",19
+                ,"/A.java:4: error: A non-spec_pure method is being called where it is not permitted: A.n()",38
+                );
+    }
+
+    // A guard ending in an identifier is not the start of a lambda
+    @Test public void testChooseIdentGuard() {
+        helpTCText("A.java", """
+                public class A { void m(boolean b, int i, int j) {
+                  //@ ghost int g;
+                  //@ choose { b -> set g = 1; or i > j -> set g = 2; or (b) -> set g = 3; }
+                  //@ repeat { b && i > j -> set g = 4; }
+                }}
+                """
+                );
+    }
+
+    @Test public void testChooseScope() {
+        helpTCText("A.java", """
+                public class A { void m(int i) {
+                  //@ choose { i < 0 -> { ghost int k = 1; } or -> { ghost int j = k; } }
+                  //@ ghost int h = k;
+                }}
+                """
+                ,"/A.java:2: error: cannot find symbol\n  symbol:   variable k\n  location: class A",68
+                ,"/A.java:3: error: cannot find symbol\n  symbol:   variable k\n  location: class A",21
+                );
+    }
+
+    // choose and repeat are ghost statements: their effects must be on ghost memory; calls of non-pure methods are
+    // allowed with a warning until their effects can be checked (#1183)
+    @Test public void testChooseNonGhostEffects() {
+        helpTCText("A.java", """
+                public class A { int f; //@ ghost int gf;
+                  void n() {}
+                  //@ pure
+                  int p() { return 0; }
+                  void m(int i) {
+                  int j = 0;
+                  //@ choose { i < 0 -> j = 1; or i > 0 -> this.f += 1; or -> j++; }
+                  //@ choose { i < 0 -> n(); or -> gf = p(); }
+                  //@ choose { i < 0 -> set j = 1; }
+                }}
+                """
+                ,"/A.java:7: error: Only ghost variables may be assigned in a choose statement",25
+                ,"/A.java:7: error: Only ghost variables may be assigned in a choose statement",48
+                ,"/A.java:7: error: Only ghost variables may be assigned in a choose statement",63
+                ,"/A.java:8: warning: Not yet implemented: checking that a non-pure method called in a choose statement has only ghost side effects: A.n()",26
+                ,"/A.java:9: error: The LHS in a set statement must be a ghost variable",29
+                );
+    }
+
+    @Test public void testChooseReturnThrow() {
+        helpTCText("A.java", """
+                public class A { void m(int i) {
+                  //@ choose { i < 0 -> return; or -> throw new RuntimeException(); }
+                }}
+                """
+                ,"/A.java:2: error: A return statement is not allowed in a choose statement",25
+                ,"/A.java:2: error: A throw statement is not allowed in a choose statement",39
+                );
+    }
+
+    @Test public void testRepeat() {
+        helpTCText("A.java", """
+                public class A { void m(int i) {
+                  //@ ghost int g = i;
+                  //@ repeat { g > 10 -> set g = g - 1; or g < 0 -> { set g = g + 1; if (g == -5) break; } or g == 5 -> continue; }
+                  //@ ghost int h = g;
+                }}
+                """
+                );
+    }
+
+    // A ghost variable assigned only in a repeat body is not definitely assigned after it
+    @Test public void testRepeatNotAssigned() {
+        helpTCText("A.java", """
+                public class A { void m(int i) {
+                  //@ ghost int g;
+                  //@ repeat { i > 0 -> { set g = 1; break; } }
+                  //@ ghost int h = g;
+                }}
+                """
+                ,"/A.java:4: error: variable g might not have been initialized",21
+                );
+    }
+
+    @Test public void testRepeatUnreachable() {
+        helpTCText("A.java", """
+                public class A { void m(int i) {
+                  //@ ghost int g = 0;
+                  //@ repeat { i > 0 -> { choose { i > 1 -> break; or -> continue; } set g = 1; } }
+                }}
+                """
+                ,"/A.java:3: error: unreachable statement",70
+                );
+    }
+
+    // break and continue may not leave a choose or repeat statement, except to end or repeat a repeat
+    @Test public void testChooseJumps() {
+        helpTCText("A.java", """
+                public class A { void m(int i) {
+                  //@ ghost int g = 0;
+                  lbl: while (i > 0) {
+                    //@ choose { i > 1 -> break; or -> continue; }
+                    //@ repeat { i > 1 -> break lbl; or i > 2 -> { while (g < 1) { set g = g + 1; break; } } }
+                    i--;
+                  }
+                }}
+                """
+                ,"/A.java:4: error: A break or continue statement may not exit a choose statement",27
+                ,"/A.java:4: error: A break or continue statement may not exit a choose statement",40
+                ,"/A.java:5: error: A break or continue statement may not exit a repeat statement",27
+                );
+    }
+
+    // A repeat takes loop specifications, as a while loop does
+    @Test public void testRepeatLoopSpecs() {
+        helpTCText("A.java", """
+                public class A { void m(int i) {
+                  //@ ghost int g = i;
+                  //@ loop_invariant g >= 0 && \\old(g, LoopInit) >= g;
+                  //@ loop_decreases g;
+                  //@ loop_modifies g;
+                  //@ repeat { g > 0 -> set g = g - 1; }
+                  //@ loop_invariant h >= 0;
+                  //@ repeat { g > 0 -> set g = g - 1; }
+                }}
+                """
+                ,"/A.java:7: error: cannot find symbol\n  symbol:   variable h\n  location: class A",22
+                );
+    }
+
+    @Test public void testChooseLoopSpecs() {
+        helpTCText("A.java", """
+                public class A { void m(int i) {
+                  //@ ghost int g = i;
+                  //@ loop_invariant g >= 0;
+                  //@ choose { g > 0 -> set g = g - 1; }
+                }}
+                """
+                ,"/A.java:3: error: Loop specifications must immediately precede a loop statement",7
+                );
+    }
+
 // TODO - need tests for hence_by; test for local specification cases; tests for pure methods in expressions
 }

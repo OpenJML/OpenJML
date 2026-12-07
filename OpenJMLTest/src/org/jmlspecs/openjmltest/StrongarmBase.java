@@ -68,7 +68,7 @@ public class StrongarmBase extends EscBase {
 	    System.arraycopy(baseArgs, 0, processArgs, 0, baseArgs.length);
 	    System.arraycopy(args, 0, processArgs, baseArgs.length, args.length);
 
-	    ProcessBuilder builder = new ProcessBuilder(processArgs);
+	    ProcessBuilder builder = new ProcessBuilder(PerTestCoverage.withChildAgent(processArgs));
 
 	    Process process = builder.start();
 

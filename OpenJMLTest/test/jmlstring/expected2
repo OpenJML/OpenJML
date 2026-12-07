@@ -40,7 +40,7 @@ test/jmlstring/TString.java:32: verify: The prover cannot establish an assertion
 $SPECS/org/jmlspecs/lang/internal/string.jml:71: verify: Associated declaration: test/jmlstring/TString.java:32:
     public static string of(String s);  // s is non_null by default
                          ^
-test/jmlstring/TString.java:32: verify: Precondition conjunct is false: _JML__tmp`387 != null
+test/jmlstring/TString.java:32: verify: Precondition conjunct is false: s != null
         //@ ghost \string ss = sn;
                                ^
 Completed proof of TString.errors4() with prover !!!! - with warnings
@@ -51,7 +51,7 @@ test/jmlstring/TString.java:41: verify: The prover cannot establish an assertion
 $SPECS/org/jmlspecs/lang/internal/string.jml:71: verify: Associated declaration: test/jmlstring/TString.java:41:
     public static string of(String s);  // s is non_null by default
                          ^
-test/jmlstring/TString.java:41: verify: Precondition conjunct is false: _JML__tmp`672 != null
+test/jmlstring/TString.java:41: verify: Precondition conjunct is false: s != null
         //@ ghost \string ss = (\string)sn;
                                         ^
 Completed proof of TString.errors5() with prover !!!! - with warnings
@@ -62,7 +62,7 @@ test/jmlstring/TString.java:50: verify: The prover cannot establish an assertion
 $SPECS/org/jmlspecs/lang/internal/string.jml:71: verify: Associated declaration: test/jmlstring/TString.java:50:
     public static string of(String s);  // s is non_null by default
                          ^
-test/jmlstring/TString.java:50: verify: Precondition conjunct is false: _JML__tmp`960 != null
+test/jmlstring/TString.java:50: verify: Precondition conjunct is false: s != null
         //@ ghost \string ss = \string.of(sn);
                                           ^
 Completed proof of TString.errors6() with prover !!!! - with warnings
@@ -73,7 +73,7 @@ test/jmlstring/TString.java:58: verify: The prover cannot establish an assertion
 $SPECS/org/jmlspecs/lang/internal/string.jml:71: verify: Associated declaration: test/jmlstring/TString.java:58:
     public static string of(String s);  // s is non_null by default
                          ^
-test/jmlstring/TString.java:58: verify: Precondition conjunct is false: null != null
+test/jmlstring/TString.java:58: verify: Precondition conjunct is false: s != null
         //@ ghost \string ss = \string.of(null);
                                           ^
 Completed proof of TString.errors7() with prover !!!! - with warnings

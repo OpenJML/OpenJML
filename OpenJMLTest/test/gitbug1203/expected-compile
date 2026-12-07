@@ -1,0 +1,51 @@
+test/gitbug1203/A.java:5: Note: Not implemented for runtime assertion checking: check statement containing ghost variable sb, whose initializer is not implemented
+        //@ check A.sb; // skipped
+                   ^
+test/gitbug1203/A.java:11: Note: Not implemented for runtime assertion checking: ghost declaration containing a quantified expression whose bounds cannot be determined
+    //@ static ghost boolean sb = (\forall int i; ; i >= 0);
+                                   ^
+test/gitbug1203/A.java:12: Note: Not implemented for runtime assertion checking: ghost declaration containing a quantified expression whose bounds cannot be determined
+    //@ public ghost boolean ib = (\forall int i; ; i >= 0);
+                                   ^
+test/gitbug1203/A.java:13: Note: Not implemented for runtime assertion checking: ghost declaration containing \duration
+    //@ static ghost long sd = \duration(true);
+                                        ^
+test/gitbug1203/A.java:14: Note: Not implemented for runtime assertion checking: ghost declaration containing \duration
+    //@ ghost long id = \duration(true);
+                                 ^
+test/gitbug1203/A.java:16: Note: Not implemented for runtime assertion checking: ghost declaration containing \duration
+    //@ public ghost long[] arr = { \duration(true) }; // non-null: its implicit checks are skipped too
+                                             ^
+test/gitbug1203/A.java:17: Note: Not implemented for runtime assertion checking: ghost declaration containing \duration
+    //@ static ghost Object sarr = new long[]{ \duration(true) };
+                                                        ^
+test/gitbug1203/A.java:19: Note: Not implemented for runtime assertion checking: ensures clause containing ghost variable ib, whose initializer is not implemented
+    //@ ensures ib; // skipped
+                ^
+test/gitbug1203/A.java:24: Note: Not implemented for runtime assertion checking: check statement containing ghost variable sb, whose initializer is not implemented
+        //@ check sb; // skipped
+                  ^
+test/gitbug1203/A.java:25: Note: Not implemented for runtime assertion checking: check statement containing ghost variable ib, whose initializer is not implemented
+        //@ check a.ib; // skipped
+                   ^
+test/gitbug1203/A.java:26: Note: Not implemented for runtime assertion checking: check statement containing ghost variable sd, whose initializer is not implemented
+        //@ check sd == 1; // skipped
+                  ^
+test/gitbug1203/A.java:27: Note: Not implemented for runtime assertion checking: check statement containing ghost variable later, whose initializer is not implemented
+        //@ check later; // skipped: declared below
+                  ^
+test/gitbug1203/A.java:28: Note: Not implemented for runtime assertion checking: set statement containing ghost variable sb, whose initializer is not implemented
+        //@ set sb = true; // skipped
+                ^
+test/gitbug1203/A.java:40: Note: Not implemented for runtime assertion checking: ensures clause containing ghost variable ib, whose initializer is not implemented
+    //@ ensures ib; // skipped: inherited
+                ^
+test/gitbug1203/A.java:36: Note: Not implemented for runtime assertion checking: ghost declaration containing a quantified expression whose bounds cannot be determined
+    //@ static ghost boolean later = (\forall int i; ; i >= 0);
+                                      ^
+test/gitbug1203/A.java:42: Note: Not implemented for runtime assertion checking: check statement containing ghost variable id, whose initializer is not implemented
+        //@ check this.id == 1; // skipped
+                      ^
+test/gitbug1203/A.java:40: Note: Not implemented for runtime assertion checking: ensures clause containing ghost variable ib, whose initializer is not implemented
+    //@ ensures ib; // skipped: inherited
+                ^

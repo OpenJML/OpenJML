@@ -1,0 +1,10 @@
+Proving methods in Z
+Starting proof of Z.Z() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Z.Z() with prover !!!! - no warnings
+Starting proof of Z.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Z.m() with prover !!!! - no warnings
+Completed proving methods in Z

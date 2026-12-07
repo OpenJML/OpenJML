@@ -11,9 +11,6 @@ LOCAL="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 
   
 if [ -z "${ZIPARCHIVE+x}" ]; then
-## Source the file that sets OPENJML_JVM, if requested because COV is set
-  . $LOCAL/../setup-coverage releasetests
-
   ## if ZIPARCHIVE is not set, then test the current build in development environment holding this file
   export OJBIN="$LOCAL/../../OpenJMLsrc"
   JML="$OJBIN"/openjml
@@ -79,11 +76,24 @@ cd $LOCAL
 export RTH=$LOCAL/releaseTestHelper
 RES=0
 
+## Coverage (COV set; development build only): each test writes its own data, cov/release-<test>.exec.
+## releaseTestHelper does that for its tests; cov_start <name> and cov_end mark the other steps, and give
+## their plain 'java' runs the agent options (JVMARGS). EXE is kept, as setup-vars (via setup-coverage) resets it.
+if [ -n "${COV++}" ] && [ -z "${ZIPARCHIVE+x}" ]; then
+  cov_start() { local e="$EXE"; . "$LOCAL/../setup-coverage" "release-$1"; EXE="$e"; split_jvm_options "$OPENJML_JVM"; RES0=$RES; }
+  cov_end() { if [ "$RES" = "$RES0" ]; then cov_record releaseTests PASS; else cov_record releaseTests FAIL; fi; }
+else
+  cov_start() { :; }
+  cov_end() { :; }
+fi
+
 OJ=config $JML -
 
 ## Checks the version
 echo Visually check that the version matches the zip file being tested
+cov_start version
 $JML -version
+cov_end
 echo "openjml" `cat $LOCAL/../../version.txt` > ${LOCAL}/testJmlVersion/expected
 ${RTH} testJmlVersion "$JML -version" || RES=$(($RES+1))
 
@@ -148,53 +158,70 @@ rm -rf rac
 mkdir -p rac
 ${RTH} testRac "$JML -rac --rac-show-source=line -d rac -classpath ./src/testRac --specs-path ./src/testRac ./src/testRac/A.java" || { RES=$(($RES+1)); }
 ${RTH} testRac "$JML -rac --rac-show-source=line -d rac -classpath src src/D.java" || { RES=$(($RES+1)); }
+cov_start racRuns
 echo RAC-OK
 #echo java -classpath "rac${ZJ}${RT}" A
-java -classpath "rac${ZJ}${RT}" A  > racactual  2> racstderr
+java "${JVMARGS[@]}" -classpath "rac${ZJ}${RT}" A  > racactual  2> racstderr
 tr -d '\r' < racactual |  diff - ../releaseTests/testRac/expected-ok || { RES=$(($RES+1)); }
 diff racstderr ../releaseTests/testRac/expected-empty  || { RES=$(($RES+1)); }
 echo RAC-DEFAULT
-java -classpath "rac${ZJ}${RT}" A 1 2  > racactual  2> racstderr
+java "${JVMARGS[@]}" -classpath "rac${ZJ}${RT}" A 1 2  > racactual  2> racstderr
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' | diff - ../releaseTests/testRac/expected-simple || { RES=$(($RES+1)); }
 diff racstderr ../releaseTests/testRac/expected-empty  || { RES=$(($RES+1)); }
 echo RAC-STDOUT
-java -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=stdout A 1 2 > racactual 2> racstderr
+java "${JVMARGS[@]}" -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=stdout A 1 2 > racactual 2> racstderr
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' |  diff - ../releaseTests/testRac/expected-simple || { RES=$(($RES+1)); }
 diff racstderr ../releaseTests/testRac/expected-empty  || { RES=$(($RES+1)); }
 echo RAC-EXC
-java -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=exception A 1 2 > racactual  2> racstderr
+java "${JVMARGS[@]}" -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=exception A 1 2 > racactual  2> racstderr
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' |  diff - ../releaseTests/testRac/expected-start || { RES=$(($RES+1)); }
 sed -e 'sx\\x/xg' < racstderr | diff - ../releaseTests/testRac/expected-exceptions  || { RES=$(($RES+1)); }
 echo RAC-JA
-java -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=javaassert A 1 2 > racactual  2> racstderr
+java "${JVMARGS[@]}" -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=javaassert A 1 2 > racactual  2> racstderr
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' |  diff - ../releaseTests/testRac/expected-javaassert || { RES=$(($RES+1)); }
 diff racstderr ../releaseTests/testRac/expected-empty  || { RES=$(($RES+1)); }
 echo RAC-JA-ENABLED
-java -ea -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=javaassert A 1 2 > racactual  2> racstderr
+java "${JVMARGS[@]}" -ea -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=javaassert A 1 2 > racactual  2> racstderr
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' |  diff - ../releaseTests/testRac/expected-start || { RES=$(($RES+1)); }
 sed -e 'sx\\x/xg' < racstderr | diff - ../releaseTests/testRac/expected-javaassertenabled  || { RES=$(($RES+1)); }
 echo RAC-AE
-java -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=assertionerror A 1 2 > racactual  2> racstderr
+java "${JVMARGS[@]}" -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=assertionerror A 1 2 > racactual  2> racstderr
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' |  diff - ../releaseTests/testRac/expected-start || { RES=$(($RES+1)); }
 sed -e 'sx\\x/xg' < racstderr | diff -  ../releaseTests/testRac/expected-assertionerror  || { RES=$(($RES+1)); }
 echo RAC-ST
-java -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=showstack A 1 2 > racactual  2> racstderr
+java "${JVMARGS[@]}" -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=showstack A 1 2 > racactual  2> racstderr
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' |  diff - ../releaseTests/testRac/expected-stack || { RES=$(($RES+1)); }
 diff racstderr ../releaseTests/testRac/expected-empty  || { RES=$(($RES+1)); }
 echo RAC-ST with openjml-java
 ${JV} -classpath "rac" -Dorg.jmlspecs.openjml.rac=showstack A 1 2 > racactual  2> racstderr
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' |  diff - ../releaseTests/testRac/expected-stack-openjml || { RES=$(($RES+1)); }
 diff racstderr ../releaseTests/testRac/expected-empty  || { RES=$(($RES+1)); }
+cov_end
 
 ${RTH} testRac "$JML -rac --rac-show-source=source -d rac -classpath ./src/testRac --specs-path ./src/testRac ./src/testRac/A.java" || { RES=$(($RES+1)); }
+cov_start racSourceRun
 echo RAC-SIMPLE with source
-java -classpath "rac${ZJ}${RT}" A 1 2  > racactual
+java "${JVMARGS[@]}" -classpath "rac${ZJ}${RT}" A 1 2  > racactual
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' | diff - ../releaseTests/testRac/expected-simple-source || { RES=$(($RES+1)); }
+cov_end
+
+## RAC code using JML math types (\bigint) runs on a stock JDK with jmlruntime.jar (#1165)
+echo RAC-MATH with stock java
+rm -rf racmath
+mkdir -p racmath
+${RTH} testRac "$JML -rac --rac-show-source=line -d racmath -classpath ./src/testRacMath ./src/testRacMath/Counter.java" || { RES=$(($RES+1)); }
+cov_start racMathRun
+java "${JVMARGS[@]}" -classpath "racmath${ZJ}${RT}" Counter > racactual 2> racstderr
+tr -d '\r' < racactual | sed -e 'sx\\x/xg' | diff - ../releaseTests/testRacMath/expected || { RES=$(($RES+1)); }
+diff racstderr ../releaseTests/testRac/expected-empty || { RES=$(($RES+1)); }
+cov_end
 
 ## Checks using annotations with built-in java - should be OK; annotations are not actually needed at runtime
+cov_start racAnnotationsRun
 echo RAC java with annotations
-java -cp rac D > racactual
+java "${JVMARGS[@]}" -cp rac D > racactual
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' | diff - ../releaseTests/testRac/expected-annotations || { RES=$(($RES+1)); }
+cov_end
 
 ## ANNOTATIONS might be an absolute or relative path.  We are currently in
 ## OpenJML/temp-release so if absolute we want ${ANNOTATIONS}, if relative we want ../${ANNOTATIONS}
@@ -260,6 +287,7 @@ ${RTH} testPath10 "$JML -jmltesting ./src/testPath/data/TestPath.java -classpath
 ## Checks an invalid file
 ${RTH} testCheck1 "$JML -jmltesting --specs-path src ./src/A.java" || RES=$(($RES+1))
 
+cov_start testAPI
 echo Testing testAPI
 ../releaseTests/testAPI/run &> ../releaseTests/testAPI/actual
 if ! tr -d '\r' < ../releaseTests/testAPI/actual | diff - ../releaseTests/testAPI/expected ; then
@@ -269,6 +297,7 @@ if ! tr -d '\r' < ../releaseTests/testAPI/actual | diff - ../releaseTests/testAP
     echo "=== end testAPI actual ==="
     RES=$(($RES+1))
 fi
+cov_end
 
 ## Checks that the release's jdk/release file has a JAVA_VERSION entry that tools such as maven-surefire
 ## can read and that matches the bundled JVM (#1012). Only a release build is checked: the development

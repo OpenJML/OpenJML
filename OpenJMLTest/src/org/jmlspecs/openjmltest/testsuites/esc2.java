@@ -34,8 +34,8 @@ public class esc2 extends EscBase {
                 """
                 ,"/tt/TestJava.java:7: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/List.jml:120:) in method m4", 15
                 ,"$SPECS/java/util/List.jml:120: verify: Associated declaration: /tt/TestJava.java:7:", 13
-                ,"$SPECS/java/util/Collection.jml:141: verify: Precondition conjunct is false: containsNull || o != null", 33
-                ,"$SPECS/java/util/List.jml:110: verify: Precondition conjunct is false: containsNull || o != null", 33
+                ,"$SPECS/java/util/Collection.jml:141: verify: Precondition conjunct is false: containsNull | o != null", 33
+                ,"$SPECS/java/util/List.jml:110: verify: Precondition conjunct is false: containsNull | o != null", 33
                 );
 
     }
@@ -3450,23 +3450,55 @@ public class esc2 extends EscBase {
     }
 
     @Test
+    public void testThrowsClause() {
+        // throws is a synonym of signals; without the parenthesized part the exception is \exception (#867)
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  //@ requires true;
+                  //@ throws \\exception instanceof IllegalArgumentException;
+                  public static void m1(int i) { if (i < 0) throw new IllegalArgumentException(); }
+
+                  //@ requires true;
+                  //@ throws \\exception instanceof IllegalStateException;
+                  public static void m2(int i) { if (i < 0) throw new IllegalArgumentException(); }
+
+                  //@ requires true;
+                  //@ throws (IllegalArgumentException e) false;
+                  public static void m3(int i) { if (i < 0) throw new IllegalArgumentException(); }
+                }
+                """
+                ,"/tt/TestJava.java:9: verify: The prover cannot establish an assertion (ExceptionalPostcondition: /tt/TestJava.java:8:) in method m2", 45
+                ,"/tt/TestJava.java:8: verify: Associated declaration: /tt/TestJava.java:9:", 7
+                ,"/tt/TestJava.java:13: verify: The prover cannot establish an assertion (ExceptionalPostcondition: /tt/TestJava.java:12:) in method m3", 45
+                ,"/tt/TestJava.java:12: verify: Associated declaration: /tt/TestJava.java:13:", 7
+                );
+    }
+
+    @Test
     public void testBRC() {
         helpEsc("tt.TestJava",
                 """
                 package tt;
                 public class TestJava {
                   public static void m1() {
-                    //@ refining
-                    //@   returns true;
-                    //@   continues false;
-                    //@   breaks true;
-                    {}
+                    while (true) {
+                      //@ refining
+                      //@   returns true;
+                      //@   throws true;
+                      //@   continues false;
+                      //@   breaks true;
+                      {}
+                      break;
+                    }
                   }
                 }
                 """
-                ,"/tt/TestJava.java:5: warning: Not implemented for static checking: returns clause", 11
-                ,"/tt/TestJava.java:6: warning: Not implemented for static checking: continues clause", 11
-                ,"/tt/TestJava.java:7: warning: Not implemented for static checking: breaks clause", 11
+                ,"/tt/TestJava.java:6: warning: Not implemented for static checking: returns clause in a refining specification", 13
+                ,"/tt/TestJava.java:7: warning: Not implemented for static checking: throws clause in a refining specification", 13
+                ,"/tt/TestJava.java:8: warning: Not implemented for static checking: continues clause in a refining specification", 13
+                ,"/tt/TestJava.java:9: warning: Not implemented for static checking: breaks clause in a refining specification", 13
                 );
         
     }

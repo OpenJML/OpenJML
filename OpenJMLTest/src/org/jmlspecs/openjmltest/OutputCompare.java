@@ -114,7 +114,8 @@ public class OutputCompare {
         }
     }
 
-    DiagnosticListenerX<JavaFileObject> collector;
+    /** The diagnostics to compare: all collected ones except "is not yet sound" warnings (cf. Issue 1187) */
+    java.util.List<Diagnostic<? extends JavaFileObject>> diags;
     protected int nDiags;
     protected int diagListPos;
     protected int expectedUsed;
@@ -125,25 +126,22 @@ public class OutputCompare {
      * completely match all of the observed diagnostics in the diagnostic collector or throws an 
      * AssertionError with a message indicating the first diagnostic that does not match. */
     public int compareResults(Object[] expectedErrors, DiagnosticListenerX<JavaFileObject> collectorp, boolean compareAll) {
-        collector = collectorp;
-        nDiags = collector.getDiagnostics().size();
+        diags = collectorp.getDiagnostics().stream()
+                .filter(d -> !JmlTestSuite.diagnosticToString(d).contains("is not yet sound")).toList();
+        nDiags = diags.size();
         diagListPos = 0;
-        if (nDiags > 0) {
-            var dd = collector.getDiagnostics().get(diagListPos);
-            if (JmlTestSuite.diagnosticToString(dd).contains("is not yet sound")) diagListPos++;
-        }
         if (print) System.out.println("START " + expectedErrors.length + " " + nDiags);
         if (!compareResultsX(expectedErrors)) {
-            if (diagListPos < nDiags-diagListPos) {
-                Diagnostic<? extends JavaFileObject> d = collector.getDiagnostics().get(diagListPos);
+            if (diagListPos < nDiags) {
+                Diagnostic<? extends JavaFileObject> d = diags.get(diagListPos);
                 String reason = switch (itemThatDiffers) { case 0 -> " (text)"; case 1 -> " (col)"; case 2 -> " (start)"; case 3 -> " (pos)"; case 4 -> " (end)"; default -> ""; };
                 fail("Failed to match diagnostic " + diagListPos + reason+ ": " + JmlTestSuite.diagnosticToString(d));
             } else if (compareAll && expectedUsed < expectedErrors.length) {
                 Assert.fail("Fewer errors observed (" + nDiags + ") than expected. First extra: " + expectedErrors[expectedUsed]);
             }
         } else {
-            if (diagListPos < nDiags-diagListPos) {
-                Diagnostic<? extends JavaFileObject> d = collector.getDiagnostics().get(diagListPos);
+            if (diagListPos < nDiags) {
+                Diagnostic<? extends JavaFileObject> d = diags.get(diagListPos);
                 Assert.fail("More errors observed (" + nDiags + ") than expected. First extra: " + JmlTestSuite.diagnosticToString(d));
             } else if (compareAll && expectedUsed < expectedErrors.length) {
                 Assert.fail("Fewer errors observed (" + nDiags + ") than expected. First extra: " + expectedErrors[expectedUsed]);
@@ -214,7 +212,7 @@ public class OutputCompare {
     protected int compareDiagnostic(Object[] list, int i) {
         int k = i;
         if (diagListPos == nDiags) return 0;
-        var diag = collector.getDiagnostics().get(diagListPos);
+        var diag = diags.get(diagListPos);
         String act = JmlTestSuite.noSource(diag).replace('\\','/'); // FIXME - get rid of replace
         String exp = null;
         if (list[i] != null) { // FIXME - is this ever null?
@@ -224,9 +222,7 @@ public class OutputCompare {
         
         x: {
             itemThatDiffers = 0;
-            if (!act.equals(exp)) {
-                if (!exp.contains("Precondition conjunct") || !act.contains("Precondition conjunct")) return 0; // Until fixed, Precondition conjuncts contain temporary variable names that are quite variable
-            }
+            if (!act.equals(exp)) return 0;
             {
                 i++;
                 if (i >= list.length) {
@@ -382,8 +378,6 @@ public class OutputCompare {
                     if (!sexp.equals(sact)) {
                         int k = sexp.indexOf('(');
                         if (k != -1 && sexp.contains("at java.") && sexp.substring(0,k).equals(sact.substring(0,k))) {
-                            // OK
-                        } else if (sexp.contains("Precondition conjunct") && sact.contains("Precondition conjunct")) {
                             // OK
                         } else {         
                             if (sact.startsWith("Note: ") && ignoreNotes) continue;

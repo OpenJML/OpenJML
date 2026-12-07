@@ -53,7 +53,7 @@ public class racnew extends RacBase {
                 }
                 """
                 ,"verify: JML diverges assertion is false"
-                ,"verify: Associated declaration: $SPECS/java/lang/System.jml:383:"
+                ,"verify: Associated declaration: $SPECS/java/lang/System.jml:414:"
                 );
     }
 
@@ -518,7 +518,7 @@ public class racnew extends RacBase {
     }
 
     // #1050: at a call site, a callee's signals (E e) P applies only to exceptions of type E, even when P folds to false
-    @Test public void testSignalsCallSite() {
+    @Test public void gitbug1050_SignalsCallSite() {
         helpRacText("tt.TestJava",
                 """
                 package tt;
@@ -565,7 +565,7 @@ public class racnew extends RacBase {
     }
 
     // #1050: a clause skipped for an uncompiled model method is reported once, without a stack trace
-    @Test public void testSkippedClauseOnce() {
+    @Test public void gitbug1050_SkippedClauseOnce() {
         helpRacText("tt.TestJava",
                 """
                 package tt;
@@ -1606,11 +1606,11 @@ public class racnew extends RacBase {
         addMockFile("$A/tt/A.jml",
                 """
                 package tt; public class A {
-                /*@ model static pure public int mm() { return 5; } */
-                //@ ghost static public int i = 0;
-                //@ public invariant i == 0;
-                //@ ensures i == 1;
-                static public int m(); }
+                  /*@ model static pure public int mm() { return 5; } */
+                  //@ ghost static public int i = 0;
+                  //@ public invariant i == 0;
+                  //@ ensures i == 1;
+                  static public int m(); }
                 """
                 );
         helpRacText("tt.A",
@@ -1665,11 +1665,11 @@ public class racnew extends RacBase {
         addMockFile("$A/tt/A.jml",
                 """
                 package tt; public class A {
-                /*@ model public static class AB { static public int mm() { return 5; }} */
-                //@ ghost public static int i = 0;
-                //@ public invariant i == 0;
-                //@ ensures i == 0;
-                static public int m();
+                  /*@ model public static class AB { static public int mm() { return 5; }} */
+                  //@ ghost public static int i = 0;
+                  //@ public invariant i == 0;
+                  //@ ensures i == 0;
+                  static public int m();
                 }
                 """
                 );
@@ -1697,21 +1697,21 @@ public class racnew extends RacBase {
         addMockFile("$A/tt/A.jml",
                 """
                 package tt; public class A {
-                //@ static public invariant i == 0;
-                public static void m();
+                  //@ static public invariant i == 0;
+                  public static void m();
                 }
                 """
                 );
         helpRacText("tt.A",
                 """
                 package tt; public class A {
-                static public int i = 0;
-                static public void m() { i = 1-i; }
-                public static void main(String[] args) {
-                m();
-                System.out.println("MID " + i);
-                m();
-                System.out.println("END " + i);
+                  static public int i = 0;
+                  static public void m() { i = 1-i; }
+                  public static void main(String[] args) {
+                    m();
+                    System.out.println("MID " + i);
+                    m();
+                    System.out.println("END " + i);
                 } }
                 """
                 ,"/tt/A.java:3: JML invariant is false on leaving method tt.A.m()" // callee invariant by callee
@@ -1731,23 +1731,23 @@ public class racnew extends RacBase {
         addMockFile("$A/tt/A.jml",
                 """
                 package tt; public class A {
-                //@ static public invariant i == 0;
-                public void m();
+                  //@ static public invariant i == 0;
+                  public void m();
                 }
                 """
                 );
         helpRacText("tt.A",
                 """
                 package tt; public class A {
-                static public int i = 0;
-                public void m() { i = 1-i; }
-                public static void main(String[] args) {
-                new A().m();
-                System.out.println("MID");
-                new A().m(); i = 5;
-                System.out.println("MID");
-                new A().m();
-                System.out.println("END");
+                  static public int i = 0;
+                  public void m() { i = 1-i; }
+                  public static void main(String[] args) {
+                    new A().m();
+                    System.out.println("MID");
+                    new A().m(); i = 5;
+                    System.out.println("MID");
+                    new A().m();
+                    System.out.println("END");
                 } }
                 """
                 // i == 0 initially
@@ -1757,14 +1757,7 @@ public class racnew extends RacBase {
                 ,"/tt/A.java:5: JML assumed invariant is false on leaving method tt.A.m(), returning to tt.A.main(java.lang.String[])"
                 ,"/$A/tt/A.jml:2: Associated declaration: /tt/A.java:5:"
                 ,"MID" // line 6
-                ,"/tt/A.java:7: JML invariant is false on entering method (Caller: tt.A.main(java.lang.String[]), Callee: tt.A.A())"
-                ,"/$A/tt/A.jml:2: Associated declaration: /tt/A.java:7:"
-                ,"/tt/A.java:1: JML assumed invariant is false on entering method tt.A.A()"
-                ,"/$A/tt/A.jml:2: Associated declaration: /tt/A.java:1:"
-                ,"/tt/A.java:1: JML invariant is false on leaving method tt.A.A()"
-                ,"/$A/tt/A.jml:2: Associated declaration: /tt/A.java:1:"
-                ,"/tt/A.java:7: JML assumed invariant is false on leaving method tt.A.A(), returning to tt.A.main(java.lang.String[])"
-                ,"/$A/tt/A.jml:2: Associated declaration: /tt/A.java:7:"
+                // The implicit constructor A() is pure, so it does not check the static invariant (#1156)
                 // i still 1, since it is static
                 ,"/tt/A.java:7: JML invariant is false on entering method (Caller: tt.A.main(java.lang.String[]), Callee: tt.A.m())"
                 ,"/$A/tt/A.jml:2: Associated declaration: /tt/A.java:7:"
@@ -1772,14 +1765,6 @@ public class racnew extends RacBase {
                 ,"/$A/tt/A.jml:2: Associated declaration: /tt/A.java:3:"
                 // now i is 5
                 ,"MID"
-                ,"/tt/A.java:9: JML invariant is false on entering method (Caller: tt.A.main(java.lang.String[]), Callee: tt.A.A())"
-                ,"/$A/tt/A.jml:2: Associated declaration: /tt/A.java:9:"
-                ,"/tt/A.java:1: JML assumed invariant is false on entering method tt.A.A()"
-                ,"/$A/tt/A.jml:2: Associated declaration: /tt/A.java:1:"
-                ,"/tt/A.java:1: JML invariant is false on leaving method tt.A.A()"
-                ,"/$A/tt/A.jml:2: Associated declaration: /tt/A.java:1:"
-                ,"/tt/A.java:9: JML assumed invariant is false on leaving method tt.A.A(), returning to tt.A.main(java.lang.String[])"
-                ,"/$A/tt/A.jml:2: Associated declaration: /tt/A.java:9:"
                 
                 ,"/tt/A.java:9: JML invariant is false on entering method (Caller: tt.A.main(java.lang.String[]), Callee: tt.A.m())"
                 ,"/$A/tt/A.jml:2: Associated declaration: /tt/A.java:9:"
@@ -1800,49 +1785,49 @@ public class racnew extends RacBase {
         addMockFile("$A/tt/A.jml",
                 """
                 package tt; public class A {
-                //@ public invariant i == 0;
-                public void m();
+                  //@ public invariant i == 0;
+                  public void m();
                 }
                 """
                 );
         helpRacText("tt.A",
                 """
                 package tt; public class A {
-                public int i = 0; static int j;
-                public void m() { i = 1-i; }
-                public static void main(String[] args) {
-                new A().m();
-                j = 0; System.out.println("MID"); j = 1;
-                new A().m();
-                j = 2; System.out.println("END");
+                  public int i = 0; static int j;
+                  public void m() { i = 1-i; }
+                  public static void main(String[] args) {
+                    new A().m();
+                    j = 0; System.out.println("MID"); j = 1;
+                    new A().m();
+                    j = 2; System.out.println("END");
                 } }
                 """
                 
                 ,"/tt/A.java:3: JML invariant is false on leaving method tt.A.m()" // Leaving m(), Line 5
-                ,"public void m() { i = 1-i; }"
-                ,"            ^"
+                ,"  public void m() { i = 1-i; }"
+                ,"              ^"
                 ,"/$A/tt/A.jml:2: Associated declaration: /tt/A.java:3:"
-                ,"//@ public invariant i == 0;"
-                ,"           ^"
+                ,"  //@ public invariant i == 0;"
+                ,"             ^"
                 ,"/tt/A.java:5: JML assumed invariant is false on leaving method tt.A.m(), returning to tt.A.main(java.lang.String[])"
-                ,"new A().m();"
-                ,"         ^"
+                ,"    new A().m();"
+                ,"             ^"
                 ,"/$A/tt/A.jml:2: Associated declaration: /tt/A.java:5:"
-                ,"//@ public invariant i == 0;"
-                ,"           ^"
+                ,"  //@ public invariant i == 0;"
+                ,"             ^"
                 ,"MID"
                 ,"/tt/A.java:3: JML invariant is false on leaving method tt.A.m()"
-                ,"public void m() { i = 1-i; }"
-                ,"            ^"
+                ,"  public void m() { i = 1-i; }"
+                ,"              ^"
                 ,"/$A/tt/A.jml:2: Associated declaration: /tt/A.java:3:"
-                ,"//@ public invariant i == 0;"
-                ,"           ^"
+                ,"  //@ public invariant i == 0;"
+                ,"             ^"
                 ,"/tt/A.java:7: JML assumed invariant is false on leaving method tt.A.m(), returning to tt.A.main(java.lang.String[])"
-                ,"new A().m();"
-                ,"         ^"
+                ,"    new A().m();"
+                ,"             ^"
                 ,"/$A/tt/A.jml:2: Associated declaration: /tt/A.java:7:"
-                ,"//@ public invariant i == 0;"
-                ,"           ^"
+                ,"  //@ public invariant i == 0;"
+                ,"             ^"
                 ,"END"
                 );
     }
@@ -1902,23 +1887,23 @@ public class racnew extends RacBase {
         addMockFile("$A/tt/A.jml",
                 """
                 package tt; public class A {
-                //@ constraint i == \\old(i)+1;
-                void m();
+                  //@ constraint i == \\old(i)+1;
+                  void m();
                 }
                 """
                 );
         helpRacText("tt.A",
                 """
                 package tt; public class A {
-                int i = 1;
-                void m() { i *= 2; }
-                public static void main(String[] args) {
-                A a = new A();
-                System.out.println("START");
-                a.m();
-                System.out.println("MID");
-                a.m();
-                System.out.println("END");
+                  int i = 1;
+                  void m() { i *= 2; }
+                  public static void main(String[] args) {
+                    A a = new A();
+                    System.out.println("START");
+                    a.m();
+                    System.out.println("MID");
+                    a.m();
+                    System.out.println("END");
                 } }
                 """
                 ,"START"
@@ -1935,18 +1920,18 @@ public class racnew extends RacBase {
         addMockFile("$A/tt/A.jml",
                 """
                 package tt; public class A {
-                //@ invariant i == 0;
-                /*@ private helper */ void m();
+                  //@ invariant i == 0;
+                  /*@ private helper */ void m();
                 }
                 """
                 );
         helpRacText("tt.A",
                 """
                 package tt; public class A {
-                int i = 0;
-                private void m() { i = 1-i; }
-                public static void main(String[] args) {
-                new A().m(); System.out.println("MID"); new A().m(); System.out.println("END"); } }
+                  int i = 0;
+                  private void m() { i = 1-i; }
+                  public static void main(String[] args) {
+                    new A().m(); System.out.println("MID"); new A().m(); System.out.println("END"); } }
                 """
                 ,"MID"
                 ,"END"
@@ -2287,8 +2272,8 @@ public class racnew extends RacBase {
                     }
                 }
                 """
-                ,"/tt/A.java:4: warning: Runtime assertion checking is not implemented for this type or number of declarations in a quantified expression",32
-                ,"A false"
+                ,"/tt/A.java:4: Note: Not implemented for runtime assertion checking: ghost declaration containing a quantified expression whose bounds cannot be determined",32
+                ,"/tt/A.java:5: Note: Not implemented for runtime assertion checking: set statement containing ghost variable n, whose initializer is not implemented",43
                 ,"END"
         );
     }
@@ -2484,8 +2469,8 @@ public class racnew extends RacBase {
                     }
                 }
                 """
-                ,"/tt/A.java:4: warning: Runtime assertion checking is not implemented for this type or number of declarations in a quantified expression",30
-                ,"A 0"
+                ,"/tt/A.java:4: Note: Not implemented for runtime assertion checking: ghost declaration containing a quantified expression whose bounds cannot be determined",30
+                ,"/tt/A.java:5: Note: Not implemented for runtime assertion checking: set statement containing ghost variable n1, whose initializer is not implemented",43
                 ,"END"
         );
     }
@@ -3077,13 +3062,13 @@ public class racnew extends RacBase {
                     }
                 }
                 """
-                ,"/tt/A.java:4: JML null initialization of non_null field oo"
-                ,"/tt/A.java:6: JML null initialization of non_null field oooo"
+                ,"/tt/A.java:4: JML null initialization of non_null variable oo"
+                ,"/tt/A.java:6: JML null initialization of non_null variable oooo"
                 ,"/tt/A.java:4: JML static initialization may be incorrect: non-null static field has null value: o"
                 ,"/tt/A.java:4: JML static initialization may be incorrect: non-null static field has null value: oo"
                 ,"/tt/A.java:6: JML static initialization may be incorrect: non-null static field has null value: oooo"
-                ,"/tt/A.java:8: JML null initialization of non_null field local"
-                ,"/tt/A.java:9: JML null initialization of non_null field loc"
+                ,"/tt/A.java:8: JML null initialization of non_null variable local"
+                ,"/tt/A.java:9: JML null initialization of non_null variable loc"
                 ,"END"
                 ,"/tt/A.java:4: JML non-null field is null" // FIXME - add the name of the field
                 ,"/tt/A.java:4: JML non-null field is null"
@@ -3108,10 +3093,10 @@ public class racnew extends RacBase {
                 class B {
                 }
                 """
-                ,"/tt/A.java:4: JML null initialization of non_null field ooo"
+                ,"/tt/A.java:4: JML null initialization of non_null variable ooo"
                 ,"/tt/A.java:4: JML static initialization may be incorrect: non-null static field has null value: ooo"
                 ,"/tt/A.java:7: JML non-null field is null"
-                ,"/tt/A.java:8: JML null initialization of non_null field loc"
+                ,"/tt/A.java:8: JML null initialization of non_null variable loc"
                 ,"END"
                 ,"/tt/A.java:4: JML non-null field is null"
                 );
@@ -3133,14 +3118,14 @@ public class racnew extends RacBase {
                     }
                 }
                 """
-                ,"/tt/A.java:4: JML null initialization of non_null field ooo"
+                ,"/tt/A.java:4: JML null initialization of non_null variable ooo"
                 ,"/tt/A.java:4: JML static initialization may be incorrect: non-null static field has null value: ooo"
                 ,"/tt/A.java:2: JML static invariant is false"
                 ,"/tt/A.java:5: Associated declaration: /tt/A.java:2:"
                 ,"/tt/A.java:7: JML assumed invariant is false on entering method tt.A.main(java.lang.String[])"
                 ,"/tt/A.java:5: Associated declaration: /tt/A.java:7:"
                 ,"/tt/A.java:8: JML non-null field is null"
-                ,"/tt/A.java:9: JML null initialization of non_null field loc"
+                ,"/tt/A.java:9: JML null initialization of non_null variable loc"
                 ,"END"
                 ,"/tt/A.java:7: JML invariant is false on leaving method tt.A.main(java.lang.String[])"
                 ,"/tt/A.java:5: Associated declaration: /tt/A.java:7:"
@@ -3192,8 +3177,8 @@ public class racnew extends RacBase {
                 ,"/tt/A.java:11: Note: Not implemented for runtime assertion checking: assert statement containing \\duration",29
                 ,"/tt/A.java:12: Note: Not implemented for runtime assertion checking: assume statement containing \\duration",29
                 ,"/tt/A.java:13: Note: Not implemented for runtime assertion checking: ghost declaration containing \\duration",37
-                ,"/tt/A.java:14: Note: Not implemented for runtime assertion checking: set statement containing \\duration",30
-                ,"/tt/A.java:15: Note: Not implemented for runtime assertion checking: set statement containing \\duration",30   // FIXME - should say debug not set
+                ,"/tt/A.java:14: Note: Not implemented for runtime assertion checking: set statement containing ghost variable k, whose initializer is not implemented",17
+                ,"/tt/A.java:15: Note: Not implemented for runtime assertion checking: set statement containing ghost variable k, whose initializer is not implemented",17   // FIXME - should say debug not set
                 ,"/tt/A.java:18: Note: Not implemented for runtime assertion checking: ghost declaration containing \\duration",33
                 ,"/tt/A.java:19: Note: Not implemented for runtime assertion checking: ghost declaration containing \\duration",38
                 ,"/tt/A.java:20: Note: Not implemented for runtime assertion checking: requires clause containing \\duration",27
@@ -3347,14 +3332,14 @@ public class racnew extends RacBase {
         addMockFile("$A/tt/B.java",
                 """
                 package tt; public class B extends tt.C {
-                //@ public invariant i == 2;
+                  //@ public invariant i == 2;
                 }
                 """);
         addMockFile("$A/tt/C.java",
                 """
                 package tt; public class C {
-                public int i=0; public void m() {}
-                //@ public invariant i == 3;
+                  public int i=0; public void m() {}
+                  //@ public invariant i == 3;
                 }
                 """);
         helpRacText("tt.A",
@@ -3461,14 +3446,14 @@ public class racnew extends RacBase {
         addMockFile("$A/tt/B.java",
                 """
                 package tt; public class B extends tt.C {
-                //@ static public invariant i == 2;
+                  //@ static public invariant i == 2;
                 }
                 """);
         addMockFile("$A/tt/C.java",
                 """
                 package tt; public class C {
-                static public int i=0; static public void m() {}
-                //@ static public invariant i == 3;
+                  static public int i=0; static public void m() {}
+                  //@ static public invariant i == 3;
                 }
                 """);
         helpRacText("tt.A",
@@ -3563,8 +3548,8 @@ public class racnew extends RacBase {
         addMockFile("$A/tt/B.java",
                 """
                 package tt; public class B extends tt.C implements I {
-                //@ also ensures i == 2;
-                public void m() {} ;
+                  //@ also ensures i == 2;
+                  public void m() {} ;
                 }
                 """);
         addMockFile("$A/tt/C.java",
@@ -3578,8 +3563,8 @@ public class racnew extends RacBase {
         addMockFile("$A/tt/I.java",
                 """
                 package tt; public interface I {
-                //@ ensures false;
-                public void m();
+                  //@ ensures false;
+                  public void m();
                 }
                 """);
         helpRacText("tt.A",
@@ -3618,9 +3603,9 @@ public class racnew extends RacBase {
         addMockFile("$A/tt/B.java",
                 """
                 package tt; public class B extends ttt.C implements I {
-                //@ also private behavior
-                //@   ensures i == 2;
-                public void m() {} ;
+                  //@ also private behavior
+                  //@   ensures i == 2;
+                  public void m() {} ;
                 }
                 """);
         addMockFile("$A/ttt/C.java",
@@ -3634,8 +3619,8 @@ public class racnew extends RacBase {
         addMockFile("$A/tt/I.java",
                 """
                 package tt; public interface I {
-                //@ ensures false;
-                public void m();
+                  //@ ensures false;
+                  public void m();
                 }
                 """);
         helpRacText("tt.A",
@@ -3679,9 +3664,9 @@ public class racnew extends RacBase {
         addMockFile("$A/tt/B.java",
                 """
                 package tt; public class B extends C {
-                //@ also requires kb == 2;
-                //@ ensures i == 2;
-                public void m(int kb) {} ;
+                  //@ also requires kb == 2;
+                  //@ ensures i == 2;
+                  public void m(int kb) {} ;
                 }
                 """);
         helpRacText("tt.A",
@@ -4246,17 +4231,19 @@ public class racnew extends RacBase {
                 package tt;
                 public class TestJava {
                   public static void main(String ... args) {
-                    //@ refining
-                    //@   returns true;
-                    //@   continues false;
-                    //@   breaks true;
-                    {}
+                    while (true) {
+                      //@ refining
+                      //@   returns true;
+                      //@   throws true;
+                      //@   continues false;
+                      //@   breaks true;
+                      {}
+                      break;
+                    }
                   }
                 }
                 """
-                ,"/tt/TestJava.java:5: warning: Not implemented for runtime assertion checking: returns clause", 11
-                ,"/tt/TestJava.java:6: warning: Not implemented for runtime assertion checking: continues clause", 11
-                ,"/tt/TestJava.java:7: warning: Not implemented for runtime assertion checking: breaks clause", 11
+                ,"/tt/TestJava.java:6: warning: Not implemented for runtime assertion checking: refining statement specification", 13
                 );
         
     }

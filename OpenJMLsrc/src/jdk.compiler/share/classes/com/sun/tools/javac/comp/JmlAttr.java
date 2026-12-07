@@ -336,7 +336,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         this.names = Names.instance(context);
         this.utils = Utils.instance(context);
         this.specs = JmlSpecs.instance(context);
-        this.jmlMaker = (JmlTree.Maker)super.make; // same as super.make
+        this.jmlMaker = JmlTree.Maker.fixedPosInstance(context); // Issue #905; shares its position with super.make
         //this.names = Names.instance(context);
         this.classReader = ClassReader.instance(context);
         this.jmltypes = (JmlTypes)super.types;  // same as super.types
@@ -1336,6 +1336,11 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     }
     
     protected void nonPureWarning(DiagnosticPosition pos, MethodSymbol msym) {
+        // The guards of choose and repeat statements must be spec_pure (#868)
+        if (jmlenv.currentClauseKind == ChooseClause.chooseStatement || jmlenv.currentClauseKind == ChooseClause.repeatStatement) {
+            nonPureError(pos, msym);
+            return;
+        }
         utils.warning(pos,"jml.non.pure.method",utils.qualifiedMethodSig(msym));
     }
    
@@ -2394,7 +2399,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
      * @return the AST node
      */
     protected JCVariableDecl makeVariableDecl(Name name, Type type, /*@Nullable*/ JCExpression init, int pos) {
-        JmlTree.Maker factory = JmlTree.Maker.instance(context);
+        JmlTree.Maker factory = JmlTree.Maker.fixedPosInstance(context);
         VarSymbol vsym = new VarSymbol(0, name, type, null);
         vsym.pos = pos;
         JCVariableDecl decl = factory.at(pos).VarDef(vsym,init);
@@ -4560,6 +4565,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 toRemove = null;
                 for (JmlMethodClause c: tree.clauses) {
                     jmlenv.currentClauseKind = c.clauseKind;
+                    jmlenv.currentClause = c;
                     c.accept(this);
                 }
                 if (toRemove != null) {
@@ -4976,12 +4982,79 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             if (tree.statementSpecs != null) {
                 Env<AttrContext> localEnv = localEnv(env,tree);
             	attribStat(tree.statementSpecs,localEnv);
+            	checkBlockExitClauses(tree.statementSpecs);
+            	if (utils.rac) utils.notImplemented(tree.statementSpecs, "refining statement specification"); // cf. #867
             }
+            checkNoYieldExit(tree);
         } finally {
             isRefining = saved;
         }
         jmlenv = jmlenv.pop();
         jmlresolve.setAllowJML(prevAllowJML);
+    }
+    
+    /** The keyword of the current clause as written in the source, if known, else its canonical keyword */
+    public String currentClauseKeyword() {
+        var c = jmlenv.currentClause;
+        return c != null && c.clauseKind == jmlenv.currentClauseKind ? c.keyword : jmlenv.currentClauseKind.keyword();
+    }
+    
+    /** Checks the returns, throws (signals), breaks and continues clauses of a refining specification (cf. #867):
+     * normal_behavior allows none of them, exceptional_behavior only throws; at most one returns and one throws clause per case, and one breaks and one continues
+     * clause per target. Under ESC, reports these clauses as not implemented. */
+    protected void checkBlockExitClauses(JmlMethodSpecs specs) {
+        for (JmlSpecificationCase c: specs.cases) checkBlockExitClauses(c.clauses, c.token, new java.util.HashMap<>());
+    }
+    
+    // 'behavior' is the case's behavior keyword (null if lightweight);
+    // 'seen' maps a clause kind (with its target, for breaks and continues) to the first such clause on this path
+    private void checkBlockExitClauses(List<JmlMethodClause> clauses, IJmlClauseKind behavior, java.util.Map<Object,JmlMethodClause> seen) {
+        for (JmlMethodClause cl: clauses) {
+            var kind = cl.clauseKind;
+            if (cl instanceof JmlMethodClauseGroup g) {
+                for (JmlSpecificationCase c: g.cases) {
+                    checkBlockExitClauses(c.clauses, behavior, new java.util.HashMap<>(seen)); // nested cases have no keyword of their own
+                }
+                continue;
+            }
+            Object key;
+            if (kind == returnsClauseKind || kind == signalsClauseKind) {
+                key = kind;
+            } else if (kind == breaksClauseKind || kind == continuesClauseKind) {
+                var target = ((JmlMethodClauseExpr)cl).target;
+                if (target == null) continue; // error already reported
+                key = java.util.List.of(kind, target);
+            } else {
+                continue;
+            }
+            boolean allowed = behavior == null || behavior == behaviorClause
+                    || (kind == signalsClauseKind && behavior == exceptionalBehaviorClause);
+            if (!allowed) {
+                utils.error(cl, "jml.message", "A " + cl.keyword + " clause is not permitted in a " + behavior.keyword() + " specification case");
+                continue;
+            }
+            if (utils.esc) utils.notImplemented(cl, cl.keyword + " clause in a refining specification");
+            if (seen.putIfAbsent(key, cl) != null) {
+                utils.error(cl, "jml.message", "A refining specification case may have at most one " + cl.keyword + " clause"
+                        + (key instanceof java.util.List ? " for each target" : ""));
+            }
+        }
+    }
+    
+    /** A yield that leaves a refining statement is not supported (#1182). */
+    protected void checkNoYieldExit(JmlStatementSpec tree) {
+        new org.jmlspecs.openjml.visitors.JmlTreeScanner() {
+            java.util.Set<JCTree> inner = new java.util.HashSet<>();
+            @Override public void visitSwitchExpression(JCSwitchExpression t) { inner.add(t); super.visitSwitchExpression(t); }
+            @Override public void visitYield(JCYield t) {
+                if (t.target != null && !inner.contains(t.target)) {
+                    utils.error(t, "jml.message", "A yield statement may not leave a refining statement");
+                }
+                super.visitYield(t);
+            }
+            @Override public void visitLambda(JCLambda t) {}
+            @Override public void visitClassDef(JCClassDecl t) {}
+        }.scan(tree.statements);
     }
     
     /** This handles JML declarations (method and ghost fields, methods, types) */
@@ -6906,7 +6979,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         annotationPackageName = names.fromString(Strings.jmlAnnotationPackage);
         Name n = names.fromString("jdk.compiler");
         Symbol.ModuleSymbol mod = syms.unnamedModule;
-        for (IJmlClauseKind kk: Extensions.allKinds.values()) {
+        for (IJmlClauseKind kk: Extensions.kinds()) {
             if (!(kk instanceof ModifierKind)) continue;
             ModifierKind k = (ModifierKind)kk;
             ClassSymbol sym = syms.enterClass(mod, names.fromString(k.fullAnnotation));
@@ -7938,9 +8011,157 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         for (JCExpression st: that.storerefs) attribExpr(st,env);
     }
 
-    // This is the model program choose, not the quanitifier
+    /** The choose and repeat statements (not the \choose quantifier). Guards are pure boolean
+     *  expressions; each action is a ghost statement in its own scope (#868). */
     public void visitJmlChoose(JmlChoose that) {
-        // FIXME - fill in
+        boolean isRepeat = that.clauseType == ChooseClause.repeatStatement;
+        if (isRepeat) {
+            // As in visitJmlWhileLoop
+            loopStack.add(0,treeutils.makeIdent(that.pos, "loopIndex_" + (++loopIndexCount), syms.intType));
+            saveEnvForLabel(names.fromString(Strings.loopinitLabelBuiltin), env.dup(that, env.info.dupUnshared()));
+            saveEnvForLabel(names.fromString(Strings.loopbodyLabelBuiltin), env);
+            attribLoopSpecs(that.loopSpecs, env);
+        }
+        boolean prevAllowJML = jmlresolve.setAllowJML(true);
+        jmlenv = jmlenv.pushCopy();
+        jmlenv.currentClauseKind = that.clauseType;
+        try {
+            for (var item: that.orBlocks) {
+                if (item.guard != null) {
+                    jmlenv = jmlenv.pushCopy();
+                    jmlenv.inPureEnvironment = true;
+                    attribExpr(item.guard, env, syms.booleanType);
+                    jmlenv = jmlenv.pop();
+                }
+                attribChooseAction(that, item.action);
+            }
+            if (that.elseBlock != null) attribChooseAction(that, that.elseBlock);
+        } finally {
+            jmlenv = jmlenv.pop();
+            jmlresolve.setAllowJML(prevAllowJML);
+            if (isRepeat) {
+                popLabelEnv(names.fromString(Strings.loopbodyLabelBuiltin));
+                popLabelEnv(names.fromString(Strings.loopinitLabelBuiltin));
+                loopStack.remove(0);
+            }
+        }
+        result = null;
+    }
+
+    private void attribChooseAction(JmlChoose that, JCStatement action) {
+        Env<AttrContext> localEnv = env.dup(that, env.info.dup(env.info.scope.dup()));
+        jmlenv = jmlenv.pushCopy();
+        jmlenv.inPureEnvironment = false;
+        try {
+            attribStat(action, localEnv);
+        } finally {
+            jmlenv = jmlenv.pop();
+            localEnv.info.scope.leave();
+        }
+        new ChooseEffectsChecker(that.keyword).scan(action);
+    }
+
+    /** Reports effects not allowed in a choose or repeat action: assignments to non-ghost
+     *  variables, return and throw. A call of a non-pure method or constructor gets a warning,
+     *  since checking that its effects are only on ghost memory is not implemented (#1183).
+     *  Nested choose statements are checked when they are attributed. */
+    private class ChooseEffectsChecker extends JmlTreeScanner {
+        final String keyword;
+        ChooseEffectsChecker(String keyword) { this.keyword = keyword; }
+
+        void checkTarget(JCExpression lhs) {
+            lhs = TreeInfo.skipParens(lhs);
+            if (TreeInfo.symbol(lhs) == null) return; // already an attribution error
+            if (!isGhost(lhs)) utils.error(lhs, "jml.message", "Only ghost variables may be assigned in a " + keyword + " statement");
+        }
+
+        @Override public void visitJmlChoose(JmlChoose tree) {}
+        @Override public void visitClassDef(JCClassDecl tree) {}
+        @Override public void visitLambda(JCLambda tree) {}
+
+        @Override public void visitJmlStatement(JmlStatement tree) {
+            // A set statement checks its own target
+            if (tree.statement instanceof JCExpressionStatement es) {
+                if (es.expr instanceof JCAssign a) { scan(a.rhs); return; }
+                if (es.expr instanceof JCAssignOp a) { scan(a.rhs); return; }
+            }
+            super.visitJmlStatement(tree);
+        }
+
+        @Override public void visitAssign(JCAssign tree) { checkTarget(tree.lhs); super.visitAssign(tree); }
+        @Override public void visitAssignop(JCAssignOp tree) { checkTarget(tree.lhs); super.visitAssignop(tree); }
+        @Override public void visitUnary(JCUnary tree) {
+            switch (tree.getTag()) {
+                case PREINC, POSTINC, PREDEC, POSTDEC -> checkTarget(tree.arg);
+                default -> {}
+            }
+            super.visitUnary(tree);
+        }
+
+        @Override public void visitApply(JCMethodInvocation tree) {
+            if (TreeInfo.symbol(tree.meth) instanceof MethodSymbol msym && !isPureMethod(msym)) {
+                utils.warning(tree, "jml.message", "Not yet implemented: checking that a non-pure method called in a " + keyword + " statement has only ghost side effects: " + msym.owner + "." + msym);
+            }
+            super.visitApply(tree);
+        }
+
+        @Override public void visitNewClass(JCNewClass tree) {
+            if (tree.constructor instanceof MethodSymbol msym && !isPureMethod(msym)) {
+                utils.warning(tree, "jml.message", "Not yet implemented: checking that a non-pure constructor called in a " + keyword + " statement has only ghost side effects: " + msym.owner + "." + msym);
+            }
+            scan(tree.encl);
+            scan(tree.args);
+        }
+
+        @Override public void visitReturn(JCReturn tree) {
+            utils.error(tree, "jml.message", "A return statement is not allowed in a " + keyword + " statement");
+        }
+
+        @Override public void visitThrow(JCThrow tree) {
+            utils.error(tree, "jml.message", "A throw statement is not allowed in a " + keyword + " statement");
+        }
+    }
+
+    @Override
+    public void visitBreak(JCBreak tree) {
+        if (!chooseJumpTarget(tree, tree.label)) super.visitBreak(tree);
+    }
+
+    @Override
+    public void visitContinue(JCContinue tree) {
+        if (!chooseJumpTarget(tree, tree.label)) super.visitContinue(tree);
+    }
+
+    /** Sets the target of a break or continue that is within a choose or repeat statement:
+     *  the jump may only end or repeat the innermost repeat statement, or stay within the action.
+     *  Returns false if the jump is not within a choose or repeat, or stays within the action,
+     *  so that Java resolves it. */
+    private boolean chooseJumpTarget(JCTree jump, Name label) {
+        JmlChoose firstChoose = null;
+        for (Env<AttrContext> e = env; e != null; e = e.next) {
+            JCTree t = e.tree;
+            if (t instanceof JmlChoose ch) {
+                if (label == null && ch.clauseType == ChooseClause.repeatStatement) {
+                    if (jump instanceof JCBreak b) b.target = ch; else ((JCContinue)jump).target = ch;
+                    result = null;
+                    return true;
+                }
+                if (firstChoose == null) firstChoose = ch;
+                continue;
+            }
+            boolean stop = switch (t.getTag()) {
+                case LABELLED -> ((JCLabeledStatement)t).label == label;
+                case DOLOOP, WHILELOOP, FORLOOP, FOREACHLOOP -> label == null;
+                case SWITCH -> label == null && jump instanceof JCBreak;
+                case LAMBDA, METHODDEF, CLASSDEF -> true;
+                default -> false;
+            };
+            if (stop) break;
+        }
+        if (firstChoose == null) return false;
+        utils.error(jump, "jml.message", "A break or continue statement may not exit a " + firstChoose.keyword + " statement");
+        result = null;
+        return true;
     }
 
 //    public void visitJmlClassDecl(JmlClassDecl that) {
@@ -8037,7 +8258,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         // Add inferred/default clauses
         var cspec = specs.get(csym);
         JCExpression[] initclauses = new JCExpression[5];
-        var M = JmlTree.Maker.instance(context);
+        var M = JmlTree.Maker.fixedPosInstance(context);
         var parent = csym;
 //        for (var parent: utils.parents(csym, true)) {
             for (var sym: parent.getEnclosedElements()) {
@@ -8051,7 +8272,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
 //                if (access == Flags.PRIVATE && sym != csym) continue;
                 var literal = treeutils.makeLit(Position.NOPOS, vsym.type, o);
                 if (vsym.type == syms.booleanType && o instanceof Integer i) literal = treeutils.makeBooleanLiteral(Position.NOPOS, 0 != (int)i);
-                JCBinary e = treeutils.makeEquality(Position.NOPOS, M.Ident(vsym), literal); // FIXME - should put in positions
+                JCBinary e = treeutils.makeEquality(Position.NOPOS, M.at(Position.NOPOS).Ident(vsym), literal); // FIXME - should put in positions
                 e.lhs.type = vsym.type;
                 e.type = syms.booleanType;
                 int k = access;
@@ -8064,6 +8285,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
 //        }
         var id = org.jmlspecs.openjml.ext.TypeExprClauseExtension.invariantID;
         var kind = org.jmlspecs.openjml.ext.TypeExprClauseExtension.invariantClause;
+        M.at(Position.NOPOS); // inferred clauses have no source position (#905)
         if (initclauses[Flags.PUBLIC] != null) {
             var cl = M.JmlTypeClauseExpr(M.Modifiers(Flags.PUBLIC|Flags.FINAL), id, kind, initclauses[Flags.PUBLIC]);
             cspec.clauses.add(cl);
@@ -8147,6 +8369,20 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         return change ? ntypes.toList() : args;
     }
 
+    /** The resource declarations of the try statements being attributed */
+    protected Set<JCVariableDecl> resourceDecls = new HashSet<>();
+
+    @Override
+    public void visitTry(JCTry tree) {
+        List<JCVariableDecl> added = List.nil();
+        for (JCTree r: tree.resources) if (r instanceof JCVariableDecl d && resourceDecls.add(d)) added = added.prepend(d);
+        try {
+            super.visitTry(tree);
+        } finally {
+            for (JCVariableDecl d: added) resourceDecls.remove(d);
+        }
+    }
+
     // FIXME - is this only ghost declarations
     // and don't the modifiers get checked twice - does the super.visitVarDef actually work?
     /** Attributes a variable declared within a JML spec - that is a ghost
@@ -8173,7 +8409,9 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         }
         JavaFileObject prevSource = null;
         boolean isReplacementType = that.jmltype;
-        boolean prev = ((JmlResolve)rs).setAllowJML(Utils.isJML(that.mods) || isReplacementType);
+        // A \let binding is already in a JML context: leave JML names visible (#1101)
+        boolean prev = jmlenv.inExpressionScope ? ((JmlResolve)rs).allowJML()
+                : ((JmlResolve)rs).setAllowJML(Utils.isJML(that.mods) || isReplacementType);
         try {
             if (that.source() != null) prevSource = log.useSource(that.source());
 
@@ -8241,7 +8479,9 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             // We do the checking of in and maps clauses after all fields and methods have been attributed
             //if (fspecs != null) for (JmlTypeClause spec:  fspecs.list) spec.accept(this);
 
-            ModifierKind nullness = specs.defaultNullity(enclosingClassEnv.enclClass.sym);
+            // Resource variables are nullable by default: Java permits a null resource, which is not closed (#489)
+            ModifierKind nullness = !resourceDecls.contains(that) ? specs.defaultNullity(enclosingClassEnv.enclClass.sym)
+                    : utils.hasModOrAnn((JmlModifiers)that.mods, Modifiers.NON_NULL) ? Modifiers.NON_NULL : Modifiers.NULLABLE;
             if (!that.type.isPrimitive()) {
 //                if (that.name.toString().equals("oooo")) System.out.println("OOOO " + that.type + " :: " + that.type.isAnnotated() + " $$ " + that.type.getAnnotationMirrors() + " $$ " + that.type.getClass()
 //                + " " + ((Type.ArrayType)that.type).elemtype + " " + ((Type.ArrayType)that.type).elemtype.getClass());
@@ -9111,7 +9351,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         if (utils.rac) return;
         JmlTypeClauseInitializer tci = tspecs.staticInitializerSpec;
         if (tci == null || tci.specs == null) return;
-        var M = JmlTree.Maker.instance(context);
+        var M = JmlTree.Maker.fixedPosInstance(context);
         // Static fields an explicit invariant already pins with a conjunct 'field == e' (or 'e == field'), where field
         // may also be a path of final instance fields, model or not, from the static field (ZERO.seconds == 0); facts
         // about them are not inferred
@@ -9409,6 +9649,10 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         //@ nullable
         public JmlMethodDecl enclosingMethodDecl = null;
         
+        /** The method spec clause being attributed, for its keyword as written (e.g. throws or signals) */
+        //@ nullable
+        public JmlMethodClause currentClause = null;
+        
     	public JmlEnv() {
     		previous = null;
     		currentLabel = null;
@@ -9427,6 +9671,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     		currentLabel = e.currentLabel;
     		currentOldLabel = e.currentOldLabel;
     		currentClauseKind = e.currentClauseKind;
+    		currentClause = e.currentClause;
     		inPureEnvironment = e.inPureEnvironment;
     		inExpressionScope = e.inExpressionScope;
     		inRefinementSpec = e.inRefinementSpec;

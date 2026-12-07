@@ -129,6 +129,9 @@ public class Main {
      * @throws Throwable if the main method throws an exception
      */
     public static void main(String... args) throws Throwable {
+        if (System.getenv("NOJML") == null) { // OPENJML -- this launcher compiles as plain javac; cf Issue 1140
+            System.err.println("warning: You are running the openjml executable using a pure java entry point; recommend running 'openjml' instead.");
+        }
         try {
             new Main(System.err)
                     .checkSecurityManager()

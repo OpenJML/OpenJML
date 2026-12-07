@@ -65,4 +65,7 @@ Starting proof of java.time.Duration.hashCode() with prover !!!!
 Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.time.Duration.hashCode() with prover !!!! - no warnings
+Starting proof of java.time.Duration.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.time.Duration.<clinit>() with prover !!!! - no warnings
 Completed proving methods in java.time.Duration

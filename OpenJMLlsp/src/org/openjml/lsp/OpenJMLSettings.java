@@ -226,7 +226,10 @@ public class OpenJMLSettings {
         StringBuilder sb = new StringBuilder();
         for (String part : parts) {
             if (!part.contains("$")) {
-                if (!part.isBlank()) { if (sb.length() > 0) sb.append(sep); sb.append(part); }
+                if (!part.isBlank()) {
+                    if (sb.length() > 0) sb.append(sep);
+                    sb.append(part);
+                }
                 continue;
             }
             String expanded = VAR.matcher(part).replaceAll(mr -> {
@@ -238,7 +241,10 @@ public class OpenJMLSettings {
                         + " in path \"" + s + "\" — omitted.");
                 return "";
             });
-            if (!expanded.isBlank()) { if (sb.length() > 0) sb.append(sep); sb.append(expanded); }
+            if (!expanded.isBlank()) {
+                if (sb.length() > 0) sb.append(sep);
+                sb.append(expanded);
+            }
         }
         return sb.toString();
     }

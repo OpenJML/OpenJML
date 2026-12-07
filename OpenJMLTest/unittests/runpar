@@ -2,7 +2,7 @@
 
 ## This script runs all the unittests, running each testsuite (with all of its testcases) sequentially,
 ## but executing various testsuites concurrently. The number of concurrent jobs can be set by
-## executing the script as 'JOBS=n ./runpar' for a particular number 'n' (default is 5)
+## executing the script as 'JOBS=n ./runpar' for a particular number 'n' (default is 8)
 ## If there are command-line arguments, they must be a list of
 ## specific testsuites to run. If the number of permitted JOBS is 0, then the testsuites are run
 ## sequentially, without spawning any subprocesses.
@@ -11,10 +11,12 @@
 
 ## If the environmental variable COV is set, then coverage measurements are reported
 
-trap ctrl_c INT
+## On Ctrl-C or kill, stop the whole process group: the testsuites run as background jobs, which ignore SIGINT
+trap abort INT TERM HUP
 
-function ctrl_c() {
-    rm -f the.jml.lock unittestframework
+function abort() {
+    trap '' INT TERM HUP
+    kill -TERM 0
 #    echo $$ `ps | egrep '(unittests|summary|runtests)' | grep -v grep | awk '{ print $1}'`
 #    kill  $$ `ps | egrep '(unittests|summary|runtests)' | grep -v grep | awk '{ print $1}'`
 #    sleep 1
@@ -26,16 +28,17 @@ function ctrl_c() {
 }
 
 # No idle sleep while this script is running
-command -v caffeinate >/dev/null && { caffeinate -i -w $$ & }
+## (disowned, so that the running-job count below sees only testsuites)
+command -v caffeinate >/dev/null && { caffeinate -i -w $$ & disown; }
 
 echo START `date`
 cd "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
-rm -f the.jml.lock unittestframework
+rm -f unittestframework
 
 shopt -s expand_aliases
 
 if [ -z "$JOBS" ]; then
-    numjobs=5
+    numjobs=8
 else
     numjobs=$JOBS
 fi
@@ -123,6 +126,8 @@ SELFTESTERR=0
 if [ -n "$FULLRUN" ]; then
     if ./runner-selftest > runner-selftest.out 2>&1 ; then echo "runner-selftest: OK"
     else echo "runner-selftest FAILED (see unittests/runner-selftest.out)"; SELFTESTERR=1; fi
+    if ./harness-selftest > harness-selftest.out 2>&1 ; then echo "harness-selftest: OK"
+    else echo "harness-selftest FAILED (see unittests/harness-selftest.out)"; SELFTESTERR=1; fi
 fi
 set -o pipefail
 echo MID `date`

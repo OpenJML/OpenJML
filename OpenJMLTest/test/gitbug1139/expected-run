@@ -1,0 +1,7 @@
+OUT:
+test/gitbug1139/A.java:74: verify: JML shift amount is out of expected range
+        int x = k >> n; // reported: n may be 32
+                  ^
+END
+
+ERR:

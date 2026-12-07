@@ -1,0 +1,20 @@
+Proving methods in A
+Starting proof of A.A() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.A() with prover !!!! - no warnings
+Starting proof of A.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.m() with prover !!!! - no warnings
+Proving methods in A.M
+Starting proof of A.M.M() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.M.M() with prover !!!! - no warnings
+Starting proof of A.M.g(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.M.g(int) with prover !!!! - no warnings
+Completed proving methods in A.M
+Completed proving methods in A

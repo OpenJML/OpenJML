@@ -32,8 +32,8 @@ public class JmlOperators extends Operators {
 
     public OperatorSymbol resolveBinary(DiagnosticPosition pos, JCTree.Tag tag, Type op1, Type op2) {
         JmlTypes jtype = JmlTypes.instance(context);
-        boolean b1 = com.sun.tools.javac.code.JmlTypes.instance(context).isJmlType(op1);
-        boolean b2 = com.sun.tools.javac.code.JmlTypes.instance(context).isJmlType(op2);
+        boolean b1 = jtype.isJmlTypeWithOps(op1); // OPENJML -- cf Issue 848
+        boolean b2 = jtype.isJmlTypeWithOps(op2); // OPENJML -- cf Issue 848
         var REAL = JmlPrimitiveTypes.realTypeKind.getType(context);
         var BIGINT = JmlPrimitiveTypes.bigintTypeKind.getSymbol(context);
 
@@ -49,7 +49,7 @@ public class JmlOperators extends Operators {
                 if (jtype.isAnyNumeric(op1)) op1 = op2; // allow conversion
             }
         }
-        if ((b1 || jtype.isJmlType(op1)) || (b2 || jtype.isJmlType(op2))) {
+        if (b1 || b2) {
             Name opName = operatorName(tag);
             Type eop1 = jtype.erasure(op1);
             Type eop2 = jtype.erasure(op2);
@@ -89,7 +89,7 @@ public class JmlOperators extends Operators {
     
     public OperatorSymbol resolveUnary(DiagnosticPosition pos, JCTree.Tag tag, Type op) {
     	JmlTypes jtype = JmlTypes.instance(context);
-    	if (jtype.isJmlType(op)) {
+    	if (jtype.isJmlTypeWithOps(op)) { // cf Issue 848
     		Name opName = operatorName(tag);
     		for (var s: syms.predefClass.members().getSymbolsByName(opName, s -> s instanceof OperatorSymbol)) {
     			OperatorSymbol ops = (OperatorSymbol)s;

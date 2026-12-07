@@ -1,0 +1,99 @@
+#! /bin/bash
+
+## Checks the test scripts' locking and abort handling (Issue #851), using copies of compile-framework and
+## runpar in a temporary directory, with stubs for make and run-summary. Needs no OpenJML build.
+## Exits 0, printing OK, if all checks pass.
+
+R=$(cd "$(dirname "$0")" && pwd -P)
+T=$(mktemp -d "${TMPDIR:-/tmp}/harness-selftest.XXXXXX")
+## Job control: background jobs get their own process group and, unlike in a plain script, do not ignore SIGINT
+set -m
+ERR=0
+fail() { echo "harness-selftest: $1"; ERR=1; }
+
+## Waits up to $2 seconds for process $1 to end; returns 1 if it is still running
+waitfor() {
+    local i=0
+    while kill -0 "$1" 2>/dev/null; do
+        [ $i -ge $(( $2 * 10 )) ] && return 1
+        sleep 0.1; i=$(( i + 1 ))
+    done
+}
+
+## Stub make: -q reports the state file (1 = out of date); a 'flip' file makes the next -q also mark the
+## framework up to date, as if another process compiled it just after this check. A compile marks it up to date.
+mkdir "$T/bin"
+cat > "$T/bin/make" <<'EOF'
+#! /bin/bash
+echo "$*" >> make.log
+if [ "$1" = -q ]; then
+    s=$(cat state)
+    if [ -f flip ]; then rm flip; echo 0 > state; fi
+    exit $s
+fi
+echo 0 > state
+EOF
+chmod +x "$T/bin/make"
+export PATH="$T/bin:$PATH"
+
+## Fresh copy of compile-framework in directory $1, with the framework out of date
+setup() {
+    rm -rf "$1"; mkdir "$1"; cp "$R/compile-framework" "$1/"
+    echo 1 > "$1/state"; touch "$1/unittestframework"
+}
+
+## 1. Another process compiles between the up-to-date check and taking the lock: no second compile
+D="$T/race"; setup "$D"; touch "$D/flip"
+"$D/compile-framework" > "$D/out" 2>&1 &
+p=$!
+if ! waitfor $p 10; then fail "race: compile-framework did not finish"; kill $p; fi
+if grep -qv '^-q' "$D/make.log"; then fail "race: recompiled a framework another process had just compiled"; fi
+
+## 2. A lock left by a process that no longer exists does not block forever
+D="$T/stale"; setup "$D"
+sleep 0 & dead=$!; wait $dead
+echo $dead > "$D/the.jml.lock"
+"$D/compile-framework" > "$D/out" 2>&1 &
+p=$!
+if ! waitfor $p 10; then fail "stale: waits forever on a lock whose owner is gone"; kill $p; fi
+if ! grep -qx 'unittestframework' "$D/make.log"; then fail "stale: did not compile"; fi
+if [ -e "$D/the.jml.lock" ]; then fail "stale: lock left behind"; fi
+
+## 3. Ctrl-C on a process waiting for the lock leaves the owner's lock and the stamp alone
+D="$T/abort"; setup "$D"
+sleep 60 & owner=$!
+echo $owner > "$D/the.jml.lock"
+"$D/compile-framework" > "$D/out" 2>&1 &
+p=$!
+sleep 1
+kill -INT -$p
+if ! waitfor $p 10; then fail "abort: waiter did not stop on SIGINT"; kill $p; fi
+if [ ! -e "$D/the.jml.lock" ]; then fail "abort: an aborted waiter removed another process's lock"; fi
+if [ ! -e "$D/unittestframework" ]; then fail "abort: an aborted waiter removed the framework stamp"; fi
+{ kill $owner; wait $owner; } 2> /dev/null
+
+## 4. Ctrl-C (SIGINT to the process group) on runpar also stops the testsuites it started
+D="$T/runpar"; mkdir "$D"; cp "$R/runpar" "$D/"
+echo 0 > "$D/state"
+cat > "$D/run-summary" <<'EOF'
+#! /bin/bash
+sleep 120 &
+echo $$ $! >> pids
+wait
+EOF
+chmod +x "$D/run-summary"
+( cd "$D"; JOBS=2 ./runpar suiteA suiteB > out 2>&1 ) &
+p=$!
+i=0
+while [ $(cat "$D/pids" 2>/dev/null | wc -w) -lt 4 ] && [ $i -lt 100 ]; do sleep 0.1; i=$(( i + 1 )); done
+kill -INT -$p 2> /dev/null
+if ! waitfor $p 10; then fail "runpar: did not stop on SIGINT"; kill -TERM -$p; fi
+sleep 0.5
+left=""
+for q in $(cat "$D/pids" 2>/dev/null); do kill -0 $q 2>/dev/null && left="$left $q"; done
+if [ -n "$left" ]; then fail "runpar: processes still running after Ctrl-C:$left"; kill $left 2>/dev/null; fi
+if [ $(cat "$D/pids" 2>/dev/null | wc -w) -ne 4 ]; then fail "runpar: stub testsuites did not start"; fi
+
+rm -rf "$T"
+if [ $ERR -eq 0 ]; then echo "harness-selftest: OK"; fi
+exit $ERR

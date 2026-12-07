@@ -251,7 +251,7 @@ public class WorkspaceSymbolTest {
     /**
      * The URIs stored in the nav declaration index must be readable file paths
      * (verifies the URI format used by runCheckDir is compatible with
-     * {@code URI.create(uri).getPath()}).
+     * {@code CheckRunner.uriToPath}).
      */
     @Test
     public void testDeclarationUrisAreReadable() {
@@ -262,7 +262,7 @@ public class WorkspaceSymbolTest {
             String name = sym.name.toString();
             if (name.isEmpty() || name.startsWith("<")) return;
             try {
-                String path = java.net.URI.create(loc.uri()).getPath();
+                String path = org.openjml.lsp.CheckRunner.uriToPath(loc.uri());
                 if (path == null) {
                     System.err.println("[WorkspaceSymbolTest] null path for URI: " + loc.uri());
                     allReadable[0] = false;

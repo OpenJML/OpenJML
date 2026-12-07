@@ -78,7 +78,7 @@ public class TestInteger {
     }
 
     public static void compare() {
-        //@ assert Integer.compare(3, 5) == -1 && Integer.compare(5, 5) == 0 && Integer.compare(Integer.MAX_VALUE, -1) == 1;
-        //@ assert Long.compare(-1L, Long.MIN_VALUE) == 1 && Long.compare(0L, 0L) == 0;
+        //@ check Integer.compare(3, 5) == -1 && Integer.compare(5, 5) == 0 && Integer.compare(Integer.MAX_VALUE, -1) == 1;
+        //@ check Long.compare(-1L, Long.MIN_VALUE) == 1 && Long.compare(0L, 0L) == 0;
     }
 }

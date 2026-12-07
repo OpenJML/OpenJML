@@ -150,6 +150,11 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug969b() {
         helpEscSimple();
     }
+
+    @Test
+    public void gitbug1162() {
+        helpEscSimple();
+    }
     
     @Test
     public void gitbug971() {
@@ -508,5 +513,112 @@ public class escfiles3 extends EscBaseFiles {
     @Test
     public void gitbug774f() {
         helpEscSimple("--spec-math=safe");
+    }
+
+    // z3-4.10.2 answers 'unknown' with an internal error as reason, and a model that is no counterexample (#870)
+    @Test
+    public void gitbug870() {
+        helpEscSimple("--prover=z3-4.10.2", "--check-feasibility=none");
+    }
+
+    // A conditional or short-circuit expression inside \old in a postcondition (#1095)
+    @Test
+    public void gitbug1095() {
+        helpEscSimple("--check-feasibility=none");
+    }
+
+    // <clinit> diagnostics name the .java when the static_initializer clause is in a .jml (#1192)
+    @Test
+    public void gitbug1192() {
+        helpEscSimple();
+    }
+
+    // With --check-feasibility=all, the implicit return and program exit of an infeasible method are at its closing brace (#1194)
+    @Test
+    public void gitbug1194() {
+        helpEscSimple("--check-feasibility=all");
+    }
+
+    // \real 0.0 and -0.0 are equal (#1189)
+    @Test
+    public void gitbug1189() {
+        helpEscSimple();
+    }
+
+    // A non-public library class with a .jml: the access error is reported, nothing crashes (#1142)
+    @Test
+    public void gitbug1142() {
+        helpEscSimple();
+    }
+
+    // Shifts mask the distance and wrap, as Java does; safe math reports an out-of-range distance (#1139)
+    @Test
+    public void gitbug1139() {
+        helpEscSimple();
+    }
+
+    // Keywords from extension classes once missing from the fallback list: recommends, <==>, ==> (#1176)
+    @Test
+    public void gitbug1176() {
+        helpEscSimple();
+    }
+
+    // An escaping Error is not constrained by JML: no signals_only or exit-invariant failures (#1191)
+    @Test
+    public void gitbug1191() {
+        helpEscSimple();
+    }
+
+    // Generic method call as a statement, T fixed by a Class<T> argument, lambda argument (#1169)
+    @Test
+    public void gitbug1169() {
+        helpEscSimple();
+    }
+
+    // .jml result types that use the method's own type parameters match the source class (#1136)
+    @Test
+    public void gitbug1136() {
+        helpEscSimple();
+    }
+    // Enum axioms for an enum known only from its class file (#1126)
+    @Test
+    public void gitbug1126_binaryEnum() {
+        helpEscSimple();
+    }
+
+    // Enum ordinals follow the .java even when the .jml declares only some constants (#1126)
+    @Test
+    public void gitbug1126_partialJml() {
+        helpEscSimple();
+    }
+
+    // values() returns a new array on each call (#1126)
+    @Test
+    public void gitbug1126_values() {
+        helpEscSimple();
+    }
+
+    // Enum axioms use java.lang.Enum's name and ordinal, not fields the enum declares (#1127)
+    @Test
+    public void gitbug1127_enumFields() {
+        helpEscSimple();
+    }
+
+    // No warnings about an omitted private field 'name' of a binary enum's .jml (#1127)
+    @Test
+    public void gitbug1127_binaryEnumJml() {
+        helpEscSimple("--specs-path", "test/gitbug1127_binaryEnumJml/specs");
+    }
+
+    // System.setProperty: NullPointerException for a null key or value, IllegalArgumentException for an empty key (#1206)
+    @Test
+    public void gitbug1206() {
+        helpEscSimple();
+    }
+
+    // A failed precondition of a call in an inlined model program is reported in the model program's file (#1206)
+    @Test
+    public void gitbug1206pos() {
+        helpEscSimple("--specs-path", "test/gitbug1206pos/specs");
     }
 }

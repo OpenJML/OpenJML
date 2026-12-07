@@ -122,8 +122,10 @@ jar: compile $(VERSION_PROPS)
 	       -C $(CLASSES) .
 
 ## Build the VS Code extension .vsix package.
+## npm ci installs exactly the versions in package-lock.json (use npm install only to update dependencies).
+## npm version leaves the lockfile unchanged when the version bump updated package.json and package-lock.json.
 vsix:
-	cd $(VSIX_DIR) && npm install
+	cd $(VSIX_DIR) && npm ci
 	cd $(VSIX_DIR) && npm version $(VSIX_VERSION) --no-git-tag-version --allow-same-version
 	cd $(VSIX_DIR) && ./node_modules/.bin/vsce package --no-yarn --out $(VSIX_NAME)
 

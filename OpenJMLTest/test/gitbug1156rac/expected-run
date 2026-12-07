@@ -1,0 +1,25 @@
+OUT:
+test/gitbug1156rac/R.java:26: verify: JML assumed invariant is false on entering method S.S()
+    public S() { made = true; v = 1; }
+           ^
+test/gitbug1156rac/R.java:22: verify: Associated declaration: test/gitbug1156rac/R.java:26:
+    //@ public static invariant K != null && K.v == 1;
+                      ^
+test/gitbug1156rac/R.java:26: verify: JML invariant is false on leaving method S.S()
+    public S() { made = true; v = 1; }
+           ^
+test/gitbug1156rac/R.java:22: verify: Associated declaration: test/gitbug1156rac/R.java:26:
+    //@ public static invariant K != null && K.v == 1;
+                      ^
+test/gitbug1156rac/R.java:21: verify: JML non-null field is null
+    public static final S K = new S();
+                          ^
+test/gitbug1156rac/R.java:26: verify: JML invariant is false on leaving method S.S() (field K)
+    public S() { made = true; v = 1; }
+           ^
+test/gitbug1156rac/R.java:22: verify: Associated declaration: test/gitbug1156rac/R.java:26:
+    //@ public static invariant K != null && K.v == 1;
+                      ^
+3 0 1
+
+ERR:

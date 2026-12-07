@@ -12,15 +12,15 @@ public class TestUnsupportedTemporalTypeException {
 
     public static void construct() {
         UnsupportedTemporalTypeException e = new UnsupportedTemporalTypeException("unsupported");
-        //@ assert e.getMessage() == "unsupported";
-        //@ assert e.getCause() == null;
+        //@ check e.getMessage() == "unsupported";
+        //@ check e.getCause() == null;
         DateTimeException d = e;
     }
 
     public static void withCause() {
         IllegalStateException c = new IllegalStateException();
         UnsupportedTemporalTypeException e = new UnsupportedTemporalTypeException("u", c);
-        //@ assert e.getMessage() == "u";
-        //@ assert e.getCause() == c;
+        //@ check e.getMessage() == "u";
+        //@ check e.getCause() == c;
     }
 }

@@ -1,0 +1,6 @@
+OUT:
+get0 3
+java.version true
+getProperty b d
+
+ERR:

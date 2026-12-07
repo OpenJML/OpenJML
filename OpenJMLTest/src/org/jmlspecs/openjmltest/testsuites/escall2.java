@@ -68,10 +68,10 @@ public class escall2 extends EscBase {
                 """
                 ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:32:) in method m2", 8
                 ,"/tt/TestJava.java:32: verify: Associated declaration: /tt/TestJava.java:8:", 14
-                ,"/tt/TestJava.java:8: verify: Precondition conjunct is false: _JML__tmp`7 != null", 9
+                ,"/tt/TestJava.java:8: verify: Precondition conjunct is false: s != null", 9
                 ,"/tt/TestJava.java:26: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:32:) in method m8", 8
                 ,"/tt/TestJava.java:32: verify: Associated declaration: /tt/TestJava.java:26:", 14
-                ,"/tt/TestJava.java:26: verify: Precondition conjunct is false: _JML__tmp`47 != null", 9
+                ,"/tt/TestJava.java:26: verify: Precondition conjunct is false: s != null", 9
 //        ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (NullFormal) in method m2: s in n2(@NonNull Object)",9
 //        ,"/tt/TestJava.java:32: verify: Associated declaration",17
 //        ,"/tt/TestJava.java:26: verify: The prover cannot establish an assertion (NullFormal) in method m8: s in n2(@NonNull Object)",9
@@ -121,10 +121,10 @@ public class escall2 extends EscBase {
                 """
                 ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:32:) in method m2", 8
                 ,"/tt/TestJava.java:32: verify: Associated declaration: /tt/TestJava.java:8:", 14
-                ,"/tt/TestJava.java:8: verify: Precondition conjunct is false: _JML__tmp`7 != null", 9
+                ,"/tt/TestJava.java:8: verify: Precondition conjunct is false: oooo != null", 9
                 ,"/tt/TestJava.java:26: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:32:) in method m8", 8
                 ,"/tt/TestJava.java:32: verify: Associated declaration: /tt/TestJava.java:26:", 14
-                ,"/tt/TestJava.java:26: verify: Precondition conjunct is false: _JML__tmp`47 != null", 9
+                ,"/tt/TestJava.java:26: verify: Precondition conjunct is false: oooo != null", 9
 //        ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (NullFormal) in method m2: oooo in n2(@NonNull Object)",9
 //        ,"/tt/TestJava.java:32: verify: Associated declaration",17
 //        ,"/tt/TestJava.java:26: verify: The prover cannot establish an assertion (NullFormal) in method m8: oooo in n2(@NonNull Object)",9
@@ -174,10 +174,10 @@ public class escall2 extends EscBase {
                 """
                 ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:32:) in method m2",8
                 ,"/tt/TestJava.java:32: verify: Associated declaration: /tt/TestJava.java:8:", 14
-                ,"/tt/TestJava.java:8: verify: Precondition conjunct is false: _JML__tmp`7 != null", 9
+                ,"/tt/TestJava.java:8: verify: Precondition conjunct is false: s != null", 9
                 ,"/tt/TestJava.java:11: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:33:) in method m3", 8
                 ,"/tt/TestJava.java:33: verify: Associated declaration: /tt/TestJava.java:11:", 14
-                ,"/tt/TestJava.java:11: verify: Precondition conjunct is false: _JML__tmp`15 != null", 9
+                ,"/tt/TestJava.java:11: verify: Precondition conjunct is false: s != null", 9
 //        ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (NullFormal) in method m2: s in n2(@NonNull Object)",9
 //        ,"/tt/TestJava.java:32: verify: Associated declaration",17
 //        ,"/tt/TestJava.java:11: verify: The prover cannot establish an assertion (NullFormal) in method m3: s in n3(Object)",9
@@ -227,10 +227,10 @@ public class escall2 extends EscBase {
                 """
                 ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:32:) in method m2", 8
                 ,"/tt/TestJava.java:32: verify: Associated declaration: /tt/TestJava.java:8:", 14
-                ,"/tt/TestJava.java:8: verify: Precondition conjunct is false: _JML__tmp`7 != null", 9
+                ,"/tt/TestJava.java:8: verify: Precondition conjunct is false: s != null", 9
                 ,"/tt/TestJava.java:11: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:33:) in method m3", 8
                 ,"/tt/TestJava.java:33: verify: Associated declaration: /tt/TestJava.java:11:", 14
-                ,"/tt/TestJava.java:11: verify: Precondition conjunct is false: _JML__tmp`15 != null", 9
+                ,"/tt/TestJava.java:11: verify: Precondition conjunct is false: s != null", 9
 
 //        ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (NullFormal) in method m2: s in n2(@NonNull Object)",9
 //        ,"/tt/TestJava.java:32: verify: Associated declaration",17
@@ -282,10 +282,10 @@ public class escall2 extends EscBase {
                 """
                 ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:32:) in method m2", 8
                 ,"/tt/TestJava.java:32: verify: Associated declaration: /tt/TestJava.java:8:", 14
-                ,"/tt/TestJava.java:8: verify: Precondition conjunct is false: _JML__tmp`7 != null", 9
+                ,"/tt/TestJava.java:8: verify: Precondition conjunct is false: s != null", 9
                 ,"/tt/TestJava.java:26: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:32:) in method m8", 8
                 ,"/tt/TestJava.java:32: verify: Associated declaration: /tt/TestJava.java:26:", 14
-                ,"/tt/TestJava.java:26: verify: Precondition conjunct is false: _JML__tmp`47 != null", 9
+                ,"/tt/TestJava.java:26: verify: Precondition conjunct is false: s != null", 9
 //        ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (NullFormal) in method m2: s in n2(@NonNull Object)",9
 //        ,"/tt/TestJava.java:32: verify: Associated declaration",17
 //        ,"/tt/TestJava.java:26: verify: The prover cannot establish an assertion (NullFormal) in method m8: s in n2(@NonNull Object)",9
@@ -336,10 +336,10 @@ public class escall2 extends EscBase {
                 """
                 ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:32:) in method m2", 8
                 ,"/tt/TestJava.java:32: verify: Associated declaration: /tt/TestJava.java:8:", 14
-                ,"/tt/TestJava.java:8: verify: Precondition conjunct is false: _JML__tmp`7 != null", 9
+                ,"/tt/TestJava.java:8: verify: Precondition conjunct is false: s != null", 9
                 ,"/tt/TestJava.java:11: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:33:) in method m3", 8
                 ,"/tt/TestJava.java:33: verify: Associated declaration: /tt/TestJava.java:11:", 14
-                ,"/tt/TestJava.java:11: verify: Precondition conjunct is false: _JML__tmp`15 != null", 9
+                ,"/tt/TestJava.java:11: verify: Precondition conjunct is false: s != null", 9
 //        ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (NullFormal) in method m2: s in n2(@NonNull Object)",9
 //        ,"/tt/TestJava.java:32: verify: Associated declaration",17
 //        ,"/tt/TestJava.java:11: verify: The prover cannot establish an assertion (NullFormal) in method m3: s in n3(Object)",9
@@ -1379,10 +1379,10 @@ public class escall2 extends EscBase {
                 """
                 ,"/tt/TestJava.java:17: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: /tt/TestJava.java:10:) in method m2",17
                 ,"/tt/TestJava.java:10: verify: Associated declaration: /tt/TestJava.java:17:",20
-                ,optional("/tt/TestJava.java:9: verify: Precondition conjunct is false: b",18)
+                ,optional("/tt/TestJava.java:8: verify: Precondition conjunct is false: b",18)
                 ,"/tt/TestJava.java:20: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: /tt/TestJava.java:10:) in method m1a",17
                 ,"/tt/TestJava.java:10: verify: Associated declaration: /tt/TestJava.java:20:",20
-                ,optional("/tt/TestJava.java:9: verify: Precondition conjunct is false: b",18)
+                ,optional("/tt/TestJava.java:8: verify: Precondition conjunct is false: b",18)
                 ,"/tt/TestJava.java:23: verify: The prover cannot establish an assertion (Assert) in method m1b",9
                  );
     }
@@ -1436,5 +1436,43 @@ public class escall2 extends EscBase {
                 """
                 ,"/tt/TestJava.java:4: error: An argument to \\key must be an identifier or a string literal: 0", 21
                 );
+    }
+    /** A false non-null precondition conjunct is reported with the callee's formal name, not the
+     *  translated argument; the check itself is still on the argument (the last call verifies). */
+    @Test
+    public void testNNParamFormalName() {
+        main.addOptions("--method=m");
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                import org.jmlspecs.annotation.*;
+                public class TestJava {
+                  public void m(@Nullable Object o, int i) {
+                    if (i == 0) n(o, "a");
+                    else if (i == 1) n(null, "a");
+                    else if (i == 2) n(i > 5 ? new Object() : o, "a");
+                    else if (i == 3) n(new Object(), o);
+                    else n(new Object(), "a");
+                  }
+                  public void n(@NonNull Object s, @NonNull Object t) {}
+                }
+                """
+                ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:11:) in method m", 23
+                ,"/tt/TestJava.java:11: verify: Associated declaration: /tt/TestJava.java:8:", 15
+                ,"/tt/TestJava.java:8: verify: Precondition conjunct is false: t != null", 38
+                ,"/tt/TestJava.java:7: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:11:) in method m", 23
+                ,"/tt/TestJava.java:11: verify: Associated declaration: /tt/TestJava.java:7:", 15
+                ,"/tt/TestJava.java:7: verify: Precondition conjunct is false: s != null", 30
+                ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:11:) in method m", 23
+                ,"/tt/TestJava.java:11: verify: Associated declaration: /tt/TestJava.java:6:", 15
+                ,"/tt/TestJava.java:6: verify: Precondition conjunct is false: s != null", 24
+                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:11:) in method m", 18
+                ,"/tt/TestJava.java:11: verify: Associated declaration: /tt/TestJava.java:5:", 15
+                ,"/tt/TestJava.java:5: verify: Precondition conjunct is false: s != null", 19
+                );
+        // The comparison above accepts any conjunct text, so check it here
+        var conjuncts = collector.getDiagnostics().stream().map(d -> noSource(d))
+                .filter(t -> t.contains("Precondition conjunct")).map(t -> t.substring(t.indexOf("false: ") + 7)).toList();
+        Assert.assertEquals(java.util.List.of("t != null", "s != null", "s != null", "s != null"), conjuncts);
     }
 }

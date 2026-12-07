@@ -973,6 +973,8 @@ public class JmlEnter extends Enter {
 		boolean print =  false;//mdecl.name.toString().equals("charAt");
 		boolean hasTypeParams = mdecl.typarams.length() != 0;
 		boolean useStringComparison = false;
+		// A JML declaration conflicts with any method of the same parameter types, whatever its return type (#1079)
+		boolean isJML = utils.isJML(mdecl);
 		if (print)
 			Utils.debugOut().println("SEEKING " + csym + " " + mdecl.name + " " + mdecl.sym + " " + mdecl.type + " "
 					+ hasTypeParams + " " + csym.members());
@@ -1042,7 +1044,7 @@ public class JmlEnter extends Enter {
 //				var atypes = m.type.getTypeArguments();
 //				var btypes = mdecl.sym.type.getTypeArguments();
 //				var ntype = types.subst(m.type, atypes, btypes);
-				if (!types.isSameType(m.type, mdecl.sym.type))
+				if (isJML ? !types.hasSameArgs(m.type, mdecl.sym.type) : !types.isSameType(m.type, mdecl.sym.type))
 					continue x;
 //				for (int i=0; i<m.params.length(); i++) {
 //					// FIXME - When there are type parameters, the type resolution above is not working
@@ -1055,7 +1057,7 @@ public class JmlEnter extends Enter {
 				if (print)
 					Utils.debugOut().println("COMPARING-T " + m.type + " " + mdecl.sym.type + " "
 							+ types.isSameType(m.type, mdecl.sym.type));
-				if (!types.isSameType(m.type, mdecl.sym.type))
+				if (isJML ? !types.hasSameArgs(m.type, mdecl.sym.type) : !types.isSameType(m.type, mdecl.sym.type))
 					continue x;
 			}
 			if (msym != null) {
@@ -1849,6 +1851,8 @@ public class JmlEnter extends Enter {
 	    // Synthetic intersection class symbols (e.g. from <R extends A & B>) have no
 	    // source or spec file; there is nothing to load and they must not enter the queue.
 	    if (csymbol.type instanceof Type.IntersectionClassType) return true;
+	    // An unresolved name has an error class symbol; a same-named .jml must not be loaded for it (#1133)
+	    if (csymbol.type.isErroneous()) return true;
 	    // Requests for nested classes are changed to a request for their outermost class
 		while (csymbol.owner instanceof ClassSymbol)
 			csymbol = (ClassSymbol) csymbol.owner;
@@ -1943,6 +1947,18 @@ public class JmlEnter extends Enter {
 
 	/** As completeBinaryEnterTodo(), but if 'until' is not null, stops once the specs of 'until' are loaded */
 	private void completeBinaryEnterTodo(/*@ nullable */ ClassSymbol until) {
+	    // Specs may be requested in the middle of attributing an expression; entering them attributes
+	    // other trees, so keep the result of the interrupted attribution (#1128)
+	    Attr attr = JmlAttr.instance(context);
+	    Type savedResult = attr.result;
+	    try {
+	        completeBinaryEnterTodoInternal(until);
+	    } finally {
+	        attr.result = savedResult;
+	    }
+	}
+
+	private void completeBinaryEnterTodoInternal(/*@ nullable */ ClassSymbol until) {
         if (debugSpecs) Utils.debugOut().println("specs: Starting completeBinaryEnterTodo " + binaryEnterTodo.size());
 		JmlSpecs specs = JmlSpecs.instance(context);
 		while (!binaryEnterTodo.isEmpty() && (until == null || !JmlSpecs.SpecsStatus.QUEUED.less(specs.status(until)))) {

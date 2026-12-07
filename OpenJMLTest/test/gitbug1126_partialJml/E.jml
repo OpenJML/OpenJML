@@ -1,0 +1,2 @@
+// Declares only one of E's constants (#1126)
+public enum E { B }

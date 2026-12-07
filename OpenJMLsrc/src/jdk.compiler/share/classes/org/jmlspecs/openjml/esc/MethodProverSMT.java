@@ -711,7 +711,9 @@ public class MethodProverSMT {
                                 break;
                             } else {
                             	utils.verify(stat, "esc.infeasible.assumption", description, utils.qualifiedMethodSig(methodDecl.sym));
-                                if (Strings.feasibilityContains(stat.description,context)) proofResult = factory.makeProverResult(methodDecl,proverToUse,IProverResult.INFEASIBLE,start);
+                                // Checks are emitted only for enabled feasibility keys, so any infeasible one counts (it
+                                // used to be matched by key-in-description, which missed e.g. the if and loop checks)
+                                proofResult = factory.makeProverResult(methodDecl,proverToUse,IProverResult.INFEASIBLE,start);
                             }
                         } else if (solverResponse.isError()) {
                             if (usePushPop) solver.exit();
@@ -792,19 +794,21 @@ public class MethodProverSMT {
                         } else if (unknownReason instanceof IResponse.IAttributeList) {
                             IResponse.IAttributeList attrList = (IResponse.IAttributeList)unknownReason;
                             IAttributeValue value = attrList.attributes().get(0).attrValue();
-                            if (value.toString().contains("incomplete")) { // FIXME - this might be solver-specific
-                                // continue on
-                            } else if (value.toString().equals("ok")) { // FIXME - this might be only Z3
-                                    // continue on
+                            String reason = smt.smtConfig.defaultPrinter.toString(value).replace("\"", "");
+                            String lcReason = reason.toLowerCase();
+                            if (lcReason.contains("incomplete") || lcReason.equals("ok") || lcReason.equals("unknown")) { // FIXME - this might be solver-specific
+                                // The search was incomplete: the model may still be a counterexample
+                            } else if (lcReason.contains("timeout")) {
+                                utils.verify(methodDecl,"esc.resourceout",": Aborted proof: " + reason);
+                                if (!haveFailedAssertion) proofResult = factory.makeProverResult(methodDecl,proverToUse,IProverResult.TIMEOUT,start);
+                                break b;
                             } else {
-                                String msg = "Aborted proof: " + smt.smtConfig.defaultPrinter.toString(value);
-                                unknownReason = smt.smtConfig.responseFactory.error(msg);
-                                boolean timeout = msg.contains("timeout");
-                                if (timeout) {
-                                	utils.verify(methodDecl,"esc.resourceout",": " + msg);
-                                	if (!haveFailedAssertion) proofResult = factory.makeProverResult(methodDecl,proverToUse,IProverResult.TIMEOUT,start);
-                                    break b;
+                                // The prover failed (e.g. an internal error, #870): any model it offers is no counterexample
+                                if (!haveFailedAssertion) {
+                                    utils.verify(methodDecl,"esc.unknown.reason",reason,"method " + utils.qualifiedName(methodDecl.sym));
+                                    proofResult = factory.makeProverResult(methodDecl,proverToUse,IProverResult.UNKNOWN,start);
                                 }
+                                break b;
                             }
                         } else {
                             // Unexpected result
@@ -967,6 +971,15 @@ public class MethodProverSMT {
         
     }
     
+    /** Traces a specification-case header (cf. JmlAssertionAdder.specCaseTraceId) with the value of the case's
+     *  precondition; returns false if bbstat is not such a header. */
+    protected boolean traceSpecCaseHeader(JCStatement bbstat, JCTree origStat, String loc, String comment, Info info) {
+        if (origStat == null || !(bbstat instanceof JmlStatementExpr s) || !JmlAssertionAdder.specCaseTraceId.equals(s.id)) return false;
+        String v = info.cemap.get(origStat);
+        tracer.appendln(loc + " \t" + comment + ": precondition " + (v == null ? "unknown" : v));
+        return true;
+    }
+
     String transResult(IProverResult.Kind k) {
         return k == IProverResult.UNSAT ? "Verified" : (k == IProverResult.SAT || k == IProverResult.POSSIBLY_SAT) ? "Not verified" : k.toString(); 
     }
@@ -1143,6 +1156,7 @@ public class MethodProverSMT {
                     ifstat: if (origStat != null || stat instanceof JmlStatementExpr) {
                         //System.out.println("TRACING " + stat + " " + stat.getClass() + " " + (stat instanceof JmlStatementExpr estat ? (estat.sourcefile == null ? "null" : estat.toString()) : ""));
                         String loc = origStat == null ? "" :utils.locationString(origStat.getStartPosition());
+                        if (traceSpecCaseHeader(bbstat, origStat, loc, comment, info)) break ifstat;
 //                        String loc = origStat == null ? "" :
 //                            origStat instanceof JmlStatementExpr sstat ? utils.locationString(origStat.getStartPosition(), sstat.sourcefile)
 //                                    : utils.locationString(origStat.getStartPosition());
@@ -1317,8 +1331,7 @@ public class MethodProverSMT {
                             tracer.appendln(loc + " Invalid assertion (" + label + ")");
                             if (label == Label.UNDEFINED_PRECONDITION || label == Label.UNDEFINED_NULL_PRECONDITION || label == Label.NULL_ARGUMENT_LOC || label == Label.NULL_ARGUMENT) {
                                 try {
-                                    Name nm = ((JCIdent)assertStat.expression).sym.name;                                    // FIXME - need to fix why assertion names are getting invocation suffixes
-                                    String s = jmlesc.assertionAdder.callStacks.get(nm);
+                                    String s = jmlesc.assertionAdder.callStacks.get(((JCIdent)assertStat.expression).sym);
                                     if (s != null) utils.note(s);
                                 } catch (Exception ex) {}
                             }
@@ -1386,9 +1399,9 @@ public class MethodProverSMT {
 //                                                }
                                                 if (vvv == null) break;
                                                 if (!vvv) {
-                                                    JCTree s = findPreExpr(nmmm);
-                                                    JavaFileObject prevv = log.useSource(jmlesc.assertionAdder.preconditionDetailClauses.get(nmmm));
-                                                    utils.verify(s.pos,"esc.false.precondition.conjunct", s.toString());
+                                                    JCTree s = findPreExpr(nmmm,info);
+                                                    JavaFileObject prevv = log.useSource(findPreSource(nmmm,info));
+                                                    utils.verify(s.pos,"esc.false.precondition.conjunct", jmlesc.assertionAdder.displayString(s));
                                                     log.useSource(prevv);
                                                     break;
                                                 } else {
@@ -1528,6 +1541,7 @@ public class MethodProverSMT {
                                 : null;
                 ifstat: if (origStat != null || stat instanceof JmlStatementExpr){
                     String loc = origStat == null ? "" :utils.locationString(origStat.getStartPosition());
+                    if (traceSpecCaseHeader(bbstat, origStat, loc, comment, info)) break ifstat;
                     //String comment = ((JCLiteral)((JmlStatementExpr)bbstat).expression).value.toString();
                     int sp=-2,ep=-2; // The -2 is different from NOPOS and (presumably) any other value that might be generated below
                     int spanType = Span.NORMAL;
@@ -1753,9 +1767,9 @@ public class MethodProverSMT {
 //                                            }
                                             if (vvv == null) break;
                                             if (!vvv) {
-                                                JCExpression s = findPreExpr(nmmm);
-                                                JavaFileObject prevv = log.useSource(jmlesc.assertionAdder.preconditionDetailClauses.get(nmmm));
-                                                utils.verify(s.pos,"esc.false.precondition.conjunct", s.toString());
+                                                JCExpression s = findPreExpr(nmmm,info);
+                                                JavaFileObject prevv = log.useSource(findPreSource(nmmm,info));
+                                                utils.verify(s.pos,"esc.false.precondition.conjunct", jmlesc.assertionAdder.displayString(s));
                                                 log.useSource(prevv);
                                                 break;
                                             } else {
@@ -1805,33 +1819,26 @@ public class MethodProverSMT {
     }
 
     protected Boolean findPreValue(String preid, Info info) {
-        BiMap<JCTree,JCTree> bimap = jmlesc.assertionAdder.exprBiMap;
-        for (JCTree t: bimap.forward.keySet()) { 
-            if (t instanceof JmlLblExpression && ((JmlLblExpression)t).label.toString().equals(preid)) { 
-                JCTree s = bimap.getf(t); 
-                String vvv = info.cemap.get(t);
-                Boolean v;
-                if (vvv == null) {
-                    v = getBoolValue(preid,info.smt,info.solver);
-                } else {
-                    v = "true".equals(vvv);
-                }
-                return v;
-            }
-        }
-        return null;
+        JmlLblExpression t = findPreLabel(preid, info);
+        if (t == null) return null;
+        String vvv = info.cemap.get(t);
+        return vvv == null ? getBoolValue(preid,info.smt,info.solver) : "true".equals(vvv);
     }
 
-    protected JCExpression findPreExpr(String preid) {
-        BiMap<JCTree,JCTree> bimap = jmlesc.assertionAdder.exprBiMap;
-        JCExpression s = null;
-        for (JCTree t: bimap.forward.keySet()) { 
-            if (t instanceof JmlLblExpression && ((JmlLblExpression)t).label.toString().equals(preid)) { 
-                s = ((JmlLblExpression)t).expression; 
-                break; 
-            }
-        }
-        return s;
+    /** The translated precondition-conjunct label with the given name in the method being proved, or null */
+    protected JmlLblExpression findPreLabel(String preid, Info info) {
+        JmlLblExpression t = jmlesc.assertionAdder.cpreLabels(info.decl == null ? null : info.decl.sym).labels.get(preid);
+        return t != null && jmlesc.assertionAdder.exprBiMap.forward.containsKey(t) ? t : null;
+    }
+
+    /** The source file of the clause of the given precondition-conjunct label in the method being proved */
+    protected JavaFileObject findPreSource(String preid, Info info) {
+        return jmlesc.assertionAdder.cpreLabels(info.decl == null ? null : info.decl.sym).clauses.get(preid);
+    }
+
+    protected JCExpression findPreExpr(String preid, Info info) {
+        JmlLblExpression t = findPreLabel(preid, info);
+        return t == null ? null : t.expression;
     }
 
     /** Query the solver for the (boolean) value of an id in the current model */

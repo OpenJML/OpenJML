@@ -57,7 +57,7 @@ public abstract class EscBaseFiles extends EscBase {
         if (!new File(sourceDirOrFilename).isFile()) args.add("--dir");
         args.add(sourceDirOrFilename);
         if (solver != null) args.add("--prover="+solver);
-        args.addAll(Arrays.asList(opts));
+        for (String o: opts) if (!o.isEmpty()) args.add(o); // "" stands for an option left out
         return args;
     }
 

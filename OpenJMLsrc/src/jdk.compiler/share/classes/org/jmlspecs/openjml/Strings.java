@@ -184,9 +184,9 @@ public class Strings {
      * the result of a new array call.
      */
     final static public String newArrayVarString = genPrefix + "NEWARRAY_"; //$NON-NLS-1$
-    
-    /** A String used as a quantified variable in enum axioms */
-    final static public String enumVar = "_JML__enum_";
+
+    /** The model field of an enum that holds its constants, with the contents of values() */
+    final static public String enumValuesField = "_JMLvalues";
     
     /** A String used as the root of a temporary variable to represent a 
      * JML label expression.
