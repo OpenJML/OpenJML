@@ -24982,7 +24982,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							// Create a initializer block
 							if (nn != null)
 								addAssert(that, Label.POSSIBLY_NULL_INITIALIZATION, nn, that.name);
-							addStat(treeutils.makeAssignStat(that.pos, treeutils.makeIdent(that.pos, stat.sym), init));
+							// init is null when it could not be translated: the field keeps its default (#1203)
+							if (init != null) addStat(treeutils.makeAssignStat(that.pos, treeutils.makeIdent(that.pos, stat.sym), init));
 							if (esc && !utils.isJavaOrJmlPrimitiveType(that.type)) {
 								addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeDynamicTypeInEquality(that,
 										treeutils.makeIdent(that.pos, that.sym), that.type));

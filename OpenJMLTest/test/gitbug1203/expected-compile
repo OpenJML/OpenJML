@@ -1,0 +1,15 @@
+test/gitbug1203/A.java:3: Note: Not implemented for runtime assertion checking: ghost declaration containing a quantified expression whose bounds cannot be determined
+    //@ static ghost boolean sb = (\forall int i; ; i >= 0);
+                                   ^
+test/gitbug1203/A.java:4: Note: Not implemented for runtime assertion checking: ghost declaration containing a quantified expression whose bounds cannot be determined
+    //@ ghost boolean ib = (\forall int i; ; i >= 0);
+                            ^
+test/gitbug1203/A.java:5: Note: Not implemented for runtime assertion checking: ghost declaration containing \duration
+    //@ static ghost long sd = \duration(true);
+                                        ^
+test/gitbug1203/A.java:6: Note: Not implemented for runtime assertion checking: ghost declaration containing \duration
+    //@ ghost long id = \duration(true);
+                                 ^
+test/gitbug1203/A.java:14: Note: Not implemented for runtime assertion checking: ghost declaration containing a quantified expression whose bounds cannot be determined
+    //@ static ghost boolean later = (\forall int i; ; i >= 0);
+                                      ^
