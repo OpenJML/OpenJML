@@ -63,6 +63,12 @@ else
 endif
 topdir := $(strip $(patsubst %/, %, $(dir $(makefile_path))))
 
+# Machine-specific settings: ../include.mk at the top of the checkout, a gitignored file (usually a
+# symlink to a file shared by several projects), read if present (see CONTRIBUTING.md). Variables used from it:
+#   CODEQL    - the CodeQL command for 'make codeql' (default: codeql on the PATH)
+#   DOWNLOADS - folder where the documentation targets put and read the PDFs they build (default: ~/Desktop)
+-include $(topdir)/../include.mk
+
 # OPENJML: for 'make openjml', stop on a configuration that cannot work (#1148). This runs before Init.gmk,
 # which would otherwise first run the configured (possibly missing) tools. Not repeated when make restarts.
 ifeq ($(filter openjml, $(MAKECMDGOALS))$(MAKE_RESTARTS), openjml)
@@ -241,7 +247,7 @@ userguide-examples:
 
 TEMPDOCS=tempDocs
 # Mac-specific path; adjust for other platforms
-DOWNLOADS=$(HOME)/Desktop
+DOWNLOADS ?= $(HOME)/Desktop
 ## Pulls the JML reference manual and the OpenJML User Guide LaTeX sources from Overleaf and then builds the pdfs locally (not using Overleaf to build)
 ## Requires a local installation of pdflatex
 update-docs:

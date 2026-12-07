@@ -1,10 +1,14 @@
-
 mkfile_path := $(abspath $(lastword $(MAKEFILE_LIST)))
 ## The following includes a terminating /
 mkfile_dir := $(dir $(mkfile_path))
 
 ## The folder containing this Makefile, namely .../OpenJMLTest
 TEST := $(patsubst %/,%,$(mkfile_dir))
+
+## Machine-specific settings: ../include.mk at the top of the checkout, a gitignored file (usually a
+## symlink to a file shared by several projects), read if present (see CONTRIBUTING.md). Variables used from it:
+##   CODEQL - the CodeQL command for 'make codeql' (default: codeql on the PATH)
+-include $(TEST)/../include.mk
 
 ## The folder containing the source and builds, namely (currently) .../OpenJMLsrc
 SRC=${TEST}/../OpenJMLsrc
