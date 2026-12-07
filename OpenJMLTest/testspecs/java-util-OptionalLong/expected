@@ -1,0 +1,15 @@
+Proving methods in TestOptionalLong
+Starting proof of TestOptionalLong.present() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptionalLong.present() with prover !!!! - no warnings
+Starting proof of TestOptionalLong.empty() with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at implicit return : OK
+Completed proof of TestOptionalLong.empty() with prover !!!! - no warnings
+Starting proof of TestOptionalLong.emptyThrows() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptionalLong.emptyThrows() with prover !!!! - no warnings
+Starting proof of TestOptionalLong.equality() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptionalLong.equality() with prover !!!! - no warnings
+Completed proving methods in TestOptionalLong

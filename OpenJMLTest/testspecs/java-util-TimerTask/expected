@@ -1,0 +1,10 @@
+Proving methods in TestTimerTask
+Proving methods in TestTimerTask.Task
+Starting proof of TestTimerTask.Task.run() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimerTask.Task.run() with prover !!!! - no warnings
+Completed proving methods in TestTimerTask.Task
+Starting proof of TestTimerTask.cancel() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimerTask.cancel() with prover !!!! - no warnings
+Completed proving methods in TestTimerTask
