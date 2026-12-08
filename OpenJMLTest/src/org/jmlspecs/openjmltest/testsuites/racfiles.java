@@ -808,4 +808,10 @@ public class racfiles extends RacBase {
     public void gitbug1213() {
         helpCompileRun("F");
     }
+
+    // An untranslatable quantifier in a conditional expression is reported and skipped (#1214)
+    @Test
+    public void gitbug1214() {
+        helpRac("test/gitbug1214/A.java", "test/gitbug1214", "A");
+    }
 }

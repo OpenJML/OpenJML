@@ -8827,6 +8827,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                result = eresult = treeutils.makeIdent(that.pos, vdecl.sym);
 	            }
 	        }
+	    } catch (JmlNotImplementedException e) {
+	        throw e; // reported and skipped by the enclosing clause (#1214)
 	    } catch (Throwable e) {
 	        utils.warning(that,"jml.message","Unexpected exception in visitConditional: " +  that + " : " + that.type);
 	        Utils.conditionalPrintStack(e);

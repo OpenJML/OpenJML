@@ -1,0 +1,12 @@
+test/gitbug1214/A.java:3: Note: Not implemented for runtime assertion checking: ghost declaration containing a quantified expression whose bounds cannot be determined
+    //@ static ghost Object so = (\forall int i; ; i >= 0) ? null : null;
+                                  ^
+test/gitbug1214/A.java:5: Note: Not implemented for runtime assertion checking: requires clause containing a quantified expression whose bounds cannot be determined
+    //@ requires (\forall int i; ; i >= 0) ? true : false;
+                  ^
+test/gitbug1214/A.java:8: Note: Not implemented for runtime assertion checking: requires clause containing a quantified expression whose bounds cannot be determined
+    //@ requires b ? (\forall int i; ; i >= 0) : true;
+                      ^
+test/gitbug1214/A.java:14: Note: Not implemented for runtime assertion checking: ghost declaration containing a quantified expression whose bounds cannot be determined
+        //@ ghost Object lo = (\forall int i; ; i >= 0) ? null : null;
+                               ^
