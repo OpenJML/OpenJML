@@ -2002,6 +2002,7 @@ public class Utils {
         // without having to alter every message key and warning call throughout openjml
         var wt = WarningCategory.instance(context).action(category);
         if (wt == WarningCategory.WarnAction.QUIET) return;
+        if (category == WarningCategory.STRICT_JML && JmlSpecs.instance(context).isSystemSpecsFile(source != null ? source : log().currentSourceFile())) return;
         var dg = com.sun.tools.javac.util.JCDiagnostic.Factory.instance(context).warning(null, null, null, key, args);
         var message = dg.toString().substring("warning: ".length());
         if (category != null) message = "[" + category + "] " +  message;
