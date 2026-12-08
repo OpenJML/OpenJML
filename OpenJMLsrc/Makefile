@@ -196,7 +196,6 @@ post: .FORCE
 	rm -rf $(TEMP)
 	mkdir $(TEMP)
 	cp -pRL jmlruntime.jar $(TEMP)
-	cp -pRL jmlruntime.jar $(TUT)
 	(cd $(TEMP); rm -rf `find . -name .DS_Store`)
 	uname
 	uname -m
