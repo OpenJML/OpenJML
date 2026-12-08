@@ -1,0 +1,16 @@
+test/gitbug1218/specs/p/A.jml:13: warning: JML RAC does not check this ensures clause in calls from q.B: it uses p.A.f, which is not accessible there (a -RAC@/+RAC@ form of the clause can avoid this)
+    //@   ensures this.f == f;
+          ^
+test/gitbug1218/specs/p/A.jml:19: warning: JML RAC does not check this ensures clause in calls from q.B: it uses p.A.f, which is not accessible there (a -RAC@/+RAC@ form of the clause can avoid this)
+    //@   ensures \result == f;
+          ^
+test/gitbug1218/specs/p/A.jml:20: warning: JML RAC does not check this ensures clause in calls from q.B: it uses p.A.g, which is not accessible there (a -RAC@/+RAC@ form of the clause can avoid this)
+    //@   ensures \result == \old(g);
+          ^
+test/gitbug1218/specs/p/A.jml:21: warning: JML RAC does not check this signals clause in calls from q.B: it uses p.A.h, which is not accessible there (a -RAC@/+RAC@ form of the clause can avoid this)
+    //@   signals (RuntimeException e) h != null;
+          ^
+test/gitbug1218/specs/p/A.jml:26: warning: JML RAC does not check this requires clause, nor the postconditions of its specification case, in calls from q.B: it uses p.A.f, which is not accessible there (a -RAC@/+RAC@ form of the clause can avoid this)
+    //@   requires f != null;
+          ^
+5 warnings

@@ -699,6 +699,19 @@ public class racfiles extends RacBase {
     }
 
     @Test
+    public void gitbug1218() {
+        // A binary class's call-site clauses naming fields inaccessible to the caller are skipped with a warning
+        // p.A is a binary class: compiled here with plain javac; its specs are in specs/p/A.jml
+        String bin = setupOutdir() + "-bin";
+        int ex = javax.tools.ToolProvider.getSystemJavaCompiler().run(null, null, null,
+                "-d", bin, "test/gitbug1218/bin-src/p/A.java");
+        if (ex != 0) fail("javac failed on bin-src/p/A.java");
+        rac = new String[]{jdk, "-ea", "-classpath", outdir + z + bin, null};
+        helpRac("test/gitbug1218/q", "test/gitbug1218", "q.B",
+                "-cp", bin, "--specs-path", "test/gitbug1218/specs");
+    }
+
+    @Test
     public void gitbug1156rac() {
         // A pure constructor does not check its own class's static invariants, so <clinit> may call it (#1156)
         helpCompileRun("R");
