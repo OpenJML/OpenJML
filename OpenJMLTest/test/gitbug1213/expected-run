@@ -1,0 +1,17 @@
+OUT:
+A
+test/gitbug1213/F.java:9: verify: JML invariant is false on leaving method F.F(int)
+    public F(int k) { this.k = k; }
+           ^
+test/gitbug1213/F.java:6: verify: Associated declaration: test/gitbug1213/F.java:9:
+    //@ public invariant k >= 0;
+               ^
+test/gitbug1213/F.java:14: verify: JML assumed invariant is false on leaving method F.F(int), returning to F.main(java.lang.String[])
+        f = new F(-1);
+            ^
+test/gitbug1213/F.java:6: verify: Associated declaration: test/gitbug1213/F.java:14:
+    //@ public invariant k >= 0;
+               ^
+END
+
+ERR:
