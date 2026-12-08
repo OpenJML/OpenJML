@@ -334,6 +334,7 @@ public class Main {
 
         boolean printArgsToFile = options.isSet("printArgsToFile");
         try {
+            org.jmlspecs.openjml.Utils.testFault("compile"); // OPENJML -- cf Issue 1199
             comp.compile(args.getFileObjects(), args.getClassNames(), null, List.nil());
 
             if (log.expectDiagKeys != null) {
@@ -369,6 +370,9 @@ public class Main {
             org.jmlspecs.openjml.Utils.conditionalPrintStack("Main.IllegalAccessError",iae); // OPENJML
             return Result.ABNORMAL;
         } catch (Throwable ex) {
+            if (org.jmlspecs.openjml.Main.exitResultFor(ex) == Result.SYSERR) { // OPENJML -- cf Issue 1199
+                return org.jmlspecs.openjml.Main.reportEscaped(log, ex);
+            }
             // Nasty.  If we've already reported an error, compensate
             // for buggy compiler error recovery by swallowing thrown
             // exceptions.

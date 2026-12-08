@@ -2209,6 +2209,21 @@ public class Utils {
         dumpStack();
     }
 
+    /** Test hook (#1199): if the system property openjml.testFault is "<point>:<kind>",
+     * throws a Throwable of that kind (soe, oom, assert, npe, io) on reaching that point. */
+    public static void testFault(String point) {
+        String v = System.getProperty("openjml.testFault");
+        if (v == null || !v.startsWith(point + ":")) return;
+        switch (v.substring(point.length() + 1)) {
+            case "soe" -> throw new StackOverflowError("test fault");
+            case "oom" -> throw new OutOfMemoryError("test fault");
+            case "assert" -> throw new AssertionError("test fault");
+            case "npe" -> throw new NullPointerException("test fault");
+            case "io" -> throw new java.io.UncheckedIOException(new java.io.IOException("test fault"));
+            default -> {}
+        }
+    }
+
     static final boolean showStacks = System.getenv("STACK") != null;
 
     public static void conditionalPrintStack(String heading, Throwable e) {

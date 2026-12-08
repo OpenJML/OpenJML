@@ -1287,4 +1287,48 @@ public class compiler extends JmlTestSuite{
         assertEquals("", diags.toString());
         assertTrue(java.nio.file.Files.exists(out.resolve("P.class")));
     }
+
+    /** Runs openjml with the openjml.testFault hook set to the given fault, checking the exit code
+     * and that the output (stdout or stderr, depending on where it is caught) names the Throwable (#1199) */
+    void faultHelper(String fault, int expectedExitCode, String expectedText) {
+        int exitCode;
+        System.setProperty("openjml.testFault", fault);
+        try {
+            exitCode = org.jmlspecs.openjml.Main.execute(new String[] { "-sourcepath", src + "testNoErrors", src + "testNoErrors/A.java" });
+        } finally {
+            System.clearProperty("openjml.testFault");
+            collectSystemOutput(false);
+        }
+        String all = output() + errorOutput();
+        assertTrue(all, all.contains(expectedText));
+        assertTrue(all, all.contains("\tat ")); // a stack trace
+        assertEquals(all, expectedExitCode, exitCode);
+    }
+
+    // An internal Throwable never escapes openjml: resource and I/O failures exit with SYSERR (3),
+    // anything else (an internal bug) with ABNORMAL (4); the stack trace is printed (#1199)
+    @Test public void testFaultInitAssert() { faultHelper("init:assert", 4, "java.lang.AssertionError: test fault"); }
+    @Test public void testFaultInitSOE() { faultHelper("init:soe", 3, "java.lang.StackOverflowError: test fault"); }
+    @Test public void testFaultOptionsNPE() { faultHelper("options:npe", 4, "java.lang.NullPointerException: test fault"); }
+    @Test public void testFaultOptionsOOM() { faultHelper("options:oom", 3, "java.lang.OutOfMemoryError: test fault"); }
+    @Test public void testFaultOptionsIO() { faultHelper("options:io", 3, "java.io.IOException: test fault"); }
+    @Test public void testFaultCompileAssert() { faultHelper("compile:assert", 4, "java.lang.AssertionError: test fault"); }
+    @Test public void testFaultCompileIO() { faultHelper("compile:io", 3, "java.io.IOException: test fault"); }
+
+    /** The API entry points also return an exit code rather than letting an internal Throwable escape (#1199) */
+    @Test
+    public void testFaultAPI() throws Exception {
+        String[] args = { "-sourcepath", src + "testNoErrors", src + "testNoErrors/A.java" };
+        System.setProperty("openjml.testFault", "options:assert");
+        try {
+            assertEquals(4, org.openjml.IAPI.make().execute(args));
+            assertEquals(4, org.openjml.IAPI.make().execute(args, null));
+            System.setProperty("openjml.testFault", "options:soe");
+            assertEquals(3, org.openjml.IAPI.make().execute(args));
+        } finally {
+            System.clearProperty("openjml.testFault");
+            collectSystemOutput(false);
+        }
+        assertTrue(errorOutput(), errorOutput().contains("java.lang.AssertionError: test fault"));
+    }
 }

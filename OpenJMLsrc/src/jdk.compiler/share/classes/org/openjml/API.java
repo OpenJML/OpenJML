@@ -73,7 +73,7 @@ public class API implements IAPI {
             String msg = "Unexpected top-level exception caught: " + e;
             if (out == null) org.jmlspecs.openjml.Utils.debugOut().println(msg);
             else out.println(msg);
-            System.exit(Main.Result.ABNORMAL.exitCode);
+            System.exit(org.jmlspecs.openjml.Main.exitResultFor(e).exitCode);
         }
         if (out != null) out.flush();
         if (err != null) err.flush();
@@ -247,8 +247,11 @@ public class API implements IAPI {
 
     @Override
     public int execute(/*@ non_null*/ String ... args) {
-        int x = main.compile(args, main.context()).exitCode;
-        return x;
+        try {
+            return main.compile(args, main.context()).exitCode;
+        } catch (Throwable e) {
+            return org.jmlspecs.openjml.Main.reportEscaped(com.sun.tools.javac.util.Log.instance(main.context()), e).exitCode;
+        }
     }
 
     @Override
