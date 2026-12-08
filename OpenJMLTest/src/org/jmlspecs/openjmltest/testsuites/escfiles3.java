@@ -610,6 +610,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--specs-path", "test/gitbug1127_binaryEnumJml/specs");
     }
 
+    // A spec_pure method keeps its value across heap updates disjoint from its reads clause (#1221)
+    @Test
+    public void gitbug1221_readsFrame() {
+        helpEscSimple();
+    }
+
     // System.setProperty: NullPointerException for a null key or value, IllegalArgumentException for an empty key (#1206)
     @Test
     public void gitbug1206() {
