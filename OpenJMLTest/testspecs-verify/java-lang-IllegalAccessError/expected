@@ -1,0 +1,8 @@
+Proving methods in java.lang.IllegalAccessError
+Starting proof of java.lang.IllegalAccessError.IllegalAccessError() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.IllegalAccessError.IllegalAccessError() with prover !!!! - no warnings
+Starting proof of java.lang.IllegalAccessError.IllegalAccessError(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.IllegalAccessError.IllegalAccessError(String) with prover !!!! - no warnings
+Completed proving methods in java.lang.IllegalAccessError

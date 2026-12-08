@@ -1,0 +1,8 @@
+Proving methods in java.lang.StackOverflowError
+Starting proof of java.lang.StackOverflowError.StackOverflowError() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.StackOverflowError.StackOverflowError() with prover !!!! - no warnings
+Starting proof of java.lang.StackOverflowError.StackOverflowError(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.StackOverflowError.StackOverflowError(String) with prover !!!! - no warnings
+Completed proving methods in java.lang.StackOverflowError

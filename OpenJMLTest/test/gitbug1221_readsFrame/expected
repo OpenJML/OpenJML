@@ -1,0 +1,67 @@
+Proving methods in R
+Starting proof of R.R() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.R() with prover !!!! - no warnings
+Starting proof of R.f() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.f() with prover !!!! - no warnings
+Starting proof of R.a(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.a(int) with prover !!!! - no warnings
+Starting proof of R.d() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.d() with prover !!!! - no warnings
+Starting proof of R.set() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.set() with prover !!!! - no warnings
+Starting proof of R.fieldWrite(R) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.fieldWrite(R) with prover !!!! - no warnings
+Starting proof of R.call(R) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.call(R) with prover !!!! - no warnings
+Starting proof of R.otherArray() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.otherArray() with prover !!!! - no warnings
+Starting proof of R.datagroup(R) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.datagroup(R) with prover !!!! - no warnings
+Starting proof of R.branches(R,boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.branches(R,boolean) with prover !!!! - no warnings
+Starting proof of R.chainWrite(R) with prover !!!!
+test/gitbug1221_readsFrame/R.java:65: verify: The prover cannot establish an assertion (Assert) in method chainWrite
+        //@ assert f(); // ERROR - y is written on the path
+            ^
+Completed proof of R.chainWrite(R) with prover !!!! - with warnings
+Starting proof of R.readWrite() with prover !!!!
+test/gitbug1221_readsFrame/R.java:71: verify: The prover cannot establish an assertion (Assert) in method readWrite
+        //@ assert f(); // ERROR - y is read by f
+            ^
+Completed proof of R.readWrite() with prover !!!! - with warnings
+Starting proof of R.arrayWrite() with prover !!!!
+test/gitbug1221_readsFrame/R.java:77: verify: The prover cannot establish an assertion (Assert) in method arrayWrite
+        //@ assert a(1); // ERROR - T[*] is read by a
+            ^
+Completed proof of R.arrayWrite() with prover !!!! - with warnings
+Starting proof of R.datagroupWrite() with prover !!!!
+test/gitbug1221_readsFrame/R.java:83: verify: The prover cannot establish an assertion (Assert) in method datagroupWrite
+        //@ assert d(); // ERROR - w is in g
+            ^
+Completed proof of R.datagroupWrite() with prover !!!! - with warnings
+Starting proof of R.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.<clinit>() with prover !!!! - no warnings
+Completed proving methods in R
+4 verification failures

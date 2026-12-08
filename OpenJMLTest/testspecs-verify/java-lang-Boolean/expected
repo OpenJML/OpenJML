@@ -1,0 +1,11 @@
+Proving methods in java.lang.Boolean
+Starting proof of java.lang.Boolean.logicalAnd(boolean,boolean) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Boolean.logicalAnd(boolean,boolean) with prover !!!! - no warnings
+Starting proof of java.lang.Boolean.logicalOr(boolean,boolean) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Boolean.logicalOr(boolean,boolean) with prover !!!! - no warnings
+Starting proof of java.lang.Boolean.logicalXor(boolean,boolean) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Boolean.logicalXor(boolean,boolean) with prover !!!! - no warnings
+Completed proving methods in java.lang.Boolean

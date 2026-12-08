@@ -1,0 +1,11 @@
+Proving methods in java.lang.EnumConstantNotPresentException
+Starting proof of java.lang.EnumConstantNotPresentException.EnumConstantNotPresentException(@Nullable Class<? extends Enum>,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.EnumConstantNotPresentException.EnumConstantNotPresentException(@Nullable Class<? extends Enum>,@Nullable String) with prover !!!! - no warnings
+Starting proof of java.lang.EnumConstantNotPresentException.enumType() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.EnumConstantNotPresentException.enumType() with prover !!!! - no warnings
+Starting proof of java.lang.EnumConstantNotPresentException.constantName() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.EnumConstantNotPresentException.constantName() with prover !!!! - no warnings
+Completed proving methods in java.lang.EnumConstantNotPresentException

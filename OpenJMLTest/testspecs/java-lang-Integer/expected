@@ -2,6 +2,16 @@ Proving methods in TestInteger
 Starting proof of TestInteger.esc(int,int,@NonNull Integer) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestInteger.esc(int,int,@NonNull Integer) with prover !!!! - no warnings
+Starting proof of TestInteger.escUnsigned(int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInteger.escUnsigned(int,int) with prover !!!! - no warnings
+Starting proof of TestInteger.escCounts() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInteger.escCounts() with prover !!!! - no warnings
+Starting proof of TestInteger.escBits(int) with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at implicit return : OK
+Completed proof of TestInteger.escBits(int) with prover !!!! - no warnings
 Starting proof of TestInteger.compare() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestInteger.compare() with prover !!!! - no warnings

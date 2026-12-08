@@ -1,0 +1,3 @@
+--method=.*Long\.(compare|compareUnsigned|hashCode|sum|max|min|signum|bitCount|highestOneBit|lowestOneBit|numberOfLeadingZeros|numberOfTrailingZeros|rotateLeft|rotateRight|reverse|reverseBytes)\(long.*
+--no-show-skipped
+--timeout=300

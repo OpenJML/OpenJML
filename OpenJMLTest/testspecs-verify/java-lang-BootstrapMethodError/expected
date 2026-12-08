@@ -1,0 +1,16 @@
+Proving methods in java.lang.BootstrapMethodError
+Starting proof of java.lang.BootstrapMethodError.BootstrapMethodError() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.BootstrapMethodError.BootstrapMethodError() with prover !!!! - no warnings
+Starting proof of java.lang.BootstrapMethodError.BootstrapMethodError(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.BootstrapMethodError.BootstrapMethodError(String) with prover !!!! - no warnings
+Starting proof of java.lang.BootstrapMethodError.BootstrapMethodError(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.BootstrapMethodError.BootstrapMethodError(String,Throwable) with prover !!!! - no warnings
+Starting proof of java.lang.BootstrapMethodError.BootstrapMethodError(Throwable) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.BootstrapMethodError.BootstrapMethodError(Throwable) with prover !!!! - no warnings
+Completed proving methods in java.lang.BootstrapMethodError

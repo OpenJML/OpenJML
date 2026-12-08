@@ -1,0 +1,86 @@
+import java.util.Properties;
+
+@org.jmlspecs.annotation.NullableByDefault
+public class TestSystem {
+
+    @org.jmlspecs.annotation.SkipEsc
+    public static void main(String... args) {
+        esc();
+        properties();
+        badKeys();
+        allProperties();
+        System.out.println("DONE");
+    }
+
+    public static void esc() {
+        String s = System.lineSeparator();
+        //@ check s != null;
+        //@ check s == System.lineSeparator();
+        //@ check System.out != null && System.err != null && System.in != null;
+        System.out.print("");
+    }
+
+    // getProperty and setProperty (#1206)
+    public static void properties() {
+        String k = "TestSystem.key";
+        String v = "value";
+        String w = "other";
+        System.setProperty(k, v);
+        //@ check System.getProperty(k) == v;
+        //@ check System.getProperty(k, "default") == v;
+        String old = System.setProperty(k, w);
+        //@ check old == v;
+        //@ check System.getProperty(k) == w;
+        //@ check System.getProperty(k) == System.getProperties().getProperty(k);
+    }
+
+    // A null key or value throws NullPointerException, an empty key IllegalArgumentException (#1206)
+    public static void badKeys() {
+        try {
+            System.getProperty(null);
+            //@ check false;
+        } catch (NullPointerException e) {
+        }
+        try {
+            System.getProperty("");
+            //@ check false;
+        } catch (IllegalArgumentException e) {
+        }
+        try {
+            System.getProperty(null, "default");
+            //@ check false;
+        } catch (NullPointerException e) {
+        }
+        try {
+            System.getProperty("", "default");
+            //@ check false;
+        } catch (IllegalArgumentException e) {
+        }
+        try {
+            System.setProperty(null, "value");
+            //@ check false;
+        } catch (NullPointerException e) {
+        }
+        try {
+            System.setProperty("", "value");
+            //@ check false;
+        } catch (IllegalArgumentException e) {
+        }
+        try {
+            System.setProperty("TestSystem.key", null);
+            //@ check false;
+        } catch (NullPointerException e) {
+        }
+    }
+
+    // getProperties and setProperties; the original properties are restored
+    public static void allProperties() {
+        Properties saved = System.getProperties();
+        //@ check saved != null && saved == System.getProperties();
+        Properties p = new Properties();
+        System.setProperties(p);
+        //@ check System.getProperties() == p;
+        System.setProperties(saved);
+        //@ check System.getProperties() == saved;
+    }
+}

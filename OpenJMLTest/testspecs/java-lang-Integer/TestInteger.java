@@ -4,6 +4,9 @@ public class TestInteger {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         esc(10,42,-7);
+        escUnsigned(3, -5);
+        escCounts();
+        escBits(0x1234_5678);
         compare();
     }
 
@@ -50,14 +53,10 @@ public class TestInteger {
 
         //@ check z.hashCode() == z.intValue();
         //@ check Integer.hashCode(j) == j;
-        // TODO - divideUnsigned, doubleValue, floatValue, remainderUnsigned
-
-        // FIXME - compare operations
-        // compare, compareTo, compareUnsigned
-
-        // FIXME _ bit operations
-        // bitCount, highestOneBit, lowestOneBits, numberOfLeadingZeros, numberOfTrailiongZeros
-        // reverse, reverseBytes, rotateLeft, rotateRight
+        // TODO - doubleValue, floatValue, compareTo
+        // compare, compareUnsigned, divideUnsigned, remainderUnsigned: escUnsigned
+        // lowestOneBit, numberOfLeadingZeros, numberOfTrailingZeros, reverse, reverseBytes, rotateLeft, rotateRight: escBits
+        // TODO - compress, expand
 
         // TODO: describeConstable, getInteger, resolveConstantDesc
         // TODO: clone, getClass
@@ -75,6 +74,47 @@ public class TestInteger {
         //		//@ check k == i;
 
         //		//@ check a.hashCode() == i;
+    }
+
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void escUnsigned(int x, int y) {
+        //@ check Integer.compare(x, y) == (x < y ? -1 : x == y ? 0 : 1);
+        //@ check Integer.compare(x, x) == 0;
+        //@ check Integer.compareUnsigned(-1, 1) == 1;
+        //@ check Integer.compareUnsigned(1, -1) == -1;
+        //@ check Integer.compareUnsigned(x, x) == 0;
+        int q = Integer.divideUnsigned(-2, 2);
+        //@ check q == Integer.MAX_VALUE;
+        int r = Integer.remainderUnsigned(-1, 10); // 4294967295 % 10
+        //@ check r == 5;
+        //@ check Integer.divideUnsigned(7, 2) == 3;
+        //@ check Integer.remainderUnsigned(7, 2) == 1;
+    }
+
+    // Stated arithmetically: no bit-vector reasoning needed
+    public static void escCounts() {
+        //@ check Integer.lowestOneBit(12) == 4;
+        //@ check Integer.lowestOneBit(0) == 0;
+        //@ check Integer.lowestOneBit(Integer.MIN_VALUE) == Integer.MIN_VALUE;
+        //@ check Integer.numberOfLeadingZeros(0) == 32;
+        //@ check Integer.numberOfLeadingZeros(1) == 31;
+        //@ check Integer.numberOfLeadingZeros(-1) == 0;
+        //@ check Integer.numberOfLeadingZeros(0x00ff_0000) == 8;
+        //@ check Integer.numberOfTrailingZeros(0) == 32;
+        //@ check Integer.numberOfTrailingZeros(8) == 3;
+        //@ check Integer.numberOfTrailingZeros(Integer.MIN_VALUE) == 31;
+    }
+
+    // Bit-level specs: the proof of this method uses bit-vector arithmetic
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void escBits(int i) {
+        //@ check Integer.rotateLeft(i, 32) == i;
+        //@ check Integer.rotateLeft(1, 1) == 2;
+        //@ check Integer.rotateRight(1, 1) == Integer.MIN_VALUE;
+        //@ check Integer.rotateRight(Integer.rotateLeft(i, 5), 5) == i;
+        //@ check Integer.reverseBytes(0x0102_0304) == 0x0403_0201;
+        //@ check Integer.reverse(1) == Integer.MIN_VALUE;
+        //@ check Integer.reverse(0x0000_000f) == 0xf000_0000;
     }
 
     public static void compare() {

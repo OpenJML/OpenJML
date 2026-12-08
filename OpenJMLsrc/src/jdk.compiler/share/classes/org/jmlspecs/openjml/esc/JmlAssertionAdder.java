@@ -13724,6 +13724,89 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return e;
     }
 	
+	/** An earlier heap to compare a pure method's value against: the writes on the path from it to the current heap
+	 * (nearest first) and the conjunction of the branch conditions on that path (null if none) */
+	record HeapTarget(HeapInfo heap, java.util.List<HeapInfo> path, JCExpression condition) {
+	    java.util.List<Object> havocs() { return path.stream().map(h -> h.havocs).toList(); }
+	}
+
+	/** At most this many earlier heaps are visited looking for an instance of a method (#1221) */
+	static final int MAX_HEAPS_SEARCHED = 50;
+
+	/** The nearest earlier heaps, along each path back from 'heapInfo', that have an instance of 'calleeMethodSym'.
+	 * The search passes through a heap with no instance only if the writes into it are a location list, so that
+	 * the axiom can require the method's reads to be disjoint from every write on the path (#1221). */
+	protected java.util.List<HeapTarget> heapsToCompare(MethodSymbol calleeMethodSym, HeapInfo heapInfo) {
+	    var result = new java.util.ArrayList<HeapTarget>();
+	    var work = new java.util.ArrayDeque<HeapTarget>();
+	    var visited = new java.util.HashSet<HeapInfo>();
+	    work.add(new HeapTarget(heapInfo, java.util.List.of(), null));
+	    while (!work.isEmpty() && visited.size() < MAX_HEAPS_SEARCHED) {
+	        var t = work.poll();
+	        var h = t.heap();
+	        if (!visited.add(h)) continue;
+	        var path = new java.util.ArrayList<HeapInfo>(t.path());
+	        path.add(h);
+	        for (var prev: h.previousHeaps) {
+	            JCExpression cond = prev.condition == null ? t.condition()
+	                : t.condition() == null ? prev.condition : treeutils.makeAndSimp(prev.condition, t.condition(), prev.condition);
+	            var next = new HeapTarget(prev, path, cond);
+	            if (getNewMethodSymbol(calleeMethodSym, prev.heapID) != null) result.add(next);
+	            else if (h.havocs == null || h.havocs instanceof List<?>) work.add(next);
+	        }
+	    }
+	    return result;
+	}
+
+	/** An expression that is true when the locations read by a callee (readItems, or the store-refs 'readsList' of
+	 * one accessible clause) are disjoint from the writes 'oldhavocs' made on entering 'heapInfo' */
+	protected JCExpression disjointFrom(DiagnosticPosition pos, Object oldhavocs, HeapInfo heapInfo,
+	        java.util.List<StoreRefGroup> readItems, List<JCExpression> readsList, MethodSymbol calleeMethodSym) {
+	    JCExpression disjoint = treeutils.trueLit;
+	    //System.out.println("OLDHAVOCS " + oldHeapInfo.condition + " " + oldhavocs);
+	    if (oldhavocs == null || oldhavocs instanceof JCIf) {
+	        // skip
+	    } else if (oldhavocs instanceof List<?> writesList) {
+	        //System.out.println("Computing DISJOINT of " + readItems + " VS " + writesList);
+	        @SuppressWarnings("unchecked")  // FIXME - do better on the type of havocs
+	        var hasIntersection = simplifyNonDisjoint(pos, readItems, (List<StoreRefGroup>)writesList);
+	        disjoint = treeutils.makeNotSimp(pos, hasIntersection);
+	        //System.out.println(" RESULT DISJOINT " + disjoint);
+	    } else {
+	        JCExpression hasIntersection = treeutils.falseLit;
+	        for (JCExpression srex: readsList) { 
+	            JmlStoreRef jmlsr = makeJmlStoreRef(srex, srex, (ClassSymbol)calleeMethodSym.owner, false).head;
+	            if (jmlsr == null) continue; // srex is \nothing
+	            JmlStoreRef sr = null;
+	            /*if (oldhavocs instanceof JCFieldAccess fa) {
+	                sr = makeJmlStoreRef(fa, fa, (ClassSymbol)fa.sym.owner, false).head;
+	            } if (oldhavocs instanceof JCIdent id) {
+	                if (id.sym.owner instanceof ClassSymbol) {
+	                    sr = makeJmlStoreRef(id, id, (ClassSymbol)id.sym.owner, false).head;
+	                } // otherwise is a local assignment that does not affect the heap
+	            } else if (oldhavocs instanceof JCArrayAccess aa) {
+	                sr = makeJmlStoreRef(aa, aa, (ClassSymbol)calleeMethodSym.owner, false).head;
+	            } else */
+	            {
+	                // FIXME - watch out for fresh receivers
+	                Utils.debugOut().println("UNSUPPORTED HAVOCS " + oldhavocs);
+	                Utils.debugOut().println("  WITH READS " + Utils.join(" ", readItems));
+	            }
+	            if (sr != null) {
+	                TranslationEnv oldenv = labelPropertiesStore.get(heapInfo.label).labelEnv;
+	                JCExpression nondisjoint = simplifyNonDisjoint(jmlsr, sr, oldenv, false); // FIXME  - need an old environment here
+	                //System.out.println("NONDISJ " + jmlsr + " ^ " + sr + " = " + nondisjoint);
+	                //System.out.println("   Checking reads clause " + readsList + "(receiver " + currentEnv.currentReceiver + ") is nondisjoint from " + sr + " == " + nondisjoint);
+	                hasIntersection = treeutils.makeOrSimp(srex, hasIntersection, nondisjoint);
+	            } else {
+	                hasIntersection = treeutils.trueLit;
+	            }
+	        }
+	        disjoint = treeutils.makeAndSimp(hasIntersection, disjoint, treeutils.makeNotSimp(hasIntersection, hasIntersection));
+	    }
+	    return disjoint;
+	}
+
 	public void makeMethodHavocAxiom(DiagnosticPosition pos, Type receiverType, MethodSymbol calleeMethodSym, Type returnType, Object havocs,
 	                        java.util.List<StoreRefGroup> readItems, List<JCExpression> args) {
 	    int hc = currentHeap.heapID;
@@ -13733,18 +13816,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	        if (heapInfo == null) return; // FIXME - can happen for a constructor checking static invariants that contain method calls
 	        //System.out.println(" CALLING FOR " + calleeMethodSym + " " + hc + " " + heapInfo.heapID + " " + heapInfo.previousHeaps);
 	        if (heapInfo.previousHeaps.isEmpty()) return;
-	        for (var oldHeapInfo: heapInfo.previousHeaps) {
+	        for (var target: heapsToCompare(calleeMethodSym, heapInfo)) {
+	            var oldHeapInfo = target.heap();
 	            //System.out.println("   OLDHC " + oldHeapInfo.heapID + " " + hc);
 	            if (hc == oldHeapInfo.heapID) continue; // No need for axioms if it is the same heap
 	            MethodSymbol newCalleeSym = getNewMethodSymbol(calleeMethodSym);
 	            MethodSymbol oldMethodSym = getNewMethodSymbol(calleeMethodSym, oldHeapInfo.heapID);
                 //System.out.println("   SYMS " + newCalleeSym + " " + oldMethodSym);
-	            if (oldMethodSym == null) {
-	                // No instance of the method in this old heap
-	                // So there is nothing to compare against.
-	                // FIXME - we could keep going back until we find a match -- probably need to do this eventually
-	                continue;
-	            }
+	            if (oldMethodSym == null) continue; // heapsToCompare returns only heaps with an instance of the method
 	            if (newCalleeSym == null) {
 	                // FIXME - not sure why there is no option -- cf. gitbug768
 	                // If there is no heap axiom, the result is only harder to prove programs
@@ -13775,7 +13854,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                treeutils.makeEquality(pos.getPreferredPosition(), e3, e4));
 	            //System.out.println("NOCHANGEINST " + newCalleeSym + " " + noChangeInstantiation);
 
-	            if (heapInfo.havocs instanceof JCNewClass nc) {
+	            if (target.havocs().size() == 1 && heapInfo.havocs instanceof JCNewClass nc) {
 	                // Pure constructor: the value is unchanged unless the receiver or a reference argument
 	                // was allocated by the call, whatever the callee's accessible clause (#1108)
 	                int preCallAlloc = labelPropertiesStore.get(heapInfo.label).allocCounter;
@@ -13784,7 +13863,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                    var fresh = freshTest(nc, a, preCallAlloc);
 	                    if (fresh != null) unchanged = treeutils.makeAndSimp(pos, unchanged, treeutils.makeNot(pos, fresh));
 	                }
-	                if (oldHeapInfo.condition != null) unchanged = treeutils.makeAndSimp(pos, oldHeapInfo.condition, unchanged);
+	                if (target.condition() != null) unchanged = treeutils.makeAndSimp(pos, target.condition(), unchanged);
 	                addStat(comment(pos, "   Pure constructor " + nc + " leaves " + calleeMethodSym + " unchanged on pre-existing objects", null));
 	                addStat(treeutils.isTrueLit(unchanged) ? noChangeInstantiation : M.at(pos).If(newTempIfNeeded(unchanged), noChangeInstantiation, null));
 	                continue;
@@ -13805,55 +13884,17 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                    //JCExpression locset = convertAssignableToLocsetExpression(clause, sc.list, (ClassSymbol)receiverType.tsym, null);
 	                    // make sure sc.list and info.havocs are disjoint
 	                    JCExpression disjoint = treeutils.trueLit;
-	                    Object oldhavocs = heapInfo.havocs;
-	                    //System.out.println("OLDHAVOCS " + oldHeapInfo.condition + " " + oldhavocs);
-	                    if (oldhavocs == null || oldhavocs instanceof JCIf) {
-	                        // skip
-	                    } else if (oldhavocs instanceof List<?> writesList) {
-	                        //System.out.println("Computing DISJOINT of " + readItems + " VS " + writesList);
-                                @SuppressWarnings("unchecked")  // FIXME - do better on the type of havocs
-	                        var hasIntersection = simplifyNonDisjoint(pos, readItems, (List<StoreRefGroup>)writesList);
-                            disjoint = treeutils.makeNotSimp(pos, hasIntersection);
-                            //System.out.println(" RESULT DISJOINT " + disjoint);
-	                    } else {
-	                        JCExpression hasIntersection = treeutils.falseLit;
-	                        for (JCExpression srex: sc.list) { 
-	                            JmlStoreRef jmlsr = makeJmlStoreRef(srex, srex, (ClassSymbol)calleeMethodSym.owner, false).head;
-	                            if (jmlsr == null) continue; // srex is \nothing
-	                            JmlStoreRef sr = null;
-	                            /*if (oldhavocs instanceof JCFieldAccess fa) {
-	                                sr = makeJmlStoreRef(fa, fa, (ClassSymbol)fa.sym.owner, false).head;
-	                            } if (oldhavocs instanceof JCIdent id) {
-	                                if (id.sym.owner instanceof ClassSymbol) {
-	                                    sr = makeJmlStoreRef(id, id, (ClassSymbol)id.sym.owner, false).head;
-	                                } // otherwise is a local assignment that does not affect the heap
-	                            } else if (oldhavocs instanceof JCArrayAccess aa) {
-	                                sr = makeJmlStoreRef(aa, aa, (ClassSymbol)calleeMethodSym.owner, false).head;
-	                            } else */
-	                            {
-	                                // FIXME - watch out for fresh receivers
-	                                Utils.debugOut().println("UNSUPPORTED HAVOCS " + oldhavocs);
-	                                Utils.debugOut().println("  WITH READS " + Utils.join(" ", readItems));
-	                            }
-	                            if (sr != null) {
-	                                TranslationEnv oldenv = labelPropertiesStore.get(heapInfo.label).labelEnv;
-	                                JCExpression nondisjoint = simplifyNonDisjoint(jmlsr, sr, oldenv, false); // FIXME  - need an old environment here
-	                                //System.out.println("NONDISJ " + jmlsr + " ^ " + sr + " = " + nondisjoint);
-	                                //System.out.println("   Checking reads clause " + sc.list + "(receiver " + currentEnv.currentReceiver + ") is nondisjoint from " + sr + " == " + nondisjoint);
-	                                hasIntersection = treeutils.makeOrSimp(srex, hasIntersection, nondisjoint);
-	                            } else {
-	                                hasIntersection = treeutils.trueLit;
-	                            }
-	                        }
-	                        disjoint = treeutils.makeAndSimp(hasIntersection, disjoint, treeutils.makeNotSimp(hasIntersection, hasIntersection));
+	                    for (HeapInfo h: target.path()) {
+	                        disjoint = treeutils.makeAndSimp(pos, disjoint, disjointFrom(pos, h.havocs, h, readItems, sc.list, calleeMethodSym));
 	                    }
+	                    Object oldhavocs = target.havocs().size() == 1 ? target.havocs().get(0) : target.havocs();
 	                    // If no clauses, default is \everything, which is presumed to not be disjoint with anything
 	                    // If a state change had no havocs, this is overly conservative
 	                    if (treeutils.isFalseLit(disjoint)) {
 	                        addStat(comment(methodDecl, "   Reads clause " + sc.list + "(receiver " + currentEnv.currentReceiver + ") is never disjoint from " + oldhavocs , null));
 	                    } else {
 	                        var ex = treeutils.makeAndSimp(clause, copy(preid), disjoint);
-	                        if (oldHeapInfo.condition != null) ex = treeutils.makeAndSimp(clause, oldHeapInfo.condition, ex);
+	                        if (target.condition() != null) ex = treeutils.makeAndSimp(clause, target.condition(), ex);
 	                        ex = newTempIfNeeded(ex);
 	                        if (treeutils.isTrueLit(ex)) {
 	                            addStat(comment(methodDecl, "   Checking reads clause " + sc.list + "(receiver " + currentEnv.currentReceiver + ") is disjoint from " + oldhavocs + "  Precondition: " + preid + " " + copy(preid), null));
@@ -26521,6 +26562,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return result;
 	}
 
+	/** False only for a Java field, which cannot hold array elements; a model field (datagroup) may hold them through
+	 * 'maps' clauses (#1221) */
+	protected boolean mayHoldArrayElements(Symbol field) {
+	    return field == null || Utils.isJML(field.flags());
+	}
+
 	public JCExpression simplifyNonDisjoint(DiagnosticPosition pos, java.util.List<StoreRefGroup> reads, java.util.List<StoreRefGroup> writes) {
 	    JCExpression tLit = treeutils.makeBooleanLiteral(pos, true);
 	    JCExpression fLit = treeutils.makeBooleanLiteral(pos, false);
@@ -26548,14 +26595,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                 case INSTANCE_FIELD -> // FIXME - what if datagroups overlap but one is not in the other
                                     !(isContainedIn(ritem.field, witem.field)||isContainedIn(witem.field,ritem.field)) ? 
                                         fLit : treeutils.makeEqObject(pos, ritem.receiver, witem.receiver);
+                                case STATIC_FIELD -> // a static datagroup may hold instance fields
+                                    !(isContainedIn(ritem.field, witem.field)||isContainedIn(witem.field,ritem.field)) ? fLit : tLit;
+                                case ARRAY_ELEMENTS -> mayHoldArrayElements(ritem.field) ? tLit : fLit;
                                 case EXPRESSION -> tLit; // FIXME - depends what expression evaluates to
                                 default -> tLit;
                             };
                           case STATIC_FIELD -> 
                             switch (witem.kind) {
                                 case NOTHING -> fLit;
-                                case STATIC_FIELD ->  // FIXME - what if datagroups overlap but one is not in the other
+                                case STATIC_FIELD, INSTANCE_FIELD ->  // FIXME - what if datagroups overlap but one is not in the other
                                     !(isContainedIn(ritem.field, witem.field)||isContainedIn(witem.field,ritem.field)) ? fLit : tLit;
+                                case ARRAY_ELEMENTS -> mayHoldArrayElements(ritem.field) ? tLit : fLit;
                                 case EXPRESSION -> tLit; // FIXME - depends what expression evaluates to
                                 default -> tLit;
                             };
@@ -26572,11 +26623,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                     var e1 = (rhi != null) ? treeutils.makeBinary(pos, Tag.LE, wlo, rhi)
                                                            : treeutils.makeBinary(pos, Tag.LT, wlo, treeutils.makeLength(pos,ritem.receiver));
                                     JCExpression whi = witem.range.hi;
-                                    var e2 = (whi == null) ? treeutils.makeBinary(pos, Tag.LE, rlo, whi)
+                                    var e2 = (whi != null) ? treeutils.makeBinary(pos, Tag.LE, rlo, whi)
                                                            : treeutils.makeBinary(pos, Tag.LT, rlo, treeutils.makeLength(pos,witem.receiver));
 	                                JCExpression overlap = treeutils.makeAnd(pos,e1,e2);
 	                                yield treeutils.makeAnd(pos, sameArray, overlap);
 	                            }
+	                            case STATIC_FIELD, INSTANCE_FIELD -> mayHoldArrayElements(witem.field) ? tLit : fLit;
 	                            default -> tLit;
 	                        };
 	                      case EXPRESSION -> 

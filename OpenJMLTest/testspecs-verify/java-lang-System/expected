@@ -1,0 +1,19 @@
+Proving methods in java.lang.System
+Proving methods in java.lang.System.CallersHolder
+Completed proving methods in java.lang.System.CallersHolder
+Proving methods in java.lang.System.1
+Completed proving methods in java.lang.System.1
+Starting proof of java.lang.System.lineSeparator() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.System.lineSeparator() with prover !!!! - no warnings
+Proving methods in java.lang.System.Logger
+Proving methods in java.lang.System.Logger.Level
+Completed proving methods in java.lang.System.Logger.Level
+Completed proving methods in java.lang.System.Logger
+Proving methods in java.lang.System.LoggerFinder
+Completed proving methods in java.lang.System.LoggerFinder
+Proving methods in java.lang.System.2
+Completed proving methods in java.lang.System.2
+Completed proving methods in java.lang.System
+Note: ../OpenJMLsrc/src/java.base/share/classes/java/lang/System.java uses or overrides a deprecated API that is marked for removal.
+Note: Recompile with -Xlint:removal for details.

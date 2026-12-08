@@ -1,0 +1,3 @@
+--method=.*Short\.(hashCode|compare|compareUnsigned|reverseBytes)\(short.*
+--no-show-skipped
+--timeout=120

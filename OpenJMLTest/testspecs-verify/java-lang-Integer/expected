@@ -1,0 +1,46 @@
+Proving methods in java.lang.Integer
+Proving methods in java.lang.Integer.IntegerCache
+Completed proving methods in java.lang.Integer.IntegerCache
+Starting proof of java.lang.Integer.compare(int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Integer.compare(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.compareUnsigned(int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Integer.compareUnsigned(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.divideUnsigned(int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Integer.divideUnsigned(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.remainderUnsigned(int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Integer.remainderUnsigned(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.lowestOneBit(int) with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Integer.lowestOneBit(int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.numberOfLeadingZeros(int) with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Integer.numberOfLeadingZeros(int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.numberOfTrailingZeros(int) with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Integer.numberOfTrailingZeros(int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.rotateLeft(int,int) with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Integer.rotateLeft(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.rotateRight(int,int) with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Integer.rotateRight(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.reverse(int) with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Integer.reverse(int) with prover !!!! - no warnings
+Starting proof of java.lang.Integer.reverseBytes(int) with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Integer.reverseBytes(int) with prover !!!! - no warnings
+Completed proving methods in java.lang.Integer

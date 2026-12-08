@@ -1,4 +1,14 @@
 Proving methods in TestLong
+Starting proof of TestLong.esc(long,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLong.esc(long,long) with prover !!!! - no warnings
+Starting proof of TestLong.escCounts(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLong.escCounts(long) with prover !!!! - no warnings
+Starting proof of TestLong.escBits(long) with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at implicit return : OK
+Completed proof of TestLong.escBits(long) with prover !!!! - no warnings
 Starting proof of TestLong.compare() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestLong.compare() with prover !!!! - no warnings

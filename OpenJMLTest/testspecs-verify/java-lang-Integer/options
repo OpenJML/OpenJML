@@ -1,0 +1,3 @@
+--method=.*Integer\.(compare|compareUnsigned|divideUnsigned|remainderUnsigned|lowestOneBit|numberOfLeadingZeros|numberOfTrailingZeros|rotateLeft|rotateRight|reverse|reverseBytes)\(int.*
+--no-show-skipped
+--timeout=120

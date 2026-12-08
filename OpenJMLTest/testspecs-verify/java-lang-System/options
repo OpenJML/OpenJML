@@ -1,0 +1,3 @@
+--method=.*System\.lineSeparator\(.*
+--no-show-skipped
+--timeout=600

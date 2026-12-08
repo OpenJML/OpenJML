@@ -1,0 +1,5 @@
+Proving methods in java.lang.ThreadDeath
+Starting proof of java.lang.ThreadDeath.ThreadDeath() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.ThreadDeath.ThreadDeath() with prover !!!! - no warnings
+Completed proving methods in java.lang.ThreadDeath

@@ -1,0 +1,13 @@
+Proving methods in java.lang.Byte
+Proving methods in java.lang.Byte.ByteCache
+Completed proving methods in java.lang.Byte.ByteCache
+Starting proof of java.lang.Byte.hashCode(byte) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Byte.hashCode(byte) with prover !!!! - no warnings
+Starting proof of java.lang.Byte.compare(byte,byte) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Byte.compare(byte,byte) with prover !!!! - no warnings
+Starting proof of java.lang.Byte.compareUnsigned(byte,byte) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Byte.compareUnsigned(byte,byte) with prover !!!! - no warnings
+Completed proving methods in java.lang.Byte
