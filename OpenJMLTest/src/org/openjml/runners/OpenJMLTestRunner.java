@@ -225,7 +225,13 @@ public class OpenJMLTestRunner {
                         var a = method.getAnnotationsByType(org.junit.Test.class);
                         var b = method.getAnnotationsByType(org.junit.Ignore.class);
                         if (a.length == 0) continue; // Not marked with @Test
-                        if (b.length != 0) { ignores++; System.out.println("Ignoring test " + method.getName()); continue; }
+                        if (b.length != 0) {
+                            ignores++;
+                            String reason = b[0].value();
+                            System.out.println("IGNORED: " + clazz.getName() + "." + method.getName()
+                                + (p==null||p.length==0 ? "" : Arrays.toString(p)) + (reason.isEmpty() ? "" : ": " + reason));
+                            continue;
+                        }
                         tasks.add(new UnitTest(clazz, method, constr, p));
                     }
                 }
@@ -385,7 +391,7 @@ public class OpenJMLTestRunner {
             } catch (Throwable e) {
                 if (e.getCause() != null) e = e.getCause();
                 if (e instanceof org.junit.internal.AssumptionViolatedException && !abandoned) {
-                    System.out.println("Skipping test: " + qualname + ": " + e.getMessage());
+                    System.out.println("IGNORED: " + clazz.getName() + "." + fullname + ": " + e.getMessage());
                     return null;
                 }
                 { 
