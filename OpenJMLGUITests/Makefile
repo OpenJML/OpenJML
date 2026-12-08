@@ -24,6 +24,12 @@ mkfile_path := $(abspath $(lastword $(MAKEFILE_LIST)))
 UITEST      := $(patsubst %/,%,$(dir $(mkfile_path)))
 REPO_ROOT   := $(UITEST)/..
 
+## Machine-specific settings: ../include.mk at the top of the checkout, a gitignored file (usually a
+## symlink to a file shared by several projects), read if present (see CONTRIBUTING.md). Variables used from it:
+##   ECLIPSE_SRC - an existing Eclipse .app (macOS) or eclipse folder (Linux) to seed the pristine copy
+##                 from, instead of downloading (default: none)
+-include $(UITEST)/../include.mk
+
 ## --------------------------------------------------------------------------
 ## Eclipse release to download
 ## --------------------------------------------------------------------------
