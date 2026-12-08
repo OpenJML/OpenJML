@@ -1,7 +1,7 @@
-$SPECS/java/lang/String.jml:803: Note: Not implemented for static checking: method axioms with old clauses: method concat(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String)
+$SPECS/java/lang/String.jml:807: Note: Not implemented for static checking: method axioms with old clauses: method concat(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String)
     //@    old String n1 = s1 == null ? "null" : s1;
            ^
-$SPECS/java/lang/String.jml:804: Note: Not implemented for static checking: method axioms with old clauses: method concat(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String)
+$SPECS/java/lang/String.jml:808: Note: Not implemented for static checking: method axioms with old clauses: method concat(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String)
     //@    old String n2 = s2 == null ? "null" : s2;
            ^
 Proving methods in TestStringJoiner
