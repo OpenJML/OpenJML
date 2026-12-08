@@ -1,0 +1,21 @@
+Proving methods in TestObservable
+Proving methods in TestObservable.Subject
+Starting proof of TestObservable.Subject.change() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObservable.Subject.change() with prover !!!! - no warnings
+Completed proving methods in TestObservable.Subject
+Proving methods in TestObservable.Watcher
+Starting proof of TestObservable.Watcher.update(java.util.Observable,Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObservable.Watcher.update(java.util.Observable,Object) with prover !!!! - no warnings
+Completed proving methods in TestObservable.Watcher
+Starting proof of TestObservable.observers() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObservable.observers() with prover !!!! - no warnings
+Starting proof of TestObservable.changed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObservable.changed() with prover !!!! - no warnings
+Starting proof of TestObservable.nullObserver() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObservable.nullObserver() with prover !!!! - no warnings
+Completed proving methods in TestObservable

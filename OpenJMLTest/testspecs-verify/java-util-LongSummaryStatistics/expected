@@ -1,0 +1,26 @@
+Proving methods in java.util.LongSummaryStatistics
+Starting proof of java.util.LongSummaryStatistics.LongSummaryStatistics() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.LongSummaryStatistics.LongSummaryStatistics() with prover !!!! - no warnings
+Starting proof of java.util.LongSummaryStatistics.LongSummaryStatistics(long,long,long,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.LongSummaryStatistics.LongSummaryStatistics(long,long,long,long) with prover !!!! - no warnings
+Starting proof of java.util.LongSummaryStatistics.combine(java.util.LongSummaryStatistics) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.LongSummaryStatistics.combine(java.util.LongSummaryStatistics) with prover !!!! - no warnings
+Starting proof of java.util.LongSummaryStatistics.getCount() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.LongSummaryStatistics.getCount() with prover !!!! - no warnings
+Starting proof of java.util.LongSummaryStatistics.getSum() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.LongSummaryStatistics.getSum() with prover !!!! - no warnings
+Starting proof of java.util.LongSummaryStatistics.getMin() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.LongSummaryStatistics.getMin() with prover !!!! - no warnings
+Starting proof of java.util.LongSummaryStatistics.getMax() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.LongSummaryStatistics.getMax() with prover !!!! - no warnings
+Starting proof of java.util.LongSummaryStatistics.toString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.LongSummaryStatistics.toString() with prover !!!! - no warnings
+Completed proving methods in java.util.LongSummaryStatistics

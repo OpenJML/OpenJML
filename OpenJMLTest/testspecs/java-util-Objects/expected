@@ -1,0 +1,17 @@
+Proving methods in TestObjects
+Starting proof of TestObjects.nulls() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjects.nulls() with prover !!!! - no warnings
+Starting proof of TestObjects.equality() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjects.equality() with prover !!!! - no warnings
+Starting proof of TestObjects.requireNonNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjects.requireNonNull() with prover !!!! - no warnings
+Starting proof of TestObjects.indexChecks() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjects.indexChecks() with prover !!!! - no warnings
+Starting proof of TestObjects.indexFailures() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjects.indexFailures() with prover !!!! - no warnings
+Completed proving methods in TestObjects

@@ -1,0 +1,3 @@
+--exclude=readObject,writeObject,readObjectNoData,readResolve,writeReplace,orElseThrow,stream,hashCode
+--no-show-skipped
+--timeout=300

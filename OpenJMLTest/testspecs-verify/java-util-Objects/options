@@ -1,0 +1,3 @@
+--exclude=readObject,writeObject,readObjectNoData,readResolve,writeReplace,<init>,deepEquals,hashCode,toString,toIdentityString,checkIndex,checkFromToIndex,checkFromIndexSize
+--no-show-skipped
+--timeout=300

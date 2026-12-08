@@ -1,0 +1,8 @@
+Proving methods in TestEventObject
+Starting proof of TestEventObject.source() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEventObject.source() with prover !!!! - no warnings
+Starting proof of TestEventObject.nullSource() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEventObject.nullSource() with prover !!!! - no warnings
+Completed proving methods in TestEventObject

@@ -1,0 +1,45 @@
+Proving methods in java.util.OptionalLong
+Starting proof of java.util.OptionalLong.OptionalLong() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.OptionalLong.OptionalLong() with prover !!!! - no warnings
+Starting proof of java.util.OptionalLong.empty() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalLong.empty() with prover !!!! - no warnings
+Starting proof of java.util.OptionalLong.OptionalLong(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.OptionalLong.OptionalLong(long) with prover !!!! - no warnings
+Starting proof of java.util.OptionalLong.of(long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalLong.of(long) with prover !!!! - no warnings
+Starting proof of java.util.OptionalLong.getAsLong() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalLong.getAsLong() with prover !!!! - no warnings
+Starting proof of java.util.OptionalLong.isPresent() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalLong.isPresent() with prover !!!! - no warnings
+Starting proof of java.util.OptionalLong.isEmpty() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalLong.isEmpty() with prover !!!! - no warnings
+Starting proof of java.util.OptionalLong.ifPresent(java.util.function.LongConsumer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.OptionalLong.ifPresent(java.util.function.LongConsumer) with prover !!!! - no warnings
+Starting proof of java.util.OptionalLong.ifPresentOrElse(java.util.function.LongConsumer,Runnable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.OptionalLong.ifPresentOrElse(java.util.function.LongConsumer,Runnable) with prover !!!! - no warnings
+Starting proof of java.util.OptionalLong.orElse(long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalLong.orElse(long) with prover !!!! - no warnings
+Starting proof of java.util.OptionalLong.orElseGet(java.util.function.LongSupplier) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalLong.orElseGet(java.util.function.LongSupplier) with prover !!!! - no warnings
+Starting proof of java.util.OptionalLong.equals(Object) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalLong.equals(Object) with prover !!!! - no warnings
+Starting proof of java.util.OptionalLong.toString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalLong.toString() with prover !!!! - no warnings
+Starting proof of java.util.OptionalLong.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.OptionalLong.<clinit>() with prover !!!! - no warnings
+Completed proving methods in java.util.OptionalLong

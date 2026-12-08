@@ -1,0 +1,17 @@
+Proving methods in TestIntSummaryStatistics
+Starting proof of TestIntSummaryStatistics.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntSummaryStatistics.empty() with prover !!!! - no warnings
+Starting proof of TestIntSummaryStatistics.accumulate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntSummaryStatistics.accumulate() with prover !!!! - no warnings
+Starting proof of TestIntSummaryStatistics.withValues() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntSummaryStatistics.withValues() with prover !!!! - no warnings
+Starting proof of TestIntSummaryStatistics.combine() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntSummaryStatistics.combine() with prover !!!! - no warnings
+Starting proof of TestIntSummaryStatistics.badArguments() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntSummaryStatistics.badArguments() with prover !!!! - no warnings
+Completed proving methods in TestIntSummaryStatistics

@@ -1,0 +1,6 @@
+//@ non_null_by_default
+public class G {
+    //@ public normal_behavior
+    //@   ensures \result == x;
+    public static <T> T id(T x);
+}

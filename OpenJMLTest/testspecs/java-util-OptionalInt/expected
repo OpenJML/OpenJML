@@ -1,0 +1,14 @@
+Proving methods in TestOptionalInt
+Starting proof of TestOptionalInt.present() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptionalInt.present() with prover !!!! - no warnings
+Starting proof of TestOptionalInt.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptionalInt.empty() with prover !!!! - no warnings
+Starting proof of TestOptionalInt.emptyThrows() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptionalInt.emptyThrows() with prover !!!! - no warnings
+Starting proof of TestOptionalInt.equality() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptionalInt.equality() with prover !!!! - no warnings
+Completed proving methods in TestOptionalInt

@@ -100,6 +100,10 @@ public class runscripts1 extends RunBase {
         doTest();
     }
 
+    @Test public void genericreturnjml() {
+        doTest();
+    }
+
     @Test public void sealedbinary() {
         doTest();
     }

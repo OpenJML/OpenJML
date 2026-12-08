@@ -1,0 +1,11 @@
+Proving methods in java.util.EventObject
+Starting proof of java.util.EventObject.EventObject(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.EventObject.EventObject(Object) with prover !!!! - no warnings
+Starting proof of java.util.EventObject.getSource() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.EventObject.getSource() with prover !!!! - no warnings
+Starting proof of java.util.EventObject.toString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.EventObject.toString() with prover !!!! - no warnings
+Completed proving methods in java.util.EventObject
