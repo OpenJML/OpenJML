@@ -14391,7 +14391,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				}
 				checkBlock(temptt);
 
-				if (inliningCall) { // Note: inlining for RAC, also -- FIXME - need to check this
+				// inline replaces specs for reasoning; RAC makes the actual call instead (#1211)
+				if (inliningCall && !rac) {
 					if (localResult == null) {
 						localResult = newTemp(that, that.type);
 					}

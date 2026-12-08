@@ -802,4 +802,10 @@ public class racfiles extends RacBase {
     public void gitbug1206rac() {
         helpRac("test/gitbug1206rac/A.java", "test/gitbug1206rac", "A");
     }
+
+    // A call to an inline method runs the method once and checks its specs, without inlining the body (#1211)
+    @Test
+    public void gitbug1211() {
+        helpRac("test/gitbug1211/A.java", "test/gitbug1211", "A");
+    }
 }
