@@ -34,6 +34,37 @@ public class strict extends TCBase {
                 );
     }
 
+    // Library specs may use OpenJML extensions (Math.jml has inline model methods) without strict warnings (#1226)
+    @Test
+    public void gitbug1226_librarySpecs() {
+        helpTCText("A.java",
+                """
+                public class A {
+                 //@ ensures \\result == Math.abs(i);
+                 int m(int i) { return i < 0 ? -i : i; }
+                }
+                """
+                );
+    }
+
+    // ... but the user's own specs files are still checked
+    @Test
+    public void gitbug1226_userSpecs() {
+        addMockFile("$A/A.jml",
+                """
+                public class A {
+                 /*@ inline public model static boolean p(int i) { return i > 0; } */
+                }
+                """);
+        helpTCText("A.java",
+                """
+                public class A {
+                }
+                """
+                ,"/$A/A.jml:2: warning: [strict-jml] The inline construct is an OpenJML extension to JML and not allowed under " + optjml,6
+                );
+    }
+
     @Test
     public void testLblB() {
         addOptions(optjmlp);

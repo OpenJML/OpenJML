@@ -248,6 +248,28 @@ public class JmlSpecs {
      * NOTE: This is lazily initialized, so call getSpecsPath() to obtain its value.
      */
     protected LinkedList<Dir> specsDirs = null;
+
+    /** Canonical paths of the library (system, $SY) specs directories */
+    protected List<String> systemSpecsRoots = new LinkedList<>();
+    protected Map<JavaFileObject,Boolean> systemSpecsFileCache = new HashMap<>();
+
+    /** Whether the file lies in a library (system) specs directory; such files are exempt from strict-JML checks (#1226) */
+    public boolean isSystemSpecsFile(JavaFileObject file) {
+        if (file == null || systemSpecsRoots.isEmpty()) return false;
+        return systemSpecsFileCache.computeIfAbsent(file, f -> {
+            var uri = f.toUri();
+            if (uri == null || !"file".equals(uri.getScheme())) return false;
+            String path = canonical(new File(uri).getPath());
+            for (String root: systemSpecsRoots) {
+                if (path.startsWith(root + File.separator)) return true;
+            }
+            return false;
+        });
+    }
+
+    private static String canonical(String path) {
+        try { return new File(path).getCanonicalPath(); } catch (IOException e) { return new File(path).getAbsolutePath(); }
+    }
     
     
     /** Creates an instance in association with the given Context; 
@@ -329,6 +351,7 @@ public class JmlSpecs {
             if (f.exists() && f.isDirectory()) {
                 if (print) noticeWriter.println("Using internal specs: " + sy);
                 dirs.add(new Dir.FileSystemDir(f.getAbsolutePath()));
+                systemSpecsRoots.add(canonical(sy));
                 return true;
             } else {
                 log.error("jml.internal.specs.dir.not.exist",sy);
@@ -403,6 +426,8 @@ public class JmlSpecs {
         PrintWriter noticeWriter = log.getWriter(WriterKind.NOTICE);
 
         specsDirs = new LinkedList<Dir>();
+        systemSpecsRoots.clear();
+        systemSpecsFileCache.clear();
         List<String> todo = new LinkedList<String>();
         for (int i = 0; i<specsPathArray.length; i++) {
             String s = specsPathArray[i];
@@ -429,8 +454,10 @@ public class JmlSpecs {
                 } else {
                     syIncluded = true;
                     String dirs = Options.instance(context).get(Strings.systemSpecsLocationEnvironmentPropertyName);
-                    if (dirs != null) pushback(dirs,todo);
-                    else {
+                    if (dirs != null) {
+                        pushback(dirs,todo);
+                        for (String sd: dirs.split(java.io.File.pathSeparator)) if (!sd.isEmpty()) systemSpecsRoots.add(canonical(sd));
+                    } else {
                         if (!appendInternalSpecs(verbose,getSpecsPath())) {
                             // javac run directly rather than through the openjml script, which sets OPENJML_INSTALL
                             if (Main.javacLauncher && Main.install == null) utils.error("jml.javac.not.openjml");
