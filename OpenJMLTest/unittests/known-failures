@@ -70,6 +70,7 @@ QuerySecret.testSameDG4
 
 
 SpecsEsc.testSpecificationFile[java-util-Map]
+SpecsEsc.testSpecificationFile[java-util-Properties]   # flaky: feasibility check of TestProperties.java:10 sometimes times out in the harness (passes from the command line in ~2 min)
 escsf1.gitbug481a1                    # #1120
 escsf1.gitbug481a2                    # #1120
 escsf1.gitbug481a3                    # #1120
