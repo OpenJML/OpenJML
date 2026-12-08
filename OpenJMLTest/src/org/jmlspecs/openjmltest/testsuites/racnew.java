@@ -53,7 +53,7 @@ public class racnew extends RacBase {
                 }
                 """
                 ,"verify: JML diverges assertion is false"
-                ,"verify: Associated declaration: $SPECS/java/lang/System.jml:414:"
+                ,"verify: Associated declaration: $SPECS/java/lang/System.jml:427:"
                 );
     }
 
