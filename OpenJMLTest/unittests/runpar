@@ -154,9 +154,9 @@ else
         echo "LIST:" $FAILURES
     fi
 fi
-## Tests that were not run (@Ignore, or a failed JUnit assumption), with the reason: work still to do
-IGNORED=$(for d in $testlist; do grep -h '^IGNORED: ' log-${d%.java} 2>/dev/null; done | sed -e 's/^IGNORED: .*testsuites[.]//' | sort -u)
-if [ -n "$IGNORED" ]; then echo "Ignored tests ($(echo "$IGNORED" | wc -l | tr -d ' ')):"; echo "$IGNORED" | sed -e 's/^/  /'; fi
+## Count of tests not run (@Ignore, or a failed JUnit assumption); the log-* files list them with reasons
+NIGNORED=$(for d in $testlist; do grep -h '^IGNORED: ' log-${d%.java} 2>/dev/null; done | sort -u | wc -l | tr -d ' ')
+if [ "$NIGNORED" -ne 0 ]; then echo "Ignored tests: $NIGNORED (listed in the log-* files as IGNORED:)"; fi
 if [ $GAVEUP -ne 0 ]; then echo "Some testsuites produced no results (see 'Giving up' above)"; fi
 echo END `date`
 exit $(( ERR || GAVEUP || SELFTESTERR ))

@@ -403,6 +403,7 @@ public class JmlEsc extends JmlTreeScanner {
                     // or cancelEsc() sees the prover and aborts it.
                     currentMethodProver = new MethodProverSMT(this);
                     if (Main.instance(context).canceled) throw new Main.JmlCanceledException("");
+                    Utils.testFault("prove");
                     res = currentMethodProver.prove(methodDecl,proverToUse);
                     currentMethodProver = null;
                 }
@@ -437,8 +438,7 @@ public class JmlEsc extends JmlTreeScanner {
             if (e instanceof SMTTranslator.JmlBVException) {
             	d = utils.errorDiag(log.currentSource(), methodDecl, "jml.message", "Proof aborted because bit-vector operations are not supported. Use option -escBV=true");
             } else {
-            	d = utils.errorDiag(log.currentSource(), methodDecl, "jml.internal", "Prover aborted with exception: " + e.toString());
-                Utils.conditionalPrintStack(e);
+            	d = utils.caughtFailureDiag(log.currentSource(), methodDecl, "Prover", e);
             }
             log.report(d);
             count(IProverResult.ERROR);

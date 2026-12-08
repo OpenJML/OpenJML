@@ -2030,6 +2030,21 @@ public class Utils {
         
     public int verifyWarnings = 0;
 
+    /** Set when processing recovered from a resource or I/O failure; makes the exit code SYSERR (#1199) */
+    public boolean resourceFailure = false;
+
+    /** Makes the error diagnostic for a Throwable caught while processing 'what', after which processing
+     * continues. A resource or I/O failure is recorded for a SYSERR exit code; anything else is reported
+     * as an internal error, which makes the exit code ABNORMAL (#1199). */
+    public JCDiagnostic caughtFailureDiag(DiagnosticSource source, DiagnosticPosition pos, String what, Throwable e) {
+        conditionalPrintStack(e);
+        if (Main.exitResultFor(e) == Main.Result.SYSERR) {
+            resourceFailure = true;
+            return errorDiag(source, pos, "jml.resource.failure", what, e);
+        }
+        return errorDiag(source, pos, "jml.internal", what + " aborted with exception: " + e);
+    }
+
     com.sun.tools.javac.util.BasicDiagnosticFormatter verifyDiagnosticFormatter = null;
     public void verify(DiagnosticPosition pos, String key, Object ... args) {
         // useVerify is the normal behavior
@@ -2207,6 +2222,21 @@ public class Utils {
     public static void dumpStack(String message) {
         debugOut().println("DUMP " + message);
         dumpStack();
+    }
+
+    /** Test hook (#1199): if the system property openjml.testFault is "<point>:<kind>",
+     * throws a Throwable of that kind (soe, oom, assert, npe, io) on reaching that point. */
+    public static void testFault(String point) {
+        String v = System.getProperty("openjml.testFault");
+        if (v == null || !v.startsWith(point + ":")) return;
+        switch (v.substring(point.length() + 1)) {
+            case "soe" -> throw new StackOverflowError("test fault");
+            case "oom" -> throw new OutOfMemoryError("test fault");
+            case "assert" -> throw new AssertionError("test fault");
+            case "npe" -> throw new NullPointerException("test fault");
+            case "io" -> throw new java.io.UncheckedIOException(new java.io.IOException("test fault"));
+            default -> {}
+        }
     }
 
     static final boolean showStacks = System.getenv("STACK") != null;

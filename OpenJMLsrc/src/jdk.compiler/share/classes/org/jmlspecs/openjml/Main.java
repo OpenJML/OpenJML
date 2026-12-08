@@ -291,6 +291,7 @@ public class Main extends com.sun.tools.javac.main.Main {
                     // are thrown away. That is also why we do the hack of saving
                     // the options to a private variable, just to be able to
                     // apply them in the compile() call below.
+                    Utils.testFault("init");
                     Main compiler = new Main(Strings.applicationName, writer);
                     Context context = compiler.initialize(diagListener);
 
@@ -315,14 +316,11 @@ public class Main extends com.sun.tools.javac.main.Main {
         } catch (JmlCanceledException e) {
             // Error message already issued
             errorcode = Result.CMDERR.exitCode; // FIXME - why not Result.CANCELLED
-        } catch (Exception e) {
+        } catch (Throwable e) {
             // Most exceptions are caught prior to this, so this will happen only for the
             // most catastrophic kinds of failure such as failures to initialize
-            // properly.  (You can test this by programmatically throwing an exception in the try
-            // block above.)
-            uninitializedLog().error("jml.toplevel.exception",e);
-            e.printStackTrace(System.err);
-            errorcode = com.sun.tools.javac.main.Main.Result.SYSERR.exitCode; // 3
+            // properly.  (Tested with the openjml.testFault hook; see Utils.testFault.)
+            errorcode = reportEscaped(uninitializedLog(), e).exitCode;
         } finally {
             writer.flush();
         }
@@ -418,6 +416,28 @@ public class Main extends com.sun.tools.javac.main.Main {
 //        return errorcode;
 //    }
 
+    /** The exit code for an internal Throwable that would otherwise escape openjml (#1199):
+     * SYSERR for exhausted resources or a failed I/O operation, ABNORMAL (an internal bug) otherwise.
+     * A StackOverflowError counts as a resource problem, as in javac, though runaway recursion from
+     * a bug also causes one. Causes are checked too, since such failures often arrive wrapped. */
+    public static Result exitResultFor(Throwable e) {
+        int depth = 0;
+        for (Throwable t = e; t != null && depth++ < 20; t = t.getCause()) {
+            if (t instanceof OutOfMemoryError || t instanceof StackOverflowError
+                    || t instanceof IOException || t instanceof java.io.IOError) return Result.SYSERR;
+        }
+        return Result.ABNORMAL;
+    }
+
+    /** Reports an internal Throwable that would otherwise escape openjml, with its stack trace,
+     * and returns its exit code (#1199) */
+    public static Result reportEscaped(Log log, Throwable e) {
+        Result r = exitResultFor(e);
+        log.error(r == Result.SYSERR ? "jml.toplevel.resource" : "jml.toplevel.exception", e);
+        e.printStackTrace(System.err);
+        return r;
+    }
+
     /** This is a convenience method to initialize just enough that we can log
      * an error or warning message for issues that arise before the compiler
      * is properly initialized.
@@ -441,6 +461,9 @@ public class Main extends com.sun.tools.javac.main.Main {
     @Override
     public Main.Result compile(String[] args, Context context) {
         this.context = context;
+        Utils.testFault("options");
+        int priorInternalErrors = Log.instance(context).ninternal;
+        Utils.instance(context).resourceFailure = false;
 
         // FIXME setProofResultListener(prl);
         boolean hasArgs = args.length != 0;
@@ -506,6 +529,11 @@ public class Main extends com.sun.tools.javac.main.Main {
                 }
             }
         }
+        // An internal failure that was reported and recovered from still determines the exit code:
+        // ABNORMAL for an internal bug, else SYSERR for exhausted resources or failed I/O (#1199)
+        Result failure = Log.instance(context).ninternal > priorInternalErrors ? Result.ABNORMAL
+                : Utils.instance(context).resourceFailure ? Result.SYSERR : null;
+        if (failure != null && exit != Result.ABNORMAL) exit = failure;
         return exit;
     }
 
@@ -521,9 +549,11 @@ public class Main extends com.sun.tools.javac.main.Main {
             if (args.length == 0) args = new String[]{"-g"}; // Avoids exiting with help info when there are no arguments
             return compile(args, context());
         } catch (JmlInternalAbort e) {
-            log.error("jml.message", "Unrecoverable compilation problem");
+            Log.instance(context()).error("jml.message", "Unrecoverable compilation problem"); // 'log' is not set if the abort precedes super.compile
             if (System.getenv("STACK") != null) Utils.conditionalPrintStack(e);
             return Main.Result.CMDERR;
+        } catch (Throwable e) {
+            return reportEscaped(Log.instance(context()), e);
         } finally {
             this.mockFiles = new org.openjml.MockFiles();
         }
