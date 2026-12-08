@@ -1,0 +1,31 @@
+Proving methods in java.util.UUID
+Proving methods in java.util.UUID.Holder
+Completed proving methods in java.util.UUID.Holder
+Starting proof of java.util.UUID.getLeastSignificantBits() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.UUID.getLeastSignificantBits() with prover !!!! - no warnings
+Starting proof of java.util.UUID.getMostSignificantBits() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.UUID.getMostSignificantBits() with prover !!!! - no warnings
+Starting proof of java.util.UUID.version() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.UUID.version() with prover !!!! - no warnings
+Starting proof of java.util.UUID.timestamp() with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at return statement : OK
+Completed proof of java.util.UUID.timestamp() with prover !!!! - no warnings
+Starting proof of java.util.UUID.clockSequence() with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at return statement : OK
+Completed proof of java.util.UUID.clockSequence() with prover !!!! - no warnings
+Starting proof of java.util.UUID.node() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.UUID.node() with prover !!!! - no warnings
+Starting proof of java.util.UUID.equals(Object) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.util.UUID.equals(Object) with prover !!!! - no warnings
+Starting proof of java.util.UUID.compareTo(java.util.UUID) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.UUID.compareTo(java.util.UUID) with prover !!!! - no warnings
+Completed proving methods in java.util.UUID

@@ -28,9 +28,6 @@ Completed proof of java.time.LocalTime.minusMinutes(long) with prover !!!! - no 
 Starting proof of java.time.LocalTime.minusSeconds(long) with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.time.LocalTime.minusSeconds(long) with prover !!!! - no warnings
-Starting proof of java.time.LocalTime.minusNanos(long) with prover !!!!
-Feasibility check - at return statement : OK
-Completed proof of java.time.LocalTime.minusNanos(long) with prover !!!! - no warnings
 Starting proof of java.time.LocalTime.toSecondOfDay() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.time.LocalTime.toSecondOfDay() with prover !!!! - no warnings

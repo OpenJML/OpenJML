@@ -1,0 +1,14 @@
+Proving methods in TestStringTokenizer
+Starting proof of TestStringTokenizer.tokens() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringTokenizer.tokens() with prover !!!! - no warnings
+Starting proof of TestStringTokenizer.returnDelims() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringTokenizer.returnDelims() with prover !!!! - no warnings
+Starting proof of TestStringTokenizer.emptyString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringTokenizer.emptyString() with prover !!!! - no warnings
+Starting proof of TestStringTokenizer.nullString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringTokenizer.nullString() with prover !!!! - no warnings
+Completed proving methods in TestStringTokenizer

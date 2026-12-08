@@ -1,0 +1,17 @@
+Proving methods in TestLongSummaryStatistics
+Starting proof of TestLongSummaryStatistics.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongSummaryStatistics.empty() with prover !!!! - no warnings
+Starting proof of TestLongSummaryStatistics.accumulate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongSummaryStatistics.accumulate() with prover !!!! - no warnings
+Starting proof of TestLongSummaryStatistics.withValues() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongSummaryStatistics.withValues() with prover !!!! - no warnings
+Starting proof of TestLongSummaryStatistics.combine() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongSummaryStatistics.combine() with prover !!!! - no warnings
+Starting proof of TestLongSummaryStatistics.badArguments() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongSummaryStatistics.badArguments() with prover !!!! - no warnings
+Completed proving methods in TestLongSummaryStatistics

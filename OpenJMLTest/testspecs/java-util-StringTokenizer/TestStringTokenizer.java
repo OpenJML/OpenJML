@@ -14,6 +14,8 @@ public class TestStringTokenizer {
 
     public static void tokens() {
         StringTokenizer t = new StringTokenizer("ab,c", ",");
+        // Hint: the solver does not find the witness for _hasMore(0) unaided
+        //-RAC@ check t._str.charAt(0) == 'a' && !t._isDelim('a');
         boolean b = t.hasMoreTokens();
         //@ assert b;
         String s = t.nextToken();

@@ -1,0 +1,14 @@
+Proving methods in TestOptionalDouble
+Starting proof of TestOptionalDouble.present() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptionalDouble.present() with prover !!!! - no warnings
+Starting proof of TestOptionalDouble.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptionalDouble.empty() with prover !!!! - no warnings
+Starting proof of TestOptionalDouble.emptyThrows() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptionalDouble.emptyThrows() with prover !!!! - no warnings
+Starting proof of TestOptionalDouble.equality() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptionalDouble.equality() with prover !!!! - no warnings
+Completed proving methods in TestOptionalDouble

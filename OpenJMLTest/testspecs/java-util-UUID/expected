@@ -1,0 +1,21 @@
+Proving methods in TestUUID
+Starting proof of TestUUID.bits() with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at implicit return : OK
+Completed proof of TestUUID.bits() with prover !!!! - no warnings
+Starting proof of TestUUID.timeBased() with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at implicit return : OK
+Completed proof of TestUUID.timeBased() with prover !!!! - no warnings
+Starting proof of TestUUID.notTimeBased() with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at implicit return : OK
+Completed proof of TestUUID.notTimeBased() with prover !!!! - no warnings
+Starting proof of TestUUID.compare() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUUID.compare() with prover !!!! - no warnings
+Starting proof of TestUUID.random() with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at implicit return : OK
+Completed proof of TestUUID.random() with prover !!!! - no warnings
+Completed proving methods in TestUUID

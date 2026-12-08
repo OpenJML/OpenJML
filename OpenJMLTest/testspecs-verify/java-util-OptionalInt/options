@@ -1,0 +1,3 @@
+--exclude=readObject,writeObject,readObjectNoData,readResolve,writeReplace,orElseThrow
+--no-show-skipped
+--timeout=300

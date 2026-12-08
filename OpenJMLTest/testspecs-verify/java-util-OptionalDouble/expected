@@ -1,0 +1,41 @@
+Proving methods in java.util.OptionalDouble
+Starting proof of java.util.OptionalDouble.OptionalDouble() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.OptionalDouble.OptionalDouble() with prover !!!! - no warnings
+Starting proof of java.util.OptionalDouble.empty() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalDouble.empty() with prover !!!! - no warnings
+Starting proof of java.util.OptionalDouble.OptionalDouble(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.OptionalDouble.OptionalDouble(double) with prover !!!! - no warnings
+Starting proof of java.util.OptionalDouble.of(double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalDouble.of(double) with prover !!!! - no warnings
+Starting proof of java.util.OptionalDouble.getAsDouble() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalDouble.getAsDouble() with prover !!!! - no warnings
+Starting proof of java.util.OptionalDouble.isPresent() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalDouble.isPresent() with prover !!!! - no warnings
+Starting proof of java.util.OptionalDouble.isEmpty() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalDouble.isEmpty() with prover !!!! - no warnings
+Starting proof of java.util.OptionalDouble.ifPresent(java.util.function.DoubleConsumer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.OptionalDouble.ifPresent(java.util.function.DoubleConsumer) with prover !!!! - no warnings
+Starting proof of java.util.OptionalDouble.ifPresentOrElse(java.util.function.DoubleConsumer,Runnable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.OptionalDouble.ifPresentOrElse(java.util.function.DoubleConsumer,Runnable) with prover !!!! - no warnings
+Starting proof of java.util.OptionalDouble.orElse(double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalDouble.orElse(double) with prover !!!! - no warnings
+Starting proof of java.util.OptionalDouble.orElseGet(java.util.function.DoubleSupplier) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalDouble.orElseGet(java.util.function.DoubleSupplier) with prover !!!! - no warnings
+Starting proof of java.util.OptionalDouble.toString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalDouble.toString() with prover !!!! - no warnings
+Starting proof of java.util.OptionalDouble.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.OptionalDouble.<clinit>() with prover !!!! - no warnings
+Completed proving methods in java.util.OptionalDouble

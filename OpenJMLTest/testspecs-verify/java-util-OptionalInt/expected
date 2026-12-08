@@ -1,0 +1,52 @@
+Proving methods in java.util.OptionalInt
+Starting proof of java.util.OptionalInt.OptionalInt() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.OptionalInt.OptionalInt() with prover !!!! - no warnings
+Starting proof of java.util.OptionalInt.empty() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalInt.empty() with prover !!!! - no warnings
+Starting proof of java.util.OptionalInt.OptionalInt(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.OptionalInt.OptionalInt(int) with prover !!!! - no warnings
+Starting proof of java.util.OptionalInt.of(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalInt.of(int) with prover !!!! - no warnings
+Starting proof of java.util.OptionalInt.getAsInt() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalInt.getAsInt() with prover !!!! - no warnings
+Starting proof of java.util.OptionalInt.isPresent() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalInt.isPresent() with prover !!!! - no warnings
+Starting proof of java.util.OptionalInt.isEmpty() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalInt.isEmpty() with prover !!!! - no warnings
+Starting proof of java.util.OptionalInt.ifPresent(java.util.function.IntConsumer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.OptionalInt.ifPresent(java.util.function.IntConsumer) with prover !!!! - no warnings
+Starting proof of java.util.OptionalInt.ifPresentOrElse(java.util.function.IntConsumer,Runnable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.OptionalInt.ifPresentOrElse(java.util.function.IntConsumer,Runnable) with prover !!!! - no warnings
+Starting proof of java.util.OptionalInt.stream() with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalInt.stream() with prover !!!! - no warnings
+Starting proof of java.util.OptionalInt.orElse(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalInt.orElse(int) with prover !!!! - no warnings
+Starting proof of java.util.OptionalInt.orElseGet(java.util.function.IntSupplier) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalInt.orElseGet(java.util.function.IntSupplier) with prover !!!! - no warnings
+Starting proof of java.util.OptionalInt.equals(Object) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalInt.equals(Object) with prover !!!! - no warnings
+Starting proof of java.util.OptionalInt.hashCode() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalInt.hashCode() with prover !!!! - no warnings
+Starting proof of java.util.OptionalInt.toString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.OptionalInt.toString() with prover !!!! - no warnings
+Starting proof of java.util.OptionalInt.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.OptionalInt.<clinit>() with prover !!!! - no warnings
+Completed proving methods in java.util.OptionalInt

@@ -1,0 +1,32 @@
+Proving methods in java.util.Objects
+Starting proof of java.util.Objects.equals(@Nullable Object,@Nullable Object) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.Objects.equals(@Nullable Object,@Nullable Object) with prover !!!! - no warnings
+Starting proof of java.util.Objects.hash(@Nullable Object@Nullable...) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.Objects.hash(@Nullable Object@Nullable...) with prover !!!! - no warnings
+Starting proof of java.util.Objects.<T>compare(@Nullable T,@Nullable T,java.util.@Nullable Comparator<? super T>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.Objects.<T>compare(@Nullable T,@Nullable T,java.util.@Nullable Comparator<? super T>) with prover !!!! - no warnings
+Starting proof of java.util.Objects.<T>requireNonNull(@Nullable T) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.Objects.<T>requireNonNull(@Nullable T) with prover !!!! - no warnings
+Starting proof of java.util.Objects.<T>requireNonNull(@Nullable T,@Nullable String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.Objects.<T>requireNonNull(@Nullable T,@Nullable String) with prover !!!! - no warnings
+Starting proof of java.util.Objects.isNull(@Nullable Object) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.Objects.isNull(@Nullable Object) with prover !!!! - no warnings
+Starting proof of java.util.Objects.nonNull(@Nullable Object) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.Objects.nonNull(@Nullable Object) with prover !!!! - no warnings
+Starting proof of java.util.Objects.<T>requireNonNullElse(@Nullable T,@Nullable T) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.Objects.<T>requireNonNullElse(@Nullable T,@Nullable T) with prover !!!! - no warnings
+Starting proof of java.util.Objects.<T>requireNonNullElseGet(@Nullable T,java.util.function.@Nullable Supplier<? extends T>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.Objects.<T>requireNonNullElseGet(@Nullable T,java.util.function.@Nullable Supplier<? extends T>) with prover !!!! - no warnings
+Starting proof of java.util.Objects.<T>requireNonNull(@Nullable T,java.util.function.@Nullable Supplier<String>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.Objects.<T>requireNonNull(@Nullable T,java.util.function.@Nullable Supplier<String>) with prover !!!! - no warnings
+Completed proving methods in java.util.Objects

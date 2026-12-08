@@ -1,0 +1,29 @@
+Proving methods in java.util.IntSummaryStatistics
+Starting proof of java.util.IntSummaryStatistics.IntSummaryStatistics() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.IntSummaryStatistics.IntSummaryStatistics() with prover !!!! - no warnings
+Starting proof of java.util.IntSummaryStatistics.IntSummaryStatistics(long,int,int,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.IntSummaryStatistics.IntSummaryStatistics(long,int,int,long) with prover !!!! - no warnings
+Starting proof of java.util.IntSummaryStatistics.combine(java.util.IntSummaryStatistics) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.IntSummaryStatistics.combine(java.util.IntSummaryStatistics) with prover !!!! - no warnings
+Starting proof of java.util.IntSummaryStatistics.getCount() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.IntSummaryStatistics.getCount() with prover !!!! - no warnings
+Starting proof of java.util.IntSummaryStatistics.getSum() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.IntSummaryStatistics.getSum() with prover !!!! - no warnings
+Starting proof of java.util.IntSummaryStatistics.getMin() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.IntSummaryStatistics.getMin() with prover !!!! - no warnings
+Starting proof of java.util.IntSummaryStatistics.getMax() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.IntSummaryStatistics.getMax() with prover !!!! - no warnings
+Starting proof of java.util.IntSummaryStatistics.getAverage() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.IntSummaryStatistics.getAverage() with prover !!!! - no warnings
+Starting proof of java.util.IntSummaryStatistics.toString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.IntSummaryStatistics.toString() with prover !!!! - no warnings
+Completed proving methods in java.util.IntSummaryStatistics
