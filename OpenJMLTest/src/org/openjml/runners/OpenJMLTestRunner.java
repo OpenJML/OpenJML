@@ -225,7 +225,13 @@ public class OpenJMLTestRunner {
                         var a = method.getAnnotationsByType(org.junit.Test.class);
                         var b = method.getAnnotationsByType(org.junit.Ignore.class);
                         if (a.length == 0) continue; // Not marked with @Test
-                        if (b.length != 0) { ignores++; System.out.println("Ignoring test " + method.getName()); continue; }
+                        if (b.length != 0) {
+                            ignores++;
+                            String reason = b[0].value();
+                            System.out.println("IGNORED: " + clazz.getName() + "." + method.getName()
+                                + (p==null||p.length==0 ? "" : Arrays.toString(p)) + (reason.isEmpty() ? "" : ": " + reason));
+                            continue;
+                        }
                         tasks.add(new UnitTest(clazz, method, constr, p));
                     }
                 }
@@ -316,7 +322,11 @@ public class OpenJMLTestRunner {
             synchronized (stests) { tests++; }
             try {
                 future = eservice.submit(()->doMethod(clazz, method, constr, params));
-                if (future.get(seconds, TimeUnit.SECONDS)) {
+                Boolean passed = future.get(seconds, TimeUnit.SECONDS);
+                if (passed == null) {
+                    status = "SKIP";
+                    synchronized (stests) { ignores++; }
+                } else if (passed) {
                     status = "PASS";
                     synchronized (stests) { passes++; }
                 } else {
@@ -355,8 +365,8 @@ public class OpenJMLTestRunner {
         }
                 
         /** This method is run in the thread doing the testcase and constitutes running the test;
-         *  returns whether the test passed */
-        public boolean doMethod(Class<? extends JmlTestSuite> clazz, Method method, Constructor constr, Object[] params) {
+         *  returns whether the test passed, or null if it was skipped by a failed JUnit assumption */
+        public Boolean doMethod(Class<? extends JmlTestSuite> clazz, Method method, Constructor constr, Object[] params) {
             String fullname = method.getName() + (params==null||params.length==0?"":Arrays.toString(params));
             String qualname = clazz + "." + fullname;
             try {
@@ -380,6 +390,10 @@ public class OpenJMLTestRunner {
                 return true;
             } catch (Throwable e) {
                 if (e.getCause() != null) e = e.getCause();
+                if (e instanceof org.junit.internal.AssumptionViolatedException && !abandoned) {
+                    System.out.println("IGNORED: " + clazz.getName() + "." + fullname + ": " + e.getMessage());
+                    return null;
+                }
                 { 
                     System.out.println((abandoned ? "Late result of a timed-out test: " : "Test FAILED: ") + qualname);
                     System.out.println("  [Show stack using STACK= ]");

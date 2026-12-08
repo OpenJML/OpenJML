@@ -5,7 +5,7 @@ import org.junit.*;
 
 /** Fixture for OpenJMLTestRunner's timeout handling and counting, checked by unittests/runner-selftest.
  * The tests do nothing unless the environment variable RUNNERSELFTEST is set. With RUNNERSELFTEST set and -s=4,
- * the expected outcome is 4 successes, 1 timeout, 1 failure: aHang times out (it ignores interrupts, as an
+ * the expected outcome is 4 successes, 1 timeout, 1 failure, 1 ignored: gAssumed is skipped by a failed assumption; aHang times out (it ignores interrupts, as an
  * ESC run does) and fails when the runner kills its child process; bQuick must not queue behind it. */
 public class testrunner extends JmlTestSuite {
 
@@ -51,5 +51,11 @@ public class testrunner extends JmlTestSuite {
     @Test
     public void fSlow() {
         if (run) busy(3000);
+    }
+
+    /** Skipped (reported as ignored) when RUNNERSELFTEST is set; passes otherwise */
+    @Test
+    public void gAssumed() {
+        Assume.assumeTrue("expected skip", !run);
     }
 }

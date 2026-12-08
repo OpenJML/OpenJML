@@ -1,0 +1,3 @@
+--method=.*String\.isEmpty.*
+--no-show-skipped
+--timeout=120

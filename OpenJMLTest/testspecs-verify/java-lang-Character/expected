@@ -1,0 +1,53 @@
+Proving methods in java.lang.Character
+Proving methods in java.lang.Character.Subset
+Completed proving methods in java.lang.Character.Subset
+Proving methods in java.lang.Character.UnicodeBlock
+Completed proving methods in java.lang.Character.UnicodeBlock
+Proving methods in java.lang.Character.UnicodeScript
+Completed proving methods in java.lang.Character.UnicodeScript
+Proving methods in java.lang.Character.CharacterCache
+Completed proving methods in java.lang.Character.CharacterCache
+Starting proof of java.lang.Character.hashCode(char) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Character.hashCode(char) with prover !!!! - no warnings
+Starting proof of java.lang.Character.isValidCodePoint(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Character.isValidCodePoint(int) with prover !!!! - no warnings
+Starting proof of java.lang.Character.isBmpCodePoint(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Character.isBmpCodePoint(int) with prover !!!! - no warnings
+Starting proof of java.lang.Character.isSupplementaryCodePoint(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Character.isSupplementaryCodePoint(int) with prover !!!! - no warnings
+Starting proof of java.lang.Character.isHighSurrogate(char) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Character.isHighSurrogate(char) with prover !!!! - no warnings
+Starting proof of java.lang.Character.isLowSurrogate(char) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Character.isLowSurrogate(char) with prover !!!! - no warnings
+Starting proof of java.lang.Character.isSurrogate(char) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Character.isSurrogate(char) with prover !!!! - no warnings
+Starting proof of java.lang.Character.isSurrogatePair(char,char) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Character.isSurrogatePair(char,char) with prover !!!! - no warnings
+Starting proof of java.lang.Character.charCount(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Character.charCount(int) with prover !!!! - no warnings
+Starting proof of java.lang.Character.toCodePoint(char,char) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Character.toCodePoint(char,char) with prover !!!! - no warnings
+Starting proof of java.lang.Character.highSurrogate(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Character.highSurrogate(int) with prover !!!! - no warnings
+Starting proof of java.lang.Character.lowSurrogate(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Character.lowSurrogate(int) with prover !!!! - no warnings
+Starting proof of java.lang.Character.compare(char,char) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Character.compare(char,char) with prover !!!! - no warnings
+Starting proof of java.lang.Character.reverseBytes(char) with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Character.reverseBytes(char) with prover !!!! - no warnings
+Completed proving methods in java.lang.Character

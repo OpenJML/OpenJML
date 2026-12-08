@@ -16,7 +16,9 @@ function check() {
 function checknot() {
     if echo "$out" | grep -qE "$1" ; then echo "runner-selftest: unexpected: $1"; ERR=1; fi
 }
-check '^4 successes, 1 timeouts, 1 failures, 0 ignored, 2 harness errors$'
+check '^4 successes, 1 timeouts, 1 failures, 1 ignored, 2 harness errors$'
+check '^IGNORED: .*testsuites[.]testrunner[.]gAssumed: expected skip$'
+checknot '^Test FAILED: .*gAssumed'
 check '^Error: There is no test suite named nosuchsuite$'
 check '^NO METHOD FOUND FOR noSuchMethod$'
 check '^Test FAILED \(timeout\): .*testsuites[.]testrunner[.]aHang$'

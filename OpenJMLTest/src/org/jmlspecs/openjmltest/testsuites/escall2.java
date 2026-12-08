@@ -1457,22 +1457,26 @@ public class escall2 extends EscBase {
                   public void n(@NonNull Object s, @NonNull Object t) {}
                 }
                 """
-                ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:11:) in method m", 23
-                ,"/tt/TestJava.java:11: verify: Associated declaration: /tt/TestJava.java:8:", 15
-                ,"/tt/TestJava.java:8: verify: Precondition conjunct is false: t != null", 38
-                ,"/tt/TestJava.java:7: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:11:) in method m", 23
-                ,"/tt/TestJava.java:11: verify: Associated declaration: /tt/TestJava.java:7:", 15
-                ,"/tt/TestJava.java:7: verify: Precondition conjunct is false: s != null", 30
-                ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:11:) in method m", 23
-                ,"/tt/TestJava.java:11: verify: Associated declaration: /tt/TestJava.java:6:", 15
-                ,"/tt/TestJava.java:6: verify: Precondition conjunct is false: s != null", 24
-                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:11:) in method m", 18
-                ,"/tt/TestJava.java:11: verify: Associated declaration: /tt/TestJava.java:5:", 15
-                ,"/tt/TestJava.java:5: verify: Precondition conjunct is false: s != null", 19
+                ,anyorder( // reported in the order the solver finds counterexamples
+                 seq("/tt/TestJava.java:8: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:11:) in method m", 23
+                    ,"/tt/TestJava.java:11: verify: Associated declaration: /tt/TestJava.java:8:", 15
+                    ,"/tt/TestJava.java:8: verify: Precondition conjunct is false: t != null", 38)
+                 ,seq("/tt/TestJava.java:7: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:11:) in method m", 23
+                    ,"/tt/TestJava.java:11: verify: Associated declaration: /tt/TestJava.java:7:", 15
+                    ,"/tt/TestJava.java:7: verify: Precondition conjunct is false: s != null", 30)
+                 ,seq("/tt/TestJava.java:6: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:11:) in method m", 23
+                    ,"/tt/TestJava.java:11: verify: Associated declaration: /tt/TestJava.java:6:", 15
+                    ,"/tt/TestJava.java:6: verify: Precondition conjunct is false: s != null", 24)
+                 ,seq("/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:11:) in method m", 18
+                    ,"/tt/TestJava.java:11: verify: Associated declaration: /tt/TestJava.java:5:", 15
+                    ,"/tt/TestJava.java:5: verify: Precondition conjunct is false: s != null", 19)
+                )
                 );
         // The comparison above accepts any conjunct text, so check it here
         var conjuncts = collector.getDiagnostics().stream().map(d -> noSource(d))
-                .filter(t -> t.contains("Precondition conjunct")).map(t -> t.substring(t.indexOf("false: ") + 7)).toList();
-        Assert.assertEquals(java.util.List.of("t != null", "s != null", "s != null", "s != null"), conjuncts);
+                .filter(t -> t.contains("Precondition conjunct"))
+                .map(t -> t.substring(t.indexOf(".java:") + 6, t.indexOf(':', t.indexOf(".java:") + 6)) + " " + t.substring(t.indexOf("false: ") + 7))
+                .sorted().toList();
+        Assert.assertEquals(java.util.List.of("5 s != null", "6 s != null", "7 s != null", "8 t != null"), conjuncts);
     }
 }

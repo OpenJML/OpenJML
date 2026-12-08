@@ -1,0 +1,1 @@
+testVerify String's model field 'chars' has no represents to value/coder, so String methods cannot be verified against the source (#1222)
