@@ -11322,7 +11322,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			
 			var mspecs = specs.getAttrSpecs(calleeMethodSym);
 			if (print) Utils.debugOut().println("MSPECS " + calleeMethodSym.owner + " " + calleeMethodSym + " " + mspecs);
-			boolean inliningCall = mspecs != null && mspecs.specDecl != null && mspecs.specDecl.mods != null
+			// inline replaces specs for reasoning; RAC makes the actual call instead (#1211)
+			boolean inliningCall = !rac && mspecs != null && mspecs.specDecl != null && mspecs.specDecl.mods != null
 					&& utils.hasModifier(mspecs.specDecl.mods, Modifiers.INLINE);
 			if (print && inliningCall) Utils.debugOut().println("INLINING " + calleeMethodSym);
 			
@@ -14391,8 +14392,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				}
 				checkBlock(temptt);
 
-				// inline replaces specs for reasoning; RAC makes the actual call instead (#1211)
-				if (inliningCall && !rac) {
+				if (inliningCall) { // Note: inlining for RAC, also -- FIXME - need to check this
 					if (localResult == null) {
 						localResult = newTemp(that, that.type);
 					}
