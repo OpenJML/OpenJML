@@ -2030,6 +2030,21 @@ public class Utils {
         
     public int verifyWarnings = 0;
 
+    /** Set when processing recovered from a resource or I/O failure; makes the exit code SYSERR (#1199) */
+    public boolean resourceFailure = false;
+
+    /** Makes the error diagnostic for a Throwable caught while processing 'what', after which processing
+     * continues. A resource or I/O failure is recorded for a SYSERR exit code; anything else is reported
+     * as an internal error, which makes the exit code ABNORMAL (#1199). */
+    public JCDiagnostic caughtFailureDiag(DiagnosticSource source, DiagnosticPosition pos, String what, Throwable e) {
+        conditionalPrintStack(e);
+        if (Main.exitResultFor(e) == Main.Result.SYSERR) {
+            resourceFailure = true;
+            return errorDiag(source, pos, "jml.resource.failure", what, e);
+        }
+        return errorDiag(source, pos, "jml.internal", what + " aborted with exception: " + e);
+    }
+
     com.sun.tools.javac.util.BasicDiagnosticFormatter verifyDiagnosticFormatter = null;
     public void verify(DiagnosticPosition pos, String key, Object ... args) {
         // useVerify is the normal behavior

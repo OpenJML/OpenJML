@@ -18,7 +18,8 @@ import com.sun.tools.javac.parser.Tokens.TokenKind;
 import com.sun.tools.javac.util.Context;
 
 public interface IAPI {
-    
+
+    // The make methods throw IllegalStateException (after reporting the cause) if OpenJML fails to initialize
     public static IAPI make() { return make(new PrintWriter(System.out, true), new PrintWriter(System.out, true), null); }
     public static IAPI make(PrintWriter out, DiagnosticListener<? extends JavaFileObject> diagListener) { return make(out, out, diagListener); }
     public static IAPI make(PrintWriter out, PrintWriter err, DiagnosticListener<? extends JavaFileObject> diagListener) { return new API(out, err, diagListener); }

@@ -1291,17 +1291,21 @@ public class compiler extends JmlTestSuite{
     /** Runs openjml with the openjml.testFault hook set to the given fault, checking the exit code
      * and that the output (stdout or stderr, depending on where it is caught) names the Throwable (#1199) */
     void faultHelper(String fault, int expectedExitCode, String expectedText) {
+        faultHelper(fault, expectedExitCode, expectedText, true, "-sourcepath", src + "testNoErrors", src + "testNoErrors/A.java");
+    }
+
+    void faultHelper(String fault, int expectedExitCode, String expectedText, boolean stack, String... args) {
         int exitCode;
         System.setProperty("openjml.testFault", fault);
         try {
-            exitCode = org.jmlspecs.openjml.Main.execute(new String[] { "-sourcepath", src + "testNoErrors", src + "testNoErrors/A.java" });
+            exitCode = org.jmlspecs.openjml.Main.execute(args);
         } finally {
             System.clearProperty("openjml.testFault");
             collectSystemOutput(false);
         }
         String all = output() + errorOutput();
         assertTrue(all, all.contains(expectedText));
-        assertTrue(all, all.contains("\tat ")); // a stack trace
+        if (stack) assertTrue(all, all.contains("\tat ")); // a stack trace
         assertEquals(all, expectedExitCode, exitCode);
     }
 
@@ -1330,5 +1334,33 @@ public class compiler extends JmlTestSuite{
             collectSystemOutput(false);
         }
         assertTrue(errorOutput(), errorOutput().contains("java.lang.AssertionError: test fault"));
+    }
+
+    /** An internal failure while proving one method is reported and ESC goes on, but the exit code is
+     * ABNORMAL (an internal bug) or SYSERR (resources), not ERROR (#1199) */
+    void proveFaultHelper(String fault, int expectedExitCode, String expectedText) throws Exception {
+        var dir = java.nio.file.Files.createTempDirectory("fault1199");
+        var file = dir.resolve("F.java");
+        java.nio.file.Files.writeString(file, "public class F { public void m() {} }\n");
+        faultHelper(fault, expectedExitCode, expectedText, false, "--esc", file.toString());
+    }
+
+    @Test public void testFaultProveAssert() throws Exception { proveFaultHelper("prove:assert", 4, "Prover aborted with exception: java.lang.AssertionError: test fault"); }
+    @Test public void testFaultProveSOE() throws Exception { proveFaultHelper("prove:soe", 3, "Prover aborted because it ran out of resources or an I/O operation failed: java.lang.StackOverflowError: test fault"); }
+
+    /** A failure to initialize the API is reported and thrown to the caller; the JVM does not exit (#1199) */
+    @Test
+    public void testFaultAPIInit() {
+        System.setProperty("openjml.testFault", "apiinit:assert");
+        try {
+            org.openjml.IAPI.make();
+            fail("expected an IllegalStateException");
+        } catch (IllegalStateException e) {
+            assertTrue(e.getCause() instanceof AssertionError);
+        } finally {
+            System.clearProperty("openjml.testFault");
+            collectSystemOutput(false);
+        }
+        assertTrue(output(), output().contains("OpenJML initialization failed: java.lang.AssertionError: test fault"));
     }
 }

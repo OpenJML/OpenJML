@@ -370,19 +370,9 @@ public class Main {
             org.jmlspecs.openjml.Utils.conditionalPrintStack("Main.IllegalAccessError",iae); // OPENJML
             return Result.ABNORMAL;
         } catch (Throwable ex) {
-            if (org.jmlspecs.openjml.Main.exitResultFor(ex) == Result.SYSERR) { // OPENJML -- cf Issue 1199
-                return org.jmlspecs.openjml.Main.reportEscaped(log, ex);
-            }
-            // Nasty.  If we've already reported an error, compensate
-            // for buggy compiler error recovery by swallowing thrown
-            // exceptions.
-            ex.printStackTrace(System.out);
-            if (comp == null || comp.errorCount() == 0 || options.isSet("dev"))
-                bugMessage(ex);
-            printArgsToFile = false; // OPENJML - changed to false
-            log.error("jml.internal", "Unexpected Throwable error caught. Use STACK= to see the stack trace"); // OPENJML
-            org.jmlspecs.openjml.Utils.conditionalPrintStack("Main.Throwable",ex); // OPENJML
-            return Result.ABNORMAL;
+            // OPENJML -- cf Issue 1199: always reported, with its stack trace; SYSERR or ABNORMAL by kind
+            printArgsToFile = false;
+            return org.jmlspecs.openjml.Main.reportEscaped(log, ex);
         } finally {
             if (printArgsToFile) {
                 printArgumentsToFile(argv);

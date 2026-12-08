@@ -462,6 +462,8 @@ public class Main extends com.sun.tools.javac.main.Main {
     public Main.Result compile(String[] args, Context context) {
         this.context = context;
         Utils.testFault("options");
+        int priorInternalErrors = Log.instance(context).ninternal;
+        Utils.instance(context).resourceFailure = false;
 
         // FIXME setProofResultListener(prl);
         boolean hasArgs = args.length != 0;
@@ -527,6 +529,11 @@ public class Main extends com.sun.tools.javac.main.Main {
                 }
             }
         }
+        // An internal failure that was reported and recovered from still determines the exit code:
+        // ABNORMAL for an internal bug, else SYSERR for exhausted resources or failed I/O (#1199)
+        Result failure = Log.instance(context).ninternal > priorInternalErrors ? Result.ABNORMAL
+                : Utils.instance(context).resourceFailure ? Result.SYSERR : null;
+        if (failure != null && exit != Result.ABNORMAL) exit = failure;
         return exit;
     }
 

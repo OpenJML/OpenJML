@@ -62,18 +62,20 @@ public class API implements IAPI {
     protected API(PrintWriter out, PrintWriter err, DiagnosticListener<? extends JavaFileObject> diagListener)  {
         // CAUTION: Do not close out or err, if it is wrapping System.out (as System.out will be closed and any writes to System.out will not work)
         try {
+            org.jmlspecs.openjml.Utils.testFault("apiinit");
             main = new org.jmlspecs.openjml.Main(org.jmlspecs.openjml.Strings.applicationName,
                     out != null ? out : new PrintWriter(System.out),
                     err != null ? err : new PrintWriter(System.err));
             main.initialize(diagListener);
         } catch (Throwable e) { // NOT EXPECTED TO BE EXECUTED
-            // At least IOException may be thrown
-            // This catch block is not ever expected to be executed, but is here just in case some internal bug
-            // happens, so that there is an orderly exit; one cannot count on a log being available
-            String msg = "Unexpected top-level exception caught: " + e;
-            if (out == null) org.jmlspecs.openjml.Utils.debugOut().println(msg);
-            else out.println(msg);
-            System.exit(org.jmlspecs.openjml.Main.exitResultFor(e).exitCode);
+            // Not expected, but an internal bug or I/O failure could cause it. One cannot count on a log
+            // being available. There is no usable API object, so the caller gets an exception rather than
+            // the JVM exiting (#1199).
+            PrintWriter w = out != null ? out : new PrintWriter(org.jmlspecs.openjml.Utils.debugOut(), true);
+            w.println("OpenJML initialization failed: " + e);
+            e.printStackTrace(w);
+            w.flush();
+            throw new IllegalStateException("OpenJML initialization failed", e);
         }
         if (out != null) out.flush();
         if (err != null) err.flush();

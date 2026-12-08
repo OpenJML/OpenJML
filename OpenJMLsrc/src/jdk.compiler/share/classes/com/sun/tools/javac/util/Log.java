@@ -389,6 +389,9 @@ public class Log extends AbstractLog {
      */
     public int nerrors = 0;
 
+    /** The number of internal-error (jml.internal) diagnostics reported so far */
+    public int ninternal = 0; // OPENJML -- cf Issue 1199
+
     /** The number of warnings encountered so far.
      */
     public int nwarnings = 0;
@@ -717,6 +720,7 @@ public class Log extends AbstractLog {
             case ERROR:
                 if (diagnostic.isFlagSet(DiagnosticFlag.API) ||
                      shouldReport(diagnostic)) {
+                    if ("compiler.err.jml.internal".equals(diagnostic.getCode())) ninternal++; // OPENJML -- cf Issue 1199
                     if (nerrors < MaxErrors) {
                         writeDiagnostic(diagnostic);
                         nerrors++;
