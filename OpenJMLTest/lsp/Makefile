@@ -2,6 +2,14 @@ mkfile_path := $(abspath $(lastword $(MAKEFILE_LIST)))
 mkfile_dir  := $(dir $(mkfile_path))
 LSPTEST     := $(patsubst %/,%,$(mkfile_dir))
 
+## Machine-specific settings: ../../include.mk at the top of the checkout, a gitignored file (usually a
+## symlink to a file shared by several projects), read if present (see CONTRIBUTING.md). Variables used from it:
+##   SMT_SOLVER_DIR - folder of this platform's solver binaries (default: ../../Solvers/Solvers-<os> beside the checkout)
+-include $(LSPTEST)/../../include.mk
+ifdef SMT_SOLVER_DIR
+  export SMT_SOLVER_DIR
+endif
+
 ## Sibling directories
 SRC      := $(LSPTEST)/../../OpenJMLsrc
 LSPROOT  := $(LSPTEST)/../../OpenJMLlsp

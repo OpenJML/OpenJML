@@ -32,3 +32,6 @@ OpenJMLUpdateSite/artifacts.jar
 OpenJMLUpdateSite/content.jar
 OpenJMLUpdateSite/features/*.jar
 OpenJMLUpdateSite/plugins/*.jar
+
+# Machine-specific make settings (see CONTRIBUTING.md)
+include.mk
