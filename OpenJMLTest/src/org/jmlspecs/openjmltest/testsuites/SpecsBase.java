@@ -309,6 +309,15 @@ public class SpecsBase extends TCBase {
         donttest.add("java.lang.StringCoding"); // not public; cf. SpecsCompileError
         donttest.add("java.lang.StringLatin1"); // not public
         donttest.add("java.lang.StringUTF16"); // not public
+        donttest.add("java.lang.CharacterData"); // not public
+        donttest.add("java.lang.CharacterData00"); // not public
+        donttest.add("java.lang.CharacterData01"); // not public
+        donttest.add("java.lang.CharacterData02"); // not public
+        donttest.add("java.lang.CharacterData03"); // not public
+        donttest.add("java.lang.CharacterData0E"); // not public
+        donttest.add("java.lang.CharacterDataLatin1"); // not public
+        donttest.add("java.lang.CharacterDataPrivateUse"); // not public
+        donttest.add("java.lang.CharacterDataUndefined"); // not public
         donttest.add("org.hamcrest.Matchers");
         donttest.add("org.jmlspecs.lang.internal.range"); // See specialized test below
     }
