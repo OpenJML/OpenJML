@@ -1,0 +1,8 @@
+Proving methods in TestCharacter
+Starting proof of TestCharacter.esc(char,char,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharacter.esc(char,char,int) with prover !!!! - no warnings
+Starting proof of TestCharacter.escFrame(char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharacter.escFrame(char) with prover !!!! - no warnings
+Completed proving methods in TestCharacter

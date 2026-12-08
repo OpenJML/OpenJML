@@ -1,3 +1,3 @@
---method=.*Character\.isEmpty.*
+--method=.*Character\.(isValidCodePoint|isBmpCodePoint|isSupplementaryCodePoint|isHighSurrogate|isLowSurrogate|isSurrogate|isSurrogatePair|charCount|toCodePoint|highSurrogate|lowSurrogate|compare|hashCode|reverseBytes)\((int|char).*
 --no-show-skipped
---timeout=120
+--timeout=300

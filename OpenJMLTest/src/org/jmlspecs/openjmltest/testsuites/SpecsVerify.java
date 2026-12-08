@@ -13,6 +13,7 @@ import java.util.Collection;
 
 import org.jmlspecs.openjml.JmlSpecs;
 import org.jmlspecs.openjmltest.EscBaseFiles;
+import org.junit.Assume;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized.Parameters;
@@ -31,6 +32,8 @@ import com.sun.tools.javac.util.Names;
  * class, with '.' replaced by '-'; its 'expected' file is the golden ESC output, and an optional 'unspecified' file
  * lists, one per line, the public and protected methods known to have no specification (none, if absent).
  * An optional 'options' file gives extra ESC options, one per line (e.g. a --method selection for a large class).
+ * An optional 'skip' file excludes tests known not to work yet: each line is a test method name (testVerify or
+ * testMethodsSpecified), then the reason; the test is reported as skipped, not run.
  * Implementation-level annotations (loop invariants etc.) belong in the java.base source itself.
  *
  * The source file is checked in place, as part of java.base, by patching java.base with the file's own package
@@ -77,6 +80,16 @@ public class SpecsVerify extends EscBaseFiles {
         expectedExit = -1;
     }
 
+    /** Skips the named test of this class if the 'skip' file lists it */
+    void skipIfListed(String test) throws java.io.IOException {
+        Path skip = Path.of(outDir(), "skip");
+        if (!Files.exists(skip)) return;
+        for (String line: Files.readAllLines(skip)) {
+            String[] parts = line.trim().split("\\s+", 2);
+            Assume.assumeFalse(parts.length > 1 ? parts[1] : "listed in " + skip, parts[0].equals(test));
+        }
+    }
+
     String outDir() {
         return testdir + "/" + foldername;
     }
@@ -100,6 +113,7 @@ public class SpecsVerify extends EscBaseFiles {
     /** ESC of the implementation against its specs */
     @Test
     public void testVerify() throws Exception {
+        skipIfListed("testVerify");
         var args = new ArrayList<String>(java.util.List.of(patchOption(), "--check-feasibility=return",
                 "--exclude=" + serializationMethods));
         Path options = Path.of(outDir(), "options");
@@ -113,6 +127,7 @@ public class SpecsVerify extends EscBaseFiles {
      * has a specification case in its .jml file */
     @Test
     public void testMethodsSpecified() throws Exception {
+        skipIfListed("testMethodsSpecified");
         StringWriter sw = new StringWriter();
         var main = new org.jmlspecs.openjml.Main("openjml", new PrintWriter(sw, true));
         Context ctx = main.initialize(null);
