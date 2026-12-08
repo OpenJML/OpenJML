@@ -1544,6 +1544,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		currentStatements = initialStatements;
 		boolean savedt = translatingJML;
 		translatingJML = true;
+		int stackDepth = statementStack.size();
 		currentEnv = currentEnv.pushEnvCopy();
 		if (Strings.isInvariantMethodName(pmethodDecl.name.toString())) {
 		    currentEnv.enclosingClauseKind = invariantClause;
@@ -1606,6 +1607,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             } else {
                 throw e;
             }
+            // The clause is not checked: discard the partial translation and return true (#1213)
+            while (statementStack.size() > stackDepth) currentStatements = statementStack.removeFirst();
+            initialStatements = new ListBuffer<JCStatement>();
+            initialStatements.add(M.at(methodDecl).Return(treeutils.makeBooleanLiteral(methodDecl.pos, true)));
         } finally {
             translatingJML = savedt;
             currentEnv = currentEnv.popEnv();
