@@ -1,0 +1,9 @@
+test/gitbug1213/F.java:3: Note: Not implemented for runtime assertion checking: invariant clause containing \duration
+    //@ public invariant \duration(true) == 0;
+                                  ^
+test/gitbug1213/F.java:4: Note: Not implemented for runtime assertion checking: invariant clause containing a quantified expression whose bounds cannot be determined
+    //@ public invariant (\forall int i; ; i >= 0);
+                          ^
+test/gitbug1213/F.java:5: Note: Not implemented for runtime assertion checking: initially clause containing \duration
+    //@ public initially \duration(true) == 0;
+                                  ^

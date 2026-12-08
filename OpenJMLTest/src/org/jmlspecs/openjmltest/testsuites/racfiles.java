@@ -803,6 +803,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1206rac/A.java", "test/gitbug1206rac", "A");
     }
 
+    // Invariant and initially clauses that RAC cannot translate made the program hang (#1213)
+    @Test
+    public void gitbug1213() {
+        helpCompileRun("F");
+    }
+
     // An untranslatable quantifier in a conditional expression is reported and skipped (#1214)
     @Test
     public void gitbug1214() {
