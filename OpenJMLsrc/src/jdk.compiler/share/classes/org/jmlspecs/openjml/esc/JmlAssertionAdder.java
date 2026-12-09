@@ -5757,7 +5757,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					for (var e: preconditions.entrySet()) {
 						if (e.getValue() != combinedPrecondition) continue; // already literal true if its clauses are
 						e.setValue(treeutils.makeBooleanLiteral(id.pos, true));
-						addStat(comment(id, "Precondition " + id.name + " of the only spec case is always true", null));
+						addStat(comment(id, "Precondition " + id.name + " of the only spec case is always assumed true in the method body", null));
 					}
 				}
 			}
