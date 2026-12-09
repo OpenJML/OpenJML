@@ -4058,7 +4058,8 @@ public class SMTTranslator extends JmlTreeScanner {
         result = sym;
     }
     
-    Set<ISymbol> functionSymbols = new HashSet<ISymbol>();
+    // Insertion order, so that the distinct assertion is the same in every run (#1238)
+    Set<ISymbol> functionSymbols = new LinkedHashSet<ISymbol>();
     
     @Override 
     public void visitLambda(JCTree.JCLambda that) {

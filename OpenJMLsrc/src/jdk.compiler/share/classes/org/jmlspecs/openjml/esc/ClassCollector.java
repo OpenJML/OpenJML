@@ -45,7 +45,8 @@ class ClassCollector extends JmlTreeScanner {
     boolean useBV = false;
     Map<VarSymbol, JCExpression> formals = new HashMap<>();
     
-    public final Set<ClassSymbol> classes = new HashSet<ClassSymbol>();
+    // Insertion order, so that per-class axioms come out in the same order in every run (#1238)
+    public final Set<ClassSymbol> classes = new LinkedHashSet<ClassSymbol>();
     
     public ClassCollector() {
         // scan all the specifications as well
