@@ -5,7 +5,8 @@ src/A.java:28: verify: Associated declaration: src/A.java:30:
     //@ assignable \nothing;
         ^
 2 verification failures
-A.A() THIS != null: 1 branches: within limit
-A.bad() THIS != null: 1 branches: within limit
-A.m() THIS != null: 1 branches: within limit
-A.n() THIS != null: 1 branches: within limit
+A.A() THIS != null: 1 Pre_N guards: no branches: within limit
+A.bad() THIS != null: 1 Pre_N guards: no branches: within limit
+A.m() THIS != null: 1 Pre_N guards: no branches: within limit
+A.n() THIS != null: 1 Pre_N guards: no branches: within limit
+A.two() THIS != null: 1 Pre_N guards: yes branches: within limit

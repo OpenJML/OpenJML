@@ -29,4 +29,14 @@ public class A {
     public void bad() {
         f += 1; // ERROR: f is not assignable
     }
+
+    // Two spec cases: neither precondition is assumed on its own, so their guards stay
+    //@ requires f > 0;
+    //@ assignable f;
+    //@ also
+    //@ requires f < 0;
+    //@ assignable g;
+    public void two() {
+        if (f > 0) f = 1; else g = null;
+    }
 }

@@ -337,6 +337,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return isThisReceiver(e) ? treeutils.makeBooleanLiteral(pos, true) : treeutils.makeNotNull(pos, e);
     }
 
+    /** Precondition variables known to be true: Pre_N and requires temps from literal-true requires clauses, and in
+     * ESC the precondition of a single spec case, which is assumed (#271) */
+    protected Set<Symbol> knownTruePres = new HashSet<>();
+
+    /** Returns true if pre is known to be true, else pre (#271) */
+    protected JCExpression preSimp(JCExpression pre) {
+        return pre instanceof JCIdent id && knownTruePres.contains(id.sym) ? treeutils.makeBooleanLiteral(pre.pos, true) : pre;
+    }
+
     /** Returns 'a == b', or true if both are the method's receiver (#271) */
     protected JCExpression makeEqObjectSimp(int pos, JCExpression a, JCExpression b) {
         return isThisReceiver(a) && isThisReceiver(b) ? treeutils.makeBooleanLiteral(pos, true) : treeutils.makeEqObject(pos, a, b);
@@ -736,6 +745,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		this.assertCount = 0;
 		this.precount = 0;
 		this.preconditions.clear();
+		this.knownTruePres.clear();
 		this.treeMap.clear();
 //		this.evalStateLabel = null;
         this.currentOldLabel = attr.preLabel;
@@ -5577,6 +5587,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										if (traced) addTraceableComment(ex, clause.toString()); // only where evaluated
 										JCExpression convertedEx = convertJML(ex);
 										convertedEx = addImplicitConversion(ex, syms.booleanType, convertedEx);
+										if (treeutils.isTrueLit(convertedEx) && (preexpr == null || treeutils.isTrueLit(preSimp(preexpr))))
+											knownTruePres.add(nextPreExpr.sym); // (#271)
 										addAssume(ex, Label.IMPLICIT_ASSUME,
 												treeutils.makeEquality(ex.pos, nextPreExpr, convertedEx));
 										// addStat(treeutils.makeAssignStat(ex.pos,nextPreExpr,convertedEx));
@@ -5627,6 +5639,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									preexpr == null ? treeutils.trueLit : preexpr);
 							dx.pos = scase.pos;
 							addStat(dx);
+							if (preexpr == null || treeutils.isTrueLit(preSimp(preexpr))) knownTruePres.add(dx.sym); // (#271)
 							preident = treeutils.makeIdent(scase.pos, dx.sym);
 							if (caseHeader != null) {
 								JCIdent key = treeutils.makeIdent(casePos.pos, dx.sym);
@@ -5737,6 +5750,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				JavaFileObject prev = log.useSource(combinedPreconditionSource);
 				addAssume(combinedPrecondition, Label.PRECONDITION, combinedPrecondition);
 				log.useSource(prev);
+				// The precondition of a single spec case is assumed, so it guards nothing after this (#271)
+				if (!rac && combinedPrecondition instanceof JCIdent id) knownTruePres.add(id.sym);
 			}
 
 			if (rac) {
@@ -5812,7 +5827,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             var scase = info.specCase();
             var precondition = preconditions.get(scase);
             JCIdent preid = preconditions.get(scase);
-            condition = preid;
+            condition = preSimp(preid);
             pushBlock();
             boolean anyClauses = false;
             currentEnv = currentEnv.pushEnvCopy();
@@ -5839,7 +5854,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 currentEnv = currentEnv.popEnv();
                 JCBlock b = popBlock(scase);
                 if (anyClauses)
-                    addStat(M.at(scase).If(preid, b, null));
+                    addIfSimp(scase, preSimp(preid), b);
                 int n = writeList.size();
                 boolean isPure = isPure(methodDecl.sym);
                 // FIXME - might be a constructor
@@ -6549,6 +6564,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				JCIdent preident = preconditions.get(scase);
 				if (preident == null) continue; // This happens if the precondition contains unimplemented material. But might
 								// in other situations as well.
+				JCExpression preguard = preSimp(preident); // (#271)
 				boolean sawSignalsOnly = false;
 
 				for (JmlMethodClause clause : scase.clauses) {
@@ -6562,7 +6578,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								ListBuffer<JCStatement> ch = pushBlock();
 								try {
 									JCExpression ex = ((JmlMethodClauseExpr) clause).expression;
-									JCExpression convertedex = convertClauseExpression(clause, ex, preident);
+									JCExpression convertedex = convertClauseExpression(clause, ex, preguard);
 									// ex = treeutils.makeImplies(clause.pos, preident, ex);
 									addTraceableComment(ex, clause.toString());
 									// FIXME - if the clause is synthetic, the source file may be null, and for
@@ -6576,7 +6592,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									utils.unexpectedException(t, "addPostConditions");
 								} finally {
 									JCBlock bl = popBlock(clause, ch);
-									JCStatement st = M.at(clause.pos).If(preident, bl, null);
+									JCStatement st = treeutils.isTrueLit(preguard) ? bl : M.at(clause.pos).If(preguard, bl, null);
 									addStat(st);
 								}
 							}
@@ -6614,8 +6630,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										addStat(vd);
 									}
 
-									ex = convertClauseExpression(clause, ex, preident);
-									ex = treeutils.makeImplies(clause, preident, ex);
+									ex = convertClauseExpression(clause, ex, preguard);
+									ex = treeutils.makeImpliesSimp(clause, preguard, ex);
 									addAssert(methodDecl, Label.SIGNALS, ex, clause, clause.sourcefile);
 								} finally {
 									JCBlock block = popBlock(clause, ch);
@@ -6649,7 +6665,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 													.setType(syms.booleanType);
 											condd = treeutils.makeOr(clause.pos, condd, tc);
 										}
-										condd = treeutils.makeImplies(clause, preident, condd);
+										condd = treeutils.makeImpliesSimp(clause, preguard, condd);
 										JCExpression extype = treeutils.makeType(clause.pos, syms.exceptionType);
 										JCExpression isExcType = M.at(clause.pos).TypeTest(exceptionId, extype)
 												.setType(syms.booleanType);
@@ -6681,9 +6697,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									ListBuffer<JCStatement> ch = pushBlock();
 									try {
 										// addTraceableComment(ex,clause.toString());
-										convertClauseExpression(clause, ex, preident);
-										convertClauseExpression(clause, pred, preident);
-										ex = treeutils.makeImplies(clause, preident, ex);
+										convertClauseExpression(clause, ex, preguard);
+										convertClauseExpression(clause, pred, preguard);
+										ex = treeutils.makeImpliesSimp(clause, preguard, ex);
 										// addAssert(methodDecl,Label.SIGNALS,ex,currentStatements,clause,clause.sourcefile);
 									} finally {
 										popBlock(clause, ch);
@@ -15646,7 +15662,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							//System.out.println("SPECCASE " + specCase + "\n  FRAME: " + specCase.writeFrame + " " + specCase.readFrame + " " + kind);
 							//if (targetEnv != null) System.out.println("TARGET ENV " + targetEnv.allocCount + " " + targetEnv.stateLabel); else System.out.println("TARGET ENV NULL");
 							var prevc = log.useSource(specCase.source()); // FIXME - do we need this?
-							JCExpression precondition = !comparingToCallee ? preconditions.get(specCase): calleePreconditions.get(specCase); // FIXME - a hack
+							JCExpression precondition = preSimp(!comparingToCallee ? preconditions.get(specCase): calleePreconditions.get(specCase)); // FIXME - a hack
 							//System.out.println("CALLER SPECCASE PRE " + comparingToCallee + " " + emitAsserts + " " + precondition + " " + specCase);
 							if (precondition == null) {
 								// Debugging output only: this is reached in error recovery, e.g. after a non-pure method is used in a precondition
