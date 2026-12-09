@@ -2464,4 +2464,31 @@ public class escnew3 extends EscBase {
                 );
     }
 
+    @Test
+    public void gitbug1238_axiomOrder() throws Exception {
+        // The per-class axioms (here the static constants of the classes m uses) must come out in the same order
+        // in every run, so that the SMT script and the solver's behavior are reproducible
+        var dir = java.nio.file.Files.createTempDirectory("gitbug1238");
+        String first = null;
+        for (int k = 0; k < 4; k++) {
+            if (k > 0) reset();
+            addOptions("--method=m", "--smt", dir + "/run" + k + ".smt2");
+            helpEsc("tt.TestJava",
+                    """
+                    package tt;
+                    public class TestJava {
+                      public void m() {
+                        int i = Integer.MAX_VALUE; long j = Long.MAX_VALUE; short s = Short.MAX_VALUE; byte b = Byte.MAX_VALUE;
+                        char c = Character.MAX_VALUE; double d = Double.MAX_VALUE; float f = Float.MAX_VALUE;
+                        double e = Math.PI; double g = StrictMath.E;
+                      }
+                    }
+                    """
+                    );
+            String smt = java.nio.file.Files.readString(dir.resolve("run" + k + ".smt2"));
+            if (first == null) first = smt;
+            else Assert.assertEquals("SMT script of run " + k + " differs from that of run 0", first, smt);
+        }
+    }
+
 }
