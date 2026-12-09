@@ -12543,7 +12543,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                             }
                         } finally {
                             var bl = popBlock(cs, check8);
-                            addStat(M.at(cs).If(pre, bl, null));
+                            addIfSimp(cs, pre, bl);
                             log.useSource(prev);
                         }
                     }
@@ -12736,7 +12736,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									}
 									JCBlock bl = popBlock(cs, check2); // Ending the assignable tests block
 									if (!bl.stats.isEmpty())
-										addStat(M.at(cs).If(pre, bl, null));
+										addIfSimp(cs, pre, bl);
 								}
 							} catch (Exception ee) {
 								Utils.conditionalPrintStack(ee);
@@ -13080,7 +13080,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 												JCBlock bl = popBlock(cs, check4);
 												//System.out.println("HAVOCBLOCK " + prex + " " + bl);
 												if (!bl.stats.isEmpty()) {
-													JCStatement st = M.at(cs.pos + 1).If(prex, bl, null);
+													JCStatement st = treeutils.isTrueLit(prex) ? bl : M.at(cs.pos + 1).If(prex, bl, null);
 													if (rac)
 														st = wrapRuntimeException(cs, st,
 																"JML undefined precondition while checking postconditions - exception thrown",

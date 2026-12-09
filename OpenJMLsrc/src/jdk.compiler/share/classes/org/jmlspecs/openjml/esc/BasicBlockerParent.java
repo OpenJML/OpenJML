@@ -1185,12 +1185,6 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
         int pos = that.pos;
         int posc = that.cond != null ? that.cond.pos : pos;
         currentBlock.statements.add(comment(that.pos(),"if..."));
-        if (treeutils.isTrueLit(that.cond) || treeutils.isFalseLit(that.cond)) {
-            // A literal condition takes only one branch: no new blocks (#271)
-            JCStatement taken = treeutils.isTrueLit(that.cond) ? that.thenpart : that.elsepart;
-            if (taken != null) remainingStatements.add(0, taken);
-            return;
-        }
         var copier = assertionAdder.new Copier(context, M);
         
         // Now create an (unprocessed) block for everything that follows the
