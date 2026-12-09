@@ -1,27 +1,27 @@
 OUT:
-testspecs/java-text-FieldPosition/TestFieldPosition.java:44: verify: JML assertion is false
+testspecs/java-text-FieldPosition/TestFieldPosition.java:47: verify: JML assertion is false
         //@ check !(p.getField() == 3 && p.getFieldAttribute() == null);
             ^
-testspecs/java-text-FieldPosition/TestFieldPosition.java:45: verify: JML assertion is false
+testspecs/java-text-FieldPosition/TestFieldPosition.java:48: verify: JML assertion is false
         //@ check !(p.getBeginIndex() == 0 && p.getEndIndex() == 0);
             ^
-testspecs/java-text-FieldPosition/TestFieldPosition.java:47: verify: JML assertion is false
+testspecs/java-text-FieldPosition/TestFieldPosition.java:50: verify: JML assertion is false
         //@ check !(q.getField() == 5 && q.getFieldAttribute() == null);
             ^
-testspecs/java-text-FieldPosition/TestFieldPosition.java:54: verify: JML assertion is false
+testspecs/java-text-FieldPosition/TestFieldPosition.java:57: verify: JML assertion is false
         //@ check !(p.getBeginIndex() == 4 && p.getEndIndex() == 9 && p.getField() == 1);
             ^
-testspecs/java-text-FieldPosition/TestFieldPosition.java:60: verify: JML assertion is false
-        //@ check !p.equals(q);
+testspecs/java-text-FieldPosition/TestFieldPosition.java:64: verify: JML assertion is false
+        //@ check !e;
             ^
-testspecs/java-text-FieldPosition/TestFieldPosition.java:61: verify: JML assertion is false
+testspecs/java-text-FieldPosition/TestFieldPosition.java:65: verify: JML assertion is false
         //@ check !(p.hashCode() == (2 << 24));
             ^
-testspecs/java-text-FieldPosition/TestFieldPosition.java:63: verify: JML assertion is false
-        //@ check p.equals(q);
+testspecs/java-text-FieldPosition/TestFieldPosition.java:68: verify: JML assertion is false
+        //@ check e;
             ^
-testspecs/java-text-FieldPosition/TestFieldPosition.java:64: verify: JML assertion is false
-        //@ check !(!p.equals("x"));
+testspecs/java-text-FieldPosition/TestFieldPosition.java:70: verify: JML assertion is false
+        //@ check e;
             ^
 DONE
 

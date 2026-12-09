@@ -37,9 +37,11 @@ public class TestObject {
         int i1 = a.hashCode();
         int i2 = a.hashCode();
         //@ check i1 != i2;
-        //@ check !a.equals(a);
-        //@ check a.equals(b);
-        //@ check a.equals(null);
+        // equals is not pure (#8), so it is called outside the specifications
+        boolean e1 = a.equals(a);
+        boolean e2 = a.equals(b);
+        boolean e3 = a.equals(null);
+        //@ check !(e1 && !e2 && !e3);
         // @ check a.getClass() == \erasure(\typeof(a));  // FIXME - causes infeasibility?
         //@ check a.getClass() != b.getClass();
         //@ check !(\typeof(a) == \typeof(b));
