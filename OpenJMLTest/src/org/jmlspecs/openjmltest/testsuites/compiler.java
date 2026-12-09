@@ -1287,4 +1287,98 @@ public class compiler extends JmlTestSuite{
         assertEquals("", diags.toString());
         assertTrue(java.nio.file.Files.exists(out.resolve("P.class")));
     }
+
+    /** Runs openjml with the openjml.testFault hook set to the given fault, checking the exit code
+     * and that the output (stdout or stderr, depending on where it is caught) names the Throwable (#1199) */
+    void faultHelper(String fault, int expectedExitCode, String expectedText) {
+        faultHelper(fault, expectedExitCode, expectedText, true, "-sourcepath", src + "testNoErrors", src + "testNoErrors/A.java");
+    }
+
+    void faultHelper(String fault, int expectedExitCode, String expectedText, boolean stack, String... args) {
+        int exitCode;
+        System.setProperty("openjml.testFault", fault);
+        try {
+            exitCode = org.jmlspecs.openjml.Main.execute(args);
+        } finally {
+            System.clearProperty("openjml.testFault");
+            collectSystemOutput(false);
+        }
+        String all = output() + errorOutput();
+        assertTrue(all, all.contains(expectedText));
+        if (stack) assertTrue(all, all.contains("\tat ")); // a stack trace
+        assertEquals(all, expectedExitCode, exitCode);
+    }
+
+    // An internal Throwable never escapes openjml: resource and I/O failures exit with SYSERR (3),
+    // anything else (an internal bug) with ABNORMAL (4); the stack trace is printed (#1199)
+    @Test public void testFaultInitAssert() { faultHelper("init:assert", 4, "java.lang.AssertionError: test fault"); }
+    @Test public void testFaultInitSOE() { faultHelper("init:soe", 3, "java.lang.StackOverflowError: test fault"); }
+    @Test public void testFaultOptionsNPE() { faultHelper("options:npe", 4, "java.lang.NullPointerException: test fault"); }
+    @Test public void testFaultOptionsOOM() { faultHelper("options:oom", 3, "java.lang.OutOfMemoryError: test fault"); }
+    @Test public void testFaultOptionsIO() { faultHelper("options:io", 3, "java.io.IOException: test fault"); }
+    @Test public void testFaultCompileAssert() { faultHelper("compile:assert", 4, "java.lang.AssertionError: test fault"); }
+    @Test public void testFaultCompileIO() { faultHelper("compile:io", 3, "java.io.IOException: test fault"); }
+
+    /** The API entry points also return an exit code rather than letting an internal Throwable escape (#1199) */
+    @Test
+    public void testFaultAPI() throws Exception {
+        String[] args = { "-sourcepath", src + "testNoErrors", src + "testNoErrors/A.java" };
+        System.setProperty("openjml.testFault", "options:assert");
+        try {
+            assertEquals(4, org.openjml.IAPI.make().execute(args));
+            assertEquals(4, org.openjml.IAPI.make().execute(args, null));
+            System.setProperty("openjml.testFault", "options:soe");
+            assertEquals(3, org.openjml.IAPI.make().execute(args));
+        } finally {
+            System.clearProperty("openjml.testFault");
+            collectSystemOutput(false);
+        }
+        assertTrue(errorOutput(), errorOutput().contains("java.lang.AssertionError: test fault"));
+    }
+
+    /** An internal failure while proving one method is reported and ESC goes on, but the exit code is
+     * ABNORMAL (an internal bug) or SYSERR (resources), not ERROR (#1199) */
+    void proveFaultHelper(String fault, int expectedExitCode, String expectedText) throws Exception {
+        var dir = java.nio.file.Files.createTempDirectory("fault1199");
+        var file = dir.resolve("F.java");
+        java.nio.file.Files.writeString(file, "public class F { public void m() {} }\n");
+        faultHelper(fault, expectedExitCode, expectedText, false, "--esc", file.toString());
+    }
+
+    @Test public void testFaultProveAssert() throws Exception { proveFaultHelper("prove:assert", 4, "Prover aborted with exception: java.lang.AssertionError: test fault"); }
+    @Test public void testFaultProveSOE() throws Exception { proveFaultHelper("prove:soe", 3, "Prover aborted because it ran out of resources or an I/O operation failed: java.lang.StackOverflowError: test fault"); }
+
+    /** A failure to initialize the API is reported and thrown to the caller; the JVM does not exit (#1199) */
+    @Test
+    public void testFaultAPIInit() {
+        System.setProperty("openjml.testFault", "apiinit:assert");
+        try {
+            org.openjml.IAPI.make();
+            fail("expected an IllegalStateException");
+        } catch (IllegalStateException e) {
+            assertTrue(e.getCause() instanceof AssertionError);
+        } finally {
+            System.clearProperty("openjml.testFault");
+            collectSystemOutput(false);
+        }
+        assertTrue(output(), output().contains("OpenJML initialization failed: java.lang.AssertionError: test fault"));
+    }
+
+    @Test
+    public void messageKeysUnique() throws Exception {
+        // A key defined twice silently keeps only the later text (#1231)
+        collectSystemOutput(false);
+        var file = java.nio.file.Path.of(repo,
+                "OpenJMLsrc/src/jdk.compiler/share/classes/org/jmlspecs/openjml/messages.properties");
+        var seen = new java.util.HashSet<String>();
+        var dups = new java.util.TreeSet<String>();
+        for (String line : java.nio.file.Files.readAllLines(file)) {
+            // Keys start in column 0; continuation lines are indented
+            int eq = line.indexOf('=');
+            if (eq <= 0 || line.startsWith("#") || Character.isWhitespace(line.charAt(0))) continue;
+            String key = line.substring(0, eq).trim();
+            if (!seen.add(key)) dups.add(key);
+        }
+        assertTrue("duplicate keys: " + dups, dups.isEmpty());
+    }
 }

@@ -1,0 +1,36 @@
+package p;
+
+public class A {
+    //@ spec_public
+    protected Object f;
+    //@ spec_public
+    private Object g;
+    //@ spec_public
+    Object h;
+    public Object pub;
+
+    //@ public normal_behavior
+    //@   ensures this.f == f;
+    //@   ensures this.pub == f;
+    //@ pure
+    public A(Object f);
+
+    //@ public behavior
+    //@   ensures \result == f;
+    //@   ensures \result == \old(g);
+    //@   signals (RuntimeException e) h != null;
+    //@ pure
+    public Object m();
+
+    //@ public normal_behavior
+    //@   requires f != null;
+    //@   ensures \result == null; // false, but not checked: its case's precondition is skipped
+    //@ pure
+    public Object p();
+
+    //@ public normal_behavior
+    //@   requires pub != null;
+    //@   ensures \result != null;
+    //@ pure
+    public Object n();
+}

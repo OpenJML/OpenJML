@@ -3301,8 +3301,36 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 * @param assume         whether clauses are assumed or asserted
 	 * @param invariantLabel the cause of needing the invariant
 	 */
-	/** Invariant clauses already warned about as not checkable by RAC */
-	protected Set<JmlTypeClause> racInaccessibleWarned = new HashSet<>();
+	/** Invariant and method clauses already warned about as not checkable by RAC */
+	protected Set<JCTree> racInaccessibleWarned = new HashSet<>();
+
+	/** Under RAC, returns true (after a comment, and a warning once per clause) if a callee's clause,
+	 * evaluated at a call site, names a member not accessible in the class being compiled (#1218).
+	 */
+	protected boolean racSkipCallSiteClause(JmlMethodClause clause, JCExpression expr) {
+		if (!rac) return false;
+		Symbol sym = racInaccessible(expr, classDecl.sym);
+		if (sym == null) return false;
+		addStat(comment(clause, "Not checking " + clause.keyword + " clause, which names " + sym + ", inaccessible here: " + expr, null));
+		if (racInaccessibleWarned.add(clause)) {
+			utils.warning(clause.source(), clause,
+					clause.clauseKind == requiresClauseKind ? "rac.inaccessible.precondition" : "rac.inaccessible.clause",
+					clause.keyword, sym.owner + "." + sym, classDecl.sym);
+		}
+		return true;
+	}
+
+	/** Under RAC, true if a precondition of the spec case is skipped by racSkipCallSiteClause; the case's
+	 * postconditions are then not checked either, since their guard is unknown.
+	 */
+	protected boolean racCaseUncheckable(JmlSpecificationCase cs) {
+		if (!rac) return false;
+		for (JmlMethodClause c : cs.clauses) {
+			if (c.clauseKind == requiresClauseKind && c instanceof JmlMethodClauseExpr e
+					&& racInaccessible(e.expression, classDecl.sym) != null) return true;
+		}
+		return false;
+	}
 
 	/** Returns a Java (non-model, non-ghost) field or method named in the expression that is not
 	 * accessible from class 'from', or null if there is none. RAC cannot emit such an expression in
@@ -3314,6 +3342,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			void check(Symbol sym) {
 				if (found[0] != null || sym == null || !(sym.owner instanceof ClassSymbol)) return;
 				if (!(sym instanceof VarSymbol || sym instanceof MethodSymbol)) return;
+				if (sym.name == names._this || sym.name == names._super) return;
 				// A compile-time constant is folded by javac, so it is not an access
 				if (sym instanceof VarSymbol v && (v.getConstValue() != null || utils.isGhostOrModel(v))) return;
 				if (sym instanceof MethodSymbol m && specs.getLoadedSpecs(m) != null && utils.isModel(m)) return;
@@ -12167,6 +12196,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //                                            }
 										continue; // Don't reevaluate if we have nested specs
 									}
+									if (racSkipCallSiteClause(clause, requiresClause.expression)) continue;
 									boolean pv = checkAccessEnabled;
 									checkAccessEnabled = false; // FIXME _ review what this is for
 									ListBuffer<JCStatement> check = null;
@@ -13339,6 +13369,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						if (treeutils.isFalseLit(pre))
 							continue; // Don't bother with postconditions if corresponding precondition is explicitly
 										// false
+						if (racCaseUncheckable(cs)) continue;
 						condition = pre; // FIXME - is this right? what about the havoc statement?
 						ListBuffer<JCStatement> ensuresStats = new ListBuffer<JCStatement>();
 						ListBuffer<JCStatement> exsuresStats = new ListBuffer<JCStatement>();
@@ -13357,6 +13388,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								if (ct == MethodExprClauseExtensions.ensuresClauseKind
 								        && !skipStringPostcondition(calleeMethodSym, clause)) {
 									currentStatements = ensuresStats;
+									if (racSkipCallSiteClause(clause, ((JmlMethodClauseExpr) clause).expression)) continue;
 									LinkedList<ListBuffer<JCStatement>> temp = markBlock();
 									ListBuffer<JCStatement> check7 = pushBlock();
 									try {
@@ -13412,6 +13444,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								IJmlClauseKind ct = clause.clauseKind;
 								if (print) Utils.debugOut().println("APPLYHELPER-X4B " + clause);
 								if (ct == SignalsClauseExtension.signalsClauseKind) {
+									if (racSkipCallSiteClause(clause, ((JmlMethodClauseSignals) clause).expression)) continue;
 									// FIXME - review this
 									ListBuffer<JCStatement> check8 = pushBlock();
 									try {
