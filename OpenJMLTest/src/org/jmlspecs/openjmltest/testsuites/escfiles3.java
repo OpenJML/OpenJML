@@ -658,4 +658,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1256() {
         helpEscSimple();
     }
+
+    // Object.hashCode's identityHashCode case applies only to an exact Object (#1263)
+    @Test
+    public void gitbug1263() {
+        helpEscSimple();
+    }
 }
