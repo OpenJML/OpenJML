@@ -1,0 +1,52 @@
+OUT:
+testspecs/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:67: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:68: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:71: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == null);
+            ^
+testspecs/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:79: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:80: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:83: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:85: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:86: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:92: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:93: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:96: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == null);
+            ^
+testspecs/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:98: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:99: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:105: verify: JML assertion is false
+        //@ check e0.getException() != c;
+            ^
+testspecs/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:107: verify: JML assertion is false
+        //@ check e1.getException() != null;
+            ^
+testspecs/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:109: verify: JML assertion is false
+        //@ check e2.getException() != null;
+            ^
+DONE
+
+ERR:

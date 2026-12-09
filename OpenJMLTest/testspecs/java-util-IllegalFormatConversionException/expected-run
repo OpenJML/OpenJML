@@ -1,4 +1,22 @@
 OUT:
+testspecs/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:33: verify: JML assertion is false
+        //@ check !(e0.getConversion() == 'x');
+            ^
+testspecs/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:34: verify: JML assertion is false
+        //@ check e0.getArgumentClass() != k;
+            ^
+testspecs/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:35: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:36: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:39: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:42: verify: JML assertion is false
+        //@ check !thrown;
+            ^
 DONE
 
 ERR:

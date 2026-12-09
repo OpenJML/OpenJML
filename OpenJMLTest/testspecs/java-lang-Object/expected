@@ -2,4 +2,28 @@ Proving methods in TestObject
 Starting proof of TestObject.esc() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestObject.esc() with prover !!!! - no warnings
+Starting proof of TestObject.wrong_esc() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Object/TestObject.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check a == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Object/TestObject.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check b == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Object/TestObject.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check a == b;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Object/TestObject.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check i1 != i2;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Object/TestObject.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(e1 && !e2 && !e3);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Object/TestObject.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check a.getClass() != b.getClass();
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Object/TestObject.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(\typeof(a) == \typeof(b));
+            ^
+Completed proof of TestObject.wrong_esc() with prover !!!! - with warnings
 Completed proving methods in TestObject
+7 verification failures

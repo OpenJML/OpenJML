@@ -14,4 +14,70 @@ Completed proof of TestObjects.indexChecks() with prover !!!! - no warnings
 Starting proof of TestObjects.indexFailures() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestObjects.indexFailures() with prover !!!! - no warnings
+Starting proof of TestObjects.wrong_nulls() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+        //@ check Objects.isNull(o);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+        //@ check !Objects.nonNull(o);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+        //@ check Objects.hashCode(null) != 0;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+        //@ check s != "dflt";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+        //@ check !Objects.isNull(null);
+            ^
+Completed proof of TestObjects.wrong_nulls() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_equality() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check !b1;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check b2;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check !b3;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check b4;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check c != 0;
+            ^
+Completed proof of TestObjects.wrong_equality() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_requireNonNull() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_requireNonNull
+        //@ check Objects.requireNonNull(s) != s;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_requireNonNull
+        //@ check !(Objects.requireNonNullElse(null, s) == s);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_requireNonNull
+        //@ check !(Objects.requireNonNullElse(s, "y") == s);
+            ^
+Completed proof of TestObjects.wrong_requireNonNull() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_indexChecks() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks
+        //@ check !(Objects.checkIndex(3, 5) == 3);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:145: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks
+        //@ check !(Objects.checkFromToIndex(1, 4, 5) == 1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks
+        //@ check !(Objects.checkFromIndexSize(1, 4, 5) == 1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks
+        //@ check !(Objects.checkIndex(3L, 5L) == 3L);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks
+        //@ check !(Objects.checkFromToIndex(0L, 5L, 5L) == 0L);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Objects/TestObjects.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks
+        //@ check !(Objects.checkFromIndexSize(5L, 0L, 5L) == 5L);
+            ^
+Completed proof of TestObjects.wrong_indexChecks() with prover !!!! - with warnings
 Completed proving methods in TestObjects
+19 verification failures

@@ -1,4 +1,22 @@
 OUT:
+testspecs/java-util-Observable/TestObservable.java:66: verify: JML assertion is false
+        //@ check s.countObservers() != 0;
+            ^
+testspecs/java-util-Observable/TestObservable.java:68: verify: JML assertion is false
+        //@ check !(s.countObservers() <= 1);
+            ^
+testspecs/java-util-Observable/TestObservable.java:70: verify: JML assertion is false
+        //@ check s.countObservers() != 0;
+            ^
+testspecs/java-util-Observable/TestObservable.java:75: verify: JML assertion is false
+        //@ check s.hasChanged();
+            ^
+testspecs/java-util-Observable/TestObservable.java:77: verify: JML assertion is false
+        //@ check s.hasChanged();
+            ^
+testspecs/java-util-Observable/TestObservable.java:79: verify: JML assertion is false
+        //@ check !s.hasChanged();
+            ^
 DONE
 
 ERR:

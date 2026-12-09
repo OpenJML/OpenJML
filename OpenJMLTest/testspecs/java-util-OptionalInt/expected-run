@@ -1,4 +1,43 @@
 OUT:
+testspecs/java-util-OptionalInt/TestOptionalInt.java:68: verify: JML assertion is false
+        //@ check !o.isPresent();
+            ^
+testspecs/java-util-OptionalInt/TestOptionalInt.java:69: verify: JML assertion is false
+        //@ check o.isEmpty();
+            ^
+testspecs/java-util-OptionalInt/TestOptionalInt.java:71: verify: JML assertion is false
+        //@ check v != 42;
+            ^
+testspecs/java-util-OptionalInt/TestOptionalInt.java:72: verify: JML assertion is false
+        //@ check o.orElse(7) != 42;
+            ^
+testspecs/java-util-OptionalInt/TestOptionalInt.java:73: verify: JML assertion is false
+        //@ check o.orElseThrow() != 42;
+            ^
+testspecs/java-util-OptionalInt/TestOptionalInt.java:78: verify: JML assertion is false
+        //@ check o.isPresent();
+            ^
+testspecs/java-util-OptionalInt/TestOptionalInt.java:79: verify: JML assertion is false
+        //@ check !o.isEmpty();
+            ^
+testspecs/java-util-OptionalInt/TestOptionalInt.java:80: verify: JML assertion is false
+        //@ check o.orElse(7) != 7;
+            ^
+testspecs/java-util-OptionalInt/TestOptionalInt.java:82: verify: JML assertion is false
+        //@ check h != 0;
+            ^
+testspecs/java-util-OptionalInt/TestOptionalInt.java:91: verify: JML assertion is false
+        //@ check !ab;
+            ^
+testspecs/java-util-OptionalInt/TestOptionalInt.java:93: verify: JML assertion is false
+        //@ check ac;
+            ^
+testspecs/java-util-OptionalInt/TestOptionalInt.java:95: verify: JML assertion is false
+        //@ check ae;
+            ^
+testspecs/java-util-OptionalInt/TestOptionalInt.java:97: verify: JML assertion is false
+        //@ check as;
+            ^
 DONE
 
 ERR:

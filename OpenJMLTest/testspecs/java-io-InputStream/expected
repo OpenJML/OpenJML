@@ -2,4 +2,10 @@ Proving methods in TestInputStream
 Starting proof of TestInputStream.t1() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestInputStream.t1() with prover !!!! - no warnings
+Starting proof of TestInputStream.wrong_t1() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-InputStream/TestInputStream.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_t1
+      //@ check k != -1;
+          ^
+Completed proof of TestInputStream.wrong_t1() with prover !!!! - with warnings
 Completed proving methods in TestInputStream
+1 verification failure

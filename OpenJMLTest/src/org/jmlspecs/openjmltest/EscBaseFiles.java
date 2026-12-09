@@ -26,6 +26,45 @@ import com.sun.tools.javac.util.List;
  */
 public abstract class EscBaseFiles extends EscBase {
 
+    /** If set, the verification messages within each method's proof are compared without regard to their order,
+     * which depends on the order in which the solver finds failed assertions. */
+    protected boolean sortVerifyMessages = false;
+
+    /** True for a line that is not part of a verification message: proof progress, a summary, or another
+     * kind of diagnostic. Any other line after a 'verify:' line (its source echo, caret, or a continuation) belongs
+     * to that message; an echoed source line can start with anything, e.g. the end of a comment. */
+    static boolean endsRun(String line) {
+        return line.isEmpty() || line.matches("(Starting proof|Completed proof|Completed proving|Proving methods|Feasibility check|Note: |\\d+ verification failure).*")
+                || line.contains(": error: ") || line.contains(": warning: ") || line.startsWith("error: ") || line.startsWith("warning: ");
+    }
+
+    /** Sorts each run of verification messages (a 'verify:' line with its continuation lines) in the output */
+    static String sortVerifyMessages(String text) {
+        var out = new StringBuilder();
+        var units = new ArrayList<String>();
+        StringBuilder unit = null;
+        for (String line: text.split("\n", -1)) {
+            boolean cont = line.contains(": verify: Associated declaration") || line.contains(": verify: Precondition conjunct");
+            if (line.contains(": verify: ") && !cont) {
+                if (unit != null) units.add(unit.toString());
+                unit = new StringBuilder(line).append('\n');
+            } else if (unit != null && (cont || !endsRun(line))) {
+                unit.append(line).append('\n');
+            } else {
+                if (unit != null) units.add(unit.toString());
+                unit = null;
+                units.sort(null);
+                units.forEach(out::append);
+                units.clear();
+                out.append(line).append('\n');
+            }
+        }
+        if (unit != null) units.add(unit.toString());
+        units.sort(null);
+        units.forEach(out::append);
+        return out.substring(0, Math.max(0, out.length() - 1));
+    }
+
     /** options is a comma- or space-separated list of options to be added */
     public EscBaseFiles() {
         super();
@@ -163,9 +202,22 @@ public abstract class EscBaseFiles extends EscBase {
                                                     && (s.indexOf('.') < 0
                                                         || solverTagMatches(prover, s.substring(s.indexOf('.')+1).replaceFirst("\\.(bad|lenient)$", ""))));
             assertTrue("There are no expected output files in " + outDir, 0 != files.length);
+            if (sortVerifyMessages) {
+                pw.flush();
+                var act = java.nio.file.Path.of(actCompile);
+                java.nio.file.Files.writeString(act, sortVerifyMessages(java.nio.file.Files.readString(act)));
+            }
             for (String name: files) {
                 String expectedFile = outDir + "/" + name;
-                diffs = outputCompare.compareFiles(expectedFile, actCompile);
+                if (sortVerifyMessages) {
+                    var sorted = java.nio.file.Path.of(outDir, "sorted-" + name);
+                    java.nio.file.Files.writeString(sorted,
+                            sortVerifyMessages(java.nio.file.Files.readString(java.nio.file.Path.of(expectedFile))));
+                    diffs = outputCompare.compareFiles(sorted.toString(), actCompile);
+                    sorted.toFile().delete();
+                } else {
+                    diffs = outputCompare.compareFiles(expectedFile, actCompile);
+                }
                 if (diffs == null) {
                     if (files.length != 1) this.out.println("Matched: " + name);
                     new File(actCompile).delete();

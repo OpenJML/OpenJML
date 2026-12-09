@@ -3,4 +3,20 @@ Starting proof of TestFormattableFlags.values() with prover !!!!
 Note: Using bit-vector arithmetic
 Feasibility check - at implicit return : OK
 Completed proof of TestFormattableFlags.values() with prover !!!! - no warnings
+Starting proof of TestFormattableFlags.wrong_values() with prover !!!!
+Note: Using bit-vector arithmetic
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-FormattableFlags/TestFormattableFlags.java:21: verify: The prover cannot establish an assertion (Assert) in method wrong_values
+        //@ check FormattableFlags.LEFT_JUSTIFY != 1;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-FormattableFlags/TestFormattableFlags.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_values
+        //@ check FormattableFlags.UPPERCASE != 2;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-FormattableFlags/TestFormattableFlags.java:23: verify: The prover cannot establish an assertion (Assert) in method wrong_values
+        //@ check FormattableFlags.ALTERNATE != 4;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-FormattableFlags/TestFormattableFlags.java:25: verify: The prover cannot establish an assertion (Assert) in method wrong_values
+        //@ check all != 7;
+            ^
+Completed proof of TestFormattableFlags.wrong_values() with prover !!!! - with warnings
 Completed proving methods in TestFormattableFlags
+4 verification failures

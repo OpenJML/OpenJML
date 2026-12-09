@@ -1,3 +1,9 @@
 OUT:
+testspecs/java-lang-Runtime/TestRuntime.java:21: verify: JML assertion is false
+        //@ check r != r2;
+            ^
+testspecs/java-lang-Runtime/TestRuntime.java:23: verify: JML assertion is false
+        //@ check v == null;
+            ^
 
 ERR:

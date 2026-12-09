@@ -1,8 +1,23 @@
 Proving methods in TestMissingFormatWidthException
-Starting proof of TestMissingFormatWidthException.construct() with prover !!!!
+Starting proof of TestMissingFormatWidthException.construct_String() with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of TestMissingFormatWidthException.construct() with prover !!!! - no warnings
-Starting proof of TestMissingFormatWidthException.nullArgument() with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of TestMissingFormatWidthException.nullArgument() with prover !!!! - no warnings
+Completed proof of TestMissingFormatWidthException.construct_String() with prover !!!! - no warnings
+Starting proof of TestMissingFormatWidthException.wrong_construct_String() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-MissingFormatWidthException/TestMissingFormatWidthException.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getFormatSpecifier() != "f";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-MissingFormatWidthException/TestMissingFormatWidthException.java:31: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getMessage() == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-MissingFormatWidthException/TestMissingFormatWidthException.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-MissingFormatWidthException/TestMissingFormatWidthException.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-MissingFormatWidthException/TestMissingFormatWidthException.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check !thrown;
+            ^
+Completed proof of TestMissingFormatWidthException.wrong_construct_String() with prover !!!! - with warnings
 Completed proving methods in TestMissingFormatWidthException
+5 verification failures

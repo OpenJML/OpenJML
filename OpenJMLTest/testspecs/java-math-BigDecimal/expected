@@ -44,4 +44,143 @@ Completed proof of TestBigDecimal.negativePow() with prover !!!! - no warnings
 Starting proof of TestBigDecimal.nanArgument() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestBigDecimal.nanArgument() with prover !!!! - no warnings
+Starting proof of TestBigDecimal.wrong_constants() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:202: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check !(BigDecimal.ZERO.signum() == 0 && BigDecimal.ZERO.scale() == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:203: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check BigDecimal.ONE.intValue() != 1;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:204: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check BigDecimal.TEN.longValue() != 10L;
+            ^
+Completed proof of TestBigDecimal.wrong_constants() with prover !!!! - with warnings
+Starting proof of TestBigDecimal.wrong_construct() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:209: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check a.scale() != 2;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:211: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check u.intValue() != 1234;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:212: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check a.precision() != 4;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:214: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(b.signum() == -1 && b.scale() == 1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:216: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(c.scale() == 0 && c.intValue() == 7);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:219: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check d.compareTo(half) != 0;
+            ^
+Completed proof of TestBigDecimal.wrong_construct() with prover !!!! - with warnings
+Starting proof of TestBigDecimal.wrong_arithmetic() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:226: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+        //@ check r.scale() != 2;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:228: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+        //@ check u.intValue() != 175;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:231: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+        //@ check !(r.scale() == 2 && u.intValue() == 75);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:234: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+        //@ check !(r.scale() == 3 && u.intValue() == 625);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:236: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+        //@ check !(r.signum() == -1 && r.scale() == 1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:238: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+        //@ check !r2.equals(b);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:241: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+        //@ check !(r.scale() == 2 && u.intValue() == 25);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:243: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+        //@ check r != b;
+            ^
+Completed proof of TestBigDecimal.wrong_arithmetic() with prover !!!! - with warnings
+Starting proof of TestBigDecimal.wrong_scales() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:250: verify: The prover cannot establish an assertion (Assert) in method wrong_scales
+        //@ check !(r.scale() == 3 && u.intValue() == 1500);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:253: verify: The prover cannot establish an assertion (Assert) in method wrong_scales
+        //@ check !(r.scale() == 0 && u.intValue() == 1);
+            ^
+Completed proof of TestBigDecimal.wrong_scales() with prover !!!! - with warnings
+Starting proof of TestBigDecimal.wrong_movePoint() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:260: verify: The prover cannot establish an assertion (Assert) in method wrong_movePoint
+        //@ check !(r.scale() == 3 && u.intValue() == 15);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:263: verify: The prover cannot establish an assertion (Assert) in method wrong_movePoint
+        //@ check !(r.scale() == 0 && u.intValue() == 1500);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:266: verify: The prover cannot establish an assertion (Assert) in method wrong_movePoint
+        //@ check !(r.scale() == -1 && u.intValue() == 15);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:269: verify: The prover cannot establish an assertion (Assert) in method wrong_movePoint
+        //@ check !(r.scale() == 1 && u.intValue() == 1);
+            ^
+Completed proof of TestBigDecimal.wrong_movePoint() with prover !!!! - with warnings
+Starting proof of TestBigDecimal.wrong_strip() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:275: verify: The prover cannot establish an assertion (Assert) in method wrong_strip
+        //@ check s.compareTo(a) != 0;
+            ^
+Completed proof of TestBigDecimal.wrong_strip() with prover !!!! - with warnings
+Starting proof of TestBigDecimal.wrong_comparison() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:282: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check a.compareTo(b) != 0;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:283: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check a.equals(b);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:285: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check !a.equals(a2);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:286: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check !(!a.equals("2.0") && !a.equals(null));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:288: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check !(c.compareTo(a) == -1 && a.compareTo(c) == 1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:290: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check m != c;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:292: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check m != a;
+            ^
+Completed proof of TestBigDecimal.wrong_comparison() with prover !!!! - with warnings
+Starting proof of TestBigDecimal.wrong_conversions() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:298: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
+        //@ check i.intValue() != -2;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:299: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
+        //@ check a.intValue() != -2;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:302: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
+        //@ check i.intValue() != 30;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:303: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
+        //@ check b.intValueExact() != 30;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:304: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
+        //@ check b.longValueExact() != 30L;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:305: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
+        //@ check b.byteValueExact() != 30;
+            ^
+Completed proof of TestBigDecimal.wrong_conversions() with prover !!!! - with warnings
+Starting proof of TestBigDecimal.wrong_division() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:313: verify: The prover cannot establish an assertion (Assert) in method wrong_division
+        //@ check !(q.scale() == 0 && u.intValue() == 3);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:316: verify: The prover cannot establish an assertion (Assert) in method wrong_division
+        //@ check !(r.scale() == 0 && u.intValue() == 1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-math-BigDecimal/TestBigDecimal.java:318: verify: The prover cannot establish an assertion (Assert) in method wrong_division
+        //@ check x.scale() != 1;
+            ^
+Completed proof of TestBigDecimal.wrong_division() with prover !!!! - with warnings
 Completed proving methods in TestBigDecimal
+40 verification failures

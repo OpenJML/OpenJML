@@ -1,0 +1,64 @@
+OUT:
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:74: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:75: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:78: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:85: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:86: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:89: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:91: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:92: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:99: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:100: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:103: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:105: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:106: verify: JML assertion is false
+        //@ check e1.getCause() != c;
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:108: verify: JML assertion is false
+        //@ check e2.getMessage() != "m";
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:109: verify: JML assertion is false
+        //@ check e2.getCause() != null;
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:116: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:117: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:120: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:122: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:123: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+DONE
+
+ERR:

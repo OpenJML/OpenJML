@@ -1,4 +1,34 @@
 OUT:
+testspecs/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:57: verify: JML assertion is false
+        //@ check a.get();
+            ^
+testspecs/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:59: verify: JML assertion is false
+        //@ check !b.get();
+            ^
+testspecs/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:61: verify: JML assertion is false
+        //@ check !r;
+            ^
+testspecs/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:67: verify: JML assertion is false
+        //@ check !a.get();
+            ^
+testspecs/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:71: verify: JML assertion is false
+        //@ check a.get();
+            ^
+testspecs/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:73: verify: JML assertion is false
+        //@ check !(!r && a.get());
+            ^
+testspecs/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:75: verify: JML assertion is false
+        //@ check !(r && a.get());
+            ^
+testspecs/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:81: verify: JML assertion is false
+        //@ check !(r && a.get());
+            ^
+testspecs/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:83: verify: JML assertion is false
+        //@ check !(!r && a.get());
+            ^
+testspecs/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:90: verify: JML assertion is false
+        //@ check s == null;
+            ^
 DONE
 
 ERR:

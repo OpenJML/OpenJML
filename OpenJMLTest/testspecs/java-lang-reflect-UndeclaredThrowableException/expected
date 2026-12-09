@@ -1,0 +1,63 @@
+Proving methods in TestUndeclaredThrowableException
+Starting proof of TestUndeclaredThrowableException.construct_Throwable() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUndeclaredThrowableException.construct_Throwable() with prover !!!! - no warnings
+Starting proof of TestUndeclaredThrowableException.construct_Throwable_String() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUndeclaredThrowableException.construct_Throwable_String() with prover !!!! - no warnings
+Starting proof of TestUndeclaredThrowableException.getUndeclaredThrowable() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUndeclaredThrowableException.getUndeclaredThrowable() with prover !!!! - no warnings
+Starting proof of TestUndeclaredThrowableException.wrong_construct_Throwable() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check e0.getMessage() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check e0.getCause() != c;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check e1.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check e1.getMessage() != null;
+            ^
+Completed proof of TestUndeclaredThrowableException.wrong_construct_Throwable() with prover !!!! - with warnings
+Starting proof of TestUndeclaredThrowableException.wrong_construct_Throwable_String() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_String
+        //@ check e0.getMessage() != "m";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_String
+        //@ check e0.getCause() != c;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_String
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_String
+        //@ check e1.getMessage() != "m";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_String
+        //@ check e1.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_String
+        //@ check e2.getMessage() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_String
+        //@ check e2.getCause() != c;
+            ^
+Completed proof of TestUndeclaredThrowableException.wrong_construct_Throwable_String() with prover !!!! - with warnings
+Starting proof of TestUndeclaredThrowableException.wrong_getUndeclaredThrowable() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_getUndeclaredThrowable
+        //@ check e0.getUndeclaredThrowable() != c;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_getUndeclaredThrowable
+        //@ check e1.getUndeclaredThrowable() != c;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_getUndeclaredThrowable
+        //@ check e2.getUndeclaredThrowable() != null;
+            ^
+Completed proof of TestUndeclaredThrowableException.wrong_getUndeclaredThrowable() with prover !!!! - with warnings
+Completed proving methods in TestUndeclaredThrowableException
+15 verification failures

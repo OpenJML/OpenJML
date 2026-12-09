@@ -8,4 +8,38 @@ Completed proof of TestCharacterIterator.stepping(java.text.CharacterIterator) w
 Starting proof of TestCharacterIterator.positions(java.text.CharacterIterator) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestCharacterIterator.positions(java.text.CharacterIterator) with prover !!!! - no warnings
+Starting proof of TestCharacterIterator.wrong_ends(java.text.CharacterIterator) with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-CharacterIterator/TestCharacterIterator.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_ends
+        //@ check !(it.getIndex() == it.getBeginIndex() && c == it.current());
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-CharacterIterator/TestCharacterIterator.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_ends
+        //@ check !(it.getBeginIndex() == it.getEndIndex() ==> (it.getIndex() == it.getEndIndex() && d == CharacterIterator.DONE));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-CharacterIterator/TestCharacterIterator.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_ends
+        //@ check !(it.getBeginIndex() != it.getEndIndex() ==> it.getIndex() == it.getEndIndex() - 1);
+            ^
+Completed proof of TestCharacterIterator.wrong_ends(java.text.CharacterIterator) with prover !!!! - with warnings
+Starting proof of TestCharacterIterator.wrong_stepping(java.text.CharacterIterator) with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-CharacterIterator/TestCharacterIterator.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_stepping
+        //@ check !(b < e - 1 ==> it.getIndex() == b + 1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-CharacterIterator/TestCharacterIterator.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_stepping
+        //@ check !(b >= e - 1 ==> (it.getIndex() == e && c == CharacterIterator.DONE));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-CharacterIterator/TestCharacterIterator.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_stepping
+        //@ check !(c == CharacterIterator.DONE && it.getIndex() == b);
+            ^
+Completed proof of TestCharacterIterator.wrong_stepping(java.text.CharacterIterator) with prover !!!! - with warnings
+Starting proof of TestCharacterIterator.wrong_positions(java.text.CharacterIterator) with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-CharacterIterator/TestCharacterIterator.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_positions
+        //@ check !(b <= it.getIndex() && it.getIndex() <= e);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-CharacterIterator/TestCharacterIterator.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_positions
+        //@ check it.current() != CharacterIterator.DONE;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-CharacterIterator/TestCharacterIterator.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_positions
+        //@ check it.getIndex() != e;
+            ^
+Completed proof of TestCharacterIterator.wrong_positions(java.text.CharacterIterator) with prover !!!! - with warnings
 Completed proving methods in TestCharacterIterator
+9 verification failures

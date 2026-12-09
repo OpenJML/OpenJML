@@ -1,0 +1,64 @@
+OUT:
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:74: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:75: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:78: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:85: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:86: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:89: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:91: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:92: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:99: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:100: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:103: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:105: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:106: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:113: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:114: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:117: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:119: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:120: verify: JML assertion is false
+        //@ check e1.getCause() != c;
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:122: verify: JML assertion is false
+        //@ check e2.getMessage() != "m";
+            ^
+testspecs/java-lang-LayerInstantiationException/TestLayerInstantiationException.java:123: verify: JML assertion is false
+        //@ check e2.getCause() != null;
+            ^
+DONE
+
+ERR:

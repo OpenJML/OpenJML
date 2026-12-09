@@ -4,27 +4,38 @@ public class TestMissingFormatWidthException {
 
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
-        construct();
-        nullArgument();
+        construct_String();
+        wrong_construct_String();
         System.out.println("DONE");
     }
 
-    public static void construct() {
-        String f = "-#";
-        MissingFormatWidthException e = new MissingFormatWidthException(f);
-        //@ check e.getFormatSpecifier() == f;
-        //@ check e.getCause() == null;
-        String m = e.getMessage();
-        //@ check m != null;
-        IllegalFormatException s = e;
-        IllegalArgumentException ia = e;
+    public static void construct_String() {
+        Throwable c2 = new RuntimeException();
+        MissingFormatWidthException e0 = new MissingFormatWidthException("f");
+        //@ check e0.getFormatSpecifier() == "f";
+        //@ check e0.getMessage() != null;
+        //@ check e0.getCause() == null;
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        //@ check !thrown & e0.getCause() == c2;
+        thrown = false;
+        try { new MissingFormatWidthException((String) null); } catch (NullPointerException x) { thrown = true; }
+        //@ check thrown;
+        IllegalFormatException s = e0;
     }
 
-    public static void nullArgument() {
-        try {
-            new MissingFormatWidthException(null);
-            //@ unreachable;
-        } catch (NullPointerException e) {
-        }
+    public static void wrong_construct_String() {
+        Throwable c2 = new RuntimeException();
+        MissingFormatWidthException e0 = new MissingFormatWidthException("f");
+        //@ check e0.getFormatSpecifier() != "f";
+        //@ check e0.getMessage() == null;
+        //@ check e0.getCause() != null;
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        //@ check !(!thrown & e0.getCause() == c2);
+        thrown = false;
+        try { new MissingFormatWidthException((String) null); } catch (NullPointerException x) { thrown = true; }
+        //@ check !thrown;
+        IllegalFormatException s = e0;
     }
 }

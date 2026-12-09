@@ -5,4 +5,36 @@ Completed proof of TestShort.esc(short,short) with prover !!!! - no warnings
 Starting proof of TestShort.escBits() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestShort.escBits() with prover !!!! - no warnings
+Starting proof of TestShort.wrong_esc(short,short) with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Short/TestShort.java:29: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check Short.hashCode(x) != x;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Short/TestShort.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Short.compare(x, y) > 0 <==> x > y);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Short/TestShort.java:31: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Short.compare(x, y) == 0 <==> x == y);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Short/TestShort.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Short.compare(x, y) < 0 <==> x < y);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Short/TestShort.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Short.compareUnsigned((short)-1, (short)1) > 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Short/TestShort.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Short.compareUnsigned((short)1, (short)2) < 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Short/TestShort.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Short.compareUnsigned(x, x) == 0);
+            ^
+Completed proof of TestShort.wrong_esc(short,short) with prover !!!! - with warnings
+Starting proof of TestShort.wrong_escBits() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Short/TestShort.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_escBits
+        //@ check Short.reverseBytes((short)0x0102) != (short)0x0201;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Short/TestShort.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_escBits
+        //@ check Short.reverseBytes((short)0x00ff) != -256;
+            ^
+Completed proof of TestShort.wrong_escBits() with prover !!!! - with warnings
 Completed proving methods in TestShort
+9 verification failures

@@ -1,0 +1,118 @@
+OUT:
+testspecs/java-lang-AssertionError/TestAssertionError.java:140: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:141: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:144: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:151: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:152: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:155: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:161: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:162: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:165: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:171: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:172: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:175: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:181: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:182: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:185: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:191: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:192: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:195: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:201: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:202: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:205: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:212: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:213: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:216: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:218: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:219: verify: JML assertion is false
+        //@ check e1.getCause() != c;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:221: verify: JML assertion is false
+        //@ check e2.getMessage() != "m";
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:222: verify: JML assertion is false
+        //@ check e2.getCause() != null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:229: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:230: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:233: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:235: verify: JML assertion is false
+        //@ check e1.getMessage() == null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:236: verify: JML assertion is false
+        //@ check e1.getCause() != c;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:239: verify: JML assertion is false
+        //@ check !(thrown & e1.getCause() == c);
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:241: verify: JML assertion is false
+        //@ check e2.getMessage() == null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:242: verify: JML assertion is false
+        //@ check e2.getCause() != null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:244: verify: JML assertion is false
+        //@ check e3.getMessage() == null;
+            ^
+testspecs/java-lang-AssertionError/TestAssertionError.java:245: verify: JML assertion is false
+        //@ check e3.getCause() != null;
+            ^
+DONE
+
+ERR:

@@ -4,6 +4,7 @@ public class TestClass {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         test();
+        wrong_test();
         //@ print "END";
     }
 
@@ -11,6 +12,9 @@ public class TestClass {
         //@ check int.class.isPrimitive();
         //@ check void.class.isPrimitive(); // Checking that void is also considered primitive, despite the ambiguous language in javadocs
     }
-}
 
-// FIXME - lots more testing needed
+    public static void wrong_test() {
+        //@ check !int.class.isPrimitive();
+        //@ check !void.class.isPrimitive();
+    }
+}

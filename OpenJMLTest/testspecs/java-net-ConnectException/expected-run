@@ -1,0 +1,28 @@
+OUT:
+testspecs/java-net-ConnectException/TestConnectException.java:41: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-net-ConnectException/TestConnectException.java:42: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-net-ConnectException/TestConnectException.java:45: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-net-ConnectException/TestConnectException.java:47: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-net-ConnectException/TestConnectException.java:48: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/java-net-ConnectException/TestConnectException.java:55: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/java-net-ConnectException/TestConnectException.java:56: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-net-ConnectException/TestConnectException.java:59: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+DONE
+
+ERR:

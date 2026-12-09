@@ -1,0 +1,64 @@
+OUT:
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:74: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:75: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:78: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:85: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:86: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:89: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:91: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:92: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:99: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:100: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:103: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:105: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:106: verify: JML assertion is false
+        //@ check e1.getCause() != c;
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:108: verify: JML assertion is false
+        //@ check e2.getMessage() != "m";
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:109: verify: JML assertion is false
+        //@ check e2.getCause() != null;
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:116: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:117: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:120: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:122: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-WrongThreadException/TestWrongThreadException.java:123: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+DONE
+
+ERR:

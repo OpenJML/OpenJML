@@ -13,4 +13,28 @@ Completed proof of TestRandom.bounded() with prover !!!! - no warnings
 Starting proof of TestRandom.badBound() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestRandom.badBound() with prover !!!! - no warnings
+Starting proof of TestRandom.wrong_sameSeed() with prover !!!!
+Note: Using bit-vector arithmetic
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Random/TestRandom.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_sameSeed
+        //@ check x != y;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Random/TestRandom.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_sameSeed
+        //@ check p != q;
+            ^
+Completed proof of TestRandom.wrong_sameSeed() with prover !!!! - with warnings
+Starting proof of TestRandom.wrong_reseed() with prover !!!!
+Note: Using bit-vector arithmetic
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Random/TestRandom.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_reseed
+        //@ check x != y;
+            ^
+Completed proof of TestRandom.wrong_reseed() with prover !!!! - with warnings
+Starting proof of TestRandom.wrong_bounded() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Random/TestRandom.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_bounded
+        //@ check !(0 <= x < 10);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Random/TestRandom.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_bounded
+        //@ check !(0 <= d < 1.0);
+            ^
+Completed proof of TestRandom.wrong_bounded() with prover !!!! - with warnings
 Completed proving methods in TestRandom
+5 verification failures

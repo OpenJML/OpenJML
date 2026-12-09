@@ -9,4 +9,36 @@ Starting proof of TestFieldPosition.equality() with prover !!!!
 Note: Using bit-vector arithmetic
 Feasibility check - at implicit return : OK
 Completed proof of TestFieldPosition.equality() with prover !!!! - no warnings
+Starting proof of TestFieldPosition.wrong_construct() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-FieldPosition/TestFieldPosition.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(p.getField() == 3 && p.getFieldAttribute() == null);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-FieldPosition/TestFieldPosition.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(p.getBeginIndex() == 0 && p.getEndIndex() == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-FieldPosition/TestFieldPosition.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(q.getField() == 5 && q.getFieldAttribute() == null);
+            ^
+Completed proof of TestFieldPosition.wrong_construct() with prover !!!! - with warnings
+Starting proof of TestFieldPosition.wrong_setters() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-FieldPosition/TestFieldPosition.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_setters
+        //@ check !(p.getBeginIndex() == 4 && p.getEndIndex() == 9 && p.getField() == 1);
+            ^
+Completed proof of TestFieldPosition.wrong_setters() with prover !!!! - with warnings
+Starting proof of TestFieldPosition.wrong_equality() with prover !!!!
+Note: Using bit-vector arithmetic
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-FieldPosition/TestFieldPosition.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check !e;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-FieldPosition/TestFieldPosition.java:65: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check !(p.hashCode() == (2 << 24));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-FieldPosition/TestFieldPosition.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check e;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-FieldPosition/TestFieldPosition.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check e;
+            ^
+Completed proof of TestFieldPosition.wrong_equality() with prover !!!! - with warnings
 Completed proving methods in TestFieldPosition
+8 verification failures

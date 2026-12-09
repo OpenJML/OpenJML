@@ -1,0 +1,58 @@
+OUT:
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:70: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:71: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:74: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == null);
+            ^
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:81: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:82: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:85: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == null);
+            ^
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:87: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:88: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:95: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:96: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:99: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:101: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:102: verify: JML assertion is false
+        //@ check e1.getCause() != c;
+            ^
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:104: verify: JML assertion is false
+        //@ check e2.getMessage() != "m";
+            ^
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:105: verify: JML assertion is false
+        //@ check e2.getCause() != null;
+            ^
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:111: verify: JML assertion is false
+        //@ check e0.getException() != c;
+            ^
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:113: verify: JML assertion is false
+        //@ check e1.getException() != null;
+            ^
+testspecs/java-lang-ClassNotFoundException/TestClassNotFoundException.java:115: verify: JML assertion is false
+        //@ check e2.getException() != null;
+            ^
+DONE
+
+ERR:

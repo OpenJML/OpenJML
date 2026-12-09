@@ -1,4 +1,31 @@
 OUT:
+testspecs/java-math-RoundingMode/TestRoundingMode.java:53: verify: JML assertion is false
+        //@ check RoundingMode.valueOf(0) != RoundingMode.UP;
+            ^
+testspecs/java-math-RoundingMode/TestRoundingMode.java:54: verify: JML assertion is false
+        //@ check RoundingMode.valueOf(3) != RoundingMode.FLOOR;
+            ^
+testspecs/java-math-RoundingMode/TestRoundingMode.java:55: verify: JML assertion is false
+        //@ check RoundingMode.valueOf(6) != RoundingMode.HALF_EVEN;
+            ^
+testspecs/java-math-RoundingMode/TestRoundingMode.java:56: verify: JML assertion is false
+        //@ check RoundingMode.valueOf(7) != RoundingMode.UNNECESSARY;
+            ^
+testspecs/java-math-RoundingMode/TestRoundingMode.java:61: verify: JML assertion is false
+        //@ check RoundingMode.valueOf(BigDecimal.ROUND_HALF_UP) != RoundingMode.HALF_UP;
+            ^
+testspecs/java-math-RoundingMode/TestRoundingMode.java:62: verify: JML assertion is false
+        //@ check RoundingMode.valueOf(BigDecimal.ROUND_CEILING) != RoundingMode.CEILING;
+            ^
+testspecs/java-math-RoundingMode/TestRoundingMode.java:67: verify: JML assertion is false
+        //@ check m == RoundingMode.HALF_UP;
+            ^
+testspecs/java-math-RoundingMode/TestRoundingMode.java:68: verify: JML assertion is false
+        //@ check m.ordinal() != 5;
+            ^
+testspecs/java-math-RoundingMode/TestRoundingMode.java:70: verify: JML assertion is false
+        //@ check !(v.length == 8 && v[5] == m);
+            ^
 DONE
 
 ERR:

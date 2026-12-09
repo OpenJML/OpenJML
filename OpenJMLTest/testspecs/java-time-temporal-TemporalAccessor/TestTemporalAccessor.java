@@ -11,8 +11,11 @@ public class TestTemporalAccessor {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         repeatable(DayOfWeek.FRIDAY, ChronoField.DAY_OF_WEEK);
+        wrong_repeatable(DayOfWeek.FRIDAY, ChronoField.DAY_OF_WEEK);
         repeatable(Month.MAY, ChronoField.DAY_OF_WEEK);
+        wrong_repeatable(Month.MAY, ChronoField.DAY_OF_WEEK);
         repeatableGet(Month.MAY, ChronoField.MONTH_OF_YEAR);
+        wrong_repeatableGet(Month.MAY, ChronoField.MONTH_OF_YEAR);
         System.out.println("DONE");
     }
 
@@ -34,6 +37,27 @@ public class TestTemporalAccessor {
             int x = t.get(f);
             int y = t.get(f);
             //@ check x == y;
+        } catch (DateTimeException | ArithmeticException e) {
+        }
+    }
+
+    public static void wrong_repeatable(TemporalAccessor t, TemporalField f) {
+        boolean a = t.isSupported(f);
+        boolean b = t.isSupported(f);
+        //@ check a != b;
+        try {
+            long x = t.getLong(f);
+            long y = t.getLong(f);
+            //@ check x != y;
+        } catch (DateTimeException | ArithmeticException e) {
+        }
+    }
+
+    public static void wrong_repeatableGet(TemporalAccessor t, TemporalField f) {
+        try {
+            int x = t.get(f);
+            int y = t.get(f);
+            //@ check x != y;
         } catch (DateTimeException | ArithmeticException e) {
         }
     }

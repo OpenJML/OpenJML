@@ -1,3 +1,21 @@
 OUT:
+testspecs/java-util-HashSet/TestHashSet.java:54: verify: JML assertion is false
+	//@ check !b1;
+	    ^
+testspecs/java-util-HashSet/TestHashSet.java:56: verify: JML assertion is false
+	//@ check i1 != 0;
+	    ^
+testspecs/java-util-HashSet/TestHashSet.java:58: verify: JML assertion is false
+	//@ check !b1;
+	    ^
+testspecs/java-util-HashSet/TestHashSet.java:59: verify: JML assertion is false
+	//@ check a.size() != 1;
+	    ^
+testspecs/java-util-HashSet/TestHashSet.java:60: verify: JML assertion is false
+	//@ check a.isEmpty();
+	    ^
+testspecs/java-util-HashSet/TestHashSet.java:81: verify: JML assertion is false
+*/	//@ check !b1;
+  	    ^
 
 ERR:

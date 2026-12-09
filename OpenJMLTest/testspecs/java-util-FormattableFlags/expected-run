@@ -1,4 +1,16 @@
 OUT:
+testspecs/java-util-FormattableFlags/TestFormattableFlags.java:21: verify: JML assertion is false
+        //@ check FormattableFlags.LEFT_JUSTIFY != 1;
+            ^
+testspecs/java-util-FormattableFlags/TestFormattableFlags.java:22: verify: JML assertion is false
+        //@ check FormattableFlags.UPPERCASE != 2;
+            ^
+testspecs/java-util-FormattableFlags/TestFormattableFlags.java:23: verify: JML assertion is false
+        //@ check FormattableFlags.ALTERNATE != 4;
+            ^
+testspecs/java-util-FormattableFlags/TestFormattableFlags.java:25: verify: JML assertion is false
+        //@ check all != 7;
+            ^
 DONE
 
 ERR:

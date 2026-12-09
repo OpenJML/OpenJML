@@ -1,4 +1,31 @@
 OUT:
+testspecs/java-time-temporal-ChronoField/TestChronoField.java:46: verify: JML assertion is false
+        //@ check !(ChronoField.NANO_OF_SECOND.ordinal() == 0 && ChronoField.OFFSET_SECONDS.ordinal() == 29);
+            ^
+testspecs/java-time-temporal-ChronoField/TestChronoField.java:47: verify: JML assertion is false
+        //@ check ChronoField.DAY_OF_WEEK == ChronoField.MONTH_OF_YEAR;
+            ^
+testspecs/java-time-temporal-ChronoField/TestChronoField.java:51: verify: JML assertion is false
+        //@ check !(ChronoField.NANO_OF_SECOND.isTimeBased() && !ChronoField.NANO_OF_SECOND.isDateBased());
+            ^
+testspecs/java-time-temporal-ChronoField/TestChronoField.java:52: verify: JML assertion is false
+        //@ check !ChronoField.AMPM_OF_DAY.isTimeBased();
+            ^
+testspecs/java-time-temporal-ChronoField/TestChronoField.java:56: verify: JML assertion is false
+        //@ check !(ChronoField.DAY_OF_WEEK.isDateBased() && !ChronoField.DAY_OF_WEEK.isTimeBased());
+            ^
+testspecs/java-time-temporal-ChronoField/TestChronoField.java:57: verify: JML assertion is false
+        //@ check !(ChronoField.ERA.isDateBased() && ChronoField.YEAR.isDateBased());
+            ^
+testspecs/java-time-temporal-ChronoField/TestChronoField.java:58: verify: JML assertion is false
+        //@ check !(!ChronoField.INSTANT_SECONDS.isDateBased() && !ChronoField.INSTANT_SECONDS.isTimeBased());
+            ^
+testspecs/java-time-temporal-ChronoField/TestChronoField.java:63: verify: JML assertion is false
+        //@ check b != t.isSupported(ChronoField.DAY_OF_WEEK);
+            ^
+testspecs/java-time-temporal-ChronoField/TestChronoField.java:63: verify: JML assertion is false
+        //@ check b != t.isSupported(ChronoField.DAY_OF_WEEK);
+            ^
 DONE
 
 ERR:

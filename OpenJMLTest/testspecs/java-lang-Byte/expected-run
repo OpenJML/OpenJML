@@ -1,3 +1,24 @@
 OUT:
+testspecs/java-lang-Byte/TestByte.java:21: verify: JML assertion is false
+        //@ check Byte.hashCode(x) != x;
+            ^
+testspecs/java-lang-Byte/TestByte.java:22: verify: JML assertion is false
+        //@ check !(Byte.compare(x, y) > 0 <==> x > y);
+            ^
+testspecs/java-lang-Byte/TestByte.java:23: verify: JML assertion is false
+        //@ check !(Byte.compare(x, y) == 0 <==> x == y);
+            ^
+testspecs/java-lang-Byte/TestByte.java:24: verify: JML assertion is false
+        //@ check !(Byte.compare(x, y) < 0 <==> x < y);
+            ^
+testspecs/java-lang-Byte/TestByte.java:25: verify: JML assertion is false
+        //@ check !(Byte.compareUnsigned((byte)-1, (byte)1) > 0);
+            ^
+testspecs/java-lang-Byte/TestByte.java:26: verify: JML assertion is false
+        //@ check !(Byte.compareUnsigned((byte)1, (byte)2) < 0);
+            ^
+testspecs/java-lang-Byte/TestByte.java:27: verify: JML assertion is false
+        //@ check !(Byte.compareUnsigned(x, x) == 0);
+            ^
 
 ERR:

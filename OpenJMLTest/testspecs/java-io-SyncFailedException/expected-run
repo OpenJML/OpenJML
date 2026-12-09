@@ -1,0 +1,19 @@
+OUT:
+testspecs/java-io-SyncFailedException/TestSyncFailedException.java:29: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-io-SyncFailedException/TestSyncFailedException.java:30: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-io-SyncFailedException/TestSyncFailedException.java:33: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-io-SyncFailedException/TestSyncFailedException.java:35: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-io-SyncFailedException/TestSyncFailedException.java:36: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+DONE
+
+ERR:

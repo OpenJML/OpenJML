@@ -1,0 +1,8 @@
+Proving methods in java.io.StreamCorruptedException
+Starting proof of java.io.StreamCorruptedException.StreamCorruptedException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.StreamCorruptedException.StreamCorruptedException(String) with prover !!!! - no warnings
+Starting proof of java.io.StreamCorruptedException.StreamCorruptedException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.StreamCorruptedException.StreamCorruptedException() with prover !!!! - no warnings
+Completed proving methods in java.io.StreamCorruptedException

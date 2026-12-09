@@ -1,0 +1,49 @@
+OUT:
+testspecs/java-lang-LinkageError/TestLinkageError.java:58: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/java-lang-LinkageError/TestLinkageError.java:59: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-LinkageError/TestLinkageError.java:62: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-LinkageError/TestLinkageError.java:69: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-lang-LinkageError/TestLinkageError.java:70: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-LinkageError/TestLinkageError.java:73: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-LinkageError/TestLinkageError.java:75: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-LinkageError/TestLinkageError.java:76: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/java-lang-LinkageError/TestLinkageError.java:83: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-lang-LinkageError/TestLinkageError.java:84: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/java-lang-LinkageError/TestLinkageError.java:87: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/java-lang-LinkageError/TestLinkageError.java:89: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-LinkageError/TestLinkageError.java:90: verify: JML assertion is false
+        //@ check e1.getCause() != c;
+            ^
+testspecs/java-lang-LinkageError/TestLinkageError.java:92: verify: JML assertion is false
+        //@ check e2.getMessage() != "m";
+            ^
+testspecs/java-lang-LinkageError/TestLinkageError.java:93: verify: JML assertion is false
+        //@ check e2.getCause() != null;
+            ^
+DONE
+
+ERR:

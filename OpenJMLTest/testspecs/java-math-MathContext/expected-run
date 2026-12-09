@@ -1,4 +1,43 @@
 OUT:
+testspecs/java-math-MathContext/TestMathContext.java:64: verify: JML assertion is false
+        //@ check MathContext.UNLIMITED.getPrecision() != 0;
+            ^
+testspecs/java-math-MathContext/TestMathContext.java:65: verify: JML assertion is false
+        //@ check MathContext.UNLIMITED.getRoundingMode() != RoundingMode.HALF_UP;
+            ^
+testspecs/java-math-MathContext/TestMathContext.java:66: verify: JML assertion is false
+        //@ check MathContext.DECIMAL32.getPrecision() != 7;
+            ^
+testspecs/java-math-MathContext/TestMathContext.java:67: verify: JML assertion is false
+        //@ check MathContext.DECIMAL64.getPrecision() != 16;
+            ^
+testspecs/java-math-MathContext/TestMathContext.java:68: verify: JML assertion is false
+        //@ check MathContext.DECIMAL128.getPrecision() != 34;
+            ^
+testspecs/java-math-MathContext/TestMathContext.java:69: verify: JML assertion is false
+        //@ check MathContext.DECIMAL128.getRoundingMode() != RoundingMode.HALF_EVEN;
+            ^
+testspecs/java-math-MathContext/TestMathContext.java:74: verify: JML assertion is false
+        //@ check !(a.getPrecision() == 5 && a.getRoundingMode() == RoundingMode.HALF_UP);
+            ^
+testspecs/java-math-MathContext/TestMathContext.java:76: verify: JML assertion is false
+        //@ check !(b.getPrecision() == 3 && b.getRoundingMode() == RoundingMode.FLOOR);
+            ^
+testspecs/java-math-MathContext/TestMathContext.java:78: verify: JML assertion is false
+        //@ check !(c.getPrecision() >= 0);
+            ^
+testspecs/java-math-MathContext/TestMathContext.java:83: verify: JML assertion is false
+        //@ check !a.equals(MathContext.DECIMAL32);
+            ^
+testspecs/java-math-MathContext/TestMathContext.java:85: verify: JML assertion is false
+        //@ check b.equals(MathContext.DECIMAL32);
+            ^
+testspecs/java-math-MathContext/TestMathContext.java:86: verify: JML assertion is false
+        //@ check !(!a.equals("precision=7"));
+            ^
+testspecs/java-math-MathContext/TestMathContext.java:87: verify: JML assertion is false
+        //@ check a.hashCode() != MathContext.DECIMAL32.hashCode();
+            ^
 DONE
 
 ERR:

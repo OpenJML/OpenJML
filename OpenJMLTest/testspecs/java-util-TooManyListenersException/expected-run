@@ -1,0 +1,28 @@
+OUT:
+testspecs/java-util-TooManyListenersException/TestTooManyListenersException.java:41: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/java-util-TooManyListenersException/TestTooManyListenersException.java:42: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-util-TooManyListenersException/TestTooManyListenersException.java:45: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-util-TooManyListenersException/TestTooManyListenersException.java:52: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-util-TooManyListenersException/TestTooManyListenersException.java:53: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-util-TooManyListenersException/TestTooManyListenersException.java:56: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-util-TooManyListenersException/TestTooManyListenersException.java:58: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-util-TooManyListenersException/TestTooManyListenersException.java:59: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+DONE
+
+ERR:

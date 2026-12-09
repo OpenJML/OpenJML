@@ -1,0 +1,28 @@
+OUT:
+testspecs/java-io-StreamCorruptedException/TestStreamCorruptedException.java:41: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-io-StreamCorruptedException/TestStreamCorruptedException.java:42: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-io-StreamCorruptedException/TestStreamCorruptedException.java:45: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-io-StreamCorruptedException/TestStreamCorruptedException.java:47: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-io-StreamCorruptedException/TestStreamCorruptedException.java:48: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/java-io-StreamCorruptedException/TestStreamCorruptedException.java:55: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/java-io-StreamCorruptedException/TestStreamCorruptedException.java:56: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-io-StreamCorruptedException/TestStreamCorruptedException.java:59: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+DONE
+
+ERR:

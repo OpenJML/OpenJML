@@ -4,16 +4,32 @@ public class TestIllegalFormatCodePointException {
 
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
-        construct();
+        construct_int();
+        wrong_construct_int();
         System.out.println("DONE");
     }
 
-    public static void construct() {
-        IllegalFormatCodePointException e = new IllegalFormatCodePointException(0x110000);
-        //@ check e.getCodePoint() == 0x110000;
-        //@ check e.getCause() == null;
-        String m = e.getMessage();
-        //@ check m != null;
-        IllegalFormatException s = e;
+    public static void construct_int() {
+        Throwable c2 = new RuntimeException();
+        IllegalFormatCodePointException e0 = new IllegalFormatCodePointException(-3);
+        //@ check e0.getCodePoint() == -3;
+        //@ check e0.getMessage() != null;
+        //@ check e0.getCause() == null;
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        //@ check !thrown & e0.getCause() == c2;
+        IllegalFormatException s = e0;
+    }
+
+    public static void wrong_construct_int() {
+        Throwable c2 = new RuntimeException();
+        IllegalFormatCodePointException e0 = new IllegalFormatCodePointException(-3);
+        //@ check !(e0.getCodePoint() == -3);
+        //@ check e0.getMessage() == null;
+        //@ check e0.getCause() != null;
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        //@ check !(!thrown & e0.getCause() == c2);
+        IllegalFormatException s = e0;
     }
 }

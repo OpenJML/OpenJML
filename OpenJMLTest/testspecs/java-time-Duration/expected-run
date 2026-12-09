@@ -1,4 +1,85 @@
 OUT:
+testspecs/java-time-Duration/TestDuration.java:129: verify: JML assertion is false
+        //@ check !Duration.ZERO.isZero();
+            ^
+testspecs/java-time-Duration/TestDuration.java:131: verify: JML assertion is false
+        //@ check !(d.getSeconds() == 180 && d.getNano() == 0);
+            ^
+testspecs/java-time-Duration/TestDuration.java:133: verify: JML assertion is false
+        //@ check e.getSeconds() != 172800;
+            ^
+testspecs/java-time-Duration/TestDuration.java:135: verify: JML assertion is false
+        //@ check !(f.getSeconds() == 1 && f.getNano() == 500_000_000);
+            ^
+testspecs/java-time-Duration/TestDuration.java:140: verify: JML assertion is false
+        //@ check !(d.getSeconds() == 2 && d.getNano() == 999_999_999);
+            ^
+testspecs/java-time-Duration/TestDuration.java:142: verify: JML assertion is false
+        //@ check !(e.getSeconds() == -1 && e.getNano() == 999_000_000);
+            ^
+testspecs/java-time-Duration/TestDuration.java:144: verify: JML assertion is false
+        //@ check !(f.getSeconds() == -3 && f.getNano() == 500_000_000);
+            ^
+testspecs/java-time-Duration/TestDuration.java:149: verify: JML assertion is false
+        //@ check !(d.isPositive() && !d.isZero() && !d.isNegative());
+            ^
+testspecs/java-time-Duration/TestDuration.java:151: verify: JML assertion is false
+        //@ check !(e.isNegative() && !e.isPositive());
+            ^
+testspecs/java-time-Duration/TestDuration.java:152: verify: JML assertion is false
+        //@ check !(e.get(ChronoUnit.SECONDS) == -1 && e.get(ChronoUnit.NANOS) == 999_999_999);
+            ^
+testspecs/java-time-Duration/TestDuration.java:158: verify: JML assertion is false
+        //@ check !(e.getSeconds() == 11 && e.getNano() == 100_000_000);
+            ^
+testspecs/java-time-Duration/TestDuration.java:160: verify: JML assertion is false
+        //@ check !(f.getSeconds() == 11 && f.getNano() == 0);
+            ^
+testspecs/java-time-Duration/TestDuration.java:162: verify: JML assertion is false
+        //@ check g.getSeconds() != 3610;
+            ^
+testspecs/java-time-Duration/TestDuration.java:168: verify: JML assertion is false
+        //@ check !(e.getSeconds() == -2 && e.getNano() == 999_999_999);
+            ^
+testspecs/java-time-Duration/TestDuration.java:170: verify: JML assertion is false
+        //@ check !(f.getSeconds() == 1 && f.getNano() == 1);
+            ^
+testspecs/java-time-Duration/TestDuration.java:173: verify: JML assertion is false
+        //@ check !gf;
+            ^
+testspecs/java-time-Duration/TestDuration.java:175: verify: JML assertion is false
+        //@ check !(h.getSeconds() == 0 && h.getNano() == 999_999_999);
+            ^
+testspecs/java-time-Duration/TestDuration.java:180: verify: JML assertion is false
+        //@ check !(d.toDays() == 1 && d.toHours() == 25 && d.toMinutes() == 1501);
+            ^
+testspecs/java-time-Duration/TestDuration.java:181: verify: JML assertion is false
+        //@ check d.toMillis() != 90_061_005L;
+            ^
+testspecs/java-time-Duration/TestDuration.java:182: verify: JML assertion is false
+        //@ check d.toNanos() != 90_061_005_000_000L;
+            ^
+testspecs/java-time-Duration/TestDuration.java:184: verify: JML assertion is false
+        //@ check e.toMillis() != -1;
+            ^
+testspecs/java-time-Duration/TestDuration.java:189: verify: JML assertion is false
+        //@ check !(d.toDaysPart() == 1 && d.toHoursPart() == 1 && d.toMinutesPart() == 1 && d.toSecondsPart() == 1);
+            ^
+testspecs/java-time-Duration/TestDuration.java:190: verify: JML assertion is false
+        //@ check !(d.toMillisPart() == 5 && d.toNanosPart() == 5_000_000);
+            ^
+testspecs/java-time-Duration/TestDuration.java:196: verify: JML assertion is false
+        //@ check !(a.compareTo(b) < 0 && b.compareTo(a) > 0 && a.compareTo(a) == 0);
+            ^
+testspecs/java-time-Duration/TestDuration.java:198: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/java-time-Duration/TestDuration.java:200: verify: JML assertion is false
+        //@ check !w;
+            ^
+testspecs/java-time-Duration/TestDuration.java:201: verify: JML assertion is false
+        //@ check !(a.withSeconds(4).getSeconds() == 4 && a.withSeconds(4).getNano() == 5);
+            ^
 DONE
 
 ERR:

@@ -1,4 +1,25 @@
 OUT:
+testspecs/java-time-temporal-ChronoUnit/TestChronoUnit.java:33: verify: JML assertion is false
+        //@ check !(ChronoUnit.NANOS != ChronoUnit.SECONDS && ChronoUnit.DAYS != ChronoUnit.FOREVER);
+            ^
+testspecs/java-time-temporal-ChronoUnit/TestChronoUnit.java:34: verify: JML assertion is false
+        //@ check !(ChronoUnit.NANOS.ordinal() == 0 && ChronoUnit.FOREVER.ordinal() == 15);
+            ^
+testspecs/java-time-temporal-ChronoUnit/TestChronoUnit.java:38: verify: JML assertion is false
+        //@ check !(ChronoUnit.NANOS.isTimeBased() && !ChronoUnit.NANOS.isDateBased() && !ChronoUnit.NANOS.isDurationEstimated());
+            ^
+testspecs/java-time-temporal-ChronoUnit/TestChronoUnit.java:39: verify: JML assertion is false
+        //@ check !(ChronoUnit.HALF_DAYS.isTimeBased() && !ChronoUnit.HALF_DAYS.isDurationEstimated());
+            ^
+testspecs/java-time-temporal-ChronoUnit/TestChronoUnit.java:43: verify: JML assertion is false
+        //@ check !(ChronoUnit.DAYS.isDateBased() && !ChronoUnit.DAYS.isTimeBased() && ChronoUnit.DAYS.isDurationEstimated());
+            ^
+testspecs/java-time-temporal-ChronoUnit/TestChronoUnit.java:44: verify: JML assertion is false
+        //@ check !(ChronoUnit.MILLENNIA.isDateBased() && ChronoUnit.ERAS.isDateBased());
+            ^
+testspecs/java-time-temporal-ChronoUnit/TestChronoUnit.java:45: verify: JML assertion is false
+        //@ check !(!ChronoUnit.FOREVER.isDateBased() && !ChronoUnit.FOREVER.isTimeBased() && ChronoUnit.FOREVER.isDurationEstimated());
+            ^
 DONE
 
 ERR:

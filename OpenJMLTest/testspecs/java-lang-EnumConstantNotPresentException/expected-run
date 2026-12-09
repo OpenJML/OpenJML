@@ -1,0 +1,34 @@
+OUT:
+testspecs/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:37: verify: JML assertion is false
+        //@ check e0.enumType() != t;
+            ^
+testspecs/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:38: verify: JML assertion is false
+        //@ check e0.constantName() != "X";
+            ^
+testspecs/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:39: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:40: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:43: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:45: verify: JML assertion is false
+        //@ check e1.enumType() != t;
+            ^
+testspecs/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:46: verify: JML assertion is false
+        //@ check e1.constantName() != null;
+            ^
+testspecs/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:47: verify: JML assertion is false
+        //@ check e1.getMessage() == null;
+            ^
+testspecs/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:48: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:51: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

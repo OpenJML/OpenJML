@@ -1,4 +1,19 @@
 OUT:
+testspecs/java-util-Random/TestRandom.java:58: verify: JML assertion is false
+        //@ check x != y;
+            ^
+testspecs/java-util-Random/TestRandom.java:61: verify: JML assertion is false
+        //@ check p != q;
+            ^
+testspecs/java-util-Random/TestRandom.java:69: verify: JML assertion is false
+        //@ check x != y;
+            ^
+testspecs/java-util-Random/TestRandom.java:75: verify: JML assertion is false
+        //@ check !(0 <= x < 10);
+            ^
+testspecs/java-util-Random/TestRandom.java:77: verify: JML assertion is false
+        //@ check !(0 <= d < 1.0);
+            ^
 DONE
 
 ERR:

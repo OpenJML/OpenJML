@@ -14,4 +14,91 @@ Completed proof of TestIllegalFormatException.nullArguments() with prover !!!! -
 Starting proof of TestIllegalFormatException.others() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestIllegalFormatException.others() with prover !!!! - no warnings
+Starting proof of TestIllegalFormatException.wrong_stringValued() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
+        //@ check e1.getFlags() != f;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
+        //@ check e1.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
+        //@ check e2.getFlags() != f;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
+        //@ check e3.getFlags() != f;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
+        //@ check e4.getFormatSpecifier() != f;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
+        //@ check e5.getFormatSpecifier() != f;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
+        //@ check e6.getConversion() != f;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
+        //@ check m == null;
+            ^
+Completed proof of TestIllegalFormatException.wrong_stringValued() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_intValued() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:126: verify: The prover cannot establish an assertion (Assert) in method wrong_intValued
+        //@ check e1.getCodePoint() != 0x110000;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_intValued
+        //@ check !(e2.getPrecision() == -3);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_intValued
+        //@ check e3.getWidth() != 7;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_intValued
+        //@ check m == null;
+            ^
+Completed proof of TestIllegalFormatException.wrong_intValued() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_charValued() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_charValued
+        //@ check !(e1.getConversion() == 'd');
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:138: verify: The prover cannot establish an assertion (Assert) in method wrong_charValued
+        //@ check !(e1.getFlags().equals("#"));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_charValued
+        //@ check !(e2.getConversion() == 'd');
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_charValued
+        //@ check e2.getArgumentClass() != String.class;
+            ^
+Completed proof of TestIllegalFormatException.wrong_charValued() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_others() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_others
+        //@ check e1.getErrorIndex() != 3;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_others
+        //@ check !(e2.getErrorIndex() == -1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_others
+        //@ check e2.getMessage() != "bad";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_others
+        //@ check !(e3.getErrorIndex() == -1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_others
+        //@ check e3.getMessage() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_others
+        //@ check e4.getMessage() != "x";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:157: verify: The prover cannot establish an assertion (Assert) in method wrong_others
+        //@ check e5.getMessage() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_others
+        //@ check e6.getMessage() != "p";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:162: verify: The prover cannot establish an assertion (Assert) in method wrong_others
+        //@ check e7.getMessage() != "s";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_others
+        //@ check e7.getCause() != r;
+            ^
+Completed proof of TestIllegalFormatException.wrong_others() with prover !!!! - with warnings
 Completed proving methods in TestIllegalFormatException
+26 verification failures

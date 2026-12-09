@@ -1,0 +1,8 @@
+Proving methods in java.net.BindException
+Starting proof of java.net.BindException.BindException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.BindException.BindException(String) with prover !!!! - no warnings
+Starting proof of java.net.BindException.BindException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.BindException.BindException() with prover !!!! - no warnings
+Completed proving methods in java.net.BindException

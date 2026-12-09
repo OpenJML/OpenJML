@@ -1,0 +1,40 @@
+OUT:
+testspecs/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:61: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:62: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:65: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:72: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:73: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:76: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:78: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:79: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:85: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:88: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:94: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:97: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+DONE
+
+ERR:

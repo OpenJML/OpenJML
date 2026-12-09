@@ -1,4 +1,43 @@
 OUT:
+testspecs/java-util-OptionalDouble/TestOptionalDouble.java:68: verify: JML assertion is false
+        //@ check !o.isPresent();
+            ^
+testspecs/java-util-OptionalDouble/TestOptionalDouble.java:69: verify: JML assertion is false
+        //@ check o.isEmpty();
+            ^
+testspecs/java-util-OptionalDouble/TestOptionalDouble.java:71: verify: JML assertion is false
+        //@ check v != 1.5;
+            ^
+testspecs/java-util-OptionalDouble/TestOptionalDouble.java:72: verify: JML assertion is false
+        //@ check o.orElse(2.5) != 1.5;
+            ^
+testspecs/java-util-OptionalDouble/TestOptionalDouble.java:73: verify: JML assertion is false
+        //@ check o.orElseThrow() != 1.5;
+            ^
+testspecs/java-util-OptionalDouble/TestOptionalDouble.java:78: verify: JML assertion is false
+        //@ check o.isPresent();
+            ^
+testspecs/java-util-OptionalDouble/TestOptionalDouble.java:79: verify: JML assertion is false
+        //@ check !o.isEmpty();
+            ^
+testspecs/java-util-OptionalDouble/TestOptionalDouble.java:80: verify: JML assertion is false
+        //@ check o.orElse(2.5) != 2.5;
+            ^
+testspecs/java-util-OptionalDouble/TestOptionalDouble.java:82: verify: JML assertion is false
+        //@ check h != 0;
+            ^
+testspecs/java-util-OptionalDouble/TestOptionalDouble.java:91: verify: JML assertion is false
+        //@ check !ab;
+            ^
+testspecs/java-util-OptionalDouble/TestOptionalDouble.java:93: verify: JML assertion is false
+        //@ check ac;
+            ^
+testspecs/java-util-OptionalDouble/TestOptionalDouble.java:95: verify: JML assertion is false
+        //@ check ae;
+            ^
+testspecs/java-util-OptionalDouble/TestOptionalDouble.java:97: verify: JML assertion is false
+        //@ check as;
+            ^
 DONE
 
 ERR:

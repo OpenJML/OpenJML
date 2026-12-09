@@ -1,0 +1,48 @@
+Proving methods in TestStringIndexOutOfBoundsException
+Starting proof of TestStringIndexOutOfBoundsException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringIndexOutOfBoundsException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestStringIndexOutOfBoundsException.construct_int() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringIndexOutOfBoundsException.construct_int() with prover !!!! - no warnings
+Starting proof of TestStringIndexOutOfBoundsException.construct_String() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringIndexOutOfBoundsException.construct_String() with prover !!!! - no warnings
+Starting proof of TestStringIndexOutOfBoundsException.wrong_construct_noargs() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check e0.getMessage() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestStringIndexOutOfBoundsException.wrong_construct_noargs() with prover !!!! - with warnings
+Starting proof of TestStringIndexOutOfBoundsException.wrong_construct_int() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestStringIndexOutOfBoundsException.wrong_construct_int() with prover !!!! - with warnings
+Starting proof of TestStringIndexOutOfBoundsException.wrong_construct_String() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getMessage() != "m";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e1.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e1.getMessage() != null;
+            ^
+Completed proof of TestStringIndexOutOfBoundsException.wrong_construct_String() with prover !!!! - with warnings
+Completed proving methods in TestStringIndexOutOfBoundsException
+10 verification failures

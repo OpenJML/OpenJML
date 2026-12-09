@@ -5,10 +5,10 @@ Completed proof of java.lang.IllegalStateException.IllegalStateException() with 
 Starting proof of java.lang.IllegalStateException.IllegalStateException(String) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of java.lang.IllegalStateException.IllegalStateException(String) with prover !!!! - no warnings
-Starting proof of java.lang.IllegalStateException.IllegalStateException(String,@Nullable Throwable) with prover !!!!
+Starting proof of java.lang.IllegalStateException.IllegalStateException(String,Throwable) with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of java.lang.IllegalStateException.IllegalStateException(String,@Nullable Throwable) with prover !!!! - no warnings
-Starting proof of java.lang.IllegalStateException.IllegalStateException(@Nullable Throwable) with prover !!!!
+Completed proof of java.lang.IllegalStateException.IllegalStateException(String,Throwable) with prover !!!! - no warnings
+Starting proof of java.lang.IllegalStateException.IllegalStateException(Throwable) with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of java.lang.IllegalStateException.IllegalStateException(@Nullable Throwable) with prover !!!! - no warnings
+Completed proof of java.lang.IllegalStateException.IllegalStateException(Throwable) with prover !!!! - no warnings
 Completed proving methods in java.lang.IllegalStateException

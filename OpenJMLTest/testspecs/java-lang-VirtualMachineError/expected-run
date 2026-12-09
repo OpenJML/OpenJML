@@ -1,0 +1,52 @@
+OUT:
+testspecs/java-lang-VirtualMachineError/TestVirtualMachineError.java:45: verify: JML assertion is false
+            //@ check this.getMessage() != null;
+                ^
+testspecs/java-lang-VirtualMachineError/TestVirtualMachineError.java:46: verify: JML assertion is false
+            //@ check this.getCause() != null;
+                ^
+testspecs/java-lang-VirtualMachineError/TestVirtualMachineError.java:51: verify: JML assertion is false
+            //@ check this.getMessage() != message;
+                ^
+testspecs/java-lang-VirtualMachineError/TestVirtualMachineError.java:52: verify: JML assertion is false
+            //@ check this.getCause() != null;
+                ^
+testspecs/java-lang-VirtualMachineError/TestVirtualMachineError.java:51: verify: JML assertion is false
+            //@ check this.getMessage() != message;
+                ^
+testspecs/java-lang-VirtualMachineError/TestVirtualMachineError.java:52: verify: JML assertion is false
+            //@ check this.getCause() != null;
+                ^
+testspecs/java-lang-VirtualMachineError/TestVirtualMachineError.java:57: verify: JML assertion is false
+            //@ check this.getMessage() != message;
+                ^
+testspecs/java-lang-VirtualMachineError/TestVirtualMachineError.java:58: verify: JML assertion is false
+            //@ check this.getCause() != cause;
+                ^
+testspecs/java-lang-VirtualMachineError/TestVirtualMachineError.java:57: verify: JML assertion is false
+            //@ check this.getMessage() != message;
+                ^
+testspecs/java-lang-VirtualMachineError/TestVirtualMachineError.java:58: verify: JML assertion is false
+            //@ check this.getCause() != cause;
+                ^
+testspecs/java-lang-VirtualMachineError/TestVirtualMachineError.java:57: verify: JML assertion is false
+            //@ check this.getMessage() != message;
+                ^
+testspecs/java-lang-VirtualMachineError/TestVirtualMachineError.java:58: verify: JML assertion is false
+            //@ check this.getCause() != cause;
+                ^
+testspecs/java-lang-VirtualMachineError/TestVirtualMachineError.java:63: verify: JML assertion is false
+            //@ check !((this.getMessage() == null) == (cause == null));
+                ^
+testspecs/java-lang-VirtualMachineError/TestVirtualMachineError.java:64: verify: JML assertion is false
+            //@ check this.getCause() != cause;
+                ^
+testspecs/java-lang-VirtualMachineError/TestVirtualMachineError.java:63: verify: JML assertion is false
+            //@ check !((this.getMessage() == null) == (cause == null));
+                ^
+testspecs/java-lang-VirtualMachineError/TestVirtualMachineError.java:64: verify: JML assertion is false
+            //@ check this.getCause() != cause;
+                ^
+DONE
+
+ERR:

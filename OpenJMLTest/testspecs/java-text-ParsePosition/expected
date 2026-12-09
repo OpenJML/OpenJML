@@ -9,4 +9,42 @@ Starting proof of TestParsePosition.equality() with prover !!!!
 Note: Using bit-vector arithmetic
 Feasibility check - at implicit return : OK
 Completed proof of TestParsePosition.equality() with prover !!!! - no warnings
+Starting proof of TestParsePosition.wrong_construct() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-ParsePosition/TestParsePosition.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check p.getIndex() != 5;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-ParsePosition/TestParsePosition.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check p.getErrorIndex() != -1;
+            ^
+Completed proof of TestParsePosition.wrong_construct() with prover !!!! - with warnings
+Starting proof of TestParsePosition.wrong_setters() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-ParsePosition/TestParsePosition.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_setters
+        //@ check !(p.getIndex() == 7 && p.getErrorIndex() == -1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-ParsePosition/TestParsePosition.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_setters
+        //@ check !(p.getIndex() == 7 && p.getErrorIndex() == 3);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-ParsePosition/TestParsePosition.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_setters
+        //@ check !(p.getIndex() == -2 && p.getErrorIndex() == 3);
+            ^
+Completed proof of TestParsePosition.wrong_setters() with prover !!!! - with warnings
+Starting proof of TestParsePosition.wrong_equality() with prover !!!!
+Note: Using bit-vector arithmetic
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-ParsePosition/TestParsePosition.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check !(e && p.hashCode() == q.hashCode());
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-ParsePosition/TestParsePosition.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check !(p.hashCode() == ((-1 << 16) | 4));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-ParsePosition/TestParsePosition.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check e;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-ParsePosition/TestParsePosition.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check e;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-ParsePosition/TestParsePosition.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check e;
+            ^
+Completed proof of TestParsePosition.wrong_equality() with prover !!!! - with warnings
 Completed proving methods in TestParsePosition
+10 verification failures

@@ -1,0 +1,39 @@
+import java.io.*;
+
+public class TestSyncFailedException {
+
+    @org.jmlspecs.annotation.SkipEsc
+    public static void main(String... args) {
+        construct_String();
+        wrong_construct_String();
+        System.out.println("DONE");
+    }
+
+    public static void construct_String() {
+        Throwable c2 = new RuntimeException();
+        SyncFailedException e0 = new SyncFailedException("m");
+        //@ check e0.getMessage() == "m";
+        //@ check e0.getCause() == null;
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        //@ check !thrown & e0.getCause() == c2;
+        SyncFailedException e1 = new SyncFailedException((String) null);
+        //@ check e1.getMessage() == null;
+        //@ check e1.getCause() == null;
+        IOException s = e0;
+    }
+
+    public static void wrong_construct_String() {
+        Throwable c2 = new RuntimeException();
+        SyncFailedException e0 = new SyncFailedException("m");
+        //@ check e0.getMessage() != "m";
+        //@ check e0.getCause() != null;
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        //@ check !(!thrown & e0.getCause() == c2);
+        SyncFailedException e1 = new SyncFailedException((String) null);
+        //@ check e1.getMessage() != null;
+        //@ check e1.getCause() != null;
+        IOException s = e0;
+    }
+}

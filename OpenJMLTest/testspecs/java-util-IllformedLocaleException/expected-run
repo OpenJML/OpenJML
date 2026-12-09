@@ -1,4 +1,37 @@
 OUT:
+testspecs/java-util-IllformedLocaleException/TestIllformedLocaleException.java:38: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/java-util-IllformedLocaleException/TestIllformedLocaleException.java:39: verify: JML assertion is false
+        //@ check !(e0.getErrorIndex() == -1);
+            ^
+testspecs/java-util-IllformedLocaleException/TestIllformedLocaleException.java:40: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-util-IllformedLocaleException/TestIllformedLocaleException.java:43: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-util-IllformedLocaleException/TestIllformedLocaleException.java:45: verify: JML assertion is false
+        //@ check e1.getMessage() != "m";
+            ^
+testspecs/java-util-IllformedLocaleException/TestIllformedLocaleException.java:46: verify: JML assertion is false
+        //@ check !(e1.getErrorIndex() == -1);
+            ^
+testspecs/java-util-IllformedLocaleException/TestIllformedLocaleException.java:48: verify: JML assertion is false
+        //@ check e2.getMessage() != null;
+            ^
+testspecs/java-util-IllformedLocaleException/TestIllformedLocaleException.java:50: verify: JML assertion is false
+        //@ check e3.getMessage() == null;
+            ^
+testspecs/java-util-IllformedLocaleException/TestIllformedLocaleException.java:51: verify: JML assertion is false
+        //@ check e3.getErrorIndex() != 5;
+            ^
+testspecs/java-util-IllformedLocaleException/TestIllformedLocaleException.java:52: verify: JML assertion is false
+        //@ check e3.getCause() != null;
+            ^
+testspecs/java-util-IllformedLocaleException/TestIllformedLocaleException.java:54: verify: JML assertion is false
+        //@ check e4.getMessage() == null;
+            ^
 DONE
 
 ERR:

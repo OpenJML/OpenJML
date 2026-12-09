@@ -1,4 +1,61 @@
 OUT:
+testspecs/java-util-UUID/TestUUID.java:74: verify: JML assertion is false
+        //@ check u.getMostSignificantBits() != 0x123456789abcdef0L;
+            ^
+testspecs/java-util-UUID/TestUUID.java:75: verify: JML assertion is false
+        //@ check u.getLeastSignificantBits() != 0x0fedcba987654321L;
+            ^
+testspecs/java-util-UUID/TestUUID.java:76: verify: JML assertion is false
+        //@ check u.version() != 0x0d;
+            ^
+testspecs/java-util-UUID/TestUUID.java:77: verify: JML assertion is false
+        //@ check u.variant() != 0;
+            ^
+testspecs/java-util-UUID/TestUUID.java:80: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/java-util-UUID/TestUUID.java:81: verify: JML assertion is false
+        //@ check u.hashCode() != v.hashCode();
+            ^
+testspecs/java-util-UUID/TestUUID.java:86: verify: JML assertion is false
+        //@ check u.version() != 1;
+            ^
+testspecs/java-util-UUID/TestUUID.java:87: verify: JML assertion is false
+        //@ check u.variant() != 2;
+            ^
+testspecs/java-util-UUID/TestUUID.java:89: verify: JML assertion is false
+        //@ check n != 5;
+            ^
+testspecs/java-util-UUID/TestUUID.java:91: verify: JML assertion is false
+        //@ check c != 0;
+            ^
+testspecs/java-util-UUID/TestUUID.java:96: verify: JML assertion is false
+        //@ check u.version() != 4;
+            ^
+testspecs/java-util-UUID/TestUUID.java:108: verify: JML assertion is false
+        //@ check !(a.compareTo(b) < 0);
+            ^
+testspecs/java-util-UUID/TestUUID.java:109: verify: JML assertion is false
+        //@ check !(b.compareTo(a) > 0);
+            ^
+testspecs/java-util-UUID/TestUUID.java:110: verify: JML assertion is false
+        //@ check a.compareTo(a) != 0;
+            ^
+testspecs/java-util-UUID/TestUUID.java:111: verify: JML assertion is false
+        //@ check !(c.compareTo(a) < 0);
+            ^
+testspecs/java-util-UUID/TestUUID.java:113: verify: JML assertion is false
+        //@ check e;
+            ^
+testspecs/java-util-UUID/TestUUID.java:118: verify: JML assertion is false
+        //@ check r.version() != 4;
+            ^
+testspecs/java-util-UUID/TestUUID.java:119: verify: JML assertion is false
+        //@ check r.variant() != 2;
+            ^
+testspecs/java-util-UUID/TestUUID.java:121: verify: JML assertion is false
+        //@ check s.length() != 36;
+            ^
 DONE
 
 ERR:

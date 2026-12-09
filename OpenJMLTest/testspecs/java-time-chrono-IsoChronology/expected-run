@@ -1,4 +1,13 @@
 OUT:
+testspecs/java-time-chrono-IsoChronology/TestIsoChronology.java:21: verify: JML assertion is false
+        //@ check !(c.isLeapYear(2024) && !c.isLeapYear(2023));
+            ^
+testspecs/java-time-chrono-IsoChronology/TestIsoChronology.java:22: verify: JML assertion is false
+        //@ check !(!c.isLeapYear(1900) && c.isLeapYear(2000));
+            ^
+testspecs/java-time-chrono-IsoChronology/TestIsoChronology.java:23: verify: JML assertion is false
+        //@ check !(c.isLeapYear(-4) && !c.isLeapYear(-1));
+            ^
 DONE
 
 ERR:

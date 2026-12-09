@@ -1,0 +1,64 @@
+OUT:
+testspecs/java-net-SocketException/TestSocketException.java:76: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:77: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:80: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:82: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:83: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:90: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:91: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:94: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:101: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:102: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:105: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:107: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:108: verify: JML assertion is false
+        //@ check e1.getCause() != c;
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:110: verify: JML assertion is false
+        //@ check e2.getMessage() != "m";
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:111: verify: JML assertion is false
+        //@ check e2.getCause() != null;
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:118: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:119: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:122: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:124: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-net-SocketException/TestSocketException.java:125: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+DONE
+
+ERR:

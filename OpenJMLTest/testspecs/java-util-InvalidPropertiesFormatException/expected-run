@@ -1,4 +1,34 @@
 OUT:
+testspecs/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:46: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:47: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:50: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:52: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:53: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:60: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:61: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:64: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:66: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:67: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
 DONE
 
 ERR:

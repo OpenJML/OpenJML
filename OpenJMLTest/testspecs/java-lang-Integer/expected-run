@@ -1,3 +1,171 @@
 OUT:
+testspecs/java-lang-Integer/TestInteger.java:134: verify: JML assertion is false
+        //@ check a == null;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:135: verify: JML assertion is false
+        //@ check b == null;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:137: verify: JML assertion is false
+        //@ check a.intValue() != b.intValue();
+            ^
+testspecs/java-lang-Integer/TestInteger.java:138: verify: JML assertion is false
+        //@ check !a.equals(b);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:139: verify: JML assertion is false
+        //@ check a.intValue() == c.intValue();
+            ^
+testspecs/java-lang-Integer/TestInteger.java:140: verify: JML assertion is false
+        //@ check a.equals(c);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:141: verify: JML assertion is false
+        //@ check ((int)a) != i;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:143: verify: JML assertion is false
+        //@ check k != i;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:144: verify: JML assertion is false
+        //@ check !a.equals(b);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:145: verify: JML assertion is false
+        //@ check a.equals(c);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:146: verify: JML assertion is false
+        //@ check a.equals(null);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:147: verify: JML assertion is false
+        //@ check Integer.MIN_VALUE != -2147483648;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:148: verify: JML assertion is false
+        //@ check Integer.MAX_VALUE != 2147483647;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:149: verify: JML assertion is false
+        //@ check Integer.BYTES != 4;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:150: verify: JML assertion is false
+        //@ check Integer.SIZE != 32;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:151: verify: JML assertion is false
+        //@ check Integer.TYPE != int.class;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:153: verify: JML assertion is false
+        //@ check !(\typeof(a) == \type(Integer));
+            ^
+testspecs/java-lang-Integer/TestInteger.java:154: verify: JML assertion is false
+        //@ check !(\typeof(a) <: \type(Number));
+            ^
+testspecs/java-lang-Integer/TestInteger.java:155: verify: JML assertion is false
+        //@ check !(\typeof(a) != \type(Object));
+            ^
+testspecs/java-lang-Integer/TestInteger.java:158: verify: JML assertion is false
+        //@ check !(Integer.sum(i,j) == s);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:159: verify: JML assertion is false
+        //@ check !(Integer.max(i,j) == (i>j ? i : j));
+            ^
+testspecs/java-lang-Integer/TestInteger.java:160: verify: JML assertion is false
+        //@ check !(Integer.min(i,j) == (i<j ? i : j));
+            ^
+testspecs/java-lang-Integer/TestInteger.java:163: verify: JML assertion is false
+        //@ check z.byteValue() != by;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:165: verify: JML assertion is false
+        //@ check z.longValue() != lg;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:167: verify: JML assertion is false
+        //@ check z.shortValue() != sh;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:168: verify: JML assertion is false
+        //@ check !(Integer.signum(i) == (i > 0 ? 1 : i == 0 ? 0 : -1));
+            ^
+testspecs/java-lang-Integer/TestInteger.java:170: verify: JML assertion is false
+        //@ check z.hashCode() != z.intValue();
+            ^
+testspecs/java-lang-Integer/TestInteger.java:171: verify: JML assertion is false
+        //@ check Integer.hashCode(j) != j;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:196: verify: JML assertion is false
+        //@ check !(Integer.compare(x, y) == (x < y ? -1 : x == y ? 0 : 1));
+            ^
+testspecs/java-lang-Integer/TestInteger.java:197: verify: JML assertion is false
+        //@ check !(Integer.compare(x, x) == 0);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:198: verify: JML assertion is false
+        //@ check !(Integer.compareUnsigned(-1, 1) == 1);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:199: verify: JML assertion is false
+        //@ check !(Integer.compareUnsigned(1, -1) == -1);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:200: verify: JML assertion is false
+        //@ check !(Integer.compareUnsigned(x, x) == 0);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:202: verify: JML assertion is false
+        //@ check q != Integer.MAX_VALUE;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:204: verify: JML assertion is false
+        //@ check r != 5;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:205: verify: JML assertion is false
+        //@ check !(Integer.divideUnsigned(7, 2) == 3);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:206: verify: JML assertion is false
+        //@ check !(Integer.remainderUnsigned(7, 2) == 1);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:210: verify: JML assertion is false
+        //@ check Integer.lowestOneBit(12) != 4;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:211: verify: JML assertion is false
+        //@ check Integer.lowestOneBit(0) != 0;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:212: verify: JML assertion is false
+        //@ check Integer.lowestOneBit(Integer.MIN_VALUE) != Integer.MIN_VALUE;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:213: verify: JML assertion is false
+        //@ check Integer.numberOfLeadingZeros(0) != 32;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:214: verify: JML assertion is false
+        //@ check Integer.numberOfLeadingZeros(1) != 31;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:215: verify: JML assertion is false
+        //@ check !(Integer.numberOfLeadingZeros(-1) == 0);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:216: verify: JML assertion is false
+        //@ check Integer.numberOfLeadingZeros(0x00ff_0000) != 8;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:217: verify: JML assertion is false
+        //@ check Integer.numberOfTrailingZeros(0) != 32;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:218: verify: JML assertion is false
+        //@ check Integer.numberOfTrailingZeros(8) != 3;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:219: verify: JML assertion is false
+        //@ check Integer.numberOfTrailingZeros(Integer.MIN_VALUE) != 31;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:224: verify: JML assertion is false
+        //@ check !(Integer.rotateLeft(i, 32) == i);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:225: verify: JML assertion is false
+        //@ check !(Integer.rotateLeft(1, 1) == 2);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:226: verify: JML assertion is false
+        //@ check !(Integer.rotateRight(1, 1) == Integer.MIN_VALUE);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:227: verify: JML assertion is false
+        //@ check !(Integer.rotateRight(Integer.rotateLeft(i, 5), 5) == i);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:228: verify: JML assertion is false
+        //@ check Integer.reverseBytes(0x0102_0304) != 0x0403_0201;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:229: verify: JML assertion is false
+        //@ check Integer.reverse(1) != Integer.MIN_VALUE;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:230: verify: JML assertion is false
+        //@ check Integer.reverse(0x0000_000f) != 0xf000_0000;
+            ^
+testspecs/java-lang-Integer/TestInteger.java:234: verify: JML assertion is false
+        //@ check !(Integer.compare(3, 5) == -1 && Integer.compare(5, 5) == 0 && Integer.compare(Integer.MAX_VALUE, -1) == 1);
+            ^
+testspecs/java-lang-Integer/TestInteger.java:235: verify: JML assertion is false
+        //@ check !(Long.compare(-1L, Long.MIN_VALUE) == 1 && Long.compare(0L, 0L) == 0);
+            ^
 
 ERR:

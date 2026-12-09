@@ -1,4 +1,40 @@
 OUT:
+testspecs/java-text-CharacterIterator/TestCharacterIterator.java:58: verify: JML assertion is false
+        //@ check !(it.getIndex() == it.getBeginIndex() && c == it.current());
+            ^
+testspecs/java-text-CharacterIterator/TestCharacterIterator.java:60: verify: JML assertion is false
+        //@ check !(it.getBeginIndex() == it.getEndIndex() ==> (it.getIndex() == it.getEndIndex() && d == CharacterIterator.DONE));
+            ^
+testspecs/java-text-CharacterIterator/TestCharacterIterator.java:61: verify: JML assertion is false
+        //@ check !(it.getBeginIndex() != it.getEndIndex() ==> it.getIndex() == it.getEndIndex() - 1);
+            ^
+testspecs/java-text-CharacterIterator/TestCharacterIterator.java:58: verify: JML assertion is false
+        //@ check !(it.getIndex() == it.getBeginIndex() && c == it.current());
+            ^
+testspecs/java-text-CharacterIterator/TestCharacterIterator.java:60: verify: JML assertion is false
+        //@ check !(it.getBeginIndex() == it.getEndIndex() ==> (it.getIndex() == it.getEndIndex() && d == CharacterIterator.DONE));
+            ^
+testspecs/java-text-CharacterIterator/TestCharacterIterator.java:61: verify: JML assertion is false
+        //@ check !(it.getBeginIndex() != it.getEndIndex() ==> it.getIndex() == it.getEndIndex() - 1);
+            ^
+testspecs/java-text-CharacterIterator/TestCharacterIterator.java:69: verify: JML assertion is false
+        //@ check !(b < e - 1 ==> it.getIndex() == b + 1);
+            ^
+testspecs/java-text-CharacterIterator/TestCharacterIterator.java:70: verify: JML assertion is false
+        //@ check !(b >= e - 1 ==> (it.getIndex() == e && c == CharacterIterator.DONE));
+            ^
+testspecs/java-text-CharacterIterator/TestCharacterIterator.java:73: verify: JML assertion is false
+        //@ check !(c == CharacterIterator.DONE && it.getIndex() == b);
+            ^
+testspecs/java-text-CharacterIterator/TestCharacterIterator.java:79: verify: JML assertion is false
+        //@ check !(b <= it.getIndex() && it.getIndex() <= e);
+            ^
+testspecs/java-text-CharacterIterator/TestCharacterIterator.java:81: verify: JML assertion is false
+        //@ check it.current() != CharacterIterator.DONE;
+            ^
+testspecs/java-text-CharacterIterator/TestCharacterIterator.java:89: verify: JML assertion is false
+        //@ check it.getIndex() != e;
+            ^
 DONE
 
 ERR:

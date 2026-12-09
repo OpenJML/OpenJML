@@ -1,4 +1,46 @@
 OUT:
+testspecs/java-time-DayOfWeek/TestDayOfWeek.java:66: verify: JML assertion is false
+        //@ check DayOfWeek.MONDAY.getValue() != 1;
+            ^
+testspecs/java-time-DayOfWeek/TestDayOfWeek.java:67: verify: JML assertion is false
+        //@ check DayOfWeek.WEDNESDAY.getValue() != 3;
+            ^
+testspecs/java-time-DayOfWeek/TestDayOfWeek.java:68: verify: JML assertion is false
+        //@ check DayOfWeek.SUNDAY.getValue() != 7;
+            ^
+testspecs/java-time-DayOfWeek/TestDayOfWeek.java:73: verify: JML assertion is false
+        //@ check d != DayOfWeek.FRIDAY;
+            ^
+testspecs/java-time-DayOfWeek/TestDayOfWeek.java:74: verify: JML assertion is false
+        //@ check DayOfWeek.from(d) != d;
+            ^
+testspecs/java-time-DayOfWeek/TestDayOfWeek.java:79: verify: JML assertion is false
+        //@ check d != DayOfWeek.TUESDAY;
+            ^
+testspecs/java-time-DayOfWeek/TestDayOfWeek.java:81: verify: JML assertion is false
+        //@ check e != DayOfWeek.SUNDAY;
+            ^
+testspecs/java-time-DayOfWeek/TestDayOfWeek.java:83: verify: JML assertion is false
+        //@ check f != DayOfWeek.WEDNESDAY;
+            ^
+testspecs/java-time-DayOfWeek/TestDayOfWeek.java:85: verify: JML assertion is false
+        //@ check g != DayOfWeek.THURSDAY;
+            ^
+testspecs/java-time-DayOfWeek/TestDayOfWeek.java:89: verify: JML assertion is false
+        //@ check !DayOfWeek.TUESDAY.isSupported(ChronoField.DAY_OF_WEEK);
+            ^
+testspecs/java-time-DayOfWeek/TestDayOfWeek.java:90: verify: JML assertion is false
+        //@ check DayOfWeek.TUESDAY.isSupported(ChronoField.MONTH_OF_YEAR);
+            ^
+testspecs/java-time-DayOfWeek/TestDayOfWeek.java:91: verify: JML assertion is false
+        //@ check DayOfWeek.TUESDAY.isSupported(null);
+            ^
+testspecs/java-time-DayOfWeek/TestDayOfWeek.java:92: verify: JML assertion is false
+        //@ check DayOfWeek.TUESDAY.get(ChronoField.DAY_OF_WEEK) != 2;
+            ^
+testspecs/java-time-DayOfWeek/TestDayOfWeek.java:93: verify: JML assertion is false
+        //@ check DayOfWeek.TUESDAY.getLong(ChronoField.DAY_OF_WEEK) != 2;
+            ^
 DONE
 
 ERR:

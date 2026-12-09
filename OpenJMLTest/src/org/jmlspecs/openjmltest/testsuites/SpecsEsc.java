@@ -60,6 +60,7 @@ public class SpecsEsc extends EscBaseFiles {
     public SpecsEsc(String foldername) {
         super("", null);
         this.foldername = foldername;
+        this.sortVerifyMessages = true;
     }
 
 
@@ -74,8 +75,9 @@ public class SpecsEsc extends EscBaseFiles {
     @Test
     public void testSpecificationFile() {
         String subdir = JmlTestSuite.repo + "/OpenJMLTest/" + testdir + "/" + foldername;
-        // Note that escOnFiles contributes its own options
-        escOnFiles(subdir,subdir,"--exclude=main,<init>","--no-show-skipped","--check-feasibility=return");
+        // Note that escOnFiles contributes its own options. The exclusion pattern matches only the top-level test
+        // class's constructor, so constructors of nested classes (e.g. subclasses of the class under test) are proved.
+        escOnFiles(subdir,subdir,"--exclude=main;Test(\\w*)\\.Test\\1","--no-show-skipped","--check-feasibility=return");
     }
     
     static public java.util.List<File> findAllFiles() {

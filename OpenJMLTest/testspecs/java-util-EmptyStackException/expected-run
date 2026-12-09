@@ -1,0 +1,13 @@
+OUT:
+testspecs/java-util-EmptyStackException/TestEmptyStackException.java:26: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/java-util-EmptyStackException/TestEmptyStackException.java:27: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-util-EmptyStackException/TestEmptyStackException.java:30: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+DONE
+
+ERR:

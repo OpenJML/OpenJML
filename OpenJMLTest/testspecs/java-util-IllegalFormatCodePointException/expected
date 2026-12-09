@@ -1,5 +1,20 @@
 Proving methods in TestIllegalFormatCodePointException
-Starting proof of TestIllegalFormatCodePointException.construct() with prover !!!!
+Starting proof of TestIllegalFormatCodePointException.construct_int() with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of TestIllegalFormatCodePointException.construct() with prover !!!! - no warnings
+Completed proof of TestIllegalFormatCodePointException.construct_int() with prover !!!! - no warnings
+Starting proof of TestIllegalFormatCodePointException.wrong_construct_int() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatCodePointException/TestIllegalFormatCodePointException.java:27: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
+        //@ check !(e0.getCodePoint() == -3);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatCodePointException/TestIllegalFormatCodePointException.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
+        //@ check e0.getMessage() == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatCodePointException/TestIllegalFormatCodePointException.java:29: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatCodePointException/TestIllegalFormatCodePointException.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestIllegalFormatCodePointException.wrong_construct_int() with prover !!!! - with warnings
 Completed proving methods in TestIllegalFormatCodePointException
+4 verification failures
