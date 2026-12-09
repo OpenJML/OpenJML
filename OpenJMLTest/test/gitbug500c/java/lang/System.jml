@@ -311,7 +311,7 @@ t *);
       @ public behavior
       @    requires props == null;
       @    assignable systemProperties;
-      @    ensures systemProperties.equals(nullSystemProperties);
+      @    ensures systemProperties.isEqualTo(nullSystemProperties);
       @    signals_only SecurityException;
       @    signals (SecurityException) (* if access is not permitted *) &&
                                        \not_modified(systemProperties);

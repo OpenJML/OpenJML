@@ -11,9 +11,9 @@ public class Child extends Person {
       @*/
 
     /*@ 
-      @ requires !fath.equals(moth);
-      @ ensures !this.equals(fath);
-      @ ensures !this.equals(moth);
+      @ //-RAC@ requires !fath.isEqualTo(moth);
+      @ //-RAC@ ensures !this.isEqualTo(fath);
+      @ //-RAC@ ensures !this.isEqualTo(moth);
       @*/
     Child(String name, String prename, int age, int weight, int gender, Person fath, Person moth) {
         super(name, prename, age, weight, gender);

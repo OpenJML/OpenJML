@@ -8,7 +8,7 @@ class xATransport {
   }
 
   /*@
-  ensures  Crypto.encrypt(this.Na).equals(\result);  pure // - won't be provable in this simplified example
+  ensures  Crypto.encrypt(this.Na).isEqualTo(\result);  pure // - won't be provable in this simplified example
   @*/
   BitSet send3(int Na){
     return new BitSet();
