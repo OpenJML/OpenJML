@@ -32,6 +32,7 @@ import com.sun.tools.javac.code.Symtab;
 import org.jmlspecs.openjml.JmlSpecs;
 import org.jmlspecs.openjml.JmlTree;
 import org.jmlspecs.openjml.Utils;
+import org.jmlspecs.openjml.ext.Modifiers;
 
 /** This test suite finds each of the specification (.jml) files in the 
  * library specifications, creates a temporary .java file that simply declares
@@ -209,6 +210,11 @@ public class SpecsBase extends TCBase {
         if (csym == null) return "class not found: " + className;
         JmlSpecs specs = JmlSpecs.instance(context);
         if (!fromJml(specs.getLoadedSpecs(csym).specDecl)) return "no .jml specs loaded for " + className;
+        // Library specs state their nullness default explicitly, never relying on the command-line default
+        if (csym.owner.kind == com.sun.tools.javac.code.Kinds.Kind.PCK && !Utils.instance(context).hasMod(
+                specs.getLoadedSpecs(csym).specDecl.mods, Modifiers.NON_NULL_BY_DEFAULT, Modifiers.NULLABLE_BY_DEFAULT)) {
+            return "the .jml of " + className + " declares neither non_null_by_default nor nullable_by_default";
+        }
         var missing = new ArrayList<String>();
         collectUndeclared(specs, csym, "", missing);
         missing.sort(null);

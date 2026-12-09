@@ -60,6 +60,7 @@ public class SpecsEsc extends EscBaseFiles {
     public SpecsEsc(String foldername) {
         super("", null);
         this.foldername = foldername;
+        this.sortVerifyMessages = true;
     }
 
 
