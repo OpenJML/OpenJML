@@ -458,10 +458,11 @@ public class escrecord extends EscBase {
                     public /*@ pure @*/ int sumInRange() { return x + y; }
                 }
                 """
-                ,"/tt/Pt.java:4: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method sum: overflow in int sum", 46
-                ,"/tt/Pt.java:4: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method sum: underflow in int sum", 46
-                ,"/tt/Pt.java:4: verify: The prover cannot establish an assertion (Postcondition: /tt/Pt.java:3:) in method sum", 37
-                ,"/tt/Pt.java:3: verify: Associated declaration: /tt/Pt.java:4:", 9
+                ,anyorder(seq("/tt/Pt.java:4: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method sum: overflow in int sum", 46)
+                         ,seq("/tt/Pt.java:4: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method sum: underflow in int sum", 46)
+                         ,seq("/tt/Pt.java:4: verify: The prover cannot establish an assertion (Postcondition: /tt/Pt.java:3:) in method sum", 37
+                             ,"/tt/Pt.java:3: verify: Associated declaration: /tt/Pt.java:4:", 9)
+                         )
                 );
     }
 

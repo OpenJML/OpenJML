@@ -229,8 +229,9 @@ public class escfiles3 extends EscBaseFiles {
     @Test
     public void gitbug997() {
         // Only the proofs are of interest here: the feasibility checks of methods whose specifications use
-        // Math.gcd cannot be settled (a model of gcd's quantified specification) and run to the timeout
-        helpEscSimple("--check-feasibility=none");
+        // Math.gcd cannot be settled (a model of gcd's quantified specification) and run to the timeout.
+        // The seed avoids z3's seed-0 timeout on BigGcd.mygcd (#271)
+        helpEscSimple("--check-feasibility=none", "--solver-seed=1");
     }
 
     @Test
@@ -515,10 +516,11 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--spec-math=safe");
     }
 
-    // z3-4.10.2 answers 'unknown' with an internal error as reason, and a model that is no counterexample (#870)
+    // The current z3 proves this nonlinear goal, on which z3-4.10.2 answered 'unknown' with an internal error and a
+    // model that is no counterexample (#870, smtlib/jSMTLIB#253, not to be fixed)
     @Test
     public void gitbug870() {
-        helpEscSimple("--prover=z3-4.10.2", "--check-feasibility=none");
+        helpEscSimple();
     }
 
     // A conditional or short-circuit expression inside \old in a postcondition (#1095)

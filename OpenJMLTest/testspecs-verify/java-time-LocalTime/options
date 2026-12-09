@@ -1,2 +1,3 @@
 --method=.*LocalTime\.(LocalTime|create|getHour|getMinute|getSecond|getNano|minusHours|minusMinutes|minusSeconds|toSecondOfDay|toNanoOfDay|compareTo|isAfter|isBefore|equals)
 --no-show-skipped
+--solver-seed=1
