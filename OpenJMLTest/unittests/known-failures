@@ -109,7 +109,6 @@ esclambdas.testIdentity
 esclambdas.testIdentity2
 
 ## escfilesdemo.demoSettableClock    # feasibility check times out
-escnew.testSealed                 # sealed property not yet implemented
 
 # escnew3.testCast1               # m7 reports a verification error sometimes and sometimes does not
 
