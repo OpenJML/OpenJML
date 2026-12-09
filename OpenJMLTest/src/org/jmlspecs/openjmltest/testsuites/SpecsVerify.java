@@ -31,7 +31,8 @@ import com.sun.tools.javac.util.Names;
  * built from) against their specifications in Specs. Each subfolder of OpenJMLTest/testspecs-verify names one
  * class, with '.' replaced by '-'; its 'expected' file is the golden ESC output, and an optional 'unspecified' file
  * lists, one per line, the public and protected methods known to have no specification (none, if absent).
- * An optional 'options' file gives extra ESC options, one per line (e.g. a --method selection for a large class).
+ * An optional 'options' file gives extra ESC options, one per line (e.g. a --method selection for a large class);
+ * lines starting with '#' are comments.
  * An optional 'skip' file excludes tests known not to work yet: each line is a test method name (testVerify or
  * testMethodsSpecified), then the reason; the test is reported as skipped, not run.
  * Implementation-level annotations (loop invariants etc.) belong in the java.base source itself.
@@ -118,7 +119,7 @@ public class SpecsVerify extends EscBaseFiles {
                 "--exclude=" + serializationMethods));
         Path options = Path.of(outDir(), "options");
         if (Files.exists(options)) {
-            for (String line: Files.readAllLines(options)) if (!line.isBlank()) args.add(line.trim());
+            for (String line: Files.readAllLines(options)) if (!line.isBlank() && !line.strip().startsWith("#")) args.add(line.trim());
         }
         escOnFiles(sourceFile(), outDir(), args.toArray(new String[0]));
     }
