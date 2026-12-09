@@ -71,8 +71,9 @@ clean: cov-clean
 	rm -rf $T
 
 
+## Does a clean release build in the source folder
 release: .FORCE
-	$(MAKE) -C ${SRC} release
+	$(MAKE) -C ${SRC} clean release
 
 
 prep: temp-release
