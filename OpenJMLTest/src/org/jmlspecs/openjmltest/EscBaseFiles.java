@@ -30,6 +30,14 @@ public abstract class EscBaseFiles extends EscBase {
      * which depends on the order in which the solver finds failed assertions. */
     protected boolean sortVerifyMessages = false;
 
+    /** True for a line that is not part of a verification message: proof progress, a summary, or another
+     * kind of diagnostic. Any other line after a 'verify:' line (its source echo, caret, or a continuation) belongs
+     * to that message; an echoed source line can start with anything, e.g. the end of a comment. */
+    static boolean endsRun(String line) {
+        return line.isEmpty() || line.matches("(Starting proof|Completed proof|Completed proving|Proving methods|Feasibility check|Note: |\\d+ verification failure).*")
+                || line.contains(": error: ") || line.contains(": warning: ") || line.startsWith("error: ") || line.startsWith("warning: ");
+    }
+
     /** Sorts each run of verification messages (a 'verify:' line with its continuation lines) in the output */
     static String sortVerifyMessages(String text) {
         var out = new StringBuilder();
@@ -40,7 +48,7 @@ public abstract class EscBaseFiles extends EscBase {
             if (line.contains(": verify: ") && !cont) {
                 if (unit != null) units.add(unit.toString());
                 unit = new StringBuilder(line).append('\n');
-            } else if (unit != null && (cont || line.startsWith(" ") || line.startsWith("\t"))) {
+            } else if (unit != null && (cont || !endsRun(line))) {
                 unit.append(line).append('\n');
             } else {
                 if (unit != null) units.add(unit.toString());

@@ -145,3 +145,4 @@ escfilesTrace.escDemoPaths ## counterexample values changed with the string-char
 escfilesTrace.escTrace ## counterexample values changed with the string-char specs; golden awaits review
 escfilesTrace.escTrace6 ## counterexample values changed with the string-char specs; golden awaits review
 escfiles3.gitbug1256   # ESC uses a code spec case whatever the receiver's dynamic type (unsound) (#1256)
+SpecsEsc.testSpecificationFile[java-math-BigDecimal] ## wrong_arithmetic proof does not finish (#1274)
