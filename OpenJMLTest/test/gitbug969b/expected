@@ -32,13 +32,13 @@ public class Node {
        ^
 Completed proof of Node.Node() with prover !!!! - with warnings
 Starting proof of Node.self(@Nullable Node) with prover !!!!
-test/gitbug969b/Node.java:9: verify: The prover cannot establish an assertion (InvariantExit: test/gitbug969b/Node.java:8:) in method self
+test/gitbug969b/Node.java:9: verify: The prover cannot establish an assertion (InvariantExit: test/gitbug969b/Node.java:8:) in method self: Node.self(@Nullable Node) (for result type)
     public /*@ nullable */ Node self(/*@ nullable */ Node s) { return s; }
                                                                ^
 test/gitbug969b/Node.java:8: verify: Associated declaration: test/gitbug969b/Node.java:9:
     //@ public invariant self(next) == next;
                ^
-test/gitbug969b/Node.java:9: verify: The prover cannot establish an assertion (InvariantExit: test/gitbug969b/Node.java:8:) in method self: Node.self(@Nullable Node) (for result type)
+test/gitbug969b/Node.java:9: verify: The prover cannot establish an assertion (InvariantExit: test/gitbug969b/Node.java:8:) in method self
     public /*@ nullable */ Node self(/*@ nullable */ Node s) { return s; }
                                                                ^
 test/gitbug969b/Node.java:8: verify: Associated declaration: test/gitbug969b/Node.java:9:

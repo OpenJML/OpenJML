@@ -1106,12 +1106,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					// assume 'this' is non-null and assume its type
 					JCExpression e = treeutils.makeNeqObject(methodDecl.pos, currentEnv.currentReceiver, treeutils.nullLit);
 					addAssume(methodDecl, Label.IMPLICIT_ASSUME, e);
-					if (isConstructor)
-						addAssume(classDecl, Label.IMPLICIT_ASSUME,
-								treeutils.makeDynamicTypeEquality(classDecl, currentEnv.currentReceiver, classDecl.type));
-					else
-						addAssume(classDecl, Label.IMPLICIT_ASSUME,
-								treeutils.makeDynamicTypeInEquality(classDecl, currentEnv.currentReceiver, classDecl.type));
+					// Also in a constructor, which a subclass constructor may call through super(...) (#1259)
+					addAssume(classDecl, Label.IMPLICIT_ASSUME,
+							treeutils.makeDynamicTypeInEquality(classDecl, currentEnv.currentReceiver, classDecl.type));
 
 					if (!boogie) {
 						// Assume when the 'this' object was allocated.
@@ -15487,9 +15484,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 		// checkAccess(assignableClauseKind, pos, id, lhs, classDecl.type,
 		// currentEnv.currentReceiver, currentEnv.currentReceiver);
-		boolean constructorField = id.sym.owner instanceof TypeSymbol && methodDecl.sym.isConstructor()
-				&& !id.sym.isStatic();
-		if (!constructorField) checkAccess2(assignableClauseKind, pos, id, lhs, true, treeutils.trueLit, true, null, false);
+		// In a constructor too: the fields of the object under construction are fresh, so the frame check allows them (#1236)
+		checkAccess2(assignableClauseKind, pos, id, lhs, true, treeutils.trueLit, true, null, false);
 		checkRW(writableClause, id.sym, currentEnv.currentReceiver, id);
 
 		JCExpressionStatement st = treeutils.makeAssignStat(pos.getPreferredPosition(), lhs, rhs);
@@ -15849,9 +15845,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					addAssert(that, Label.POSSIBLY_NULL_ASSIGNMENT, e);
 				}
 			}
-			boolean constructorField = fa.sym.owner instanceof TypeSymbol && methodDecl.sym.isConstructor()
-					&& !utils.isJMLStatic(fa.sym);
-			if (!constructorField) {
+			{ // In a constructor too: the fields of the object under construction are fresh, so the frame check allows them (#1236)
 			    //var z = (utils.isJMLStatic(fa.sym)) ? null : freshTest(newfa, newfa.selected, labelPropertiesStore.get(currentEnv.stateLabel).allocCounter);
 			    //System.out.println("Z " + z);
 			    checkAccess2(assignableClauseKind, that, fa, newfa, true, null, true, null, false);

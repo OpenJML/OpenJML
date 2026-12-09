@@ -733,15 +733,17 @@ public class esc1 extends EscBase {
                   //@ requires o != null;
                   //@ assigns  TestJava.*;
                   public void c2(TestJava o) { }
-                  //@ assigns  o.sk; // ERROR - receiver is checked even if the field is static
-                  public void c3(TestJava o) { }
+                  //@ assigns  o.sk; // OK if receiver is null
+                  public void c3(TestJava o) { sk = 1; } // static field still allowed
                   //@ requires o != null;
                   //@ assigns  o.sk;
                   public void c4(TestJava o) { }
+                  //@ requires o == null;
+                  //@ assigns  o.k; // OK - o is null, which means nothing is assignable
+                  public void c5(TestJava o) { o.k = 1; } // o is null so can't assign to k even if it were allowed
                 }
                 """
-                ,"/tt/TestJava.java:25: verify: The prover cannot establish an assertion (UndefinedNullDeReference) in method c3",17
-                );
+                ,"/tt/TestJava.java:32: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method c5", 33);
     }
 
     @Test

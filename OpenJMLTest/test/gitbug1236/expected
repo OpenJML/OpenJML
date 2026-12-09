@@ -1,0 +1,43 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava(TestJava) with prover !!!!
+test/gitbug1236/TestJava.java:9: verify: The prover cannot establish an assertion (Assignable: test/gitbug1236/TestJava.java:7:) in method TestJava: other.f
+        other.f = 1; // ERROR
+                ^
+test/gitbug1236/TestJava.java:7: verify: Associated declaration: test/gitbug1236/TestJava.java:9:
+    //@ assignable \nothing;
+        ^
+Completed proof of TestJava.TestJava(TestJava) with prover !!!! - with warnings
+Starting proof of TestJava.TestJava(TestJava,int) with prover !!!!
+test/gitbug1236/TestJava.java:15: verify: The prover cannot establish an assertion (Assignable: test/gitbug1236/TestJava.java:13:) in method TestJava: other.f
+        other.f += 0; // ERROR
+                ^
+test/gitbug1236/TestJava.java:13: verify: Associated declaration: test/gitbug1236/TestJava.java:15:
+    //@ assignable \nothing;
+        ^
+Completed proof of TestJava.TestJava(TestJava,int) with prover !!!! - with warnings
+Starting proof of TestJava.TestJava(int) with prover !!!!
+Completed proof of TestJava.TestJava(int) with prover !!!! - no warnings
+Starting proof of TestJava.TestJava(boolean) with prover !!!!
+Completed proof of TestJava.TestJava(boolean) with prover !!!! - no warnings
+Starting proof of TestJava.TestJava(long) with prover !!!!
+test/gitbug1236/TestJava.java:35: verify: The prover cannot establish an assertion (Assignable: test/gitbug1236/TestJava.java:33:) in method TestJava: s
+        s = 1; // ERROR
+          ^
+test/gitbug1236/TestJava.java:33: verify: Associated declaration: test/gitbug1236/TestJava.java:35:
+    //@ assignable \nothing;
+        ^
+Completed proof of TestJava.TestJava(long) with prover !!!! - with warnings
+Proving methods in TestJava.Inner
+Starting proof of TestJava.Inner.Inner() with prover !!!!
+test/gitbug1236/TestJava.java:43: verify: The prover cannot establish an assertion (Assignable: test/gitbug1236/TestJava.java:41:) in method Inner: f
+            f = 5; // ERROR: writes TestJava.this.f
+              ^
+test/gitbug1236/TestJava.java:41: verify: Associated declaration: test/gitbug1236/TestJava.java:43:
+        //@ assignable \nothing;
+            ^
+Completed proof of TestJava.Inner.Inner() with prover !!!! - with warnings
+Starting proof of TestJava.Inner.Inner(int) with prover !!!!
+Completed proof of TestJava.Inner.Inner(int) with prover !!!! - no warnings
+Completed proving methods in TestJava.Inner
+Completed proving methods in TestJava
+8 verification failures
