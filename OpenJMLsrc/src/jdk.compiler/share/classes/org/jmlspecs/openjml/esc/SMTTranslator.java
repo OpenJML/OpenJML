@@ -706,6 +706,30 @@ public class SMTTranslator extends JmlTreeScanner {
             if ((ti.tsym.flags() & Flags.FINAL) != 0) {
             	if (quantOK) addCommand(smt,"(assert (forall ((t "+JAVATYPESORT+")) (=> ("+JAVASUBTYPE+" t "+tisym.toString()+")  (= t "+tisym.toString()+"))))");
             }
+            List<Type> permitted = quantOK ? permittedTypes(ti) : null;
+            if (permitted != null && (ti.tsym.flags() & (Flags.ABSTRACT | Flags.INTERFACE)) != 0) {
+                // No object's dynamic type is abstract, so it is not this type itself (#1259)
+                addCommand(smt, "(assert (forall ((o REF)) (! (=> (distinct o NULL) (distinct (javaTypeOf o) "+tisym+")) :pattern ((javaTypeOf o)))))");
+                if (!ti.tsym.type.isParameterized()) {
+                    addCommand(smt, "(assert (forall ((o REF)) (! (=> (distinct o NULL) (distinct (jmlTypeOf o) "+jmlTypeSymbol(ti)+")) :pattern ((jmlTypeOf o)))))");
+                }
+            }
+            if (permitted != null) {
+                // A subtype of a sealed type is the type itself or a subtype of a permitted direct subtype (#1259)
+                StringBuilder sb = new StringBuilder();
+                sb.append("(assert (forall ((t "+JAVATYPESORT+")) (! (=> ("+JAVASUBTYPE+" t "+tisym+") (or (= t "+tisym+")");
+                for (Type p: permitted) sb.append(" ("+JAVASUBTYPE+" t "+javaTypeSymbol(p)+")");
+                sb.append(")) :pattern (("+JAVASUBTYPE+" t "+tisym+")))))");
+                addCommand(smt, sb.toString());
+                if (!ti.tsym.type.isParameterized() && permitted.stream().noneMatch(p -> p.tsym.type.isParameterized())) {
+                    IExpr tjsym = jmlTypeSymbol(ti);
+                    sb = new StringBuilder();
+                    sb.append("(assert (forall ((t "+JMLTYPESORT+")) (! (=> ("+JMLSUBTYPE+" t "+tjsym+") (or (= t "+tjsym+")");
+                    for (Type p: permitted) sb.append(" ("+JMLSUBTYPE+" t "+jmlTypeSymbol(p)+")");
+                    sb.append(")) :pattern (("+JMLSUBTYPE+" t "+tjsym+")))))");
+                    addCommand(smt, sb.toString());
+                }
+            }
             if (!ti.tsym.type.isParameterized()) {
                 // Note: ti.isParameterized() is true if the type name has actual parameters
                 // ti.tsym.type.isParameterized() is true if the declaration has parameters
@@ -1534,6 +1558,9 @@ public class SMTTranslator extends JmlTreeScanner {
         } else {
             if (javaTypeSymbols.add(typeKey(t))) {
                 javaTypes.add(t);
+                // The sealed-type axiom refers to the permitted subtypes (#1259)
+                List<Type> permitted = permittedTypes(t);
+                if (permitted != null) for (Type p: permitted) addType(p);
                 // We must record the bounds, but with caution since it can cause infinite recursion, in cases such as class Test<K extends Comparable<K>, O>
                 if (t.getTag()  == TypeTag.TYPEVAR && !(t instanceof Type.WildcardType)) {
                     addType( ((Type.TypeVar)t).getUpperBound() );
@@ -1571,6 +1598,23 @@ public class SMTTranslator extends JmlTreeScanner {
 //        }
     }
     
+    /** The erased permitted direct subtypes of t, if t is an explicitly sealed class or interface (not an enum)
+     * whose permitted subtypes can all be loaded; otherwise null (#1259). */
+    protected List<Type> permittedTypes(Type t) {
+        if (!(t.tsym instanceof Symbol.ClassSymbol cs) || t.getTag() != TypeTag.CLASS) return null;
+        try {
+            if ((cs.flags() & (Flags.SEALED | Flags.ENUM)) != Flags.SEALED || cs.permitted.isEmpty()) return null;
+            List<Type> list = new ArrayList<>();
+            for (Symbol p: cs.permitted) {
+                p.complete();
+                list.add(p.erasure(jmltypes));
+            }
+            return list;
+        } catch (Symbol.CompletionFailure e) {
+            return null;
+        }
+    }
+
     Map<String,Integer> typeFamilies = new HashMap<>();
     public void addTypeFamily(Type t, int n) {
         String name = t.tsym.toString();

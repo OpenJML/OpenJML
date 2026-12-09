@@ -1106,7 +1106,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					// assume 'this' is non-null and assume its type
 					JCExpression e = treeutils.makeNeqObject(methodDecl.pos, currentEnv.currentReceiver, treeutils.nullLit);
 					addAssume(methodDecl, Label.IMPLICIT_ASSUME, e);
-					if (isConstructor)
+					// An object's dynamic type is never abstract (#1259)
+					if (isConstructor && (classDecl.sym.flags() & Flags.ABSTRACT) == 0)
 						addAssume(classDecl, Label.IMPLICIT_ASSUME,
 								treeutils.makeDynamicTypeEquality(classDecl, currentEnv.currentReceiver, classDecl.type));
 					else

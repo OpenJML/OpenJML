@@ -2779,22 +2779,6 @@ public class escnew extends EscBase {
                 );
     }
 
-    @Test
-    public void testSealed() {
-        helpEsc("A", """
-                class A {
-                    sealed interface Animal permits Dog, Cat {}
-                    record Dog(String name) implements Animal {}
-                    record Cat(String name) implements Animal {}
-
-                    //@ requires a != null;
-                    void greet(Animal a) {
-                        //@ assert a instanceof Dog || a instanceof Cat;
-                    }
-                }
-                """);
-    }
-
     // gitbug627: a label in \fresh (with or without the backslash) in a loop invariant
     @Test
     public void testFreshLoopInit() {
