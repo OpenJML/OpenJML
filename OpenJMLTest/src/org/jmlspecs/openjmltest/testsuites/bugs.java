@@ -40,6 +40,7 @@ public class bugs extends TCBase {
     @Test
     public void gitbug1008() {
         helpTCText("A.java","public class A { //@ ensures equals(\\result.equals(b).c(p(0))); \n Object m(int j) { return null; } String b; StringBuffer a; int[] q; /*@ pure*/int p(int i) { return 0; }}"
+                ,"/A.java:1: warning: A non-spec_pure method is being called where it is not permitted: java.lang.Object.equals(java.lang.@org.jmlspecs.annotation.Nullable Object)",51
                 ,"/A.java:1: error: boolean cannot be dereferenced",54
                 );
     }

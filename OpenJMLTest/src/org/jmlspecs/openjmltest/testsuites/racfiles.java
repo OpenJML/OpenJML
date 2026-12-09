@@ -839,4 +839,10 @@ public class racfiles extends RacBase {
     public void gitbug1212rac() {
         helpRac("test/gitbug1212rac/A.java", "test/gitbug1212rac", "A");
     }
+
+    // RAC with non-pure equals: library calls of equals run; Object's self case is checked (#8)
+    @Test
+    public void gitbug8rac() {
+        helpRac("test/gitbug8rac/A.java", "test/gitbug8rac", "A");
+    }
 }

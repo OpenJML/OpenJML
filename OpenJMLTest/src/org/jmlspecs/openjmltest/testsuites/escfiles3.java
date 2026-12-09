@@ -633,4 +633,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1212() {
         helpEscSimple();
     }
+
+    // Object.equals is not pure: an override may assign privateState; specs use the model method isEqualTo (#8)
+    @Test
+    public void gitbug8() {
+        helpEscSimple("--check-feasibility=none");
+    }
 }
