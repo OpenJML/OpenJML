@@ -13,6 +13,27 @@ import org.openjml.runners.ParameterizedWithNames;
 @RunWith(ParameterizedWithNames.class)
 public class escnew3 extends EscBase {
 
+    @Test
+    public void gitbug1240_seed() throws Exception {
+        // --solver-seed goes to jSMTLIB's configuration, which sends each solver its own seed option (z3 ignores the
+        // standard :random-seed); the --smt file records it in a comment, taken from that configuration
+        var dir = java.nio.file.Files.createTempDirectory("gitbug1240");
+        addOptions("--method=m", "--solver-seed=7", "--smt", dir + "/m.smt2");
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  public void m(int i) {
+                    //@ assert i == i;
+                  }
+                }
+                """
+                );
+        String smt = java.nio.file.Files.readString(dir.resolve("m.smt2"));
+        Assert.assertTrue("no seed comment in:\n" + smt, smt.contains("; Solver seed 7 (--solver-seed)"));
+        Assert.assertFalse("seed sent as a script command", smt.contains(":random-seed"));
+    }
+
     // Test well-definedness within the implicit old
     @Test @Ignore // Times out
     public void testNonNullElements3() {
