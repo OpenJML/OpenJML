@@ -516,12 +516,11 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--spec-math=safe");
     }
 
-    // z3-4.10.2 answers 'unknown' with an internal error as reason, and a model that is no counterexample (#870).
-    // Kept for reference as a repro of that old-solver bug (smtlib/jSMTLIB#253, not to be fixed); since #271 the
-    // proof no longer triggers it. The 'prover gave up' report is still covered by enums2 and smtstringsCvc5Array.
-    @Test @Ignore
+    // The current z3 proves this nonlinear goal, on which z3-4.10.2 answered 'unknown' with an internal error and a
+    // model that is no counterexample (#870, smtlib/jSMTLIB#253, not to be fixed)
+    @Test
     public void gitbug870() {
-        helpEscSimple("--prover=z3-4.10.2", "--check-feasibility=none");
+        helpEscSimple();
     }
 
     // A conditional or short-circuit expression inside \old in a postcondition (#1095)
