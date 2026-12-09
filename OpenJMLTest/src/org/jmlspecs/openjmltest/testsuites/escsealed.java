@@ -217,7 +217,7 @@ public class escsealed extends EscBase {
                 );
     }
 
-    // A constructor of an abstract class does not assume \\typeof(this) is that class, which the sealed axioms contradict
+    // A constructor of an abstract class does not assume \\typeof(this) is that class, which would be a contradiction
     @Test
     public void gitbug1259_abstractConstructor() {
         helpEsc("A", """
@@ -234,6 +234,78 @@ public class escsealed extends EscBase {
                 """
                 ,"/A.java:7: verify: The prover cannot establish an assertion (Postcondition: /A.java:6:) in method S", 9
                 ,"/A.java:6: verify: Associated declaration: /A.java:7:", 13
+                );
+    }
+
+    // No object's dynamic type is an interface or abstract class, sealed or not; anonymous classes, lambdas and
+    // method references must not contradict that (the 'assert false' lines must fail)
+    @Test
+    public void gitbug1259_concreteObjects() {
+        helpEsc("A", """
+                class A {
+                    interface I { void m(); }
+                    static abstract class AC { abstract void m(); }
+                    //@ requires i != null;
+                    void m1(I i) {
+                        //@ assert \\typeof(i) != \\type(I);
+                    }
+                    //@ requires a != null;
+                    void m2(AC a) {
+                        //@ assert \\typeof(a) != \\type(AC);
+                    }
+                    //@ requires l != null;
+                    void m7(java.util.List<String> l) {
+                        //@ assert \\typeof(l) != \\type(java.util.List<String>);
+                    }
+                    void m3() {
+                        I i = new I() { public void m() {} };
+                        //@ assert false;
+                    }
+                    void m4() {
+                        AC a = new AC() { void m() {} };
+                        //@ assert false;
+                    }
+                    void m5() {
+                        Runnable r = () -> {};
+                        //@ assert false;
+                    }
+                    void m6() {
+                        java.util.function.Supplier<Object> s = Object::new;
+                        //@ assert false;
+                    }
+                }
+                """
+                ,"/A.java:18: verify: The prover cannot establish an assertion (Assert) in method m3", 13
+                ,"/A.java:22: verify: The prover cannot establish an assertion (Assert) in method m4", 13
+                ,"/A.java:26: verify: The prover cannot establish an assertion (Assert) in method m5", 13
+                ,"/A.java:30: verify: The prover cannot establish an assertion (Assert) in method m6", 13
+                );
+    }
+
+    // A constructor may run for a subclass object (through super(...)), so \\typeof(this) is only a subtype of
+    // its class, unless the class is final; after 'new C()' the dynamic type is exactly C
+    @Test
+    public void gitbug1259_constructorTypeof() {
+        helpEsc("A", """
+                class A {
+                    static class B {
+                        B() {
+                            //@ assert \\typeof(this) <:= \\type(B);
+                            //@ assert \\typeof(this) == \\type(B);
+                        }
+                    }
+                    static final class F {
+                        F() {
+                            //@ assert \\typeof(this) == \\type(F);
+                        }
+                    }
+                    void m() {
+                        B b = new B();
+                        //@ assert \\typeof(b) == \\type(B);
+                    }
+                }
+                """
+                ,"/A.java:5: verify: The prover cannot establish an assertion (Assert) in method B", 17
                 );
     }
 }

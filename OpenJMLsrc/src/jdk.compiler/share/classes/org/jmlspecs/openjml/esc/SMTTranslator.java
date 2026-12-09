@@ -466,6 +466,7 @@ public class SMTTranslator extends JmlTreeScanner {
         
         addCommand(smt,"(declare-fun "+MAKEJAVAARRAYTYPE+" ("+JAVATYPESORT+") "+JAVATYPESORT+")");
         addCommand(smt,"(declare-fun _isArrayType ("+JAVATYPESORT+") Bool)");
+        addCommand(smt,"(declare-fun _isAbstractType ("+JAVATYPESORT+") Bool)");
         addCommand(smt,"(declare-fun "+MAKEJMLARRAYTYPE+" ("+JMLTYPESORT+") "+JMLTYPESORT+")");
         addCommand(smt,"(declare-fun _isJMLArrayType ("+JMLTYPESORT+") Bool)");
         addCommand(smt,"(declare-fun "+arrayElemType+" ("+JMLTYPESORT+") "+JMLTYPESORT+")");
@@ -489,6 +490,8 @@ public class SMTTranslator extends JmlTreeScanner {
             addCommand(smt,"(assert (forall ((T "+JMLTYPESORT+")) (= ( "+arrayElemType+" ("+MAKEJMLARRAYTYPE+" T)) T)))");
             addCommand(smt,"(assert (forall ((T "+JAVATYPESORT+")) (_isArrayType ("+MAKEJAVAARRAYTYPE+" T)) ))");
             addCommand(smt,"(assert (forall ((T "+JMLTYPESORT+")) (_isJMLArrayType ("+MAKEJMLARRAYTYPE+" T)) ))");
+            // No object's dynamic type is an abstract class or an interface (#1259)
+            addCommand(smt,"(assert (forall ((o REF)) (! (=> (distinct o NULL) (not (_isAbstractType (javaTypeOf o)))) :pattern ((javaTypeOf o)))))");
             // A subtype of an array type is an array type (#743)
             addCommand(smt,"(assert (forall ((T1 "+JAVATYPESORT+")(T2 "+JAVATYPESORT+")) (! (=> (and ("+JAVASUBTYPE+" T1 T2) (_isArrayType T2)) (_isArrayType T1)) :pattern (("+JAVASUBTYPE+" T1 T2)))))");
             addCommand(smt,"(assert (forall ((T1 "+JAVATYPESORT+")(T2 "+JAVATYPESORT+"))  (! (= ("+JAVASUBTYPE+" ("+MAKEJAVAARRAYTYPE+" T1)("+MAKEJAVAARRAYTYPE+" T2)) ("+JAVASUBTYPE+" T1 T2)) :pattern (("+JAVASUBTYPE+" ("+MAKEJAVAARRAYTYPE+" T1) ("+MAKEJAVAARRAYTYPE+" T2))))))");
@@ -706,14 +709,10 @@ public class SMTTranslator extends JmlTreeScanner {
             if ((ti.tsym.flags() & Flags.FINAL) != 0) {
             	if (quantOK) addCommand(smt,"(assert (forall ((t "+JAVATYPESORT+")) (=> ("+JAVASUBTYPE+" t "+tisym.toString()+")  (= t "+tisym.toString()+"))))");
             }
-            List<Type> permitted = quantOK ? permittedTypes(ti) : null;
-            if (permitted != null && (ti.tsym.flags() & (Flags.ABSTRACT | Flags.INTERFACE)) != 0) {
-                // No object's dynamic type is abstract, so it is not this type itself (#1259)
-                addCommand(smt, "(assert (forall ((o REF)) (! (=> (distinct o NULL) (distinct (javaTypeOf o) "+tisym+")) :pattern ((javaTypeOf o)))))");
-                if (!ti.tsym.type.isParameterized()) {
-                    addCommand(smt, "(assert (forall ((o REF)) (! (=> (distinct o NULL) (distinct (jmlTypeOf o) "+jmlTypeSymbol(ti)+")) :pattern ((jmlTypeOf o)))))");
-                }
+            if ((ti.tsym.flags() & (Flags.ABSTRACT | Flags.INTERFACE)) != 0) {
+                tcommands.add(new C_assert(F.fcn(F.symbol("_isAbstractType"), tisym)));
             }
+            List<Type> permitted = quantOK ? permittedTypes(ti) : null;
             if (permitted != null) {
                 // A subtype of a sealed type is the type itself or a subtype of a permitted direct subtype (#1259)
                 StringBuilder sb = new StringBuilder();
