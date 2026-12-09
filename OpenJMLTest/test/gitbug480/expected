@@ -1,5 +1,5 @@
 test/gitbug480/Bug.java:11: warning: A non-spec_pure method is being called where it is not permitted: Crypto.encrypt(java.lang.Object)
-  ensures  Crypto.encrypt(this.Na).equals(\result);  pure // - won't be provable in this simplified example
+  ensures  Crypto.encrypt(this.Na).isEqualTo(\result);  pure // - won't be provable in this simplified example
                          ^
 Proving methods in xATransport
 Starting proof of xATransport.xATransport() with prover !!!!
@@ -11,7 +11,7 @@ test/gitbug480/Bug.java:14: verify: The prover cannot establish an assertion (Po
     return new BitSet();
     ^
 test/gitbug480/Bug.java:11: verify: Associated declaration: test/gitbug480/Bug.java:14:
-  ensures  Crypto.encrypt(this.Na).equals(\result);  pure // - won't be provable in this simplified example
+  ensures  Crypto.encrypt(this.Na).isEqualTo(\result);  pure // - won't be provable in this simplified example
   ^
 Completed proof of xATransport.send3(int) with prover !!!! - with warnings
 Completed proving methods in xATransport

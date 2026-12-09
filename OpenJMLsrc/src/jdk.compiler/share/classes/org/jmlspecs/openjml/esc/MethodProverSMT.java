@@ -396,16 +396,16 @@ public class MethodProverSMT {
         // create an SMT object, adding any options
         SMT smt = new SMT();
         smt.smtConfig.props = jsmtlibProperties(); // so createSolver applies each solver's .adapter/.command/.exec
-//        int seed = 0;
-//        String strseed = JmlOption.value(context, JmlOption.SEED);
-//        if (strseed != null && !strseed.isEmpty()) try {
-//            seed = Integer.parseInt(strseed);
-//            smt.smtConfig.seed = seed;
-//            if (utils.jmlverbose >= Utils.JMLVERBOSE) log.note("jml.message","Using seed " + seed);
-//        } catch (NumberFormatException e) {
-//            log.warning("jml.message","Expected an integer for a seed: " + strseed);
-//        }
         smt.processCommandLine(new String[]{}, smt.smtConfig);
+        // jSMTLIB sends each solver its own seed option, also after a reset; z3 ignores the standard :random-seed (#1240)
+        String strseed = JmlOption.SEED.value(context);
+        if (strseed != null && !strseed.isEmpty()) try {
+            int seed = Integer.parseInt(strseed);
+            if (seed < 0) throw new NumberFormatException();
+            smt.smtConfig.seed = seed;
+        } catch (NumberFormatException e) {
+            utils.warning("jml.bad.solver.seed", strseed);
+        }
         smt.smtConfig.pipeline = JmlOption.PIPELINE.isSet(context); // scripts are sent pipelined (IScript.execute)
         Object o = JmlOption.TIMEOUT.value(context);
         if (o != null && !o.toString().isEmpty()) {
@@ -515,6 +515,8 @@ public class MethodProverSMT {
             			    var sw = new java.io.StringWriter();
             			    org.smtlib.sexpr.Printer.WithLines.write(smt.smtConfig,sw,script);
             			    fw.write("; Proof attempt for " + utils.qualifiedMethodSig(methodDecl.sym));
+                            // jSMTLIB sets the seed when the solver starts, so it is not a script command
+                            if (smt.smtConfig.seed != 0) fw.write("\n; Solver seed " + smt.smtConfig.seed + " (--solver-seed)");
             			    String s = sw.toString();
             			    int i = s.lastIndexOf(')');
             			    fw.write(sw.toString(),1,i-1); // Removes the enclosing parentheses

@@ -324,6 +324,38 @@ public class JmlAssertionAdder extends JmlTreeScanner {
      */
     protected JCIdent explicitThisId;
 
+    /** The value assumed for THIS.alloc__ in the method being translated, or null if none (#271) */
+    protected Integer thisAllocValue;
+
+    /** True if e is the receiver of the method being translated, which is never null (#271) */
+    protected boolean isThisReceiver(JCExpression e) {
+        return explicitThisId != null && e instanceof JCIdent id && id.sym == explicitThisId.sym;
+    }
+
+    /** Returns 'e != null', or true if e is the method's receiver (#271) */
+    protected JCExpression makeNotNullSimp(int pos, JCExpression e) {
+        return isThisReceiver(e) ? treeutils.makeBooleanLiteral(pos, true) : treeutils.makeNotNull(pos, e);
+    }
+
+    /** As addIfSimp, for a block guarded by a spec case's precondition; if that is always true, the block is kept,
+     * without the 'if', and if always false, it is dropped; either way after a comment saying so (#271) */
+    protected void addPreIfSimp(DiagnosticPosition pos, JCExpression pre, JCBlock block) {
+        if (treeutils.isTrueLit(pre)) addStat(comment(pos, "The precondition of this spec case is always true", null));
+        else if (treeutils.isFalseLit(pre)) addStat(comment(pos, "The precondition of this spec case is always false", null));
+        addIfSimp(pos, pre, block);
+    }
+
+    /** Returns 'a == b', or true if both are the method's receiver (#271) */
+    protected JCExpression makeEqObjectSimp(int pos, JCExpression a, JCExpression b) {
+        return isThisReceiver(a) && isThisReceiver(b) ? treeutils.makeBooleanLiteral(pos, true) : treeutils.makeEqObject(pos, a, b);
+    }
+
+    /** Adds 'if (cond) block', or just the block if cond is literally true, or nothing if it is literally false (#271) */
+    protected void addIfSimp(DiagnosticPosition pos, JCExpression cond, JCBlock block) {
+        if (treeutils.isTrueLit(cond)) addStat(block);
+        else if (!treeutils.isFalseLit(cond)) addStat(M.at(pos).If(cond, block, null));
+    }
+
     /** The symbol for the variable that holds the result of a method */
     protected VarSymbol resultSym = null;
 
@@ -439,7 +471,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 * A map from specification case to a JCIdent that is a variable holding the
 	 * value of the precondition for that specification case.
 	 */
-	protected Map<JmlSpecificationCase, JCIdent> preconditions = new HashMap<JmlSpecificationCase, JCIdent>();
+	protected Map<JmlSpecificationCase, JCExpression> preconditions = new HashMap<>(); // literal true if known true (#271)
 
 	/**
 	 * A map from old nodes to new ones, for use when there are node references
@@ -929,6 +961,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			axiomsAdded.clear();
 		}
 		JCIdent savedExplicitThisId = this.explicitThisId;
+		Integer savedThisAllocValue = this.thisAllocValue;
+		this.thisAllocValue = null;
 		JCExpression savedThisExpr = this.currentEnv.currentReceiver;
 		VarSymbol savedExceptionSym = this.exceptionSym;
 		MethodSymbol savedEnclosingMethod = this.enclosingMethod;
@@ -1085,8 +1119,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						// If this is a constructor, then the alloc value of 'this' is set > 0;
 						// otherwise the alloc value of 'this' is 0
 						JCExpression fa = M.at(methodDecl.pos).Select(currentEnv.currentReceiver, allocSym);
+						thisAllocValue = enclosingClass.isEnum() ? 0 : isConstructor ? 1 : 0;
 						fa = treeutils.makeBinary(methodDecl, JCTree.Tag.EQ, fa, treeutils.makeIntLiteral(methodDecl,
-								enclosingClass.isEnum() ? 0 : isConstructor ? 1 : 0));
+								thisAllocValue));
 						addStat(treeutils.makeAssume(methodDecl, Label.IMPLICIT_ASSUME, fa));
 						// FIXME - the above setting for enums very likely has to be fixed.
 					}
@@ -1496,6 +1531,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			this.classDecl = prevClass;
 			this.initialStatements = prevStats;
 			this.explicitThisId = savedExplicitThisId;
+			this.thisAllocValue = savedThisAllocValue;
 			//this.currentEnv.currentReceiver = savedThisExpr;
 			this.resultSym = savedResultSym;
 			this.resultExpr = savedResultExpr;
@@ -3607,8 +3643,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						if (!onlyComments(bl.stats) && !infer) {
 							if (contextIsStatic) {
 								staticStats.add(bl);
-							} else if (ctypeReceiver == null) {
-								// This can be because we are in a constructor
+							} else if (ctypeReceiver == null || isThisReceiver(ctypeReceiver)) {
+								// null can be because we are in a constructor; THIS is never null (#271)
 								staticStats.add(bl);
 							} else {
 								JCExpression ex = treeutils.makeNeqObject(pos.getPreferredPosition(), ctypeReceiver,
@@ -5412,6 +5448,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					JavaFileObject prev = log.useSource(scase.source());
 					try {
 						JCExpression preexpr = null;
+						boolean preTrue = true; // all requires clauses so far are literally true (#271)
+						boolean preFalse = false; // some requires clause is literally false (#271)
 						JCExpression diverges = null;
 						JmlSource divergesPosition = scase;
 						var clauses = scase.clauses;
@@ -5515,6 +5553,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										}
 									}
 									preexpr = clauseIds.get(clause);
+									preTrue = false; // not known here
 									continue; // Don't reevaluate if we have nested specs
 								}
 								boolean pv = checkAccessEnabled;
@@ -5549,6 +5588,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										if (traced) addTraceableComment(ex, clause.toString()); // only where evaluated
 										JCExpression convertedEx = convertJML(ex);
 										convertedEx = addImplicitConversion(ex, syms.booleanType, convertedEx);
+										preTrue &= treeutils.isTrueLit(convertedEx);
+										preFalse |= treeutils.isFalseLit(convertedEx);
 										addAssume(ex, Label.IMPLICIT_ASSUME,
 												treeutils.makeEquality(ex.pos, nextPreExpr, convertedEx));
 										// addStat(treeutils.makeAssignStat(ex.pos,nextPreExpr,convertedEx));
@@ -5599,6 +5640,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									preexpr == null ? treeutils.trueLit : preexpr);
 							dx.pos = scase.pos;
 							addStat(dx);
+							if (preFalse) addStat(comment(scase, "Precondition " + prename + " of this spec case is always false", null)); // (#271)
+							else if (preTrue) addStat(comment(scase, "Precondition " + prename + " of this spec case is always true", null));
 							preident = treeutils.makeIdent(scase.pos, dx.sym);
 							if (caseHeader != null) {
 								JCIdent key = treeutils.makeIdent(casePos.pos, dx.sym);
@@ -5608,7 +5651,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						}
 						//System.out.println("CALLER PUT " + preident + " " + scase + " " + scase.hashCode());
 						prelist.add(scase);
-						preconditions.put(scase, preident);
+						preconditions.put(scase, rac || !(preTrue || preFalse) ? preident : treeutils.makeBooleanLiteral(scase.pos, preTrue));
 						if (combinedPrecondition == null || preexpr == null) {
 							combinedPrecondition = preident;
 						} else {
@@ -5709,6 +5752,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				JavaFileObject prev = log.useSource(combinedPreconditionSource);
 				addAssume(combinedPrecondition, Label.PRECONDITION, combinedPrecondition);
 				log.useSource(prev);
+				// The precondition of a single spec case is assumed, so it guards nothing after this (#271)
+				if (!rac && combinedPrecondition instanceof JCIdent id) {
+					for (var e: preconditions.entrySet()) {
+						if (e.getValue() != combinedPrecondition) continue; // already literal true if its clauses are
+						e.setValue(treeutils.makeBooleanLiteral(id.pos, true));
+						addStat(comment(id, "Precondition " + id.name + " of the only spec case is always assumed true in the method body", null));
+					}
+				}
 			}
 
 			if (rac) {
@@ -5783,7 +5834,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             var parentMethodSym = info.parentMethodSymbol;
             var scase = info.specCase();
             var precondition = preconditions.get(scase);
-            JCIdent preid = preconditions.get(scase);
+            JCExpression preid = preconditions.get(scase);
             condition = preid;
             pushBlock();
             boolean anyClauses = false;
@@ -5811,7 +5862,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 currentEnv = currentEnv.popEnv();
                 JCBlock b = popBlock(scase);
                 if (anyClauses)
-                    addStat(M.at(scase).If(preid, b, null));
+                    addPreIfSimp(scase, preid, b);
                 int n = writeList.size();
                 boolean isPure = isPure(methodDecl.sym);
                 // FIXME - might be a constructor
@@ -6518,7 +6569,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			for (JmlSpecificationCase scase : denestedSpecs.cases) {
 				sawSomeSpecs = true;
 				if (!doSpecificationCase(methodDecl, methodDecl.sym, parentMethodSym, scase, false)) continue;
-				JCIdent preident = preconditions.get(scase);
+				JCExpression preident = preconditions.get(scase);
 				if (preident == null) continue; // This happens if the precondition contains unimplemented material. But might
 								// in other situations as well.
 				boolean sawSignalsOnly = false;
@@ -6548,8 +6599,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									utils.unexpectedException(t, "addPostConditions");
 								} finally {
 									JCBlock bl = popBlock(clause, ch);
-									JCStatement st = M.at(clause.pos).If(preident, bl, null);
-									addStat(st);
+									addPreIfSimp(clause, preident, bl);
 								}
 							}
 
@@ -9478,6 +9528,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		addStat(comment("Checking freshness " + obj));
 		//System.out.println("FRESH " + obj + " " + obj.type + " " + utils.isJavaOrJmlPrimitiveType(obj.type));
 		if (utils.isJavaOrJmlPrimitiveType(obj.type)) return null; // no test for primitive types
+		if (thisAllocValue != null && isThisReceiver(obj)) {
+		    // THIS.alloc__ has a known value: fresh in a constructor, not in a method (#271)
+		    return treeutils.makeBooleanLiteral(pos, thisAllocValue > freshnessReferenceCount);
+		}
 		//if (freshnessReferenceCount >= 0 && obj instanceof JCIdent id && (id.name == names._this || id.name == names._super || id.name.toString().equals(Strings.THIS))) return treeutils.makeBooleanLiteral(pos, false);
 		JCExpression allocCountExpr = M.at(pos).Select(obj, allocSym).setType(syms.intType);
 		JCExpression isfresh = treeutils.makeBinary(pos, JCTree.Tag.GT, allocCountExpr,
@@ -9944,11 +9998,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 Symbol sym = treeutils.getSym(s);
                 boolean isStatic = treeutils.isATypeTree(s);
                 var sel = convertJML(s);
-                if (!isStatic) {
-                    if (!utils.isJavaOrJmlPrimitiveType(sel.type)) {
-                        checkNDR(fa, condition, sel);
-                    }
-                }
+                // A null receiver denotes no locations, so it is not checked (#1257)
                 //System.out.println("STAT" + fa + " " + sym + " " + sym.getClass() + " " + isStatic);
 
                 if (isStatic) {
@@ -9973,9 +10023,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     boolean isTypeTree = treeutils.isATypeTree(sel);
                     boolean isStatic = isTypeTree || utils.isJMLStatic(v);
                     var cc = !isTypeTree ? convertJML(sel) : sel;
-                    if (!isTypeTree && !utils.isJavaOrJmlPrimitiveType(sel.type)) {
-                        checkNDR(fa, condition, cc);
-                    }
+                    // A null receiver denotes no locations, so it is not checked (#1257)
                     //var eold = makeOld(sel.pos, convertJML(sel), currentEnv.stateLabel);
                     var eold = isStatic ? null : newTempIfNeeded(cc);
                     sr = M.at(e.pos).JmlStoreRef(false, null, null, eold, null, v, e);
@@ -10587,8 +10635,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		if (mspecs != null)
 			for (JmlSpecificationCase specCase : mspecs.cases) {
 				// FIXME - visibility?
-				JCIdent pre = preconditions.get(specCase);
-				pre = pre == null ? null : treeutils.makeIdent(pre.pos, pre.sym); // a new id for the same symbol
+				JCExpression pre = preconditions.get(specCase);
+				if (pre instanceof JCIdent id) pre = treeutils.makeIdent(id.pos, id.sym); // a new id for the same symbol
 				for (JmlMethodClause mclause : specCase.clauses) {
 					try {
 						// We have to satisfy each callable clause individually
@@ -12516,7 +12564,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                             }
                         } finally {
                             var bl = popBlock(cs, check8);
-                            addStat(M.at(cs).If(pre, bl, null));
+                            addIfSimp(cs, pre, bl);
                             log.useSource(prev);
                         }
                     }
@@ -12709,7 +12757,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									}
 									JCBlock bl = popBlock(cs, check2); // Ending the assignable tests block
 									if (!bl.stats.isEmpty())
-										addStat(M.at(cs).If(pre, bl, null));
+										addIfSimp(cs, pre, bl);
 								}
 							} catch (Exception ee) {
 								Utils.conditionalPrintStack(ee);
@@ -13053,7 +13101,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 												JCBlock bl = popBlock(cs, check4);
 												//System.out.println("HAVOCBLOCK " + prex + " " + bl);
 												if (!bl.stats.isEmpty()) {
-													JCStatement st = M.at(cs.pos + 1).If(prex, bl, null);
+													JCStatement st = treeutils.isTrueLit(prex) ? bl : M.at(cs.pos + 1).If(prex, bl, null);
 													if (rac)
 														st = wrapRuntimeException(cs, st,
 																"JML undefined precondition while checking postconditions - exception thrown",
@@ -15359,7 +15407,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 * and also uses translatingJML to determine the assertion label to use.
 	 */
     protected void checkNDR(DiagnosticPosition pos, JCExpression condition, JCExpression expr) {
-        if (jmltypes.isJmlType(expr.type)) return;
+        if (jmltypes.isJmlType(expr.type) || isThisReceiver(expr)) return;
         JCExpression nonnull = treeutils.makeNotNull(expr.pos, expr);
         if (condition != null) nonnull = treeutils.makeImpliesSimp(nonnull, condition, nonnull);
         addJavaCheck(pos, nonnull, Label.POSSIBLY_NULL_DEREFERENCE, Label.UNDEFINED_NULL_DEREFERENCE,
@@ -15650,7 +15698,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                     //System.out.println("  CC " + ss + " :: " + convertedCondition + " " + emitAsserts);
                                     addStat(comment("  CC " + ss + " :: " + convertedCondition + " " + emitAsserts));
 									if (!emitAsserts) {
-										convertedCondition = treeutils.makeImplies(pos, precondition, convertedCondition);
+										convertedCondition = treeutils.makeImpliesSimp(pos, precondition, convertedCondition);
 										okCondition = treeutils.makeAndSimp(pos,  convertedCondition, okCondition);
 										popBlock(specCase);
 										//System.out.println("CONVERTED " + convertedCondition);
@@ -15667,13 +15715,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 											if (emitAsserts) addAssertZ(true, pos, primarySource, kindLabel, convertedCondition, lsexpr, specCase.sourcefile, null, lhsUnconverted);
 											//System.out.println("SS RES " + sst);
 											var bl = popBlock(specCase);
-											addStat(M.at(specCase).If(precondition, bl, null));
+											addPreIfSimp(specCase, precondition, bl);
 											//System.out.println("TEST " + precondition + " " + bl);
                                         } else {
                                             var bl = popBlock(specCase);
                                             //System.out.println("BLOCK-D " + precondition + " " + bl);
                                             // There might be some well-definedness checks, so we still include the block
-                                            addStat(M.at(specCase).If(precondition, bl, null));
+                                            addPreIfSimp(specCase, precondition, bl);
                                             addStat(comment(pos, "Assertion checking [D] if " + lhsUnconverted + " is in " + lsexpr + " <<< always true", specCase.sourcefile));                                            
                                         }
 									}
@@ -18131,6 +18179,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		// ,that,log.currentSourceFile());
 		// FIXME- what should we do if !split, in particular what if this comes from
 		// convertAssignable
+		if (treeutils.isTrueLit(cond)) return; // nothing to check (#271)
 		if (methodEnv.javaChecks && splitExpressions && localVariables.isEmpty()) {
 			ClassSymbol csym = attr.createClass(exception);
 			if (translatingJML) { // allow, forbid, ignore do not apply to JML
@@ -18590,7 +18639,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				} else if (!utils.isJavaOrJmlPrimitiveType(that.selected.type)) {
 					JCExpression nonnull = treeutils.trueLit;
 					if (!utils.isJavaOrJmlPrimitiveType(selected.type))
-						nonnull = treeutils.makeNotNull(that.pos, selected);
+						nonnull = makeNotNullSimp(that.pos, selected);
 					if (selected.toString().contains(Strings.newObjectVarString))
 						nonnull = treeutils.trueLit;
 
@@ -24369,7 +24418,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 var obj = convertJML(fa.selected);
                 //System.out.println("CONVERTLHS2-B " + e + " " + obj + " " + condition); Utils.dumpStack();
                 obj = newTempIfNeeded(obj);
-                checkNDR(e, condition, obj);
+                // A null receiver denotes no locations, so it is not checked (#1257)
                 if (fa.sym == null) {
                     return M.at(fa.pos).Select(obj, (Name)null).setType(e.type);
                 } else if (utils.isJMLStatic(fa.sym)) {
@@ -26290,8 +26339,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 
 			// Now go through each spec case for each overridden method and construct axioms
-			// for each ensures clause
-			for (Pair<MethodSymbol, Type> pair : overridden) {
+			// for each ensures clause; none for a method the SMT translation defines natively (#1248)
+			for (Pair<MethodSymbol, Type> pair : SMTTranslator.isNativeFpMethod(msym) ? java.util.List.<Pair<MethodSymbol, Type>>of() : overridden) {
 				MethodSymbol mpsym = pair.first;
 				Type classType = pair.second;
 				typevarMapping = typemapping(classType, mpsym, null, null);
@@ -26716,24 +26765,24 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			        result = ft == null ? ok : treeutils.makeOrSimp(smaller, ft, ok);
 			    }
 			} else {
+			    // fields
+			    JCExpression e = containsField(smaller, targetEnv, isSmallerConverted, sr.receiver, sr.field, sr.modelIndex, bigger);
 			    JCExpression ft = null;
-			    if (sr.receiver != null) {
-			        JCExpression nn = treeutils.makeNotNull(sr.receiver, sr.receiver); // FIXME - no sure why this is here
-			        ft = nn;
+			    if (sr.receiver != null && !treeutils.isTrueLit(e)) { // no freshness test needed if e is true (#271)
+			        // Without a freshness test (comparing with a callee's frame) there is no disjunct: a
+			        // 'recv != null' disjunct made every location with a non-null receiver contained (#1237)
 			        if (includeFreshTest) {
+			            JCExpression nn = makeNotNullSimp(sr.receiver.pos, sr.receiver);
 	                    ft = freshTest(smaller, sr.receiver, targetEnv.allocCount);
 			            //System.out.println("FT " + ft + " " + targetEnv.allocCount);
 			            if (ft != null) {
-			                ft = treeutils.makeImplies(sr.receiver, nn, ft);
+			                ft = treeutils.makeImpliesSimp(sr.receiver, nn, ft);
 			                ft = convertJML(ft); // Convert in current envirnment
 			            }
 			        }
 			    }
-
-			    // fields
-			    JCExpression e = containsField(smaller, targetEnv, isSmallerConverted, sr.receiver, sr.field, sr.modelIndex, bigger);
 			    //System.out.println("CFIELD " + ft + " " + e);
-			    result = ft == null ? e : treeutils.makeOr(smaller, ft, e);
+			    result = ft == null ? e : treeutils.makeOrSimp(smaller, ft, e);
 			}
 		} else {
 		    // ERROR
@@ -26987,7 +27036,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// not for the fields in it (#980)
 				if (field == sr.field || (field != null && !sr.noContents && isContainedIn(field, sr.field))) {
 					JCExpression ee = utils.isJMLStatic(field) ? treeutils.makeBooleanLiteral(pos, true)
-							: treeutils.makeEqObject(pos.getPreferredPosition(),
+							: makeEqObjectSimp(pos.getPreferredPosition(),
 									isSmallerConverted ? receiver : convertJML(receiver),
 											convertJML(sr.receiver, targetEnv));
 					// An indexed model field in the frame contains the same model field only at indices in its range
@@ -27012,9 +27061,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						var v = field;
 						{
 							if (sr.local == v) {
-								var ee = treeutils.makeEqObject(pos.getPreferredPosition(),
+								var ee = makeEqObjectSimp(pos.getPreferredPosition(),
 										isSmallerConverted ? receiver : convertJML(receiver), targetEnv.currentReceiver);
-								e = treeutils.makeAnd(pos, e, ee);
+								e = treeutils.makeAndSimp(pos.getPreferredPosition(), e, ee);
 							} else {
 								return treeutils.makeBooleanLiteral(pos, false);
 							}

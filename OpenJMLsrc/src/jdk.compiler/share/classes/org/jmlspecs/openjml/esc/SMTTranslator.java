@@ -961,13 +961,6 @@ public class SMTTranslator extends JmlTreeScanner {
             startCommands.add(command(smt,"(set-option :AUTO_CONFIG " + JmlOption.z3Setting(context, "autoconf") + ")"));
             startCommands.add(command(smt,"(set-option :smt.MBQI " + JmlOption.z3Setting(context, "mbqi") + ")"));
         }
-        String strseed = JmlOption.SEED.value(context);
-        if (strseed != null && !strseed.isEmpty()) try {
-            int seed = Integer.parseInt(strseed);
-            if (seed != 0) startCommands.add(command(smt,"(set-option :random-seed " + seed + ")"));
-        } catch (NumberFormatException e) {
-            utils.warning("jml.message","Expected an integer for a seed: " + strseed);
-        }
 
         // add background statements
         // declare the sorts we use to model Java+JML
@@ -3521,13 +3514,20 @@ public class SMTTranslator extends JmlTreeScanner {
      * axioms, made exact, overwhelm the solver. */
     protected Symbol fpCallee(Symbol sym, List<IExpr> args) {
         Symbol.MethodSymbol orig = treeutils.calleeOriginals.get(sym);
-        if (orig == null || orig.params().size() != args.size()) return sym;
-        String owner = orig.owner.getQualifiedName().toString();
-        if (!owner.equals("java.lang.Float") && !owner.equals("java.lang.Double")) return sym;
-        return switch (orig.name.toString()) {
+        if (orig == null || orig.params().size() != args.size() || !isNativeFpMethod(orig)) return sym;
+        return orig;
+    }
+
+    /** Whether m is one of the static classification predicates or raw-bits methods of Float or Double, which are
+     * translated natively (fpPredicate, FpRealModel.method), so their specs make no axioms (#1248) */
+    public static boolean isNativeFpMethod(Symbol.MethodSymbol m) {
+        if (!m.isStatic()) return false;
+        String owner = m.owner.getQualifiedName().toString();
+        if (!owner.equals("java.lang.Float") && !owner.equals("java.lang.Double")) return false;
+        return switch (m.name.toString()) {
             case "isNaN", "isInfinite", "isFinite", "isPositiveZero", "isNegativeZero",
-                 "floatToRawIntBits", "doubleToRawLongBits" -> orig;
-            default -> sym;
+                 "floatToRawIntBits", "doubleToRawLongBits" -> true;
+            default -> false;
         };
     }
 
@@ -4058,7 +4058,8 @@ public class SMTTranslator extends JmlTreeScanner {
         result = sym;
     }
     
-    Set<ISymbol> functionSymbols = new HashSet<ISymbol>();
+    // Insertion order, so that the distinct assertion is the same in every run (#1238)
+    Set<ISymbol> functionSymbols = new LinkedHashSet<ISymbol>();
     
     @Override 
     public void visitLambda(JCTree.JCLambda that) {

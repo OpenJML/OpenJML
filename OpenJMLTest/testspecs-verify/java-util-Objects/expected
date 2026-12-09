@@ -29,4 +29,6 @@ Completed proof of java.util.Objects.<T>requireNonNullElseGet(@Nullable T,java.u
 Starting proof of java.util.Objects.<T>requireNonNull(@Nullable T,java.util.function.@Nullable Supplier<String>) with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.util.Objects.<T>requireNonNull(@Nullable T,java.util.function.@Nullable Supplier<String>) with prover !!!! - no warnings
+Starting proof of java.util.Objects.isEqualTo(@Nullable Object,@Nullable Object) with prover !!!!
+Completed proof of java.util.Objects.isEqualTo(@Nullable Object,@Nullable Object) with prover !!!! - no warnings
 Completed proving methods in java.util.Objects

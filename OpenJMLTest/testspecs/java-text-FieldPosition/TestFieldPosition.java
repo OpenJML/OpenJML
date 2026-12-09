@@ -32,11 +32,14 @@ public class TestFieldPosition {
     public static void equality() {
         FieldPosition p = new FieldPosition(2);
         FieldPosition q = new FieldPosition(2);
-        //@ check p.equals(q);
+        boolean e = p.equals(q); // equals is not pure (#8)
+        //@ check e;
         //@ check p.hashCode() == (2 << 24);
         q.setEndIndex(1);
-        //@ check !p.equals(q);
-        //@ check !p.equals("x");
+        e = p.equals(q);
+        //@ check !e;
+        e = p.equals("x");
+        //@ check !e;
     }
 
     public static void wrong_construct() {

@@ -146,7 +146,7 @@ public /*@ nullable_by_default @*/ class BinaryTree {
     }
 
     /*@ requires a <= b;
-      @ ensures Set.of(\result).equals(this.keySet().subSet(a,false,b,false));
+      @ ensures Set.of(\result).isEqualTo(this.keySet().subSet(a,false,b,false));
         pure */
     public int[] between(int a, int b) {
         return btw(root, a, b);
@@ -157,7 +157,7 @@ public /*@ nullable_by_default @*/ class BinaryTree {
         return Node.ks(n).subSet(a,false,b,false).toArray(new Integer[0]);
     }
     /*@ requires a <= b;
-      @ ensures Set.of(\result).equals(Node.ks(n).subSet(a,false,b,false));
+      @ ensures Set.of(\result).isEqualTo(Node.ks(n).subSet(a,false,b,false));
         spec_pure @*/
     int[] btw(Node n, int a, int b) {
         if (n == null) return new int[0];

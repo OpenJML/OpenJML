@@ -24,6 +24,34 @@ public class escfp extends EscBase {
         return "--no-fpreal";
     }
 
+    @Test
+    public void gitbug1248_nativeAxioms() throws Exception {
+        // The classification and raw-bits methods of Float and Double are translated natively, so their specs must
+        // not also become axioms: those restate the native definitions with the native predicate as the trigger
+        var dir = java.nio.file.Files.createTempDirectory("gitbug1248");
+        addOptions("--method=m", "--smt", dir + "/m.smt2");
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  public void m(double a, float f) {
+                    boolean b = Double.isNaN(a) || Double.isInfinite(a) || Double.isFinite(a) || Float.isNaN(f);
+                    long k = Double.doubleToRawLongBits(a);
+                    //@ assert false;
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (Assert) in method m", 9
+                );
+        var trigger = java.util.regex.Pattern.compile(
+                ":pattern \\(\\((\\|#fpIs|fp\\.is|not \\(or \\(fp\\.is|\\|#doubleBits#\\||\\|#floatBits#\\||\\|#fpRaw)");
+        for (String line: java.nio.file.Files.readAllLines(dir.resolve("m.smt2"))) {
+            if (line.contains("(define-fun BL_")) {
+                Assert.assertFalse("axiom triggered by a native predicate: " + line, trigger.matcher(line).find());
+            }
+        }
+    }
+
     // Arithmetic computations
 
     @Test

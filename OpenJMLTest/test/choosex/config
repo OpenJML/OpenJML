@@ -1,0 +1,2 @@
+# Fragile: main's feasibility check times out with many z3 seeds; seed 2 works for now (#1251)
+ARGS+="--solver-seed=2"

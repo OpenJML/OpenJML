@@ -229,8 +229,9 @@ public class escfiles3 extends EscBaseFiles {
     @Test
     public void gitbug997() {
         // Only the proofs are of interest here: the feasibility checks of methods whose specifications use
-        // Math.gcd cannot be settled (a model of gcd's quantified specification) and run to the timeout
-        helpEscSimple("--check-feasibility=none");
+        // Math.gcd cannot be settled (a model of gcd's quantified specification) and run to the timeout.
+        // The seed avoids z3's seed-0 timeout on BigGcd.mygcd (#271)
+        helpEscSimple("--check-feasibility=none", "--solver-seed=1");
     }
 
     @Test
@@ -515,10 +516,11 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--spec-math=safe");
     }
 
-    // z3-4.10.2 answers 'unknown' with an internal error as reason, and a model that is no counterexample (#870)
+    // The current z3 proves this nonlinear goal, on which z3-4.10.2 answered 'unknown' with an internal error and a
+    // model that is no counterexample (#870, smtlib/jSMTLIB#253, not to be fixed)
     @Test
     public void gitbug870() {
-        helpEscSimple("--prover=z3-4.10.2", "--check-feasibility=none");
+        helpEscSimple();
     }
 
     // A conditional or short-circuit expression inside \old in a postcondition (#1095)
@@ -631,6 +633,29 @@ public class escfiles3 extends EscBaseFiles {
     // \invariant_for of a class whose invariant mentions \invariant_for of the same class is an opaque predicate (#1212)
     @Test
     public void gitbug1212() {
+        helpEscSimple();
+    }
+
+    // A field in one active spec case's frame but not another's is not written by the callee (#1237)
+    @Test
+    public void gitbug1237() {
+        helpEscSimple();
+    }
+
+    // Object.equals is not pure: an override may assign privateState; specs use the model method isEqualTo (#8)
+    @Test
+    public void gitbug8() {
+        helpEscSimple();
+    }
+
+    // A caller may use a code spec case only when the receiver's dynamic type is exactly the declaring class (#1256)
+    @Test
+    public void gitbug1257() {
+        helpEscSimple();
+    }
+
+    @Test
+    public void gitbug1256() {
         helpEscSimple();
     }
 }

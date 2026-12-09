@@ -13,6 +13,27 @@ import org.openjml.runners.ParameterizedWithNames;
 @RunWith(ParameterizedWithNames.class)
 public class escnew3 extends EscBase {
 
+    @Test
+    public void gitbug1240_seed() throws Exception {
+        // --solver-seed goes to jSMTLIB's configuration, which sends each solver its own seed option (z3 ignores the
+        // standard :random-seed); the --smt file records it in a comment, taken from that configuration
+        var dir = java.nio.file.Files.createTempDirectory("gitbug1240");
+        addOptions("--method=m", "--solver-seed=7", "--smt", dir + "/m.smt2");
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  public void m(int i) {
+                    //@ assert i == i;
+                  }
+                }
+                """
+                );
+        String smt = java.nio.file.Files.readString(dir.resolve("m.smt2"));
+        Assert.assertTrue("no seed comment in:\n" + smt, smt.contains("; Solver seed 7 (--solver-seed)"));
+        Assert.assertFalse("seed sent as a script command", smt.contains(":random-seed"));
+    }
+
     // Test well-definedness within the implicit old
     @Test @Ignore // Times out
     public void testNonNullElements3() {
@@ -2441,6 +2462,33 @@ public class escnew3 extends EscBase {
                 """
                 ,"/tt/TestJava.java:17: verify: The prover cannot establish an assertion (Assert) in method m", 9
                 );
+    }
+
+    @Test
+    public void gitbug1238_axiomOrder() throws Exception {
+        // The per-class axioms (here the static constants of the classes m uses) must come out in the same order
+        // in every run, so that the SMT script and the solver's behavior are reproducible
+        var dir = java.nio.file.Files.createTempDirectory("gitbug1238");
+        String first = null;
+        for (int k = 0; k < 4; k++) {
+            if (k > 0) reset();
+            addOptions("--method=m", "--smt", dir + "/run" + k + ".smt2");
+            helpEsc("tt.TestJava",
+                    """
+                    package tt;
+                    public class TestJava {
+                      public void m() {
+                        int i = Integer.MAX_VALUE; long j = Long.MAX_VALUE; short s = Short.MAX_VALUE; byte b = Byte.MAX_VALUE;
+                        char c = Character.MAX_VALUE; double d = Double.MAX_VALUE; float f = Float.MAX_VALUE;
+                        double e = Math.PI; double g = StrictMath.E;
+                      }
+                    }
+                    """
+                    );
+            String smt = java.nio.file.Files.readString(dir.resolve("run" + k + ".smt2"));
+            if (first == null) first = smt;
+            else Assert.assertEquals("SMT script of run " + k + " differs from that of run 0", first, smt);
+        }
     }
 
 }
