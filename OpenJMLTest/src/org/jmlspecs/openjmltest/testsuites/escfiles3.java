@@ -516,8 +516,10 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--spec-math=safe");
     }
 
-    // z3-4.10.2 answers 'unknown' with an internal error as reason, and a model that is no counterexample (#870)
-    @Test
+    // z3-4.10.2 answers 'unknown' with an internal error as reason, and a model that is no counterexample (#870).
+    // Kept for reference as a repro of that old-solver bug (smtlib/jSMTLIB#253, not to be fixed); since #271 the
+    // proof no longer triggers it. The 'prover gave up' report is still covered by enums2 and smtstringsCvc5Array.
+    @Test @Ignore
     public void gitbug870() {
         helpEscSimple("--prover=z3-4.10.2", "--check-feasibility=none");
     }
