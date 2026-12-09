@@ -26748,9 +26748,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			    JCExpression e = containsField(smaller, targetEnv, isSmallerConverted, sr.receiver, sr.field, sr.modelIndex, bigger);
 			    JCExpression ft = null;
 			    if (sr.receiver != null && !treeutils.isTrueLit(e)) { // no freshness test needed if e is true (#271)
-			        JCExpression nn = makeNotNullSimp(sr.receiver.pos, sr.receiver); // FIXME - no sure why this is here
-			        ft = nn;
+			        // Without a freshness test (comparing with a callee's frame) there is no disjunct: a
+			        // 'recv != null' disjunct made every location with a non-null receiver contained (#1237)
 			        if (includeFreshTest) {
+			            JCExpression nn = makeNotNullSimp(sr.receiver.pos, sr.receiver);
 	                    ft = freshTest(smaller, sr.receiver, targetEnv.allocCount);
 			            //System.out.println("FT " + ft + " " + targetEnv.allocCount);
 			            if (ft != null) {

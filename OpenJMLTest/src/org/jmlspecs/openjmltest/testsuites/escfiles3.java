@@ -633,4 +633,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1212() {
         helpEscSimple();
     }
+
+    // A field in one active spec case's frame but not another's is not written by the callee (#1237)
+    @Test
+    public void gitbug1237() {
+        helpEscSimple();
+    }
 }

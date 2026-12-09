@@ -961,13 +961,6 @@ public class SMTTranslator extends JmlTreeScanner {
             startCommands.add(command(smt,"(set-option :AUTO_CONFIG " + JmlOption.z3Setting(context, "autoconf") + ")"));
             startCommands.add(command(smt,"(set-option :smt.MBQI " + JmlOption.z3Setting(context, "mbqi") + ")"));
         }
-        String strseed = JmlOption.SEED.value(context);
-        if (strseed != null && !strseed.isEmpty()) try {
-            int seed = Integer.parseInt(strseed);
-            if (seed != 0) startCommands.add(command(smt,"(set-option :random-seed " + seed + ")"));
-        } catch (NumberFormatException e) {
-            utils.warning("jml.message","Expected an integer for a seed: " + strseed);
-        }
 
         // add background statements
         // declare the sorts we use to model Java+JML
