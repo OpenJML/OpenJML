@@ -41,31 +41,31 @@ test/escTraceLoops/trace.java:207: 	//@ loop_invariant j == \count && 0 <= \coun
 			VALUE: 0 <= \count	 === true
 			VALUE: j == \count && 0 <= \count	 === true
 			VALUE: \count	 === 0
-			VALUE: a.length	 === 2
+			VALUE: a.length	 === 2147483647
 			VALUE: \count <= a.length	 === true
 			VALUE: j == \count && 0 <= \count && \count <= a.length	 === true
 test/escTraceLoops/trace.java:207: 	UndefinedNullDeReference assertion: !(a != null) || a != null
 test/escTraceLoops/trace.java:207: 	LoopInvariantBeforeLoop assertion: `conditionalResult_9
 test/escTraceLoops/trace.java:207: 	//@ loop_invariant j == \count && 0 <= \count && \count <= a.length;
-			VALUE: j	 === 1
-			VALUE: \count	 === 1
+			VALUE: j	 === 2147483646
+			VALUE: \count	 === 2147483646
 			VALUE: j == \count	 === true
 			VALUE: 0	 === 0
-			VALUE: \count	 === 1
+			VALUE: \count	 === 2147483646
 			VALUE: 0 <= \count	 === true
 			VALUE: j == \count && 0 <= \count	 === true
-			VALUE: \count	 === 1
-			VALUE: a.length	 === 2
+			VALUE: \count	 === 2147483646
+			VALUE: a.length	 === 2147483647
 			VALUE: \count <= a.length	 === true
 			VALUE: j == \count && 0 <= \count && \count <= a.length	 === true
 test/escTraceLoops/trace.java:207: 	UndefinedNullDeReference assertion: !(a != null) || a != null
 test/escTraceLoops/trace.java:208: 	//@ loop_decreases -j;
-			VALUE: j	 === 1
-			VALUE: -j	 === (- 1)
-				Initial value of Loop Decreases expression = (- 1)
+			VALUE: j	 === 2147483646
+			VALUE: -j	 === (- 2147483646)
+				Initial value of Loop Decreases expression = (- 2147483646)
 test/escTraceLoops/trace.java:209: 	Loop test
-			VALUE: \count	 === 1
-			VALUE: _JML__tmp`5	 === 2
+			VALUE: \count	 === 2147483646
+			VALUE: _JML__tmp`5	 === 2147483647
 			VALUE: \count < _JML__tmp`5	 === true
 test/escTraceLoops/trace.java:1: 	LoopDecreasesNonNegative assertion: 0 <= _JML__tmp`20
 test/escTraceLoops/trace.java:208: Invalid assertion (LoopDecreasesNonNegative)

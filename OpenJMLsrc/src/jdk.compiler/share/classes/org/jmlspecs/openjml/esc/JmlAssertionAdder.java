@@ -6633,7 +6633,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									}
 
 									ex = convertClauseExpression(clause, ex, preident);
-									ex = treeutils.makeImpliesSimp(clause, preident, ex);
+									ex = treeutils.makeImplies(clause, preident, ex);
 									addAssert(methodDecl, Label.SIGNALS, ex, clause, clause.sourcefile);
 								} finally {
 									JCBlock block = popBlock(clause, ch);
@@ -6667,7 +6667,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 													.setType(syms.booleanType);
 											condd = treeutils.makeOr(clause.pos, condd, tc);
 										}
-										condd = treeutils.makeImpliesSimp(clause, preident, condd);
+										condd = treeutils.makeImplies(clause, preident, condd);
 										JCExpression extype = treeutils.makeType(clause.pos, syms.exceptionType);
 										JCExpression isExcType = M.at(clause.pos).TypeTest(exceptionId, extype)
 												.setType(syms.booleanType);
@@ -6701,7 +6701,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										// addTraceableComment(ex,clause.toString());
 										convertClauseExpression(clause, ex, preident);
 										convertClauseExpression(clause, pred, preident);
-										ex = treeutils.makeImpliesSimp(clause, preident, ex);
+										ex = treeutils.makeImplies(clause, preident, ex);
 										// addAssert(methodDecl,Label.SIGNALS,ex,currentStatements,clause,clause.sourcefile);
 									} finally {
 										popBlock(clause, ch);

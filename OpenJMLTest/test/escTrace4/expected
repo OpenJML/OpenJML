@@ -3,6 +3,28 @@ Skipping proof of trace.trace() (Skipping trace.trace because it does not match 
 Skipping proof of trace.mm(int,boolean) (Skipping trace.mm because it does not match m)
 Skipping proof of trace.mmm(int) (Skipping trace.mmm because it does not match m)
 Starting proof of trace.m(int) with prover !!!!
+test/escTrace4/trace.java:16: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method m: overflow in int sum
+        mm(k+k,k==0);
+            ^
+
+TRACE of trace.m(int)
+test/escTrace4/trace.java:12: 	Specification case: precondition true
+test/escTrace4/trace.java:12: 	requires true; 
+			VALUE: true	 === true
+test/escTrace4/trace.java:15: 	int j = 0
+			VALUE: 0	 === 0
+			VALUE: j	 === 0
+test/escTrace4/trace.java:16: 	mm(k + k, k == 0)
+			VALUE: k	 === 1073741824
+			VALUE: k	 === 1073741824
+			VALUE: k + k	 === (- 2147483648)
+			VALUE: k	 === 1073741824
+			VALUE: 0	 === 0
+			VALUE: k == 0	 === false
+test/escTrace4/trace.java:16: 	ArithmeticOperationRange assertion: _JML__tmp`5 || (!(0 < _JML__tmp`2 && 0 < _JML__tmp`3) || _JML__tmp`2 <= 2147483647 - _JML__tmp`3)
+			VALUE: !(0 < _JML__tmp`2 && 0 < _JML__tmp`3) || _JML__tmp`2 <= 2147483647 - _JML__tmp`3	 === false
+test/escTrace4/trace.java:16: Invalid assertion (ArithmeticOperationRange)
+
 test/escTrace4/trace.java:16: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method m: underflow in int sum
         mm(k+k,k==0);
             ^
@@ -27,28 +49,6 @@ test/escTrace4/trace.java:16: 	ArithmeticOperationRange assertion: _JML__tmp`7 |
 			VALUE: !(_JML__tmp`2 < 0 && _JML__tmp`3 < 0) || -2147483648 - _JML__tmp`3 <= _JML__tmp`2	 === false
 test/escTrace4/trace.java:16: Invalid assertion (ArithmeticOperationRange)
 
-test/escTrace4/trace.java:16: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method m: overflow in int sum
-        mm(k+k,k==0);
-            ^
-
-TRACE of trace.m(int)
-test/escTrace4/trace.java:12: 	Specification case: precondition true
-test/escTrace4/trace.java:12: 	requires true; 
-			VALUE: true	 === true
-test/escTrace4/trace.java:15: 	int j = 0
-			VALUE: 0	 === 0
-			VALUE: j	 === 0
-test/escTrace4/trace.java:16: 	mm(k + k, k == 0)
-			VALUE: k	 === 1073741824
-			VALUE: k	 === 1073741824
-			VALUE: k + k	 === (- 2147483648)
-			VALUE: k	 === 1073741824
-			VALUE: 0	 === 0
-			VALUE: k == 0	 === false
-test/escTrace4/trace.java:16: 	ArithmeticOperationRange assertion: _JML__tmp`5 || (!(0 < _JML__tmp`2 && 0 < _JML__tmp`3) || _JML__tmp`2 <= 2147483647 - _JML__tmp`3)
-			VALUE: !(0 < _JML__tmp`2 && 0 < _JML__tmp`3) || _JML__tmp`2 <= 2147483647 - _JML__tmp`3	 === false
-test/escTrace4/trace.java:16: Invalid assertion (ArithmeticOperationRange)
-
 test/escTrace4/trace.java:19: verify: The prover cannot establish an assertion (Postcondition: test/escTrace4/trace.java:13:) in method m
         return 0;
         ^
@@ -64,16 +64,16 @@ test/escTrace4/trace.java:15: 	int j = 0
 			VALUE: 0	 === 0
 			VALUE: j	 === 0
 test/escTrace4/trace.java:16: 	mm(k + k, k == 0)
-			VALUE: k	 === 1073741823
-			VALUE: k	 === 1073741823
+			VALUE: k	 === (- 1073741825)
+			VALUE: k	 === (- 1073741825)
 			VALUE: k + k	 === 2147483646
-			VALUE: k	 === 1073741823
+			VALUE: k	 === (- 1073741825)
 			VALUE: 0	 === 0
 			VALUE: k == 0	 === false
 test/escTrace4/trace.java:16: 	ArithmeticOperationRange assertion: _JML__tmp`5 || (!(0 < _JML__tmp`2 && 0 < _JML__tmp`3) || _JML__tmp`2 <= 2147483647 - _JML__tmp`3)
 			VALUE: !(0 < _JML__tmp`2 && 0 < _JML__tmp`3) || _JML__tmp`2 <= 2147483647 - _JML__tmp`3	 === true
 test/escTrace4/trace.java:16: 	ArithmeticOperationRange assertion: _JML__tmp`7 || (!(_JML__tmp`2 < 0 && _JML__tmp`3 < 0) || -2147483648 - _JML__tmp`3 <= _JML__tmp`2)
-			VALUE: !(_JML__tmp`2 < 0 && _JML__tmp`3 < 0) || -2147483648 - _JML__tmp`3 <= _JML__tmp`2	 === true
+			VALUE: !(_JML__tmp`2 < 0 && _JML__tmp`3 < 0) || -2147483648 - _JML__tmp`3 <= _JML__tmp`2	 === false
 test/escTrace4/trace.java:1: 	requires true; 
 			VALUE: true	 === true
 test/escTrace4/trace.java:1: 	Precondition assertion: _$CPRE__1
