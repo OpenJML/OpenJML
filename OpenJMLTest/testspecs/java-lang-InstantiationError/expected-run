@@ -1,0 +1,28 @@
+OUT:
+testspecs/java-lang-InstantiationError/TestInstantiationError.java:39: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/java-lang-InstantiationError/TestInstantiationError.java:40: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-InstantiationError/TestInstantiationError.java:43: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-InstantiationError/TestInstantiationError.java:50: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-lang-InstantiationError/TestInstantiationError.java:51: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-InstantiationError/TestInstantiationError.java:54: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-InstantiationError/TestInstantiationError.java:56: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-InstantiationError/TestInstantiationError.java:57: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+DONE
+
+ERR:

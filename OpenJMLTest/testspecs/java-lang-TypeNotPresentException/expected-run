@@ -1,0 +1,28 @@
+OUT:
+testspecs/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:34: verify: JML assertion is false
+        //@ check e0.typeName() != "T";
+            ^
+testspecs/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:35: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:36: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:40: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:42: verify: JML assertion is false
+        //@ check e1.typeName() != null;
+            ^
+testspecs/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:43: verify: JML assertion is false
+        //@ check e1.getMessage() == null;
+            ^
+testspecs/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:44: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:47: verify: JML assertion is false
+        //@ check !(thrown & e1.getCause() == null);
+            ^
+DONE
+
+ERR:

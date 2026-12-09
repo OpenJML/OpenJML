@@ -1,5 +1,8 @@
 Proving methods in TestTimer
 Proving methods in TestTimer.Task
+Starting proof of TestTimer.Task.Task() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTimer.Task.Task() with prover !!!! - no warnings
 Starting proof of TestTimer.Task.run() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestTimer.Task.run() with prover !!!! - no warnings

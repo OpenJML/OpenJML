@@ -9,7 +9,7 @@ public class TestEventListenerProxy {
         public Listener() {}
     }
 
-    static class Proxy extends EventListenerProxy<Listener> {
+    static class Proxy extends EventListenerProxy</*@ nullable */ Listener> {
         //@ public normal_behavior
         //@   ensures getListener() == l;
         //@ pure

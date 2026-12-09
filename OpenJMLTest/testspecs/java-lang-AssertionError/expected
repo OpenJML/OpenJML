@@ -1,0 +1,162 @@
+Proving methods in TestAssertionError
+Starting proof of TestAssertionError.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAssertionError.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestAssertionError.construct_boolean() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAssertionError.construct_boolean() with prover !!!! - no warnings
+Starting proof of TestAssertionError.construct_char() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAssertionError.construct_char() with prover !!!! - no warnings
+Starting proof of TestAssertionError.construct_int() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAssertionError.construct_int() with prover !!!! - no warnings
+Starting proof of TestAssertionError.construct_long() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAssertionError.construct_long() with prover !!!! - no warnings
+Starting proof of TestAssertionError.construct_float() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAssertionError.construct_float() with prover !!!! - no warnings
+Starting proof of TestAssertionError.construct_double() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAssertionError.construct_double() with prover !!!! - no warnings
+Starting proof of TestAssertionError.construct_String_Throwable() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAssertionError.construct_String_Throwable() with prover !!!! - no warnings
+Starting proof of TestAssertionError.construct_Object() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAssertionError.construct_Object() with prover !!!! - no warnings
+Starting proof of TestAssertionError.wrong_construct_noargs() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check e0.getMessage() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestAssertionError.wrong_construct_noargs() with prover !!!! - with warnings
+Starting proof of TestAssertionError.wrong_construct_boolean() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_boolean
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_boolean
+        //@ check e0.getMessage() == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_boolean
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestAssertionError.wrong_construct_boolean() with prover !!!! - with warnings
+Starting proof of TestAssertionError.wrong_construct_char() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:162: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:161: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char
+        //@ check e0.getMessage() == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestAssertionError.wrong_construct_char() with prover !!!! - with warnings
+Starting proof of TestAssertionError.wrong_construct_int() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:172: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:171: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
+        //@ check e0.getMessage() == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:175: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestAssertionError.wrong_construct_int() with prover !!!! - with warnings
+Starting proof of TestAssertionError.wrong_construct_long() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_long
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:181: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_long
+        //@ check e0.getMessage() == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:185: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_long
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestAssertionError.wrong_construct_long() with prover !!!! - with warnings
+Starting proof of TestAssertionError.wrong_construct_float() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:192: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_float
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:191: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_float
+        //@ check e0.getMessage() == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:195: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_float
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestAssertionError.wrong_construct_float() with prover !!!! - with warnings
+Starting proof of TestAssertionError.wrong_construct_double() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:202: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_double
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_double
+        //@ check e0.getMessage() == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:205: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_double
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestAssertionError.wrong_construct_double() with prover !!!! - with warnings
+Starting proof of TestAssertionError.wrong_construct_String_Throwable() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:213: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e0.getCause() != c;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:212: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e0.getMessage() != "m";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:216: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:219: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e1.getCause() != c;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:222: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e2.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:221: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e2.getMessage() != "m";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:218: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e1.getMessage() != null;
+            ^
+Completed proof of TestAssertionError.wrong_construct_String_Throwable() with prover !!!! - with warnings
+Starting proof of TestAssertionError.wrong_construct_Object() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:229: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Object
+        //@ check e0.getMessage() != "m";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:230: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Object
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:233: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Object
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:235: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Object
+        //@ check e1.getMessage() == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:236: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Object
+        //@ check e1.getCause() != c;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:239: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Object
+        //@ check !(thrown & e1.getCause() == c);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:241: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Object
+        //@ check e2.getMessage() == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:242: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Object
+        //@ check e2.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:244: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Object
+        //@ check e3.getMessage() == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:245: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Object
+        //@ check e3.getCause() != null;
+            ^
+Completed proof of TestAssertionError.wrong_construct_Object() with prover !!!! - with warnings
+Completed proving methods in TestAssertionError
+38 verification failures

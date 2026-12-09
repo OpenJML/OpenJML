@@ -1,0 +1,86 @@
+Proving methods in TestBootstrapMethodError
+Starting proof of TestBootstrapMethodError.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBootstrapMethodError.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestBootstrapMethodError.construct_String() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBootstrapMethodError.construct_String() with prover !!!! - no warnings
+Starting proof of TestBootstrapMethodError.construct_String_Throwable() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBootstrapMethodError.construct_String_Throwable() with prover !!!! - no warnings
+Starting proof of TestBootstrapMethodError.construct_Throwable() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBootstrapMethodError.construct_Throwable() with prover !!!! - no warnings
+Starting proof of TestBootstrapMethodError.wrong_construct_noargs() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check e0.getMessage() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestBootstrapMethodError.wrong_construct_noargs() with prover !!!! - with warnings
+Starting proof of TestBootstrapMethodError.wrong_construct_String() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getMessage() != "m";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e1.getMessage() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e1.getCause() != null;
+            ^
+Completed proof of TestBootstrapMethodError.wrong_construct_String() with prover !!!! - with warnings
+Starting proof of TestBootstrapMethodError.wrong_construct_String_Throwable() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e0.getCause() != c;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e0.getMessage() != "m";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e1.getMessage() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e1.getCause() != c;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e2.getMessage() != "m";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:113: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e2.getCause() != null;
+            ^
+Completed proof of TestBootstrapMethodError.wrong_construct_String_Throwable() with prover !!!! - with warnings
+Starting proof of TestBootstrapMethodError.wrong_construct_Throwable() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check e0.getMessage() == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:121: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check e0.getCause() != c;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check e1.getMessage() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check e1.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check !(thrown & e1.getCause() == null);
+            ^
+Completed proof of TestBootstrapMethodError.wrong_construct_Throwable() with prover !!!! - with warnings
+Completed proving methods in TestBootstrapMethodError
+21 verification failures

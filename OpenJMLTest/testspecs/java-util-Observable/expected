@@ -1,10 +1,16 @@
 Proving methods in TestObservable
 Proving methods in TestObservable.Subject
+Starting proof of TestObservable.Subject.Subject() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObservable.Subject.Subject() with prover !!!! - no warnings
 Starting proof of TestObservable.Subject.change() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestObservable.Subject.change() with prover !!!! - no warnings
 Completed proving methods in TestObservable.Subject
 Proving methods in TestObservable.Watcher
+Starting proof of TestObservable.Watcher.Watcher() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObservable.Watcher.Watcher() with prover !!!! - no warnings
 Starting proof of TestObservable.Watcher.update(java.util.Observable,Object) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestObservable.Watcher.update(java.util.Observable,Object) with prover !!!! - no warnings

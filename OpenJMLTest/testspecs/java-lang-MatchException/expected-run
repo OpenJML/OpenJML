@@ -1,0 +1,25 @@
+OUT:
+testspecs/java-lang-MatchException/TestMatchException.java:32: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-lang-MatchException/TestMatchException.java:33: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/java-lang-MatchException/TestMatchException.java:36: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/java-lang-MatchException/TestMatchException.java:38: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-MatchException/TestMatchException.java:39: verify: JML assertion is false
+        //@ check e1.getCause() != c;
+            ^
+testspecs/java-lang-MatchException/TestMatchException.java:41: verify: JML assertion is false
+        //@ check e2.getMessage() != "m";
+            ^
+testspecs/java-lang-MatchException/TestMatchException.java:42: verify: JML assertion is false
+        //@ check e2.getCause() != null;
+            ^
+DONE
+
+ERR:

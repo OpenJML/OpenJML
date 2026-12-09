@@ -1,0 +1,34 @@
+OUT:
+testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:50: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:51: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:54: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:61: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:64: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:70: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:71: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:74: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:76: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:77: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+DONE
+
+ERR:

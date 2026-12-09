@@ -1,7 +1,13 @@
 Proving methods in TestEventListenerProxy
 Proving methods in TestEventListenerProxy.Listener
+Starting proof of TestEventListenerProxy.Listener.Listener() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEventListenerProxy.Listener.Listener() with prover !!!! - no warnings
 Completed proving methods in TestEventListenerProxy.Listener
 Proving methods in TestEventListenerProxy.Proxy
+Starting proof of TestEventListenerProxy.Proxy.Proxy(TestEventListenerProxy.@Nullable Listener) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestEventListenerProxy.Proxy.Proxy(TestEventListenerProxy.@Nullable Listener) with prover !!!! - no warnings
 Completed proving methods in TestEventListenerProxy.Proxy
 Starting proof of TestEventListenerProxy.listener() with prover !!!!
 Feasibility check - at implicit return : OK
