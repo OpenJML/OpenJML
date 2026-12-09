@@ -1,3 +1,5 @@
 --method=.*Long\.(compare|compareUnsigned|hashCode|sum|max|min|signum|bitCount|highestOneBit|lowestOneBit|numberOfLeadingZeros|numberOfTrailingZeros|rotateLeft|rotateRight|reverse|reverseBytes)\(long.*
 --no-show-skipped
 --timeout=300
+# Fragile: numberOfTrailingZeros's feasibility check times out with some z3 seeds; seed 2 works for now (#1251)
+--solver-seed=2
