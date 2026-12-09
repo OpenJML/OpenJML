@@ -1,0 +1,16 @@
+OUT:
+test/gitbug1218/q/B.java:11: verify: JML null return value from method n(), checked in caller main(java.lang.String...)
+        a.n(); // accessible postcondition, still checked: reports a violation
+         ^
+test/gitbug1218/specs/p/A.jml:35: verify: Associated declaration: test/gitbug1218/q/B.java:11:
+    public Object n();
+                  ^
+test/gitbug1218/q/B.java:11: verify: JML postcondition is false
+        a.n(); // accessible postcondition, still checked: reports a violation
+           ^
+test/gitbug1218/specs/p/A.jml:33: verify: Associated declaration: test/gitbug1218/q/B.java:11:
+    //@   ensures \result != null;
+          ^
+DONE
+
+ERR:
