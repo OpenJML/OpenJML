@@ -1645,6 +1645,10 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
         } else if (that.clauseType == assumeClause || that.clauseType == assertClause || that.clauseType == checkClause) {
             //System.out.println("BBTRANSLATING " + that);
             var ex = convertExpr(that.expression);
+            if (that.label == Label.PREDICATE_DEFINITION) {
+                addAxiom(that.pos, that.label, ex, null);
+                return;
+            }
             JmlStatementExpr st = M.at(that.pos()).JmlStatementExpr(that.clauseType.keyword(),that.clauseType,that.label,ex);
             st.id = that.id;
             st.optionalExpression = convertExpr(that.optionalExpression);
