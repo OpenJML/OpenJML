@@ -15470,6 +15470,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 	}
 
+	/** True if the converted lhs is an instance field of the object a constructor is constructing, which the
+	 *  constructor's frame need not list (#1236) */
+	protected boolean isConstructedObjectField(JCExpression lhs) {
+		return methodDecl.sym.isConstructor() && lhs instanceof JCFieldAccess fa && !utils.isJMLStatic(fa.sym)
+				&& isThisReceiver(fa.selected);
+	}
+
 	public void assignIdentHelper(DiagnosticPosition pos, JCIdent id, JCExpression origrhs, JCExpression lhs,
 			JCExpression rhs) {
 
@@ -15493,9 +15500,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 		// checkAccess(assignableClauseKind, pos, id, lhs, classDecl.type,
 		// currentEnv.currentReceiver, currentEnv.currentReceiver);
-		boolean constructorField = id.sym.owner instanceof TypeSymbol && methodDecl.sym.isConstructor()
-				&& !id.sym.isStatic();
-		if (!constructorField) checkAccess2(assignableClauseKind, pos, id, lhs, true, treeutils.trueLit, true, null, false);
+		if (!isConstructedObjectField(lhs)) checkAccess2(assignableClauseKind, pos, id, lhs, true, treeutils.trueLit, true, null, false);
 		checkRW(writableClause, id.sym, currentEnv.currentReceiver, id);
 
 		JCExpressionStatement st = treeutils.makeAssignStat(pos.getPreferredPosition(), lhs, rhs);
@@ -15855,9 +15860,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					addAssert(that, Label.POSSIBLY_NULL_ASSIGNMENT, e);
 				}
 			}
-			boolean constructorField = fa.sym.owner instanceof TypeSymbol && methodDecl.sym.isConstructor()
-					&& !utils.isJMLStatic(fa.sym);
-			if (!constructorField) {
+			if (!isConstructedObjectField(newfa)) {
 			    //var z = (utils.isJMLStatic(fa.sym)) ? null : freshTest(newfa, newfa.selected, labelPropertiesStore.get(currentEnv.stateLabel).allocCounter);
 			    //System.out.println("Z " + z);
 			    checkAccess2(assignableClauseKind, that, fa, newfa, true, null, true, null, false);

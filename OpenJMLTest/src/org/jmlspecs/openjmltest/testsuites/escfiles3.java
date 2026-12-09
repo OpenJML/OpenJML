@@ -653,4 +653,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1256() {
         helpEscSimple("--check-feasibility=none");
     }
+
+    // A constructor's writes to objects other than the one it constructs are frame-checked (#1236)
+    @Test
+    public void gitbug1236() {
+        helpEscSimple("--check-feasibility=none");
+    }
 }
