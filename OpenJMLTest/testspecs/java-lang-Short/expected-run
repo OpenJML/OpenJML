@@ -1,3 +1,30 @@
 OUT:
+testspecs/java-lang-Short/TestShort.java:40: verify: JML assertion is false
+        //@ check Short.reverseBytes((short)0x0102) != (short)0x0201;
+            ^
+testspecs/java-lang-Short/TestShort.java:41: verify: JML assertion is false
+        //@ check Short.reverseBytes((short)0x00ff) != -256;
+            ^
+testspecs/java-lang-Short/TestShort.java:29: verify: JML assertion is false
+        //@ check Short.hashCode(x) != x;
+            ^
+testspecs/java-lang-Short/TestShort.java:30: verify: JML assertion is false
+        //@ check !(Short.compare(x, y) > 0 <==> x > y);
+            ^
+testspecs/java-lang-Short/TestShort.java:31: verify: JML assertion is false
+        //@ check !(Short.compare(x, y) == 0 <==> x == y);
+            ^
+testspecs/java-lang-Short/TestShort.java:32: verify: JML assertion is false
+        //@ check !(Short.compare(x, y) < 0 <==> x < y);
+            ^
+testspecs/java-lang-Short/TestShort.java:33: verify: JML assertion is false
+        //@ check !(Short.compareUnsigned((short)-1, (short)1) > 0);
+            ^
+testspecs/java-lang-Short/TestShort.java:34: verify: JML assertion is false
+        //@ check !(Short.compareUnsigned((short)1, (short)2) < 0);
+            ^
+testspecs/java-lang-Short/TestShort.java:35: verify: JML assertion is false
+        //@ check !(Short.compareUnsigned(x, x) == 0);
+            ^
 
 ERR:

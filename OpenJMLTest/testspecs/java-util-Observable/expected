@@ -24,4 +24,27 @@ Completed proof of TestObservable.changed() with prover !!!! - no warnings
 Starting proof of TestObservable.nullObserver() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestObservable.nullObserver() with prover !!!! - no warnings
+Starting proof of TestObservable.wrong_observers() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Observable/TestObservable.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_observers
+        //@ check s.countObservers() != 0;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Observable/TestObservable.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_observers
+        //@ check !(s.countObservers() <= 1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Observable/TestObservable.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_observers
+        //@ check s.countObservers() != 0;
+            ^
+Completed proof of TestObservable.wrong_observers() with prover !!!! - with warnings
+Starting proof of TestObservable.wrong_changed() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Observable/TestObservable.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_changed
+        //@ check s.hasChanged();
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Observable/TestObservable.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_changed
+        //@ check s.hasChanged();
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-Observable/TestObservable.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_changed
+        //@ check !s.hasChanged();
+            ^
+Completed proof of TestObservable.wrong_changed() with prover !!!! - with warnings
 Completed proving methods in TestObservable
+6 verification failures

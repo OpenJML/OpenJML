@@ -5,4 +5,117 @@ Completed proof of TestBoolean.esc(boolean,boolean) with prover !!!! - no warnin
 Starting proof of TestBoolean.escStatic(boolean,boolean) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestBoolean.escStatic(boolean,boolean) with prover !!!! - no warnings
+Starting proof of TestBoolean.wrong_esc(boolean,boolean) with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check !(p ==> t == Boolean.TRUE);
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check f == null;
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check t == null;
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check f.booleanValue();
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check !t.booleanValue();
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check t.hashCode() == f.hashCode();
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:121: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check t.hashCode() != Boolean.TRUE.hashCode();
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check f.hashCode() != Boolean.FALSE.hashCode();
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check !t.equals(t);
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:126: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check t.equals(f);
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check !f.equals(f);
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check f.equals(null);
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check t.equals(null);
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:177: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check Boolean.TYPE != boolean.class;
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check !(\typeof(t) != \type(Object));
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:174: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check !(\typeof(tt) == \type(Boolean));
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:156: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check tt != ttt;
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check !tt.booleanValue();
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check ff.booleanValue();
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:157: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check ff != fff;
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:175: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check !(\typeof(ff) != \type(Integer));
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:181: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check !(Boolean.compare(true,true) == 0);
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check !(Boolean.compare(false,false) == 0);
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:184: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check !(Boolean.compare(false,true) < 0);
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:183: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check !(Boolean.compare(true,false) > 0);
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:186: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check t.compareTo(t) != 0;
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:187: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check f.compareTo(f) != 0;
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:188: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check !(t.compareTo(f) > 0);
+		    ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:189: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+		//@ check !(f.compareTo(t) < 0);
+		    ^
+Completed proof of TestBoolean.wrong_esc(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_escStatic(boolean,boolean) with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic
+        //@ check Boolean.hashCode(true) != Boolean.TRUE.hashCode();
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:195: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic
+        //@ check Boolean.hashCode(false) != Boolean.FALSE.hashCode();
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:196: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic
+        //@ check !(Boolean.hashCode(p) != Boolean.hashCode(!p));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:197: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic
+        //@ check !(Boolean.logicalAnd(p, q) == (p && q));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:198: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic
+        //@ check !(Boolean.logicalOr(p, q) == (p || q));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:199: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic
+        //@ check !(Boolean.logicalXor(p, q) == (p != q));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Boolean/TestBoolean.java:200: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic
+        //@ check !(Boolean.logicalXor(p, p) == false);
+            ^
+Completed proof of TestBoolean.wrong_escStatic(boolean,boolean) with prover !!!! - with warnings
 Completed proving methods in TestBoolean
+36 verification failures

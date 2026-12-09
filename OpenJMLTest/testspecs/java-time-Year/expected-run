@@ -1,4 +1,31 @@
 OUT:
+testspecs/java-time-Year/TestYear.java:71: verify: JML assertion is false
+        //@ check !(Year.isLeap(2024) && !Year.isLeap(2023));
+            ^
+testspecs/java-time-Year/TestYear.java:72: verify: JML assertion is false
+        //@ check !(!Year.isLeap(1900) && Year.isLeap(2000));
+            ^
+testspecs/java-time-Year/TestYear.java:73: verify: JML assertion is false
+        //@ check !(Year.isLeap(-4) && !Year.isLeap(-1));
+            ^
+testspecs/java-time-Year/TestYear.java:78: verify: JML assertion is false
+        //@ check !(y.getValue() == 2024 && y.isLeap() && y.length() == 366);
+            ^
+testspecs/java-time-Year/TestYear.java:80: verify: JML assertion is false
+        //@ check !(!z.isLeap() && z.length() == 365);
+            ^
+testspecs/java-time-Year/TestYear.java:86: verify: JML assertion is false
+        //@ check z.getValue() != 2024;
+            ^
+testspecs/java-time-Year/TestYear.java:88: verify: JML assertion is false
+        //@ check w.getValue() != -1;
+            ^
+testspecs/java-time-Year/TestYear.java:94: verify: JML assertion is false
+        //@ check !(a.compareTo(b) == -1 && a.isBefore(b) && b.isAfter(a));
+            ^
+testspecs/java-time-Year/TestYear.java:98: verify: JML assertion is false
+        //@ check !(e && h == 1999);
+            ^
 DONE
 
 ERR:

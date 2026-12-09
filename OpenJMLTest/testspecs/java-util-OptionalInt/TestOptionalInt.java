@@ -6,29 +6,32 @@ public class TestOptionalInt {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         present();
+        wrong_present();
         empty();
+        wrong_empty();
         emptyThrows();
         equality();
+        wrong_equality();
         System.out.println("DONE");
     }
 
     public static void present() {
         OptionalInt o = OptionalInt.of(42);
-        //@ assert o.isPresent();
-        //@ assert !o.isEmpty();
+        //@ check o.isPresent();
+        //@ check !o.isEmpty();
         int v = o.getAsInt();
-        //@ assert v == 42;
-        //@ assert o.orElse(7) == 42;
-        //@ assert o.orElseThrow() == 42;
+        //@ check v == 42;
+        //@ check o.orElse(7) == 42;
+        //@ check o.orElseThrow() == 42;
     }
 
     public static void empty() {
         OptionalInt o = OptionalInt.empty();
-        //@ assert !o.isPresent();
-        //@ assert o.isEmpty();
-        //@ assert o.orElse(7) == 7;
+        //@ check !o.isPresent();
+        //@ check o.isEmpty();
+        //@ check o.orElse(7) == 7;
         int h = o.hashCode();
-        //@ assert h == 0;
+        //@ check h == 0;
     }
 
     public static void emptyThrows() {
@@ -51,12 +54,46 @@ public class TestOptionalInt {
         OptionalInt c = OptionalInt.of(7);
         OptionalInt e = OptionalInt.empty();
         boolean ab = a.equals(b);
-        //@ assert ab;
+        //@ check ab;
         boolean ac = a.equals(c);
-        //@ assert !ac;
+        //@ check !ac;
         boolean ae = a.equals(e);
-        //@ assert !ae;
+        //@ check !ae;
         boolean as = a.equals("x");
-        //@ assert !as;
+        //@ check !as;
+    }
+
+    public static void wrong_present() {
+        OptionalInt o = OptionalInt.of(42);
+        //@ check !o.isPresent();
+        //@ check o.isEmpty();
+        int v = o.getAsInt();
+        //@ check v != 42;
+        //@ check o.orElse(7) != 42;
+        //@ check o.orElseThrow() != 42;
+    }
+
+    public static void wrong_empty() {
+        OptionalInt o = OptionalInt.empty();
+        //@ check o.isPresent();
+        //@ check !o.isEmpty();
+        //@ check o.orElse(7) != 7;
+        int h = o.hashCode();
+        //@ check h != 0;
+    }
+
+    public static void wrong_equality() {
+        OptionalInt a = OptionalInt.of(42);
+        OptionalInt b = OptionalInt.of(42);
+        OptionalInt c = OptionalInt.of(7);
+        OptionalInt e = OptionalInt.empty();
+        boolean ab = a.equals(b);
+        //@ check !ab;
+        boolean ac = a.equals(c);
+        //@ check ac;
+        boolean ae = a.equals(e);
+        //@ check ae;
+        boolean as = a.equals("x");
+        //@ check as;
     }
 }

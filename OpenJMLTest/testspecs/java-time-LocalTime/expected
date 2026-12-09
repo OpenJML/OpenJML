@@ -23,4 +23,70 @@ Completed proof of TestLocalTime.comparison() with prover !!!! - no warnings
 Starting proof of TestLocalTime.exceptions() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestLocalTime.exceptions() with prover !!!! - no warnings
+Starting proof of TestLocalTime.wrong_constants() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check !(LocalTime.MIDNIGHT.getHour() == 0 && LocalTime.MIDNIGHT.getMinute() == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check !(LocalTime.NOON.getHour() == 12 && LocalTime.NOON.getSecond() == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check !(LocalTime.MAX.getHour() == 23 && LocalTime.MAX.getNano() == 999_999_999);
+            ^
+Completed proof of TestLocalTime.wrong_constants() with prover !!!! - with warnings
+Starting proof of TestLocalTime.wrong_construct() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(t.getHour() == 13 && t.getMinute() == 45 && t.getSecond() == 20 && t.getNano() == 7);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(t.toSecondOfDay() == 13 * 3600 + 45 * 60 + 20);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(u.getHour() == 9 && u.getMinute() == 5 && u.getSecond() == 0);
+            ^
+Completed proof of TestLocalTime.wrong_construct() with prover !!!! - with warnings
+Starting proof of TestLocalTime.wrong_ofDay() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_ofDay
+        //@ check !(t.getHour() == 1 && t.getMinute() == 1 && t.getSecond() == 1 && t.getNano() == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_ofDay
+        //@ check !(u.getSecond() == 1 && u.getNano() == 1 && u.getHour() == 0);
+            ^
+Completed proof of TestLocalTime.wrong_ofDay() with prover !!!! - with warnings
+Starting proof of TestLocalTime.wrong_plus() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_plus
+        //@ check !(u.getHour() == 11 && u.getMinute() == 15);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_plus
+        //@ check !(v.getMinute() == 30 && v.getSecond() == 30);
+            ^
+Completed proof of TestLocalTime.wrong_plus() with prover !!!! - with warnings
+Starting proof of TestLocalTime.wrong_wrap() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:126: verify: The prover cannot establish an assertion (Assert) in method wrong_wrap
+        //@ check !(u.getHour() == 3 && u.getMinute() == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_wrap
+        //@ check v.getHour() != 23;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_wrap
+        //@ check w.toNanoOfDay() != 0;
+            ^
+Completed proof of TestLocalTime.wrong_wrap() with prover !!!! - with warnings
+Starting proof of TestLocalTime.wrong_minus() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:136: verify: The prover cannot establish an assertion (Assert) in method wrong_minus
+        //@ check !(u.getHour() == 23 && u.getMinute() == 50);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:138: verify: The prover cannot establish an assertion (Assert) in method wrong_minus
+        //@ check !(v.getHour() == 8 && v.getMinute() == 10);
+            ^
+Completed proof of TestLocalTime.wrong_minus() with prover !!!! - with warnings
+Starting proof of TestLocalTime.wrong_comparison() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check !(a.compareTo(b) == -1 && a.isBefore(b) && b.isAfter(a));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check !e;
+            ^
+Completed proof of TestLocalTime.wrong_comparison() with prover !!!! - with warnings
 Completed proving methods in TestLocalTime
+17 verification failures

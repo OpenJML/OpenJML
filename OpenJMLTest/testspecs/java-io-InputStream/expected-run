@@ -1,3 +1,6 @@
 OUT:
+testspecs/java-io-InputStream/TestInputStream.java:22: verify: JML assertion is false
+      //@ check k != -1;
+          ^
 
 ERR:

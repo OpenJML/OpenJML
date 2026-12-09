@@ -6,9 +6,13 @@ public class TestSystem {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         esc();
+        wrong_esc();
         properties();
+        wrong_properties();
         badKeys();
+        wrong_badKeys();
         allProperties();
+        wrong_allProperties();
         System.out.println("DONE");
     }
 
@@ -82,5 +86,74 @@ public class TestSystem {
         //@ check System.getProperties() == p;
         System.setProperties(saved);
         //@ check System.getProperties() == saved;
+    }
+
+    public static void wrong_esc() {
+        String s = System.lineSeparator();
+        //@ check s == null;
+        //@ check s != System.lineSeparator();
+        //@ check !(System.out != null && System.err != null && System.in != null);
+        System.out.print("");
+    }
+
+    public static void wrong_properties() {
+        String k = "TestSystem.key";
+        String v = "value";
+        String w = "other";
+        System.setProperty(k, v);
+        //@ check System.getProperty(k) != v;
+        //@ check !(System.getProperty(k, "default") == v);
+        String old = System.setProperty(k, w);
+        //@ check old != v;
+        //@ check System.getProperty(k) != w;
+        //@ check System.getProperty(k) != System.getProperties().getProperty(k);
+    }
+
+    public static void wrong_badKeys() {
+        try {
+            System.getProperty(null);
+            //@ check false;
+        } catch (NullPointerException e) {
+        }
+        try {
+            System.getProperty("");
+            //@ check false;
+        } catch (IllegalArgumentException e) {
+        }
+        try {
+            System.getProperty(null, "default");
+            //@ check false;
+        } catch (NullPointerException e) {
+        }
+        try {
+            System.getProperty("", "default");
+            //@ check false;
+        } catch (IllegalArgumentException e) {
+        }
+        try {
+            System.setProperty(null, "value");
+            //@ check false;
+        } catch (NullPointerException e) {
+        }
+        try {
+            System.setProperty("", "value");
+            //@ check false;
+        } catch (IllegalArgumentException e) {
+        }
+        try {
+            System.setProperty("TestSystem.key", null);
+            //@ check false;
+        } catch (NullPointerException e) {
+        }
+    }
+
+    public static void wrong_allProperties() {
+        Properties saved = System.getProperties();
+        //@ check !(saved != null && saved == System.getProperties());
+        Properties p = new Properties();
+        System.setProperties(p);
+        //@ check System.getProperties() != p;
+        System.setProperties(saved);
+        //@ check System.getProperties() != saved;
     }
 }

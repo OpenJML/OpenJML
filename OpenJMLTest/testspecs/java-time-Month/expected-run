@@ -1,4 +1,46 @@
 OUT:
+testspecs/java-time-Month/TestMonth.java:55: verify: JML assertion is false
+        //@ check Month.JANUARY.getValue() != 1;
+            ^
+testspecs/java-time-Month/TestMonth.java:56: verify: JML assertion is false
+        //@ check Month.DECEMBER.getValue() != 12;
+            ^
+testspecs/java-time-Month/TestMonth.java:58: verify: JML assertion is false
+        //@ check m != Month.JUNE;
+            ^
+testspecs/java-time-Month/TestMonth.java:59: verify: JML assertion is false
+        //@ check Month.from(m) != m;
+            ^
+testspecs/java-time-Month/TestMonth.java:60: verify: JML assertion is false
+        //@ check m.get(ChronoField.MONTH_OF_YEAR) != 6;
+            ^
+testspecs/java-time-Month/TestMonth.java:61: verify: JML assertion is false
+        //@ check !(m.isSupported(ChronoField.MONTH_OF_YEAR) && !m.isSupported(ChronoField.DAY_OF_WEEK));
+            ^
+testspecs/java-time-Month/TestMonth.java:66: verify: JML assertion is false
+        //@ check m != Month.FEBRUARY;
+            ^
+testspecs/java-time-Month/TestMonth.java:68: verify: JML assertion is false
+        //@ check n != Month.JANUARY;
+            ^
+testspecs/java-time-Month/TestMonth.java:70: verify: JML assertion is false
+        //@ check q != Month.JULY;
+            ^
+testspecs/java-time-Month/TestMonth.java:74: verify: JML assertion is false
+        //@ check !(Month.FEBRUARY.length(true) == 29 && Month.FEBRUARY.length(false) == 28);
+            ^
+testspecs/java-time-Month/TestMonth.java:75: verify: JML assertion is false
+        //@ check !(Month.APRIL.length(true) == 30 && Month.JULY.length(false) == 31);
+            ^
+testspecs/java-time-Month/TestMonth.java:76: verify: JML assertion is false
+        //@ check !(Month.FEBRUARY.minLength() == 28 && Month.FEBRUARY.maxLength() == 29);
+            ^
+testspecs/java-time-Month/TestMonth.java:77: verify: JML assertion is false
+        //@ check !(Month.MARCH.firstDayOfYear(false) == 60 && Month.MARCH.firstDayOfYear(true) == 61);
+            ^
+testspecs/java-time-Month/TestMonth.java:78: verify: JML assertion is false
+        //@ check Month.DECEMBER.firstDayOfYear(true) != 336;
+            ^
 DONE
 
 ERR:

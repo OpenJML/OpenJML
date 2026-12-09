@@ -11,4 +11,37 @@ Completed proof of TestChronoField.dateBased() with prover !!!! - no warnings
 Starting proof of TestChronoField.supportedBy(java.time.temporal.TemporalAccessor) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestChronoField.supportedBy(java.time.temporal.TemporalAccessor) with prover !!!! - no warnings
+Starting proof of TestChronoField.wrong_constants() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-temporal-ChronoField/TestChronoField.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check !(ChronoField.NANO_OF_SECOND.ordinal() == 0 && ChronoField.OFFSET_SECONDS.ordinal() == 29);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-temporal-ChronoField/TestChronoField.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check ChronoField.DAY_OF_WEEK == ChronoField.MONTH_OF_YEAR;
+            ^
+Completed proof of TestChronoField.wrong_constants() with prover !!!! - with warnings
+Starting proof of TestChronoField.wrong_timeBased() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-temporal-ChronoField/TestChronoField.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_timeBased
+        //@ check !(ChronoField.NANO_OF_SECOND.isTimeBased() && !ChronoField.NANO_OF_SECOND.isDateBased());
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-temporal-ChronoField/TestChronoField.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_timeBased
+        //@ check !ChronoField.AMPM_OF_DAY.isTimeBased();
+            ^
+Completed proof of TestChronoField.wrong_timeBased() with prover !!!! - with warnings
+Starting proof of TestChronoField.wrong_dateBased() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-temporal-ChronoField/TestChronoField.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_dateBased
+        //@ check !(ChronoField.DAY_OF_WEEK.isDateBased() && !ChronoField.DAY_OF_WEEK.isTimeBased());
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-temporal-ChronoField/TestChronoField.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_dateBased
+        //@ check !(ChronoField.ERA.isDateBased() && ChronoField.YEAR.isDateBased());
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-temporal-ChronoField/TestChronoField.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_dateBased
+        //@ check !(!ChronoField.INSTANT_SECONDS.isDateBased() && !ChronoField.INSTANT_SECONDS.isTimeBased());
+            ^
+Completed proof of TestChronoField.wrong_dateBased() with prover !!!! - with warnings
+Starting proof of TestChronoField.wrong_supportedBy(java.time.temporal.TemporalAccessor) with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-temporal-ChronoField/TestChronoField.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_supportedBy
+        //@ check b != t.isSupported(ChronoField.DAY_OF_WEEK);
+            ^
+Completed proof of TestChronoField.wrong_supportedBy(java.time.temporal.TemporalAccessor) with prover !!!! - with warnings
 Completed proving methods in TestChronoField
+8 verification failures

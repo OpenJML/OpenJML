@@ -1,4 +1,55 @@
 OUT:
+testspecs/java-time-LocalTime/TestLocalTime.java:95: verify: JML assertion is false
+        //@ check !(LocalTime.MIDNIGHT.getHour() == 0 && LocalTime.MIDNIGHT.getMinute() == 0);
+            ^
+testspecs/java-time-LocalTime/TestLocalTime.java:96: verify: JML assertion is false
+        //@ check !(LocalTime.NOON.getHour() == 12 && LocalTime.NOON.getSecond() == 0);
+            ^
+testspecs/java-time-LocalTime/TestLocalTime.java:97: verify: JML assertion is false
+        //@ check !(LocalTime.MAX.getHour() == 23 && LocalTime.MAX.getNano() == 999_999_999);
+            ^
+testspecs/java-time-LocalTime/TestLocalTime.java:102: verify: JML assertion is false
+        //@ check !(t.getHour() == 13 && t.getMinute() == 45 && t.getSecond() == 20 && t.getNano() == 7);
+            ^
+testspecs/java-time-LocalTime/TestLocalTime.java:103: verify: JML assertion is false
+        //@ check !(t.toSecondOfDay() == 13 * 3600 + 45 * 60 + 20);
+            ^
+testspecs/java-time-LocalTime/TestLocalTime.java:105: verify: JML assertion is false
+        //@ check !(u.getHour() == 9 && u.getMinute() == 5 && u.getSecond() == 0);
+            ^
+testspecs/java-time-LocalTime/TestLocalTime.java:110: verify: JML assertion is false
+        //@ check !(t.getHour() == 1 && t.getMinute() == 1 && t.getSecond() == 1 && t.getNano() == 0);
+            ^
+testspecs/java-time-LocalTime/TestLocalTime.java:112: verify: JML assertion is false
+        //@ check !(u.getSecond() == 1 && u.getNano() == 1 && u.getHour() == 0);
+            ^
+testspecs/java-time-LocalTime/TestLocalTime.java:118: verify: JML assertion is false
+        //@ check !(u.getHour() == 11 && u.getMinute() == 15);
+            ^
+testspecs/java-time-LocalTime/TestLocalTime.java:120: verify: JML assertion is false
+        //@ check !(v.getMinute() == 30 && v.getSecond() == 30);
+            ^
+testspecs/java-time-LocalTime/TestLocalTime.java:126: verify: JML assertion is false
+        //@ check !(u.getHour() == 3 && u.getMinute() == 0);
+            ^
+testspecs/java-time-LocalTime/TestLocalTime.java:128: verify: JML assertion is false
+        //@ check v.getHour() != 23;
+            ^
+testspecs/java-time-LocalTime/TestLocalTime.java:130: verify: JML assertion is false
+        //@ check w.toNanoOfDay() != 0;
+            ^
+testspecs/java-time-LocalTime/TestLocalTime.java:136: verify: JML assertion is false
+        //@ check !(u.getHour() == 23 && u.getMinute() == 50);
+            ^
+testspecs/java-time-LocalTime/TestLocalTime.java:138: verify: JML assertion is false
+        //@ check !(v.getHour() == 8 && v.getMinute() == 10);
+            ^
+testspecs/java-time-LocalTime/TestLocalTime.java:144: verify: JML assertion is false
+        //@ check !(a.compareTo(b) == -1 && a.isBefore(b) && b.isAfter(a));
+            ^
+testspecs/java-time-LocalTime/TestLocalTime.java:146: verify: JML assertion is false
+        //@ check !e;
+            ^
 DONE
 
 ERR:

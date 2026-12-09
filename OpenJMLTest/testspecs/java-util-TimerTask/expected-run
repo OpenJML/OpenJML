@@ -1,4 +1,10 @@
 OUT:
+testspecs/java-util-TimerTask/TestTimerTask.java:39: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/java-util-TimerTask/TestTimerTask.java:41: verify: JML assertion is false
+        //@ check c;
+            ^
 DONE
 
 ERR:

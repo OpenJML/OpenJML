@@ -6,8 +6,11 @@ public class TestStringTokenizer {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         tokens();
+        wrong_tokens();
         returnDelims();
+        wrong_returnDelims();
         emptyString();
+        wrong_emptyString();
         nullString();
         System.out.println("DONE");
     }
@@ -17,29 +20,29 @@ public class TestStringTokenizer {
         // Hint: the solver does not find the witness for _hasMore(0) unaided
         //-RAC@ check t._str.charAt(0) == 'a' && !t._isDelim('a');
         boolean b = t.hasMoreTokens();
-        //@ assert b;
+        //@ check b;
         String s = t.nextToken();
-        //@ assert s.length() > 0;
+        //@ check s.length() > 0;
         int n = t.countTokens();
-        //@ assert n >= 0;
+        //@ check n >= 0;
     }
 
     public static void returnDelims() {
         StringTokenizer t = new StringTokenizer(",", ",", true);
         boolean b = t.hasMoreTokens();
-        //@ assert b;
+        //@ check b;
         String s = t.nextToken();
-        //@ assert s.length() == 1;
+        //@ check s.length() == 1;
         boolean c = t.hasMoreTokens();
-        //@ assert !c;
+        //@ check !c;
     }
 
     public static void emptyString() {
         StringTokenizer t = new StringTokenizer("");
         boolean b = t.hasMoreTokens();
-        //@ assert !b;
+        //@ check !b;
         int n = t.countTokens();
-        //@ assert n == 0;
+        //@ check n == 0;
         try {
             t.nextToken();
             //@ unreachable;
@@ -52,6 +55,41 @@ public class TestStringTokenizer {
             new StringTokenizer(null);
             //@ unreachable;
         } catch (NullPointerException e) {
+        }
+    }
+
+    public static void wrong_tokens() {
+        StringTokenizer t = new StringTokenizer("ab,c", ",");
+        // Hint: the solver does not find the witness for _hasMore(0) unaided
+        //-RAC@ check !(t._str.charAt(0) == 'a' && !t._isDelim('a'));
+        boolean b = t.hasMoreTokens();
+        //@ check !b;
+        String s = t.nextToken();
+        //@ check !(s.length() > 0);
+        int n = t.countTokens();
+        //@ check !(n >= 0);
+    }
+
+    public static void wrong_returnDelims() {
+        StringTokenizer t = new StringTokenizer(",", ",", true);
+        boolean b = t.hasMoreTokens();
+        //@ check !b;
+        String s = t.nextToken();
+        //@ check s.length() != 1;
+        boolean c = t.hasMoreTokens();
+        //@ check c;
+    }
+
+    public static void wrong_emptyString() {
+        StringTokenizer t = new StringTokenizer("");
+        boolean b = t.hasMoreTokens();
+        //@ check b;
+        int n = t.countTokens();
+        //@ check n != 0;
+        try {
+            t.nextToken();
+            //@ unreachable;
+        } catch (NoSuchElementException e) {
         }
     }
 }

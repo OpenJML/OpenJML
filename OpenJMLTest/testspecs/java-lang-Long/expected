@@ -12,4 +12,107 @@ Completed proof of TestLong.escBits(long) with prover !!!! - no warnings
 Starting proof of TestLong.compare() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestLong.compare() with prover !!!! - no warnings
+Starting proof of TestLong.wrong_esc(long,long) with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Long.compare(x, y) == (x < y ? -1 : x == y ? 0 : 1));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Long.compareUnsigned(-1L, 1L) == 1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Long.compareUnsigned(1L, -1L) == -1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Long.compareUnsigned(x, x) == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Long.sum(x, y) == s);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Long.max(x, y) == (x > y ? x : y));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Long.min(x, y) == (x < y ? x : y));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Long.signum(x) == (x > 0 ? 1 : x == 0 ? 0 : -1));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check Long.signum(Long.MIN_VALUE) != -1;
+            ^
+Completed proof of TestLong.wrong_esc(long,long) with prover !!!! - with warnings
+Starting proof of TestLong.wrong_escCounts(long) with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check Long.bitCount(0L) != 0;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check !(Long.bitCount(-1L) == 64);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check !(0 <= Long.bitCount(i) <= 64);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check Long.highestOneBit(0L) != 0L;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check !(Long.highestOneBit(-5L) == Long.MIN_VALUE);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check Long.highestOneBit(12L) != 8L;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check Long.lowestOneBit(12L) != 4L;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check Long.numberOfLeadingZeros(0L) != 64;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check Long.numberOfLeadingZeros(1L) != 63;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check !(Long.numberOfLeadingZeros(-1L) == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check Long.numberOfTrailingZeros(0L) != 64;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check Long.numberOfTrailingZeros(8L) != 3;
+            ^
+Completed proof of TestLong.wrong_escCounts(long) with prover !!!! - with warnings
+Starting proof of TestLong.wrong_escBits(long) with prover !!!!
+Note: Using bit-vector arithmetic
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_escBits
+        //@ check !(Long.rotateRight(1L, 1) == Long.MIN_VALUE);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_escBits
+        //@ check !(Long.rotateRight(Long.rotateLeft(i, 9), 9) == i);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_escBits
+        //@ check Long.reverseBytes(0x0102_0304_0506_0708L) != 0x0807_0605_0403_0201L;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_escBits
+        //@ check Long.reverse(1L) != Long.MIN_VALUE;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_escBits
+        //@ check Long.hashCode(5L) != 5;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_escBits
+        //@ check !(Long.hashCode(-1L) == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_escBits
+        //@ check !(Long.hashCode(1L << 32) == 1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_escBits
+        //@ check !(Long.rotateLeft(i, 64) == i);
+            ^
+Completed proof of TestLong.wrong_escBits(long) with prover !!!! - with warnings
+Starting proof of TestLong.wrong_compare() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_compare
+        //@ check !(Long.compare(3L, 5L) == -1 && Long.compare(5L, 5L) == 0 && Long.compare(5L, 3L) == 1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Long/TestLong.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_compare
+        //@ check !(Long.compare(Long.MIN_VALUE, Long.MAX_VALUE) == -1 && Long.compare(-1L, Long.MIN_VALUE) == 1);
+            ^
+Completed proof of TestLong.wrong_compare() with prover !!!! - with warnings
 Completed proving methods in TestLong
+31 verification failures

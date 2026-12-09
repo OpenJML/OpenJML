@@ -1,4 +1,124 @@
 OUT:
+testspecs/java-math-BigDecimal/TestBigDecimal.java:202: verify: JML assertion is false
+        //@ check !(BigDecimal.ZERO.signum() == 0 && BigDecimal.ZERO.scale() == 0);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:203: verify: JML assertion is false
+        //@ check BigDecimal.ONE.intValue() != 1;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:204: verify: JML assertion is false
+        //@ check BigDecimal.TEN.longValue() != 10L;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:209: verify: JML assertion is false
+        //@ check a.scale() != 2;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:211: verify: JML assertion is false
+        //@ check u.intValue() != 1234;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:212: verify: JML assertion is false
+        //@ check a.precision() != 4;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:214: verify: JML assertion is false
+        //@ check !(b.signum() == -1 && b.scale() == 1);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:216: verify: JML assertion is false
+        //@ check !(c.scale() == 0 && c.intValue() == 7);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:219: verify: JML assertion is false
+        //@ check d.compareTo(half) != 0;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:226: verify: JML assertion is false
+        //@ check r.scale() != 2;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:228: verify: JML assertion is false
+        //@ check u.intValue() != 175;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:231: verify: JML assertion is false
+        //@ check !(r.scale() == 2 && u.intValue() == 75);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:234: verify: JML assertion is false
+        //@ check !(r.scale() == 3 && u.intValue() == 625);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:236: verify: JML assertion is false
+        //@ check !(r.signum() == -1 && r.scale() == 1);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:238: verify: JML assertion is false
+        //@ check !r2.equals(b);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:241: verify: JML assertion is false
+        //@ check !(r.scale() == 2 && u.intValue() == 25);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:243: verify: JML assertion is false
+        //@ check r != b;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:250: verify: JML assertion is false
+        //@ check !(r.scale() == 3 && u.intValue() == 1500);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:253: verify: JML assertion is false
+        //@ check !(r.scale() == 0 && u.intValue() == 1);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:260: verify: JML assertion is false
+        //@ check !(r.scale() == 3 && u.intValue() == 15);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:263: verify: JML assertion is false
+        //@ check !(r.scale() == 0 && u.intValue() == 1500);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:266: verify: JML assertion is false
+        //@ check !(r.scale() == -1 && u.intValue() == 15);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:269: verify: JML assertion is false
+        //@ check !(r.scale() == 1 && u.intValue() == 1);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:275: verify: JML assertion is false
+        //@ check s.compareTo(a) != 0;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:282: verify: JML assertion is false
+        //@ check a.compareTo(b) != 0;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:283: verify: JML assertion is false
+        //@ check a.equals(b);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:285: verify: JML assertion is false
+        //@ check !a.equals(a2);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:286: verify: JML assertion is false
+        //@ check !(!a.equals("2.0") && !a.equals(null));
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:288: verify: JML assertion is false
+        //@ check !(c.compareTo(a) == -1 && a.compareTo(c) == 1);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:290: verify: JML assertion is false
+        //@ check m != c;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:292: verify: JML assertion is false
+        //@ check m != a;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:298: verify: JML assertion is false
+        //@ check i.intValue() != -2;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:299: verify: JML assertion is false
+        //@ check a.intValue() != -2;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:302: verify: JML assertion is false
+        //@ check i.intValue() != 30;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:303: verify: JML assertion is false
+        //@ check b.intValueExact() != 30;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:304: verify: JML assertion is false
+        //@ check b.longValueExact() != 30L;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:305: verify: JML assertion is false
+        //@ check b.byteValueExact() != 30;
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:313: verify: JML assertion is false
+        //@ check !(q.scale() == 0 && u.intValue() == 3);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:316: verify: JML assertion is false
+        //@ check !(r.scale() == 0 && u.intValue() == 1);
+            ^
+testspecs/java-math-BigDecimal/TestBigDecimal.java:318: verify: JML assertion is false
+        //@ check x.scale() != 1;
+            ^
 DONE
 
 ERR:

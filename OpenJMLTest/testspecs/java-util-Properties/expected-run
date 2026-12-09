@@ -1,4 +1,22 @@
 OUT:
 DONE
+testspecs/java-util-Properties/TestProperties.java:49: verify: JML assertion is false
+        //@ check !(s == (p.get("k") instanceof String ? (String)p.get("k") : "d"));
+            ^
+testspecs/java-util-Properties/TestProperties.java:51: verify: JML assertion is false
+        //@ check !(s == (p.get("n") instanceof String ? (String)p.get("n") : "d"));
+            ^
+testspecs/java-util-Properties/TestProperties.java:53: verify: JML assertion is false
+        //@ check !(s == (p.get("absent") instanceof String ? (String)p.get("absent") : null));
+            ^
+testspecs/java-util-Properties/TestProperties.java:55: verify: JML assertion is false
+        //@ check !(s == (p.get("absent") instanceof String ? (String)p.get("absent") : null));
+            ^
+testspecs/java-util-Properties/TestProperties.java:64: verify: JML assertion is false
+        //@ check !(s == (q.get("k") instanceof String ? (String)q.get("k") : p.getProperty("k")));
+            ^
+testspecs/java-util-Properties/TestProperties.java:66: verify: JML assertion is false
+        //@ check !(s == (q.getProperty("k") != null ? q.getProperty("k") : "d"));
+            ^
 
 ERR:

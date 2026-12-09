@@ -1,27 +1,33 @@
 OUT:
-testspecs/java-lang-NullPointerException/TestNullPointerException.java:39: verify: JML assertion is false
+testspecs/java-lang-NullPointerException/TestNullPointerException.java:48: verify: JML assertion is false
         //@ check e0.getMessage() != null;
             ^
-testspecs/java-lang-NullPointerException/TestNullPointerException.java:40: verify: JML assertion is false
+testspecs/java-lang-NullPointerException/TestNullPointerException.java:49: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^
-testspecs/java-lang-NullPointerException/TestNullPointerException.java:43: verify: JML assertion is false
+testspecs/java-lang-NullPointerException/TestNullPointerException.java:52: verify: JML assertion is false
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-testspecs/java-lang-NullPointerException/TestNullPointerException.java:50: verify: JML assertion is false
+testspecs/java-lang-NullPointerException/TestNullPointerException.java:59: verify: JML assertion is false
         //@ check e0.getMessage() != "m";
             ^
-testspecs/java-lang-NullPointerException/TestNullPointerException.java:51: verify: JML assertion is false
+testspecs/java-lang-NullPointerException/TestNullPointerException.java:60: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^
-testspecs/java-lang-NullPointerException/TestNullPointerException.java:54: verify: JML assertion is false
+testspecs/java-lang-NullPointerException/TestNullPointerException.java:63: verify: JML assertion is false
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-testspecs/java-lang-NullPointerException/TestNullPointerException.java:56: verify: JML assertion is false
+testspecs/java-lang-NullPointerException/TestNullPointerException.java:65: verify: JML assertion is false
         //@ check e1.getMessage() != null;
             ^
-testspecs/java-lang-NullPointerException/TestNullPointerException.java:57: verify: JML assertion is false
+testspecs/java-lang-NullPointerException/TestNullPointerException.java:66: verify: JML assertion is false
         //@ check e1.getCause() != null;
+            ^
+testspecs/java-lang-NullPointerException/TestNullPointerException.java:72: verify: JML assertion is false
+        //@ check r != e0;
+            ^
+testspecs/java-lang-NullPointerException/TestNullPointerException.java:73: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
             ^
 DONE
 

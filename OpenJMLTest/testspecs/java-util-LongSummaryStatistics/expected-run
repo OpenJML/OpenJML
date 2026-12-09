@@ -1,4 +1,55 @@
 OUT:
+testspecs/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:76: verify: JML assertion is false
+        //@ check s.getCount() != 0;
+            ^
+testspecs/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:77: verify: JML assertion is false
+        //@ check s.getSum() != 0;
+            ^
+testspecs/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:78: verify: JML assertion is false
+        //@ check s.getMin() != Long.MAX_VALUE;
+            ^
+testspecs/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:79: verify: JML assertion is false
+        //@ check s.getMax() != Long.MIN_VALUE;
+            ^
+testspecs/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:80: verify: JML assertion is false
+        //@ check s.getAverage() != 0.0;
+            ^
+testspecs/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:88: verify: JML assertion is false
+        //@ check s.getCount() != 3;
+            ^
+testspecs/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:89: verify: JML assertion is false
+        //@ check s.getSum() != 11;
+            ^
+testspecs/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:90: verify: JML assertion is false
+        //@ check s.getMin() != -2;
+            ^
+testspecs/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:91: verify: JML assertion is false
+        //@ check s.getMax() != 10;
+            ^
+testspecs/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:96: verify: JML assertion is false
+        //@ check s.getCount() != 4;
+            ^
+testspecs/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:97: verify: JML assertion is false
+        //@ check s.getSum() != 20;
+            ^
+testspecs/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:98: verify: JML assertion is false
+        //@ check !(s.getMin() == 1 && s.getMax() == 9);
+            ^
+testspecs/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:100: verify: JML assertion is false
+        //@ check !(z.getCount() == 0 && z.getSum() == 0);
+            ^
+testspecs/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:110: verify: JML assertion is false
+        //@ check a.getCount() != 3;
+            ^
+testspecs/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:111: verify: JML assertion is false
+        //@ check a.getSum() != 8;
+            ^
+testspecs/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:112: verify: JML assertion is false
+        //@ check !(a.getMin() == 1 && a.getMax() == 5);
+            ^
+testspecs/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:113: verify: JML assertion is false
+        //@ check b.getCount() != 2;
+            ^
 DONE
 
 ERR:

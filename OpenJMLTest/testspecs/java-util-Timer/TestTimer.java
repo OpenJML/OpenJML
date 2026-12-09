@@ -17,6 +17,7 @@ public class TestTimer {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         cancelUnscheduled();
+        wrong_cancelUnscheduled();
         badArguments();
         System.out.println("DONE");
     }
@@ -24,9 +25,9 @@ public class TestTimer {
     public static void cancelUnscheduled() {
         Task t = new Task();
         boolean b = t.cancel();
-        //@ assert !b;
+        //@ check !b;
         boolean c = t.cancel();
-        //@ assert !c;
+        //@ check !c;
     }
 
     public static void badArguments() {
@@ -53,5 +54,13 @@ public class TestTimer {
             //@ unreachable;
         } catch (IllegalStateException e) {
         }
+    }
+
+    public static void wrong_cancelUnscheduled() {
+        Task t = new Task();
+        boolean b = t.cancel();
+        //@ check b;
+        boolean c = t.cancel();
+        //@ check c;
     }
 }

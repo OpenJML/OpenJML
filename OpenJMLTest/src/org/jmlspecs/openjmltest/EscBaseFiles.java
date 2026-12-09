@@ -40,7 +40,7 @@ public abstract class EscBaseFiles extends EscBase {
             if (line.contains(": verify: ") && !cont) {
                 if (unit != null) units.add(unit.toString());
                 unit = new StringBuilder(line).append('\n');
-            } else if (unit != null && (cont || line.startsWith(" "))) {
+            } else if (unit != null && (cont || line.startsWith(" ") || line.startsWith("\t"))) {
                 unit.append(line).append('\n');
             } else {
                 if (unit != null) units.add(unit.toString());

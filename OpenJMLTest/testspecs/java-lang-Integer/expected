@@ -15,4 +15,187 @@ Completed proof of TestInteger.escBits(int) with prover !!!! - no warnings
 Starting proof of TestInteger.compare() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestInteger.compare() with prover !!!! - no warnings
+Starting proof of TestInteger.wrong_esc(int,int,@NonNull Integer) with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:134: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check a == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check b == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check a.intValue() != b.intValue();
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:138: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !a.equals(b);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:139: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check a.intValue() == c.intValue();
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check a.equals(c);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check ((int)a) != i;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:143: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check k != i;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !a.equals(b);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:145: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check a.equals(c);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check a.equals(null);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check Integer.MIN_VALUE != -2147483648;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check Integer.MAX_VALUE != 2147483647;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check Integer.BYTES != 4;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:150: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check Integer.SIZE != 32;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check Integer.TYPE != int.class;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(\typeof(a) == \type(Integer));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(\typeof(a) <: \type(Number));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(\typeof(a) != \type(Object));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Integer.sum(i,j) == s);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Integer.max(i,j) == (i>j ? i : j));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:160: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Integer.min(i,j) == (i<j ? i : j));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:161: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //-RAC@ check z.intValue() != z.theInteger;
+                ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check z.byteValue() != by;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check z.longValue() != lg;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:167: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check z.shortValue() != sh;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Integer.signum(i) == (i > 0 ? 1 : i == 0 ? 0 : -1));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:170: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check z.hashCode() != z.intValue();
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:171: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check Integer.hashCode(j) != j;
+            ^
+Completed proof of TestInteger.wrong_esc(int,int,@NonNull Integer) with prover !!!! - with warnings
+Starting proof of TestInteger.wrong_escUnsigned(int,int) with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:196: verify: The prover cannot establish an assertion (Assert) in method wrong_escUnsigned
+        //@ check !(Integer.compare(x, y) == (x < y ? -1 : x == y ? 0 : 1));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:197: verify: The prover cannot establish an assertion (Assert) in method wrong_escUnsigned
+        //@ check !(Integer.compare(x, x) == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:198: verify: The prover cannot establish an assertion (Assert) in method wrong_escUnsigned
+        //@ check !(Integer.compareUnsigned(-1, 1) == 1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:199: verify: The prover cannot establish an assertion (Assert) in method wrong_escUnsigned
+        //@ check !(Integer.compareUnsigned(1, -1) == -1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:200: verify: The prover cannot establish an assertion (Assert) in method wrong_escUnsigned
+        //@ check !(Integer.compareUnsigned(x, x) == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:202: verify: The prover cannot establish an assertion (Assert) in method wrong_escUnsigned
+        //@ check q != Integer.MAX_VALUE;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:204: verify: The prover cannot establish an assertion (Assert) in method wrong_escUnsigned
+        //@ check r != 5;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:205: verify: The prover cannot establish an assertion (Assert) in method wrong_escUnsigned
+        //@ check !(Integer.divideUnsigned(7, 2) == 3);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:206: verify: The prover cannot establish an assertion (Assert) in method wrong_escUnsigned
+        //@ check !(Integer.remainderUnsigned(7, 2) == 1);
+            ^
+Completed proof of TestInteger.wrong_escUnsigned(int,int) with prover !!!! - with warnings
+Starting proof of TestInteger.wrong_escCounts() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:210: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check Integer.lowestOneBit(12) != 4;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:211: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check Integer.lowestOneBit(0) != 0;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:212: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check Integer.lowestOneBit(Integer.MIN_VALUE) != Integer.MIN_VALUE;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:213: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check Integer.numberOfLeadingZeros(0) != 32;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:214: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check Integer.numberOfLeadingZeros(1) != 31;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:215: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check !(Integer.numberOfLeadingZeros(-1) == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:216: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check Integer.numberOfLeadingZeros(0x00ff_0000) != 8;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:217: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check Integer.numberOfTrailingZeros(0) != 32;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:218: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check Integer.numberOfTrailingZeros(8) != 3;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:219: verify: The prover cannot establish an assertion (Assert) in method wrong_escCounts
+        //@ check Integer.numberOfTrailingZeros(Integer.MIN_VALUE) != 31;
+            ^
+Completed proof of TestInteger.wrong_escCounts() with prover !!!! - with warnings
+Starting proof of TestInteger.wrong_escBits(int) with prover !!!!
+Note: Using bit-vector arithmetic
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:224: verify: The prover cannot establish an assertion (Assert) in method wrong_escBits
+        //@ check !(Integer.rotateLeft(i, 32) == i);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:225: verify: The prover cannot establish an assertion (Assert) in method wrong_escBits
+        //@ check !(Integer.rotateLeft(1, 1) == 2);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:226: verify: The prover cannot establish an assertion (Assert) in method wrong_escBits
+        //@ check !(Integer.rotateRight(1, 1) == Integer.MIN_VALUE);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:227: verify: The prover cannot establish an assertion (Assert) in method wrong_escBits
+        //@ check !(Integer.rotateRight(Integer.rotateLeft(i, 5), 5) == i);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:228: verify: The prover cannot establish an assertion (Assert) in method wrong_escBits
+        //@ check Integer.reverseBytes(0x0102_0304) != 0x0403_0201;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:229: verify: The prover cannot establish an assertion (Assert) in method wrong_escBits
+        //@ check Integer.reverse(1) != Integer.MIN_VALUE;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:230: verify: The prover cannot establish an assertion (Assert) in method wrong_escBits
+        //@ check Integer.reverse(0x0000_000f) != 0xf000_0000;
+            ^
+Completed proof of TestInteger.wrong_escBits(int) with prover !!!! - with warnings
+Starting proof of TestInteger.wrong_compare() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:234: verify: The prover cannot establish an assertion (Assert) in method wrong_compare
+        //@ check !(Integer.compare(3, 5) == -1 && Integer.compare(5, 5) == 0 && Integer.compare(Integer.MAX_VALUE, -1) == 1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Integer/TestInteger.java:235: verify: The prover cannot establish an assertion (Assert) in method wrong_compare
+        //@ check !(Long.compare(-1L, Long.MIN_VALUE) == 1 && Long.compare(0L, 0L) == 0);
+            ^
+Completed proof of TestInteger.wrong_compare() with prover !!!! - with warnings
 Completed proving methods in TestInteger
+57 verification failures

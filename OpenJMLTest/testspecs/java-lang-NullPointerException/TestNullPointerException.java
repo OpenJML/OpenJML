@@ -4,8 +4,10 @@ public class TestNullPointerException {
     public static void main(String... args) {
         construct_noargs();
         construct_String();
+        stackTrace();
         wrong_construct_noargs();
         wrong_construct_String();
+        wrong_stackTrace();
         System.out.println("DONE");
     }
 
@@ -33,6 +35,13 @@ public class TestNullPointerException {
         //@ check e1.getCause() == null;
     }
 
+    public static void stackTrace() {
+        NullPointerException e0 = new NullPointerException("m");
+        Throwable r = e0.fillInStackTrace();
+        //@ check r == e0;
+        //@ check e0.getMessage() == "m";
+    }
+
     public static void wrong_construct_noargs() {
         Throwable c2 = new RuntimeException();
         NullPointerException e0 = new NullPointerException();
@@ -55,5 +64,12 @@ public class TestNullPointerException {
         NullPointerException e1 = new NullPointerException((String) null);
         //@ check e1.getMessage() != null;
         //@ check e1.getCause() != null;
+    }
+
+    public static void wrong_stackTrace() {
+        NullPointerException e0 = new NullPointerException("m");
+        Throwable r = e0.fillInStackTrace();
+        //@ check r != e0;
+        //@ check e0.getMessage() != "m";
     }
 }

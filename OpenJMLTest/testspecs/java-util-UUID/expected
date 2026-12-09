@@ -18,4 +18,76 @@ Starting proof of TestUUID.random() with prover !!!!
 Note: Using bit-vector arithmetic
 Feasibility check - at implicit return : OK
 Completed proof of TestUUID.random() with prover !!!! - no warnings
+Starting proof of TestUUID.wrong_bits() with prover !!!!
+Note: Using bit-vector arithmetic
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
+        //@ check u.getMostSignificantBits() != 0x123456789abcdef0L;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
+        //@ check u.getLeastSignificantBits() != 0x0fedcba987654321L;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
+        //@ check u.version() != 0x0d;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
+        //@ check u.variant() != 0;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
+        //@ check !b;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
+        //@ check u.hashCode() != v.hashCode();
+            ^
+Completed proof of TestUUID.wrong_bits() with prover !!!! - with warnings
+Starting proof of TestUUID.wrong_timeBased() with prover !!!!
+Note: Using bit-vector arithmetic
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_timeBased
+        //@ check u.version() != 1;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_timeBased
+        //@ check u.variant() != 2;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_timeBased
+        //@ check n != 5;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_timeBased
+        //@ check c != 0;
+            ^
+Completed proof of TestUUID.wrong_timeBased() with prover !!!! - with warnings
+Starting proof of TestUUID.wrong_notTimeBased() with prover !!!!
+Note: Using bit-vector arithmetic
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_notTimeBased
+        //@ check u.version() != 4;
+            ^
+Completed proof of TestUUID.wrong_notTimeBased() with prover !!!! - with warnings
+Starting proof of TestUUID.wrong_compare() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_compare
+        //@ check !(a.compareTo(b) < 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_compare
+        //@ check !(b.compareTo(a) > 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_compare
+        //@ check a.compareTo(a) != 0;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_compare
+        //@ check !(c.compareTo(a) < 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:113: verify: The prover cannot establish an assertion (Assert) in method wrong_compare
+        //@ check e;
+            ^
+Completed proof of TestUUID.wrong_compare() with prover !!!! - with warnings
+Starting proof of TestUUID.wrong_random() with prover !!!!
+Note: Using bit-vector arithmetic
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_random
+        //@ check r.version() != 4;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_random
+        //@ check r.variant() != 2;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:121: verify: The prover cannot establish an assertion (Assert) in method wrong_random
+        //@ check s.length() != 36;
+            ^
+Completed proof of TestUUID.wrong_random() with prover !!!! - with warnings
 Completed proving methods in TestUUID
+19 verification failures

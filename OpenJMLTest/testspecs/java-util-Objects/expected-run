@@ -1,4 +1,61 @@
 OUT:
+testspecs/java-util-Objects/TestObjects.java:99: verify: JML assertion is false
+        //@ check !Objects.isNull(null);
+            ^
+testspecs/java-util-Objects/TestObjects.java:100: verify: JML assertion is false
+        //@ check Objects.isNull(o);
+            ^
+testspecs/java-util-Objects/TestObjects.java:101: verify: JML assertion is false
+        //@ check !Objects.nonNull(o);
+            ^
+testspecs/java-util-Objects/TestObjects.java:102: verify: JML assertion is false
+        //@ check Objects.hashCode(null) != 0;
+            ^
+testspecs/java-util-Objects/TestObjects.java:104: verify: JML assertion is false
+        //@ check s != "dflt";
+            ^
+testspecs/java-util-Objects/TestObjects.java:110: verify: JML assertion is false
+        //@ check !b1;
+            ^
+testspecs/java-util-Objects/TestObjects.java:112: verify: JML assertion is false
+        //@ check b2;
+            ^
+testspecs/java-util-Objects/TestObjects.java:114: verify: JML assertion is false
+        //@ check !b3;
+            ^
+testspecs/java-util-Objects/TestObjects.java:116: verify: JML assertion is false
+        //@ check b4;
+            ^
+testspecs/java-util-Objects/TestObjects.java:118: verify: JML assertion is false
+        //@ check c != 0;
+            ^
+testspecs/java-util-Objects/TestObjects.java:123: verify: JML assertion is false
+        //@ check Objects.requireNonNull(s) != s;
+            ^
+testspecs/java-util-Objects/TestObjects.java:124: verify: JML assertion is false
+        //@ check !(Objects.requireNonNullElse(null, s) == s);
+            ^
+testspecs/java-util-Objects/TestObjects.java:125: verify: JML assertion is false
+        //@ check !(Objects.requireNonNullElse(s, "y") == s);
+            ^
+testspecs/java-util-Objects/TestObjects.java:144: verify: JML assertion is false
+        //@ check !(Objects.checkIndex(3, 5) == 3);
+            ^
+testspecs/java-util-Objects/TestObjects.java:145: verify: JML assertion is false
+        //@ check !(Objects.checkFromToIndex(1, 4, 5) == 1);
+            ^
+testspecs/java-util-Objects/TestObjects.java:146: verify: JML assertion is false
+        //@ check !(Objects.checkFromIndexSize(1, 4, 5) == 1);
+            ^
+testspecs/java-util-Objects/TestObjects.java:147: verify: JML assertion is false
+        //@ check !(Objects.checkIndex(3L, 5L) == 3L);
+            ^
+testspecs/java-util-Objects/TestObjects.java:148: verify: JML assertion is false
+        //@ check !(Objects.checkFromToIndex(0L, 5L, 5L) == 0L);
+            ^
+testspecs/java-util-Objects/TestObjects.java:149: verify: JML assertion is false
+        //@ check !(Objects.checkFromIndexSize(5L, 0L, 5L) == 5L);
+            ^
 DONE
 
 ERR:

@@ -1,4 +1,28 @@
 OUT:
+testspecs/java-util-StringTokenizer/TestStringTokenizer.java:66: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/java-util-StringTokenizer/TestStringTokenizer.java:68: verify: JML assertion is false
+        //@ check !(s.length() > 0);
+            ^
+testspecs/java-util-StringTokenizer/TestStringTokenizer.java:70: verify: JML assertion is false
+        //@ check !(n >= 0);
+            ^
+testspecs/java-util-StringTokenizer/TestStringTokenizer.java:76: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/java-util-StringTokenizer/TestStringTokenizer.java:78: verify: JML assertion is false
+        //@ check s.length() != 1;
+            ^
+testspecs/java-util-StringTokenizer/TestStringTokenizer.java:80: verify: JML assertion is false
+        //@ check c;
+            ^
+testspecs/java-util-StringTokenizer/TestStringTokenizer.java:86: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/java-util-StringTokenizer/TestStringTokenizer.java:88: verify: JML assertion is false
+        //@ check n != 0;
+            ^
 DONE
 
 ERR:

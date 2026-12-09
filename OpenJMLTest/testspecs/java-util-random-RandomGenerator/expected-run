@@ -1,4 +1,7 @@
 OUT:
+testspecs/java-util-random-RandomGenerator/TestRandomGenerator.java:20: verify: JML assertion is false
+        //@ check a == null;
+            ^
 DONE
 
 ERR:

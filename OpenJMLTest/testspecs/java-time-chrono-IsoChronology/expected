@@ -2,4 +2,16 @@ Proving methods in TestIsoChronology
 Starting proof of TestIsoChronology.leap() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestIsoChronology.leap() with prover !!!! - no warnings
+Starting proof of TestIsoChronology.wrong_leap() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-chrono-IsoChronology/TestIsoChronology.java:21: verify: The prover cannot establish an assertion (Assert) in method wrong_leap
+        //@ check !(c.isLeapYear(2024) && !c.isLeapYear(2023));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-chrono-IsoChronology/TestIsoChronology.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_leap
+        //@ check !(!c.isLeapYear(1900) && c.isLeapYear(2000));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-chrono-IsoChronology/TestIsoChronology.java:23: verify: The prover cannot establish an assertion (Assert) in method wrong_leap
+        //@ check !(c.isLeapYear(-4) && !c.isLeapYear(-1));
+            ^
+Completed proof of TestIsoChronology.wrong_leap() with prover !!!! - with warnings
 Completed proving methods in TestIsoChronology
+3 verification failures

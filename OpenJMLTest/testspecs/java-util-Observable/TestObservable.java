@@ -27,27 +27,29 @@ public class TestObservable {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         observers();
+        wrong_observers();
         changed();
+        wrong_changed();
         nullObserver();
         System.out.println("DONE");
     }
 
     public static void observers() {
         Subject s = new Subject();
-        //@ assert s.countObservers() == 0;
+        //@ check s.countObservers() == 0;
         s.addObserver(new Watcher());
-        //@ assert s.countObservers() <= 1;
+        //@ check s.countObservers() <= 1;
         s.deleteObservers();
-        //@ assert s.countObservers() == 0;
+        //@ check s.countObservers() == 0;
     }
 
     public static void changed() {
         Subject s = new Subject();
-        //@ assert !s.hasChanged();
+        //@ check !s.hasChanged();
         s.notifyObservers();
-        //@ assert !s.hasChanged();
+        //@ check !s.hasChanged();
         s.change();
-        //@ assert s.hasChanged();
+        //@ check s.hasChanged();
     }
 
     public static void nullObserver() {
@@ -57,5 +59,23 @@ public class TestObservable {
             //@ unreachable;
         } catch (NullPointerException e) {
         }
+    }
+
+    public static void wrong_observers() {
+        Subject s = new Subject();
+        //@ check s.countObservers() != 0;
+        s.addObserver(new Watcher());
+        //@ check !(s.countObservers() <= 1);
+        s.deleteObservers();
+        //@ check s.countObservers() != 0;
+    }
+
+    public static void wrong_changed() {
+        Subject s = new Subject();
+        //@ check s.hasChanged();
+        s.notifyObservers();
+        //@ check s.hasChanged();
+        s.change();
+        //@ check !s.hasChanged();
     }
 }

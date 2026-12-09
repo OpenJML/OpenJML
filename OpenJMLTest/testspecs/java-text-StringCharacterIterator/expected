@@ -20,4 +20,76 @@ Completed proof of TestStringCharacterIterator.equality() with prover !!!! - no 
 Starting proof of TestStringCharacterIterator.exceptions() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestStringCharacterIterator.exceptions() with prover !!!! - no warnings
+Starting proof of TestStringCharacterIterator.wrong_construct() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(it.getBeginIndex() == 0 && it.getEndIndex() == 4 && it.getIndex() == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(it2.getBeginIndex() == 1 && it2.getEndIndex() == 3 && it2.getIndex() == 2);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(it3.getIndex() == 4 && it3.current() == CharacterIterator.DONE);
+            ^
+Completed proof of TestStringCharacterIterator.wrong_construct() with prover !!!! - with warnings
+Starting proof of TestStringCharacterIterator.wrong_walkForward() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_walkForward
+        //@ check !(c == 'x' && it.getIndex() == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_walkForward
+        //@ check !(c == 'y' && it.getIndex() == 1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_walkForward
+        //@ check !(c == 'z' && it.getIndex() == 2);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_walkForward
+        //@ check !(c == CharacterIterator.DONE && it.getIndex() == 3);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:126: verify: The prover cannot establish an assertion (Assert) in method wrong_walkForward
+        //@ check !(c == CharacterIterator.DONE && it.getIndex() == 3);
+            ^
+Completed proof of TestStringCharacterIterator.wrong_walkForward() with prover !!!! - with warnings
+Starting proof of TestStringCharacterIterator.wrong_walkBack() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_walkBack
+        //@ check !(c == 'z' && it.getIndex() == 2);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:134: verify: The prover cannot establish an assertion (Assert) in method wrong_walkBack
+        //@ check !(c == 'z' && it.getIndex() == 2);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:136: verify: The prover cannot establish an assertion (Assert) in method wrong_walkBack
+        //@ check !(c == 'x');
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:138: verify: The prover cannot establish an assertion (Assert) in method wrong_walkBack
+        //@ check !(c == CharacterIterator.DONE && it.getIndex() == 0);
+            ^
+Completed proof of TestStringCharacterIterator.wrong_walkBack() with prover !!!! - with warnings
+Starting proof of TestStringCharacterIterator.wrong_empty() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+        //@ check c != CharacterIterator.DONE;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+        //@ check !(c == CharacterIterator.DONE && it.getIndex() == 0);
+            ^
+Completed proof of TestStringCharacterIterator.wrong_empty() with prover !!!! - with warnings
+Starting proof of TestStringCharacterIterator.wrong_setText() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_setText
+        //@ check !(it.getBeginIndex() == 0 && it.getEndIndex() == 5 && it.getIndex() == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_setText
+        //@ check !(it.current() == 'h');
+            ^
+Completed proof of TestStringCharacterIterator.wrong_setText() with prover !!!! - with warnings
+Starting proof of TestStringCharacterIterator.wrong_equality() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check !it.equals(it);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check !(!it.equals("abc"));
+            ^
+Completed proof of TestStringCharacterIterator.wrong_equality() with prover !!!! - with warnings
+Starting proof of TestStringCharacterIterator.wrong_exceptions() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:184: verify: The prover cannot establish an assertion (Assert) in method wrong_exceptions
+        //@ check it.getIndex() != 0;
+            ^
+Completed proof of TestStringCharacterIterator.wrong_exceptions() with prover !!!! - with warnings
 Completed proving methods in TestStringCharacterIterator
+19 verification failures

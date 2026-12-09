@@ -1,4 +1,43 @@
 OUT:
+testspecs/java-time-Instant/TestInstant.java:81: verify: JML assertion is false
+        //@ check !(Instant.EPOCH.getEpochSecond() == 0 && Instant.EPOCH.getNano() == 0);
+            ^
+testspecs/java-time-Instant/TestInstant.java:82: verify: JML assertion is false
+        //@ check Instant.MAX.getNano() != 999_999_999;
+            ^
+testspecs/java-time-Instant/TestInstant.java:83: verify: JML assertion is false
+        //@ check !(Instant.MIN.isBefore(Instant.EPOCH) && Instant.MAX.isAfter(Instant.EPOCH));
+            ^
+testspecs/java-time-Instant/TestInstant.java:88: verify: JML assertion is false
+        //@ check !(a.getEpochSecond() == 99 && a.getNano() == 999_999_999);
+            ^
+testspecs/java-time-Instant/TestInstant.java:90: verify: JML assertion is false
+        //@ check !(b.getEpochSecond() == -1 && b.getNano() == 999_000_000);
+            ^
+testspecs/java-time-Instant/TestInstant.java:92: verify: JML assertion is false
+        //@ check !(c.getEpochSecond() == 7 && c.getNano() == 0);
+            ^
+testspecs/java-time-Instant/TestInstant.java:98: verify: JML assertion is false
+        //@ check !(b.getEpochSecond() == 11 && b.getNano() == 100_000_000);
+            ^
+testspecs/java-time-Instant/TestInstant.java:100: verify: JML assertion is false
+        //@ check !(c.getEpochSecond() == 9 && c.getNano() == 999_999_999);
+            ^
+testspecs/java-time-Instant/TestInstant.java:102: verify: JML assertion is false
+        //@ check !(d.getEpochSecond() == -10 && d.getNano() == 900_000_000);
+            ^
+testspecs/java-time-Instant/TestInstant.java:107: verify: JML assertion is false
+        //@ check a.toEpochMilli() != -1000;
+            ^
+testspecs/java-time-Instant/TestInstant.java:109: verify: JML assertion is false
+        //@ check b.toEpochMilli() != 3999;
+            ^
+testspecs/java-time-Instant/TestInstant.java:115: verify: JML assertion is false
+        //@ check !(a.compareTo(b) < 0 && a.isBefore(b) && !a.isAfter(b));
+            ^
+testspecs/java-time-Instant/TestInstant.java:117: verify: JML assertion is false
+        //@ check !e;
+            ^
 DONE
 
 ERR:

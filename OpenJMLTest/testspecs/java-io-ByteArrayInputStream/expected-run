@@ -1,4 +1,109 @@
 OUT:
 java.lang.NullPointerException: Cannot read the array length because "buf" is null
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:192: verify: JML assertion is false
+        //@ check k != -1;
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:200: verify: JML assertion is false
+        //@ check k != 0;
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:203: verify: JML assertion is false
+        //@ check j != -1;
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:211: verify: JML assertion is false
+        //@ check !(k == 'a');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:213: verify: JML assertion is false
+        //@ check !(n == 'b');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:221: verify: JML assertion is false
+        //@ check !(k == 'a');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:224: verify: JML assertion is false
+        //@ check !(k <= 3);
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:225: verify: JML assertion is false
+        //@ check !(k > 0 ==> r[0] == 'b');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:226: verify: JML assertion is false
+        //@ check !(k > 2 ==> r[2] == 'd');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:234: verify: JML assertion is false
+        //@ check !(k == 'a');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:237: verify: JML assertion is false
+        //@ check !(k <= 2);
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:238: verify: JML assertion is false
+        //@ check !(k > 0 ==> r[0] == 'b');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:239: verify: JML assertion is false
+        //@ check !(k > 1 ==> r[1] == 'c');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:248: verify: JML assertion is false
+        //@ check !(k <= 0);
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:257: verify: JML assertion is false
+        //@ check !(k == 'a');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:259: verify: JML assertion is false
+        //@ check j != 2;
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:261: verify: JML assertion is false
+        //@ check !(k == 'd');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:269: verify: JML assertion is false
+        //@ check !(k == 'a');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:271: verify: JML assertion is false
+        //@ check j != 3;
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:273: verify: JML assertion is false
+        //@ check k != -1;
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:281: verify: JML assertion is false
+        //@ check !(k == 'b');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:283: verify: JML assertion is false
+        //@ check j != -1;
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:290: verify: JML assertion is false
+        //@ check !st.markSupported();
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:292: verify: JML assertion is false
+        //@ check !(k == 'a');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:295: verify: JML assertion is false
+        //@ check !(k == 'b');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:298: verify: JML assertion is false
+        //@ check !(k == 'c');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:302: verify: JML assertion is false
+        //@ check !(k == 'c');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:310: verify: JML assertion is false
+        //@ check k.length != 4;
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:311: verify: JML assertion is false
+        //@ check !(k[0] == 'a');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:312: verify: JML assertion is false
+        //@ check !(k[3] == 'd');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:315: verify: JML assertion is false
+        //@ check k.length != 2;
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:316: verify: JML assertion is false
+        //@ check !(k[0] == 'b');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:317: verify: JML assertion is false
+        //@ check !(k[1] == 'c');
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:325: verify: JML assertion is false
+        //@ check k.length != 1;
+            ^
+testspecs/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:326: verify: JML assertion is false
+        //@ check !(k[0] == 'b');
+            ^
 
 ERR:

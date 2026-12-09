@@ -11,4 +11,47 @@ Completed proof of TestSystem.badKeys() with prover !!!! - no warnings
 Starting proof of TestSystem.allProperties() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestSystem.allProperties() with prover !!!! - no warnings
+Starting proof of TestSystem.wrong_esc() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-System/TestSystem.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check s == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-System/TestSystem.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check s != System.lineSeparator();
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-System/TestSystem.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(System.out != null && System.err != null && System.in != null);
+            ^
+Completed proof of TestSystem.wrong_esc() with prover !!!! - with warnings
+Starting proof of TestSystem.wrong_properties() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-System/TestSystem.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_properties
+        //@ check System.getProperty(k) != v;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-System/TestSystem.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_properties
+        //@ check !(System.getProperty(k, "default") == v);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-System/TestSystem.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_properties
+        //@ check old != v;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-System/TestSystem.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_properties
+        //@ check System.getProperty(k) != w;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-System/TestSystem.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_properties
+        //@ check System.getProperty(k) != System.getProperties().getProperty(k);
+            ^
+Completed proof of TestSystem.wrong_properties() with prover !!!! - with warnings
+Starting proof of TestSystem.wrong_badKeys() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSystem.wrong_badKeys() with prover !!!! - no warnings
+Starting proof of TestSystem.wrong_allProperties() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-System/TestSystem.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_allProperties
+        //@ check !(saved != null && saved == System.getProperties());
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-System/TestSystem.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_allProperties
+        //@ check System.getProperties() != p;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-System/TestSystem.java:157: verify: The prover cannot establish an assertion (Assert) in method wrong_allProperties
+        //@ check System.getProperties() != saved;
+            ^
+Completed proof of TestSystem.wrong_allProperties() with prover !!!! - with warnings
 Completed proving methods in TestSystem
+11 verification failures

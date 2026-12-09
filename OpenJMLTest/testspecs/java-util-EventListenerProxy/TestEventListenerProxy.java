@@ -19,7 +19,9 @@ public class TestEventListenerProxy {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         listener();
+        wrong_listener();
         nullListener();
+        wrong_nullListener();
         System.out.println("DONE");
     }
 
@@ -33,5 +35,17 @@ public class TestEventListenerProxy {
     public static void nullListener() {
         Proxy p = new Proxy(null);
         //@ check p.getListener() == null;
+    }
+
+    public static void wrong_listener() {
+        Listener l = new Listener();
+        Proxy p = new Proxy(l);
+        //@ check p.getListener() != l;
+        EventListener e = p;
+    }
+
+    public static void wrong_nullListener() {
+        Proxy p = new Proxy(null);
+        //@ check p.getListener() != null;
     }
 }

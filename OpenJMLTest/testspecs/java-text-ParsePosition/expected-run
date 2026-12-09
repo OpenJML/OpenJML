@@ -1,4 +1,34 @@
 OUT:
+testspecs/java-text-ParsePosition/TestParsePosition.java:45: verify: JML assertion is false
+        //@ check p.getIndex() != 5;
+            ^
+testspecs/java-text-ParsePosition/TestParsePosition.java:46: verify: JML assertion is false
+        //@ check p.getErrorIndex() != -1;
+            ^
+testspecs/java-text-ParsePosition/TestParsePosition.java:52: verify: JML assertion is false
+        //@ check !(p.getIndex() == 7 && p.getErrorIndex() == -1);
+            ^
+testspecs/java-text-ParsePosition/TestParsePosition.java:54: verify: JML assertion is false
+        //@ check !(p.getIndex() == 7 && p.getErrorIndex() == 3);
+            ^
+testspecs/java-text-ParsePosition/TestParsePosition.java:56: verify: JML assertion is false
+        //@ check !(p.getIndex() == -2 && p.getErrorIndex() == 3);
+            ^
+testspecs/java-text-ParsePosition/TestParsePosition.java:62: verify: JML assertion is false
+        //@ check !(p.equals(q) && p.hashCode() == q.hashCode());
+            ^
+testspecs/java-text-ParsePosition/TestParsePosition.java:63: verify: JML assertion is false
+        //@ check !(p.hashCode() == ((-1 << 16) | 4));
+            ^
+testspecs/java-text-ParsePosition/TestParsePosition.java:65: verify: JML assertion is false
+        //@ check p.equals(q);
+            ^
+testspecs/java-text-ParsePosition/TestParsePosition.java:66: verify: JML assertion is false
+        //@ check p.equals(null);
+            ^
+testspecs/java-text-ParsePosition/TestParsePosition.java:67: verify: JML assertion is false
+        //@ check !(!p.equals("x"));
+            ^
 DONE
 
 ERR:

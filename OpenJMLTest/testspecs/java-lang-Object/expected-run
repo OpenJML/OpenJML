@@ -1,3 +1,30 @@
 OUT:
+testspecs/java-lang-Object/TestObject.java:32: verify: JML assertion is false
+        //@ check a == null;
+            ^
+testspecs/java-lang-Object/TestObject.java:33: verify: JML assertion is false
+        //@ check b == null;
+            ^
+testspecs/java-lang-Object/TestObject.java:34: verify: JML assertion is false
+        //@ check a == b;
+            ^
+testspecs/java-lang-Object/TestObject.java:37: verify: JML assertion is false
+        //@ check i1 != i2;
+            ^
+testspecs/java-lang-Object/TestObject.java:38: verify: JML assertion is false
+        //@ check !a.equals(a);
+            ^
+testspecs/java-lang-Object/TestObject.java:39: verify: JML assertion is false
+        //@ check a.equals(b);
+            ^
+testspecs/java-lang-Object/TestObject.java:40: verify: JML assertion is false
+        //@ check a.equals(null);
+            ^
+testspecs/java-lang-Object/TestObject.java:42: verify: JML assertion is false
+        //@ check a.getClass() != b.getClass();
+            ^
+testspecs/java-lang-Object/TestObject.java:43: verify: JML assertion is false
+        //@ check !(\typeof(a) == \typeof(b));
+            ^
 
 ERR:

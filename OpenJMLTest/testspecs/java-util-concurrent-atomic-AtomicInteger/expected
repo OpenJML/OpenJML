@@ -20,4 +20,79 @@ Completed proof of TestAtomicInteger.update() with prover !!!! - no warnings
 Starting proof of TestAtomicInteger.conversions() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestAtomicInteger.conversions() with prover !!!! - no warnings
+Starting proof of TestAtomicInteger.wrong_esc() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check b.get() != 7;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check a.get() != 3;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check a.get() != 0;
+            ^
+Completed proof of TestAtomicInteger.wrong_esc() with prover !!!! - with warnings
+Starting proof of TestAtomicInteger.wrong_lazySet() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_lazySet
+        //@ check a.get() != 3;
+            ^
+Completed proof of TestAtomicInteger.wrong_lazySet() with prover !!!! - with warnings
+Starting proof of TestAtomicInteger.wrong_compareAndSet() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_compareAndSet
+        //@ check !(r && a.get() == 6);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_compareAndSet
+        //@ check !(!r && a.get() == 6);
+            ^
+Completed proof of TestAtomicInteger.wrong_compareAndSet() with prover !!!! - with warnings
+Starting proof of TestAtomicInteger.wrong_getAndModify() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify
+        //@ check !(r == 5 && a.get() == 6);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify
+        //@ check !(r == 6 && a.get() == 5);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:129: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify
+        //@ check !(r == 5 && a.get() == 15);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify
+        //@ check !(r == 15 && a.get() == 3);
+            ^
+Completed proof of TestAtomicInteger.wrong_getAndModify() with prover !!!! - with warnings
+Starting proof of TestAtomicInteger.wrong_modifyAndGet() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_modifyAndGet
+        //@ check !(r == 6 && a.get() == 6);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:139: verify: The prover cannot establish an assertion (Assert) in method wrong_modifyAndGet
+        //@ check !(r == 5 && a.get() == 5);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_modifyAndGet
+        //@ check !(r == 15 && a.get() == 15);
+            ^
+Completed proof of TestAtomicInteger.wrong_modifyAndGet() with prover !!!! - with warnings
+Starting proof of TestAtomicInteger.wrong_update() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_update
+        //@ check r != old;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:150: verify: The prover cannot establish an assertion (Assert) in method wrong_update
+        //@ check r != a.get();
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_update
+        //@ check r != old;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_update
+        //@ check r != a.get();
+            ^
+Completed proof of TestAtomicInteger.wrong_update() with prover !!!! - with warnings
+Starting proof of TestAtomicInteger.wrong_conversions() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:161: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
+        //@ check i != 7;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
+        //@ check n != 7L;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
+        //@ check s == null;
+            ^
+Completed proof of TestAtomicInteger.wrong_conversions() with prover !!!! - with warnings
 Completed proving methods in TestAtomicInteger
+20 verification failures

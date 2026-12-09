@@ -2,4 +2,13 @@ Proving methods in TestRuntime
 Starting proof of TestRuntime.esc() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestRuntime.esc() with prover !!!! - no warnings
+Starting proof of TestRuntime.wrong_esc() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Runtime/TestRuntime.java:21: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check r != r2;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-lang-Runtime/TestRuntime.java:23: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check v == null;
+            ^
+Completed proof of TestRuntime.wrong_esc() with prover !!!! - with warnings
 Completed proving methods in TestRuntime
+2 verification failures

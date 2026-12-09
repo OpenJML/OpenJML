@@ -1,4 +1,16 @@
 OUT:
+testspecs/java-time-temporal-TemporalAccessor/TestTemporalAccessor.java:47: verify: JML assertion is false
+        //@ check a != b;
+            ^
+testspecs/java-time-temporal-TemporalAccessor/TestTemporalAccessor.java:51: verify: JML assertion is false
+            //@ check x != y;
+                ^
+testspecs/java-time-temporal-TemporalAccessor/TestTemporalAccessor.java:47: verify: JML assertion is false
+        //@ check a != b;
+            ^
+testspecs/java-time-temporal-TemporalAccessor/TestTemporalAccessor.java:60: verify: JML assertion is false
+            //@ check x != y;
+                ^
 DONE
 
 ERR:

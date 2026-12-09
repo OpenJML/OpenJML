@@ -1,3 +1,111 @@
 OUT:
+testspecs/java-lang-Boolean/TestBoolean.java:112: verify: JML assertion is false
+		//@ check !(p ==> t == Boolean.TRUE);
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:114: verify: JML assertion is false
+		//@ check t == null;
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:115: verify: JML assertion is false
+		//@ check f == null;
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:117: verify: JML assertion is false
+		//@ check !t.booleanValue();
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:118: verify: JML assertion is false
+		//@ check f.booleanValue();
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:120: verify: JML assertion is false
+		//@ check t.hashCode() == f.hashCode();
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:121: verify: JML assertion is false
+		//@ check t.hashCode() != Boolean.TRUE.hashCode();
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:122: verify: JML assertion is false
+		//@ check f.hashCode() != Boolean.FALSE.hashCode();
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:124: verify: JML assertion is false
+		//@ check !t.equals(t);
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:125: verify: JML assertion is false
+		//@ check !f.equals(f);
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:126: verify: JML assertion is false
+		//@ check t.equals(f);
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:127: verify: JML assertion is false
+		//@ check t.equals(null);
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:128: verify: JML assertion is false
+		//@ check f.equals(null);
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:153: verify: JML assertion is false
+		//@ check !tt.booleanValue();
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:154: verify: JML assertion is false
+		//@ check ff.booleanValue();
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:156: verify: JML assertion is false
+		//@ check tt != ttt;
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:157: verify: JML assertion is false
+		//@ check ff != fff;
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:174: verify: JML assertion is false
+		//@ check !(\typeof(tt) == \type(Boolean));
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:175: verify: JML assertion is false
+		//@ check !(\typeof(ff) != \type(Integer));
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:176: verify: JML assertion is false
+		//@ check !(\typeof(t) != \type(Object));
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:177: verify: JML assertion is false
+		//@ check Boolean.TYPE != boolean.class;
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:181: verify: JML assertion is false
+		//@ check !(Boolean.compare(true,true) == 0);
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:182: verify: JML assertion is false
+		//@ check !(Boolean.compare(false,false) == 0);
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:183: verify: JML assertion is false
+		//@ check !(Boolean.compare(true,false) > 0);
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:184: verify: JML assertion is false
+		//@ check !(Boolean.compare(false,true) < 0);
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:186: verify: JML assertion is false
+		//@ check t.compareTo(t) != 0;
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:187: verify: JML assertion is false
+		//@ check f.compareTo(f) != 0;
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:188: verify: JML assertion is false
+		//@ check !(t.compareTo(f) > 0);
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:189: verify: JML assertion is false
+		//@ check !(f.compareTo(t) < 0);
+		    ^
+testspecs/java-lang-Boolean/TestBoolean.java:194: verify: JML assertion is false
+        //@ check Boolean.hashCode(true) != Boolean.TRUE.hashCode();
+            ^
+testspecs/java-lang-Boolean/TestBoolean.java:195: verify: JML assertion is false
+        //@ check Boolean.hashCode(false) != Boolean.FALSE.hashCode();
+            ^
+testspecs/java-lang-Boolean/TestBoolean.java:196: verify: JML assertion is false
+        //@ check !(Boolean.hashCode(p) != Boolean.hashCode(!p));
+            ^
+testspecs/java-lang-Boolean/TestBoolean.java:197: verify: JML assertion is false
+        //@ check !(Boolean.logicalAnd(p, q) == (p && q));
+            ^
+testspecs/java-lang-Boolean/TestBoolean.java:198: verify: JML assertion is false
+        //@ check !(Boolean.logicalOr(p, q) == (p || q));
+            ^
+testspecs/java-lang-Boolean/TestBoolean.java:199: verify: JML assertion is false
+        //@ check !(Boolean.logicalXor(p, q) == (p != q));
+            ^
+testspecs/java-lang-Boolean/TestBoolean.java:200: verify: JML assertion is false
+        //@ check !(Boolean.logicalXor(p, p) == false);
+            ^
 
 ERR:

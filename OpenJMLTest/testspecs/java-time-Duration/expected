@@ -26,4 +26,102 @@ Completed proof of TestDuration.comparison() with prover !!!! - no warnings
 Starting proof of TestDuration.overflow() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestDuration.overflow() with prover !!!! - no warnings
+Starting proof of TestDuration.wrong_construct() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:129: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !Duration.ZERO.isZero();
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(d.getSeconds() == 180 && d.getNano() == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:133: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check e.getSeconds() != 172800;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(f.getSeconds() == 1 && f.getNano() == 500_000_000);
+            ^
+Completed proof of TestDuration.wrong_construct() with prover !!!! - with warnings
+Starting proof of TestDuration.wrong_normalize() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_normalize
+        //@ check !(d.getSeconds() == 2 && d.getNano() == 999_999_999);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:142: verify: The prover cannot establish an assertion (Assert) in method wrong_normalize
+        //@ check !(e.getSeconds() == -1 && e.getNano() == 999_000_000);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_normalize
+        //@ check !(f.getSeconds() == -3 && f.getNano() == 500_000_000);
+            ^
+Completed proof of TestDuration.wrong_normalize() with prover !!!! - with warnings
+Starting proof of TestDuration.wrong_predicates() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_predicates
+        //@ check !(d.isPositive() && !d.isZero() && !d.isNegative());
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_predicates
+        //@ check !(e.isNegative() && !e.isPositive());
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_predicates
+        //@ check !(e.get(ChronoUnit.SECONDS) == -1 && e.get(ChronoUnit.NANOS) == 999_999_999);
+            ^
+Completed proof of TestDuration.wrong_predicates() with prover !!!! - with warnings
+Starting proof of TestDuration.wrong_arithmetic() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+        //@ check !(e.getSeconds() == 11 && e.getNano() == 100_000_000);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:160: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+        //@ check !(f.getSeconds() == 11 && f.getNano() == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:162: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+        //@ check g.getSeconds() != 3610;
+            ^
+Completed proof of TestDuration.wrong_arithmetic() with prover !!!! - with warnings
+Starting proof of TestDuration.wrong_arithmeticNegative() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmeticNegative
+        //@ check !(e.getSeconds() == -2 && e.getNano() == 999_999_999);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:170: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmeticNegative
+        //@ check !(f.getSeconds() == 1 && f.getNano() == 1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:173: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmeticNegative
+        //@ check !gf;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:175: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmeticNegative
+        //@ check !(h.getSeconds() == 0 && h.getNano() == 999_999_999);
+            ^
+Completed proof of TestDuration.wrong_arithmeticNegative() with prover !!!! - with warnings
+Starting proof of TestDuration.wrong_conversions() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:180: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
+        //@ check !(d.toDays() == 1 && d.toHours() == 25 && d.toMinutes() == 1501);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:181: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
+        //@ check d.toMillis() != 90_061_005L;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
+        //@ check d.toNanos() != 90_061_005_000_000L;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:184: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
+        //@ check e.toMillis() != -1;
+            ^
+Completed proof of TestDuration.wrong_conversions() with prover !!!! - with warnings
+Starting proof of TestDuration.wrong_parts() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:189: verify: The prover cannot establish an assertion (Assert) in method wrong_parts
+        //@ check !(d.toDaysPart() == 1 && d.toHoursPart() == 1 && d.toMinutesPart() == 1 && d.toSecondsPart() == 1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:190: verify: The prover cannot establish an assertion (Assert) in method wrong_parts
+        //@ check !(d.toMillisPart() == 5 && d.toNanosPart() == 5_000_000);
+            ^
+Completed proof of TestDuration.wrong_parts() with prover !!!! - with warnings
+Starting proof of TestDuration.wrong_comparison() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:196: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check !(a.compareTo(b) < 0 && b.compareTo(a) > 0 && a.compareTo(a) == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:198: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check !e;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:200: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check !w;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Duration/TestDuration.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check !(a.withSeconds(4).getSeconds() == 4 && a.withSeconds(4).getNano() == 5);
+            ^
+Completed proof of TestDuration.wrong_comparison() with prover !!!! - with warnings
 Completed proving methods in TestDuration
+27 verification failures

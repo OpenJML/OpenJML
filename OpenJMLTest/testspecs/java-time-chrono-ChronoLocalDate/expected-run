@@ -1,4 +1,82 @@
 OUT:
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:59: verify: JML assertion is false
+        //@ check !(after == (x.toEpochDay() > y.toEpochDay()));
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:60: verify: JML assertion is false
+        //@ check !(before == (x.toEpochDay() < y.toEpochDay()));
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:61: verify: JML assertion is false
+        //@ check !(same == (x.toEpochDay() == y.toEpochDay()));
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:62: verify: JML assertion is false
+        //@ check !(after || before || same);
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:64: verify: JML assertion is false
+        //@ check !(before ==> c < 0);
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:65: verify: JML assertion is false
+        //@ check !(after ==> c > 0);
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:59: verify: JML assertion is false
+        //@ check !(after == (x.toEpochDay() > y.toEpochDay()));
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:60: verify: JML assertion is false
+        //@ check !(before == (x.toEpochDay() < y.toEpochDay()));
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:61: verify: JML assertion is false
+        //@ check !(same == (x.toEpochDay() == y.toEpochDay()));
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:62: verify: JML assertion is false
+        //@ check !(after || before || same);
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:64: verify: JML assertion is false
+        //@ check !(before ==> c < 0);
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:65: verify: JML assertion is false
+        //@ check !(after ==> c > 0);
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:59: verify: JML assertion is false
+        //@ check !(after == (x.toEpochDay() > y.toEpochDay()));
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:60: verify: JML assertion is false
+        //@ check !(before == (x.toEpochDay() < y.toEpochDay()));
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:61: verify: JML assertion is false
+        //@ check !(same == (x.toEpochDay() == y.toEpochDay()));
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:62: verify: JML assertion is false
+        //@ check !(after || before || same);
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:64: verify: JML assertion is false
+        //@ check !(before ==> c < 0);
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:65: verify: JML assertion is false
+        //@ check !(after ==> c > 0);
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:70: verify: JML assertion is false
+        //@ check !(e ==> o instanceof ChronoLocalDate && x.toEpochDay() == ((ChronoLocalDate)o).toEpochDay());
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:72: verify: JML assertion is false
+        //@ check n;
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:70: verify: JML assertion is false
+        //@ check !(e ==> o instanceof ChronoLocalDate && x.toEpochDay() == ((ChronoLocalDate)o).toEpochDay());
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:72: verify: JML assertion is false
+        //@ check n;
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:70: verify: JML assertion is false
+        //@ check !(e ==> o instanceof ChronoLocalDate && x.toEpochDay() == ((ChronoLocalDate)o).toEpochDay());
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:72: verify: JML assertion is false
+        //@ check n;
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:78: verify: JML assertion is false
+        //@ check !(m > 0 && y > 0);
+            ^
+testspecs/java-time-chrono-ChronoLocalDate/TestChronoLocalDate.java:79: verify: JML assertion is false
+        //@ check x.toEpochDay() != x.toEpochDay();
+            ^
 DONE
 
 ERR:

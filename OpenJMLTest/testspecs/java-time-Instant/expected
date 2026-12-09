@@ -17,4 +17,54 @@ Completed proof of TestInstant.comparison() with prover !!!! - no warnings
 Starting proof of TestInstant.limits() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestInstant.limits() with prover !!!! - no warnings
+Starting proof of TestInstant.wrong_constants() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check !(Instant.EPOCH.getEpochSecond() == 0 && Instant.EPOCH.getNano() == 0);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check Instant.MAX.getNano() != 999_999_999;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check !(Instant.MIN.isBefore(Instant.EPOCH) && Instant.MAX.isAfter(Instant.EPOCH));
+            ^
+Completed proof of TestInstant.wrong_constants() with prover !!!! - with warnings
+Starting proof of TestInstant.wrong_construct() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(a.getEpochSecond() == 99 && a.getNano() == 999_999_999);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(b.getEpochSecond() == -1 && b.getNano() == 999_000_000);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(c.getEpochSecond() == 7 && c.getNano() == 0);
+            ^
+Completed proof of TestInstant.wrong_construct() with prover !!!! - with warnings
+Starting proof of TestInstant.wrong_arithmetic() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+        //@ check !(c.getEpochSecond() == 9 && c.getNano() == 999_999_999);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+        //@ check !(d.getEpochSecond() == -10 && d.getNano() == 900_000_000);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+        //@ check !(b.getEpochSecond() == 11 && b.getNano() == 100_000_000);
+            ^
+Completed proof of TestInstant.wrong_arithmetic() with prover !!!! - with warnings
+Starting proof of TestInstant.wrong_millis() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_millis
+        //@ check a.toEpochMilli() != -1000;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_millis
+        //@ check b.toEpochMilli() != 3999;
+            ^
+Completed proof of TestInstant.wrong_millis() with prover !!!! - with warnings
+Starting proof of TestInstant.wrong_comparison() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check !(a.compareTo(b) < 0 && a.isBefore(b) && !a.isAfter(b));
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check !e;
+            ^
+Completed proof of TestInstant.wrong_comparison() with prover !!!! - with warnings
 Completed proving methods in TestInstant
+13 verification failures
