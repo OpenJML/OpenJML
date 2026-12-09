@@ -639,4 +639,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug8() {
         helpEscSimple("--check-feasibility=none");
     }
+
+    // A caller may use a code spec case only when the receiver's dynamic type is exactly the declaring class (#1256)
+    @Test
+    public void gitbug1256() {
+        helpEscSimple("--check-feasibility=none");
+    }
 }

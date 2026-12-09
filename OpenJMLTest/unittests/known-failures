@@ -115,7 +115,7 @@ escnew.testSealed                 # sealed property not yet implemented
 
 escfiles2.gitbug812a
 
-SpecsEsc.testSpecificationFile[java-util-ArrayList] ## Times out
+SpecsEsc.testSpecificationFile[java-util-ArrayList] ## Times out; slower still with the #8 library specs (#1252)
 ## Issue 842 -- specs for 812 and 814
 
 escwebexamples.HeapSort
@@ -144,3 +144,4 @@ escsmtstrings.smtstringsCvc5Array   # character reasoning in constant strings, i
 escfilesTrace.escDemoPaths ## counterexample values changed with the string-char specs; golden awaits review
 escfilesTrace.escTrace ## counterexample values changed with the string-char specs; golden awaits review
 escfilesTrace.escTrace6 ## counterexample values changed with the string-char specs; golden awaits review
+escfiles3.gitbug1256   # ESC uses a code spec case whatever the receiver's dynamic type (unsound) (#1256)
