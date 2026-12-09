@@ -3514,13 +3514,20 @@ public class SMTTranslator extends JmlTreeScanner {
      * axioms, made exact, overwhelm the solver. */
     protected Symbol fpCallee(Symbol sym, List<IExpr> args) {
         Symbol.MethodSymbol orig = treeutils.calleeOriginals.get(sym);
-        if (orig == null || orig.params().size() != args.size()) return sym;
-        String owner = orig.owner.getQualifiedName().toString();
-        if (!owner.equals("java.lang.Float") && !owner.equals("java.lang.Double")) return sym;
-        return switch (orig.name.toString()) {
+        if (orig == null || orig.params().size() != args.size() || !isNativeFpMethod(orig)) return sym;
+        return orig;
+    }
+
+    /** Whether m is one of the static classification predicates or raw-bits methods of Float or Double, which are
+     * translated natively (fpPredicate, FpRealModel.method), so their specs make no axioms (#1248) */
+    public static boolean isNativeFpMethod(Symbol.MethodSymbol m) {
+        if (!m.isStatic()) return false;
+        String owner = m.owner.getQualifiedName().toString();
+        if (!owner.equals("java.lang.Float") && !owner.equals("java.lang.Double")) return false;
+        return switch (m.name.toString()) {
             case "isNaN", "isInfinite", "isFinite", "isPositiveZero", "isNegativeZero",
-                 "floatToRawIntBits", "doubleToRawLongBits" -> orig;
-            default -> sym;
+                 "floatToRawIntBits", "doubleToRawLongBits" -> true;
+            default -> false;
         };
     }
 
