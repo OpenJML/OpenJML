@@ -29,11 +29,15 @@ public class TestParsePosition {
     public static void equality() {
         ParsePosition p = new ParsePosition(4);
         ParsePosition q = new ParsePosition(4);
-        //@ check p.equals(q) && p.hashCode() == q.hashCode();
+        boolean e = p.equals(q); // equals is not pure (#8)
+        //@ check e && p.hashCode() == q.hashCode();
         //@ check p.hashCode() == ((-1 << 16) | 4);
         q.setErrorIndex(1);
-        //@ check !p.equals(q);
-        //@ check !p.equals(null);
-        //@ check !p.equals("x");
+        e = p.equals(q);
+        //@ check !e;
+        e = p.equals(null);
+        //@ check !e;
+        e = p.equals("x");
+        //@ check !e;
     }
 }

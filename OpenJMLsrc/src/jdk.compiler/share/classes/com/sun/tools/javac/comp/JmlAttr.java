@@ -1379,6 +1379,11 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         if (possiblyChanged) log.useSource(prev);
     }
     
+    @Override
+    protected boolean isModelMethod(JCMethodDecl tree) {
+        return tree instanceof JmlMethodDecl md && utils.hasMod(md.mods, Modifiers.MODEL);
+    }
+
     /** This is overridden in order to do correct checking of whether a method body is
      * present or not.
      */

@@ -22,7 +22,7 @@ public class ArrList {
         int k = theList.indexOf(a);
         //@ assert java.util.Collection.nullequals((Integer)a, theList.values[0]);
         //@ assert theList.contains((Integer)a);
-        //@ assert java.util.Objects.equals((Integer)a, theList.values[0]);
+        //@ assert java.util.Objects.isEqualTo((Integer)a, theList.values[0]);
         //@ assert k == 0;
     }
     
@@ -43,7 +43,7 @@ public class ArrList {
         //@ assert k == 0;
         //@ assert java.util.Collection.nullequals(a, theList.values[0]);
         //@ assert theList.contains(a);
-        //@ assert java.util.Objects.equals(a, theList.values[0]);
+        //@ assert java.util.Objects.isEqualTo(a, theList.values[0]);
     }
     
 }

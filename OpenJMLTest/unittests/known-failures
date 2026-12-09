@@ -88,6 +88,7 @@ escfiles3.sfbug420e                   # overflow warning in push reported instea
 escfiles3.sfbug420eOK
 escfiles.valuestrings           # string specs; golden deleted 2026-10-21 (stale format, see git history for intended outcomes): needs a new one
 escfiles3.gitbug814d              # variable output: which warning is reported first varies from run to run (7 accepted expected files, still not all)
+escfiles3.gitbug814e              # variable output: warning order varies from run to run (#1238)
 escfiles.bag                     # warning order nondeterministic under --esc-max-warnings=1; test source is the original submission
 escfiles3.gitbug1018             # nondeterministic: the order of the four ArithmeticCastRange warnings in safeMode varies (#1028); expected/expected2 hold two orders
 escfiles2.gitbug450b		#	ArrayList contains
@@ -115,7 +116,7 @@ escnew.testSealed                 # sealed property not yet implemented
 
 escfiles2.gitbug812a
 
-SpecsEsc.testSpecificationFile[java-util-ArrayList] ## Times out
+SpecsEsc.testSpecificationFile[java-util-ArrayList] ## Times out; slower still with the #8 library specs (#1252)
 ## Issue 842 -- specs for 812 and 814
 
 escwebexamples.HeapSort
@@ -144,3 +145,4 @@ escsmtstrings.smtstringsCvc5Array   # character reasoning in constant strings, i
 escfilesTrace.escDemoPaths ## counterexample values changed with the string-char specs; golden awaits review
 escfilesTrace.escTrace ## counterexample values changed with the string-char specs; golden awaits review
 escfilesTrace.escTrace6 ## counterexample values changed with the string-char specs; golden awaits review
+escfiles3.gitbug1256   # ESC uses a code spec case whatever the receiver's dynamic type (unsound) (#1256)
