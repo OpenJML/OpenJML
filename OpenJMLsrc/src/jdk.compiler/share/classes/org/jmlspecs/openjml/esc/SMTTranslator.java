@@ -1185,16 +1185,6 @@ public class SMTTranslator extends JmlTreeScanner {
         addType(syms.exceptionType);
         addType(syms.runtimeExceptionType);
         
-        // Now translate all the programs background assertions
-        for (JCExpression e: program.background()) {
-            try {
-                scan(e);
-                commands.add(new C_assert(result));
-            } catch (RuntimeException ee) {
-                // skip - error already issued // FIXME - better error recovery?
-            }
-        }
-        
         // The 'defined' set holds all Names that have already had SMT definitions issued
         // We have already defined some names - record that fact.
         
@@ -1229,6 +1219,16 @@ public class SMTTranslator extends JmlTreeScanner {
 //            }
         }
         
+        // The program's background assertions, after the declarations of the variables they use
+        for (JCExpression e: program.background()) {
+            try {
+                scan(e);
+                commands.add(new C_assert(result));
+            } catch (RuntimeException ee) {
+                // skip - error already issued // FIXME - better error recovery?
+            }
+        }
+
         // add definitions
         for (BasicProgram.Definition e: program.definitions()) {
             try {

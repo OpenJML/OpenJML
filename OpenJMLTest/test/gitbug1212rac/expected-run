@@ -1,0 +1,6 @@
+OUT:
+get 0
+ok true
+notok false
+
+ERR:

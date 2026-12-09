@@ -833,4 +833,10 @@ public class racfiles extends RacBase {
     public void gitbug1214() {
         helpRac("test/gitbug1214/A.java", "test/gitbug1214", "A");
     }
+
+    // \invariant_for calls the invariant methods, so a recursive invariant is checked along a list (#1212)
+    @Test
+    public void gitbug1212rac() {
+        helpRac("test/gitbug1212rac/A.java", "test/gitbug1212rac", "A");
+    }
 }

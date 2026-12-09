@@ -22742,6 +22742,140 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return treeutils.makeAnd(p, treeutils.makeNotNull(p, arg), e);
 	}
 
+	/** Classes whose \invariant_for is being expanded; a nested \invariant_for of one of them is not expanded again,
+	 * which ends the expansion of recursive invariants (#1212) */
+	protected java.util.Set<Symbol> invariantForInProcess = new HashSet<>();
+	/** The function symbol of the ESC predicate for \invariant_for, per class */
+	protected java.util.Map<Symbol, MethodSymbol> invariantForSyms = new HashMap<>();
+	/** Under RAC, getInvariant calls the invariant methods of classes compiled with RAC instead of translating the clauses in place */
+	protected boolean racCallInvariantMethods = false;
+
+	/** Translates \invariant_for(obj), obj already translated, for the invariants visible in t, its static type (#1212).
+	 * ESC: the application to obj of a predicate per class and heap, defined by axioms in the header of the program
+	 * (see addInvariantForAxioms); within the definition of a class, a nested \invariant_for of a class being defined
+	 * uses the limited predicate, which has no definition of its own.
+	 * RAC: calls of the invariant methods of the classes compiled with RAC.
+	 */
+	public JCExpression invariantFor(DiagnosticPosition pos, Type t, JCExpression obj) {
+		if (!(t.tsym instanceof ClassSymbol csym)) return getInvariantAll(pos, t, obj, true);
+		if (rac) {
+			if (!invariantForInProcess.add(csym)) {
+				// Expanding in place: only for classes without invariant methods, i.e. not compiled with RAC
+				if (recursiveInvariantWarnings.add(log.currentSourceFile() + ":" + pos.getPreferredPosition()))
+					utils.warning(pos, "jml.rac.recursive.invariant.for", csym.getQualifiedName());
+				return treeutils.trueLit;
+			}
+			boolean saved = racCallInvariantMethods;
+			racCallInvariantMethods = true;
+			try {
+				JCExpression e = getInvariantAll(pos, t, obj, true);
+				return e == null ? treeutils.trueLit : e;
+			} finally {
+				racCallInvariantMethods = saved;
+				invariantForInProcess.remove(csym);
+			}
+		}
+		if (invariantForInProcess.contains(csym)) return makeInvariantForPredicate(pos, csym, obj, true);
+		addInvariantForAxioms(pos, t, csym);
+		return makeInvariantForPredicate(pos, csym, obj, false);
+	}
+
+	/** The heap whose predicates are used in the current state */
+	protected int currentPredicateHeap() {
+		return currentEnv.stateLabel != null ? labelPropertiesStore.get(currentEnv.stateLabel).heap.heapID : currentHeap.heapID;
+	}
+
+	/** The application to obj of the ESC predicate for \invariant_for of class csym in the current heap, or of
+	 * the limited predicate, which has no definition */
+	protected JCExpression makeInvariantForPredicate(DiagnosticPosition pos, ClassSymbol csym, JCExpression obj, boolean limited) {
+		MethodSymbol msym = invariantForSyms.computeIfAbsent(csym, c -> new MethodSymbol(Flags.STATIC | Flags.SYNTHETIC,
+				names.fromString("invariant_for"),
+				new Type.MethodType(List.of(syms.objectType), syms.booleanType, List.nil(), syms.methodClass), c));
+		int p = pos.getPreferredPosition();
+		String name = "_JML_invariant_for_" + utils.qualifiedName(csym).replace('.', '_') + (limited ? "_lim" : "") + "_H" + currentPredicateHeap();
+		JCIdent id = M.at(p).Ident(names.fromString(name));
+		id.sym = msym;
+		id.type = msym.type;
+		JCMethodInvocation app = M.at(p).Apply(List.nil(), id, List.of(obj));
+		app.type = syms.booleanType;
+		return app;
+	}
+
+	/** Adds, once per heap, the axioms defining the predicate P for \invariant_for of class csym (static type t):
+	 * forall o {P(o)}. P(o) == body(o), and forall o {P(o)}. P(o) == P_lim(o). A nested \invariant_for of csym in the
+	 * body uses P_lim, so instantiating the definition creates no new trigger. BasicBlocker moves these assumptions
+	 * (label PREDICATE_DEFINITION) to the header of the program.
+	 */
+	protected void addInvariantForAxioms(DiagnosticPosition pos, Type t, ClassSymbol csym) {
+		makeInvariantForPredicate(pos, csym, treeutils.nullLit, false); // creates the symbol
+		if (!addAxioms(currentPredicateHeap(), invariantForSyms.get(csym))) return;
+		int p = pos.getPreferredPosition();
+		JCVariableDecl d = treeutils.makeVarDef(types.erasure(t), names.fromString("_JML_o"),
+				methodDecl != null ? methodDecl.sym : classDecl.sym, p);
+		ListBuffer<JCStatement> savedStatements = currentStatements;
+		ListBuffer<JCStatement> savedNonignored = nonignoredStatements;
+		boolean savedSplit = splitExpressions;
+		JCExpression savedCondition = condition;
+		ListBuffer<JCStatement> axioms = new ListBuffer<>();
+		JCExpression body;
+		currentStatements = new ListBuffer<>(); // discarded
+		nonignoredStatements = axioms; // axioms needed by the body, e.g. of pure methods it calls
+		splitExpressions = false;
+		condition = treeutils.trueLit;
+		localVariables.put(d.sym, d.sym);
+		invariantForInProcess.add(csym);
+		try {
+			body = getInvariantAll(pos, t, treeutils.makeIdent(p, d.sym), true);
+		} finally {
+			invariantForInProcess.remove(csym);
+			localVariables.remove(d.sym);
+			condition = savedCondition;
+			splitExpressions = savedSplit;
+			nonignoredStatements = savedNonignored;
+			currentStatements = savedStatements;
+		}
+		if (body == null) body = treeutils.trueLit;
+		JCExpression def = makeInvariantForAxiom(pos, d, treeutils.makeEquality(p,
+				makeInvariantForPredicate(pos, csym, treeutils.makeIdent(p, d.sym), false), body), csym);
+		JCExpression lim = makeInvariantForAxiom(pos, d, treeutils.makeEquality(p,
+				makeInvariantForPredicate(pos, csym, treeutils.makeIdent(p, d.sym), false),
+				makeInvariantForPredicate(pos, csym, treeutils.makeIdent(p, d.sym), true)), csym);
+		axioms.add(treeutils.makeAssume(pos, Label.PREDICATE_DEFINITION, def));
+		axioms.add(treeutils.makeAssume(pos, Label.PREDICATE_DEFINITION, lim));
+		JCBlock target = currentHeap.methodAxiomsBlock;
+		if (target != null) target.stats = target.stats.appendList(axioms.toList());
+		else currentStatements.addAll(axioms);
+	}
+
+	/** forall d {P(d)}. e, where P is the predicate of class csym in the current heap */
+	protected JCExpression makeInvariantForAxiom(DiagnosticPosition pos, JCVariableDecl d, JCExpression e, ClassSymbol csym) {
+		int p = pos.getPreferredPosition();
+		JmlQuantifiedExpr q = M.at(p).JmlQuantifiedExpr(qforallKind, List.of(d), null, e);
+		q.triggers = List.of(makeInvariantForPredicate(pos, csym, treeutils.makeIdent(p, d.sym), false));
+		q.type = syms.booleanType;
+		return q;
+	}
+
+	/** A call of the RAC invariant method of clause cl of class owner, with the given receiver */
+	protected JCExpression racInvariantMethodCall(DiagnosticPosition pos, JCExpression receiver, Type owner, JmlTypeClauseExpr cl) {
+		int p = pos.getPreferredPosition();
+		MethodSymbol m = cl.racmethod.sym;
+		JCExpression sel = treeutils.makeSelect(p, m.isStatic() ? treeutils.makeType(p, types.erasure(owner)) : receiver, m);
+		JCMethodInvocation call = M.at(p).Apply(List.nil(), sel, List.nil());
+		call.type = syms.booleanType;
+		return call;
+	}
+
+	/** Whether code in the class being translated may call m under Java access rules */
+	protected boolean racCanCall(MethodSymbol m) {
+		long access = m.flags() & Flags.AccessFlags;
+		if (access == Flags.PUBLIC) return true;
+		ClassSymbol from = classDecl.sym;
+		ClassSymbol owner = m.enclClass();
+		if (access == Flags.PRIVATE) return from.outermostClass() == owner.outermostClass();
+		return from.packge() == owner.packge();
+	}
+
 	// Get the conjunction of invariants of the type t and all its supertypes, with receiver obj. If obj == null, only static invaraints are conjoined.
 	// If visibility is considered, invariants are included if visible from type baseType.
 	/* @nullable */ public JCExpression getInvariantAll(DiagnosticPosition pos, Type baseType, JCExpression obj, boolean considerVisibility) {
@@ -22776,9 +22910,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					continue;
 				if (obj == null && !hasStatic(clause.modifiers))
 					continue;
+				JmlTypeClauseExpr cl = (JmlTypeClauseExpr) clause;
+				if (racCallInvariantMethods && cl.racmethod != null && cl.racmethod.sym != null && racCanCall(cl.racmethod.sym)) {
+					JCExpression e = racInvariantMethodCall(pos, currentEnv.currentReceiver, t, cl);
+					result = result == null ? e : treeutils.makeAnd(pos, result, e);
+					continue;
+				}
 				JavaFileObject prevSource = log.useSource(clause.sourcefile);
 				try {
-					JCExpression e = convertJML(((JmlTypeClauseExpr) clause).expression);
+					JCExpression e = convertJML(cl.expression);
 					result = result == null ? e : treeutils.makeAnd(pos, result, e);
 				} finally {
 					log.useSource(prevSource);

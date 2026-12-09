@@ -1,0 +1,50 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.N
+Starting proof of TestJava.N.N() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.N.N() with prover !!!! - no warnings
+Starting proof of TestJava.N.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.N.get() with prover !!!! - no warnings
+Completed proving methods in TestJava.N
+Proving methods in TestJava.T
+Starting proof of TestJava.T.T() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.T.T() with prover !!!! - no warnings
+Completed proving methods in TestJava.T
+Proving methods in TestJava.U
+Starting proof of TestJava.U.U() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.U.U() with prover !!!! - no warnings
+Completed proving methods in TestJava.U
+Starting proof of TestJava.m(TestJava.N) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.m(TestJava.N) with prover !!!! - no warnings
+Starting proof of TestJava.stepDown(TestJava.N) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.stepDown(TestJava.N) with prover !!!! - no warnings
+Starting proof of TestJava.mutual(TestJava.T) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.mutual(TestJava.T) with prover !!!! - no warnings
+Starting proof of TestJava.array(TestJava.N[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.array(TestJava.N[]) with prover !!!! - no warnings
+Starting proof of TestJava.bad(TestJava.N) with prover !!!!
+test/gitbug1212/TestJava.java:59: verify: The prover cannot establish an assertion (Assert) in method bad
+        //@ check n.k > 0; // fails: k may be 0
+            ^
+Completed proof of TestJava.bad(TestJava.N) with prover !!!! - with warnings
+Completed proving methods in TestJava
+1 verification failure

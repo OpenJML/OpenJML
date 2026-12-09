@@ -317,6 +317,9 @@ public class Label {
     /** Used to mark method axioms; SMT then creates corresponding function definitions */
     /*@ non_null*/ public final static Label METHOD_DEFINITION = new Label("MethodDefinition");
     
+    /** Used for the axioms defining the predicates for \invariant_for; BasicBlocker moves them to the header (#1212) */
+    /*@ non_null*/ public final static Label PREDICATE_DEFINITION = new Label("PredicateDefinition", false);
+
     /** Used to mark assumptions related to method determinism */
     /*@ non_null*/ public final static Label METHOD_ASSUME = new Label("MethodAssume");
     

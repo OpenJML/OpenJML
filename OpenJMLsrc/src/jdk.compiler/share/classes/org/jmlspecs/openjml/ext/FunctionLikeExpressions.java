@@ -594,7 +594,7 @@ public class FunctionLikeExpressions extends JmlExtension {
 			for (JCExpression arg : that.args) {
 				JCExpression a = aa.treeutils.isATypeTree(arg) ? null
 						: aa.convertJML(arg, aa.treeutils.trueLit, false);
-				JCExpression e = aa.getInvariantAll(that, arg.type, a, true);
+				JCExpression e = a == null ? aa.getInvariantAll(that, arg.type, a, true) : aa.invariantFor(that, arg.type, a);
 				res = e == null ? res : res == null ? e : aa.treeutils.makeAnd(that, res, e);
 			}
 			if (res == null) res = aa.treeutils.trueLit;

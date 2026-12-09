@@ -627,4 +627,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1206pos() {
         helpEscSimple("--specs-path", "test/gitbug1206pos/specs");
     }
+
+    // \invariant_for of a class whose invariant mentions \invariant_for of the same class is an opaque predicate (#1212)
+    @Test
+    public void gitbug1212() {
+        helpEscSimple();
+    }
 }
