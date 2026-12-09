@@ -39,4 +39,14 @@ public class A {
     public void two() {
         if (f > 0) f = 1; else g = null;
     }
+
+    // The second precondition is always false, so nothing is guarded by it
+    //@ requires f > 0;
+    //@ assignable f;
+    //@ also
+    //@ requires 1 < 0;
+    //@ assignable g;
+    public void three() {
+        f = 1;
+    }
 }

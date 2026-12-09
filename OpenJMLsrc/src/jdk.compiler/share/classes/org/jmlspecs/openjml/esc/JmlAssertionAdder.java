@@ -338,9 +338,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     }
 
     /** As addIfSimp, for a block guarded by a spec case's precondition; if that is always true, the block is kept,
-     * without the 'if', after a comment saying so (#271) */
+     * without the 'if', and if always false, it is dropped; either way after a comment saying so (#271) */
     protected void addPreIfSimp(DiagnosticPosition pos, JCExpression pre, JCBlock block) {
         if (treeutils.isTrueLit(pre)) addStat(comment(pos, "The precondition of this spec case is always true", null));
+        else if (treeutils.isFalseLit(pre)) addStat(comment(pos, "The precondition of this spec case is always false", null));
         addIfSimp(pos, pre, block);
     }
 
@@ -5448,6 +5449,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					try {
 						JCExpression preexpr = null;
 						boolean preTrue = true; // all requires clauses so far are literally true (#271)
+						boolean preFalse = false; // some requires clause is literally false (#271)
 						JCExpression diverges = null;
 						JmlSource divergesPosition = scase;
 						var clauses = scase.clauses;
@@ -5587,6 +5589,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										JCExpression convertedEx = convertJML(ex);
 										convertedEx = addImplicitConversion(ex, syms.booleanType, convertedEx);
 										preTrue &= treeutils.isTrueLit(convertedEx);
+										preFalse |= treeutils.isFalseLit(convertedEx);
 										addAssume(ex, Label.IMPLICIT_ASSUME,
 												treeutils.makeEquality(ex.pos, nextPreExpr, convertedEx));
 										// addStat(treeutils.makeAssignStat(ex.pos,nextPreExpr,convertedEx));
@@ -5637,7 +5640,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									preexpr == null ? treeutils.trueLit : preexpr);
 							dx.pos = scase.pos;
 							addStat(dx);
-							if (preTrue) addStat(comment(scase, "Precondition " + prename + " of this spec case is always true", null)); // (#271)
+							if (preFalse) addStat(comment(scase, "Precondition " + prename + " of this spec case is always false", null)); // (#271)
+							else if (preTrue) addStat(comment(scase, "Precondition " + prename + " of this spec case is always true", null));
 							preident = treeutils.makeIdent(scase.pos, dx.sym);
 							if (caseHeader != null) {
 								JCIdent key = treeutils.makeIdent(casePos.pos, dx.sym);
@@ -5647,7 +5651,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						}
 						//System.out.println("CALLER PUT " + preident + " " + scase + " " + scase.hashCode());
 						prelist.add(scase);
-						preconditions.put(scase, !rac && preTrue ? treeutils.makeBooleanLiteral(scase.pos, true) : preident);
+						preconditions.put(scase, rac || !(preTrue || preFalse) ? preident : treeutils.makeBooleanLiteral(scase.pos, preTrue));
 						if (combinedPrecondition == null || preexpr == null) {
 							combinedPrecondition = preident;
 						} else {

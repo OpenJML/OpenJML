@@ -3,3 +3,4 @@ A.bad() 5
 A.m() 10
 A.n() 4
 A.two() 19
+A.three() 9
