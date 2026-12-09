@@ -26290,8 +26290,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 
 			// Now go through each spec case for each overridden method and construct axioms
-			// for each ensures clause
-			for (Pair<MethodSymbol, Type> pair : overridden) {
+			// for each ensures clause; none for a method the SMT translation defines natively (#1248)
+			for (Pair<MethodSymbol, Type> pair : SMTTranslator.isNativeFpMethod(msym) ? java.util.List.<Pair<MethodSymbol, Type>>of() : overridden) {
 				MethodSymbol mpsym = pair.first;
 				Type classType = pair.second;
 				typevarMapping = typemapping(classType, mpsym, null, null);
