@@ -1203,8 +1203,7 @@ public class JmlEnter extends Enter {
             if (print) Utils.debugOut().println("ASSIGNING SPECS ENV-B " + mdecl.sym.owner + " " + mdecl.sym + " " + specsEnv + " : " + localEnv );
 			specs.putSpecs(msym, sp);
 			if (!isModel && mdecl.body != null) {
-				utils.error(mdecl.body, "jml.message",
-						"The specification of the method " + csym + "." + msym + " must not have a body");
+				utils.error(mdecl.body, "jml.no.body.allowed", csym + "." + msym);
 			}
 			if (debugEnter) Utils.debugOut().println("enter: Entered JML method: " + msym + " (owner: " + csym + ")");
 		} else {

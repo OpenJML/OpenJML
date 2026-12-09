@@ -1363,4 +1363,22 @@ public class compiler extends JmlTestSuite{
         }
         assertTrue(output(), output().contains("OpenJML initialization failed: java.lang.AssertionError: test fault"));
     }
+
+    @Test
+    public void messageKeysUnique() throws Exception {
+        // A key defined twice silently keeps only the later text (#1231)
+        collectSystemOutput(false);
+        var file = java.nio.file.Path.of(repo,
+                "OpenJMLsrc/src/jdk.compiler/share/classes/org/jmlspecs/openjml/messages.properties");
+        var seen = new java.util.HashSet<String>();
+        var dups = new java.util.TreeSet<String>();
+        for (String line : java.nio.file.Files.readAllLines(file)) {
+            // Keys start in column 0; continuation lines are indented
+            int eq = line.indexOf('=');
+            if (eq <= 0 || line.startsWith("#") || Character.isWhitespace(line.charAt(0))) continue;
+            String key = line.substring(0, eq).trim();
+            if (!seen.add(key)) dups.add(key);
+        }
+        assertTrue("duplicate keys: " + dups, dups.isEmpty());
+    }
 }
