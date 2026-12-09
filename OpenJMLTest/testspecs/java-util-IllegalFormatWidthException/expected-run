@@ -1,4 +1,16 @@
 OUT:
+testspecs/java-util-IllegalFormatWidthException/TestIllegalFormatWidthException.java:27: verify: JML assertion is false
+        //@ check !(e0.getWidth() == -3);
+            ^
+testspecs/java-util-IllegalFormatWidthException/TestIllegalFormatWidthException.java:28: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-util-IllegalFormatWidthException/TestIllegalFormatWidthException.java:29: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-util-IllegalFormatWidthException/TestIllegalFormatWidthException.java:32: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
 DONE
 
 ERR:

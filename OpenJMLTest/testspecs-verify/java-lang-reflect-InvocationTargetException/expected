@@ -1,0 +1,9 @@
+Proving methods in java.lang.reflect.InvocationTargetException
+Skipping proof of java.lang.reflect.InvocationTargetException.InvocationTargetException() (Skipping java.lang.reflect.InvocationTargetException.InvocationTargetException because it matches the exclusion InvocationTargetException)
+Skipping proof of java.lang.reflect.InvocationTargetException.InvocationTargetException(Throwable) (Skipping java.lang.reflect.InvocationTargetException.InvocationTargetException because it matches the exclusion InvocationTargetException)
+Skipping proof of java.lang.reflect.InvocationTargetException.InvocationTargetException(Throwable,String) (Skipping java.lang.reflect.InvocationTargetException.InvocationTargetException because it matches the exclusion InvocationTargetException)
+Starting proof of java.lang.reflect.InvocationTargetException.getTargetException() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.reflect.InvocationTargetException.getTargetException() with prover !!!! - no warnings
+Skipping proof of java.lang.reflect.InvocationTargetException.getCause() (Skipping java.lang.reflect.InvocationTargetException.getCause because it matches the exclusion getCause)
+Completed proving methods in java.lang.reflect.InvocationTargetException

@@ -1,0 +1,12 @@
+Proving methods in java.lang.NullPointerException
+Starting proof of java.lang.NullPointerException.NullPointerException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.NullPointerException.NullPointerException() with prover !!!! - no warnings
+Starting proof of java.lang.NullPointerException.NullPointerException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.NullPointerException.NullPointerException(String) with prover !!!! - no warnings
+Skipping proof of java.lang.NullPointerException.fillInStackTrace() (Skipping java.lang.NullPointerException.fillInStackTrace because it matches the exclusion fillInStackTrace)
+Skipping proof of java.lang.NullPointerException.getMessage() (Skipping java.lang.NullPointerException.getMessage because it matches the exclusion getMessage)
+Starting proof of java.lang.NullPointerException.getExtendedNPEMessage() with prover !!!!
+Completed proof of java.lang.NullPointerException.getExtendedNPEMessage() with prover !!!! - no warnings
+Completed proving methods in java.lang.NullPointerException

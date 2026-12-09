@@ -17,7 +17,7 @@ public class TestCloneNotSupportedException {
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !thrown & e0.getCause() == c2;
-        java.lang.Exception s = e0;
+        Exception s = e0;
     }
 
     public static void construct_String() {
@@ -41,7 +41,7 @@ public class TestCloneNotSupportedException {
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(!thrown & e0.getCause() == c2);
-        java.lang.Exception s = e0;
+        Exception s = e0;
     }
 
     public static void wrong_construct_String() {

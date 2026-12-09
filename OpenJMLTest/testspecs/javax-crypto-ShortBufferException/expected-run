@@ -1,0 +1,28 @@
+OUT:
+testspecs/javax-crypto-ShortBufferException/TestShortBufferException.java:41: verify: JML assertion is false
+        //@ check e0.getMessage() != null;
+            ^
+testspecs/javax-crypto-ShortBufferException/TestShortBufferException.java:42: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/javax-crypto-ShortBufferException/TestShortBufferException.java:45: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/javax-crypto-ShortBufferException/TestShortBufferException.java:52: verify: JML assertion is false
+        //@ check e0.getMessage() != "m";
+            ^
+testspecs/javax-crypto-ShortBufferException/TestShortBufferException.java:53: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/javax-crypto-ShortBufferException/TestShortBufferException.java:56: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/javax-crypto-ShortBufferException/TestShortBufferException.java:58: verify: JML assertion is false
+        //@ check e1.getMessage() != null;
+            ^
+testspecs/javax-crypto-ShortBufferException/TestShortBufferException.java:59: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+DONE
+
+ERR:

@@ -3,6 +3,7 @@
 
 Usage: jml_exception.py [--force] <specs-dir> <testspecs-dir> <fully.qualified.Class>...
        jml_exception.py --wrong <Test*.java>...
+       jml_exception.py --jml <jdk-src-classes-dir> <specs-dir> <fully.qualified.Class>...
 
 The checks are derived from each constructor's postcondition in the .jml (standardThrowable*, `_message != null`),
 so SpecsEsc proves them from the specs and SpecsRac validates them against the JDK class. Each constructor gets its
@@ -12,6 +13,9 @@ protected constructors, are exercised through a nested subclass whose constructo
 Each test method M with checks gets a twin wrong_M whose checks are all negated: ESC must report every one of them
 as unprovable (a failed check is not assumed afterwards), and RAC reports each as false at run time. A nested
 subclass Sub gets the twin WrongSub. --wrong (re)derives these twins in an existing, possibly hand-edited, file.
+--jml writes the template .jml for an exception class whose public and protected members are only constructors
+that pass their arguments (or null) straight to super(...); each spec follows from the super call. Any other class
+is reported and left unchanged, to be written by hand.
 Constructors or methods the generator cannot handle (other postconditions, other parameter types, getters and
 other methods) are reported and left as a TODO in the output, to be written by hand.
 """
@@ -45,6 +49,9 @@ def parse_jml(path, cls):
         raise SystemExit('cannot find class declaration in ' + path)
     abstract = 'abstract' in m.group(1).split()
     sup = m.group(2)
+    im = re.search(r'^import\s+([\w.]+\.' + re.escape(sup) + r')\s*;', text, re.M)
+    if '.' not in sup and im:
+        sup = im.group(1)
     ctors, methods, spec = [], [], []
     for ln in lines:
         s = ln.strip()
@@ -246,7 +253,121 @@ def add_wrong(src):
     return re.sub(r'\n\n\n+', '\n\n', src)
 
 
+def strip_java_comments(src):
+    src = re.sub(r'/\*.*?\*/', '', src, flags=re.S)
+    return re.sub(r'//[^\n]*', '', src)
+
+
+def body_end(src, i):
+    """Index just past the brace block starting at src[i] == '{'"""
+    depth = 0
+    for j in range(i, len(src)):
+        if src[j] == '{':
+            depth += 1
+        elif src[j] == '}':
+            depth -= 1
+            if depth == 0:
+                return j + 1
+    raise ValueError('unbalanced braces')
+
+
+def jml_for(jdk, fq):
+    """The template .jml text for class fq, or (None, reason) if it needs hand work."""
+    pkg, cls = fq.rsplit('.', 1)
+    path = os.path.join(jdk, fq.replace('.', '/') + '.java')
+    if not os.path.exists(path):
+        return None, 'no source in ' + jdk
+    raw = open(path).read()
+    src = strip_java_comments(raw)
+    m = re.search(r'^((?:@\w+(?:\([^)]*\))?\s*)*)public\s+([\w\s-]*?)class\s+' + cls
+                  + r'\s+extends\s+([\w.]+)\s*(permits\s+[\w\s,.]+)?\{', src, re.M)
+    if not m:
+        return None, 'class declaration not recognized'
+    deprecated = '@Deprecated' in m.group(1)
+    if deprecated:
+        return None, 'deprecated'
+    mods, sup, permits = m.group(2).split(), m.group(3), m.group(4)
+    if '.' not in sup:
+        im = re.search(r'^import\s+([\w.]+\.' + sup + r')\s*;', src, re.M)
+        if im and im.group(1).rsplit('.', 1)[0] not in (pkg, 'java.lang'):
+            sup = im.group(1)
+    body = src[m.end():]
+    ctors, reasons = [], []
+    i = 0
+    while True:
+        cm = re.search(r'(?:^|\n)\s*(public\s+|protected\s+|private\s+|)(?:[\w<>\[\],.?]+\s+)*?(\w+)\s*\(([^)]*)\)\s*(?:throws[^{;]*)?\{', body[i:])
+        if not cm:
+            break
+        start = i + cm.end() - 1
+        end = body_end(body, start)
+        block = body[start + 1:end - 1].strip()
+        i = end
+        access = cm.group(1).strip()
+        if access == 'private' or (cm.group(2) != cls and not access):
+            continue
+        if cm.group(2) != cls:
+            reasons.append('method ' + cm.group(2))
+            continue
+        params = []
+        for prm in [x.strip() for x in cm.group(3).split(',') if x.strip()]:
+            words = re.sub(r'@\w+', '', prm).split()
+            params.append((words[-2], words[-1]))
+        types = dict((n, t) for t, n in params)
+        sm = re.fullmatch(r'super\s*\(([^;]*)\)\s*;', block)
+        if block == '':
+            args = []
+        elif sm:
+            args = [a.strip() for a in sm.group(1).split(',') if a.strip()]
+        else:
+            reasons.append(f'constructor {cls}({", ".join(t for t, n in params)}) body: {" ".join(block.split())[:60]}')
+            continue
+        targs = []
+        for a in args:
+            cast = re.fullmatch(r'\((\w+)\)\s*null', a)
+            if a in types and types[a] in ('String', 'Throwable', 'boolean'):
+                targs.append(a)
+            elif cast and cast.group(1) in ('String', 'Throwable'):
+                targs.append(a)
+            elif a == 'null' and len(args) == 2:
+                targs.append(a)
+            else:
+                targs = None
+                break
+        if targs is None:
+            reasons.append(f'constructor {cls}({", ".join(t for t, n in params)}) super args {args}')
+            continue
+        ctors.append((access, params, targs))
+    for fm in re.finditer(r'^\s*(?:public|protected)\s+[^(){};=]*?\b(\w+)\s*(?:=[^;]*)?;', body, re.M):
+        reasons.append('field ' + fm.group(1))
+    if reasons:
+        return None, '; '.join(reasons)
+    out = [f'package {pkg};', '', '//@ nullable_by_default']
+    head = ' '.join(['public'] + mods + ['class', cls, 'extends', sup])
+    if permits:
+        names = [n.strip() for n in permits.split(None, 1)[1].split(',')]
+        head += '\n    permits ' + (',\n            '.join(names))
+    out.append(head + ' {')
+    for access, params, targs in ctors:
+        out.append('')
+        out.append(f'    //@ {access + " " if access else ""}normal_behavior')
+        out.append(f'    //-RAC@   ensures standardThrowable({", ".join(targs)});')
+        out.append('    //@ pure')
+        out.append(f'    {access + " " if access else ""}{cls}({", ".join(t + " " + n for t, n in params)});')
+    out.append('}')
+    return '\n'.join(out) + '\n', None
+
+
 def main(argv):
+    if argv and argv[0] == '--jml':
+        jdk, specs = argv[1], argv[2]
+        for fq in argv[3:]:
+            text, reason = jml_for(jdk, fq)
+            if text is None:
+                print(f'{fq}: by hand: {reason}')
+                continue
+            open(os.path.join(specs, fq.replace('.', '/') + '.jml'), 'w').write(text)
+            print(f'{fq}: written')
+        return
     if argv and argv[0] == '--wrong':
         for f in argv[1:]:
             src = add_wrong(open(f).read())

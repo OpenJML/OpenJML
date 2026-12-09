@@ -1,0 +1,8 @@
+Proving methods in java.net.SocketTimeoutException
+Starting proof of java.net.SocketTimeoutException.SocketTimeoutException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.SocketTimeoutException.SocketTimeoutException(String) with prover !!!! - no warnings
+Starting proof of java.net.SocketTimeoutException.SocketTimeoutException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.SocketTimeoutException.SocketTimeoutException() with prover !!!! - no warnings
+Completed proving methods in java.net.SocketTimeoutException

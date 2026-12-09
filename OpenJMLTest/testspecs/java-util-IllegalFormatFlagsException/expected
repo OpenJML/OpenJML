@@ -1,8 +1,23 @@
 Proving methods in TestIllegalFormatFlagsException
-Starting proof of TestIllegalFormatFlagsException.construct() with prover !!!!
+Starting proof of TestIllegalFormatFlagsException.construct_String() with prover !!!!
 Feasibility check - at implicit return : OK
-Completed proof of TestIllegalFormatFlagsException.construct() with prover !!!! - no warnings
-Starting proof of TestIllegalFormatFlagsException.nullArgument() with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of TestIllegalFormatFlagsException.nullArgument() with prover !!!! - no warnings
+Completed proof of TestIllegalFormatFlagsException.construct_String() with prover !!!! - no warnings
+Starting proof of TestIllegalFormatFlagsException.wrong_construct_String() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsException.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getFlags() != "f";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsException.java:31: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getMessage() == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsException.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsException.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsException.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check !thrown;
+            ^
+Completed proof of TestIllegalFormatFlagsException.wrong_construct_String() with prover !!!! - with warnings
 Completed proving methods in TestIllegalFormatFlagsException
+5 verification failures

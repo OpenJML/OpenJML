@@ -1,4 +1,19 @@
 OUT:
+testspecs/java-util-DuplicateFormatFlagsException/TestDuplicateFormatFlagsException.java:30: verify: JML assertion is false
+        //@ check e0.getFlags() != "f";
+            ^
+testspecs/java-util-DuplicateFormatFlagsException/TestDuplicateFormatFlagsException.java:31: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-util-DuplicateFormatFlagsException/TestDuplicateFormatFlagsException.java:32: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-util-DuplicateFormatFlagsException/TestDuplicateFormatFlagsException.java:35: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-util-DuplicateFormatFlagsException/TestDuplicateFormatFlagsException.java:38: verify: JML assertion is false
+        //@ check !thrown;
+            ^
 DONE
 
 ERR:

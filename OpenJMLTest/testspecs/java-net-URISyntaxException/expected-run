@@ -1,0 +1,46 @@
+OUT:
+testspecs/java-net-URISyntaxException/TestURISyntaxException.java:47: verify: JML assertion is false
+        //@ check e0.getInput() != "in";
+            ^
+testspecs/java-net-URISyntaxException/TestURISyntaxException.java:48: verify: JML assertion is false
+        //@ check e0.getReason() != "r";
+            ^
+testspecs/java-net-URISyntaxException/TestURISyntaxException.java:49: verify: JML assertion is false
+        //@ check e0.getIndex() != 3;
+            ^
+testspecs/java-net-URISyntaxException/TestURISyntaxException.java:50: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-net-URISyntaxException/TestURISyntaxException.java:51: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-net-URISyntaxException/TestURISyntaxException.java:54: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/java-net-URISyntaxException/TestURISyntaxException.java:56: verify: JML assertion is false
+        //@ check e1.getInput() != "in";
+            ^
+testspecs/java-net-URISyntaxException/TestURISyntaxException.java:57: verify: JML assertion is false
+        //@ check e1.getReason() != "r";
+            ^
+testspecs/java-net-URISyntaxException/TestURISyntaxException.java:58: verify: JML assertion is false
+        //@ check !(e1.getIndex() == -1);
+            ^
+testspecs/java-net-URISyntaxException/TestURISyntaxException.java:60: verify: JML assertion is false
+        //@ check !(e2.getIndex() == -1);
+            ^
+testspecs/java-net-URISyntaxException/TestURISyntaxException.java:63: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/java-net-URISyntaxException/TestURISyntaxException.java:66: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/java-net-URISyntaxException/TestURISyntaxException.java:69: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/java-net-URISyntaxException/TestURISyntaxException.java:72: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

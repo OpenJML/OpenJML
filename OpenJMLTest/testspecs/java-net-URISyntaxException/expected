@@ -1,0 +1,50 @@
+Proving methods in TestURISyntaxException
+Starting proof of TestURISyntaxException.construct_all() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURISyntaxException.construct_all() with prover !!!! - no warnings
+Starting proof of TestURISyntaxException.wrong_construct_all() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-net-URISyntaxException/TestURISyntaxException.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check e0.getInput() != "in";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-net-URISyntaxException/TestURISyntaxException.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check e0.getReason() != "r";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-net-URISyntaxException/TestURISyntaxException.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check e0.getIndex() != 3;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-net-URISyntaxException/TestURISyntaxException.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check e0.getMessage() == null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-net-URISyntaxException/TestURISyntaxException.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-net-URISyntaxException/TestURISyntaxException.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-net-URISyntaxException/TestURISyntaxException.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check !(e1.getIndex() == -1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-net-URISyntaxException/TestURISyntaxException.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check e1.getReason() != "r";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-net-URISyntaxException/TestURISyntaxException.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check e1.getInput() != "in";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-net-URISyntaxException/TestURISyntaxException.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check !(e2.getIndex() == -1);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-net-URISyntaxException/TestURISyntaxException.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check !thrown;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-net-URISyntaxException/TestURISyntaxException.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check !thrown;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-net-URISyntaxException/TestURISyntaxException.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check !thrown;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-net-URISyntaxException/TestURISyntaxException.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check !thrown;
+            ^
+Completed proof of TestURISyntaxException.wrong_construct_all() with prover !!!! - with warnings
+Completed proving methods in TestURISyntaxException
+14 verification failures

@@ -4,26 +4,42 @@ public class TestIllegalFormatConversionException {
 
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
-        construct();
-        nullArgument();
+        construct_char_Class();
+        wrong_construct_char_Class();
         System.out.println("DONE");
     }
 
-    public static void construct() {
-        IllegalFormatConversionException e = new IllegalFormatConversionException('d', String.class);
-        //@ check e.getConversion() == 'd';
-        //@ check e.getArgumentClass() == String.class;
-        //@ check e.getCause() == null;
-        String m = e.getMessage();
-        //@ check m != null;
-        IllegalFormatException s = e;
+    public static void construct_char_Class() {
+        Throwable c2 = new RuntimeException();
+        Class<?> k = String.class;
+        IllegalFormatConversionException e0 = new IllegalFormatConversionException('x', k);
+        //@ check e0.getConversion() == 'x';
+        //@ check e0.getArgumentClass() == k;
+        //@ check e0.getMessage() != null;
+        //@ check e0.getCause() == null;
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        //@ check !thrown & e0.getCause() == c2;
+        thrown = false;
+        try { new IllegalFormatConversionException('x', (Class<?>) null); } catch (NullPointerException x) { thrown = true; }
+        //@ check thrown;
+        IllegalFormatException s = e0;
     }
 
-    public static void nullArgument() {
-        try {
-            new IllegalFormatConversionException('x', null);
-            //@ unreachable;
-        } catch (NullPointerException e) {
-        }
+    public static void wrong_construct_char_Class() {
+        Throwable c2 = new RuntimeException();
+        Class<?> k = String.class;
+        IllegalFormatConversionException e0 = new IllegalFormatConversionException('x', k);
+        //@ check !(e0.getConversion() == 'x');
+        //@ check e0.getArgumentClass() != k;
+        //@ check e0.getMessage() == null;
+        //@ check e0.getCause() != null;
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        //@ check !(!thrown & e0.getCause() == c2);
+        thrown = false;
+        try { new IllegalFormatConversionException('x', (Class<?>) null); } catch (NullPointerException x) { thrown = true; }
+        //@ check !thrown;
+        IllegalFormatException s = e0;
     }
 }

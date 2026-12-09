@@ -1,0 +1,75 @@
+Proving methods in TestObjectStreamException
+Proving methods in TestObjectStreamException.Sub
+Starting proof of TestObjectStreamException.Sub.Sub(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamException.Sub.Sub(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestObjectStreamException.Sub.Sub(@Nullable String,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamException.Sub.Sub(@Nullable String,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestObjectStreamException.Sub.Sub() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamException.Sub.Sub() with prover !!!! - no warnings
+Starting proof of TestObjectStreamException.Sub.Sub(@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamException.Sub.Sub(@Nullable Throwable) with prover !!!! - no warnings
+Completed proving methods in TestObjectStreamException.Sub
+Proving methods in TestObjectStreamException.WrongSub
+Starting proof of TestObjectStreamException.WrongSub.WrongSub(@Nullable String) with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-ObjectStreamException/TestObjectStreamException.java:48: verify: The prover cannot establish an assertion (Assert) in method WrongSub
+            //@ check this.getCause() != null;
+                ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-ObjectStreamException/TestObjectStreamException.java:47: verify: The prover cannot establish an assertion (Assert) in method WrongSub
+            //@ check this.getMessage() != message;
+                ^
+Completed proof of TestObjectStreamException.WrongSub.WrongSub(@Nullable String) with prover !!!! - with warnings
+Starting proof of TestObjectStreamException.WrongSub.WrongSub(@Nullable String,@Nullable Throwable) with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-ObjectStreamException/TestObjectStreamException.java:53: verify: The prover cannot establish an assertion (Assert) in method WrongSub
+            //@ check this.getMessage() != message;
+                ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-ObjectStreamException/TestObjectStreamException.java:54: verify: The prover cannot establish an assertion (Assert) in method WrongSub
+            //@ check this.getCause() != cause;
+                ^
+Completed proof of TestObjectStreamException.WrongSub.WrongSub(@Nullable String,@Nullable Throwable) with prover !!!! - with warnings
+Starting proof of TestObjectStreamException.WrongSub.WrongSub() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-ObjectStreamException/TestObjectStreamException.java:60: verify: The prover cannot establish an assertion (Assert) in method WrongSub
+            //@ check this.getCause() != null;
+                ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-ObjectStreamException/TestObjectStreamException.java:59: verify: The prover cannot establish an assertion (Assert) in method WrongSub
+            //@ check this.getMessage() != null;
+                ^
+Completed proof of TestObjectStreamException.WrongSub.WrongSub() with prover !!!! - with warnings
+Starting proof of TestObjectStreamException.WrongSub.WrongSub(@Nullable Throwable) with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-ObjectStreamException/TestObjectStreamException.java:65: verify: The prover cannot establish an assertion (Assert) in method WrongSub
+            //@ check !((this.getMessage() == null) == (cause == null));
+                ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-ObjectStreamException/TestObjectStreamException.java:66: verify: The prover cannot establish an assertion (Assert) in method WrongSub
+            //@ check this.getCause() != cause;
+                ^
+Completed proof of TestObjectStreamException.WrongSub.WrongSub(@Nullable Throwable) with prover !!!! - with warnings
+Completed proving methods in TestObjectStreamException.WrongSub
+Starting proof of TestObjectStreamException.sub_String() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamException.sub_String() with prover !!!! - no warnings
+Starting proof of TestObjectStreamException.sub_String_Throwable() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamException.sub_String_Throwable() with prover !!!! - no warnings
+Starting proof of TestObjectStreamException.sub_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamException.sub_noargs() with prover !!!! - no warnings
+Starting proof of TestObjectStreamException.sub_Throwable() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamException.sub_Throwable() with prover !!!! - no warnings
+Starting proof of TestObjectStreamException.wrong_sub_String() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamException.wrong_sub_String() with prover !!!! - no warnings
+Starting proof of TestObjectStreamException.wrong_sub_String_Throwable() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamException.wrong_sub_String_Throwable() with prover !!!! - no warnings
+Starting proof of TestObjectStreamException.wrong_sub_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamException.wrong_sub_noargs() with prover !!!! - no warnings
+Starting proof of TestObjectStreamException.wrong_sub_Throwable() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamException.wrong_sub_Throwable() with prover !!!! - no warnings
+Completed proving methods in TestObjectStreamException
+8 verification failures

@@ -1,4 +1,16 @@
 OUT:
+testspecs/java-util-IllegalFormatCodePointException/TestIllegalFormatCodePointException.java:27: verify: JML assertion is false
+        //@ check !(e0.getCodePoint() == -3);
+            ^
+testspecs/java-util-IllegalFormatCodePointException/TestIllegalFormatCodePointException.java:28: verify: JML assertion is false
+        //@ check e0.getMessage() == null;
+            ^
+testspecs/java-util-IllegalFormatCodePointException/TestIllegalFormatCodePointException.java:29: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/java-util-IllegalFormatCodePointException/TestIllegalFormatCodePointException.java:32: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
 DONE
 
 ERR:

@@ -1,0 +1,48 @@
+Proving methods in TestInterruptedIOException
+Starting proof of TestInterruptedIOException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInterruptedIOException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestInterruptedIOException.construct_String() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInterruptedIOException.construct_String() with prover !!!! - no warnings
+Starting proof of TestInterruptedIOException.fields() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInterruptedIOException.fields() with prover !!!! - no warnings
+Starting proof of TestInterruptedIOException.wrong_construct_noargs() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-InterruptedIOException/TestInterruptedIOException.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-InterruptedIOException/TestInterruptedIOException.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check e0.getMessage() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-InterruptedIOException/TestInterruptedIOException.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestInterruptedIOException.wrong_construct_noargs() with prover !!!! - with warnings
+Starting proof of TestInterruptedIOException.wrong_construct_String() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-InterruptedIOException/TestInterruptedIOException.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getCause() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-InterruptedIOException/TestInterruptedIOException.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getMessage() != "m";
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-InterruptedIOException/TestInterruptedIOException.java:65: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-InterruptedIOException/TestInterruptedIOException.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e1.getMessage() != null;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-InterruptedIOException/TestInterruptedIOException.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e1.getCause() != null;
+            ^
+Completed proof of TestInterruptedIOException.wrong_construct_String() with prover !!!! - with warnings
+Starting proof of TestInterruptedIOException.wrong_fields() with prover !!!!
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-InterruptedIOException/TestInterruptedIOException.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_fields
+        //@ check e0.bytesTransferred != 0;
+            ^
+/Users/davidcok/projects/OpenJML21-worktrees/wt-d/OpenJML/OpenJMLTest/testspecs/java-io-InterruptedIOException/TestInterruptedIOException.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_fields
+        //@ check e1.bytesTransferred != 0;
+            ^
+Completed proof of TestInterruptedIOException.wrong_fields() with prover !!!! - with warnings
+Completed proving methods in TestInterruptedIOException
+10 verification failures

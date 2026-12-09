@@ -1,4 +1,82 @@
 OUT:
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:107: verify: JML assertion is false
+        //@ check e1.getFlags() != f;
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:108: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:110: verify: JML assertion is false
+        //@ check e2.getFlags() != f;
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:112: verify: JML assertion is false
+        //@ check e3.getFlags() != f;
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:114: verify: JML assertion is false
+        //@ check e4.getFormatSpecifier() != f;
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:116: verify: JML assertion is false
+        //@ check e5.getFormatSpecifier() != f;
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:118: verify: JML assertion is false
+        //@ check e6.getConversion() != f;
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:120: verify: JML assertion is false
+        //@ check m == null;
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:126: verify: JML assertion is false
+        //@ check e1.getCodePoint() != 0x110000;
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:128: verify: JML assertion is false
+        //@ check !(e2.getPrecision() == -3);
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:130: verify: JML assertion is false
+        //@ check e3.getWidth() != 7;
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:132: verify: JML assertion is false
+        //@ check m == null;
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:137: verify: JML assertion is false
+        //@ check !(e1.getConversion() == 'd');
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:138: verify: JML assertion is false
+        //@ check !(e1.getFlags().equals("#"));
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:140: verify: JML assertion is false
+        //@ check !(e2.getConversion() == 'd');
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:141: verify: JML assertion is false
+        //@ check e2.getArgumentClass() != String.class;
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:146: verify: JML assertion is false
+        //@ check e1.getErrorIndex() != 3;
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:148: verify: JML assertion is false
+        //@ check !(e2.getErrorIndex() == -1);
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:149: verify: JML assertion is false
+        //@ check e2.getMessage() != "bad";
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:151: verify: JML assertion is false
+        //@ check !(e3.getErrorIndex() == -1);
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:152: verify: JML assertion is false
+        //@ check e3.getMessage() != null;
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:154: verify: JML assertion is false
+        //@ check e4.getMessage() != "x";
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:157: verify: JML assertion is false
+        //@ check e5.getMessage() != null;
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:159: verify: JML assertion is false
+        //@ check e6.getMessage() != "p";
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:162: verify: JML assertion is false
+        //@ check e7.getMessage() != "s";
+            ^
+testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:163: verify: JML assertion is false
+        //@ check e7.getCause() != r;
+            ^
 DONE
 
 ERR:

@@ -1,0 +1,8 @@
+Proving methods in java.net.MalformedURLException
+Starting proof of java.net.MalformedURLException.MalformedURLException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.MalformedURLException.MalformedURLException() with prover !!!! - no warnings
+Starting proof of java.net.MalformedURLException.MalformedURLException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.MalformedURLException.MalformedURLException(String) with prover !!!! - no warnings
+Completed proving methods in java.net.MalformedURLException
