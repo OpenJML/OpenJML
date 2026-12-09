@@ -35,7 +35,7 @@ public class primesc2 extends EscBaseFiles {
     
     @Test
     public void jmlstring() {
-        helpEscSimple();
+        helpEscSimple("--solver-seed=1"); // the seed avoids z3's seed-0 timeout on test4 (#271)
     }
     
     @Test

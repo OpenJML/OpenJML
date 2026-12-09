@@ -229,8 +229,9 @@ public class escfiles3 extends EscBaseFiles {
     @Test
     public void gitbug997() {
         // Only the proofs are of interest here: the feasibility checks of methods whose specifications use
-        // Math.gcd cannot be settled (a model of gcd's quantified specification) and run to the timeout
-        helpEscSimple("--check-feasibility=none");
+        // Math.gcd cannot be settled (a model of gcd's quantified specification) and run to the timeout.
+        // The seed avoids z3's seed-0 timeout on BigGcd.mygcd (#271)
+        helpEscSimple("--check-feasibility=none", "--solver-seed=1");
     }
 
     @Test
