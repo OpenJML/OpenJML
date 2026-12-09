@@ -13,6 +13,8 @@ public class Point {
     //-RAC@   ensures \result == (obj instanceof Point && x == ((Point)obj).x && y == ((Point)obj).y);
     //-RAC@ public model pure boolean isEqualTo(nullable Object obj);
 
+    //-RAC@ also public normal_behavior
+    //-RAC@   ensures \result == isEqualTo(obj);
     @Override
     public boolean equals(/*@ nullable */ Object obj) {
         cache = 1;

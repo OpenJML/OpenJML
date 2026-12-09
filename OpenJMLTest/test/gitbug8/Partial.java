@@ -1,5 +1,5 @@
-// An override whose isEqualTo is not fully defined restates the equals postcondition, so that it refers to this
-// class's isEqualTo (#8)
+// An isEqualTo that is not fully defined: equals states the link to it, as every class that defines
+// isEqualTo must (#8)
 public abstract class Partial {
     public int k; //-RAC@ in equalityState;
     public int w;
