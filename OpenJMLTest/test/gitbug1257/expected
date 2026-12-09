@@ -1,0 +1,63 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.setF(@Nullable TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setF(@Nullable TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.setGroup(@Nullable TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setGroup(@Nullable TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.setNextF(TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setNextF(TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.sameF(@Nullable TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.sameF(@Nullable TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.getF(@Nullable TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.getF(@Nullable TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.loop(@Nullable TestJava,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.loop(@Nullable TestJava,int) with prover !!!! - no warnings
+Starting proof of TestJava.wrong(TestJava) with prover !!!!
+test/gitbug1257/TestJava.java:41: verify: The prover cannot establish an assertion (Assignable: test/gitbug1257/TestJava.java:40:) in method wrong: o.g
+    public static void wrong(TestJava o) { o.g = 1; } // ERROR: g is not in the frame
+                                               ^
+test/gitbug1257/TestJava.java:40: verify: Associated declaration: test/gitbug1257/TestJava.java:41:
+    //@   assignable o.f;
+          ^
+Completed proof of TestJava.wrong(TestJava) with prover !!!! - with warnings
+Starting proof of TestJava.deref(@Nullable TestJava) with prover !!!!
+test/gitbug1257/TestJava.java:45: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method deref
+    public static void deref(/*@ nullable */ TestJava o) { o.f = 1; } // ERROR: o may be null
+                                                            ^
+Completed proof of TestJava.deref(@Nullable TestJava) with prover !!!! - with warnings
+Starting proof of TestJava.callerNothing(TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callerNothing(TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.callerOther(TestJava,@Nullable TestJava) with prover !!!!
+test/gitbug1257/TestJava.java:58: verify: The prover cannot establish an assertion (Assignable: test/gitbug1257/TestJava.java:56:) in method callerOther: o.f
+        setF(b);                       // ERROR: b may be a non-null object other than a
+            ^
+test/gitbug1257/TestJava.java:56: verify: Associated declaration: test/gitbug1257/TestJava.java:58:
+    //@   assignable a.f;
+          ^
+Completed proof of TestJava.callerOther(TestJava,@Nullable TestJava) with prover !!!! - with warnings
+Starting proof of TestJava.callerNullOrSame(TestJava,@Nullable TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callerNullOrSame(TestJava,@Nullable TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.caller(TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.caller(TestJava) with prover !!!! - no warnings
+Completed proving methods in TestJava
+5 verification failures

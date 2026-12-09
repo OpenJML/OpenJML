@@ -14,6 +14,7 @@ public class Point {
     //-RAC@ public model pure boolean isEqualTo(nullable Object obj);
 
     //-RAC@ also public normal_behavior
+    //-RAC@   assignable privateState;
     //-RAC@   ensures \result == isEqualTo(obj);
     @Override
     public boolean equals(/*@ nullable */ Object obj) {

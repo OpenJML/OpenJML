@@ -1,24 +1,38 @@
 Proving methods in TestJava
 Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
 Completed proof of TestJava.TestJava() with prover !!!! - no warnings
 Proving methods in TestJava.Base
 Starting proof of TestJava.Base.Base() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
 Completed proof of TestJava.Base.Base() with prover !!!! - no warnings
 Starting proof of TestJava.Base.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
 Completed proof of TestJava.Base.m() with prover !!!! - no warnings
 Completed proving methods in TestJava.Base
 Proving methods in TestJava.Sub
 Starting proof of TestJava.Sub.Sub() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
 Completed proof of TestJava.Sub.Sub() with prover !!!! - no warnings
 Starting proof of TestJava.Sub.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
 Completed proof of TestJava.Sub.m() with prover !!!! - no warnings
 Completed proving methods in TestJava.Sub
 Starting proof of TestJava.viaBase() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
 test/gitbug1256/TestJava.java:19: verify: The prover cannot establish an assertion (Assert) in method viaBase
         //@ check r == 1; // ERROR: b is a Sub, whose m returns 2
             ^
 Completed proof of TestJava.viaBase() with prover !!!! - with warnings
 Starting proof of TestJava.exactBase() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
 Completed proof of TestJava.exactBase() with prover !!!! - no warnings
 Completed proving methods in TestJava
 1 verification failure
