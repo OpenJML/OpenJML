@@ -978,6 +978,10 @@ public class Attr extends JCTree.Visitor {
         }
     }
 
+    /** Whether tree is a JML model method, which may override an Object method even when it is marked default
+     *  (in an interface); overridden in JmlAttr */
+    protected boolean isModelMethod(JCMethodDecl tree) { return false; } // OPENJML -- cf Issue 8
+
     public void visitMethodDef(JCMethodDecl tree) {
         MethodSymbol m = tree.sym;
         boolean isDefaultMethod = (m.flags() & DEFAULT) != 0;
@@ -1006,7 +1010,7 @@ public class Attr extends JCTree.Visitor {
             }
             chk.checkOverride(env, tree, m);
 
-            if (isDefaultMethod && types.overridesObjectMethod(m.enclClass(), m)) {
+            if (isDefaultMethod && types.overridesObjectMethod(m.enclClass(), m) && !isModelMethod(tree)) { // OPENJML -- cf Issue 8
                 log.error(tree, Errors.DefaultOverridesObjectMember(m.name, Kinds.kindName(m.location()), m.location()));
             }
 
