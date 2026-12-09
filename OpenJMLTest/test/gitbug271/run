@@ -1,0 +1,11 @@
+#! /usr/bin/env bash
+
+LOCAL=$(dirname "$BASH_SOURCE[0]" )
+. "$LOCAL/../setup-script"
+
+## Tests of 'this' that are constant are folded (#271): 'this' is never null, is fresh in a
+## constructor and not fresh in a method. Checks the verification results (only bad() fails)
+## and the shape of the basic-block program (see count.awk).
+rm -rf actual
+(openjml --esc src/A.java ; openjml --esc --show=bb src/A.java 2>&1 | awk -f count.awk limits -) >& actual
+expected_output expected | diff actual - && rm -rf actual
