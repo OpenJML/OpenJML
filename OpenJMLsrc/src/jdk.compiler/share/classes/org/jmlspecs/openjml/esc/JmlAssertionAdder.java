@@ -337,6 +337,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return isThisReceiver(e) ? treeutils.makeBooleanLiteral(pos, true) : treeutils.makeNotNull(pos, e);
     }
 
+    /** Returns 'a == b', or true if both are the method's receiver (#271) */
+    protected JCExpression makeEqObjectSimp(int pos, JCExpression a, JCExpression b) {
+        return isThisReceiver(a) && isThisReceiver(b) ? treeutils.makeBooleanLiteral(pos, true) : treeutils.makeEqObject(pos, a, b);
+    }
+
     /** Adds 'if (cond) block', or just the block if cond is literally true, or nothing if it is literally false (#271) */
     protected void addIfSimp(DiagnosticPosition pos, JCExpression cond, JCBlock block) {
         if (treeutils.isTrueLit(cond)) addStat(block);
@@ -27015,7 +27020,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// not for the fields in it (#980)
 				if (field == sr.field || (field != null && !sr.noContents && isContainedIn(field, sr.field))) {
 					JCExpression ee = utils.isJMLStatic(field) ? treeutils.makeBooleanLiteral(pos, true)
-							: treeutils.makeEqObject(pos.getPreferredPosition(),
+							: makeEqObjectSimp(pos.getPreferredPosition(),
 									isSmallerConverted ? receiver : convertJML(receiver),
 											convertJML(sr.receiver, targetEnv));
 					// An indexed model field in the frame contains the same model field only at indices in its range
@@ -27040,9 +27045,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						var v = field;
 						{
 							if (sr.local == v) {
-								var ee = treeutils.makeEqObject(pos.getPreferredPosition(),
+								var ee = makeEqObjectSimp(pos.getPreferredPosition(),
 										isSmallerConverted ? receiver : convertJML(receiver), targetEnv.currentReceiver);
-								e = treeutils.makeAnd(pos, e, ee);
+								e = treeutils.makeAndSimp(pos.getPreferredPosition(), e, ee);
 							} else {
 								return treeutils.makeBooleanLiteral(pos, false);
 							}
