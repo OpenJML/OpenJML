@@ -1,11 +1,19 @@
 Proving methods in Client
 Starting proof of Client.Client() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
 Completed proof of Client.Client() with prover !!!! - no warnings
 Starting proof of Client.eq(Point,@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
 Completed proof of Client.eq(Point,@Nullable Object) with prover !!!! - no warnings
 Starting proof of Client.values() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
 Completed proof of Client.values() with prover !!!! - no warnings
 Starting proof of Client.exactObject() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
 Completed proof of Client.exactObject() with prover !!!! - no warnings
 Starting proof of Client.partial(Partial,Partial) with prover !!!!
 test/gitbug8/Client.java:28: verify: The prover cannot establish an assertion (Assert) in method partial
@@ -25,24 +33,46 @@ test/gitbug8/Client.java:33: verify: The prover cannot establish an assertion (A
 test/gitbug8/Client.java:31: verify: Associated declaration: test/gitbug8/Client.java:33:
     //@ pure
         ^
+test/gitbug8/Client.java:33: verify: The prover cannot establish an assertion (Assignable: test/gitbug8/Client.java:31:) in method pureCaller: privateState
+        return a.equals(b);              // ERROR: equals may assign privateState
+                       ^
+test/gitbug8/Client.java:31: verify: Associated declaration: test/gitbug8/Client.java:33:
+    //@ pure
+        ^
 Completed proof of Client.pureCaller(Point,Point) with prover !!!! - with warnings
 Completed proving methods in Client
 Proving methods in Point
 Starting proof of Point.Point(int,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
 Completed proof of Point.Point(int,int) with prover !!!! - no warnings
-Skipping proof of Point.isEqualTo(@Nullable Object) (because the method has no body)
+Starting proof of Point.isEqualTo(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Point.isEqualTo(@Nullable Object) with prover !!!! - no warnings
 Starting proof of Point.equals(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
 Completed proof of Point.equals(@Nullable Object) with prover !!!! - no warnings
 Completed proving methods in Point
 Proving methods in Partial
 Starting proof of Partial.Partial() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
 Completed proof of Partial.Partial() with prover !!!! - no warnings
-Skipping proof of Partial.isEqualTo(@Nullable Object) (because the method has no body)
-Skipping proof of Partial.equals(@Nullable Object) (because the method has no body)
+Starting proof of Partial.isEqualTo(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Partial.isEqualTo(@Nullable Object) with prover !!!! - no warnings
+Starting proof of Partial.equals(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Partial.equals(@Nullable Object) with prover !!!! - no warnings
 Starting proof of Partial.setW(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
 Completed proof of Partial.setW(int) with prover !!!! - no warnings
 Completed proving methods in Partial
 Proving methods in Shape
-Skipping proof of Shape.isEqualTo(@Nullable Object) (because the method has no body)
+Starting proof of Shape.isEqualTo(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Shape.isEqualTo(@Nullable Object) with prover !!!! - no warnings
 Completed proving methods in Shape
-5 verification failures
+7 verification failures

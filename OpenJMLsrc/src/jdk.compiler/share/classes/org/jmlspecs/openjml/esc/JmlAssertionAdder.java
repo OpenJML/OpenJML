@@ -9998,11 +9998,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 Symbol sym = treeutils.getSym(s);
                 boolean isStatic = treeutils.isATypeTree(s);
                 var sel = convertJML(s);
-                if (!isStatic) {
-                    if (!utils.isJavaOrJmlPrimitiveType(sel.type)) {
-                        checkNDR(fa, condition, sel);
-                    }
-                }
+                // A null receiver denotes no locations, so it is not checked (#1257)
                 //System.out.println("STAT" + fa + " " + sym + " " + sym.getClass() + " " + isStatic);
 
                 if (isStatic) {
@@ -10027,9 +10023,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     boolean isTypeTree = treeutils.isATypeTree(sel);
                     boolean isStatic = isTypeTree || utils.isJMLStatic(v);
                     var cc = !isTypeTree ? convertJML(sel) : sel;
-                    if (!isTypeTree && !utils.isJavaOrJmlPrimitiveType(sel.type)) {
-                        checkNDR(fa, condition, cc);
-                    }
+                    // A null receiver denotes no locations, so it is not checked (#1257)
                     //var eold = makeOld(sel.pos, convertJML(sel), currentEnv.stateLabel);
                     var eold = isStatic ? null : newTempIfNeeded(cc);
                     sr = M.at(e.pos).JmlStoreRef(false, null, null, eold, null, v, e);
@@ -24421,7 +24415,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 var obj = convertJML(fa.selected);
                 //System.out.println("CONVERTLHS2-B " + e + " " + obj + " " + condition); Utils.dumpStack();
                 obj = newTempIfNeeded(obj);
-                checkNDR(e, condition, obj);
+                // A null receiver denotes no locations, so it is not checked (#1257)
                 if (fa.sym == null) {
                     return M.at(fa.pos).Select(obj, (Name)null).setType(e.type);
                 } else if (utils.isJMLStatic(fa.sym)) {
