@@ -1,0 +1,25 @@
+Proving methods in Havoc2D
+Starting proof of Havoc2D.Havoc2D() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Havoc2D.Havoc2D() with prover !!!! - no warnings
+Starting proof of Havoc2D.frame(int[][]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Havoc2D.frame(int[][]) with prover !!!! - no warnings
+Starting proof of Havoc2D.frameCols(int[][]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Havoc2D.frameCols(int[][]) with prover !!!! - no warnings
+Starting proof of Havoc2D.wideRows() with prover !!!!
+test/gitbug921/Havoc2D.java:41: verify: The prover cannot establish an assertion (Assert) in method wideRows
+        //@ assert c[0][2] == 0; // ERROR
+            ^
+Completed proof of Havoc2D.wideRows() with prover !!!! - with warnings
+Starting proof of Havoc2D.tallRows() with prover !!!!
+test/gitbug921/Havoc2D.java:53: verify: The prover cannot establish an assertion (Assert) in method tallRows
+        //@ assert c[2][0] == 0; // ERROR
+            ^
+Completed proof of Havoc2D.tallRows() with prover !!!! - with warnings
+Completed proving methods in Havoc2D
+2 verification failures
