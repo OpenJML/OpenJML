@@ -21,76 +21,76 @@ Starting proof of TestAtomicLong.conversions() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestAtomicLong.conversions() with prover !!!! - no warnings
 Starting proof of TestAtomicLong.wrong_esc() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check a.get() != 0;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check b.get() != 7;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check a.get() != 3;
             ^
 Completed proof of TestAtomicLong.wrong_esc() with prover !!!! - with warnings
 Starting proof of TestAtomicLong.wrong_lazySet() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_lazySet
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_lazySet
         //@ check a.get() != 3;
             ^
 Completed proof of TestAtomicLong.wrong_lazySet() with prover !!!! - with warnings
 Starting proof of TestAtomicLong.wrong_compareAndSet() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_compareAndSet
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_compareAndSet
         //@ check !(r && a.get() == 6);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_compareAndSet
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_compareAndSet
         //@ check !(!r && a.get() == 6);
             ^
 Completed proof of TestAtomicLong.wrong_compareAndSet() with prover !!!! - with warnings
 Starting proof of TestAtomicLong.wrong_getAndModify() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify
         //@ check !(r == 5 && a.get() == 6);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify
         //@ check !(r == 6 && a.get() == 5);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:129: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:129: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify
         //@ check !(r == 5 && a.get() == 15);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify
         //@ check !(r == 15 && a.get() == 3);
             ^
 Completed proof of TestAtomicLong.wrong_getAndModify() with prover !!!! - with warnings
 Starting proof of TestAtomicLong.wrong_modifyAndGet() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_modifyAndGet
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_modifyAndGet
         //@ check !(r == 6 && a.get() == 6);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:139: verify: The prover cannot establish an assertion (Assert) in method wrong_modifyAndGet
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:139: verify: The prover cannot establish an assertion (Assert) in method wrong_modifyAndGet
         //@ check !(r == 5 && a.get() == 5);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_modifyAndGet
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_modifyAndGet
         //@ check !(r == 15 && a.get() == 15);
             ^
 Completed proof of TestAtomicLong.wrong_modifyAndGet() with prover !!!! - with warnings
 Starting proof of TestAtomicLong.wrong_update() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_update
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_update
         //@ check r != old;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_update
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_update
         //@ check r != old;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:150: verify: The prover cannot establish an assertion (Assert) in method wrong_update
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:150: verify: The prover cannot establish an assertion (Assert) in method wrong_update
         //@ check r != a.get();
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_update
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_update
         //@ check r != a.get();
             ^
 Completed proof of TestAtomicLong.wrong_update() with prover !!!! - with warnings
 Starting proof of TestAtomicLong.wrong_conversions() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
         //@ check n != 7L;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:161: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:161: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
         //@ check i != 7;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions
         //@ check s == null;
             ^
 Completed proof of TestAtomicLong.wrong_conversions() with prover !!!! - with warnings

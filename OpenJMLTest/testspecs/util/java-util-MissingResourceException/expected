@@ -3,31 +3,31 @@ Starting proof of TestMissingResourceException.construct_String_String_String() 
 Feasibility check - at implicit return : OK
 Completed proof of TestMissingResourceException.construct_String_String_String() with prover !!!! - no warnings
 Starting proof of TestMissingResourceException.wrong_construct_String_String_String() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-MissingResourceException/TestMissingResourceException.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingResourceException/TestMissingResourceException.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
         //@ check e0.getClassName() != "C";
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-MissingResourceException/TestMissingResourceException.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingResourceException/TestMissingResourceException.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
         //@ check e0.getMessage() != "m";
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-MissingResourceException/TestMissingResourceException.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingResourceException/TestMissingResourceException.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
         //@ check e0.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-MissingResourceException/TestMissingResourceException.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingResourceException/TestMissingResourceException.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
         //@ check e0.getKey() != "K";
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-MissingResourceException/TestMissingResourceException.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingResourceException/TestMissingResourceException.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-MissingResourceException/TestMissingResourceException.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingResourceException/TestMissingResourceException.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
         //@ check e1.getMessage() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-MissingResourceException/TestMissingResourceException.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingResourceException/TestMissingResourceException.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
         //@ check e1.getKey() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-MissingResourceException/TestMissingResourceException.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingResourceException/TestMissingResourceException.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
         //@ check e1.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-MissingResourceException/TestMissingResourceException.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-MissingResourceException/TestMissingResourceException.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_String_String
         //@ check e1.getClassName() != null;
             ^
 Completed proof of TestMissingResourceException.wrong_construct_String_String_String() with prover !!!! - with warnings

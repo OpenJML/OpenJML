@@ -1,8 +1,8 @@
 OUT:
-testspecs/java-lang-Class/TestClass.java:17: verify: JML assertion is false
+testspecs/lang/java-lang-Class/TestClass.java:17: verify: JML assertion is false
         //@ check !int.class.isPrimitive();
             ^
-testspecs/java-lang-Class/TestClass.java:18: verify: JML assertion is false
+testspecs/lang/java-lang-Class/TestClass.java:18: verify: JML assertion is false
         //@ check !void.class.isPrimitive();
             ^
 END

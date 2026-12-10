@@ -11,10 +11,10 @@ Starting proof of TestTimerTask.cancel() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestTimerTask.cancel() with prover !!!! - no warnings
 Starting proof of TestTimerTask.wrong_cancel() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-TimerTask/TestTimerTask.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_cancel
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-TimerTask/TestTimerTask.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_cancel
         //@ check b;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-TimerTask/TestTimerTask.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_cancel
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-TimerTask/TestTimerTask.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_cancel
         //@ check c;
             ^
 Completed proof of TestTimerTask.wrong_cancel() with prover !!!! - with warnings

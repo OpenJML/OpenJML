@@ -1,8 +1,8 @@
 OUT:
-testspecs/java-lang-Thread/TestThread.java:22: verify: JML assertion is false
+testspecs/lang/java-lang-Thread/TestThread.java:22: verify: JML assertion is false
         //@ check id != t.threadId();
             ^
-testspecs/java-lang-Thread/TestThread.java:25: verify: JML assertion is false
+testspecs/lang/java-lang-Thread/TestThread.java:25: verify: JML assertion is false
         //@ check v != t.isVirtual();
             ^
 
