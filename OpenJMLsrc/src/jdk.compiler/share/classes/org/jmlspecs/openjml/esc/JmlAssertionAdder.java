@@ -15415,7 +15415,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //			}
 		} else { // use model field
 			String fieldName = "the" + origtypeString;
-			if (origtypeString.equals("BigInteger"))
+			if (origtype.tsym == syms.bigIntegerType.tsym)
 				fieldName = "value";
 			Name id = names.fromString(fieldName);
 			Type t = expr.type; // FIXME - should it be tx
@@ -17673,8 +17673,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         // FIXME - do this if oldtype implicitly converts to newtype?
                         result = eresult = expr;
                     } else {
-                        String s = newtype.toString() + "Value";
-                        if (s.contains("BigInteger")) s = "bigValue";
+                        String s = newtype.tsym == syms.bigIntegerType.tsym ? "bigValue" : newtype.toString() + "Value";
                         try {
                             JCExpression e;
                             if (types.isSameType(oldtype, BIGINT) && newtype.isIntegral()) {
@@ -17727,7 +17726,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 // FIXME - enable this check when finiteness of double values is propagated more effectively
                 //addAssert(expr, Label.ARITHMETIC_CAST_RANGE, e); // FIXME - could be a clearer message - that is call out Infinty/Nan specifically
             }
-            if (oldtype.tsym.toString().equals("java.math.BigInteger")) {
+            if (oldtype.tsym == syms.bigIntegerType.tsym) {
                 JCExpression ty = treeutils.makeType(pos.getPreferredPosition(), newtype);
                 JCExpression e = makeMethodInvocation(pos, ty, names.of, expr);
                 eresult = convertExpr(e);
