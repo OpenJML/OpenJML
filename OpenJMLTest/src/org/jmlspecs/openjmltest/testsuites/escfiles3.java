@@ -648,6 +648,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // returns, throws, breaks and continues clauses of refining statements are checked (#867)
+    @Test
+    public void gitbug867() {
+        helpEscSimple();
+    }
+
     // A caller may use a code spec case only when the receiver's dynamic type is exactly the declaring class (#1256)
     @Test
     public void gitbug1257() {

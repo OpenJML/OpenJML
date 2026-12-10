@@ -58,6 +58,11 @@ public class MethodExprClauseExtensions extends JmlExtension {
      * (default true); breaks and continues take an optional target label: breaks L: P; */
     public static class BlockExitClauseType extends MethodClauseExprType {
         public BlockExitClauseType(String keyword) { super(keyword); }
+
+        /** The statement a jump to 'target' exits, without its labels */
+        public static JCTree exitTarget(JCTree target) {
+            return target instanceof JCLabeledStatement l ? TreeInfo.referencedStatement(l) : target;
+        }
         @Override
         public boolean oldNoLabelAllowed() { return true; }
         @Override
@@ -116,7 +121,8 @@ public class MethodExprClauseExtensions extends JmlExtension {
                         break loop;
                     case LABELLED:
                         if (label != null && ((JCLabeledStatement)t).label == label) {
-                            target = TreeInfo.referencedStatement((JCLabeledStatement)t);
+                            // as javac sets JCBreak.target and JCContinue.target: a labeled break targets the labeled statement
+                            target = isContinue ? TreeInfo.referencedStatement((JCLabeledStatement)t) : t;
                             if (isContinue && !(target instanceof JCDoWhileLoop || target instanceof JCWhileLoop
                                     || target instanceof JCForLoop || target instanceof JCEnhancedForLoop)) {
                                 utils.error(cl.label, "jml.message", "not a loop label: " + label);

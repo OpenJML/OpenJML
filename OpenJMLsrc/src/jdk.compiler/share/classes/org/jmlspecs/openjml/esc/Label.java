@@ -187,6 +187,9 @@ public class Label {
     /** Used for assert statements generated from exceptional postcondition checks */
     /*@ non_null*/ public final static Label SIGNALS = new Label("ExceptionalPostcondition");
     
+    /** Used for assert statements generated from returns, breaks and continues clauses of refining statements */
+    /*@ non_null*/ public final static Label ABRUPT_POSTCONDITION = new Label("AbruptPostcondition");
+    
     /** Used for assert statements generated from signals_only checks */
     /*@ non_null*/ public final static Label SIGNALS_ONLY = new Label("ExceptionList");
     
