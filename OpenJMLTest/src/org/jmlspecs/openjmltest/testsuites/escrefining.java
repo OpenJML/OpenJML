@@ -637,4 +637,31 @@ public class escrefining extends EscBase {
                 ,"/tt/TestJava.java:5: verify: Associated declaration: /tt/TestJava.java:8:", 11
                 );
     }
+
+    @Test
+    public void testJumpFirst() {
+        // a refining statement may begin with, or be, a jump
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  //@ requires i > 0;
+                  public static int m(int i) {
+                    //@ refining
+                    //@   returns \\result > 0;
+                    { return i; }
+                  }
+                  public static void n(int i) {
+                    while (true) {
+                      //@ refining
+                      //@   breaks i > 0;
+                      break;
+                    }
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:13: verify: The prover cannot establish an assertion (AbruptPostcondition: /tt/TestJava.java:12:) in method n", 7
+                ,"/tt/TestJava.java:12: verify: Associated declaration: /tt/TestJava.java:13:", 13
+                );
+    }
 }
