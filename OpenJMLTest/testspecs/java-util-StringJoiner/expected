@@ -37,5 +37,4 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-StringJoiner/TestStringJoiner.java
             ^
 Completed proof of TestStringJoiner.wrong_adding() with prover !!!! - with warnings
 Completed proving methods in TestStringJoiner
-Note: Not implemented for static checking: 2 constructs in library specifications (--show-not-implemented lists them)
 8 verification failures
