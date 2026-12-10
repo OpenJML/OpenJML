@@ -664,4 +664,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1236() {
         helpEscSimple("--check-feasibility=none");
     }
+
+    // A null argument to a model method's String parameter, in a spec translated twice (#1242)
+    @Test
+    public void gitbug1242() {
+        helpEscSimple();
+    }
 }
