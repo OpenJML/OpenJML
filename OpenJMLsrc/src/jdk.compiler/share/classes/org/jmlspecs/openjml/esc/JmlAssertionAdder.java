@@ -2404,34 +2404,35 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 
 	public void notImplemented(String location, JmlNotImplementedException source, JavaFileObject file) {
-		if (racProbe) return;
-		String message = location + source.getMessage();
-		String key = source.pos.getPreferredPosition() + message;
-		JavaFileObject prev = file == null ? null : log.useSource(file);
-		if (rac ? racMessages.add(key) : escMessages.add(key)) {
-			utils.note(source.pos, rac ? "rac.not.implemented" : "esc.not.implemented", message);
-		}
-		if (file != null) log.useSource(prev);
+		reportNotImplemented(source.pos, location + source.getMessage(), file, false);
 	}
 
 	/**
 	 * Issues a diagnostic message (note) containing the given message.
 	 */
     public void notImplemented(DiagnosticPosition pos, String message, JavaFileObject file) {
-        if (racProbe) return;
-        String key = pos.getPreferredPosition() + message;
-        if (rac ? !racMessages.add(key) : !escMessages.add(key)) return;
-        JavaFileObject prev = file == null ? null : log.useSource(file);
-        utils.note(pos, rac ? "rac.not.implemented" : "esc.not.implemented", message);
-        if (file != null) log.useSource(prev);
+        reportNotImplemented(pos, message, file, false);
     }
 
     public void notImplementedW(DiagnosticPosition pos, String message, JavaFileObject file) {
+        reportNotImplemented(pos, message, file, true);
+    }
+
+    /** Reports, once, that something at pos in file (default: the current source) is not implemented. One in a
+     * library specs file is only counted, for Main's summary, unless --show-not-implemented is set (#989). */
+    private void reportNotImplemented(DiagnosticPosition pos, String message, JavaFileObject file, boolean warning) {
         if (racProbe) return;
         String key = pos.getPreferredPosition() + message;
         if (rac ? !racMessages.add(key) : !escMessages.add(key)) return;
+        JavaFileObject source = file != null ? file : log.currentSourceFile();
+        if (!JmlOption.SHOW_NOT_IMPLEMENTED.isSet(context) && specs.isSystemSpecsFile(source)) {
+            (rac ? utils.hiddenRacNotImplemented : utils.hiddenEscNotImplemented).add(source.getName() + ":" + key);
+            return;
+        }
         JavaFileObject prev = file == null ? null : log.useSource(file);
-        utils.warning(pos, rac ? "rac.not.implemented" : "esc.not.implemented", message);
+        String msgKey = rac ? "rac.not.implemented" : "esc.not.implemented";
+        if (warning) utils.warning(pos, msgKey, message);
+        else utils.note(pos, msgKey, message);
         if (file != null) log.useSource(prev);
     }
 
