@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adds wrong_ twins to Specs client tests (OpenJMLTest/testspecs/*/Test*.java).
+"""Adds wrong_ twins to Specs client tests (OpenJMLTest/testspecs/*/*/Test*.java).
 
 For each static test method (other than main) with JML checks, adds a copy named wrong_<name> whose
 checks are negated, and a call to it after each call of the original. A correct check that ESC proves
