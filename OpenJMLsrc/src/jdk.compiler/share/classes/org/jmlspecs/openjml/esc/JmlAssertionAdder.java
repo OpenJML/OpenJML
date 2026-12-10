@@ -18985,8 +18985,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						// instances of the original ID.
 						// System.out.println("MAPPED " + sym + " " + sym.hashCode() + " TO " + actual);
 						eresult = copy(actual);
-						// Retype the copy, not the actual, which may be a caller's source tree (#1242); null keeps its null type
-						if (!actual.type.hasTag(TypeTag.BOT)) eresult.type = that.type;
+						// Retype the copy, not the actual, which may be a caller's source tree (#1242)
+						eresult.type = that.type;
 						if (print) Utils.debugOut().println("VISITIDENT-EEE " + eresult + " " + eresult.type + " " + actual + " " + actual.type + " " + that + " " + that.type);
 						if (currentEnv.stateLabel != null && esc) eresult = treeutils.makeOld(eresult, eresult, labelPropertiesStore.get(currentEnv.stateLabel));
 						if (translatingFrame) eresult = newTempIfNeeded(eresult);
