@@ -25765,6 +25765,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     init = null;
                     if (rac && statementStack.get(0) != null) racUninitializedGhosts.add(that.sym);
                     if (rac) racSetFieldInitTranslates(that.sym, false);
+                } catch (NoModelMethod e) {
+                    // The model field without a representation has already been reported, per --rac-missing-model-field-rep (#1195)
+                    init = null;
+                    if (rac && statementStack.get(0) != null) racUninitializedGhosts.add(that.sym);
+                    if (rac) racSetFieldInitTranslates(that.sym, false);
 				} catch (PropagatedException e) {
 					throw e;
 				} catch (Exception e) {

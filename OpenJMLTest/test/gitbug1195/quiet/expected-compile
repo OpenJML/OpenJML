@@ -1,0 +1,6 @@
+test/gitbug1195/A.java:13: Note: Not implemented for runtime assertion checking: check statement containing ghost variable h, whose initializer is not implemented
+        //@ check a.h == 1; // skipped
+                   ^
+test/gitbug1195/A.java:15: Note: Not implemented for runtime assertion checking: check statement containing ghost variable k, whose initializer is not implemented
+        //@ check k == 0; // skipped
+                  ^

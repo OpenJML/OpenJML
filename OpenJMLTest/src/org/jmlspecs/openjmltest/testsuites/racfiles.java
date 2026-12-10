@@ -816,6 +816,17 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1203/A.java", "test/gitbug1203", "A");
     }
 
+    // A ghost initialized from a model field with no representation (#1195)
+    @Test
+    public void gitbug1195() {
+        helpRac("test/gitbug1195", "test/gitbug1195", "A");
+    }
+
+    @Test
+    public void gitbug1195_quiet() {
+        helpRac("test/gitbug1195", "test/gitbug1195/quiet", "A", "--rac-missing-model-field-rep=skip-quiet");
+    }
+
     // A call to a method specified by a model program (#1206)
     @Test
     public void gitbug1206rac() {
