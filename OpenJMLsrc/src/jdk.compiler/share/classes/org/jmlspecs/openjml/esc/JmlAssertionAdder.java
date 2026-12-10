@@ -999,15 +999,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         boolean synthesizedBody = false;
         if (pmethodDecl.body == null && utils.esc) {
             // A method without a body: its specs are checked for well-definedness and against its reads clauses
-            // (#896); a constructor's only through its preconditions. The body is removed again at the end.
-            JCStatement halt = M.at(methodDecl).JmlStatementExpr(ReachableStatement.haltID,
-                    ReachableStatement.haltClause, Label.IMPLICIT_ASSUME, null);
-            boolean ctor = pmethodDecl.sym.isConstructor();
-            var block = M.Block(0L, ctor ? com.sun.tools.javac.util.List.<JCTree.JCStatement>of(halt)
-                                         : com.sun.tools.javac.util.List.<JCTree.JCStatement>nil());
-            pmethodDecl.body = block;
+            // (#896). The body is removed again at the end.
+            pmethodDecl.body = M.Block(0L, com.sun.tools.javac.util.List.<JCTree.JCStatement>nil());
             pmethodDecl.mods.flags |= Flags.AUXILIARY;
-            bodilessSpecCheck = !ctor;
+            bodilessSpecCheck = true;
             synthesizedBody = true;
         }
 
@@ -6939,7 +6934,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			ensuresStats.prepend(comment(methodDecl.pos(), "Checking normal postconditions", null));
 			exsuresStats.prepend(comment(methodDecl.pos(), "Checking exceptional postconditions", null));
 			pushBlock(finalizeStats);
-			if (bodilessSpecCheck && !isConstructor) {
+			if (bodilessSpecCheck) {
 				// No body: either outcome, an exceptional one with an arbitrary non-null Exception (#896)
 				noException = newTemp(methodDecl, syms.booleanType);
 				JCIdent arbitrary = newTemp(methodDecl, syms.exceptionType);

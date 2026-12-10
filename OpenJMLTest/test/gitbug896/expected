@@ -107,6 +107,25 @@ Starting proof of Check.notHavocked() with prover !!!!
 Feasibility check - end of preconditions : OK
 Completed proof of Check.notHavocked() with prover !!!! - no warnings
 Completed proving methods in Check
+Proving methods in Ctor
+Starting proof of Ctor.Ctor() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Ctor.Ctor() with prover !!!! - no warnings
+Proving methods in Ctor.M
+Starting proof of Ctor.M.M(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Ctor.M.M(int) with prover !!!! - no warnings
+Starting proof of Ctor.M.M(Ctor.@Nullable M) with prover !!!!
+test/gitbug896/Ctor.java:16: verify: The prover cannot establish an assertion (UndefinedNullDeReference) in method M
+      @       ensures v == o.v;
+                            ^
+test/gitbug896/Ctor.java:17: verify: Associated method exit
+      @     public M(nullable M o);
+                                   ^
+Completed proof of Ctor.M.M(Ctor.@Nullable M) with prover !!!! - with warnings
+Completed proving methods in Ctor.M
+Completed proving methods in Ctor
 Proving methods in Frame
 Starting proof of Frame.Frame() with prover !!!!
 Feasibility check - end of preconditions : OK
@@ -139,4 +158,4 @@ test/gitbug896/Frame.java:58: verify: The prover cannot establish an assertion (
             ^
 Completed proof of Frame.m4(int) with prover !!!! - with warnings
 Completed proving methods in Frame
-23 verification failures
+25 verification failures
