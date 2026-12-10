@@ -1444,7 +1444,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 			JCBlock newMainBody = popBlock(methodDecl.body == null ? methodDecl : methodDecl.body, check);
 
-			if (esc && feasibilityContains(Strings.feas_exit)) {
+			// a refining statement's non-summary branch ends in a halt, so does not reach the program exit (#867)
+			if (esc && feasibilityContains(Strings.feas_exit) && !isRefiningBranch) {
 				addFeasibilityCheck(endpos(methodDecl), outerFinalizeStats, Strings.atExitFeasCheckDescription);
 			}
 
@@ -9112,6 +9113,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 		discardPendingTermination(that, that.target);
 		addFeasibilityCheck(that, currentStatements, Strings.feas_break, "at break statement");
+		RefiningExit rx = leavingRefining(that, that.target);
+		if (rx != null) {
+			checkRefiningExit(rx, that, breaksClauseKind, that.target);
+			return;
+		}
 		JCBreak st = M.at(that).Break(that.label);
 		st.target = treeMap.get(that.target);
 		if (st.target == null) {
@@ -9136,6 +9142,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JCStatement stat = treeutils.makeAssignStat(that.pos, id, treeutils.nullLit);
 		addStat(stat);
 		discardPendingTermination(that, that.target);
+		RefiningExit rx = leavingRefining(that, that.target);
+		if (rx != null) {
+			checkRefiningExit(rx, that, continuesClauseKind, that.target);
+			return;
+		}
 		if (that.label == null) {
 			// The translation of loops puts the body of a loop in its own
 			// block so that continue statements can break out of it and go
@@ -9197,6 +9208,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 		}
 
+		RefiningExit rx = leavingRefining(that, null);
+		if (rx != null) {
+			addStat(treeutils.makeAssignStat(p, treeutils.makeIdent(p, exceptionSym), treeutils.nullLit));
+			addFeasibilityCheck(that, currentStatements, Strings.feas_return, "at return statement");
+			checkRefiningExit(rx, that, returnsClauseKind, null);
+			return;
+		}
 		if (breakName != null) {
 			addFeasibilityCheck(that, currentStatements, Strings.feas_return, "at return statement"); // before the break, else unreachable
 			JCBreak br = addStat(M.at(p).Break(breakName));
@@ -24718,6 +24736,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             JmlMethodSpecs sspecs = that.statementSpecs;
             if (doSummary) {
                 // Make summary branch -- use the spec instead of the code
+                boolean hasExits = false;
                 addStat(comment(that, "Summary branch", log.currentSourceFile()));
                 allocCounter++;
                 {
@@ -24747,6 +24766,24 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         JmlStatementHavoc hv = M.at(a).JmlHavocStatement(newlist.toList());
                         addStat(hv);
                     }
+                    // The block either completes normally, satisfying its ensures clauses, or takes one of the
+                    // abrupt exits its returns, throws, breaks and continues clauses allow (#867)
+                    var exits = blockExitClauses(cs);
+                    hasExits = !exits.isEmpty();
+                    // with abrupt exits, normal completion may be impossible (ensures false), so check feasibility before the choice
+                    if (hasExits) addFeasibilityCheck(that, currentStatements, Strings.feas_summary, Strings.atSummaryFeasCheckDescription);
+                    JCIdent choice = exits.isEmpty() ? null : newTemp(that, syms.intType);
+                    for (int i = 0; i < exits.size(); i++) {
+                        ListBuffer<JCStatement> check = pushBlock();
+                        try {
+                            summaryExit(that, exits.get(i));
+                        } finally {
+                            JCBlock b = popBlock(that, check);
+                            addStat(M.at(that).If(treeutils.makeEquality(that.pos, copy(choice), treeutils.makeIntLiteral(that.pos, i)), b, null));
+                        }
+                    }
+                    continuation = Continuation.CONTINUE;
+                    if (cs.token == exceptionalBehaviorClause) addAssume(cs, Label.IMPLICIT_ASSUME, treeutils.falseLit); // no normal completion
                     for (JmlMethodClause clause : cs.clauses) {
                         if (clause.clauseKind != MethodExprClauseExtensions.ensuresClauseKind)
                             continue;
@@ -24756,32 +24793,66 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     if (sspecs.cases.size() > 1) log.error(that.pos, "jml.message", "OpenJML only currently supports one specification case");
                     break;
                 }
-                addFeasibilityCheck(that, currentStatements, Strings.feas_summary, Strings.atSummaryFeasCheckDescription);
+                if (!hasExits) addFeasibilityCheck(that, currentStatements, Strings.feas_summary, Strings.atSummaryFeasCheckDescription);
 
             } else {
 
                 // Make non-summary branch
                 addStat(comment(that, "Non-summary branch", log.currentSourceFile()));
-                convert(that.newStatements);
                 // FIXME - change the name on this and the defaults
                 // FIXME _ fix position
                 for (var cs: sspecs.cases) {
                     for (JmlMethodClause clause : cs.clauses) {
                         if (clause.clauseKind != requiresClauseKind)
                             continue;
-                        addAssert(clause, Label.PRECONDITION, convertJML(((JmlMethodClauseExpr)clause).expression));
+                        addAssume(clause, Label.IMPLICIT_ASSUME, convertJML(((JmlMethodClauseExpr)clause).expression));
                     }
                 }
+                // The statements run inside 'label: try { ... } catch (Throwable)'. A return, break or continue that
+                // leaves the block checks its clause where it occurs, sets 'exit' and breaks to 'label';
+                // an exception that leaves it is checked in the catch (#867). 'exit' is an ordinary local, not a
+                // temporary, since it is assigned again
+                JCVariableDecl exitDecl = treeutils.makeVarDef(syms.intType, names.fromString("_JML__refiningExit_" + that.pos),
+                        methodDecl.sym, treeutils.makeIntLiteral(that.pos, 0));
+                addStat(exitDecl);
+                JCIdent exit = treeutils.makeIdent(that.pos, exitDecl.sym);
+                JmlLabeledStatement labeled = M.at(that).JmlLabeledStatement(names.fromString("_JML__refining_" + that.pos), null, null);
+                treeMap.put(labeled, labeled);
+                RefiningExit rx = new RefiningExit(that, sspecs.cases.isEmpty() ? null : sspecs.cases.head, labeled, (VarSymbol)exit.sym);
+                refiningExits.push(rx);
+                ListBuffer<JCStatement> check = pushBlock();
+                JCBlock body;
+                int haltsBefore = refiningHalts++;
+                try {
+                    convert(that.newStatements);
+                } finally {
+                    refiningExits.pop();
+                    body = popBlock(that, check);
+                }
+                labeled.body = M.at(that).Block(0L, List.of(M.at(that).Try(body, List.of(refiningCatch(rx)), null)));
+                addStat(labeled);
+                continuation = Continuation.CONTINUE;
                 for (var cs: sspecs.cases) {
-                    for (JmlMethodClause clause : cs.clauses) {
-                        if (clause.clauseKind != MethodExprClauseExtensions.ensuresClauseKind)
-                            continue;
-                        JmlMethodClauseExpr a = (JmlMethodClauseExpr) clause;
-                        addAssert(clause, Label.POSTCONDITION, convertJML(a.expression));
+                    check = pushBlock();
+                    try {
+                        if (cs.token == exceptionalBehaviorClause) { // no normal completion
+                            var p = that.statements.isEmpty() ? endpos(that) : endpos(that.statements.last());
+                            addAssert(p, Label.POSTCONDITION, treeutils.falseLit, cs, cs.source());
+                        }
+                        for (JmlMethodClause clause : cs.clauses) {
+                            if (clause.clauseKind != MethodExprClauseExtensions.ensuresClauseKind)
+                                continue;
+                            JmlMethodClauseExpr a = (JmlMethodClauseExpr) clause;
+                            addAssert(clause, Label.POSTCONDITION, convertJML(a.expression));
+                        }
+                    } finally {
+                        JCBlock b = popBlock(that, check);
+                        addStat(M.at(that).If(treeutils.makeEquality(that.pos, copy(exit), treeutils.makeIntLiteral(that.pos, 0)), b, null));
                     }
                     isRefiningBranch = true;
                     var p = that.statements.isEmpty() ? endpos(that) : endpos(that.statements.last());
-                    addFeasibilityCheck(p, currentStatements, Strings.feas_summary, Strings.atNonSummaryFeasCheckDescription);
+                    // a nested refining statement checked in this split halts, so the end of this block may be unreachable
+                    if (refiningHalts == haltsBefore + 1) addFeasibilityCheck(p, currentStatements, Strings.feas_summary, Strings.atNonSummaryFeasCheckDescription);
                     addStat(M.at(that).JmlStatementExpr(ReachableStatement.haltID, ReachableStatement.haltClause, null,
                             null));
                     continuation = Continuation.HALT;
@@ -24795,7 +24866,193 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             currentOldLabel = savedCurrentOldLabel;
         }
     }
-    
+
+    /** A refining statement whose non-summary branch is being translated (#867) */
+    protected class RefiningExit {
+        final JmlStatementSpec spec;
+        final JmlSpecificationCase specCase; // the (only supported) spec case
+        final JmlLabeledStatement label; // encloses the translated statements; abrupt exits break to it
+        final VarSymbol exitSym; // 0 until an abrupt exit
+        final JmlMethodDecl method;
+        final java.util.Set<JCTree> inside = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>()); // the trees of the statements
+
+        RefiningExit(JmlStatementSpec spec, JmlSpecificationCase specCase, JmlLabeledStatement label, VarSymbol exitSym) {
+            this.spec = spec;
+            this.specCase = specCase;
+            this.label = label;
+            this.exitSym = exitSym;
+            this.method = methodDecl;
+            new org.jmlspecs.openjml.visitors.JmlTreeScanner() {
+                @Override public void scan(JCTree t) { if (t != null) { inside.add(t); super.scan(t); } }
+            }.scan(spec.statements);
+        }
+    }
+
+    /** The number of refining statements translated in their non-summary branch, each of which ends in a halt */
+    protected int refiningHalts = 0;
+
+    /** The refining statements whose non-summary branches are being translated, innermost first */
+    protected java.util.Deque<RefiningExit> refiningExits = new java.util.ArrayDeque<>();
+
+    /** The innermost refining statement in its non-summary branch, if 'jump' (a return, break or continue to
+     * 'target', null for a return) leaves it; else null */
+    protected RefiningExit leavingRefining(JCTree jump, JCTree target) {
+        RefiningExit rx = refiningExits.peek();
+        if (rx == null || translatingLambda || rx.method != methodDecl || !rx.inside.contains(jump)) return null;
+        if (target != null && rx.inside.contains(target)) return null;
+        return rx;
+    }
+
+    /** Marks a jump synthesized for the summary of refining statement 'spec' as inside every enclosing refining
+     * statement that 'spec' is inside of */
+    protected void synthesizedIn(JCTree jump, JmlStatementSpec spec) {
+        for (RefiningExit rx: refiningExits) if (rx.inside.contains(spec)) rx.inside.add(jump);
+    }
+
+    /** The clause of 'cs' of the given kind (for breaks and continues, with the given target), or null */
+    protected JmlMethodClause blockExitClause(JmlSpecificationCase cs, IJmlClauseKind kind, JCTree target) {
+        if (cs == null) return null;
+        JCTree t = target == null ? null : BlockExitClauseType.exitTarget(target); // break L and break exit the same loop
+        for (JmlMethodClause cl: cs.clauses) {
+            if (cl.clauseKind == kind && (t == null || BlockExitClauseType.exitTarget(((JmlMethodClauseExpr)cl).target) == t)) return cl;
+        }
+        return null;
+    }
+
+    /** The returns, throws, breaks and continues clauses of 'cs' */
+    protected java.util.List<JmlMethodClause> blockExitClauses(JmlSpecificationCase cs) {
+        var list = new java.util.ArrayList<JmlMethodClause>();
+        for (JmlMethodClause cl: cs.clauses) {
+            var k = cl.clauseKind;
+            if (k == returnsClauseKind || k == breaksClauseKind || k == continuesClauseKind
+                    || k == SignalsClauseExtension.signalsClauseKind) list.add(cl);
+        }
+        return list;
+    }
+
+    /** Checks, at 'jump', the clause for leaving refining statement 'rx' by a return (kind returns) or a
+     * break or continue to 'target' (an absent clause is false), then leaves the translated block */
+    protected void checkRefiningExit(RefiningExit rx, JCTree jump, IJmlClauseKind kind, JCTree target) {
+        JmlMethodClause cl = blockExitClause(rx.specCase, kind, target);
+        JCExpression pred = cl == null ? treeutils.falseLit : convertJML(((JmlMethodClauseExpr)cl).expression);
+        // without a clause, the associated declaration is the refining statement
+        addAssert(jump, Label.ABRUPT_POSTCONDITION, pred, cl != null ? cl : rx.spec, cl != null ? cl.source() : log.currentSourceFile());
+        addStat(treeutils.makeAssignStat(jump.pos, treeutils.makeIdent(jump.pos, rx.exitSym), treeutils.makeIntLiteral(jump.pos, 1)));
+        JCBreak br = M.at(jump).Break(rx.label.label);
+        br.target = rx.label;
+        addStat(br);
+    }
+
+    /** The handler for an exception leaving the non-summary block of 'rx': an Exception must satisfy the throws
+     * clause (an absent clause is false); an Error is unconstrained (#1191) */
+    protected JCCatch refiningCatch(RefiningExit rx) {
+        JmlStatementSpec that = rx.spec;
+        JCVariableDecl ex = treeutils.makeVarDef(syms.throwableType, names.fromString("_JML__refiningEx_" + that.pos), methodDecl.sym, that.pos);
+        ListBuffer<JCStatement> check = pushBlock();
+        JCBlock handler;
+        try {
+            JCIdent exceptionId = treeutils.makeIdent(that.pos, exceptionSym);
+            addStat(treeutils.makeAssignStat(that.pos, exceptionId, treeutils.makeIdent(that.pos, ex.sym)));
+            ListBuffer<JCStatement> check2 = pushBlock();
+            try {
+                var cl = (JmlMethodClauseSignals)blockExitClause(rx.specCase, SignalsClauseExtension.signalsClauseKind, null);
+                if (cl == null) {
+                    addAssert(that, Label.SIGNALS, treeutils.falseLit);
+                } else {
+                    withSignalsVar(cl, copy(exceptionId), () ->
+                        addAssert(that, Label.SIGNALS, convertJML(cl.expression), cl, cl.source()));
+                }
+            } finally {
+                JCBlock b = popBlock(that, check2);
+                addStat(M.at(that).If(treeutils.makeInstanceOf(that.pos, copy(exceptionId), syms.exceptionType), b, null));
+            }
+            addStat(M.at(that).JmlStatementExpr(ReachableStatement.haltID, ReachableStatement.haltClause, null, null));
+        } finally {
+            handler = popBlock(that, check);
+        }
+        return M.at(that).Catch(ex, handler);
+    }
+
+    /** Runs 'body' (which adds statements) with the variable of 'cl' (if any) bound to 'exception', guarded by
+     * 'exception' having the variable's type */
+    protected void withSignalsVar(JmlMethodClauseSignals cl, JCExpression exception, Runnable body) {
+        JCVariableDecl vdo = cl.vardef;
+        if (vdo == null) { body.run(); return; }
+        JCVariableDecl vd = treeutils.makeVarDef(vdo.type, vdo.name, vdo.sym.owner, vdo.pos);
+        JCExpression prev = paramActuals_.put(vdo.sym, treeutils.makeIdent(vdo.pos, vd.sym));
+        ListBuffer<JCStatement> check = pushBlock();
+        try {
+            vd.init = exception;
+            addStat(vd);
+            body.run();
+        } finally {
+            paramActuals_.put(vdo.sym, prev);
+            JCBlock b = popBlock(cl, check);
+            addStat(M.at(cl).If(treeutils.makeInstanceOf(cl.pos, copy(exception), vdo.type), b, null));
+        }
+    }
+
+    /** Adds to the summary of refining statement 'that' the abrupt exit that 'cl' allows: assumes its
+     * predicate and returns, throws, breaks or continues */
+    protected void summaryExit(JmlStatementSpec that, JmlMethodClause cl) {
+        var k = cl.clauseKind;
+        if (k == SignalsClauseExtension.signalsClauseKind) {
+            var sc = (JmlMethodClauseSignals)cl;
+            Type t = sc.vardef != null ? sc.vardef.type : syms.exceptionType;
+            JCIdent x = newTemp(cl, t);
+            addAssume(cl, Label.IMPLICIT_ASSUME, treeutils.makeNeqObject(cl.pos, copy(x), treeutils.makeNullLiteral(cl.pos)));
+            addAssume(cl, Label.IMPLICIT_ASSUME, treeutils.makeInstanceOf(cl.pos, copy(x), t));
+            JCIdent exceptionId = treeutils.makeIdent(cl.pos, exceptionSym);
+            addStat(treeutils.makeAssignStat(cl.pos, exceptionId, copy(x)));
+            if (sc.vardef == null) {
+                addAssume(cl, Label.IMPLICIT_ASSUME, convertJML(sc.expression));
+            } else {
+                JCVariableDecl vdo = sc.vardef;
+                JCVariableDecl vd = treeutils.makeVarDef(vdo.type, vdo.name, vdo.sym.owner, vdo.pos);
+                vd.init = copy(x);
+                addStat(vd);
+                JCExpression prev = paramActuals_.put(vdo.sym, treeutils.makeIdent(vdo.pos, vd.sym));
+                try {
+                    addAssume(cl, Label.IMPLICIT_ASSUME, convertJML(sc.expression));
+                } finally {
+                    paramActuals_.put(vdo.sym, prev);
+                }
+            }
+            JCThrow thr = M.at(cl).Throw(copy(x));
+            synthesizedIn(thr, that);
+            convert(thr);
+        } else if (k == returnsClauseKind) {
+            JCReturn ret;
+            if (resultSym != null) {
+                JCIdent v = newTemp(cl, resultSym.type);
+                addStat(treeutils.makeAssignStat(cl.pos, treeutils.makeIdent(cl.pos, resultSym), copy(v)));
+                addAssume(cl, Label.IMPLICIT_ASSUME, convertJML(((JmlMethodClauseExpr)cl).expression));
+                ret = M.at(cl).Return(copy(v));
+            } else {
+                addAssume(cl, Label.IMPLICIT_ASSUME, convertJML(((JmlMethodClauseExpr)cl).expression));
+                ret = M.at(cl).Return(null);
+            }
+            synthesizedIn(ret, that);
+            convert(ret);
+        } else {
+            var ce = (JmlMethodClauseExpr)cl;
+            addAssume(cl, Label.IMPLICIT_ASSUME, convertJML(ce.expression));
+            Name label = ce.label == null ? null : ce.label.name;
+            JCStatement jump;
+            if (k == breaksClauseKind) {
+                JCBreak b = M.at(cl).Break(label);
+                b.target = ce.target;
+                jump = b;
+            } else {
+                JCContinue c = M.at(cl).Continue(label);
+                c.target = ce.target;
+                jump = c;
+            }
+            synthesizedIn(jump, that);
+            convert(jump);
+        }
+    }
+
     public DiagnosticPosition endpos(JCTree p) {
         return new JCDiagnostic.SimpleDiagnosticPosition(p.getEndPosition(log.currentSource().getEndPosTable())-1);
     }

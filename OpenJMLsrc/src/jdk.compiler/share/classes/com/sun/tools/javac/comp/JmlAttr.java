@@ -4988,6 +4988,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 Env<AttrContext> localEnv = localEnv(env,tree);
             	attribStat(tree.statementSpecs,localEnv);
             	checkBlockExitClauses(tree.statementSpecs);
+            	if (utils.esc && inLambda(env)) utils.notImplemented(tree.statementSpecs, "refining statement specification in a lambda expression"); // cf. #867
             	if (utils.rac) utils.notImplemented(tree.statementSpecs, "refining statement specification"); // cf. #867
             }
             checkNoYieldExit(tree);
@@ -5006,19 +5007,20 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     
     /** Checks the returns, throws (signals), breaks and continues clauses of a refining specification (cf. #867):
      * normal_behavior allows none of them, exceptional_behavior only throws; at most one returns and one throws clause per case, and one breaks and one continues
-     * clause per target. Under ESC, reports these clauses as not implemented. */
+     * clause per target. */
     protected void checkBlockExitClauses(JmlMethodSpecs specs) {
-        for (JmlSpecificationCase c: specs.cases) checkBlockExitClauses(c.clauses, c.token, new java.util.HashMap<>());
+        for (JmlSpecificationCase c: specs.cases) checkBlockExitClauses(c.clauses, c.token, new java.util.HashMap<>(), false);
     }
     
     // 'behavior' is the case's behavior keyword (null if lightweight);
     // 'seen' maps a clause kind (with its target, for breaks and continues) to the first such clause on this path
-    private void checkBlockExitClauses(List<JmlMethodClause> clauses, IJmlClauseKind behavior, java.util.Map<Object,JmlMethodClause> seen) {
+    // 'nested' is true inside a {| |} group, whose exit clauses ESC does not yet use
+    private void checkBlockExitClauses(List<JmlMethodClause> clauses, IJmlClauseKind behavior, java.util.Map<Object,JmlMethodClause> seen, boolean nested) {
         for (JmlMethodClause cl: clauses) {
             var kind = cl.clauseKind;
             if (cl instanceof JmlMethodClauseGroup g) {
                 for (JmlSpecificationCase c: g.cases) {
-                    checkBlockExitClauses(c.clauses, behavior, new java.util.HashMap<>(seen)); // nested cases have no keyword of their own
+                    checkBlockExitClauses(c.clauses, behavior, new java.util.HashMap<>(seen), true); // nested cases have no keyword of their own
                 }
                 continue;
             }
@@ -5028,7 +5030,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             } else if (kind == breaksClauseKind || kind == continuesClauseKind) {
                 var target = ((JmlMethodClauseExpr)cl).target;
                 if (target == null) continue; // error already reported
-                key = java.util.List.of(kind, target);
+                key = java.util.List.of(kind, BlockExitClauseType.exitTarget(target)); // break L and break exit the same loop
             } else {
                 continue;
             }
@@ -5038,12 +5040,22 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 utils.error(cl, "jml.message", "A " + cl.keyword + " clause is not permitted in a " + behavior.keyword() + " specification case");
                 continue;
             }
-            if (utils.esc) utils.notImplemented(cl, cl.keyword + " clause in a refining specification");
+            if (nested && utils.esc) utils.notImplemented(cl, cl.keyword + " clause in a nested refining specification case");
             if (seen.putIfAbsent(key, cl) != null) {
                 utils.error(cl, "jml.message", "A refining specification case may have at most one " + cl.keyword + " clause"
                         + (key instanceof java.util.List ? " for each target" : ""));
             }
         }
+    }
+    
+    /** Whether 'env' is inside a lambda expression, within the current method */
+    protected boolean inLambda(Env<AttrContext> env) {
+        for (Env<AttrContext> e = env; e != null; e = e.next) {
+            var tag = e.tree.getTag();
+            if (tag == JCTree.Tag.LAMBDA) return true;
+            if (tag == JCTree.Tag.METHODDEF || tag == JCTree.Tag.CLASSDEF) return false;
+        }
+        return false;
     }
     
     /** A yield that leaves a refining statement is not supported (#1182). */
