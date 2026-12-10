@@ -664,4 +664,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1236() {
         helpEscSimple("--check-feasibility=none");
     }
+
+    // A spec case's reads clause covers its requires and ensures; frames are per spec case (#896)
+    @Test
+    public void gitbug896() {
+        helpEscSimple();
+    }
 }

@@ -355,9 +355,8 @@ public class JmlEsc extends JmlTreeScanner {
         String proverToUse = pickProver(context);
 
         boolean isConstructor = methodDecl.sym.isConstructor();
-        //boolean doEsc = ((methodDecl.mods.flags & (Flags.SYNTHETIC|Flags.ABSTRACT|Flags.NATIVE)) == 0);
-        boolean doEsc = methodDecl.body != null || !org.jmlspecs.openjml.JmlOption.FEASIBILITY.includes(context, org.jmlspecs.openjml.Strings.feas_none);
-            // TODO: Could check that abstract or native methods have consistent specs
+        // A method without a body is checked too: its specs' well-definedness and reads (#896)
+        boolean doEsc = true;
 
         // Don't do ESC on the constructor of Object
         // FIXME - why?  (we don't have the source anyway, so how would we get here?)

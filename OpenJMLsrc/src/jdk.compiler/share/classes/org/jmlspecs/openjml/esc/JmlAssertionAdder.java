@@ -994,14 +994,21 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		Set<Type> bodyActiveExceptions = activeExceptions;
 		activeExceptions = new HashSet<>();
 
-        if (pmethodDecl.body == null && utils.esc && !org.jmlspecs.openjml.JmlOption.FEASIBILITY.includes(context, org.jmlspecs.openjml.Strings.feas_none)) {
-            // This block is added to enable checking that perconditions are consistent in methods without bodies
+        boolean savedBodiless = bodilessSpecCheck;
+        bodilessSpecCheck = false;
+        boolean synthesizedBody = false;
+        if (pmethodDecl.body == null && utils.esc) {
+            // A method without a body: its specs are checked for well-definedness and against its reads clauses
+            // (#896); a constructor's only through its preconditions. The body is removed again at the end.
             JCStatement halt = M.at(methodDecl).JmlStatementExpr(ReachableStatement.haltID,
                     ReachableStatement.haltClause, Label.IMPLICIT_ASSUME, null);
-            var block = M.Block(0L, com.sun.tools.javac.util.List.<JCTree.JCStatement>of(halt));
+            boolean ctor = pmethodDecl.sym.isConstructor();
+            var block = M.Block(0L, ctor ? com.sun.tools.javac.util.List.<JCTree.JCStatement>of(halt)
+                                         : com.sun.tools.javac.util.List.<JCTree.JCStatement>nil());
             pmethodDecl.body = block;
             pmethodDecl.mods.flags |= Flags.AUXILIARY;
-            //System.out.println("INSERTING HALT " + pmethodDecl.sym + " " + pmethodDecl.body);
+            bodilessSpecCheck = !ctor;
+            synthesizedBody = true;
         }
 
 		this.currentEnv = this.currentEnv.pushEnvCopy(); // FIXME - or pushCopyInit?
@@ -1436,7 +1443,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 // FIXME - don't know whether execution is still alive here
 				// addAssumeCheck(methodDecl.body, currentStatements, Strings.feas_return, "at fall-through return");
 				// javac ensures that the end of a non-void method is not reachable
-				if (continuation == Continuation.CONTINUE && methodDecl.sym.getReturnType().getTag() == TypeTag.VOID) {
+				if (continuation == Continuation.CONTINUE && methodDecl.sym.getReturnType().getTag() == TypeTag.VOID && !bodilessSpecCheck) {
                     addFeasibilityCheck(endpos(methodDecl.body), currentStatements, Strings.feas_return, "at implicit return");
 				}
 				// FIXME - why this continue -- and why only for methods in secondary classes?
@@ -1444,7 +1451,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 			JCBlock newMainBody = popBlock(methodDecl.body == null ? methodDecl : methodDecl.body, check);
 
-			if (esc && feasibilityContains(Strings.feas_exit)) {
+			if (esc && feasibilityContains(Strings.feas_exit) && !bodilessSpecCheck) {
 				addFeasibilityCheck(endpos(methodDecl), outerFinalizeStats, Strings.atExitFeasCheckDescription);
 			}
 
@@ -1512,6 +1519,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			Log.instance(context).error("jml.internal.notsobad", message);
 			return null;
 		} finally {
+			if (synthesizedBody) {
+				pmethodDecl.body = null;
+				pmethodDecl.mods.flags &= ~Flags.AUXILIARY;
+			}
+			bodilessSpecCheck = savedBodiless;
 			if (continuation != Continuation.CONTINUE) {
 			    //System.out.println("ADDING FINAL HALT");
 				addStat(M.at(methodDecl).JmlStatementExpr(ReachableStatement.haltID,
@@ -1915,7 +1927,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			this.condition = condition;
 			this.translatingJML = true;
 //            this.splitExpressions = rac || esc;
-			this.checkAccessEnabled = false;
+			this.checkAccessEnabled = specAccessNext;
+			specAccessNext = false;
 			if (that instanceof JCExpression) {
 				return convertExpr((JCExpression) that);
 			} else {
@@ -5583,6 +5596,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										nextPreExpr = newTemp(ex, syms.booleanType);
 										check2 = pushBlock();
 										if (traced) addTraceableComment(ex, clause.toString()); // only where evaluated
+										if (traced && clause != req && checksSpecReads(parentMethodSym, scase)) {
+											specAccessCase = scase;
+											specAccessNext = true;
+										}
 										JCExpression convertedEx = convertJML(ex);
 										convertedEx = addImplicitConversion(ex, syms.booleanType, convertedEx);
 										preTrue &= treeutils.isTrueLit(convertedEx);
@@ -5613,6 +5630,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									if (check2 != null)
 										popBlock(null, check2);
 									checkAccessEnabled = pv;
+									specAccessCase = null;
+									specAccessNext = false;
 								}
 							}
 						}
@@ -6582,12 +6601,23 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								ListBuffer<JCStatement> ch = pushBlock();
 								try {
 									JCExpression ex = ((JmlMethodClauseExpr) clause).expression;
-									JCExpression convertedex = convertClauseExpression(clause, ex, preident);
+									if (checksSpecReads(parentMethodSym, scase)) {
+										specAccessCase = scase;
+										specAccessNext = true;
+									}
+									JCExpression convertedex;
+									try {
+										convertedex = convertClauseExpression(clause, ex, preident);
+									} finally {
+										specAccessCase = null;
+										specAccessNext = false;
+									}
 									// ex = treeutils.makeImplies(clause.pos, preident, ex);
 									addTraceableComment(ex, clause.toString());
 									// FIXME - if the clause is synthetic, the source file may be null, and for
 									// signals clause
-									addAssert(true, methodDecl, Label.POSTCONDITION, convertedex, clause,
+									if (bodilessSpecCheck) addAssume(clause, Label.IMPLICIT_ASSUME, convertedex);
+									else addAssert(true, methodDecl, Label.POSTCONDITION, convertedex, clause,
 											clause.sourcefile, null);
 								} catch (JmlNotImplementedException e) {
 									notImplemented(clause.keyword + " clause containing ", e, clause.source());
@@ -9433,6 +9463,24 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 
 	protected boolean checkAccessEnabled;
+
+	/** The spec case whose reads clause bounds the explicit requires or ensures clause being translated (#896) */
+	protected JmlSpecificationCase specAccessCase = null;
+
+	/** The method being translated has no body: its postconditions are assumed, only their well-definedness
+	 * and reads are checked (#896) */
+	protected boolean bodilessSpecCheck = false;
+
+	/** Set just before translating such a clause; consumed by the next convertJML, so nested translations
+	 * (e.g. of a called method's specs) are not checked (#896) */
+	protected boolean specAccessNext = false;
+
+	/** The case's explicit requires and ensures are checked against its reads clause: a case of the method
+	 * being checked that has a reads clause (without one it reads \everything) (#896) */
+	protected boolean checksSpecReads(MethodSymbol parentMethodSym, JmlSpecificationCase scase) {
+		return esc && parentMethodSym == methodDecl.sym && JmlOption.CHECK_ACCESSIBLE.isSet(context)
+				&& scase.clauses.stream().anyMatch(c -> c.clauseKind == accessibleClauseKind);
+	}
 
 	public JCExpression toRepresentationForAssignable(JCFieldAccess fa) {
 		Type seltype = fa.selected.type;
@@ -12476,7 +12524,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 
             var assignsListsBuffer = new ListBuffer<StoreRefGroup>();
-            var readsListsBuffer = new ListBuffer<StoreRefGroup>();
+            // Each spec case's reads, for its frame (#896); a case reading \everything has no entry
+            var readsByCase = new java.util.HashMap<JmlSpecificationCase, java.util.List<StoreRefGroup>>();
             TranslationEnv calleeEnv = new TranslationEnv(newThisId,null,allocCounter,calleeMethodSym);
             calleeEnv.stateLabel = calllabel;
             currentEnv = currentEnv.pushEnvCopy(calleeEnv);
@@ -12543,19 +12592,20 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
                                         if (clause.clauseKind == accessibleClauseKind) {
                                             anyReads = true;
-                                            readsListsBuffer.add(convertFrameConditionList(clause, copy(pre), cst.list));
+                                            readsByCase.computeIfAbsent(cs, k -> new java.util.ArrayList<>())
+                                                .add(convertFrameConditionList(clause, treeutils.trueLit, cst.list));
                                         } else if (clause.clauseKind == assignableClauseKind) {
                                             anyAssigns = true;
                                             assignsListsBuffer.add(convertFrameConditionList(clause, copy(pre), cst.list));
                                         }
                                     }
                                 }
-                                if (!anyReads) {
-                                    readsListsBuffer.add(new StoreRefGroup(copy(pre), List.<StoreRefGroup.Item>of(new StoreRefGroup.Item(
-                                        isHeapIndependent(parentSym) ? StoreRefGroup.Kind.NOTHING : StoreRefGroup.Kind.EVERYTHING))));
+                                if (!anyReads && isHeapIndependent(parentSym)) {
+                                    readsByCase.computeIfAbsent(cs, k -> new java.util.ArrayList<>()).add(new StoreRefGroup(treeutils.trueLit,
+                                        List.<StoreRefGroup.Item>of(new StoreRefGroup.Item(StoreRefGroup.Kind.NOTHING))));
                                 }
                                 if (!anyAssigns) {
-                                    readsListsBuffer.add(new StoreRefGroup(copy(pre), List.<StoreRefGroup.Item>of(new StoreRefGroup.Item(
+                                    assignsListsBuffer.add(new StoreRefGroup(copy(pre), List.<StoreRefGroup.Item>of(new StoreRefGroup.Item(
                                         isPure(parentSym) ? StoreRefGroup.Kind.NOTHING : StoreRefGroup.Kind.EVERYTHING))));
                                 }
                             }
@@ -12570,8 +12620,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			    Utils.debugOut().println("CRASH");
 			    Utils.conditionalPrintStack(e);
 			}
-			var readsLists = readsListsBuffer.toList();
-			//System.out.println("READSLIST " + calleeMethodSym + " " + overridden.size() + " " + readsLists);
 			var assignsLists = assignsListsBuffer.toList();
             //System.out.println("ASSIGNSLIST " + calleeMethodSym + " " + overridden.size() + " " + assignsLists);
 			currentEnv = currentEnv.popEnv();
@@ -12665,7 +12713,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 											if (clause instanceof JmlMethodClauseStoreRef cst) {
                                                 if (calleeIsPure && clause.clauseKind == assignableClauseKind) continue;
                                                 if (clause.clauseKind == accessibleClauseKind && !JmlOption.CHECK_ACCESSIBLE.isSet(context)) continue;
-                                                if ((translatingJML || isHeapIndependent(calleeMethodSym)) && clause.clauseKind == accessibleClauseKind) continue;
+                                                if (((translatingJML && !checkAccessEnabled) || isHeapIndependent(calleeMethodSym)) && clause.clauseKind == accessibleClauseKind) continue;
 												
 												List<JCExpression> storerefs = cst.list ; // expandStoreRefList(cst.list, calleeMethodSym, false);
 												//System.out.println("STOREREFS TO CHECK " + cst);
@@ -12863,7 +12911,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         addAssume(that, Label.METHOD_ASSUME, treeutils.makeImpliesSimp(eq, sp, eq));
 			        }
 	                if (!calleeIsConstructor && (calleeIsPure||effectivelyPure) && !calleeIsFunction) {
-	                    makeMethodHavocAxiom(that, receiverType, calleeMethodSym, that.type, that, readsLists, newargs.toList());
+	                    makeMethodHavocAxiom(that, receiverType, calleeMethodSym, that.type, that, readsByCase, newargs.toList());
 	                }
                     popArithMode();
 				} catch (Exception e) {
@@ -13844,8 +13892,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    return result;
 	}
 
-	/** An expression that is true when the locations read by a callee (readItems, or the store-refs 'readsList' of
-	 * one accessible clause) are disjoint from the writes 'oldhavocs' made on entering 'heapInfo' */
+	/** An expression that is true when the locations read by one spec case of a callee (readItems, or its reads
+	 * store-refs 'readsList') are disjoint from the writes 'oldhavocs' made on entering 'heapInfo' */
 	protected JCExpression disjointFrom(DiagnosticPosition pos, Object oldhavocs, HeapInfo heapInfo,
 	        java.util.List<StoreRefGroup> readItems, List<JCExpression> readsList, MethodSymbol calleeMethodSym) {
 	    JCExpression disjoint = treeutils.trueLit;
@@ -13894,7 +13942,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 
 	public void makeMethodHavocAxiom(DiagnosticPosition pos, Type receiverType, MethodSymbol calleeMethodSym, Type returnType, Object havocs,
-	                        java.util.List<StoreRefGroup> readItems, List<JCExpression> args) {
+	                        Map<JmlSpecificationCase, java.util.List<StoreRefGroup>> readsByCase, List<JCExpression> args) {
 	    int hc = currentHeap.heapID;
         //System.out.println("HAVOCAXIOM " + calleeMethodSym + " " + hc + " " + args);
 	    try {
@@ -13955,44 +14003,40 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                continue;
 	            }
 
+	            // Per spec case (#896): the value is unchanged if the case's precondition holds and nothing in its
+	            // reads set was written. Its requires read only that set, so the precondition is the same in both states.
 	            SpecCaseIterable specCases = new SpecCaseIterable(calleeMethodSym, false, true);
 	            for (var info: specCases) {
-	                var parentMethodSym = info.parentMethodSymbol;
 	                var scase = info.specCase();
-	                //paramActuals = info.paramActuals();
+	                var caseReads = readsByCase.get(scase);
+	                if (caseReads == null) continue; // reads \everything
 	                JCExpression preid = calleePreconditions.get(scase);
-	                currentEnv = currentEnv.pushEnvCopy();
-	                // FIXME - no 'noChangeInstantiation' if receiver is fresh
+	                if (preid == null || treeutils.isFalseLit(preid)) continue;
+	                ListBuffer<JCExpression> readsList = new ListBuffer<>();
 	                for (var clause : scase.clauses) {
-	                    if (!(clause instanceof JmlMethodClauseStoreRef sc)) continue;
-	                    if (clause.clauseKind != accessibleClauseKind) continue;
-	                    currentEnv.enclosingClauseKind = sc.clauseKind;
-	                    //JCExpression locset = convertAssignableToLocsetExpression(clause, sc.list, (ClassSymbol)receiverType.tsym, null);
-	                    // make sure sc.list and info.havocs are disjoint
+	                    if (clause.clauseKind == accessibleClauseKind && clause instanceof JmlMethodClauseStoreRef sc) readsList.addAll(sc.list);
+	                }
+	                currentEnv = currentEnv.pushEnvCopy();
+	                try {
+	                    currentEnv.enclosingClauseKind = accessibleClauseKind;
 	                    JCExpression disjoint = treeutils.trueLit;
 	                    for (HeapInfo h: target.path()) {
-	                        disjoint = treeutils.makeAndSimp(pos, disjoint, disjointFrom(pos, h.havocs, h, readItems, sc.list, calleeMethodSym));
+	                        disjoint = treeutils.makeAndSimp(pos, disjoint, disjointFrom(pos, h.havocs, h, caseReads, readsList.toList(), calleeMethodSym));
 	                    }
 	                    Object oldhavocs = target.havocs().size() == 1 ? target.havocs().get(0) : target.havocs();
-	                    // If no clauses, default is \everything, which is presumed to not be disjoint with anything
-	                    // If a state change had no havocs, this is overly conservative
+	                    String msg = "   Reads clause " + readsList + " (receiver " + currentEnv.currentReceiver + ")";
 	                    if (treeutils.isFalseLit(disjoint)) {
-	                        addStat(comment(methodDecl, "   Reads clause " + sc.list + "(receiver " + currentEnv.currentReceiver + ") is never disjoint from " + oldhavocs , null));
+	                        addStat(comment(methodDecl, msg + " is never disjoint from " + oldhavocs , null));
 	                    } else {
-	                        var ex = treeutils.makeAndSimp(clause, copy(preid), disjoint);
-	                        if (target.condition() != null) ex = treeutils.makeAndSimp(clause, target.condition(), ex);
+	                        var ex = treeutils.makeAndSimp(scase, copy(preid), disjoint);
+	                        if (target.condition() != null) ex = treeutils.makeAndSimp(scase, target.condition(), ex);
 	                        ex = newTempIfNeeded(ex);
-	                        if (treeutils.isTrueLit(ex)) {
-	                            addStat(comment(methodDecl, "   Checking reads clause " + sc.list + "(receiver " + currentEnv.currentReceiver + ") is disjoint from " + oldhavocs + "  Precondition: " + preid + " " + copy(preid), null));
-	                            addStat(noChangeInstantiation);
-	                        } else {
-	                            addStat(comment(methodDecl, "   Checking reads clause " + sc.list + "(receiver " + currentEnv.currentReceiver + ") is disjoint from " + oldhavocs + "  Precondition: " + preid + " " + copy(preid), null));
-	                            JCStatement v = M.at(clause).If(ex, noChangeInstantiation, null);
-	                            addStat(v);
-	                        }
+	                        addStat(comment(methodDecl, msg + " is disjoint from " + oldhavocs + "  Precondition: " + preid, null));
+	                        addStat(treeutils.isTrueLit(ex) ? noChangeInstantiation : M.at(scase).If(ex, noChangeInstantiation, null));
 	                    }
+	                } finally {
+	                    currentEnv = currentEnv.popEnv();
 	                }
-	                currentEnv = currentEnv.popEnv();
 	            }
 	        }
 
@@ -15655,10 +15699,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						for (JmlSpecificationCase specCase : denestedSpecs.cases) {
 
 							if (!doSpecificationCase(methodDecl, methodSym, parentMethodSym, specCase, true)) continue; // FIXME - something different for targetENv
+							boolean specClauseCheck = specAccessCase != null && kind == accessibleClauseKind && !comparingToCallee;
+							if (specClauseCheck && specCase != specAccessCase) continue;
 							//System.out.println("SPECCASE " + specCase + "\n  FRAME: " + specCase.writeFrame + " " + specCase.readFrame + " " + kind);
 							//if (targetEnv != null) System.out.println("TARGET ENV " + targetEnv.allocCount + " " + targetEnv.stateLabel); else System.out.println("TARGET ENV NULL");
 							var prevc = log.useSource(specCase.source()); // FIXME - do we need this?
-							JCExpression precondition = !comparingToCallee ? preconditions.get(specCase): calleePreconditions.get(specCase); // FIXME - a hack
+							JCExpression precondition = specClauseCheck ? treeutils.trueLit // the clause is translated where the case applies (#896)
+									: !comparingToCallee ? preconditions.get(specCase): calleePreconditions.get(specCase); // FIXME - a hack
 							//System.out.println("CALLER SPECCASE PRE " + comparingToCallee + " " + emitAsserts + " " + precondition + " " + specCase);
 							if (precondition == null) {
 								// Debugging output only: this is reached in error recovery, e.g. after a non-pure method is used in a precondition
@@ -26867,7 +26914,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                    //System.out.println("  CONDITION " + e);
 	                    ex = treeutils.makeOrSimp(pos, ex, e);
 	                }
-                    hasIntersection = treeutils.makeOrSimp(pos, hasIntersection, treeutils.makeImpliesSimp(pos, guard, ex));
+                    // A group constrains only when its guard (its spec case's precondition) holds (#896)
+                    hasIntersection = treeutils.makeOrSimp(pos, hasIntersection, treeutils.makeAndSimp(pos, guard, ex));
 	            }
 	        }
 	    }
