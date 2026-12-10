@@ -278,7 +278,7 @@ public class JmlTypes extends Types {
             }
             if (s.tsym == REALsym) {
                 if (isNumeric(t)) return true;
-                if (t.tsym == BIGINTsym && isJavaIntegral(t)) return true;
+                if (t.tsym == BIGINTsym) return true;
                 return false;
             }
             if (s.tsym == STRINGsym) {
