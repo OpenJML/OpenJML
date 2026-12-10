@@ -1,9 +1,3 @@
-/Users/davidcok/projects/OpenJML21-worktrees/wt-d/Specs/specs/java/lang/String.jml:807: Note: Not implemented for static checking: method axioms with old clauses: method concat(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String)
-    //@    old String n1 = s1 == null ? "null" : s1;
-           ^
-/Users/davidcok/projects/OpenJML21-worktrees/wt-d/Specs/specs/java/lang/String.jml:808: Note: Not implemented for static checking: method axioms with old clauses: method concat(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String)
-    //@    old String n2 = s2 == null ? "null" : s2;
-           ^
 Proving methods in TestStringJoiner
 Starting proof of TestStringJoiner.empty() with prover !!!!
 Feasibility check - at implicit return : OK
@@ -43,4 +37,5 @@ Starting proof of TestStringJoiner.wrong_adding() with prover !!!!
             ^
 Completed proof of TestStringJoiner.wrong_adding() with prover !!!! - with warnings
 Completed proving methods in TestStringJoiner
+Note: Not implemented for static checking: 2 constructs in library specifications (--show-not-implemented lists them)
 8 verification failures
