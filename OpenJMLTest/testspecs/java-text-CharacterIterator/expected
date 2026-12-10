@@ -23,11 +23,11 @@ Starting proof of TestCharacterIterator.wrong_stepping(java.text.CharacterIterat
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-text-CharacterIterator/TestCharacterIterator.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_stepping
         //@ check !(b < e - 1 ==> it.getIndex() == b + 1);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-text-CharacterIterator/TestCharacterIterator.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_stepping
-        //@ check !(b >= e - 1 ==> (it.getIndex() == e && c == CharacterIterator.DONE));
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-text-CharacterIterator/TestCharacterIterator.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_stepping
         //@ check !(c == CharacterIterator.DONE && it.getIndex() == b);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-text-CharacterIterator/TestCharacterIterator.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_stepping
+        //@ check !(b >= e - 1 ==> (it.getIndex() == e && c == CharacterIterator.DONE));
             ^
 Completed proof of TestCharacterIterator.wrong_stepping(java.text.CharacterIterator) with prover !!!! - with warnings
 Starting proof of TestCharacterIterator.wrong_positions(java.text.CharacterIterator) with prover !!!!

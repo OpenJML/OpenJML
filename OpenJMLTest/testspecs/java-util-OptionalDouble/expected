@@ -12,11 +12,11 @@ Starting proof of TestOptionalDouble.equality() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestOptionalDouble.equality() with prover !!!! - no warnings
 Starting proof of TestOptionalDouble.wrong_present() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalDouble/TestOptionalDouble.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_present
-        //@ check !o.isPresent();
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalDouble/TestOptionalDouble.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_present
         //@ check o.isEmpty();
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalDouble/TestOptionalDouble.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_present
+        //@ check !o.isPresent();
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalDouble/TestOptionalDouble.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_present
         //@ check v != 1.5;

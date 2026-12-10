@@ -27,19 +27,19 @@ Starting proof of TestLocalTime.wrong_constants() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
         //@ check !(LocalTime.MIDNIGHT.getHour() == 0 && LocalTime.MIDNIGHT.getMinute() == 0);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
-        //@ check !(LocalTime.NOON.getHour() == 12 && LocalTime.NOON.getSecond() == 0);
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
         //@ check !(LocalTime.MAX.getHour() == 23 && LocalTime.MAX.getNano() == 999_999_999);
             ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check !(LocalTime.NOON.getHour() == 12 && LocalTime.NOON.getSecond() == 0);
+            ^
 Completed proof of TestLocalTime.wrong_constants() with prover !!!! - with warnings
 Starting proof of TestLocalTime.wrong_construct() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
-        //@ check !(t.getHour() == 13 && t.getMinute() == 45 && t.getSecond() == 20 && t.getNano() == 7);
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
         //@ check !(t.toSecondOfDay() == 13 * 3600 + 45 * 60 + 20);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(t.getHour() == 13 && t.getMinute() == 45 && t.getSecond() == 20 && t.getNano() == 7);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-LocalTime/TestLocalTime.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
         //@ check !(u.getHour() == 9 && u.getMinute() == 5 && u.getSecond() == 0);

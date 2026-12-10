@@ -12,20 +12,20 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Character/TestCharacter.java:49: v
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Character/TestCharacter.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check !(Character.compare(c, d) < 0 <==> c < d);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Character/TestCharacter.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check !(Character.isValidCodePoint(0x10FFFF) && !Character.isValidCodePoint(0x110000) && !Character.isValidCodePoint(-1));
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Character/TestCharacter.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check Character.charCount(c) != 1;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Character/TestCharacter.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check !Character.isBmpCodePoint(c);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Character/TestCharacter.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check Character.charCount(c) != 1;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Character/TestCharacter.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check !(Character.isSupplementaryCodePoint(0x1F600) && Character.charCount(0x1F600) == 2);
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Character/TestCharacter.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Character.isValidCodePoint(0x10FFFF) && !Character.isValidCodePoint(0x110000) && !Character.isValidCodePoint(-1));
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Character/TestCharacter.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check !(Character.isHighSurrogate('\uD83D') && Character.isLowSurrogate('\uDE00'));
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Character/TestCharacter.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Character.isSupplementaryCodePoint(0x1F600) && Character.charCount(0x1F600) == 2);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Character/TestCharacter.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check !(Character.isSurrogatePair('\uD83D', '\uDE00') && !Character.isSurrogatePair('a', '\uDE00'));

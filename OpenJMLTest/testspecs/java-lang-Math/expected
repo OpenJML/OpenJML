@@ -35,34 +35,34 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Math/TestMath.java:75: verify: The
             ^
 Completed proof of TestMath.wrong_exact() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_floor() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Math/TestMath.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_floor
-        //@ check !(Math.floorDiv(7, 2) == 3);
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Math/TestMath.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_floor
         //@ check !(Math.floorMod(7, 2) == 1);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Math/TestMath.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_floor
-        //@ check !(Math.floorDiv(Long.MIN_VALUE, -1L) == Long.MIN_VALUE);
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Math/TestMath.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_floor
+        //@ check !(Math.floorDiv(7, 2) == 3);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Math/TestMath.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_floor
         //@ check !(Math.floorMod(10L, 5L) == 0);
             ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Math/TestMath.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_floor
+        //@ check !(Math.floorDiv(Long.MIN_VALUE, -1L) == Long.MIN_VALUE);
+            ^
 Completed proof of TestMath.wrong_floor() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_floorNegative() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Math/TestMath.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_floorNegative
-        //@ check !(Math.floorDiv(-7, 2) == -4);
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Math/TestMath.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_floorNegative
         //@ check !(Math.floorMod(-7, 2) == 1);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Math/TestMath.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_floorNegative
+        //@ check !(Math.floorDiv(-7, 2) == -4);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Math/TestMath.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_floorNegative
         //@ check !(Math.floorDiv(7L, -2) == -4);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Math/TestMath.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_floorNegative
-        //@ check !(Math.floorMod(7L, -2) == -1);
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Math/TestMath.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_floorNegative
         //@ check !(Math.floorMod(-1_500_000_000L, 1_000_000_000L) == 500_000_000L);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Math/TestMath.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_floorNegative
+        //@ check !(Math.floorMod(7L, -2) == -1);
             ^
 Completed proof of TestMath.wrong_floorNegative() with prover !!!! - with warnings
 Completed proving methods in TestMath
