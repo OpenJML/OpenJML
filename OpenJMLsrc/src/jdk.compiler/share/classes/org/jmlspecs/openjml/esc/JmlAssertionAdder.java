@@ -10344,9 +10344,22 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	// so we don't repeat the same warning for the same location.
 	java.util.Set<Object> measuredByChecks = new java.util.HashSet<>();
 
-	// FIXME - needs work
 	@Override
 	public void visitApply(JCMethodInvocation that) {
+		if (currentInvariantClause == null || currentInvariantCall != null) {
+			visitApply1(that);
+			return;
+		}
+		currentInvariantCall = that; // the outermost call in an invariant clause (#1004)
+		try {
+			visitApply1(that);
+		} finally {
+			currentInvariantCall = null;
+		}
+	}
+
+	// FIXME - needs work
+	protected void visitApply1(JCMethodInvocation that) {
 //        JCExpression savedCondition = condition;
 //        try {
 //        condition = treeutils.trueLit;
@@ -10820,17 +10833,22 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return set;
 	}
 
-	/** The invariant clause being translated, if any: where a recursive cycle is reported (#1004) */
+	/** The invariant clause being translated, if any, and the outermost call within it being translated:
+	 * a recursive cycle is reported at that call, which is what recursed (#1004) */
 	protected JmlTypeClause currentInvariantClause = null;
+	protected JCMethodInvocation currentInvariantCall = null;
 
 	/** Translates clause.expression by conv, with clause recorded as currentInvariantClause */
 	protected JCExpression convertInvariant(JmlTypeClause clause, java.util.function.Supplier<JCExpression> conv) {
-		JmlTypeClause saved = currentInvariantClause;
+		JmlTypeClause savedClause = currentInvariantClause;
+		JCMethodInvocation savedCall = currentInvariantCall;
 		currentInvariantClause = clause;
+		currentInvariantCall = null;
 		try {
 			return conv.get();
 		} finally {
-			currentInvariantClause = saved;
+			currentInvariantClause = savedClause;
+			currentInvariantCall = savedCall;
 		}
 	}
 
@@ -10845,9 +10863,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			return false; // ok to do processing
 		// Skipping only this occurrence keeps the specs unchanged; marking the method helper
 		// instead was global and order-dependent (#1162)
-		// Reported at the invariant whose translation recursed, if known, else at pos (#1004)
+		// Reported at the call in the invariant whose translation recursed, if known, else at pos (#1004)
 		JavaFileObject wsource = currentInvariantClause != null ? currentInvariantClause.sourcefile : log.currentSourceFile();
-		DiagnosticPosition wpos = currentInvariantClause != null ? currentInvariantClause : pos;
+		DiagnosticPosition wpos = currentInvariantCall != null ? currentInvariantCall
+				: currentInvariantClause != null ? currentInvariantClause : pos;
 		if (recursiveInvariantWarnings.add(wsource + ":" + wpos.getPreferredPosition()))
 			utils.warning(wsource, wpos, "jml.recursive.invariants", csym.getQualifiedName());
 		// utils.warning(pos, "jml.recursive.invariants", msym.toString());
