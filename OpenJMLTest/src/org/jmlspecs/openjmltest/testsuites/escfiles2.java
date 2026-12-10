@@ -403,7 +403,6 @@ public class escfiles2 extends EscBaseFiles {
         helpEscSimple("--normal");
     }
     
-    @Ignore // FIXME very long
     @Test public void sfbug402() {
         helpEscSimple();
     }
@@ -413,7 +412,6 @@ public class escfiles2 extends EscBaseFiles {
         helpEscSimple();
     }
     
-    @Ignore // FIXME very long
     @Test public void sfbug402b() {
         helpEscSimple();
     }
