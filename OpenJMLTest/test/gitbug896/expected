@@ -76,6 +76,36 @@ test/gitbug896/Check.java:87: verify: Associated declaration: test/gitbug896/Che
     //@   reads x;
           ^
 Completed proof of Check.badCall() with prover !!!! - with warnings
+Starting proof of Check.sigNull(@Nullable Check) with prover !!!!
+test/gitbug896/Check.java:94: verify: The prover cannot establish an assertion (UndefinedNullDeReference) in method sigNull
+    //@   signals (RuntimeException e) o.x > 0;
+                                        ^
+test/gitbug896/Check.java:95: verify: Associated method exit
+    public abstract void sigNull(/*@ nullable */ Check o);
+                                                          ^
+Completed proof of Check.sigNull(@Nullable Check) with prover !!!! - with warnings
+Starting proof of Check.sigReads() with prover !!!!
+test/gitbug896/Check.java:101: verify: The prover cannot establish an assertion (Accessible: test/gitbug896/Check.java:99:) in method sigReads: y
+    //@   signals (RuntimeException e) y > 0;
+                                       ^
+test/gitbug896/Check.java:99: verify: Associated declaration: test/gitbug896/Check.java:101:
+    //@   reads x;
+          ^
+test/gitbug896/Check.java:102: verify: Associated method exit
+    public abstract void sigReads();
+                                    ^
+Completed proof of Check.sigReads() with prover !!!! - with warnings
+Starting proof of Check.havocked() with prover !!!!
+test/gitbug896/Check.java:110: verify: The prover cannot establish an assertion (UndefinedNullDeReference) in method havocked
+    //@   ensures x == c.x;
+                        ^
+test/gitbug896/Check.java:111: verify: Associated method exit
+    public abstract void havocked();
+                                    ^
+Completed proof of Check.havocked() with prover !!!! - with warnings
+Starting proof of Check.notHavocked() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Check.notHavocked() with prover !!!! - no warnings
 Completed proving methods in Check
 Proving methods in Frame
 Starting proof of Frame.Frame() with prover !!!!
@@ -109,4 +139,4 @@ test/gitbug896/Frame.java:58: verify: The prover cannot establish an assertion (
             ^
 Completed proof of Frame.m4(int) with prover !!!! - with warnings
 Completed proving methods in Frame
-16 verification failures
+23 verification failures

@@ -207,12 +207,31 @@ public class escaccessible extends EscBase {
                 package tt;
                 public class TestJava {
                   //@ requires b == a;
+                  //@ accessible b.i,a,b;
+                  int m() { return a.i; }
+                  int i,j;
+                  TestJava a, b; TestJava() { a = b = new TestJava(); }
+                }
+                """
+                );
+    }
+
+    // The requires clause reads b, which is not in the reads clause (#896)
+    @Test
+    public void testAccessibleFA3reads() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  //@ requires b == a;
                   //@ accessible b.i,a;
                   int m() { return a.i; }
                   int i,j;
                   TestJava a, b; TestJava() { a = b = new TestJava(); }
                 }
                 """
+                ,"/tt/TestJava.java:3: verify: The prover cannot establish an assertion (Accessible: /tt/TestJava.java:4:) in method m: b",16
+                ,"/tt/TestJava.java:4: verify: Associated declaration: /tt/TestJava.java:3:",7
                 );
     }
 
@@ -240,12 +259,31 @@ public class escaccessible extends EscBase {
                 package tt;
                 public class TestJava {
                   //@ requires a != null && 0 <= i && i < a.length;
+                  //@ accessible a,i,a[*],a.length;
+                  int m() { return a[i]; }
+                  int i,j;
+                  int[] a; int[] b; TestJava() { a = b = new int[1]; }
+                }
+                """
+                );
+    }
+
+    // The requires clause reads a.length, which is not in the reads clause (#896)
+    @Test
+    public void testAccessibleAA1reads() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  //@ requires a != null && 0 <= i && i < a.length;
                   //@ accessible a,i,a[*];
                   int m() { return a[i]; }
                   int i,j;
                   int[] a; int[] b; TestJava() { a = b = new int[1]; }
                 }
                 """
+                ,"/tt/TestJava.java:3: verify: The prover cannot establish an assertion (Accessible: /tt/TestJava.java:4:) in method m: a.length",44
+                ,"/tt/TestJava.java:4: verify: Associated declaration: /tt/TestJava.java:3:",7
                 );
     }
 
@@ -273,7 +311,7 @@ public class escaccessible extends EscBase {
                 package tt;
                 public class TestJava {
                   //@ requires a != null && 0 <= i && i < a.length;
-                  //@ accessible a,i;
+                  //@ accessible a,i,a.length;
                   int m() { return a[i]; }
                   int i,j;
                   int[] a; int[] b; TestJava() { a = b = new int[1]; }

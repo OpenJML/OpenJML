@@ -87,4 +87,33 @@ public abstract class Check {
     //@   reads x;
     //@ pure
     public int badCall() { return x; }
+
+    // ERROR, bodiless: signals may dereference null
+    //@ public exceptional_behavior
+    //@   requires o == null || o.x > 0;
+    //@   signals (RuntimeException e) o.x > 0;
+    public abstract void sigNull(/*@ nullable */ Check o);
+
+    // ERROR, bodiless: signals reads y, not in reads
+    //@ public behavior
+    //@   reads x;
+    //@   assignable \nothing;
+    //@   signals (RuntimeException e) y > 0;
+    public abstract void sigReads();
+
+    public /*@ nullable */ Check c;
+
+    // ERROR, bodiless: c is havocked (assignable), so c.x may dereference null
+    //@ public normal_behavior
+    //@   requires c != null;
+    //@   assignable c;
+    //@   ensures x == c.x;
+    public abstract void havocked();
+
+    // OK, bodiless: c is not assignable, so it stays non-null
+    //@ public normal_behavior
+    //@   requires c != null;
+    //@   assignable x;
+    //@   ensures x == c.x;
+    public abstract void notHavocked();
 }

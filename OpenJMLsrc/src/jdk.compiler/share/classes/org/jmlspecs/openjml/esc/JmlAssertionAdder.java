@@ -1404,6 +1404,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					JCStatement s = iter.next();
 					convert(s);
 				} // TODO: Warn if continuation is EXIT and there are remaining statements?
+				if (bodilessSpecCheck) havocBodilessFrame();
 				if (isClinit(methodDecl) && continuation == Continuation.CONTINUE) addStaticInitializationEnd();
 
 				// Record compact constructors: the compiler (Lower.java) appends
@@ -2484,6 +2485,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		boolean isFalse = treeutils.isFalseLit(translatedExpr);
 		if (isTrue)
 			return null; // Literally true - don't even add the statement
+		if (bodilessSpecCheck && bodilessContractLabels.contains(label)) {
+			// A method without a body: what it promises is assumed (#896)
+			addAssume(codepos, Label.IMPLICIT_ASSUME, translatedExpr);
+			return null;
+		}
 		String assertID = Strings.assertPrefix + (++assertCount);
 		if (assertCount == assertCountCheck) {
             Utils.debugOut().println("LOC: " + log.currentSourceFile() + " " + codepos + " " + codepos.getPreferredPosition());
@@ -6616,8 +6622,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									addTraceableComment(ex, clause.toString());
 									// FIXME - if the clause is synthetic, the source file may be null, and for
 									// signals clause
-									if (bodilessSpecCheck) addAssume(clause, Label.IMPLICIT_ASSUME, convertedex);
-									else addAssert(true, methodDecl, Label.POSTCONDITION, convertedex, clause,
+									addAssert(true, methodDecl, Label.POSTCONDITION, convertedex, clause,
 											clause.sourcefile, null);
 								} catch (JmlNotImplementedException e) {
 									notImplemented(clause.keyword + " clause containing ", e, clause.source());
@@ -6663,7 +6668,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										addStat(vd);
 									}
 
-									ex = convertClauseExpression(clause, ex, preident);
+									if (checksSpecReads(parentMethodSym, scase)) {
+										specAccessCase = scase;
+										specAccessNext = true;
+									}
+									try {
+										ex = convertClauseExpression(clause, ex, preident);
+									} finally {
+										specAccessCase = null;
+										specAccessNext = false;
+									}
 									ex = treeutils.makeImplies(clause, preident, ex);
 									addAssert(methodDecl, Label.SIGNALS, ex, clause, clause.sourcefile);
 								} finally {
@@ -6925,7 +6939,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			ensuresStats.prepend(comment(methodDecl.pos(), "Checking normal postconditions", null));
 			exsuresStats.prepend(comment(methodDecl.pos(), "Checking exceptional postconditions", null));
 			pushBlock(finalizeStats);
-			noException = newTempIfNeeded(noException);
+			if (bodilessSpecCheck && !isConstructor) {
+				// No body: either outcome, an exceptional one with an arbitrary non-null Exception (#896)
+				noException = newTemp(methodDecl, syms.booleanType);
+				JCIdent arbitrary = newTemp(methodDecl, syms.exceptionType);
+				pushBlock();
+				addAssume(methodDecl, Label.IMPLICIT_ASSUME, treeutils.makeNotNull(methodDecl.pos, copy(arbitrary)));
+				addStat(treeutils.makeAssignStat(methodDecl.pos, treeutils.makeIdent(methodDecl.pos, exceptionSym), copy(arbitrary)));
+				for (var st : exsuresStats) addStat(st);
+				exsuresStats = currentStatements;
+				popBlock();
+			} else {
+				noException = newTempIfNeeded(noException);
+			}
 			popBlock();
 			// JML does not constrain Errors (non-Exception throwables), so they skip the exceptional checks (#1191)
 			JCStatement exsures = M.Block(0, exsuresStats.toList());
@@ -9470,6 +9496,47 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** The method being translated has no body: its postconditions are assumed, only their well-definedness
 	 * and reads are checked (#896) */
 	protected boolean bodilessSpecCheck = false;
+
+	/** The assertions of a method's own contract, assumed when it has no body (#896) */
+	static final Set<Label> bodilessContractLabels = Set.of(Label.POSTCONDITION, Label.SIGNALS, Label.SIGNALS_ONLY,
+			Label.INVARIANT_EXIT, Label.CONSTRAINT);
+
+	/** For a method without a body: havoc each spec case's assignable locations under its precondition (#896) */
+	protected void havocBodilessFrame() {
+		var groups = new ListBuffer<StoreRefGroup>();
+		JmlLabeledStatement sttt = markUniqueLocation(null);
+		addStat(sttt);
+		for (MethodSymbol parentMethodSym : utils.parents(methodDecl.sym, true)) {
+			JmlMethodSpecs denestedSpecs = JmlSpecs.instance(context).getDenestedSpecs(parentMethodSym);
+			if (denestedSpecs == null) continue;
+			for (JmlSpecificationCase scase : denestedSpecs.cases) {
+				if (!doSpecificationCase(methodDecl, methodDecl.sym, parentMethodSym, scase, false)) continue;
+				JCExpression pre = preconditions.get(scase);
+				if (pre == null || treeutils.isFalseLit(pre)) continue;
+				for (var clause : scase.clauses) {
+					if (clause.clauseKind != assignableClauseKind || !(clause instanceof JmlMethodClauseStoreRef sc)) continue;
+					var check = pushBlock();
+					var converted = new ListBuffer<JCExpression>();
+					for (var e : sc.list) converted.add(convertLHS2(e));
+					var lst = expandStoreRefListAll(converted.toList(), methodDecl.sym);
+					if (!lst.isEmpty()) {
+						addStat(M.at(clause).JmlHavocStatement(lst));
+						groups.add(convertFrameConditionList(clause, copy(pre), lst));
+						for (var sr : lst) {
+							JCExpression pred = typeAssumption(sr);
+							if (pred != null) addAssume(sr, Label.IMPLICIT_ASSUME, pred);
+						}
+					}
+					JCBlock bl = popBlock(clause, check);
+					if (!bl.stats.isEmpty()) addStat(treeutils.isTrueLit(pre) ? bl : M.at(clause).If(copy(pre), bl, null));
+				}
+			}
+		}
+		if (!groups.isEmpty()) {
+			allocCounter++;
+			changeState(methodDecl, groups.toList(), sttt.label);
+		}
+	}
 
 	/** Set just before translating such a clause; consumed by the next convertJML, so nested translations
 	 * (e.g. of a called method's specs) are not checked (#896) */
