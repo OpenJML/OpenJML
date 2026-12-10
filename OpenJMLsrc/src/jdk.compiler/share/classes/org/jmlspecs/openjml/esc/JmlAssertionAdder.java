@@ -430,6 +430,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** Depth of nesting of applyHelper calls */
 	protected int applyNesting;
 
+    /** Call expressions currently being converted, with their application counts. */
+    protected java.util.Map<JCExpression,Integer> activeApplications = new java.util.IdentityHashMap<>();
+
 	public Translations translations = null;
 
 	/**
@@ -11192,6 +11195,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				return;
 			}
 
+            Integer activeCount = activeApplications.get(that);
+            boolean selfRecursive = activeCount != null;
+            activeApplications.put(that, activeCount == null ? 1 : activeCount + 1);
+
 			// Note: that.type will have type variables resolved for this call site,
 			// courtesy of the type attribution phase, whereas meth.type will
 			// still contain type variables
@@ -13398,6 +13405,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					// postcondition clauses
 					for (JmlSpecificationCase cs : calleeSpecs.cases) {
 						if (print) Utils.debugOut().println("APPLYHELPER-X3");
+                        if (selfRecursive) continue; // do not re-expand the postcondition of a call that is already being converted (#1270)
 						if (cs.block != null)
 							hasModelProgramBlocks = true;
                         if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) continue; 
@@ -13777,6 +13785,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             nestedCallLocation = savedNestedCallLocation;
             nestedCallSource = savedNestedCallSource;
 			applyNesting--;
+            Integer activeCountFinish = activeApplications.get(that);
+            if (activeCountFinish != null) {
+                if (activeCountFinish <= 1) activeApplications.remove(that);
+                else activeApplications.put(that, activeCountFinish - 1);
+            }
 			this.calleePreconditions = savedPreexpressions;
             this.calleeWriteFrames = savedCalleeWriteFrames;
             currentOldLabel = savedCurrentOldLabel;
