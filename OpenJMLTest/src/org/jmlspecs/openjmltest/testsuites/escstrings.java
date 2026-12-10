@@ -500,8 +500,8 @@ public class escstrings extends EscBase {
                 """);
     }
 
-    // A String + in a spec uses String.concat's library spec, whose 'old' clauses are not implemented in
-    // method axioms; those notes are about library specs, so by default only a count is reported (#989)
+    // A String + in a spec uses String.concat's library spec, whose 'old' clauses were not implemented in
+    // method axioms (#989). Fixed by #1276: no not-implemented notes, with or without --show-not-implemented.
     @Test
     public void gitbug989() {
         allowNotes(true);
@@ -512,7 +512,6 @@ public class escstrings extends EscBase {
                     public static String get(String name) { return "P:" + name; }
                 }
                 """
-                ,"Note: Not implemented for static checking: 2 constructs in library specifications (--show-not-implemented lists them)",-1
                 );
     }
 
@@ -527,8 +526,6 @@ public class escstrings extends EscBase {
                     public static String get(String name) { return "P:" + name; }
                 }
                 """
-                ,"$SPECS/java/lang/String.jml:807: Note: Not implemented for static checking: method axioms with old clauses: method concat(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String)",12
-                ,"$SPECS/java/lang/String.jml:808: Note: Not implemented for static checking: method axioms with old clauses: method concat(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String)",12
                 );
     }
 

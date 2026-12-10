@@ -26879,6 +26879,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						pre = copy(pre);
 						pre.pos = cs.pos;
 					}
+					boolean oldUnbound = false;
 					try {
 						JmlMethodClause mcc = null; // Remember the first requires clause in the specification case
 						currentStatements = ignore;
@@ -26892,10 +26893,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									JCExpression e = convertNoSplitClauseExpression(clause, mce.expression, pre); // Might throw an exception
 									pre = treeutils.makeAndSimp(pre.pos, pre, e);
 								}
-								if (clause.clauseKind == MethodDeclClauseExtension.oldClause) {
-									notImplemented(clause,
-											"method axioms with old clauses: method " + msym.toString(),
-											clause.source());
+								if (clause.clauseKind == MethodDeclClauseExtension.oldClause && !oldUnbound) {
+									// Bind each old variable to its converted initializer, so later clauses
+									// use that, not a free constant (#1276)
+									for (JCVariableDecl decl : ((JmlMethodClauseDecl) clause).decls) {
+										if (decl.init == null) { oldUnbound = true; break; }
+										try {
+											pmap.put(decl.sym, convertNoSplitClauseExpression(clause, decl.init, pre));
+										} catch (JmlNotImplementedException | NoModelMethod e) {
+											oldUnbound = true;
+											break;
+										}
+									}
 								}
 							} catch (JmlNotImplementedException e) {
 								notImplemented("requires clause containing ", e, clause.source());
@@ -26912,6 +26921,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 					combinedPre = treeutils.makeOrSimp(pre.pos, combinedPre, copy(pre));
 					if (treeutils.isFalseLit(pre)) continue; // Don't bother with postconditions if corresponding precondition is explicitly false
+					if (oldUnbound) continue; // No postcondition axioms without the old variables' values
 
 					for (JmlMethodClause clause : cs.clauses) {
 						DiagnosticPosition dpos = clause;
