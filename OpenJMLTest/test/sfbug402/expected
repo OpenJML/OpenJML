@@ -14,10 +14,10 @@ test/sfbug402/ListSeq.java:27: verify: Associated declaration: test/sfbug402/Lis
         ^
 Completed proof of ListSeq.ListSeq(E @NonNull []) with prover !!!! - with warnings
 Starting proof of ListSeq.forth() with prover !!!!
-test/sfbug402/ListSeq.java:35: verify: The prover cannot establish an assertion (InvariantExit: test/sfbug402/ListSeq.java:8:) in method forth
-    public void forth() {
-                ^
-test/sfbug402/ListSeq.java:8: verify: Associated declaration: test/sfbug402/ListSeq.java:35:
+test/sfbug402/ListSeq.java:36: verify: The prover cannot establish an assertion (InvariantExit: test/sfbug402/ListSeq.java:8:) in method forth
+        if (pastEnd()) return;
+                       ^
+test/sfbug402/ListSeq.java:8: verify: Associated declaration: test/sfbug402/ListSeq.java:36:
     //@ public invariant \forall int i; 0 <= i < list.size(); list.get(i) != null;
                ^
 test/sfbug402/Seq.java:14: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/sfbug402/Seq.java:27:) in method forth
@@ -42,13 +42,9 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of ListSeq.current() with prover !!!! - no warnings
 Starting proof of ListSeq.length() with prover !!!!
-test/sfbug402/ListSeq.java:62: verify: The prover cannot establish an assertion (Postcondition: test/sfbug402/Seq.java:36:) in method length
-        return r;
-        ^
-test/sfbug402/Seq.java:36: verify: Associated declaration: test/sfbug402/ListSeq.java:62:
-      @ ensures 0 <= \result;
-        ^
-Completed proof of ListSeq.length() with prover !!!! - with warnings
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of ListSeq.length() with prover !!!! - no warnings
 Starting proof of ListSeq.pastEnd() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
@@ -71,4 +67,4 @@ Starting proof of Seq.pastEnd() with prover !!!!
 Feasibility check - end of preconditions : OK
 Completed proof of Seq.pastEnd() with prover !!!! - no warnings
 Completed proving methods in Seq
-12 verification failures
+10 verification failures

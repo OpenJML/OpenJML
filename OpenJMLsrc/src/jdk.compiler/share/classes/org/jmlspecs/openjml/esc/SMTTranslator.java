@@ -3909,6 +3909,9 @@ public class SMTTranslator extends JmlTreeScanner {
             		seqLengths.put(sort, v);
             		if (useBV) addCommand(smt,"(declare-fun " + "seqLength"+v + "((Array |#BV32#| " + sort + ")) |#BV32#|)");
             		else       addCommand(smt,"(declare-fun " + "seqLength"+v + "((Array Int " + sort + ")) Int)");
+            		// seq.jml: invariant length >= 0 (#1281)
+            		if (useBV) addCommand(smt,"(assert (forall ((s (Array |#BV32#| " + sort + "))) (bvsge (seqLength"+v+" s) #x00000000)))");
+            		else       addCommand(smt,"(assert (forall ((s (Array Int " + sort + "))) (>= (seqLength"+v+" s) 0)))");
             	}
             	// Sequence length
             	IExpr sel = convertExpr(object);

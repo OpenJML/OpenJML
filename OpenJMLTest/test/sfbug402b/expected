@@ -53,10 +53,10 @@ test/sfbug402b/ListSeq.java:27: verify: Associated declaration: test/sfbug402b/L
         ^
 Completed proof of ListSeq.ListSeq(E @NonNull []) with prover !!!! - with warnings
 Starting proof of ListSeq.forth() with prover !!!!
-test/sfbug402b/ListSeq.java:39: verify: The prover cannot establish an assertion (InvariantExit: test/sfbug402b/ListSeq.java:8:) in method forth
-    public void forth() {
-                ^
-test/sfbug402b/ListSeq.java:8: verify: Associated declaration: test/sfbug402b/ListSeq.java:39:
+test/sfbug402b/ListSeq.java:40: verify: The prover cannot establish an assertion (InvariantExit: test/sfbug402b/ListSeq.java:8:) in method forth
+        if (pastEnd()) return;
+                       ^
+test/sfbug402b/ListSeq.java:8: verify: Associated declaration: test/sfbug402b/ListSeq.java:40:
     //@ public invariant \forall int i; 0 <= i < list.size(); list.get(i) != null;
                ^
 Completed proof of ListSeq.forth() with prover !!!! - with warnings
@@ -69,13 +69,9 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of ListSeq.current() with prover !!!! - no warnings
 Starting proof of ListSeq.length() with prover !!!!
-test/sfbug402b/ListSeq.java:66: verify: The prover cannot establish an assertion (Postcondition: test/sfbug402b/Seq.java:36:) in method length
-        return r;
-        ^
-test/sfbug402b/Seq.java:36: verify: Associated declaration: test/sfbug402b/ListSeq.java:66:
-      @ ensures 0 <= \result;
-        ^
-Completed proof of ListSeq.length() with prover !!!! - with warnings
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of ListSeq.length() with prover !!!! - no warnings
 Starting proof of ListSeq.pastEnd() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
@@ -99,4 +95,4 @@ Feasibility check - end of preconditions : OK
 Completed proof of Seq.pastEnd() with prover !!!! - no warnings
 Completed proving methods in Seq
 13 warnings
-8 verification failures
+6 verification failures

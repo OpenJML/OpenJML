@@ -682,4 +682,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1281() {
         helpEscSimple();
     }
+
+    // A \seq's length is non-negative (#1281)
+    @Test
+    public void gitbug1281_seqlength() {
+        helpEscSimple();
+    }
 }
