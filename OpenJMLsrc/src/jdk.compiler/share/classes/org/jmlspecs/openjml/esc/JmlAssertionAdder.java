@@ -3609,8 +3609,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									    if ((cl.racmethod == null || csym != basecsym) && racSkipInvariant(pos, cl)) continue;
 										t = copy(cl); // FIXME - why copy the clause
 										addTraceableComment(t.expression, clause.toString());
+										final JmlTypeClauseExpr tt = t;
 										JCExpression e = !rac || cl.racmethod == null || csym != basecsym
-										                      ? convertJML(t.expression, treeutils.trueLit, isPost)
+										                      ? convertInvariant(clause, () -> convertJML(tt.expression, treeutils.trueLit, isPost))
 										                      : treeutils.invMethodCall(currentEnv.currentReceiver, cl);
 		                                addStat(comment(pos, (assume?"Assume":"Assert") + " invariant " + e, null));
 										if (assume)
@@ -3892,7 +3893,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				if (racSkipInvariant(t, (JmlTypeClauseExpr) t)) continue;
 				JavaFileObject prev = log.useSource(t.sourcefile);
 				try {
-					JCExpression e = convertJML(copy((JmlTypeClauseExpr) t).expression); // FIXME - really need
+					JCExpression e = convertInvariant(t, () -> convertJML(copy((JmlTypeClauseExpr) t).expression)); // FIXME - really need
 																								// the convertCopy?
 					if (!utils.isJMLStatic(t.modifiers, csym) && !types.isJmlType(csym.type)) {
 						JCExpression ee = treeutils.makeNotNull(pos, copy(currentThis));
@@ -4991,7 +4992,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				if (!utils.jmlvisible(null, methodDecl.sym.owner, csym, t.modifiers.flags, methodDecl.mods.flags))
 					continue;
 				addAssume(methodDecl, Label.INVARIANT_ENTRANCE_ASSUMED,
-						convertJML(((JmlTypeClauseExpr) t).expression),
+						convertInvariant(t, () -> convertJML(((JmlTypeClauseExpr) t).expression)),
 						t, t.source(), utils.qualifiedMethodSig(methodDecl.sym));
 	            addFeasibilityCheck(t, currentStatements, Strings.feas_methodaxioms, "after static invariant: " + t);
 			}
@@ -10808,8 +10809,30 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return startInvariants(csym, pos, true);
 	}
 
-	/** Source positions already warned about as recursive invariants, so each is reported once */
-	protected java.util.Set<String> recursiveInvariantWarnings = new HashSet<>();
+	/** Source positions already warned about as recursive invariants, so each is reported once; shared
+	 * through the context, since ESC uses a new JmlAssertionAdder for each class (#1004) */
+	protected static final Context.Key<java.util.Set<String>> recursiveInvariantWarningsKey = new Context.Key<>();
+	protected final java.util.Set<String> recursiveInvariantWarnings = recursiveInvariantWarnings();
+
+	private java.util.Set<String> recursiveInvariantWarnings() {
+		var set = context.get(recursiveInvariantWarningsKey);
+		if (set == null) context.put(recursiveInvariantWarningsKey, set = new HashSet<>());
+		return set;
+	}
+
+	/** The invariant clause being translated, if any: where a recursive cycle is reported (#1004) */
+	protected JmlTypeClause currentInvariantClause = null;
+
+	/** Translates clause.expression by conv, with clause recorded as currentInvariantClause */
+	protected JCExpression convertInvariant(JmlTypeClause clause, java.util.function.Supplier<JCExpression> conv) {
+		JmlTypeClause saved = currentInvariantClause;
+		currentInvariantClause = clause;
+		try {
+			return conv.get();
+		} finally {
+			currentInvariantClause = saved;
+		}
+	}
 
 	/** Returns true if the invariants of csym are to be skipped: because they are in process, i.e. a
 	 * recursive cycle, which is warned about once per position; or, if useCompleted, because they were already generated
@@ -10822,8 +10845,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			return false; // ok to do processing
 		// Skipping only this occurrence keeps the specs unchanged; marking the method helper
 		// instead was global and order-dependent (#1162)
-		if (recursiveInvariantWarnings.add(log.currentSourceFile() + ":" + pos.getPreferredPosition()))
-			utils.warning(pos, "jml.recursive.invariants", csym.getQualifiedName());
+		// Reported at the invariant whose translation recursed, if known, else at pos (#1004)
+		JavaFileObject wsource = currentInvariantClause != null ? currentInvariantClause.sourcefile : log.currentSourceFile();
+		DiagnosticPosition wpos = currentInvariantClause != null ? currentInvariantClause : pos;
+		if (recursiveInvariantWarnings.add(wsource + ":" + wpos.getPreferredPosition()))
+			utils.warning(wsource, wpos, "jml.recursive.invariants", csym.getQualifiedName());
 		// utils.warning(pos, "jml.recursive.invariants", msym.toString());
 		// Utils.dumpStack();
 		return true; // skip processing
