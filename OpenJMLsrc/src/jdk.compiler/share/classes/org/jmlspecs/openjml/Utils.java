@@ -2030,6 +2030,10 @@ public class Utils {
         
     public int verifyWarnings = 0;
 
+    /** The 'not implemented' notes withheld this run because they are about library specs, for ESC and RAC (#989) */
+    public Set<String> hiddenEscNotImplemented = new HashSet<>();
+    public Set<String> hiddenRacNotImplemented = new HashSet<>();
+
     /** Set when processing recovered from a resource or I/O failure; makes the exit code SYSERR (#1199) */
     public boolean resourceFailure = false;
 

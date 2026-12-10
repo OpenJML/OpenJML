@@ -504,6 +504,7 @@ public class Main extends com.sun.tools.javac.main.Main {
             canceled = false;
         }
         if (exit == Result.CANCELLED) return exit;
+        reportHiddenNotImplemented(context);
 
         // Adjust the javac output to include verification failures, and adjust the exit code as well
         int numVerifyWarnings = Utils.instance(context).verifyWarnings;
@@ -535,6 +536,22 @@ public class Main extends com.sun.tools.javac.main.Main {
                 : Utils.instance(context).resourceFailure ? Result.SYSERR : null;
         if (failure != null && exit != Result.ABNORMAL) exit = failure;
         return exit;
+    }
+
+    /** Reports how many 'not implemented' notes about library specs were withheld this run (#989) */
+    protected void reportHiddenNotImplemented(Context context) {
+        Utils utils = Utils.instance(context);
+        Log log = Log.instance(context);
+        for (var mode: new String[]{"esc", "rac"}) {
+            var hidden = mode.equals("esc") ? utils.hiddenEscNotImplemented : utils.hiddenRacNotImplemented;
+            int n = hidden.size();
+            if (n > 0) {
+                var prev = log.useSource(null); // the note is about no one file
+                utils.note(null, mode + ".not.implemented.hidden" + (n == 1 ? "" : ".plural"), n);
+                log.useSource(prev);
+            }
+            hidden.clear();
+        }
     }
 
     /** Called programmatically (e.g. from test suites) with URI-keyed mock file

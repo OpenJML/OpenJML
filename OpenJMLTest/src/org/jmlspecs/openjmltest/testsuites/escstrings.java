@@ -500,6 +500,38 @@ public class escstrings extends EscBase {
                 """);
     }
 
+    // A String + in a spec uses String.concat's library spec, whose 'old' clauses are not implemented in
+    // method axioms; those notes are about library specs, so by default only a count is reported (#989)
+    @Test
+    public void gitbug989() {
+        allowNotes(true);
+        helpEsc("tt.E", """
+                package tt;
+                public class E {
+                    //@ ensures \\result.chars == ("P:" + name).chars;
+                    public static String get(String name) { return "P:" + name; }
+                }
+                """
+                ,"Note: Not implemented for static checking: 2 constructs in library specifications (--show-not-implemented lists them)",-1
+                );
+    }
+
+    @Test
+    public void gitbug989show() {
+        allowNotes(true);
+        addOptions("--show-not-implemented");
+        helpEsc("tt.E", """
+                package tt;
+                public class E {
+                    //@ ensures \\result.chars == ("P:" + name).chars;
+                    public static String get(String name) { return "P:" + name; }
+                }
+                """
+                ,"$SPECS/java/lang/String.jml:807: Note: Not implemented for static checking: method axioms with old clauses: method concat(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String)",12
+                ,"$SPECS/java/lang/String.jml:808: Note: Not implemented for static checking: method axioms with old clauses: method concat(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String)",12
+                );
+    }
+
     // FIXME - also test interning
 
 }
