@@ -816,6 +816,17 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1203/A.java", "test/gitbug1203", "A");
     }
 
+    // A ghost initialized from a model field with no representation (#1195)
+    @Test
+    public void gitbug1195() {
+        helpRac("test/gitbug1195", "test/gitbug1195", "A");
+    }
+
+    @Test
+    public void gitbug1195_quiet() {
+        helpRac("test/gitbug1195", "test/gitbug1195/quiet", "A", "--rac-missing-model-field-rep=skip-quiet");
+    }
+
     // A call to a method specified by a model program (#1206)
     @Test
     public void gitbug1206rac() {
@@ -838,6 +849,12 @@ public class racfiles extends RacBase {
     @Test
     public void gitbug1214() {
         helpRac("test/gitbug1214/A.java", "test/gitbug1214", "A");
+    }
+
+    // A postcondition conjoining \fresh with another condition is reported and skipped, not a crash (#1223)
+    @Test
+    public void gitbug1223() {
+        helpRac("test/gitbug1223/F.java", "test/gitbug1223", "F");
     }
 
     // \invariant_for calls the invariant methods, so a recursive invariant is checked along a list (#1212)

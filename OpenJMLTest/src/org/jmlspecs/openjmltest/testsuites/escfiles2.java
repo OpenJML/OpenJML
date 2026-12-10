@@ -408,17 +408,21 @@ public class escfiles2 extends EscBaseFiles {
         helpEscSimple("--normal");
     }
     
-    @Ignore // FIXME very long
+    // forth()'s spec (<==>) calls pos() where its precondition fails: the failure is intended; the test checks
+    // where it is reported. The other failures are OpenJML gaps: inferred loop frame (#1293), quantified get (#1294)
     @Test public void sfbug402() {
         helpEscSimple();
     }
     
+    // Deliberately broken specs: pure (not spec_pure) methods whose specs call each other; ESC must end (#1281).
+    // Ignored because it takes about 7 minutes (#1295)
     @Ignore // FIXME very long
     @Test public void sfbug402a() {
         helpEscSimple();
     }
     
-    @Ignore // FIXME very long
+    // The working version of sfbug402 (==> in forth(), pure methods): it should verify. Its failures are OpenJML
+    // gaps: inferred loop frame (#1293), quantified get in the invariant at forth()'s exit (#1294)
     @Test public void sfbug402b() {
         helpEscSimple();
     }
