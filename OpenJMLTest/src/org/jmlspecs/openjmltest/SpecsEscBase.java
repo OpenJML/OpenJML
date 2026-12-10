@@ -11,12 +11,13 @@ import org.junit.Test;
 public abstract class SpecsEscBase extends EscBaseFiles {
 
     /*@ non_null*/
-    private String classFolder;
+    private String foldername, classFolder;
 
     /** @param group the group folder of the suite
      *  @param foldername the class folder, in that group */
     protected SpecsEscBase(String group, String foldername) {
         super("", null);
+        this.foldername = foldername;
         this.classFolder = SpecsFolders.testdir + "/" + group + "/" + foldername;
     }
 
@@ -28,6 +29,11 @@ public abstract class SpecsEscBase extends EscBaseFiles {
 
     @Test
     public void testSpecificationFile() {
+        if (!new java.io.File(classFolder).isDirectory()) { // e.g. a test named with an old suite after a move
+            String p = SpecsFolders.find(foldername);
+            org.junit.Assert.fail("No class folder " + classFolder + (p == null ? "" : "; it is in " + p + ", run by "
+                    + SpecsFolders.suiteName(p.split("/")[1])));
+        }
         String subdir = JmlTestSuite.repo + "/OpenJMLTest/" + classFolder;
         // Note that escOnFiles contributes its own options. The exclusion pattern matches only the top-level test
         // class's constructor, so constructors of nested classes (e.g. subclasses of the class under test) are proved.
