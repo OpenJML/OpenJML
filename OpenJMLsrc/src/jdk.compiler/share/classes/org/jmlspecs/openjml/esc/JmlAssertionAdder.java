@@ -15740,6 +15740,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							: kind == capturesClauseKind ? Label.CAPTURES : Label.UNKNOWN;
 			//System.out.println("CA2-A " + lhs +" " + lhs.getClass() + " : " + srlist);
 			for (var sr: srlist) {
+				// A final field is not part of the heap: reading it needs no reads entry (#896)
+				if (kind == accessibleClauseKind && sr.range == null && sr.field != null && isFinal(sr.field)) continue;
 				for (MethodSymbol parentMethodSym : utils.parents(methodSym,true)) {
 					//System.out.println("CA2-B " + parentMethodSym);
 					if (parentMethodSym.params == null) continue; // FIXME - we should do something better? or does this mean binary with no

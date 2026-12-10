@@ -136,6 +136,41 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Else.m() with prover !!!! - no warnings
 Completed proving methods in Else
+Proving methods in Final
+Starting proof of Final.Final() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Final.Final() with prover !!!! - no warnings
+Starting proof of Final.getK() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Final.getK() with prover !!!! - no warnings
+Starting proof of Final.len() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Final.len() with prover !!!! - no warnings
+Starting proof of Final.getX() with prover !!!!
+test/gitbug896/Final.java:17: verify: The prover cannot establish an assertion (Accessible: test/gitbug896/Final.java:15:) in method getX: x
+    public /*@ pure */ int getX() { return x; } // ERROR: x is not final
+                                           ^
+test/gitbug896/Final.java:15: verify: Associated declaration: test/gitbug896/Final.java:17:
+    //@ reads \nothing;
+        ^
+test/gitbug896/Final.java:16: verify: The prover cannot establish an assertion (Accessible: test/gitbug896/Final.java:15:) in method getX: x
+    //@ ensures \result == x;
+                           ^
+test/gitbug896/Final.java:15: verify: Associated declaration: test/gitbug896/Final.java:16:
+    //@ reads \nothing;
+        ^
+test/gitbug896/Final.java:17: verify: Associated method exit
+    public /*@ pure */ int getX() { return x; } // ERROR: x is not final
+                                    ^
+Completed proof of Final.getX() with prover !!!! - with warnings
+Starting proof of Final.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Final.<clinit>() with prover !!!! - no warnings
+Completed proving methods in Final
 Proving methods in Frame
 Starting proof of Frame.Frame() with prover !!!!
 Feasibility check - end of preconditions : OK
@@ -168,4 +203,4 @@ test/gitbug896/Frame.java:58: verify: The prover cannot establish an assertion (
             ^
 Completed proof of Frame.m4(int) with prover !!!! - with warnings
 Completed proving methods in Frame
-25 verification failures
+30 verification failures

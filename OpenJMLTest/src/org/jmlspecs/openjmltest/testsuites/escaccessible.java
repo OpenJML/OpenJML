@@ -282,8 +282,7 @@ public class escaccessible extends EscBase {
                   int[] a; int[] b; TestJava() { a = b = new int[1]; }
                 }
                 """
-                ,"/tt/TestJava.java:3: verify: The prover cannot establish an assertion (Accessible: /tt/TestJava.java:4:) in method m: a.length",44
-                ,"/tt/TestJava.java:4: verify: Associated declaration: /tt/TestJava.java:3:",7
+                // a.length is final, so not part of the heap: it needs no reads entry (#896)
                 );
     }
 
@@ -401,8 +400,7 @@ public class escaccessible extends EscBase {
                   int i,j;
                 }
                 """
-                ,"/tt/TestJava.java:4: verify: The prover cannot establish an assertion (Accessible: /tt/TestJava.java:3:) in method m: this",24
-                ,"/tt/TestJava.java:3: verify: Associated declaration: /tt/TestJava.java:4:",7
+                // 'this' is final, so not part of the heap: it needs no reads entry (#896)
                 );
     }
 
