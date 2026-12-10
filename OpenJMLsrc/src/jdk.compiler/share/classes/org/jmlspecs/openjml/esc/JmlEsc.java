@@ -354,19 +354,9 @@ public class JmlEsc extends JmlTreeScanner {
                 
         String proverToUse = pickProver(context);
 
-        boolean isConstructor = methodDecl.sym.isConstructor();
         // A method without a body is checked too: its specs' well-definedness and reads (#896)
-        boolean doEsc = true;
-
-        // Don't do ESC on the constructor of Object
-        // FIXME - why?  (we don't have the source anyway, so how would we get here?)
-        if (methodDecl.sym.owner == syms.objectType.tsym && isConstructor) doEsc = false;
-
         if (skip(methodDecl)) {
             return markMethodSkipped(methodDecl," (because of SkipEsc annotation)");
-        }
-        if (!doEsc) {
-            return markMethodSkipped(methodDecl," (because the method has no body)");
         }
         boolean testingMode = Options.instance(context).getBoolean(JmlOption.JMLTESTING.optionName());
 
