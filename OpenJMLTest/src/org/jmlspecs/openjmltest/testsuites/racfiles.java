@@ -566,6 +566,12 @@ public class racfiles extends RacBase {
     }
 
     @Test
+    public void gitbug1279() {
+        // Refining statement specifications: requires, ensures and the abrupt-exit clauses are checked (#1279)
+        helpCompileRun("Exits");
+    }
+
+    @Test
     public void gitbug1019() {
         // Constant expressions with converted operands (e.g. Long.MIN_VALUE + 49) evaluate as javac does (#1019)
         helpCompileRun("ConstExpr");

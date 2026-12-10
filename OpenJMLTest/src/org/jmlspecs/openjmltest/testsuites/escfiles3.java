@@ -688,4 +688,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1281_seqlength() {
         helpEscSimple();
     }
+
+    // Method axioms bind 'old' variables: String '+' in specs (#1276)
+    @Test
+    public void gitbug1276() {
+        helpEscSimple("--method=m9,m10,m11");
+    }
 }

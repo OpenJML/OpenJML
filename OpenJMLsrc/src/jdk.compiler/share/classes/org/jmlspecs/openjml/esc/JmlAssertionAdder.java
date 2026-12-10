@@ -3611,8 +3611,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									    if ((cl.racmethod == null || csym != basecsym) && racSkipInvariant(pos, cl)) continue;
 										t = copy(cl); // FIXME - why copy the clause
 										addTraceableComment(t.expression, clause.toString());
+										final JmlTypeClauseExpr tt = t;
 										JCExpression e = !rac || cl.racmethod == null || csym != basecsym
-										                      ? convertJML(t.expression, treeutils.trueLit, isPost)
+										                      ? convertInvariant(clause, () -> convertJML(tt.expression, treeutils.trueLit, isPost))
 										                      : treeutils.invMethodCall(currentEnv.currentReceiver, cl);
 		                                addStat(comment(pos, (assume?"Assume":"Assert") + " invariant " + e, null));
 										if (assume)
@@ -3894,7 +3895,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				if (racSkipInvariant(t, (JmlTypeClauseExpr) t)) continue;
 				JavaFileObject prev = log.useSource(t.sourcefile);
 				try {
-					JCExpression e = convertJML(copy((JmlTypeClauseExpr) t).expression); // FIXME - really need
+					JCExpression e = convertInvariant(t, () -> convertJML(copy((JmlTypeClauseExpr) t).expression)); // FIXME - really need
 																								// the convertCopy?
 					if (!utils.isJMLStatic(t.modifiers, csym) && !types.isJmlType(csym.type)) {
 						JCExpression ee = treeutils.makeNotNull(pos, copy(currentThis));
@@ -4993,7 +4994,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				if (!utils.jmlvisible(null, methodDecl.sym.owner, csym, t.modifiers.flags, methodDecl.mods.flags))
 					continue;
 				addAssume(methodDecl, Label.INVARIANT_ENTRANCE_ASSUMED,
-						convertJML(((JmlTypeClauseExpr) t).expression),
+						convertInvariant(t, () -> convertJML(((JmlTypeClauseExpr) t).expression)),
 						t, t.source(), utils.qualifiedMethodSig(methodDecl.sym));
 	            addFeasibilityCheck(t, currentStatements, Strings.feas_methodaxioms, "after static invariant: " + t);
 			}
@@ -7595,7 +7596,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 		if (rac) {
 			// FIXME - currently there is no rewriting for checking within RAC
-			result = eresult = copy(that);
+			result = eresult = withoutRefiningSpecs(copy(that));
 			return;
 		}
 
@@ -9114,6 +9115,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 		discardPendingTermination(that, that.target);
 		addFeasibilityCheck(that, currentStatements, Strings.feas_break, "at break statement");
+		finishBreak(that);
+	}
+
+	/** Leaves by break 'that' the innermost refining statement it leaves (#867), else performs it */
+	protected void finishBreak(JCBreak that) {
 		RefiningExit rx = leavingRefining(that, that.target);
 		if (rx != null) {
 			checkRefiningExit(rx, that, breaksClauseKind, that.target);
@@ -9143,6 +9149,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JCStatement stat = treeutils.makeAssignStat(that.pos, id, treeutils.nullLit);
 		addStat(stat);
 		discardPendingTermination(that, that.target);
+		finishContinue(that);
+	}
+
+	/** Leaves by continue 'that' the innermost refining statement it leaves (#867), else performs it */
+	protected void finishContinue(JCContinue that) {
 		RefiningExit rx = leavingRefining(that, that.target);
 		if (rx != null) {
 			checkRefiningExit(rx, that, continuesClauseKind, that.target);
@@ -9208,7 +9219,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				addAssumeEqual(that, Label.IMPLICIT_ASSUME, resultExpr, retValue);
 			}
 		}
+		finishReturn(that, retValue);
+	}
 
+	/** Leaves by return 'that', whose converted value (if any) is 'retValue', the innermost refining statement
+	 * it leaves (#867), else performs it */
+	protected void finishReturn(JCReturn that, JCExpression retValue) {
+		int p = that.pos;
 		RefiningExit rx = leavingRefining(that, null);
 		if (rx != null) {
 			addStat(treeutils.makeAssignStat(p, treeutils.makeIdent(p, exceptionSym), treeutils.nullLit));
@@ -10362,9 +10379,22 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	// so we don't repeat the same warning for the same location.
 	java.util.Set<Object> measuredByChecks = new java.util.HashSet<>();
 
-	// FIXME - needs work
 	@Override
 	public void visitApply(JCMethodInvocation that) {
+		if (currentInvariantClause == null || currentInvariantCall != null) {
+			visitApply1(that);
+			return;
+		}
+		currentInvariantCall = that; // the outermost call in an invariant clause (#1004)
+		try {
+			visitApply1(that);
+		} finally {
+			currentInvariantCall = null;
+		}
+	}
+
+	// FIXME - needs work
+	protected void visitApply1(JCMethodInvocation that) {
 //        JCExpression savedCondition = condition;
 //        try {
 //        condition = treeutils.trueLit;
@@ -10827,8 +10857,35 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return startInvariants(csym, pos, true);
 	}
 
-	/** Source positions already warned about as recursive invariants, so each is reported once */
-	protected java.util.Set<String> recursiveInvariantWarnings = new HashSet<>();
+	/** Source positions already warned about as recursive invariants, so each is reported once; shared
+	 * through the context, since ESC uses a new JmlAssertionAdder for each class (#1004) */
+	protected static final Context.Key<java.util.Set<String>> recursiveInvariantWarningsKey = new Context.Key<>();
+	protected final java.util.Set<String> recursiveInvariantWarnings = recursiveInvariantWarnings();
+
+	private java.util.Set<String> recursiveInvariantWarnings() {
+		var set = context.get(recursiveInvariantWarningsKey);
+		if (set == null) context.put(recursiveInvariantWarningsKey, set = new HashSet<>());
+		return set;
+	}
+
+	/** The invariant clause being translated, if any, and the outermost call within it being translated:
+	 * a recursive cycle is reported at that call, which is what recursed (#1004) */
+	protected JmlTypeClause currentInvariantClause = null;
+	protected JCMethodInvocation currentInvariantCall = null;
+
+	/** Translates clause.expression by conv, with clause recorded as currentInvariantClause */
+	protected JCExpression convertInvariant(JmlTypeClause clause, java.util.function.Supplier<JCExpression> conv) {
+		JmlTypeClause savedClause = currentInvariantClause;
+		JCMethodInvocation savedCall = currentInvariantCall;
+		currentInvariantClause = clause;
+		currentInvariantCall = null;
+		try {
+			return conv.get();
+		} finally {
+			currentInvariantClause = savedClause;
+			currentInvariantCall = savedCall;
+		}
+	}
 
 	/** Returns true if the invariants of csym are to be skipped: because they are in process, i.e. a
 	 * recursive cycle, which is warned about once per position; or, if useCompleted, because they were already generated
@@ -10841,8 +10898,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			return false; // ok to do processing
 		// Skipping only this occurrence keeps the specs unchanged; marking the method helper
 		// instead was global and order-dependent (#1162)
-		if (recursiveInvariantWarnings.add(log.currentSourceFile() + ":" + pos.getPreferredPosition()))
-			utils.warning(pos, "jml.recursive.invariants", csym.getQualifiedName());
+		// Reported at the call in the invariant whose translation recursed, if known, else at pos (#1004)
+		JavaFileObject wsource = currentInvariantClause != null ? currentInvariantClause.sourcefile : log.currentSourceFile();
+		DiagnosticPosition wpos = currentInvariantCall != null ? currentInvariantCall
+				: currentInvariantClause != null ? currentInvariantClause : pos;
+		if (recursiveInvariantWarnings.add(wsource + ":" + wpos.getPreferredPosition()))
+			utils.warning(wsource, wpos, "jml.recursive.invariants", csym.getQualifiedName());
 		// utils.warning(pos, "jml.recursive.invariants", msym.toString());
 		// Utils.dumpStack();
 		return true; // skip processing
@@ -24694,6 +24755,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             JCStatement lst = M.at(that.pos).Labelled(that.label, M.at(that.pos).Skip());
             convert(lst);
 
+            if (rac) {
+                racRefining(that);
+                innerStatementSpec = savedInner;
+                result = null;
+                return;
+            }
             if (rac || infer || currentSplit == null) {
                 // Ignore
                 convert(that.statements);
@@ -24710,39 +24777,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 currentSplit = currentSplit.substring(1);
             }
 
-            if (that.newStatements == null) {
-                ListBuffer<JCVariableDecl> newdecls = new ListBuffer<>();
-                ListBuffer<JCStatement> newstats = new ListBuffer<>();
-                for (JCStatement st : that.statements) {
-                    if (st instanceof JmlVariableDecl) {
-                        JmlVariableDecl decl = (JmlVariableDecl) st;
-                        for (JCIdent id : that.exports) {
-                            if (decl.name == id.name) {
-                                JmlVariableDecl ndecl = M.at(st.pos).VarDef(decl.sym, null);
-                                ndecl.fieldSpecs = decl.fieldSpecs;
-                                ndecl.ident = decl.ident;
-                                ndecl.jmltype = decl.jmltype;
-                                ndecl.mods = decl.mods;
-                                ndecl.originalType = decl.originalType;
-                                ndecl.originalVartype = decl.originalVartype;
-                                ndecl.specsDecl = decl.specsDecl;
-                                newdecls.add(ndecl);
-                                if (decl.init != null) {
-                                    JCAssign assign = M.at(st.pos).Assign(M.at(st.pos).Ident(decl.sym), decl.init);
-                                    st = M.at(st.pos).Exec(assign);
-                                } else {
-                                    st = null;
-                                }
-                            }
-                            break;
-                        }
-                    }
-                    if (st != null)
-                        newstats.add(st);
-                }
-                that.decls = newdecls.toList();
-                that.newStatements = newstats.toList();
-            }
+            hoistExports(that);
             for (JCVariableDecl decl : that.decls)
                 addStat(decl);
             JmlMethodSpecs sspecs = that.statementSpecs;
@@ -24881,6 +24916,44 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         }
     }
 
+    /** Computes once the declarations of 'that' that its exports clause makes visible after it (declared without
+     * initializers) and its statements with those declarations replaced by assignments */
+    protected void hoistExports(JmlStatementSpec that) {
+        if (that.newStatements == null) {
+            ListBuffer<JCVariableDecl> newdecls = new ListBuffer<>();
+            ListBuffer<JCStatement> newstats = new ListBuffer<>();
+            for (JCStatement st : that.statements) {
+                if (st instanceof JmlVariableDecl) {
+                    JmlVariableDecl decl = (JmlVariableDecl) st;
+                    for (JCIdent id : that.exports) {
+                        if (decl.name == id.name) {
+                            JmlVariableDecl ndecl = M.at(st.pos).VarDef(decl.sym, null);
+                            ndecl.fieldSpecs = decl.fieldSpecs;
+                            ndecl.ident = decl.ident;
+                            ndecl.jmltype = decl.jmltype;
+                            ndecl.mods = decl.mods;
+                            ndecl.originalType = decl.originalType;
+                            ndecl.originalVartype = decl.originalVartype;
+                            ndecl.specsDecl = decl.specsDecl;
+                            newdecls.add(ndecl);
+                            if (decl.init != null) {
+                                JCAssign assign = M.at(st.pos).Assign(M.at(st.pos).Ident(decl.sym), decl.init);
+                                st = M.at(st.pos).Exec(assign);
+                            } else {
+                                st = null;
+                            }
+                            break;
+                        }
+                    }
+                }
+                if (st != null)
+                    newstats.add(st);
+            }
+            that.decls = newdecls.toList();
+            that.newStatements = newstats.toList();
+        }
+    }
+
     /** A refining statement whose non-summary branch is being translated (#867) */
     protected class RefiningExit {
         final JmlStatementSpec spec;
@@ -24961,12 +25034,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     protected void checkRefiningExits(RefiningExit rx) {
         for (Object[] j: rx.jumps) {
             JCTree jump = (JCTree)j[0];
-            JmlMethodClause cl = blockExitClause(rx.specCase, (IJmlClauseKind)j[1], (JCTree)j[2]);
             ListBuffer<JCStatement> check = pushBlock();
             try {
-                JCExpression pred = cl == null ? treeutils.falseLit : convertJML(((JmlMethodClauseExpr)cl).expression);
-                // without a clause, the associated declaration is the refining statement
-                addAssert(jump, Label.ABRUPT_POSTCONDITION, pred, cl != null ? cl : rx.spec, cl != null ? cl.source() : log.currentSourceFile());
+                assertRefiningExit(rx, j);
             } finally {
                 JCBlock b = popBlock(jump, check);
                 addStat(M.at(jump).If(treeutils.makeEquality(jump.pos, treeutils.makeIdent(jump.pos, rx.exitSym), treeutils.makeIntLiteral(jump.pos, jump.pos)), b, null));
@@ -24974,8 +25044,130 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         }
     }
 
-    /** The handler for an exception leaving the non-summary block of 'rx': an Exception must have the throws
-     * clause's type and satisfy its predicate (an absent clause is false); an Error is unconstrained (#1191) */
+    /** Asserts the clause of 'jump' ({jump, clause kind, target}, as in RefiningExit.jumps) that leaves the
+     * block of 'rx' (an absent clause is false); an error is reported at the jump */
+    protected void assertRefiningExit(RefiningExit rx, Object[] jump) {
+        JCTree j = (JCTree)jump[0];
+        JmlMethodClause cl = blockExitClause(rx.specCase, (IJmlClauseKind)jump[1], (JCTree)jump[2]);
+        JCExpression pred = cl == null ? treeutils.falseLit : convertJML(((JmlMethodClauseExpr)cl).expression);
+        // without a clause, the associated declaration is the refining statement
+        addAssert(j, Label.ABRUPT_POSTCONDITION, pred, cl != null ? cl : rx.spec, cl != null ? cl.source() : log.currentSourceFile());
+    }
+
+    /** Replaces each refining statement in 'tree' (a copy) by its statements, unchecked: RAC does not translate
+     * lambda bodies (#1285), and an untranslated refining statement would lose its statements. In a statement
+     * list the statements are spliced in, so exported declarations stay in scope */
+    protected <T extends JCTree> T withoutRefiningSpecs(T tree) {
+        return new org.jmlspecs.openjml.visitors.JmlTreeTranslator() {
+            List<JCStatement> splice(List<JCStatement> stats) {
+                ListBuffer<JCStatement> out = new ListBuffer<>();
+                for (JCStatement st: stats) {
+                    if (st instanceof JmlStatementSpec sp) out.addAll(splice(sp.statements));
+                    else out.add(st);
+                }
+                return out.toList();
+            }
+            @Override public void visitBlock(JCBlock b) { b.stats = splice(b.stats); super.visitBlock(b); }
+            @Override public void visitCase(JCCase c) { c.stats = splice(c.stats); super.visitCase(c); }
+            @Override public void visitJmlStatementSpec(JmlStatementSpec sp) { result = M.at(sp).Block(0L, translate(splice(sp.statements))); }
+        }.translate(tree);
+    }
+
+    /** RAC of refining statement 'that' (#1279), using only its first spec case:
+     * <pre>
+     *   assert requires;
+     *   int exit = 0;
+     *   OUT: {
+     *     L: {
+     *       try { statements }          // a jump leaving the block: exit = its position; break L
+     *       catch (Throwable t) { check throws; throw t; }
+     *       assert ensures;
+     *       break OUT;
+     *     }
+     *     if (exit == p1) { assert clause of p1; jump p1 } else if ... else { assert clause of pn; jump pn }
+     *   }
+     * </pre>
+     * Only normal completion reaches the code after OUT, so a variable assigned in the statements is definitely
+     * assigned there. A jump is performed after its check, possibly leaving an enclosing refining statement. */
+    protected void racRefining(JmlStatementSpec that) {
+        JmlMethodSpecs sspecs = that.statementSpecs;
+        JmlSpecificationCase cs = sspecs.cases.isEmpty() ? null : sspecs.cases.head;
+        if (sspecs.cases.size() > 1) log.error(that.pos, "jml.message", "OpenJML only currently supports one specification case");
+        hoistExports(that);
+        for (JCVariableDecl decl : that.decls) addStat(decl);
+        if (cs != null) {
+            for (JmlMethodClause clause : cs.clauses) {
+                if (clause.clauseKind == requiresClauseKind) addAssert(clause, Label.PRECONDITION, convertJML(((JmlMethodClauseExpr)clause).expression));
+            }
+        }
+        JCVariableDecl exitDecl = treeutils.makeVarDef(syms.intType, names.fromString("_JML__refiningExit_" + that.pos),
+                methodDecl.sym, treeutils.makeIntLiteral(that.pos, 0));
+        addStat(exitDecl);
+        JmlLabeledStatement out = M.at(that).JmlLabeledStatement(names.fromString("_JML__refiningOut_" + that.pos), null, null);
+        JmlLabeledStatement labeled = M.at(that).JmlLabeledStatement(names.fromString("_JML__refining_" + that.pos), null, null);
+        RefiningExit rx = new RefiningExit(that, cs, labeled, exitDecl.sym);
+        refiningExits.push(rx);
+        ListBuffer<JCStatement> check = pushBlock();
+        JCBlock body;
+        try {
+            convert(that.newStatements);
+        } finally {
+            refiningExits.pop();
+            body = popBlock(that, check);
+        }
+        check = pushBlock();
+        try {
+            addStat(M.at(that).Try(body, List.of(refiningCatch(rx)), null));
+            if (cs != null) {
+                if (cs.token == exceptionalBehaviorClause) { // no normal completion
+                    var p = that.statements.isEmpty() ? endpos(that) : endpos(that.statements.last());
+                    addAssert(p, Label.POSTCONDITION, treeutils.falseLit, cs, cs.source());
+                }
+                for (JmlMethodClause clause : cs.clauses) {
+                    if (clause.clauseKind == MethodExprClauseExtensions.ensuresClauseKind) addAssert(clause, Label.POSTCONDITION, convertJML(((JmlMethodClauseExpr)clause).expression));
+                }
+            }
+            JCBreak br = M.at(that).Break(out.label);
+            br.target = out;
+            addStat(br);
+        } finally {
+            labeled.body = popBlock(that, check);
+        }
+        check = pushBlock();
+        try {
+            addStat(labeled);
+            JCStatement dispatch = null;
+            for (int i = rx.jumps.size() - 1; i >= 0; i--) {
+                Object[] j = rx.jumps.get(i);
+                JCTree jump = (JCTree)j[0];
+                ListBuffer<JCStatement> check2 = pushBlock();
+                JCBlock b;
+                try {
+                    assertRefiningExit(rx, j);
+                    if (jump instanceof JCReturn r) {
+                        finishReturn(r, r.expr == null || resultSym == null ? null : treeutils.makeIdent(r.pos, resultSym));
+                    } else if (jump instanceof JCBreak k) {
+                        finishBreak(k);
+                    } else {
+                        finishContinue((JCContinue)jump);
+                    }
+                } finally {
+                    b = popBlock(jump, check2);
+                }
+                dispatch = dispatch == null ? b : M.at(jump).If(treeutils.makeEquality(jump.pos,
+                        treeutils.makeIdent(jump.pos, exitDecl.sym), treeutils.makeIntLiteral(jump.pos, jump.pos)), b, dispatch);
+            }
+            if (dispatch != null) addStat(dispatch);
+        } finally {
+            out.body = popBlock(that, check);
+        }
+        addStat(out);
+        continuation = Continuation.CONTINUE;
+    }
+
+    /** The handler for an exception leaving the block of 'rx': an Exception must have the throws clause's type
+     * and satisfy its predicate (an absent clause is false); an Error is unconstrained (#1191). ESC then halts;
+     * RAC rethrows the exception */
     protected JCCatch refiningCatch(RefiningExit rx) {
         JmlStatementSpec that = rx.spec;
         JCVariableDecl ex = treeutils.makeVarDef(syms.throwableType, names.fromString("_JML__refiningEx_" + that.pos), methodDecl.sym, that.pos);
@@ -24999,7 +25191,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 JCBlock b = popBlock(that, check2);
                 addStat(M.at(that).If(treeutils.makeInstanceOf(that.pos, copy(exceptionId), syms.exceptionType), b, null));
             }
-            addStat(M.at(that).JmlStatementExpr(ReachableStatement.haltID, ReachableStatement.haltClause, null, null));
+            if (rac) addStat(M.at(that).Throw(treeutils.makeIdent(that.pos, ex.sym)));
+            else addStat(M.at(that).JmlStatementExpr(ReachableStatement.haltID, ReachableStatement.haltClause, null, null));
         } finally {
             handler = popBlock(that, check);
         }
@@ -26696,6 +26889,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						pre = copy(pre);
 						pre.pos = cs.pos;
 					}
+					boolean oldUnbound = false;
 					try {
 						JmlMethodClause mcc = null; // Remember the first requires clause in the specification case
 						currentStatements = ignore;
@@ -26709,10 +26903,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									JCExpression e = convertNoSplitClauseExpression(clause, mce.expression, pre); // Might throw an exception
 									pre = treeutils.makeAndSimp(pre.pos, pre, e);
 								}
-								if (clause.clauseKind == MethodDeclClauseExtension.oldClause) {
-									notImplemented(clause,
-											"method axioms with old clauses: method " + msym.toString(),
-											clause.source());
+								if (clause.clauseKind == MethodDeclClauseExtension.oldClause && !oldUnbound) {
+									// Bind each old variable to its converted initializer, so later clauses
+									// use that, not a free constant (#1276)
+									for (JCVariableDecl decl : ((JmlMethodClauseDecl) clause).decls) {
+										if (decl.init == null) { oldUnbound = true; break; }
+										try {
+											pmap.put(decl.sym, convertNoSplitClauseExpression(clause, decl.init, pre));
+										} catch (JmlNotImplementedException | NoModelMethod e) {
+											oldUnbound = true;
+											break;
+										}
+									}
 								}
 							} catch (JmlNotImplementedException e) {
 								notImplemented("requires clause containing ", e, clause.source());
@@ -26729,6 +26931,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 					combinedPre = treeutils.makeOrSimp(pre.pos, combinedPre, copy(pre));
 					if (treeutils.isFalseLit(pre)) continue; // Don't bother with postconditions if corresponding precondition is explicitly false
+					if (oldUnbound) continue; // No postcondition axioms without the old variables' values
 
 					for (JmlMethodClause clause : cs.clauses) {
 						DiagnosticPosition dpos = clause;

@@ -2422,24 +2422,27 @@ public class SMTTranslator extends JmlTreeScanner {
                 IExpr arr = convertExpr(tree.args.get(3));
                 JCExpression range2 = tree.args.get(4);
                 JCExpression range1 = tree.args.get(5);
-                
+                // Open bounds use the encoding of Java's .length (#921); the column bound is the length of row i
+                IExpr arrLength = convertExpr(treeutils.makeLength(tree, tree.args.get(3)));
+                IExpr lengthFcn = ((IExpr.IFcnExpr)arrLength).args().get(0);
+                String arrex = "(select (select " + topId + " " + arr + ") i)";
+
                 var lo = ((JmlRange)range2).lo;
                 var hi = ((JmlRange)range2).hi;
                 var excl = ((JmlRange)range2).hiExclusive || hi == null;
                 var strlo = lo == null ? "0" : lo.toString();
-                var strhi = hi == null ? ("(select " + arrayLength + " " + arr + ")") : hi == lo ? strlo : hi.toString();
+                var strhi = hi == null ? arrLength.toString() : hi == lo ? strlo : hi.toString();
                 String r1 = "(not (and (<= " + strlo + " i) (" + (excl ? "< i " : "<= i ") + strhi + ")))";
                 String r2 = "(and (<= " + strlo + " i) (" + (excl ? "< i " : "<= i ") + strhi + "))";
                 lo = ((JmlRange)range1).lo;
                 hi = ((JmlRange)range1).hi;
                 excl = ((JmlRange)range1).hiExclusive || hi == null;
                 strlo = lo == null ? "0" : lo.toString();
-                strhi = hi == null ? ("(select " + arrayLength + " " + arr + ")") : hi == lo ? strlo : hi.toString();
+                strhi = hi == null ? ("(select " + lengthFcn + " " + arrex + ")") : hi == lo ? strlo : hi.toString();
                 String r3 = "(not (and (<= " + strlo + " j) (" + (excl ? "< j " : "<= j ") + strhi + ")))";
                 String ss = "(forall ((i Int)) (or " + r1 + " (distinct (select (select " + topId + " " + arr + ") i) r)))";
                 String s1 = "(forall ((r REF)) (=> " + ss + " (= (select " + newId + " r) (select " + oldId + " r))))";
                 String s2 = "(forall ((r REF)) (=> " + ss + " (= (select " + newId + " r) (select " + oldId + " r))))";
-                String arrex = "(select (select " + topId + " " + arr + ") i)";
                 String aold = "(select (select " + oldId + " " + arrex +") j)";
                 String anew = "(select (select " + newId + " " + arrex +") j)";
                 String sss = "(forall ((i Int)) (=> " + r2 + " (forall ((j Int)) (=> " + r3 + " (= " + aold + " " + anew + ")))))";

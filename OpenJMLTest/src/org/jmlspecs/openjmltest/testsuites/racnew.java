@@ -4224,31 +4224,6 @@ public class racnew extends RacBase {
     }
     
     @Test
-    public void testBRC() {
-        runrac = false;
-        helpRacText("tt.TestJava",
-                """
-                package tt;
-                public class TestJava {
-                  public static void main(String ... args) {
-                    while (true) {
-                      //@ refining
-                      //@   returns true;
-                      //@   throws true;
-                      //@   continues false;
-                      //@   breaks true;
-                      {}
-                      break;
-                    }
-                  }
-                }
-                """
-                ,"/tt/TestJava.java:6: warning: Not implemented for runtime assertion checking: refining statement specification", 13
-                );
-        
-    }
-    
-    @Test
     public void testReturn() {
         helpRacText("RET",
                 """
