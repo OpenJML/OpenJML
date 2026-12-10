@@ -1,12 +1,38 @@
 Proving methods in ListSeq
 Starting proof of ListSeq.ListSeq(E @NonNull []) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of ListSeq.ListSeq(E @NonNull []) with prover !!!! - no warnings
+test/sfbug402/ListSeq.java:28: verify: The prover cannot establish an assertion (Assignable: test/sfbug402/ListSeq.java:27:) in method ListSeq: values
+            list.add(element);
+                    ^
+test/sfbug402/ListSeq.java:27: verify: Associated declaration: test/sfbug402/ListSeq.java:28:
+        for (E element : elements) {
+        ^
+test/sfbug402/ListSeq.java:28: verify: The prover cannot establish an assertion (Assignable: test/sfbug402/ListSeq.java:27:) in method ListSeq: values
+            list.add(element);
+                    ^
+test/sfbug402/ListSeq.java:27: verify: Associated declaration: test/sfbug402/ListSeq.java:28:
+        for (E element : elements) {
+        ^
+Completed proof of ListSeq.ListSeq(E @NonNull []) with prover !!!! - with warnings
 Starting proof of ListSeq.forth() with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of ListSeq.forth() with prover !!!! - no warnings
+test/sfbug402/ListSeq.java:36: verify: The prover cannot establish an assertion (InvariantExit: test/sfbug402/ListSeq.java:8:) in method forth
+        if (pastEnd()) return;
+                       ^
+test/sfbug402/ListSeq.java:8: verify: Associated declaration: test/sfbug402/ListSeq.java:36:
+    //@ public invariant \forall int i; 0 <= i < list.size(); list.get(i) != null;
+               ^
+test/sfbug402/Seq.java:14: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/sfbug402/Seq.java:27:) in method forth
+      @   ensures !pastEnd() <==> ( pos().equals( \old(pos()) + 1) );
+                                       ^
+test/sfbug402/Seq.java:27: verify: Associated declaration: test/sfbug402/Seq.java:14:
+    /*@ spec_pure non_null @*/ Integer pos();
+                                       ^
+test/sfbug402/Seq.java:24: verify: Precondition conjunct is false: !_pastEnd
+      @   requires !_pastEnd;
+                   ^
+test/sfbug402/ListSeq.java:41: verify: Precondition conjunct is false: !pastEnd()
+    //@   requires !pastEnd();
+                   ^
+Completed proof of ListSeq.forth() with prover !!!! - with warnings
 Starting proof of ListSeq.pos() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
@@ -25,4 +51,20 @@ Feasibility check - at program exit : OK
 Completed proof of ListSeq.pastEnd() with prover !!!! - no warnings
 Completed proving methods in ListSeq
 Proving methods in Seq
+Starting proof of Seq.forth() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Seq.forth() with prover !!!! - no warnings
+Starting proof of Seq.pos() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Seq.pos() with prover !!!! - no warnings
+Starting proof of Seq.current() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Seq.current() with prover !!!! - no warnings
+Starting proof of Seq.length() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Seq.length() with prover !!!! - no warnings
+Starting proof of Seq.pastEnd() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Seq.pastEnd() with prover !!!! - no warnings
 Completed proving methods in Seq
+10 verification failures
