@@ -203,4 +203,35 @@ test/gitbug896/Frame.java:58: verify: The prover cannot establish an assertion (
             ^
 Completed proof of Frame.m4(int) with prover !!!! - with warnings
 Completed proving methods in Frame
-30 verification failures
+Proving methods in Length
+Starting proof of Length.Length() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Length.Length() with prover !!!! - no warnings
+Starting proof of Length.len() with prover !!!!
+test/gitbug896/Length.java:8: verify: The prover cannot establish an assertion (Accessible: test/gitbug896/Length.java:6:) in method len: a
+    public /*@ pure */ int len() { return a.length; }
+                                          ^
+test/gitbug896/Length.java:6: verify: Associated declaration: test/gitbug896/Length.java:8:
+    //@ reads \nothing;
+        ^
+test/gitbug896/Length.java:7: verify: The prover cannot establish an assertion (Accessible: test/gitbug896/Length.java:6:) in method len: a
+    //@ ensures \result == a.length;
+                           ^
+test/gitbug896/Length.java:6: verify: Associated declaration: test/gitbug896/Length.java:7:
+    //@ reads \nothing;
+        ^
+test/gitbug896/Length.java:8: verify: Associated method exit
+    public /*@ pure */ int len() { return a.length; }
+                                   ^
+Completed proof of Length.len() with prover !!!! - with warnings
+Starting proof of Length.lenOK() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Length.lenOK() with prover !!!! - no warnings
+Starting proof of Length.flen() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Length.flen() with prover !!!! - no warnings
+Completed proving methods in Length
+35 verification failures
