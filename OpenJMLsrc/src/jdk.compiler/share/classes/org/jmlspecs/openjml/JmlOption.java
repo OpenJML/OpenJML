@@ -234,7 +234,7 @@ public class JmlOption {
     public static final JmlOption TIMEOUT = new JmlOption("--timeout",true,"300","Number of seconds to limit each individual solver query (default 300; 0 means no limit); a method's proof may make several queries, see --timeout-method",null);
     public static final JmlOption TIMEOUT_METHOD = new JmlOption("--timeout-method",true,"0","Number of seconds to limit the solver's total time for each method's proof, over all of its queries including feasibility checks (default 0, no limit)",null);
 
-    public static final JmlOption SHOW_NOT_IMPLEMENTED = new JmlOption("--show-not-implemented",false,false,"When on (off by default), warnings about unimplemented constructs are issued",null);
+    public static final JmlOption SHOW_NOT_IMPLEMENTED = new JmlOption("--show-not-implemented",false,false,"When on (off by default), constructs not implemented for ESC or RAC are reported also when they are in library specifications, rather than only counted",null);
     { map.put("-showNotImplemented",SHOW_NOT_IMPLEMENTED); }
     public static final JmlOption SHOW_NOT_EXECUTABLE = new JmlOption("--show-not-executable",false,false,"When on (off by default), warnings about non-executable constructs are issued",null);
     { map.put("-showNotExecutable",SHOW_NOT_EXECUTABLE); }

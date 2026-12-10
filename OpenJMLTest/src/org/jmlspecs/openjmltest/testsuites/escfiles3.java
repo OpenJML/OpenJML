@@ -648,6 +648,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // returns, throws, breaks and continues clauses of refining statements are checked (#867)
+    @Test
+    public void gitbug867() {
+        helpEscSimple();
+    }
+
     // A caller may use a code spec case only when the receiver's dynamic type is exactly the declaring class (#1256)
     @Test
     public void gitbug1257() {
@@ -663,5 +669,11 @@ public class escfiles3 extends EscBaseFiles {
     @Test
     public void gitbug1236() {
         helpEscSimple("--check-feasibility=none");
+    }
+
+    // A null argument to a model method's String parameter, in a spec translated twice (#1242)
+    @Test
+    public void gitbug1242() {
+        helpEscSimple();
     }
 }

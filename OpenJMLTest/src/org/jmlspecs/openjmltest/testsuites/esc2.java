@@ -3495,10 +3495,9 @@ public class esc2 extends EscBase {
                   }
                 }
                 """
-                ,"/tt/TestJava.java:6: warning: Not implemented for static checking: returns clause in a refining specification", 13
-                ,"/tt/TestJava.java:7: warning: Not implemented for static checking: throws clause in a refining specification", 13
-                ,"/tt/TestJava.java:8: warning: Not implemented for static checking: continues clause in a refining specification", 13
-                ,"/tt/TestJava.java:9: warning: Not implemented for static checking: breaks clause in a refining specification", 13
+                // the summary may throw, which m1's default signals_only forbids (#867)
+                ,"/tt/TestJava.java:7: verify: The prover cannot establish an assertion (ExceptionList: /tt/TestJava.java:3:) in method m1", 13
+                ,"/tt/TestJava.java:3: verify: Associated declaration: /tt/TestJava.java:7:", 22
                 );
         
     }
