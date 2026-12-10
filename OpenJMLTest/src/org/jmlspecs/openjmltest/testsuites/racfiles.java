@@ -840,6 +840,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1214/A.java", "test/gitbug1214", "A");
     }
 
+    // A postcondition conjoining \fresh with another condition is reported and skipped, not a crash (#1223)
+    @Test
+    public void gitbug1223() {
+        helpRac("test/gitbug1223/F.java", "test/gitbug1223", "F");
+    }
+
     // \invariant_for calls the invariant methods, so a recursive invariant is checked along a list (#1212)
     @Test
     public void gitbug1212rac() {
