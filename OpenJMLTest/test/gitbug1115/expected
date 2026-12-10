@@ -1,0 +1,25 @@
+test/gitbug1115/T.java:8: error: incompatible types: MyBigIntegerWrapper cannot be converted to \bigint
+    //@ ghost \bigint g1 = new MyBigIntegerWrapper(); // error
+                           ^
+test/gitbug1115/T.java:9: error: incompatible types: MyBigIntegerWrapper cannot be converted to \real
+    //@ ghost \real g2 = new MyBigIntegerWrapper(); // error
+                         ^
+test/gitbug1115/T.java:14: error: incompatible types: MyBigIntegerWrapper cannot be converted to \bigint
+        //@ ghost \bigint x1 = w; // error
+                               ^
+test/gitbug1115/T.java:15: error: incompatible types: MyBigIntegerWrapper cannot be converted to \real
+        //@ ghost \real x2 = w; // error
+                             ^
+test/gitbug1115/T.java:16: error: incompatible types: List<BigInteger> cannot be converted to \bigint
+        //@ ghost \bigint x3 = l; // error
+                               ^
+test/gitbug1115/T.java:17: error: incompatible types: bad type in conditional expression
+        //@ ghost \bigint x4 = b ? w : new MyBigIntegerWrapper(); // error
+                                   ^
+    MyBigIntegerWrapper cannot be converted to \bigint
+test/gitbug1115/T.java:17: error: incompatible types: bad type in conditional expression
+        //@ ghost \bigint x4 = b ? w : new MyBigIntegerWrapper(); // error
+                                       ^
+    MyBigIntegerWrapper cannot be converted to \bigint
+Operation not performed because of parse or type errors
+7 errors

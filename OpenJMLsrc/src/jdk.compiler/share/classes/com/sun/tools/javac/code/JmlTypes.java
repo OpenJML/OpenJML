@@ -157,15 +157,10 @@ public class JmlTypes extends Types {
         // where javac's isAssignable adds only subtype bounds (#784)
         if ((isJmlType(s) || isJmlType(t)) && isSameType(s,t)) return true;
         if (s.tsym == BIGINTsym) {
-            if (isJavaIntegral(t)) return true;
-            if (t.toString().contains("BigInteger")) return true; // FIXME - improve over string comparison
-            return false;
+            return isJavaIntegral(t) || t.tsym == syms.bigIntegerType.tsym;
         }
         if (s.tsym == REALsym) {
-            if (isNumeric(t)) return true; 
-            if (t.tsym == BIGINTsym) return true;
-            if (t.toString().contains("BigInteger")) return true;
-            return false;
+            return isNumeric(t) || t.tsym == syms.bigIntegerType.tsym;
         }
         // FIXME - should get rid of the following - not sure why it is here
         if ((s instanceof JmlListType) != (t instanceof JmlListType)) return false;
@@ -181,13 +176,13 @@ public class JmlTypes extends Types {
         return super.isAssignable(t, s, warn);
     }
     
-    /** True if the Java tag is a numeric type (not for JML types). */ // FIXME - this includes JML types
+    /** True if t is a primitive Java numeric type, \\bigint or \\real; not boxed types (cf. isAnyNumeric). */
     public boolean isNumeric(Type t) {
-        int i = t.getTag().ordinal();  // FIXME - should not have bigint here -- those calls should use isAnyNumeric
+        int i = t.getTag().ordinal();
         return i >= TypeTag.BYTE.ordinal() && i <= TypeTag.DOUBLE.ordinal()|| t.tsym == BIGINTsym || t.tsym == REALsym;
     }
     
-    /** True if the type is an integral type including boxed and JML types. */
+    /** True if the type is a numeric type including boxed and JML types. */
     public boolean isAnyNumeric(Type t) {
         if (isAnyIntegral(t)) return true;
         if (t.tsym == REALsym) return true;
@@ -205,7 +200,7 @@ public class JmlTypes extends Types {
     public boolean isAnyIntegral(Type t) {
         if (t.tsym == BIGINTsym) return true;
         if (t instanceof Type.TypeVar) return false;
-        if (t.toString().equals("java.math.BigInteger")) return true; // FIXME - do better than String comparison
+        if (t.tsym == syms.bigIntegerType.tsym) return true;
         t = unboxedTypeOrType(t);
         return isJavaIntegral(t);
     }
@@ -277,9 +272,7 @@ public class JmlTypes extends Types {
                 return isJavaIntegral(t) || t.tsym == syms.bigIntegerType.tsym;
             }
             if (s.tsym == REALsym) {
-                if (isNumeric(t)) return true;
-                if (t.tsym == BIGINTsym) return true;
-                return false;
+                return isNumeric(t);
             }
             if (s.tsym == STRINGsym) {
                 if (t.tsym == syms.stringType.tsym) return true;
@@ -380,9 +373,7 @@ public class JmlTypes extends Types {
                 return isJavaIntegral(t) || t.tsym == REAL;
             }
             if (s.tsym == REAL) {
-                if (isNumeric(t)) return true;
-                if (t.tsym == BIGINT) return true;
-                return false;
+                return isNumeric(t);
             }
             if (t.tsym == BIGINT) {
                 return isJavaIntegral(s);
