@@ -201,6 +201,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    /** gitbug980c with requires n != 0: no reports (#896) */
+    @Test
+    public void gitbug980f() {
+        helpEscSimple();
+    }
+
     @Test
     public void gitbug980() {
         helpEscSimple();
