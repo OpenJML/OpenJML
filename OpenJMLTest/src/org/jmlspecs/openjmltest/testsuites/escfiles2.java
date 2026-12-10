@@ -415,7 +415,7 @@ public class escfiles2 extends EscBaseFiles {
     }
     
     // Deliberately broken specs: pure (not spec_pure) methods whose specs call each other; ESC must end (#1281).
-    // Ignored because it takes about 7 minutes
+    // Ignored because it takes about 7 minutes (#1295)
     @Ignore // FIXME very long
     @Test public void sfbug402a() {
         helpEscSimple();
