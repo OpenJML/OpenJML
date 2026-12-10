@@ -24943,8 +24943,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         addStat(br);
     }
 
-    /** The handler for an exception leaving the non-summary block of 'rx': an Exception must satisfy the throws
-     * clause (an absent clause is false); an Error is unconstrained (#1191) */
+    /** The handler for an exception leaving the non-summary block of 'rx': an Exception must have the throws
+     * clause's type and satisfy its predicate (an absent clause is false); an Error is unconstrained (#1191) */
     protected JCCatch refiningCatch(RefiningExit rx) {
         JmlStatementSpec that = rx.spec;
         JCVariableDecl ex = treeutils.makeVarDef(syms.throwableType, names.fromString("_JML__refiningEx_" + that.pos), methodDecl.sym, that.pos);
@@ -24959,6 +24959,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 if (cl == null) {
                     addAssert(that, Label.SIGNALS, treeutils.falseLit);
                 } else {
+                    // as in the summary, only an exception of the clause's type may leave the block
+                    if (cl.vardef != null) addAssert(that, Label.SIGNALS, treeutils.makeInstanceOf(that.pos, copy(exceptionId), cl.vardef.type), cl, cl.source());
                     withSignalsVar(cl, copy(exceptionId), () ->
                         addAssert(that, Label.SIGNALS, convertJML(cl.expression), cl, cl.source()));
                 }

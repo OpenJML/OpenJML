@@ -420,6 +420,26 @@ public class escrefining extends EscBase {
     }
 
     @Test
+    public void testThrowsOtherType() {
+        // with throws (E e) P, an exception that is not an E may not leave the block, as the summary throws only an E
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  //@ signals_only RuntimeException;
+                  public static void m(int i) {
+                    //@ refining
+                    //@   throws (IllegalArgumentException e) true;
+                    { if (i < 0) throw new IllegalStateException(); }
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (ExceptionalPostcondition: /tt/TestJava.java:6:) in method m", 9
+                ,"/tt/TestJava.java:6: verify: Associated declaration: /tt/TestJava.java:5:", 11
+                );
+    }
+
+    @Test
     public void testThrowsAbsent() {
         helpEsc("tt.TestJava",
                 """
