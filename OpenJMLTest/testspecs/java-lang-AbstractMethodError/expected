@@ -6,11 +6,11 @@ Starting proof of TestAbstractMethodError.construct_String() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestAbstractMethodError.construct_String() with prover !!!! - no warnings
 Starting proof of TestAbstractMethodError.wrong_construct_noargs() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-AbstractMethodError/TestAbstractMethodError.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
-        //@ check e0.getMessage() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-AbstractMethodError/TestAbstractMethodError.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check e0.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-AbstractMethodError/TestAbstractMethodError.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check e0.getMessage() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-AbstractMethodError/TestAbstractMethodError.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check !(!thrown & e0.getCause() == c2);

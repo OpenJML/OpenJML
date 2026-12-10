@@ -12,17 +12,17 @@ Starting proof of TestRoundingMode.badValue() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestRoundingMode.badValue() with prover !!!! - no warnings
 Starting proof of TestRoundingMode.wrong_valueOfInt() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-math-RoundingMode/TestRoundingMode.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfInt
-        //@ check RoundingMode.valueOf(0) != RoundingMode.UP;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-math-RoundingMode/TestRoundingMode.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfInt
-        //@ check RoundingMode.valueOf(3) != RoundingMode.FLOOR;
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-math-RoundingMode/TestRoundingMode.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfInt
+        //@ check RoundingMode.valueOf(7) != RoundingMode.UNNECESSARY;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-math-RoundingMode/TestRoundingMode.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfInt
         //@ check RoundingMode.valueOf(6) != RoundingMode.HALF_EVEN;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-math-RoundingMode/TestRoundingMode.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfInt
-        //@ check RoundingMode.valueOf(7) != RoundingMode.UNNECESSARY;
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-math-RoundingMode/TestRoundingMode.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfInt
+        //@ check RoundingMode.valueOf(3) != RoundingMode.FLOOR;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-math-RoundingMode/TestRoundingMode.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfInt
+        //@ check RoundingMode.valueOf(0) != RoundingMode.UP;
             ^
 Completed proof of TestRoundingMode.wrong_valueOfInt() with prover !!!! - with warnings
 Starting proof of TestRoundingMode.wrong_legacyConstants() with prover !!!!

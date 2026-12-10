@@ -24,11 +24,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IntSummaryStatistics/TestIntSummar
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IntSummaryStatistics/TestIntSummaryStatistics.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
         //@ check s.getMin() != Integer.MAX_VALUE;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IntSummaryStatistics/TestIntSummaryStatistics.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
-        //@ check s.getMax() != Integer.MIN_VALUE;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IntSummaryStatistics/TestIntSummaryStatistics.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
         //@ check s.getAverage() != 0.0;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IntSummaryStatistics/TestIntSummaryStatistics.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+        //@ check s.getMax() != Integer.MIN_VALUE;
             ^
 Completed proof of TestIntSummaryStatistics.wrong_empty() with prover !!!! - with warnings
 Starting proof of TestIntSummaryStatistics.wrong_accumulate() with prover !!!!
@@ -46,9 +46,6 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IntSummaryStatistics/TestIntSummar
             ^
 Completed proof of TestIntSummaryStatistics.wrong_accumulate() with prover !!!! - with warnings
 Starting proof of TestIntSummaryStatistics.wrong_withValues() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IntSummaryStatistics/TestIntSummaryStatistics.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_withValues
-        //@ check !(z.getCount() == 0 && z.getSum() == 0);
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IntSummaryStatistics/TestIntSummaryStatistics.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_withValues
         //@ check s.getCount() != 4;
             ^
@@ -57,6 +54,9 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IntSummaryStatistics/TestIntSummar
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IntSummaryStatistics/TestIntSummaryStatistics.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_withValues
         //@ check !(s.getMin() == 1 && s.getMax() == 9);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IntSummaryStatistics/TestIntSummaryStatistics.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_withValues
+        //@ check !(z.getCount() == 0 && z.getSum() == 0);
             ^
 Completed proof of TestIntSummaryStatistics.wrong_withValues() with prover !!!! - with warnings
 Starting proof of TestIntSummaryStatistics.wrong_combine() with prover !!!!

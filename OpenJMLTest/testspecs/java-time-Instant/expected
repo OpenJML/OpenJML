@@ -18,36 +18,36 @@ Starting proof of TestInstant.limits() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestInstant.limits() with prover !!!! - no warnings
 Starting proof of TestInstant.wrong_constants() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
-        //@ check !(Instant.EPOCH.getEpochSecond() == 0 && Instant.EPOCH.getNano() == 0);
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
         //@ check Instant.MAX.getNano() != 999_999_999;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check !(Instant.EPOCH.getEpochSecond() == 0 && Instant.EPOCH.getNano() == 0);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
         //@ check !(Instant.MIN.isBefore(Instant.EPOCH) && Instant.MAX.isAfter(Instant.EPOCH));
             ^
 Completed proof of TestInstant.wrong_constants() with prover !!!! - with warnings
 Starting proof of TestInstant.wrong_construct() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
-        //@ check !(a.getEpochSecond() == 99 && a.getNano() == 999_999_999);
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
         //@ check !(b.getEpochSecond() == -1 && b.getNano() == 999_000_000);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(a.getEpochSecond() == 99 && a.getNano() == 999_999_999);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
         //@ check !(c.getEpochSecond() == 7 && c.getNano() == 0);
             ^
 Completed proof of TestInstant.wrong_construct() with prover !!!! - with warnings
 Starting proof of TestInstant.wrong_arithmetic() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+        //@ check !(b.getEpochSecond() == 11 && b.getNano() == 100_000_000);
+            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
         //@ check !(c.getEpochSecond() == 9 && c.getNano() == 999_999_999);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
         //@ check !(d.getEpochSecond() == -10 && d.getNano() == 900_000_000);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-Instant/TestInstant.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
-        //@ check !(b.getEpochSecond() == 11 && b.getNano() == 100_000_000);
             ^
 Completed proof of TestInstant.wrong_arithmetic() with prover !!!! - with warnings
 Starting proof of TestInstant.wrong_millis() with prover !!!!

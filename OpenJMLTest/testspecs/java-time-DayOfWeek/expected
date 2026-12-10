@@ -15,14 +15,14 @@ Starting proof of TestDayOfWeek.exceptions() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestDayOfWeek.exceptions() with prover !!!! - no warnings
 Starting proof of TestDayOfWeek.wrong_values() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DayOfWeek/TestDayOfWeek.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_values
-        //@ check DayOfWeek.MONDAY.getValue() != 1;
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DayOfWeek/TestDayOfWeek.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_values
+        //@ check DayOfWeek.SUNDAY.getValue() != 7;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DayOfWeek/TestDayOfWeek.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_values
         //@ check DayOfWeek.WEDNESDAY.getValue() != 3;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DayOfWeek/TestDayOfWeek.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_values
-        //@ check DayOfWeek.SUNDAY.getValue() != 7;
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DayOfWeek/TestDayOfWeek.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_values
+        //@ check DayOfWeek.MONDAY.getValue() != 1;
             ^
 Completed proof of TestDayOfWeek.wrong_values() with prover !!!! - with warnings
 Starting proof of TestDayOfWeek.wrong_of() with prover !!!!
@@ -34,11 +34,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DayOfWeek/TestDayOfWeek.java:74: v
             ^
 Completed proof of TestDayOfWeek.wrong_of() with prover !!!! - with warnings
 Starting proof of TestDayOfWeek.wrong_arithmetic() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DayOfWeek/TestDayOfWeek.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
-        //@ check d != DayOfWeek.TUESDAY;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DayOfWeek/TestDayOfWeek.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
         //@ check e != DayOfWeek.SUNDAY;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DayOfWeek/TestDayOfWeek.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+        //@ check d != DayOfWeek.TUESDAY;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DayOfWeek/TestDayOfWeek.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
         //@ check f != DayOfWeek.WEDNESDAY;

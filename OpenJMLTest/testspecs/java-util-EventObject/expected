@@ -6,11 +6,11 @@ Starting proof of TestEventObject.nullSource() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestEventObject.nullSource() with prover !!!! - no warnings
 Starting proof of TestEventObject.wrong_source() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-EventObject/TestEventObject.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_source
-        //@ check e.getSource() != src;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-EventObject/TestEventObject.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_source
         //@ check s == null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-EventObject/TestEventObject.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_source
+        //@ check e.getSource() != src;
             ^
 Completed proof of TestEventObject.wrong_source() with prover !!!! - with warnings
 Completed proving methods in TestEventObject

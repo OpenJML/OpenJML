@@ -21,25 +21,25 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalInt/TestOptionalInt.java:6
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalInt/TestOptionalInt.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_present
         //@ check v != 42;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalInt/TestOptionalInt.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_present
-        //@ check o.orElse(7) != 42;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalInt/TestOptionalInt.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_present
         //@ check o.orElseThrow() != 42;
             ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalInt/TestOptionalInt.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_present
+        //@ check o.orElse(7) != 42;
+            ^
 Completed proof of TestOptionalInt.wrong_present() with prover !!!! - with warnings
 Starting proof of TestOptionalInt.wrong_empty() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalInt/TestOptionalInt.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
-        //@ check o.isPresent();
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalInt/TestOptionalInt.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
         //@ check !o.isEmpty();
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalInt/TestOptionalInt.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
-        //@ check o.orElse(7) != 7;
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalInt/TestOptionalInt.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+        //@ check o.isPresent();
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalInt/TestOptionalInt.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
         //@ check h != 0;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalInt/TestOptionalInt.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+        //@ check o.orElse(7) != 7;
             ^
 Completed proof of TestOptionalInt.wrong_empty() with prover !!!! - with warnings
 Starting proof of TestOptionalInt.wrong_equality() with prover !!!!

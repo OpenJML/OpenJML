@@ -1,0 +1,22 @@
+Proving methods in NullStr
+Starting proof of NullStr.isNull(@Nullable String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of NullStr.isNull(@Nullable String) with prover !!!! - no warnings
+Starting proof of NullStr.isNullNH(@Nullable String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of NullStr.isNullNH(@Nullable String) with prover !!!! - no warnings
+Starting proof of NullStr.NullStr() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of NullStr.NullStr() with prover !!!! - no warnings
+Starting proof of NullStr.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of NullStr.m() with prover !!!! - no warnings
+Starting proof of NullStr.k() with prover !!!!
+test/gitbug1242/NullStr.java:26: verify: The prover cannot establish an assertion (Assert) in method k
+        //@ assert n.isNull(""); // fails
+            ^
+Completed proof of NullStr.k() with prover !!!! - with warnings
+Completed proving methods in NullStr
+1 verification failure
