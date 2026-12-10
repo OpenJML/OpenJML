@@ -4988,8 +4988,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 Env<AttrContext> localEnv = localEnv(env,tree);
             	attribStat(tree.statementSpecs,localEnv);
             	checkBlockExitClauses(tree.statementSpecs);
-            	if (utils.esc && inLambda(env)) utils.notImplemented(tree.statementSpecs, "refining statement specification in a lambda expression"); // cf. #867
-            	if (utils.rac) utils.notImplemented(tree.statementSpecs, "refining statement specification"); // cf. #867
+            	if ((utils.esc || utils.rac) && inLambda(env)) utils.notImplemented(tree.statementSpecs, "refining statement specification in a lambda expression"); // cf. #1285
             }
             checkNoYieldExit(tree);
         } finally {

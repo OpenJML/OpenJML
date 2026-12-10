@@ -689,4 +689,26 @@ public class escrefining extends EscBase {
                 ,"/tt/TestJava.java:12: verify: Associated declaration: /tt/TestJava.java:13:", 13
                 );
     }
+
+    @Test
+    public void testExportedDeclarations() {
+        // every exported declaration is in scope after the statements, not only the first (#1279)
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  //@ requires 0 < i < 1000;
+                  public static void m(int i) {
+                    //@ refining : a, b;
+                    //@   ensures a == i && b == 2 * i;
+                    //@ begin
+                    int a = i;
+                    int b = 2 * i;
+                    //@ end
+                    //@ assert b == 2 * a;
+                  }
+                }
+                """
+                );
+    }
 }
