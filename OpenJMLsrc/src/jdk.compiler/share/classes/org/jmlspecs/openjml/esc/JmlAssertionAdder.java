@@ -11812,6 +11812,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                return;
 				}
 				// If the method erroneously is not marked as spec_pure, then e may be null
+				if (isRecursive && resultExpr != null) {
+				    // Converting the callee's specs again would recurse without end (#1281);
+				    // keep only the nullness of the result
+				    if (!utils.isJavaOrJmlPrimitiveType(resultType) && specs.isNonNull(calleeMethodSym)) {
+				        addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeNotNull(that.pos, copy(resultExpr)));
+				    }
+				    result = eresult = resultExpr;
+				    currentEnv.currentReceiver = newThisExpr;
+				    return;
+				}
 			}
 
 			if (print) Utils.debugOut().println("APPLYHELPER-J " + calleeMethodSym.owner + " " + calleeMethodSym);

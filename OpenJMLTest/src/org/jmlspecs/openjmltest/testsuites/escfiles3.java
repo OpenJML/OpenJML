@@ -676,4 +676,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1242() {
         helpEscSimple();
     }
+
+    // Specs of pure, not spec_pure, methods that call each other: ESC ends, and well-defined ones verify (#1281)
+    @Test
+    public void gitbug1281() {
+        helpEscSimple();
+    }
 }
