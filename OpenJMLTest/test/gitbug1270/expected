@@ -1,0 +1,8 @@
+Proving methods in R
+Skipping proof of R.R() (Skipping R.R because it does not match m)
+Skipping proof of R.getf(int) (Skipping R.getf because it does not match m)
+Starting proof of R.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.m() with prover !!!! - no warnings
+Completed proving methods in R
