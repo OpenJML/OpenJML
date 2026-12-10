@@ -6,11 +6,11 @@ Starting proof of TestIllegalFormatCodePointException.wrong_construct_int() with
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatCodePointException/TestIllegalFormatCodePointException.java:27: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
         //@ check !(e0.getCodePoint() == -3);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatCodePointException/TestIllegalFormatCodePointException.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
-        //@ check e0.getMessage() == null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatCodePointException/TestIllegalFormatCodePointException.java:29: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
         //@ check e0.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatCodePointException/TestIllegalFormatCodePointException.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
+        //@ check e0.getMessage() == null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatCodePointException/TestIllegalFormatCodePointException.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
         //@ check !(!thrown & e0.getCause() == c2);

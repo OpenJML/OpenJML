@@ -6,11 +6,11 @@ Starting proof of TestIllegalAccessError.construct_String() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestIllegalAccessError.construct_String() with prover !!!! - no warnings
 Starting proof of TestIllegalAccessError.wrong_construct_noargs() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalAccessError/TestIllegalAccessError.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
-        //@ check e0.getMessage() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalAccessError/TestIllegalAccessError.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check e0.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalAccessError/TestIllegalAccessError.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check e0.getMessage() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalAccessError/TestIllegalAccessError.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check !(!thrown & e0.getCause() == c2);

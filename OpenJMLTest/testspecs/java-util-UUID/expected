@@ -23,14 +23,14 @@ Note: Using bit-vector arithmetic
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
         //@ check u.getMostSignificantBits() != 0x123456789abcdef0L;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
-        //@ check u.getLeastSignificantBits() != 0x0fedcba987654321L;
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
+        //@ check u.variant() != 0;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
         //@ check u.version() != 0x0d;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
-        //@ check u.variant() != 0;
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
+        //@ check u.getLeastSignificantBits() != 0x0fedcba987654321L;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
         //@ check !b;
@@ -79,11 +79,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:113: verify: Th
 Completed proof of TestUUID.wrong_compare() with prover !!!! - with warnings
 Starting proof of TestUUID.wrong_random() with prover !!!!
 Note: Using bit-vector arithmetic
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_random
-        //@ check r.version() != 4;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_random
         //@ check r.variant() != 2;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_random
+        //@ check r.version() != 4;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-UUID/TestUUID.java:121: verify: The prover cannot establish an assertion (Assert) in method wrong_random
         //@ check s.length() != 36;

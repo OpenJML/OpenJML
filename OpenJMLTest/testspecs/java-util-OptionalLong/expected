@@ -31,11 +31,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalLong/TestOptionalLong.java
 Completed proof of TestOptionalLong.wrong_present() with prover !!!! - with warnings
 Starting proof of TestOptionalLong.wrong_empty() with prover !!!!
 Note: Using bit-vector arithmetic
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalLong/TestOptionalLong.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
-        //@ check o.isPresent();
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalLong/TestOptionalLong.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
         //@ check !o.isEmpty();
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalLong/TestOptionalLong.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+        //@ check o.isPresent();
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-OptionalLong/TestOptionalLong.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
         //@ check o.orElse(7L) != 7L;

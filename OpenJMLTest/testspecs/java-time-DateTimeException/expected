@@ -6,43 +6,43 @@ Starting proof of TestDateTimeException.construct_String_Throwable() with prover
 Feasibility check - at implicit return : OK
 Completed proof of TestDateTimeException.construct_String_Throwable() with prover !!!! - no warnings
 Starting proof of TestDateTimeException.wrong_construct_String() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DateTimeException/TestDateTimeException.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e0.getMessage() != "m";
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DateTimeException/TestDateTimeException.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e0.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DateTimeException/TestDateTimeException.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getMessage() != "m";
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DateTimeException/TestDateTimeException.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DateTimeException/TestDateTimeException.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e1.getMessage() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DateTimeException/TestDateTimeException.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e1.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DateTimeException/TestDateTimeException.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e1.getMessage() != null;
             ^
 Completed proof of TestDateTimeException.wrong_construct_String() with prover !!!! - with warnings
 Starting proof of TestDateTimeException.wrong_construct_String_Throwable() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DateTimeException/TestDateTimeException.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e0.getMessage() != "m";
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DateTimeException/TestDateTimeException.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e0.getCause() != c;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DateTimeException/TestDateTimeException.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check !(thrown & e0.getCause() == c);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DateTimeException/TestDateTimeException.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e1.getMessage() != null;
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DateTimeException/TestDateTimeException.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e0.getCause() != c;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DateTimeException/TestDateTimeException.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e1.getCause() != c;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DateTimeException/TestDateTimeException.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e2.getMessage() != "m";
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DateTimeException/TestDateTimeException.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e1.getMessage() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DateTimeException/TestDateTimeException.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DateTimeException/TestDateTimeException.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e2.getMessage() != "m";
             ^
 Completed proof of TestDateTimeException.wrong_construct_String_Throwable() with prover !!!! - with warnings
 Completed proving methods in TestDateTimeException

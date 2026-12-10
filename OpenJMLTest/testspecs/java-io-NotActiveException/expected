@@ -15,19 +15,19 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-io-NotActiveException/TestNotActiveExce
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-io-NotActiveException/TestNotActiveException.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-io-NotActiveException/TestNotActiveException.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e1.getCause() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-io-NotActiveException/TestNotActiveException.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e1.getMessage() != null;
             ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-io-NotActiveException/TestNotActiveException.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e1.getCause() != null;
+            ^
 Completed proof of TestNotActiveException.wrong_construct_String() with prover !!!! - with warnings
 Starting proof of TestNotActiveException.wrong_construct_noargs() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-io-NotActiveException/TestNotActiveException.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
-        //@ check e0.getMessage() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-io-NotActiveException/TestNotActiveException.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check e0.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-io-NotActiveException/TestNotActiveException.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check e0.getMessage() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-io-NotActiveException/TestNotActiveException.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check !(!thrown & e0.getCause() == c2);

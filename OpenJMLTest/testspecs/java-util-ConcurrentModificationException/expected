@@ -12,31 +12,31 @@ Starting proof of TestConcurrentModificationException.construct_String_Throwable
 Feasibility check - at implicit return : OK
 Completed proof of TestConcurrentModificationException.construct_String_Throwable() with prover !!!! - no warnings
 Starting proof of TestConcurrentModificationException.wrong_construct_noargs() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
-        //@ check e0.getMessage() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check e0.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check e0.getMessage() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 Completed proof of TestConcurrentModificationException.wrong_construct_noargs() with prover !!!! - with warnings
 Starting proof of TestConcurrentModificationException.wrong_construct_String() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e0.getMessage() != "m";
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e0.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getMessage() != "m";
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e1.getMessage() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e1.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e1.getMessage() != null;
             ^
 Completed proof of TestConcurrentModificationException.wrong_construct_String() with prover !!!! - with warnings
 Starting proof of TestConcurrentModificationException.wrong_construct_Throwable() with prover !!!!
@@ -49,11 +49,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/Te
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check !(thrown & e0.getCause() == c);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check e1.getMessage() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e1.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check e1.getMessage() != null;
             ^
 Completed proof of TestConcurrentModificationException.wrong_construct_Throwable() with prover !!!! - with warnings
 Starting proof of TestConcurrentModificationException.wrong_construct_String_Throwable() with prover !!!!
@@ -69,14 +69,14 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/Te
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:121: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e1.getMessage() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e1.getCause() != c;
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e2.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getMessage() != "m";
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e2.getCause() != null;
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e1.getCause() != c;
             ^
 Completed proof of TestConcurrentModificationException.wrong_construct_String_Throwable() with prover !!!! - with warnings
 Completed proving methods in TestConcurrentModificationException

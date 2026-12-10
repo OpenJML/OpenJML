@@ -12,11 +12,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-io-SyncFailedException/TestSyncFailedEx
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-io-SyncFailedException/TestSyncFailedException.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-io-SyncFailedException/TestSyncFailedException.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e1.getCause() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-io-SyncFailedException/TestSyncFailedException.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e1.getMessage() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-io-SyncFailedException/TestSyncFailedException.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e1.getCause() != null;
             ^
 Completed proof of TestSyncFailedException.wrong_construct_String() with prover !!!! - with warnings
 Completed proving methods in TestSyncFailedException
