@@ -3,16 +3,16 @@ Starting proof of TestWriteAbortedException.construct_String_Exception() with pr
 Feasibility check - at implicit return : OK
 Completed proof of TestWriteAbortedException.construct_String_Exception() with prover !!!! - no warnings
 Starting proof of TestWriteAbortedException.wrong_construct_String_Exception() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-WriteAbortedException/TestWriteAbortedException.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Exception
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-WriteAbortedException/TestWriteAbortedException.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Exception
         //@ check e0.getCause() != x0;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-WriteAbortedException/TestWriteAbortedException.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Exception
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-WriteAbortedException/TestWriteAbortedException.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Exception
         //@ check !(thrown & e0.getCause() == x0);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-WriteAbortedException/TestWriteAbortedException.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Exception
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-WriteAbortedException/TestWriteAbortedException.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Exception
         //@ check e1.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-WriteAbortedException/TestWriteAbortedException.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Exception
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-WriteAbortedException/TestWriteAbortedException.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Exception
         //@ check !(thrown & e1.getCause() == null);
             ^
 Completed proof of TestWriteAbortedException.wrong_construct_String_Exception() with prover !!!! - with warnings

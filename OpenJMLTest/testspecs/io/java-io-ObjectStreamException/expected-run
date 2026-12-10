@@ -1,50 +1,50 @@
 OUT:
-testspecs/other/java-io-ObjectStreamException/TestObjectStreamException.java:47: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:47: verify: JML assertion is false
             //@ check this.getMessage() != message;
                 ^
-testspecs/other/java-io-ObjectStreamException/TestObjectStreamException.java:48: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:48: verify: JML assertion is false
             //@ check this.getCause() != null;
                 ^
-testspecs/other/java-io-ObjectStreamException/TestObjectStreamException.java:47: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:47: verify: JML assertion is false
             //@ check this.getMessage() != message;
                 ^
-testspecs/other/java-io-ObjectStreamException/TestObjectStreamException.java:48: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:48: verify: JML assertion is false
             //@ check this.getCause() != null;
                 ^
-testspecs/other/java-io-ObjectStreamException/TestObjectStreamException.java:53: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:53: verify: JML assertion is false
             //@ check this.getMessage() != message;
                 ^
-testspecs/other/java-io-ObjectStreamException/TestObjectStreamException.java:54: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:54: verify: JML assertion is false
             //@ check this.getCause() != cause;
                 ^
-testspecs/other/java-io-ObjectStreamException/TestObjectStreamException.java:53: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:53: verify: JML assertion is false
             //@ check this.getMessage() != message;
                 ^
-testspecs/other/java-io-ObjectStreamException/TestObjectStreamException.java:54: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:54: verify: JML assertion is false
             //@ check this.getCause() != cause;
                 ^
-testspecs/other/java-io-ObjectStreamException/TestObjectStreamException.java:53: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:53: verify: JML assertion is false
             //@ check this.getMessage() != message;
                 ^
-testspecs/other/java-io-ObjectStreamException/TestObjectStreamException.java:54: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:54: verify: JML assertion is false
             //@ check this.getCause() != cause;
                 ^
-testspecs/other/java-io-ObjectStreamException/TestObjectStreamException.java:59: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:59: verify: JML assertion is false
             //@ check this.getMessage() != null;
                 ^
-testspecs/other/java-io-ObjectStreamException/TestObjectStreamException.java:60: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:60: verify: JML assertion is false
             //@ check this.getCause() != null;
                 ^
-testspecs/other/java-io-ObjectStreamException/TestObjectStreamException.java:65: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:65: verify: JML assertion is false
             //@ check !((this.getMessage() == null) == (cause == null));
                 ^
-testspecs/other/java-io-ObjectStreamException/TestObjectStreamException.java:66: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:66: verify: JML assertion is false
             //@ check this.getCause() != cause;
                 ^
-testspecs/other/java-io-ObjectStreamException/TestObjectStreamException.java:65: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:65: verify: JML assertion is false
             //@ check !((this.getMessage() == null) == (cause == null));
                 ^
-testspecs/other/java-io-ObjectStreamException/TestObjectStreamException.java:66: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:66: verify: JML assertion is false
             //@ check this.getCause() != cause;
                 ^
 DONE
