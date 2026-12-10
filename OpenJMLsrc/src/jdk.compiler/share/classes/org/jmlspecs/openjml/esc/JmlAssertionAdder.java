@@ -24809,9 +24809,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     }
                 }
                 // The statements run inside 'label: try { ... } catch (Throwable)'. A return, break or continue that
-                // leaves the block checks its clause where it occurs, sets 'exit' and breaks to 'label';
-                // an exception that leaves it is checked in the catch (#867). 'exit' is an ordinary local, not a
-                // temporary, since it is assigned again
+                // leaves the block sets 'exit' to its position and breaks to 'label'; its clause is checked after the
+                // label, so after any finally blocks inside the block, as for a method's postconditions. An exception
+                // that leaves the block is checked in the catch (#867). 'exit' is an ordinary local, not a temporary,
+                // since it is assigned again
                 JCVariableDecl exitDecl = treeutils.makeVarDef(syms.intType, names.fromString("_JML__refiningExit_" + that.pos),
                         methodDecl.sym, treeutils.makeIntLiteral(that.pos, 0));
                 addStat(exitDecl);
@@ -24832,6 +24833,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 labeled.body = M.at(that).Block(0L, List.of(M.at(that).Try(body, List.of(refiningCatch(rx)), null)));
                 addStat(labeled);
                 continuation = Continuation.CONTINUE;
+                checkRefiningExits(rx);
                 for (var cs: sspecs.cases) {
                     check = pushBlock();
                     try {
@@ -24872,9 +24874,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         final JmlStatementSpec spec;
         final JmlSpecificationCase specCase; // the (only supported) spec case
         final JmlLabeledStatement label; // encloses the translated statements; abrupt exits break to it
-        final VarSymbol exitSym; // 0 until an abrupt exit
+        final VarSymbol exitSym; // 0, or the position of the jump that left the block
         final JmlMethodDecl method;
         final java.util.Set<JCTree> inside = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>()); // the trees of the statements
+        final java.util.List<Object[]> jumps = new java.util.ArrayList<>(); // {jump, clause kind, target} of each jump that leaves the block
 
         RefiningExit(JmlStatementSpec spec, JmlSpecificationCase specCase, JmlLabeledStatement label, VarSymbol exitSym) {
             this.spec = spec;
@@ -24930,17 +24933,33 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return list;
     }
 
-    /** Checks, at 'jump', the clause for leaving refining statement 'rx' by a return (kind returns) or a
-     * break or continue to 'target' (an absent clause is false), then leaves the translated block */
+    /** Leaves the translated block of refining statement 'rx' by a return (kind returns) or a break or continue
+     * to 'target', recording the jump (by its position) in the exit variable; the jump's clause is checked where
+     * the block is left, after any finally blocks inside it have run (checkRefiningExits) */
     protected void checkRefiningExit(RefiningExit rx, JCTree jump, IJmlClauseKind kind, JCTree target) {
-        JmlMethodClause cl = blockExitClause(rx.specCase, kind, target);
-        JCExpression pred = cl == null ? treeutils.falseLit : convertJML(((JmlMethodClauseExpr)cl).expression);
-        // without a clause, the associated declaration is the refining statement
-        addAssert(jump, Label.ABRUPT_POSTCONDITION, pred, cl != null ? cl : rx.spec, cl != null ? cl.source() : log.currentSourceFile());
-        addStat(treeutils.makeAssignStat(jump.pos, treeutils.makeIdent(jump.pos, rx.exitSym), treeutils.makeIntLiteral(jump.pos, 1)));
+        rx.jumps.add(new Object[]{jump, kind, target});
+        addStat(treeutils.makeAssignStat(jump.pos, treeutils.makeIdent(jump.pos, rx.exitSym), treeutils.makeIntLiteral(jump.pos, jump.pos)));
         JCBreak br = M.at(jump).Break(rx.label.label);
         br.target = rx.label;
         addStat(br);
+    }
+
+    /** Checks, where the block of 'rx' is left, the clause of the jump that left it (an absent clause is false);
+     * an error is reported at the jump */
+    protected void checkRefiningExits(RefiningExit rx) {
+        for (Object[] j: rx.jumps) {
+            JCTree jump = (JCTree)j[0];
+            JmlMethodClause cl = blockExitClause(rx.specCase, (IJmlClauseKind)j[1], (JCTree)j[2]);
+            ListBuffer<JCStatement> check = pushBlock();
+            try {
+                JCExpression pred = cl == null ? treeutils.falseLit : convertJML(((JmlMethodClauseExpr)cl).expression);
+                // without a clause, the associated declaration is the refining statement
+                addAssert(jump, Label.ABRUPT_POSTCONDITION, pred, cl != null ? cl : rx.spec, cl != null ? cl.source() : log.currentSourceFile());
+            } finally {
+                JCBlock b = popBlock(jump, check);
+                addStat(M.at(jump).If(treeutils.makeEquality(jump.pos, treeutils.makeIdent(jump.pos, rx.exitSym), treeutils.makeIntLiteral(jump.pos, jump.pos)), b, null));
+            }
+        }
     }
 
     /** The handler for an exception leaving the non-summary block of 'rx': an Exception must have the throws

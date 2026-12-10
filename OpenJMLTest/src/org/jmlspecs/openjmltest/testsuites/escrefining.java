@@ -139,27 +139,7 @@ public class escrefining extends EscBase {
 
     @Test
     public void testReturnsThroughFinally() {
-        // the returns predicate is evaluated at the return, before the finally block runs
-        helpEsc("tt.TestJava",
-                """
-                package tt;
-                public class TestJava {
-                  public static int k;
-                  //@ assignable k;
-                  public static void m(int i) {
-                    //@ refining
-                    //@   assignable k;
-                    //@   returns k == 1;
-                    { try { k = 1; if (i > 0) return; } finally { k = 2; } }
-                  }
-                }
-                """
-                );
-    }
-
-    @Test
-    public void testReturnsThroughFinallyFalse() {
-        // the finally block's assignment comes after the returns predicate is evaluated
+        // the returns predicate is evaluated where the block is left, after the finally block has run
         helpEsc("tt.TestJava",
                 """
                 package tt;
@@ -174,8 +154,53 @@ public class escrefining extends EscBase {
                   }
                 }
                 """
+                );
+    }
+
+    @Test
+    public void testReturnsThroughFinallyFalse() {
+        // k == 1 holds at the return, but not where the block is left, after the finally block
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  public static int k;
+                  //@ assignable k;
+                  public static void m(int i) {
+                    //@ refining
+                    //@   assignable k;
+                    //@   returns k == 1;
+                    { try { k = 1; if (i > 0) return; } finally { k = 2; } }
+                  }
+                }
+                """
                 ,"/tt/TestJava.java:9: verify: The prover cannot establish an assertion (AbruptPostcondition: /tt/TestJava.java:8:) in method m", 31
                 ,"/tt/TestJava.java:8: verify: Associated declaration: /tt/TestJava.java:9:", 11
+                );
+    }
+
+    @Test
+    public void testReturnsFinallySummary() {
+        // the method's postcondition relies on the returns clause, which must hold after the finally block;
+        // evaluated at the return instead, it would hold, and the summary would wrongly prove k == 1
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  public static int k;
+                  //@ assignable k;
+                  //@ ensures k == 1;
+                  public static void m(int i) {
+                    //@ refining
+                    //@   assignable k;
+                    //@   returns k == 1;
+                    //@   ensures false;
+                    { k = 1; try { if (i == i) return; } finally { k = 2; } }
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:11: verify: The prover cannot establish an assertion (AbruptPostcondition: /tt/TestJava.java:9:) in method m", 32
+                ,"/tt/TestJava.java:9: verify: Associated declaration: /tt/TestJava.java:11:", 11
                 );
     }
 
