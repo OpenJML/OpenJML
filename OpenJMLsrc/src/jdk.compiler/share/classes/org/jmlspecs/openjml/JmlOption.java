@@ -68,6 +68,22 @@ public class JmlOption {
         return true;
     }
     
+    /** Checks once, when the option is set, that its value is a non-negative number (an int if isInt);
+     * otherwise warns and restores the default (#1249) */
+    static boolean checkNumber(Context context, JmlOption opt, boolean isInt, String expected) {
+        JmlOptions options = JmlOptions.instance(context);
+        String val = options.get(opt.optionName());
+        try {
+            double d = isInt ? Integer.parseInt(val.trim()) : Double.parseDouble(val.trim());
+            if (!(d >= 0)) throw new NumberFormatException(); // also NaN
+            return true;
+        } catch (RuntimeException e) { // also a null value
+            clWarning(context, "Ignoring " + opt.optionName() + ", which expects " + expected + ": " + val);
+            options.put(opt.optionName(), opt.defaultValue().toString());
+            return false;
+        }
+    }
+
     // Do Not set cached fields in other classes in the check() methods of JmlOption instances, because that will cause premature 
     // instantiation of tool components (before all the options are processed). Instead, have setupOptions() call some initialization
     // method in those classes that need such initialization.
@@ -231,8 +247,16 @@ public class JmlOption {
     public static final JmlOption SPECS = new JmlOption("--specs-path",true,null,"Specifies the directory path to search for specification files",null);
     { map.put("-specspath",SPECS); }
     //public static final JmlOption NEWISPURE = new JmlOption("--new-is-pure",false,false,"Allows object allocation in pure expressions",null);
-    public static final JmlOption TIMEOUT = new JmlOption("--timeout",true,"300","Number of seconds to limit each individual solver query (default 300; 0 means no limit); a method's proof may make several queries, see --timeout-method",null);
-    public static final JmlOption TIMEOUT_METHOD = new JmlOption("--timeout-method",true,"0","Number of seconds to limit the solver's total time for each method's proof, over all of its queries including feasibility checks (default 0, no limit)",null);
+    public static final JmlOption TIMEOUT = new JmlOption("--timeout",true,"300","Number of seconds to limit each individual solver query (default 300; 0 means no limit); a method's proof may make several queries, see --timeout-method",null) {
+        public boolean check(Context context, boolean negate) {
+            return checkNumber(context, this, false, "a non-negative number");
+        }
+    };
+    public static final JmlOption TIMEOUT_METHOD = new JmlOption("--timeout-method",true,"0","Number of seconds to limit the solver's total time for each method's proof, over all of its queries including feasibility checks (default 0, no limit)",null) {
+        public boolean check(Context context, boolean negate) {
+            return checkNumber(context, this, false, "a non-negative number");
+        }
+    };
 
     public static final JmlOption SHOW_NOT_IMPLEMENTED = new JmlOption("--show-not-implemented",false,false,"When on (off by default), constructs not implemented for ESC or RAC are reported also when they are in library specifications, rather than only counted",null);
     { map.put("-showNotImplemented",SHOW_NOT_IMPLEMENTED); }
@@ -516,7 +540,11 @@ public class JmlOption {
     { map.put("-checkFeasibility",FEASIBILITY); }
 //    public static final JmlOption BENCHMARKS = new JmlOption("--benchmarks",true,null,"ESC: Collects solver communications",null);
     public static final JmlOption QUANTS_FOR_TYPES = new JmlOption("--typeQuants",true,"auto","ESC: Introduces quantified assertions for type variables (true, false, or auto)",null);
-    public static final JmlOption SEED = new JmlOption("--solver-seed",true,"0","ESC: Seed to initialize solver's random number generation",null);
+    public static final JmlOption SEED = new JmlOption("--solver-seed",true,"0","ESC: Seed to initialize solver's random number generation",null) {
+        public boolean check(Context context, boolean negate) {
+            return checkNumber(context, this, true, "a non-negative integer");
+        }
+    };
 //    public static final JmlOption MODEL_FIELD_NO_REP = new JmlOption("-modelFieldNoRep",true,"zero","RAC action when a model field has no represents clause (zero,ignore,warn)",null);
 
     public static final JmlOption RAC_SHOW_SOURCE = new JmlOption("--rac-show-source",true,"source","RAC: Error messages will include source information (none,line,source)",null) {

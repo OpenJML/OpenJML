@@ -964,6 +964,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			axiomsAdded.clear();
 		}
 		JCIdent savedExplicitThisId = this.explicitThisId;
+		List<JCExpression> savedHeldLocks = this.heldLocks;
+		JCIdent savedEntryLockset = this.entryLockset;
 		Integer savedThisAllocValue = this.thisAllocValue;
 		this.thisAllocValue = null;
 		JCExpression savedThisExpr = this.currentEnv.currentReceiver;
@@ -1135,6 +1137,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             // formal declarations
             if (esc && !boogie)
                 addFormals(initialStatements);
+            heldLocks = esc ? List.nil() : null;
+            entryLockset = null;
 
 			// Declare the result of the method or constructor
 
@@ -1227,6 +1231,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			lp.allocCounter = 0;
 			lp.heap = saveState();
 			lp.name = attr.preLabel;
+			lp.heldLocks = heldLocks;
 			lp.labelEnv = currentEnv.newEnvCopy();
 			lp.labelEnv.stateLabel = lp.name;
 			labelPropertiesStore.put(attr.preLabel, lp);
@@ -1375,9 +1380,17 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             // Exceptions allowed by signals_only are thrown only from within the try statement (#1056)
             activeExceptions = bodyActiveExceptions;
             addStat(comment(methodDecl, "Method Body", null));
+            List<JCExpression> entryHeldLocks = heldLocks;
 
 			if (methodDecl.body != null) {
 				continuation = Continuation.CONTINUE;
+				// The body of a synchronized method holds the lock of its receiver or class (#117)
+				if (esc && (methodDecl.mods.flags & Flags.SYNCHRONIZED) != 0) {
+					JCExpression lock = utils.isJMLStatic(methodDecl.sym)
+							? convertJML(treeutils.makeDotClass(methodDecl.pos, classDecl.type))
+							: currentEnv.currentReceiver;
+					heldLocks = heldLocks.append(lock);
+				}
 		        if (feasibilityContains(Strings.feas_preOnly) && !feasibilityContains("debug")) {
 					JCStatement s = M.at(methodDecl).JmlStatementExpr(ReachableStatement.haltID,
 							ReachableStatement.haltClause, Label.IMPLICIT_ASSUME, null);
@@ -1402,6 +1415,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					JCStatement s = iter.next();
 					convert(s);
 				} // TODO: Warn if continuation is EXIT and there are remaining statements?
+				heldLocks = entryHeldLocks;
 				if (bodilessSpecCheck) havocBodilessFrame();
 				if (isClinit(methodDecl) && continuation == Continuation.CONTINUE) addStaticInitializationEnd();
 
@@ -1540,6 +1554,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			this.classDecl = prevClass;
 			this.initialStatements = prevStats;
 			this.explicitThisId = savedExplicitThisId;
+			this.heldLocks = savedHeldLocks;
+			this.entryLockset = savedEntryLockset;
 			this.thisAllocValue = savedThisAllocValue;
 			//this.currentEnv.currentReceiver = savedThisExpr;
 			this.resultSym = savedResultSym;
@@ -4152,7 +4168,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									ListBuffer<JCStatement> ch = pushBlock();
 									try {
 										addTraceableComment(tt.expression, clause.toString());
-										JCExpression e = convertJML(tt.expression);
+										JCExpression e;
+										locksetUnsupported++;
+										try {
+											e = convertJML(tt.expression);
+										} finally {
+											locksetUnsupported--;
+										}
 										if (assume)
 											addAssume(pos, Label.CONSTRAINT, e, cpos, clause.sourcefile);
 										else
@@ -4265,6 +4287,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 
 	public void addRepresentsAxioms(TypeSymbol clsym, Symbol varsym, JCTree that, JCExpression translatedSelector) {
+		locksetUnsupported++;
+		try {
+			addRepresentsAxioms1(clsym, varsym, that, translatedSelector);
+		} catch (JmlNotImplementedException e) {
+			// The model field is then unconstrained, which is sound (#117)
+			notImplemented("represents clause containing ", e);
+		} finally {
+			locksetUnsupported--;
+		}
+	}
+
+	protected void addRepresentsAxioms1(TypeSymbol clsym, Symbol varsym, JCTree that, JCExpression translatedSelector) {
         var check = pushBlock();
 		addStat(comment(that, "Add represents translations for " + varsym + " " + currentEnv.stateLabel + " " + that, null));
 		reps.add(0, varsym); // FIXME - as varsym can have different representations in different derived
@@ -7634,6 +7668,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		HeapInfo heap;
 		JmlLabeledStatement labeledStatement;
 		TranslationEnv labelEnv;
+		/** The locks held at the label beyond those held on entry (#117) */
+		List<JCExpression> heldLocks;
 		public Name name;
 		public ListBuffer<JCStatement> extraStats() {
 			return labeledStatement.extraStatements;
@@ -7687,6 +7723,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		lp.name = labelName;
 		lp.heap = saveState();
 		lp.allocCounter = allocCounter;
+		lp.heldLocks = heldLocks;
 		lp.labelEnv = currentEnv.newEnvCopy();
 		lp.labelEnv.stateLabel = labelName;
 		return lp;
@@ -8610,9 +8647,117 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			addJavaCheck(that.lock, e, Label.POSSIBLY_NULL_VALUE, Label.POSSIBLY_NULL_VALUE,
 					"java.lang.NullPointerException");
 		}
-		JCBlock block = convertBlock(that.body);
+		List<JCExpression> savedHeldLocks = heldLocks;
+		if (esc && heldLocks != null) {
+			// The value of the lock at entry, as a field may be assigned in the block
+			if (!(lock instanceof JCIdent)) lock = newTemp(lock);
+			heldLocks = heldLocks.append(lock);
+		}
+		JCBlock block;
+		try {
+			block = convertBlock(that.body);
+		} finally {
+			heldLocks = savedHeldLocks;
+		}
 		result = addStat(M.at(that).Synchronized(lock, block).setType(that.type));
 		// FIXME - need to add concurrency checks
+	}
+
+	/** \max(set) (#117): an uninterpreted function of set, which is null if set is empty and the greatest
+	 * element of set under <#= if it has one; otherwise its value is unspecified. Assumes
+	 * set.isEmpty() ==> m == null and (\forall Object g; greatest(g); m == g), where greatest(g) is
+	 * set.contains(g) && (\forall Object o; set.contains(o); o <#= g). */
+	protected JCIdent translateLockMax(DiagnosticPosition pos, JCExpression set) {
+		JmlMethodInvocation max = M.at(pos).JmlMethodInvocation(bsmaxKind, List.of(copy(set)));
+		max.kind = bsmaxKind;
+		max.type = syms.objectType;
+		JCIdent m = newTemp(max);
+		MethodSymbol isEmpty = getMethod(attr.locksetType(), names.fromString("isEmpty"));
+		JCMethodInvocation empty = treeutils.makeMethodInvocation(pos, copy(set), isEmpty);
+		empty.type = syms.booleanType;
+		JCExpression a1 = treeutils.makeImplies(pos, empty, treeutils.makeEqNull(pos.getPreferredPosition(), copy(m)));
+		JCVariableDecl g = newTempDecl(pos, syms.objectType);
+		JCIdent gid = treeutils.makeIdent(pos, g.sym);
+		JmlQuantifiedExpr a2 = M.at(pos).JmlQuantifiedExpr(qforallKind, List.of(g), greatestLock(pos, set, gid),
+				treeutils.makeEqObject(pos.getPreferredPosition(), copy(m), copy(gid)));
+		a2.type = syms.booleanType;
+		addAssume(pos, Label.IMPLICIT_ASSUME, convertJML(a1));
+		addAssume(pos, Label.IMPLICIT_ASSUME, convertJML(a2));
+		return copy(m);
+	}
+
+	/** set.contains(g) && (\forall Object o; set.contains(o); o <#= g), untranslated (#117) */
+	protected JCExpression greatestLock(DiagnosticPosition pos, JCExpression set, JCIdent g) {
+		JCVariableDecl o = newTempDecl(pos, syms.objectType);
+		JCIdent oid = treeutils.makeIdent(pos, o.sym);
+		JmlBinary le = M.at(pos).JmlBinary(lockleKind, copy(oid), copy(g));
+		le.type = syms.booleanType;
+		JmlQuantifiedExpr all = M.at(pos).JmlQuantifiedExpr(qforallKind, List.of(o), setContains(pos, set, oid), le);
+		all.type = syms.booleanType;
+		return treeutils.makeAnd(pos, setContains(pos, set, g), all);
+	}
+
+	/** set.contains(e) for a \set<Object>, untranslated (#117) */
+	protected JCExpression setContains(DiagnosticPosition pos, JCExpression set, JCExpression e) {
+		MethodSymbol contains = getMethod(attr.locksetType(), names.fromString("contains"));
+		JCMethodInvocation call = treeutils.makeMethodInvocation(pos, copy(set), contains, copy(e));
+		call.type = syms.booleanType;
+		return call;
+	}
+
+	/** Greater than 0 where \lockset has no defined meaning (#117, #1308): it is a mutable global value
+	 * outside the heap, so it is supported only in method specifications and in the statements of a method
+	 * body, not in method or class axioms, invariants, constraints or represents clauses */
+	protected int locksetUnsupported = 0;
+
+	/** The callee whose specifications are being translated at a call site, if any (#117) */
+	protected MethodSymbol locksetCallee = null;
+
+	/** Whether \lockset may be translated here (#117). Not in the specifications of a pure callee: a pure
+	 * method is a function of its arguments and the heap, and \lockset is neither. */
+	protected boolean locksetSupported() {
+		if (locksetUnsupported != 0 || addingAxioms) return false;
+		return locksetCallee == null || !specs.isEffectivelySpecPureMethod(locksetCallee);
+	}
+
+	/** Whether e is \lockset */
+	protected boolean isLockset(JCExpression e) {
+		return e instanceof JmlSingleton js && js.kind == locksetKind;
+	}
+
+	/** For RAC, \lockset.contains(lock) as lock != null && Thread.holdsLock(lock), translated (#117) */
+	protected JCExpression racHoldsLock(DiagnosticPosition pos, JCExpression lock) {
+		Type thread = attr.createClass("java.lang.Thread").type;
+		MethodSymbol holdsLock = getMethod(thread, names.fromString("holdsLock"));
+		JCMethodInvocation call = treeutils.makeMethodInvocation(pos, treeutils.makeType(pos.getPreferredPosition(), thread),
+				holdsLock, copy(lock));
+		call.type = syms.booleanType;
+		return convertExpr(treeutils.makeAnd(pos, treeutils.makeNotNull(pos.getPreferredPosition(), copy(lock)), call));
+	}
+
+	/** The locks (translated) of the enclosing synchronized blocks and method, outermost first; null where
+	 * \lockset is not modeled (#117). \lockset is entryLockset with these added. */
+	protected List<JCExpression> heldLocks = null;
+
+	/** The value of \lockset on entry to the method, unconstrained; declared when first used (#117) */
+	protected JCIdent entryLockset = null;
+
+	/** The value of \lockset with the given held locks, translated (#117) */
+	protected JCExpression locksetValue(DiagnosticPosition pos, List<JCExpression> locks) {
+		Type t = attr.locksetType();
+		if (entryLockset == null) {
+			JCVariableDecl d = newTempDecl(methodDecl, t);
+			initialStatements.prepend(d);
+			entryLockset = treeutils.makeIdent(methodDecl, d.sym);
+		}
+		JCExpression v = copy(entryLockset);
+		if (locks.isEmpty()) return v;
+		MethodSymbol add = getMethod(t, names.fromString("add"));
+		for (JCExpression lock : locks) {
+			v = treeutils.makeMethodInvocation(pos, v, add, copy(lock));
+			v.type = t;
+		}
+		return convertJML(v);
 	}
 
 	protected Name closeName;
@@ -10759,6 +10904,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	// FIXME - needs work
 	protected void visitApply1(JCMethodInvocation that) {
+		if (rac && that.args.size() == 1 && that.meth instanceof JCFieldAccess fa && isLockset(fa.selected)
+				&& fa.name.toString().equals("contains") && locksetSupported()) {
+			result = eresult = racHoldsLock(that, that.args.head);
+			return;
+		}
 //        JCExpression savedCondition = condition;
 //        try {
 //        condition = treeutils.trueLit;
@@ -11245,9 +11395,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		currentInvariantClause = clause;
 		currentInvariantCall = null;
 		JavaFileObject prevSource = clause.source() == null ? null : log.useSource(clause.source());
+		locksetUnsupported++;
 		try {
 			return conv.get();
 		} finally {
+			locksetUnsupported--;
 			if (clause.source() != null) log.useSource(prevSource);
 			currentInvariantClause = savedClause;
 			currentInvariantCall = savedCall;
@@ -11513,6 +11665,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
     /** Helper method to do the work of visitApply and visitNewObject */
     protected void applyHelper(JCExpression that) {
+        MethodSymbol savedCallee = locksetCallee;
+        try {
+            applyHelper1(that);
+        } finally {
+            locksetCallee = savedCallee;
+        }
+    }
+
+    protected void applyHelper1(JCExpression that) {
         boolean print = Utils.debug("trans");// || that.toString().contains("Double.valueOf(d2)");
         boolean printb = print;
         //print |= that.toString().contains("cops.id");
@@ -12957,6 +13118,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             // Each spec case's reads, for its frame (#896); a case reading \everything has no entry
             var readsByCase = new java.util.HashMap<JmlSpecificationCase, java.util.List<StoreRefGroup>>();
             TranslationEnv calleeEnv = new TranslationEnv(newThisId,null,allocCounter,calleeMethodSym);
+            locksetCallee = calleeMethodSym; // the callee's specifications follow (#117)
             calleeEnv.stateLabel = calllabel;
             currentEnv = currentEnv.pushEnvCopy(calleeEnv);
 			try {
@@ -18653,6 +18815,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	@Override
 	public void visitIndexed(JCArrayAccess that) {
 	    boolean print = false; // that.toString().contains("s[0]");
+		if (rac && isLockset(that.indexed) && locksetSupported()) {
+			result = eresult = racHoldsLock(that, that.index);
+			return;
+		}
 	    var ntype = rac ? that.type : convertType(that.type);
         if (that.indexed.type.tsym == ARRAY.tsym) {
             result = eresult = convertExpr(makeMethodInvocation(that, that.indexed, "getUnchecked", that.index));
@@ -19972,7 +20138,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		try {
 			JCExpression lhs = convertExpr(that.lhs);
 			if (that.op != subtypeofKind && that.op != jsubtypeofKind && that.op != subtypeofeqKind
-					&& that.op != jsubtypeofeqKind) {
+					&& that.op != jsubtypeofeqKind && that.op != lockltKind && that.op != lockleKind) {
 				lhs = addImplicitConversion(that.lhs, syms.booleanType, lhs);
 			}
 			JCExpression rhs, t;
@@ -20180,10 +20346,25 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				break;
 			}
 			case lockltID:
-			case lockleID:
-				notImplemented(that, "Lock ordering operations");
-				throw new JmlNotImplementedException(that, "Lock ordering operations");
-			// FIXME - need <# <#= operators
+			case lockleID: {
+				if (rac) {
+					notImplemented(that, "Lock ordering operations");
+					throw new JmlNotImplementedException(that, "Lock ordering operations");
+				}
+				// An uninterpreted strict partial order on non-null references (#117)
+				rhs = convertExpr(that.rhs);
+				if (translatingJML) {
+					addJavaCheck(that.lhs, treeutils.makeNotNull(that.lhs.pos, lhs), Label.POSSIBLY_NULL_VALUE,
+							Label.UNDEFINED_NULL_LOCK_ORDER, "java.lang.NullPointerException");
+					addJavaCheck(that.rhs, treeutils.makeNotNull(that.rhs.pos, rhs), Label.POSSIBLY_NULL_VALUE,
+							Label.UNDEFINED_NULL_LOCK_ORDER, "java.lang.NullPointerException");
+				}
+				JmlMethodInvocation c = M.at(that).JmlMethodInvocation(that.op, List.of(lhs, rhs));
+				c.kind = that.op;
+				c.type = syms.booleanType;
+				eresult = splitExpressions ? newTemp(c) : c;
+				break;
+			}
 
 			default:
 				error(that, "Unexpected token in JmlAssertionAdder.visitJmlBinary: " + that.op);
@@ -22923,7 +23104,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				break;
 			}
 
-			case bsmaxID:
+			case bsmaxID: {
+				if (rac) throw new JmlNotImplementedException(that, that.kind.keyword());
+				result = eresult = translateLockMax(that, convertExpr(that.args.get(0)));
+				break;
+			}
+
 			case reachID:
 			case spaceID:
 			case workingspaceID:
@@ -24416,6 +24602,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	// OK
 	@Override
 	public void visitJmlSingleton(JmlSingleton that) {
+		if (that.kind == locksetKind) {
+			if (!locksetSupported()) throw new JmlNotImplementedException(that, locksetID);
+			// The value at the state label, if any, else the current value (#117)
+			LabelProperties lp = currentEnv.stateLabel == null ? null : labelPropertiesStore.get(currentEnv.stateLabel);
+			List<JCExpression> locks = lp != null && lp.heldLocks != null ? lp.heldLocks : heldLocks;
+			if (locks == null) throw new JmlNotImplementedException(that, locksetID);
+			result = eresult = locksetValue(that, locks);
+			return;
+		}
 		if (!translatingJML) {
 			error(that, "Unexpected call of JmlAssertionAdder.visitJmlSingleton: " + that);
 			return;
@@ -24471,9 +24666,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			} else {
 				eresult = M.at(that.pos).Ident((VarSymbol) that.info);
 			}
-
-//            case BSLOCKSET:
-//            case BSSAME:
 
 		} else if (k == nothingKind || k == everythingKind) {
 			eresult = that;
@@ -27037,6 +27229,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	// ListBuffer<JCStatement> savedForAxioms = null;
 	protected JCBlock addMethodAxioms(DiagnosticPosition callLocation, MethodSymbol msym,
 			java.util.List<Pair<MethodSymbol, Type>> overridden, Type receiverType, Type returnType) {
+		locksetUnsupported++;
+		try {
+			return addMethodAxioms1(callLocation, msym, overridden, receiverType, returnType);
+		} finally {
+			locksetUnsupported--;
+		}
+	}
+
+	protected JCBlock addMethodAxioms1(DiagnosticPosition callLocation, MethodSymbol msym,
+			java.util.List<Pair<MethodSymbol, Type>> overridden, Type receiverType, Type returnType) {
 		int hc = currentEnv.stateLabel == null ? currentHeap.heapID : labelPropertiesStore.get(currentEnv.stateLabel).heap.heapID;
 //		 if (utils.debug() || true) System.out.println("ADDMETHODAXIOMS "+
 //		 " " + hc + " " + + currentHeap.heapID + " " + heapCountForAxioms + " " + msym + " " +
@@ -27425,6 +27627,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					//if (msym.toString().contains("empty")) System.out.println("METHOD AXIOM " + msym + " " + e);
 				}
 			}
+		} catch (JmlNotImplementedException e) {
+			// The axioms built so far are kept; the rest are omitted, which is sound (#117)
+			notImplemented("method axioms for " + msym + " containing ", e);
 		} catch (Exception e) { // FIXME - intentional aborts should be passed alont
 			utils.unexpectedException(e, "ADD METHOD AXIOMS");
 		} finally {

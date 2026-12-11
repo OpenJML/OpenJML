@@ -1,0 +1,18 @@
+OUT:
+test/gitbug117_rac/A.java:14: verify: JML precondition is false
+            notHeld(lock); // precondition fails
+                   ^
+test/gitbug117_rac/A.java:6: verify: Associated declaration: test/gitbug117_rac/A.java:14:
+    void notHeld(Object o) {}
+         ^
+test/gitbug117_rac/A.java:5: verify: JML precondition is false
+    //@ requires !\lockset.contains(o);
+        ^
+test/gitbug117_rac/A.java:16: verify: JML assertion is false
+        //@ assert \lockset.contains(lock); // fails
+            ^
+block done
+method done
+END
+
+ERR:

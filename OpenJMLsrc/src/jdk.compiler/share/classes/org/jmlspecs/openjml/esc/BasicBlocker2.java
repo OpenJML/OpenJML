@@ -1117,7 +1117,10 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
                     // FIXME - what is result?
                     break;
                 }
-                case sameID: {
+                case sameID:
+                case Operators.lockltID: // lock order (#117)
+                case Operators.lockleID:
+                case bsmaxID: {
                     scanList(that.args);
                     result = that;
                     break;                        

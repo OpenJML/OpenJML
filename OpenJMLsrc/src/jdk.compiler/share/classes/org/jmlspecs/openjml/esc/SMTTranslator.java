@@ -246,6 +246,15 @@ public class SMTTranslator extends JmlTreeScanner {
 
     /** Whether cdivq and cmodq have been declared in the current script */
     boolean cdivqDeclared = false;
+
+    /** The SMT predicate for the lock order <# (#117) */
+    public static final String LOCKLT = "_JML_lockLT";
+    /** Whether LOCKLT has been declared in this script */
+    boolean lockOrderDeclared = false;
+    /** The SMT function for \max (#117) */
+    public static final String LOCKMAX = "_JML_lockMax";
+    /** Whether LOCKMAX has been declared in this script */
+    boolean lockMaxDeclared = false;
     /** Whether the bit-pattern functions of Float32 (index 0) and Float64 (index 1) are declared in this script */
     boolean[] fpBitsDeclared = new boolean[2];
     /** The number of occurrences of the bit-pattern functions in this script (see fpBits) */
@@ -959,6 +968,7 @@ public class SMTTranslator extends JmlTreeScanner {
         startCommands = new LinkedList<ICommand>();
         commands = new LinkedList<ICommand>();
         cdivqDeclared = cmodqDeclared = false;
+        lockOrderDeclared = lockMaxDeclared = false;
         fpBitsDeclared[0] = fpBitsDeclared[1] = false;
         fpBitsCount = 0;
         groundDivMods.clear();
@@ -2195,6 +2205,17 @@ public class SMTTranslator extends JmlTreeScanner {
         return F.fcn(F.symbol(name), args);
     }
 
+    /** Declares LOCKLT, an uninterpreted strict partial order on references (#117) */
+    protected void declareLockOrder() {
+        if (lockOrderDeclared) return;
+        lockOrderDeclared = true;
+        String lt = LOCKLT;
+        startCommands.add(command(smt, "(declare-fun " + lt + " (REF REF) Bool)"));
+        startCommands.add(command(smt, "(assert (forall ((a REF)) (! (not (" + lt + " a a)) :pattern ((" + lt + " a a)))))"));
+        startCommands.add(command(smt, "(assert (forall ((a REF) (b REF) (c REF)) (! (=> (and (" + lt + " a b) (" + lt + " b c)) (" + lt
+                + " a c)) :pattern ((" + lt + " a b) (" + lt + " b c)))))"));
+    }
+
     /** A quantifier body that uses cdivq or cmodq can be instantiated only from ground cdivq or cmodq
      * terms, but / and % outside quantifiers are translated directly (for instance n % 2, needed to
      * instantiate (\\forall int k; 2 <= k < n; n % k != 0) with k == 2). So when the script uses
@@ -2541,6 +2562,25 @@ public class SMTTranslator extends JmlTreeScanner {
      */
     @Override
     public void visitJmlMethodInvocation(JmlMethodInvocation that) {
+        if (that.kind == lockltKind || that.kind == lockleKind) {
+            // a <#= b is a <# b || a == b (#117)
+            declareLockOrder();
+            IExpr a = convertExpr(that.args.get(0));
+            IExpr b = convertExpr(that.args.get(1));
+            IExpr lt = F.fcn(F.symbol(LOCKLT), a, b);
+            result = that.kind == lockltKind ? lt : F.fcn(orSym, F.fcn(eqSym, a, b), lt);
+            return;
+        }
+        if (that.kind == bsmaxKind) {
+            // An uninterpreted function of the set; JmlAssertionAdder assumes its properties (#117)
+            if (!lockMaxDeclared) {
+                lockMaxDeclared = true;
+                startCommands.add(new C_declare_fun(F.symbol(LOCKMAX),
+                        Arrays.asList(new ISort[]{convertSort(that.args.get(0).type)}), refSort));
+            }
+            result = F.fcn(F.symbol(LOCKMAX), convertExpr(that.args.get(0)));
+            return;
+        }
         if (that.kind == typelcKind) {
             Type t = that.args.get(0).type;
             addType(t);

@@ -880,4 +880,10 @@ public class racfiles extends RacBase {
     public void gitbug1066() {
         helpRac("test/gitbug1066/A.java", "test/gitbug1066", "A");
     }
+
+    // \lockset.contains and \lockset[] are checked with Thread.holdsLock (#117)
+    @Test
+    public void gitbug117_rac() {
+        helpRac("test/gitbug117_rac/A.java", "test/gitbug117_rac", "A");
+    }
 }
