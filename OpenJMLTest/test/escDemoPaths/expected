@@ -69,7 +69,7 @@ TRACE of Paths.lotsOfPaths(int)
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:43: 	throw new Exception();
 			VALUE: new Exception()	 === REF!val!45
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:43: 	Precondition assertion for new Exception(): always true
-			VALUE: new Exception()	 === REF!val!45
+			VALUE: _$CPRE__1	 === true
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	Exception caught
 				 = null
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	PossiblyNullDeReference assertion: _JML__tmp`127 != null
@@ -116,7 +116,7 @@ TRACE of Paths.lotsOfPaths(int)
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:43: 	throw new Exception();
 			VALUE: new Exception()	 === REF!val!45
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:43: 	Precondition assertion for new Exception(): always true
-			VALUE: new Exception()	 === REF!val!45
+			VALUE: _$CPRE__1	 === true
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	Exception caught
 				 = null
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	PossiblyNullDeReference assertion: _JML__tmp`127 != null
@@ -158,7 +158,7 @@ TRACE of Paths.lotsOfPaths(int)
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:43: 	throw new Exception();
 			VALUE: new Exception()	 === REF!val!45
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:43: 	Precondition assertion for new Exception(): always true
-			VALUE: new Exception()	 === REF!val!45
+			VALUE: _$CPRE__1	 === true
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	Exception caught
 				 = null
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	PossiblyNullDeReference assertion: _JML__tmp`127 != null
@@ -194,7 +194,7 @@ TRACE of Paths.testConstant(java.lang.@org.jmlspecs.annotation.Nullable Object)
 			VALUE: new RuntimeException()	 === REF!val!19
 			VALUE: o = new RuntimeException()	 === REF!val!19
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:60: 	Precondition assertion for new RuntimeException(): always true
-			VALUE: new RuntimeException()	 === REF!val!19
+			VALUE: _$CPRE__1	 === true
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:61: 	assert Assert \typeof(o) <: \type(Exception);
 			VALUE: o	 === REF!val!19
 			VALUE: \typeof(o)	 === |`JMLTypeSort!val!4|

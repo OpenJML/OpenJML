@@ -20,6 +20,7 @@ test/escTrace6/trace.java:11: 	k = 1
 			VALUE: k = 1	 === 1
 test/escTrace6/trace.java:12: 	mm()
 test/escTrace6/trace.java:12: 	Precondition assertion for trace.mm(): always true
+			VALUE: _$CPRE__1	 === true
 test/escTrace6/trace.java:5: 	Assignable assertion: _JML__tmp`7 || false
 test/escTrace6/trace.java:12: 	Exception thrown by mm()
 			VALUE: `exceptionCall	 === REF!val!7
@@ -48,6 +49,7 @@ test/escTrace6/trace.java:11: 	k = 1
 			VALUE: k = 1	 === 1
 test/escTrace6/trace.java:12: 	mm()
 test/escTrace6/trace.java:12: 	Precondition assertion for trace.mm(): always true
+			VALUE: _$CPRE__1	 === true
 test/escTrace6/trace.java:5: 	Assignable assertion: _JML__tmp`7 || false
 test/escTrace6/trace.java:12: Invalid assertion (Assignable)
 test/escTrace6/trace.java:8: Associated location
@@ -70,6 +72,7 @@ test/escTrace6/trace.java:23: 	k = 1
 			VALUE: k = 1	 === 1
 test/escTrace6/trace.java:24: 	mm()
 test/escTrace6/trace.java:24: 	Precondition assertion for trace.mm(): always true
+			VALUE: _$CPRE__1	 === true
 test/escTrace6/trace.java:5: 	Assignable assertion: _JML__tmp`7 || false
 test/escTrace6/trace.java:24: Invalid assertion (Assignable)
 test/escTrace6/trace.java:18: Associated location
@@ -90,13 +93,14 @@ test/escTrace6/trace.java:23: 	k = 1
 			VALUE: k = 1	 === 1
 test/escTrace6/trace.java:24: 	mm()
 test/escTrace6/trace.java:24: 	Precondition assertion for trace.mm(): always true
+			VALUE: _$CPRE__1	 === true
 test/escTrace6/trace.java:5: 	Assignable assertion: _JML__tmp`7 || false
 test/escTrace6/trace.java:24: 	Exception thrown by mm()
 			VALUE: `exceptionCall	 === REF!val!7
 test/escTrace6/trace.java:20: 	Terminated with exception
 			VALUE: `exception	 === REF!val!7
 test/escTrace6/trace.java:20: 	signals (Exception e) k == 1; 
-			VALUE: k	 === 2
+			VALUE: k	 === 0
 			VALUE: 1	 === 1
 			VALUE: k == 1	 === false
 test/escTrace6/trace.java:20: 	ExceptionalPostcondition assertion: !true || _JML__tmp`13
@@ -121,6 +125,7 @@ test/escTrace6/trace.java:36: 	k = 1
 			VALUE: k = 1	 === 1
 test/escTrace6/trace.java:37: 	mm()
 test/escTrace6/trace.java:37: 	Precondition assertion for trace.mm(): always true
+			VALUE: _$CPRE__1	 === true
 test/escTrace6/trace.java:5: 	Assignable assertion: _JML__tmp`7 || false
 test/escTrace6/trace.java:37: Invalid assertion (Assignable)
 test/escTrace6/trace.java:30: Associated location
@@ -141,6 +146,7 @@ test/escTrace6/trace.java:36: 	k = 1
 			VALUE: k = 1	 === 1
 test/escTrace6/trace.java:37: 	mm()
 test/escTrace6/trace.java:37: 	Precondition assertion for trace.mm(): always true
+			VALUE: _$CPRE__1	 === true
 test/escTrace6/trace.java:5: 	Assignable assertion: _JML__tmp`7 || false
 test/escTrace6/trace.java:37: 	Exception thrown by mm()
 			VALUE: `exceptionCall	 === REF!val!43

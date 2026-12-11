@@ -2508,6 +2508,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 *  addAssertZ consumes it (#1066) */
 	protected /*@ nullable */ JCExpression racFailureDetail = null;
 
+	/** For traces: text appended to the trace comment of the next assertion, or null; addAssertZ consumes it (#505) */
+	protected /*@ nullable */ String traceNote = null;
+
 	/** The RAC report line for the given message key at codepos in the current source */
 	protected String racMessage(DiagnosticPosition codepos, String key, Object... args) {
 		JCDiagnostic diag = JCDiagnostic.Factory.instance(context).create(JCDiagnostic.DiagnosticType.WARNING,
@@ -2571,6 +2574,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 		JCExpression racDetail = racFailureDetail;
 		racFailureDetail = null;
+		String note = traceNote;
+		traceNote = null;
 		boolean isTrue = treeutils.isTrueLit(translatedExpr);
 		boolean isFalse = treeutils.isFalseLit(translatedExpr);
 		if (isTrue)
@@ -2636,8 +2641,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							&& codepos instanceof JCExpression;
 					// The trace cites the call, else the checked expression (e.g. the clause), else the check
 					DiagnosticPosition cite = callPre || translatedExpr.pos <= 0 ? codepos : translatedExpr;
-					JmlStatementExpr c = comment(cite, callPre ? label + " assertion for " + codepos
-							: label + " assertion: " + translatedExpr.toString(), primarySource);
+					JmlStatementExpr c = comment(cite, (callPre ? label + " assertion for " + codepos
+							: label + " assertion: " + translatedExpr.toString()) + (note == null ? "" : note), primarySource);
 					pathMap.put(translatedExpr, c);
 					addStat(c);
 				}
@@ -12858,15 +12863,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// clauseToReference is null if the precondition is just a true literal // FIXME
 				// - this is confusing if there is more than one clause in one spec case
 				if (anyVisibleSpecCases) {
-					// A literally true precondition gets no temp, so addAssert omits its check; the trace says so instead (#505)
-					if (esc && treeutils.isTrueLit(combinedPrecondition)) {
-						JmlStatementExpr c = (JmlStatementExpr) traceableComment(that, that,
-								Label.PRECONDITION + " assertion for " + that + ": always true", null);
-						c.sourcefile = callSource;
-						addStat(c);
-					}
 					ListBuffer<JCStatement> check3 = pushBlock();
-					if (splitExpressions && !treeutils.isTrueLit(combinedPrecondition)) {
+					boolean alwaysTrue = treeutils.isTrueLit(combinedPrecondition);
+					if (splitExpressions) {
 						String nm = "_$CPRE__" + preconditionDetailLocal;
 						cpreLabels.clauses.put(nm, log.currentSourceFile()); // methodDecl might be null, so no methodDecl.sourcefile
 						JCExpression temp = newTemp(combinedPrecondition.pos, nm, combinedPrecondition);
@@ -12904,6 +12903,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						}
 						//var prev = log.useSource(loc != null ? loc.source() : methodDecl != null ? methodDecl.sourcefile : classDecl.sourcefile);
 						//if (loc != null) System.out.println("ADDASSERT " + loc + " " + loc.source());
+						if (alwaysTrue) traceNote = ": always true";
 						JCStatement stat = loc != null
 								? addAssert(that, translatingJML ? Label.UNDEFINED_PRECONDITION : Label.PRECONDITION,
 										combinedPrecondition, (DiagnosticPosition) loc, loc.source())
