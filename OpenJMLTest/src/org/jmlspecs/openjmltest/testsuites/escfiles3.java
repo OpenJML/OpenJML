@@ -713,6 +713,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--method=use");
     }
 
+    // In <clinit> and constructors finals are heap: writing one ends reads frames and no_state values (#1300)
+    @Test
+    public void gitbug1300() {
+        helpEscSimple();
+    }
+
     // The well-definedness check of an invariant assumed on entry is reported at the invariant (#1154)
     @Test
     public void gitbug1154_location() {
