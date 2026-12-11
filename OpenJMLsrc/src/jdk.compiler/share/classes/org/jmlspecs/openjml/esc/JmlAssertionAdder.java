@@ -8725,14 +8725,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return e instanceof JmlSingleton js && js.kind == locksetKind;
 	}
 
-	/** For RAC, \lockset.contains(lock) as lock != null && Thread.holdsLock(lock), translated (#117) */
+	/** For RAC, \lockset.contains(lock) as lock != null && Thread.holdsLock(lock), translated; a null lock is
+	 * reported as undefined, as in ESC (#117) */
 	protected JCExpression racHoldsLock(DiagnosticPosition pos, JCExpression lock) {
+		JCExpression tlock = newTemp(convertExpr(lock));
+		JCExpression notNull = treeutils.makeNotNull(lock.pos, tlock);
+		if (translatingJML) addAssert(lock, Label.UNDEFINED_PRECONDITION, conditionedAssertion(lock, notNull));
 		Type thread = attr.createClass("java.lang.Thread").type;
 		MethodSymbol holdsLock = getMethod(thread, names.fromString("holdsLock"));
 		JCMethodInvocation call = treeutils.makeMethodInvocation(pos, treeutils.makeType(pos.getPreferredPosition(), thread),
-				holdsLock, copy(lock));
+				holdsLock, copy(tlock));
 		call.type = syms.booleanType;
-		return convertExpr(treeutils.makeAnd(pos, treeutils.makeNotNull(pos.getPreferredPosition(), copy(lock)), call));
+		return treeutils.makeAnd(pos, copy(notNull), call);
 	}
 
 	/** The locks (translated) of the enclosing synchronized blocks and method, outermost first; null where
