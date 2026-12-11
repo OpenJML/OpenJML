@@ -815,6 +815,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // X.this in an old state: frame clauses and \old (#1315)
+    @Test
+    public void gitbug1315() {
+        helpEscSimple();
+    }
+
     // Trace readability: callee clauses cited in their own file, call preconditions named by the call,
     // no 'requires true' or library-spec lines, spec-case header wording, associated-location line (#505)
     @Test

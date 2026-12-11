@@ -1,0 +1,55 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Inner
+Starting proof of TestJava.Inner.Inner() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Inner() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.a() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.a() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.b() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.b() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.c() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.c() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.bad() with prover !!!!
+test/gitbug1315/TestJava.java:20: verify: The prover cannot establish an assertion (Assignable: test/gitbug1315/TestJava.java:19:) in method bad: f
+        void bad() { f = 5; }
+                       ^
+test/gitbug1315/TestJava.java:19: verify: Associated declaration: test/gitbug1315/TestJava.java:20:
+        //@ assignable \nothing;
+            ^
+Completed proof of TestJava.Inner.bad() with prover !!!! - with warnings
+Starting proof of TestJava.Inner.e() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.e() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.bad2() with prover !!!!
+test/gitbug1315/TestJava.java:30: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1315/TestJava.java:29:) in method bad2
+        void bad2() { f++; }
+             ^
+test/gitbug1315/TestJava.java:29: verify: Associated declaration: test/gitbug1315/TestJava.java:30:
+        //@ ensures TestJava.this.f == \old(TestJava.this.f);
+            ^
+Completed proof of TestJava.Inner.bad2() with prover !!!! - with warnings
+Proving methods in TestJava.Inner.Inner2
+Starting proof of TestJava.Inner.Inner2.Inner2() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Inner2.Inner2() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.Inner2.d() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Inner2.d() with prover !!!! - no warnings
+Completed proving methods in TestJava.Inner.Inner2
+Completed proving methods in TestJava.Inner
+Completed proving methods in TestJava
+4 verification failures

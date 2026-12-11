@@ -19269,7 +19269,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			selected = copy(trexpr);
 			boolean var = false;
 //			System.out.println("VISITSEL " + that + " " + s + " " + s.owner + " " + (s.owner instanceof ClassSymbol) + " " + treeutils.isATypeTree(selected));
-			if (treeutils.isATypeTree(selected) && (s.name == names._this || s.name == names._super)) {
+			// Tested on the source tree: in an old state the translated X is \old(X) (#1315)
+			if (treeutils.isATypeTree(that.selected) && (s.name == names._this || s.name == names._super)) {
 				// X.this or X.super (#1129). RAC leaves both to javac, which calls X.super.m() without dynamic dispatch
 				if (rac) {
 					result = eresult = that;
