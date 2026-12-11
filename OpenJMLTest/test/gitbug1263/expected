@@ -8,13 +8,16 @@ Starting proof of TestJava.P.P() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.P.P() with prover !!!! - no warnings
+Starting proof of TestJava.P.theHashCode() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.P.theHashCode() with prover !!!! - no warnings
 Starting proof of TestJava.P.hashCode() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.P.hashCode() with prover !!!! - no warnings
 Completed proving methods in TestJava.P
 Starting proof of TestJava.viaObject(TestJava.P) with prover !!!!
-test/gitbug1263/TestJava.java:14: verify: The prover cannot establish an assertion (Assert) in method viaObject
+test/gitbug1263/TestJava.java:18: verify: The prover cannot establish an assertion (Assert) in method viaObject
         //@ check h == System.identityHashCode(p); // ERROR: P.hashCode returns 42
             ^
 Completed proof of TestJava.viaObject(TestJava.P) with prover !!!! - with warnings

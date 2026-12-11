@@ -1,7 +1,11 @@
 // Object.hashCode's identityHashCode case holds only when the dynamic type is exactly Object (#1263)
 public class TestJava {
     static class P {
-        //@ public represents theHashCode = 42;
+        /*@ also public normal_behavior
+          @   reads this.equalityState;
+          @   ensures \result == 42;
+          @ public model pure int theHashCode();
+          @*/
         //@ also public normal_behavior
         //@   ensures \result == 42;
         //@ pure
