@@ -9004,6 +9004,16 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             utils.error(tree,"jml.internal", "Unimplemented option in JmlAttr:isBooleanOrNumeric -- "  + tree.getClass());
             return false;
         }
+        if (tree instanceof JmlMethodInvocation jmi && jmi.meth == null) {
+            // A JML function (e.g. \java_math, \old): javac's APPLY case needs a method expression, so attribute
+            // speculatively as javac's default case does; the function's kind supplies the type (#1225).
+            // All diagnostics are discarded: javac's default handler keeps only those positioned at a node of the
+            // copy, and some JML checks report at an int position (e.g. \fresh's misplaced-token error).
+            Type t = deferredAttr.attribSpeculative(tree, env, unknownExprInfo, deferredAttr.treeCopier,
+                    () -> new Log.DeferredDiagnosticHandler(log), DeferredAttr.AttributionMode.SPECULATIVE,
+                    argumentAttr.withLocalCacheContext()).type;
+            return primitiveOrBoxed(t);
+        }
         return super.isBooleanOrNumeric(env,tree);
     }
 
