@@ -1538,7 +1538,6 @@ public class JmlEnter extends Enter {
             return true;
         s = s.replace(" ","");
         if (s.equals(javaType.toString())) return true;
-        if (javaType.toString().equals("T")) Utils.debugOut().println("TYPE COMPARE " + specsType.toString() + " : " + s + " : " + javaType.toString());
         return false; // types.isSubtype(specsType, javaType);
     }
 
