@@ -809,6 +809,18 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // TreeSet's mutators are not pure (#1317)
+    @Test
+    public void gitbug1317() {
+        helpEscSimple();
+    }
+
+    // A library method with no specification or .jml declaration may change pure-method values (#1318)
+    @Test
+    public void gitbug1318() {
+        helpEscSimple();
+    }
+
     // Trace readability: callee clauses cited in their own file, call preconditions named by the call,
     // no 'requires true' or library-spec lines, spec-case header wording, associated-location line (#505)
     @Test
