@@ -49,14 +49,14 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.
             ^
 Completed proof of TestAssertionError.wrong_construct_boolean() with prover !!!! - with warnings
 Starting proof of TestAssertionError.wrong_construct_char() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:162: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:161: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char
         //@ check e0.getMessage() == null;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char
-        //@ check !(!thrown & e0.getCause() == c2);
             ^
 Completed proof of TestAssertionError.wrong_construct_char() with prover !!!! - with warnings
 Starting proof of TestAssertionError.wrong_construct_int() with prover !!!!
@@ -71,14 +71,14 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.
             ^
 Completed proof of TestAssertionError.wrong_construct_int() with prover !!!! - with warnings
 Starting proof of TestAssertionError.wrong_construct_long() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_long
-        //@ check e0.getCause() != null;
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:185: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_long
+        //@ check !(!thrown & e0.getCause() == c2);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:181: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_long
         //@ check e0.getMessage() == null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:185: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_long
-        //@ check !(!thrown & e0.getCause() == c2);
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-AssertionError/TestAssertionError.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_long
+        //@ check e0.getCause() != null;
             ^
 Completed proof of TestAssertionError.wrong_construct_long() with prover !!!! - with warnings
 Starting proof of TestAssertionError.wrong_construct_float() with prover !!!!

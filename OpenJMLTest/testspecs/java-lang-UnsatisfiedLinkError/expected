@@ -17,20 +17,20 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-UnsatisfiedLinkError/TestUnsatisfi
             ^
 Completed proof of TestUnsatisfiedLinkError.wrong_construct_noargs() with prover !!!! - with warnings
 Starting proof of TestUnsatisfiedLinkError.wrong_construct_String() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-UnsatisfiedLinkError/TestUnsatisfiedLinkError.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e0.getMessage() != "m";
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-UnsatisfiedLinkError/TestUnsatisfiedLinkError.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e0.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-UnsatisfiedLinkError/TestUnsatisfiedLinkError.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getMessage() != "m";
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-UnsatisfiedLinkError/TestUnsatisfiedLinkError.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-UnsatisfiedLinkError/TestUnsatisfiedLinkError.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e1.getMessage() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-UnsatisfiedLinkError/TestUnsatisfiedLinkError.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e1.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-UnsatisfiedLinkError/TestUnsatisfiedLinkError.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e1.getMessage() != null;
             ^
 Completed proof of TestUnsatisfiedLinkError.wrong_construct_String() with prover !!!! - with warnings
 Completed proving methods in TestUnsatisfiedLinkError
