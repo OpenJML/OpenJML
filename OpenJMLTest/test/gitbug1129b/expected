@@ -1,0 +1,65 @@
+Proving methods in Base
+Starting proof of Base.Base() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Base.Base() with prover !!!! - no warnings
+Starting proof of Base.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Base.m() with prover !!!! - no warnings
+Completed proving methods in Base
+Proving methods in Outer
+Starting proof of Outer.Outer() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Outer.Outer() with prover !!!! - no warnings
+Starting proof of Outer.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Outer.m() with prover !!!! - no warnings
+Proving methods in Outer.Mid
+Starting proof of Outer.Mid.Mid() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Outer.Mid.Mid() with prover !!!! - no warnings
+Proving methods in Outer.Mid.In
+Starting proof of Outer.Mid.In.In() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Outer.Mid.In.In() with prover !!!! - no warnings
+Starting proof of Outer.Mid.In.a1() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Outer.Mid.In.a1() with prover !!!! - no warnings
+Starting proof of Outer.Mid.In.a2() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Outer.Mid.In.a2() with prover !!!! - no warnings
+Starting proof of Outer.Mid.In.a3() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Outer.Mid.In.a3() with prover !!!! - no warnings
+Starting proof of Outer.Mid.In.a4() with prover !!!!
+test/gitbug1129b/Outer.java:29: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1129b/Outer.java:28:) in method a4
+            int a4() { return Outer.super.m(); } // fails: Base.m is called, not Outer.m
+                       ^
+test/gitbug1129b/Outer.java:28: verify: Associated declaration: test/gitbug1129b/Outer.java:29:
+            //@ ensures \result == 6;
+                ^
+Completed proof of Outer.Mid.In.a4() with prover !!!! - with warnings
+Starting proof of Outer.Mid.In.a5() with prover !!!!
+test/gitbug1129b/Outer.java:32: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1129b/Outer.java:31:) in method a5
+            int a5() { return Outer.this.f; } // fails: Outer.this is not Mid.this
+                       ^
+test/gitbug1129b/Outer.java:31: verify: Associated declaration: test/gitbug1129b/Outer.java:32:
+            //@ ensures \result == Mid.this.g;
+                ^
+Completed proof of Outer.Mid.In.a5() with prover !!!! - with warnings
+Starting proof of Outer.Mid.In.a6() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Outer.Mid.In.a6() with prover !!!! - no warnings
+Completed proving methods in Outer.Mid.In
+Completed proving methods in Outer.Mid
+Completed proving methods in Outer
+4 verification failures

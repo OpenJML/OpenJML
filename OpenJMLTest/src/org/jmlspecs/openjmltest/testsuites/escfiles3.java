@@ -760,4 +760,22 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1066() {
         helpEscSimple();
     }
+
+    // Qualified this and super: X.super.m() is not dynamically dispatched (#1129)
+    @Test
+    public void gitbug1129() {
+        helpEscSimple();
+    }
+
+    // Qualified this and super with X more than one level out (#1129)
+    @Test
+    public void gitbug1129b() {
+        helpEscSimple();
+    }
+
+    // Invariants of a parameter for a type established by a cast or pattern match (#1198)
+    @Test
+    public void gitbug1198() {
+        helpEscSimple();
+    }
 }
