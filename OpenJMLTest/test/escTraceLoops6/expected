@@ -12,7 +12,7 @@ test/escTraceLoops/trace.java:74: verify: The prover cannot establish an asserti
             ^
 
 TRACE of trace.m6()
-test/escTraceLoops/trace.java:70: 	Specification case: precondition true
+test/escTraceLoops/trace.java:70: 	Specification case: precondition holds
 test/escTraceLoops/trace.java:71: 	int k = 5
 			VALUE: 5	 === 5
 			VALUE: k	 === 5
@@ -58,7 +58,7 @@ test/escTraceLoops/trace.java:75: 	Loop test
 			VALUE: i	 === 4
 			VALUE: k	 === 5
 			VALUE: i < k	 === true
-test/escTraceLoops/trace.java:1: 	LoopDecreasesNonNegative assertion: 0 <= _JML__tmp`15
+test/escTraceLoops/trace.java:75: 	LoopDecreasesNonNegative assertion: 0 <= _JML__tmp`15
 test/escTraceLoops/trace.java:74: Invalid assertion (LoopDecreasesNonNegative)
 
 Completed proof of trace.m6() with prover !!!! - with warnings

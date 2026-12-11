@@ -605,6 +605,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** The id of the comment that heads a specification case's preconditions in a trace */
 	public static final String specCaseTraceId = "SpecificationCase";
 
+	/** The id of the trace comment of a callee's requires clause; its associatedSource is the call's file (#505) */
+	public static final String calleeRequiresTraceId = "CalleeRequires";
+
 	/**
 	 * A bi-map used to record statement mappings for reporting counterexample paths
 	 */
@@ -2316,6 +2319,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         }
         JmlStatementExpr st = M.at(pos).JmlStatementExpr(commentID, commentClause, null, M.at(pos).Literal(s));
         st.associatedSource = source;
+        st.sourcefile = source != null ? source : log.currentSourceFile(); // the file of pos, cited by traces (#505)
         return st;
     }
 
@@ -2520,6 +2524,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 *  addAssertZ consumes it (#1066) */
 	protected /*@ nullable */ JCExpression racFailureDetail = null;
 
+	/** For traces: text appended to the trace comment of the next assertion, or null; addAssertZ consumes it (#505) */
+	protected /*@ nullable */ String traceNote = null;
+
 	/** The RAC report line for the given message key at codepos in the current source */
 	protected String racMessage(DiagnosticPosition codepos, String key, Object... args) {
 		JCDiagnostic diag = JCDiagnostic.Factory.instance(context).create(JCDiagnostic.DiagnosticType.WARNING,
@@ -2583,6 +2590,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 		JCExpression racDetail = racFailureDetail;
 		racFailureDetail = null;
+		String note = traceNote;
+		traceNote = null;
 		boolean isTrue = treeutils.isTrueLit(translatedExpr);
 		boolean isFalse = treeutils.isFalseLit(translatedExpr);
 		if (isTrue)
@@ -2642,8 +2651,17 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					if (src != null && exprBiMap.getf(src) == e.getKey()) saveMappingOverride(src, e.getValue());
 				}
 				assertDecl.init = newexpr;
-				if (label != Label.POSTCONDITION)
-					addTraceableComment(st, translatedExpr, label + " assertion: " + translatedExpr.toString());
+				if (label != Label.POSTCONDITION) {
+					// A callee's precondition is a _$CPRE temp; name the call instead (#505)
+					boolean callPre = (label == Label.PRECONDITION || label == Label.UNDEFINED_PRECONDITION)
+							&& codepos instanceof JCExpression;
+					// The trace cites the call, else the checked expression (e.g. the clause), else the check
+					DiagnosticPosition cite = callPre || translatedExpr.pos <= 0 ? codepos : translatedExpr;
+					JmlStatementExpr c = comment(cite, (callPre ? label + " assertion for " + codepos
+							: label + " assertion: " + translatedExpr.toString()) + (note == null ? "" : note), primarySource);
+					pathMap.put(translatedExpr, c);
+					addStat(c);
+				}
 			}
 
 			currentStatements.add(assertDecl);
@@ -12851,7 +12869,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									ListBuffer<JCStatement> check = null;
 									try {
 										JCExpression ex = requiresClause.expression;
-										addTraceableComment(ex, clause.toString());
+										if (!treeutils.isTrueLit(ex)) { // #505
+											JmlStatementExpr c = (JmlStatementExpr) traceableComment(ex, ex, clause.toString(), calleeRequiresTraceId);
+											c.associatedSource = callSource;
+											addStat(c);
+										}
 										JCExpression nextPreExpr;
 										JCBlock thenbl, elsebl;
 										JCExpression convertedEx;
@@ -13003,6 +13025,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// - this is confusing if there is more than one clause in one spec case
 				if (anyVisibleSpecCases) {
 					ListBuffer<JCStatement> check3 = pushBlock();
+					boolean alwaysTrue = treeutils.isTrueLit(combinedPrecondition);
 					if (splitExpressions) {
 						String nm = "_$CPRE__" + preconditionDetailLocal;
 						cpreLabels.clauses.put(nm, log.currentSourceFile()); // methodDecl might be null, so no methodDecl.sourcefile
@@ -13041,6 +13064,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						}
 						//var prev = log.useSource(loc != null ? loc.source() : methodDecl != null ? methodDecl.sourcefile : classDecl.sourcefile);
 						//if (loc != null) System.out.println("ADDASSERT " + loc + " " + loc.source());
+						if (alwaysTrue) traceNote = ": always true";
 						JCStatement stat = loc != null
 								? addAssert(that, translatingJML ? Label.UNDEFINED_PRECONDITION : Label.PRECONDITION,
 										combinedPrecondition, (DiagnosticPosition) loc, loc.source())

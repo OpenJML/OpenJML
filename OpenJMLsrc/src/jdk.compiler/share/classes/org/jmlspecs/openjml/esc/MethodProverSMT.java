@@ -969,8 +969,26 @@ public class MethodProverSMT {
     protected boolean traceSpecCaseHeader(JCStatement bbstat, JCTree origStat, String loc, String comment, Info info) {
         if (origStat == null || !(bbstat instanceof JmlStatementExpr s) || !JmlAssertionAdder.specCaseTraceId.equals(s.id)) return false;
         String v = info.cemap.get(origStat);
-        tracer.appendln(loc + " \t" + comment + ": precondition " + (v == null ? "unknown" : v));
+        String status = v == null ? "unknown" : v.equals("true") ? "holds" : v.equals("false") ? "does not hold" : v;
+        tracer.appendln(loc + " \t" + comment + ": precondition " + status);
         return true;
+    }
+
+    /** The location prefix of a trace line: where its comment cites, in the comment's file (#505) */
+    protected String traceLocation(JCStatement bbstat, JCTree origStat) {
+        if (bbstat instanceof JmlStatementExpr s && s.sourcefile != null && s.pos != Position.NOPOS) {
+            return utils.locationString(s.pos, s.sourcefile);
+        }
+        return utils.locationString((origStat != null ? origStat : bbstat).getStartPosition());
+    }
+
+    /** Whether a trace line lies in a library specification file; such lines are not traced (#505), except the
+     *  requires clauses of a library method called from code outside the library specs */
+    protected boolean inLibrarySpecs(JCStatement bbstat) {
+        if (!(bbstat instanceof JmlStatementExpr s)) return false;
+        var specs = JmlSpecs.instance(context);
+        if (!specs.isSystemSpecsFile(s.sourcefile)) return false;
+        return !JmlAssertionAdder.calleeRequiresTraceId.equals(s.id) || specs.isSystemSpecsFile(s.associatedSource);
     }
 
     String transResult(IProverResult.Kind k) {
@@ -1148,7 +1166,8 @@ public class MethodProverSMT {
                     }
                     ifstat: if (origStat != null || stat instanceof JmlStatementExpr) {
                         //System.out.println("TRACING " + stat + " " + stat.getClass() + " " + (stat instanceof JmlStatementExpr estat ? (estat.sourcefile == null ? "null" : estat.toString()) : ""));
-                        String loc = origStat == null ? "" :utils.locationString(origStat.getStartPosition());
+                        if (inLibrarySpecs(bbstat)) break ifstat;
+                        String loc = traceLocation(bbstat, origStat);
                         if (traceSpecCaseHeader(bbstat, origStat, loc, comment, info)) break ifstat;
 //                        String loc = origStat == null ? "" :
 //                            origStat instanceof JmlStatementExpr sstat ? utils.locationString(origStat.getStartPosition(), sstat.sourcefile)
@@ -1229,12 +1248,12 @@ public class MethodProverSMT {
                         }
                         if (toTrace != null && showSubexpressions) tracer.trace(toTrace);
                         String s = ((JmlStatementExpr)bbstat).id;
-                        if (toTrace != null && s != null) {
+                        if (toTrace != null && s != null && !s.equals(JmlAssertionAdder.calleeRequiresTraceId)) {
                             tracer.appendln("\t\t\t\t" + s + " = " + info.cemap.get(toTrace));
                         }
                         
                     } else if (info.aaPathMap.reverse.keySet().contains(bbstat)) {
-                        String loc = utils.locationString(bbstat.getStartPosition());
+                        String loc = traceLocation(bbstat, null);
                         //String comment = ((JCLiteral)((JmlStatementExpr)bbstat).expression).value.toString();
                         tracer.appendln(loc + " \t" + comment);
                     } else if (comment != null) {
@@ -1338,7 +1357,7 @@ public class MethodProverSMT {
                             utils.verify(assertStat.associatedSource, assertStat.associatedPos, 
                                     "jml.associated.decl.cf",
                                     loc);
-                            tracer.appendln(associatedLocation + " Associated location");
+                            tracer.appendln(associatedLocation.substring(1).trim() + " Associated location");
                         }
                         {
                             IJmlClauseKind tkind = assertStat.associatedClause == null ? null : assertStat.associatedClause.clauseKind;
@@ -1533,7 +1552,8 @@ public class MethodProverSMT {
                                 ((JCLiteral)((JmlStatementExpr)bbstat).expression).value.toString()
                                 : null;
                 ifstat: if (origStat != null || stat instanceof JmlStatementExpr){
-                    String loc = origStat == null ? "" :utils.locationString(origStat.getStartPosition());
+                    if (inLibrarySpecs(bbstat)) break ifstat;
+                    String loc = traceLocation(bbstat, origStat);
                     if (traceSpecCaseHeader(bbstat, origStat, loc, comment, info)) break ifstat;
                     //String comment = ((JCLiteral)((JmlStatementExpr)bbstat).expression).value.toString();
                     int sp=-2,ep=-2; // The -2 is different from NOPOS and (presumably) any other value that might be generated below
@@ -1607,12 +1627,12 @@ public class MethodProverSMT {
                     }
                     if (toTrace != null && showSubexpressions) tracer.trace(toTrace);
                     String s = ((JmlStatementExpr)bbstat).id;
-                    if (toTrace != null && s != null) {
+                    if (toTrace != null && s != null && !s.equals(JmlAssertionAdder.calleeRequiresTraceId)) {
                         tracer.appendln("\t\t\t\t" + s + " = " + info.cemap.get(toTrace));
                     }
                     
                 } else if (info.aaPathMap.reverse.keySet().contains(bbstat)) {
-                    String loc = utils.locationString(bbstat.getStartPosition());
+                    String loc = traceLocation(bbstat, null);
                     //String comment = ((JCLiteral)((JmlStatementExpr)bbstat).expression).value.toString();
                     tracer.appendln(loc + " \t" + comment);
                 } else if (comment != null) {
@@ -1707,7 +1727,7 @@ public class MethodProverSMT {
                         utils.verify(assertStat.associatedSource, assertStat.associatedPos, 
                                 "jml.associated.decl.cf",
                                 loc);
-                        tracer.appendln(associatedLocation + " Associated location");
+                        tracer.appendln(associatedLocation.substring(1).trim() + " Associated location");
                         //if (assertStat.associatedSource != null) log.useSource(prev);
                     }
                     if (assertStat.associatedClause != null) {
