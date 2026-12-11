@@ -1,0 +1,91 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Elem
+Starting proof of TestJava.Elem.Elem() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Elem.Elem() with prover !!!! - no warnings
+Starting proof of TestJava.Elem.set(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Elem.set(int) with prover !!!! - no warnings
+Completed proving methods in TestJava.Elem
+Proving methods in TestJava.ABox
+Starting proof of TestJava.ABox.ABox(TestJava.Elem[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.ABox.ABox(TestJava.Elem[]) with prover !!!! - no warnings
+Starting proof of TestJava.ABox.sum() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.ABox.sum() with prover !!!! - no warnings
+Starting proof of TestJava.ABox.setFirst() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.ABox.setFirst() with prover !!!! - no warnings
+Starting proof of TestJava.ABox.setOther(TestJava.Elem) with prover !!!!
+test/gitbug1254_elems/TestJava.java:36: verify: The prover cannot establish an assertion (Assignable: test/gitbug1254_elems/TestJava.java:35:) in method setOther: x.k
+        public void setOther(Elem x) { x.k = 1; } // ERROR
+                                           ^
+test/gitbug1254_elems/TestJava.java:35: verify: Associated declaration: test/gitbug1254_elems/TestJava.java:36:
+        //@   assignable equalityState;
+              ^
+Completed proof of TestJava.ABox.setOther(TestJava.Elem) with prover !!!! - with warnings
+Starting proof of TestJava.ABox.touch() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.ABox.touch() with prover !!!! - no warnings
+Completed proving methods in TestJava.ABox
+Proving methods in TestJava.SBox
+Starting proof of TestJava.SBox.SBox() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.SBox.SBox() with prover !!!! - no warnings
+Starting proof of TestJava.SBox.first() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.SBox.first() with prover !!!! - no warnings
+Starting proof of TestJava.SBox.touch() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.SBox.touch() with prover !!!! - no warnings
+Completed proving methods in TestJava.SBox
+Starting proof of TestJava.arrayReadsOther(TestJava.ABox,TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.arrayReadsOther(TestJava.ABox,TestJava.Elem) with prover !!!! - no warnings
+Starting proof of TestJava.arrayReadsElem(TestJava.ABox) with prover !!!!
+test/gitbug1254_elems/TestJava.java:70: verify: The prover cannot establish an assertion (Assert) in method arrayReadsElem
+        //@ check a.sum() == s; // ERROR
+            ^
+Completed proof of TestJava.arrayReadsElem(TestJava.ABox) with prover !!!! - with warnings
+Starting proof of TestJava.arrayHavocElem(TestJava.ABox) with prover !!!!
+test/gitbug1254_elems/TestJava.java:77: verify: The prover cannot establish an assertion (Assert) in method arrayHavocElem
+        //@ check a.es[0].k == k; // ERROR
+            ^
+Completed proof of TestJava.arrayHavocElem(TestJava.ABox) with prover !!!! - with warnings
+Starting proof of TestJava.arrayHavocOther(TestJava.ABox,TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.arrayHavocOther(TestJava.ABox,TestJava.Elem) with prover !!!! - no warnings
+Starting proof of TestJava.seqReadsOther(TestJava.SBox,TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.seqReadsOther(TestJava.SBox,TestJava.Elem) with prover !!!! - no warnings
+Starting proof of TestJava.seqReadsElem(TestJava.SBox,TestJava.Elem) with prover !!!!
+test/gitbug1254_elems/TestJava.java:99: verify: The prover cannot establish an assertion (Assert) in method seqReadsElem
+        //@ check b.first() == s; // ERROR
+            ^
+Completed proof of TestJava.seqReadsElem(TestJava.SBox,TestJava.Elem) with prover !!!! - with warnings
+Starting proof of TestJava.seqHavocElem(TestJava.SBox,TestJava.Elem) with prover !!!!
+test/gitbug1254_elems/TestJava.java:106: verify: The prover cannot establish an assertion (Assert) in method seqHavocElem
+        //@ check e.k == k; // ERROR
+            ^
+Completed proof of TestJava.seqHavocElem(TestJava.SBox,TestJava.Elem) with prover !!!! - with warnings
+Starting proof of TestJava.seqHavocOther(TestJava.SBox,TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.seqHavocOther(TestJava.SBox,TestJava.Elem) with prover !!!! - no warnings
+Completed proving methods in TestJava
+6 verification failures

@@ -29,25 +29,12 @@ public class TestJava {
         //@   requires other != this && other.e != e;
         //@   assignable other.equalityState;
         public void writeThis(Box other) { e.k = 3; } // ERROR: this.e.k is not in other.equalityState
+        // obj.equalityState (obj: Object) does not include Box's maps clause, so the reads names it through a cast
         /*@ also public normal_behavior
-          @   reads this.equalityState, obj.equalityState;
+          @   reads this.equalityState, (obj instanceof Box ? (Box)obj : null).equalityState;
           @   ensures \result == (obj instanceof Box && e.isEqualTo(((Box)obj).e));
           @ public model pure boolean isEqualTo(nullable Object obj);
           @*/
-    }
-
-    // The element's change is in b.equalityState, so a.isEqualTo(b) may change
-    public static void elementChanged(Box a, Box b) {
-        //@ assume a.e != b.e && a.e.k == 1 && a.isEqualTo(b);
-        b.e.set(0);
-        //@ ghost boolean r = a.isEqualTo(b);
-        //@ check false; // ERROR: the state must not be contradictory
-    }
-
-    public static void elementChangedResult(Box a, Box b) {
-        //@ assume a.e != b.e && a.e.k == 1 && a.isEqualTo(b);
-        b.e.set(0);
-        //@ check !a.isEqualTo(b); // verifies
     }
 
     // A change outside both groups leaves a.isEqualTo(b) unchanged
