@@ -11149,15 +11149,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	protected JmlTypeClause currentInvariantClause = null;
 	protected JCMethodInvocation currentInvariantCall = null;
 
-	/** Translates clause.expression by conv, with clause recorded as currentInvariantClause */
+	/** Translates clause.expression by conv, with clause recorded as currentInvariantClause, in the clause's
+	 * source file, so checks within it are reported there (#1154) */
 	protected JCExpression convertInvariant(JmlTypeClause clause, java.util.function.Supplier<JCExpression> conv) {
 		JmlTypeClause savedClause = currentInvariantClause;
 		JCMethodInvocation savedCall = currentInvariantCall;
 		currentInvariantClause = clause;
 		currentInvariantCall = null;
+		JavaFileObject prevSource = clause.source() == null ? null : log.useSource(clause.source());
 		try {
 			return conv.get();
 		} finally {
+			if (clause.source() != null) log.useSource(prevSource);
 			currentInvariantClause = savedClause;
 			currentInvariantCall = savedCall;
 		}
@@ -27051,6 +27054,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 //	                JCExpression recvSaved = currentEnv.currentReceiver;
 //                    if (recvSaved == null && !msym.isStatic()) currentEnv.currentReceiver = explicitThisId;
+					// The guard's well-definedness is checked where the invariant is assumed (#1154)
+					currentStatements = ignore;
 	                JCExpression invsc = convertNoSplit(invs);
 //	                currentEnv.currentReceiver = recvSaved;
 					JCExpression pre = treeutils.makeAndSimp(cs, qthisnn, invsc); // the receiver is not null (#1024)
@@ -27245,7 +27250,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //			collectedAxioms.add(bl);
 //			bl = null;
 //		}
-		currentHeap.methodAxiomsBlock.stats = currentHeap.methodAxiomsBlock.stats.append(bl);
+		JCBlock target = currentHeap.methodAxiomsBlock;
+		if (target != null) target.stats = target.stats.append(bl);
+		else currentStatements.add(bl); // outside a method, e.g. a class's static invariants (#1154)
 		return null;
 	}
 
