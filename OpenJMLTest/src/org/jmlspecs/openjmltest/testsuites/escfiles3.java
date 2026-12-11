@@ -730,4 +730,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug896() {
         helpEscSimple();
     }
+
+    // A null argument for a formal nullable in an overridden method is allowed; otherwise the formal is named (#1066)
+    @Test
+    public void gitbug1066() {
+        helpEscSimple();
+    }
 }
