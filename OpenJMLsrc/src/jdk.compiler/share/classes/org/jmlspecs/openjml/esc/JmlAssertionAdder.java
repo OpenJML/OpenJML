@@ -332,9 +332,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return explicitThisId != null && e instanceof JCIdent id && id.sym == explicitThisId.sym;
     }
 
-    /** Returns 'e != null', or true if e is the method's receiver (#271) */
+    /** True if e is the receiver or one of its enclosing instances (receiver.this$encl...), none of which is null:
+     * a null outer object is reported where the inner object is created (#1260) */
+    protected boolean isNonNullReceiver(JCExpression e) {
+        while (e instanceof JCFieldAccess fa && fa.sym instanceof VarSymbol v && enclosingClassFieldSymbols.containsValue(v)) {
+            e = fa.selected;
+        }
+        return isThisReceiver(e);
+    }
+
+    /** Returns 'e != null', or true if e is the method's receiver or an enclosing instance of it (#271, #1260) */
     protected JCExpression makeNotNullSimp(int pos, JCExpression e) {
-        return isThisReceiver(e) ? treeutils.makeBooleanLiteral(pos, true) : treeutils.makeNotNull(pos, e);
+        return isNonNullReceiver(e) ? treeutils.makeBooleanLiteral(pos, true) : treeutils.makeNotNull(pos, e);
     }
 
     /** As addIfSimp, for a block guarded by a spec case's precondition; if that is always true, the block is kept,
@@ -15944,7 +15953,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 * and also uses translatingJML to determine the assertion label to use.
 	 */
     protected void checkNDR(DiagnosticPosition pos, JCExpression condition, JCExpression expr) {
-        if (jmltypes.isJmlType(expr.type) || isThisReceiver(expr)) return;
+        if (jmltypes.isJmlType(expr.type) || isNonNullReceiver(expr)) return;
         JCExpression nonnull = treeutils.makeNotNull(expr.pos, expr);
         if (condition != null) nonnull = treeutils.makeImpliesSimp(nonnull, condition, nonnull);
         addJavaCheck(pos, nonnull, Label.POSSIBLY_NULL_DEREFERENCE, Label.UNDEFINED_NULL_DEREFERENCE,

@@ -809,6 +809,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A compound assignment to an outer field from an inner class does not null-check the enclosing instance (#1260)
+    @Test
+    public void gitbug1260() {
+        helpEscSimple();
+    }
+
     // Trace readability: callee clauses cited in their own file, call preconditions named by the call,
     // no 'requires true' or library-spec lines, spec-case header wording, associated-location line (#505)
     @Test
