@@ -588,6 +588,18 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1136() {
         helpEscSimple();
     }
+
+    // .jml result types that use the method's own type parameters match a binary class (#1136)
+    @Test
+    public void gitbug1136_binary() {
+        helpEscSimple("--specs-path", "test/gitbug1136_binary/specs");
+    }
+
+    // A .jml method type parameter named differently from the binary class's is an error (#1136)
+    @Test
+    public void gitbug1136_binaryName() {
+        helpEscSimple("--specs-path", "test/gitbug1136_binaryName/specs");
+    }
     // Enum axioms for an enum known only from its class file (#1126)
     @Test
     public void gitbug1126_binaryEnum() {
@@ -713,6 +725,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--method=use");
     }
 
+    // In <clinit> and constructors finals are heap: writing one ends reads frames and no_state values (#1300)
+    @Test
+    public void gitbug1300() {
+        helpEscSimple();
+    }
+
     // The well-definedness check of an invariant assumed on entry is reported at the invariant (#1154)
     @Test
     public void gitbug1154_location() {
@@ -734,6 +752,12 @@ public class escfiles3 extends EscBaseFiles {
     // A spec case's reads clause covers its requires and ensures; frames are per spec case (#896)
     @Test
     public void gitbug896() {
+        helpEscSimple();
+    }
+
+    // A null argument for a formal nullable in an overridden method is allowed; otherwise the formal is named (#1066)
+    @Test
+    public void gitbug1066() {
         helpEscSimple();
     }
 

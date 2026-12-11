@@ -1,0 +1,10 @@
+Proving methods in C
+Starting proof of C.C() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.C() with prover !!!! - no warnings
+Starting proof of C.m(String,Integer[],GB<String>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.m(String,Integer[],GB<String>) with prover !!!! - no warnings
+Completed proving methods in C

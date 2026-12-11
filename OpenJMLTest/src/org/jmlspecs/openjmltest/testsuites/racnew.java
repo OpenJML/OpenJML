@@ -292,21 +292,21 @@ public class racnew extends RacBase {
                     }
                 }
                 """
-//                ,"/tt/TestJava.java:4: JML actual argument may not be null: o in m(java.lang.@org.jmlspecs.annotation.NonNull Object,int)"
-//                ," m(null,1); "
-//                ,"   ^"
-//                ,"/tt/TestJava.java:7: Associated declaration: /tt/TestJava.java:4:"
-//                ," static public void m(/*@non_null*/ Object o, int i) {"
-//                ,"                         ^"
                 ,"/tt/TestJava.java:4: verify: JML precondition is false"
                 ,"        m(null,1);"
                 ,"         ^"
+                ,"/tt/TestJava.java:4: verify: JML actual argument may not be null: o in tt.TestJava.m(Object,int)"
+                ,"        m(null,1);"
+                ,"          ^"
                 ,"/tt/TestJava.java:8: verify: Associated declaration: /tt/TestJava.java:4:"
                 ,"    static public void m(/*@non_null*/ Object o, int i) {"
                 ,"                       ^"
                 ,"/tt/TestJava.java:7: JML precondition is false"
                 ,"    /*@ requires true; */"
                 ,"        ^"
+                ,"/tt/TestJava.java:8: verify: JML actual argument may not be null: o in tt.TestJava.m(Object,int)"
+                ,"    static public void m(/*@non_null*/ Object o, int i) {"
+                ,"                                              ^"
                 ,"END"
                 );
     }
@@ -323,11 +323,82 @@ public class racnew extends RacBase {
                     static public void m(/*@ non_null*/ Object o, int i) {}
                 }
                 """
-//                ,"/tt/TestJava.java:4: verify: JML actual argument may not be null: o in m(java.lang.@org.jmlspecs.annotation.NonNull Object,int)"
-//                ,"/tt/TestJava.java:7: verify: Associated declaration: /tt/TestJava.java:1:"
                 ,"/tt/TestJava.java:4: verify: JML precondition is false"
+                ,"/tt/TestJava.java:4: verify: JML actual argument may not be null: o in tt.TestJava.m(Object,int)"
                 ,"/tt/TestJava.java:7: verify: Associated declaration: /tt/TestJava.java:4:"
                 ,"/tt/TestJava.java:7: verify: JML precondition is false"
+                ,"/tt/TestJava.java:7: verify: JML actual argument may not be null: o in tt.TestJava.m(Object,int)"
+                ,"END"
+                );
+    }
+
+    /** The first null argument for a non-null formal is named (#1066) */
+    @Test public void testNonnullPrecondition3() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    public static void main(String[] args) {
+                        m("a",null,null);
+                        //@ print "END";
+                    }
+                    static public void m(/*@ non_null*/ Object o, /*@ nullable*/ Object p, /*@ non_null*/ Object q) {}
+                }
+                """
+                ,"/tt/TestJava.java:4: verify: JML precondition is false"
+                ,"/tt/TestJava.java:4: verify: JML actual argument may not be null: q in tt.TestJava.m(Object,Object,Object)"
+                ,"/tt/TestJava.java:7: verify: Associated declaration: /tt/TestJava.java:4:"
+                ,"/tt/TestJava.java:7: verify: JML precondition is false"
+                ,"/tt/TestJava.java:7: verify: JML actual argument may not be null: q in tt.TestJava.m(Object,Object,Object)"
+                ,"END"
+                );
+    }
+
+    /** A lambda argument for a non-null formal is not copied into the failure report (#1066) */
+    @Test public void testNonnullPreconditionLambda() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    public static void main(String[] args) {
+                        System.out.println(ap(y -> y + 1, 1));
+                        System.out.println(ap(null, 1));
+                        //@ print "END";
+                    }
+                    static public int ap(/*@ non_null*/ java.util.function.IntUnaryOperator f, int x) { return f == null ? 0 : f.applyAsInt(x); }
+                }
+                """
+                ,"2"
+                ,"/tt/TestJava.java:5: verify: JML precondition is false"
+                ,"/tt/TestJava.java:5: verify: JML actual argument may not be null: f in tt.TestJava.ap(java.util.function.IntUnaryOperator,int)"
+                ,"/tt/TestJava.java:8: verify: Associated declaration: /tt/TestJava.java:5:"
+                ,"/tt/TestJava.java:8: verify: JML precondition is false"
+                ,"/tt/TestJava.java:8: verify: JML actual argument may not be null: f in tt.TestJava.ap(java.util.function.IntUnaryOperator,int)"
+                ,"0"
+                ,"END"
+                );
+    }
+
+    /** A null argument allowed by an overridden method's nullable formal is not reported (#1066) */
+    @Test public void testNonnullPreconditionOverride() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    public static void main(String[] args) {
+                        B b = new B();
+                        b.m(null);
+                        //@ print "END";
+                    }
+                }
+                class A {
+                    public void m(/*@ nullable*/ Object o) {}
+                }
+                class B extends A {
+                    @Override
+                    public void m(/*@ non_null*/ Object o) {}
+                }
+                """
                 ,"END"
                 );
     }

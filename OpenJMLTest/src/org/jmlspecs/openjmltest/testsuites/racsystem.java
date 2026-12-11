@@ -231,6 +231,7 @@ public class racsystem extends RacBase {
                 }
                 """
                 ,"verify: JML precondition is false"
+                ,"verify: JML actual argument may not be null: pathname in java.io.File.File(String)"
                 ,"verify: Associated declaration: /tt/TestJava.java:13:"
                 ,"CAUGHT EXCEPTION"
                 ,"END"

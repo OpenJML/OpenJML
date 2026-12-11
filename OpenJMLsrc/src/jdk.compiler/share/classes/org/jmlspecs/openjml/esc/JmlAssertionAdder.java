@@ -2499,6 +2499,62 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            /* @nullable */ JavaFileObject associatedSource, /* @nullable */ JCExpression info, Object... args) {
         return addAssertZ(trace, codepos, null, label, translatedExpr, associatedPos, associatedSource, info, args);
     }
+
+	/** For RAC: a String expression appended to the first line of the next assertion's failure report, or null;
+	 *  addAssertZ consumes it (#1066) */
+	protected /*@ nullable */ JCExpression racFailureDetail = null;
+
+	/** The RAC report line for the given message key at codepos in the current source */
+	protected String racMessage(DiagnosticPosition codepos, String key, Object... args) {
+		JCDiagnostic diag = JCDiagnostic.Factory.instance(context).create(JCDiagnostic.DiagnosticType.WARNING,
+				methodEnv.showRacSource == 2 ? log.currentSource() : DiagnosticSource.NO_SOURCE, codepos, key, args);
+		String msg;
+		try { msg = diag.toString().replace("warning: ", "verify: ").trim(); }
+		catch (Exception e) {
+			Utils.debugOut().println("RXC " + java.util.Arrays.toString(args));
+			throw e;
+		}
+		// With showRacSource == 2 the diag includes the line information and the source line;
+		// with showRacSource == 1 it has neither, but we still want the line information
+		if (methodEnv.showRacSource == 1)
+			msg = utils.locationString(codepos.getPreferredPosition(), log.currentSourceFile()) + " " + msg;
+		return msg;
+	}
+
+	/** For RAC: a String expression giving a NullFormal report line (with a leading eol) for the first of 'args'
+	 *  that is null, or "" if none is; descriptions.get(i) names the formal of args.get(i) (#1066) */
+	protected /*@ nullable */ JCExpression nullFormalDetail(java.util.List<JCExpression> args, java.util.List<String> descriptions) {
+		if (args.isEmpty()) return null;
+		JCExpression result = treeutils.makeStringLiteral(args.get(0).pos, "");
+		for (int i = args.size() - 1; i >= 0; i--) {
+			JCExpression a = args.get(i);
+			String line = JmlTree.eol + racMessage(a, "rac." + Label.NULL_ARGUMENT_LOC, descriptions.get(i));
+			result = treeutils.makeConditional(a.pos, treeutils.makeEqNull(a.pos, a),
+					treeutils.makeStringLiteral(a.pos, line), result);
+			result.type = syms.stringType; // not the literal's constant type, which javac would fold
+		}
+		return result;
+	}
+
+	/** True if e can be evaluated again without side effects or duplicating a declaration (as a lambda would) */
+	protected boolean isRereadable(JCExpression e) {
+		if (e instanceof JCParens p) return isRereadable(p.expr);
+		if (e instanceof JCTypeCast c) return isRereadable(c.expr);
+		if (e instanceof JCFieldAccess f) return isRereadable(f.selected);
+		return e instanceof JCIdent || e instanceof JCLiteral;
+	}
+
+	/** 'name in C.m(T1,T2)', naming a formal for a NullFormal report, without nullity annotations */
+	protected String nullFormalDescription(Name name, MethodSymbol msym) {
+		StringBuilder sb = new StringBuilder();
+		for (Type t: msym.type.getParameterTypes()) {
+			if (sb.length() > 0) sb.append(",");
+			sb.append(utils.abbrev(t.stripMetadata().toString()));
+		}
+		String mname = msym.isConstructor() ? msym.owner.name.toString() : msym.name.toString();
+		return name + " in " + utils.classQualifiedName(msym.owner) + "." + mname + "(" + sb + ")";
+	}
+
 	public /* @nullable */ JmlStatementExpr addAssertZ(boolean trace, DiagnosticPosition codepos, // FIXME _ document
 	        JavaFileObject primarySource, 													// whether nullable
 																									// and behavior
@@ -2509,6 +2565,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		    addFeasibilityCheck(translatedExpr, currentStatements, "FeasibilityDebugAssert");
 		}
 
+		JCExpression racDetail = racFailureDetail;
+		racFailureDetail = null;
 		boolean isTrue = treeutils.isTrueLit(translatedExpr);
 		boolean isFalse = treeutils.isFalseLit(translatedExpr);
 		if (isTrue)
@@ -2586,21 +2644,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				racarg = (JCExpression) args[0];
 				args = new Object[0];
 			}
-			JCDiagnostic diag = JCDiagnostic.Factory.instance(context).create(JCDiagnostic.DiagnosticType.WARNING,
-					methodEnv.showRacSource == 2 ? log.currentSource() : DiagnosticSource.NO_SOURCE, codepos, "rac." + label,
-					args);
-			String msg;
-			    try { msg = diag.toString().replace("warning: ", "verify: ").trim(); }
-			    catch (Exception e) {
-			        Utils.debugOut().println("RXC " + java.util.Arrays.toString(args));
-			        throw e;
-			    }
-			// With showRacSource = true, The diag above both the line information and the
-			// position within the source line.
-			// With sho9wRacSource = false, it includes neight
-			// But for showRacSource=false, we still want the line information.
-			if (methodEnv.showRacSource == 1)
-				msg = utils.locationString(codepos.getPreferredPosition(), log.currentSourceFile()) + " " + msg;
+			String msg = racMessage(codepos, "rac." + label, args);
+			JCDiagnostic diag;
 			JCExpression emsg;
 			if (racarg != null) {
 				int k = msg.indexOf(JmlTree.eol);
@@ -2619,6 +2664,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				}
 			} else {
 				emsg = treeutils.makeStringLiteral(translatedExpr.pos, msg);
+			}
+			if (racDetail != null) {
+				emsg = treeutils.makeUtilsMethodCall(emsg.pos, "concat", emsg, racDetail);
 			}
 			if (associatedPos != null) {
 				var ds = new DiagnosticSource(associatedSource != null ? associatedSource : log.currentSourceFile(),
@@ -5460,6 +5508,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             //addFeasibilityCheck(methodDecl, currentStatements, Strings.feas_pre, "before preconditions");
 			addStat(comment(methodDecl, "Assume Preconditions", null));
 			paramActuals_ = new HashMap<>();
+			// Formals that are non-null in every overridden method, for the RAC report (#1066)
+			boolean[] nnAll = new boolean[methodDecl.params.size()];
+			java.util.Arrays.fill(nnAll, true);
 			// Iterate over all methods that methodDecl overrides, collecting specs
 			for (MethodSymbol parentMethodSym : utils.parents(methodDecl.sym,true)) {
 			    if (parentMethodSym == methodDecl.sym) start_of_local_cases = prelist.size();
@@ -5481,7 +5532,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				paramActuals_.putAll(specParamsToActuals(denestedSpecs, methodDecl, parentMethodSym));
 				Map<JmlMethodClause, JCExpression> clauseIds = new HashMap<>();
 				elseExpression = treeutils.falseLit;
-				JCExpression nullity = collectFormalNullity(parentMethodSym, specs.getAttrSpecs(parentMethodSym));
+				JCExpression nullity = collectFormalNullity(parentMethodSym, specs.getAttrSpecs(parentMethodSym), nnAll);
 				JmlMethodClause req = null;
 				if (!treeutils.isTrueLit(nullity)) req = M.at(methodDecl).JmlMethodClauseExpr("requires",requiresClauseKind, nullity);
 				//System.out.println("FORMAL NULLITY " + methodDecl.sym + " " + parentMethodSym + " " + req);
@@ -5801,9 +5852,24 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            }
 
 			    // FIXME - associated location? where?
+				if (rac) {
+					java.util.List<JCExpression> nnArgs = new java.util.ArrayList<>();
+					java.util.List<String> nnDescs = new java.util.ArrayList<>();
+					int i = 0;
+					for (var p: methodDecl.params) {
+						if (nnAll[i++] && p.sym.type.isReference()) {
+							nnArgs.add(treeutils.makeIdent(p.pos, p.sym));
+							nnDescs.add(nullFormalDescription(p.name, methodDecl.sym));
+						}
+					}
+					JavaFileObject prev = log.useSource(methodDecl instanceof JmlMethodDecl md ? md.sourcefile : log.currentSourceFile());
+					racFailureDetail = nullFormalDetail(nnArgs, nnDescs);
+					log.useSource(prev);
+				}
 				JavaFileObject prev = log.useSource(combinedPreconditionSource);
 				addAssume(combinedPrecondition, Label.PRECONDITION, combinedPrecondition);
 				log.useSource(prev);
+				racFailureDetail = null; // in case addAssume made no check
 				// The precondition of a single spec case is assumed, so it guards nothing after this (#271)
 				if (!rac && combinedPrecondition instanceof JCIdent id) {
 					for (var e: preconditions.entrySet()) {
@@ -5852,7 +5918,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 	}
 	
-	public JCExpression collectFormalNullity(MethodSymbol msym, JmlSpecs.MethodSpecs msp) {
+	/** The conjunction of 'p != null' for the non-null formals of msym; clears nnAll[i] for each nullable formal i */
+	public JCExpression collectFormalNullity(MethodSymbol msym, JmlSpecs.MethodSpecs msp, boolean[] nnAll) {
 	    JCExpression nnexpr = treeutils.trueLit;
 	    {
 	        int i = 0;
@@ -5868,6 +5935,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                //System.out.println("USING SYM " + e.name + " " + e.sym + " " + e.sym.hashCode() + " : " + Objects.hashCode(s) + " " + Objects.hashCode(p.sym) + " " + Objects.hashCode(param));
 	                JCExpression ee = treeutils.makeNotNull(pos, e);
 	                nnexpr = treeutils.makeAndSimp(pos, nnexpr, ee);
+	            } else if (i < nnAll.length) {
+	                nnAll[i] = false;
 	            }
 	            ++i;
 	        }
@@ -11902,7 +11971,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //                    && !calleeMethodSym.owner.getQualifiedName().toString().equals(Strings.jmlSpecsPackage + ".JML")
 //                    && calleeMethodSym.params != null; // FIXME - why this?
 			boolean calleeIsConstructor = calleeMethodSym.isConstructor();
-			boolean calleeIsFunction = attr.isHeapIndependent(calleeMethodSym);
+			boolean calleeIsFunction = isHeapIndependent(calleeMethodSym);
             boolean hasAModelProgram = hasModelProgram(overridden);
             boolean isRecursive = isRecursiveCall(calleeMethodSym); // Checks whether this method has already been called in the call stack
 
@@ -12325,6 +12394,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 				boolean anyVisibleSpecCases = false;
 				int preconditionDetail2 = 0;
+				// Arguments whose formal is non-null in every overridden method, for the RAC report (#1066)
+				int nargs = trArgs.size();
+				boolean[] nnAll = new boolean[nargs];
+				java.util.Arrays.fill(nnAll, true);
+				String[] nnNames = new String[nargs];
 				// System.out.print("OVERRIDDEN-A " + calleeMethodSym.owner + " " +
 				// calleeMethodSym);
 				// overridden.iterator().forEachRemaining(p->System.out.print(" [" + p.first + "
@@ -12373,6 +12447,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                 Utils.dumpStack();
                                 ft = null;
                             }
+                            if (mpsym != calleeMethodSym && ft != null) {
+                                // The call's type carries the invoked method's nullity annotations, not mpsym's;
+                                // without them mpsym's own declaration decides (#1066)
+                                ft = ft.stripMetadata();
+                            }
                             boolean nn = specs.isCheckNonNullFormal(ft, i, calleeSpecs, mpsym, trArgs.get(i).type, methodDecl.sym); // FIXME - adjust for varargs
                             //System.out.println("NN " + calleeMethodSym + " " + mpsym + " " + v.type + " " + v + " " + nn);
                             if (nn) {
@@ -12380,24 +12459,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                 // FIXME - why this if?
                                 var formalName = calleeSpecs.decl == null ? v.name : calleeSpecs.decl.params.get(i).name;
                                 nnFormals = treeutils.makeBitAndSimp(nnFormals.pos, nnFormals, makeNotNull(arg.pos, arg, formalName.toString()));
-//                                if (mpsym.decl == null) {
-//                                    // There are no specs to point to
-////                                    addAssert(arg, Label.NULL_ARGUMENT_LOC,
-////                                            treeutils.makeNotNull(arg.pos, arg),
-////                                            v.name + " in " + mpsym);
-//                                } else {
-//                                    var formal = calleeSpecs.decl.params.get(i);
-//                                    var p = utils.locNonNullAnnotation(formal);
-//                                    if (p == Position.NOPOS) p = formal.getStartPosition();
-////                                    addAssert(trArgs.get(i), Label.NULL_ARGUMENT_LOC,
-////                                            treeutils.makeNotNull(arg.pos,arg),
-////                                            new JCDiagnostic.SimpleDiagnosticPosition(p), 
-////                                            calleeSpecs.decl.sourcefile,
-////                                            v.name + " in " + mpsym);
-//                                }
+                                if (nnNames[i] == null || mpsym == calleeMethodSym) nnNames[i] = formalName.toString();
                                 addStat(comment("Parameter " + (calleeSpecs.decl == null ? v : calleeSpecs.decl.params.get(i)) + " is non_null"));
                             } else {
                                 addStat(comment("Parameter " + (calleeSpecs.decl == null ? v : calleeSpecs.decl.params.get(i)) + " is nullable"));
+                                nnAll[i] = false;
                             }
                         }
                     }
@@ -12801,6 +12867,17 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						// addStat(treeutils.makeUtilsMethodStat(that.pos, "reportBoolean",
 						// treeutils.makeStringLiteral(that.pos, "D"), combinedPrecondition));
 						var prev = log.useSource(callSource);
+						if (rac) {
+							java.util.List<JCExpression> nnArgs = new java.util.ArrayList<>();
+							java.util.List<String> nnDescs = new java.util.ArrayList<>();
+							for (int i = 0; i < nargs; i++) {
+								if (nnAll[i] && nnNames[i] != null && isRereadable(trArgs.get(i))) {
+									nnArgs.add(trArgs.get(i));
+									nnDescs.add(nullFormalDescription(names.fromString(nnNames[i]), calleeMethodSym));
+								}
+							}
+							racFailureDetail = nullFormalDetail(nnArgs, nnDescs);
+						}
 						//var prev = log.useSource(loc != null ? loc.source() : methodDecl != null ? methodDecl.sourcefile : classDecl.sourcefile);
 						//if (loc != null) System.out.println("ADDASSERT " + loc + " " + loc.source());
 						JCStatement stat = loc != null
@@ -12929,7 +13006,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                         }
                                     }
                                 }
-                                if (!anyReads && isHeapIndependent(parentSym)) {
+                                if (!anyReads && attr.isHeapIndependent(parentSym)) {
                                     readsByCase.computeIfAbsent(cs, k -> new java.util.ArrayList<>()).add(new StoreRefGroup(treeutils.trueLit,
                                         List.<StoreRefGroup.Item>of(new StoreRefGroup.Item(StoreRefGroup.Kind.NOTHING))));
                                 }
@@ -14094,6 +14171,20 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    return result;
 	}
 
+	/** True if a write list (of StoreRefGroup) writes a final Java or ghost field (not a final model datagroup
+	 * such as Object.privateState); only <clinit> and constructors write such fields */
+	protected boolean writesFinalField(List<?> writesList) {
+	    if (methodDecl == null || !(methodDecl.sym.isConstructor() || isClinit(methodDecl))) return false;
+	    for (var g: writesList) {
+	        if (!(g instanceof StoreRefGroup srg)) continue;
+	        for (var item: srg.items) {
+	            if ((item.kind == StoreRefGroup.Kind.INSTANCE_FIELD || item.kind == StoreRefGroup.Kind.STATIC_FIELD)
+	                    && isFinal(item.field) && !utils.isModel(item.field)) return true;
+	        }
+	    }
+	    return false;
+	}
+
 	/** An expression that is true when the locations read by one spec case of a callee (readItems, or its reads
 	 * store-refs 'readsList') are disjoint from the writes 'oldhavocs' made on entering 'heapInfo' */
 	protected JCExpression disjointFrom(DiagnosticPosition pos, Object oldhavocs, HeapInfo heapInfo,
@@ -14104,6 +14195,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	        // skip
 	    } else if (oldhavocs instanceof List<?> writesList) {
 	        //System.out.println("Computing DISJOINT of " + readItems + " VS " + writesList);
+	        // A write to a final field happens only in <clinit> or a constructor, where finals are heap: a
+	        // reads clause need not list them, so no frame survives the write (#1300)
+	        if (writesFinalField(writesList)) return treeutils.falseLit;
 	        @SuppressWarnings("unchecked")  // FIXME - do better on the type of havocs
 	        var hasIntersection = simplifyNonDisjoint(pos, readItems, (List<StoreRefGroup>)writesList);
 	        disjoint = treeutils.makeNotSimp(pos, hasIntersection);
@@ -27331,8 +27425,26 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return null;
 	}
 
+	/** Whether, in the <clinit> or constructor being translated, msym may read a final field not yet assigned:
+	 * in a constructor, msym is an instance method or takes a reference; in <clinit>, msym also may be declared
+	 * in the class being initialized (a method of another class that names its static finals is not caught) */
+	protected boolean mayReadFinalsBeingInitialized(MethodSymbol msym) {
+		if (methodDecl == null) return false;
+		boolean clinit = isClinit(methodDecl);
+		if (!clinit && !methodDecl.sym.isConstructor()) return false;
+		if (!msym.isStatic()) return true;
+		for (var p: msym.params()) if (!p.type.isPrimitive()) return true;
+		if (clinit) {
+			for (Symbol s = msym.owner; s != null; s = s.owner) if (s == methodDecl.sym.owner) return true;
+		}
+		return false;
+	}
+
 	public boolean isHeapIndependent(MethodSymbol msym) {
-		boolean isFunction = attr.isHeapIndependent(msym);
+		// In <clinit> and constructors finals are heap, so a no_state method that may read one being initialized
+		// is not a function of its arguments there: it gets the heap-dependent encoding, framed by its reads
+		// clause (#1300)
+		boolean isFunction = attr.isHeapIndependent(msym) && !mayReadFinalsBeingInitialized(msym);
 		if (msym.owner.isEnum()
 				&& (msym.name == names.values || msym.name == names.valueOf || msym.name == names.ordinal))
 			isFunction = true; // FIXME - make these modifiers at the point of declaration
