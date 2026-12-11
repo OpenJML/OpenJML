@@ -12,14 +12,14 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-HashSet/TestHashSet.java:54: verif
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-HashSet/TestHashSet.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
 */	//@ check !b1;
   	    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-HashSet/TestHashSet.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-	//@ check a.isEmpty();
-	    ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-HashSet/TestHashSet.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
 	//@ check a.size() != 1;
 	    ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-HashSet/TestHashSet.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
 	//@ check !b1;
+	    ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-HashSet/TestHashSet.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+	//@ check a.isEmpty();
 	    ^
 Completed proof of TestHashSet.wrong_esc(int) with prover !!!! - with warnings
 Completed proving methods in TestHashSet

@@ -201,6 +201,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    /** gitbug980c with requires n != 0: no reports (#896) */
+    @Test
+    public void gitbug980f() {
+        helpEscSimple();
+    }
+
     @Test
     public void gitbug980() {
         helpEscSimple();
@@ -630,6 +636,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A spec_pure method keeps its value across a one-sided 'if' and across pure-constructor allocations (#1158)
+    @Test
+    public void gitbug1158_ifFrame() {
+        helpEscSimple();
+    }
+
     // System.setProperty: NullPointerException for a null key or value, IllegalArgumentException for an empty key (#1206)
     @Test
     public void gitbug1206() {
@@ -710,6 +722,12 @@ public class escfiles3 extends EscBaseFiles {
     // Only java.math.BigInteger converts implicitly to \bigint and \real (#1115)
     @Test
     public void gitbug1115() {
+        helpEscSimple();
+    }
+
+    // A spec case's reads clause covers its requires and ensures; frames are per spec case (#896)
+    @Test
+    public void gitbug896() {
         helpEscSimple();
     }
 }
