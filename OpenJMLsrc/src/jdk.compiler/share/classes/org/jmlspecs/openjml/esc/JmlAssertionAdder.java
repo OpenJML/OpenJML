@@ -10823,6 +10823,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                // ERROR
 	                item = null;
 	            }
+	        } else if (sr instanceof JmlStoreRefKeyword k && (k.kind == nothingKind || k.kind == everythingKind)) {
+	            // Default specifications (JmlSpecs.defaultSpecs) use JmlStoreRefKeyword (#1318)
+	            item = new StoreRefGroup.Item(k.kind == nothingKind ? StoreRefGroup.Kind.NOTHING : StoreRefGroup.Kind.EVERYTHING);
 	        } else if (sr instanceof JCIdent id) {
 	            if (id.sym.owner == null) {
 	                // A local temporary -- ignore
