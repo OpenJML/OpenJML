@@ -51,11 +51,11 @@ Starting proof of TestDayOfWeek.wrong_fields() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DayOfWeek/TestDayOfWeek.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_fields
         //@ check !DayOfWeek.TUESDAY.isSupported(ChronoField.DAY_OF_WEEK);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DayOfWeek/TestDayOfWeek.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_fields
-        //@ check DayOfWeek.TUESDAY.isSupported(ChronoField.MONTH_OF_YEAR);
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DayOfWeek/TestDayOfWeek.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_fields
         //@ check DayOfWeek.TUESDAY.isSupported(null);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DayOfWeek/TestDayOfWeek.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_fields
+        //@ check DayOfWeek.TUESDAY.isSupported(ChronoField.MONTH_OF_YEAR);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-DayOfWeek/TestDayOfWeek.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_fields
         //@ check DayOfWeek.TUESDAY.get(ChronoField.DAY_OF_WEEK) != 2;

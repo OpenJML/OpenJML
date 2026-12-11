@@ -27,6 +27,9 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-io-InvalidClassException/TestInvalidCla
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-io-InvalidClassException/TestInvalidClassException.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e3.getCause() != c;
             ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-io-InvalidClassException/TestInvalidClassException.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check !(thrown & e3.getCause() == c);
+            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-io-InvalidClassException/TestInvalidClassException.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e4.classname != "C";
             ^
@@ -35,9 +38,6 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-io-InvalidClassException/TestInvalidCla
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-io-InvalidClassException/TestInvalidClassException.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e5.getCause() != null;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-io-InvalidClassException/TestInvalidClassException.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
-        //@ check !(thrown & e3.getCause() == c);
             ^
 Completed proof of TestInvalidClassException.wrong_construct_all() with prover !!!! - with warnings
 Completed proving methods in TestInvalidClassException

@@ -193,14 +193,14 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-math-BigInteger/TestBigInteger.java:334
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-math-BigInteger/TestBigInteger.java:338: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
         //@ check BigInteger.ONE.isProbablePrime(10);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-math-BigInteger/TestBigInteger.java:337: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
-        //@ check !BigInteger.ONE.isProbablePrime(0);
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-math-BigInteger/TestBigInteger.java:336: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
         //@ check !a.equals(BigInteger.TWO);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-math-BigInteger/TestBigInteger.java:335: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
         //@ check !(!a.equals(b) && !a.equals("2") && !a.equals(null));
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-math-BigInteger/TestBigInteger.java:337: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check !BigInteger.ONE.isProbablePrime(0);
             ^
 Completed proof of TestBigInteger.wrong_comparison() with prover !!!! - with warnings
 Starting proof of TestBigInteger.wrong_exact() with prover !!!!

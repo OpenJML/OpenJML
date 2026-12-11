@@ -90,11 +90,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Exception/TestException.java:145: 
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Exception/TestException.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e1.getMessage() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Exception/TestException.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e2.getCause() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Exception/TestException.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getMessage() != "m";
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-Exception/TestException.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e2.getCause() != null;
             ^
 Completed proof of TestException.wrong_construct_String_Throwable() with prover !!!! - with warnings
 Starting proof of TestException.wrong_sub_String_Throwable_boolean_boolean() with prover !!!!

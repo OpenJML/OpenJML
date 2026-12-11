@@ -72,11 +72,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalStateException/TestIllegalS
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalStateException/TestIllegalStateException.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check !(thrown & e0.getCause() == c);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalStateException/TestIllegalStateException.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check e1.getMessage() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalStateException/TestIllegalStateException.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e1.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalStateException/TestIllegalStateException.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check e1.getMessage() != null;
             ^
 Completed proof of TestIllegalStateException.wrong_construct_Throwable() with prover !!!! - with warnings
 Completed proving methods in TestIllegalStateException
