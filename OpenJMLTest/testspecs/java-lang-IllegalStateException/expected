@@ -32,11 +32,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalStateException/TestIllegalS
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalStateException/TestIllegalStateException.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalStateException/TestIllegalStateException.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e1.getCause() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalStateException/TestIllegalStateException.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e1.getMessage() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalStateException/TestIllegalStateException.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e1.getCause() != null;
             ^
 Completed proof of TestIllegalStateException.wrong_construct_String() with prover !!!! - with warnings
 Starting proof of TestIllegalStateException.wrong_construct_String_Throwable() with prover !!!!
@@ -52,14 +52,14 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalStateException/TestIllegalS
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalStateException/TestIllegalStateException.java:106: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e1.getCause() != c;
             ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalStateException/TestIllegalStateException.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e1.getMessage() != null;
+            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalStateException/TestIllegalStateException.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getMessage() != "m";
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalStateException/TestIllegalStateException.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getCause() != null;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalStateException/TestIllegalStateException.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e1.getMessage() != null;
             ^
 Completed proof of TestIllegalStateException.wrong_construct_String_Throwable() with prover !!!! - with warnings
 Starting proof of TestIllegalStateException.wrong_construct_Throwable() with prover !!!!

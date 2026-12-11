@@ -93,11 +93,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegal
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_others
         //@ check e6.getMessage() != "p";
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_others
-        //@ check e7.getCause() != r;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:162: verify: The prover cannot establish an assertion (Assert) in method wrong_others
         //@ check e7.getMessage() != "s";
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-IllegalFormatException/TestIllegalFormatException.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_others
+        //@ check e7.getCause() != r;
             ^
 Completed proof of TestIllegalFormatException.wrong_others() with prover !!!! - with warnings
 Completed proving methods in TestIllegalFormatException

@@ -17,11 +17,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IncompatibleClassChangeError/TestI
             ^
 Completed proof of TestIncompatibleClassChangeError.wrong_construct_noargs() with prover !!!! - with warnings
 Starting proof of TestIncompatibleClassChangeError.wrong_construct_String() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IncompatibleClassChangeError/TestIncompatibleClassChangeError.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e0.getMessage() != "m";
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IncompatibleClassChangeError/TestIncompatibleClassChangeError.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e0.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IncompatibleClassChangeError/TestIncompatibleClassChangeError.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getMessage() != "m";
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IncompatibleClassChangeError/TestIncompatibleClassChangeError.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);

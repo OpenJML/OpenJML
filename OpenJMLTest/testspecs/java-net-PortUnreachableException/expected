@@ -23,11 +23,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-net-PortUnreachableException/TestPortUn
             ^
 Completed proof of TestPortUnreachableException.wrong_construct_String() with prover !!!! - with warnings
 Starting proof of TestPortUnreachableException.wrong_construct_noargs() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-net-PortUnreachableException/TestPortUnreachableException.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
-        //@ check e0.getMessage() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-net-PortUnreachableException/TestPortUnreachableException.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check e0.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-net-PortUnreachableException/TestPortUnreachableException.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check e0.getMessage() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-net-PortUnreachableException/TestPortUnreachableException.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check !(!thrown & e0.getCause() == c2);
