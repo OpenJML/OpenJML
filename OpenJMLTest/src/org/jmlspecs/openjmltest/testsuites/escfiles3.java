@@ -790,4 +790,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug117_contexts() {
         helpEscSimple();
     }
+
+    // A call that assigns a member of a model field's group havocs the model field (#1303)
+    @Test
+    public void gitbug1303() {
+        helpEscSimple();
+    }
 }
