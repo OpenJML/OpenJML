@@ -719,6 +719,24 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--method=m9,m10,m11");
     }
 
+    // An invariant guarding a pure method's axioms leaves no well-definedness checks in them (#1154)
+    @Test
+    public void gitbug1154() {
+        helpEscSimple("--method=use");
+    }
+
+    // The well-definedness check of an invariant assumed on entry is reported at the invariant (#1154)
+    @Test
+    public void gitbug1154_location() {
+        helpEscSimple("--method=C.client,C.client2");
+    }
+
+    // A pure method with several spec cases, under an invariant that calls a method: its axioms leave no checks (#1107)
+    @Test
+    public void gitbug1107() {
+        helpEscSimple("--method=test,test2");
+    }
+
     // Only java.math.BigInteger converts implicitly to \bigint and \real (#1115)
     @Test
     public void gitbug1115() {
