@@ -1,6 +1,6 @@
 
 TRACE of tt.TestJava.m1(int)
-/tt/TestJava.java:4: 	Specification case: precondition true
+/tt/TestJava.java:4: 	Specification case: precondition holds
 /tt/TestJava.java:4: 	requires i == 1; 
 			VALUE: i	 === 1
 			VALUE: 1	 === 1
@@ -21,5 +21,5 @@ TRACE of tt.TestJava.m1(int)
 			VALUE: i - i	 === 0
 			VALUE: \result < i - i	 === false
 /tt/TestJava.java:8: Invalid assertion (Postcondition)
-: /tt/TestJava.java:5: Associated location
+/tt/TestJava.java:5: Associated location
 

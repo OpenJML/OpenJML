@@ -275,6 +275,15 @@ public class MethodProverSMT {
         }
     }
 
+    /** The value of a numeric option, or 0 (none) if it does not parse */
+    private double optionNumber(JmlOption opt) {
+        try {
+            return Double.parseDouble(opt.value(context).trim());
+        } catch (RuntimeException e) { // also a null value
+            return 0;
+        }
+    }
+
     /** The explanation given when a method's proof is stopped by --timeout-method */
     static final String methodTimeLimitMessage = "the time limit for the method's proof (--timeout-method) was reached";
 
@@ -398,33 +407,15 @@ public class MethodProverSMT {
         smt.smtConfig.props = jsmtlibProperties(); // so createSolver applies each solver's .adapter/.command/.exec
         smt.processCommandLine(new String[]{}, smt.smtConfig);
         // jSMTLIB sends each solver its own seed option, also after a reset; z3 ignores the standard :random-seed (#1240)
-        String strseed = JmlOption.SEED.value(context);
-        if (strseed != null && !strseed.isEmpty()) try {
-            int seed = Integer.parseInt(strseed);
-            if (seed < 0) throw new NumberFormatException();
-            smt.smtConfig.seed = seed;
-        } catch (NumberFormatException e) {
-            utils.warning("jml.bad.solver.seed", strseed);
-        }
+        // The option values were checked, with a warning, when set (JmlOption.checkNumber, #1249);
+        // a value that bypassed that check is silently treated as unset
+        int seed = (int)optionNumber(JmlOption.SEED);
+        smt.smtConfig.seed = seed > 0 ? seed : 0; // SMT-LIB numerals, as :random-seed takes, are non-negative
         smt.smtConfig.pipeline = JmlOption.PIPELINE.isSet(context); // scripts are sent pipelined (IScript.execute)
-        Object o = JmlOption.TIMEOUT.value(context);
-        if (o != null && !o.toString().isEmpty()) {
-            try {
-                smt.smtConfig.timeout = Double.parseDouble(o.toString()); // 0 (or less) means no timeout
-            } catch (NumberFormatException e) {
-                utils.warning("jml.message","Timeout value cannot be parsed as a double: " + o);
-            }
-        }
+        smt.smtConfig.timeout = optionNumber(JmlOption.TIMEOUT); // 0 (or less) means no timeout
         // A method's proof (all of its queries) runs in one solver process, so the solver's whole-run limit
         // bounds the method (#1029)
-        o = JmlOption.TIMEOUT_METHOD.value(context);
-        if (o != null && !o.toString().isEmpty()) {
-            try {
-                smt.smtConfig.timeoutTotal = Double.parseDouble(o.toString()); // 0 (or less) means no limit
-            } catch (NumberFormatException e) {
-                utils.warning("jml.message","Method timeout value cannot be parsed as a double: " + o);
-            }
-        }
+        smt.smtConfig.timeoutTotal = optionNumber(JmlOption.TIMEOUT_METHOD); // 0 (or less) means no limit
 
         // Add a listener for errors and start the solver.
         // The listener is set to use the defaultPrinter for printing 
@@ -978,8 +969,26 @@ public class MethodProverSMT {
     protected boolean traceSpecCaseHeader(JCStatement bbstat, JCTree origStat, String loc, String comment, Info info) {
         if (origStat == null || !(bbstat instanceof JmlStatementExpr s) || !JmlAssertionAdder.specCaseTraceId.equals(s.id)) return false;
         String v = info.cemap.get(origStat);
-        tracer.appendln(loc + " \t" + comment + ": precondition " + (v == null ? "unknown" : v));
+        String status = v == null ? "unknown" : v.equals("true") ? "holds" : v.equals("false") ? "does not hold" : v;
+        tracer.appendln(loc + " \t" + comment + ": precondition " + status);
         return true;
+    }
+
+    /** The location prefix of a trace line: where its comment cites, in the comment's file (#505) */
+    protected String traceLocation(JCStatement bbstat, JCTree origStat) {
+        if (bbstat instanceof JmlStatementExpr s && s.sourcefile != null && s.pos != Position.NOPOS) {
+            return utils.locationString(s.pos, s.sourcefile);
+        }
+        return utils.locationString((origStat != null ? origStat : bbstat).getStartPosition());
+    }
+
+    /** Whether a trace line lies in a library specification file; such lines are not traced (#505), except the
+     *  requires clauses of a library method called from code outside the library specs */
+    protected boolean inLibrarySpecs(JCStatement bbstat) {
+        if (!(bbstat instanceof JmlStatementExpr s)) return false;
+        var specs = JmlSpecs.instance(context);
+        if (!specs.isSystemSpecsFile(s.sourcefile)) return false;
+        return !JmlAssertionAdder.calleeRequiresTraceId.equals(s.id) || specs.isSystemSpecsFile(s.associatedSource);
     }
 
     String transResult(IProverResult.Kind k) {
@@ -1157,7 +1166,8 @@ public class MethodProverSMT {
                     }
                     ifstat: if (origStat != null || stat instanceof JmlStatementExpr) {
                         //System.out.println("TRACING " + stat + " " + stat.getClass() + " " + (stat instanceof JmlStatementExpr estat ? (estat.sourcefile == null ? "null" : estat.toString()) : ""));
-                        String loc = origStat == null ? "" :utils.locationString(origStat.getStartPosition());
+                        if (inLibrarySpecs(bbstat)) break ifstat;
+                        String loc = traceLocation(bbstat, origStat);
                         if (traceSpecCaseHeader(bbstat, origStat, loc, comment, info)) break ifstat;
 //                        String loc = origStat == null ? "" :
 //                            origStat instanceof JmlStatementExpr sstat ? utils.locationString(origStat.getStartPosition(), sstat.sourcefile)
@@ -1238,12 +1248,12 @@ public class MethodProverSMT {
                         }
                         if (toTrace != null && showSubexpressions) tracer.trace(toTrace);
                         String s = ((JmlStatementExpr)bbstat).id;
-                        if (toTrace != null && s != null) {
+                        if (toTrace != null && s != null && !s.equals(JmlAssertionAdder.calleeRequiresTraceId)) {
                             tracer.appendln("\t\t\t\t" + s + " = " + info.cemap.get(toTrace));
                         }
                         
                     } else if (info.aaPathMap.reverse.keySet().contains(bbstat)) {
-                        String loc = utils.locationString(bbstat.getStartPosition());
+                        String loc = traceLocation(bbstat, null);
                         //String comment = ((JCLiteral)((JmlStatementExpr)bbstat).expression).value.toString();
                         tracer.appendln(loc + " \t" + comment);
                     } else if (comment != null) {
@@ -1347,7 +1357,7 @@ public class MethodProverSMT {
                             utils.verify(assertStat.associatedSource, assertStat.associatedPos, 
                                     "jml.associated.decl.cf",
                                     loc);
-                            tracer.appendln(associatedLocation + " Associated location");
+                            tracer.appendln(associatedLocation.substring(1).trim() + " Associated location");
                         }
                         {
                             IJmlClauseKind tkind = assertStat.associatedClause == null ? null : assertStat.associatedClause.clauseKind;
@@ -1542,7 +1552,8 @@ public class MethodProverSMT {
                                 ((JCLiteral)((JmlStatementExpr)bbstat).expression).value.toString()
                                 : null;
                 ifstat: if (origStat != null || stat instanceof JmlStatementExpr){
-                    String loc = origStat == null ? "" :utils.locationString(origStat.getStartPosition());
+                    if (inLibrarySpecs(bbstat)) break ifstat;
+                    String loc = traceLocation(bbstat, origStat);
                     if (traceSpecCaseHeader(bbstat, origStat, loc, comment, info)) break ifstat;
                     //String comment = ((JCLiteral)((JmlStatementExpr)bbstat).expression).value.toString();
                     int sp=-2,ep=-2; // The -2 is different from NOPOS and (presumably) any other value that might be generated below
@@ -1616,12 +1627,12 @@ public class MethodProverSMT {
                     }
                     if (toTrace != null && showSubexpressions) tracer.trace(toTrace);
                     String s = ((JmlStatementExpr)bbstat).id;
-                    if (toTrace != null && s != null) {
+                    if (toTrace != null && s != null && !s.equals(JmlAssertionAdder.calleeRequiresTraceId)) {
                         tracer.appendln("\t\t\t\t" + s + " = " + info.cemap.get(toTrace));
                     }
                     
                 } else if (info.aaPathMap.reverse.keySet().contains(bbstat)) {
-                    String loc = utils.locationString(bbstat.getStartPosition());
+                    String loc = traceLocation(bbstat, null);
                     //String comment = ((JCLiteral)((JmlStatementExpr)bbstat).expression).value.toString();
                     tracer.appendln(loc + " \t" + comment);
                 } else if (comment != null) {
@@ -1716,7 +1727,7 @@ public class MethodProverSMT {
                         utils.verify(assertStat.associatedSource, assertStat.associatedPos, 
                                 "jml.associated.decl.cf",
                                 loc);
-                        tracer.appendln(associatedLocation + " Associated location");
+                        tracer.appendln(associatedLocation.substring(1).trim() + " Associated location");
                         //if (assertStat.associatedSource != null) log.useSource(prev);
                     }
                     if (assertStat.associatedClause != null) {

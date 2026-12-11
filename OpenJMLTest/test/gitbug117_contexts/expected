@@ -1,0 +1,43 @@
+test/gitbug117_contexts/A.java:7: Note: Not implemented for static checking: invariant clause containing \lockset
+    //@ public invariant !\lockset.contains(lock);
+                          ^
+test/gitbug117_contexts/A.java:8: Note: Not implemented for static checking: constraint clause containing \lockset
+    //@ public constraint \lockset == \old(\lockset);
+                          ^
+test/gitbug117_contexts/A.java:7: Note: Not implemented for static checking: method axioms for holds(java.lang.Object) containing \lockset
+    //@ public invariant !\lockset.contains(lock);
+                          ^
+test/gitbug117_contexts/A.java:14: Note: Not implemented for static checking: ensures clause containing \lockset
+    //@   ensures \result == \lockset.contains(o);
+                             ^
+test/gitbug117_contexts/A.java:7: Note: Not implemented for static checking: method axioms for heldM(java.lang.Object) containing \lockset
+    //@ public invariant !\lockset.contains(lock);
+                          ^
+test/gitbug117_contexts/A.java:10: Note: Not implemented for static checking: represents clause containing \lockset
+    //@ public represents held = \lockset.contains(lock);
+                                 ^
+Proving methods in A
+Starting proof of A.A() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.A() with prover !!!! - no warnings
+Starting proof of A.holds(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of A.holds(Object) with prover !!!! - no warnings
+Starting proof of A.heldM(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.heldM(Object) with prover !!!! - no warnings
+Starting proof of A.client(Object) with prover !!!!
+test/gitbug117_contexts/A.java:24: verify: The prover cannot establish an assertion (Assert) in method client
+            //@ assert holds(o); // ERROR - the postcondition of holds is not used
+                ^
+test/gitbug117_contexts/A.java:25: verify: The prover cannot establish an assertion (Assert) in method client
+            //@ assert heldM(o); // ERROR - the axioms for heldM are not used
+                ^
+test/gitbug117_contexts/A.java:27: verify: The prover cannot establish an assertion (Assert) in method client
+            //@ assert held; // ERROR - the represents clause is not used
+                ^
+Completed proof of A.client(Object) with prover !!!! - with warnings
+Completed proving methods in A
+3 verification failures

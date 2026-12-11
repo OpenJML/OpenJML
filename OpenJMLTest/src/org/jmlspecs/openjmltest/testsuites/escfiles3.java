@@ -684,6 +684,18 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A bad option value is warned about once per run, not once per method (#1249)
+    @Test
+    public void gitbug1249() {
+        helpEscSimple("--solver-seed=-2", "--timeout=abc", "--timeout-method=xyz");
+    }
+
+    // Negative timeouts are rejected on the command line (#1249)
+    @Test
+    public void gitbug1249neg() {
+        helpEscSimple("--timeout=-5", "--timeout-method=-1");
+    }
+
     @Test
     public void gitbug1256() {
         helpEscSimple();
@@ -759,5 +771,48 @@ public class escfiles3 extends EscBaseFiles {
     @Test
     public void gitbug1066() {
         helpEscSimple();
+    }
+
+    // Qualified this and super: X.super.m() is not dynamically dispatched (#1129)
+    @Test
+    public void gitbug1129() {
+        helpEscSimple();
+    }
+
+    // Qualified this and super with X more than one level out (#1129)
+    @Test
+    public void gitbug1129b() {
+        helpEscSimple();
+    }
+
+    // Invariants of a parameter for a type established by a cast or pattern match (#1198)
+    @Test
+    public void gitbug1198() {
+        helpEscSimple();
+    }
+
+    // \lockset is a \set<Object> extended by synchronized blocks and methods; \max and <# (#117)
+    @Test
+    public void gitbug117() {
+        helpEscSimple();
+    }
+
+    // \lockset outside method specifications and method-body statements is not implemented (#117, #1308)
+    @Test
+    public void gitbug117_contexts() {
+        helpEscSimple();
+    }
+
+    // A call that assigns a member of a model field's group havocs the model field (#1303)
+    @Test
+    public void gitbug1303() {
+        helpEscSimple();
+    }
+
+    // Trace readability: callee clauses cited in their own file, call preconditions named by the call,
+    // no 'requires true' or library-spec lines, spec-case header wording, associated-location line (#505)
+    @Test
+    public void gitbug505() {
+        helpEscSimple("--trace");
     }
 }

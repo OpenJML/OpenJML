@@ -1,0 +1,69 @@
+test/gitbug1198/Inv.java:24: warning: --esc is not yet sound for pattern-matching switch statements and expressions
+        return switch (o) {
+               ^
+Proving methods in Inv
+Starting proof of Inv.Inv() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Inv.Inv() with prover !!!! - no warnings
+Starting proof of Inv.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Inv.get() with prover !!!! - no warnings
+Starting proof of Inv.sameCast(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Inv.sameCast(@Nullable Object) with prover !!!! - no warnings
+Starting proof of Inv.samePattern(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Inv.samePattern(@Nullable Object) with prover !!!! - no warnings
+Starting proof of Inv.sameTyped(Inv) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Inv.sameTyped(Inv) with prover !!!! - no warnings
+Starting proof of Inv.viaSwitch(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Inv.viaSwitch(@Nullable Object) with prover !!!! - no warnings
+Starting proof of Inv.broken(Object) with prover !!!!
+test/gitbug1198/Inv.java:34: verify: The prover cannot establish an assertion (InvariantEntrance: test/gitbug1198/Inv.java:3:) in method broken: (Caller: Inv.broken(Object), Callee: Inv.get())
+        that.get(); // fails: the invariant no longer holds
+                ^
+test/gitbug1198/Inv.java:3: verify: Associated declaration: test/gitbug1198/Inv.java:34:
+    public int a; //@ public invariant a >= 0;
+                             ^
+Completed proof of Inv.broken(Object) with prover !!!! - with warnings
+Starting proof of Inv.entryValue(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Inv.entryValue(Object) with prover !!!! - no warnings
+Starting proof of Inv.tooStrong(Object) with prover !!!!
+test/gitbug1198/Inv.java:47: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1198/Inv.java:45:) in method tooStrong
+        return ((Inv) o).a; // fails: only a >= 0 is known
+        ^
+test/gitbug1198/Inv.java:45: verify: Associated declaration: test/gitbug1198/Inv.java:47:
+    //@ ensures \result >= 1;
+        ^
+Completed proof of Inv.tooStrong(Object) with prover !!!! - with warnings
+Starting proof of Inv.reassigned(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Inv.reassigned(Object) with prover !!!! - no warnings
+Completed proving methods in Inv
+Proving methods in Sub
+Starting proof of Sub.Sub() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Sub.Sub() with prover !!!! - no warnings
+Starting proof of Sub.subField(Inv) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Sub.subField(Inv) with prover !!!! - no warnings
+Starting proof of Sub.noCast(Inv) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Sub.noCast(Inv) with prover !!!! - no warnings
+Completed proving methods in Sub
+1 warning
+4 verification failures

@@ -9,7 +9,7 @@ test/escTraceBS/trace.java:12: verify: The prover cannot establish an assertion 
             ^
 
 TRACE of trace.mnotmodified(int)
-test/escTraceBS/trace.java:9: 	Specification case: precondition true
+test/escTraceBS/trace.java:9: 	Specification case: precondition holds
 test/escTraceBS/trace.java:10: 	assert Assert \not_modified(i);
 			VALUE: i	 === 0
 			VALUE: \not_modified(i)	 === true

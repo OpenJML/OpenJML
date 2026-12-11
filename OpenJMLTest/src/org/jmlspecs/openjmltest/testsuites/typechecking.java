@@ -215,6 +215,27 @@ public class typechecking extends TCBase {
                 );
     }
 
+    // \lockset is a \set<Object>; \max takes a \set<Object> (#117)
+    @Test public void gitbug117_type() {
+        helpTCText("A.java", """
+                class A {
+                  void m(Object o) {
+                    //@ ghost \\set<Object> s = \\lockset;
+                    //@ assert \\lockset.contains(o) == \\lockset[o];
+                    //@ assert \\lockset.isEmpty() ==> \\max(\\lockset) == null;
+                    //@ ghost Object x = \\max(s.add(o));
+                    //@ ghost boolean b = \\lockset.has(o);
+                    //@ ghost Object y = \\max(\\set.<Integer>empty());
+                    //@ ghost Object z = \\max(o);
+                  }
+                }
+                """
+                ,"/A.java:7: error: cannot find symbol\n  symbol:   method has(java.lang.Object)\n  location: class \\set<java.lang.Object>",35
+                ,"/A.java:8: error: A \\max function expects an argument of type \\set<java.lang.Object> rather than \\set<java.lang.Integer>",50
+                ,"/A.java:9: error: A \\max function expects an argument of type \\set<java.lang.Object> rather than java.lang.Object",31
+                );
+    }
+
     @Test public void testMax() {
         helpTCText("A.java"," class A { int k; boolean b; void m() { \n//@ assert \\max(\\lockset);\n}}",
                 "/A.java:2: error: incompatible types: java.lang.Object cannot be converted to boolean",16);
@@ -234,16 +255,14 @@ public class typechecking extends TCBase {
 
     @Test public void testMax3() {
         helpTCText("A.java"," class A { int k; boolean b; void m() { \n//@ assert \\max(k);\n}}",
-                "/A.java:2: error: A \\max function expects an argument of type org.jmlspecs.lang.JMLSetType<E> rather than int",17,
+                "/A.java:2: error: A \\max function expects an argument of type \\set<java.lang.Object> rather than int",17,
                 "/A.java:2: error: incompatible types: java.lang.Object cannot be converted to boolean",16
                 );
     }
 
     @Test public void testMax5() {
         helpTCText("A.java"," class A { int k; boolean b; void m() { \n//@ assert \\max(b,k);\n}}",
-                "/A.java:2: error: A \\max expression expects just 1 argument, not 2",16,
-                "/A.java:2: error: A \\max function expects an argument of type org.jmlspecs.lang.JMLSetType<E> rather than boolean",17,
-                "/A.java:2: error: incompatible types: java.lang.Object cannot be converted to boolean",16);
+                "/A.java:2: error: A \\max expression expects just 1 argument, not 2",16);
     }
 
     @Test public void testStaticInvariantFor1() {
@@ -995,26 +1014,18 @@ public class typechecking extends TCBase {
                 );
     }
 
-    // FIXME
-//    @Test public void testLockCompare() {
-//        expectedExit = 0;
-//        helpTCFText("A.java","public class A { Object o,oo; //@ invariant o < oo; \n }"
-//                ,"/A.java:1: warning: Operators < and <= are deprecated as lock comparisons - use <# and <#= instead",47
-//                );
-//    }
-    
+    // < and <= are not lock comparisons (JML uses <# and <#=), so on references they are type errors (#1306)
+    @Test public void gitbug1306() {
+        helpTCText("A.java","public class A { Object o,oo; //@ invariant o < oo; \n //@ invariant o <= oo; \n}"
+                ,"/A.java:1: error: bad operand types for binary operator '<'\n  first type:  java.lang.Object\n  second type: java.lang.Object",47
+                ,"/A.java:2: error: bad operand types for binary operator '<='\n  first type:  java.lang.Object\n  second type: java.lang.Object",18
+                );
+    }
+
     @Test public void testLockCompareX() {
         helpTCText("A.java","public class A { Integer o,oo; //@ invariant o < oo; \n }"
                 );
     }
-    
-    // FIXME
-//    @Test public void testLockCompare1() {
-//        expectedExit = 0;
-//        helpTCFText("A.java","public class A { Object o,oo; //@ invariant o <= oo; \n }"
-//                ,"/A.java:1: warning: Operators < and <= are deprecated as lock comparisons - use <# and <#= instead",47
-//                );
-//    }
     
     @Test public void testLockCompare1X() {
         helpTCText("A.java","public class A { Integer o,oo; //@ invariant o <= oo; \n }"

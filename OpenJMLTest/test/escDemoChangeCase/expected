@@ -9,7 +9,7 @@ Starting proof of ChangeCase.changeCase(char) with prover !!!!
         ^
 
 TRACE of ChangeCase.changeCase(char)
-../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:5: 	Specification case: precondition true
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:5: 	Specification case: precondition holds
 ../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:5: 	requires c >= 'A' && c <= 'Z'; 
 			VALUE: c	 === 'Z' (90)
 			VALUE: 'A'	 === 'A' (65)
@@ -18,13 +18,13 @@ TRACE of ChangeCase.changeCase(char)
 			VALUE: 'Z'	 === 'Z' (90)
 			VALUE: c <= 'Z'	 === true
 			VALUE: c >= 'A' && c <= 'Z'	 === true
-../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:8: 	Specification case: precondition false
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:8: 	Specification case: precondition does not hold
 ../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:8: 	requires c >= 'a' && c <= 'z'; 
 			VALUE: c	 === 'Z' (90)
 			VALUE: 'a'	 === 'a' (97)
 			VALUE: c >= 'a'	 === false
 			VALUE: c >= 'a' && c <= 'z'	 === false
-../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:11: 	Specification case: precondition false
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:11: 	Specification case: precondition does not hold
 ../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:11: 	requires !(c >= 'A' && c <= 'Z') && !(c >= 'a' && c <= 'z'); 
 			VALUE: c	 === 'Z' (90)
 			VALUE: 'A'	 === 'A' (65)
@@ -68,7 +68,7 @@ TRACE of ChangeCase.changeCase(char)
 			VALUE: \result >= 'a'	 === false
 			VALUE: \result >= 'a' && \result <= 'z'	 === false
 ../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:26: Invalid assertion (Postcondition)
-: ../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:6: Associated location
+../../OpenJMLDemo/src/openjml/demo/ChangeCase.java:6: Associated location
 
 Completed proof of ChangeCase.changeCase(char) with prover !!!! - with warnings
 Completed proving methods in ChangeCase

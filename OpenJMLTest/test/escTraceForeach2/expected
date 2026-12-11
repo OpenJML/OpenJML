@@ -21,7 +21,7 @@ test/escTraceLoops/trace.java:179: verify: The prover cannot establish an assert
             ^
 
 TRACE of trace.mforeach2(int[])
-test/escTraceLoops/trace.java:177: 	Specification case: precondition true
+test/escTraceLoops/trace.java:177: 	Specification case: precondition holds
 test/escTraceLoops/trace.java:177: 	requires a != null; 
 			VALUE: a	 === REF!val!7
 			VALUE: null	 === NULL
@@ -89,7 +89,7 @@ test/escTraceLoops/trace.java:181: verify: The prover cannot establish an assert
                   ^
 
 TRACE of trace.mforeach2(int[])
-test/escTraceLoops/trace.java:177: 	Specification case: precondition true
+test/escTraceLoops/trace.java:177: 	Specification case: precondition holds
 test/escTraceLoops/trace.java:177: 	requires a != null; 
 			VALUE: a	 === REF!val!7
 			VALUE: null	 === NULL
