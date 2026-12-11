@@ -251,6 +251,10 @@ public class SMTTranslator extends JmlTreeScanner {
     public static final String LOCKLT = "_JML_lockLT";
     /** Whether LOCKLT has been declared in this script */
     boolean lockOrderDeclared = false;
+    /** The SMT function for \max (#117) */
+    public static final String LOCKMAX = "_JML_lockMax";
+    /** Whether LOCKMAX has been declared in this script */
+    boolean lockMaxDeclared = false;
     /** Whether the bit-pattern functions of Float32 (index 0) and Float64 (index 1) are declared in this script */
     boolean[] fpBitsDeclared = new boolean[2];
     /** The number of occurrences of the bit-pattern functions in this script (see fpBits) */
@@ -964,7 +968,7 @@ public class SMTTranslator extends JmlTreeScanner {
         startCommands = new LinkedList<ICommand>();
         commands = new LinkedList<ICommand>();
         cdivqDeclared = cmodqDeclared = false;
-        lockOrderDeclared = false;
+        lockOrderDeclared = lockMaxDeclared = false;
         fpBitsDeclared[0] = fpBitsDeclared[1] = false;
         fpBitsCount = 0;
         groundDivMods.clear();
@@ -2565,6 +2569,16 @@ public class SMTTranslator extends JmlTreeScanner {
             IExpr b = convertExpr(that.args.get(1));
             IExpr lt = F.fcn(F.symbol(LOCKLT), a, b);
             result = that.kind == lockltKind ? lt : F.fcn(orSym, F.fcn(eqSym, a, b), lt);
+            return;
+        }
+        if (that.kind == bsmaxKind) {
+            // An uninterpreted function of the set; JmlAssertionAdder assumes its properties (#117)
+            if (!lockMaxDeclared) {
+                lockMaxDeclared = true;
+                startCommands.add(new C_declare_fun(F.symbol(LOCKMAX),
+                        Arrays.asList(new ISort[]{convertSort(that.args.get(0).type)}), refSort));
+            }
+            result = F.fcn(F.symbol(LOCKMAX), convertExpr(that.args.get(0)));
             return;
         }
         if (that.kind == typelcKind) {

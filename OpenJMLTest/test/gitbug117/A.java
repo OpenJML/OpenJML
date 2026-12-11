@@ -77,7 +77,7 @@ public class A {
         }
     }
 
-    // With two locks, \max is the greater; without an order it may be null
+    // With two locks, \max is the greater; without an order it is unspecified, but still a function of the set
     //@ requires \lockset.isEmpty();
     //@ requires a != b;
     public void max2(Object a, Object b) {
@@ -85,6 +85,25 @@ public class A {
             synchronized (b) {
                 //@ assert a <# b ==> \max(\lockset) == b;
                 //@ assert \max(\lockset) != null; // ERROR - a and b need not be ordered
+            }
+        }
+    }
+
+    //@ requires \lockset.isEmpty();
+    //@ requires a != b;
+    public void max3(Object a, Object b) {
+        synchronized (a) {
+            synchronized (b) {
+                //@ assert \max(\lockset) == null; // ERROR - unspecified, not null
+            }
+        }
+    }
+
+    //@ requires a != b;
+    public void max4(Object a, Object b) {
+        synchronized (a) {
+            synchronized (b) {
+                //@ assert \max(\lockset) == \max(\lockset);
             }
         }
     }

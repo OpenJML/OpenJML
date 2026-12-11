@@ -8626,12 +8626,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		// FIXME - need to add concurrency checks
 	}
 
-	/** A new value m for \max(set) (#117): the greatest element of set under <#= if there is one, else null.
-	 * Assumes m == null || greatest(m) and (\forall Object g; greatest(g); m == g), where greatest(g) is
+	/** \max(set) (#117): an uninterpreted function of set, which is null if set is empty and the greatest
+	 * element of set under <#= if it has one; otherwise its value is unspecified. Assumes
+	 * set.isEmpty() ==> m == null and (\forall Object g; greatest(g); m == g), where greatest(g) is
 	 * set.contains(g) && (\forall Object o; set.contains(o); o <#= g). */
 	protected JCIdent translateLockMax(DiagnosticPosition pos, JCExpression set) {
-		JCIdent m = newTemp(pos, syms.objectType);
-		JCExpression a1 = treeutils.makeOr(pos, treeutils.makeEqNull(pos.getPreferredPosition(), copy(m)), greatestLock(pos, set, m));
+		JmlMethodInvocation max = M.at(pos).JmlMethodInvocation(bsmaxKind, List.of(copy(set)));
+		max.kind = bsmaxKind;
+		max.type = syms.objectType;
+		JCIdent m = newTemp(max);
+		MethodSymbol isEmpty = getMethod(attr.locksetType(), names.fromString("isEmpty"));
+		JCMethodInvocation empty = treeutils.makeMethodInvocation(pos, copy(set), isEmpty);
+		empty.type = syms.booleanType;
+		JCExpression a1 = treeutils.makeImplies(pos, empty, treeutils.makeEqNull(pos.getPreferredPosition(), copy(m)));
 		JCVariableDecl g = newTempDecl(pos, syms.objectType);
 		JCIdent gid = treeutils.makeIdent(pos, g.sym);
 		JmlQuantifiedExpr a2 = M.at(pos).JmlQuantifiedExpr(qforallKind, List.of(g), greatestLock(pos, set, gid),
