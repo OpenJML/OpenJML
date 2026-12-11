@@ -67,11 +67,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-RuntimeException/TestRuntimeExcept
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-RuntimeException/TestRuntimeException.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check !(thrown & e0.getCause() == c);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-RuntimeException/TestRuntimeException.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e1.getCause() != c;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-RuntimeException/TestRuntimeException.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e1.getMessage() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-RuntimeException/TestRuntimeException.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e1.getCause() != c;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-RuntimeException/TestRuntimeException.java:133: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getMessage() != "m";

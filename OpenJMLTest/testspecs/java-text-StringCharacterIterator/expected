@@ -71,11 +71,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestString
             ^
 Completed proof of TestStringCharacterIterator.wrong_empty() with prover !!!! - with warnings
 Starting proof of TestStringCharacterIterator.wrong_setText() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_setText
-        //@ check !(it.current() == 'h');
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_setText
         //@ check !(it.getBeginIndex() == 0 && it.getEndIndex() == 5 && it.getIndex() == 0);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-text-StringCharacterIterator/TestStringCharacterIterator.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_setText
+        //@ check !(it.current() == 'h');
             ^
 Completed proof of TestStringCharacterIterator.wrong_setText() with prover !!!! - with warnings
 Starting proof of TestStringCharacterIterator.wrong_equality() with prover !!!!

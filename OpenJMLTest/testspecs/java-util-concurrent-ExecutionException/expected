@@ -53,17 +53,17 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-ExecutionException/Test
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-ExecutionException/TestExecutionException.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check !(thrown & e0.getCause() == c);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-ExecutionException/TestExecutionException.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e1.getCause() != c;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-ExecutionException/TestExecutionException.java:106: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e1.getMessage() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-ExecutionException/TestExecutionException.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e2.getCause() != null;
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-ExecutionException/TestExecutionException.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e1.getCause() != c;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-ExecutionException/TestExecutionException.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getMessage() != "m";
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-concurrent-ExecutionException/TestExecutionException.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e2.getCause() != null;
             ^
 Completed proof of TestExecutionException.wrong_construct_String_Throwable() with prover !!!! - with warnings
 Starting proof of TestExecutionException.wrong_construct_Throwable() with prover !!!!

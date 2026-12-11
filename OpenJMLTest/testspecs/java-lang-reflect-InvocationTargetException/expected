@@ -33,11 +33,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-InvocationTargetException/
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e0.getMessage() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check !(thrown & e0.getCause() == t);
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e1.getTargetException() != t;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check !(thrown & e0.getCause() == t);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e1.getCause() != t;
@@ -48,11 +48,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-InvocationTargetException/
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e2.getTargetException() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check e2.getCause() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e2.getMessage() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check e2.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e3.getTargetException() != null;
