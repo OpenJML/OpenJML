@@ -18,7 +18,7 @@ test/escTraceLoops/trace.java:150: verify: The prover cannot establish an assert
             ^
 
 TRACE of trace.mdo2()
-test/escTraceLoops/trace.java:146: 	Specification case: precondition true
+test/escTraceLoops/trace.java:146: 	Specification case: precondition holds
 test/escTraceLoops/trace.java:147: 	int k = 5
 			VALUE: 5	 === 5
 			VALUE: k	 === 5
@@ -92,7 +92,7 @@ test/escTraceLoops/trace.java:150: verify: The prover cannot establish an assert
             ^
 
 TRACE of trace.mdo2()
-test/escTraceLoops/trace.java:146: 	Specification case: precondition true
+test/escTraceLoops/trace.java:146: 	Specification case: precondition holds
 test/escTraceLoops/trace.java:147: 	int k = 5
 			VALUE: 5	 === 5
 			VALUE: k	 === 5

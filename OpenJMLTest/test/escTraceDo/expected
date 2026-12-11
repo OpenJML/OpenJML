@@ -16,7 +16,7 @@ test/escTraceLoops/trace.java:123: verify: The prover cannot establish an assert
             ^
 
 TRACE of trace.mdo()
-test/escTraceLoops/trace.java:119: 	Specification case: precondition true
+test/escTraceLoops/trace.java:119: 	Specification case: precondition holds
 test/escTraceLoops/trace.java:120: 	int k = 5
 			VALUE: 5	 === 5
 			VALUE: k	 === 5
@@ -60,7 +60,7 @@ test/escTraceLoops/trace.java:124: 	//@ loop_decreases k - i;
 			VALUE: i	 === 4
 			VALUE: k - i	 === 1
 				Initial value of Loop Decreases expression = 1
-test/escTraceLoops/trace.java:1: 	LoopDecreasesNonNegative assertion: 0 <= _JML__tmp`16
+test/escTraceLoops/trace.java:125: 	LoopDecreasesNonNegative assertion: 0 <= _JML__tmp`16
 test/escTraceLoops/trace.java:126: 	j += 2
 			VALUE: 2	 === 2
 			VALUE: j += 2	 === 10

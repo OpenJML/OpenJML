@@ -1,0 +1,64 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.setK(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setK(int) with prover !!!! - no warnings
+Starting proof of TestJava.setJ(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setJ(int) with prover !!!! - no warnings
+Starting proof of TestJava.setUh() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setUh() with prover !!!! - no warnings
+Starting proof of TestJava.callDirect(TestJava) with prover !!!!
+test/gitbug1303/TestJava.java:29: verify: The prover cannot establish an assertion (Assert) in method callDirect
+        //@ check x.uh == u;   // ERROR
+            ^
+Completed proof of TestJava.callDirect(TestJava) with prover !!!! - with warnings
+Starting proof of TestJava.callTrans(TestJava) with prover !!!!
+test/gitbug1303/TestJava.java:36: verify: The prover cannot establish an assertion (Assert) in method callTrans
+        //@ check x.uh == u;   // ERROR
+            ^
+Completed proof of TestJava.callTrans(TestJava) with prover !!!! - with warnings
+Starting proof of TestJava.assignDirect() with prover !!!!
+test/gitbug1303/TestJava.java:43: verify: The prover cannot establish an assertion (Assert) in method assignDirect
+        //@ check this.uh == u;   // ERROR
+            ^
+Completed proof of TestJava.assignDirect() with prover !!!! - with warnings
+Starting proof of TestJava.callGroup(TestJava) with prover !!!!
+test/gitbug1303/TestJava.java:50: verify: The prover cannot establish an assertion (Assert) in method callGroup
+        //@ check x.uh == u;   // ERROR
+            ^
+Completed proof of TestJava.callGroup(TestJava) with prover !!!! - with warnings
+Starting proof of TestJava.other(TestJava,TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.other(TestJava,TestJava) with prover !!!! - no warnings
+Proving methods in TestJava.Base
+Starting proof of TestJava.Base.Base() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Base.Base() with prover !!!! - no warnings
+Completed proving methods in TestJava.Base
+Proving methods in TestJava.Elem
+Starting proof of TestJava.Elem.Elem() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Elem.Elem() with prover !!!! - no warnings
+Starting proof of TestJava.Elem.set(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Elem.set(int) with prover !!!! - no warnings
+Completed proving methods in TestJava.Elem
+Starting proof of TestJava.member(TestJava.Elem) with prover !!!!
+test/gitbug1303/TestJava.java:77: verify: The prover cannot establish an assertion (Assert) in method member
+        //@ check x.uh == u;   // ERROR
+            ^
+Completed proof of TestJava.member(TestJava.Elem) with prover !!!! - with warnings
+Completed proving methods in TestJava
+5 verification failures

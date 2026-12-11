@@ -1,6 +1,6 @@
 
 TRACE of tt.TestJava.m1(int)
-/tt/TestJava.java:4: 	Specification case: precondition true
+/tt/TestJava.java:4: 	Specification case: precondition holds
 /tt/TestJava.java:4: 	requires i == Integer.MAX_VALUE; 
 			VALUE: i	 === 2147483647
 			VALUE: Integer.MAX_VALUE	 === 2147483647

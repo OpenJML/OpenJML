@@ -188,10 +188,10 @@ public class escTrace extends EscBase {
         String output = output();
         Assert.assertEquals("Mismatched error output","",errorOutput());
         for (String s: new String[]{
-                "/A.java:2: \tSpecification case: precondition true",
-                "/A.java:5: \tSpecification case: precondition false",
-                "/A.java:13: \tSpecification case: precondition false",
-                "/A.java:17: \tSpecification case: precondition true",
+                "/A.java:2: \tSpecification case: precondition holds",
+                "/A.java:5: \tSpecification case: precondition does not hold",
+                "/A.java:13: \tSpecification case: precondition does not hold",
+                "/A.java:17: \tSpecification case: precondition holds",
                 "ensures \\result > 0;", "ensures \\result == 0;"}) {
             Assert.assertTrue("Missing trace line: " + s + "\n" + output, output.contains(s));
         }
@@ -238,8 +238,8 @@ public class escTrace extends EscBase {
         String trace = null;
         for (String t: output().split("TRACE of ")) if (t.contains("ensures \\result == 1;")) trace = t;
         Assert.assertNotNull("No trace for the failure with x == 0\n" + output(), trace);
-        Assert.assertTrue(trace, trace.contains("/tt/TestJava.java:3: \tSpecification case: precondition true"));
-        Assert.assertEquals(trace, 2, trace.split("/tt/TestJava.java:6: \tSpecification case: precondition false", -1).length - 1);
+        Assert.assertTrue(trace, trace.contains("/tt/TestJava.java:3: \tSpecification case: precondition holds"));
+        Assert.assertEquals(trace, 2, trace.split("/tt/TestJava.java:6: \tSpecification case: precondition does not hold", -1).length - 1);
         Assert.assertEquals(trace, 2, trace.split("VALUE: x > 1\t === false", -1).length - 1);
         for (String s: new String[]{"requires true;", "requires x > 100;", "requires x < 50;"}) {
             Assert.assertFalse("Unexpected trace line: " + s + "\n" + trace, trace.contains(s));

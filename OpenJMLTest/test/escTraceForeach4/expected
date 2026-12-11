@@ -23,7 +23,7 @@ test/escTraceLoops/trace.java:198: verify: The prover cannot establish an assert
             ^
 
 TRACE of trace.mforeach4(int[])
-test/escTraceLoops/trace.java:195: 	Specification case: precondition true
+test/escTraceLoops/trace.java:195: 	Specification case: precondition holds
 test/escTraceLoops/trace.java:195: 	requires a != null; 
 			VALUE: a	 === REF!val!7
 			VALUE: null	 === NULL
@@ -65,7 +65,7 @@ test/escTraceLoops/trace.java:199: 	Loop test
 			VALUE: \count	 === 2240
 			VALUE: _JML__tmp`5	 === 2241
 			VALUE: \count < _JML__tmp`5	 === true
-test/escTraceLoops/trace.java:1: 	LoopDecreasesNonNegative assertion: 0 <= _JML__tmp`19
+test/escTraceLoops/trace.java:199: 	LoopDecreasesNonNegative assertion: 0 <= _JML__tmp`19
 test/escTraceLoops/trace.java:200: 	j += 1
 			VALUE: 1	 === 1
 			VALUE: j += 1	 === 2241

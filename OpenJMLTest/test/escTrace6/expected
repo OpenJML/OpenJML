@@ -12,28 +12,26 @@ test/escTrace6/trace.java:9: verify: Associated declaration: test/escTrace6/trac
         ^
 
 TRACE of trace.m()
-test/escTrace6/trace.java:7: 	Specification case: precondition true
+test/escTrace6/trace.java:7: 	Specification case: precondition holds
 test/escTrace6/trace.java:7: 	requires true; 
 			VALUE: true	 === true
 test/escTrace6/trace.java:11: 	k = 1
 			VALUE: 1	 === 1
 			VALUE: k = 1	 === 1
 test/escTrace6/trace.java:12: 	mm()
-test/escTrace6/trace.java:1: 	requires true; 
-			VALUE: true	 === true
-test/escTrace6/trace.java:1: 	Precondition assertion: _$CPRE__1
+test/escTrace6/trace.java:12: 	Precondition assertion for trace.mm(): always true
 			VALUE: _$CPRE__1	 === true
 test/escTrace6/trace.java:5: 	Assignable assertion: _JML__tmp`7 || false
 test/escTrace6/trace.java:12: 	Exception thrown by mm()
-			VALUE: `exceptionCall	 === REF!val!9
+			VALUE: `exceptionCall	 === REF!val!7
 test/escTrace6/trace.java:9: 	Terminated with exception
-			VALUE: `exception	 === REF!val!9
+			VALUE: `exception	 === REF!val!7
 test/escTrace6/trace.java:9: 	signals (Exception e) false; 
 			VALUE: false	 === false
-test/escTrace6/trace.java:9: 	ExceptionalPostcondition assertion: !Pre_1 || false
+test/escTrace6/trace.java:9: 	ExceptionalPostcondition assertion: !true || false
 			VALUE: false	 === false
 test/escTrace6/trace.java:12: Invalid assertion (ExceptionalPostcondition)
-: test/escTrace6/trace.java:9: Associated location
+test/escTrace6/trace.java:9: Associated location
 
 test/escTrace6/trace.java:12: verify: The prover cannot establish an assertion (Assignable: test/escTrace6/trace.java:8:) in method m: \everything
         mm();
@@ -43,20 +41,18 @@ test/escTrace6/trace.java:8: verify: Associated declaration: test/escTrace6/trac
         ^
 
 TRACE of trace.m()
-test/escTrace6/trace.java:7: 	Specification case: precondition true
+test/escTrace6/trace.java:7: 	Specification case: precondition holds
 test/escTrace6/trace.java:7: 	requires true; 
 			VALUE: true	 === true
 test/escTrace6/trace.java:11: 	k = 1
 			VALUE: 1	 === 1
 			VALUE: k = 1	 === 1
 test/escTrace6/trace.java:12: 	mm()
-test/escTrace6/trace.java:1: 	requires true; 
-			VALUE: true	 === true
-test/escTrace6/trace.java:1: 	Precondition assertion: _$CPRE__1
+test/escTrace6/trace.java:12: 	Precondition assertion for trace.mm(): always true
 			VALUE: _$CPRE__1	 === true
 test/escTrace6/trace.java:5: 	Assignable assertion: _JML__tmp`7 || false
 test/escTrace6/trace.java:12: Invalid assertion (Assignable)
-: test/escTrace6/trace.java:8: Associated location
+test/escTrace6/trace.java:8: Associated location
 
 Completed proof of trace.m() with prover !!!! - with warnings
 Starting proof of trace.m2() with prover !!!!
@@ -68,20 +64,18 @@ test/escTrace6/trace.java:18: verify: Associated declaration: test/escTrace6/tra
         ^
 
 TRACE of trace.m2()
-test/escTrace6/trace.java:17: 	Specification case: precondition true
+test/escTrace6/trace.java:17: 	Specification case: precondition holds
 test/escTrace6/trace.java:17: 	requires true; 
 			VALUE: true	 === true
 test/escTrace6/trace.java:23: 	k = 1
 			VALUE: 1	 === 1
 			VALUE: k = 1	 === 1
 test/escTrace6/trace.java:24: 	mm()
-test/escTrace6/trace.java:1: 	requires true; 
-			VALUE: true	 === true
-test/escTrace6/trace.java:1: 	Precondition assertion: _$CPRE__1
+test/escTrace6/trace.java:24: 	Precondition assertion for trace.mm(): always true
 			VALUE: _$CPRE__1	 === true
 test/escTrace6/trace.java:5: 	Assignable assertion: _JML__tmp`7 || false
 test/escTrace6/trace.java:24: Invalid assertion (Assignable)
-: test/escTrace6/trace.java:18: Associated location
+test/escTrace6/trace.java:18: Associated location
 
 test/escTrace6/trace.java:24: verify: The prover cannot establish an assertion (ExceptionalPostcondition: test/escTrace6/trace.java:20:) in method m2
             mm();
@@ -91,29 +85,27 @@ test/escTrace6/trace.java:20: verify: Associated declaration: test/escTrace6/tra
         ^
 
 TRACE of trace.m2()
-test/escTrace6/trace.java:17: 	Specification case: precondition true
+test/escTrace6/trace.java:17: 	Specification case: precondition holds
 test/escTrace6/trace.java:17: 	requires true; 
 			VALUE: true	 === true
 test/escTrace6/trace.java:23: 	k = 1
 			VALUE: 1	 === 1
 			VALUE: k = 1	 === 1
 test/escTrace6/trace.java:24: 	mm()
-test/escTrace6/trace.java:1: 	requires true; 
-			VALUE: true	 === true
-test/escTrace6/trace.java:1: 	Precondition assertion: _$CPRE__1
+test/escTrace6/trace.java:24: 	Precondition assertion for trace.mm(): always true
 			VALUE: _$CPRE__1	 === true
 test/escTrace6/trace.java:5: 	Assignable assertion: _JML__tmp`7 || false
 test/escTrace6/trace.java:24: 	Exception thrown by mm()
-			VALUE: `exceptionCall	 === REF!val!9
+			VALUE: `exceptionCall	 === REF!val!7
 test/escTrace6/trace.java:20: 	Terminated with exception
-			VALUE: `exception	 === REF!val!9
+			VALUE: `exception	 === REF!val!7
 test/escTrace6/trace.java:20: 	signals (Exception e) k == 1; 
-			VALUE: k	 === 3
+			VALUE: k	 === 0
 			VALUE: 1	 === 1
 			VALUE: k == 1	 === false
-test/escTrace6/trace.java:20: 	ExceptionalPostcondition assertion: !Pre_1 || _JML__tmp`13
+test/escTrace6/trace.java:20: 	ExceptionalPostcondition assertion: !true || _JML__tmp`13
 test/escTrace6/trace.java:24: Invalid assertion (ExceptionalPostcondition)
-: test/escTrace6/trace.java:20: Associated location
+test/escTrace6/trace.java:20: Associated location
 
 Completed proof of trace.m2() with prover !!!! - with warnings
 Starting proof of trace.m3() with prover !!!!
@@ -125,20 +117,18 @@ test/escTrace6/trace.java:30: verify: Associated declaration: test/escTrace6/tra
         ^
 
 TRACE of trace.m3()
-test/escTrace6/trace.java:29: 	Specification case: precondition true
+test/escTrace6/trace.java:29: 	Specification case: precondition holds
 test/escTrace6/trace.java:29: 	requires true; 
 			VALUE: true	 === true
 test/escTrace6/trace.java:36: 	k = 1
 			VALUE: 1	 === 1
 			VALUE: k = 1	 === 1
 test/escTrace6/trace.java:37: 	mm()
-test/escTrace6/trace.java:1: 	requires true; 
-			VALUE: true	 === true
-test/escTrace6/trace.java:1: 	Precondition assertion: _$CPRE__1
+test/escTrace6/trace.java:37: 	Precondition assertion for trace.mm(): always true
 			VALUE: _$CPRE__1	 === true
 test/escTrace6/trace.java:5: 	Assignable assertion: _JML__tmp`7 || false
 test/escTrace6/trace.java:37: Invalid assertion (Assignable)
-: test/escTrace6/trace.java:30: Associated location
+test/escTrace6/trace.java:30: Associated location
 
 test/escTrace6/trace.java:37: verify: The prover cannot establish an assertion (Postcondition: test/escTrace6/trace.java:31:) in method m3
             mm();
@@ -148,38 +138,28 @@ test/escTrace6/trace.java:31: verify: Associated declaration: test/escTrace6/tra
         ^
 
 TRACE of trace.m3()
-test/escTrace6/trace.java:29: 	Specification case: precondition true
+test/escTrace6/trace.java:29: 	Specification case: precondition holds
 test/escTrace6/trace.java:29: 	requires true; 
 			VALUE: true	 === true
 test/escTrace6/trace.java:36: 	k = 1
 			VALUE: 1	 === 1
 			VALUE: k = 1	 === 1
 test/escTrace6/trace.java:37: 	mm()
-test/escTrace6/trace.java:1: 	requires true; 
-			VALUE: true	 === true
-test/escTrace6/trace.java:1: 	Precondition assertion: _$CPRE__1
+test/escTrace6/trace.java:37: 	Precondition assertion for trace.mm(): always true
 			VALUE: _$CPRE__1	 === true
 test/escTrace6/trace.java:5: 	Assignable assertion: _JML__tmp`7 || false
 test/escTrace6/trace.java:37: 	Exception thrown by mm()
-			VALUE: `exceptionCall	 === REF!val!25
+			VALUE: `exceptionCall	 === REF!val!43
 test/escTrace6/trace.java:39: 	Exception caught
 				 = null
 test/escTrace6/trace.java:39: 	PossiblyNullDeReference assertion: _JML__tmp`15 != null
-			VALUE: _JML__tmp`15	 === REF!val!25
-test/escTrace6/trace.java:39: 	UndefinedNullDeReference assertion: _JML__tmp`15 != null
-test/escTrace6/trace.java:39: 	Accessible assertion: _JML__tmp`21 || (`conditionalResult_18 || true)
-test/escTrace6/trace.java:39: 	PossiblyNullDeReference assertion: _JML__tmp`15 != null
-test/escTrace6/trace.java:39: 	PossiblyNullDeReference assertion: _JML__tmp`61 != null
-			VALUE: _JML__tmp`61	 === REF!val!25
-test/escTrace6/trace.java:39: 	UndefinedNullDeReference assertion: _JML__tmp`61 != null
-test/escTrace6/trace.java:39: 	Accessible assertion: _JML__tmp`67 || (`conditionalResult_64 || true)
-test/escTrace6/trace.java:39: 	PossiblyNullDeReference assertion: _JML__tmp`61 != null
+test/escTrace6/trace.java:39: 	PossiblyNullDeReference assertion: _JML__tmp`54 != null
 test/escTrace6/trace.java:31: 	ensures k == 2; 
-			VALUE: k	 === 3
+			VALUE: k	 === 0
 			VALUE: 2	 === 2
 			VALUE: k == 2	 === false
 test/escTrace6/trace.java:37: Invalid assertion (Postcondition)
-: test/escTrace6/trace.java:31: Associated location
+test/escTrace6/trace.java:31: Associated location
 
 Completed proof of trace.m3() with prover !!!! - with warnings
 Completed proving methods in trace
