@@ -821,6 +821,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // In an inner class, a frame clause naming an outer field by its simple name denotes the enclosing instance's field (#1314)
+    @Test
+    public void gitbug1314() {
+        helpEscSimple();
+    }
+
     // Trace readability: callee clauses cited in their own file, call preconditions named by the call,
     // no 'requires true' or library-spec lines, spec-case header wording, associated-location line (#505)
     @Test
