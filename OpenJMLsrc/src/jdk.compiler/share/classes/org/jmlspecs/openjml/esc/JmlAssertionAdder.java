@@ -14086,13 +14086,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    return result;
 	}
 
-	/** True if a write list (of StoreRefGroup) writes a final field */
+	/** True if a write list (of StoreRefGroup) writes a final Java or ghost field (not a final model datagroup
+	 * such as Object.privateState); only <clinit> and constructors write such fields */
 	protected boolean writesFinalField(List<?> writesList) {
+	    if (methodDecl == null || !(methodDecl.sym.isConstructor() || isClinit(methodDecl))) return false;
 	    for (var g: writesList) {
 	        if (!(g instanceof StoreRefGroup srg)) continue;
 	        for (var item: srg.items) {
 	            if ((item.kind == StoreRefGroup.Kind.INSTANCE_FIELD || item.kind == StoreRefGroup.Kind.STATIC_FIELD)
-	                    && isFinal(item.field)) return true;
+	                    && isFinal(item.field) && !utils.isModel(item.field)) return true;
 	        }
 	    }
 	    return false;
@@ -27271,11 +27273,26 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return null;
 	}
 
+	/** Whether, in the <clinit> or constructor being translated, msym may read a final field not yet assigned:
+	 * in a constructor, msym is an instance method or takes a reference; in <clinit>, msym also may be declared
+	 * in the class being initialized (a method of another class that names its static finals is not caught) */
+	protected boolean mayReadFinalsBeingInitialized(MethodSymbol msym) {
+		if (methodDecl == null) return false;
+		boolean clinit = isClinit(methodDecl);
+		if (!clinit && !methodDecl.sym.isConstructor()) return false;
+		if (!msym.isStatic()) return true;
+		for (var p: msym.params()) if (!p.type.isPrimitive()) return true;
+		if (clinit) {
+			for (Symbol s = msym.owner; s != null; s = s.owner) if (s == methodDecl.sym.owner) return true;
+		}
+		return false;
+	}
+
 	public boolean isHeapIndependent(MethodSymbol msym) {
-		// In <clinit> and constructors finals are heap, so a no_state method that reads one is not a function
-		// of its arguments there: it gets the heap-dependent encoding, framed by its reads clause (#1300)
-		boolean isFunction = attr.isHeapIndependent(msym)
-				&& !(methodDecl != null && (methodDecl.sym.isConstructor() || isClinit(methodDecl)));
+		// In <clinit> and constructors finals are heap, so a no_state method that may read one being initialized
+		// is not a function of its arguments there: it gets the heap-dependent encoding, framed by its reads
+		// clause (#1300)
+		boolean isFunction = attr.isHeapIndependent(msym) && !mayReadFinalsBeingInitialized(msym);
 		if (msym.owner.isEnum()
 				&& (msym.name == names.values || msym.name == names.valueOf || msym.name == names.ordinal))
 			isFunction = true; // FIXME - make these modifiers at the point of declaration

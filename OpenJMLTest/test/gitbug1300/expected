@@ -64,4 +64,32 @@ test/gitbug1300/NoState.java:16: verify: The prover cannot establish an assertio
             ^
 Completed proof of NoState.<clinit>() with prover !!!! - with warnings
 Completed proving methods in NoState
+Proving methods in Prim
+Starting proof of Prim.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Prim.get() with prover !!!! - no warnings
+Starting proof of Prim.Prim() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Prim.Prim() with prover !!!! - no warnings
+Starting proof of Prim.Prim(Object,Prim) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Prim.Prim(Object,Prim) with prover !!!! - no warnings
+Starting proof of Prim.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Prim.<clinit>() with prover !!!! - no warnings
+Completed proving methods in Prim
+Proving methods in Fun
+Starting proof of Fun.Fun() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Fun.Fun() with prover !!!! - no warnings
+Starting proof of Fun.id(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Fun.id(int) with prover !!!! - no warnings
+Completed proving methods in Fun
 4 verification failures
