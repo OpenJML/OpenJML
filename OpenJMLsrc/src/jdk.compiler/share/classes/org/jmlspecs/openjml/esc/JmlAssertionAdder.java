@@ -2501,11 +2501,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         notImplemented(pos, message, null);
     }
 
-    /** Reports an untranslatable assigns or reads clause of a callee, which ESC treats as \everything (#1228) */
-    protected void notImplementedCalleeFrame(JmlMethodClause clause, JmlNotImplementedException e) {
-        String treatment = !esc ? ""
-            : clause.clauseKind == accessibleClauseKind ? "; calls are treated as reading \\everything"
-            : "; calls are treated as assigning \\everything";
+    /** Reports an untranslatable assigns or reads clause, which ESC treats as \everything (#1228, #1316) */
+    protected void notImplementedFrame(JmlMethodClause clause, JmlNotImplementedException e) {
+        String treatment = esc ? "; it is treated as \\everything" : "";
         notImplemented(e.pos, clause.keyword + " clause containing " + e.getMessage() + treatment, clause.source());
     }
 
@@ -2538,6 +2536,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             log.useSource(prevv);
             currentEnv = currentEnv.popEnv();
         }
+    }
+
+    /** An 'assigns \everything' clause at the position and in the file of the given clause */
+    protected JmlMethodClauseStoreRef assignsEverything(JmlMethodClause clause) {
+        var everything = M.at(clause.pos).JmlMethodClauseStoreRef(clause.keyword, assignableClauseKind,
+                List.<JCExpression>of(M.at(clause.pos).JmlSingleton(everythingKind)));
+        everything.sourcefile = clause.sourcefile;
+        return everything;
     }
 
     /** Discards the blocks pushed since the statement stack had the given depth, with their statements */
@@ -6068,7 +6074,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     // The frame is checked against the body of methodDecl, so its model fields are expanded
                     // using the in and maps clauses visible from methodDecl's class, not just from the class
                     // declaring the (possibly inherited) specification case (#980)
-                    var lsexpr = convertAssignableToLocsetExpression(sc, sc.list, (ClassSymbol)methodDecl.sym.owner, true);
+                    JCExpression lsexpr;
+                    int depth = statementStack.size();
+                    try {
+                        lsexpr = convertAssignableToLocsetExpression(sc, sc.list, (ClassSymbol)methodDecl.sym.owner, true);
+                    } catch (JmlNotImplementedException e) {
+                        // An untranslatable frame clause stands for \everything, as at calls (#1316)
+                        discardBlocksTo(depth);
+                        notImplementedFrame(clause, e);
+                        lsexpr = treeutils.makeLocsetEverything(sc);
+                    }
                     //System.out.println("MAIN METHOD LIST: " + clause + " :: " + lsexpr);
                     addStat(comment(sc, "     Resulting locset: " + lsexpr, sc.sourcefile));
                     sc.locset = lsexpr;
@@ -9995,10 +10010,20 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				if (pre == null || treeutils.isFalseLit(pre)) continue;
 				for (var clause : scase.clauses) {
 					if (clause.clauseKind != assignableClauseKind || !(clause instanceof JmlMethodClauseStoreRef sc)) continue;
+					int depth = statementStack.size();
 					var check = pushBlock();
-					// the same havoc as at a call of this method
-					havocAssignableClause(clause, null, scase, methodDecl.sym, null, currentEnv, false);
-					groups.add(convertFrameConditionList(clause, copy(pre), sc.list));
+					try {
+						// the same havoc as at a call of this method
+						havocAssignableClause(clause, null, scase, methodDecl.sym, null, currentEnv, false);
+						groups.add(convertFrameConditionList(clause, copy(pre), sc.list));
+					} catch (JmlNotImplementedException e) {
+						// An untranslatable clause havocs \everything, as at a call (#1316)
+						discardBlocksTo(depth);
+						notImplementedFrame(clause, e);
+						check = pushBlock();
+						havocAssignableClause(assignsEverything(clause), null, scase, methodDecl.sym, null, currentEnv, false);
+						groups.add(new StoreRefGroup(copy(pre), StoreRefGroup.Kind.EVERYTHING));
+					}
 					JCBlock bl = popBlock(clause, check);
 					if (!bl.stats.isEmpty()) addStat(treeutils.isTrueLit(pre) ? bl : M.at(clause).If(copy(pre), bl, null));
 				}
@@ -13237,7 +13262,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                         } catch (JmlNotImplementedException e) {
                                             // An untranslatable clause stands for \everything (#1228)
                                             discardBlocksTo(depth);
-                                            notImplementedCalleeFrame(clause, e);
+                                            notImplementedFrame(clause, e);
                                             group = new StoreRefGroup(guard, StoreRefGroup.Kind.EVERYTHING);
                                         }
                                         if (isReads) {
@@ -13384,7 +13409,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 													} catch (JmlNotImplementedException e) {
 														// An untranslatable item is checked as \everything (#1228)
 														discardBlocksTo(depth);
-														notImplementedCalleeFrame(clause, e);
+														notImplementedFrame(clause, e);
 														checkCalleeFrameItem(clause, that, M.at(item.pos).JmlSingleton(everythingKind), false,
 																calleeMethodSym, calleeEnv, convertedReceiver, sourceloc);
 													} catch (Exception e) {
@@ -13688,11 +13713,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 											} catch (JmlNotImplementedException e) {
 												// An untranslatable clause havocs \everything (#1228)
 												discardBlocksTo(depth);
-												notImplementedCalleeFrame(clause, e);
-												var everything = M.at(clause.pos).JmlMethodClauseStoreRef(clause.keyword, assignableClauseKind,
-														List.<JCExpression>of(M.at(clause.pos).JmlSingleton(everythingKind)));
-												everything.sourcefile = clause.sourcefile;
-												if (havocAssignableClause(everything, that, cs, calleeMethodSym, newThisId, calleeEnv, false)) anyHavocs = true;
+												notImplementedFrame(clause, e);
+												if (havocAssignableClause(assignsEverything(clause), that, cs, calleeMethodSym, newThisId, calleeEnv, false)) anyHavocs = true;
 											}
 										}
 									} else {
@@ -16267,22 +16289,32 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								// FIXME - this can happen during assignable and accessible checking for a method called in a precondition
 							}
 							precondition = treeutils.makeAndSimp(precondition,  guard, precondition);
+							int depth = statementStack.size();
                             pushBlock();
 							// Cannot use specCase.writeFrame here because it will not have the correct receiver and parameters substituted
 							// FIXME - but should not do this repeatedly for each storeref being tested
 							JCExpression lsexpr = null;
 							if (targetEnv == callerEnv) lsexpr = kind == assignableClauseKind ? specCase.writeFrame : specCase.readFrame;
+							boolean untranslatable = false;
 							if (lsexpr == null) {
 							    for (var clause : specCase.clauses) {
 							        // FIXME - account for other than just one clause
 							        if (clause.clauseKind == kind) {
-							            lsexpr = convertAssignableToLocsetExpression(clause,
-							                    ((JmlMethodClauseStoreRef) clause).list, (ClassSymbol) methodSym.owner,
-							                    true);
+							            try {
+							                lsexpr = convertAssignableToLocsetExpression(clause,
+							                        ((JmlMethodClauseStoreRef) clause).list, (ClassSymbol) methodSym.owner,
+							                        true);
+							            } catch (JmlNotImplementedException e) {
+							                // An untranslatable frame clause stands for \everything, which allows any location (#1316)
+							                discardBlocksTo(depth);
+							                notImplementedFrame(clause, e);
+							                untranslatable = true;
+							            }
 							            break;
 							        }
 							    }
 							}
+							if (untranslatable) continue;
 							try {
                                 //System.out.println("CHECKING " + sr + " WITH " + currentEnv.currentReceiver + " VS " + lsexpr + " IN " + parentMethodSym.owner + ":" + parentMethodSym + " " + kind + " "  + emitAsserts);
                                 addStat(comment("CHECKING " + sr + " WITH " + currentEnv.currentReceiver + " VS " + lsexpr + " IN " + parentMethodSym.owner + ":" + parentMethodSym + " " + kind + " "  + emitAsserts));

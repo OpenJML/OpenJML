@@ -812,7 +812,13 @@ public class escfiles3 extends EscBaseFiles {
     // An untranslatable assigns or reads clause of a callee is treated as \everything at calls (#1228)
     @Test
     public void gitbug1228() {
-        helpEscSimple("--method=assignsField,assignsPure,assignsLocal,callerFrame,reads");
+        helpEscSimple();
+    }
+
+    // An untranslatable assigns or reads clause of the method being checked is treated as \everything (#1316)
+    @Test
+    public void gitbug1316() {
+        helpEscSimple();
     }
 
     // Trace readability: callee clauses cited in their own file, call preconditions named by the call,
