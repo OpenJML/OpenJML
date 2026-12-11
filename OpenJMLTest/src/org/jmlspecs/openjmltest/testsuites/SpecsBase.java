@@ -1,5 +1,6 @@
 package org.jmlspecs.openjmltest.testsuites;
 
+import org.jmlspecs.openjmltest.SpecsFolders;
 import org.jmlspecs.openjmltest.TCBase;
 import org.jmlspecs.openjml.Dir;
 ///import org.jmlspecs.openjml.JmlOption;
@@ -59,16 +60,17 @@ import org.jmlspecs.openjml.ext.Modifiers;
  * its parents' specs). Fields are not checked for specs, since a bare declaration already carries the default
  * nullness.
  *
- * The file testspecs/[class]-declared lists the members known to be undeclared or unspecified, one per line
- * (sorted; nested members prefixed by their class's path, nested classes by 'class '); an absent file means the
- * .jml must be complete. On a mismatch the actual list is written to testspecs/[class]-declared-actual.
+ * The file 'declared' in the class's folder (SpecsFolders.folder) lists the members known to be undeclared or
+ * unspecified, one per line (sorted; nested members prefixed by their class's path, nested classes by 'class ');
+ * an absent file means the .jml must be complete. On a mismatch the actual list is written to 'declared-actual'.
+ * The expected compiler output, if any, is in 'expected-check'; a mismatch is written to 'actual-check'.
  */
 
 @org.junit.FixMethodOrder(org.junit.runners.MethodSorters.NAME_ASCENDING)
 @RunWith(ParameterizedWithNames.class)
 public class SpecsBase extends TCBase {
     
-    public static final String testdir = "testspecs"; // The subfolder of OpenJMLTest/test that contains expected results from these tests
+    public static final String testdir = SpecsFolders.testdir;
 
     /** This method creates the list of classnames to be tested, for this
      * parameterized suite of JUnit tests.
@@ -100,13 +102,18 @@ public class SpecsBase extends TCBase {
     
     public static String jarString;
 
-    /** Deletes any files whose names end in 'actual' from the testspecs folder,
-     * and checks that the specs folder exists and sets up jarstring */
+    /** Deletes this suite's earlier actual-output files (only those: SpecsEsc* and SpecsRac write theirs in the
+     * same folders, perhaps concurrently), and checks that the specs folder exists */
     @BeforeClass
     public static void clean() {
         var ts = new File(testdir);
         if (ts.exists()) {
-            for (var f : ts.listFiles((ff,nm)->nm.endsWith("actual"))) f.delete();
+            for (var p : ts.listFiles(File::isDirectory)) {
+                for (var c : p.listFiles(File::isDirectory)) {
+                    new File(c, "declared-actual").delete();
+                    new File(c, "actual-check").delete();
+                }
+            }
         }
         assertTrue("Specifications folder does not exist: " + Main.specs, new File(Main.specs).exists());
     }
@@ -164,8 +171,8 @@ public class SpecsBase extends TCBase {
             if (ex != expected) {
                 foundError = "Unexpected return code  actual: " + ex + " expected: " + expected;
             }
-            String expfile = testdir + "/" + testClass + "-expected";
-            String actfile = testdir + "/" + testClass + "-actual";
+            String expfile = SpecsFolders.folder(testClass) + "/expected-check";
+            String actfile = SpecsFolders.folder(testClass) + "/actual-check";
             if (!allNotes) {
                 String act = diagnosticsToString(collector.getDiagnostics());
                 if (new java.io.File(expfile).exists()) {
@@ -173,12 +180,14 @@ public class SpecsBase extends TCBase {
                     if (!exp.equals(act)) {
                         foundError = "unexpected output";
                         this.out.println(act);
+                        java.nio.file.Files.createDirectories(Paths.get(actfile).getParent());
                         java.nio.file.Files.writeString(Paths.get(actfile), act);
                     } else {
                         // this.out.println("Output matched for " + testClass);
                         new java.io.File(actfile).delete();
                     }
                 } else {
+                    java.nio.file.Files.createDirectories(Paths.get(actfile).getParent());
                     java.nio.file.Files.writeString(Paths.get(actfile), act);
                     foundError = "Errors found but no corresponding expected file";
                     printDiagnostics();
@@ -203,7 +212,7 @@ public class SpecsBase extends TCBase {
     // modifier checking in attribute testing.
 
     /** After checkClass's compile, compares the members of className that its .jml does not declare or specify
-     * with testspecs/[className]-declared; returns a description of a mismatch, or null */
+     * with its 'declared' file; returns a description of a mismatch, or null */
     String checkDeclarations(String className) throws IOException {
         ClassSymbol csym = null;
         for (var c: Symtab.instance(context).getClassesForName(Names.instance(context).fromString(className))) csym = c;
@@ -219,14 +228,15 @@ public class SpecsBase extends TCBase {
         collectUndeclared(specs, csym, "", missing);
         missing.sort(null);
 
-        Path known = Path.of(testdir, className + "-declared");
-        Path actual = Path.of(testdir, className + "-declared-actual");
+        Path known = Path.of(SpecsFolders.folder(className), "declared");
+        Path actual = Path.of(SpecsFolders.folder(className), "declared-actual");
         var expected = new ArrayList<String>();
         if (java.nio.file.Files.exists(known)) {
             for (String line: java.nio.file.Files.readAllLines(known)) if (!line.isBlank()) expected.add(line.trim());
         }
         expected.sort(null);
         if (expected.equals(missing)) return null;
+        java.nio.file.Files.createDirectories(actual.getParent());
         java.nio.file.Files.write(actual, missing);
         this.out.println("Undeclared or unspecified members of " + className + " differ from " + known + ": " + missing);
         return "undeclared or unspecified members differ from " + known;

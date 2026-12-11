@@ -725,6 +725,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--method=C.client,C.client2");
     }
 
+    // A pure method with several spec cases, under an invariant that calls a method: its axioms leave no checks (#1107)
+    @Test
+    public void gitbug1107() {
+        helpEscSimple("--method=test,test2");
+    }
+
     // Only java.math.BigInteger converts implicitly to \bigint and \real (#1115)
     @Test
     public void gitbug1115() {
