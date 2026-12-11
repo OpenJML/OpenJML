@@ -11418,10 +11418,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					return;
 				}
 				if (!utils.isJMLStatic(fa.sym)) {
+					// RAC: javac compiles X.super only as a call receiver, so it is kept in place and not null-checked (#1129)
+					boolean racQualifiedSuper = rac && convertedReceiver instanceof JCFieldAccess sfa && sfa.name == names._super;
 					if (rac && convertedReceiver.toString().equals("super")) { // FIXME - need a better way to check
 																				// this
 						newThisExpr = convertedReceiver;
 						newThisId = (JCIdent) convertedReceiver;
+					} else if (racQualifiedSuper) {
+						newThisExpr = convertedReceiver;
+						newThisId = null;
 					} else if (!splitExpressions || convertedReceiver instanceof JCLambda) {
 						newThisExpr = convertedReceiver;
 						newThisId = null; // This is going to cause trouble - FIXME - geet rid of uses of newThisId
@@ -11434,6 +11439,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						// Local variables are presumed non-null
 					} else if (utils.isJavaOrJmlPrimitiveType(fa.selected.type)) {
 						// JML primitive types are not null
+					} else if (racQualifiedSuper) {
+						// X.super is not null
 					} else {
 						// Check that receiver is not null
 					    checkNDR(fa, null, newThisExpr);
@@ -18830,18 +18837,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			selected = copy(trexpr);
 			boolean var = false;
 //			System.out.println("VISITSEL " + that + " " + s + " " + s.owner + " " + (s.owner instanceof ClassSymbol) + " " + treeutils.isATypeTree(selected));
-			if (treeutils.isATypeTree(selected) && s.name == names._this) {
+			if (treeutils.isATypeTree(selected) && (s.name == names._this || s.name == names._super)) {
+				// X.this or X.super (#1129). RAC leaves both to javac, which calls X.super.m() without dynamic dispatch
 				if (rac) {
 					result = eresult = that;
 					return;
-				} else {
-		            if (print) Utils.debugOut().println("VISITSELECT-R " + that + " " + trexpr);
-					VarSymbol vsym = makeEnclosingSymbol(classDecl.sym, currentEnv.currentReceiver);
-					selected = currentEnv.currentReceiver;
-					s = vsym;
-					eee = treeutils.makeSelect(that.pos, currentEnv.currentReceiver, vsym);
-					addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeNotNull(that.pos, eee));
 				}
+	            if (print) Utils.debugOut().println("VISITSELECT-R " + that + " " + trexpr);
+				// X.super is the object X.this, viewed as the supertype; the callee symbol is already the supertype's method
+				JCExpression inst = qualifiedThis(that);
+				result = eresult = s.name == names._this ? inst : M.at(that.pos).TypeCast(that.type, inst);
+				treeutils.copyEndPosition(result, that);
+				return;
 			} else if (!utils.isJMLStatic(s) && (!(that.selected instanceof JCIdent)
 					|| !localVariables.containsKey(((JCIdent) that.selected).sym))) {
 				JCIdent id = that.selected instanceof JCIdent ? (JCIdent) that.selected : null;
@@ -20057,6 +20064,22 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	Map<ClassSymbol, VarSymbol> enclosingClassFieldSymbols = new HashMap<>();
 	JCExpression enclosingExpr = null;
+
+	/** ESC: the object that X.this denotes, for the X of 'that' (X.this or X.super): the receiver if its class is X or a
+	 * subtype (or X is one of its interfaces), else its enclosing instance; X more than one level out is not implemented (#1129) */
+	protected JCExpression qualifiedThis(JCFieldAccess that) {
+		JCExpression recv = currentEnv.currentReceiver;
+		Symbol x = that.selected.type.tsym;
+		if (recv.type.tsym.isSubClass(x, types)) return copy(recv);
+		ClassSymbol c = recv.type.tsym instanceof ClassSymbol cs ? cs : classDecl.sym;
+		VarSymbol encl = makeEnclosingSymbol(c, recv);
+		if (encl == null || !encl.type.tsym.isSubClass(x, types)) {
+			throw new JmlNotImplementedException(that, that + " where " + x + " encloses " + c + " by more than one level");
+		}
+		JCExpression e = treeutils.makeSelect(that.pos, copy(recv), encl);
+		addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeNotNull(that.pos, e));
+		return e;
+	}
 
 	public VarSymbol makeEnclosingSymbol(ClassSymbol sym, JCExpression enclosingThisExpr) {
 		VarSymbol result = enclosingClassFieldSymbols.get(sym);

@@ -816,6 +816,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1203/A.java", "test/gitbug1203", "A");
     }
 
+    // A qualified super call is not dynamically dispatched (#1129)
+    @Test
+    public void gitbug1129_rac() {
+        helpRac("test/gitbug1129_rac", "test/gitbug1129_rac", "R");
+    }
+
     // A ghost initialized from a model field with no representation (#1195)
     @Test
     public void gitbug1195() {

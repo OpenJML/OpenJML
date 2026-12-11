@@ -700,4 +700,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1115() {
         helpEscSimple();
     }
+
+    // Qualified this and super: X.super.m() is not dynamically dispatched (#1129)
+    @Test
+    public void gitbug1129() {
+        helpEscSimple();
+    }
 }
