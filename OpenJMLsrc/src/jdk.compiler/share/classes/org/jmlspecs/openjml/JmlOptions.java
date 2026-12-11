@@ -395,7 +395,10 @@ public class JmlOptions extends Options {
 
     /** Sets options (first argument) from any relevant properties (second argument) */
     protected void setPropertiesFileOptions(Options opts, Properties properties){
-        for (var k : java.util.Collections.list(properties.propertyNames())) {
+        // Key order, not hash order, so errors come out, and a later setting wins, the same way in every run
+        var keys = java.util.Collections.list(properties.propertyNames());
+        keys.sort(java.util.Comparator.comparing(Object::toString));
+        for (var k : keys) {
             String key = (String)k;
             String v = properties.getProperty(key);
             if (key.startsWith(Strings.optionPropertyPrefix)) {
@@ -438,7 +441,10 @@ public class JmlOptions extends Options {
     public static void setOptionsFromProperties(Properties properties, Context context) {
         // FIXME: This does not set any Java options, just JML ones
         var jmloptions = JmlOptions.instance(context);
-        for (var p: properties.entrySet()) {
+        // Key order, not hash order (cf. setPropertiesFileOptions)
+        var entries = new java.util.ArrayList<>(properties.entrySet());
+        entries.sort(java.util.Comparator.comparing(e -> e.getKey().toString()));
+        for (var p: entries) {
             String k = p.getKey().toString();
             if (k.startsWith(Strings.optionPropertyPrefix)) {
                 String kk = "--" + k.substring(Strings.optionPropertyPrefix.length());

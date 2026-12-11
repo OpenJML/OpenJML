@@ -1,14 +1,15 @@
 package org.jmlspecs.openjml.esc;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 import org.jmlspecs.openjml.Utils;
 
 // FIXME - document
 public class BiMap<T1,T2> {
-    Map<T1,T2> forward = new HashMap<T1, T2>();
-    Map<T2,T1> reverse = new HashMap<T2, T1>();
+    // Linked: keys hash by identity, and iteration order (e.g. get-value requests) must not vary between runs
+    Map<T1,T2> forward = new LinkedHashMap<T1, T2>();
+    Map<T2,T1> reverse = new LinkedHashMap<T2, T1>();
     
     public void put(T1 t1, T2 t2) {
         forward.put(t1, t2);
@@ -43,7 +44,7 @@ public class BiMap<T1,T2> {
     }
     
     public <T3> Map<T1,T3> compose(Map<T2,T3> bimap) {
-        Map<T1,T3> newmap = new HashMap<T1,T3>();
+        Map<T1,T3> newmap = new LinkedHashMap<T1,T3>();
         for (T1 t1: forward.keySet()) {
             T2 t2 = getf(t1);
             T3 t3 = bimap.get(t2);
