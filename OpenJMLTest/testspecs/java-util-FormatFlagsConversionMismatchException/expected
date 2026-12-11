@@ -9,11 +9,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-FormatFlagsConversionMismatchExcep
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:31: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_char
         //@ check e0.getFlags() != "f";
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_char
-        //@ check e0.getMessage() == null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_char
         //@ check e0.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_char
+        //@ check e0.getMessage() == null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_char
         //@ check !(!thrown & e0.getCause() == c2);

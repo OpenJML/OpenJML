@@ -32,11 +32,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-security-GeneralSecurityException/TestG
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-security-GeneralSecurityException/TestGeneralSecurityException.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-security-GeneralSecurityException/TestGeneralSecurityException.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e1.getMessage() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-security-GeneralSecurityException/TestGeneralSecurityException.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e1.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-security-GeneralSecurityException/TestGeneralSecurityException.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e1.getMessage() != null;
             ^
 Completed proof of TestGeneralSecurityException.wrong_construct_String() with prover !!!! - with warnings
 Starting proof of TestGeneralSecurityException.wrong_construct_String_Throwable() with prover !!!!
@@ -49,11 +49,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-security-GeneralSecurityException/TestG
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-security-GeneralSecurityException/TestGeneralSecurityException.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check !(thrown & e0.getCause() == c);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-security-GeneralSecurityException/TestGeneralSecurityException.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e1.getMessage() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-security-GeneralSecurityException/TestGeneralSecurityException.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e1.getCause() != c;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-security-GeneralSecurityException/TestGeneralSecurityException.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e1.getMessage() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-security-GeneralSecurityException/TestGeneralSecurityException.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getMessage() != "m";
