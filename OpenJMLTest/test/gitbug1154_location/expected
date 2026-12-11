@@ -1,0 +1,35 @@
+test/gitbug1154_location/D.java:6: warning: Recursive attempt to assert or assume invariants - use pure helper methods: D
+    //@ public static invariant ZERO != null && ZERO.gs() == 0; // gs's precondition is not known for ZERO
+                                                       ^
+Proving methods in C
+Skipping proof of C.C() (Skipping C.C because it does not match C.client,C.client2)
+Starting proof of C.client(D) with prover !!!!
+test/gitbug1154_location/D.java:6: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1154_location/D.java:15:) in method client
+    //@ public static invariant ZERO != null && ZERO.gs() == 0; // gs's precondition is not known for ZERO
+                                                       ^
+test/gitbug1154_location/D.java:15: verify: Associated declaration: test/gitbug1154_location/D.java:6:
+    public int gs() { return s; }
+               ^
+test/gitbug1154_location/D.java:12: verify: Precondition conjunct is false: s >= 0
+    //@ requires s >= 0;
+                   ^
+Completed proof of C.client(D) with prover !!!! - with warnings
+Starting proof of C.client2(D) with prover !!!!
+test/gitbug1154_location/D.java:6: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1154_location/D.java:15:) in method client2
+    //@ public static invariant ZERO != null && ZERO.gs() == 0; // gs's precondition is not known for ZERO
+                                                       ^
+test/gitbug1154_location/D.java:15: verify: Associated declaration: test/gitbug1154_location/D.java:6:
+    public int gs() { return s; }
+               ^
+test/gitbug1154_location/D.java:12: verify: Precondition conjunct is false: s >= 0
+    //@ requires s >= 0;
+                   ^
+Completed proof of C.client2(D) with prover !!!! - with warnings
+Completed proving methods in C
+Proving methods in D
+Skipping proof of D.D(int) (Skipping D.D because it does not match C.client,C.client2)
+Skipping proof of D.gs() (Skipping D.gs because it does not match C.client,C.client2)
+Skipping proof of D.<clinit>() (Skipping D.<clinit> because it does not match C.client,C.client2)
+Completed proving methods in D
+1 warning
+6 verification failures
