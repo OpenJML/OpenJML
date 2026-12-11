@@ -112,4 +112,39 @@ public class TestJava {
         b.touch();
         //@ check x.k == k; // verifies
     }
+
+    // a[*].g named directly in a frame
+    static class DBox {
+        //@ spec_public
+        final Elem[] es;
+        //@ public invariant es.length == 2 && es[0] != null && es[1] != null && es[0] != es[1];
+        //@ requires es.length == 2 && es[0] != null && es[1] != null && es[0] != es[1];
+        DBox(Elem[] es) { this.es = es; }
+
+        //@ public normal_behavior
+        //@   assignable es[*].equalityState;
+        public void touch() { es[1].k = 3; } // verifies
+
+        //@ public normal_behavior
+        //@   assignable es[*].equalityState;
+        public void touchOther(Elem x) { x.k = 3; } // ERROR
+    }
+
+    public static void directHavocElem(DBox d) {
+        int k = d.es[0].k;
+        d.touch();
+        //@ check d.es[0].k == k; // ERROR
+    }
+
+    public static void directHavocOther(DBox d, Elem x) {
+        //@ assume x != d.es[0] && x != d.es[1];
+        int k = x.k;
+        d.touch();
+        //@ check x.k == k; // verifies
+    }
+
+    // the callee's frame is within the caller's
+    //@ requires d.es.length == 2;
+    //@ assignable d.es[*].equalityState;
+    public static void callerFrame(DBox d) { d.touch(); } // verifies
 }

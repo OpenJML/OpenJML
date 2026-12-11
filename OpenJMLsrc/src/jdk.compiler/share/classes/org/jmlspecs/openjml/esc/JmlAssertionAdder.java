@@ -16187,6 +16187,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			    msr.modelIndex = convertedIndexRange(uaa);
 			    lhs = msr;
 			    isConverted = true;
+			} else if (!isConverted && lhsUnconverted instanceof JCFieldAccess ufa && elementSetCollection(ufa) != null) {
+			    // a[*].g or s.g: the elements' field, not a field of one object (#1254)
+			    lhs = makeJmlStoreRef(pos, lhsUnconverted, (ClassSymbol)methodSym.owner, false).head;
+			    isConverted = true;
 			} else if (!isConverted) {
 			    // This conversion replaces formal ids with their actual expressions and does any other standard conversion
 			    lhs = convertLHS2(lhsUnconverted);

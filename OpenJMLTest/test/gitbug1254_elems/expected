@@ -87,5 +87,36 @@ Starting proof of TestJava.seqHavocOther(TestJava.SBox,TestJava.Elem) with prove
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.seqHavocOther(TestJava.SBox,TestJava.Elem) with prover !!!! - no warnings
+Proving methods in TestJava.DBox
+Starting proof of TestJava.DBox.DBox(TestJava.Elem[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.DBox.DBox(TestJava.Elem[]) with prover !!!! - no warnings
+Starting proof of TestJava.DBox.touch() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.DBox.touch() with prover !!!! - no warnings
+Starting proof of TestJava.DBox.touchOther(TestJava.Elem) with prover !!!!
+test/gitbug1254_elems/TestJava.java:130: verify: The prover cannot establish an assertion (Assignable: test/gitbug1254_elems/TestJava.java:129:) in method touchOther: x.k
+        public void touchOther(Elem x) { x.k = 3; } // ERROR
+                                             ^
+test/gitbug1254_elems/TestJava.java:129: verify: Associated declaration: test/gitbug1254_elems/TestJava.java:130:
+        //@   assignable es[*].equalityState;
+              ^
+Completed proof of TestJava.DBox.touchOther(TestJava.Elem) with prover !!!! - with warnings
+Completed proving methods in TestJava.DBox
+Starting proof of TestJava.directHavocElem(TestJava.DBox) with prover !!!!
+test/gitbug1254_elems/TestJava.java:136: verify: The prover cannot establish an assertion (Assert) in method directHavocElem
+        //@ check d.es[0].k == k; // ERROR
+            ^
+Completed proof of TestJava.directHavocElem(TestJava.DBox) with prover !!!! - with warnings
+Starting proof of TestJava.directHavocOther(TestJava.DBox,TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.directHavocOther(TestJava.DBox,TestJava.Elem) with prover !!!! - no warnings
+Starting proof of TestJava.callerFrame(TestJava.DBox) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callerFrame(TestJava.DBox) with prover !!!! - no warnings
 Completed proving methods in TestJava
-6 verification failures
+9 verification failures
