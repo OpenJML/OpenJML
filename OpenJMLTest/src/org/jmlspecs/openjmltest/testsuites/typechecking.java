@@ -995,26 +995,18 @@ public class typechecking extends TCBase {
                 );
     }
 
-    // FIXME
-//    @Test public void testLockCompare() {
-//        expectedExit = 0;
-//        helpTCFText("A.java","public class A { Object o,oo; //@ invariant o < oo; \n }"
-//                ,"/A.java:1: warning: Operators < and <= are deprecated as lock comparisons - use <# and <#= instead",47
-//                );
-//    }
-    
+    // < and <= are not lock comparisons (JML uses <# and <#=), so on references they are type errors (#1306)
+    @Test public void gitbug1306() {
+        helpTCText("A.java","public class A { Object o,oo; //@ invariant o < oo; \n //@ invariant o <= oo; \n}"
+                ,"/A.java:1: error: bad operand types for binary operator '<'\n  first type:  java.lang.Object\n  second type: java.lang.Object",47
+                ,"/A.java:2: error: bad operand types for binary operator '<='\n  first type:  java.lang.Object\n  second type: java.lang.Object",18
+                );
+    }
+
     @Test public void testLockCompareX() {
         helpTCText("A.java","public class A { Integer o,oo; //@ invariant o < oo; \n }"
                 );
     }
-    
-    // FIXME
-//    @Test public void testLockCompare1() {
-//        expectedExit = 0;
-//        helpTCFText("A.java","public class A { Object o,oo; //@ invariant o <= oo; \n }"
-//                ,"/A.java:1: warning: Operators < and <= are deprecated as lock comparisons - use <# and <#= instead",47
-//                );
-//    }
     
     @Test public void testLockCompare1X() {
         helpTCText("A.java","public class A { Integer o,oo; //@ invariant o <= oo; \n }"
