@@ -69,10 +69,14 @@ public class JmlOption {
     }
     
     /** Checks once, when the option is set, that its value is a non-negative number (an int if isInt);
-     * otherwise warns and restores the default (#1249) */
+     * otherwise warns and restores the default (#1249). An empty value means the default, without a warning. */
     static boolean checkNumber(Context context, JmlOption opt, boolean isInt, String expected) {
         JmlOptions options = JmlOptions.instance(context);
         String val = options.get(opt.optionName());
+        if (val != null && val.isBlank()) {
+            options.put(opt.optionName(), opt.defaultValue().toString());
+            return true;
+        }
         try {
             double d = isInt ? Integer.parseInt(val.trim()) : Double.parseDouble(val.trim());
             if (!(d >= 0)) throw new NumberFormatException(); // also NaN

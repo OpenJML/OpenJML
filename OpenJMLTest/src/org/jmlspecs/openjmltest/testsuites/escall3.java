@@ -136,7 +136,7 @@ public class escall3 extends EscBase {
                 package tt;
                 public class TestJava { }
                 """
-                ,"/tt/TestJava.java: warning: Timeout value cannot be parsed as a double: ZZ",-1
+                ,"warning: Ignoring --timeout, which expects a non-negative number: ZZ",-1
                 );
     }
     
