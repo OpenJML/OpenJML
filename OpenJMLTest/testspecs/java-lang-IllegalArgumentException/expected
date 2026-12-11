@@ -66,17 +66,17 @@ Starting proof of TestIllegalArgumentException.wrong_construct_Throwable() with 
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e0.getMessage() == null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check !(thrown & e0.getCause() == c);
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e0.getCause() != c;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check e1.getMessage() != null;
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check !(thrown & e0.getCause() == c);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e1.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/java-lang-IllegalArgumentException/TestIllegalArgumentException.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check e1.getMessage() != null;
             ^
 Completed proof of TestIllegalArgumentException.wrong_construct_Throwable() with prover !!!! - with warnings
 Completed proving methods in TestIllegalArgumentException
