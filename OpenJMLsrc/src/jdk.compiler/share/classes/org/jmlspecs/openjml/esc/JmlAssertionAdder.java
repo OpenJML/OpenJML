@@ -2300,6 +2300,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         }
         JmlStatementExpr st = M.at(pos).JmlStatementExpr(commentID, commentClause, null, M.at(pos).Literal(s));
         st.associatedSource = source;
+        st.sourcefile = source != null ? source : log.currentSourceFile(); // the file of pos, cited by traces (#505)
         return st;
     }
 
@@ -2568,8 +2569,17 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					if (src != null && exprBiMap.getf(src) == e.getKey()) saveMappingOverride(src, e.getValue());
 				}
 				assertDecl.init = newexpr;
-				if (label != Label.POSTCONDITION)
-					addTraceableComment(st, translatedExpr, label + " assertion: " + translatedExpr.toString());
+				if (label != Label.POSTCONDITION) {
+					// A callee's precondition is a _$CPRE temp; name the call instead (#505)
+					boolean callPre = (label == Label.PRECONDITION || label == Label.UNDEFINED_PRECONDITION)
+							&& codepos instanceof JCExpression;
+					// The trace cites the call, else the checked expression (e.g. the clause), else the check
+					DiagnosticPosition cite = callPre || translatedExpr.pos <= 0 ? codepos : translatedExpr;
+					JmlStatementExpr c = comment(cite, callPre ? label + " assertion for " + codepos
+							: label + " assertion: " + translatedExpr.toString(), primarySource);
+					pathMap.put(translatedExpr, c);
+					addStat(c);
+				}
 			}
 
 			currentStatements.add(assertDecl);
@@ -12616,7 +12626,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									ListBuffer<JCStatement> check = null;
 									try {
 										JCExpression ex = requiresClause.expression;
-										addTraceableComment(ex, clause.toString());
+										if (!treeutils.isTrueLit(ex)) addTraceableComment(ex, clause.toString()); // #505
 										JCExpression nextPreExpr;
 										JCBlock thenbl, elsebl;
 										JCExpression convertedEx;
@@ -12768,7 +12778,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// - this is confusing if there is more than one clause in one spec case
 				if (anyVisibleSpecCases) {
 					ListBuffer<JCStatement> check3 = pushBlock();
-					if (splitExpressions) {
+					// A literally true precondition gets no temp, so addAssert omits its check (#505)
+					if (splitExpressions && !treeutils.isTrueLit(combinedPrecondition)) {
 						String nm = "_$CPRE__" + preconditionDetailLocal;
 						cpreLabels.clauses.put(nm, log.currentSourceFile()); // methodDecl might be null, so no methodDecl.sourcefile
 						JCExpression temp = newTemp(combinedPrecondition.pos, nm, combinedPrecondition);

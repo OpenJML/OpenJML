@@ -14,7 +14,7 @@ test/escTraceLoops/trace.java:98: verify: The prover cannot establish an asserti
             ^
 
 TRACE of trace.mwhile1()
-test/escTraceLoops/trace.java:94: 	Specification case: precondition true
+test/escTraceLoops/trace.java:94: 	Specification case: precondition holds
 test/escTraceLoops/trace.java:95: 	int k = 5
 			VALUE: 5	 === 5
 			VALUE: k	 === 5

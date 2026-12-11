@@ -8,7 +8,7 @@ test/escTraceLoops/trace.java:30: verify: The prover cannot establish an asserti
                     ^
 
 TRACE of trace.m2()
-test/escTraceLoops/trace.java:23: 	Specification case: precondition true
+test/escTraceLoops/trace.java:23: 	Specification case: precondition holds
 test/escTraceLoops/trace.java:24: 	int k = 5
 			VALUE: 5	 === 5
 			VALUE: k	 === 5

@@ -736,4 +736,11 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug896() {
         helpEscSimple();
     }
+
+    // Trace readability: callee clauses cited in their own file, call preconditions named by the call,
+    // no 'requires true' or library-spec lines, spec-case header wording, associated-location line (#505)
+    @Test
+    public void gitbug505() {
+        helpEscSimple("--trace");
+    }
 }
