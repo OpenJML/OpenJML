@@ -1,0 +1,13 @@
+warning: Ignoring --timeout, which expects a non-negative number: -5
+warning: Ignoring --timeout-method, which expects a non-negative number: -1
+Proving methods in Neg
+Starting proof of Neg.Neg() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Neg.Neg() with prover !!!! - no warnings
+Starting proof of Neg.m(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Neg.m(int) with prover !!!! - no warnings
+Completed proving methods in Neg
+2 warnings
