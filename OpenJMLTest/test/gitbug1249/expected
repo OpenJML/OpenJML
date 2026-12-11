@@ -1,6 +1,6 @@
 warning: Ignoring --solver-seed, which expects a non-negative integer: -2
-warning: Ignoring --timeout, which expects a number: abc
-warning: Ignoring --timeout-method, which expects a number: xyz
+warning: Ignoring --timeout, which expects a non-negative number: abc
+warning: Ignoring --timeout-method, which expects a non-negative number: xyz
 Proving methods in Options
 Starting proof of Options.Options() with prover !!!!
 Feasibility check - end of preconditions : OK

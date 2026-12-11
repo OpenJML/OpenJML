@@ -275,6 +275,15 @@ public class MethodProverSMT {
         }
     }
 
+    /** The value of a numeric option, or 0 (none) if it does not parse */
+    private double optionNumber(JmlOption opt) {
+        try {
+            return Double.parseDouble(opt.value(context).trim());
+        } catch (RuntimeException e) { // also a null value
+            return 0;
+        }
+    }
+
     /** The explanation given when a method's proof is stopped by --timeout-method */
     static final String methodTimeLimitMessage = "the time limit for the method's proof (--timeout-method) was reached";
 
@@ -398,13 +407,15 @@ public class MethodProverSMT {
         smt.smtConfig.props = jsmtlibProperties(); // so createSolver applies each solver's .adapter/.command/.exec
         smt.processCommandLine(new String[]{}, smt.smtConfig);
         // jSMTLIB sends each solver its own seed option, also after a reset; z3 ignores the standard :random-seed (#1240)
-        // The option values were checked when set (JmlOption.checkNumber, #1249)
-        smt.smtConfig.seed = Integer.parseInt(JmlOption.SEED.value(context).trim());
+        // The option values were checked, with a warning, when set (JmlOption.checkNumber, #1249);
+        // a value that bypassed that check is silently treated as unset
+        int seed = (int)optionNumber(JmlOption.SEED);
+        smt.smtConfig.seed = seed > 0 ? seed : 0; // SMT-LIB numerals, as :random-seed takes, are non-negative
         smt.smtConfig.pipeline = JmlOption.PIPELINE.isSet(context); // scripts are sent pipelined (IScript.execute)
-        smt.smtConfig.timeout = Double.parseDouble(JmlOption.TIMEOUT.value(context).trim()); // 0 (or less) means no timeout
+        smt.smtConfig.timeout = optionNumber(JmlOption.TIMEOUT); // 0 (or less) means no timeout
         // A method's proof (all of its queries) runs in one solver process, so the solver's whole-run limit
         // bounds the method (#1029)
-        smt.smtConfig.timeoutTotal = Double.parseDouble(JmlOption.TIMEOUT_METHOD.value(context).trim()); // 0 (or less) means no limit
+        smt.smtConfig.timeoutTotal = optionNumber(JmlOption.TIMEOUT_METHOD); // 0 (or less) means no limit
 
         // Add a listener for errors and start the solver.
         // The listener is set to use the defaultPrinter for printing 

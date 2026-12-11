@@ -690,6 +690,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--solver-seed=-2", "--timeout=abc", "--timeout-method=xyz");
     }
 
+    // Negative timeouts are rejected on the command line (#1249)
+    @Test
+    public void gitbug1249neg() {
+        helpEscSimple("--timeout=-5", "--timeout-method=-1");
+    }
+
     @Test
     public void gitbug1256() {
         helpEscSimple();

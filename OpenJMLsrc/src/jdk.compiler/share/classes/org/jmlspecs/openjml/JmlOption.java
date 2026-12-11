@@ -68,17 +68,14 @@ public class JmlOption {
         return true;
     }
     
-    /** Checks once, when the option is set, that its value is a number (a non-negative int if nonNegInt);
-     * otherwise warns and restores the default, so later users parse it without a check (#1249) */
-    static boolean checkNumber(Context context, JmlOption opt, boolean nonNegInt, String expected) {
+    /** Checks once, when the option is set, that its value is a non-negative number (an int if isInt);
+     * otherwise warns and restores the default (#1249) */
+    static boolean checkNumber(Context context, JmlOption opt, boolean isInt, String expected) {
         JmlOptions options = JmlOptions.instance(context);
         String val = options.get(opt.optionName());
         try {
-            if (nonNegInt) {
-                if (Integer.parseInt(val.trim()) < 0) throw new NumberFormatException();
-            } else {
-                Double.parseDouble(val.trim());
-            }
+            double d = isInt ? Integer.parseInt(val.trim()) : Double.parseDouble(val.trim());
+            if (!(d >= 0)) throw new NumberFormatException(); // also NaN
             return true;
         } catch (RuntimeException e) { // also a null value
             clWarning(context, "Ignoring " + opt.optionName() + ", which expects " + expected + ": " + val);
@@ -252,12 +249,12 @@ public class JmlOption {
     //public static final JmlOption NEWISPURE = new JmlOption("--new-is-pure",false,false,"Allows object allocation in pure expressions",null);
     public static final JmlOption TIMEOUT = new JmlOption("--timeout",true,"300","Number of seconds to limit each individual solver query (default 300; 0 means no limit); a method's proof may make several queries, see --timeout-method",null) {
         public boolean check(Context context, boolean negate) {
-            return checkNumber(context, this, false, "a number");
+            return checkNumber(context, this, false, "a non-negative number");
         }
     };
     public static final JmlOption TIMEOUT_METHOD = new JmlOption("--timeout-method",true,"0","Number of seconds to limit the solver's total time for each method's proof, over all of its queries including feasibility checks (default 0, no limit)",null) {
         public boolean check(Context context, boolean negate) {
-            return checkNumber(context, this, false, "a number");
+            return checkNumber(context, this, false, "a non-negative number");
         }
     };
 
