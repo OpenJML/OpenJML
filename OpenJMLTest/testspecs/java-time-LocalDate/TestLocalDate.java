@@ -20,7 +20,7 @@ public class TestLocalDate {
         wrong_months();
         days();
         wrong_days();
-        epochDays();
+        epochDays(); sameDate(LocalDate.of(2000, 1, 2), LocalDate.of(2000, 1, 2));
         wrong_epochDays();
         comparison();
         wrong_comparison();
@@ -209,5 +209,14 @@ public class TestLocalDate {
         //@ check !bb;
         bb = a.equals(LocalDate.of(2024, 5, 10)) && !a.equals(b) && !a.equals("2024-05-10");
         //@ check !bb;
+    }
+
+    // Dates with the same year, month and day have the same epoch day
+    public static void sameDate(LocalDate a, LocalDate b) {
+        //@ assume a.getYear() == b.getYear() && a.getMonthValue() == b.getMonthValue() && a.getDayOfMonth() == b.getDayOfMonth();
+        //@ check a.toEpochDay() == b.toEpochDay();
+        LocalDate c = LocalDate.of(2024, 3, 1);
+        LocalDate d = LocalDate.of(2024, 3, 1);
+        //@ check c.toEpochDay() == d.toEpochDay();
     }
 }

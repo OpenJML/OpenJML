@@ -124,5 +124,8 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/java-time-LocalDate/TestLocalDate.java:211: 
         //@ check !bb;
             ^
 Completed proof of TestLocalDate.wrong_comparison() with prover !!!! - with warnings
+Starting proof of TestLocalDate.sameDate(java.time.LocalDate,java.time.LocalDate) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocalDate.sameDate(java.time.LocalDate,java.time.LocalDate) with prover !!!! - no warnings
 Completed proving methods in TestLocalDate
 24 verification failures
