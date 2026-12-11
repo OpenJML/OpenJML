@@ -1,0 +1,53 @@
+test/gitbug1228/TestJava.java:7: Note: Not implemented for static checking: assigns clause containing bit operations on \bigint values; it is treated as \everything
+    //@   assigns a[(int)(((\bigint)k) & 1)];
+                                       ^
+test/gitbug1228/TestJava.java:24: Note: Not implemented for static checking: reads clause containing bit operations on \bigint values; it is treated as \everything
+    //@   reads a[(int)(((\bigint)k) & 1)];
+                                     ^
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.m(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.m(int) with prover !!!! - no warnings
+Starting proof of TestJava.m1() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.m1() with prover !!!! - no warnings
+Starting proof of TestJava.g() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.g() with prover !!!! - no warnings
+Starting proof of TestJava.h(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.h(int) with prover !!!! - no warnings
+Starting proof of TestJava.assignsField() with prover !!!!
+test/gitbug1228/TestJava.java:31: verify: The prover cannot establish an assertion (Assert) in method assignsField
+        //@ assert a[0] == 1; // fails: m may assign anything
+            ^
+Completed proof of TestJava.assignsField() with prover !!!! - with warnings
+Starting proof of TestJava.assignsPure() with prover !!!!
+test/gitbug1228/TestJava.java:38: verify: The prover cannot establish an assertion (Assert) in method assignsPure
+        //@ assert g() == b; // fails
+            ^
+Completed proof of TestJava.assignsPure() with prover !!!! - with warnings
+Starting proof of TestJava.assignsLocal() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.assignsLocal() with prover !!!! - no warnings
+Starting proof of TestJava.callerFrame() with prover !!!!
+test/gitbug1228/TestJava.java:51: verify: The prover cannot establish an assertion (Assignable: test/gitbug1228/TestJava.java:49:) in method callerFrame: \everything
+        m(0); // fails: m may assign anything
+         ^
+test/gitbug1228/TestJava.java:49: verify: Associated declaration: test/gitbug1228/TestJava.java:51:
+    //@ assigns \nothing;
+        ^
+Completed proof of TestJava.callerFrame() with prover !!!! - with warnings
+Starting proof of TestJava.reads() with prover !!!!
+test/gitbug1228/TestJava.java:58: verify: The prover cannot establish an assertion (Assert) in method reads
+        //@ assert h(0) == b; // fails: h may read anything
+            ^
+Completed proof of TestJava.reads() with prover !!!! - with warnings
+Completed proving methods in TestJava
+5 verification failures

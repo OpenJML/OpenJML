@@ -1,6 +1,6 @@
-test/gitbug117_rac/A.java:27: Note: Not implemented for runtime assertion checking: assert statement containing \lockset
+test/gitbug117_rac/A.java:33: Note: Not implemented for runtime assertion checking: assert statement containing \lockset
         //@ assert \lockset.isEmpty();
                    ^
-test/gitbug117_rac/A.java:28: Note: Not implemented for runtime assertion checking: assert statement containing \max
+test/gitbug117_rac/A.java:34: Note: Not implemented for runtime assertion checking: assert statement containing \max
         //@ assert \max(\lockset) == null;
                        ^
