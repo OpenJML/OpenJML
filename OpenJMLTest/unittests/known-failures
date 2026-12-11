@@ -142,5 +142,4 @@ escfiles2.gitbug898b
 ##SpecsVerify.testVerify[java-time-Duration]   # z3 rejects create/isPositive scripts: BigInteger.value (\bigint) gets a bit-vector sort (#1152)
 escsmtstrings.smtstringsCvc5Array   # character reasoning in constant strings, in cvc5
 escfiles3.gitbug1256   # ESC uses a code spec case whatever the receiver's dynamic type (unsound) (#1256)
-escfiles3.gitbug1303   # a call assigning a member of a model field's group does not havoc a model field without represents (unsound) (#1303)
 SpecsEscBigdecimal.testSpecificationFile[java-math-BigDecimal] ## wrong_arithmetic proof does not finish (#1274)

@@ -9884,18 +9884,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			// addAssume(location,Label.IMPLICIT_ASSUME,
 			// treeutils.makeEquality(location.pos, preXout, prex));
 			if (esc) {
+				// Also the model fields whose data groups contain a havoced field (#1303)
+				if (newlist.size() == 1 && newlist.first() instanceof JCFieldAccess fa && fa.sym instanceof VarSymbol vs) {
+					havocModelFields(fa.selected, vs, newlist);
+				}
 				JCStatement havoc = M.at(clause.pos).JmlHavocStatement(newlist.toList());
 				addStat(havoc);
 				if (containsEverything) {
 					addNullnessAndTypeConditionsForInheritedFields(classDecl.sym,
 							false, currentEnv.currentReceiver == null);
 				}
-//													for (JCExpression hv : newlist) {
-//														if (hv instanceof JCFieldAccess) {
-//															var fa = (JCFieldAccess) hv;
-//															havocModelFields(fa);
-//														}
-//													}
 			}
 			JCBlock bl = popBlock(cs, check4);
 			//System.out.println("HAVOCBLOCK " + prex + " " + bl);
