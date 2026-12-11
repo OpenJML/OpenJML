@@ -1,0 +1,22 @@
+warning: Ignoring --solver-seed, which expects a non-negative integer: -2
+warning: Ignoring --timeout, which expects a number: abc
+warning: Ignoring --timeout-method, which expects a number: xyz
+Proving methods in Options
+Starting proof of Options.Options() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Options.Options() with prover !!!! - no warnings
+Starting proof of Options.m1(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Options.m1(int) with prover !!!! - no warnings
+Starting proof of Options.m2(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Options.m2(int) with prover !!!! - no warnings
+Starting proof of Options.m3(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Options.m3(int) with prover !!!! - no warnings
+Completed proving methods in Options
+3 warnings

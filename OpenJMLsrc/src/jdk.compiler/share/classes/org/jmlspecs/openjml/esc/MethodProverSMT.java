@@ -398,33 +398,13 @@ public class MethodProverSMT {
         smt.smtConfig.props = jsmtlibProperties(); // so createSolver applies each solver's .adapter/.command/.exec
         smt.processCommandLine(new String[]{}, smt.smtConfig);
         // jSMTLIB sends each solver its own seed option, also after a reset; z3 ignores the standard :random-seed (#1240)
-        String strseed = JmlOption.SEED.value(context);
-        if (strseed != null && !strseed.isEmpty()) try {
-            int seed = Integer.parseInt(strseed);
-            if (seed < 0) throw new NumberFormatException();
-            smt.smtConfig.seed = seed;
-        } catch (NumberFormatException e) {
-            utils.warning("jml.bad.solver.seed", strseed);
-        }
+        // The option values were checked when set (JmlOption.checkNumber, #1249)
+        smt.smtConfig.seed = Integer.parseInt(JmlOption.SEED.value(context).trim());
         smt.smtConfig.pipeline = JmlOption.PIPELINE.isSet(context); // scripts are sent pipelined (IScript.execute)
-        Object o = JmlOption.TIMEOUT.value(context);
-        if (o != null && !o.toString().isEmpty()) {
-            try {
-                smt.smtConfig.timeout = Double.parseDouble(o.toString()); // 0 (or less) means no timeout
-            } catch (NumberFormatException e) {
-                utils.warning("jml.message","Timeout value cannot be parsed as a double: " + o);
-            }
-        }
+        smt.smtConfig.timeout = Double.parseDouble(JmlOption.TIMEOUT.value(context).trim()); // 0 (or less) means no timeout
         // A method's proof (all of its queries) runs in one solver process, so the solver's whole-run limit
         // bounds the method (#1029)
-        o = JmlOption.TIMEOUT_METHOD.value(context);
-        if (o != null && !o.toString().isEmpty()) {
-            try {
-                smt.smtConfig.timeoutTotal = Double.parseDouble(o.toString()); // 0 (or less) means no limit
-            } catch (NumberFormatException e) {
-                utils.warning("jml.message","Method timeout value cannot be parsed as a double: " + o);
-            }
-        }
+        smt.smtConfig.timeoutTotal = Double.parseDouble(JmlOption.TIMEOUT_METHOD.value(context).trim()); // 0 (or less) means no limit
 
         // Add a listener for errors and start the solver.
         // The listener is set to use the defaultPrinter for printing 
