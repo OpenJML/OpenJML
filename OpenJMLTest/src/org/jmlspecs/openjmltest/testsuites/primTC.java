@@ -141,7 +141,24 @@ public class primTC extends TCBase {
 
 
     // real tests
-    
+
+    // Implicit conversions to \\real of method arguments (Types.isConvertible)
+    @Test public void jmlrealArgConversion() {
+        helpTCText(null,
+            """
+            class A {
+              //@ model pure static boolean r(\\real x) { return true; }
+              public void test1(int i, double d) {
+                //@ ghost \\bigint b = 7;
+                //@ check r(b) && r(i) && r(d);
+                //@ check r(true);
+              }
+            }
+            """
+            ,"/TEST.java:6: error: incompatible types: boolean cannot be converted to \\real", 17
+        );
+    }
+
     @Test public void jmlreal() {
         helpTCText(null, 
                 """

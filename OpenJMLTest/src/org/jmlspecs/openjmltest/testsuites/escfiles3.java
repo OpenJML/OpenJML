@@ -706,4 +706,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1154_location() {
         helpEscSimple("--method=C.client,C.client2");
     }
+
+    // Only java.math.BigInteger converts implicitly to \bigint and \real (#1115)
+    @Test
+    public void gitbug1115() {
+        helpEscSimple();
+    }
 }
