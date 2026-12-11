@@ -30,11 +30,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ParsePosition/TestParsePosit
 Completed proof of TestParsePosition.wrong_setters() with prover !!!! - with warnings
 Starting proof of TestParsePosition.wrong_equality() with prover !!!!
 Note: Using bit-vector arithmetic
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ParsePosition/TestParsePosition.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
-        //@ check !(e && p.hashCode() == q.hashCode());
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ParsePosition/TestParsePosition.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
         //@ check !(p.hashCode() == ((-1 << 16) | 4));
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ParsePosition/TestParsePosition.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check !(e && p.hashCode() == q.hashCode());
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ParsePosition/TestParsePosition.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
         //@ check e;

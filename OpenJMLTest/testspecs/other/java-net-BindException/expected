@@ -6,11 +6,11 @@ Starting proof of TestBindException.construct_noargs() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestBindException.construct_noargs() with prover !!!! - no warnings
 Starting proof of TestBindException.wrong_construct_String() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-BindException/TestBindException.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e0.getCause() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-BindException/TestBindException.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e0.getMessage() != "m";
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-BindException/TestBindException.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-BindException/TestBindException.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);

@@ -6,11 +6,11 @@ Starting proof of TestUnknownFormatConversionException.wrong_construct_String() 
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-UnknownFormatConversionException/TestUnknownFormatConversionException.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e0.getConversion() != "f";
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-UnknownFormatConversionException/TestUnknownFormatConversionException.java:31: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e0.getMessage() == null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-UnknownFormatConversionException/TestUnknownFormatConversionException.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e0.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-UnknownFormatConversionException/TestUnknownFormatConversionException.java:31: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getMessage() == null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-UnknownFormatConversionException/TestUnknownFormatConversionException.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);

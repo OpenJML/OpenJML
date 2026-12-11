@@ -55,11 +55,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketException/TestSocketExc
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketException/TestSocketException.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e1.getCause() != c;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketException/TestSocketException.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e2.getCause() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketException/TestSocketException.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getMessage() != "m";
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketException/TestSocketException.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e2.getCause() != null;
             ^
 Completed proof of TestSocketException.wrong_construct_String_Throwable() with prover !!!! - with warnings
 Starting proof of TestSocketException.wrong_construct_Throwable() with prover !!!!

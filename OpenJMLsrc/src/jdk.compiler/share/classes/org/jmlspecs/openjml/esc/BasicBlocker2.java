@@ -618,7 +618,7 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
         labelmaps.put(null,premap);
 
         // Define the body block
-        BasicBlock bodyBlock = newBlock(BODY_BLOCK_NAME,methodDecl.body.pos);
+        BasicBlock bodyBlock = newBlock(BODY_BLOCK_NAME, methodDecl.body != null ? methodDecl.body.pos : methodDecl.pos); // no body: #896
         follows(startBlock,bodyBlock);
 
         completeBlock(currentBlock); // End of the start block

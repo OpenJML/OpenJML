@@ -18,11 +18,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentExcepti
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String
-        //@ check e1.constantName() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String
         //@ check e1.enumType() != t;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String
+        //@ check e1.constantName() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String
         //@ check e1.getCause() != null;

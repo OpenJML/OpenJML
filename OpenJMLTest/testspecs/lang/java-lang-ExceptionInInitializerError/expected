@@ -23,14 +23,14 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ExceptionInInitializerError/T
             ^
 Completed proof of TestExceptionInInitializerError.wrong_construct_noargs() with prover !!!! - with warnings
 Starting proof of TestExceptionInInitializerError.wrong_construct_Throwable() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check e0.getMessage() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e0.getCause() != c;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check !(thrown & e0.getCause() == c);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check e0.getMessage() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e1.getMessage() != null;

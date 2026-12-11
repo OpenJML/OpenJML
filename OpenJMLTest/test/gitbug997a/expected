@@ -16,7 +16,8 @@ Completed proving methods in PrimeLink
 Proving methods in UserGcd
 Starting proof of UserGcd.UserGcd() with prover !!!!
 Completed proof of UserGcd.UserGcd() with prover !!!! - no warnings
-Skipping proof of UserGcd.gcd(int,int) (because the method has no body)
+Starting proof of UserGcd.gcd(int,int) with prover !!!!
+Completed proof of UserGcd.gcd(int,int) with prover !!!! - no warnings
 Starting proof of UserGcd.mygcd(int,int) with prover !!!!
 test/gitbug997a/UserGcd.java:16: verify: The prover cannot establish an assertion (Postcondition: test/gitbug997a/UserGcd.java:13:) in method mygcd
       return 1; // wrong
@@ -29,7 +30,8 @@ Completed proving methods in UserGcd
 Proving methods in UserGcdDiv
 Starting proof of UserGcdDiv.UserGcdDiv() with prover !!!!
 Completed proof of UserGcdDiv.UserGcdDiv() with prover !!!! - no warnings
-Skipping proof of UserGcdDiv.gcd(int,int) (because the method has no body)
+Starting proof of UserGcdDiv.gcd(int,int) with prover !!!!
+Completed proof of UserGcdDiv.gcd(int,int) with prover !!!! - no warnings
 Starting proof of UserGcdDiv.mygcd(int,int) with prover !!!!
 test/gitbug997a/UserGcdDiv.java:14: verify: The prover cannot establish an assertion (Postcondition: test/gitbug997a/UserGcdDiv.java:11:) in method mygcd
       return 1; // wrong

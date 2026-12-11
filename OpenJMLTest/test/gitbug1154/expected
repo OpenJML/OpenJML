@@ -1,0 +1,14 @@
+test/gitbug1154/D.java:6: warning: Recursive attempt to assert or assume invariants - use pure helper methods: D
+    //@ public static invariant ZERO != null && ZERO.s == 0 && ZERO.gs() == 0;
+                                                                      ^
+Proving methods in D
+Skipping proof of D.D(int) (Skipping D.D because it does not match use)
+Skipping proof of D.gs() (Skipping D.gs because it does not match use)
+Skipping proof of D.get(int) (Skipping D.get because it does not match use)
+Starting proof of D.use(D) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of D.use(D) with prover !!!! - no warnings
+Skipping proof of D.<clinit>() (Skipping D.<clinit> because it does not match use)
+Completed proving methods in D
+1 warning

@@ -12,14 +12,14 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-InvalidPropertiesFormatExcept
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e0.getCause() != c;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check e1.getMessage() != null;
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check !(thrown & e0.getCause() == c);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e1.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check !(thrown & e0.getCause() == c);
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check e1.getMessage() != null;
             ^
 Completed proof of TestInvalidPropertiesFormatException.wrong_construct_Throwable() with prover !!!! - with warnings
 Starting proof of TestInvalidPropertiesFormatException.wrong_construct_String() with prover !!!!
