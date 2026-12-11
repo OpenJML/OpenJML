@@ -2,12 +2,18 @@ OUT:
 test/racHansStorageB/StorageParameters.java:24: verify: JML precondition is false
         new StorageParameters(1L,null);
         ^
+test/racHansStorageB/StorageParameters.java:24: verify: JML actual argument may not be null: sizes in StorageParameters.StorageParameters(long,long[])
+        new StorageParameters(1L,null);
+                                 ^
 test/racHansStorageB/StorageParameters.jml:16: verify: Associated declaration: test/racHansStorageB/StorageParameters.java:24:
     public StorageParameters(long totalBackingStore, long[] sizes );
            ^
 test/racHansStorageB/StorageParameters.jml:6: verify: JML precondition is false
       public behavior
              ^
+test/racHansStorageB/StorageParameters.java:6: verify: JML actual argument may not be null: sizes in StorageParameters.StorageParameters(long,long[])
+    public StorageParameters(long totalBackingStore, long[] sizes) {
+                                                            ^
 test/racHansStorageB/StorageParameters.java:9: verify: JML assignment of null to a non_null variable
         this.configurationSizes = sizes;
                                 ^
