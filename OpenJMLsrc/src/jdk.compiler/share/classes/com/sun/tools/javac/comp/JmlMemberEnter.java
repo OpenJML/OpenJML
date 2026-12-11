@@ -350,17 +350,15 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
     				    boolean print = false;//specMethodDecl.name.toString().equals("of");
     				    if (print) Utils.debugOut().println("SME " + matchSym + (javaMethodDecl.specsDecl == null));
     					if (javaMethodDecl.specsDecl == null) {
-                        	// matchMethod attributed the spec result type in the spec method's env; rename its type
-                        	// parameters to the Java method's before comparing (#1136)
-    						Type specResultType = specMethodDecl.restype == null ? null
-    						        : specMethodDecl.restype.type != null ? specMethodDecl.restype.type
-    						        : attr.attribType(specMethodDecl.restype, env);
-    						if (specResultType != null && !specMethodDecl.typarams.isEmpty()
-    						        && specMethodDecl.typarams.size() == javaMethodDecl.typarams.size()) {
-    						    specResultType = types.subst(specResultType,
+                        	// The type parameters have the same names; use the Java method's in the spec result type (#1136)
+                        	boolean namesOK = JmlEnter.instance(context).checkMethodTypeParameterNames(specMethodDecl, matchSym);
+    						Type specResultType = !namesOK || specMethodDecl.restype == null ? null
+    						        : types.subst(specMethodDecl.restype.type != null ? specMethodDecl.restype.type
+    						                : attr.attribType(specMethodDecl.restype, env),
     						            TreeInfo.types(specMethodDecl.typarams), TreeInfo.types(javaMethodDecl.typarams));
-    						}
-                        	if (specResultType != null && !types.isSameType(javaMethodDecl.restype.type, specResultType)) {
+                        	if (!namesOK) {
+                        	    ok = false;
+                        	} else if (specResultType != null && !types.isSameType(javaMethodDecl.restype.type, specResultType)) {
     							String msg = "The result type of method " + specMethodDecl.sym.owner + "." + specMethodDecl.sym 
     							                        + " in the specification differs from the type in the source/binary: " 
     							                        + specMethodDecl.restype.type + " vs. " + matchSym.getReturnType();
@@ -958,22 +956,9 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
 //                /*allowBoxing*/false,/*varargs*/false,/*is an operator*/false);
         if (s instanceof MethodSymbol) {
             match = (MethodSymbol)s;
-            // Require exact type match [findMethod returns best matches ]
-            List<VarSymbol> params = match.getParameters();
-            List<Type> paramT = paramTypes.toList();
-            Types types = Types.instance(context);
-            boolean hasTypeArgs = !typaramTypes.isEmpty();
-            while (params.nonEmpty()) {
-                if (!types.isSameType(params.head.type,paramT.head) &&
-                        // FIXME - this is a hack to cover lots of cases
-                        // We actually need to map type arguments in order to compare for eqauality with isSameType
-                        (paramT.head.isPrimitive())) {
-                    match = null;
-                    break;
-                }
-                params = params.tail;
-                paramT = paramT.tail;
-            }
+            // resolveMethod finds methods applicable to the parameter types; require the same type parameters
+            // (up to renaming) and parameter types (#1136)
+            if (msym == null && !types.hasSameArgs(match.type, mtemp.type)) match = null;
         }
         
         if (msym == null && match != null) {

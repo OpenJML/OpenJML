@@ -582,6 +582,18 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1136() {
         helpEscSimple();
     }
+
+    // .jml result types that use the method's own type parameters match a binary class (#1136)
+    @Test
+    public void gitbug1136_binary() {
+        helpEscSimple("--specs-path", "test/gitbug1136_binary/specs");
+    }
+
+    // A .jml method type parameter named differently from the binary class's is an error (#1136)
+    @Test
+    public void gitbug1136_binaryName() {
+        helpEscSimple("--specs-path", "test/gitbug1136_binaryName/specs");
+    }
     // Enum axioms for an enum known only from its class file (#1126)
     @Test
     public void gitbug1126_binaryEnum() {
