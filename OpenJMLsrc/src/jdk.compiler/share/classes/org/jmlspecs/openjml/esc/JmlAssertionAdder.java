@@ -11894,7 +11894,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //                    && !calleeMethodSym.owner.getQualifiedName().toString().equals(Strings.jmlSpecsPackage + ".JML")
 //                    && calleeMethodSym.params != null; // FIXME - why this?
 			boolean calleeIsConstructor = calleeMethodSym.isConstructor();
-			boolean calleeIsFunction = attr.isHeapIndependent(calleeMethodSym);
+			boolean calleeIsFunction = isHeapIndependent(calleeMethodSym);
             boolean hasAModelProgram = hasModelProgram(overridden);
             boolean isRecursive = isRecursiveCall(calleeMethodSym); // Checks whether this method has already been called in the call stack
 
@@ -12921,7 +12921,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                         }
                                     }
                                 }
-                                if (!anyReads && isHeapIndependent(parentSym)) {
+                                if (!anyReads && attr.isHeapIndependent(parentSym)) {
                                     readsByCase.computeIfAbsent(cs, k -> new java.util.ArrayList<>()).add(new StoreRefGroup(treeutils.trueLit,
                                         List.<StoreRefGroup.Item>of(new StoreRefGroup.Item(StoreRefGroup.Kind.NOTHING))));
                                 }
@@ -14086,6 +14086,20 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    return result;
 	}
 
+	/** True if a write list (of StoreRefGroup) writes a final Java or ghost field (not a final model datagroup
+	 * such as Object.privateState); only <clinit> and constructors write such fields */
+	protected boolean writesFinalField(List<?> writesList) {
+	    if (methodDecl == null || !(methodDecl.sym.isConstructor() || isClinit(methodDecl))) return false;
+	    for (var g: writesList) {
+	        if (!(g instanceof StoreRefGroup srg)) continue;
+	        for (var item: srg.items) {
+	            if ((item.kind == StoreRefGroup.Kind.INSTANCE_FIELD || item.kind == StoreRefGroup.Kind.STATIC_FIELD)
+	                    && isFinal(item.field) && !utils.isModel(item.field)) return true;
+	        }
+	    }
+	    return false;
+	}
+
 	/** An expression that is true when the locations read by one spec case of a callee (readItems, or its reads
 	 * store-refs 'readsList') are disjoint from the writes 'oldhavocs' made on entering 'heapInfo' */
 	protected JCExpression disjointFrom(DiagnosticPosition pos, Object oldhavocs, HeapInfo heapInfo,
@@ -14096,6 +14110,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	        // skip
 	    } else if (oldhavocs instanceof List<?> writesList) {
 	        //System.out.println("Computing DISJOINT of " + readItems + " VS " + writesList);
+	        // A write to a final field happens only in <clinit> or a constructor, where finals are heap: a
+	        // reads clause need not list them, so no frame survives the write (#1300)
+	        if (writesFinalField(writesList)) return treeutils.falseLit;
 	        @SuppressWarnings("unchecked")  // FIXME - do better on the type of havocs
 	        var hasIntersection = simplifyNonDisjoint(pos, readItems, (List<StoreRefGroup>)writesList);
 	        disjoint = treeutils.makeNotSimp(pos, hasIntersection);
@@ -27256,8 +27273,26 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return null;
 	}
 
+	/** Whether, in the <clinit> or constructor being translated, msym may read a final field not yet assigned:
+	 * in a constructor, msym is an instance method or takes a reference; in <clinit>, msym also may be declared
+	 * in the class being initialized (a method of another class that names its static finals is not caught) */
+	protected boolean mayReadFinalsBeingInitialized(MethodSymbol msym) {
+		if (methodDecl == null) return false;
+		boolean clinit = isClinit(methodDecl);
+		if (!clinit && !methodDecl.sym.isConstructor()) return false;
+		if (!msym.isStatic()) return true;
+		for (var p: msym.params()) if (!p.type.isPrimitive()) return true;
+		if (clinit) {
+			for (Symbol s = msym.owner; s != null; s = s.owner) if (s == methodDecl.sym.owner) return true;
+		}
+		return false;
+	}
+
 	public boolean isHeapIndependent(MethodSymbol msym) {
-		boolean isFunction = attr.isHeapIndependent(msym);
+		// In <clinit> and constructors finals are heap, so a no_state method that may read one being initialized
+		// is not a function of its arguments there: it gets the heap-dependent encoding, framed by its reads
+		// clause (#1300)
+		boolean isFunction = attr.isHeapIndependent(msym) && !mayReadFinalsBeingInitialized(msym);
 		if (msym.owner.isEnum()
 				&& (msym.name == names.values || msym.name == names.valueOf || msym.name == names.ordinal))
 			isFunction = true; // FIXME - make these modifiers at the point of declaration
