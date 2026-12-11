@@ -8376,7 +8376,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            // Skip if no branch had a change in heap state
 	            if (collectedStates.stream().anyMatch(h->h.heapID!=hc)) {
 	                changeState(pos, null, null);
-	                currentHeap.previousHeaps.addAll(collectedStates);
+	                for (var h: collectedStates) currentHeap.previousHeaps.put(h, null);
 	                // FIXME - do we need to add a condition into the currentHeap?
 	            }
 	        }
@@ -9050,12 +9050,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 addStat(popBlock(that));
                 HeapInfo thenHeapInfo = methodEnv.allHeaps.get(thenBranchHeap.heapID); // FIXME - why do we need to look these up?
                 if (thenHeapInfo != thenBranchHeap) Utils.debugOut().println("MISMATCHED THEN BRANCH HEAP " + thenHeapInfo.heapID + " " + thenBranchHeap.heapID + " " + thenHeapInfo.hashCode() + " " + thenBranchHeap.hashCode());
-                thenHeapInfo.condition = cond;
-                currentHeap.previousHeaps.add(thenHeapInfo);
+                currentHeap.previousHeaps.put(thenHeapInfo, cond);
                 HeapInfo elseHeapInfo = methodEnv.allHeaps.get(elseBranchHeap.heapID);
                 if (elseHeapInfo != elseBranchHeap) Utils.debugOut().println("MISMATCHED ELSE BRANCH HEAP " + elseHeapInfo.heapID + " " + elseBranchHeap.heapID);
-                elseHeapInfo.condition = treeutils.makeNot(cond, cond);
-                currentHeap.previousHeaps.add(elseHeapInfo);
+                currentHeap.previousHeaps.put(elseHeapInfo, treeutils.makeNot(cond, cond));
             }
             result = r;
         } else {
@@ -14059,7 +14057,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	/** The nearest earlier heaps, along each path back from 'heapInfo', that have an instance of 'calleeMethodSym'.
 	 * The search passes through a heap with no instance only if the writes into it are a location list, so that
-	 * the axiom can require the method's reads to be disjoint from every write on the path (#1221). */
+	 * the axiom can require the method's reads to be disjoint from every write on the path (#1221), or a pure
+	 * constructor's allocation, which changes no pre-existing object (#1158). */
 	protected java.util.List<HeapTarget> heapsToCompare(MethodSymbol calleeMethodSym, HeapInfo heapInfo) {
 	    var result = new java.util.ArrayList<HeapTarget>();
 	    var work = new java.util.ArrayDeque<HeapTarget>();
@@ -14071,12 +14070,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	        if (!visited.add(h)) continue;
 	        var path = new java.util.ArrayList<HeapInfo>(t.path());
 	        path.add(h);
-	        for (var prev: h.previousHeaps) {
-	            JCExpression cond = prev.condition == null ? t.condition()
-	                : t.condition() == null ? prev.condition : treeutils.makeAndSimp(prev.condition, t.condition(), prev.condition);
+	        for (var link: h.previousHeaps.entrySet()) {
+	            var prev = link.getKey();
+	            var linkCond = link.getValue();
+	            JCExpression cond = linkCond == null ? t.condition()
+	                : t.condition() == null ? linkCond : treeutils.makeAndSimp(linkCond, t.condition(), linkCond);
 	            var next = new HeapTarget(prev, path, cond);
 	            if (getNewMethodSymbol(calleeMethodSym, prev.heapID) != null) result.add(next);
-	            else if (h.havocs == null || h.havocs instanceof List<?>) work.add(next);
+	            else if (h.havocs == null || h.havocs instanceof List<?> || h.havocs instanceof JCNewClass) work.add(next);
 	        }
 	    }
 	    return result;
@@ -14131,6 +14132,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    return disjoint;
 	}
 
+	/** True when no reference in 'args' was allocated by the pure constructor call that produced heap 'h'
+	 * (true if 'h' is not such a heap) */
+	protected JCExpression notAllocatedBy(DiagnosticPosition pos, HeapInfo h, List<JCExpression> args) {
+	    if (!(h.havocs instanceof JCNewClass nc)) return treeutils.trueLit;
+	    int preCallAlloc = labelPropertiesStore.get(h.label).allocCounter;
+	    JCExpression result = treeutils.trueLit;
+	    for (var a: args) {
+	        var fresh = freshTest(nc, a, preCallAlloc);
+	        if (fresh != null) result = treeutils.makeAndSimp(pos, result, treeutils.makeNot(pos, fresh));
+	    }
+	    return result;
+	}
+
 	public void makeMethodHavocAxiom(DiagnosticPosition pos, Type receiverType, MethodSymbol calleeMethodSym, Type returnType, Object havocs,
 	                        Map<JmlSpecificationCase, java.util.List<StoreRefGroup>> readsByCase, List<JCExpression> args) {
 	    int hc = currentHeap.heapID;
@@ -14178,17 +14192,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                treeutils.makeEquality(pos.getPreferredPosition(), e3, e4));
 	            //System.out.println("NOCHANGEINST " + newCalleeSym + " " + noChangeInstantiation);
 
-	            if (target.havocs().size() == 1 && heapInfo.havocs instanceof JCNewClass nc) {
-	                // Pure constructor: the value is unchanged unless the receiver or a reference argument
-	                // was allocated by the call, whatever the callee's accessible clause (#1108)
-	                int preCallAlloc = labelPropertiesStore.get(heapInfo.label).allocCounter;
+	            if (target.path().stream().allMatch(h -> h.havocs == null || h.havocs instanceof JCNewClass)
+	                    && target.path().stream().anyMatch(h -> h.havocs instanceof JCNewClass)) {
+	                // Only pure constructors on the path: the value is unchanged unless the receiver or a reference
+	                // argument was allocated by one of them, whatever the callee's accessible clause (#1108, #1158)
 	                JCExpression unchanged = treeutils.trueLit;
-	                for (var a: args) {
-	                    var fresh = freshTest(nc, a, preCallAlloc);
-	                    if (fresh != null) unchanged = treeutils.makeAndSimp(pos, unchanged, treeutils.makeNot(pos, fresh));
-	                }
+	                for (HeapInfo h: target.path()) unchanged = treeutils.makeAndSimp(pos, unchanged, notAllocatedBy(pos, h, args));
 	                if (target.condition() != null) unchanged = treeutils.makeAndSimp(pos, target.condition(), unchanged);
-	                addStat(comment(pos, "   Pure constructor " + nc + " leaves " + calleeMethodSym + " unchanged on pre-existing objects", null));
+	                addStat(comment(pos, "   Pure constructors leave " + calleeMethodSym + " unchanged on pre-existing objects", null));
 	                addStat(treeutils.isTrueLit(unchanged) ? noChangeInstantiation : M.at(pos).If(newTempIfNeeded(unchanged), noChangeInstantiation, null));
 	                continue;
 	            }
@@ -14211,7 +14222,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                    currentEnv.enclosingClauseKind = accessibleClauseKind;
 	                    JCExpression disjoint = treeutils.trueLit;
 	                    for (HeapInfo h: target.path()) {
-	                        disjoint = treeutils.makeAndSimp(pos, disjoint, disjointFrom(pos, h.havocs, h, caseReads, readsList.toList(), calleeMethodSym));
+	                        disjoint = treeutils.makeAndSimp(pos, disjoint, h.havocs instanceof JCNewClass
+	                            ? notAllocatedBy(pos, h, args)
+	                            : disjointFrom(pos, h.havocs, h, caseReads, readsList.toList(), calleeMethodSym));
 	                    }
 	                    Object oldhavocs = target.havocs().size() == 1 ? target.havocs().get(0) : target.havocs();
 	                    String msg = "   Reads clause " + readsList + " (receiver " + currentEnv.currentReceiver + ")";
