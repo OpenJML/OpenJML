@@ -957,8 +957,9 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
         if (s instanceof MethodSymbol) {
             match = (MethodSymbol)s;
             // resolveMethod finds methods applicable to the parameter types; require the same type parameters
-            // (up to renaming) and parameter types (#1136)
-            if (msym == null && !types.hasSameArgs(match.type, mtemp.type)) match = null;
+            // (up to renaming) and parameter types, using the Java type of a parameter given a JML type (#1136)
+            if (msym == null && !types.hasSameArgs(match.type,
+                    types.createMethodTypeWithParameters(mtemp.type, paramTypes.toList()))) match = null;
         }
         
         if (msym == null && match != null) {
