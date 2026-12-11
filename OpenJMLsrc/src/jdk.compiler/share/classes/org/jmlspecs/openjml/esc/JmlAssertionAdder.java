@@ -2536,6 +2536,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return result;
 	}
 
+	/** True if e can be evaluated again without side effects or duplicating a declaration (as a lambda would) */
+	protected boolean isRereadable(JCExpression e) {
+		if (e instanceof JCParens p) return isRereadable(p.expr);
+		if (e instanceof JCTypeCast c) return isRereadable(c.expr);
+		if (e instanceof JCFieldAccess f) return isRereadable(f.selected);
+		return e instanceof JCIdent || e instanceof JCLiteral;
+	}
+
 	/** 'name in C.m(T1,T2)', naming a formal for a NullFormal report, without nullity annotations */
 	protected String nullFormalDescription(Name name, MethodSymbol msym) {
 		StringBuilder sb = new StringBuilder();
@@ -2543,7 +2551,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (sb.length() > 0) sb.append(",");
 			sb.append(utils.abbrev(t.stripMetadata().toString()));
 		}
-		return name + " in " + utils.classQualifiedName(msym.owner) + "." + utils.methodName(msym) + "(" + sb + ")";
+		String mname = msym.isConstructor() ? msym.owner.name.toString() : msym.name.toString();
+		return name + " in " + utils.classQualifiedName(msym.owner) + "." + mname + "(" + sb + ")";
 	}
 
 	public /* @nullable */ JmlStatementExpr addAssertZ(boolean trace, DiagnosticPosition codepos, // FIXME _ document
@@ -12430,9 +12439,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                 Utils.dumpStack();
                                 ft = null;
                             }
-                            if (mpsym != calleeMethodSym) {
-                                // The call's type carries the invoked method's nullity annotations, not mpsym's (#1066)
-                                ft = (classType == null ? mpsym.type : jmltypes.memberType(classType, mpsym)).getParameterTypes().get(i);
+                            if (mpsym != calleeMethodSym && ft != null) {
+                                // The call's type carries the invoked method's nullity annotations, not mpsym's;
+                                // without them mpsym's own declaration decides (#1066)
+                                ft = ft.stripMetadata();
                             }
                             boolean nn = specs.isCheckNonNullFormal(ft, i, calleeSpecs, mpsym, trArgs.get(i).type, methodDecl.sym); // FIXME - adjust for varargs
                             //System.out.println("NN " + calleeMethodSym + " " + mpsym + " " + v.type + " " + v + " " + nn);
@@ -12853,7 +12863,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							java.util.List<JCExpression> nnArgs = new java.util.ArrayList<>();
 							java.util.List<String> nnDescs = new java.util.ArrayList<>();
 							for (int i = 0; i < nargs; i++) {
-								if (nnAll[i] && nnNames[i] != null) {
+								if (nnAll[i] && nnNames[i] != null && isRereadable(trArgs.get(i))) {
 									nnArgs.add(trArgs.get(i));
 									nnDescs.add(nullFormalDescription(names.fromString(nnNames[i]), calleeMethodSym));
 								}

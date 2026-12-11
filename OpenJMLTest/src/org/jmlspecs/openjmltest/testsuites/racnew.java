@@ -354,6 +354,31 @@ public class racnew extends RacBase {
                 );
     }
 
+    /** A lambda argument for a non-null formal is not copied into the failure report (#1066) */
+    @Test public void testNonnullPreconditionLambda() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    public static void main(String[] args) {
+                        System.out.println(ap(y -> y + 1, 1));
+                        System.out.println(ap(null, 1));
+                        //@ print "END";
+                    }
+                    static public int ap(/*@ non_null*/ java.util.function.IntUnaryOperator f, int x) { return f == null ? 0 : f.applyAsInt(x); }
+                }
+                """
+                ,"2"
+                ,"/tt/TestJava.java:5: verify: JML precondition is false"
+                ,"/tt/TestJava.java:5: verify: JML actual argument may not be null: f in tt.TestJava.ap(java.util.function.IntUnaryOperator,int)"
+                ,"/tt/TestJava.java:8: verify: Associated declaration: /tt/TestJava.java:5:"
+                ,"/tt/TestJava.java:8: verify: JML precondition is false"
+                ,"/tt/TestJava.java:8: verify: JML actual argument may not be null: f in tt.TestJava.ap(java.util.function.IntUnaryOperator,int)"
+                ,"0"
+                ,"END"
+                );
+    }
+
     /** A null argument allowed by an overridden method's nullable formal is not reported (#1066) */
     @Test public void testNonnullPreconditionOverride() {
         helpRacText("tt.TestJava",
