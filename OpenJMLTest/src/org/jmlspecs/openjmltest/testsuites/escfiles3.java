@@ -760,4 +760,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1066() {
         helpEscSimple();
     }
+
+    // \lockset is a \set<Object> extended by synchronized blocks and methods; \max and <# (#117)
+    @Test
+    public void gitbug117() {
+        helpEscSimple();
+    }
 }

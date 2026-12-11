@@ -266,13 +266,12 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     /** Cached value of the @NullableByDefault annotation symbol */
     public ClassSymbol nullablebydefaultAnnotationSymbol = null;
 
-    // Unfortunately we cannot increase the number of primitive
-    // type tags without modifying the TypeInfo file.  These
-    // type tags are out of range, so we cannot use the usual
-    // initType call to initialize them.
-    // FIXME - may need to revisit this for boxing and unboxing
-    public Type Lock;// = new Type(1003,null);
-    public Type LockSet;// = new Type(1004,null);
+    /** The type of \lockset, \set<Object> (#117) */
+    public Type locksetType() {
+        var sym = org.jmlspecs.openjml.ext.JmlPrimitiveTypes.setTypeKind.getSymbol(context);
+        return new Type.ClassType(Type.noType, List.<Type>of(syms.objectType), sym);
+    }
+
     public Type JMLValuesType;
     public Type JMLIterType;
     public Type JMLSetType;
@@ -378,8 +377,6 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         JMLIntArrayLike = createClass(Strings.jmlSpecsPackage + ".IJmlIntArrayLike").type;
         JMLPrimitive = createClass(Strings.jmlSpecsPackage + ".IJmlPrimitiveType").type;
         JMLIterType = createClass("java.util.Iterator").type;
-        Lock = syms.objectType;
-        LockSet = JMLSetType;
         trueLit = makeLit(syms.booleanType,1);
         falseLit = makeLit(syms.booleanType,0);
         nullLit = makeLit(syms.botType,null);
