@@ -766,4 +766,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug117() {
         helpEscSimple();
     }
+
+    // \lockset outside method specifications and method-body statements is not implemented (#117, #1308)
+    @Test
+    public void gitbug117_contexts() {
+        helpEscSimple();
+    }
 }
