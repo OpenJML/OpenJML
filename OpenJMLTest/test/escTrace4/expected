@@ -74,7 +74,15 @@ test/escTrace4/trace.java:16: 	ArithmeticOperationRange assertion: _JML__tmp`5 |
 			VALUE: !(0 < _JML__tmp`2 && 0 < _JML__tmp`3) || _JML__tmp`2 <= 2147483647 - _JML__tmp`3	 === false
 test/escTrace4/trace.java:16: 	ArithmeticOperationRange assertion: _JML__tmp`7 || (!(_JML__tmp`2 < 0 && _JML__tmp`3 < 0) || -2147483648 - _JML__tmp`3 <= _JML__tmp`2)
 			VALUE: !(_JML__tmp`2 < 0 && _JML__tmp`3 < 0) || -2147483648 - _JML__tmp`3 <= _JML__tmp`2	 === true
+test/escTrace4/trace.java:16: 	Precondition assertion for mm(k + k, k == 0): always true
+			VALUE: k	 === 1073741824
+			VALUE: k	 === 1073741824
+			VALUE: k + k	 === (- 2147483648)
+			VALUE: k	 === 1073741824
+			VALUE: 0	 === 0
+			VALUE: k == 0	 === false
 test/escTrace4/trace.java:17: 	mmm(9)
+test/escTrace4/trace.java:17: 	Precondition assertion for mmm(9): always true
 test/escTrace4/trace.java:18: 	j = mmm(j + 1) + mmm(10) + mmm(j)
 			VALUE: j	 === 0
 			VALUE: 1	 === 1
@@ -90,10 +98,20 @@ test/escTrace4/trace.java:18: 	ArithmeticOperationRange assertion: _JML__tmp`23 
 			VALUE: !(0 < _JML__tmp`21 && 0 < 1) || _JML__tmp`21 <= 2147483647 - 1	 === true
 test/escTrace4/trace.java:18: 	ArithmeticOperationRange assertion: _JML__tmp`25 || (!(_JML__tmp`21 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`21)
 			VALUE: !(_JML__tmp`21 < 0 && 1 < 0) || -2147483648 - 1 <= _JML__tmp`21	 === true
+test/escTrace4/trace.java:18: 	Precondition assertion for mmm(j + 1): always true
+			VALUE: j	 === 0
+			VALUE: 1	 === 1
+			VALUE: j + 1	 === 1
+			VALUE: mmm(j + 1)	 === 41
+test/escTrace4/trace.java:18: 	Precondition assertion for mmm(10): always true
+			VALUE: mmm(10)	 === 41
 test/escTrace4/trace.java:18: 	ArithmeticOperationRange assertion: _JML__tmp`40 || (!(0 < _JML__tmp`27 && 0 < _JML__tmp`33) || _JML__tmp`27 <= 2147483647 - _JML__tmp`33)
 			VALUE: !(0 < _JML__tmp`27 && 0 < _JML__tmp`33) || _JML__tmp`27 <= 2147483647 - _JML__tmp`33	 === true
 test/escTrace4/trace.java:18: 	ArithmeticOperationRange assertion: _JML__tmp`42 || (!(_JML__tmp`27 < 0 && _JML__tmp`33 < 0) || -2147483648 - _JML__tmp`33 <= _JML__tmp`27)
 			VALUE: !(_JML__tmp`27 < 0 && _JML__tmp`33 < 0) || -2147483648 - _JML__tmp`33 <= _JML__tmp`27	 === true
+test/escTrace4/trace.java:18: 	Precondition assertion for mmm(j): always true
+			VALUE: j	 === 0
+			VALUE: mmm(j)	 === 41
 test/escTrace4/trace.java:18: 	ArithmeticOperationRange assertion: _JML__tmp`52 || (!(0 < _JML__tmp`43 && 0 < _JML__tmp`45) || _JML__tmp`43 <= 2147483647 - _JML__tmp`45)
 			VALUE: !(0 < _JML__tmp`43 && 0 < _JML__tmp`45) || _JML__tmp`43 <= 2147483647 - _JML__tmp`45	 === true
 test/escTrace4/trace.java:18: 	ArithmeticOperationRange assertion: _JML__tmp`54 || (!(_JML__tmp`43 < 0 && _JML__tmp`45 < 0) || -2147483648 - _JML__tmp`45 <= _JML__tmp`43)

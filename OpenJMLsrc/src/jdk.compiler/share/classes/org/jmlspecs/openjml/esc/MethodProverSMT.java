@@ -991,9 +991,13 @@ public class MethodProverSMT {
         return utils.locationString((origStat != null ? origStat : bbstat).getStartPosition());
     }
 
-    /** Whether a trace line lies in a library specification file; such lines are not traced (#505) */
+    /** Whether a trace line lies in a library specification file; such lines are not traced (#505), except the
+     *  requires clauses of a library method called from code outside the library specs */
     protected boolean inLibrarySpecs(JCStatement bbstat) {
-        return bbstat instanceof JmlStatementExpr s && JmlSpecs.instance(context).isSystemSpecsFile(s.sourcefile);
+        if (!(bbstat instanceof JmlStatementExpr s)) return false;
+        var specs = JmlSpecs.instance(context);
+        if (!specs.isSystemSpecsFile(s.sourcefile)) return false;
+        return !JmlAssertionAdder.calleeRequiresTraceId.equals(s.id) || specs.isSystemSpecsFile(s.associatedSource);
     }
 
     String transResult(IProverResult.Kind k) {
@@ -1253,7 +1257,7 @@ public class MethodProverSMT {
                         }
                         if (toTrace != null && showSubexpressions) tracer.trace(toTrace);
                         String s = ((JmlStatementExpr)bbstat).id;
-                        if (toTrace != null && s != null) {
+                        if (toTrace != null && s != null && !s.equals(JmlAssertionAdder.calleeRequiresTraceId)) {
                             tracer.appendln("\t\t\t\t" + s + " = " + info.cemap.get(toTrace));
                         }
                         
@@ -1632,7 +1636,7 @@ public class MethodProverSMT {
                     }
                     if (toTrace != null && showSubexpressions) tracer.trace(toTrace);
                     String s = ((JmlStatementExpr)bbstat).id;
-                    if (toTrace != null && s != null) {
+                    if (toTrace != null && s != null && !s.equals(JmlAssertionAdder.calleeRequiresTraceId)) {
                         tracer.appendln("\t\t\t\t" + s + " = " + info.cemap.get(toTrace));
                     }
                     

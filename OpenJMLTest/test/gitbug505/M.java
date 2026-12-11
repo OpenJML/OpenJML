@@ -13,4 +13,9 @@ public class M {
     public int ensFails(int amt) {
         return amt;
     }
+
+    // a violated library precondition: the library's requires clauses are traced
+    public int libFails(int[] a) {
+        return java.util.Arrays.binarySearch(a, 5);
+    }
 }

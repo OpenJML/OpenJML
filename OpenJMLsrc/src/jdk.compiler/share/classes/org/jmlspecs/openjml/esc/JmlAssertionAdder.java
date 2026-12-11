@@ -605,6 +605,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** The id of the comment that heads a specification case's preconditions in a trace */
 	public static final String specCaseTraceId = "SpecificationCase";
 
+	/** The id of the trace comment of a callee's requires clause; its associatedSource is the call's file (#505) */
+	public static final String calleeRequiresTraceId = "CalleeRequires";
+
 	/**
 	 * A bi-map used to record statement mappings for reporting counterexample paths
 	 */
@@ -12626,7 +12629,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									ListBuffer<JCStatement> check = null;
 									try {
 										JCExpression ex = requiresClause.expression;
-										if (!treeutils.isTrueLit(ex)) addTraceableComment(ex, clause.toString()); // #505
+										if (!treeutils.isTrueLit(ex)) { // #505
+											JmlStatementExpr c = (JmlStatementExpr) traceableComment(ex, ex, clause.toString(), calleeRequiresTraceId);
+											c.associatedSource = callSource;
+											addStat(c);
+										}
 										JCExpression nextPreExpr;
 										JCBlock thenbl, elsebl;
 										JCExpression convertedEx;
@@ -12777,8 +12784,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// clauseToReference is null if the precondition is just a true literal // FIXME
 				// - this is confusing if there is more than one clause in one spec case
 				if (anyVisibleSpecCases) {
+					// A literally true precondition gets no temp, so addAssert omits its check; the trace says so instead (#505)
+					if (esc && treeutils.isTrueLit(combinedPrecondition)) {
+						JmlStatementExpr c = (JmlStatementExpr) traceableComment(that, that,
+								Label.PRECONDITION + " assertion for " + that + ": always true", null);
+						c.sourcefile = callSource;
+						addStat(c);
+					}
 					ListBuffer<JCStatement> check3 = pushBlock();
-					// A literally true precondition gets no temp, so addAssert omits its check (#505)
 					if (splitExpressions && !treeutils.isTrueLit(combinedPrecondition)) {
 						String nm = "_$CPRE__" + preconditionDetailLocal;
 						cpreLabels.clauses.put(nm, log.currentSourceFile()); // methodDecl might be null, so no methodDecl.sourcefile

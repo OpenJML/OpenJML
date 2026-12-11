@@ -33,8 +33,11 @@ test/gitbug505/M.java:4: 	Specification case: precondition holds
 test/gitbug505/M.java:4: 	requires k > -5; 
 test/gitbug505/M.java:6: 	String s = "v" + k
 test/gitbug505/M.java:6: 	UndefinedNullDeReference assertion: _JML__tmp`23 != null
+test/gitbug505/M.java:6: 	Precondition assertion for String.valueOf(k): always true
+test/gitbug505/M.java:6: 	Precondition assertion for String.concat("v", String.valueOf(k)): always true
 test/gitbug505/M.java:6: 	PossiblyNullInitialization assertion: _JML__tmp`47 != null
 test/gitbug505/M.java:7: 	int a = C.nospec(k)
+test/gitbug505/M.java:7: 	Precondition assertion for C.nospec(k): always true
 test/gitbug505/M.java:8: 	int b = C.pos(a)
 test/gitbug505/C.java:3: 	requires x > 0; 
 test/gitbug505/M.java:8: 	Precondition assertion for C.pos(a)
@@ -59,5 +62,33 @@ test/gitbug505/M.java:14: Invalid assertion (Postcondition)
 test/gitbug505/M.java:12: Associated location
 
 Completed proof of M.ensFails(int) with prover !!!! - with warnings
+Starting proof of M.libFails(int[]) with prover !!!!
+test/gitbug505/M.java:19: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Arrays.jml:559:) in method libFails
+        return java.util.Arrays.binarySearch(a, 5);
+                                            ^
+$SPECS/java/util/Arrays.jml:559: verify: Associated declaration: test/gitbug505/M.java:19:
+    public static int binarySearch(int[] a, int key) throws NullPointerException;
+                      ^
+$SPECS/java/util/Arrays.jml:539: verify: Precondition conjunct is false: (\forall int i; 0 < i < a.length; a[i - 1] <= a[i])
+      @            (\forall int i; 
+                   ^
+$SPECS/java/util/Arrays.jml:555: verify: Precondition conjunct is false: a == null
+      @   requires a == null ;
+                     ^
+
+TRACE of M.libFails(int[])
+test/gitbug505/M.java:18: 	Specification case: precondition holds
+test/gitbug505/M.java:18: 	requires a != null; 
+test/gitbug505/M.java:19: 	return java.util.Arrays.binarySearch(a, 5);
+test/gitbug505/M.java:19: 	requires _JML__tmp`3 != null; 
+$SPECS/java/util/Arrays.jml:538: 	requires a != null && (\forall int i; 0 < i < a.length; a[i - 1] <= a[i]); 
+$SPECS/java/util/Arrays.jml:544: 	requires hasKey; 
+$SPECS/java/util/Arrays.jml:548: 	requires !hasKey; 
+$SPECS/java/util/Arrays.jml:555: 	requires a == null; 
+test/gitbug505/M.java:19: 	Precondition assertion for java.util.Arrays.binarySearch(a, 5)
+test/gitbug505/M.java:19: Invalid assertion (Precondition)
+$SPECS/java/util/Arrays.jml:559: Associated location
+
+Completed proof of M.libFails(int[]) with prover !!!! - with warnings
 Completed proving methods in M
-5 verification failures
+9 verification failures
