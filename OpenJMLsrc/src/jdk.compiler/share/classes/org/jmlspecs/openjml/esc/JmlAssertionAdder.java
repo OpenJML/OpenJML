@@ -27583,10 +27583,52 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    return field == null || Utils.isJML(field.flags());
 	}
 
+    /** The groups with, for each instance data group item, the locations that maps clauses put into it, one level
+     *  deep, as assignable clauses are expanded (#1254). A mapped location that is not a field or array range
+     *  becomes \everything. */
+    protected java.util.List<StoreRefGroup> withMappedLocations(DiagnosticPosition pos, java.util.List<StoreRefGroup> groups) {
+        var result = new java.util.ArrayList<StoreRefGroup>();
+        for (var g: groups) {
+            var items = new ListBuffer<StoreRefGroup.Item>();
+            for (var item: g.items) {
+                items.add(item);
+                if (item.kind != StoreRefGroup.Kind.INSTANCE_FIELD || !isModel(item.field)
+                        || !(item.receiver.type.tsym instanceof ClassSymbol cs)) {
+                    continue;
+                }
+                JCExpression savedReceiver = currentEnv.currentReceiver;
+                currentEnv.currentReceiver = item.receiver;
+                try {
+                    for (JCExpression mapped: mappedInto(cs, item.field)) {
+                        for (JmlStoreRef sr: makeJmlStoreRef(pos, mapped, cs, false)) {
+                            if (sr.isEverything()) {
+                                items.add(new StoreRefGroup.Item(StoreRefGroup.Kind.EVERYTHING));
+                            } else if (sr.field != null && sr.range == null) {
+                                items.add(sr.receiver == null ? new StoreRefGroup.Item(sr.field)
+                                                              : new StoreRefGroup.Item(sr.receiver, sr.field));
+                            } else if (sr.field == null && sr.range != null && !(sr.receiver instanceof JmlStoreRef.ArrayRangeSet)) {
+                                items.add(new StoreRefGroup.Item(sr.receiver, sr.range));
+                            } else {
+                                items.add(new StoreRefGroup.Item(StoreRefGroup.Kind.EVERYTHING));
+                            }
+                        }
+                    }
+                } finally {
+                    currentEnv.currentReceiver = savedReceiver;
+                }
+            }
+            result.add(new StoreRefGroup(g.guard, items.toList()));
+        }
+        return result;
+    }
+
 	public JCExpression simplifyNonDisjoint(DiagnosticPosition pos, java.util.List<StoreRefGroup> reads, java.util.List<StoreRefGroup> writes) {
 	    JCExpression tLit = treeutils.makeBooleanLiteral(pos, true);
 	    JCExpression fLit = treeutils.makeBooleanLiteral(pos, false);
 	    JCExpression hasIntersection = fLit;
+	    // A reads clause is expanded through maps clauses as an assignable clause is (#1254)
+	    reads = withMappedLocations(pos, reads);
+	    writes = withMappedLocations(pos, writes);
 	    for (var r: reads) {
 	        JCExpression rguard = r.guard;
 	        for (var ritem: r.items) {
@@ -27977,9 +28019,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									//System.out.println("MAPS CLAUSE " + t + " " + s + " " + cl);
 									for (JmlGroupName g : m.list) {
 										if (isContainedIn(g.sym, modelField)) {
-										    m.expressions.forEach( e->
-											  { var srs = makeJmlStoreRef(e, e, rootClass, false);
-											    maps.addAll(srs); });
+										    // The maps expressions are relative to the receiver whose group is expanded (#1254)
+										    JCExpression savedReceiver = currentEnv.currentReceiver;
+										    if (receiver != null) currentEnv.currentReceiver = receiver;
+										    try {
+										        m.expressions.forEach( e->
+											      { var srs = makeJmlStoreRef(e, e, rootClass, false);
+											        maps.addAll(srs); });
+										    } finally {
+										        currentEnv.currentReceiver = savedReceiver;
+										    }
 										}
 									}
 								}
