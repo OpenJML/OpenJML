@@ -1523,6 +1523,17 @@ public class Utils {
                 super(pos,location);
             }
         }
+
+        /** A use of ghost variable 'ghost', whose initializer reads 'modelField', which has no representation (#1195) */
+        public static class NoRep extends JmlNotImplementedException {
+            private static final long serialVersionUID = 1L;
+            public final String ghost, modelField;
+            public NoRep(DiagnosticPosition pos, String ghost, String modelField) {
+                super(pos, "ghost variable " + ghost + ", whose initializer uses a model field without a representation");
+                this.ghost = ghost;
+                this.modelField = modelField;
+            }
+        }
     }
 
     public static String nameTP(JmlClassDecl cd) {

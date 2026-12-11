@@ -9058,8 +9058,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             // integral, BigInteger -> \bigint
             var BIGINT = JmlPrimitiveTypes.bigintTypeKind.getType(context);
             if (resultInfo.pt.tsym == BIGINT.tsym) {
-                if (jmltypes.isAnyIntegral(found)) return resultInfo.pt;
-                if (found.toString().contains("BigInteger")) return resultInfo.pt; /// FIXME
+                if (jmltypes.isAnyIntegral(found)) return resultInfo.pt; // includes BigInteger
                 if (tree instanceof JCConditional cc) {
                     if (jmltypes.isAnyIntegral(cc.truepart.type) && jmltypes.isAnyIntegral(cc.falsepart.type)) return resultInfo.pt;
                 }
@@ -9069,7 +9068,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             var REAL = JmlPrimitiveTypes.realTypeKind.getType(context);
             if (resultInfo.pt.tsym == REAL.tsym) {
                 if (jmltypes.isNumeric(jmltypes.unboxedTypeOrType(found))) return resultInfo.pt;
-                if (found.toString().contains("BigInteger")) return resultInfo.pt; /// FIXME
+                if (found.tsym == syms.bigIntegerType.tsym) return resultInfo.pt;
                 if (tree instanceof JCConditional cc) {
                     if (jmltypes.isNumeric(cc.truepart.type) && jmltypes.isNumeric(cc.falsepart.type)) return resultInfo.pt;
                 }

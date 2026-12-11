@@ -683,10 +683,28 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Specs of pure, not spec_pure, methods that call each other: ESC ends, and well-defined ones verify (#1281)
+    @Test
+    public void gitbug1281() {
+        helpEscSimple();
+    }
+
+    // A \seq's length is non-negative (#1281)
+    @Test
+    public void gitbug1281_seqlength() {
+        helpEscSimple();
+    }
+
     // Method axioms bind 'old' variables: String '+' in specs (#1276)
     @Test
     public void gitbug1276() {
         helpEscSimple("--method=m9,m10,m11");
+    }
+
+    // Only java.math.BigInteger converts implicitly to \bigint and \real (#1115)
+    @Test
+    public void gitbug1115() {
+        helpEscSimple();
     }
 
     // A spec case's reads clause covers its requires and ensures; frames are per spec case (#896)
