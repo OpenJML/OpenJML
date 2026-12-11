@@ -1,0 +1,74 @@
+Proving methods in D
+Starting proof of D.D(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of D.D(int) with prover !!!! - no warnings
+Starting proof of D.code() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of D.code() with prover !!!! - no warnings
+Starting proof of D.codeAny() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of D.codeAny() with prover !!!! - no warnings
+Starting proof of D.codeU() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of D.codeU() with prover !!!! - no warnings
+Completed proving methods in D
+Proving methods in E
+Starting proof of E.E() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of E.E() with prover !!!! - no warnings
+Completed proving methods in E
+Proving methods in T
+Starting proof of T.T() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of T.T() with prover !!!! - no warnings
+Starting proof of T.thenWrite(D,E,boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of T.thenWrite(D,E,boolean) with prover !!!! - no warnings
+Starting proof of T.elseWrite(D,E,boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of T.elseWrite(D,E,boolean) with prover !!!! - no warnings
+Starting proof of T.bothWrite(D,E,boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of T.bothWrite(D,E,boolean) with prover !!!! - no warnings
+Starting proof of T.thenAlloc(D,boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of T.thenAlloc(D,boolean) with prover !!!! - no warnings
+Starting proof of T.thenAllocAny(D,boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of T.thenAllocAny(D,boolean) with prover !!!! - no warnings
+Starting proof of T.allocThenWrite(D,E) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of T.allocThenWrite(D,E) with prover !!!! - no warnings
+Starting proof of T.throwingBranch(D,@Nullable E) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of T.throwingBranch(D,@Nullable E) with prover !!!! - no warnings
+Starting proof of T.thenWriteRead(D,boolean) with prover !!!!
+test/gitbug1158_ifFrame/T.java:80: verify: The prover cannot establish an assertion (Assert) in method thenWriteRead
+        //@ assert d.codeU() == 7;  // ERROR
+            ^
+Completed proof of T.thenWriteRead(D,boolean) with prover !!!! - with warnings
+Starting proof of T.elseWriteRead(D,boolean) with prover !!!!
+test/gitbug1158_ifFrame/T.java:87: verify: The prover cannot establish an assertion (Assert) in method elseWriteRead
+        //@ assert d.codeU() == 7;  // ERROR
+            ^
+Completed proof of T.elseWriteRead(D,boolean) with prover !!!! - with warnings
+Starting proof of T.thenWriteAny(D,E,boolean) with prover !!!!
+test/gitbug1158_ifFrame/T.java:94: verify: The prover cannot establish an assertion (Assert) in method thenWriteAny
+        //@ assert d.codeAny() == 7;  // ERROR
+            ^
+Completed proof of T.thenWriteAny(D,E,boolean) with prover !!!! - with warnings
+Completed proving methods in T
+3 verification failures
