@@ -1,0 +1,9 @@
+Proving methods in java.io.WriteAbortedException
+Starting proof of java.io.WriteAbortedException.WriteAbortedException(String,Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.WriteAbortedException.WriteAbortedException(String,Exception) with prover !!!! - no warnings
+Skipping proof of java.io.WriteAbortedException.getMessage() (Skipping java.io.WriteAbortedException.getMessage because it matches the exclusion getMessage)
+Starting proof of java.io.WriteAbortedException.getCause() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.WriteAbortedException.getCause() with prover !!!! - no warnings
+Completed proving methods in java.io.WriteAbortedException

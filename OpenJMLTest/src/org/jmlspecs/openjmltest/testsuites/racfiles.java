@@ -566,6 +566,12 @@ public class racfiles extends RacBase {
     }
 
     @Test
+    public void gitbug1279() {
+        // Refining statement specifications: requires, ensures and the abrupt-exit clauses are checked (#1279)
+        helpCompileRun("Exits");
+    }
+
+    @Test
     public void gitbug1019() {
         // Constant expressions with converted operands (e.g. Long.MIN_VALUE + 49) evaluate as javac does (#1019)
         helpCompileRun("ConstExpr");
@@ -810,6 +816,23 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1203/A.java", "test/gitbug1203", "A");
     }
 
+    // A qualified super call is not dynamically dispatched (#1129)
+    @Test
+    public void gitbug1129_rac() {
+        helpRac("test/gitbug1129_rac", "test/gitbug1129_rac", "R");
+    }
+
+    // A ghost initialized from a model field with no representation (#1195)
+    @Test
+    public void gitbug1195() {
+        helpRac("test/gitbug1195", "test/gitbug1195", "A");
+    }
+
+    @Test
+    public void gitbug1195_quiet() {
+        helpRac("test/gitbug1195", "test/gitbug1195/quiet", "A", "--rac-missing-model-field-rep=skip-quiet");
+    }
+
     // A call to a method specified by a model program (#1206)
     @Test
     public void gitbug1206rac() {
@@ -834,6 +857,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1214/A.java", "test/gitbug1214", "A");
     }
 
+    // A postcondition conjoining \fresh with another condition is reported and skipped, not a crash (#1223)
+    @Test
+    public void gitbug1223() {
+        helpRac("test/gitbug1223/F.java", "test/gitbug1223", "F");
+    }
+
     // \invariant_for calls the invariant methods, so a recursive invariant is checked along a list (#1212)
     @Test
     public void gitbug1212rac() {
@@ -844,5 +873,17 @@ public class racfiles extends RacBase {
     @Test
     public void gitbug8rac() {
         helpRac("test/gitbug8rac/A.java", "test/gitbug8rac", "A");
+    }
+
+    // A null argument for a formal nullable in an overridden method is allowed; otherwise the formal is named (#1066)
+    @Test
+    public void gitbug1066() {
+        helpRac("test/gitbug1066/A.java", "test/gitbug1066", "A");
+    }
+
+    // \lockset.contains and \lockset[] are checked with Thread.holdsLock (#117)
+    @Test
+    public void gitbug117_rac() {
+        helpRac("test/gitbug117_rac/A.java", "test/gitbug117_rac", "A");
     }
 }

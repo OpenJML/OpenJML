@@ -1,0 +1,14 @@
+Proving methods in TestThread
+Starting proof of TestThread.esc(Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestThread.esc(Thread) with prover !!!! - no warnings
+Starting proof of TestThread.wrong_esc(Thread) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Thread/TestThread.java:25: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check v != t.isVirtual();
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Thread/TestThread.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check id != t.threadId();
+            ^
+Completed proof of TestThread.wrong_esc(Thread) with prover !!!! - with warnings
+Completed proving methods in TestThread
+2 verification failures

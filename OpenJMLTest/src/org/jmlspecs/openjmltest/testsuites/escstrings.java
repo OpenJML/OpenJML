@@ -500,6 +500,35 @@ public class escstrings extends EscBase {
                 """);
     }
 
+    // A String + in a spec uses String.concat's library spec, whose 'old' clauses were not implemented in
+    // method axioms (#989). Fixed by #1276: no not-implemented notes, with or without --show-not-implemented.
+    @Test
+    public void gitbug989() {
+        allowNotes(true);
+        helpEsc("tt.E", """
+                package tt;
+                public class E {
+                    //@ ensures \\result.chars == ("P:" + name).chars;
+                    public static String get(String name) { return "P:" + name; }
+                }
+                """
+                );
+    }
+
+    @Test
+    public void gitbug989show() {
+        allowNotes(true);
+        addOptions("--show-not-implemented");
+        helpEsc("tt.E", """
+                package tt;
+                public class E {
+                    //@ ensures \\result.chars == ("P:" + name).chars;
+                    public static String get(String name) { return "P:" + name; }
+                }
+                """
+                );
+    }
+
     // FIXME - also test interning
 
 }

@@ -189,6 +189,12 @@ public class escfiles extends EscBaseFiles {
     }
 
     @Test
+    public void escRecursiveInvariantMQ() {
+        expectedExit = -1;
+        helpEscSimple();
+    }
+
+    @Test
     public void testquant() {
         expectedExit = -1;
         // With hard, the \sum's value is assumed in range once its range check is reported, so the loop invariant

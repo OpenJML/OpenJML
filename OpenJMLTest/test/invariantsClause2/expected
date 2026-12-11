@@ -76,6 +76,12 @@ test/invariantsClause2/T.java:127: verify: The prover cannot establish an assert
 test/invariantsClause2/T.java:114: verify: Associated declaration: test/invariantsClause2/T.java:127:
     //@ public invariant held.x > 0;
                ^
+test/invariantsClause2/T.java:129: verify: The prover cannot establish an assertion (Assignable: test/invariantsClause2/T.java:125:) in method Holder: held.x
+        held.x = k;
+               ^
+test/invariantsClause2/T.java:125: verify: Associated declaration: test/invariantsClause2/T.java:129:
+    //@ public normal_behavior
+               ^
 Completed proof of Holder.Holder(C,int) with prover !!!! - with warnings
 Completed proving methods in Holder
 Proving methods in Base
@@ -98,4 +104,4 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Derived.m(D) with prover !!!! - no warnings
 Completed proving methods in Derived
-8 verification failures
+10 verification failures

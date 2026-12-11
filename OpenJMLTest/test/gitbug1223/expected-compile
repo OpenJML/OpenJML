@@ -1,0 +1,6 @@
+test/gitbug1223/F.java:5: Note: Not implemented for runtime assertion checking: ensures clause containing \fresh
+    //@   ensures \fresh(\result) && \result.length == n;
+                        ^
+test/gitbug1223/F.java:11: Note: Not implemented for runtime assertion checking: ensures clause containing \fresh
+    //@   ensures \result.length == 2 && \fresh(\result);
+                                               ^

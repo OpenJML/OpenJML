@@ -11,9 +11,6 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of C.C(int) with prover !!!! - no warnings
 Completed proving methods in C
-test/gitbug1162/C.java:7: warning: Recursive attempt to assert or assume invariants - use pure helper methods: C
-    //@ public invariant pos();
-                            ^
 Proving methods in E
 Starting proof of E.E() with prover !!!!
 Feasibility check - end of preconditions : OK
@@ -31,5 +28,5 @@ test/gitbug1162/C.java:10: verify: Associated declaration: test/gitbug1162/C.jav
                                ^
 Completed proof of E.h(C) with prover !!!! - with warnings
 Completed proving methods in E
-2 warnings
+1 warning
 2 verification failures

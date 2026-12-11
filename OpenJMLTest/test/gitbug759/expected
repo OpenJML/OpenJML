@@ -1,8 +1,10 @@
 Proving methods in Fraction2
 Starting proof of Fraction2.Fraction2(int,int) with prover !!!!
 Completed proof of Fraction2.Fraction2(int,int) with prover !!!! - no warnings
-Skipping proof of Fraction2.equal(Fraction2,Fraction2) (because the method has no body)
-Skipping proof of Fraction2.equal(Fraction2,\bigint,\bigint) (because the method has no body)
+Starting proof of Fraction2.equal(Fraction2,Fraction2) with prover !!!!
+Completed proof of Fraction2.equal(Fraction2,Fraction2) with prover !!!! - no warnings
+Starting proof of Fraction2.equal(Fraction2,\bigint,\bigint) with prover !!!!
+Completed proof of Fraction2.equal(Fraction2,\bigint,\bigint) with prover !!!! - no warnings
 Starting proof of Fraction2.main(String[]) with prover !!!!
 Completed proof of Fraction2.main(String[]) with prover !!!! - no warnings
 Starting proof of Fraction2.Multiply(Fraction2) with prover !!!!

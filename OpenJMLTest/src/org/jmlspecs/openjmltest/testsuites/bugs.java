@@ -61,6 +61,26 @@ public class bugs extends TCBase {
                 );
     }
 
+    /** Issue #1011: OpenJDK's regression test for the same bug, JDK-8391547 (fixed in JDK 28 by commit d38846ab,
+     *  test/langtools/tools/javac/recovery/AttrRecovery.java, testDereferencePrimitiveNull); a null receiver
+     *  takes the same path as a primitive one. Variables renamed from '_', which needs JDK 22. */
+    @Test
+    public void gitbug1011null() {
+        helpTCText("Test.java","""
+                import java.math.BigDecimal;
+
+                class Test {
+                    void test(double v) {
+                        BigDecimal a = BigDecimal.ONE.add(v.divide(BigDecimal.valueOf(100)));
+                        BigDecimal b = BigDecimal.ONE.add(null.divide(BigDecimal.valueOf(100)));
+                    }
+                }
+                """
+                ,"/Test.java:5: error: double cannot be dereferenced",44
+                ,"/Test.java:6: error: <nulltype> cannot be dereferenced",47
+                );
+    }
+
     /** Issue #1016: a declaration annotation on the type of an anonymous-class new expression is
      *  reported as misplaced, as by javac (it was an internal AssertionError) */
     @Test

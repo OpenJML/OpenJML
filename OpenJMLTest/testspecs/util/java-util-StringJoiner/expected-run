@@ -1,0 +1,28 @@
+OUT:
+testspecs/util/java-util-StringJoiner/TestStringJoiner.java:64: verify: JML assertion is false
+        //@ check j.length() != 2;
+            ^
+testspecs/util/java-util-StringJoiner/TestStringJoiner.java:66: verify: JML assertion is false
+        //@ check !(s.equals("[]"));
+            ^
+testspecs/util/java-util-StringJoiner/TestStringJoiner.java:68: verify: JML assertion is false
+        //@ check k != j;
+            ^
+testspecs/util/java-util-StringJoiner/TestStringJoiner.java:69: verify: JML assertion is false
+        //@ check j.length() != 5;
+            ^
+testspecs/util/java-util-StringJoiner/TestStringJoiner.java:71: verify: JML assertion is false
+        //@ check !(t.equals("EMPTY"));
+            ^
+testspecs/util/java-util-StringJoiner/TestStringJoiner.java:77: verify: JML assertion is false
+        //@ check k != j;
+            ^
+testspecs/util/java-util-StringJoiner/TestStringJoiner.java:81: verify: JML assertion is false
+        //@ check m != j;
+            ^
+testspecs/util/java-util-StringJoiner/TestStringJoiner.java:82: verify: JML assertion is false
+        //@ check !(j.length() >= 0);
+            ^
+DONE
+
+ERR:

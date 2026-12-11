@@ -1,0 +1,7 @@
+OUT:
+test/gitbug1195/A.java:28: verify: JML assertion is false
+        //@ check a.ok == 6; // reported
+            ^
+END
+
+ERR:

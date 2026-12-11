@@ -169,9 +169,9 @@ public class SingletonExpressions extends JmlExtension {
         @Override
         public Type typecheck(JmlAttr attr, JCTree that, Env<AttrContext> localEnv) {
             if (attr.jmlenv.currentClauseKind == TypeExprClauseExtension.axiomClause) {
-                Utils.instance(attr.context).error(that, "jml.message", "a \\locksest expression is not permitted in an axiom clause");
+                Utils.instance(attr.context).error(that, "jml.message", "a \\lockset expression is not permitted in an axiom clause");
             }
-            return attr.JMLSetType;
+            return attr.locksetType();
         }
     };
     

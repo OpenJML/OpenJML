@@ -246,6 +246,15 @@ public class SMTTranslator extends JmlTreeScanner {
 
     /** Whether cdivq and cmodq have been declared in the current script */
     boolean cdivqDeclared = false;
+
+    /** The SMT predicate for the lock order <# (#117) */
+    public static final String LOCKLT = "_JML_lockLT";
+    /** Whether LOCKLT has been declared in this script */
+    boolean lockOrderDeclared = false;
+    /** The SMT function for \max (#117) */
+    public static final String LOCKMAX = "_JML_lockMax";
+    /** Whether LOCKMAX has been declared in this script */
+    boolean lockMaxDeclared = false;
     /** Whether the bit-pattern functions of Float32 (index 0) and Float64 (index 1) are declared in this script */
     boolean[] fpBitsDeclared = new boolean[2];
     /** The number of occurrences of the bit-pattern functions in this script (see fpBits) */
@@ -466,6 +475,7 @@ public class SMTTranslator extends JmlTreeScanner {
         
         addCommand(smt,"(declare-fun "+MAKEJAVAARRAYTYPE+" ("+JAVATYPESORT+") "+JAVATYPESORT+")");
         addCommand(smt,"(declare-fun _isArrayType ("+JAVATYPESORT+") Bool)");
+        addCommand(smt,"(declare-fun _isAbstractType ("+JAVATYPESORT+") Bool)");
         addCommand(smt,"(declare-fun "+MAKEJMLARRAYTYPE+" ("+JMLTYPESORT+") "+JMLTYPESORT+")");
         addCommand(smt,"(declare-fun _isJMLArrayType ("+JMLTYPESORT+") Bool)");
         addCommand(smt,"(declare-fun "+arrayElemType+" ("+JMLTYPESORT+") "+JMLTYPESORT+")");
@@ -489,6 +499,8 @@ public class SMTTranslator extends JmlTreeScanner {
             addCommand(smt,"(assert (forall ((T "+JMLTYPESORT+")) (= ( "+arrayElemType+" ("+MAKEJMLARRAYTYPE+" T)) T)))");
             addCommand(smt,"(assert (forall ((T "+JAVATYPESORT+")) (_isArrayType ("+MAKEJAVAARRAYTYPE+" T)) ))");
             addCommand(smt,"(assert (forall ((T "+JMLTYPESORT+")) (_isJMLArrayType ("+MAKEJMLARRAYTYPE+" T)) ))");
+            // No object's dynamic type is an abstract class or an interface (#1259)
+            addCommand(smt,"(assert (forall ((o REF)) (! (=> (distinct o NULL) (not (_isAbstractType (javaTypeOf o)))) :pattern ((javaTypeOf o)))))");
             // A subtype of an array type is an array type (#743)
             addCommand(smt,"(assert (forall ((T1 "+JAVATYPESORT+")(T2 "+JAVATYPESORT+")) (! (=> (and ("+JAVASUBTYPE+" T1 T2) (_isArrayType T2)) (_isArrayType T1)) :pattern (("+JAVASUBTYPE+" T1 T2)))))");
             addCommand(smt,"(assert (forall ((T1 "+JAVATYPESORT+")(T2 "+JAVATYPESORT+"))  (! (= ("+JAVASUBTYPE+" ("+MAKEJAVAARRAYTYPE+" T1)("+MAKEJAVAARRAYTYPE+" T2)) ("+JAVASUBTYPE+" T1 T2)) :pattern (("+JAVASUBTYPE+" ("+MAKEJAVAARRAYTYPE+" T1) ("+MAKEJAVAARRAYTYPE+" T2))))))");
@@ -705,6 +717,26 @@ public class SMTTranslator extends JmlTreeScanner {
             }
             if ((ti.tsym.flags() & Flags.FINAL) != 0) {
             	if (quantOK) addCommand(smt,"(assert (forall ((t "+JAVATYPESORT+")) (=> ("+JAVASUBTYPE+" t "+tisym.toString()+")  (= t "+tisym.toString()+"))))");
+            }
+            if ((ti.tsym.flags() & (Flags.ABSTRACT | Flags.INTERFACE)) != 0) {
+                tcommands.add(new C_assert(F.fcn(F.symbol("_isAbstractType"), tisym)));
+            }
+            List<Type> permitted = quantOK ? permittedTypes(ti) : null;
+            if (permitted != null) {
+                // A subtype of a sealed type is the type itself or a subtype of a permitted direct subtype (#1259)
+                StringBuilder sb = new StringBuilder();
+                sb.append("(assert (forall ((t "+JAVATYPESORT+")) (! (=> ("+JAVASUBTYPE+" t "+tisym+") (or (= t "+tisym+")");
+                for (Type p: permitted) sb.append(" ("+JAVASUBTYPE+" t "+javaTypeSymbol(p)+")");
+                sb.append(")) :pattern (("+JAVASUBTYPE+" t "+tisym+")))))");
+                addCommand(smt, sb.toString());
+                if (!ti.tsym.type.isParameterized() && permitted.stream().noneMatch(p -> p.tsym.type.isParameterized())) {
+                    IExpr tjsym = jmlTypeSymbol(ti);
+                    sb = new StringBuilder();
+                    sb.append("(assert (forall ((t "+JMLTYPESORT+")) (! (=> ("+JMLSUBTYPE+" t "+tjsym+") (or (= t "+tjsym+")");
+                    for (Type p: permitted) sb.append(" ("+JMLSUBTYPE+" t "+jmlTypeSymbol(p)+")");
+                    sb.append(")) :pattern (("+JMLSUBTYPE+" t "+tjsym+")))))");
+                    addCommand(smt, sb.toString());
+                }
             }
             if (!ti.tsym.type.isParameterized()) {
                 // Note: ti.isParameterized() is true if the type name has actual parameters
@@ -936,6 +968,7 @@ public class SMTTranslator extends JmlTreeScanner {
         startCommands = new LinkedList<ICommand>();
         commands = new LinkedList<ICommand>();
         cdivqDeclared = cmodqDeclared = false;
+        lockOrderDeclared = lockMaxDeclared = false;
         fpBitsDeclared[0] = fpBitsDeclared[1] = false;
         fpBitsCount = 0;
         groundDivMods.clear();
@@ -1534,6 +1567,9 @@ public class SMTTranslator extends JmlTreeScanner {
         } else {
             if (javaTypeSymbols.add(typeKey(t))) {
                 javaTypes.add(t);
+                // The sealed-type axiom refers to the permitted subtypes (#1259)
+                List<Type> permitted = permittedTypes(t);
+                if (permitted != null) for (Type p: permitted) addType(p);
                 // We must record the bounds, but with caution since it can cause infinite recursion, in cases such as class Test<K extends Comparable<K>, O>
                 if (t.getTag()  == TypeTag.TYPEVAR && !(t instanceof Type.WildcardType)) {
                     addType( ((Type.TypeVar)t).getUpperBound() );
@@ -1571,6 +1607,23 @@ public class SMTTranslator extends JmlTreeScanner {
 //        }
     }
     
+    /** The erased permitted direct subtypes of t, if t is an explicitly sealed class or interface (not an enum)
+     * whose permitted subtypes can all be loaded; otherwise null (#1259). */
+    protected List<Type> permittedTypes(Type t) {
+        if (!(t.tsym instanceof Symbol.ClassSymbol cs) || t.getTag() != TypeTag.CLASS) return null;
+        try {
+            if ((cs.flags() & (Flags.SEALED | Flags.ENUM)) != Flags.SEALED || cs.permitted.isEmpty()) return null;
+            List<Type> list = new ArrayList<>();
+            for (Symbol p: cs.permitted) {
+                p.complete();
+                list.add(p.erasure(jmltypes));
+            }
+            return list;
+        } catch (Symbol.CompletionFailure e) {
+            return null;
+        }
+    }
+
     Map<String,Integer> typeFamilies = new HashMap<>();
     public void addTypeFamily(Type t, int n) {
         String name = t.tsym.toString();
@@ -2152,6 +2205,17 @@ public class SMTTranslator extends JmlTreeScanner {
         return F.fcn(F.symbol(name), args);
     }
 
+    /** Declares LOCKLT, an uninterpreted strict partial order on references (#117) */
+    protected void declareLockOrder() {
+        if (lockOrderDeclared) return;
+        lockOrderDeclared = true;
+        String lt = LOCKLT;
+        startCommands.add(command(smt, "(declare-fun " + lt + " (REF REF) Bool)"));
+        startCommands.add(command(smt, "(assert (forall ((a REF)) (! (not (" + lt + " a a)) :pattern ((" + lt + " a a)))))"));
+        startCommands.add(command(smt, "(assert (forall ((a REF) (b REF) (c REF)) (! (=> (and (" + lt + " a b) (" + lt + " b c)) (" + lt
+                + " a c)) :pattern ((" + lt + " a b) (" + lt + " b c)))))"));
+    }
+
     /** A quantifier body that uses cdivq or cmodq can be instantiated only from ground cdivq or cmodq
      * terms, but / and % outside quantifiers are translated directly (for instance n % 2, needed to
      * instantiate (\\forall int k; 2 <= k < n; n % k != 0) with k == 2). So when the script uses
@@ -2379,24 +2443,27 @@ public class SMTTranslator extends JmlTreeScanner {
                 IExpr arr = convertExpr(tree.args.get(3));
                 JCExpression range2 = tree.args.get(4);
                 JCExpression range1 = tree.args.get(5);
-                
+                // Open bounds use the encoding of Java's .length (#921); the column bound is the length of row i
+                IExpr arrLength = convertExpr(treeutils.makeLength(tree, tree.args.get(3)));
+                IExpr lengthFcn = ((IExpr.IFcnExpr)arrLength).args().get(0);
+                String arrex = "(select (select " + topId + " " + arr + ") i)";
+
                 var lo = ((JmlRange)range2).lo;
                 var hi = ((JmlRange)range2).hi;
                 var excl = ((JmlRange)range2).hiExclusive || hi == null;
                 var strlo = lo == null ? "0" : lo.toString();
-                var strhi = hi == null ? ("(select " + arrayLength + " " + arr + ")") : hi == lo ? strlo : hi.toString();
+                var strhi = hi == null ? arrLength.toString() : hi == lo ? strlo : hi.toString();
                 String r1 = "(not (and (<= " + strlo + " i) (" + (excl ? "< i " : "<= i ") + strhi + ")))";
                 String r2 = "(and (<= " + strlo + " i) (" + (excl ? "< i " : "<= i ") + strhi + "))";
                 lo = ((JmlRange)range1).lo;
                 hi = ((JmlRange)range1).hi;
                 excl = ((JmlRange)range1).hiExclusive || hi == null;
                 strlo = lo == null ? "0" : lo.toString();
-                strhi = hi == null ? ("(select " + arrayLength + " " + arr + ")") : hi == lo ? strlo : hi.toString();
+                strhi = hi == null ? ("(select " + lengthFcn + " " + arrex + ")") : hi == lo ? strlo : hi.toString();
                 String r3 = "(not (and (<= " + strlo + " j) (" + (excl ? "< j " : "<= j ") + strhi + ")))";
                 String ss = "(forall ((i Int)) (or " + r1 + " (distinct (select (select " + topId + " " + arr + ") i) r)))";
                 String s1 = "(forall ((r REF)) (=> " + ss + " (= (select " + newId + " r) (select " + oldId + " r))))";
                 String s2 = "(forall ((r REF)) (=> " + ss + " (= (select " + newId + " r) (select " + oldId + " r))))";
-                String arrex = "(select (select " + topId + " " + arr + ") i)";
                 String aold = "(select (select " + oldId + " " + arrex +") j)";
                 String anew = "(select (select " + newId + " " + arrex +") j)";
                 String sss = "(forall ((i Int)) (=> " + r2 + " (forall ((j Int)) (=> " + r3 + " (= " + aold + " " + anew + ")))))";
@@ -2495,6 +2562,25 @@ public class SMTTranslator extends JmlTreeScanner {
      */
     @Override
     public void visitJmlMethodInvocation(JmlMethodInvocation that) {
+        if (that.kind == lockltKind || that.kind == lockleKind) {
+            // a <#= b is a <# b || a == b (#117)
+            declareLockOrder();
+            IExpr a = convertExpr(that.args.get(0));
+            IExpr b = convertExpr(that.args.get(1));
+            IExpr lt = F.fcn(F.symbol(LOCKLT), a, b);
+            result = that.kind == lockltKind ? lt : F.fcn(orSym, F.fcn(eqSym, a, b), lt);
+            return;
+        }
+        if (that.kind == bsmaxKind) {
+            // An uninterpreted function of the set; JmlAssertionAdder assumes its properties (#117)
+            if (!lockMaxDeclared) {
+                lockMaxDeclared = true;
+                startCommands.add(new C_declare_fun(F.symbol(LOCKMAX),
+                        Arrays.asList(new ISort[]{convertSort(that.args.get(0).type)}), refSort));
+            }
+            result = F.fcn(F.symbol(LOCKMAX), convertExpr(that.args.get(0)));
+            return;
+        }
         if (that.kind == typelcKind) {
             Type t = that.args.get(0).type;
             addType(t);
@@ -3866,6 +3952,9 @@ public class SMTTranslator extends JmlTreeScanner {
             		seqLengths.put(sort, v);
             		if (useBV) addCommand(smt,"(declare-fun " + "seqLength"+v + "((Array |#BV32#| " + sort + ")) |#BV32#|)");
             		else       addCommand(smt,"(declare-fun " + "seqLength"+v + "((Array Int " + sort + ")) Int)");
+            		// seq.jml: invariant length >= 0 (#1281)
+            		if (useBV) addCommand(smt,"(assert (forall ((s (Array |#BV32#| " + sort + "))) (bvsge (seqLength"+v+" s) #x00000000)))");
+            		else       addCommand(smt,"(assert (forall ((s (Array Int " + sort + "))) (>= (seqLength"+v+" s) 0)))");
             	}
             	// Sequence length
             	IExpr sel = convertExpr(object);

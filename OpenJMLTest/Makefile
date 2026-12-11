@@ -8,6 +8,7 @@ TEST := $(patsubst %/,%,$(mkfile_dir))
 ## Machine-specific settings: ../include.mk at the top of the checkout, a gitignored file (usually a
 ## symlink to a file shared by several projects), read if present (see CONTRIBUTING.md). Variables used from it:
 ##   CODEQL - the CodeQL command for 'make codeql' (default: codeql on the PATH)
+##   CORPUS - the corpus folder for 'make corpus' (default: Corpus beside this checkout)
 -include $(TEST)/../include.mk
 
 ## The folder containing the source and builds, namely (currently) .../OpenJMLsrc
@@ -19,7 +20,7 @@ T=temp-release
 .PHONY: openjml-test openjml-test-git openjml-test-temp openjml-clean openjml \
         clean release prep \
         tutorial-tests tutorial-tests-git userguide-tests userguide-tests-released \
-        release-tests unittests-seq unittests-par json-tests lsp-tests codeql \
+        release-tests unittests-seq unittests-par json-tests lsp-tests codeql corpus \
         cov-clean cov-test cov-report cov-show cov-test-by-test cov-analyze-by-test cov-report-by-test
 
 ### The following is the OpenJML tests
@@ -158,6 +159,13 @@ lsp-tests: .FORCE
 CODEQL ?= codeql
 codeql: .FORCE
 	CODEQL="$(CODEQL)" ${TEST}/../tools/codeql-local
+
+# Type-checks the corpus of real Java projects (see its README) with this checkout's build and compares the
+# results with the corpus baselines. Not part of the test suites or CI (#1273). CORPUS_ARGS is passed on,
+# e.g. CORPUS_ARGS="--update jlox"
+CORPUS ?= ${TEST}/../../Corpus
+corpus: .FORCE
+	OPENJML=${SRC}/openjml "$(CORPUS)/run-corpus" $(CORPUS_ARGS)
 
 .FORCE:
 

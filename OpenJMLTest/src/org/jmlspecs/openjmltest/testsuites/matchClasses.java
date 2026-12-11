@@ -319,7 +319,7 @@ public class matchClasses  extends TCBase {
     // Result types using the method's own type parameters match, including under a different name (#1136)
     @Test public void gitbug1136_JmlGenericMethodResult() {
         addMockFile("$A/A.jml", "import java.util.List; public class A<E> { <T> T id(T x); <T> List<T> wrap(T x); <T> T[] arr(T[] a); "
-                + "<T extends Comparable<T>> T max(T a, T b); <S> S ren(S x); <T> E cls(T x); }");
+                + "<T extends Comparable<T>> T max(T a, T b); <T> T ren(T x); <T> E cls(T x); }");
         helpTCText("$A/A.java",
                 "import java.util.List; public class A<E> { <T> T id(T x){return x;} <T> List<T> wrap(T x){return null;} <T> T[] arr(T[] a){return a;} "
                 + "<T extends Comparable<T>> T max(T a, T b){return a;} <T> T ren(T x){return x;} <T> E cls(T x){return null;} } "
@@ -335,6 +335,51 @@ public class matchClasses  extends TCBase {
                 ,"/$A/A.java:1: error: Associated declaration: /$A/A.jml:1:", 49
                 ,"/$A/A.jml:1: error: The result type of method A.<T>wrap(T) in the specification differs from the type in the source/binary: java.util.List<java.lang.String> vs. java.util.List<T>",74
                 ,"/$A/A.java:1: error: Associated declaration: /$A/A.jml:1:", 88
+                );
+    }
+
+    // A method type parameter must have the same name as in the Java declaration (#1136)
+    @Test public void gitbug1136_MethodTypeParamName() {
+        addMockFile("$A/A.jml", "public class A { <S> S ren(S x); <T,V> int two(T x, V y); }");
+        helpTCText("$A/A.java",
+                "public class A { <T> T ren(T x){return x;} <T,U> int two(T x, U y){return 0;} } "
+                ,"/$A/A.jml:1: error: The specification of method A.<T>ren(T) has a type parameter named S but the Java declaration has that type parameter named T",19
+                ,"/$A/A.jml:1: error: The specification of method A.<T,U>two(T,U) has a type parameter named V but the Java declaration has that type parameter named U",37
+                );
+    }
+
+    // A .jml method with type parameters does not match a Java method without them (#1136)
+    @Test public void gitbug1136_MatchTypeParamCount() {
+        addMockFile("$A/A.jml", "public class A { <T> int f(); }");
+        helpTCText("$A/A.java",
+                "public class A { int f(){return 0;} } "
+                ,"/$A/A.jml:1: error: There is no method to match this Java declaration in the specification file: A.<T>f()",26
+                );
+    }
+
+    // A .jml parameter of a concrete type does not match a Java parameter typed by a type variable (#1136)
+    @Test public void gitbug1136_MatchTypeVarParam() {
+        addMockFile("$A/A.jml", "public class A { int h(Object x); }");
+        helpTCText("$A/A.java",
+                "public class A { <T> int h(T x){return 0;} } "
+                ,"/$A/A.jml:1: error: There is no method to match this Java declaration in the specification file: A.h(java.lang.Object)",22
+                );
+    }
+
+    // A .jml parameter type narrower than the Java one does not match (#1136)
+    @Test public void gitbug1136_MatchNarrowerParam() {
+        addMockFile("$A/A.jml", "public class A { int k(String s); }");
+        helpTCText("$A/A.java",
+                "public class A { int k(Object s){return 0;} } "
+                ,"/$A/A.jml:1: error: There is no method to match this Java declaration in the specification file: A.k(java.lang.String)",22
+                );
+    }
+
+    // A model method overloading a Java method with a wider parameter type is not a conflict (#1136)
+    @Test public void gitbug1136_ModelOverload() {
+        addMockFile("$A/A.jml", "public class A { int k(Object s); /*@ model int k(String s) { return 1; } */ }");
+        helpTCText("$A/A.java",
+                "public class A { int k(Object s){return 0;} } "
                 );
     }
 

@@ -2329,6 +2329,10 @@ public class JmlSpecs {
         /** RAC: whether this ghost field's initializer translates; null until first tried (#1203) */
         //@ nullable
         public Boolean racInitTranslates;
+
+        /** RAC: the model field without a representation that the initializer reads, if that is why it does not translate (#1195) */
+        //@ nullable
+        public String racInitMissingRep;
         
         // FIXME - should this be initialized with the specsDecl? and are the clauses already present?
         /** Creates a FieldSpecs object initialized with only the given modifiers */

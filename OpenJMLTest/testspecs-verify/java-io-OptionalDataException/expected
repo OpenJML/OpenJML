@@ -1,0 +1,8 @@
+Proving methods in java.io.OptionalDataException
+Starting proof of java.io.OptionalDataException.OptionalDataException(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.OptionalDataException.OptionalDataException(int) with prover !!!! - no warnings
+Starting proof of java.io.OptionalDataException.OptionalDataException(boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.OptionalDataException.OptionalDataException(boolean) with prover !!!! - no warnings
+Completed proving methods in java.io.OptionalDataException

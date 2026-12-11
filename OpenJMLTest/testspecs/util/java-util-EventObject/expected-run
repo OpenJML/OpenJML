@@ -1,0 +1,10 @@
+OUT:
+testspecs/util/java-util-EventObject/TestEventObject.java:32: verify: JML assertion is false
+        //@ check e.getSource() != src;
+            ^
+testspecs/util/java-util-EventObject/TestEventObject.java:34: verify: JML assertion is false
+        //@ check s == null;
+            ^
+DONE
+
+ERR:

@@ -201,6 +201,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    /** gitbug980c with requires n != 0: no reports (#896) */
+    @Test
+    public void gitbug980f() {
+        helpEscSimple();
+    }
+
     @Test
     public void gitbug980() {
         helpEscSimple();
@@ -582,6 +588,18 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1136() {
         helpEscSimple();
     }
+
+    // .jml result types that use the method's own type parameters match a binary class (#1136)
+    @Test
+    public void gitbug1136_binary() {
+        helpEscSimple("--specs-path", "test/gitbug1136_binary/specs");
+    }
+
+    // A .jml method type parameter named differently from the binary class's is an error (#1136)
+    @Test
+    public void gitbug1136_binaryName() {
+        helpEscSimple("--specs-path", "test/gitbug1136_binaryName/specs");
+    }
     // Enum axioms for an enum known only from its class file (#1126)
     @Test
     public void gitbug1126_binaryEnum() {
@@ -618,6 +636,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A spec_pure method keeps its value across a one-sided 'if' and across pure-constructor allocations (#1158)
+    @Test
+    public void gitbug1158_ifFrame() {
+        helpEscSimple();
+    }
+
     // System.setProperty: NullPointerException for a null key or value, IllegalArgumentException for an empty key (#1206)
     @Test
     public void gitbug1206() {
@@ -648,6 +672,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // returns, throws, breaks and continues clauses of refining statements are checked (#867)
+    @Test
+    public void gitbug867() {
+        helpEscSimple();
+    }
+
     // A caller may use a code spec case only when the receiver's dynamic type is exactly the declaring class (#1256)
     @Test
     public void gitbug1257() {
@@ -656,6 +686,108 @@ public class escfiles3 extends EscBaseFiles {
 
     @Test
     public void gitbug1256() {
+        helpEscSimple();
+    }
+
+    // A constructor's writes to objects other than the one it constructs are frame-checked (#1236)
+    @Test
+    public void gitbug1236() {
+        helpEscSimple("--check-feasibility=none");
+    }
+
+    // A null argument to a model method's String parameter, in a spec translated twice (#1242)
+    @Test
+    public void gitbug1242() {
+        helpEscSimple();
+    }
+
+    // Specs of pure, not spec_pure, methods that call each other: ESC ends, and well-defined ones verify (#1281)
+    @Test
+    public void gitbug1281() {
+        helpEscSimple();
+    }
+
+    // A \seq's length is non-negative (#1281)
+    @Test
+    public void gitbug1281_seqlength() {
+        helpEscSimple();
+    }
+
+    // Method axioms bind 'old' variables: String '+' in specs (#1276)
+    @Test
+    public void gitbug1276() {
+        helpEscSimple("--method=m9,m10,m11");
+    }
+
+    // An invariant guarding a pure method's axioms leaves no well-definedness checks in them (#1154)
+    @Test
+    public void gitbug1154() {
+        helpEscSimple("--method=use");
+    }
+
+    // In <clinit> and constructors finals are heap: writing one ends reads frames and no_state values (#1300)
+    @Test
+    public void gitbug1300() {
+        helpEscSimple();
+    }
+
+    // The well-definedness check of an invariant assumed on entry is reported at the invariant (#1154)
+    @Test
+    public void gitbug1154_location() {
+        helpEscSimple("--method=C.client,C.client2");
+    }
+
+    // A pure method with several spec cases, under an invariant that calls a method: its axioms leave no checks (#1107)
+    @Test
+    public void gitbug1107() {
+        helpEscSimple("--method=test,test2");
+    }
+
+    // Only java.math.BigInteger converts implicitly to \bigint and \real (#1115)
+    @Test
+    public void gitbug1115() {
+        helpEscSimple();
+    }
+
+    // A spec case's reads clause covers its requires and ensures; frames are per spec case (#896)
+    @Test
+    public void gitbug896() {
+        helpEscSimple();
+    }
+
+    // A null argument for a formal nullable in an overridden method is allowed; otherwise the formal is named (#1066)
+    @Test
+    public void gitbug1066() {
+        helpEscSimple();
+    }
+
+    // Qualified this and super: X.super.m() is not dynamically dispatched (#1129)
+    @Test
+    public void gitbug1129() {
+        helpEscSimple();
+    }
+
+    // Qualified this and super with X more than one level out (#1129)
+    @Test
+    public void gitbug1129b() {
+        helpEscSimple();
+    }
+
+    // Invariants of a parameter for a type established by a cast or pattern match (#1198)
+    @Test
+    public void gitbug1198() {
+        helpEscSimple();
+    }
+
+    // \lockset is a \set<Object> extended by synchronized blocks and methods; \max and <# (#117)
+    @Test
+    public void gitbug117() {
+        helpEscSimple();
+    }
+
+    // \lockset outside method specifications and method-body statements is not implemented (#117, #1308)
+    @Test
+    public void gitbug117_contexts() {
         helpEscSimple();
     }
 

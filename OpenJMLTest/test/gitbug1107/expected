@@ -1,0 +1,17 @@
+Proving methods in M
+Skipping proof of M.M(int) (Skipping M.M because it does not match test,test2)
+Skipping proof of M.getP() (Skipping M.getP because it does not match test,test2)
+Skipping proof of M.equals(@Nullable Object) (Skipping M.equals because it does not match test,test2)
+Skipping proof of M.same(@Nullable Object) (Skipping M.same because it does not match test,test2)
+Completed proving methods in M
+Proving methods in T
+Skipping proof of T.T() (Skipping T.T because it does not match test,test2)
+Starting proof of T.test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of T.test() with prover !!!! - no warnings
+Starting proof of T.test2() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of T.test2() with prover !!!! - no warnings
+Completed proving methods in T

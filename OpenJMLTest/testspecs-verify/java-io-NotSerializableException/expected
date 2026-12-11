@@ -1,0 +1,8 @@
+Proving methods in java.io.NotSerializableException
+Starting proof of java.io.NotSerializableException.NotSerializableException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.NotSerializableException.NotSerializableException(String) with prover !!!! - no warnings
+Starting proof of java.io.NotSerializableException.NotSerializableException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.NotSerializableException.NotSerializableException() with prover !!!! - no warnings
+Completed proving methods in java.io.NotSerializableException

@@ -1,0 +1,8 @@
+import java.util.List;
+
+public class GB<E> {
+    // The method type parameter is named differently from the binary's
+    public static <S> S id(S x);
+
+    public static <T> List<T> wrap(List<T> x);
+}

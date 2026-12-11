@@ -1,0 +1,8 @@
+Proving methods in java.io.NotActiveException
+Starting proof of java.io.NotActiveException.NotActiveException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.NotActiveException.NotActiveException(String) with prover !!!! - no warnings
+Starting proof of java.io.NotActiveException.NotActiveException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.NotActiveException.NotActiveException() with prover !!!! - no warnings
+Completed proving methods in java.io.NotActiveException

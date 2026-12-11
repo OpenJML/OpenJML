@@ -1,0 +1,24 @@
+import java.util.List;
+
+//@ non_null_by_default
+public class GB<E> {
+    //@ public normal_behavior
+    //@   ensures \result == x;
+    public static <T> T id(T x);
+
+    //@ public normal_behavior
+    //@   ensures \result == x;
+    public static <T> List<T> wrap(List<T> x);
+
+    //@ public normal_behavior
+    //@   ensures \result == a;
+    public static <T> T[] arr(T[] a);
+
+    //@ public normal_behavior
+    //@   ensures \result == a;
+    public static <T extends Comparable<T>> T max(T a, T b);
+
+    //@ public normal_behavior
+    //@   ensures \result == null;
+    public <T> @org.jmlspecs.annotation.Nullable E cls(T x);
+}

@@ -1,0 +1,42 @@
+Proving methods in AssignmentBug
+Skipping proof of AssignmentBug.AssignmentBug() (Skipping AssignmentBug.AssignmentBug because it does not match alt_size)
+Proving methods in AssignmentBug.Node
+Skipping proof of AssignmentBug.Node.Node(@NonNull Object,@NonNull Object,AssignmentBug.Node) (Skipping AssignmentBug.Node.Node because it does not match alt_size)
+Skipping proof of AssignmentBug.Node.getf(int) (Skipping AssignmentBug.Node.getf because it does not match alt_size)
+Skipping proof of AssignmentBug.Node.lemma_getf_basics() (Skipping AssignmentBug.Node.lemma_getf_basics because it does not match alt_size)
+Skipping proof of AssignmentBug.Node.size() (Skipping AssignmentBug.Node.size because it does not match alt_size)
+Starting proof of AssignmentBug.Node.alt_size() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - before explicit assert statement : OK
+Feasibility check - before explicit assert statement : OK
+Feasibility check - at program exit : OK
+Completed proof of AssignmentBug.Node.alt_size() with prover !!!! - no warnings
+Skipping proof of AssignmentBug.Node.lemma_size_iff0() (Skipping AssignmentBug.Node.lemma_size_iff0 because it does not match alt_size)
+Skipping proof of AssignmentBug.Node.lemma_size_iff(int) (Skipping AssignmentBug.Node.lemma_size_iff because it does not match alt_size)
+Skipping proof of AssignmentBug.Node.lemma_suffix_size(int) (Skipping AssignmentBug.Node.lemma_suffix_size because it does not match alt_size)
+Skipping proof of AssignmentBug.Node.lemma_getf_size(int) (Skipping AssignmentBug.Node.lemma_getf_size because it does not match alt_size)
+Skipping proof of AssignmentBug.Node.lemma_size_ind() (Skipping AssignmentBug.Node.lemma_size_ind because it does not match alt_size)
+Skipping proof of AssignmentBug.Node.set_tail(AssignmentBug.Node,int) (Skipping AssignmentBug.Node.set_tail because it does not match alt_size)
+Completed proving methods in AssignmentBug.Node
+Completed proving methods in AssignmentBug
+Proving methods in AtSymbolBug
+Skipping proof of AtSymbolBug.AtSymbolBug() (Skipping AtSymbolBug.AtSymbolBug because it does not match alt_size)
+Proving methods in AtSymbolBug.Node
+Skipping proof of AtSymbolBug.Node.Node(@NonNull Object,@NonNull Object,AtSymbolBug.Node) (Skipping AtSymbolBug.Node.Node because it does not match alt_size)
+Skipping proof of AtSymbolBug.Node.getf(int) (Skipping AtSymbolBug.Node.getf because it does not match alt_size)
+Skipping proof of AtSymbolBug.Node.lemma_getf_basics() (Skipping AtSymbolBug.Node.lemma_getf_basics because it does not match alt_size)
+Skipping proof of AtSymbolBug.Node.size() (Skipping AtSymbolBug.Node.size because it does not match alt_size)
+Starting proof of AtSymbolBug.Node.alt_size() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - before explicit assert statement : OK
+Feasibility check - before explicit assert statement : OK
+Feasibility check - at program exit : OK
+Completed proof of AtSymbolBug.Node.alt_size() with prover !!!! - no warnings
+Skipping proof of AtSymbolBug.Node.lemma_size_iff0() (Skipping AtSymbolBug.Node.lemma_size_iff0 because it does not match alt_size)
+Skipping proof of AtSymbolBug.Node.lemma_size_iff(int) (Skipping AtSymbolBug.Node.lemma_size_iff because it does not match alt_size)
+Skipping proof of AtSymbolBug.Node.lemma_suffix_size(int) (Skipping AtSymbolBug.Node.lemma_suffix_size because it does not match alt_size)
+Skipping proof of AtSymbolBug.Node.lemma_getf_size(int) (Skipping AtSymbolBug.Node.lemma_getf_size because it does not match alt_size)
+Skipping proof of AtSymbolBug.Node.lemma_size_ind() (Skipping AtSymbolBug.Node.lemma_size_ind because it does not match alt_size)
+Skipping proof of AtSymbolBug.Node.set_tail(AtSymbolBug.Node,int) (Skipping AtSymbolBug.Node.set_tail because it does not match alt_size)
+Completed proving methods in AtSymbolBug.Node
+Completed proving methods in AtSymbolBug

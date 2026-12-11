@@ -286,7 +286,7 @@ public class purity extends TCBase {
                 public int z1( int a) {
                     boolean b = k == 0; // ERROR
                     b = j == 0; // ERROR
-                    b = this == null; // ERROR
+                    b = this == null; // OK - the receiver is final (#1300)
                     b = 0 == Integer.MAX_VALUE; // OK
                     b = 0 == m(); // ERROR
                     b = 0 == mm(); // ERROR
@@ -307,16 +307,77 @@ public class purity extends TCBase {
                 public static int nss() { return 0; }
             }
             """
-                ,"/TEST.java:8: error: A no_state method may not read class fields: k", 21
-                ,"/TEST.java:9: error: A no_state method may not read class fields: j", 13
-                ,"/TEST.java:10: error: A no_state method may not read class fields: this", 13
+                ,"/TEST.java:8: error: A no_state method may not read a non-final field: k", 21
+                ,"/TEST.java:9: error: A no_state method may not read a non-final field: j", 13
                 ,"/TEST.java:12: error: no_state methods may not call spec_pure methods: m()", 19
                 ,"/TEST.java:6: error: Associated declaration: /TEST.java:12:", 9
                 ,"/TEST.java:13: error: no_state methods may not call strictly_pure methods: mm()", 20
                 ,"/TEST.java:6: error: Associated declaration: /TEST.java:13:", 9
                 ,"/TEST.java:15: error: no_state methods may not call spec_pure methods: nss()", 21
                 ,"/TEST.java:6: error: Associated declaration: /TEST.java:15:", 9
-                ,"/TEST.java:16: error: A no_state method may not read class fields: A.k", 19
+                ,"/TEST.java:16: error: A no_state method may not read a non-final field: A.k", 19
+        );
+    }
+
+    // A no_state method may read final fields, through final references, and array lengths, but not
+    // non-final fields or array elements; its reads clause names only final locations (#1300)
+    @Test
+    public void testNoStateFinals() {
+        expectedExit = 1;
+        helpTCText(null,
+            """
+            class A {
+                static final int[] SA = {1};
+                final int fv;
+                int nf;
+                final int[] fa;
+                int[] na;
+                final A next;
+                A nnext;
+                A() { fv = 0; fa = new int[1]; na = fa; next = null; }
+
+                //@ no_state
+                int z1(int[] p) {
+                    int b = fv;          // OK
+                    b = this.fv;         // OK
+                    b = next.fv;         // OK
+                    b = fa.length;       // OK
+                    b = p.length;        // OK
+                    b = SA.length;       // OK
+                    boolean bb = this == null; // OK
+                    b = na.length;       // ERROR
+                    b = nnext.fv;        // ERROR
+                    b = nf;              // ERROR
+                    b = SA[0];           // ERROR
+                    b = p[0];            // ERROR
+                    return b;
+                }
+
+                //@ normal_behavior
+                //@   reads \\nothing;
+                //@ also normal_behavior
+                //@   reads fv, SA, this.next;
+                //@ also normal_behavior
+                //@   reads nf;
+                //@ also normal_behavior
+                //@   reads \\everything;
+                //@ also normal_behavior
+                //@   reads this.*;
+                //@ also normal_behavior
+                //@   reads SA[*];
+                //@ no_state
+                int z2() { return 0; }
+            }
+            """
+                ,"/TEST.java:20: error: A no_state method may not read a non-final field: na", 13
+                ,"/TEST.java:21: error: A no_state method may not read a non-final field: nnext", 13
+                ,"/TEST.java:22: error: A no_state method may not read a non-final field: nf", 13
+                ,"/TEST.java:23: error: A no_state method may not read an array element: SA[0]", 15
+                ,"/TEST.java:24: error: A no_state method may not read an array element: p[0]", 14
+                ,"/TEST.java:33: error: A no_state method may not read a non-final field: nf", 17
+                ,"/TEST.java:35: error: A no_state method reads only final locations; its reads clause may not contain \\everything", 17
+                ,"/TEST.java:37: error: A no_state method reads only final locations; its reads clause may not contain this.*", 21
+                ,"/TEST.java:39: error: A no_state method may not read an array element: SA[*]", 19
         );
     }
 
@@ -338,7 +399,7 @@ public class purity extends TCBase {
             
             }
             """
-                ,"/TEST.java:10: error: A no_state method may not read class fields: j", 22
+                ,"/TEST.java:10: error: A no_state method may not read a non-final field: j", 22
         );
     }
 
@@ -410,7 +471,7 @@ public class purity extends TCBase {
             }
             """
                 ,"/TEST.java:8: warning: Method B.m() inherits purity no_state but has default purity pure from enclosing class; specify purity explicitly to avoid confusion", 5
-                ,"/TEST.java:11: error: A no_state method may not read class fields: j", 29
+                ,"/TEST.java:11: error: A no_state method may not read a non-final field: j", 29
             );
     }
 

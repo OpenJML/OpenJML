@@ -1,0 +1,8 @@
+Proving methods in javax.crypto.ShortBufferException
+Starting proof of javax.crypto.ShortBufferException.ShortBufferException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.crypto.ShortBufferException.ShortBufferException() with prover !!!! - no warnings
+Starting proof of javax.crypto.ShortBufferException.ShortBufferException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.crypto.ShortBufferException.ShortBufferException(String) with prover !!!! - no warnings
+Completed proving methods in javax.crypto.ShortBufferException

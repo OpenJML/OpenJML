@@ -1,0 +1,60 @@
+Proving methods in TestOptionalInt
+Starting proof of TestOptionalInt.present() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptionalInt.present() with prover !!!! - no warnings
+Starting proof of TestOptionalInt.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptionalInt.empty() with prover !!!! - no warnings
+Starting proof of TestOptionalInt.emptyThrows() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptionalInt.emptyThrows() with prover !!!! - no warnings
+Starting proof of TestOptionalInt.equality() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptionalInt.equality() with prover !!!! - no warnings
+Starting proof of TestOptionalInt.wrong_present() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-OptionalInt/TestOptionalInt.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_present
+        //@ check !o.isPresent();
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-OptionalInt/TestOptionalInt.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_present
+        //@ check o.isEmpty();
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-OptionalInt/TestOptionalInt.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_present
+        //@ check v != 42;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-OptionalInt/TestOptionalInt.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_present
+        //@ check o.orElseThrow() != 42;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-OptionalInt/TestOptionalInt.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_present
+        //@ check o.orElse(7) != 42;
+            ^
+Completed proof of TestOptionalInt.wrong_present() with prover !!!! - with warnings
+Starting proof of TestOptionalInt.wrong_empty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-OptionalInt/TestOptionalInt.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+        //@ check !o.isEmpty();
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-OptionalInt/TestOptionalInt.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+        //@ check o.isPresent();
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-OptionalInt/TestOptionalInt.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+        //@ check h != 0;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-OptionalInt/TestOptionalInt.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+        //@ check o.orElse(7) != 7;
+            ^
+Completed proof of TestOptionalInt.wrong_empty() with prover !!!! - with warnings
+Starting proof of TestOptionalInt.wrong_equality() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-OptionalInt/TestOptionalInt.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check !ab;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-OptionalInt/TestOptionalInt.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check ac;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-OptionalInt/TestOptionalInt.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check ae;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-OptionalInt/TestOptionalInt.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check as;
+            ^
+Completed proof of TestOptionalInt.wrong_equality() with prover !!!! - with warnings
+Completed proving methods in TestOptionalInt
+13 verification failures

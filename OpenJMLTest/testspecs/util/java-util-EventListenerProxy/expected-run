@@ -1,0 +1,10 @@
+OUT:
+testspecs/util/java-util-EventListenerProxy/TestEventListenerProxy.java:43: verify: JML assertion is false
+        //@ check p.getListener() != l;
+            ^
+testspecs/util/java-util-EventListenerProxy/TestEventListenerProxy.java:49: verify: JML assertion is false
+        //@ check p.getListener() != null;
+            ^
+DONE
+
+ERR:

@@ -106,7 +106,7 @@ JML options:
   --specs-path               Specifies the directory path to search for specification files
   --timeout                  Number of seconds to limit each individual solver query (default 300; 0 means no limit); a method's proof may make several queries, see --timeout-method
   --timeout-method           Number of seconds to limit the solver's total time for each method's proof, over all of its queries including feasibility checks (default 0, no limit)
-  --show-not-implemented     When on (off by default), warnings about unimplemented constructs are issued
+  --show-not-implemented     When on (off by default), constructs not implemented for ESC or RAC are reported also when they are in library specifications, rather than only counted
   --show-not-executable      When on (off by default), warnings about non-executable constructs are issued
   --warn                     Comma-separated list of warning keys to enable or disable
   --infer                    Comma-separated list of inference keys to enable or disable
@@ -141,7 +141,6 @@ JML options:
   --rac-missing-model-field-rep RAC: action when a model field has no representation (zero,zero-quiet,skip,skip-quiet,fail)
   --properties               Specifies the path to the properties file
   --defaults                 Specifies various default behaviors: constructor:pure|everything
-  -staticInitWarning         Warns about missing static_initializer clauses
   --determinism              Experimental: enables better determinism (default is true)
   --inline-function-literal  Whether to inline function literals (default: true)
   --require-white-space      Whether white space is required after the @ in a JML comment (default: false)

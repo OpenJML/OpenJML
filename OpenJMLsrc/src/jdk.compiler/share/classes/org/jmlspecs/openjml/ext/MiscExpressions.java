@@ -168,26 +168,20 @@ public class MiscExpressions extends JmlExtension {
 
         @Override
         public Type typecheck(JmlAttr attr, JCTree tree, Env<AttrContext> localEnv) {
-            JmlMethodInvocation expr = (JmlMethodInvocation)tree;    
-            // Expect one argument of type JMLSetType, result type Lock
-            // FIXME - this should be one argument of type JMLObjectSet, result type is Object
-            // The argument expression may contain JML constructs
-            ListBuffer<Type> argtypesBuf = new ListBuffer<>();
-            attr.attribArgs(Kinds.KindSelector.VAL, expr.args, localEnv, argtypesBuf);  // We can't send in Lock as the requested type because Types does not know what to do with it - FIXME: perhaps make a JmlTypes that can handle the new primitives
+            JmlMethodInvocation expr = (JmlMethodInvocation)tree;
+            // One argument of type \set<Object>; the result is an Object (#117)
             int n = expr.args.size();
             if (n != 1) {
+                attr.attribArgs(Kinds.KindSelector.VAL, expr.args, localEnv, new ListBuffer<>());
                 Utils.instance(attr.context).error(tree,"jml.one.arg",keyword(),n);
+                return attr.syms.errType;
             }
-            Type t;
-            if (n == 0) t = attr.syms.errType;
-            else {
-                // FIXME - use type.sameType to compare types?
-                if (!expr.args.get(0).type.equals(attr.JMLSetType)) {  // FIXME - use isSameType or check?  what about errors?
-                    Utils.instance(attr.context).error(expr.args.get(0),"jml.max.expects.lockset",attr.JMLSetType,expr.args.get(0).type.toString());
-                }
-                t = attr.Lock;
+            Type argType = attr.attribExpr(expr.args.get(0), localEnv);
+            Type lockset = attr.locksetType();
+            if (!argType.isErroneous() && !attr.jmltypes.isSameType(argType, lockset)) {
+                Utils.instance(attr.context).error(expr.args.get(0),"jml.max.expects.lockset",lockset,argType);
             }
-            return t;
+            return attr.syms.objectType;
         }
     };
 

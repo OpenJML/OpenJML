@@ -1,0 +1,12 @@
+Proving methods in java.lang.NumberFormatException
+Starting proof of java.lang.NumberFormatException.NumberFormatException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.NumberFormatException.NumberFormatException() with prover !!!! - no warnings
+Starting proof of java.lang.NumberFormatException.NumberFormatException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.NumberFormatException.NumberFormatException(String) with prover !!!! - no warnings
+Starting proof of java.lang.NumberFormatException.forInputString(String,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.NumberFormatException.forInputString(String,int) with prover !!!! - no warnings
+Skipping proof of java.lang.NumberFormatException.forCharSequence(CharSequence,int,int,int) (Skipping java.lang.NumberFormatException.forCharSequence because it matches the exclusion forCharSequence)
+Completed proving methods in java.lang.NumberFormatException

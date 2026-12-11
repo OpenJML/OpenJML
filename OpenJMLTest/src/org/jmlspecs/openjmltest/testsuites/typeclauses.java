@@ -858,8 +858,8 @@ public class typeclauses extends TCBase {
                   //@ axiom \\lockset == \\lockset;
                 }
                 """
-                ,"/A.java:2: error: a \\locksest expression is not permitted in an axiom clause",13
-                ,"/A.java:2: error: a \\locksest expression is not permitted in an axiom clause",25
+                ,"/A.java:2: error: a \\lockset expression is not permitted in an axiom clause",13
+                ,"/A.java:2: error: a \\lockset expression is not permitted in an axiom clause",25
                 );
     }
     

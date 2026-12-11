@@ -1,0 +1,19 @@
+OUT:
+test/gitbug1066/A.java:12: verify: JML precondition is false
+        n("x", null, null); // reported, naming q
+         ^
+test/gitbug1066/A.java:12: verify: JML actual argument may not be null: q in A.n(Object,Object,Object)
+        n("x", null, null); // reported, naming q
+                     ^
+test/gitbug1066/A.java:6: verify: Associated declaration: test/gitbug1066/A.java:12:
+    public static void n(/*@ non_null */ Object o, /*@ nullable */ Object p, /*@ non_null */ Object q) {}
+                       ^
+test/gitbug1066/A.java:6: verify: JML precondition is false
+    public static void n(/*@ non_null */ Object o, /*@ nullable */ Object p, /*@ non_null */ Object q) {}
+                       ^
+test/gitbug1066/A.java:6: verify: JML actual argument may not be null: q in A.n(Object,Object,Object)
+    public static void n(/*@ non_null */ Object o, /*@ nullable */ Object p, /*@ non_null */ Object q) {}
+                                                                                                    ^
+END
+
+ERR:

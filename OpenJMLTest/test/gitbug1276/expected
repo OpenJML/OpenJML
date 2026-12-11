@@ -1,0 +1,19 @@
+Proving methods in W
+Skipping proof of W.W() (Skipping W.W because it does not match m9,m10,m11)
+Skipping proof of W.f(@NonNull String) (Skipping W.f because it does not match m9,m10,m11)
+Starting proof of W.m9(String,String) with prover !!!!
+test/gitbug1276/W.java:10: verify: The prover cannot establish an assertion (Assert) in method m9
+        //@ assert f(s) == f(t); // ERROR
+            ^
+Completed proof of W.m9(String,String) with prover !!!! - with warnings
+Starting proof of W.m10(String,String) with prover !!!!
+test/gitbug1276/W.java:15: verify: The prover cannot establish an assertion (Assert) in method m10
+        //@ assert (\forall int i; i == 0; ("a" + s).length() == ("a" + t).length()); // ERROR
+            ^
+Completed proof of W.m10(String,String) with prover !!!! - with warnings
+Starting proof of W.m11(String,String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of W.m11(String,String) with prover !!!! - no warnings
+Completed proving methods in W
+2 verification failures

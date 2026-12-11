@@ -224,12 +224,15 @@ public class escTrace extends EscBase {
                   }
                 }
                 """
-                ,"/tt/TestJava.java:15: verify: The prover cannot establish an assertion (Postcondition: /tt/TestJava.java:12:) in method m1",5
-                ,"/tt/TestJava.java:12: verify: Associated declaration: /tt/TestJava.java:15:",10
-                ,"/tt/TestJava.java:15: verify: The prover cannot establish an assertion (Postcondition: /tt/TestJava.java:9:) in method m1",5
-                ,"/tt/TestJava.java:9: verify: Associated declaration: /tt/TestJava.java:15:",10
-                ,"/tt/TestJava.java:15: verify: The prover cannot establish an assertion (Postcondition: /tt/TestJava.java:4:) in method m1",5
-                ,"/tt/TestJava.java:4: verify: Associated declaration: /tt/TestJava.java:15:",7
+                // z3 reports these in this order; cvc5 in the reverse order
+                ,anyorder(
+                  seq("/tt/TestJava.java:15: verify: The prover cannot establish an assertion (Postcondition: /tt/TestJava.java:12:) in method m1",5
+                     ,"/tt/TestJava.java:12: verify: Associated declaration: /tt/TestJava.java:15:",10)
+                  ,seq("/tt/TestJava.java:15: verify: The prover cannot establish an assertion (Postcondition: /tt/TestJava.java:9:) in method m1",5
+                     ,"/tt/TestJava.java:9: verify: Associated declaration: /tt/TestJava.java:15:",10)
+                  ,seq("/tt/TestJava.java:15: verify: The prover cannot establish an assertion (Postcondition: /tt/TestJava.java:4:) in method m1",5
+                     ,"/tt/TestJava.java:4: verify: Associated declaration: /tt/TestJava.java:15:",7)
+                )
                 );
         Assert.assertEquals("Mismatched error output","",errorOutput());
         String trace = null;

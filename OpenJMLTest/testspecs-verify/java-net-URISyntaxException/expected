@@ -1,0 +1,12 @@
+Proving methods in java.net.URISyntaxException
+Skipping proof of java.net.URISyntaxException.URISyntaxException(String,String,int) (Skipping java.net.URISyntaxException.URISyntaxException because it matches the exclusion URISyntaxException)
+Skipping proof of java.net.URISyntaxException.URISyntaxException(String,String) (Skipping java.net.URISyntaxException.URISyntaxException because it matches the exclusion URISyntaxException)
+Starting proof of java.net.URISyntaxException.getInput() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.URISyntaxException.getInput() with prover !!!! - no warnings
+Skipping proof of java.net.URISyntaxException.getReason() (Skipping java.net.URISyntaxException.getReason because it matches the exclusion getReason)
+Starting proof of java.net.URISyntaxException.getIndex() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.URISyntaxException.getIndex() with prover !!!! - no warnings
+Skipping proof of java.net.URISyntaxException.getMessage() (Skipping java.net.URISyntaxException.getMessage because it matches the exclusion getMessage)
+Completed proving methods in java.net.URISyntaxException

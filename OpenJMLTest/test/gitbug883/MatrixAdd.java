@@ -14,13 +14,11 @@ public class MatrixAdd {
         // @ assert \forall int m; 0 <= m < 2; \forall int n; 0 <= n < 2; a[m][n] == \pre(a[m][n]) && b[m][n] ==  \pre(b[m][n]); // FIXME - no trouble proving this
 
         //@ maintaining 0 <= i <= 2;
-        //@ maintaining \forall int m; 0 <= m < 2; \forall int n; 0 <= n < 2; a[m][n] == \pre(a[m][n]) && b[m][n] == \pre(b[m][n]); // FIXME - not sure why this is needed
         //@ maintaining \forall int m; 0 <= m < i; \forall int n; 0 <= n < 2; c[m][n] == a[m][n] + b[m][n];
         //@ loop_writes i, c[*][*];
         //@ decreases 2 - i;
         for (int i = 0; i < 2; i++) {
             //@ maintaining 0 <= j <= 2;
-            //@ maintaining \forall int m; 0 <= m < 2; \forall int n; 0 <= n < 2; a[m][n] == \pre(a[m][n]) && b[m][n] == \pre(b[m][n]); // FIXME - not sure why this is needed
             //@ maintaining \forall int m; 0 <= m < i; \forall int n; 0 <= n < 2; c[m][n] == a[m][n] + b[m][n];
             //@ maintaining \forall int k; 0 <= k < j; c[i][k] == a[i][k] + b[i][k];
             //@ loop_writes j, c[i][*];

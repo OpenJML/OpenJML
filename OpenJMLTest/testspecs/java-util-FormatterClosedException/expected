@@ -1,5 +1,0 @@
-Proving methods in TestFormatterClosedException
-Starting proof of TestFormatterClosedException.construct() with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of TestFormatterClosedException.construct() with prover !!!! - no warnings
-Completed proving methods in TestFormatterClosedException

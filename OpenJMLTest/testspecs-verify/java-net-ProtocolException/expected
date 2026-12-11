@@ -1,0 +1,8 @@
+Proving methods in java.net.ProtocolException
+Starting proof of java.net.ProtocolException.ProtocolException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.ProtocolException.ProtocolException(String) with prover !!!! - no warnings
+Starting proof of java.net.ProtocolException.ProtocolException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.ProtocolException.ProtocolException() with prover !!!! - no warnings
+Completed proving methods in java.net.ProtocolException

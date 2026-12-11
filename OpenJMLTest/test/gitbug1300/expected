@@ -1,0 +1,95 @@
+Proving methods in Clinit
+Starting proof of Clinit.Clinit() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Clinit.Clinit() with prover !!!! - no warnings
+Starting proof of Clinit.sget() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Clinit.sget() with prover !!!! - no warnings
+Starting proof of Clinit.<clinit>() with prover !!!!
+test/gitbug1300/Clinit.java:16: verify: The prover cannot establish an assertion (Assert) in method <clinit>
+        //@ assert k == j; // ERROR - false at run time
+            ^
+Completed proof of Clinit.<clinit>() with prover !!!! - with warnings
+Completed proving methods in Clinit
+Proving methods in Ctor
+Starting proof of Ctor.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Ctor.get() with prover !!!! - no warnings
+Starting proof of Ctor.getE() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Ctor.getE() with prover !!!! - no warnings
+Starting proof of Ctor.Ctor() with prover !!!!
+test/gitbug1300/Ctor.java:22: verify: The prover cannot establish an assertion (Assert) in method Ctor
+        //@ assert a == b; // ERROR - false at run time
+            ^
+Completed proof of Ctor.Ctor() with prover !!!! - with warnings
+Starting proof of Ctor.Ctor(int) with prover !!!!
+test/gitbug1300/Ctor.java:30: verify: The prover cannot establish an assertion (Assert) in method Ctor
+        //@ assert false; // ERROR - the path must not be infeasible
+            ^
+Completed proof of Ctor.Ctor(int) with prover !!!! - with warnings
+Starting proof of Ctor.Ctor(boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Ctor.Ctor(boolean) with prover !!!! - no warnings
+Starting proof of Ctor.client(Ctor) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Ctor.client(Ctor) with prover !!!! - no warnings
+Completed proving methods in Ctor
+Proving methods in NoState
+Starting proof of NoState.sfun() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of NoState.sfun() with prover !!!! - no warnings
+Starting proof of NoState.NoState() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of NoState.NoState() with prover !!!! - no warnings
+Starting proof of NoState.sfun2() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of NoState.sfun2() with prover !!!! - no warnings
+Starting proof of NoState.client() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of NoState.client() with prover !!!! - no warnings
+Starting proof of NoState.<clinit>() with prover !!!!
+test/gitbug1300/NoState.java:16: verify: The prover cannot establish an assertion (Assert) in method <clinit>
+        //@ assert k == j; // ERROR - false at run time
+            ^
+Completed proof of NoState.<clinit>() with prover !!!! - with warnings
+Completed proving methods in NoState
+Proving methods in Prim
+Starting proof of Prim.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Prim.get() with prover !!!! - no warnings
+Starting proof of Prim.Prim() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Prim.Prim() with prover !!!! - no warnings
+Starting proof of Prim.Prim(Object,Prim) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Prim.Prim(Object,Prim) with prover !!!! - no warnings
+Starting proof of Prim.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Prim.<clinit>() with prover !!!! - no warnings
+Completed proving methods in Prim
+Proving methods in Fun
+Starting proof of Fun.Fun() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Fun.Fun() with prover !!!! - no warnings
+Starting proof of Fun.id(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Fun.id(int) with prover !!!! - no warnings
+Completed proving methods in Fun
+4 verification failures

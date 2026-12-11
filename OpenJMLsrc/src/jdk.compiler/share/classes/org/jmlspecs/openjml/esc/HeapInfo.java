@@ -1,8 +1,7 @@
 package org.jmlspecs.openjml.esc;
 
-import java.util.Set;
-import java.util.HashSet;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import com.sun.tools.javac.code.Symbol;
 import com.sun.tools.javac.util.Name;
@@ -39,7 +38,7 @@ public class HeapInfo {
     public HeapInfo(int heapID, HeapInfo previousHeap, Name label) {
         this.heapID = heapID;
         this.label = label;
-        if (previousHeap != null) this.previousHeaps.add(previousHeap);
+        if (previousHeap != null) this.previousHeaps.put(previousHeap, null);
     }
     
     /** A unique (within the translation of a given method) identifying ID for the heap */
@@ -47,9 +46,6 @@ public class HeapInfo {
     
     /** The label just before the state change (in which the havocs are to be evaluated), if any */
     public Name label;
-    
-    /** The precondition under which the location set in 'havocs' is well-defined */
-    public JCTree.JCExpression condition = null;
     
     /** The differences between this heap and its predecessor */
     // havocs might be: JCIdent, JCFieldAccess, JCArrayAccess, Loop specs, method call
@@ -60,13 +56,14 @@ public class HeapInfo {
      */
     public JCTree.JCBlock methodAxiomsBlock;
     
-    /** The collection of immediate predecessor heaps to this one. Usually one, but more than one for if, switch, and try
-     * control flows.
+    /** The immediate predecessor heaps of this one, each mapped to the branch condition under which control comes
+     * from it (null if unconditional). Usually one, but more than one for if, switch, and try control flows.
+     * The condition belongs to the link, not to the predecessor, which may also precede other heaps (#1158).
      */
-    public Set<HeapInfo> previousHeaps = new HashSet<>();
+    public Map<HeapInfo, JCTree.JCExpression> previousHeaps = new LinkedHashMap<>();
     
     /** Detail of the HeapInfo, just used for debugging */
     public String toString() { // FIXME - perhaps we just want the previous heap IDs?
-        return ("HeapInfo[id=" + heapID + " [" + Utils.join(",",previousHeaps) +"]");
+        return ("HeapInfo[id=" + heapID + " [" + Utils.join(",",previousHeaps.keySet()) +"]");
     }
 }

@@ -1,0 +1,14 @@
+Proving methods in java.net.SocketException
+Starting proof of java.net.SocketException.SocketException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.SocketException.SocketException(String) with prover !!!! - no warnings
+Starting proof of java.net.SocketException.SocketException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.SocketException.SocketException() with prover !!!! - no warnings
+Starting proof of java.net.SocketException.SocketException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.SocketException.SocketException(String,Throwable) with prover !!!! - no warnings
+Starting proof of java.net.SocketException.SocketException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.SocketException.SocketException(Throwable) with prover !!!! - no warnings
+Completed proving methods in java.net.SocketException

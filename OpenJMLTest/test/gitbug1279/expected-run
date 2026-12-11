@@ -1,0 +1,28 @@
+OUT:
+find 1 -1 -1
+count 2
+checked 3
+checked threw
+test/gitbug1279/Exits.java:49: verify: JML returns, breaks or continues condition is false
+                if (a[k] == x) return k;
+                               ^
+test/gitbug1279/Exits.java:44: verify: Associated declaration: test/gitbug1279/Exits.java:49:
+            //@   returns \result == 0;
+                  ^
+test/gitbug1279/Exits.java:50: verify: JML returns, breaks or continues condition is false
+                if (a[k] < 0) break;
+                              ^
+test/gitbug1279/Exits.java:45: verify: Associated declaration: test/gitbug1279/Exits.java:50:
+            //@   breaks a[k] > 0;
+                  ^
+findWrong 1 -1
+test/gitbug1279/Exits.java:60: verify: JML signals condition is false
+        //@ refining
+            ^
+test/gitbug1279/Exits.java:61: verify: Associated declaration: test/gitbug1279/Exits.java:60:
+        //@   throws (IllegalArgumentException e) i > 0;
+              ^
+checkedWrong threw
+END
+
+ERR:

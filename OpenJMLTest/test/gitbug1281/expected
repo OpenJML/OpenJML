@@ -1,0 +1,92 @@
+test/gitbug1281/Flags.java:7: warning: A non-spec_pure method is being called where it is not permitted: Flags.notPast()
+    //@ ensures \result == !notPast();
+                                   ^
+test/gitbug1281/Flags.java:11: warning: A non-spec_pure method is being called where it is not permitted: Flags.past()
+    //@ ensures \result == !past();
+                                ^
+test/gitbug1281/Flags.java:16: warning: A non-spec_pure method is being called where it is not permitted: Flags.past()
+        //@ assert past();
+                       ^
+test/gitbug1281/Flags.java:17: warning: A non-spec_pure method is being called where it is not permitted: Flags.notPast()
+        //@ assert !notPast();
+                           ^
+test/gitbug1281/Seq.java:7: warning: A non-spec_pure method is being called where it is not permitted: Seq.pastEnd()
+    //@ requires !pastEnd();
+                         ^
+test/gitbug1281/Seq.java:12: warning: A non-spec_pure method is being called where it is not permitted: Seq.pos()
+    //@ ensures \result == (pos() > len);
+                               ^
+test/gitbug1281/Seq.java:17: warning: A non-spec_pure method is being called where it is not permitted: Seq.pastEnd()
+        //@ assert !pastEnd();
+                           ^
+Proving methods in Flags
+Starting proof of Flags.Flags() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Flags.Flags() with prover !!!! - no warnings
+Starting proof of Flags.past() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Flags.past() with prover !!!! - no warnings
+Starting proof of Flags.notPast() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Flags.notPast() with prover !!!! - no warnings
+Starting proof of Flags.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Flags.m() with prover !!!! - no warnings
+Completed proving methods in Flags
+Proving methods in Seq
+Starting proof of Seq.Seq() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Seq.Seq() with prover !!!! - no warnings
+Starting proof of Seq.pos() with prover !!!!
+test/gitbug1281/Seq.java:12: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1281/Seq.java:9:) in method pos
+    //@ ensures \result == (pos() > len);
+                               ^
+Note: Call stack
+  test/gitbug1281/Seq.java:12: Seq.pos
+  test/gitbug1281/Seq.java:7: Seq.pastEnd
+test/gitbug1281/Seq.java:9: verify: Associated declaration: test/gitbug1281/Seq.java:12:
+    public /*@ pure @*/ Integer pos() { return p; }
+                                ^
+test/gitbug1281/Seq.java:9: verify: Associated method exit
+    public /*@ pure @*/ Integer pos() { return p; }
+                                                   ^
+test/gitbug1281/Seq.java:7: verify: Precondition conjunct is false: !pastEnd()
+    //@ requires !pastEnd();
+                 ^
+Completed proof of Seq.pos() with prover !!!! - with warnings
+Starting proof of Seq.pastEnd() with prover !!!!
+test/gitbug1281/Seq.java:12: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1281/Seq.java:9:) in method pastEnd
+    //@ ensures \result == (pos() > len);
+                               ^
+test/gitbug1281/Seq.java:9: verify: Associated declaration: test/gitbug1281/Seq.java:12:
+    public /*@ pure @*/ Integer pos() { return p; }
+                                ^
+test/gitbug1281/Seq.java:7: verify: Precondition conjunct is false: !pastEnd()
+    //@ requires !pastEnd();
+                 ^
+Completed proof of Seq.pastEnd() with prover !!!! - with warnings
+Starting proof of Seq.m() with prover !!!!
+test/gitbug1281/Seq.java:12: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1281/Seq.java:9:) in method m
+    //@ ensures \result == (pos() > len);
+                               ^
+Note: Call stack
+  test/gitbug1281/Seq.java:12: Seq.pos
+  test/gitbug1281/Seq.java:17: Seq.pastEnd
+test/gitbug1281/Seq.java:9: verify: Associated declaration: test/gitbug1281/Seq.java:12:
+    public /*@ pure @*/ Integer pos() { return p; }
+                                ^
+test/gitbug1281/Seq.java:18: verify: Associated method exit
+    }
+     ^
+test/gitbug1281/Seq.java:7: verify: Precondition conjunct is false: !pastEnd()
+    //@ requires !pastEnd();
+                 ^
+Completed proof of Seq.m() with prover !!!! - with warnings
+Completed proving methods in Seq
+7 warnings
+11 verification failures

@@ -266,13 +266,12 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     /** Cached value of the @NullableByDefault annotation symbol */
     public ClassSymbol nullablebydefaultAnnotationSymbol = null;
 
-    // Unfortunately we cannot increase the number of primitive
-    // type tags without modifying the TypeInfo file.  These
-    // type tags are out of range, so we cannot use the usual
-    // initType call to initialize them.
-    // FIXME - may need to revisit this for boxing and unboxing
-    public Type Lock;// = new Type(1003,null);
-    public Type LockSet;// = new Type(1004,null);
+    /** The type of \lockset, \set<Object> (#117) */
+    public Type locksetType() {
+        var sym = org.jmlspecs.openjml.ext.JmlPrimitiveTypes.setTypeKind.getSymbol(context);
+        return new Type.ClassType(Type.noType, List.<Type>of(syms.objectType), sym);
+    }
+
     public Type JMLValuesType;
     public Type JMLIterType;
     public Type JMLSetType;
@@ -378,8 +377,6 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         JMLIntArrayLike = createClass(Strings.jmlSpecsPackage + ".IJmlIntArrayLike").type;
         JMLPrimitive = createClass(Strings.jmlSpecsPackage + ".IJmlPrimitiveType").type;
         JMLIterType = createClass("java.util.Iterator").type;
-        Lock = syms.objectType;
-        LockSet = JMLSetType;
         trueLit = makeLit(syms.booleanType,1);
         falseLit = makeLit(syms.booleanType,0);
         nullLit = makeLit(syms.botType,null);
@@ -1925,19 +1922,8 @@ public class JmlAttr extends Attr implements IJmlVisitor {
 
             
             // Check rules about no_state
+            // (reads clauses of no_state methods are checked in visitJmlMethodClauseStoreRef)
             JmlToken t = utils.findModifier(mods,NO_STATE);
-            // FIXME - check that all specs are 'reads \nothing'
-//            if (a != null && !utils.isJMLStatic(msym)) {
-//                if (msym.owner instanceof ClassSymbol owner && !isImmutable(owner)) {
-//                    utils.error(a,"jml.no_state.must.have.immutable",msym.name);
-//                }
-//            }
-//            a=utils.findMod(mods,modToAnnotationSymbol.get(FUNCTION));
-//            if (a != null && !utils.isJMLStatic(msym)) {
-//                if (msym.owner instanceof ClassSymbol owner && !isImmutable(owner)) {
-//                    utils.error(a,"jml.no_state.must.have.immutable",msym.name);
-//                }
-//            }
             
             // Check rules about helper
             if ( (t = utils.findModifier(mods,HELPER)) != null  &&
@@ -2649,8 +2635,10 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 // If inlined, do not add any clauses
                 defaultClause = null;
             } else {
+                // A no_state method reads only final locations, which need no reads entry (#1300)
+                var kind = pure != null && pure.jmlclausekind == NO_STATE ? nothingKind : everythingKind;
                 defaultClause = jmlMaker.JmlMethodClauseStoreRef(accessibleID, accessibleClauseKind,
-                        List.<JCExpression>of(jmlMaker.JmlSingleton(everythingKind).setType(JmlPrimitiveTypes.locsetTypeKind.getType(context))));
+                        List.<JCExpression>of(jmlMaker.JmlSingleton(kind).setType(JmlPrimitiveTypes.locsetTypeKind.getType(context))));
             }
             if (defaultClause != null) {
                 defaultClause.sourcefile = log.currentSourceFile();
@@ -4364,6 +4352,17 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             attribExpr(e, env, Type.noType);
             if (!isRefining && e instanceof JCIdent) checkIfParameter((JCIdent)e);
             if (e instanceof JCArrayAccess aa) checkIndexedStoreRef(aa);
+            if (jmlenv.currentClauseKind == accessibleClauseKind && currentMethodPurity != null
+                    && currentMethodPurity.jmlclausekind == NO_STATE) {
+                // A no_state method reads only final locations: fields and array elements are checked as they
+                // are attributed; anything else (\everything, wildcards) is an error (#1300)
+                boolean ok = (e instanceof JmlSingleton k && k.kind == nothingKind)
+                        || (e instanceof JmlStoreRefKeyword k2 && k2.kind == nothingKind)
+                        || (e instanceof JCIdent id && id.sym instanceof VarSymbol)
+                        || (e instanceof JCFieldAccess fa && fa.sym instanceof VarSymbol)
+                        || e instanceof JCArrayAccess;
+                if (!ok) utils.error(e, "jml.no_state.reads", e.toString());
+            }
             if (jmlenv.currentClauseKind == assignableClauseKind) {
                 if (e instanceof JCFieldAccess fa  && fa.selected.type.tsym instanceof ClassSymbol cs) {
                     if (isImmutable(cs)) {
@@ -4988,7 +4987,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 Env<AttrContext> localEnv = localEnv(env,tree);
             	attribStat(tree.statementSpecs,localEnv);
             	checkBlockExitClauses(tree.statementSpecs);
-            	if (utils.rac) utils.notImplemented(tree.statementSpecs, "refining statement specification"); // cf. #867
+            	if ((utils.esc || utils.rac) && inLambda(env)) utils.notImplemented(tree.statementSpecs, "refining statement specification in a lambda expression"); // cf. #1285
             }
             checkNoYieldExit(tree);
         } finally {
@@ -5006,19 +5005,20 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     
     /** Checks the returns, throws (signals), breaks and continues clauses of a refining specification (cf. #867):
      * normal_behavior allows none of them, exceptional_behavior only throws; at most one returns and one throws clause per case, and one breaks and one continues
-     * clause per target. Under ESC, reports these clauses as not implemented. */
+     * clause per target. */
     protected void checkBlockExitClauses(JmlMethodSpecs specs) {
-        for (JmlSpecificationCase c: specs.cases) checkBlockExitClauses(c.clauses, c.token, new java.util.HashMap<>());
+        for (JmlSpecificationCase c: specs.cases) checkBlockExitClauses(c.clauses, c.token, new java.util.HashMap<>(), false);
     }
     
     // 'behavior' is the case's behavior keyword (null if lightweight);
     // 'seen' maps a clause kind (with its target, for breaks and continues) to the first such clause on this path
-    private void checkBlockExitClauses(List<JmlMethodClause> clauses, IJmlClauseKind behavior, java.util.Map<Object,JmlMethodClause> seen) {
+    // 'nested' is true inside a {| |} group, whose exit clauses ESC does not yet use
+    private void checkBlockExitClauses(List<JmlMethodClause> clauses, IJmlClauseKind behavior, java.util.Map<Object,JmlMethodClause> seen, boolean nested) {
         for (JmlMethodClause cl: clauses) {
             var kind = cl.clauseKind;
             if (cl instanceof JmlMethodClauseGroup g) {
                 for (JmlSpecificationCase c: g.cases) {
-                    checkBlockExitClauses(c.clauses, behavior, new java.util.HashMap<>(seen)); // nested cases have no keyword of their own
+                    checkBlockExitClauses(c.clauses, behavior, new java.util.HashMap<>(seen), true); // nested cases have no keyword of their own
                 }
                 continue;
             }
@@ -5028,7 +5028,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             } else if (kind == breaksClauseKind || kind == continuesClauseKind) {
                 var target = ((JmlMethodClauseExpr)cl).target;
                 if (target == null) continue; // error already reported
-                key = java.util.List.of(kind, target);
+                key = java.util.List.of(kind, BlockExitClauseType.exitTarget(target)); // break L and break exit the same loop
             } else {
                 continue;
             }
@@ -5038,12 +5038,22 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 utils.error(cl, "jml.message", "A " + cl.keyword + " clause is not permitted in a " + behavior.keyword() + " specification case");
                 continue;
             }
-            if (utils.esc) utils.notImplemented(cl, cl.keyword + " clause in a refining specification");
+            if (nested && utils.esc) utils.notImplemented(cl, cl.keyword + " clause in a nested refining specification case");
             if (seen.putIfAbsent(key, cl) != null) {
                 utils.error(cl, "jml.message", "A refining specification case may have at most one " + cl.keyword + " clause"
                         + (key instanceof java.util.List ? " for each target" : ""));
             }
         }
+    }
+    
+    /** Whether 'env' is inside a lambda expression, within the current method */
+    protected boolean inLambda(Env<AttrContext> env) {
+        for (Env<AttrContext> e = env; e != null; e = e.next) {
+            var tag = e.tree.getTag();
+            if (tag == JCTree.Tag.LAMBDA) return true;
+            if (tag == JCTree.Tag.METHODDEF || tag == JCTree.Tag.CLASSDEF) return false;
+        }
+        return false;
     }
     
     /** A yield that leaves a refining statement is not supported (#1182). */
@@ -6339,14 +6349,10 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         	utils.unexpectedException(e, "JmlAttr.visitIdent: " + tree);
         } finally {
             if (currentMethodPurity != null && currentMethodPurity.jmlclausekind == NO_STATE) {
-                if (tree.sym instanceof VarSymbol && tree.sym.owner instanceof TypeSymbol && !jmltypes.isJmlType(tree.sym.owner.type)) {
-                    if (tree.sym.isStatic() && tree.sym.isFinal()) {
-                        // OK
-                    } else if (tree.name == names._this && jmltypes.isJmlType(tree.type)) {
-                        // OK -- we can use 'this' in JML primitive types like \bigint
-                    } else {
-                        utils.error(tree, "jml.message", "A no_state method may not read class fields: " + tree.name);
-                    }
+                // Final locations, including 'this', are not heap (#896, #1300)
+                if (tree.sym instanceof VarSymbol && tree.sym.owner instanceof TypeSymbol && !jmltypes.isJmlType(tree.sym.owner.type)
+                        && !tree.sym.isFinal() && tree.name != names._this && tree.name != names._super) {
+                    utils.error(tree, "jml.no_state.field", tree.name);
                 }
             }
 
@@ -6519,6 +6525,10 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             super.visitIndexed(tree);
         }
         Type saved = result;
+        if (currentMethodPurity != null && currentMethodPurity.jmlclausekind == NO_STATE
+                && tree.indexed.type instanceof Type.ArrayType) {
+            utils.error(tree, "jml.no_state.array.element", tree.toString()); // array elements are never final (#1300)
+        }
         if (tree.indexed instanceof JCIdent && ((JCIdent)tree.indexed).sym instanceof VarSymbol) {
             checkSecretReadable(tree.pos(),(VarSymbol)((JCIdent)tree.indexed).sym);
         } else if (tree.indexed instanceof JCFieldAccess && ((JCFieldAccess)tree.indexed).sym instanceof VarSymbol) {
@@ -6834,12 +6844,10 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         }
         
         if (currentMethodPurity != null && currentMethodPurity.jmlclausekind == NO_STATE) {
-            if (tree.sym instanceof VarSymbol && tree.sym.owner instanceof TypeSymbol && !jmltypes.isJmlType(tree.sym.owner.type)) {
-                if (tree.sym.isStatic() && tree.sym.isFinal()) {
-                    // OK
-                } else {
-                    utils.error(tree, "jml.message", "A no_state method may not read class fields: " + tree);
-                }
+            // Final fields, including an array's length, are not heap; the receiver is checked on its own (#1300)
+            if (tree.sym instanceof VarSymbol && tree.sym.owner instanceof TypeSymbol && !jmltypes.isJmlType(tree.sym.owner.type)
+                    && !tree.sym.isFinal()) {
+                utils.error(tree, "jml.no_state.field", tree.toString());
             }
         }
 
@@ -9047,8 +9055,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             // integral, BigInteger -> \bigint
             var BIGINT = JmlPrimitiveTypes.bigintTypeKind.getType(context);
             if (resultInfo.pt.tsym == BIGINT.tsym) {
-                if (jmltypes.isAnyIntegral(found)) return resultInfo.pt;
-                if (found.toString().contains("BigInteger")) return resultInfo.pt; /// FIXME
+                if (jmltypes.isAnyIntegral(found)) return resultInfo.pt; // includes BigInteger
                 if (tree instanceof JCConditional cc) {
                     if (jmltypes.isAnyIntegral(cc.truepart.type) && jmltypes.isAnyIntegral(cc.falsepart.type)) return resultInfo.pt;
                 }
@@ -9058,7 +9065,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             var REAL = JmlPrimitiveTypes.realTypeKind.getType(context);
             if (resultInfo.pt.tsym == REAL.tsym) {
                 if (jmltypes.isNumeric(jmltypes.unboxedTypeOrType(found))) return resultInfo.pt;
-                if (found.toString().contains("BigInteger")) return resultInfo.pt; /// FIXME
+                if (found.tsym == syms.bigIntegerType.tsym) return resultInfo.pt;
                 if (tree instanceof JCConditional cc) {
                     if (jmltypes.isNumeric(cc.truepart.type) && jmltypes.isNumeric(cc.falsepart.type)) return resultInfo.pt;
                 }

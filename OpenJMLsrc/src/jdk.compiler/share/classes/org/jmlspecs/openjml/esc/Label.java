@@ -187,6 +187,9 @@ public class Label {
     /** Used for assert statements generated from exceptional postcondition checks */
     /*@ non_null*/ public final static Label SIGNALS = new Label("ExceptionalPostcondition");
     
+    /** Used for assert statements generated from returns, breaks and continues clauses of refining statements */
+    /*@ non_null*/ public final static Label ABRUPT_POSTCONDITION = new Label("AbruptPostcondition");
+    
     /** Used for assert statements generated from signals_only checks */
     /*@ non_null*/ public final static Label SIGNALS_ONLY = new Label("ExceptionList");
     
@@ -249,6 +252,9 @@ public class Label {
     
     /** Used for assert statements generated from non-null checks when unboxing */
     /*@ non_null*/ public final static Label UNDEFINED_NULL_UNBOX = new Label("UndefinedNullUnbox");
+
+    /** Used for the check that the operands of a lock-order operator (<#, <#=) are not null (#117) */
+    /*@ non_null*/ public final static Label UNDEFINED_NULL_LOCK_ORDER = new Label("UndefinedNullLockOrder");
     
     /** Used to designate a possible exception because of a potential negative size */
     /*@ non_null*/ public final static Label POSSIBLY_NEGATIVESIZE = new Label("PossiblyNegativeSize");

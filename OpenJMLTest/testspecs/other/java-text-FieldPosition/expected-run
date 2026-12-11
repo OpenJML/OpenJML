@@ -1,0 +1,28 @@
+OUT:
+testspecs/other/java-text-FieldPosition/TestFieldPosition.java:47: verify: JML assertion is false
+        //@ check !(p.getField() == 3 && p.getFieldAttribute() == null);
+            ^
+testspecs/other/java-text-FieldPosition/TestFieldPosition.java:48: verify: JML assertion is false
+        //@ check !(p.getBeginIndex() == 0 && p.getEndIndex() == 0);
+            ^
+testspecs/other/java-text-FieldPosition/TestFieldPosition.java:50: verify: JML assertion is false
+        //@ check !(q.getField() == 5 && q.getFieldAttribute() == null);
+            ^
+testspecs/other/java-text-FieldPosition/TestFieldPosition.java:57: verify: JML assertion is false
+        //@ check !(p.getBeginIndex() == 4 && p.getEndIndex() == 9 && p.getField() == 1);
+            ^
+testspecs/other/java-text-FieldPosition/TestFieldPosition.java:64: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/other/java-text-FieldPosition/TestFieldPosition.java:65: verify: JML assertion is false
+        //@ check !(p.hashCode() == (2 << 24));
+            ^
+testspecs/other/java-text-FieldPosition/TestFieldPosition.java:68: verify: JML assertion is false
+        //@ check e;
+            ^
+testspecs/other/java-text-FieldPosition/TestFieldPosition.java:70: verify: JML assertion is false
+        //@ check e;
+            ^
+DONE
+
+ERR:

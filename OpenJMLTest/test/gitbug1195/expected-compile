@@ -1,0 +1,31 @@
+test/gitbug1195/A.java:10: warning: JML model field does not have a representation: m
+    //@ model public int m;          // no represents clause
+                         ^
+test/gitbug1195/A.java:11: warning: JML model field does not have a representation: sm
+    //@ static model public int sm;  // no represents clause
+                                ^
+test/gitbug1195/A.java:5: warning: JML ignoring statement because ghost variable sg is initialized from a model field that does not have a representation: A.sm
+        //@ check A.sg == 0; // skipped
+                   ^
+test/gitbug1195/A.java:14: warning: JML ignoring statement because model field does not have a representation: A.m
+    //@ ghost public int g = m;
+                             ^
+test/gitbug1195/A.java:15: warning: JML ignoring statement because model field does not have a representation: A.m
+    //@ ghost public int h = m + 1;
+                             ^
+test/gitbug1195/A.java:16: warning: JML ignoring statement because model field does not have a representation: A.sm
+    //@ static ghost public int sg = sm;
+                                     ^
+test/gitbug1195/A.java:19: warning: JML ignoring statement because ghost variable h is initialized from a model field that does not have a representation: A.m
+    //@ ensures h == 1; // skipped
+                ^
+test/gitbug1195/A.java:24: warning: JML ignoring statement because ghost variable h is initialized from a model field that does not have a representation: A.m
+        //@ check a.h == 1; // skipped
+                   ^
+test/gitbug1195/A.java:25: warning: JML ignoring statement because model field does not have a representation: A.m
+        //@ ghost int k = a.m;
+                           ^
+test/gitbug1195/A.java:26: warning: JML ignoring statement because ghost variable k is initialized from a model field that does not have a representation: A.m
+        //@ check k == 0; // skipped
+                  ^
+10 warnings
