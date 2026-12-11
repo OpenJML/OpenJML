@@ -1,7 +1,12 @@
 Proving methods in I
 Starting proof of I.m(int) with prover !!!!
-Feasibility check - end of preconditions : OK
-Completed proof of I.m(int) with prover !!!! - no warnings
+test/gitbug980c/I.java:5: verify: The prover cannot establish an assertion (UndefinedDivideByZero) in method m
+    //@ ensures \result == 10 / n;
+                              ^
+test/gitbug980c/I.java:7: verify: Associated method exit
+    public int m(int n);
+                        ^
+Completed proof of I.m(int) with prover !!!! - with warnings
 Completed proving methods in I
 Proving methods in S
 Starting proof of S.S() with prover !!!!
@@ -17,4 +22,4 @@ test/gitbug980c/S.java:2: verify: Associated method exit
                           ^
 Completed proof of S.m(int) with prover !!!! - with warnings
 Completed proving methods in S
-2 verification failures
+4 verification failures

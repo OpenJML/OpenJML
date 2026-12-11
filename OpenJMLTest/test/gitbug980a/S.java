@@ -7,7 +7,7 @@
 public abstract class S {
     //@ public model \seq<Integer> s;
     //@ public model \map<Integer,Integer> mp;
-    private final int[] a = new int[10]; //@ in s; //@ maps a[*] \into s;
+    private int[] a = new int[10]; //@ in s; //@ maps a[*] \into s;
     //@ private invariant a.length == 10;
     public int x;
 

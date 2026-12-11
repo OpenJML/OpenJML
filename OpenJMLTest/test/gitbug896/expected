@@ -1,0 +1,237 @@
+Proving methods in Check
+Starting proof of Check.Check() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Check.Check() with prover !!!! - no warnings
+Starting proof of Check.ok() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Check.ok() with prover !!!! - no warnings
+Starting proof of Check.badRequires() with prover !!!!
+test/gitbug896/Check.java:18: verify: The prover cannot establish an assertion (Accessible: test/gitbug896/Check.java:19:) in method badRequires: flag
+    //@   requires flag;
+                   ^
+test/gitbug896/Check.java:19: verify: Associated declaration: test/gitbug896/Check.java:18:
+    //@   reads x;
+          ^
+Completed proof of Check.badRequires() with prover !!!! - with warnings
+Starting proof of Check.badEnsures() with prover !!!!
+test/gitbug896/Check.java:26: verify: The prover cannot establish an assertion (Accessible: test/gitbug896/Check.java:25:) in method badEnsures: y
+    //@   ensures \result == x && y >= 0;
+                                  ^
+test/gitbug896/Check.java:25: verify: Associated declaration: test/gitbug896/Check.java:26:
+    //@   reads x;
+          ^
+test/gitbug896/Check.java:28: verify: Associated method exit
+    public int badEnsures() { return x; }
+                              ^
+Completed proof of Check.badEnsures() with prover !!!! - with warnings
+Starting proof of Check.perCase() with prover !!!!
+test/gitbug896/Check.java:36: verify: The prover cannot establish an assertion (Accessible: test/gitbug896/Check.java:37:) in method perCase: flag
+    //@   requires !flag;
+                    ^
+test/gitbug896/Check.java:37: verify: Associated declaration: test/gitbug896/Check.java:36:
+    //@   reads y;
+          ^
+Completed proof of Check.perCase() with prover !!!! - with warnings
+Starting proof of Check.formals(int,Check) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Check.formals(int,Check) with prover !!!! - no warnings
+Starting proof of Check.noReads() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Check.noReads() with prover !!!! - no warnings
+Starting proof of Check.abs() with prover !!!!
+test/gitbug896/Check.java:60: verify: The prover cannot establish an assertion (Accessible: test/gitbug896/Check.java:59:) in method abs: y
+    //@   ensures \result == y;
+                             ^
+test/gitbug896/Check.java:59: verify: Associated declaration: test/gitbug896/Check.java:60:
+    //@   reads x;
+          ^
+test/gitbug896/Check.java:62: verify: Associated method exit
+    public abstract int abs();
+                              ^
+Completed proof of Check.abs() with prover !!!! - with warnings
+Starting proof of Check.absNull(@Nullable Check) with prover !!!!
+test/gitbug896/Check.java:66: verify: The prover cannot establish an assertion (UndefinedNullDeReference) in method absNull
+    //@   ensures \result == o.x;
+                              ^
+test/gitbug896/Check.java:68: verify: Associated method exit
+    public abstract int absNull(/*@ nullable */ Check o);
+                                                         ^
+Completed proof of Check.absNull(@Nullable Check) with prover !!!! - with warnings
+Starting proof of Check.absOk(@Nullable Check) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Check.absOk(@Nullable Check) with prover !!!! - no warnings
+Starting proof of Check.isFlag() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Check.isFlag() with prover !!!! - no warnings
+Starting proof of Check.badCall() with prover !!!!
+test/gitbug896/Check.java:86: verify: The prover cannot establish an assertion (Accessible: test/gitbug896/Check.java:87:) in method badCall: flag
+    //@   requires isFlag();
+                         ^
+test/gitbug896/Check.java:87: verify: Associated declaration: test/gitbug896/Check.java:86:
+    //@   reads x;
+          ^
+Completed proof of Check.badCall() with prover !!!! - with warnings
+Starting proof of Check.sigNull(@Nullable Check) with prover !!!!
+test/gitbug896/Check.java:94: verify: The prover cannot establish an assertion (UndefinedNullDeReference) in method sigNull
+    //@   signals (RuntimeException e) o.x > 0;
+                                        ^
+test/gitbug896/Check.java:95: verify: Associated method exit
+    public abstract void sigNull(/*@ nullable */ Check o);
+                                                          ^
+Completed proof of Check.sigNull(@Nullable Check) with prover !!!! - with warnings
+Starting proof of Check.sigReads() with prover !!!!
+test/gitbug896/Check.java:101: verify: The prover cannot establish an assertion (Accessible: test/gitbug896/Check.java:99:) in method sigReads: y
+    //@   signals (RuntimeException e) y > 0;
+                                       ^
+test/gitbug896/Check.java:99: verify: Associated declaration: test/gitbug896/Check.java:101:
+    //@   reads x;
+          ^
+test/gitbug896/Check.java:102: verify: Associated method exit
+    public abstract void sigReads();
+                                    ^
+Completed proof of Check.sigReads() with prover !!!! - with warnings
+Starting proof of Check.havocked() with prover !!!!
+test/gitbug896/Check.java:110: verify: The prover cannot establish an assertion (UndefinedNullDeReference) in method havocked
+    //@   ensures x == c.x;
+                        ^
+test/gitbug896/Check.java:111: verify: Associated method exit
+    public abstract void havocked();
+                                    ^
+Completed proof of Check.havocked() with prover !!!! - with warnings
+Starting proof of Check.notHavocked() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Check.notHavocked() with prover !!!! - no warnings
+Completed proving methods in Check
+Proving methods in Ctor
+Starting proof of Ctor.Ctor() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Ctor.Ctor() with prover !!!! - no warnings
+Proving methods in Ctor.M
+Starting proof of Ctor.M.M(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Ctor.M.M(int) with prover !!!! - no warnings
+Starting proof of Ctor.M.M(Ctor.@Nullable M) with prover !!!!
+test/gitbug896/Ctor.java:16: verify: The prover cannot establish an assertion (UndefinedNullDeReference) in method M
+      @       ensures v == o.v;
+                            ^
+test/gitbug896/Ctor.java:17: verify: Associated method exit
+      @     public M(nullable M o);
+                                   ^
+Completed proof of Ctor.M.M(Ctor.@Nullable M) with prover !!!! - with warnings
+Completed proving methods in Ctor.M
+Completed proving methods in Ctor
+Proving methods in Else
+Starting proof of Else.Else() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Else.Else() with prover !!!! - no warnings
+Starting proof of Else.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Else.m() with prover !!!! - no warnings
+Completed proving methods in Else
+Proving methods in Final
+Starting proof of Final.Final() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Final.Final() with prover !!!! - no warnings
+Starting proof of Final.getK() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Final.getK() with prover !!!! - no warnings
+Starting proof of Final.len() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Final.len() with prover !!!! - no warnings
+Starting proof of Final.getX() with prover !!!!
+test/gitbug896/Final.java:17: verify: The prover cannot establish an assertion (Accessible: test/gitbug896/Final.java:15:) in method getX: x
+    public /*@ pure */ int getX() { return x; } // ERROR: x is not final
+                                           ^
+test/gitbug896/Final.java:15: verify: Associated declaration: test/gitbug896/Final.java:17:
+    //@ reads \nothing;
+        ^
+test/gitbug896/Final.java:16: verify: The prover cannot establish an assertion (Accessible: test/gitbug896/Final.java:15:) in method getX: x
+    //@ ensures \result == x;
+                           ^
+test/gitbug896/Final.java:15: verify: Associated declaration: test/gitbug896/Final.java:16:
+    //@ reads \nothing;
+        ^
+test/gitbug896/Final.java:17: verify: Associated method exit
+    public /*@ pure */ int getX() { return x; } // ERROR: x is not final
+                                    ^
+Completed proof of Final.getX() with prover !!!! - with warnings
+Starting proof of Final.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Final.<clinit>() with prover !!!! - no warnings
+Completed proving methods in Final
+Proving methods in Frame
+Starting proof of Frame.Frame() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Frame.Frame() with prover !!!! - no warnings
+Starting proof of Frame.g() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Frame.g() with prover !!!! - no warnings
+Starting proof of Frame.m1() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Frame.m1() with prover !!!! - no warnings
+Starting proof of Frame.m2() with prover !!!!
+test/gitbug896/Frame.java:32: verify: The prover cannot establish an assertion (Assert) in method m2
+        //@ assert g() == a;  // ERROR
+            ^
+Completed proof of Frame.m2() with prover !!!! - with warnings
+Starting proof of Frame.p(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Frame.p(int) with prover !!!! - no warnings
+Starting proof of Frame.m3(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Frame.m3(int) with prover !!!! - no warnings
+Starting proof of Frame.m4(int) with prover !!!!
+test/gitbug896/Frame.java:58: verify: The prover cannot establish an assertion (Assert) in method m4
+        //@ assert p(j) == a;  // ERROR
+            ^
+Completed proof of Frame.m4(int) with prover !!!! - with warnings
+Completed proving methods in Frame
+Proving methods in Length
+Starting proof of Length.Length() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Length.Length() with prover !!!! - no warnings
+Starting proof of Length.len() with prover !!!!
+test/gitbug896/Length.java:8: verify: The prover cannot establish an assertion (Accessible: test/gitbug896/Length.java:6:) in method len: a
+    public /*@ pure */ int len() { return a.length; }
+                                          ^
+test/gitbug896/Length.java:6: verify: Associated declaration: test/gitbug896/Length.java:8:
+    //@ reads \nothing;
+        ^
+test/gitbug896/Length.java:7: verify: The prover cannot establish an assertion (Accessible: test/gitbug896/Length.java:6:) in method len: a
+    //@ ensures \result == a.length;
+                           ^
+test/gitbug896/Length.java:6: verify: Associated declaration: test/gitbug896/Length.java:7:
+    //@ reads \nothing;
+        ^
+test/gitbug896/Length.java:8: verify: Associated method exit
+    public /*@ pure */ int len() { return a.length; }
+                                   ^
+Completed proof of Length.len() with prover !!!! - with warnings
+Starting proof of Length.lenOK() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Length.lenOK() with prover !!!! - no warnings
+Starting proof of Length.flen() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Length.flen() with prover !!!! - no warnings
+Completed proving methods in Length
+35 verification failures
