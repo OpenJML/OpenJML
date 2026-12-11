@@ -1,0 +1,128 @@
+Proving methods in TestLocalDate
+Starting proof of TestLocalDate.constants() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocalDate.constants() with prover !!!! - no warnings
+Starting proof of TestLocalDate.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocalDate.construct() with prover !!!! - no warnings
+Starting proof of TestLocalDate.dayOfYear() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocalDate.dayOfYear() with prover !!!! - no warnings
+Starting proof of TestLocalDate.lengths() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocalDate.lengths() with prover !!!! - no warnings
+Starting proof of TestLocalDate.withers() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocalDate.withers() with prover !!!! - no warnings
+Starting proof of TestLocalDate.years() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocalDate.years() with prover !!!! - no warnings
+Starting proof of TestLocalDate.months() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocalDate.months() with prover !!!! - no warnings
+Starting proof of TestLocalDate.days() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocalDate.days() with prover !!!! - no warnings
+Starting proof of TestLocalDate.epochDays() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocalDate.epochDays() with prover !!!! - no warnings
+Starting proof of TestLocalDate.comparison() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocalDate.comparison() with prover !!!! - no warnings
+Starting proof of TestLocalDate.exceptions() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLocalDate.exceptions() with prover !!!! - no warnings
+Starting proof of TestLocalDate.wrong_constants() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:136: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check LocalDate.MAX.getDayOfMonth() != 31;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check !(LocalDate.EPOCH.getYear() == 1970 && LocalDate.EPOCH.getMonthValue() == 1 && LocalDate.EPOCH.toEpochDay() == 0);
+            ^
+Completed proof of TestLocalDate.wrong_constants() with prover !!!! - with warnings
+Starting proof of TestLocalDate.wrong_construct() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(a.getYear() == 2024 && a.getMonthValue() == 2 && a.getDayOfMonth() == 29);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:142: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(a.getMonth() == Month.FEBRUARY && a.isLeapYear());
+            ^
+Completed proof of TestLocalDate.wrong_construct() with prover !!!! - with warnings
+Starting proof of TestLocalDate.wrong_dayOfYear() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_dayOfYear
+        //@ check !(b.getMonthValue() == 12 && b.getDayOfYear() == 365);
+            ^
+Completed proof of TestLocalDate.wrong_dayOfYear() with prover !!!! - with warnings
+Starting proof of TestLocalDate.wrong_lengths() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_lengths
+        //@ check !(a.lengthOfMonth() == 28 && a.lengthOfYear() == 365 && !a.isLeapYear());
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_lengths
+        //@ check !(b.lengthOfMonth() == 30 && b.lengthOfYear() == 366);
+            ^
+Completed proof of TestLocalDate.wrong_lengths() with prover !!!! - with warnings
+Starting proof of TestLocalDate.wrong_withers() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:160: verify: The prover cannot establish an assertion (Assert) in method wrong_withers
+        //@ check !(b.getMonthValue() == 4 && b.getDayOfMonth() == 30);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:164: verify: The prover cannot establish an assertion (Assert) in method wrong_withers
+        //@ check !(d.getYear() == 2024 && d.getMonthValue() == 3 && d.getDayOfMonth() == 1);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:162: verify: The prover cannot establish an assertion (Assert) in method wrong_withers
+        //@ check !(c.getMonthValue() == 2 && c.getDayOfMonth() == 28);
+            ^
+Completed proof of TestLocalDate.wrong_withers() with prover !!!! - with warnings
+Starting proof of TestLocalDate.wrong_years() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:172: verify: The prover cannot establish an assertion (Assert) in method wrong_years
+        //@ check !(c.getYear() == 2023 && c.getMonthValue() == 2 && c.getDayOfMonth() == 28);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:170: verify: The prover cannot establish an assertion (Assert) in method wrong_years
+        //@ check !(b.getYear() == 2028 && b.getDayOfMonth() == 29);
+            ^
+Completed proof of TestLocalDate.wrong_years() with prover !!!! - with warnings
+Starting proof of TestLocalDate.wrong_months() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:178: verify: The prover cannot establish an assertion (Assert) in method wrong_months
+        //@ check !(b.getYear() == 2024 && b.getMonthValue() == 2 && b.getDayOfMonth() == 29);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:180: verify: The prover cannot establish an assertion (Assert) in method wrong_months
+        //@ check !(c.getYear() == 2022 && c.getMonthValue() == 12 && c.getDayOfMonth() == 31);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_months
+        //@ check !(d.getYear() == 2024 && d.getMonthValue() == 12);
+            ^
+Completed proof of TestLocalDate.wrong_months() with prover !!!! - with warnings
+Starting proof of TestLocalDate.wrong_days() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:188: verify: The prover cannot establish an assertion (Assert) in method wrong_days
+        //@ check !(b.getYear() == 2024 && b.getMonthValue() == 5 && b.getDayOfMonth() == 25);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:190: verify: The prover cannot establish an assertion (Assert) in method wrong_days
+        //@ check !(c.getDayOfMonth() == 1 && c.getMonthValue() == 5);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:192: verify: The prover cannot establish an assertion (Assert) in method wrong_days
+        //@ check !(d.toEpochDay() == a.toEpochDay() + 30);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_days
+        //@ check !(e.toEpochDay() == a.toEpochDay() + 14);
+            ^
+Completed proof of TestLocalDate.wrong_days() with prover !!!! - with warnings
+Starting proof of TestLocalDate.wrong_epochDays() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:199: verify: The prover cannot establish an assertion (Assert) in method wrong_epochDays
+        //@ check a.toEpochDay() != 0;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:202: verify: The prover cannot establish an assertion (Assert) in method wrong_epochDays
+        //@ check LocalDate.EPOCH.getDayOfWeek() != DayOfWeek.THURSDAY;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_epochDays
+        //@ check b.getDayOfWeek() != DayOfWeek.MONDAY;
+            ^
+Completed proof of TestLocalDate.wrong_epochDays() with prover !!!! - with warnings
+Starting proof of TestLocalDate.wrong_comparison() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:209: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check !bb;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalDate/TestLocalDate.java:211: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check !bb;
+            ^
+Completed proof of TestLocalDate.wrong_comparison() with prover !!!! - with warnings
+Completed proving methods in TestLocalDate
+24 verification failures

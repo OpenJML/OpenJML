@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the client test program (testspecs/<pkg-class>/) for a library exception class (#1099).
+"""Generate the client test program (testspecs/<group>/<pkg-class>/) for a library exception class (#1099).
 
 Usage: jml_exception.py [--force] <specs-dir> <testspecs-dir> <fully.qualified.Class>...
        jml_exception.py --wrong <Test*.java>...
@@ -201,7 +201,10 @@ def generate(specs, tdir, fq, force):
            + ''.join(f'        {c}();\n' for c in calls)
            + '        System.out.println("DONE");\n    }\n\n'
            + sub + todotext + ('\n' if todotext else '') + '\n'.join(bodies) + '}\n')
-    d = os.path.join(tdir, fq.replace('.', '-'))
+    # the existing class folder, in whichever group holds it, else a new one in group 'other'
+    name = fq.replace('.', '-')
+    d = next((os.path.join(tdir, g, name) for g in sorted(os.listdir(tdir))
+              if os.path.isdir(os.path.join(tdir, g, name))), os.path.join(tdir, 'other', name))
     f = os.path.join(d, f'Test{cls}.java')
     if os.path.exists(f) and not force:
         print(f'{fq}: exists, skipped')
