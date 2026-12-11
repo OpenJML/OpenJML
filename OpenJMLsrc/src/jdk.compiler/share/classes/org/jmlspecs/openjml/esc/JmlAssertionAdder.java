@@ -5445,6 +5445,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            addFeasibilityCheck(methodDecl, currentStatements, Strings.feas_methodaxioms, "after invariants for " + vsym.owner + "." + vsym + " (" + vsym.type + ")");
 
 			}
+			assumeNarrowedParameterInvariants(owner);
 			addInvariantsClauseItems(methodDecl, methodDecl.sym, receiver, true, true, false, true,
 					Label.INVARIANT_ENTRANCE_ASSUMED, utils.qualifiedMethodSig(methodDecl.sym) + " (invariants clause)");
 
@@ -20201,19 +20202,70 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	Map<ClassSymbol, VarSymbol> enclosingClassFieldSymbols = new HashMap<>();
 	JCExpression enclosingExpr = null;
 
-	/** ESC: the object that X.this denotes, for the X of 'that' (X.this or X.super): the receiver if its class is X or a
-	 * subtype (or X is one of its interfaces), else its enclosing instance; X more than one level out is not implemented (#1129) */
-	protected JCExpression qualifiedThis(JCFieldAccess that) {
-		JCExpression recv = currentEnv.currentReceiver;
-		Symbol x = that.selected.type.tsym;
-		if (recv.type.tsym.isSubClass(x, types)) return copy(recv);
-		ClassSymbol c = recv.type.tsym instanceof ClassSymbol cs ? cs : classDecl.sym;
-		VarSymbol encl = makeEnclosingSymbol(c, recv);
-		if (encl == null || !encl.type.tsym.isSubClass(x, types)) {
-			throw new JmlNotImplementedException(that, that + " where " + x + " encloses " + c + " by more than one level");
+	/** ESC, at method entry: for each cast, instanceof test or switch pattern on a parameter p to a type T narrower than p's
+	 * declared type, assume p instanceof T ==> T's invariants for p; they hold at entry, as p's own do (#1198) */
+	protected void assumeNarrowedParameterInvariants(TypeSymbol owner) {
+		if (!esc || methodDecl.body == null) return;
+		Map<VarSymbol, Set<Type>> narrowed = new java.util.LinkedHashMap<>();
+		for (JCVariableDecl v : methodDecl.params) {
+			if (!utils.isJavaOrJmlPrimitiveType(v.sym.type) && !utils.hasModifier(v.mods, Modifiers.HELPER)) {
+				narrowed.put(v.sym, new java.util.LinkedHashSet<>());
+			}
 		}
-		JCExpression e = treeutils.makeSelect(that.pos, copy(recv), encl);
-		addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeNotNull(that.pos, e));
+		if (narrowed.isEmpty()) return;
+		new JmlTreeScanner() {
+			void add(JCExpression e, Type t) {
+				if (t == null || !(com.sun.tools.javac.tree.TreeInfo.skipParens(e) instanceof JCIdent id) || !(id.sym instanceof VarSymbol vs)) return;
+				Set<Type> ts = narrowed.get(vs);
+				if (ts == null || !(t.tsym instanceof ClassSymbol) || utils.isJavaOrJmlPrimitiveType(t)) return;
+				Type et = types.erasure(t);
+				if (types.isSubtype(types.erasure(vs.type), et)) return;
+				if (ts.stream().noneMatch(x -> types.isSameType(x, et))) ts.add(et);
+			}
+			@Override public void visitTypeCast(JCTypeCast tree) { add(tree.expr, tree.clazz.type); super.visitTypeCast(tree); }
+			@Override public void visitTypeTest(JCInstanceOf tree) { add(tree.expr, tree.pattern.type); super.visitTypeTest(tree); }
+			void cases(JCExpression sel, List<JCCase> cs) {
+				for (JCCase c : cs) for (JCCaseLabel l : c.labels) if (l instanceof JCPatternCaseLabel pl) add(sel, pl.pat.type);
+			}
+			@Override public void visitSwitch(JCSwitch tree) { cases(tree.selector, tree.cases); super.visitSwitch(tree); }
+			@Override public void visitSwitchExpression(JCSwitchExpression tree) { cases(tree.selector, tree.cases); super.visitSwitchExpression(tree); }
+		}.scan(methodDecl.body);
+		for (Map.Entry<VarSymbol, Set<Type>> en : narrowed.entrySet()) {
+			VarSymbol p = en.getKey();
+			for (Type t : en.getValue()) {
+				if (isHelper(methodDecl.sym) && t.tsym == owner) continue;
+				int pos = methodDecl.pos;
+				ListBuffer<JCStatement> saved = currentStatements;
+				ListBuffer<JCStatement> inner = new ListBuffer<>();
+				currentStatements = inner;
+				try {
+					JCExpression recv = treeutils.makeTypeCast(methodDecl, t, treeutils.makeIdent(pos, p));
+					addInvariants(methodDecl, t, recv, inner, true, false, false, false, false, true,
+							Label.INVARIANT_ENTRANCE_ASSUMED,
+							utils.qualifiedMethodSig(methodDecl.sym) + " (parameter " + p.name + " as " + t + ")");
+				} finally {
+					currentStatements = saved;
+				}
+				if (inner.isEmpty()) continue;
+				JCExpression cond = treeutils.makeInstanceOf(pos, treeutils.makeIdent(pos, p), t);
+				addStat(M.at(pos).If(cond, M.at(pos).Block(0, inner.toList()), null));
+			}
+		}
+	}
+
+	/** ESC: the object that X.this denotes, for the X of 'that' (X.this or X.super): the receiver if its class is X or a
+	 * subtype (or X is one of its interfaces), else the first enclosing instance outward whose class is (#1129) */
+	protected JCExpression qualifiedThis(JCFieldAccess that) {
+		JCExpression e = copy(currentEnv.currentReceiver);
+		Symbol x = that.selected.type.tsym;
+		TypeSymbol c = e.type.tsym;
+		while (!c.isSubClass(x, types)) {
+			VarSymbol encl = makeEnclosingSymbol(c instanceof ClassSymbol cs ? cs : classDecl.sym, e);
+			if (encl == null) throw new JmlNotImplementedException(that, that + " where " + c + " has no enclosing instance");
+			e = treeutils.makeSelect(that.pos, e, encl);
+			addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeNotNull(that.pos, e));
+			c = encl.type.tsym;
+		}
 		return e;
 	}
 
