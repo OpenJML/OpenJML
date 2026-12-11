@@ -1244,10 +1244,13 @@ public class JmlEnter extends Enter {
 			typeEnvs.put(csym, specsEnv);
 			// Need to copy types into the spec declaration to be sure that we get the Java type
 			// symbols for type variables
+			if (!checkMethodTypeParameterNames(mdecl, msym)) return false;
 			if (mdecl.restype != null) {
 			    if (print) Utils.debugOut().println("JME " + msym.getReturnType() + " " + mdecl.restype);
 				// FIXME
-			    Type t = Attr.instance(context).attribType(mdecl.restype, csym);
+			    // The type parameters have the same names; use the Java method's in the spec result type (#1136)
+			    Type t = types.subst(mdecl.sym.type.getReturnType(), mdecl.sym.type.getTypeArguments(),
+			            msym.type.getTypeArguments());
 				// The difficulty here is that TypeVars show up as different types,
 				// and that binary types are erased, so do not have type arguments.
 				try {
@@ -1495,6 +1498,22 @@ public class JmlEnter extends Enter {
     	return null;
     }
 
+    /** Reports each type parameter of the .jml method that is named differently from the Java method's;
+     * returns false if any is (#1136) */
+    public boolean checkMethodTypeParameterNames(JmlMethodDecl specDecl, MethodSymbol javaSym) {
+        boolean ok = true;
+        var javaTVs = javaSym.getTypeParameters();
+        for (int i = 0; i < specDecl.typarams.size() && i < javaTVs.size(); i++) {
+            var specTV = specDecl.typarams.get(i);
+            if (specTV.name != javaTVs.get(i).name) {
+                utils.error(specDecl.sourcefile, specTV, "jml.mismatched.method.type.parameter.name",
+                        javaSym.owner + "." + javaSym, specTV.name, javaTVs.get(i).name);
+                ok = false;
+            }
+        }
+        return ok;
+    }
+
     /** Returns true iff the two arguments are the same type, modulo remapping of the type parameters
      */
     public boolean specsTypeSufficientlyMatches(Type specsType, Type javaType) {
@@ -1519,7 +1538,6 @@ public class JmlEnter extends Enter {
             return true;
         s = s.replace(" ","");
         if (s.equals(javaType.toString())) return true;
-        if (javaType.toString().equals("T")) Utils.debugOut().println("TYPE COMPARE " + specsType.toString() + " : " + s + " : " + javaType.toString());
         return false; // types.isSubtype(specsType, javaType);
     }
 

@@ -1925,19 +1925,8 @@ public class JmlAttr extends Attr implements IJmlVisitor {
 
             
             // Check rules about no_state
+            // (reads clauses of no_state methods are checked in visitJmlMethodClauseStoreRef)
             JmlToken t = utils.findModifier(mods,NO_STATE);
-            // FIXME - check that all specs are 'reads \nothing'
-//            if (a != null && !utils.isJMLStatic(msym)) {
-//                if (msym.owner instanceof ClassSymbol owner && !isImmutable(owner)) {
-//                    utils.error(a,"jml.no_state.must.have.immutable",msym.name);
-//                }
-//            }
-//            a=utils.findMod(mods,modToAnnotationSymbol.get(FUNCTION));
-//            if (a != null && !utils.isJMLStatic(msym)) {
-//                if (msym.owner instanceof ClassSymbol owner && !isImmutable(owner)) {
-//                    utils.error(a,"jml.no_state.must.have.immutable",msym.name);
-//                }
-//            }
             
             // Check rules about helper
             if ( (t = utils.findModifier(mods,HELPER)) != null  &&
@@ -2649,8 +2638,10 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 // If inlined, do not add any clauses
                 defaultClause = null;
             } else {
+                // A no_state method reads only final locations, which need no reads entry (#1300)
+                var kind = pure != null && pure.jmlclausekind == NO_STATE ? nothingKind : everythingKind;
                 defaultClause = jmlMaker.JmlMethodClauseStoreRef(accessibleID, accessibleClauseKind,
-                        List.<JCExpression>of(jmlMaker.JmlSingleton(everythingKind).setType(JmlPrimitiveTypes.locsetTypeKind.getType(context))));
+                        List.<JCExpression>of(jmlMaker.JmlSingleton(kind).setType(JmlPrimitiveTypes.locsetTypeKind.getType(context))));
             }
             if (defaultClause != null) {
                 defaultClause.sourcefile = log.currentSourceFile();
@@ -4364,6 +4355,17 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             attribExpr(e, env, Type.noType);
             if (!isRefining && e instanceof JCIdent) checkIfParameter((JCIdent)e);
             if (e instanceof JCArrayAccess aa) checkIndexedStoreRef(aa);
+            if (jmlenv.currentClauseKind == accessibleClauseKind && currentMethodPurity != null
+                    && currentMethodPurity.jmlclausekind == NO_STATE) {
+                // A no_state method reads only final locations: fields and array elements are checked as they
+                // are attributed; anything else (\everything, wildcards) is an error (#1300)
+                boolean ok = (e instanceof JmlSingleton k && k.kind == nothingKind)
+                        || (e instanceof JmlStoreRefKeyword k2 && k2.kind == nothingKind)
+                        || (e instanceof JCIdent id && id.sym instanceof VarSymbol)
+                        || (e instanceof JCFieldAccess fa && fa.sym instanceof VarSymbol)
+                        || e instanceof JCArrayAccess;
+                if (!ok) utils.error(e, "jml.no_state.reads", e.toString());
+            }
             if (jmlenv.currentClauseKind == assignableClauseKind) {
                 if (e instanceof JCFieldAccess fa  && fa.selected.type.tsym instanceof ClassSymbol cs) {
                     if (isImmutable(cs)) {
@@ -6350,14 +6352,10 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         	utils.unexpectedException(e, "JmlAttr.visitIdent: " + tree);
         } finally {
             if (currentMethodPurity != null && currentMethodPurity.jmlclausekind == NO_STATE) {
-                if (tree.sym instanceof VarSymbol && tree.sym.owner instanceof TypeSymbol && !jmltypes.isJmlType(tree.sym.owner.type)) {
-                    if (tree.sym.isStatic() && tree.sym.isFinal()) {
-                        // OK
-                    } else if (tree.name == names._this && jmltypes.isJmlType(tree.type)) {
-                        // OK -- we can use 'this' in JML primitive types like \bigint
-                    } else {
-                        utils.error(tree, "jml.message", "A no_state method may not read class fields: " + tree.name);
-                    }
+                // Final locations, including 'this', are not heap (#896, #1300)
+                if (tree.sym instanceof VarSymbol && tree.sym.owner instanceof TypeSymbol && !jmltypes.isJmlType(tree.sym.owner.type)
+                        && !tree.sym.isFinal() && tree.name != names._this && tree.name != names._super) {
+                    utils.error(tree, "jml.no_state.field", tree.name);
                 }
             }
 
@@ -6530,6 +6528,10 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             super.visitIndexed(tree);
         }
         Type saved = result;
+        if (currentMethodPurity != null && currentMethodPurity.jmlclausekind == NO_STATE
+                && tree.indexed.type instanceof Type.ArrayType) {
+            utils.error(tree, "jml.no_state.array.element", tree.toString()); // array elements are never final (#1300)
+        }
         if (tree.indexed instanceof JCIdent && ((JCIdent)tree.indexed).sym instanceof VarSymbol) {
             checkSecretReadable(tree.pos(),(VarSymbol)((JCIdent)tree.indexed).sym);
         } else if (tree.indexed instanceof JCFieldAccess && ((JCFieldAccess)tree.indexed).sym instanceof VarSymbol) {
@@ -6845,12 +6847,10 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         }
         
         if (currentMethodPurity != null && currentMethodPurity.jmlclausekind == NO_STATE) {
-            if (tree.sym instanceof VarSymbol && tree.sym.owner instanceof TypeSymbol && !jmltypes.isJmlType(tree.sym.owner.type)) {
-                if (tree.sym.isStatic() && tree.sym.isFinal()) {
-                    // OK
-                } else {
-                    utils.error(tree, "jml.message", "A no_state method may not read class fields: " + tree);
-                }
+            // Final fields, including an array's length, are not heap; the receiver is checked on its own (#1300)
+            if (tree.sym instanceof VarSymbol && tree.sym.owner instanceof TypeSymbol && !jmltypes.isJmlType(tree.sym.owner.type)
+                    && !tree.sym.isFinal()) {
+                utils.error(tree, "jml.no_state.field", tree.toString());
             }
         }
 
