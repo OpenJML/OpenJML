@@ -24,7 +24,7 @@ Deprecated classes are skipped (listed in the summary). Classes outside the JDK 
 Findings have a level:
   ERROR   a definite gap
   REVIEW  a judgment call: either fix it or accept it with a reason
-  NOTE    a known gap already recorded elsewhere (a -declared or unspecified file), shown for completeness
+  NOTE    a known gap already recorded elsewhere (a testspecs 'declared' or SpecsVerify 'unspecified' file), shown for completeness
 A finding is accepted by a line in OpenJMLTest/testspecs-review/<fully.qualified.Class>:
     <check id> <subject>    # reason
 where <check id> and <subject> are as printed (the subject '*' accepts every finding of that check for the class).
@@ -34,11 +34,11 @@ Checks (members are the class's public and protected, non-deprecated, non-synthe
 included; methods that override a supertype method inherit its specs):
   N1  ERROR   the .jml states nullable_by_default or non_null_by_default explicitly (never relying on the
               command-line default)
-  D1  ERROR   every member of the JDK class is declared in the .jml (NOTE if listed in testspecs/<Class>-declared)
+  D1  ERROR   every member of the JDK class is declared in the .jml (NOTE if listed in its testspecs 'declared' file)
   S1  ERROR   every declared method or constructor that overrides nothing has a specification case
-              (REVIEW if it has only JML modifiers such as pure; NOTE if listed in -declared or in the SpecsVerify
+              (REVIEW if it has only JML modifiers such as pure; NOTE if listed in 'declared' or in the SpecsVerify
               'unspecified' file)
-  T1  ERROR   the class has a client test, testspecs/<pkg-Class>/Test*.java
+  T1  ERROR   the class has a client test, testspecs/<group>/<pkg-Class>/Test*.java
   T2  ERROR   the client test calls every specified method and constructor declared in the .jml (in Java code
               or in JML, matched by declaring class and erased signature)
   T3  ERROR   every client-test method with a check (other than 'check false') has a wrong_ twin whose checks are
@@ -132,6 +132,15 @@ def dashed(fq):
     return fq.replace('.', '-')
 
 
+def specs_folder(fq):
+    """The class folder in testspecs, testspecs/<group>/<dashed class>, in whichever group holds it"""
+    for g in sorted(os.listdir(TESTSPECS)):
+        d = os.path.join(TESTSPECS, g, dashed(fq))
+        if os.path.isdir(d):
+            return d
+    return os.path.join(TESTSPECS, 'other', dashed(fq))
+
+
 def read_lines(path):
     return open(path).read().splitlines() if os.path.exists(path) else []
 
@@ -165,7 +174,7 @@ def review(info, calls_by_file):
     f = []
     members = [m for m in info['members'] if m['access'] in ('public', 'protected') and not m['jmlOnly']
                and not m['deprecated']]
-    declared_file = [l.strip() for l in read_lines(os.path.join(TESTSPECS, fq + '-declared')) if l.strip()]
+    declared_file = [l.strip() for l in read_lines(os.path.join(specs_folder(fq), 'declared')) if l.strip()]
     vdir = os.path.join(VERIFY, dashed(fq))
     unspecified = [l.strip() for l in read_lines(os.path.join(vdir, 'unspecified')) if l.strip()]
     nullable = info['nullDefault'] == 'nullable'
@@ -180,7 +189,7 @@ def review(info, calls_by_file):
         if not m['declared']:
             known = name in declared_file or ('class ' + name.rsplit('.', 1)[-1]) in declared_file
             f.append(('NOTE' if known else 'ERROR', 'D1', name, 'not declared in the .jml'
-                      + (' (listed in -declared)' if known else '')))
+                      + (' (listed in declared)' if known else '')))
         elif m['kind'] in ('method', 'constructor') and not m['overrides'] and not m.get('hasCases'):
             known = ('unspecified ' + name) in declared_file or name in unspecified
             only_mods = bool(m.get('mods'))
@@ -189,9 +198,9 @@ def review(info, calls_by_file):
                       + (' (listed as unspecified)' if known else '')))
 
     # T1 - T4
-    tests = glob.glob(os.path.join(TESTSPECS, dashed(fq), 'Test*.java'))
+    tests = glob.glob(os.path.join(specs_folder(fq), 'Test*.java'))
     if not tests:
-        f.append(('ERROR', 'T1', '-', 'no client test in testspecs/' + dashed(fq)))
+        f.append(('ERROR', 'T1', '-', 'no client test in ' + os.path.relpath(specs_folder(fq), os.path.dirname(TESTSPECS))))
     else:
         test = tests[0]
         calls = calls_by_file.get(test, set())
@@ -313,7 +322,7 @@ def main(argv):
     if not classes and '--inventory' not in opts:
         sys.exit(__doc__)
     infos = [json.loads(l) for l in helper(['--members'] + classes)] if classes else []
-    tests = [t for i in infos for t in glob.glob(os.path.join(TESTSPECS, dashed(i['class']), 'Test*.java'))
+    tests = [t for i in infos for t in glob.glob(os.path.join(specs_folder(i['class']), 'Test*.java'))
              if not i.get('error') and not i.get('skip') and not i['deprecated']]
     calls_by_file = {}
     for l in helper(['--calls'] + tests) if tests else []:

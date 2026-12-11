@@ -1,6 +1,7 @@
 package org.jmlspecs.openjmltest.testsuites;
 
 import org.jmlspecs.openjmltest.RacBase;
+import org.jmlspecs.openjmltest.SpecsFolders;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -14,8 +15,7 @@ import org.openjml.runners.ParameterizedWithNames;
 
 /** This suite of tests runs openjml --rac on a set of custom written test files that
  * exercise (ideally all) the Java functionality and JML specifications of a given Java library class.
- * These custom written test files are contained in subfolders of the OpenJMLTest/testspecs folder.
- * Those subfolders have names that are fully-qualified class names, but with '.' replaced by '-'.
+ * These custom written test files are in the class folders of OpenJMLTest/testspecs (see SpecsFolders).
  * Within the folder is a .java file whose content exercises the class's functionality and
  * are meant to be checked with RAC using the JML specifications for the class.
  * The expected output from the application of openjml --rac is found in the file named 'expected-compile'
@@ -25,7 +25,7 @@ import org.openjml.runners.ParameterizedWithNames;
  * Note that the specifications in the library class's .jml file will largely be unused in this testing,
  * because it is not compiled into the library's .class file for the class. Instead the behavior of the 
  * class is checked against the assertions in the test program, which assertions are those proved valid
- * by the companion tests in SpecsEsc.
+ * by the companion tests in the SpecsEsc* suites.
  * 
  * This suite is a parameterized JUnit test suite, where the parameters are the names of the classes
  * to be tested.
@@ -34,17 +34,10 @@ import org.openjml.runners.ParameterizedWithNames;
 @RunWith(ParameterizedWithNames.class)
 public class SpecsRac extends RacBase {
 
-    /** The name of the subfolder of OpenJMLTest that holds the data for this suite */
-    public static final String testdir = "testspecs";
-    
     /** Returns the parameters for this parameterized test suite */
     @Parameters
     static public  Collection<String[]> datax() {
-        Collection<String[]> data = new ArrayList<String[]>(1000);
-        for (File f: findAllFiles()) {
-            data.add(new String[]{ f.getName()});
-        }
-        return data;
+        return SpecsFolders.testFolders(null);
     }
 
     /** The name of the folder to be tested (which is also the name of the test),
@@ -72,7 +65,7 @@ public class SpecsRac extends RacBase {
     public void testSpecificationFile() {
         expectedExit = 0;
         ignoreNotes = true;
-        String subdir = testdir + "/" + foldername;
+        String subdir = SpecsFolders.path(foldername);
         String testname = null;
         for (File f: new File(subdir).listFiles()) {
             if (f.getName().startsWith("Test")) {
@@ -81,13 +74,5 @@ public class SpecsRac extends RacBase {
             }
         }
         helpRac(subdir,subdir,testname);
-    }
-    
-    static public java.util.List<File> findAllFiles() {
-        File dir = new File("testspecs");
-        java.util.List<File> folders = new ArrayList<>();
-        for (File f: dir.listFiles()) if (f.isDirectory()) folders.add(f);
-        System.out.println(folders.size() + " system specification classes found for rac testing");
-        return folders;
     }
 }
