@@ -2501,6 +2501,50 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         notImplemented(pos, message, null);
     }
 
+    /** Reports an untranslatable assigns or reads clause of a callee, which ESC treats as \everything (#1228) */
+    protected void notImplementedCalleeFrame(JmlMethodClause clause, JmlNotImplementedException e) {
+        String treatment = !esc ? ""
+            : clause.clauseKind == accessibleClauseKind ? "; calls are treated as reading \\everything"
+            : "; calls are treated as assigning \\everything";
+        notImplemented(e.pos, clause.keyword + " clause containing " + e.getMessage() + treatment, clause.source());
+    }
+
+    /** Checks that a frame item of a callee's clause is allowed by the caller's specifications, under the condition
+     * that the callee's specifications allow it (if inCallee), else unconditionally */
+    protected void checkCalleeFrameItem(JmlMethodClause clause, JCExpression that, JCExpression item, boolean inCallee,
+            MethodSymbol calleeMethodSym, TranslationEnv calleeEnv, JCExpression convertedReceiver,
+            JavaFileObject sourceloc) {
+        JCExpression allowed = treeutils.makeBooleanLiteral(item, true);
+        if (inCallee) {
+            addStat(comment("   Checking " + item + " from callee with receiver " + calleeEnv.currentReceiver));
+            allowed = checkAccess2(clause.clauseKind, that, item, item, false, allowed, false, calleeEnv, true);
+            addStat(comment("   Allowed expression for " + item + ": " + allowed));
+            //System.out.println("  ALLOWED " + allowed);
+            //System.out.println("CLAUSE FILE " + clause.sourcefile);
+            //System.out.println("CURRENT FILE " + log.currentSourceFile());
+            //System.out.println("PREV FILE " + prevSource);
+        }
+        var prevv = log.useSource(sourceloc);
+        currentEnv = currentEnv.pushEnvCopy();
+        //System.out.println("REDEIVERS " + currentEnv.currentReceiver + " " + convertedReceiver);
+        if (convertedReceiver != null || !calleeMethodSym.isConstructor()) currentEnv.currentReceiver = convertedReceiver;
+        try {
+            String msg2 = "   Checking " + item + " within caller: callee " + calleeMethodSym + " caller: "
+                    + methodDecl.sym + " " + enclosingMethod + " " + convertedReceiver;
+            //System.out.println("CA2B " + msg2);
+            addStat(comment(msg2));
+            checkAccess2(clause.clauseKind, that, item, item, false, allowed, true, null, false);
+        } finally {
+            log.useSource(prevv);
+            currentEnv = currentEnv.popEnv();
+        }
+    }
+
+    /** Discards the blocks pushed since the statement stack had the given depth, with their statements */
+    protected void discardBlocksTo(int depth) {
+        while (statementStack.size() > depth) currentStatements = statementStack.removeFirst();
+    }
+
     public void notImplementedW(DiagnosticPosition pos, String message) {
         notImplementedW(pos, message, null);
     }
@@ -13182,15 +13226,26 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                     // of each specification case of the callee - for each item we check
                                     // that assigning to it (under the appropriate preconditions)
                                     // is allowed by each of the specification cases of the callee and caller specs.
-                                    if (clause instanceof JmlMethodClauseStoreRef cst) {
-
-                                        if (clause.clauseKind == accessibleClauseKind) {
+                                    if (clause instanceof JmlMethodClauseStoreRef cst
+                                            && (clause.clauseKind == accessibleClauseKind || clause.clauseKind == assignableClauseKind)) {
+                                        boolean isReads = clause.clauseKind == accessibleClauseKind;
+                                        JCExpression guard = isReads ? treeutils.trueLit : copy(pre);
+                                        StoreRefGroup group;
+                                        int depth = statementStack.size();
+                                        try {
+                                            group = convertFrameConditionList(clause, guard, cst.list);
+                                        } catch (JmlNotImplementedException e) {
+                                            // An untranslatable clause stands for \everything (#1228)
+                                            discardBlocksTo(depth);
+                                            notImplementedCalleeFrame(clause, e);
+                                            group = new StoreRefGroup(guard, StoreRefGroup.Kind.EVERYTHING);
+                                        }
+                                        if (isReads) {
                                             anyReads = true;
-                                            readsByCase.computeIfAbsent(cs, k -> new java.util.ArrayList<>())
-                                                .add(convertFrameConditionList(clause, treeutils.trueLit, cst.list));
-                                        } else if (clause.clauseKind == assignableClauseKind) {
+                                            readsByCase.computeIfAbsent(cs, k -> new java.util.ArrayList<>()).add(group);
+                                        } else {
                                             anyAssigns = true;
-                                            assignsListsBuffer.add(convertFrameConditionList(clause, copy(pre), cst.list));
+                                            assignsListsBuffer.add(group);
                                         }
                                     }
                                 }
@@ -13315,37 +13370,23 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 												    String msg = "Is " + item + " in callee specs " + clause.clauseKind + "? alloc=" + currentHeap.heapID + " " + currentEnv.currentReceiver + " " + utils.locationString(item.pos, clause.source());
 												    //System.out.println("CHECKING " + msg);
 													addStat(comment(msg));
-													JCExpression allowed = treeutils.trueLit;
 
 													if (pre == null) {
 														Utils.debugOut().println("NO STORED PRECONDITION " + calleeMethodSym + " " + cs);
 														pre = treeutils.trueLit;
 													}
+													int depth = statementStack.size();
 													try {
 														//System.out.println("CURRENTTHIS " + currentEnv.currentReceiver + " " + newThisId);
 														//System.out.println("PARAMACTUALS " + paramActuals_);
 													    //System.out.println("CHECKING-ALLOWED " + clause + " " + that + " " + item);
-													    addStat(comment("   Checking " + item + " from callee with receiver " + calleeEnv.currentReceiver));
-														allowed = checkAccess2(clause.clauseKind, that, item, item, false, 
-																treeutils.makeBooleanLiteral(item, true), false, calleeEnv, true);
-                                                        addStat(comment("   Allowed expression for " + item + ": " + allowed));
-														//System.out.println("  ALLOWED " + allowed);
-                                                        //System.out.println("CLAUSE FILE " + clause.sourcefile);
-                                                        //System.out.println("CURRENT FILE " + log.currentSourceFile());
-                                                        //System.out.println("PREV FILE " + prevSource);
-                                                        var prevv = log.useSource(sourceloc);
-                                                        currentEnv = currentEnv.pushEnvCopy();
-                                                        //System.out.println("REDEIVERS " + currentEnv.currentReceiver + " " + convertedReceiver);
-                                                        if (convertedReceiver != null || !calleeMethodSym.isConstructor()) currentEnv.currentReceiver = convertedReceiver;
-                                                        try {
-                                                            String msg2 = "   Checking " + item + " within caller: callee " + calleeMethodSym + " caller: " + methodDecl.sym + " " + enclosingMethod + " " + convertedReceiver;
-                                                            //System.out.println("CA2B " + msg2);
-                                                            addStat(comment(msg2));
-                                                            checkAccess2(clause.clauseKind, that, item, item, false, allowed, true, null, false);
-                                                        } finally {
-                                                            log.useSource(prevv);
-                                                            currentEnv = currentEnv.popEnv();
-                                                        }
+														checkCalleeFrameItem(clause, that, item, true, calleeMethodSym, calleeEnv, convertedReceiver, sourceloc);
+													} catch (JmlNotImplementedException e) {
+														// An untranslatable item is checked as \everything (#1228)
+														discardBlocksTo(depth);
+														notImplementedCalleeFrame(clause, e);
+														checkCalleeFrameItem(clause, that, M.at(item.pos).JmlSingleton(everythingKind), false,
+																calleeMethodSym, calleeEnv, convertedReceiver, sourceloc);
 													} catch (Exception e) {
 														Utils.conditionalPrintStack(e);
 													}
@@ -13641,7 +13682,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 											useDefault = false;
 											addStat(comment(null, "Assignable clause: " + clause, null));
 //                                        ListBuffer<JCStatement> elses = new ListBuffer<>();
-											if (havocAssignableClause(clause, that, cs, calleeMethodSym, newThisId, calleeEnv, true)) anyHavocs = true;
+											int depth = statementStack.size();
+											try {
+												if (havocAssignableClause(clause, that, cs, calleeMethodSym, newThisId, calleeEnv, true)) anyHavocs = true;
+											} catch (JmlNotImplementedException e) {
+												// An untranslatable clause havocs \everything (#1228)
+												discardBlocksTo(depth);
+												notImplementedCalleeFrame(clause, e);
+												var everything = M.at(clause.pos).JmlMethodClauseStoreRef(clause.keyword, assignableClauseKind,
+														List.<JCExpression>of(M.at(clause.pos).JmlSingleton(everythingKind)));
+												everything.sourcefile = clause.sourcefile;
+												if (havocAssignableClause(everything, that, cs, calleeMethodSym, newThisId, calleeEnv, false)) anyHavocs = true;
+											}
 										}
 									} else {
 										// skip everything else
