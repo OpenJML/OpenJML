@@ -9976,6 +9976,37 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					JCFieldAccess newloc = treeutils.makeSelect(item.pos, treeutils.makeType(item.pos,item.field.owner.type), item.field);
 					newlist.add(newloc);
 				}
+			} else if (item.receiver instanceof JmlStoreRef.ArrayRangeSet aset) {
+				// Elements of a 2-D range a[r2][r1]: havocked as a havoc statement of it is (#1329)
+				if (aset.recv.indexed instanceof JmlStoreRef.ArrayRangeSet) {
+					notImplemented(item, "havoc of " + item.originalStoreRef + "; it is treated as \\everything", clause.source());
+					containsEverything = true;
+					check4 = pushBlock();
+					newlist.add(M.at(item.pos).JmlSingleton(everythingKind));
+				} else {
+					JCExpression top = aset.recv.indexed;
+					JmlRange r2 = (JmlRange)aset.recv.index;
+					JmlRange r1 = item.range;
+					// Temporaries hold the bounds: BasicBlocker2 does not rename a 2-D havoc's range bounds
+					JCIdent arrayXout = newTemp(item, top.type);
+					JCIdent lo2 = r2.lo == null ? null : newTemp(item, BIGINT);
+					JCIdent hi2 = r2.hi == null ? null : newTemp(item, BIGINT);
+					JCIdent lo1 = r1.lo == null ? null : newTemp(item, BIGINT);
+					JCIdent hi1 = r1.hi == null ? null : newTemp(item, BIGINT);
+					check4 = pushBlock();
+					addAssume(item, Label.IMPLICIT_ASSUME, treeutils.makeEquality(item.pos, arrayXout, convertJML(top, calleeEnv)));
+					if (lo2 != null) addAssume(item, Label.IMPLICIT_ASSUME, treeutils.makeEquality(item.pos, lo2, convertJML(r2.lo, calleeEnv)));
+					if (hi2 != null) addAssume(item, Label.IMPLICIT_ASSUME, treeutils.makeEquality(item.pos, hi2, convertJML(r2.hi, calleeEnv)));
+					if (lo1 != null) addAssume(item, Label.IMPLICIT_ASSUME, treeutils.makeEquality(item.pos, lo1, convertJML(r1.lo, calleeEnv)));
+					if (hi1 != null) addAssume(item, Label.IMPLICIT_ASSUME, treeutils.makeEquality(item.pos, hi1, convertJML(r1.hi, calleeEnv)));
+					JCExpression range2 = M.at(item.pos).JmlRange(lo2, hi2).setType(RANGE);
+					JCExpression range1 = M.at(item.pos).JmlRange(lo1, hi1).setType(RANGE);
+					JCArrayAccess rows = M.at(item.pos).Indexed(arrayXout, range2);
+					rows.setType(jmltypes.elemtype(top.type));
+					JCArrayAccess elems = M.at(item.pos).Indexed(rows, range1);
+					elems.setType(jmltypes.elemtype(rows.type));
+					newlist.add(elems);
+				}
 			} else if (item.range != null && item.range.lo == item.range.hi && item.range.lo != null) {
 				Type elemtype = jmltypes.elemtype(item.receiver.type);
 				JCIdent arrayXout = newTemp(item, item.receiver.type);
@@ -10626,12 +10657,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 } else if (rr.isSingleElement()) {
                     r = rr;
                 } else {
-                    // FIXME - won't work
+                    // An open upper bound stays null: it is each row's last index (#1329)
                     r = M.at(aa.index)
                             .JmlRange(
                                     rr.lo != null ? convertJML(rr.lo)
                                             : treeutils.makeZeroEquivalentLit(rr,BIGINT),
-                                            rr.hi != null ? convertJML(rr.hi) : convertJML(treeutils.makeLengthM1(e.pos(), aa.indexed)));
+                                            rr.hi != null ? convertJML(rr.hi) : null);
                 }
                 r.type = RANGE;
                 var aaa = (JCArrayAccess)convertJML(arr);
@@ -28387,6 +28418,49 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 	}//
 
+    /** lo <= i <= hi, with null lo meaning 0 and null hi meaning i < arr.length */
+    protected JCExpression inRange(int p, JCExpression i, JCExpression lo, JCExpression hi, JCExpression arr) {
+        var e1 = treeutils.makeBinary(p, Tag.LE, lo == null ? treeutils.makeIntLiteral(p, 0) : lo, i);
+        var e2 = hi == null ? treeutils.makeBinary(p, Tag.LT, i, treeutils.makeLength(arr, arr))
+                            : treeutils.makeBinary(p, Tag.LE, i, hi);
+        return treeutils.makeAnd(p, e1, e2);
+    }
+
+    /** Whether range [sLo, sHi] of an array lies within [bLo, bHi] of the same array (null bounds are open:
+     * 0 and arr.length - 1); null if that cannot be stated without arr (arr null, for the rows of a 2-D range) */
+    protected JCExpression withinRange(int p, JCExpression sLo, JCExpression sHi, JCExpression bLo, JCExpression bHi,
+            JCExpression arr) {
+        JCExpression lo = bLo == null ? treeutils.trueLit
+                : treeutils.makeBinary(p, Tag.LE, bLo, sLo == null ? treeutils.makeIntLiteral(p, 0) : sLo);
+        JCExpression hi;
+        if (bHi == null) {
+            if (sHi == null) hi = treeutils.trueLit;
+            else if (arr == null) return null;
+            else hi = treeutils.makeBinary(p, Tag.LT, sHi, treeutils.makeLength(arr, arr));
+        } else {
+            if (sHi == null) return null;
+            hi = treeutils.makeBinary(p, Tag.LE, sHi, bHi);
+        }
+        return treeutils.makeAnd(p, lo, hi);
+    }
+
+    /** Whether the elements row[r1s] lie in big[r2b][r1b]: row is some big[j], j in r2b, and r1s is within r1b
+     * (null bounds are open: 0 and the row's last index) (#1329) */
+    protected JCExpression rowOf(int p, JCExpression row, JCExpression r1sLo, JCExpression r1sHi,
+            JCExpression big, JCExpression r2bLo, JCExpression r2bHi, JCExpression r1bLo, JCExpression r1bHi) {
+        var dj = newTempDecl(row, syms.intType);
+        var j = treeutils.makeIdent(p, dj.sym);
+        var bigRow = new JmlBBArrayAccess(null, big, j).setType(((Type.ArrayType)big.type).getComponentType());
+        var sameRow = treeutils.makeEqObject(p, row, bigRow);
+        var cols = treeutils.makeAnd(p,
+                treeutils.makeBinary(p, Tag.LE, r1bLo == null ? treeutils.makeIntLiteral(p, 0) : r1bLo,
+                        r1sLo == null ? treeutils.makeIntLiteral(p, 0) : r1sLo),
+                treeutils.makeBinary(p, Tag.LE, r1sHi == null ? treeutils.makeLengthM1(row, row) : r1sHi,
+                        r1bHi == null ? treeutils.makeLengthM1(bigRow, bigRow) : r1bHi));
+        return M.at(p).JmlQuantifiedExpr(QuantifiedExpressions.qexistsKind, List.of(dj),
+                inRange(p, j, r2bLo, r2bHi, big), treeutils.makeAnd(p, sameRow, cols)).setType(syms.booleanType);
+    }
+
     public JCExpression containsArray(DiagnosticPosition pos, TranslationEnv targetEnv, boolean isSmallerConverted,
             JCExpression receiver, JmlRange range, JCExpression bigger) {
         //System.out.println("CARR " + bigger + " " + receiver + " " + range + " " + bigger.getClass());
@@ -28406,25 +28480,43 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         }
                     }
                 }
-                var rconv = isSmallerConverted ? receiver : convertJML(receiver);
                 if (br.receiver instanceof JmlStoreRef.ArrayRangeSet aset) {
-                    // FIXME - only 2D implemented // only defaultRagne implemented
-                    var bigIndexed = convertJML(aset.recv.indexed, targetEnv);
-                    var bigLo = treeutils.makeIntLiteral(pos.getPreferredPosition(), 0);
-                    var bigHi = treeutils.makeLength(pos,bigIndexed);
+                    // bigger is B[r2b][r1b]; more dimensions are not implemented: not contained (#1329)
+                    if (aset.recv.indexed instanceof JmlStoreRef.ArrayRangeSet) return treeutils.makeBooleanLiteral(pos, false);
                     int p = aset.recv.getPreferredPosition();
-                    var d = newTempDecl(pos, syms.intType);
-                    var id = treeutils.makeIdent(p,d.sym);
-                    var e1 = treeutils.makeBinary(p, Tag.LE, bigLo, id);
-                    var e2 = treeutils.makeBinary(p, Tag.LT, id, bigHi);
-                    var e3 = treeutils.makeAnd(p,e1,e2);
-                    var t = ((Type.ArrayType)bigIndexed.type).getComponentType();
-                    var item = new JmlBBArrayAccess(null, bigIndexed, id).setType(t);  // FIXME -does position matter?
-                    var eq = treeutils.makeEqObject(p, rconv, item);
-                    var e4 = M.at(p).JmlQuantifiedExpr(QuantifiedExpressions.qexistsKind, List.of(d), e3, eq).setType(syms.booleanType);
-                    //System.out.println("MDIM " + e4);
-                    return e4;
+                    var bigIndexed = convertJML(aset.recv.indexed, targetEnv);
+                    var r2b = (JmlRange)aset.recv.index;
+                    var r2bLo = r2b.lo == null ? null : convertJML(r2b.lo, targetEnv);
+                    var r2bHi = r2b.hi == null ? null : convertJML(r2b.hi, targetEnv);
+                    var r1bLo = br.range.lo == null ? null : convertJML(br.range.lo, targetEnv);
+                    var r1bHi = br.range.hi == null ? null : convertJML(br.range.hi, targetEnv);
+                    var r1sLo = range.lo == null || isSmallerConverted ? range.lo : convertJML(range.lo);
+                    var r1sHi = range.hi == null || isSmallerConverted ? range.hi : convertJML(range.hi);
+                    if (receiver instanceof JmlStoreRef.ArrayRangeSet sar) {
+                        // smaller is S[r2s][r1s]: every row S[i], i in r2s, is some B[j], j in r2b, with r1s within r1b
+                        if (sar.recv.indexed instanceof JmlStoreRef.ArrayRangeSet) return treeutils.makeBooleanLiteral(pos, false);
+                        var smallIndexed = isSmallerConverted ? sar.recv.indexed : convertJML(sar.recv.indexed);
+                        var r2s = (JmlRange)sar.recv.index;
+                        var r2sLo = r2s.lo == null || isSmallerConverted ? r2s.lo : convertJML(r2s.lo);
+                        var r2sHi = r2s.hi == null || isSmallerConverted ? r2s.hi : convertJML(r2s.hi);
+                        var di = newTempDecl(pos, syms.intType);
+                        var i = treeutils.makeIdent(p, di.sym);
+                        var row = new JmlBBArrayAccess(null, smallIndexed, i).setType(((Type.ArrayType)smallIndexed.type).getComponentType());
+                        var someRow = rowOf(p, row, r1sLo, r1sHi, bigIndexed, r2bLo, r2bHi, r1bLo, r1bHi);
+                        var all = M.at(p).JmlQuantifiedExpr(QuantifiedExpressions.qforallKind, List.of(di),
+                                inRange(p, i, r2sLo, r2sHi, smallIndexed), someRow).setType(syms.booleanType);
+                        // Quantifier-free sufficient case, the usual one: the same array with ranges within ranges
+                        var rows = withinRange(p, r2sLo, r2sHi, r2bLo, r2bHi, smallIndexed);
+                        var cols = withinRange(p, r1sLo, r1sHi, r1bLo, r1bHi, null);
+                        if (rows == null || cols == null) return all;
+                        var same = treeutils.makeAnd(p, treeutils.makeEqObject(p, smallIndexed, bigIndexed), rows, cols);
+                        return treeutils.makeOr(p, same, all);
+                    }
+                    // smaller is R[r1s]: R is some B[j], j in r2b, with r1s within r1b
+                    var rconv = isSmallerConverted ? receiver : convertJML(receiver);
+                    return rowOf(p, rconv, r1sLo, r1sHi, bigIndexed, r2bLo, r2bHi, r1bLo, r1bHi);
                 } else {
+                    var rconv = isSmallerConverted ? receiver : convertJML(receiver);
                     var e1 = treeutils.makeEqObject(pos.getPreferredPosition(),
                             rconv, convertJML(br.receiver, targetEnv));
                     var e2 = treeutils.makeBinary(pos, JCTree.Tag.LE, convertJML(br.range.lo, targetEnv),
