@@ -1,0 +1,4 @@
+public enum EB {
+    A, B;
+    abstract int f();
+}

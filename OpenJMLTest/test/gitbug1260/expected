@@ -1,0 +1,36 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Inner
+Starting proof of TestJava.Inner.Inner(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Inner(int) with prover !!!! - no warnings
+Starting proof of TestJava.Inner.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.m() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.Inner() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Inner() with prover !!!! - no warnings
+Proving methods in TestJava.Inner.Inner2
+Starting proof of TestJava.Inner.Inner2.Inner2() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Inner2.Inner2() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.Inner2.m2() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Inner2.m2() with prover !!!! - no warnings
+Completed proving methods in TestJava.Inner.Inner2
+Completed proving methods in TestJava.Inner
+Starting proof of TestJava.q(@Nullable TestJava) with prover !!!!
+test/gitbug1260/TestJava.java:33: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method q
+        Inner i = o.new Inner();
+                  ^
+Completed proof of TestJava.q(@Nullable TestJava) with prover !!!! - with warnings
+Completed proving methods in TestJava
+1 verification failure
