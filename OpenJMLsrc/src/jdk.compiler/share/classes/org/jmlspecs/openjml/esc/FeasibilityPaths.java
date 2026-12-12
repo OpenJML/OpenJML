@@ -2,7 +2,6 @@ package org.jmlspecs.openjml.esc;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -14,10 +13,10 @@ import org.jmlspecs.openjml.JmlTree.JmlStatementExpr;
 
 import com.sun.tools.javac.tree.JCTree.JCStatement;
 
-/** Locates a method's feasibility checks in its basic-block program, so that a check is made after the checks
- *  that dominate it, and a check that every path reaches only through an infeasible check need not be made
- *  (#1271). The program is acyclic. */
-final class FeasibilityDominance {
+/** Locates a method's feasibility checks in its basic-block program, so that the checks can be made in block
+ *  order and a check that every path reaches only through an infeasible check need not be made (#1271).
+ *  The program is acyclic. */
+final class FeasibilityPaths {
 
     /** An occurrence of a check: its block's reverse-postorder index and its statement index in the block */
     private record Site(int block, int stat) {
@@ -28,13 +27,10 @@ final class FeasibilityDominance {
     /** The predecessors of each block, by reverse-postorder index (only blocks reachable from the start) */
     private final int[][] preds;
 
-    /** Immediate dominator of each block, by reverse-postorder index; the start block is its own */
-    private final int[] idom;
-
     /** The occurrences of each check, by check number */
     private final Map<Integer, List<Site>> sites = new HashMap<>();
 
-    FeasibilityDominance(BasicProgram program) {
+    FeasibilityPaths(BasicProgram program) {
         List<BasicProgram.BasicBlock> post = postorder(program.startBlock());
         int n = post.size();
         Map<BasicProgram.BasicBlock, Integer> rpo = new IdentityHashMap<>();
@@ -46,19 +42,6 @@ final class FeasibilityDominance {
             preds[b] = post.get(n - 1 - b).preceders().stream().map(rpo::get)
                     .filter(java.util.Objects::nonNull).mapToInt(Integer::intValue).toArray();
         }
-
-        // Cooper, Harvey and Kennedy's dominator algorithm: one pass in reverse postorder, as the graph is acyclic
-        idom = new int[n];
-        Arrays.fill(idom, -1);
-        if (n > 0) idom[0] = 0;
-        for (int b = 1; b < n; b++) {
-            int d = -1;
-            for (int p : preds[b]) {
-                d = d < 0 ? p : intersect(d, p);
-            }
-            idom[b] = d;
-        }
-
         for (BasicProgram.BasicBlock block : post) {
             int b = rpo.get(block);
             int k = 0;
@@ -94,50 +77,14 @@ final class FeasibilityDominance {
         return out;
     }
 
-    private int intersect(int a, int b) {
-        while (a != b) {
-            while (a > b) a = idom[a];
-            while (b > a) b = idom[b];
-        }
-        return a;
-    }
-
-    /** Whether every path to b passes through a first */
-    private boolean precedes(Site a, Site b) {
-        if (a.block() == b.block()) return a.stat() < b.stat();
-        int x = b.block();
-        while (x > a.block()) x = idom[x];
-        return x == a.block();
-    }
-
-    private Site first(int check) {
-        List<Site> ss = sites.get(check);
-        return ss == null ? null : ss.stream().min(SITE_ORDER).get();
-    }
-
-    /** The checks in their given order, except that a check is moved ahead of the checks it dominates */
+    /** The checks sorted by their first occurrence in reverse postorder, so a check on every path to another
+     *  comes before it; checks not in the program keep their relative order, at the end */
     List<JmlStatementExpr> order(Collection<JmlStatementExpr> checks) {
-        List<JmlStatementExpr> in = new ArrayList<>(checks);
-        List<JmlStatementExpr> out = new ArrayList<>(in.size());
-        Map<JmlStatementExpr, Boolean> placed = new IdentityHashMap<>();
-        for (JmlStatementExpr c : in) {
-            place(c, in, out, placed);
-        }
+        Site none = new Site(Integer.MAX_VALUE, 0);
+        List<JmlStatementExpr> out = new ArrayList<>(checks);
+        out.sort(Comparator.comparing(c -> sites.getOrDefault(c.associatedPos, List.of(none)).stream()
+                .min(SITE_ORDER).get(), SITE_ORDER));
         return out;
-    }
-
-    private void place(JmlStatementExpr c, List<JmlStatementExpr> in, List<JmlStatementExpr> out,
-            Map<JmlStatementExpr, Boolean> placed) {
-        if (placed.put(c, true) != null) return;
-        Site sc = first(c.associatedPos);
-        if (sc != null) {
-            for (JmlStatementExpr d : in) {
-                if (placed.containsKey(d)) continue;
-                Site sd = first(d.associatedPos);
-                if (sd != null && precedes(sd, sc)) place(d, in, out, placed);
-            }
-        }
-        out.add(c);
     }
 
     /** The checks found infeasible so far */

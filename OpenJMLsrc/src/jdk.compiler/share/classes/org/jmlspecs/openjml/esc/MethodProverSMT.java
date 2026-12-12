@@ -614,13 +614,13 @@ public class MethodProverSMT {
                     String scriptString = program.toString();
                     boolean warnedNonlinear = false; // the esc.feasibility.nonlinear warning is given at most once per method
                     checkingFeasibility = true;
-                    // Checks are made dominators first, and one reached only through infeasible checks is not made;
+                    // Checks are made in block order, and one reached only through infeasible checks is not made;
                     // the output of each is buffered and given in the original order of the checks (#1271)
-                    FeasibilityDominance dominance = new FeasibilityDominance(program);
+                    FeasibilityPaths paths = new FeasibilityPaths(program);
                     java.util.List<JmlStatementExpr> originalOrder = checks;
                     java.util.Map<JmlStatementExpr, java.util.List<Runnable>> outputs = new java.util.IdentityHashMap<>();
                     try {
-                    if (checks != null) for (JmlStatementExpr stat: dominance.order(checks)) {
+                    if (checks != null) for (JmlStatementExpr stat: paths.order(checks)) {
                         final java.util.List<Runnable> out = new java.util.ArrayList<>();
                         outputs.put(stat, out);
                         if (aborted) {
@@ -639,7 +639,7 @@ public class MethodProverSMT {
                         if (!scriptString.contains(Strings.feasCheckVar + " != " + feasibilityCheckNumber + ");")) {
                             continue;
                         }
-                        if (dominance.isDead(feasibilityCheckNumber)) {
+                        if (paths.isDead(feasibilityCheckNumber)) {
                             boolean numbered = utils.jmlverbose > Utils.PROGRESS || (utils.jmlverbose == Utils.PROGRESS
                                     && (!utils.testingMode || Strings.feasibilityContains(Strings.feas_debug,context)));
                             String where = utils.testingMode ? loc : utils.locationString(stat.pos, log.currentSourceFile());
@@ -716,7 +716,7 @@ public class MethodProverSMT {
                         if (utils.testingMode) fileLocation = loc;
                         String msgOK = fileLocation + msg2 + "OK" + (utils.testingMode || !JmlOption.SHOW_SUMMARY.isSet(context) ? "" : String.format(" [%4.2f secs]", duration));
                         if (infeasible) {
-                            dominance.addInfeasible(feasibilityCheckNumber);
+                            paths.addInfeasible(feasibilityCheckNumber);
                             String m = fileLocation + msg2 + "infeasible" + (utils.testingMode || !JmlOption.SHOW_SUMMARY.isSet(context) ? "" : String.format(" [%4.2f secs]", duration));
                             out.add(() -> utils.progress(0,Utils.PROGRESS,m));
                             if (Strings.preconditionFeasCheckDescription.equals(description)) {
