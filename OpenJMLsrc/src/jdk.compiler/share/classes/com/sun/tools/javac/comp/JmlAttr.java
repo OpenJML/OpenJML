@@ -3157,7 +3157,15 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             boolean isEnum = (javaFlags & Flags.ENUM) != 0;
             boolean isRecord = (javaFlags & Flags.RECORD) != 0;
             if (isEnum||isRecord) diffs &= ~Flags.FINAL;
-            
+            if (isEnum) {
+                // javac marks an enum with an unimplemented abstract method ABSTRACT implicitly; the modifier
+                // itself is illegal on an enum, as javac reports for a .java (#1266)
+                diffs &= ~Flags.ABSTRACT;
+                if ((specf & Flags.ABSTRACT) != 0 && specTree != null) {
+                    utils.error(specTree.source(), specTree.pos(), "mod.not.allowed.here", "abstract");
+                }
+            }
+
             key = "jml.mismatched.modifiers";
         }
         if (symForFlags instanceof VarSymbol) {
@@ -9003,6 +9011,16 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             if (tree instanceof JmlChained) return true;
             utils.error(tree,"jml.internal", "Unimplemented option in JmlAttr:isBooleanOrNumeric -- "  + tree.getClass());
             return false;
+        }
+        if (tree instanceof JmlMethodInvocation jmi && jmi.meth == null) {
+            // A JML function (e.g. \java_math, \old): javac's APPLY case needs a method expression, so attribute
+            // speculatively as javac's default case does; the function's kind supplies the type (#1225).
+            // All diagnostics are discarded: javac's default handler keeps only those positioned at a node of the
+            // copy, and some JML checks report at an int position (e.g. \fresh's misplaced-token error).
+            Type t = deferredAttr.attribSpeculative(tree, env, unknownExprInfo, deferredAttr.treeCopier,
+                    () -> new Log.DeferredDiagnosticHandler(log), DeferredAttr.AttributionMode.SPECULATIVE,
+                    argumentAttr.withLocalCacheContext()).type;
+            return primitiveOrBoxed(t);
         }
         return super.isBooleanOrNumeric(env,tree);
     }

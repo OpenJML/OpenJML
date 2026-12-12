@@ -332,9 +332,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return explicitThisId != null && e instanceof JCIdent id && id.sym == explicitThisId.sym;
     }
 
-    /** Returns 'e != null', or true if e is the method's receiver (#271) */
+    /** True if e is the receiver or one of its enclosing instances (receiver.this$encl...), none of which is null:
+     * a null outer object is reported where the inner object is created (#1260) */
+    protected boolean isNonNullReceiver(JCExpression e) {
+        while (e instanceof JCFieldAccess fa && fa.sym instanceof VarSymbol v && enclosingClassFieldSymbols.containsValue(v)) {
+            e = fa.selected;
+        }
+        return isThisReceiver(e);
+    }
+
+    /** Returns 'e != null', or true if e is the method's receiver or an enclosing instance of it (#271, #1260) */
     protected JCExpression makeNotNullSimp(int pos, JCExpression e) {
-        return isThisReceiver(e) ? treeutils.makeBooleanLiteral(pos, true) : treeutils.makeNotNull(pos, e);
+        return isNonNullReceiver(e) ? treeutils.makeBooleanLiteral(pos, true) : treeutils.makeNotNull(pos, e);
     }
 
     /** As addIfSimp, for a block guarded by a spec case's precondition; if that is always true, the block is kept,
@@ -2505,6 +2514,56 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         notImplemented(pos, message, null);
     }
 
+    /** Reports an untranslatable assigns or reads clause, which ESC treats as \everything (#1228, #1316) */
+    protected void notImplementedFrame(JmlMethodClause clause, JmlNotImplementedException e) {
+        String treatment = esc ? "; it is treated as \\everything" : "";
+        notImplemented(e.pos, clause.keyword + " clause containing " + e.getMessage() + treatment, clause.source());
+    }
+
+    /** Checks that a frame item of a callee's clause is allowed by the caller's specifications, under the condition
+     * that the callee's specifications allow it (if inCallee), else unconditionally */
+    protected void checkCalleeFrameItem(JmlMethodClause clause, JCExpression that, JCExpression item, boolean inCallee,
+            MethodSymbol calleeMethodSym, TranslationEnv calleeEnv, JCExpression convertedReceiver,
+            JavaFileObject sourceloc) {
+        JCExpression allowed = treeutils.makeBooleanLiteral(item, true);
+        if (inCallee) {
+            addStat(comment("   Checking " + item + " from callee with receiver " + calleeEnv.currentReceiver));
+            allowed = checkAccess2(clause.clauseKind, that, item, item, false, allowed, false, calleeEnv, true);
+            addStat(comment("   Allowed expression for " + item + ": " + allowed));
+            //System.out.println("  ALLOWED " + allowed);
+            //System.out.println("CLAUSE FILE " + clause.sourcefile);
+            //System.out.println("CURRENT FILE " + log.currentSourceFile());
+            //System.out.println("PREV FILE " + prevSource);
+        }
+        var prevv = log.useSource(sourceloc);
+        currentEnv = currentEnv.pushEnvCopy();
+        //System.out.println("REDEIVERS " + currentEnv.currentReceiver + " " + convertedReceiver);
+        if (convertedReceiver != null || !calleeMethodSym.isConstructor()) currentEnv.currentReceiver = convertedReceiver;
+        try {
+            String msg2 = "   Checking " + item + " within caller: callee " + calleeMethodSym + " caller: "
+                    + methodDecl.sym + " " + enclosingMethod + " " + convertedReceiver;
+            //System.out.println("CA2B " + msg2);
+            addStat(comment(msg2));
+            checkAccess2(clause.clauseKind, that, item, item, false, allowed, true, null, false);
+        } finally {
+            log.useSource(prevv);
+            currentEnv = currentEnv.popEnv();
+        }
+    }
+
+    /** An 'assigns \everything' clause at the position and in the file of the given clause */
+    protected JmlMethodClauseStoreRef assignsEverything(JmlMethodClause clause) {
+        var everything = M.at(clause.pos).JmlMethodClauseStoreRef(clause.keyword, assignableClauseKind,
+                List.<JCExpression>of(M.at(clause.pos).JmlSingleton(everythingKind)));
+        everything.sourcefile = clause.sourcefile;
+        return everything;
+    }
+
+    /** Discards the blocks pushed since the statement stack had the given depth, with their statements */
+    protected void discardBlocksTo(int depth) {
+        while (statementStack.size() > depth) currentStatements = statementStack.removeFirst();
+    }
+
     public void notImplementedW(DiagnosticPosition pos, String message) {
         notImplementedW(pos, message, null);
     }
@@ -3833,6 +3892,48 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			c = outer;
 		}
 		return expr;
+	}
+
+	/** The class whose instance a simple name for field v denotes in code of class c: c if c has v (perhaps
+	 * inherited), else the innermost enclosing class that does, through inner classes only; c if there is none (#1314) */
+	protected ClassSymbol enclosingClassWithMember(ClassSymbol c, VarSymbol v) {
+		ClassSymbol k = c;
+		while (!k.isSubClass(v.owner, types)) {
+			Symbol owner = k.owner;
+			while (owner instanceof MethodSymbol) owner = owner.owner;
+			if (!k.hasOuterInstance() || !(owner instanceof ClassSymbol outer)) return c;
+			k = outer;
+		}
+		return k;
+	}
+
+	/** The untranslated receiver of a field of fieldClass named by its simple name in code of class c: 'this', or
+	 * fieldClass.this when fieldClass encloses c (#1314) */
+	protected JCExpression fieldReceiverTree(DiagnosticPosition pos, ClassSymbol c, ClassSymbol fieldClass) {
+		if (fieldClass != c) return makeQualifiedThis(pos.getPreferredPosition(), fieldClass);
+		JCIdent t = M.at(pos).Ident(names._this);
+		t.sym = c;
+		t.setType(c.type);
+		return t;
+	}
+
+	/** The frame target e as shown in a warning: as written, but prefixed with Outer.this. when it starts with a
+	 * simple name of a field of an enclosing class (#1314) */
+	protected Object frameTargetDisplay(JCExpression e) {
+		JCExpression root = e;
+		while (true) {
+			if (root instanceof JCArrayAccess aa) root = aa.indexed;
+			else if (root instanceof JmlStoreRefArrayRange ar) root = ar.expression;
+			else if (root instanceof JCFieldAccess fa) root = fa.selected;
+			else break;
+		}
+		JCExpression recv = currentEnv.currentReceiver;
+		if (root instanceof JCIdent id && id.sym instanceof VarSymbol v && v.owner instanceof ClassSymbol && !v.isStatic()
+				&& recv != null && recv.type != null && recv.type.tsym instanceof ClassSymbol c) {
+			ClassSymbol fc = enclosingClassWithMember(c, v);
+			if (fc != c && !fc.name.isEmpty()) return fc.name + ".this." + e;
+		}
+		return e;
 	}
 
 	/** The receiver, in RAC code, of a (non-static) field of class fieldOwner referenced by its simple name: the
@@ -6028,7 +6129,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     // The frame is checked against the body of methodDecl, so its model fields are expanded
                     // using the in and maps clauses visible from methodDecl's class, not just from the class
                     // declaring the (possibly inherited) specification case (#980)
-                    var lsexpr = convertAssignableToLocsetExpression(sc, sc.list, (ClassSymbol)methodDecl.sym.owner, true);
+                    JCExpression lsexpr;
+                    int depth = statementStack.size();
+                    try {
+                        lsexpr = convertAssignableToLocsetExpression(sc, sc.list, (ClassSymbol)methodDecl.sym.owner, true);
+                    } catch (JmlNotImplementedException e) {
+                        // An untranslatable frame clause stands for \everything, as at calls (#1316)
+                        discardBlocksTo(depth);
+                        notImplementedFrame(clause, e);
+                        lsexpr = treeutils.makeLocsetEverything(sc);
+                    }
                     //System.out.println("MAIN METHOD LIST: " + clause + " :: " + lsexpr);
                     addStat(comment(sc, "     Resulting locset: " + lsexpr, sc.sourcefile));
                     sc.locset = lsexpr;
@@ -8729,14 +8839,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return e instanceof JmlSingleton js && js.kind == locksetKind;
 	}
 
-	/** For RAC, \lockset.contains(lock) as lock != null && Thread.holdsLock(lock), translated (#117) */
+	/** For RAC, \lockset.contains(lock) as lock != null && Thread.holdsLock(lock), translated; a null lock is
+	 * reported as undefined, as in ESC (#117) */
 	protected JCExpression racHoldsLock(DiagnosticPosition pos, JCExpression lock) {
+		JCExpression tlock = newTemp(convertExpr(lock));
+		JCExpression notNull = treeutils.makeNotNull(lock.pos, tlock);
+		if (translatingJML) addAssert(lock, Label.UNDEFINED_PRECONDITION, conditionedAssertion(lock, notNull));
 		Type thread = attr.createClass("java.lang.Thread").type;
 		MethodSymbol holdsLock = getMethod(thread, names.fromString("holdsLock"));
 		JCMethodInvocation call = treeutils.makeMethodInvocation(pos, treeutils.makeType(pos.getPreferredPosition(), thread),
-				holdsLock, copy(lock));
+				holdsLock, copy(tlock));
 		call.type = syms.booleanType;
-		return convertExpr(treeutils.makeAnd(pos, treeutils.makeNotNull(pos.getPreferredPosition(), copy(lock)), call));
+		return treeutils.makeAnd(pos, copy(notNull), call);
 	}
 
 	/** The locks (translated) of the enclosing synchronized blocks and method, outermost first; null where
@@ -9951,10 +10065,20 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				if (pre == null || treeutils.isFalseLit(pre)) continue;
 				for (var clause : scase.clauses) {
 					if (clause.clauseKind != assignableClauseKind || !(clause instanceof JmlMethodClauseStoreRef sc)) continue;
+					int depth = statementStack.size();
 					var check = pushBlock();
-					// the same havoc as at a call of this method
-					havocAssignableClause(clause, null, scase, methodDecl.sym, null, currentEnv, false);
-					groups.add(convertFrameConditionList(clause, copy(pre), sc.list));
+					try {
+						// the same havoc as at a call of this method
+						havocAssignableClause(clause, null, scase, methodDecl.sym, null, currentEnv, false);
+						groups.add(convertFrameConditionList(clause, copy(pre), sc.list));
+					} catch (JmlNotImplementedException e) {
+						// An untranslatable clause havocs \everything, as at a call (#1316)
+						discardBlocksTo(depth);
+						notImplementedFrame(clause, e);
+						check = pushBlock();
+						havocAssignableClause(assignsEverything(clause), null, scase, methodDecl.sym, null, currentEnv, false);
+						groups.add(new StoreRefGroup(copy(pre), StoreRefGroup.Kind.EVERYTHING));
+					}
 					JCBlock bl = popBlock(clause, check);
 					if (!bl.stats.isEmpty()) addStat(treeutils.isTrueLit(pre) ? bl : M.at(clause).If(copy(pre), bl, null));
 				}
@@ -10445,17 +10569,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 //System.out.println("JSR ID " + id + " " + id.sym + " " + id.sym.owner + " " + utils.isJMLStatic(id.sym));
                 if (id.sym instanceof VarSymbol v && id.sym.owner instanceof TypeSymbol) {
                     // A JCIdent that is a field
+                    ClassSymbol mfClass = baseClassSym;
                     if (utils.isJMLStatic(id.sym)) {
                         // A static field
                         sr = M.at(e.pos).JmlStoreRef(false, null, null, null, null, v, e);
                     } else {
                         // A non-static field
-                        JCIdent t = M.at(pos).Ident(names._this);
-                        t.sym = baseClassSym;
-                        t.setType(baseClassSym.type);
-                        sr = M.at(e.pos).JmlStoreRef(false, null, null, convertJML(t), null, v, e);
+                        mfClass = enclosingClassWithMember(baseClassSym, v);
+                        sr = M.at(e.pos).JmlStoreRef(false, null, null, convertJML(fieldReceiverTree(pos, baseClassSym, mfClass)), null, v, e);
                     }
-                    if (expand) list.addAll(collectModelFieldContents(sr,baseClassSym, sr.receiver, v)); // Does not include itself
+                    if (expand) list.addAll(collectModelFieldContents(sr, mfClass, sr.receiver, v)); // Does not include itself
                     //System.out.println("MJSR-A " + e + " : " + list);
                 } else { // Local variable or 'this'
                     sr = M.at(e.pos).JmlStoreRef(false, id.sym, null, null, null, null, e);
@@ -10636,18 +10759,17 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             } else {
                 if (id.sym instanceof VarSymbol v && id.sym.owner instanceof TypeSymbol) {
                     // A JCIdent that is a field
+                    ClassSymbol mfClass = baseClassSym;
                     if (utils.isJMLStatic(id.sym)) {
                         // A static field
                         sr = M.at(e.pos).JmlStoreRef(false, null, null, null, null, v, e);
                     } else {
                         // A non-static field
-                        JCIdent t = M.at(pos).Ident(names._this);
-                        t.sym = baseClassSym;
-                        t.setType(baseClassSym.type);
-                        sr = M.at(e.pos).JmlStoreRef(false, null, null, t, null, v, e);
+                        mfClass = enclosingClassWithMember(baseClassSym, v);
+                        sr = M.at(e.pos).JmlStoreRef(false, null, null, fieldReceiverTree(pos, baseClassSym, mfClass), null, v, e);
                     }
                     //if (!expand) list.add(M.at(sr).JmlStoreRef(false,null,null,sr.receiver,null,v,null));
-                    if (expand) list.addAll(collectModelFieldContents(sr,baseClassSym, sr.receiver, v)); // Does not include itself
+                    if (expand) list.addAll(collectModelFieldContents(sr, mfClass, sr.receiver, v)); // Does not include itself
                     //System.out.println("MJSR-A " + e + " : " + list);
                 } else { // Local variable or 'this'
                     sr = M.at(e.pos).JmlStoreRef(false, id.sym, null, null, null, null, e);
@@ -13182,15 +13304,26 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                     // of each specification case of the callee - for each item we check
                                     // that assigning to it (under the appropriate preconditions)
                                     // is allowed by each of the specification cases of the callee and caller specs.
-                                    if (clause instanceof JmlMethodClauseStoreRef cst) {
-
-                                        if (clause.clauseKind == accessibleClauseKind) {
+                                    if (clause instanceof JmlMethodClauseStoreRef cst
+                                            && (clause.clauseKind == accessibleClauseKind || clause.clauseKind == assignableClauseKind)) {
+                                        boolean isReads = clause.clauseKind == accessibleClauseKind;
+                                        JCExpression guard = isReads ? treeutils.trueLit : copy(pre);
+                                        StoreRefGroup group;
+                                        int depth = statementStack.size();
+                                        try {
+                                            group = convertFrameConditionList(clause, guard, cst.list);
+                                        } catch (JmlNotImplementedException e) {
+                                            // An untranslatable clause stands for \everything (#1228)
+                                            discardBlocksTo(depth);
+                                            notImplementedFrame(clause, e);
+                                            group = new StoreRefGroup(guard, StoreRefGroup.Kind.EVERYTHING);
+                                        }
+                                        if (isReads) {
                                             anyReads = true;
-                                            readsByCase.computeIfAbsent(cs, k -> new java.util.ArrayList<>())
-                                                .add(convertFrameConditionList(clause, treeutils.trueLit, cst.list));
-                                        } else if (clause.clauseKind == assignableClauseKind) {
+                                            readsByCase.computeIfAbsent(cs, k -> new java.util.ArrayList<>()).add(group);
+                                        } else {
                                             anyAssigns = true;
-                                            assignsListsBuffer.add(convertFrameConditionList(clause, copy(pre), cst.list));
+                                            assignsListsBuffer.add(group);
                                         }
                                     }
                                 }
@@ -13315,37 +13448,23 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 												    String msg = "Is " + item + " in callee specs " + clause.clauseKind + "? alloc=" + currentHeap.heapID + " " + currentEnv.currentReceiver + " " + utils.locationString(item.pos, clause.source());
 												    //System.out.println("CHECKING " + msg);
 													addStat(comment(msg));
-													JCExpression allowed = treeutils.trueLit;
 
 													if (pre == null) {
 														Utils.debugOut().println("NO STORED PRECONDITION " + calleeMethodSym + " " + cs);
 														pre = treeutils.trueLit;
 													}
+													int depth = statementStack.size();
 													try {
 														//System.out.println("CURRENTTHIS " + currentEnv.currentReceiver + " " + newThisId);
 														//System.out.println("PARAMACTUALS " + paramActuals_);
 													    //System.out.println("CHECKING-ALLOWED " + clause + " " + that + " " + item);
-													    addStat(comment("   Checking " + item + " from callee with receiver " + calleeEnv.currentReceiver));
-														allowed = checkAccess2(clause.clauseKind, that, item, item, false, 
-																treeutils.makeBooleanLiteral(item, true), false, calleeEnv, true);
-                                                        addStat(comment("   Allowed expression for " + item + ": " + allowed));
-														//System.out.println("  ALLOWED " + allowed);
-                                                        //System.out.println("CLAUSE FILE " + clause.sourcefile);
-                                                        //System.out.println("CURRENT FILE " + log.currentSourceFile());
-                                                        //System.out.println("PREV FILE " + prevSource);
-                                                        var prevv = log.useSource(sourceloc);
-                                                        currentEnv = currentEnv.pushEnvCopy();
-                                                        //System.out.println("REDEIVERS " + currentEnv.currentReceiver + " " + convertedReceiver);
-                                                        if (convertedReceiver != null || !calleeMethodSym.isConstructor()) currentEnv.currentReceiver = convertedReceiver;
-                                                        try {
-                                                            String msg2 = "   Checking " + item + " within caller: callee " + calleeMethodSym + " caller: " + methodDecl.sym + " " + enclosingMethod + " " + convertedReceiver;
-                                                            //System.out.println("CA2B " + msg2);
-                                                            addStat(comment(msg2));
-                                                            checkAccess2(clause.clauseKind, that, item, item, false, allowed, true, null, false);
-                                                        } finally {
-                                                            log.useSource(prevv);
-                                                            currentEnv = currentEnv.popEnv();
-                                                        }
+														checkCalleeFrameItem(clause, that, item, true, calleeMethodSym, calleeEnv, convertedReceiver, sourceloc);
+													} catch (JmlNotImplementedException e) {
+														// An untranslatable item is checked as \everything (#1228)
+														discardBlocksTo(depth);
+														notImplementedFrame(clause, e);
+														checkCalleeFrameItem(clause, that, M.at(item.pos).JmlSingleton(everythingKind), false,
+																calleeMethodSym, calleeEnv, convertedReceiver, sourceloc);
 													} catch (Exception e) {
 														Utils.conditionalPrintStack(e);
 													}
@@ -13641,7 +13760,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 											useDefault = false;
 											addStat(comment(null, "Assignable clause: " + clause, null));
 //                                        ListBuffer<JCStatement> elses = new ListBuffer<>();
-											if (havocAssignableClause(clause, that, cs, calleeMethodSym, newThisId, calleeEnv, true)) anyHavocs = true;
+											int depth = statementStack.size();
+											try {
+												if (havocAssignableClause(clause, that, cs, calleeMethodSym, newThisId, calleeEnv, true)) anyHavocs = true;
+											} catch (JmlNotImplementedException e) {
+												// An untranslatable clause havocs \everything (#1228)
+												discardBlocksTo(depth);
+												notImplementedFrame(clause, e);
+												if (havocAssignableClause(assignsEverything(clause), that, cs, calleeMethodSym, newThisId, calleeEnv, false)) anyHavocs = true;
+											}
 										}
 									} else {
 										// skip everything else
@@ -15944,7 +16071,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 * and also uses translatingJML to determine the assertion label to use.
 	 */
     protected void checkNDR(DiagnosticPosition pos, JCExpression condition, JCExpression expr) {
-        if (jmltypes.isJmlType(expr.type) || isThisReceiver(expr)) return;
+        if (jmltypes.isJmlType(expr.type) || isNonNullReceiver(expr)) return;
         JCExpression nonnull = treeutils.makeNotNull(expr.pos, expr);
         if (condition != null) nonnull = treeutils.makeImpliesSimp(nonnull, condition, nonnull);
         addJavaCheck(pos, nonnull, Label.POSSIBLY_NULL_DEREFERENCE, Label.UNDEFINED_NULL_DEREFERENCE,
@@ -16119,7 +16246,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         convertedCondition = makeAssertionOptional(convertedCondition);
                         //System.out.println("Assertion checking if [A] " + lhsUnconverted + " is in " + loopwrites + " [[ " loopwrites.asLocset + " ]] :: " + kind + " " + convertedCondition);
                         if (emitAsserts) addStat(comment(pos, "Assertion checking [A] if " + lhsUnconverted + " is in " + loopwrites + " [[ " + loopwrites.asLocset + " ]]", log.currentSourceFile()));
-                        if (emitAsserts) addAssertZ(true, pos, primarySource, kindLabel, convertedCondition, loopwrites, log.currentSourceFile(), null, lhsUnconverted);
+                        if (emitAsserts) addAssertZ(true, pos, primarySource, kindLabel, convertedCondition, loopwrites, log.currentSourceFile(), null, frameTargetDisplay(lhsUnconverted));
                         var bl = popBlock(sr);
                         addStat(bl);
                     } else {
@@ -16215,22 +16342,32 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								// FIXME - this can happen during assignable and accessible checking for a method called in a precondition
 							}
 							precondition = treeutils.makeAndSimp(precondition,  guard, precondition);
+							int depth = statementStack.size();
                             pushBlock();
 							// Cannot use specCase.writeFrame here because it will not have the correct receiver and parameters substituted
 							// FIXME - but should not do this repeatedly for each storeref being tested
 							JCExpression lsexpr = null;
 							if (targetEnv == callerEnv) lsexpr = kind == assignableClauseKind ? specCase.writeFrame : specCase.readFrame;
+							boolean untranslatable = false;
 							if (lsexpr == null) {
 							    for (var clause : specCase.clauses) {
 							        // FIXME - account for other than just one clause
 							        if (clause.clauseKind == kind) {
-							            lsexpr = convertAssignableToLocsetExpression(clause,
-							                    ((JmlMethodClauseStoreRef) clause).list, (ClassSymbol) methodSym.owner,
-							                    true);
+							            try {
+							                lsexpr = convertAssignableToLocsetExpression(clause,
+							                        ((JmlMethodClauseStoreRef) clause).list, (ClassSymbol) methodSym.owner,
+							                        true);
+							            } catch (JmlNotImplementedException e) {
+							                // An untranslatable frame clause stands for \everything, which allows any location (#1316)
+							                discardBlocksTo(depth);
+							                notImplementedFrame(clause, e);
+							                untranslatable = true;
+							            }
 							            break;
 							        }
 							    }
 							}
+							if (untranslatable) continue;
 							try {
                                 //System.out.println("CHECKING " + sr + " WITH " + currentEnv.currentReceiver + " VS " + lsexpr + " IN " + parentMethodSym.owner + ":" + parentMethodSym + " " + kind + " "  + emitAsserts);
                                 addStat(comment("CHECKING " + sr + " WITH " + currentEnv.currentReceiver + " VS " + lsexpr + " IN " + parentMethodSym.owner + ":" + parentMethodSym + " " + kind + " "  + emitAsserts));
@@ -16254,7 +16391,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                             //System.out.println("PRIMARY SOURCE " + primarySource);
                                             //System.out.println("PREVC " + prevc);
                                             //System.out.println("CURRENT " + log.currentSourceFile());
-											if (emitAsserts) addAssertZ(true, pos, primarySource, kindLabel, convertedCondition, lsexpr, specCase.sourcefile, null, lhsUnconverted);
+											if (emitAsserts) addAssertZ(true, pos, primarySource, kindLabel, convertedCondition, lsexpr, specCase.sourcefile, null, frameTargetDisplay(lhsUnconverted));
 											//System.out.println("SS RES " + sst);
 											var bl = popBlock(specCase);
 											addPreIfSimp(specCase, precondition, bl);
@@ -16697,7 +16834,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             var z = isStatic || rac ? null :
                     treeutils.makeNotSimp(freshTest(newfa.selected, newfa.selected, labelPropertiesStore.get(currentEnv.stateLabel).allocCounter));
             //System.out.println("FRESH " + that.lhs + " " + newfa + " " + z);
-			checkAccess2(assignableClauseKind, that, lhs, newfa, false, z, true, null, false);
+			// A simple name is reported as written, not as its translation THIS.this$encl.f (#1314)
+			checkAccess2(assignableClauseKind, that, lhsscanned ? that.lhs : lhs, newfa, false, z, true, null, false);
 //			checkAccess(assignableClauseKind, that, that.lhs, newfa, methodDecl.sym.owner.type, currentEnv.currentReceiver,
 //					currentEnv.currentReceiver);
 			}
@@ -19260,7 +19398,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			selected = copy(trexpr);
 			boolean var = false;
 //			System.out.println("VISITSEL " + that + " " + s + " " + s.owner + " " + (s.owner instanceof ClassSymbol) + " " + treeutils.isATypeTree(selected));
-			if (treeutils.isATypeTree(selected) && (s.name == names._this || s.name == names._super)) {
+			// Tested on the source tree: in an old state the translated X is \old(X) (#1315)
+			if (treeutils.isATypeTree(that.selected) && (s.name == names._this || s.name == names._super)) {
 				// X.this or X.super (#1129). RAC leaves both to javac, which calls X.super.m() without dynamic dispatch
 				if (rac) {
 					result = eresult = that;
@@ -25086,8 +25225,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 // static field; the symbol knows its owning type
                 return id;
             } else {
-                // non-static field - changing to a FieldAccess expression using the currentReceiver
-                return M.at(id.pos).Select(currentEnv.currentReceiver, id.sym).setType(e.type);
+                // non-static field - changing to a FieldAccess expression using the currentReceiver,
+                // or its enclosing instance if the field belongs to an enclosing class (#1314)
+                JCExpression recv = currentEnv.currentReceiver;
+                if (recv != null && recv.type != null && recv.type.tsym instanceof ClassSymbol c && id.sym instanceof VarSymbol v) {
+                    ClassSymbol fc = enclosingClassWithMember(c, v);
+                    if (fc != c) recv = convertJML(makeQualifiedThis(id.pos, fc));
+                }
+                return M.at(id.pos).Select(recv, id.sym).setType(e.type);
             }            
         } else if (e instanceof JCArrayAccess aa) {
             int k = numStars(aa);
