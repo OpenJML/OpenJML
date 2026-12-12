@@ -41,6 +41,26 @@ public class TestJava {
 
             //@ assignable h;
             void k() { h = 5; }
+
+            public int p;
+
+            //@ assignable h;
+            void bad2() { f = 5; }
+
+            //@ requires -100 < h < 100;
+            //@ assignable f;
+            void bad2Compound() { h += 5; p = 1; }
+
+            //@ assignable h;
+            void bad2Caller() { setF(); }
+
+            class Inner3 {
+                //@ assignable f, h, p;
+                void ok3() { f = 1; h = 2; p = 3; }
+
+                //@ assignable \nothing;
+                void bad3() { f = 1; h = 2; p = 3; }
+            }
         }
     }
 }
