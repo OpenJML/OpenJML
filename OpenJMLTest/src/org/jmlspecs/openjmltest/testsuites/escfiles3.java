@@ -737,6 +737,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--method=m9,m10,m11");
     }
 
+    // A String literal's length and characters are known in quantifier bodies and method axioms (#1290)
+    @Test
+    public void gitbug1290() {
+        helpEscSimple();
+    }
+
     // An invariant guarding a pure method's axioms leaves no well-definedness checks in them (#1154)
     @Test
     public void gitbug1154() {
