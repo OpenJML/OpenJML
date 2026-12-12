@@ -821,6 +821,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A multi-dimensional range in a frame condition may change pure-method values (#1320)
+    @Test
+    public void gitbug1320() {
+        helpEscSimple();
+    }
+
     // An untranslatable assigns or reads clause of a callee is treated as \everything at calls (#1228)
     @Test
     public void gitbug1228() {

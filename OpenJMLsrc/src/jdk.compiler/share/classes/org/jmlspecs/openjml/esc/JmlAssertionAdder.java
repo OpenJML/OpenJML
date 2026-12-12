@@ -10893,8 +10893,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            } else if (s.kind == everythingKind) {
                     item = new StoreRefGroup.Item(StoreRefGroup.Kind.EVERYTHING);
 	            } else {
-	                // ERROR
-	                item = null;
+	                item = unrecognizedFrameItem(pos, sr);
 	            }
 	        } else if (sr instanceof JmlStoreRefKeyword k && (k.kind == nothingKind || k.kind == everythingKind)) {
 	            // Default specifications (JmlSpecs.defaultSpecs) use JmlStoreRefKeyword (#1318)
@@ -10923,9 +10922,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            }
 	        } else if (sr instanceof JCArrayAccess aa) {
 	            if (aa.indexed instanceof JCArrayAccess aaa && aaa.index instanceof JmlRange rrr) {
-	                // Multi-dimensional array
-	                // FIXME - do something, but for now leave it out of the list
-	                item = null;
+	                // Multi-dimensional array: elements of arrays not identified here (null receiver) (#1320)
+	                item = new StoreRefGroup.Item(null, (JmlRange)M.at(aa.index).JmlRange(null, null).setType(RANGE));
 	            } else {
 	                var arr = convertJML(aa.indexed);
 	                if (aa.index instanceof JmlRange range) {
@@ -10938,12 +10936,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                }
 	            }
 	        } else {
-	            // ERORR 
-	            item = null;
+	            item = unrecognizedFrameItem(pos, sr);
 	        }
 	        if (item != null) out.add(item);
 	    }
         return new StoreRefGroup(guard, out.toList());
+	}
+
+	/** Reports a frame item that convertFrameConditionList cannot translate and returns \everything in its place (#1320) */
+	protected StoreRefGroup.Item unrecognizedFrameItem(DiagnosticPosition pos, JCExpression sr) {
+	    if (esc) notImplemented(sr, "frame item " + sr + "; it is treated as \\everything",
+	            pos instanceof JmlMethodClause c ? c.source() : null);
+	    return new StoreRefGroup.Item(StoreRefGroup.Kind.EVERYTHING);
 	}
 
 //	/** Returns the list of store-ref items corresponding to this.* */
@@ -28022,6 +28026,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                        switch (witem.kind) {
 	                            case NOTHING -> fLit;
 	                            case ARRAY_ELEMENTS -> {
+	                                // A null receiver is an array not identified (#1320)
+	                                if (ritem.receiver == null || witem.receiver == null) yield tLit;
 	                                JCExpression sameArray = treeutils.makeEqObject(pos, ritem.receiver, witem.receiver);
                                     JCExpression rlo = ritem.range.lo;
                                     if (rlo == null) rlo = treeutils.makeIntLiteral(pos.getPreferredPosition(), 0);
