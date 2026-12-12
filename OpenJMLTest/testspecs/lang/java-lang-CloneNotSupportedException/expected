@@ -23,11 +23,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-CloneNotSupportedException/Te
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-CloneNotSupportedException/TestCloneNotSupportedException.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e0.getMessage() != "m";
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-CloneNotSupportedException/TestCloneNotSupportedException.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e1.getMessage() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-CloneNotSupportedException/TestCloneNotSupportedException.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-CloneNotSupportedException/TestCloneNotSupportedException.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e1.getMessage() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-CloneNotSupportedException/TestCloneNotSupportedException.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e1.getCause() != null;
