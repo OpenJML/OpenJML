@@ -3157,7 +3157,15 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             boolean isEnum = (javaFlags & Flags.ENUM) != 0;
             boolean isRecord = (javaFlags & Flags.RECORD) != 0;
             if (isEnum||isRecord) diffs &= ~Flags.FINAL;
-            
+            if (isEnum) {
+                // javac marks an enum with an unimplemented abstract method ABSTRACT implicitly; the modifier
+                // itself is illegal on an enum, as javac reports for a .java (#1266)
+                diffs &= ~Flags.ABSTRACT;
+                if ((specf & Flags.ABSTRACT) != 0 && specTree != null) {
+                    utils.error(specTree.source(), specTree.pos(), "mod.not.allowed.here", "abstract");
+                }
+            }
+
             key = "jml.mismatched.modifiers";
         }
         if (symForFlags instanceof VarSymbol) {
