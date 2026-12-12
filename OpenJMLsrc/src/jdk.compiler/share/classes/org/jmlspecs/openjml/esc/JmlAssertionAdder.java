@@ -14405,10 +14405,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** At most this many earlier heaps are visited looking for an instance of a method (#1221) */
 	static final int MAX_HEAPS_SEARCHED = 50;
 
-	/** The nearest earlier heaps, along each path back from 'heapInfo', that have an instance of 'calleeMethodSym'.
-	 * The search passes through a heap with no instance only if the writes into it are a location list, so that
+	/** The earlier heaps, along each path back from 'heapInfo', that have an instance of 'calleeMethodSym'.
+	 * The search passes through a heap only if the writes into it are a location list, so that
 	 * the axiom can require the method's reads to be disjoint from every write on the path (#1221), or a pure
-	 * constructor's allocation, which changes no pre-existing object (#1158). */
+	 * constructor's allocation, which changes no pre-existing object (#1158). It passes through a heap that has
+	 * an instance too: that instance may be at other arguments, which links nothing for these (#1323). */
 	protected java.util.List<HeapTarget> heapsToCompare(MethodSymbol calleeMethodSym, HeapInfo heapInfo) {
 	    var result = new java.util.ArrayList<HeapTarget>();
 	    var work = new java.util.ArrayDeque<HeapTarget>();
@@ -14427,7 +14428,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                : t.condition() == null ? linkCond : treeutils.makeAndSimp(linkCond, t.condition(), linkCond);
 	            var next = new HeapTarget(prev, path, cond);
 	            if (getNewMethodSymbol(calleeMethodSym, prev.heapID) != null) result.add(next);
-	            else if (h.havocs == null || h.havocs instanceof List<?> || h.havocs instanceof JCNewClass) work.add(next);
+	            if (h.havocs == null || h.havocs instanceof List<?> || h.havocs instanceof JCNewClass) work.add(next);
 	        }
 	    }
 	    return result;
