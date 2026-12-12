@@ -195,6 +195,7 @@ public class Refining extends JmlExtension {
             }
             //ste.statements = parser.collectLoopSpecs(stats.toList()); // FIXME - does everything work before a loop spec + statement?
             ste.statements = stats.toList();
+            parser.lastBeginEndSpec = begin != null ? ste : null;
             return ste;
         }
         

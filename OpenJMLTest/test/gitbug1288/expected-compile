@@ -1,0 +1,4 @@
+test/gitbug1288/Branches.java:27: warning: Not implemented for runtime assertion checking: refining statement specification in a lambda expression
+                //@   ensures true;
+                      ^
+1 warning
