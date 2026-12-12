@@ -614,7 +614,15 @@ public class MethodProverSMT {
                     String scriptString = program.toString();
                     boolean warnedNonlinear = false; // the esc.feasibility.nonlinear warning is given at most once per method
                     checkingFeasibility = true;
-                    if (checks != null) for (JmlStatementExpr stat: checks) {
+                    // Checks are made dominators first, and one reached only through infeasible checks is not made;
+                    // the output of each is buffered and given in the original order of the checks (#1271)
+                    FeasibilityDominance dominance = new FeasibilityDominance(program);
+                    java.util.List<JmlStatementExpr> originalOrder = checks;
+                    java.util.Map<JmlStatementExpr, java.util.List<Runnable>> outputs = new java.util.IdentityHashMap<>();
+                    try {
+                    if (checks != null) for (JmlStatementExpr stat: dominance.order(checks)) {
+                        final java.util.List<Runnable> out = new java.util.ArrayList<>();
+                        outputs.put(stat, out);
                         if (aborted) {
                         	throw new Main.JmlCanceledException("Aborted by user");
                         }
@@ -629,6 +637,16 @@ public class MethodProverSMT {
                         if (prevErrors != log.nerrors) break;
                         //System.out.println("FEAS " + usePushPop + " " + feasibilityCheckNumber + " " + scriptString.contains(Strings.feasCheckVar + " != " + feasibilityCheckNumber + ")"));
                         if (!scriptString.contains(Strings.feasCheckVar + " != " + feasibilityCheckNumber + ");")) {
+                            continue;
+                        }
+                        if (dominance.isDead(feasibilityCheckNumber)) {
+                            boolean numbered = utils.jmlverbose > Utils.PROGRESS || (utils.jmlverbose == Utils.PROGRESS
+                                    && (!utils.testingMode || Strings.feasibilityContains(Strings.feas_debug,context)));
+                            String where = utils.testingMode ? loc : utils.locationString(stat.pos, log.currentSourceFile());
+                            String m = where + (numbered
+                                    ? "Feasibility check #" + feasibilityCheckNumber + " - " : "Feasibility check - ")
+                                    + stat.description + " : not made; every path to it passes an infeasible check";
+                            out.add(() -> utils.progress(0, Utils.PROGRESS, m));
                             continue;
                         }
                        
@@ -687,8 +705,10 @@ public class MethodProverSMT {
                         //System.out.println("   SOLVER " + solverResponse);
                         if (methodTimeLimitReached(smt, solverResponse)) {
                             // The solver has stopped, so the remaining feasibility checks cannot be made
-                            utils.progress(0,Utils.PROGRESS,fileLocation + msg2 + "not decided (" + methodTimeLimitMessage + ")");
-                            utils.verify(methodDecl, "esc.resourceout.feasibility", methodTimeLimitMessage);
+                            String m = fileLocation + msg2 + "not decided (" + methodTimeLimitMessage + ")";
+                            String limit = methodTimeLimitMessage;
+                            out.add(() -> utils.progress(0,Utils.PROGRESS,m));
+                            out.add(() -> utils.verify(methodDecl, "esc.resourceout.feasibility", limit));
                             proofResult = factory.makeProverResult(methodDecl,proverToUse,IProverResult.TIMEOUT,start);
                             break;
                         }
@@ -696,14 +716,16 @@ public class MethodProverSMT {
                         if (utils.testingMode) fileLocation = loc;
                         String msgOK = fileLocation + msg2 + "OK" + (utils.testingMode || !JmlOption.SHOW_SUMMARY.isSet(context) ? "" : String.format(" [%4.2f secs]", duration));
                         if (infeasible) {
-                            utils.progress(0,Utils.PROGRESS,fileLocation + msg2 + "infeasible" + (utils.testingMode || !JmlOption.SHOW_SUMMARY.isSet(context) ? "" : String.format(" [%4.2f secs]", duration)));
+                            dominance.addInfeasible(feasibilityCheckNumber);
+                            String m = fileLocation + msg2 + "infeasible" + (utils.testingMode || !JmlOption.SHOW_SUMMARY.isSet(context) ? "" : String.format(" [%4.2f secs]", duration));
+                            out.add(() -> utils.progress(0,Utils.PROGRESS,m));
                             if (Strings.preconditionFeasCheckDescription.equals(description)) {
-                            	utils.verify(stat, "esc.infeasible.preconditions", utils.qualifiedMethodSig(methodDecl.sym));
+                            	out.add(() -> utils.verify(stat, "esc.infeasible.preconditions", utils.qualifiedMethodSig(methodDecl.sym)));
                                 proofResult = factory.makeProverResult(methodDecl,proverToUse,IProverResult.INFEASIBLE,start);
                                 // If the preconditions are inconsistent, all paths will be infeasible
                                 break;
                             } else {
-                            	utils.verify(stat, "esc.infeasible.assumption", description, utils.qualifiedMethodSig(methodDecl.sym));
+                            	out.add(() -> utils.verify(stat, "esc.infeasible.assumption", description, utils.qualifiedMethodSig(methodDecl.sym)));
                                 // Checks are emitted only for enabled feasibility keys, so any infeasible one counts (it
                                 // used to be matched by key-in-description, which missed e.g. the if and loop checks)
                                 proofResult = factory.makeProverResult(methodDecl,proverToUse,IProverResult.INFEASIBLE,start);
@@ -718,16 +740,17 @@ public class MethodProverSMT {
                             IResponse unknownReason = checkTimeLimit(smt, solver.get_info(smt.smtConfig.exprFactory.keyword(":reason-unknown"))); // Not widely supported
                             if (unknownReason.equals(smt.smtConfig.responseFactory.unsupported())) {
                                 // continue
-                                utils.progress(0,Utils.PROGRESS,fileLocation + msg2 + "unknown reason: unsupported");
+                                String m = fileLocation + msg2 + "unknown reason: unsupported";
+                                out.add(() -> utils.progress(0,Utils.PROGRESS,m));
                             } else if (unknownReason instanceof IResponse.IAttributeList) {
                                 IResponse.IAttributeList attrList = (IResponse.IAttributeList)unknownReason;
                                 IAttributeValue value = attrList.attributes().get(0).attrValue();
                                 if (value.toString().contains("incomplete")) { // FIXME - this might be solver-specific
                                     // continue on - counting this as a SAT response
-                                    utils.progress(0,Utils.PROGRESS,msgOK);
+                                    out.add(() -> utils.progress(0,Utils.PROGRESS,msgOK));
                                 } else if (value.toString().equals("ok")) { // FIXME - this might be only Z3
                                     // continue on - counting this as a SAT response
-                                    utils.progress(0,Utils.PROGRESS,msgOK);
+                                    out.add(() -> utils.progress(0,Utils.PROGRESS,msgOK));
                                 } else {
                                     String msg3 = "Aborted feasibility check: ";
                                     String msg4 = smt.smtConfig.defaultPrinter.toString(value);
@@ -735,14 +758,16 @@ public class MethodProverSMT {
                                     boolean timeout = msg4.contains("timeout");
                                     if (smttrans.nonlinear && !warnedNonlinear) {
                                         warnedNonlinear = true;
-                                        utils.verify(methodDecl,"esc.feasibility.nonlinear",utils.qualifiedMethodSig(methodDecl.sym));
+                                        out.add(() -> utils.verify(methodDecl,"esc.feasibility.nonlinear",utils.qualifiedMethodSig(methodDecl.sym)));
                                     }
                                     if (timeout) {
-                                        utils.verify(methodDecl,"esc.resourceout.feasibility",": " + msg3 + msg4);
+                                        out.add(() -> utils.verify(methodDecl,"esc.resourceout.feasibility",": " + msg3 + msg4));
                                         proofResult = factory.makeProverResult(methodDecl,proverToUse,IProverResult.TIMEOUT,start);
-                                        utils.progress(0,Utils.PROGRESS,fileLocation + msg3 + " timeout");
+                                        String m = fileLocation + msg3 + " timeout";
+                                        out.add(() -> utils.progress(0,Utils.PROGRESS,m));
                                     } else {
-                                        utils.progress(0,Utils.PROGRESS,fileLocation + msg3 + " unknown reason: " + msg4);
+                                        String m = fileLocation + msg3 + " unknown reason: " + msg4;
+                                        out.add(() -> utils.progress(0,Utils.PROGRESS,m));
                                     }
                                 }
                             } else {
@@ -751,7 +776,13 @@ public class MethodProverSMT {
                                 return factory.makeProverResult(methodDecl,proverToUse,IProverResult.ERROR,start);
                             }
                         } else { // SAT response
-                            utils.progress(0,Utils.PROGRESS,msgOK);
+                            out.add(() -> utils.progress(0,Utils.PROGRESS,msgOK));
+                        }
+                    }
+                    } finally {
+                        if (originalOrder != null) for (JmlStatementExpr c : originalOrder) {
+                            java.util.List<Runnable> o = outputs.get(c);
+                            if (o != null) o.forEach(Runnable::run);
                         }
                     }
                 }
