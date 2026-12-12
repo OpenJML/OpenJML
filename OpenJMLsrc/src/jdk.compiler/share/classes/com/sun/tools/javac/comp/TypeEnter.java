@@ -1520,7 +1520,9 @@ public class TypeEnter implements Completer {
         // In general, we cannot fully process annotations yet,  but we
         // can attribute the annotation types and then check to see if the
         // @Deprecated annotation is present.
-        attr.attribAnnotationTypes(annotations, env);
+        // OPENJML -- cf Issue 1267: only the types, not JmlAttr's override, which also attributes the
+        // values and so resolves annotation members before their declaring classes are entered
+        for (JCAnnotation a : annotations) attr.attribType(a.annotationType, env);
         handleDeprecatedAnnotations(annotations, sym);
     }
 
