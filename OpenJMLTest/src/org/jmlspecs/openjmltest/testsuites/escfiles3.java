@@ -707,6 +707,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--check-feasibility=none");
     }
 
+    // In a constructor, callee frames and reads of bare field names are frame-checked (#1262)
+    @Test
+    public void gitbug1262() {
+        helpEscSimple("--check-feasibility=none");
+    }
+
     // A null argument to a model method's String parameter, in a spec translated twice (#1242)
     @Test
     public void gitbug1242() {
@@ -833,9 +839,33 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // TreeSet's mutators are not pure (#1317)
+    @Test
+    public void gitbug1317() {
+        helpEscSimple();
+    }
+
+    // A library method with no specification or .jml declaration may change pure-method values (#1318)
+    @Test
+    public void gitbug1318() {
+        helpEscSimple();
+    }
+
+    // A multi-dimensional range in a frame condition may change pure-method values (#1320)
+    @Test
+    public void gitbug1320() {
+        helpEscSimple();
+    }
+
     // A compound assignment to an outer field from an inner class does not null-check the enclosing instance (#1260)
     @Test
     public void gitbug1260() {
+        helpEscSimple();
+    }
+
+    // Fields with type arguments in anonymous and local classes declared in a method (#1268)
+    @Test
+    public void gitbug1268() {
         helpEscSimple();
     }
 

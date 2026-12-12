@@ -1869,7 +1869,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 	}
 
-	/** Maps each original to the translation of its copy, so counterexample traces of the original find values */
+	/** Maps each original to the translation of its copy, so counterexample traces of the original find values.
+	 *  When two originals share a translation, the last one put keeps the reverse mapping, so pairs must
+	 *  iterate in a fixed (insertion) order. */
 	protected void saveCopyMappings(java.util.Map<JCTree,JCTree> pairs) {
 		for (var e: pairs.entrySet()) {
 			JCTree t = getMapping(e.getValue());
@@ -2075,6 +2077,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			    return ntype;
 			}
 			// FIXME - a hack because not all type parameters are in the mapping table?
+			// Several type variables may share a name (a class's T and a method's T); the map is linked, so the
+			// first one entered wins, the same way in every run
             //System.out.println("NO MATCH FOR TYPEVAR " + origtype + " " + origtype.tsym.hashCode() + " " + typevarMapping);
 			for (var ts: typevarMapping.keySet()) {
 			    if (ts.name == tv.tsym.name) return typevarMapping.get(ts);
@@ -2702,7 +2706,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 
 			if (trace) {
-				var copies = new java.util.HashMap<JCTree,JCTree>();
+				var copies = new java.util.LinkedHashMap<JCTree,JCTree>();
 				JCExpression newexpr = copyRecording(translatedExpr, copies);
 				// The copy, not translatedExpr, is what reaches the basic-block program
 				for (var e: copies.entrySet()) {
@@ -10966,9 +10970,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            } else if (s.kind == everythingKind) {
                     item = new StoreRefGroup.Item(StoreRefGroup.Kind.EVERYTHING);
 	            } else {
-	                // ERROR
-	                item = null;
+	                item = unrecognizedFrameItem(pos, sr);
 	            }
+	        } else if (sr instanceof JmlStoreRefKeyword k && (k.kind == nothingKind || k.kind == everythingKind)) {
+	            // Default specifications (JmlSpecs.defaultSpecs) use JmlStoreRefKeyword (#1318)
+	            item = new StoreRefGroup.Item(k.kind == nothingKind ? StoreRefGroup.Kind.NOTHING : StoreRefGroup.Kind.EVERYTHING);
 	        } else if (sr instanceof JCIdent id) {
 	            if (id.sym.owner == null) {
 	                // A local temporary -- ignore
@@ -10993,9 +10999,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            }
 	        } else if (sr instanceof JCArrayAccess aa) {
 	            if (aa.indexed instanceof JCArrayAccess aaa && aaa.index instanceof JmlRange rrr) {
-	                // Multi-dimensional array
-	                // FIXME - do something, but for now leave it out of the list
-	                item = null;
+	                // Multi-dimensional array: elements of arrays not identified here (null receiver) (#1320)
+	                item = new StoreRefGroup.Item(null, (JmlRange)M.at(aa.index).JmlRange(null, null).setType(RANGE));
 	            } else {
 	                var arr = convertJML(aa.indexed);
 	                if (aa.index instanceof JmlRange range) {
@@ -11008,12 +11013,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                }
 	            }
 	        } else {
-	            // ERORR 
-	            item = null;
+	            item = unrecognizedFrameItem(pos, sr);
 	        }
 	        if (item != null) out.add(item);
 	    }
         return new StoreRefGroup(guard, out.toList());
+	}
+
+	/** Reports a frame item that convertFrameConditionList cannot translate and returns \everything in its place (#1320) */
+	protected StoreRefGroup.Item unrecognizedFrameItem(DiagnosticPosition pos, JCExpression sr) {
+	    if (esc) notImplemented(sr, "frame item " + sr + "; it is treated as \\everything",
+	            pos instanceof JmlMethodClause c ? c.source() : null);
+	    return new StoreRefGroup.Item(StoreRefGroup.Kind.EVERYTHING);
 	}
 
 //	/** Returns the list of store-ref items corresponding to this.* */
@@ -11087,7 +11098,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    }
 
         var savedTypevarMapping = typevarMapping;
-        typevarMapping = new HashMap<>();
+        typevarMapping = new java.util.LinkedHashMap<>();
         if (savedTypevarMapping != null) typevarMapping.putAll(savedTypevarMapping);
 
         try {
@@ -16296,7 +16307,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             //System.out.println("CA2-CALL " + methodDecl.sym + " " + lhsUnconverted + " " + currentEnv.currentReceiver);
 
 			//if (kind == accessibleClauseKind) System.out.println("CA2 " + lhs + " " + lhs.getClass() + " " + methodSym + " " + methodSym.isConstructor() + " " + methodSym.owner);
-			if (lhs instanceof JCIdent id && id.sym.owner instanceof ClassSymbol && methodSym.isConstructor()) return okCondition;// OK to set a field of 'this' inside a constructor
+			// No constructor exemption: the frame check allows the fields of the object under construction (#1262)
 			// System.out.println("CONVERTING? " + lhsUnconverted + " " + lhs + " " + isConverted + " " + currentEnv.currentReceiver);
 			if (!isConverted && lhsUnconverted instanceof JCArrayAccess uaa && indexedModelField(uaa) != null) {
 			    // An indexed model field (e.g. a callee's assignable elems[n]): the model field itself, with its
@@ -17553,7 +17564,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// same for unary checks
 				if (optag == JCTree.Tag.AND) {
 					if (splitExpressions) {
-                        var copies = new java.util.HashMap<JCTree,JCTree>();
+                        var copies = new java.util.LinkedHashMap<JCTree,JCTree>();
                         var lhs = rac ? that.lhs : M.at(that.lhs).TypeCast(syms.booleanType, copyRecording(that.lhs, copies)).setType(that.type);
                         var rhs = rac ? that.rhs : M.at(that.rhs).TypeCast(syms.booleanType, copyRecording(that.rhs, copies)).setType(that.type);
 						JCConditional cond = synthesized(M.at(that).Conditional(lhs, rhs, treeutils.falseLit));
@@ -17580,7 +17591,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					}
 				} else if (optag == JCTree.Tag.OR) {
 					if (splitExpressions) {
-                        var copies = new java.util.HashMap<JCTree,JCTree>();
+                        var copies = new java.util.LinkedHashMap<JCTree,JCTree>();
                         var lhs = rac ? that.lhs : M.at(that.lhs).TypeCast(syms.booleanType, copyRecording(that.lhs, copies)).setType(that.type);
                         var rhs = rac ? that.rhs : M.at(that.rhs).TypeCast(syms.booleanType, copyRecording(that.rhs, copies)).setType(that.type);
                         JCConditional cond = synthesized(M.at(that).Conditional(lhs, treeutils.trueLit, rhs));
@@ -19782,8 +19793,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			    // FIXME - this needs review, especially regarding currentReceiver
 				var trlhs = convertAssignable(that, currentEnv.currentReceiver, true, log.currentSourceFile());
 				// We don't care about type names -- the name of the type in new T() comes here
+				// A field is checked as newfa, whose receiver may be an enclosing instance (#1262)
 				if (that.sym instanceof VarSymbol)
-					checkAccess2(accessibleClauseKind, that, that, that, false, treeutils.trueLit, true, null, false);
+					checkAccess2(accessibleClauseKind, that, that, newfa != null ? newfa : that, newfa != null, treeutils.trueLit, true, null, false);
 				// checkAccess(accessibleClauseKind, that, that, trlhs, classDecl.type,
 				// currentEnv.currentReceiver, currentEnv.currentReceiver);
 //	            System.out.println("VISITIDENT-H " + that + " " + eresult);
@@ -26917,7 +26929,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 	
 	public Map<TypeSymbol, Type> typemapping(JCMethodInvocation apply, Map<TypeSymbol, Type> map) {
-		if (map == null) map = new HashMap<TypeSymbol, Type>();
+		if (map == null) map = new java.util.LinkedHashMap<TypeSymbol, Type>();
 		MethodSymbol msym = (MethodSymbol)treeutils.getSym(apply);
 		boolean print = false; // msym.toString().contains("asList");
 		if (print) Utils.debugOut().println("MAPPING " + apply + " " + apply.type + " " + apply.meth.type + " " + msym.type + " " + msym + " " + msym.params);
@@ -27031,7 +27043,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			Type.MethodType methodType, Map<TypeSymbol, Type> vars) {
 	    
 		//if (vars == null) 
-		    vars = new HashMap<TypeSymbol, Type>();
+		    vars = new java.util.LinkedHashMap<TypeSymbol, Type>();
 		
 		if (ct instanceof Type.ClassType) {
 			Type ect = ct.getEnclosingType();
@@ -28106,6 +28118,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                        switch (witem.kind) {
 	                            case NOTHING -> fLit;
 	                            case ARRAY_ELEMENTS -> {
+	                                // A null receiver is an array not identified (#1320)
+	                                if (ritem.receiver == null || witem.receiver == null) yield tLit;
 	                                JCExpression sameArray = treeutils.makeEqObject(pos, ritem.receiver, witem.receiver);
                                     JCExpression rlo = ritem.range.lo;
                                     if (rlo == null) rlo = treeutils.makeIntLiteral(pos.getPreferredPosition(), 0);
