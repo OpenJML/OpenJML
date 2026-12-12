@@ -1,0 +1,4 @@
+test/gitbug1323/TestJava.java:50: verify: The prover cannot establish an assertion (Assert) in method changed
+        //@ assert h == j.val(); // ERROR
+            ^
+1 verification failure

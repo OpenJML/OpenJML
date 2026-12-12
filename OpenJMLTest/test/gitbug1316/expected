@@ -1,0 +1,26 @@
+test/gitbug1316/TestJava.java:7: Note: Not implemented for static checking: reads clause containing bit operations on \bigint values; it is treated as \everything
+    //@   reads a[(int)(((\bigint)k) & 1)];
+                                     ^
+test/gitbug1316/TestJava.java:13: Note: Not implemented for static checking: reads clause containing bit operations on \bigint values; it is treated as \everything
+    //@   reads a[(int)(((\bigint)k) & 1)];
+                                     ^
+test/gitbug1316/TestJava.java:20: Note: Not implemented for static checking: assigns clause containing bit operations on \bigint values; it is treated as \everything
+    //@   assigns a[(int)(((\bigint)k) & 1)];
+                                       ^
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.h(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.h(int) with prover !!!! - no warnings
+Starting proof of TestJava.hh(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.hh(int) with prover !!!! - no warnings
+Starting proof of TestJava.m(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.m(int) with prover !!!! - no warnings
+Completed proving methods in TestJava

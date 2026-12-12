@@ -810,6 +810,24 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // An untranslatable assigns or reads clause of a callee is treated as \everything at calls (#1228)
+    @Test
+    public void gitbug1228() {
+        helpEscSimple();
+    }
+
+    // An untranslatable assigns or reads clause of the method being checked is treated as \everything (#1316)
+    @Test
+    public void gitbug1316() {
+        helpEscSimple();
+    }
+
+    // A pure method's value survives a chain of calls when an intermediate state uses it at another argument (#1323)
+    @Test
+    public void gitbug1323() {
+        helpEscSimple();
+    }
+
     // Trace readability: callee clauses cited in their own file, call preconditions named by the call,
     // no 'requires true' or library-spec lines, spec-case header wording, associated-location line (#505)
     @Test

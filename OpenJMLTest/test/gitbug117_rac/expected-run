@@ -1,18 +1,25 @@
 OUT:
-test/gitbug117_rac/A.java:14: verify: JML precondition is false
+test/gitbug117_rac/A.java:13: verify: JML precondition is false
             notHeld(lock); // precondition fails
                    ^
-test/gitbug117_rac/A.java:6: verify: Associated declaration: test/gitbug117_rac/A.java:14:
+test/gitbug117_rac/A.java:6: verify: Associated declaration: test/gitbug117_rac/A.java:13:
     void notHeld(Object o) {}
          ^
 test/gitbug117_rac/A.java:5: verify: JML precondition is false
     //@ requires !\lockset.contains(o);
         ^
-test/gitbug117_rac/A.java:16: verify: JML assertion is false
+test/gitbug117_rac/A.java:15: verify: JML assertion is false
         //@ assert \lockset.contains(lock); // fails
             ^
 block done
 method done
+test/gitbug117_rac/A.java:26: verify: JML a method called in a JML expression is undefined because its precondition is false
+        //@ assert \lockset.contains(o) || true; // undefined
+                                     ^
+test/gitbug117_rac/A.java:27: verify: JML a method called in a JML expression is undefined because its precondition is false
+        //@ assert \lockset[o] || true; // undefined
+                            ^
+nullLock done
 END
 
 ERR:

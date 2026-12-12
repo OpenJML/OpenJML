@@ -10,7 +10,6 @@ public class A {
             //@ assert \lockset.contains(lock);
             //@ assert \lockset[lock];
             //@ assert !\lockset.contains(this);
-            //@ assert !\lockset.contains(null);
             notHeld(lock); // precondition fails
         }
         //@ assert \lockset.contains(lock); // fails
@@ -20,6 +19,13 @@ public class A {
     synchronized void method() {
         //@ assert \lockset.contains(this);
         System.out.println("method done");
+    }
+
+    // A null lock is undefined, as in ESC
+    void nullLock(/*@ nullable */ Object o) {
+        //@ assert \lockset.contains(o) || true; // undefined
+        //@ assert \lockset[o] || true; // undefined
+        System.out.println("nullLock done");
     }
 
     // Other uses of \lockset are not checked
@@ -32,6 +38,7 @@ public class A {
         A a = new A();
         a.block();
         a.method();
+        a.nullLock(null);
         a.other();
         System.out.println("END");
     }
