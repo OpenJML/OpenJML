@@ -743,6 +743,30 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // An enum made implicitly abstract by its constant bodies matches its specification (#1266)
+    @Test
+    public void gitbug1266() {
+        helpEscSimple();
+    }
+
+    // Same, with a separate .jml (#1266)
+    @Test
+    public void gitbug1266_jml() {
+        helpEscSimple("--specs-path", "test/gitbug1266_jml/specs");
+    }
+
+    // Same, for an enum known only from its class file (#1266)
+    @Test
+    public void gitbug1266_binary() {
+        helpEscSimple("--specs-path", "test/gitbug1266_binary/specs");
+    }
+
+    // 'abstract' on an enum declaration in a .jml is an error (#1266)
+    @Test
+    public void gitbug1266_abstractSpec() {
+        helpEscSimple("--specs-path", "test/gitbug1266_abstractSpec/specs");
+    }
+
     // The well-definedness check of an invariant assumed on entry is reported at the invariant (#1154)
     @Test
     public void gitbug1154_location() {
