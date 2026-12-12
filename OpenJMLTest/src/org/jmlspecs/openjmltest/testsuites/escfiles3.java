@@ -875,6 +875,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // callable clauses: constructors, bare and qualified names, library defaults, inaccessible items (#1277)
+    @Test
+    public void gitbug1277() {
+        helpEscSimple();
+    }
+
     // A compound assignment to an outer field from an inner class does not null-check the enclosing instance (#1260)
     @Test
     public void gitbug1260() {
