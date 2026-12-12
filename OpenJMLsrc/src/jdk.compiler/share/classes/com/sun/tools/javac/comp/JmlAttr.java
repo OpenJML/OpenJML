@@ -4203,10 +4203,6 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 t = attribExpr(tree.expression, env, syms.booleanType);
                 break;
 
-            case callableID:
-                // FIXME - should be implemented somewhere else
-                break;
-                
             default:
                 log.error(tree.pos,"jml.unknown.construct",tree.keyword,"JmlAttr.visitJmlMethodClauseExpr");
                 break;
@@ -4235,9 +4231,70 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     public void visitJmlMethodClauseCallable(JmlMethodClauseCallable tree) {
         if (tree.methodSignatures != null) {
             for (JmlMethodSig sig : tree.methodSignatures) {
-                visitJmlMethodSig(sig);
+                if (sig.argtypes == null) {
+                    sig.methodSymbols = resolveMethodName(sig);
+                } else {
+                    visitJmlMethodSig(sig);
+                    sig.methodSymbols = sig.methodSymbol == null ? List.nil() : List.of(sig.methodSymbol);
+                }
             }
         }
+    }
+
+    /** The methods a callable-clause name without a parameter list stands for: all overloads of the name, or all
+     *  constructors if it names a class; an overridden method is not included (#1277) */
+    protected List<MethodSymbol> resolveMethodName(JmlMethodSig sig) {
+        Env<AttrContext> localEnv = env.dup(sig.expression, env.info.dup());
+        Name name = TreeInfo.name(sig.expression);
+        if (sig.expression instanceof JCFieldAccess fa) {
+            Type site;
+            if (TreeInfo.name(fa.selected) == names._this) site = enclosingClassEnv.enclClass.sym.type;
+            else if (TreeInfo.name(fa.selected) == names._super) site = types.supertype(enclosingClassEnv.enclClass.sym.type);
+            else site = attribTree(fa.selected, localEnv, new ResultInfo(KindSelector.TYP_PCK, Type.noType));
+            if (site.isErroneous()) return List.nil();
+            Symbol selsym = TreeInfo.symbol(fa.selected);
+            if (selsym instanceof PackageSymbol psym) {
+                Symbol c = rs.findIdentInPackage(fa.pos(), localEnv, psym, name, KindSelector.TYP);
+                if (c instanceof ClassSymbol csym) return constructors(csym);
+            } else {
+                var ms = methodsNamed(site, name);
+                if (!ms.isEmpty()) return ms;
+                for (Symbol c : site.tsym.members().getSymbolsByName(name)) {
+                    if (c instanceof ClassSymbol csym) return constructors(csym);
+                }
+            }
+            utils.error(sig, "jml.no.method.named", name, site);
+            return List.nil();
+        }
+        Symbol t = rs.findType(localEnv, name);
+        if (t instanceof ClassSymbol csym) return constructors(csym);
+        for (ClassSymbol c = enclosingClassEnv.enclClass.sym; c != null; c = c.owner.enclClass()) {
+            var ms = methodsNamed(c.type, name);
+            if (!ms.isEmpty()) return ms;
+        }
+        utils.error(sig, "jml.no.method.named", name, enclosingClassEnv.enclClass.sym);
+        return List.nil();
+    }
+
+    private List<MethodSymbol> constructors(ClassSymbol csym) {
+        ListBuffer<MethodSymbol> list = new ListBuffer<>();
+        for (Symbol s : csym.members().getSymbolsByName(names.init)) if (s instanceof MethodSymbol m) list.add(m);
+        return list.toList();
+    }
+
+    private List<MethodSymbol> methodsNamed(Type site, Name name) {
+        ListBuffer<MethodSymbol> all = new ListBuffer<>();
+        for (Symbol s : types.membersClosure(site, false).getSymbolsByName(name)) {
+            if (s instanceof MethodSymbol m && !m.isConstructor()) all.add(m);
+        }
+        ListBuffer<MethodSymbol> list = new ListBuffer<>();
+        outer: for (MethodSymbol m : all) {
+            for (MethodSymbol m2 : all) {
+                if (m2 != m && m2.overrides(m, site.tsym, types, true)) continue outer;
+            }
+            list.add(m);
+        }
+        return list.toList();
     }
 
     /** This is an implementation that does the type attribution for 
@@ -6444,6 +6501,8 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                         && !localVariables.contains(sym) && !special(v,sym)) { 
                     utils.error(pos, "jml.visibility", visibility(v), visibility(jmlVisibility), jmlenv.currentClauseKind.keyword());
                 }
+            } else if (jmlenv.currentClauseKind == callableClause) {
+                // A callable clause may name a method of any visibility; callers skip the ones they cannot access (#1277)
             } else if (jmlenv.currentClauseKind == representsClause) {
                 //log.error(tree.pos,"jml.internal","Case not handled in JmlAttr.visitIdent: " + jmlenv.currentClauseKind.internedName());
                 if (!moreOrEqualVisibleThan(v,jmlVisibility) && !special(v,sym)) {
@@ -8746,6 +8805,15 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                     typeargtypes);
             that.methodSymbol = (MethodSymbol)constructor.baseSymbol();
             
+        } else if (jmlenv.currentClauseKind == callableClause && that.expression instanceof JCFieldAccess fa
+                && TreeInfo.name(fa.selected) != names._this && TreeInfo.name(fa.selected) != names._super) {
+            // In a callable clause, a type-qualified name may name an instance method (#1277)
+            Type site = attribType(fa.selected, localEnv);
+            if (!site.isErroneous()) {
+                Symbol sym = rs.resolveQualifiedMethod(fa.pos(), localEnv, site, fa.name, argtypes, typeargtypes);
+                fa.sym = sym;
+                if (sym instanceof MethodSymbol m) that.methodSymbol = m;
+            }
         } else {
             // Adapted from Attr.visitMethodDef // FIXME - may not be general enough
             KindSelector kind = KindSelector.VAL; // FIXME - could also be POLY

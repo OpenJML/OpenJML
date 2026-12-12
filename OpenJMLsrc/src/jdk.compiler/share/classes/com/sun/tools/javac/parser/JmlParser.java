@@ -1901,12 +1901,6 @@ public class JmlParser extends JavacParser {
         return j;
     }
 
-    /** Issues a warning that the named construct is parsed and ignored */
-    public void warnNotImplemented(int pos, String construct, String location) {
-        if (JmlOption.SHOW_NOT_IMPLEMENTED.isSet(context))
-            utils.warning(pos, "jml.unimplemented.construct", construct, location);
-    }
-
     public boolean acceptIf(TokenKind tk) {
         if (token.kind == tk) {
             nextToken();

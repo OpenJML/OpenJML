@@ -11311,11 +11311,29 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return !(mpsym != calleeMethodSym && cs.code);
 	}
 
+	/** Whether a method can be named (per Java access rules) from the class of the method being checked */
+	protected boolean isAccessibleFromCaller(MethodSymbol m) {
+		var env = Enter.instance(context).getEnv(methodDecl.sym.enclClass());
+		return env == null || Resolve.instance(context).isAccessible(env, m.owner.type, m);
+	}
+
+	/** For now, a library spec case (cs, of mpsym) with no callable clause is implicitly callable \nothing, unless
+	 *  the callee is abstract (#1277) */
+	protected boolean isLibraryMethod(MethodSymbol callee, MethodSymbol mpsym, JmlSpecificationCase cs) {
+		if ((callee.flags() & Flags.ABSTRACT) != 0) return false;
+		if (specs.isSystemSpecsFile(cs.source())) return true;
+		var c = mpsym.outermostClass();
+		return c.classfile != null && c.classfile.toUri() != null && "jrt".equals(c.classfile.toUri().getScheme());
+	}
+
 	// sym == null means \everything must be callable
 	protected void checkThatMethodIsCallable(DiagnosticPosition pos, Symbol sym) {
 		// Method might be called in an initializer??? FIXME - what do we do then?
 		// FIXME - not sure how to detect this
 		if (methodDecl == null || methodDecl.body == null)
+			return;
+		// Object() does nothing, so the implicit super() needs no listing (#1277)
+		if (sym != null && sym.isConstructor() && sym.owner == syms.objectType.tsym)
 			return;
 
 		// GO through all of the caller's spec cases, testing that the call is
@@ -11345,7 +11363,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							} else {
 								asg = treeutils.falseLit;
 								for (JmlMethodSig sig : c.methodSignatures) {
-									if (sig.methodSymbol == sym) {
+									if (sig.methodSymbols.contains(sym.baseSymbol())) {
 										asg = null;
 										break;
 									}
@@ -13494,7 +13512,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 														for (JmlMethodSig item : sigs) {
 															addStat(comment(item, "Is " + item + " callable?",
 																	clause.source()));
-															checkThatMethodIsCallable(item, item.methodSymbol);
+															for (MethodSymbol m : item.methodSymbols) {
+																// The caller need not list what it cannot access (#1277)
+																if (isAccessibleFromCaller(m))
+																	checkThatMethodIsCallable(item, m);
+															}
 														}
 													}
 												}
@@ -13514,10 +13536,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										}
 									}
 									if (cs.block == null) { // no defaults if there is a model program,
-										if (!anyCallableClauses) {
+										if (!anyCallableClauses && !translatingJML && !isLibraryMethod(calleeMethodSym, mpsym, cs)) {
 											// The callee is implicitly callable \everything,
 											// so the caller must be also be implicitly callable \everything
-											checkThatMethodIsCallable(that, null);
+											JavaFileObject calleeSource = log.useSource(sourceloc);
+											try {
+												checkThatMethodIsCallable(that, null);
+											} finally {
+												log.useSource(calleeSource);
+											}
 										}
 									}
 									JCBlock bl = popBlock(cs, check2); // Ending the assignable tests block
@@ -15285,6 +15312,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			result = eresult = expr;
             condition = savedCondition;
 			return;
+		}
+		if (!translatingJML) {
+			// An anonymous class's constructor cannot be named: check the superclass constructor it calls (#1277)
+			Symbol ctor = that.def != null && that instanceof JmlNewClass jnc ? findParentConstructor(jnc) : that.constructor;
+			if (ctor != null) checkThatMethodIsCallable(that, ctor);
 		}
 		Map<Symbol, Symbol> saved = pushMapSymbols();
 		try {
@@ -21036,8 +21068,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	// OK
 	@Override
 	public void visitJmlMethodSig(JmlMethodSig that) {
-		result = M.at(that).JmlMethodSig(convertExpr(that.expression), convertExprList(that.argtypes));
-		result.setType(that.type);
+		JmlMethodSig r = M.at(that).JmlMethodSig(convertExpr(that.expression), convertExprList(that.argtypes));
+		r.setType(that.type);
+		r.methodSymbol = that.methodSymbol;
+		r.methodSymbols = that.methodSymbols;
+		result = r;
 	}
 
 	// OK
