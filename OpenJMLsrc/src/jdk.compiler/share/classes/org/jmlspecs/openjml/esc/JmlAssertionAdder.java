@@ -2856,12 +2856,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         }
     }
 
-    protected void addFeasibilityCheck(DiagnosticPosition item, JCBlock block, String key, String description) {
-        if (feasibilityContains(key)) {
-            ListBuffer<JCStatement> lst = new ListBuffer<>();
-            addFeasibilityCheck(item, lst, description);
-            block.stats = lst.appendList(block.stats).toList();
-        }
+    /** Creates (and numbers) a feasibility check for the start of a block that is yet to be translated, so that
+     *  check numbers follow program order (#1271); the caller puts the result at the front of the translated block */
+    protected ListBuffer<JCStatement> feasibilityCheckAhead(DiagnosticPosition item, String key, String description) {
+        ListBuffer<JCStatement> lst = new ListBuffer<>();
+        if (feasibilityContains(key)) addFeasibilityCheck(item, lst, description);
+        return lst;
+    }
+
+    protected static void prepend(ListBuffer<JCStatement> stats, JCBlock block) {
+        if (block != null && stats.nonEmpty()) block.stats = stats.appendList(block.stats).toList();
     }
 
 	public static boolean useAssertCount = true;
@@ -9192,12 +9196,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			continuation = Continuation.CONTINUE;
 			if (that.finalizer != null) finalizerStack.push(that.finalizer);
 			JCBlock finalizer;
+			var finallyCheck = that.finalizer == null ? new ListBuffer<JCStatement>()
+					: feasibilityCheckAhead(that.finalizer, Strings.feas_finally, "at beginning of finally block");
 			try {
 				finalizer = convertBlock(that.finalizer);
 			} finally {
 				if (that.finalizer != null) finalizerStack.pop();
 			}
-			if (that.finalizer != null) addFeasibilityCheck(that.finalizer, finalizer, Strings.feas_finally, "at beginning of finally block");
+			prepend(finallyCheck, finalizer);
 			List<JCTree> newResources = copy(that.resources);
 			// FIXME - no checks implemented on the resources
 			JCTry st = M.at(that).Try(newResources, body, catchers, finalizer);
@@ -9379,8 +9385,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	        continuation = Continuation.CONTINUE;
 	        var initialHeapState = saveState();
             //System.out.println("IF " + heapCount + " " + currentHeap.heapID + " " + initialHeapState.heapID + " " + that);
+            var thenCheck = feasibilityCheckAhead(that.thenpart, Strings.feas_if, "at then branch");
             JCBlock thenpart = convertIntoBlock(that.thenpart, that.thenpart);
-            addFeasibilityCheck(thenpart, thenpart, Strings.feas_if, "at then branch");
+            prepend(thenCheck, thenpart);
             Continuation thenContinuation = continuation;
             continuation = Continuation.CONTINUE;
             var thenBranchHeap = saveState();
@@ -9389,8 +9396,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             resetState(initialHeapState);
             //System.out.println("STARTING ELSE BRANCH " + heapCount + " " + currentHeap.heapID);
             currentEnv = currentEnv.pushEnvCopy();
+            var elseCheck = that.elsepart == null ? new ListBuffer<JCStatement>()
+                    : feasibilityCheckAhead(that.elsepart, Strings.feas_if, "at else branch");
             JCBlock elsepart = that.elsepart == null ? null : convertIntoBlock(that.elsepart, that.elsepart);
-            if (elsepart != null) addFeasibilityCheck(elsepart, elsepart, Strings.feas_if, "at else branch"); 
+            prepend(elseCheck, elsepart);
                 // FIXME - could add a feasibility check when there is no else part by adding a block, if needed
 
             Continuation elseContinuation = continuation;
@@ -21897,7 +21906,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 		try {
 			JCBlock bl = convertIntoBlock(body, body);
-			addFeasibilityCheck(endpos(body), bl, Strings.feas_loopbody, "at end of loop body");
+			prepend(feasibilityCheckAhead(endpos(body), Strings.feas_loopbody, "at end of loop body"), bl);
 			bodyBlock.stats = bl.stats;
 		} catch (Exception e) {
 		    Utils.debugOut().println("Exception in loopHelperMakeBody " + body);

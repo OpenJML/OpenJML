@@ -27,8 +27,8 @@ Feasibility check - after allocation assumption : OK
 Feasibility check - after invariants for receiver of _sumFirstNElements(int[],int) : OK
 Feasibility check - after invariants for _sumFirstNElements(int[],int).arr (int[]) : OK
 Feasibility check - end of preconditions : OK
-Feasibility check - at return statement : OK
 Feasibility check - at then branch : OK
+Feasibility check - at return statement : OK
 Feasibility check - before call : OK
 Feasibility check - end of axioms for _sumFirstNElements(int[],int) : OK
 Feasibility check - before call : OK
@@ -123,8 +123,8 @@ Feasibility check - after allocation assumption : OK
 Feasibility check - after invariants for receiver of _sumFirstNElements(int[],int) : OK
 Feasibility check - after invariants for _sumFirstNElements(int[],int).arr (int[]) : OK
 Feasibility check - end of preconditions : OK
-Feasibility check - at return statement : OK
 Feasibility check - at then branch : OK
+Feasibility check - at return statement : OK
 Feasibility check - before call : OK
 Feasibility check - end of axioms for _sumFirstNElements(int[],int) : OK
 Feasibility check - before call : OK

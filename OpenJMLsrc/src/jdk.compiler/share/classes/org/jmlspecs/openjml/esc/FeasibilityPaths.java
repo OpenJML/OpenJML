@@ -2,8 +2,6 @@ package org.jmlspecs.openjml.esc;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -13,16 +11,14 @@ import org.jmlspecs.openjml.JmlTree.JmlStatementExpr;
 
 import com.sun.tools.javac.tree.JCTree.JCStatement;
 
-/** Locates a method's feasibility checks in its basic-block program, so that the checks can be made in block
- *  order and a check that every path reaches only through an infeasible check need not be made (#1271).
- *  The program is acyclic. */
+/** Locates a method's feasibility checks in its basic-block program, so that a check that every path reaches
+ *  only through a check already found infeasible need not be made (#1271). The checks are made in number order,
+ *  which follows program order. The program is acyclic. */
 final class FeasibilityPaths {
 
     /** An occurrence of a check: its block's reverse-postorder index and its statement index in the block */
     private record Site(int block, int stat) {
     }
-
-    private static final Comparator<Site> SITE_ORDER = Comparator.comparingInt(Site::block).thenComparingInt(Site::stat);
 
     /** The predecessors of each block, by reverse-postorder index (only blocks reachable from the start) */
     private final int[][] preds;
@@ -74,16 +70,6 @@ final class FeasibilityPaths {
                 out.add(f.block());
             }
         }
-        return out;
-    }
-
-    /** The checks sorted by their first occurrence in reverse postorder, so a check on every path to another
-     *  comes before it; checks not in the program keep their relative order, at the end */
-    List<JmlStatementExpr> order(Collection<JmlStatementExpr> checks) {
-        Site none = new Site(Integer.MAX_VALUE, 0);
-        List<JmlStatementExpr> out = new ArrayList<>(checks);
-        out.sort(Comparator.comparing(c -> sites.getOrDefault(c.associatedPos, List.of(none)).stream()
-                .min(SITE_ORDER).get(), SITE_ORDER));
         return out;
     }
 
