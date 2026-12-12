@@ -2397,9 +2397,12 @@ public class SMTTranslator extends JmlTreeScanner {
         return parts.size() == 1 ? parts.get(0) : F.fcn(F.symbol("str.++"), parts);
     }
 
-    /** The SMT-LIB text of a translated expression, for splicing into SMT text that is then parsed (#1275) */
-    protected String smtText(JCExpression e) {
-        return smt.smtConfig.defaultPrinter.toString(convertExpr(e));
+    /** The SMT condition that index v lies in the range; an open upper bound is exclusive and is 'length' */
+    protected IExpr inRange(IExpr v, JmlRange range, IExpr length) {
+        IExpr lo = range.lo == null ? F.numeral(0) : convertExpr(range.lo);
+        IExpr hi = range.hi == null ? length : range.hi == range.lo ? lo : convertExpr(range.hi);
+        boolean excl = range.hiExclusive || range.hi == null;
+        return F.fcn(andSym, F.fcn(leSym, lo, v), F.fcn(F.symbol(excl ? "<" : "<="), v, hi));
     }
 
     // FIXME - review this
@@ -2451,29 +2454,28 @@ public class SMTTranslator extends JmlTreeScanner {
                 // Open bounds use the encoding of Java's .length (#921); the column bound is the length of row i
                 IExpr arrLength = convertExpr(treeutils.makeLength(tree, tree.args.get(3)));
                 IExpr lengthFcn = ((IExpr.IFcnExpr)arrLength).args().get(0);
-                String arrex = "(select (select " + topId + " " + arr + ") i)";
-
-                var lo = ((JmlRange)range2).lo;
-                var hi = ((JmlRange)range2).hi;
-                var excl = ((JmlRange)range2).hiExclusive || hi == null;
-                var strlo = lo == null ? "0" : smtText(lo);
-                var strhi = hi == null ? arrLength.toString() : hi == lo ? strlo : smtText(hi);
-                String r1 = "(not (and (<= " + strlo + " i) (" + (excl ? "< i " : "<= i ") + strhi + ")))";
-                String r2 = "(and (<= " + strlo + " i) (" + (excl ? "< i " : "<= i ") + strhi + "))";
-                lo = ((JmlRange)range1).lo;
-                hi = ((JmlRange)range1).hi;
-                excl = ((JmlRange)range1).hiExclusive || hi == null;
-                strlo = lo == null ? "0" : smtText(lo);
-                strhi = hi == null ? ("(select " + lengthFcn + " " + arrex + ")") : hi == lo ? strlo : smtText(hi);
-                String r3 = "(not (and (<= " + strlo + " j) (" + (excl ? "< j " : "<= j ") + strhi + ")))";
-                String ss = "(forall ((i Int)) (or " + r1 + " (distinct (select (select " + topId + " " + arr + ") i) r)))";
-                String s1 = "(forall ((r REF)) (=> " + ss + " (= (select " + newId + " r) (select " + oldId + " r))))";
-                String s2 = "(forall ((r REF)) (=> " + ss + " (= (select " + newId + " r) (select " + oldId + " r))))";
-                String aold = "(select (select " + oldId + " " + arrex +") j)";
-                String anew = "(select (select " + newId + " " + arrex +") j)";
-                String sss = "(forall ((i Int)) (=> " + r2 + " (forall ((j Int)) (=> " + r3 + " (= " + aold + " " + anew + ")))))";
-                sss = "(and " + s1 + " " + sss + ")";
-                result = parse(smt, sss);
+                IExpr.ISymbol i = F.symbol("i");
+                IExpr.ISymbol j = F.symbol("j");
+                IExpr.ISymbol r = F.symbol("r");
+                IExpr row = F.fcn(selectSym, F.fcn(selectSym, topId, arr), i); // arr[i]
+                // in range2: lo <= i <= hi (or i < hi, or i < arr.length when hi is open)
+                IExpr inRows = inRange(i, (JmlRange)range2, arrLength);
+                IExpr inCols = inRange(j, (JmlRange)range1, F.fcn(selectSym, lengthFcn, row));
+                // Each reference r that is not a row in range keeps its old element array
+                IExpr notARow = F.forall(List.of(F.declaration(i, intSort)),
+                        F.fcn(orSym, F.fcn(notSym, inRows), F.fcn(distinctSym, row, r)));
+                IExpr others = F.forall(List.of(F.declaration(r, refSort)),
+                        F.fcn(impliesSym, notARow,
+                                F.fcn(eqSym, F.fcn(selectSym, newId, r), F.fcn(selectSym, oldId, r))));
+                // Within a row in range, elements outside the column range keep their values
+                IExpr kept = F.forall(List.of(F.declaration(i, intSort)),
+                        F.fcn(impliesSym, inRows,
+                                F.forall(List.of(F.declaration(j, intSort)),
+                                        F.fcn(impliesSym, F.fcn(notSym, inCols),
+                                                F.fcn(eqSym,
+                                                        F.fcn(selectSym, F.fcn(selectSym, oldId, row), j),
+                                                        F.fcn(selectSym, F.fcn(selectSym, newId, row), j))))));
+                result = F.fcn(andSym, others, kept);
                 //System.out.println("HAVOC " + smt.smtConfig.defaultPrinter.toString(result));
                 return;
             } else if (tree instanceof JmlBBArrayAssignment) {
