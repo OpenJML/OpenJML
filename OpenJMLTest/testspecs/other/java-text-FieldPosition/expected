@@ -27,11 +27,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosit
 Completed proof of TestFieldPosition.wrong_setters() with prover !!!! - with warnings
 Starting proof of TestFieldPosition.wrong_equality() with prover !!!!
 Note: Using bit-vector arithmetic
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:65: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
-        //@ check !(p.hashCode() == (2 << 24));
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
         //@ check !e;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:65: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check !(p.hashCode() == (2 << 24));
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
         //@ check e;
