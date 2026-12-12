@@ -332,9 +332,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return explicitThisId != null && e instanceof JCIdent id && id.sym == explicitThisId.sym;
     }
 
-    /** Returns 'e != null', or true if e is the method's receiver (#271) */
+    /** True if e is the receiver or one of its enclosing instances (receiver.this$encl...), none of which is null:
+     * a null outer object is reported where the inner object is created (#1260) */
+    protected boolean isNonNullReceiver(JCExpression e) {
+        while (e instanceof JCFieldAccess fa && fa.sym instanceof VarSymbol v && enclosingClassFieldSymbols.containsValue(v)) {
+            e = fa.selected;
+        }
+        return isThisReceiver(e);
+    }
+
+    /** Returns 'e != null', or true if e is the method's receiver or an enclosing instance of it (#271, #1260) */
     protected JCExpression makeNotNullSimp(int pos, JCExpression e) {
-        return isThisReceiver(e) ? treeutils.makeBooleanLiteral(pos, true) : treeutils.makeNotNull(pos, e);
+        return isNonNullReceiver(e) ? treeutils.makeBooleanLiteral(pos, true) : treeutils.makeNotNull(pos, e);
     }
 
     /** As addIfSimp, for a block guarded by a spec case's precondition; if that is always true, the block is kept,
@@ -3879,6 +3888,48 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			c = outer;
 		}
 		return expr;
+	}
+
+	/** The class whose instance a simple name for field v denotes in code of class c: c if c has v (perhaps
+	 * inherited), else the innermost enclosing class that does, through inner classes only; c if there is none (#1314) */
+	protected ClassSymbol enclosingClassWithMember(ClassSymbol c, VarSymbol v) {
+		ClassSymbol k = c;
+		while (!k.isSubClass(v.owner, types)) {
+			Symbol owner = k.owner;
+			while (owner instanceof MethodSymbol) owner = owner.owner;
+			if (!k.hasOuterInstance() || !(owner instanceof ClassSymbol outer)) return c;
+			k = outer;
+		}
+		return k;
+	}
+
+	/** The untranslated receiver of a field of fieldClass named by its simple name in code of class c: 'this', or
+	 * fieldClass.this when fieldClass encloses c (#1314) */
+	protected JCExpression fieldReceiverTree(DiagnosticPosition pos, ClassSymbol c, ClassSymbol fieldClass) {
+		if (fieldClass != c) return makeQualifiedThis(pos.getPreferredPosition(), fieldClass);
+		JCIdent t = M.at(pos).Ident(names._this);
+		t.sym = c;
+		t.setType(c.type);
+		return t;
+	}
+
+	/** The frame target e as shown in a warning: as written, but prefixed with Outer.this. when it starts with a
+	 * simple name of a field of an enclosing class (#1314) */
+	protected Object frameTargetDisplay(JCExpression e) {
+		JCExpression root = e;
+		while (true) {
+			if (root instanceof JCArrayAccess aa) root = aa.indexed;
+			else if (root instanceof JmlStoreRefArrayRange ar) root = ar.expression;
+			else if (root instanceof JCFieldAccess fa) root = fa.selected;
+			else break;
+		}
+		JCExpression recv = currentEnv.currentReceiver;
+		if (root instanceof JCIdent id && id.sym instanceof VarSymbol v && v.owner instanceof ClassSymbol && !v.isStatic()
+				&& recv != null && recv.type != null && recv.type.tsym instanceof ClassSymbol c) {
+			ClassSymbol fc = enclosingClassWithMember(c, v);
+			if (fc != c && !fc.name.isEmpty()) return fc.name + ".this." + e;
+		}
+		return e;
 	}
 
 	/** The receiver, in RAC code, of a (non-static) field of class fieldOwner referenced by its simple name: the
@@ -10514,17 +10565,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 //System.out.println("JSR ID " + id + " " + id.sym + " " + id.sym.owner + " " + utils.isJMLStatic(id.sym));
                 if (id.sym instanceof VarSymbol v && id.sym.owner instanceof TypeSymbol) {
                     // A JCIdent that is a field
+                    ClassSymbol mfClass = baseClassSym;
                     if (utils.isJMLStatic(id.sym)) {
                         // A static field
                         sr = M.at(e.pos).JmlStoreRef(false, null, null, null, null, v, e);
                     } else {
                         // A non-static field
-                        JCIdent t = M.at(pos).Ident(names._this);
-                        t.sym = baseClassSym;
-                        t.setType(baseClassSym.type);
-                        sr = M.at(e.pos).JmlStoreRef(false, null, null, convertJML(t), null, v, e);
+                        mfClass = enclosingClassWithMember(baseClassSym, v);
+                        sr = M.at(e.pos).JmlStoreRef(false, null, null, convertJML(fieldReceiverTree(pos, baseClassSym, mfClass)), null, v, e);
                     }
-                    if (expand) list.addAll(collectModelFieldContents(sr,baseClassSym, sr.receiver, v)); // Does not include itself
+                    if (expand) list.addAll(collectModelFieldContents(sr, mfClass, sr.receiver, v)); // Does not include itself
                     //System.out.println("MJSR-A " + e + " : " + list);
                 } else { // Local variable or 'this'
                     sr = M.at(e.pos).JmlStoreRef(false, id.sym, null, null, null, null, e);
@@ -10705,18 +10755,17 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             } else {
                 if (id.sym instanceof VarSymbol v && id.sym.owner instanceof TypeSymbol) {
                     // A JCIdent that is a field
+                    ClassSymbol mfClass = baseClassSym;
                     if (utils.isJMLStatic(id.sym)) {
                         // A static field
                         sr = M.at(e.pos).JmlStoreRef(false, null, null, null, null, v, e);
                     } else {
                         // A non-static field
-                        JCIdent t = M.at(pos).Ident(names._this);
-                        t.sym = baseClassSym;
-                        t.setType(baseClassSym.type);
-                        sr = M.at(e.pos).JmlStoreRef(false, null, null, t, null, v, e);
+                        mfClass = enclosingClassWithMember(baseClassSym, v);
+                        sr = M.at(e.pos).JmlStoreRef(false, null, null, fieldReceiverTree(pos, baseClassSym, mfClass), null, v, e);
                     }
                     //if (!expand) list.add(M.at(sr).JmlStoreRef(false,null,null,sr.receiver,null,v,null));
-                    if (expand) list.addAll(collectModelFieldContents(sr,baseClassSym, sr.receiver, v)); // Does not include itself
+                    if (expand) list.addAll(collectModelFieldContents(sr, mfClass, sr.receiver, v)); // Does not include itself
                     //System.out.println("MJSR-A " + e + " : " + list);
                 } else { // Local variable or 'this'
                     sr = M.at(e.pos).JmlStoreRef(false, id.sym, null, null, null, null, e);
@@ -16018,7 +16067,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 * and also uses translatingJML to determine the assertion label to use.
 	 */
     protected void checkNDR(DiagnosticPosition pos, JCExpression condition, JCExpression expr) {
-        if (jmltypes.isJmlType(expr.type) || isThisReceiver(expr)) return;
+        if (jmltypes.isJmlType(expr.type) || isNonNullReceiver(expr)) return;
         JCExpression nonnull = treeutils.makeNotNull(expr.pos, expr);
         if (condition != null) nonnull = treeutils.makeImpliesSimp(nonnull, condition, nonnull);
         addJavaCheck(pos, nonnull, Label.POSSIBLY_NULL_DEREFERENCE, Label.UNDEFINED_NULL_DEREFERENCE,
@@ -16193,7 +16242,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         convertedCondition = makeAssertionOptional(convertedCondition);
                         //System.out.println("Assertion checking if [A] " + lhsUnconverted + " is in " + loopwrites + " [[ " loopwrites.asLocset + " ]] :: " + kind + " " + convertedCondition);
                         if (emitAsserts) addStat(comment(pos, "Assertion checking [A] if " + lhsUnconverted + " is in " + loopwrites + " [[ " + loopwrites.asLocset + " ]]", log.currentSourceFile()));
-                        if (emitAsserts) addAssertZ(true, pos, primarySource, kindLabel, convertedCondition, loopwrites, log.currentSourceFile(), null, lhsUnconverted);
+                        if (emitAsserts) addAssertZ(true, pos, primarySource, kindLabel, convertedCondition, loopwrites, log.currentSourceFile(), null, frameTargetDisplay(lhsUnconverted));
                         var bl = popBlock(sr);
                         addStat(bl);
                     } else {
@@ -16338,7 +16387,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                             //System.out.println("PRIMARY SOURCE " + primarySource);
                                             //System.out.println("PREVC " + prevc);
                                             //System.out.println("CURRENT " + log.currentSourceFile());
-											if (emitAsserts) addAssertZ(true, pos, primarySource, kindLabel, convertedCondition, lsexpr, specCase.sourcefile, null, lhsUnconverted);
+											if (emitAsserts) addAssertZ(true, pos, primarySource, kindLabel, convertedCondition, lsexpr, specCase.sourcefile, null, frameTargetDisplay(lhsUnconverted));
 											//System.out.println("SS RES " + sst);
 											var bl = popBlock(specCase);
 											addPreIfSimp(specCase, precondition, bl);
@@ -16781,7 +16830,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             var z = isStatic || rac ? null :
                     treeutils.makeNotSimp(freshTest(newfa.selected, newfa.selected, labelPropertiesStore.get(currentEnv.stateLabel).allocCounter));
             //System.out.println("FRESH " + that.lhs + " " + newfa + " " + z);
-			checkAccess2(assignableClauseKind, that, lhs, newfa, false, z, true, null, false);
+			// A simple name is reported as written, not as its translation THIS.this$encl.f (#1314)
+			checkAccess2(assignableClauseKind, that, lhsscanned ? that.lhs : lhs, newfa, false, z, true, null, false);
 //			checkAccess(assignableClauseKind, that, that.lhs, newfa, methodDecl.sym.owner.type, currentEnv.currentReceiver,
 //					currentEnv.currentReceiver);
 			}
@@ -19344,7 +19394,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			selected = copy(trexpr);
 			boolean var = false;
 //			System.out.println("VISITSEL " + that + " " + s + " " + s.owner + " " + (s.owner instanceof ClassSymbol) + " " + treeutils.isATypeTree(selected));
-			if (treeutils.isATypeTree(selected) && (s.name == names._this || s.name == names._super)) {
+			// Tested on the source tree: in an old state the translated X is \old(X) (#1315)
+			if (treeutils.isATypeTree(that.selected) && (s.name == names._this || s.name == names._super)) {
 				// X.this or X.super (#1129). RAC leaves both to javac, which calls X.super.m() without dynamic dispatch
 				if (rac) {
 					result = eresult = that;
@@ -25170,8 +25221,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 // static field; the symbol knows its owning type
                 return id;
             } else {
-                // non-static field - changing to a FieldAccess expression using the currentReceiver
-                return M.at(id.pos).Select(currentEnv.currentReceiver, id.sym).setType(e.type);
+                // non-static field - changing to a FieldAccess expression using the currentReceiver,
+                // or its enclosing instance if the field belongs to an enclosing class (#1314)
+                JCExpression recv = currentEnv.currentReceiver;
+                if (recv != null && recv.type != null && recv.type.tsym instanceof ClassSymbol c && id.sym instanceof VarSymbol v) {
+                    ClassSymbol fc = enclosingClassWithMember(c, v);
+                    if (fc != c) recv = convertJML(makeQualifiedThis(id.pos, fc));
+                }
+                return M.at(id.pos).Select(recv, id.sym).setType(e.type);
             }            
         } else if (e instanceof JCArrayAccess aa) {
             int k = numStars(aa);

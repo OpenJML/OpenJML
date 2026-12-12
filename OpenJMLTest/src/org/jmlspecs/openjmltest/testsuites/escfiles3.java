@@ -809,6 +809,24 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A compound assignment to an outer field from an inner class does not null-check the enclosing instance (#1260)
+    @Test
+    public void gitbug1260() {
+        helpEscSimple();
+    }
+
+    // X.this in an old state: frame clauses and \old (#1315)
+    @Test
+    public void gitbug1315() {
+        helpEscSimple();
+    }
+
+    // In an inner class, a frame clause naming an outer field by its simple name denotes the enclosing instance's field (#1314)
+    @Test
+    public void gitbug1314() {
+        helpEscSimple();
+    }
+
     // An untranslatable assigns or reads clause of a callee is treated as \everything at calls (#1228)
     @Test
     public void gitbug1228() {
