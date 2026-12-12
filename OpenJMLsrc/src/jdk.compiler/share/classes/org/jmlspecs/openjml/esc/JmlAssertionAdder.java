@@ -1869,7 +1869,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 	}
 
-	/** Maps each original to the translation of its copy, so counterexample traces of the original find values */
+	/** Maps each original to the translation of its copy, so counterexample traces of the original find values.
+	 *  When two originals share a translation, the last one put keeps the reverse mapping, so pairs must
+	 *  iterate in a fixed (insertion) order. */
 	protected void saveCopyMappings(java.util.Map<JCTree,JCTree> pairs) {
 		for (var e: pairs.entrySet()) {
 			JCTree t = getMapping(e.getValue());
@@ -2075,6 +2077,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			    return ntype;
 			}
 			// FIXME - a hack because not all type parameters are in the mapping table?
+			// Several type variables may share a name (a class's T and a method's T); the map is linked, so the
+			// first one entered wins, the same way in every run
             //System.out.println("NO MATCH FOR TYPEVAR " + origtype + " " + origtype.tsym.hashCode() + " " + typevarMapping);
 			for (var ts: typevarMapping.keySet()) {
 			    if (ts.name == tv.tsym.name) return typevarMapping.get(ts);
@@ -2702,7 +2706,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 
 			if (trace) {
-				var copies = new java.util.HashMap<JCTree,JCTree>();
+				var copies = new java.util.LinkedHashMap<JCTree,JCTree>();
 				JCExpression newexpr = copyRecording(translatedExpr, copies);
 				// The copy, not translatedExpr, is what reaches the basic-block program
 				for (var e: copies.entrySet()) {
@@ -11063,7 +11067,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    }
 
         var savedTypevarMapping = typevarMapping;
-        typevarMapping = new HashMap<>();
+        typevarMapping = new java.util.LinkedHashMap<>();
         if (savedTypevarMapping != null) typevarMapping.putAll(savedTypevarMapping);
 
         try {
@@ -17523,7 +17527,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// same for unary checks
 				if (optag == JCTree.Tag.AND) {
 					if (splitExpressions) {
-                        var copies = new java.util.HashMap<JCTree,JCTree>();
+                        var copies = new java.util.LinkedHashMap<JCTree,JCTree>();
                         var lhs = rac ? that.lhs : M.at(that.lhs).TypeCast(syms.booleanType, copyRecording(that.lhs, copies)).setType(that.type);
                         var rhs = rac ? that.rhs : M.at(that.rhs).TypeCast(syms.booleanType, copyRecording(that.rhs, copies)).setType(that.type);
 						JCConditional cond = M.at(that).Conditional(lhs, rhs, treeutils.falseLit);
@@ -17550,7 +17554,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					}
 				} else if (optag == JCTree.Tag.OR) {
 					if (splitExpressions) {
-                        var copies = new java.util.HashMap<JCTree,JCTree>();
+                        var copies = new java.util.LinkedHashMap<JCTree,JCTree>();
                         var lhs = rac ? that.lhs : M.at(that.lhs).TypeCast(syms.booleanType, copyRecording(that.lhs, copies)).setType(that.type);
                         var rhs = rac ? that.rhs : M.at(that.rhs).TypeCast(syms.booleanType, copyRecording(that.rhs, copies)).setType(that.type);
                         JCConditional cond = M.at(that).Conditional(lhs, treeutils.trueLit, rhs);
@@ -26888,7 +26892,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 	
 	public Map<TypeSymbol, Type> typemapping(JCMethodInvocation apply, Map<TypeSymbol, Type> map) {
-		if (map == null) map = new HashMap<TypeSymbol, Type>();
+		if (map == null) map = new java.util.LinkedHashMap<TypeSymbol, Type>();
 		MethodSymbol msym = (MethodSymbol)treeutils.getSym(apply);
 		boolean print = false; // msym.toString().contains("asList");
 		if (print) Utils.debugOut().println("MAPPING " + apply + " " + apply.type + " " + apply.meth.type + " " + msym.type + " " + msym + " " + msym.params);
@@ -27002,7 +27006,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			Type.MethodType methodType, Map<TypeSymbol, Type> vars) {
 	    
 		//if (vars == null) 
-		    vars = new HashMap<TypeSymbol, Type>();
+		    vars = new java.util.LinkedHashMap<TypeSymbol, Type>();
 		
 		if (ct instanceof Type.ClassType) {
 			Type ect = ct.getEnclosingType();

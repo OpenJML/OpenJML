@@ -3999,7 +3999,8 @@ public class SMTTranslator extends JmlTreeScanner {
 //        }
     }
     
-    protected Map<Double,String> reals = new HashMap<Double,String>();
+    // Linked: the distinct assertion lists the literals in the order they are numbered
+    protected Map<Double,String> reals = new java.util.LinkedHashMap<Double,String>();
     
     protected Map<String,String> strings = new HashMap<>();
     
