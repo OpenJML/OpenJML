@@ -308,4 +308,38 @@ public class escsealed extends EscBase {
                 ,"/A.java:5: verify: The prover cannot establish an assertion (Assert) in method B", 17
                 );
     }
+
+    // The specs of these sealed, non-abstract JDK classes do not exclude an object whose dynamic type is the class
+    // itself (#1265, closed as intended): the *Bad assertions must fail. Console and IllegalFormatException each
+    // permit an inaccessible subclass, so only InetAddress has the positive (exhaustive) case.
+    @Test
+    public void gitbug1265() {
+        helpEsc("A", """
+                import java.io.*;
+                import java.net.*;
+                import java.util.*;
+                class A {
+                    //@ requires a != null && !(a instanceof Inet4Address);
+                    void inet(InetAddress a) {
+                        //@ assert a instanceof Inet6Address || \\typeof(a) == \\type(InetAddress);
+                    }
+                    //@ requires a != null;
+                    void inetBad(InetAddress a) {
+                        //@ assert \\typeof(a) != \\type(InetAddress);
+                    }
+                    //@ requires c != null;
+                    void consoleBad(Console c) {
+                        //@ assert \\typeof(c) != \\type(Console);
+                    }
+                    //@ requires e != null;
+                    void formatBad(IllegalFormatException e) {
+                        //@ assert \\typeof(e) != \\type(IllegalFormatException);
+                    }
+                }
+                """
+                ,"/A.java:11: verify: The prover cannot establish an assertion (Assert) in method inetBad", 13
+                ,"/A.java:15: verify: The prover cannot establish an assertion (Assert) in method consoleBad", 13
+                ,"/A.java:19: verify: The prover cannot establish an assertion (Assert) in method formatBad", 13
+                );
+    }
 }
