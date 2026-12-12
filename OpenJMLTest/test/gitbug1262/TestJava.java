@@ -59,6 +59,15 @@ public class TestJava {
             z = k;
             int j = z;
         }
+
+        // the frame's x is TestJava.this.x, the field written (#1321)
+        //@ assignable x;
+        public void setOuterX() { x = 1; }
+
+        //@ assignable \nothing;
+        public Inner(long k) {
+            setOuterX(); // ERROR: TestJava.this.x
+        }
     }
 
     public static class Sub extends TestJava {
