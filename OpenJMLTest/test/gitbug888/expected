@@ -27,8 +27,8 @@ Feasibility check - after allocation assumption : OK
 Feasibility check - after invariants for receiver of _sumFirstNElements(int[],int) : OK
 Feasibility check - after invariants for _sumFirstNElements(int[],int).arr (int[]) : OK
 Feasibility check - end of preconditions : OK
-Feasibility check - at return statement : OK
 Feasibility check - at then branch : OK
+Feasibility check - at return statement : OK
 Feasibility check - before call : OK
 Feasibility check - end of axioms for _sumFirstNElements(int[],int) : OK
 Feasibility check - before call : OK
@@ -67,10 +67,7 @@ Feasibility check - before call : infeasible
 test/gitbug888/Test.java:11: verify: There is no feasible path to program point before call in method Test.sumArray(int[])
     //@  ensures \result == arr[N] + _sumFirstNElements(arr, N-1);
                                                        ^
-Feasibility check - after call : infeasible
-test/gitbug888/Test.java:11: verify: There is no feasible path to program point after call in method Test.sumArray(int[])
-    //@  ensures \result == arr[N] + _sumFirstNElements(arr, N-1);
-                                                       ^
+Feasibility check - after call : not made; every path to it passes an infeasible check
 Feasibility check - after call : OK
 Feasibility check - before call : OK
 Feasibility check - end of axioms for _sumFirstNElements(int[],int) : OK
@@ -126,8 +123,8 @@ Feasibility check - after allocation assumption : OK
 Feasibility check - after invariants for receiver of _sumFirstNElements(int[],int) : OK
 Feasibility check - after invariants for _sumFirstNElements(int[],int).arr (int[]) : OK
 Feasibility check - end of preconditions : OK
-Feasibility check - at return statement : OK
 Feasibility check - at then branch : OK
+Feasibility check - at return statement : OK
 Feasibility check - before call : OK
 Feasibility check - end of axioms for _sumFirstNElements(int[],int) : OK
 Feasibility check - before call : OK
@@ -140,6 +137,8 @@ Feasibility check - after call : OK
 Feasibility check - after call : OK
 Feasibility check - at return statement : OK
 Feasibility check - at program exit : OK
+Feasibility check - at then part of conditional expression : OK
+Feasibility check - at else part of conditional expression : OK
 Feasibility check - before call : OK
 Feasibility check - before call : OK
 Feasibility check - after call : OK
@@ -166,10 +165,7 @@ Feasibility check - before call : infeasible
 test/gitbug888/Test2.java:7: verify: There is no feasible path to program point before call in method Test2.sumArray(int[])
     //@  ensures \result == (N == -1 ? 0 : arr[N] + _sumFirstNElements(arr, N-1));
                                                                       ^
-Feasibility check - after call : infeasible
-test/gitbug888/Test2.java:7: verify: There is no feasible path to program point after call in method Test2.sumArray(int[])
-    //@  ensures \result == (N == -1 ? 0 : arr[N] + _sumFirstNElements(arr, N-1));
-                                                                      ^
+Feasibility check - after call : not made; every path to it passes an infeasible check
 Feasibility check - after call : OK
 Feasibility check - before call : OK
 Feasibility check - end of axioms for _sumFirstNElements(int[],int) : OK
@@ -196,4 +192,4 @@ Feasibility check - after call : OK
 Feasibility check - after call : OK
 Completed proof of Test2.sumArray(int[]) with prover !!!! - INFEASIBLE
 Completed proving methods in Test2
-4 verification failures
+2 verification failures
