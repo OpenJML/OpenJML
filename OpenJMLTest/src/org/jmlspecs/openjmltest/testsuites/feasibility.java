@@ -237,6 +237,23 @@ public class feasibility extends EscBase {
     }
 
     @Test
+    public void fconditionalAll() {
+        // 'all' includes the conditional checks
+        helpFeas("all",
+                """
+                package tt;
+                public class TestJava {
+                  //@ requires i == 0;
+                  public int m(int i) {
+                    return i != 0 ? 1 : 2;
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:5: verify: There is no feasible path to program point at then part of conditional expression in method tt.TestJava.m(int)", 21
+                );
+    }
+
+    @Test
     public void fdominated() {
         // Checks reachable only through an infeasible check are not reported (#1271)
         helpFeas("if,call",
