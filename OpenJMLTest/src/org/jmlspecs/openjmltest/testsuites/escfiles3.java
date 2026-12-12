@@ -731,6 +731,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Method frames with 2-D array ranges: havoc at calls, frame containment by row and column ranges (#1329)
+    @Test
+    public void gitbug1329() {
+        helpEscSimple();
+    }
+
     // 2-D array ranges in frames with non-literal bounds translate to SMT (#1275)
     @Test
     public void gitbug1275() {

@@ -1,0 +1,52 @@
+Proving methods in P
+Starting proof of P.P() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of P.P() with prover !!!! - no warnings
+Starting proof of P.multi() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of P.multi() with prover !!!! - no warnings
+Starting proof of P.cmulti() with prover !!!!
+test/gitbug1329/P.java:14: verify: The prover cannot establish an assertion (Assert) in method cmulti
+        //@ check b[0][0] == k; // ERROR
+            ^
+Completed proof of P.cmulti() with prover !!!! - with warnings
+Starting proof of P.rows(int[][],int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of P.rows(int[][],int) with prover !!!! - no warnings
+Starting proof of P.rowsBad(int[][],int) with prover !!!!
+test/gitbug1329/P.java:28: verify: The prover cannot establish an assertion (Assignable: test/gitbug1329/P.java:26:) in method rowsBad: c[1][0]
+        c[1][0] = 3; // ERROR when k == 0
+                ^
+test/gitbug1329/P.java:26: verify: Associated declaration: test/gitbug1329/P.java:28:
+    //@ assignable c[0 .. k][*];
+        ^
+Completed proof of P.rowsBad(int[][],int) with prover !!!! - with warnings
+Starting proof of P.crows() with prover !!!!
+test/gitbug1329/P.java:37: verify: The prover cannot establish an assertion (Assert) in method crows
+        //@ check c[0][1] == 6; // ERROR
+            ^
+Completed proof of P.crows() with prover !!!! - with warnings
+Starting proof of P.cols(int[][]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of P.cols(int[][]) with prover !!!! - no warnings
+Starting proof of P.ccols() with prover !!!!
+test/gitbug1329/P.java:49: verify: The prover cannot establish an assertion (Assert) in method ccols
+        //@ check c[0][1] == 6; // ERROR
+            ^
+Completed proof of P.ccols() with prover !!!! - with warnings
+Starting proof of P.sharedRows(int[][]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of P.sharedRows(int[][]) with prover !!!! - no warnings
+Starting proof of P.sharedRowsBad(int[][],int[][]) with prover !!!!
+test/gitbug1329/P.java:65: verify: The prover cannot establish an assertion (Assignable: test/gitbug1329/P.java:62:) in method sharedRowsBad: c[0 .. k][*]
+        rows(c, 1); // ERROR: e[0] is not in the frame
+            ^
+test/gitbug1329/P.java:62: verify: Associated declaration: test/gitbug1329/P.java:65:
+    //@ assignable d[*][*];
+        ^
+Completed proof of P.sharedRowsBad(int[][],int[][]) with prover !!!! - with warnings
+Completed proving methods in P
+7 verification failures
