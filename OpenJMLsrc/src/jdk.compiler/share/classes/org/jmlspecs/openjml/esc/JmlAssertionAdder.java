@@ -16266,7 +16266,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             //System.out.println("CA2-CALL " + methodDecl.sym + " " + lhsUnconverted + " " + currentEnv.currentReceiver);
 
 			//if (kind == accessibleClauseKind) System.out.println("CA2 " + lhs + " " + lhs.getClass() + " " + methodSym + " " + methodSym.isConstructor() + " " + methodSym.owner);
-			if (lhs instanceof JCIdent id && id.sym.owner instanceof ClassSymbol && methodSym.isConstructor()) return okCondition;// OK to set a field of 'this' inside a constructor
+			// No constructor exemption: the frame check allows the fields of the object under construction (#1262)
 			// System.out.println("CONVERTING? " + lhsUnconverted + " " + lhs + " " + isConverted + " " + currentEnv.currentReceiver);
 			if (!isConverted && lhsUnconverted instanceof JCArrayAccess uaa && indexedModelField(uaa) != null) {
 			    // An indexed model field (e.g. a callee's assignable elems[n]): the model field itself, with its
@@ -19752,8 +19752,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			    // FIXME - this needs review, especially regarding currentReceiver
 				var trlhs = convertAssignable(that, currentEnv.currentReceiver, true, log.currentSourceFile());
 				// We don't care about type names -- the name of the type in new T() comes here
+				// A field is checked as newfa, whose receiver may be an enclosing instance (#1262)
 				if (that.sym instanceof VarSymbol)
-					checkAccess2(accessibleClauseKind, that, that, that, false, treeutils.trueLit, true, null, false);
+					checkAccess2(accessibleClauseKind, that, that, newfa != null ? newfa : that, newfa != null, treeutils.trueLit, true, null, false);
 				// checkAccess(accessibleClauseKind, that, that, trlhs, classDecl.type,
 				// currentEnv.currentReceiver, currentEnv.currentReceiver);
 //	            System.out.println("VISITIDENT-H " + that + " " + eresult);

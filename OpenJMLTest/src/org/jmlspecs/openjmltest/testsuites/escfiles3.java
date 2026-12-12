@@ -707,6 +707,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--check-feasibility=none");
     }
 
+    // In a constructor, callee frames and reads of bare field names are frame-checked (#1262)
+    @Test
+    public void gitbug1262() {
+        helpEscSimple("--check-feasibility=none");
+    }
+
     // A null argument to a model method's String parameter, in a spec translated twice (#1242)
     @Test
     public void gitbug1242() {
