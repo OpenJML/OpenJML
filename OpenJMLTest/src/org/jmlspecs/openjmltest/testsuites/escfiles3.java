@@ -743,6 +743,30 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // An enum made implicitly abstract by its constant bodies matches its specification (#1266)
+    @Test
+    public void gitbug1266() {
+        helpEscSimple();
+    }
+
+    // Same, with a separate .jml (#1266)
+    @Test
+    public void gitbug1266_jml() {
+        helpEscSimple("--specs-path", "test/gitbug1266_jml/specs");
+    }
+
+    // Same, for an enum known only from its class file (#1266)
+    @Test
+    public void gitbug1266_binary() {
+        helpEscSimple("--specs-path", "test/gitbug1266_binary/specs");
+    }
+
+    // 'abstract' on an enum declaration in a .jml is an error (#1266)
+    @Test
+    public void gitbug1266_abstractSpec() {
+        helpEscSimple("--specs-path", "test/gitbug1266_abstractSpec/specs");
+    }
+
     // The well-definedness check of an invariant assumed on entry is reported at the invariant (#1154)
     @Test
     public void gitbug1154_location() {
@@ -824,6 +848,24 @@ public class escfiles3 extends EscBaseFiles {
     // A multi-dimensional range in a frame condition may change pure-method values (#1320)
     @Test
     public void gitbug1320() {
+        helpEscSimple();
+    }
+
+    // A compound assignment to an outer field from an inner class does not null-check the enclosing instance (#1260)
+    @Test
+    public void gitbug1260() {
+        helpEscSimple();
+    }
+
+    // X.this in an old state: frame clauses and \old (#1315)
+    @Test
+    public void gitbug1315() {
+        helpEscSimple();
+    }
+
+    // In an inner class, a frame clause naming an outer field by its simple name denotes the enclosing instance's field (#1314)
+    @Test
+    public void gitbug1314() {
         helpEscSimple();
     }
 

@@ -12,6 +12,8 @@ public class TestOptionalLong {
         emptyThrows();
         equality();
         wrong_equality();
+        hash();
+        wrong_hash();
         System.out.println("DONE");
     }
 
@@ -95,5 +97,24 @@ public class TestOptionalLong {
         //@ check ae;
         boolean as = a.equals("x");
         //@ check as;
+    }
+
+    // hashCode is Long.hashCode of the value: the two 32-bit halves xor-ed (#1225)
+    public static void hash() {
+        int h = OptionalLong.of(42L).hashCode();
+        //@ check h == 42;
+        int hh = OptionalLong.of(1L << 32).hashCode();
+        //@ check hh == 1;
+        int hn = OptionalLong.of(-1L).hashCode();
+        //@ check hn == 0;
+    }
+
+    public static void wrong_hash() {
+        int h = OptionalLong.of(42L).hashCode();
+        //@ check h != 42;
+        int hh = OptionalLong.of(1L << 32).hashCode();
+        //@ check hh != 1;
+        int hn = OptionalLong.of(-1L).hashCode();
+        //@ check hn != 0;
     }
 }
