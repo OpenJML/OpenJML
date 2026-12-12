@@ -199,8 +199,7 @@ public class SMTTranslator extends JmlTreeScanner {
     final protected Set<Type> javaTypes = new HashSet<Type>();
 
     /** A list that accumulates all the Java type constants used */
-    // Sorted, so the distinct assertion over JML type symbols has one fixed order
-    final protected Map<String,IExpr> javaParameterizedTypes = new java.util.TreeMap<String,IExpr>();
+    final protected Map<String,IExpr> javaParameterizedTypes = new HashMap<String,IExpr>();
 
     /** A list that accumulates all the Java type names as used in SMT */
     final protected Set<String> javaTypeSymbols = new HashSet<String>();

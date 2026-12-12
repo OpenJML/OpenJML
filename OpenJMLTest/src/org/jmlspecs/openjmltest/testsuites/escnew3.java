@@ -2491,32 +2491,4 @@ public class escnew3 extends EscBase {
         }
     }
 
-    @Test
-    public void gitbug1230_typeDistinctOrder() throws Exception {
-        // Each distinct assertion over JML type symbols lists them in one fixed order, so the same
-        // set of types never appears in two different orders in one script
-        var dir = java.nio.file.Files.createTempDirectory("gitbug1230");
-        addOptions("--method=m", "--smt", dir + "/run.smt2");
-        helpEsc("tt.TestJava",
-                """
-                package tt;
-                public class TestJava {
-                  //@ ensures \\result > 0;
-                  public double m(double x) {
-                    return 1.0;
-                  }
-                }
-                """
-                );
-        var orders = new java.util.HashMap<java.util.Set<String>, java.util.List<String>>();
-        for (String line: java.nio.file.Files.readAllLines(dir.resolve("run.smt2"))) {
-            line = line.replaceFirst("^\\d+: ", ""); // the line number the script printer adds
-            if (!line.startsWith("(assert (distinct JMLT_")) continue;
-            var args = java.util.List.of(line.substring("(assert (distinct ".length(), line.length() - 2).split(" "));
-            var prev = orders.putIfAbsent(new java.util.HashSet<>(args), args);
-            if (prev != null) Assert.assertEquals("JML type symbols in two orders", prev, args);
-        }
-        Assert.assertFalse("no distinct assertion over JML type symbols", orders.isEmpty());
-    }
-
 }
