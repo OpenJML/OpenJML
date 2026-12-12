@@ -14,13 +14,14 @@ public class StoreRefGroup {
     public static class Item {
         public Kind kind;
         public JCExpression expression; // for EXPRESSION
-        public JCExpression receiver; // for INSTANCE_FIELD or ARRAY_ELEMENTS
+        public JCExpression receiver; // for INSTANCE_FIELD or ARRAY_ELEMENTS (null: an array not identified)
         public Symbol.VarSymbol field; // STATIC_FIELD, INSTANCE_FIELD, LOCAL
         public JmlRange range;  // ARRAY_ELEMENTS
         
         public Item(Kind kind) { this.kind = kind; }
         public Item(JCExpression r, Symbol.VarSymbol field) { this(Kind.INSTANCE_FIELD); this.receiver = r; this.field = field; }
         public Item(Symbol.VarSymbol field) { this(field.owner instanceof Symbol.ClassSymbol ? Kind.STATIC_FIELD : Kind.LOCAL ); this.receiver = null; this.field = field; }
+        // a null array a stands for arrays not identified (multi-dimensional ranges, #1320)
         public Item(JCExpression a, JmlRange range) { this(Kind.ARRAY_ELEMENTS); this.receiver = a; this.range = range; }
         public Item(JCExpression e) { this(Kind.EXPRESSION); this.expression = e; }
         
@@ -31,7 +32,7 @@ public class StoreRefGroup {
                 case LOCAL -> field.toString();
                 case STATIC_FIELD -> field.owner + "." + field;
                 case INSTANCE_FIELD -> receiver + "." + field;
-                case ARRAY_ELEMENTS -> receiver + "[" + range + "]";
+                case ARRAY_ELEMENTS -> (receiver == null ? "?" : receiver) + "[" + range + "]";
                 case EXPRESSION -> expression.toString();
             };
         }
