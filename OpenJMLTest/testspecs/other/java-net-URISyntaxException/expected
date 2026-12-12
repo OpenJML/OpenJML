@@ -6,11 +6,11 @@ Starting proof of TestURISyntaxException.wrong_construct_all() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URISyntaxException/TestURISyntaxException.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e0.getInput() != "in";
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URISyntaxException/TestURISyntaxException.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
-        //@ check e0.getReason() != "r";
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URISyntaxException/TestURISyntaxException.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e0.getIndex() != 3;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URISyntaxException/TestURISyntaxException.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check e0.getReason() != "r";
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URISyntaxException/TestURISyntaxException.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e0.getMessage() == null;
