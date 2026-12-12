@@ -731,6 +731,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // 2-D array ranges in frames with non-literal bounds translate to SMT (#1275)
+    @Test
+    public void gitbug1275() {
+        helpEscSimple();
+    }
+
     // Method axioms bind 'old' variables: String '+' in specs (#1276)
     @Test
     public void gitbug1276() {

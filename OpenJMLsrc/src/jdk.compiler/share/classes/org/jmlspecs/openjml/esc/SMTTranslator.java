@@ -2397,6 +2397,11 @@ public class SMTTranslator extends JmlTreeScanner {
         return parts.size() == 1 ? parts.get(0) : F.fcn(F.symbol("str.++"), parts);
     }
 
+    /** The SMT-LIB text of a translated expression, for splicing into SMT text that is then parsed (#1275) */
+    protected String smtText(JCExpression e) {
+        return smt.smtConfig.defaultPrinter.toString(convertExpr(e));
+    }
+
     // FIXME - review this
     @Override
     public void visitApply(JCMethodInvocation tree) {
@@ -2451,15 +2456,15 @@ public class SMTTranslator extends JmlTreeScanner {
                 var lo = ((JmlRange)range2).lo;
                 var hi = ((JmlRange)range2).hi;
                 var excl = ((JmlRange)range2).hiExclusive || hi == null;
-                var strlo = lo == null ? "0" : lo.toString();
-                var strhi = hi == null ? arrLength.toString() : hi == lo ? strlo : hi.toString();
+                var strlo = lo == null ? "0" : smtText(lo);
+                var strhi = hi == null ? arrLength.toString() : hi == lo ? strlo : smtText(hi);
                 String r1 = "(not (and (<= " + strlo + " i) (" + (excl ? "< i " : "<= i ") + strhi + ")))";
                 String r2 = "(and (<= " + strlo + " i) (" + (excl ? "< i " : "<= i ") + strhi + "))";
                 lo = ((JmlRange)range1).lo;
                 hi = ((JmlRange)range1).hi;
                 excl = ((JmlRange)range1).hiExclusive || hi == null;
-                strlo = lo == null ? "0" : lo.toString();
-                strhi = hi == null ? ("(select " + lengthFcn + " " + arrex + ")") : hi == lo ? strlo : hi.toString();
+                strlo = lo == null ? "0" : smtText(lo);
+                strhi = hi == null ? ("(select " + lengthFcn + " " + arrex + ")") : hi == lo ? strlo : smtText(hi);
                 String r3 = "(not (and (<= " + strlo + " j) (" + (excl ? "< j " : "<= j ") + strhi + ")))";
                 String ss = "(forall ((i Int)) (or " + r1 + " (distinct (select (select " + topId + " " + arr + ") i) r)))";
                 String s1 = "(forall ((r REF)) (=> " + ss + " (= (select " + newId + " r) (select " + oldId + " r))))";
