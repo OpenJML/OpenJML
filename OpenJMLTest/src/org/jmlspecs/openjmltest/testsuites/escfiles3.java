@@ -731,10 +731,28 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Method frames with 2-D array ranges: havoc at calls, frame containment by row and column ranges (#1329)
+    @Test
+    public void gitbug1329() {
+        helpEscSimple();
+    }
+
+    // 2-D array ranges in frames with non-literal bounds translate to SMT (#1275)
+    @Test
+    public void gitbug1275() {
+        helpEscSimple();
+    }
+
     // Method axioms bind 'old' variables: String '+' in specs (#1276)
     @Test
     public void gitbug1276() {
         helpEscSimple("--method=m9,m10,m11");
+    }
+
+    // A String literal's length and characters are known in quantifier bodies and method axioms (#1290)
+    @Test
+    public void gitbug1290() {
+        helpEscSimple();
     }
 
     // An invariant guarding a pure method's axioms leaves no well-definedness checks in them (#1154)

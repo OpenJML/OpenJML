@@ -2006,6 +2006,40 @@ public class typechecking extends TCBase {
        
     }
 
+    @Test public void gitbug1288() {
+        // A refining begin-end pair may not be an unbraced branch or loop body (#1288)
+        helpTCText("TestJava.java",
+                """
+                public class TestJava {
+                  public static void m(int i) {
+                    if (i > 0)
+                      //@ refining
+                      //@   ensures true;
+                      //@ begin
+                      i = 1;
+                      i = 2;
+                      //@ end
+                    while (i > 5)
+                      //@ refining
+                      //@   ensures true;
+                      //@ begin
+                      i--;
+                      //@ end
+                    if (i > 0) {
+                      //@ refining
+                      //@   ensures true;
+                      //@ begin
+                      i = 1;
+                      //@ end
+                    }
+                  }
+                }
+                """
+                ,"/TestJava.java:4: error: A refining statement with a begin-end pair may not be an unbraced if, else or loop body: enclose it in braces", 11
+                ,"/TestJava.java:11: error: A refining statement with a begin-end pair may not be an unbraced if, else or loop body: enclose it in braces", 11
+                );
+    }
+
     @Test public void testCastingExplicit() {
         helpTCText("TestJava.java",
                 """

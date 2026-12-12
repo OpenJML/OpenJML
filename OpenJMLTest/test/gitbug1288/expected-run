@@ -1,0 +1,10 @@
+OUT:
+after if
+else
+after else
+for 0
+for 1
+after for
+lambda
+
+ERR:

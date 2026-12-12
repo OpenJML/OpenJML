@@ -101,6 +101,8 @@ public class JmlParser extends JavacParser {
     public boolean       inModelProgram = false;
     
     public boolean       inRefinementSpec = false;
+    /** The refining statement most recently parsed, if it had a begin-end pair */
+    public JmlStatementSpec lastBeginEndSpec = null;
     
     public boolean       addOrgJmlspecsLang = true;
 
@@ -1044,9 +1046,13 @@ public class JmlParser extends JavacParser {
     JCStatement parseStatementAsBlock() {
         ListBuffer<JCStatement> stats = new ListBuffer<>();
         JCStatement stat = super.parseStatementAsBlock();
-        while (stat instanceof JmlAbstractStatement) {
+        // A refining statement already holds the statement it refines (#1288)
+        while (stat instanceof JmlAbstractStatement && !(stat instanceof JmlStatementSpec)) {
             stats.add(stat);
             stat = super.parseStatementAsBlock();
+        }
+        if (stat != null && stat == lastBeginEndSpec) {
+            utils.error(stat, "jml.refining.begin.end.unbraced");
         }
         if (stat != null) stats.add(stat);
         List<JCStatement> statslist = stats.toList();
