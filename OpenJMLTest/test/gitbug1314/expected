@@ -25,7 +25,7 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.Inner.d() with prover !!!! - no warnings
 Starting proof of TestJava.Inner.bad() with prover !!!!
-test/gitbug1314/TestJava.java:23: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:22:) in method bad: g
+test/gitbug1314/TestJava.java:23: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:22:) in method bad: TestJava.this.g
         void bad() { g = 5; }
                        ^
 test/gitbug1314/TestJava.java:22: verify: Associated declaration: test/gitbug1314/TestJava.java:23:
@@ -33,13 +33,13 @@ test/gitbug1314/TestJava.java:22: verify: Associated declaration: test/gitbug131
             ^
 Completed proof of TestJava.Inner.bad() with prover !!!! - with warnings
 Starting proof of TestJava.Inner.badCompound() with prover !!!!
-test/gitbug1314/TestJava.java:27: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:26:) in method badCompound: f
+test/gitbug1314/TestJava.java:27: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:26:) in method badCompound: TestJava.this.f
         void badCompound() { f += 5; f++; }
                                ^
 test/gitbug1314/TestJava.java:26: verify: Associated declaration: test/gitbug1314/TestJava.java:27:
         //@ assignable g;
             ^
-test/gitbug1314/TestJava.java:27: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:26:) in method badCompound: f
+test/gitbug1314/TestJava.java:27: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:26:) in method badCompound: TestJava.this.f
         void badCompound() { f += 5; f++; }
                                       ^
 test/gitbug1314/TestJava.java:26: verify: Associated declaration: test/gitbug1314/TestJava.java:27:
@@ -55,7 +55,7 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.Inner.caller() with prover !!!! - no warnings
 Starting proof of TestJava.Inner.badCaller() with prover !!!!
-test/gitbug1314/TestJava.java:36: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:35:) in method badCaller: f
+test/gitbug1314/TestJava.java:36: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:35:) in method badCaller: TestJava.this.f
         void badCaller() { setF(); }
                                ^
 test/gitbug1314/TestJava.java:35: verify: Associated declaration: test/gitbug1314/TestJava.java:36:

@@ -3863,6 +3863,25 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return t;
 	}
 
+	/** The frame target e as shown in a warning: as written, but prefixed with Outer.this. when it starts with a
+	 * simple name of a field of an enclosing class (#1314) */
+	protected Object frameTargetDisplay(JCExpression e) {
+		JCExpression root = e;
+		while (true) {
+			if (root instanceof JCArrayAccess aa) root = aa.indexed;
+			else if (root instanceof JmlStoreRefArrayRange ar) root = ar.expression;
+			else if (root instanceof JCFieldAccess fa) root = fa.selected;
+			else break;
+		}
+		JCExpression recv = currentEnv.currentReceiver;
+		if (root instanceof JCIdent id && id.sym instanceof VarSymbol v && v.owner instanceof ClassSymbol && !v.isStatic()
+				&& recv != null && recv.type != null && recv.type.tsym instanceof ClassSymbol c) {
+			ClassSymbol fc = enclosingClassWithMember(c, v);
+			if (fc != c && !fc.name.isEmpty()) return fc.name + ".this." + e;
+		}
+		return e;
+	}
+
 	/** The receiver, in RAC code, of a (non-static) field of class fieldOwner referenced by its simple name: the
 	 * current receiver, or, when that is 'this' of an inner class and the field belongs to an enclosing class
 	 * (as Java allows), the enclosing instance Outer.this (#1012)
@@ -16149,7 +16168,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         convertedCondition = makeAssertionOptional(convertedCondition);
                         //System.out.println("Assertion checking if [A] " + lhsUnconverted + " is in " + loopwrites + " [[ " loopwrites.asLocset + " ]] :: " + kind + " " + convertedCondition);
                         if (emitAsserts) addStat(comment(pos, "Assertion checking [A] if " + lhsUnconverted + " is in " + loopwrites + " [[ " + loopwrites.asLocset + " ]]", log.currentSourceFile()));
-                        if (emitAsserts) addAssertZ(true, pos, primarySource, kindLabel, convertedCondition, loopwrites, log.currentSourceFile(), null, lhsUnconverted);
+                        if (emitAsserts) addAssertZ(true, pos, primarySource, kindLabel, convertedCondition, loopwrites, log.currentSourceFile(), null, frameTargetDisplay(lhsUnconverted));
                         var bl = popBlock(sr);
                         addStat(bl);
                     } else {
@@ -16284,7 +16303,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                             //System.out.println("PRIMARY SOURCE " + primarySource);
                                             //System.out.println("PREVC " + prevc);
                                             //System.out.println("CURRENT " + log.currentSourceFile());
-											if (emitAsserts) addAssertZ(true, pos, primarySource, kindLabel, convertedCondition, lsexpr, specCase.sourcefile, null, lhsUnconverted);
+											if (emitAsserts) addAssertZ(true, pos, primarySource, kindLabel, convertedCondition, lsexpr, specCase.sourcefile, null, frameTargetDisplay(lhsUnconverted));
 											//System.out.println("SS RES " + sst);
 											var bl = popBlock(specCase);
 											addPreIfSimp(specCase, precondition, bl);

@@ -21,7 +21,7 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.Inner.c() with prover !!!! - no warnings
 Starting proof of TestJava.Inner.bad() with prover !!!!
-test/gitbug1315/TestJava.java:20: verify: The prover cannot establish an assertion (Assignable: test/gitbug1315/TestJava.java:19:) in method bad: f
+test/gitbug1315/TestJava.java:20: verify: The prover cannot establish an assertion (Assignable: test/gitbug1315/TestJava.java:19:) in method bad: TestJava.this.f
         void bad() { f = 5; }
                        ^
 test/gitbug1315/TestJava.java:19: verify: Associated declaration: test/gitbug1315/TestJava.java:20:
