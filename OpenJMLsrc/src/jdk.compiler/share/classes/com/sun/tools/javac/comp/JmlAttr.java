@@ -8420,7 +8420,9 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             return; // This can happen if, for example, we are parsing 'require true' (with the typo)
         }
         if (Utils.isJML(that.mods.flags) && !this.attribJmlDecls) return;
-        if (env.enclMethod != null) {
+        // A local variable, as in Attr.visitVarDef; a field of a local or anonymous class also has an enclMethod (#1268)
+        boolean isLocal = env.info.scope.owner.kind == Kinds.Kind.MTH || env.info.scope.owner.kind == Kinds.Kind.VAR;
+        if (isLocal) {
             if (that.vartype instanceof JCTypeApply ft) {
                 var nn = specs.defaultNullity(env.enclClass.sym);
                 var nt = insertDefaultNullityInTypeArgs(ft.arguments, nn);
@@ -8476,7 +8478,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 utils.error(that, "jml.message", "A JML primitive type may not be assigned or cast to a non-JML type");
             }
 
-        	if (env.enclMethod != null) {
+        	if (isLocal) {
                 if (that.vartype instanceof JCTypeApply) {
                 	var ft = (JCTypeApply)that.vartype;
                 	ListBuffer<JCExpression> ntypes = new ListBuffer<>();

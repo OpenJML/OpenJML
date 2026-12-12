@@ -839,6 +839,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Fields with type arguments in anonymous and local classes declared in a method (#1268)
+    @Test
+    public void gitbug1268() {
+        helpEscSimple();
+    }
+
     // X.this in an old state: frame clauses and \old (#1315)
     @Test
     public void gitbug1315() {
