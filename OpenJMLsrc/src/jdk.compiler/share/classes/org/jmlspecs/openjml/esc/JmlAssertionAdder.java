@@ -20047,12 +20047,31 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	boolean encapsulated = false;
 
-	// OK
+	/** Where a String literal's temporary and its facts go when the current statements are dropped: the method
+	 * axiom block being built; else, in a quantifier body, nonignoredStatements (#1290) */
+	protected ListBuffer<JCStatement> literalFacts = null;
+
 	@Override
 	public void visitLiteral(JCLiteral that) {
 		result = eresult = that;
 		if (rac)
 			return; // FIXME - something goes wrong with duplicated literals in rac
+		boolean stringType = esc && types.isSameType(that.type, syms.stringType);
+		ListBuffer<JCStatement> factsTarget = !stringType ? null : literalFacts != null ? literalFacts : nonignoredStatements;
+		if (factsTarget == null) {
+			visitLiteral1(that);
+			return;
+		}
+		pushBlock();
+		try {
+			visitLiteral1(that);
+		} finally {
+			factsTarget.addAll(popBlock(that).stats);
+		}
+	}
+
+	// OK
+	protected void visitLiteral1(JCLiteral that) {
 		boolean traceInfo = esc;
 		if (that.type == null) Utils.debugOut().println("NULLTYPE " + that.pos + " " + that);
 		boolean stringType = esc && types.isSameType(that.type, syms.stringType);
@@ -27455,6 +27474,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		splitExpressions = false;
 		ListBuffer<JCStatement> check = pushBlock();
 		ListBuffer<JCStatement> savedForAxioms = currentStatements;
+		ListBuffer<JCStatement> savedLiteralFacts = literalFacts;
+		literalFacts = savedForAxioms;
 		
 		TypeSpecs typeSpecs = specs.get((ClassSymbol)msym.owner);
 		JCExpression invs = treeutils.trueLit;
@@ -27824,6 +27845,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			paramActuals_ = savedParamActuals;
 			splitExpressions = savedSplitExpressions;
 			condition = savedCondition;
+			literalFacts = savedLiteralFacts;
 			depth--;
 			if (depth == 0)
 				savedForAxioms = null;

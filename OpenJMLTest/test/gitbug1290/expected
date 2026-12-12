@@ -1,0 +1,52 @@
+Proving methods in Q
+Starting proof of Q.Q() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.Q() with prover !!!! - no warnings
+Starting proof of Q.q1(String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.q1(String) with prover !!!! - no warnings
+Starting proof of Q.q2(String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.q2(String) with prover !!!! - no warnings
+Starting proof of Q.q3(String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.q3(String) with prover !!!! - no warnings
+Starting proof of Q.q4() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.q4() with prover !!!! - no warnings
+Starting proof of Q.n1(@Nullable String,String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.n1(@Nullable String,String) with prover !!!! - no warnings
+Starting proof of Q.n2(@Nullable String,String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.n2(@Nullable String,String) with prover !!!! - no warnings
+Starting proof of Q.g(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.g(int) with prover !!!! - no warnings
+Starting proof of Q.a1() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.a1() with prover !!!! - no warnings
+Starting proof of Q.h() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.h() with prover !!!! - no warnings
+Starting proof of Q.after() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.after() with prover !!!! - no warnings
+Starting proof of Q.wrong(String) with prover !!!!
+test/gitbug1290/Q.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong
+        //@ assert (\forall int i; i == 0; ("a" + s).length() == 3); // ERROR
+            ^
+Completed proof of Q.wrong(String) with prover !!!! - with warnings
+Completed proving methods in Q
+1 verification failure
