@@ -845,6 +845,24 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // TreeSet's mutators are not pure (#1317)
+    @Test
+    public void gitbug1317() {
+        helpEscSimple();
+    }
+
+    // A library method with no specification or .jml declaration may change pure-method values (#1318)
+    @Test
+    public void gitbug1318() {
+        helpEscSimple();
+    }
+
+    // A multi-dimensional range in a frame condition may change pure-method values (#1320)
+    @Test
+    public void gitbug1320() {
+        helpEscSimple();
+    }
+
     // A compound assignment to an outer field from an inner class does not null-check the enclosing instance (#1260)
     @Test
     public void gitbug1260() {

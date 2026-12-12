@@ -1,0 +1,21 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.first(int[][]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.first(int[][]) with prover !!!! - no warnings
+Starting proof of TestJava.loop(int[][]) with prover !!!!
+test/gitbug1320/TestJava.java:20: verify: The prover cannot establish an assertion (Assert) in method loop
+        //@ check first(a) == n; // ERROR
+            ^
+Completed proof of TestJava.loop(int[][]) with prover !!!! - with warnings
+Starting proof of TestJava.havoc(int[][]) with prover !!!!
+test/gitbug1320/TestJava.java:27: verify: The prover cannot establish an assertion (Assert) in method havoc
+        //@ check first(a) == n; // ERROR
+            ^
+Completed proof of TestJava.havoc(int[][]) with prover !!!! - with warnings
+Completed proving methods in TestJava
+2 verification failures
