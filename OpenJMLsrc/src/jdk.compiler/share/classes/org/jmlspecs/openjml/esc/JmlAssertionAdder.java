@@ -14750,7 +14750,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            var e2 = M.at(pos).Apply(List.<JCExpression>nil(), M.Ident(oldMethodSym), argList2.toList());
 	            e1.type = e2.type = returnType;
 	            JCExpression ee = treeutils.makeEquality(pos.getPreferredPosition(), e1,  e2);
-	            ee = M.at(pos).JmlQuantifiedExpr(qforallKind, quantDecls.toList(), treeutils.trueLit, ee);
+	            if (!quantDecls.isEmpty()) ee = M.at(pos).JmlQuantifiedExpr(qforallKind, quantDecls.toList(), treeutils.trueLit, ee);
 	            JCStatement noChangeAxiom = M.at(pos).JmlStatementExpr("assume", StatementExprExtensions.assumeClause, Label.METHODAXIOM, ee);
 	            JCExpression e3 = M.at(pos).Apply(List.<JCExpression>nil(), M.Ident(newCalleeSym), copy(args));
 	            JCExpression e4 = M.at(pos).Apply(List.<JCExpression>nil(), M.Ident(oldMethodSym), copy(args));
