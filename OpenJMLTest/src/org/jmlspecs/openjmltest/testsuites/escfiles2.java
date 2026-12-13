@@ -409,7 +409,7 @@ public class escfiles2 extends EscBaseFiles {
     }
     
     // forth()'s spec (<==>) calls pos() where its precondition fails: the failure is intended; the test checks
-    // where it is reported. The other failures are OpenJML gaps: inferred loop frame (#1293), quantified get (#1294)
+    // where it is reported. The other failures are OpenJML gaps: inferred loop frame (#1293), heap axioms at a join (#1341)
     @Test public void sfbug402() {
         helpEscSimple();
     }
@@ -422,7 +422,7 @@ public class escfiles2 extends EscBaseFiles {
     }
     
     // The working version of sfbug402 (==> in forth(), pure methods): it should verify. Its failures are OpenJML
-    // gaps: inferred loop frame (#1293), quantified get in the invariant at forth()'s exit (#1294)
+    // gaps: inferred loop frame (#1293), heap axioms at a join, for the invariant at forth()'s early return (#1341)
     @Test public void sfbug402b() {
         helpEscSimple();
     }

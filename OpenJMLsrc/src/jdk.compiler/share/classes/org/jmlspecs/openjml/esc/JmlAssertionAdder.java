@@ -27382,6 +27382,62 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    throw new IllegalStateException("No \\string method " + name + "(" + paramType + ")");
 	}
 
+	/** Triggers for a method axiom: the call, and each T of a top-level conjunct call == T or T == call (the call
+	 * possibly cast) where T is built only from the bound variables, constants, field reads and array reads, and
+	 * mentions every bound variable. Then a fact assumed about the call is used where only T occurs (#1294). With
+	 * no method call in T, instantiating at T cannot create new T terms, so no matching loop. */
+	protected List<JCExpression> axiomTriggers(JCMethodInvocation call, JCExpression axiom, List<JCVariableDecl> bound) {
+	    ListBuffer<JCExpression> triggers = new ListBuffer<>();
+	    triggers.add(call);
+	    Symbol callee = TreeInfo.symbol(call.meth);
+	    java.util.ArrayDeque<JCExpression> todo = new java.util.ArrayDeque<>();
+	    todo.add(axiom);
+	    while (!todo.isEmpty()) {
+	        JCExpression e = TreeInfo.skipParens(todo.pop());
+	        if (!(e instanceof JCBinary b)) continue;
+	        if (b.getTag() == JCTree.Tag.AND || b.getTag() == JCTree.Tag.BITAND) {
+	            todo.add(b.lhs);
+	            todo.add(b.rhs);
+	        } else if (b.getTag() == JCTree.Tag.EQ) {
+	            JCExpression lhs = TreeInfo.skipParens(b.lhs);
+	            JCExpression rhs = TreeInfo.skipParens(b.rhs);
+	            JCExpression other = isCallOf(lhs, callee) ? rhs : isCallOf(rhs, callee) ? lhs : null;
+	            Set<Symbol> used = new HashSet<>();
+	            if (other != null && isTriggerTerm(other, used) && bound.stream().allMatch(d -> used.contains(d.sym))) {
+	                triggers.add(other);
+	            }
+	        }
+	    }
+	    return triggers.toList();
+	}
+
+	/** Whether e, ignoring parentheses and casts, is a call of callee */
+	private static boolean isCallOf(JCExpression e, Symbol callee) {
+	    while (e instanceof JCTypeCast || e instanceof JCParens) {
+	        e = e instanceof JCTypeCast c ? c.expr : ((JCParens)e).expr;
+	    }
+	    return e instanceof JCMethodInvocation m && m.meth != null && TreeInfo.symbol(m.meth) == callee; // meth is null for \old etc.
+	}
+
+	/** Whether e is made only of identifiers, literals, field reads and array reads (a valid trigger term
+	 * containing no method call); the symbols of its identifiers are added to used */
+	private static boolean isTriggerTerm(JCExpression e, Set<Symbol> used) {
+	    e = TreeInfo.skipParens(e);
+	    if (e instanceof JCIdent id) {
+	        if (id.sym == null || id.sym instanceof MethodSymbol) return false;
+	        used.add(id.sym);
+	        return true;
+	    }
+	    if (e instanceof JCLiteral) return true;
+	    if (e instanceof JCFieldAccess fa) {
+	        return fa.sym instanceof VarSymbol && isTriggerTerm(fa.selected, used);
+	    }
+	    if (e instanceof JCArrayAccess aa) {
+	        return isTriggerTerm(aa.indexed, used) && isTriggerTerm(aa.index, used);
+	    }
+	    return false;
+	}
+
 	/** Whether a postcondition of msym is not used because the Strings theory makes it unnecessary (#1043):
 	 * all of those of an operation the theory defines, and the quantified (character-by-character) ones of
 	 * the other \string methods, which only slow the prover */
@@ -27836,7 +27892,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 																													// expression
 											// FIXME - if not, we have to conjoin all the ensures
 											copy(pre), e);
-									qe.triggers = List.<JCExpression>of(call);
+									qe.triggers = axiomTriggers(call, e, newDeclsList);
 									e = qe;
 									e.type = syms.booleanType;
 								}
