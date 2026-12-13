@@ -923,4 +923,9 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug505() {
         helpEscSimple("--trace");
     }
+
+    @Test
+    public void gitbug1340() {
+        helpEscSimple();
+    }
 }

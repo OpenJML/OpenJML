@@ -1852,7 +1852,7 @@ public class JmlSpecs {
 //        if (findAnnotation(argtype, Modifiers.NON_NULL)) return true;
         //if (type instanceof Type.TypeVar) return false; 
         if (pr) Utils.debugOut().println("SPECS " + calleeSpecs + " # " + calleeSpecs.decl);
-        if (!(type instanceof Type.TypeVar) && calleeSpecs.decl != null) {
+        if (calleeSpecs.decl != null) { // an explicit nullity on a type-variable formal also counts (#1293)
             var decl = (JmlVariableDecl)calleeSpecs.decl.params.get(i);
             JmlModifiers mods = (JmlModifiers)decl.mods;
             if (pr) Utils.debugOut().println("ARG " + i + " " + decl + " # " + decl.type + " " + mods + "::" + decl.vartype);

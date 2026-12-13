@@ -1,0 +1,18 @@
+Proving methods in A
+Starting proof of A.A() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.A() with prover !!!! - no warnings
+Starting proof of A.addNull() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.addNull() with prover !!!! - no warnings
+Starting proof of A.addNullable(@Nullable E) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.addNullable(@Nullable E) with prover !!!! - no warnings
+Starting proof of A.addAll(E[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.addAll(E[]) with prover !!!! - no warnings
+Completed proving methods in A
