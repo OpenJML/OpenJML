@@ -1390,6 +1390,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             activeExceptions = bodyActiveExceptions;
             addStat(comment(methodDecl, "Method Body", null));
             List<JCExpression> entryHeldLocks = heldLocks;
+            HeapInfo bodyStartHeap = currentHeap;
+            int bodyStartHeapCount = topHeapCount;
 
 			if (methodDecl.body != null) {
 				continuation = Continuation.CONTINUE;
@@ -1483,6 +1485,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			popMapSymbols(savedMapSymbols);
 			//boolean markedForNoPost = (pmethodDecl.mods.flags & Flags.AUXILIARY) != 0;
             //System.out.println("AUX " + methodDecl.sym + " " + markedForNoPost + " " + continuation);
+			pushBlock(outerFinalizeStats);
+			joinHeaps(methodDecl, bodyStartHeap, bodyStartHeapCount, topHeapCount);
+			popBlock();
 			outerFinalizeStats.add(comment(methodDecl, "Check Invariants", null));
 			if (!isRefiningBranch && continuation == Continuation.CONTINUE)
 				addPostConditions(outerFinalizeStats);
@@ -7862,6 +7867,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									// the targets of break and continue statements
 
 		JCBlock block;
+		HeapInfo labelStartHeap = currentHeap;
+		int labelStartCount = topHeapCount;
 		try {
 			boolean isLoop = that.body instanceof IJmlLoop;
 			block = convertIntoBlock(that, that.body);
@@ -7884,7 +7891,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			stat.body = block;
 			result = addStat(stat);
 			// A break that exits the labeled statement makes the code after it reachable (#1058)
-			if (hasBreakTo(that.body, that)) continuation = Continuation.CONTINUE;
+			if (hasBreakTo(that.body, that)) {
+				continuation = Continuation.CONTINUE;
+				joinHeaps(that, labelStartHeap, labelStartCount, topHeapCount); // a break may leave from any heap (#1341)
+			}
 		} finally {
 			treeMap.remove(that); // Remove the statement because we are leaving the scope of the label
 		}
@@ -9120,14 +9130,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 
 		try {
-		    // FIXME - need to track heap states. There are oodles of execution paths.
-
 			if (that.resources != null && !that.resources.isEmpty())
 				transformTryWithResources(that);
 			addStat(comment(that, "try ...", null)); // Don't need to trace the try keyword
+			HeapInfo tryStartHeap = currentHeap;
+			int tryStartCount = topHeapCount;
 			activeExceptions = bodyActiveExceptions;
 			JCBlock body = convertBlock(that.body);
 			activeExceptions = savedActiveExceptions;
+			HeapInfo bodyEndHeap = currentHeap;
+			int bodyEndCount = topHeapCount;
 
 			List<JCCatch> catchers = null;
 			if (that.catchers != null) {
@@ -9137,6 +9149,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					int sp = catcher.getParameter().getStartPosition();
 					ListBuffer<JCStatement> check = pushBlock();
 					addStat(comment(catcher.getParameter(), "catch (" + catcher.param + ") ...", null));
+					// An exception reaches the catch block from any heap of the try body (#1341)
+					resetState(bodyEndHeap);
+					joinHeaps(catcher, tryStartHeap, tryStartCount, bodyEndCount);
 
 					JCIdent id = treeutils.makeIdent(catcher.param, catcher.param.sym);
 
@@ -9202,17 +9217,30 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			JCBlock finalizer;
 			var finallyCheck = that.finalizer == null ? new ListBuffer<JCStatement>()
 					: feasibilityCheckAhead(that.finalizer, Strings.feas_finally, "at beginning of finally block");
+			// The finally block, and with none the code after the try statement, is reached from any heap of
+			// the try statement (#1341)
+			ListBuffer<JCStatement> joinStats = new ListBuffer<>();
+			if (that.finalizer != null) {
+				pushBlock(joinStats);
+				try {
+					joinHeaps(that.finalizer, tryStartHeap, tryStartCount, topHeapCount);
+				} finally {
+					popBlock();
+				}
+			}
 			try {
 				finalizer = convertBlock(that.finalizer);
 			} finally {
 				if (that.finalizer != null) finalizerStack.pop();
 			}
+			prepend(joinStats, finalizer);
 			prepend(finallyCheck, finalizer);
 			List<JCTree> newResources = copy(that.resources);
 			// FIXME - no checks implemented on the resources
 			JCTry st = M.at(that).Try(newResources, body, catchers, finalizer);
 			st.setType(that.type);
 			result = addStat(st);
+			if (finalizer == null) joinHeaps(that, tryStartHeap, tryStartCount, topHeapCount);
 			return;
 		} finally {
 			activeExceptions = savedActiveExceptions;
@@ -11680,6 +11708,30 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		clearInvariants(); // FIXME - is this needed for rac?
 	}
     
+    /** At a point that jumps reach (a return, throw or break), starts a heap following each heap control may
+     * come from: 'startHeap' and every heap made after heap count 'startCount' up to 'endCount'. Each is linked
+     * under the condition that the path ended in it, read from the merged heap variable (one that no path reached
+     * gives a false condition). Without this, the code after the join used the heap of the path translated last,
+     * whose method axioms hold only on that path (#1341). */
+    protected void joinHeaps(DiagnosticPosition pos, HeapInfo startHeap, int startCount, int endCount) {
+        if (!(esc || infer) || endCount == startCount) return; // no heap made since startHeap: every path is in it
+        var preds = new java.util.ArrayList<HeapInfo>();
+        preds.add(startHeap);
+        for (int id = startCount + 1; id <= endCount; id++) {
+            HeapInfo h = methodEnv.allHeaps.get(id);
+            if (h != null) preds.add(h);
+        }
+        int p = pos.getPreferredPosition();
+        addStat(comment(pos, "Heap after a join", null));
+        JCIdent endHeap = newTemp(treeutils.makeIdent(p, heapSym)); // the heap the path came from
+        changeState(pos, null, null);
+        currentHeap.isJoin = true;
+        currentHeap.previousHeaps.clear();
+        for (HeapInfo h : preds) {
+            currentHeap.previousHeaps.put(h, treeutils.makeEquality(p, copy(endHeap), treeutils.makeIntLiteral(p, h.heapID)));
+        }
+    }
+
     protected void changeStateForLoop(DiagnosticPosition pos, List<JmlStatementLoop> loopSpecs) {
         JmlStatementLoopModifies clause = (JmlStatementLoopModifies)loopSpecs.stream().filter(cl->(cl.clauseType == StatementLocationsExtension.loopwritesStatement)).findFirst().orElse(null);
         changeState(pos, List.<StoreRefGroup>of(clause == null
@@ -14707,6 +14759,17 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                treeutils.makeEquality(pos.getPreferredPosition(), e3, e4));
 	            //System.out.println("NOCHANGEINST " + newCalleeSym + " " + noChangeInstantiation);
 
+	            if (target.path().stream().allMatch(h -> h.isJoin) && target.condition() != null) {
+	                // Only joins on the path: on the path from the predecessor the function is the predecessor's, for
+	                // all arguments (also of calls in quantifiers). Put once in the join heap's axiom block, which
+	                // every path through the join runs, not at this call, which may be in a conditional (#1341)
+	                if (heapInfo.methodAxiomsBlock != null && heapInfo.joinLinks.add(newCalleeSym.toString() + "#" + oldHeapInfo.heapID)) {
+	                    heapInfo.methodAxiomsBlock.stats = heapInfo.methodAxiomsBlock.stats
+	                        .append(comment(pos, "   A join leaves " + calleeMethodSym + " unchanged from heap " + oldHeapInfo.heapID, null))
+	                        .append(M.at(pos).If(copy(target.condition()), noChangeAxiom, null));
+	                }
+	                continue;
+	            }
 	            if (target.path().stream().allMatch(h -> h.havocs == null || h.havocs instanceof JCNewClass)
 	                    && target.path().stream().anyMatch(h -> h.havocs instanceof JCNewClass)) {
 	                // Only pure constructors on the path: the value is unchanged unless the receiver or a reference
