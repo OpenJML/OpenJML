@@ -893,6 +893,18 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // nullable_by_default inherited by local and anonymous classes (#1326)
+    @Test
+    public void gitbug1326() {
+        helpEscSimple();
+    }
+
+    // non_null_by_default inherited by local and anonymous classes under --nullable-by-default (#1326)
+    @Test
+    public void gitbug1326_nonnull() {
+        helpEscSimple("--nullable-by-default");
+    }
+
     // X.this in an old state: frame clauses and \old (#1315)
     @Test
     public void gitbug1315() {
