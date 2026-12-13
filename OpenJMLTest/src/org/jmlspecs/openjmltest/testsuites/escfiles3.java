@@ -928,4 +928,9 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1340() {
         helpEscSimple();
     }
+
+    @Test
+    public void gitbug1293() {
+        helpEscSimple();
+    }
 }

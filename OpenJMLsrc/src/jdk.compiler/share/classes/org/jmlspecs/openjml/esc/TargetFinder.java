@@ -16,6 +16,10 @@ import com.sun.tools.javac.tree.JCTree;
 import com.sun.tools.javac.tree.JCTree.JCAnnotation;
 import com.sun.tools.javac.tree.JCTree.JCAssign;
 import com.sun.tools.javac.tree.JCTree.JCAssignOp;
+import com.sun.tools.javac.tree.JCTree.JCClassDecl;
+import com.sun.tools.javac.tree.JCTree.JCLambda;
+import com.sun.tools.javac.tree.JCTree.JCMethodInvocation;
+import com.sun.tools.javac.tree.JCTree.JCNewClass;
 import com.sun.tools.javac.tree.JCTree.JCExpression;
 import com.sun.tools.javac.tree.JCTree.JCFieldAccess;
 import com.sun.tools.javac.tree.JCTree.JCIdent;
@@ -109,23 +113,45 @@ public class TargetFinder extends JmlTreeScanner {
         //scan(tree.args);
     }
     
+    /** Method calls and object creations in the walked trees, outside lambda and class bodies (#1293) */
+    public List<JCExpression> calls = new ArrayList<>();
+
+    /** Locals declared in the walked trees whose initializer is an object creation */
+    public Set<Symbol.VarSymbol> freshLocals = new HashSet<>();
+
+    private int nestedBodies = 0;
+
     @Override
-    public void visitJmlMethodInvocation(JmlMethodInvocation that) {
+    public void visitApply(JCMethodInvocation that) {
         super.visitApply(that);
-        JCExpression m = that.meth;
-        Symbol sym = (m instanceof JCIdent ? ((JCIdent)m).sym : m instanceof JCFieldAccess ? ((JCFieldAccess)m).sym : null);
-        if (that.meth != null && !JmlSpecs.instance(context).isPureMethod((Symbol.MethodSymbol)sym)) { // FIXME - more than one kind of pure
-            Utils.instance(context).warning("jml.message","Use an explicit loop_modifies clause");
-        }
+        if (nestedBodies == 0 && !(that instanceof JmlMethodInvocation)) calls.add(that);
     }
-    
+
+    @Override
+    public void visitNewClass(JCNewClass that) {
+        scan(that.encl);
+        scan(that.args);
+        if (nestedBodies == 0) calls.add(that);
+        nestedBodies++;
+        try { scan(that.def); } finally { nestedBodies--; }
+    }
+
+    @Override
+    public void visitLambda(JCLambda that) {
+        nestedBodies++;
+        try { super.visitLambda(that); } finally { nestedBodies--; }
+    }
+
+    @Override
+    public void visitClassDef(JCClassDecl that) {
+        nestedBodies++;
+        try { super.visitClassDef(that); } finally { nestedBodies--; }
+    }
+
     @Override
     public void visitVarDef(JCVariableDecl that) {
         nestedLocals.add(that.sym);
+        scan(that.init);
+        if (that.init instanceof JCNewClass) freshLocals.add(that.sym);
     }
-
-    
-    // FIXME - also need targets of method calls, update statements of loops,
-    // initialization statements of loops, specs of method calls
-
 }
