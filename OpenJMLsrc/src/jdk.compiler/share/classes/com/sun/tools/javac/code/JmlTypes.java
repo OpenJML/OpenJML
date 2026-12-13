@@ -409,12 +409,12 @@ public class JmlTypes extends Types {
     public boolean isCastable(Type t, Type s, Warner warn) {
         if (isJmlNumeric(s) || isJmlNumeric(t)) {
             if (isConvertible(t,s)) return true;
-            // Explicit numeric conversions (#1298): any numeric value, unboxed first, to \\bigint or \\real, and
-            // \\bigint or \\real to any numeric primitive type. JML values are never boxed, so there is no cast to a
-            // reference type (as javac does not narrow and then box, e.g. (Integer)aLong).
+            // Explicit numeric conversions (#1298), as javac's casting context: beyond the conversions above, a
+            // narrowing between numeric primitive types, \\bigint and \\real. As in javac, a boxed value is not
+            // unboxed and then narrowed (e.g. (\\bigint)aDouble, cf. (long)aDouble), nor is a value narrowed and then
+            // boxed (e.g. (Integer)g, cf. (Integer)aLong).
             if (isJmlNumeric(s)) {
-                Type u = jmlUnboxedTypeOrType(t);
-                return isJmlNumeric(u) || (u.isPrimitive() && isNumeric(u));
+                return isJmlNumeric(t) || (t.isPrimitive() && isNumeric(t));
             }
             return s.isPrimitive() && isNumeric(s);
         }

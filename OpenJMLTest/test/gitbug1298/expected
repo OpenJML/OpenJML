@@ -60,6 +60,7 @@ test/gitbug1298/A.java:79: verify: The prover cannot establish an assertion (Und
         //@ check r(d) == 0 || true; // ERROR: not finite
                     ^
 Completed proof of A.nonFiniteArg(Double) with prover !!!! - with warnings
+Skipping proof of A.shifts(int,long) (Skipping A.shifts because it matches the exclusion shifts)
 Starting proof of A.main(String...) with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK

@@ -51,6 +51,9 @@ public class JmlOperators extends Operators {
                     op1 = jtype.jmlUnboxedTypeOrType(op1);
                     Type u2 = jtype.jmlUnboxedTypeOrType(op2);
                     op2 = jtype.isJmlNumeric(u2) ? u2 : syms.longType;
+                } else if (jtype.jmlUnboxedTypeOrType(op2).tsym == BIGINT) {
+                    // a Java integral value shifted by a \bigint distance: as for a long distance, the type of the lhs
+                    return super.resolveBinary(pos, tag, op1, syms.longType);
                 }
             }
         }

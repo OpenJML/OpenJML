@@ -1,0 +1,281 @@
+test/gitbug1298types/C.java:7: error: incompatible types: int cannot be converted to Double
+    //@ model static void from_int(int x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: int long double Integer \bigint \real
+                                                                                                           ^
+test/gitbug1298types/C.java:7: error: incompatible types: int cannot be converted to BigInteger
+    //@ model static void from_int(int x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: int long double Integer \bigint \real
+                                                                                                                                                         ^
+test/gitbug1298types/C.java:7: error: incompatible types: int cannot be converted to BigDecimal
+    //@ model static void from_int(int x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: int long double Integer \bigint \real
+                                                                                                                                                                           ^
+test/gitbug1298types/C.java:8: error: incompatible types: possible lossy conversion from long to int
+    //@ model static void from_long(long x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: long double \bigint \real
+                                                      ^
+test/gitbug1298types/C.java:8: error: incompatible types: long cannot be converted to Integer
+    //@ model static void from_long(long x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: long double \bigint \real
+                                                                                               ^
+test/gitbug1298types/C.java:8: error: incompatible types: long cannot be converted to Double
+    //@ model static void from_long(long x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: long double \bigint \real
+                                                                                                             ^
+test/gitbug1298types/C.java:8: error: incompatible types: long cannot be converted to BigInteger
+    //@ model static void from_long(long x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: long double \bigint \real
+                                                                                                                                                           ^
+test/gitbug1298types/C.java:8: error: incompatible types: long cannot be converted to BigDecimal
+    //@ model static void from_long(long x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: long double \bigint \real
+                                                                                                                                                                             ^
+test/gitbug1298types/C.java:9: error: incompatible types: possible lossy conversion from double to int
+    //@ model static void from_double(double x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: double Double \real
+                                                          ^
+test/gitbug1298types/C.java:9: error: incompatible types: possible lossy conversion from double to long
+    //@ model static void from_double(double x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: double Double \real
+                                                                      ^
+test/gitbug1298types/C.java:9: error: incompatible types: double cannot be converted to Integer
+    //@ model static void from_double(double x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: double Double \real
+                                                                                                   ^
+test/gitbug1298types/C.java:9: error: incompatible types: double cannot be converted to \bigint
+    //@ model static void from_double(double x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: double Double \real
+                                                                                                                                ^
+test/gitbug1298types/C.java:9: error: incompatible types: double cannot be converted to BigInteger
+    //@ model static void from_double(double x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: double Double \real
+                                                                                                                                                               ^
+test/gitbug1298types/C.java:9: error: incompatible types: double cannot be converted to BigDecimal
+    //@ model static void from_double(double x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: double Double \real
+                                                                                                                                                                                 ^
+test/gitbug1298types/C.java:10: error: incompatible types: Integer cannot be converted to Double
+    //@ model static void from_Integer(Integer x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: int long double Integer \bigint \real
+                                                                                                                   ^
+test/gitbug1298types/C.java:10: error: incompatible types: Integer cannot be converted to BigInteger
+    //@ model static void from_Integer(Integer x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: int long double Integer \bigint \real
+                                                                                                                                                                 ^
+test/gitbug1298types/C.java:10: error: incompatible types: Integer cannot be converted to BigDecimal
+    //@ model static void from_Integer(Integer x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: int long double Integer \bigint \real
+                                                                                                                                                                                   ^
+test/gitbug1298types/C.java:11: error: incompatible types: Double cannot be converted to int
+    //@ model static void from_Double(Double x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: double Double \real
+                                                          ^
+test/gitbug1298types/C.java:11: error: incompatible types: Double cannot be converted to long
+    //@ model static void from_Double(Double x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: double Double \real
+                                                                      ^
+test/gitbug1298types/C.java:11: error: incompatible types: Double cannot be converted to Integer
+    //@ model static void from_Double(Double x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: double Double \real
+                                                                                                   ^
+test/gitbug1298types/C.java:11: error: incompatible types: Double cannot be converted to \bigint
+    //@ model static void from_Double(Double x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: double Double \real
+                                                                                                                                ^
+test/gitbug1298types/C.java:11: error: incompatible types: Double cannot be converted to BigInteger
+    //@ model static void from_Double(Double x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: double Double \real
+                                                                                                                                                               ^
+test/gitbug1298types/C.java:11: error: incompatible types: Double cannot be converted to BigDecimal
+    //@ model static void from_Double(Double x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: double Double \real
+                                                                                                                                                                                 ^
+test/gitbug1298types/C.java:12: error: incompatible types: \bigint cannot be converted to int
+    //@ model static void from_bigint(\bigint x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \bigint \real
+                                                           ^
+test/gitbug1298types/C.java:12: error: incompatible types: \bigint cannot be converted to long
+    //@ model static void from_bigint(\bigint x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \bigint \real
+                                                                       ^
+test/gitbug1298types/C.java:12: error: incompatible types: \bigint cannot be converted to double
+    //@ model static void from_bigint(\bigint x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \bigint \real
+                                                                                     ^
+test/gitbug1298types/C.java:12: error: incompatible types: \bigint cannot be converted to Integer
+    //@ model static void from_bigint(\bigint x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \bigint \real
+                                                                                                    ^
+test/gitbug1298types/C.java:12: error: incompatible types: \bigint cannot be converted to Double
+    //@ model static void from_bigint(\bigint x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \bigint \real
+                                                                                                                  ^
+test/gitbug1298types/C.java:12: error: incompatible types: \bigint cannot be converted to BigInteger
+    //@ model static void from_bigint(\bigint x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \bigint \real
+                                                                                                                                                                ^
+test/gitbug1298types/C.java:12: error: incompatible types: \bigint cannot be converted to BigDecimal
+    //@ model static void from_bigint(\bigint x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \bigint \real
+                                                                                                                                                                                  ^
+test/gitbug1298types/C.java:13: error: incompatible types: \real cannot be converted to int
+    //@ model static void from_real(\real x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \real
+                                                       ^
+test/gitbug1298types/C.java:13: error: incompatible types: \real cannot be converted to long
+    //@ model static void from_real(\real x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \real
+                                                                   ^
+test/gitbug1298types/C.java:13: error: incompatible types: \real cannot be converted to double
+    //@ model static void from_real(\real x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \real
+                                                                                 ^
+test/gitbug1298types/C.java:13: error: incompatible types: \real cannot be converted to Integer
+    //@ model static void from_real(\real x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \real
+                                                                                                ^
+test/gitbug1298types/C.java:13: error: incompatible types: \real cannot be converted to Double
+    //@ model static void from_real(\real x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \real
+                                                                                                              ^
+test/gitbug1298types/C.java:13: error: incompatible types: \real cannot be converted to \bigint
+    //@ model static void from_real(\real x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \real
+                                                                                                                             ^
+test/gitbug1298types/C.java:13: error: incompatible types: \real cannot be converted to BigInteger
+    //@ model static void from_real(\real x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \real
+                                                                                                                                                            ^
+test/gitbug1298types/C.java:13: error: incompatible types: \real cannot be converted to BigDecimal
+    //@ model static void from_real(\real x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \real
+                                                                                                                                                                              ^
+test/gitbug1298types/C.java:14: error: incompatible types: BigInteger cannot be converted to int
+    //@ model static void from_BigInteger(BigInteger x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \bigint \real BigInteger
+                                                                  ^
+test/gitbug1298types/C.java:14: error: incompatible types: BigInteger cannot be converted to long
+    //@ model static void from_BigInteger(BigInteger x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \bigint \real BigInteger
+                                                                              ^
+test/gitbug1298types/C.java:14: error: incompatible types: BigInteger cannot be converted to double
+    //@ model static void from_BigInteger(BigInteger x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \bigint \real BigInteger
+                                                                                            ^
+test/gitbug1298types/C.java:14: error: incompatible types: BigInteger cannot be converted to Integer
+    //@ model static void from_BigInteger(BigInteger x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \bigint \real BigInteger
+                                                                                                           ^
+test/gitbug1298types/C.java:14: error: incompatible types: BigInteger cannot be converted to Double
+    //@ model static void from_BigInteger(BigInteger x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \bigint \real BigInteger
+                                                                                                                         ^
+test/gitbug1298types/C.java:14: error: incompatible types: BigInteger cannot be converted to BigDecimal
+    //@ model static void from_BigInteger(BigInteger x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: \bigint \real BigInteger
+                                                                                                                                                                                         ^
+test/gitbug1298types/C.java:15: error: incompatible types: BigDecimal cannot be converted to int
+    //@ model static void from_BigDecimal(BigDecimal x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: BigDecimal
+                                                                  ^
+test/gitbug1298types/C.java:15: error: incompatible types: BigDecimal cannot be converted to long
+    //@ model static void from_BigDecimal(BigDecimal x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: BigDecimal
+                                                                              ^
+test/gitbug1298types/C.java:15: error: incompatible types: BigDecimal cannot be converted to double
+    //@ model static void from_BigDecimal(BigDecimal x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: BigDecimal
+                                                                                            ^
+test/gitbug1298types/C.java:15: error: incompatible types: BigDecimal cannot be converted to Integer
+    //@ model static void from_BigDecimal(BigDecimal x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: BigDecimal
+                                                                                                           ^
+test/gitbug1298types/C.java:15: error: incompatible types: BigDecimal cannot be converted to Double
+    //@ model static void from_BigDecimal(BigDecimal x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: BigDecimal
+                                                                                                                         ^
+test/gitbug1298types/C.java:15: error: incompatible types: BigDecimal cannot be converted to \bigint
+    //@ model static void from_BigDecimal(BigDecimal x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: BigDecimal
+                                                                                                                                        ^
+test/gitbug1298types/C.java:15: error: incompatible types: BigDecimal cannot be converted to \real
+    //@ model static void from_BigDecimal(BigDecimal x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: BigDecimal
+                                                                                                                                                     ^
+test/gitbug1298types/C.java:15: error: incompatible types: BigDecimal cannot be converted to BigInteger
+    //@ model static void from_BigDecimal(BigDecimal x) { int a = x; long b = x; double c = x; Integer d = x; Double e = x; \bigint f = x; \real g = x; BigInteger h = x; BigDecimal i = x; } // OK: BigDecimal
+                                                                                                                                                                       ^
+test/gitbug1298types/C.java:16: error: incompatible types: int cannot be converted to Double
+    //@ model static void cast_int(int x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double Integer \bigint \real
+                                                                                                                                               ^
+test/gitbug1298types/C.java:16: error: incompatible types: int cannot be converted to BigInteger
+    //@ model static void cast_int(int x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double Integer \bigint \real
+                                                                                                                                                                                                                         ^
+test/gitbug1298types/C.java:16: error: incompatible types: int cannot be converted to BigDecimal
+    //@ model static void cast_int(int x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double Integer \bigint \real
+                                                                                                                                                                                                                                                       ^
+test/gitbug1298types/C.java:17: error: incompatible types: long cannot be converted to Integer
+    //@ model static void cast_long(long x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double \bigint \real
+                                                                                                                           ^
+test/gitbug1298types/C.java:17: error: incompatible types: long cannot be converted to Double
+    //@ model static void cast_long(long x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double \bigint \real
+                                                                                                                                                 ^
+test/gitbug1298types/C.java:17: error: incompatible types: long cannot be converted to BigInteger
+    //@ model static void cast_long(long x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double \bigint \real
+                                                                                                                                                                                                                           ^
+test/gitbug1298types/C.java:17: error: incompatible types: long cannot be converted to BigDecimal
+    //@ model static void cast_long(long x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double \bigint \real
+                                                                                                                                                                                                                                                         ^
+test/gitbug1298types/C.java:18: error: incompatible types: double cannot be converted to Integer
+    //@ model static void cast_double(double x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double Double \bigint \real
+                                                                                                                               ^
+test/gitbug1298types/C.java:18: error: incompatible types: double cannot be converted to BigInteger
+    //@ model static void cast_double(double x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double Double \bigint \real
+                                                                                                                                                                                                                               ^
+test/gitbug1298types/C.java:18: error: incompatible types: double cannot be converted to BigDecimal
+    //@ model static void cast_double(double x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double Double \bigint \real
+                                                                                                                                                                                                                                                             ^
+test/gitbug1298types/C.java:19: error: incompatible types: Integer cannot be converted to Double
+    //@ model static void cast_Integer(Integer x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double Integer \bigint \real
+                                                                                                                                                       ^
+test/gitbug1298types/C.java:19: error: incompatible types: Integer cannot be converted to BigInteger
+    //@ model static void cast_Integer(Integer x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double Integer \bigint \real
+                                                                                                                                                                                                                                 ^
+test/gitbug1298types/C.java:19: error: incompatible types: Integer cannot be converted to BigDecimal
+    //@ model static void cast_Integer(Integer x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double Integer \bigint \real
+                                                                                                                                                                                                                                                               ^
+test/gitbug1298types/C.java:20: error: incompatible types: Double cannot be converted to int
+    //@ model static void cast_Double(Double x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: double Double \real
+                                                               ^
+test/gitbug1298types/C.java:20: error: incompatible types: Double cannot be converted to long
+    //@ model static void cast_Double(Double x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: double Double \real
+                                                                                 ^
+test/gitbug1298types/C.java:20: error: incompatible types: Double cannot be converted to Integer
+    //@ model static void cast_Double(Double x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: double Double \real
+                                                                                                                               ^
+test/gitbug1298types/C.java:20: error: A java.lang.Double may not be cast to a \bigint
+    //@ model static void cast_Double(Double x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: double Double \real
+                                                                                                                                                                             ^
+test/gitbug1298types/C.java:20: error: incompatible types: Double cannot be converted to BigInteger
+    //@ model static void cast_Double(Double x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: double Double \real
+                                                                                                                                                                                                                               ^
+test/gitbug1298types/C.java:20: error: incompatible types: Double cannot be converted to BigDecimal
+    //@ model static void cast_Double(Double x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: double Double \real
+                                                                                                                                                                                                                                                             ^
+test/gitbug1298types/C.java:21: error: A \bigint may not be cast to a java.lang.Integer
+    //@ model static void cast_bigint(\bigint x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double \bigint \real
+                                                                                                                                ^
+test/gitbug1298types/C.java:21: error: A \bigint may not be cast to a java.lang.Double
+    //@ model static void cast_bigint(\bigint x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double \bigint \real
+                                                                                                                                                      ^
+test/gitbug1298types/C.java:21: error: A \bigint may not be cast to a java.math.BigInteger
+    //@ model static void cast_bigint(\bigint x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double \bigint \real
+                                                                                                                                                                                                                                ^
+test/gitbug1298types/C.java:21: error: A \bigint may not be cast to a java.math.BigDecimal
+    //@ model static void cast_bigint(\bigint x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double \bigint \real
+                                                                                                                                                                                                                                                              ^
+test/gitbug1298types/C.java:22: error: A \real may not be cast to a java.lang.Integer
+    //@ model static void cast_real(\real x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double \bigint \real
+                                                                                                                            ^
+test/gitbug1298types/C.java:22: error: A \real may not be cast to a java.lang.Double
+    //@ model static void cast_real(\real x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double \bigint \real
+                                                                                                                                                  ^
+test/gitbug1298types/C.java:22: error: A \real may not be cast to a java.math.BigInteger
+    //@ model static void cast_real(\real x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double \bigint \real
+                                                                                                                                                                                                                            ^
+test/gitbug1298types/C.java:22: error: A \real may not be cast to a java.math.BigDecimal
+    //@ model static void cast_real(\real x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: int long double \bigint \real
+                                                                                                                                                                                                                                                          ^
+test/gitbug1298types/C.java:23: error: incompatible types: BigInteger cannot be converted to int
+    //@ model static void cast_BigInteger(BigInteger x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: \bigint \real BigInteger
+                                                                       ^
+test/gitbug1298types/C.java:23: error: incompatible types: BigInteger cannot be converted to long
+    //@ model static void cast_BigInteger(BigInteger x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: \bigint \real BigInteger
+                                                                                         ^
+test/gitbug1298types/C.java:23: error: incompatible types: BigInteger cannot be converted to double
+    //@ model static void cast_BigInteger(BigInteger x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: \bigint \real BigInteger
+                                                                                                               ^
+test/gitbug1298types/C.java:23: error: incompatible types: BigInteger cannot be converted to Integer
+    //@ model static void cast_BigInteger(BigInteger x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: \bigint \real BigInteger
+                                                                                                                                       ^
+test/gitbug1298types/C.java:23: error: incompatible types: BigInteger cannot be converted to Double
+    //@ model static void cast_BigInteger(BigInteger x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: \bigint \real BigInteger
+                                                                                                                                                             ^
+test/gitbug1298types/C.java:23: error: incompatible types: BigInteger cannot be converted to BigDecimal
+    //@ model static void cast_BigInteger(BigInteger x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: \bigint \real BigInteger
+                                                                                                                                                                                                                                                                     ^
+test/gitbug1298types/C.java:24: error: incompatible types: BigDecimal cannot be converted to int
+    //@ model static void cast_BigDecimal(BigDecimal x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: BigDecimal
+                                                                       ^
+test/gitbug1298types/C.java:24: error: incompatible types: BigDecimal cannot be converted to long
+    //@ model static void cast_BigDecimal(BigDecimal x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: BigDecimal
+                                                                                         ^
+test/gitbug1298types/C.java:24: error: incompatible types: BigDecimal cannot be converted to double
+    //@ model static void cast_BigDecimal(BigDecimal x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: BigDecimal
+                                                                                                               ^
+test/gitbug1298types/C.java:24: error: incompatible types: BigDecimal cannot be converted to Integer
+    //@ model static void cast_BigDecimal(BigDecimal x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: BigDecimal
+                                                                                                                                       ^
+test/gitbug1298types/C.java:24: error: incompatible types: BigDecimal cannot be converted to Double
+    //@ model static void cast_BigDecimal(BigDecimal x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: BigDecimal
+                                                                                                                                                             ^
+test/gitbug1298types/C.java:24: error: A java.math.BigDecimal may not be cast to a \bigint
+    //@ model static void cast_BigDecimal(BigDecimal x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: BigDecimal
+                                                                                                                                                                                     ^
+test/gitbug1298types/C.java:24: error: A java.math.BigDecimal may not be cast to a \real
+    //@ model static void cast_BigDecimal(BigDecimal x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: BigDecimal
+                                                                                                                                                                                                         ^
+test/gitbug1298types/C.java:24: error: incompatible types: BigDecimal cannot be converted to BigInteger
+    //@ model static void cast_BigDecimal(BigDecimal x) { int a = (int)x; long b = (long)x; double c = (double)x; Integer d = (Integer)x; Double e = (Double)x; \bigint f = (\bigint)x; \real g = (\real)x; BigInteger h = (BigInteger)x; BigDecimal i = (BigDecimal)x; } // OK: BigDecimal
+                                                                                                                                                                                                                                       ^
+Operation not performed because of parse or type errors
+93 errors

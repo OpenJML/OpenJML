@@ -16805,6 +16805,17 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             // TODO: Check mappings for trace and counterexample
             return;
         }
+        if ((op == JCTree.Tag.SL || op == JCTree.Tag.SR || op == JCTree.Tag.USR)
+                && rhs.type.tsym == BIGINT.tsym && lhs.type.tsym != BIGINT.tsym) {
+            // As in javac, i <<= g is i = (T)(i << g), where i << g has the type of the promoted lhs (#1298)
+            JCBinary bin = treeutils.makeBinary(that.pos, op, copy(lhs), rhs);
+            bin.operator = that.operator;
+            bin.type = that.operator.type.getReturnType();
+            JCAssign e = treeutils.makeAssign(that.pos, lhs, treeutils.makeTypeCast(that, that.type, bin));
+            e.type = that.type;
+            visitAssign(e);
+            return;
+        }
         if (that.type == BIGINT) {  // FIXME - does this evaluate lhs twice?
             JCExpression rhs1 = copy(lhs);
             JCBinary bin = treeutils.makeBinary(that.pos, op, rhs1, rhs);
@@ -17440,7 +17451,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             }
             return;
         }
-        if (that.type.tsym == BIGINT.tsym || that.lhs.type.tsym == BIGINT.tsym || that.rhs.type.tsym == BIGINT.tsym) {
+        if (that.type.tsym == BIGINT.tsym || that.lhs.type.tsym == BIGINT.tsym || (!shift && that.rhs.type.tsym == BIGINT.tsym)) { // int << \bigint is an int (#1298)
             JCExpression lhs = convertExpr(that.getLeftOperand());
             JCExpression rhs = convertExpr(that.getRightOperand());
             lhs = addImplicitConversion(lhs, BIGINT, lhs);
@@ -17752,6 +17763,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			// The following is only valid for numeric types
 			if (lhsIsPrim && rhsIsPrim)
 				maxJmlType = treeutils.maxType(lhs.type, rhs.type);
+			if (shift) maxJmlType = that.type; // the type of the promoted lhs, e.g. for int << \bigint (#1298)
 
 			if (equality && maxJmlType == TYPE) {
 				if (rac)
@@ -17903,9 +17915,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					rhs = addImplicitConversion(rhs, t, rhs);
 				} else if (shift) {
 					Type tt = unboxedType(that.rhs.type);
-					if (!tt.equals(syms.longType))
-						tt = syms.intType;
-					rhs = addImplicitConversion(rhs, tt, rhs);
+					if (tt.tsym == BIGINT.tsym) {
+						// a shift uses only the low-order bits of its distance, so this narrowing has no range check (#1298)
+						rhs = addConversion(rhs, syms.intType, rhs, false, false);
+					} else {
+						if (!tt.equals(syms.longType))
+							tt = syms.intType;
+						rhs = addImplicitConversion(rhs, tt, rhs);
+					}
 				} else {
 					rhs = addImplicitConversion(rhs, that.type, rhs);
 				}

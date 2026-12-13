@@ -51,7 +51,7 @@ public class A {
         //@ ghost \bigint g = 3;
         //@ ghost \real rr = 2.5;
         //@ check (long)rr == 2 && (int)g == 3 && (char)g == 3;
-        //@ check (\bigint)2.7 == 2 && (\bigint)-2.7 == -2 && (\bigint)d == -2 && (\real)d == -2.7;
+        //@ check (\bigint)2.7 == 2 && (\bigint)-2.7 == -2 && (\bigint)(double)d == -2 && (\real)d == -2.7;
         //@ check (\bigint)rr == 2 && (\real)g == 3 && (\bigint)idInt(9) == 9;
     }
 
@@ -79,6 +79,19 @@ public class A {
         //@ check r(d) == 0 || true; // ERROR: not finite
     }
 
+    // a shift has the type of its promoted left operand, as for a long distance; checked only by RAC, since ESC
+    // fails on \bigint values in bit-vector arithmetic (#1131)
+    //@ requires k == 1 && j == 1;
+    public static void shifts(int k, long j) {
+        //@ ghost \bigint g = 65;
+        //@ ghost int s1 = k << g;
+        //@ ghost long s2 = j << g;
+        //@ ghost \bigint s3 = g << 2;
+        //@ check s1 == 2 && s2 == 2 && s3 == 260;
+        //@ set s1 <<= g;
+        //@ check s1 == 4;
+    }
+
     public static void main(String... args) {
         boxed(5, 2.5, BigInteger.TEN, 7, 'a', 0.5, true);
         boxed(5, 2.5, BigInteger.TEN, 7, 'a', 0.5, false);
@@ -88,5 +101,6 @@ public class A {
         nonFinite(Double.NaN);
         nonFiniteCast(Double.POSITIVE_INFINITY);
         nonFiniteArg(Double.NEGATIVE_INFINITY);
+        shifts(1, 1);
     }
 }
