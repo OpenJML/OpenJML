@@ -919,6 +919,34 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	Map<TypeSymbol, Type> typevarMapping;
 
+	/** The class type variables of the callee whose specs are being translated, and of its supertypes, mapped to the
+	 *  receiver's type arguments, annotations included, so that element nullity follows the type argument (#1340) */
+	Map<TypeSymbol, Type> receiverTypeArgs = new java.util.HashMap<>();
+
+	/** outer, extended with the type arguments of receiverType's class and its supertypes, in which the type
+	 *  variables of enclosing callees are replaced by their entries in outer */
+	protected Map<TypeSymbol, Type> receiverTypeArgs(Type receiverType, Map<TypeSymbol, Type> outer) {
+	    if (!(receiverType instanceof Type.ClassType)) return outer;
+	    Map<TypeSymbol, Type> map = new java.util.HashMap<>(outer);
+	    for (Type st: types.closure(receiverType)) {
+	        var params = st.tsym.type.getTypeArguments();
+	        var args = st.getTypeArguments();
+	        if (params.size() != args.size()) continue; // a raw type
+	        for (; params.nonEmpty(); params = params.tail, args = args.tail) {
+	            Type a = args.head;
+	            if (a instanceof Type.TypeVar tv && outer.get(tv.tsym) != null) a = outer.get(tv.tsym);
+	            if (a instanceof Type.TypeVar || a instanceof Type.ClassType) map.put(params.head.tsym, a);
+	        }
+	    }
+	    return map;
+	}
+
+	/** The type, for nullity, of what callee returns: a class type variable takes the receiver's type argument */
+	protected Type calleeReturnType(MethodSymbol callee, Map<TypeSymbol, Type> typeArgs, Type callType) {
+	    if (callee.getReturnType() instanceof Type.TypeVar tv && typeArgs.get(tv.tsym) != null) return typeArgs.get(tv.tsym);
+	    return callType;
+	}
+
 	protected boolean assumingPostConditions;
 
 	protected JCBlock discoveredFields;
@@ -11950,6 +11978,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		ClassSymbol savedEnclosingClass = this.enclosingClass;
 		Map<TypeSymbol, Type> savedTypeVarMapping = this.typevarMapping;
 		Map<TypeSymbol, Type> newTypeVarMapping = this.typevarMapping;
+		Map<TypeSymbol, Type> savedReceiverTypeArgs = this.receiverTypeArgs;
+		Map<TypeSymbol, Type> calleeTypeArgs = savedReceiverTypeArgs;
         var savedCurrentOldLabel = currentOldLabel;
         var savedCurrentPreLabel = currentPreLabel;
 		var applySource = log.currentSourceFile();
@@ -12214,6 +12244,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				error(that, "Unknown alternative in interpreting method call");
 				return;
 			}
+			calleeTypeArgs = receiverTypeArgs(receiverType, savedReceiverTypeArgs);
+			receiverTypeArgs = calleeTypeArgs;
 //	        if (!receiverType.toString().contains("<") && calleeMethodSym.owner.type.toString().contains("<")
 //	                                && calleeMethodSym.owner.type.toString().startsWith(receiverType.toString())) {
 //	            //System.out.println("REPLACING " + receiverType + " WITH " + calleeMethodSym.owner.type);  // FIXME - a temporary hack
@@ -12827,7 +12859,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                 Utils.dumpStack();
                                 ft = null;
                             }
-                            if (mpsym != calleeMethodSym && ft != null) {
+                            if (v.type instanceof Type.TypeVar tv && calleeTypeArgs.get(tv.tsym) != null) {
+                                // A formal whose type is a class type variable takes the receiver's type argument,
+                                // with its nullity (#1340)
+                                ft = calleeTypeArgs.get(tv.tsym);
+                            } else if (mpsym != calleeMethodSym && ft != null) {
                                 // The call's type carries the invoked method's nullity annotations, not mpsym's;
                                 // without them mpsym's own declaration decides (#1066)
                                 ft = ft.stripMetadata();
@@ -13997,7 +14033,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			        // Add invariants on the type of the return value only if normal termination
 			        ListBuffer<JCStatement> check6 = pushBlock();
 			        if (esc && !utils.isJavaOrJmlPrimitiveType(retType)) {
-			            boolean nnull = specs.isCheckNonNullReturn(retType, calleeMethodSym);
+			            boolean nnull = specs.isCheckNonNullReturn(calleeReturnType(calleeMethodSym, calleeTypeArgs, retType), calleeMethodSym);
 			            //System.out.println("RET TYPE " + calleeMethodSym + " " + calleeMethodSym.type 
 			            //+ " " + calleeMethodSym.getReturnType() + " " + retType + " " + nnull);
 			            addStat(comment(that, "Return is " + (nnull?"non-null":"nullable") + ": " + calleeMethodSym, null));
@@ -14101,7 +14137,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					if (apply != null && calleeMethodSym.getReturnType() != null
 							&& !utils.isJavaOrJmlPrimitiveOrVoidType(calleeMethodSym.getReturnType())
 							&& resultExpr != null && meth != null) { 
-						if (specs.isCheckNonNullReturn(that.type, calleeMethodSym)) {
+						if (specs.isCheckNonNullReturn(calleeReturnType(calleeMethodSym, calleeTypeArgs, that.type), calleeMethodSym)) {
 						    JCExpression nn = treeutils.makeNotNull(that.pos, resultExpr);
 						    var p = (mspecs != null && mspecs.specDecl != null) ? mspecs.specDecl.pos() : that.pos(); // FIXME - sort out cases
 						                            // where specDecl is null -- implicit methods like Enum.values()?
@@ -14502,6 +14538,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			enclosingMethod = savedEnclosingMethod;
 			enclosingClass = savedEnclosingClass;
 			typevarMapping = savedTypeVarMapping;
+			receiverTypeArgs = savedReceiverTypeArgs;
             nestedCallLocation = savedNestedCallLocation;
             nestedCallSource = savedNestedCallSource;
 			applyNesting--;

@@ -46,10 +46,9 @@ public class C<E> {
     }
 
     // field receiver, as in sfbug402
-    //@ requires a.length < 100 && list.containsNull;
+    //@ requires a.length < 100 && \nonnullelements(a);
     //@ assignable list.values;
     public void fieldReceiver(E[] a) {
-        //@ loop_invariant list.containsNull;
         //@ loop_decreases a.length - \count;
         for (E e : a) list.add(e);
     }

@@ -1,0 +1,23 @@
+Proving methods in TestList
+Starting proof of TestList.nulls() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestList.nulls() with prover !!!! - no warnings
+Starting proof of TestList.wrong_nulls() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List/TestList.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+        //@ check !(b);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List/TestList.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+        //@ check !(old == null);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List/TestList.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+        //@ check !(k == 0);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List/TestList.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+        //@ check !(b);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List/TestList.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+        //@ check !(a.size() == 0);
+            ^
+Completed proof of TestList.wrong_nulls() with prover !!!! - with warnings
+Completed proving methods in TestList
+5 verification failures

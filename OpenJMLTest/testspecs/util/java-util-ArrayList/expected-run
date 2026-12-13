@@ -1,4 +1,40 @@
 OUT:
 DONE
+testspecs/util/java-util-ArrayList/TestArrayList.java:85: verify: JML assertion is false
+        //@ check !(b);
+            ^
+testspecs/util/java-util-ArrayList/TestArrayList.java:86: verify: JML assertion is false
+        //@ check !(a.size() == 1);
+            ^
+testspecs/util/java-util-ArrayList/TestArrayList.java:87: verify: JML assertion is false
+        //@ check !(a.get(0) == null);
+            ^
+testspecs/util/java-util-ArrayList/TestArrayList.java:89: verify: JML assertion is false
+        //@ check !(b);
+            ^
+testspecs/util/java-util-ArrayList/TestArrayList.java:91: verify: JML assertion is false
+        //@ check !(k == 0);
+            ^
+testspecs/util/java-util-ArrayList/TestArrayList.java:93: verify: JML assertion is false
+        //@ check !(k == 0);
+            ^
+testspecs/util/java-util-ArrayList/TestArrayList.java:111: verify: JML assertion is false
+        //@ check !(a.size() == 2);
+            ^
+testspecs/util/java-util-ArrayList/TestArrayList.java:112: verify: JML assertion is false
+        //@ check !(a.get(0) == null);
+            ^
+testspecs/util/java-util-ArrayList/TestArrayList.java:114: verify: JML assertion is false
+        //@ check !(old == 5);
+            ^
+testspecs/util/java-util-ArrayList/TestArrayList.java:115: verify: JML assertion is false
+        //@ check !(a.get(1) == null);
+            ^
+testspecs/util/java-util-ArrayList/TestArrayList.java:130: verify: JML assertion is false
+        //@ check !(b);
+            ^
+testspecs/util/java-util-ArrayList/TestArrayList.java:131: verify: JML assertion is false
+        //@ check !(a.size() == 0);
+            ^
 
 ERR:

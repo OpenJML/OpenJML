@@ -1,7 +1,7 @@
-test/gitbug1293/C.java:128: warning: The loop frame cannot be inferred from what set(int) writes here: add a loop_writes clause to the loop
+test/gitbug1293/C.java:127: warning: The loop frame cannot be inferred from what set(int) writes here: add a loop_writes clause to the loop
             if (a[i] != null) a[i].set(i);
                                       ^
-test/gitbug1293/C.java:140: warning: The loop frame cannot be inferred from what set(int) writes here: add a loop_writes clause to the loop
+test/gitbug1293/C.java:139: warning: The loop frame cannot be inferred from what set(int) writes here: add a loop_writes clause to the loop
             x.set(i);
                  ^
 Proving methods in C
@@ -62,26 +62,26 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of C.freshLocal(int) with prover !!!! - no warnings
 Starting proof of C.varyingReceiver(C<E> @NonNull []) with prover !!!!
-test/gitbug1293/C.java:128: verify: The prover cannot establish an assertion (Assignable: test/gitbug1293/C.java:127:) in method varyingReceiver: this.f
+test/gitbug1293/C.java:127: verify: The prover cannot establish an assertion (Assignable: test/gitbug1293/C.java:126:) in method varyingReceiver: this.f
             if (a[i] != null) a[i].set(i);
                                       ^
-test/gitbug1293/C.java:127: verify: Associated declaration: test/gitbug1293/C.java:128:
+test/gitbug1293/C.java:126: verify: Associated declaration: test/gitbug1293/C.java:127:
         for (int i = 0; i < a.length; i++) {
         ^
 Completed proof of C.varyingReceiver(C<E> @NonNull []) with prover !!!! - with warnings
 Starting proof of C.aliasLocal(int) with prover !!!!
-test/gitbug1293/C.java:140: verify: The prover cannot establish an assertion (Assignable: test/gitbug1293/C.java:138:) in method aliasLocal: this.f
+test/gitbug1293/C.java:139: verify: The prover cannot establish an assertion (Assignable: test/gitbug1293/C.java:137:) in method aliasLocal: this.f
             x.set(i);
                  ^
-test/gitbug1293/C.java:138: verify: Associated declaration: test/gitbug1293/C.java:140:
+test/gitbug1293/C.java:137: verify: Associated declaration: test/gitbug1293/C.java:139:
         for (int i = 0; i < n; i++) {
         ^
 Completed proof of C.aliasLocal(int) with prover !!!! - with warnings
 Starting proof of C.calleeEverything(int) with prover !!!!
-test/gitbug1293/C.java:150: verify: The prover cannot establish an assertion (Assignable: test/gitbug1293/C.java:150:) in method calleeEverything: \everything
+test/gitbug1293/C.java:149: verify: The prover cannot establish an assertion (Assignable: test/gitbug1293/C.java:149:) in method calleeEverything: \everything
         for (int i = 0; i < n; i++) noFrame();
                                            ^
-test/gitbug1293/C.java:150: verify: Associated declaration: test/gitbug1293/C.java:150:
+test/gitbug1293/C.java:149: verify: Associated declaration: test/gitbug1293/C.java:149:
         for (int i = 0; i < n; i++) noFrame();
         ^
 Completed proof of C.calleeEverything(int) with prover !!!! - with warnings
