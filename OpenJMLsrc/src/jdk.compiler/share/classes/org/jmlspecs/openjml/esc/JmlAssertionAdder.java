@@ -21922,7 +21922,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             }
             Set<String> seen = new HashSet<>();
             for (JCExpression t : newtargets) seen.add(t.toString());
-            for (JCExpression item : calleeFrameItems(finder, targets.toList(), locals)) {
+            if (esc) for (JCExpression item : calleeFrameItems(finder, targets.toList(), locals)) { // the loop frame is checked only by ESC
                 if (!seen.add(item.toString())) continue;
                 newlist.add(convertNoSplit(item));
                 newtargets.add(item);
