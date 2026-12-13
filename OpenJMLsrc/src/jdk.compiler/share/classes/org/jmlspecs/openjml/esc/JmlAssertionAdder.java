@@ -20139,7 +20139,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		if (that.type == null) Utils.debugOut().println("NULLTYPE " + that.pos + " " + that);
 		boolean stringType = esc && types.isSameType(that.type, syms.stringType);
 		boolean makeCopy = !splitExpressions && (traceInfo || fullTranslation || stringType);
-		makeCopy = makeCopy || stringType; // FIXM - really shjould make variables in the prologue for all string values
+		// A String literal always gets a temporary, with its facts (nullness, invariants, length, characters) assumed
+		// where it is used; where those statements would be dropped, visitLiteral redirects them (#1290)
+		makeCopy = makeCopy || stringType;
 
 		JCIdent id = null;
 		if (makeCopy) {
