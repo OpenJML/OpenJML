@@ -1564,12 +1564,9 @@ public class JmlSpecs {
             } else if (utils.hasMod(spec.modifiers, Modifiers.NON_NULL_BY_DEFAULT)) {
                 t =  Modifiers.NON_NULL;
             } else {
-                Symbol sym = csymbol.owner; // The owner might be a package - currently no annotations for packages
-                if (sym instanceof ClassSymbol) {
-                    t = defaultNullity((ClassSymbol)sym);
-                } else {
-                    t = defaultNullity(null);
-                }
+                // The nearest enclosing class, also for local and anonymous classes (#1326);
+                // null for a top-level class (no annotations for packages)
+                t = defaultNullity(csymbol.owner == null ? null : csymbol.owner.enclClass());
             }
             spec.defaultNullity = t;
         }
