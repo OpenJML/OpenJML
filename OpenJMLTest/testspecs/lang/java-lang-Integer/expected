@@ -46,17 +46,26 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:144:
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check !(\typeof(a) <: \type(Number));
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check Integer.MAX_VALUE != 2147483647;
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(\typeof(a) == \type(Integer));
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(\typeof(a) != \type(Object));
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check Integer.TYPE != int.class;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check Integer.BYTES != 4;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check a.equals(null);
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check Integer.MAX_VALUE != 2147483647;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check Integer.MIN_VALUE != -2147483648;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check a.equals(null);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:150: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check Integer.SIZE != 32;
@@ -64,44 +73,35 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:150:
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:145: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check a.equals(c);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check Integer.TYPE != int.class;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check !(\typeof(a) == \type(Integer));
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check !(\typeof(a) != \type(Object));
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check !(Integer.max(i,j) == (i>j ? i : j));
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check !(Integer.sum(i,j) == s);
             ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:160: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Integer.min(i,j) == (i<j ? i : j));
+            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:161: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //-RAC@ check z.intValue() != z.theInteger;
                 ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:160: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check !(Integer.min(i,j) == (i<j ? i : j));
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check z.byteValue() != by;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check z.longValue() != lg;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check z.byteValue() != by;
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check !(Integer.signum(i) == (i > 0 ? 1 : i == 0 ? 0 : -1));
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:167: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check z.shortValue() != sh;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:170: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check z.hashCode() != z.intValue();
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:171: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check Integer.hashCode(j) != j;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check !(Integer.signum(i) == (i > 0 ? 1 : i == 0 ? 0 : -1));
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Integer/TestInteger.java:170: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+        //@ check z.hashCode() != z.intValue();
             ^
 Completed proof of TestInteger.wrong_esc(int,int,@NonNull Integer) with prover !!!! - with warnings
 Starting proof of TestInteger.wrong_escUnsigned(int,int) with prover !!!!

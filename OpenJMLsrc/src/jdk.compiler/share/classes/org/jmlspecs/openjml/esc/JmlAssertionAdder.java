@@ -27383,9 +27383,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 
 	/** Triggers for a method axiom: the call, and each T of a top-level conjunct call == T or T == call (the call
-	 * possibly cast) where T is built only from the bound variables, constants, field reads and array reads, and
-	 * mentions every bound variable. Then a fact assumed about the call is used where only T occurs (#1294). With
-	 * no method call in T, instantiating at T cannot create new T terms, so no matching loop. */
+	 * possibly cast) where T is headed by a field or array read, is otherwise built only from the bound variables,
+	 * constants, field reads and array reads, and mentions every bound variable. Then a fact assumed about the call
+	 * is used where only T occurs (#1294). With no method call in T, instantiating at T cannot create new T terms,
+	 * so no matching loop. */
 	protected List<JCExpression> axiomTriggers(JCMethodInvocation call, JCExpression axiom, List<JCVariableDecl> bound) {
 	    ListBuffer<JCExpression> triggers = new ListBuffer<>();
 	    triggers.add(call);
@@ -27403,12 +27404,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            JCExpression rhs = TreeInfo.skipParens(b.rhs);
 	            JCExpression other = isCallOf(lhs, callee) ? rhs : isCallOf(rhs, callee) ? lhs : null;
 	            Set<Symbol> used = new HashSet<>();
-	            if (other != null && isTriggerTerm(other, used) && bound.stream().allMatch(d -> used.contains(d.sym))) {
+	            if (other != null && isTriggerTop(other) && isTriggerTerm(other, used) && bound.stream().allMatch(d -> used.contains(d.sym))) {
 	                triggers.add(other);
 	            }
 	        }
 	    }
 	    return triggers.toList();
+	}
+
+	/** Whether e can head a trigger: an SMT function application, so an array read or an instance field read, not
+	 * a variable, constant or static field */
+	private static boolean isTriggerTop(JCExpression e) {
+	    e = TreeInfo.skipParens(e);
+	    return e instanceof JCArrayAccess || (e instanceof JCFieldAccess fa && fa.sym != null && !fa.sym.isStatic());
 	}
 
 	/** Whether e, ignoring parentheses and casts, is a call of callee */

@@ -26,11 +26,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/Test
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e1.getCause() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e1.getMessage() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e1.getCause() != null;
             ^
 Completed proof of TestShortBufferException.wrong_construct_String() with prover !!!! - with warnings
 Completed proving methods in TestShortBufferException

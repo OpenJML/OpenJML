@@ -26,6 +26,24 @@ public class J<E> {
         //@ assert list.values[k] != null;
     }
 
+    // An axiom whose call equals a bare variable or a static field gets no extra trigger (not a valid pattern)
+    //@ public normal_behavior
+    //@   ensures \result == x;
+    //@ pure
+    public static int id(int x) { return x; }
+
+    public static final int K = 3;
+
+    //@ public normal_behavior
+    //@   ensures \result == K;
+    //@ pure
+    public static int k(int x) { return K; }
+
+    public void bareTerms() {
+        //@ assume \forall int i; 0 <= i < 3; id(i) == i && k(i) == 3;
+        //@ assert id(2) == 2 && k(5) == 3;
+    }
+
     public void stillUnprovable(/*@ non_null @*/ ArrayList<E> list, int k) {
         //@ assume \forall int i; 0 <= i < list.size() - 1; list.get(i) != null;
         //@ assume 0 <= k < list.size();

@@ -9,11 +9,11 @@ Starting proof of TestStringIndexOutOfBoundsException.construct_String() with pr
 Feasibility check - at implicit return : OK
 Completed proof of TestStringIndexOutOfBoundsException.construct_String() with prover !!!! - no warnings
 Starting proof of TestStringIndexOutOfBoundsException.wrong_construct_noargs() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
-        //@ check e0.getCause() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check e0.getMessage() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+        //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringIndexOutOfBoundsException/TestStringIndexOutOfBoundsException.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check !(!thrown & e0.getCause() == c2);

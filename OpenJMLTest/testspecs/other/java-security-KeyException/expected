@@ -49,11 +49,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyException/TestKeyExce
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyException/TestKeyException.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check !(thrown & e0.getCause() == c);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyException/TestKeyException.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e1.getCause() != c;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyException/TestKeyException.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e1.getMessage() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyException/TestKeyException.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+        //@ check e1.getCause() != c;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyException/TestKeyException.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getCause() != null;
@@ -66,11 +66,11 @@ Starting proof of TestKeyException.wrong_construct_Throwable() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyException/TestKeyException.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e0.getMessage() == null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyException/TestKeyException.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check e0.getCause() != c;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyException/TestKeyException.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check !(thrown & e0.getCause() == c);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyException/TestKeyException.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check e0.getCause() != c;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-KeyException/TestKeyException.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e1.getCause() != null;

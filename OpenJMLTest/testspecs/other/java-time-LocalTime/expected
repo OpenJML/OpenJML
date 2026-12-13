@@ -54,11 +54,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalTime/TestLocalTime.java
             ^
 Completed proof of TestLocalTime.wrong_ofDay() with prover !!!! - with warnings
 Starting proof of TestLocalTime.wrong_plus() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalTime/TestLocalTime.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_plus
-        //@ check !(u.getHour() == 11 && u.getMinute() == 15);
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalTime/TestLocalTime.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_plus
         //@ check !(v.getMinute() == 30 && v.getSecond() == 30);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-LocalTime/TestLocalTime.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_plus
+        //@ check !(u.getHour() == 11 && u.getMinute() == 15);
             ^
 Completed proof of TestLocalTime.wrong_plus() with prover !!!! - with warnings
 Starting proof of TestLocalTime.wrong_wrap() with prover !!!!

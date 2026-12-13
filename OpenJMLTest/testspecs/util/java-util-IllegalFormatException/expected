@@ -33,11 +33,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIl
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
         //@ check e5.getFormatSpecifier() != f;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
-        //@ check m == null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
         //@ check e6.getConversion() != f;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
+        //@ check m == null;
             ^
 Completed proof of TestIllegalFormatException.wrong_stringValued() with prover !!!! - with warnings
 Starting proof of TestIllegalFormatException.wrong_intValued() with prover !!!!
@@ -47,11 +47,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIl
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_intValued
         //@ check !(e2.getPrecision() == -3);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_intValued
-        //@ check e3.getWidth() != 7;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_intValued
         //@ check m == null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_intValued
+        //@ check e3.getWidth() != 7;
             ^
 Completed proof of TestIllegalFormatException.wrong_intValued() with prover !!!! - with warnings
 Starting proof of TestIllegalFormatException.wrong_charValued() with prover !!!!

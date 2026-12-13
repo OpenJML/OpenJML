@@ -66,11 +66,11 @@ Starting proof of TestDuration.wrong_arithmetic() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Duration/TestDuration.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
         //@ check !(e.getSeconds() == 11 && e.getNano() == 100_000_000);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Duration/TestDuration.java:162: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
-        //@ check g.getSeconds() != 3610;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Duration/TestDuration.java:160: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
         //@ check !(f.getSeconds() == 11 && f.getNano() == 0);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Duration/TestDuration.java:162: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+        //@ check g.getSeconds() != 3610;
             ^
 Completed proof of TestDuration.wrong_arithmetic() with prover !!!! - with warnings
 Starting proof of TestDuration.wrong_arithmeticNegative() with prover !!!!
@@ -113,11 +113,11 @@ Starting proof of TestDuration.wrong_comparison() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Duration/TestDuration.java:196: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
         //@ check !(a.compareTo(b) < 0 && b.compareTo(a) > 0 && a.compareTo(a) == 0);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Duration/TestDuration.java:200: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
-        //@ check !w;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Duration/TestDuration.java:198: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
         //@ check !e;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Duration/TestDuration.java:200: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+        //@ check !w;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Duration/TestDuration.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
         //@ check !(a.withSeconds(4).getSeconds() == 4 && a.withSeconds(4).getNano() == 5);
