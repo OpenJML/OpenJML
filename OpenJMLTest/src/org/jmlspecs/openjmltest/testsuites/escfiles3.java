@@ -945,4 +945,9 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1293() {
         helpEscSimple();
     }
+
+    @Test
+    public void gitbug1293_everything() {
+        helpEscSimple("--warn=implicit-everything");
+    }
 }

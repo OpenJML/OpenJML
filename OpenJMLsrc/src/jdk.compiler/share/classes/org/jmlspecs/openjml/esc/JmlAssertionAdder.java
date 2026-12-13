@@ -3250,13 +3250,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             DiagnosticPosition call, boolean implicit) {
         var action = WarningCategory.instance(context).action(WarningCategory.IMPLICIT_EVERYTHING);
         if (action == WarningCategory.WarnAction.QUIET) return;
-        String msg = "Method " + callee + (implicit
-                ? " has no assignable clause, so it is implicitly 'assignable \\everything', making its caller likely impossible to verify"
-                : " has 'assignable \\everything', making its caller likely impossible to verify");
+        String key = implicit ? "esc.callee.everything.implicit" : "esc.callee.everything";
         if (action == WarningCategory.WarnAction.WARN) {
-            utils.warningAndAssociatedDeclaration(scase.sourcefile, scase, callSource, call, "jml.message", msg);
+            utils.warningAndAssociatedDeclaration(scase.sourcefile, scase, callSource, call, key, callee);
         } else {
-            utils.errorAndAssociatedDeclaration(scase.sourcefile, scase, callSource, call, "jml.message", msg);
+            utils.errorAndAssociatedDeclaration(scase.sourcefile, scase, callSource, call, key, callee);
         }
     }
 
