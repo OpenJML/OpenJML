@@ -822,6 +822,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1203/A.java", "test/gitbug1203", "A");
     }
 
+    // Conversions among \\bigint, \\real, primitives, wrappers and BigInteger, as javac converts (#1298)
+    @Test
+    public void gitbug1298() {
+        helpRac("test/gitbug1298/A.java", "test/gitbug1298", "A");
+    }
+
     // A qualified super call is not dynamically dispatched (#1129)
     @Test
     public void gitbug1129_rac() {

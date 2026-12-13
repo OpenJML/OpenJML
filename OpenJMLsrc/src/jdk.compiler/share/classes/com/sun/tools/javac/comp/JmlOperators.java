@@ -39,14 +39,19 @@ public class JmlOperators extends Operators {
 
         if (op1.isErroneous()) return noOpSymbol;
         if (op2.isErroneous()) return noOpSymbol;
-        if (b1 && !b2) {
-            if (jtype.isSameType(op1, REAL)) {
-                if (jtype.isAnyNumeric(op2)) op2 = op1; // allow conversion
-            }
-
-        } else if (b2 && !b1) {
-            if (jtype.isSameType(op2, REAL)) {
-                if (jtype.isAnyNumeric(op1)) op1 = op2; // allow conversion
+        if (b1 || b2) {
+            // Binary numeric promotion, as in javac: unbox, then use the operator of the wider type (#1298).
+            // A shift promotes each operand separately: the result has the type of the promoted left operand.
+            Type p = jtype.jmlBinaryPromotion(op1, op2);
+            if (p != null) {
+                boolean shift = tag == JCTree.Tag.SL || tag == JCTree.Tag.SR || tag == JCTree.Tag.USR;
+                if (!shift) {
+                    op1 = op2 = p;
+                } else if (jtype.isJmlNumeric(jtype.jmlUnboxedTypeOrType(op1))) {
+                    op1 = jtype.jmlUnboxedTypeOrType(op1);
+                    Type u2 = jtype.jmlUnboxedTypeOrType(op2);
+                    op2 = jtype.isJmlNumeric(u2) ? u2 : syms.longType;
+                }
             }
         }
         if (b1 || b2) {

@@ -1,0 +1,15 @@
+OUT:
+test/gitbug1298/A.java:68: verify: JML Attempt to unbox a null object within a JML expression
+        //@ ghost \bigint v = z(i); // ERROR: null unbox
+                                ^
+test/gitbug1298/A.java:73: verify: JML a NaN or infinite value has no \real or \bigint value
+        //@ ghost \real s = dd; // ERROR: not finite
+                            ^
+test/gitbug1298/A.java:76: verify: JML a NaN or infinite value has no \real or \bigint value
+        //@ ghost \bigint s = (\bigint)dd; // ERROR: not finite
+                              ^
+test/gitbug1298/A.java:79: verify: JML a NaN or infinite value has no \real or \bigint value
+        //@ check r(d) == 0 || true; // ERROR: not finite
+                    ^
+
+ERR:

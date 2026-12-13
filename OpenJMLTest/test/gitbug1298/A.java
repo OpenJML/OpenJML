@@ -1,0 +1,92 @@
+import java.math.BigInteger;
+
+// Conversions among \bigint, \real, Java primitives, wrappers and BigInteger follow javac's rules (#1298)
+public class A {
+    //@ public normal_behavior
+    //@   ensures \result == x;
+    //@ pure helper
+    public static int idInt(int x) { return x; }
+
+    //@ normal_behavior
+    //@   ensures \result == x;
+    //@ model pure static \bigint z(\bigint x) { return x; }
+    //@ normal_behavior
+    //@   ensures \result == x;
+    //@ model pure static \real r(\real x) { return x; }
+
+    // overloads: the most specific applicable method is chosen, as for long and double; the result type shows which
+    //@ model pure static boolean f(\bigint x) { return true; }
+    //@ model pure static String f(\real x) { return ""; }
+    //@ model pure static boolean h(long x) { return true; }
+    //@ model pure static String h(\bigint x) { return ""; }
+
+    // boxed and BigInteger arguments, binary operators and conditionals
+    //@ requires i != null && d != null && bi != null;
+    //@ requires i == 5 && d == 2.5 && k == 7 && c == 'a' && bi.equals(BigInteger.TEN) && Double.isFinite(dd);
+    public static void boxed(Integer i, Double d, BigInteger bi, int k, char c, double dd, boolean b) {
+        //@ check z(i) == 5;
+        //@ check r(d) == 2.5;
+        //@ check r(i) == 5;
+        //@ check z(bi) == 10;
+        //@ check r(bi) == 10;
+        //@ check z(k) == 7 && r(k) == 7 && z(c) == 97;
+        //@ ghost \bigint g = 3;
+        //@ ghost \real rr = 1.5;
+        //@ check g + i == 8 && i + g == 8 && g < i && i > g && g != i;
+        //@ check rr * d == 3.75 && d * rr == 3.75 && rr < d;
+        //@ check rr + i == 6.5 && g + d == 5.5;
+        //@ check g + bi == 13 && bi * g == 30;
+        //@ ghost \real s1 = g + dd;
+        //@ ghost \real s2 = b ? rr : d;
+        //@ ghost \bigint s3 = b ? i : g;
+        //@ ghost \real s4 = b ? g : d;
+        //@ check s2 == (b ? 1.5 : 2.5) && s3 == (b ? 5 : 3) && s4 == (b ? 3 : 2.5);
+        //@ ghost boolean o1 = f(i), o2 = f(k), o3 = f(bi), o4 = h(k), o5 = h(i);
+        //@ ghost String o6 = f(d), o7 = f(dd), o8 = h(g);
+    }
+
+    // explicit casts: any numeric type to and from \bigint and \real
+    //@ requires d != null && d == -2.7;
+    public static void casts(Double d) {
+        //@ ghost \bigint g = 3;
+        //@ ghost \real rr = 2.5;
+        //@ check (long)rr == 2 && (int)g == 3 && (char)g == 3;
+        //@ check (\bigint)2.7 == 2 && (\bigint)-2.7 == -2 && (\bigint)d == -2 && (\real)d == -2.7;
+        //@ check (\bigint)rr == 2 && (\real)g == 3 && (\bigint)idInt(9) == 9;
+    }
+
+    // ESC does not prove values converted from \bigint or \real to floating point (#1345), so this method is
+    // checked only by RAC (config excludes it from ESC)
+    public static void castsToFloating() {
+        //@ ghost \bigint g = 3;
+        //@ ghost \real rr = 2.5;
+        //@ check (float)g == 3.0f && (double)g == 3.0 && (double)rr == 2.5;
+    }
+
+    // an argument unboxed from null is undefined
+    public static void nullArg(/*@ nullable */ Integer i) {
+        //@ ghost \bigint v = z(i); // ERROR: null unbox
+    }
+
+    // a NaN or infinite value has no \real or \bigint value
+    public static void nonFinite(double dd) {
+        //@ ghost \real s = dd; // ERROR: not finite
+    }
+    public static void nonFiniteCast(double dd) {
+        //@ ghost \bigint s = (\bigint)dd; // ERROR: not finite
+    }
+    public static void nonFiniteArg(Double d) {
+        //@ check r(d) == 0 || true; // ERROR: not finite
+    }
+
+    public static void main(String... args) {
+        boxed(5, 2.5, BigInteger.TEN, 7, 'a', 0.5, true);
+        boxed(5, 2.5, BigInteger.TEN, 7, 'a', 0.5, false);
+        casts(-2.7);
+        castsToFloating();
+        nullArg(null);
+        nonFinite(Double.NaN);
+        nonFiniteCast(Double.POSITIVE_INFINITY);
+        nonFiniteArg(Double.NEGATIVE_INFINITY);
+    }
+}

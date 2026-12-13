@@ -1132,6 +1132,38 @@ public class escfp extends EscBase {
                     //@ assert (\\let \\real q = a; q + q == 1);
                     //@ assert (\\let \\real q = a, \\real r = q + 0.25; r == 0.75);
                   }
+                  /*@ requires Double.isFinite(a); @*/ public void n(double a) {
+                    //@ assert (\\let \\real q = a; q == 1);
+                  }
+                  //@ requires x == 0.5;
+                  //@ ensures Double.isFinite(\\result) && (\\let \\real q = x; \\result == q + q);
+                  //@ pure
+                  public static double d(double x) { return x + x; }
+                  //@ requires a == 0.5;
+                  public void p(double a) {
+                    double r = d(a);
+                    //@ assert (\\real)r == 1;
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:10: verify: The prover cannot establish an assertion (Assert) in method n",9
+                );
+    }
+
+    @Test
+    public void gitbug1298_LetRealNonFinite() {
+        // #1298: a NaN or infinite double has no \\real value: converting a double not known to be finite is undefined,
+        // also in a callee's postcondition assumed at the call (cf. gitbug1096_LetRealConversion)
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  //@ requires a == 0.5;
+                  public void m(double a) {
+                    //@ assert (\\let \\real q = 2.0; q == 2);
+                    //@ assert (\\let \\real q = a; q + q == 1);
+                    //@ assert (\\let \\real q = a, \\real r = q + 0.25; r == 0.75);
+                  }
                   public void n(double a) {
                     //@ assert (\\let \\real q = a; q == 1);
                   }
@@ -1147,6 +1179,10 @@ public class escfp extends EscBase {
                 }
                 """
                 ,"/tt/TestJava.java:10: verify: The prover cannot establish an assertion (Assert) in method n",9
+                ,"/tt/TestJava.java:10: verify: The prover cannot establish an assertion (UndefinedNonFinite) in method n",32
+                ,"/tt/TestJava.java:13: verify: The prover cannot establish an assertion (UndefinedNonFinite: /tt/TestJava.java:18:) in method p",34
+                ,"/tt/TestJava.java:18: verify: Associated declaration: /tt/TestJava.java:13:",17
+                ,"/tt/TestJava.java:20: verify: Associated method exit",4
                 );
     }
 

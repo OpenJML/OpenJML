@@ -16034,7 +16034,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				utils.error(expr, "jml.message", "Could not find method " + methodName);
 				// ERROR - throw something
 			}
-			var decl = newTempDecl(expr, expr.type);
+			// The temporary may hold null (tested below), so it is nullable (#1298)
+			var nullable = new Attribute.TypeCompound(new Attribute.Compound(attr.nullableAnnotationSymbol.type, List.nil()), null);
+			var decl = newTempDecl(expr, expr.type.stripMetadata().annotatedType(List.of(nullable)));
 			decl.init = expr;
 			var declId = treeutils.makeIdent(expr, decl.sym);
             JCFieldAccess fa = M.at(expr).Select(declId, id);
@@ -18368,8 +18370,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             // oldtype must be non-JML
             // Any conversions must be implemented using JMLTYPE.of() for the given JMLTYPE
             if (oldtype.isReference() && !types.isJmlType(oldtype)
-                    && ((types.isSameType(newtype, BIGINT) && jmltypes.isJavaIntegral(jmltypes.unboxedTypeOrType(oldtype))) 
-                     || (types.isSameType(newtype, REAL) && jmltypes.isNumeric(jmltypes.unboxedTypeOrType(oldtype))))) {
+                    && (types.isSameType(newtype, BIGINT) || types.isSameType(newtype, REAL))
+                    && jmltypes.isNumeric(jmltypes.unboxedTypeOrType(oldtype))) {
+                // (an explicit cast may also unbox a floating-point value to \bigint (#1298))
                     // FIXME - what if this is in JML where it cannot be a new statement
                 if (!isNonNullExplicit(expr.type)) addAssert(expr, Label.UNDEFINED_NULL_UNBOX, treeutils.makeNotNull(expr,expr));
                 expr = createUnboxingExpr(expr);
@@ -18382,18 +18385,29 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 }
                 treeutils.copyEndPosition(castexpr, expr);
             }
-            if ((oldtype == syms.floatType || oldtype == syms.doubleType) && newtype == REAL) {
-                String nm = (newtype == syms.doubleType ? "Double":"Float");
-                ClassSymbol cls = attr.createClass("java.lang." + nm);
-                JCIdent id = treeutils.makeIdent(expr.pos, names.fromString(nm), cls);
-                JCExpression e = treeutils.makeMethodInvocation(expr, id, "isFinite", expr);
-                // FIXME - enable this check when finiteness of double values is propagated more effectively
-                //addAssert(expr, Label.ARITHMETIC_CAST_RANGE, e); // FIXME - could be a clearer message - that is call out Infinty/Nan specifically
+            boolean fromFloating = expr.type.getTag() == TypeTag.FLOAT || expr.type.getTag() == TypeTag.DOUBLE;
+            if (fromFloating && (newtype.tsym == REAL.tsym || newtype.tsym == BIGINT.tsym)) {
+                // A NaN or infinite value has no \real (or \bigint) value (#1298): -MAX <= v <= MAX is false for
+                // exactly those. RAC then converts 0 instead, so that the runtime library does not see the value.
+                Type ft = expr.type.getTag() == TypeTag.FLOAT ? syms.floatType : syms.doubleType;
+                Object max = ft == syms.floatType ? (Object)Float.MAX_VALUE : (Object)Double.MAX_VALUE;
+                Object min = ft == syms.floatType ? (Object)(-Float.MAX_VALUE) : (Object)(-Double.MAX_VALUE);
+                JCExpression e = treeutils.makeAnd(pos,
+                        treeutils.makeBinary(pos, JCTree.Tag.LE, treeutils.makeLit(pos, ft, min), expr),
+                        treeutils.makeBinary(pos, JCTree.Tag.LE, expr, treeutils.makeLit(pos, ft, max)));
+                addAssert(pos, Label.UNDEFINED_NONFINITE, e);
+                if (rac) {
+                    expr = M.at(pos).Conditional(e, expr, treeutils.makeZeroEquivalentLit(pos, ft)).setType(ft);
+                }
             }
             if (oldtype.tsym == syms.bigIntegerType.tsym) {
                 JCExpression ty = treeutils.makeType(pos.getPreferredPosition(), newtype);
                 JCExpression e = makeMethodInvocation(pos, ty, names.of, expr);
                 eresult = convertExpr(e);
+            } else if (rac && fromFloating && newtype.tsym == BIGINT.tsym) {
+                // float/double to \bigint: through \real, which truncates toward zero as Java does
+                JCExpression ty = treeutils.makeType(pos.getPreferredPosition(), REAL);
+                eresult = makeMethodInvocation(pos, makeMethodInvocation(pos, ty, names.of, expr), names.fromString("bigintValue"));
             } else if (rac) {
                 //System.out.println("CONVERTING-RAC " + oldtype + " " + newtype + " " + expr);
                 JCExpression ty = treeutils.makeType(pos.getPreferredPosition(), newtype);

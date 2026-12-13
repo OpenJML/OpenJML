@@ -5342,12 +5342,17 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     
     @Override
     Type condType(List<DiagnosticPosition> positions, List<Type> condTypes) {
-        var BIGINT = JmlPrimitiveTypes.bigintTypeKind.getType(context);
-        var REAL = JmlPrimitiveTypes.realTypeKind.getType(context);
-        boolean hasBigint = condTypes.stream().anyMatch(t->t==BIGINT);
-        if (condTypes.stream().anyMatch(t->t==REAL) && condTypes.stream().allMatch(t->jmltypes.isNumeric(t))) return REAL;
-        if (hasBigint && condTypes.stream().allMatch(t->jmltypes.isAnyIntegral(t))) return BIGINT;
-        if (hasBigint && condTypes.stream().anyMatch(t->jmltypes.isAnyNumeric(t))) return REAL;
+        // As javac does for numeric operands: binary numeric promotion of the unboxed types (#1298)
+        if (condTypes.stream().anyMatch(t -> jmltypes.isJmlNumeric(t))) {
+            boolean real = false;
+            boolean numeric = true;
+            for (Type t: condTypes) {
+                Type u = jmltypes.jmlUnboxedTypeOrType(t);
+                if (u.tsym == jmltypes.REALsym() || jmltypes.isAnyFloating(u)) real = true;
+                else if (!jmltypes.isJmlNumeric(u) && !(u.isPrimitive() && jmltypes.isNumeric(u))) numeric = false;
+            }
+            if (numeric) return real ? jmltypes.REALsym().type : jmltypes.BIGINTsym().type;
+        }
         return super.condType(positions, condTypes);
     }
     
@@ -5400,7 +5405,8 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             if (jmltypes.isJmlType(right) && that.lhs instanceof JCLiteral lit && lit.getValue() == null) {
                 utils.error(that, "jml.message", "JML primitive types may not be compared to null");
             }
-            if (!jmltypes.isConvertible(left, right) && !jmltypes.isConvertible(right,left)) {
+            if (jmltypes.jmlBinaryPromotion(left, right) == null // numeric operands are promoted (#1298)
+                    && !jmltypes.isConvertible(left, right) && !jmltypes.isConvertible(right,left)) {
                 // FIXME - fix how to get a type with the type variable resolved
                 if (left.getTypeArguments().length() > 0 && left.getTypeArguments().get(0) instanceof Type.TypeVar) {
                 } else if (right.getTypeArguments().length() > 0 && right.getTypeArguments().get(0) instanceof Type.TypeVar) {
@@ -9139,25 +9145,9 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 return found; // FIXME - explain why this test for strings
             }
             if (types.isSameType(resultInfo.pt, found)) return found;
+            // Implicit conversions to \bigint and \real are checked by the check context, as in javac
+            // (assignment: JmlTypes.isAssignable; method arguments: isConvertible) (#1298)
 
-            // integral, BigInteger -> \bigint
-            var BIGINT = JmlPrimitiveTypes.bigintTypeKind.getType(context);
-            if (resultInfo.pt.tsym == BIGINT.tsym) {
-                if (jmltypes.isAnyIntegral(found)) return resultInfo.pt; // includes BigInteger
-                if (tree instanceof JCConditional cc) {
-                    if (jmltypes.isAnyIntegral(cc.truepart.type) && jmltypes.isAnyIntegral(cc.falsepart.type)) return resultInfo.pt;
-                }
-            }
-            
-            // numeric -> \real
-            var REAL = JmlPrimitiveTypes.realTypeKind.getType(context);
-            if (resultInfo.pt.tsym == REAL.tsym) {
-                if (jmltypes.isNumeric(jmltypes.unboxedTypeOrType(found))) return resultInfo.pt;
-                if (found.tsym == syms.bigIntegerType.tsym) return resultInfo.pt;
-                if (tree instanceof JCConditional cc) {
-                    if (jmltypes.isNumeric(cc.truepart.type) && jmltypes.isNumeric(cc.falsepart.type)) return resultInfo.pt;
-                }
-            }
             if (found.isParameterized() == resultInfo.pt.isParameterized()) {
             	if (found.tsym == resultInfo.pt.tsym) {
             		// There are cases where two parameterized types with type variable parameters appear equal

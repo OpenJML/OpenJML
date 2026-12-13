@@ -47,8 +47,8 @@ public class primTC extends TCBase {
                 //@ ghost \\real r = 0;
                 //@ ghost float k = a; // ERROR
                 //@ ghost double d = a; // ERROR
-                //@ set k = (float)a; // ERROR
-                //@ set d = (double)a; // ERROR
+                //@ set k = (float)a; // OK: explicit numeric cast (#1298)
+                //@ set d = (double)a; // OK
                 //@ set a = r; // ERROR
                 //@ ghost int j = a; // ERROR
                 //@ set j = (int)a; // OK
@@ -111,8 +111,6 @@ public class primTC extends TCBase {
 
             ,"/TEST.java:34: error: incompatible types: \\bigint cannot be converted to float", 25
             ,"/TEST.java:35: error: incompatible types: \\bigint cannot be converted to double", 26
-            ,"/TEST.java:36: error: A \\bigint may not be cast to a float", 24
-            ,"/TEST.java:37: error: A \\bigint may not be cast to a double", 25
             ,"/TEST.java:38: error: incompatible types: \\real cannot be converted to \\bigint", 17
             ,"/TEST.java:39: error: incompatible types: \\bigint cannot be converted to int", 23
             ,"/TEST.java:41: error: JML primitive types may not be compared to null", 17

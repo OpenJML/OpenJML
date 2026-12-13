@@ -4090,7 +4090,8 @@ public class Attr extends JCTree.Visitor {
                 !left.isErroneous() &&
                 !right.isErroneous()) {
             owntype = operator.type.getReturnType();
-            if ((result = jmlBinary(tree, operator, left, right)) != null) return; // OPENJML
+            Type jt = jmlBinary(tree, operator, left, right); // OPENJML
+            if (jt != null) { result = check(tree, jt, KindSelector.VAL, resultInfo); return; } // OPENJML -- cf Issue 1298: checked against the target
             int opc = operator.opcode;
             // If both arguments are constants, fold them.
             if (left.constValue() != null && right.constValue() != null) {
