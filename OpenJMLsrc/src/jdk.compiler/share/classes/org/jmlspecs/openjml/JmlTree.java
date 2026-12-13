@@ -1884,6 +1884,8 @@ public class JmlTree {
         public JCExpression expression;
         public List<JCExpression> argtypes;
         public MethodSymbol methodSymbol;
+        /** In a callable clause, every method the item names: all overloads for a name without a parameter list */
+        public List<MethodSymbol> methodSymbols = List.nil();
         
         /** The constructor for the AST node - but use the factory to get new nodes, not this */
         protected JmlMethodSig(int pos, JCExpression expr, List<JCExpression> argtypes) {

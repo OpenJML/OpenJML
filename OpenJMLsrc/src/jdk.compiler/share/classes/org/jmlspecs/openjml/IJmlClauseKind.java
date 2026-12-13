@@ -632,6 +632,7 @@ public abstract class IJmlClauseKind {
                 if (n == parser.names.asterisk) {
                     return parser.jmlF.at(initpos).JmlMethodSig(id, null);
                 }
+                tk = parser.token().kind; // a name may have several dots (#1277)
             }
         }
         ListBuffer<JCExpression> args = null;

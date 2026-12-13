@@ -731,6 +731,18 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Method frames with 2-D array ranges: havoc at calls, frame containment by row and column ranges (#1329)
+    @Test
+    public void gitbug1329() {
+        helpEscSimple();
+    }
+
+    // 2-D array ranges in frames with non-literal bounds translate to SMT (#1275)
+    @Test
+    public void gitbug1275() {
+        helpEscSimple();
+    }
+
     // Method axioms bind 'old' variables: String '+' in specs (#1276)
     @Test
     public void gitbug1276() {
@@ -863,6 +875,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // callable clauses: constructors, bare and qualified names, library defaults, inaccessible items (#1277)
+    @Test
+    public void gitbug1277() {
+        helpEscSimple();
+    }
+
     // A compound assignment to an outer field from an inner class does not null-check the enclosing instance (#1260)
     @Test
     public void gitbug1260() {
@@ -873,6 +891,18 @@ public class escfiles3 extends EscBaseFiles {
     @Test
     public void gitbug1268() {
         helpEscSimple();
+    }
+
+    // nullable_by_default inherited by local and anonymous classes (#1326)
+    @Test
+    public void gitbug1326() {
+        helpEscSimple();
+    }
+
+    // non_null_by_default inherited by local and anonymous classes under --nullable-by-default (#1326)
+    @Test
+    public void gitbug1326_nonnull() {
+        helpEscSimple("--nullable-by-default");
     }
 
     // X.this in an old state: frame clauses and \old (#1315)
