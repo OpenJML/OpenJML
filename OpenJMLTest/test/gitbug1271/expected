@@ -93,6 +93,7 @@ Feasibility check - before explicit assert statement : OK
 Feasibility check - at return statement : OK
 Feasibility check - at program exit : OK
 Feasibility check - before call : OK
+Feasibility check - end of axioms for getf(int) : OK
 Feasibility check - end of axioms for size() : OK
 Feasibility check - before call : OK
 Feasibility check - before call : OK

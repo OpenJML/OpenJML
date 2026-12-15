@@ -89,6 +89,7 @@ Feasibility check - after call : OK
 Feasibility check - at return statement : OK
 Feasibility check - at program exit : OK
 Feasibility check - before call : OK
+Feasibility check - end of axioms for _sumFirstNElements(int[],int) : OK
 Feasibility check - before call : OK
 Feasibility check - after call : OK
 Feasibility check - after call : OK
@@ -187,6 +188,7 @@ Feasibility check - after call : OK
 Feasibility check - at return statement : OK
 Feasibility check - at program exit : OK
 Feasibility check - before call : OK
+Feasibility check - end of axioms for _sumFirstNElements(int[],int) : OK
 Feasibility check - before call : OK
 Feasibility check - after call : OK
 Feasibility check - after call : OK
