@@ -969,6 +969,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			topHeapCount = 0;
 			currentHeap = new HeapInfo(0, null, null);
 			methodEnv.allHeaps.clear();
+			methodEnv.jumpHeaps.clear();
 			heapMethods.clear();
 			axiomsAdded.clear();
 		}
@@ -2309,6 +2310,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 * returning the argument
 	 */
 	protected <T extends JCStatement> T addStat(T stat) {
+		noteJump(stat);
 		if (currentStatements != null)
 			currentStatements.add(stat);
 		else if (classDefs != null)
@@ -2323,8 +2325,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 * statement added
 	 */
 	protected <T extends JCStatement> T addStat(ListBuffer<JCStatement> stats, T stat) {
+		noteJump(stat);
 		stats.add(stat);
 		return stat;
+	}
+
+	/** Records the current heap if 'stat' is a jump, possibly under an if (#1341) */
+	protected void noteJump(JCStatement stat) {
+		if (currentHeap != null && methodEnv != null && isJump(stat)) methodEnv.jumpHeaps.add(currentHeap);
+	}
+
+	protected static boolean isJump(JCStatement s) {
+		return s instanceof JCBreak || s instanceof JCContinue || s instanceof JCThrow || s instanceof JCReturn
+			|| (s instanceof JCIf i && (isJump(i.thenpart) || (i.elsepart != null && isJump(i.elsepart))));
 	}
 
     /**
@@ -9204,6 +9217,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			activeExceptions = savedActiveExceptions;
 			HeapInfo bodyEndHeap = currentHeap;
 			int bodyEndCount = topHeapCount;
+			methodEnv.jumpHeaps.add(bodyEndHeap); // falls through to the finally or past the catches
 
 			List<JCCatch> catchers = null;
 			if (that.catchers != null) {
@@ -9260,6 +9274,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					continuation = Continuation.CONTINUE;
 					JCBlock bl = convertBlock(catcher.getBlock());
 					addStat(bl);
+					methodEnv.jumpHeaps.add(currentHeap); // falls through to the finally or past the try
 
 					JCIdent nid = treeutils.makeIdent(sp, catcher.getParameter().sym);
 					treeutils.copyEndPosition(nid, catcher.getParameter());
@@ -11785,6 +11800,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             HeapInfo h = methodEnv.allHeaps.get(id);
             if (h != null) preds.add(h);
         }
+        // Every path arrives in the current heap: no jump left from another heap since startHeap
+        if (preds.stream().noneMatch(h -> h != currentHeap && methodEnv.jumpHeaps.contains(h))) return;
         int p = pos.getPreferredPosition();
         addStat(comment(pos, "Heap after a join", null));
         JCIdent endHeap = newTemp(treeutils.makeIdent(p, heapSym)); // the heap the path came from
@@ -14530,6 +14547,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 			if (exceptionDeclCall != null) {
 				exsuresStatsOuter.add(M.at(that).Throw(treeutils.makeIdent(that.pos, exceptionDeclCall.sym)));
+				methodEnv.jumpHeaps.add(currentHeap); // the call's exceptional exit
 			} else if (rac) {
 				Utils.debugOut().println("DID NOT EXPECT THIS"); // FIXME
 			}
@@ -29496,6 +29514,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
         /** We have the same Map for the whole method translation, but the content of the Map does change */
         public Map<Integer, HeapInfo> allHeaps = new HashMap<>();
+
+        /** Heaps a jump (or a fall-through into a try's finally or past its catches) left from; see joinHeaps */
+        public java.util.Set<HeapInfo> jumpHeaps = new java.util.HashSet<>();
         
         public MethodEnv popEnv() {
             // System.out.println("POPENV " + this.hashCode() + " TO " + previousEnv.hashCode());
