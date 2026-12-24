@@ -10880,20 +10880,21 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 
             } else {
                 //System.out.println("MJSR " + aa + " " + paramActuals_ );
-                // A non-null variable or field is non-null: convertJML drops the guard it adds for that (#1366)
-                if (!(treeutils.getSym(aa.indexed) instanceof VarSymbol vs && specs.isNonNull(vs))) checkNDR(aa, condition, arr);
+                // A null array denotes no locations, so it is not checked, nor are the indices against it (#1366)
+                JCExpression guard = treeutils.makeNotNull(aa.pos, arr);
+                if (condition != null) guard = treeutils.makeAndSimp(aa.pos, condition, guard);
                 if (aa.index == null) {
                     r = M.at(aa.index).JmlRange(null, null);
                 } else if (!(aa.index instanceof JmlRange rr)) {
                     var ind = convertJML(aa.index);
                     r = M.at(aa.index).JmlRange(ind,ind);
                     JCExpression ee = treeutils.makeArrayRangeCheckLo(ind);
-                    if (condition != null) ee = treeutils.makeImpliesSimp(ee, condition, ee);
+                    ee = treeutils.makeImpliesSimp(ee, guard, ee);
                     addJavaCheck(ind, ee, 
                             Label.POSSIBLY_NEGATIVEINDEX, Label.UNDEFINED_NEGATIVEINDEX,
                             "java.lang.ArrayIndexOutOfBoundsException");
                     ee = treeutils.makeArrayRangeCheckHi(ind,arr);
-                    if (condition != null) ee = treeutils.makeImpliesSimp(ee, condition, ee);
+                    ee = treeutils.makeImpliesSimp(ee, guard, ee);
                     addJavaCheck(ind, ee, 
                             Label.POSSIBLY_TOOLARGEINDEX, Label.UNDEFINED_TOOLARGEINDEX,
                             "java.lang.ArrayIndexOutOfBoundsException");
@@ -10902,15 +10903,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                             .JmlRange(
                                     rr.lo != null ? convertJML(rr.lo)
                                             : treeutils.makeZeroEquivalentLit(rr,BIGINT),
-                                            convertJML(rr.hi != null ? rr.hi : treeutils.makeLengthM1(e.pos(), arr)));
+                                            rr.hi != null ? convertJML(rr.hi)
+                                                    : convertJML(treeutils.makeLengthM1(e.pos(), arr), guard, false));
                     //System.out.println("CONVERTED RANGE " + aa.indexed + " " + arr + " " + r.lo + " " + r.hi);
                     JCExpression ee = treeutils.makeArrayRangeCheckLo(r.lo);
-                    if (condition != null) ee = treeutils.makeImpliesSimp(ee, condition, ee);
+                    ee = treeutils.makeImpliesSimp(ee, guard, ee);
                     addJavaCheck(r.lo, ee, 
                             Label.POSSIBLY_NEGATIVEINDEX, Label.UNDEFINED_NEGATIVEINDEX,
                             "java.lang.ArrayIndexOutOfBoundsException");
                     ee = treeutils.makeArrayRangeCheckHi(r.hi,arr);
-                    if (condition != null) ee = treeutils.makeImpliesSimp(ee, condition, ee);
+                    ee = treeutils.makeImpliesSimp(ee, guard, ee);
                     addJavaCheck(r.hi, ee, 
                             Label.POSSIBLY_TOOLARGEINDEX, Label.UNDEFINED_TOOLARGEINDEX,
                             "java.lang.ArrayIndexOutOfBoundsException");
@@ -19558,6 +19560,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 	
 	public void addArrayIndexChecks(DiagnosticPosition pos, JCExpression index, JCExpression indexed) {
+	    addArrayIndexChecks(pos, index, indexed, null);
+	}
+
+	/** As above, with the checks made only under guard, if it is not null */
+	public void addArrayIndexChecks(DiagnosticPosition pos, JCExpression index, JCExpression indexed, JCExpression guard) {
         index = addImplicitConversion(index, syms.intType, index);
         Number n = treeutils.integralLiteral(index);
         if (n != null && n.longValue() >= 0) {
@@ -19566,12 +19573,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         } else {
             JCExpression compare = treeutils.makeBinary(index.pos, JCTree.Tag.LE, treeutils.intleSymbol,
                     treeutils.makeIntLiteral(index.pos, 0), index);
+            if (guard != null) compare = treeutils.makeImpliesSimp(compare, guard, compare);
             addJavaCheck(pos, compare, Label.POSSIBLY_NEGATIVEINDEX, Label.UNDEFINED_NEGATIVEINDEX,
                     "java.lang.ArrayIndexOutOfBoundsException");
         }
         JCExpression length = treeutils.makeLength(indexed, indexed);
         JCExpression compare = treeutils.makeBinary(pos, JCTree.Tag.GT, treeutils.intgtSymbol, length,
                 index); // We use GT to preserve the textual order of the subexpressions
+        if (guard != null) compare = treeutils.makeImpliesSimp(compare, guard, compare);
         addJavaCheck(pos, compare, Label.POSSIBLY_TOOLARGEINDEX, Label.UNDEFINED_TOOLARGEINDEX,
                 "java.lang.ArrayIndexOutOfBoundsException");
 	}
@@ -25858,9 +25867,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     throw new JmlNotImplementedException(aa, "havoc pattern " + aa);
                 }
                 var arr = newTempIfNeeded(convertJML(aa.indexed));
-                checkNDR(aa, null, arr);
+                // A null array denotes no locations, so it is not checked, nor is the index against it (#1366)
                 var index = newTempIfNeeded(convertJML(aa.index));
-                addArrayIndexChecks(aa, index, arr);
+                addArrayIndexChecks(aa, index, arr, treeutils.makeNotNull(aa.pos, arr));
                 return new JmlBBArrayAccess(null, arr, index, aa.pos, aa.type);
                 //return M.at(aa.pos).Indexed(arr, index).setType(e.type);
             } else if (k == 1) {
@@ -25869,7 +25878,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     throw new JmlNotImplementedException(aa, "havoc pattern " + aa);
                 }
                 var arr = newTempIfNeeded(convertJML(aa.indexed));
-                checkNDR(aa, null, arr);
+                // A null array denotes no locations, so it is not checked (#1366)
                 var r = (JmlRange)aa.index;
                 var lo = r.lo == null ? null : newTempIfNeeded(convertJML(r.lo));
                 var hi = r.hi == null ? null : newTempIfNeeded(convertJML(r.hi));
@@ -25887,7 +25896,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     throw new JmlNotImplementedException(aa, "havoc pattern " + aa);
                 }
                 var arr = newTempIfNeeded(convertJML(aaa.indexed));
-                checkNDR(e, null, arr);
+                // A null array denotes no locations, so it is not checked (#1366)
                 var r = (JmlRange)aa.index;
                 var lo = r.lo == null ? null : newTempIfNeeded(convertJML(r.lo));
                 var hi = r.hi == null ? null : newTempIfNeeded(convertJML(r.hi));
@@ -28668,6 +28677,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			        //System.out.println("SMALLER IS NOT ARRAY RANGE " + smaller + " subsetof " + bigger);
 			        if (includeFreshTest) ft = freshTest(smaller, sr.receiver, targetEnv.allocCount);
 			        JCExpression ok = containsArray(smaller, targetEnv, isSmallerConverted, sr.receiver, sr.range, bigger);
+			        // A null array denotes no locations (#1366)
+			        if (!treeutils.isTrueLit(ok)) ok = treeutils.makeOrSimp(smaller, treeutils.makeEqNull(smaller.getPreferredPosition(), copy(sr.receiver)), ok);
 			        result = ft == null ? ok : treeutils.makeOrSimp(smaller, ft, ok);
 			    }
 			} else if (sr.receiver instanceof JmlStoreRef.ElementSet es) {
