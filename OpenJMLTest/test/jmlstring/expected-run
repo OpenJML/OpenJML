@@ -1,12 +1,104 @@
 OUT:
+JML undefined assertion - exception thrown
 java.lang.StringIndexOutOfBoundsException: index -1 is not in 0 .. 3 in call of get
+	at java.base/org.jmlspecs.lang.internal.string.exc(string.java:167)
+	at java.base/org.jmlspecs.lang.internal.string.get(string.java:47)
+	at TString.errors1(TString.java:7)
+	at TString.main(TString.java:149)
+JML undefined assertion - exception thrown
 java.lang.StringIndexOutOfBoundsException: index 4 is not in 0 .. 3 in call of get
+	at java.base/org.jmlspecs.lang.internal.string.exc(string.java:167)
+	at java.base/org.jmlspecs.lang.internal.string.get(string.java:47)
+	at TString.errors2(TString.java:16)
+	at TString.main(TString.java:150)
+JML undefined assertion - exception thrown
 java.lang.StringIndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:55)
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:52)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:213)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:210)
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:98)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:106)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:302)
+	at java.base/java.lang.String.checkIndex(String.java:4828)
+	at java.base/java.lang.StringLatin1.charAt(StringLatin1.java:46)
+	at java.base/java.lang.String.charAt(String.java:1555)
+	at java.base/org.jmlspecs.lang.internal.string.head(string.java:93)
+	at TString.errors9(TString.java:77)
+	at TString.main(TString.java:157)
+JML undefined assertion - exception thrown
 java.lang.StringIndexOutOfBoundsException: Range [1, 0) out of bounds for length 0
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:55)
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:52)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:213)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:210)
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:98)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckFromToIndex(Preconditions.java:112)
+	at java.base/jdk.internal.util.Preconditions.checkFromToIndex(Preconditions.java:349)
+	at java.base/java.lang.String.checkBoundsBeginEnd(String.java:4861)
+	at java.base/java.lang.String.substring(String.java:2830)
+	at java.base/java.lang.String.substring(String.java:2803)
+	at java.base/org.jmlspecs.lang.internal.string.tail(string.java:101)
+	at TString.errors9(TString.java:82)
+	at TString.main(TString.java:157)
+JML undefined assertion - exception thrown
 java.lang.StringIndexOutOfBoundsException: Range [0, -1) out of bounds for length 4
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:55)
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:52)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:213)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:210)
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:98)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckFromToIndex(Preconditions.java:112)
+	at java.base/jdk.internal.util.Preconditions.checkFromToIndex(Preconditions.java:349)
+	at java.base/java.lang.String.checkBoundsBeginEnd(String.java:4861)
+	at java.base/java.lang.String.substring(String.java:2830)
+	at java.base/org.jmlspecs.lang.internal.string.head(string.java:97)
+	at TString.errors9(TString.java:87)
+	at TString.main(TString.java:157)
+JML undefined assertion - exception thrown
 java.lang.StringIndexOutOfBoundsException: Range [0, 5) out of bounds for length 4
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:55)
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:52)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:213)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:210)
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:98)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckFromToIndex(Preconditions.java:112)
+	at java.base/jdk.internal.util.Preconditions.checkFromToIndex(Preconditions.java:349)
+	at java.base/java.lang.String.checkBoundsBeginEnd(String.java:4861)
+	at java.base/java.lang.String.substring(String.java:2830)
+	at java.base/org.jmlspecs.lang.internal.string.head(string.java:97)
+	at TString.errors9(TString.java:92)
+	at TString.main(TString.java:157)
+JML undefined assertion - exception thrown
 java.lang.StringIndexOutOfBoundsException: Range [-1, 4) out of bounds for length 4
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:55)
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:52)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:213)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:210)
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:98)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckFromToIndex(Preconditions.java:112)
+	at java.base/jdk.internal.util.Preconditions.checkFromToIndex(Preconditions.java:349)
+	at java.base/java.lang.String.checkBoundsBeginEnd(String.java:4861)
+	at java.base/java.lang.String.substring(String.java:2830)
+	at java.base/java.lang.String.substring(String.java:2803)
+	at java.base/org.jmlspecs.lang.internal.string.tail(string.java:105)
+	at TString.errors9(TString.java:97)
+	at TString.main(TString.java:157)
+JML undefined assertion - exception thrown
 java.lang.StringIndexOutOfBoundsException: Range [5, 4) out of bounds for length 4
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:55)
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:52)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:213)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:210)
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:98)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckFromToIndex(Preconditions.java:112)
+	at java.base/jdk.internal.util.Preconditions.checkFromToIndex(Preconditions.java:349)
+	at java.base/java.lang.String.checkBoundsBeginEnd(String.java:4861)
+	at java.base/java.lang.String.substring(String.java:2830)
+	at java.base/java.lang.String.substring(String.java:2803)
+	at java.base/org.jmlspecs.lang.internal.string.tail(string.java:105)
+	at TString.errors9(TString.java:102)
+	at TString.main(TString.java:157)
 END
 
 ERR:

@@ -1226,7 +1226,6 @@ public class racnew extends RacBase {
     }
     
     @Test public void testNonnullelement() {
-        expectedRACExit = 1;
         helpRacText("tt.TestJava",
                 """
                 package tt;
@@ -1256,8 +1255,10 @@ public class racnew extends RacBase {
                 ,"/tt/TestJava.java:17: JML assertion is false"
                 ,"/tt/TestJava.java:11: JML assertion is false"
                 ,"/tt/TestJava.java:13: JML Division by zero"
-                ,"Exception in thread \"main\" java.lang.ArithmeticException: / by zero"
+                ,"JML undefined assertion - exception thrown"
+                ,"java.lang.ArithmeticException: / by zero"
                 ,"\tat tt.TestJava.main(TestJava.java:13)"
+                ,"END"
                 );
     }
     
@@ -4167,7 +4168,6 @@ public class racnew extends RacBase {
     @Test
     public void testIsArrayN() {
         expectedExit = 0;
-        expectedRACExit = 1;
         helpRacText("tt.TestJava",
                 """
                 package tt;
@@ -4180,7 +4180,8 @@ public class racnew extends RacBase {
                 }
                 """
                 ,"/tt/TestJava.java:6: verify: JML actual argument may not be null"
-                ,"Exception in thread \"main\" java.lang.NullPointerException: Cannot invoke \"java.lang.Class.isArray()\" because \"<local4>\" is null"
+                ,"JML undefined assertion - exception thrown"
+                ,"java.lang.NullPointerException: Cannot invoke \"java.lang.Class.isArray()\" because \"<local4>\" is null"
                 ,"\tat tt.TestJava.main(TestJava.java:6)"
                 );
         
@@ -4233,17 +4234,33 @@ public class racnew extends RacBase {
                 }
                 """
                 ,"/tt/TestJava.java:8: verify: JML actual argument may not be null"
+                ,"JML undefined assertion - exception thrown"
                 ,"java.lang.NullPointerException: Cannot invoke \"Object.getClass()\" because \"<local7>\" is null"
+                ,"\tat tt.TestJava.main(TestJava.java:8)"
                 ,"/tt/TestJava.java:13: verify: JML actual argument may not be null"
+                ,"JML undefined assertion - exception thrown"
                 ,"java.lang.NullPointerException: Cannot invoke \"Object.getClass()\" because \"null\" is null"
+                ,"\tat tt.TestJava.main(TestJava.java:13)"
                 ,"/tt/TestJava.java:19: verify: JML actual argument has an illegal value"
+                ,"JML undefined assertion - exception thrown"
                 ,"java.lang.IllegalArgumentException: Calling \\elemtype on a value that is not an (or does not have) array type: java.lang.Integer"
+                ,"\tat java.base/org.jmlspecs.lang.internal.TYPE.getComponentType(TYPE.java:179)"
+                ,"\tat tt.TestJava.main(TestJava.java:19)"
                 ,"/tt/TestJava.java:25: verify: JML actual argument has an illegal value"
+                ,"JML undefined assertion - exception thrown"
                 ,"java.lang.IllegalArgumentException: Calling \\elemtype on a value that is not an (or does not have) array type: int"
+                ,"\tat java.base/org.jmlspecs.lang.internal.TYPE.getComponentType(TYPE.java:179)"
+                ,"\tat tt.TestJava.main(TestJava.java:25)"
                 ,"/tt/TestJava.java:30: verify: JML actual argument has an illegal value"
+                ,"JML undefined assertion - exception thrown"
                 ,"java.lang.IllegalArgumentException: Calling \\elemtype on a value that is not an (or does not have) array type: java.lang.Integer"
+                ,"\tat java.base/org.jmlspecs.lang.internal.TYPE.getComponentType(TYPE.java:179)"
+                ,"\tat tt.TestJava.main(TestJava.java:30)"
                 ,"/tt/TestJava.java:35: verify: JML actual argument has an illegal value"
+                ,"JML undefined assertion - exception thrown"
                 ,"java.lang.IllegalArgumentException: Calling \\elemtype on a value that is not an (or does not have) array type: int"
+                ,"\tat java.base/org.jmlspecs.lang.internal.TYPE.getComponentType(TYPE.java:179)"
+                ,"\tat tt.TestJava.main(TestJava.java:35)"
                 );
     }
 
