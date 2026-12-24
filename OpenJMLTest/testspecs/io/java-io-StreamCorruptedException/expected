@@ -6,11 +6,11 @@ Starting proof of TestStreamCorruptedException.construct_noargs() with prover !!
 Feasibility check - at implicit return : OK
 Completed proof of TestStreamCorruptedException.construct_noargs() with prover !!!! - no warnings
 Starting proof of TestStreamCorruptedException.wrong_construct_String() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StreamCorruptedException/TestStreamCorruptedException.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e0.getMessage() != "m";
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StreamCorruptedException/TestStreamCorruptedException.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e0.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StreamCorruptedException/TestStreamCorruptedException.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+        //@ check e0.getMessage() != "m";
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StreamCorruptedException/TestStreamCorruptedException.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
