@@ -10554,17 +10554,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 for (VarSymbol vsym : exlist) {
                     out.add(M.at(item).Select(fa.selected, vsym));
                 }
-            } else if (item instanceof JCFieldAccess) {
-               JCFieldAccess fa = (JCFieldAccess) item;
-               if (utils.isJMLStatic(fa.sym)) { // an instance model field of an interface has javac's STATIC flag (#1347)
-                   expandModelField(fa, out, fa.sym.owner.type); // FIXME - the base should be the type that is seeing the symbol, but should include the sysmbol
-               } else {
-                // FIXME - what class declaration to use here?
-                   //System.out.println("  EXPANDING " + fa + " " + base);
-                   expandModelField(fa, out, base); // FIXME - should probably use the receiver type
-                   //System.out.println("  EXPANDED " + item + " NOW " + out);
-               }
             } else {
+                // The data group of a field is expanded, by its own receiver, in makeJmlStoreRef (#1373)
                 out.add(item);
             }
 	    }
@@ -10588,89 +10579,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 		return newlist.toList();
 	}
-
-//	protected List<JCExpression> expandModelFields(List<JCExpression> list, Type refClass) {
-//		ListBuffer<JCExpression> out = new ListBuffer<>();
-//		for (JCExpression e : list) {
-//			out.add(e);
-//			if (!(e instanceof JCFieldAccess) || isDataGroup(e.type)) {
-//				// do nothing more
-//			} else {
-//				expandModelField((JCFieldAccess) e, out, refClass);
-//			}
-//		}
-//		return out.toList();
-//	}
-
-	// Add all fields that from the vantage point of refClass are "in" (perhaps
-	// recursively) the model field e.
-	// FIXME - this only finds datagroup members that are in parent types of
-	// refClass and subtypes of e.selected.type
-    protected void expandModelField(JCFieldAccess e, ListBuffer<JCExpression> out, Type refClass) {
-        for (Type t : parents(refClass, false)) {
-            //System.out.println("    TYPE " + refClass + " " + t + " " + t.tsym + " " + e + " " + e.selected.type);
-            if (true || jmltypes.isSubtype(t, e.selected.type) || jmltypes.isSubtype(e.selected.type, t)) {
-                var scope = t.tsym.members();
-                if (scope == null) {
-                    out.add(e);
-                } else for (Symbol s : scope.getSymbols()) {
-                    //System.out.println("       SYM " + s + " IN? " + e.sym);
-                    if (s instanceof VarSymbol && isContainedIn(s, e.sym)) {
-                        JCFieldAccess fa = M.Select(e.selected, s.name);
-                        fa.sym = s;
-                        fa.type = s.type;
-                        fa.pos = e.pos;
-                        out.add(fa);
-                    }
-                    if (s instanceof VarSymbol vs) {
-                        JmlSpecs.FieldSpecs fs = specs.getAttrSpecs(vs);
-                        if (fs != null) {
-                            for (var cl : fs.list) {
-                                if (cl instanceof JmlTypeClauseMaps m) {
-                                    for (JmlGroupName g : m.list) {
-                                        //System.out.println("       CHECKING " + g + " " + e.sym + " " + m);
-                                        if (isContainedIn(g.sym, e.sym)) {
-                                            //System.out.println("       ADDING " + g.sym + " " + e.sym + " " + m.expression);
-                                            out.addAll(m.expressions);
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-//    protected ListBuffer<JCExpression> expandModelField(VarSymbol v, Type refClass) {
-//        var out = new ListBuffer<JCExpression>();
-//        for (Type t : parents(refClass, false)) {
-//            if (jmltypes.isSubtype(t, v.owner.type)) {
-//                for (Symbol s : t.tsym.getEnclosedElements()) {
-//                    if (s instanceof VarSymbol vs) {
-//                        JmlSpecs.FieldSpecs fs = specs.getAttrSpecs(vs);
-//                        if (fs != null) for (var cl : fs.list) {
-//                            if (cl instanceof JmlTypeClauseIn in && isContainedIn(vs, v)) {
-//                                JCIdent id = M.at(in).Ident(s);
-//                                out.add(id);
-//                            }
-//                            if (cl instanceof JmlTypeClauseMaps m) {
-//                                for (JmlGroupName g : m.list) {
-//                                    if (isContainedIn(g.sym, v)) {
-//                                        out.add(m.expression);
-//                                        break;
-//                                    }
-//                                }
-//                            }
-//                        }
-//                    }
-//                }
-//            }
-//        }
-//        return out;
-//    }
 
 	Type locsetType = JmlPrimitiveTypes.locsetTypeKind.getType(context);
 	
@@ -10803,7 +10711,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     protected java.util.List<JCExpression> mappedInto(ClassSymbol rootClass, VarSymbol modelField) {
         var result = new java.util.ArrayList<JCExpression>();
         for (Type t : parents(rootClass.type, false)) {
-            if (!jmltypes.isSubtype(t, modelField.owner.type)) continue;
+            if (!jmltypes.isSubtype(jmltypes.erasure(t), jmltypes.erasure(modelField.owner.type))) continue;
             for (Symbol s : t.tsym.getEnclosedElements()) {
                 if (!(s instanceof VarSymbol vs)) continue;
                 JmlSpecs.FieldSpecs fs = specs.getAttrSpecs(vs);
@@ -10965,7 +10873,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     sr.setType(LOCSET);
                     //System.out.println("JSR-FA " + sel + " " + cc + " " + eold + " " + sr + " " + sr.receiver + " " + sr.field);
                     list.add(sr);
-                    if (expand && fa.selected.type.tsym instanceof ClassSymbol ccsym) {
+                    if (expand && jmltypes.skipTypeVars(fa.selected.type, false).tsym instanceof ClassSymbol ccsym) {
                         list.addAll(collectModelFieldContents(fa,ccsym, sr.receiver, v)); // Does not include itself
                     }
                     //System.out.println("MJSR-C "  + e + " : " + list);
@@ -11123,7 +11031,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     //System.out.println("FASR " + fa + " " + isStatic + " " + fa.sym.owner);
                     sr = M.at(e.pos).JmlStoreRef(false, null, null, isStatic ? null : fa.selected, null, v, e);
                     list.add(sr);
-                    if (expand && fa.selected.type.tsym instanceof ClassSymbol ccsym) {
+                    if (expand && jmltypes.skipTypeVars(fa.selected.type, false).tsym instanceof ClassSymbol ccsym) {
                         list.addAll(collectModelFieldContents(fa,ccsym, sr.receiver, v)); // Does not include itself
                     }
                     Utils.debugOut().println("MJSR-C " + fa.selected.type.tsym + " " + e + " : " + list);
@@ -29296,8 +29204,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 }
 
 			} else {
-				//System.out.println("   SEARCHING " + t + " " + jmltypes.isSubtype(t, modelField.owner.type));
-				if (jmltypes.isSubtype(t, modelField.owner.type)) {
+				if (jmltypes.isSubtype(jmltypes.erasure(t), jmltypes.erasure(modelField.owner.type))) {
 					for (Symbol s : t.tsym.getEnclosedElements()) {
 						//System.out.println("   SYMBOL " + t + " " + s + " " + s.getClass());
 						if (s instanceof VarSymbol vs) {
