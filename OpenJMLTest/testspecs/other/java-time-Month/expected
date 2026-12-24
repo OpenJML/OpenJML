@@ -52,11 +52,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Month/TestMonth.java:74: ver
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Month/TestMonth.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_lengths
         //@ check !(Month.FEBRUARY.minLength() == 28 && Month.FEBRUARY.maxLength() == 29);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Month/TestMonth.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_lengths
-        //@ check !(Month.MARCH.firstDayOfYear(false) == 60 && Month.MARCH.firstDayOfYear(true) == 61);
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Month/TestMonth.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_lengths
         //@ check Month.DECEMBER.firstDayOfYear(true) != 336;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Month/TestMonth.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_lengths
+        //@ check !(Month.MARCH.firstDayOfYear(false) == 60 && Month.MARCH.firstDayOfYear(true) == 61);
             ^
 Completed proof of TestMonth.wrong_lengths() with prover !!!! - with warnings
 Completed proving methods in TestMonth

@@ -39,11 +39,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-VirtualMachineError/TestVirtu
                 ^
 Completed proof of TestVirtualMachineError.WrongSub.WrongSub(@Nullable String,@Nullable Throwable) with prover !!!! - with warnings
 Starting proof of TestVirtualMachineError.WrongSub.WrongSub(@Nullable Throwable) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-VirtualMachineError/TestVirtualMachineError.java:64: verify: The prover cannot establish an assertion (Assert) in method WrongSub
-            //@ check this.getCause() != cause;
-                ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-VirtualMachineError/TestVirtualMachineError.java:63: verify: The prover cannot establish an assertion (Assert) in method WrongSub
             //@ check !((this.getMessage() == null) == (cause == null));
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-VirtualMachineError/TestVirtualMachineError.java:64: verify: The prover cannot establish an assertion (Assert) in method WrongSub
+            //@ check this.getCause() != cause;
                 ^
 Completed proof of TestVirtualMachineError.WrongSub.WrongSub(@Nullable Throwable) with prover !!!! - with warnings
 Completed proving methods in TestVirtualMachineError.WrongSub

@@ -49,11 +49,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
         //@ check b.equals(MathContext.DECIMAL32);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
-        //@ check a.hashCode() != MathContext.DECIMAL32.hashCode();
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
         //@ check !(!a.equals("precision=7"));
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check a.hashCode() != MathContext.DECIMAL32.hashCode();
             ^
 Completed proof of TestMathContext.wrong_equality() with prover !!!! - with warnings
 Completed proving methods in TestMathContext

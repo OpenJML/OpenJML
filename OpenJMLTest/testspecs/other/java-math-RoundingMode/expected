@@ -37,11 +37,11 @@ Starting proof of TestRoundingMode.wrong_enumMethods() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_enumMethods
         //@ check m == RoundingMode.HALF_UP;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_enumMethods
-        //@ check !(v.length == 8 && v[5] == m);
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_enumMethods
         //@ check m.ordinal() != 5;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_enumMethods
+        //@ check !(v.length == 8 && v[5] == m);
             ^
 Completed proof of TestRoundingMode.wrong_enumMethods() with prover !!!! - with warnings
 Completed proving methods in TestRoundingMode
