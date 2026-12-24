@@ -88,9 +88,10 @@ $SPECS/org/jmlspecs/lang/internal/real.jml:25: verify: Precondition conjunct is 
                                                                ^
 Completed proof of Tcasts.m9() with prover !!!! - with warnings
 Starting proof of Tcasts.m10() with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of Tcasts.m10() with prover !!!! - no warnings
+test/jmlreal/Tcasts.java:58: verify: The prover cannot establish an assertion (UndefinedNonFinite) in method m10
+      //@ ghost \real z = (\real)Double.POSITIVE_INFINITY;
+                          ^
+Completed proof of Tcasts.m10() with prover !!!! - with warnings
 Starting proof of Tcasts.m11() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
@@ -223,4 +224,4 @@ $SPECS/org/jmlspecs/lang/internal/real.jml:52: verify: Precondition conjunct is 
                  ^
 Completed proof of Treal.errors() with prover !!!! - with warnings
 Completed proving methods in Treal
-33 verification failures
+34 verification failures
