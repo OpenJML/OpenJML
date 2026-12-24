@@ -8220,12 +8220,35 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            newSwitch.hasUnconditionalPattern = that.hasUnconditionalPattern;
 	            newSwitch.patternSwitch = that.patternSwitch;
 	            newSwitch.wasEnumSelector = that.wasEnumSelector;
+	            if (rac && !that.patternSwitch && newSwitch.cases.stream().flatMap(c -> c.labels.stream())
+	                    .noneMatch(l -> l instanceof JCDefaultCaseLabel)) {
+	                // An exhaustive enum switch statement gets no implicit default from Lower, as the
+	                // expression did: add javac's, so the result is definitely assigned (#1343)
+	                newSwitch.cases = newSwitch.cases.append(M.at(that).Case(JCCase.STATEMENT,
+	                        List.of(M.at(that).DefaultCaseLabel()), null, List.of(matchExceptionThrow(that)), null));
+	            }
 	            addStat(newSwitch);
 	            result = eresult = currentEnv.yieldIdent;
 	        }
 	    } finally {
 	        currentEnv = currentEnv.popEnv();
 	    }
+	}
+
+	/** Makes 'throw new MatchException(null, null);', as javac's Lower does for an exhaustive switch */
+	protected JCStatement matchExceptionThrow(DiagnosticPosition p) {
+	    Type ex = syms.matchExceptionType;
+	    JCNewClass nc = M.at(p).NewClass(null, null, M.at(p).Type(ex).setType(ex),
+	            List.of(treeutils.makeNullLiteral(p.getPreferredPosition()), treeutils.makeNullLiteral(p.getPreferredPosition())), null);
+	    nc.setType(ex);
+	    for (Symbol c : ex.tsym.getEnclosedElements()) {
+	        if (c.isConstructor() && ((MethodSymbol) c).getParameters().size() == 2) {
+	            nc.constructor = c;
+	            nc.constructorType = c.type;
+	            break;
+	        }
+	    }
+	    return M.at(p).Throw(nc);
 	}
 
 	protected static boolean hasNullCase(List<JCCase> cases) {
@@ -9790,6 +9813,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             e = addImplicitConversion(that, currentEnv.yieldIdent.type, e);
             addStat(treeutils.makeAssignStat(that.pos, copy(currentEnv.yieldIdent), e)); // FIXME - what if yield not at end of block
             if (esc) addStat(M.at(that.pos).Break(null));  // FIXME _ what if the yield is inside a loop inside a switch
+            if (rac) {
+                // The switch expression became a switch statement: leave it, not fall through (#1343)
+                JCBreak br = M.at(that.pos).Break(null);
+                br.target = treeMap.get(that.target);
+                addStat(br);
+            }
 	        //}
 	    } else {
 	        // This error should always have been caught by JmlAttr
@@ -26684,10 +26713,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							long flags = that.mods.flags & Flags.STATIC;
 
 							// Create a initializer block
-							if (nn != null)
+							// RAC checks the field after the assignment, so the initializer is evaluated, and its
+							// tree used, once: a lambda used twice is emitted twice (#1339)
+							if (nn != null && rac && !(nn instanceof JCLiteral))
+								nn = treeutils.makeNeqObject(that.pos, treeutils.makeIdent(that.pos, stat.sym), treeutils.nullLit);
+							if (nn != null && !rac)
 								addAssert(that, Label.POSSIBLY_NULL_INITIALIZATION, nn, that.name);
 							// init is null when it could not be translated: the field keeps its default (#1203)
 							if (init != null) addStat(treeutils.makeAssignStat(that.pos, treeutils.makeIdent(that.pos, stat.sym), init));
+							if (nn != null && rac)
+								addAssert(that, Label.POSSIBLY_NULL_INITIALIZATION, nn, that.name);
 							if (esc && !utils.isJavaOrJmlPrimitiveType(that.type)) {
 								addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeDynamicTypeInEquality(that,
 										treeutils.makeIdent(that.pos, that.sym), that.type));

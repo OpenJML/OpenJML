@@ -251,4 +251,108 @@ public class racLambda extends RacBase {
                 ,"END"
                 );
     }
+
+    @Test
+    public void testFieldInitializer() {
+        // a lambda initializing a non-null field is emitted once (#1339); null initialization is still reported
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                import java.util.function.IntSupplier;
+                public class TestJava {
+                  static Runnable R = () -> { //@ assert false;
+                    System.out.println("static field"); };
+                  int k = 3;
+                  IntSupplier s = () -> { //@ assert k == 1;
+                    return k; };
+                  static Object N = nul();
+                  static /*@ nullable */ Object nul() { return null; }
+                  public static void main(String... args) {
+                    R.run();
+                    System.out.println(new TestJava().s.getAsInt());
+                  }
+                }
+                """
+                // the reports for N are as before #1339
+                ,"/tt/TestJava.java:9: JML non-null field is null"
+                ,"/tt/TestJava.java:9: JML null initialization of non_null variable N"
+                ,"/tt/TestJava.java:9: JML static initialization may be incorrect: non-null static field has null value: N"
+                ,"/tt/TestJava.java:4: JML assertion is false"
+                ,"static field"
+                ,"/tt/TestJava.java:7: JML assertion is false"
+                ,"3"
+                ,"/tt/TestJava.java:9: JML non-null field is null"
+                );
+    }
+
+    @Test
+    public void testStatementKinds() {
+        // assume, check, show, ghost declarations and set, and choose behave as in a method body
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  //@ ghost static int g;
+                  public static void main(String... args) {
+                    Runnable r = () -> {
+                      int x = args.length;
+                      //@ assume x > 3;
+                      //@ check x > 4;
+                      //@ show x;
+                      //@ choose { x == 0 -> set g = 1; or x != 0 -> set g = 2; }
+                      //@ assert g == 1;
+                      //@ assert g == 2;
+                      System.out.println("done " + x);
+                    };
+                    r.run();
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:7: JML assumption is false"
+                ,"/tt/TestJava.java:8: JML assertion is false"
+                ,"LABEL JMLSHOW_1 = 0"
+                ,"/tt/TestJava.java:12: JML assertion is false"
+                ,"done 0"
+                );
+    }
+
+    @Test
+    public void testCaptures() {
+        // lambdas capturing an enhanced-for variable, a loop-body local and a static-initializer local
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                import java.util.*;
+                public class TestJava {
+                  static /*@ nullable */ Runnable sr;
+                  static { int z = 2; sr = () -> { //@ assert z == 3;
+                     System.out.println("static block " + z); }; }
+                  public static void main(String... args) {
+                    List<Runnable> rs = new ArrayList<>();
+                    for (String s : List.of("a", "bb")) {
+                      rs.add(() -> { //@ assert s.length() == 1;
+                         System.out.println("for " + s); });
+                    }
+                    int[] arr = {1, 2};
+                    //@ maintaining 0 <= i && i <= 2;
+                    for (int i = 0; i < 2; i++) {
+                      int v = arr[i];
+                      rs.add(() -> { //@ assert v > 1;
+                         System.out.println("v " + v); });
+                    }
+                    for (Runnable r : rs) r.run();
+                    sr.run();
+                  }
+                }
+                """
+                ,"for a"
+                ,"/tt/TestJava.java:10: JML assertion is false"
+                ,"for bb"
+                ,"/tt/TestJava.java:17: JML assertion is false"
+                ,"v 1"
+                ,"v 2"
+                ,"/tt/TestJava.java:5: JML assertion is false"
+                ,"static block 2"
+                );
+    }
 }
