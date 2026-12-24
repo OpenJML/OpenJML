@@ -935,4 +935,16 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug505() {
         helpEscSimple("--trace");
     }
+
+    // Calendar.set(y,m,d...), Collections.sort and Matcher.replaceAll/replaceFirst are not pure (#1330)
+    @Test
+    public void gitbug1330() {
+        helpEscSimple();
+    }
+
+    // One Assignable violation at a call to a multi-case callee is reported once (#1365)
+    @Test
+    public void gitbug1365() {
+        helpEscSimple();
+    }
 }
