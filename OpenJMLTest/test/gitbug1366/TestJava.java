@@ -2,7 +2,7 @@
 // knows that the non-null field arr is non-null
 public class TestJava {
     //@ public model \datagroup objectState;
-    /*@ spec_public */ private Object[] arr = new Object[10];
+    /*@ spec_public nullable */ private Object[] arr = new Object[10]; // nullable elements (#1372)
     //@ maps arr[*] \into objectState;
 
     //@ assignable objectState;
