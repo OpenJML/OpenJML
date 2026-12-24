@@ -905,6 +905,19 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--nullable-by-default");
     }
 
+    // A no- prefix on an option property is an error (#1331)
+    @Test
+    public void gitbug1331() {
+        expectedExit = 2;
+        helpEscSimple("--nullable-by-default", "--properties", "test/gitbug1331/no.properties");
+    }
+
+    // An option property set to false turns the option off (#1331)
+    @Test
+    public void gitbug1331_false() {
+        helpEscSimple("--nullable-by-default", "--properties", "test/gitbug1331_false/false.properties");
+    }
+
     // X.this in an old state: frame clauses and \old (#1315)
     @Test
     public void gitbug1315() {

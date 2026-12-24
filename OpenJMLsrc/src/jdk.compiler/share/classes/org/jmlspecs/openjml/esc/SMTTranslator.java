@@ -1299,7 +1299,7 @@ public class SMTTranslator extends JmlTreeScanner {
         
         if (!functionSymbols.isEmpty()){
             List<IExpr> dargs = new LinkedList<IExpr>();
-            dargs.addAll(functionSymbols);
+            dargs.addAll(functionSymbols.values());
             dargs.add(nullSym);
             IExpr f = F.fcn(distinctSym, dargs);
             commands.add(new C_assert(f));
@@ -4150,19 +4150,21 @@ public class SMTTranslator extends JmlTreeScanner {
     public void visitReference(JCTree.JCMemberReference that) {
         String s = makeBarEnclosedString(that);
         ISymbol sym = F.symbol(s);
-        functionSymbols.add(sym);
+        functionSymbols.putIfAbsent(sym.value(), sym);
         addConstant(sym, refSort, that);
         result = sym;
     }
     
-    // Insertion order, so that the distinct assertion is the same in every run (#1238)
-    Set<ISymbol> functionSymbols = new LinkedHashSet<ISymbol>();
+    // Insertion order, so that the distinct assertion is the same in every run (#1238). Keyed by name: a
+    // reference translated twice gives two ISymbols, which jSMTLIB compares by identity, and a name listed
+    // twice in the distinct assertion makes the assumptions inconsistent.
+    Map<String,ISymbol> functionSymbols = new LinkedHashMap<>();
     
     @Override 
     public void visitLambda(JCTree.JCLambda that) {
         String s = makeBarEnclosedString(that);
         ISymbol sym = F.symbol(s);
-        functionSymbols.add(sym);
+        functionSymbols.putIfAbsent(sym.value(), sym);
         addConstant(sym, refSort, that);
 //        if (addConstant(sym, refSort, that)) {
 //            IExpr e = F.fcn(distinctSym, sym, nullSym);
