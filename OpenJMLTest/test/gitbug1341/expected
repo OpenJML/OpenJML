@@ -1,0 +1,72 @@
+Proving methods in R
+Starting proof of R.R() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.R() with prover !!!! - no warnings
+Starting proof of R.earlyReturn() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.earlyReturn() with prover !!!! - no warnings
+Starting proof of R.earlyReturnBoolean(boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.earlyReturnBoolean(boolean) with prover !!!! - no warnings
+Starting proof of R.earlyThrow(boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.earlyThrow(boolean) with prover !!!! - no warnings
+Starting proof of R.returnAfterChange(boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.returnAfterChange(boolean) with prover !!!! - no warnings
+Starting proof of R.stillWrong(boolean) with prover !!!!
+test/gitbug1341/R.java:42: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1341/R.java:41:) in method stillWrong
+    public void stillWrong(boolean b) {
+                ^
+test/gitbug1341/R.java:41: verify: Associated declaration: test/gitbug1341/R.java:42:
+    //@ ensures \forall int i; 0 <= i < list.size(); list.get(i) == null; // ERROR: the invariant says the opposite
+        ^
+Completed proof of R.stillWrong(boolean) with prover !!!! - with warnings
+Starting proof of R.unchangedOnReturn(boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.unchangedOnReturn(boolean) with prover !!!! - no warnings
+Starting proof of R.changedOnFallThrough(boolean) with prover !!!!
+test/gitbug1341/R.java:57: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1341/R.java:56:) in method changedOnFallThrough
+    public void changedOnFallThrough(boolean b) {
+                ^
+test/gitbug1341/R.java:56: verify: Associated declaration: test/gitbug1341/R.java:57:
+    //@ ensures getPos() == \old(getPos()); // ERROR: pos changes when !b
+        ^
+Completed proof of R.changedOnFallThrough(boolean) with prover !!!! - with warnings
+Starting proof of R.labeledBreak(boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.labeledBreak(boolean) with prover !!!! - no warnings
+Starting proof of R.tryCatch(boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.tryCatch(boolean) with prover !!!! - no warnings
+Starting proof of R.tryFinally(boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.tryFinally(boolean) with prover !!!! - no warnings
+Starting proof of R.catchValue(boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.catchValue(boolean) with prover !!!! - no warnings
+Starting proof of R.catchValueWrong(boolean) with prover !!!!
+test/gitbug1341/R.java:114: verify: The prover cannot establish an assertion (Assert) in method catchValueWrong
+            //@ assert \forall int i; i == 0; getPos() == p0 + 2; // ERROR: the exception leaves after one increment
+                ^
+Completed proof of R.catchValueWrong(boolean) with prover !!!! - with warnings
+Starting proof of R.atSeven() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.atSeven() with prover !!!! - no warnings
+Starting proof of R.getPos() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.getPos() with prover !!!! - no warnings
+Completed proving methods in R
+5 verification failures

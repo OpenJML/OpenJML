@@ -997,6 +997,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			topHeapCount = 0;
 			currentHeap = new HeapInfo(0, null, null);
 			methodEnv.allHeaps.clear();
+			methodEnv.jumpHeaps.clear();
 			heapMethods.clear();
 			axiomsAdded.clear();
 		}
@@ -1418,6 +1419,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             activeExceptions = bodyActiveExceptions;
             addStat(comment(methodDecl, "Method Body", null));
             List<JCExpression> entryHeldLocks = heldLocks;
+            HeapInfo bodyStartHeap = currentHeap;
+            int bodyStartHeapCount = topHeapCount;
 
 			if (methodDecl.body != null) {
 				continuation = Continuation.CONTINUE;
@@ -1511,6 +1514,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			popMapSymbols(savedMapSymbols);
 			//boolean markedForNoPost = (pmethodDecl.mods.flags & Flags.AUXILIARY) != 0;
             //System.out.println("AUX " + methodDecl.sym + " " + markedForNoPost + " " + continuation);
+			pushBlock(outerFinalizeStats);
+			joinHeaps(methodDecl, bodyStartHeap, bodyStartHeapCount, topHeapCount);
+			popBlock();
 			outerFinalizeStats.add(comment(methodDecl, "Check Invariants", null));
 			if (!isRefiningBranch && continuation == Continuation.CONTINUE)
 				addPostConditions(outerFinalizeStats);
@@ -2332,6 +2338,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 * returning the argument
 	 */
 	protected <T extends JCStatement> T addStat(T stat) {
+		noteJump(stat);
 		if (currentStatements != null)
 			currentStatements.add(stat);
 		else if (classDefs != null)
@@ -2346,8 +2353,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 * statement added
 	 */
 	protected <T extends JCStatement> T addStat(ListBuffer<JCStatement> stats, T stat) {
+		noteJump(stat);
 		stats.add(stat);
 		return stat;
+	}
+
+	/** Records the current heap if 'stat' is a jump, possibly under an if (#1341) */
+	protected void noteJump(JCStatement stat) {
+		if (currentHeap != null && methodEnv != null && isJump(stat)) methodEnv.jumpHeaps.add(currentHeap);
+	}
+
+	protected static boolean isJump(JCStatement s) {
+		return s instanceof JCBreak || s instanceof JCContinue || s instanceof JCThrow || s instanceof JCReturn
+			|| (s instanceof JCIf i && (isJump(i.thenpart) || (i.elsepart != null && isJump(i.elsepart))));
 	}
 
     /**
@@ -7904,6 +7922,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									// the targets of break and continue statements
 
 		JCBlock block;
+		HeapInfo labelStartHeap = currentHeap;
+		int labelStartCount = topHeapCount;
 		try {
 			boolean isLoop = that.body instanceof IJmlLoop;
 			block = convertIntoBlock(that, that.body);
@@ -7926,7 +7946,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			stat.body = block;
 			result = addStat(stat);
 			// A break that exits the labeled statement makes the code after it reachable (#1058)
-			if (hasBreakTo(that.body, that)) continuation = Continuation.CONTINUE;
+			if (hasBreakTo(that.body, that)) {
+				continuation = Continuation.CONTINUE;
+				joinHeaps(that, labelStartHeap, labelStartCount, topHeapCount); // a break may leave from any heap (#1341)
+			}
 		} finally {
 			treeMap.remove(that); // Remove the statement because we are leaving the scope of the label
 		}
@@ -9249,14 +9272,17 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 
 		try {
-		    // FIXME - need to track heap states. There are oodles of execution paths.
-
 			if (that.resources != null && !that.resources.isEmpty())
 				transformTryWithResources(that);
 			addStat(comment(that, "try ...", null)); // Don't need to trace the try keyword
+			HeapInfo tryStartHeap = currentHeap;
+			int tryStartCount = topHeapCount;
 			activeExceptions = bodyActiveExceptions;
 			JCBlock body = convertBlock(that.body);
 			activeExceptions = savedActiveExceptions;
+			HeapInfo bodyEndHeap = currentHeap;
+			int bodyEndCount = topHeapCount;
+			methodEnv.jumpHeaps.add(bodyEndHeap); // falls through to the finally or past the catches
 
 			List<JCCatch> catchers = null;
 			if (that.catchers != null) {
@@ -9266,6 +9292,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					int sp = catcher.getParameter().getStartPosition();
 					ListBuffer<JCStatement> check = pushBlock();
 					addStat(comment(catcher.getParameter(), "catch (" + catcher.param + ") ...", null));
+					// An exception reaches the catch block from any heap of the try body (#1341)
+					resetState(bodyEndHeap);
+					joinHeaps(catcher, tryStartHeap, tryStartCount, bodyEndCount);
 
 					JCIdent id = treeutils.makeIdent(catcher.param, catcher.param.sym);
 
@@ -9310,6 +9339,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					continuation = Continuation.CONTINUE;
 					JCBlock bl = convertBlock(catcher.getBlock());
 					addStat(bl);
+					methodEnv.jumpHeaps.add(currentHeap); // falls through to the finally or past the try
 
 					JCIdent nid = treeutils.makeIdent(sp, catcher.getParameter().sym);
 					treeutils.copyEndPosition(nid, catcher.getParameter());
@@ -9331,17 +9361,30 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			JCBlock finalizer;
 			var finallyCheck = that.finalizer == null ? new ListBuffer<JCStatement>()
 					: feasibilityCheckAhead(that.finalizer, Strings.feas_finally, "at beginning of finally block");
+			// The finally block, and with none the code after the try statement, is reached from any heap of
+			// the try statement (#1341)
+			ListBuffer<JCStatement> joinStats = new ListBuffer<>();
+			if (that.finalizer != null) {
+				pushBlock(joinStats);
+				try {
+					joinHeaps(that.finalizer, tryStartHeap, tryStartCount, topHeapCount);
+				} finally {
+					popBlock();
+				}
+			}
 			try {
 				finalizer = convertBlock(that.finalizer);
 			} finally {
 				if (that.finalizer != null) finalizerStack.pop();
 			}
+			prepend(joinStats, finalizer);
 			prepend(finallyCheck, finalizer);
 			List<JCTree> newResources = copy(that.resources);
 			// FIXME - no checks implemented on the resources
 			JCTry st = M.at(that).Try(newResources, body, catchers, finalizer);
 			st.setType(that.type);
 			result = addStat(st);
+			if (finalizer == null) joinHeaps(that, tryStartHeap, tryStartCount, topHeapCount);
 			return;
 		} finally {
 			activeExceptions = savedActiveExceptions;
@@ -11853,6 +11896,32 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		clearInvariants(); // FIXME - is this needed for rac?
 	}
     
+    /** At a point that jumps reach (a return, throw or break), starts a heap following each heap control may
+     * come from: 'startHeap' and every heap made after heap count 'startCount' up to 'endCount'. Each is linked
+     * under the condition that the path ended in it, read from the merged heap variable (one that no path reached
+     * gives a false condition). Without this, the code after the join used the heap of the path translated last,
+     * whose method axioms hold only on that path (#1341). */
+    protected void joinHeaps(DiagnosticPosition pos, HeapInfo startHeap, int startCount, int endCount) {
+        if (!(esc || infer) || endCount == startCount) return; // no heap made since startHeap: every path is in it
+        var preds = new java.util.ArrayList<HeapInfo>();
+        preds.add(startHeap);
+        for (int id = startCount + 1; id <= endCount; id++) {
+            HeapInfo h = methodEnv.allHeaps.get(id);
+            if (h != null) preds.add(h);
+        }
+        // Every path arrives in the current heap: no jump left from another heap since startHeap
+        if (preds.stream().noneMatch(h -> h != currentHeap && methodEnv.jumpHeaps.contains(h))) return;
+        int p = pos.getPreferredPosition();
+        addStat(comment(pos, "Heap after a join", null));
+        JCIdent endHeap = newTemp(treeutils.makeIdent(p, heapSym)); // the heap the path came from
+        changeState(pos, null, null);
+        currentHeap.isJoin = true;
+        currentHeap.previousHeaps.clear();
+        for (HeapInfo h : preds) {
+            currentHeap.previousHeaps.put(h, treeutils.makeEquality(p, copy(endHeap), treeutils.makeIntLiteral(p, h.heapID)));
+        }
+    }
+
     protected void changeStateForLoop(DiagnosticPosition pos, List<JmlStatementLoop> loopSpecs) {
         JmlStatementLoopModifies clause = (JmlStatementLoopModifies)loopSpecs.stream().filter(cl->(cl.clauseType == StatementLocationsExtension.loopwritesStatement)).findFirst().orElse(null);
         changeState(pos, List.<StoreRefGroup>of(clause == null
@@ -14578,6 +14647,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 			if (exceptionDeclCall != null) {
 				exsuresStatsOuter.add(M.at(that).Throw(treeutils.makeIdent(that.pos, exceptionDeclCall.sym)));
+				methodEnv.jumpHeaps.add(currentHeap); // the call's exceptional exit
 			} else if (rac) {
 				Utils.debugOut().println("DID NOT EXPECT THIS"); // FIXME
 			}
@@ -14864,7 +14934,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            var e2 = M.at(pos).Apply(List.<JCExpression>nil(), M.Ident(oldMethodSym), argList2.toList());
 	            e1.type = e2.type = returnType;
 	            JCExpression ee = treeutils.makeEquality(pos.getPreferredPosition(), e1,  e2);
-	            ee = M.at(pos).JmlQuantifiedExpr(qforallKind, quantDecls.toList(), treeutils.trueLit, ee);
+	            if (!quantDecls.isEmpty()) ee = M.at(pos).JmlQuantifiedExpr(qforallKind, quantDecls.toList(), treeutils.trueLit, ee);
 	            JCStatement noChangeAxiom = M.at(pos).JmlStatementExpr("assume", StatementExprExtensions.assumeClause, Label.METHODAXIOM, ee);
 	            JCExpression e3 = M.at(pos).Apply(List.<JCExpression>nil(), M.Ident(newCalleeSym), copy(args));
 	            JCExpression e4 = M.at(pos).Apply(List.<JCExpression>nil(), M.Ident(oldMethodSym), copy(args));
@@ -14873,6 +14943,17 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                treeutils.makeEquality(pos.getPreferredPosition(), e3, e4));
 	            //System.out.println("NOCHANGEINST " + newCalleeSym + " " + noChangeInstantiation);
 
+	            if (target.path().stream().allMatch(h -> h.isJoin) && target.condition() != null) {
+	                // Only joins on the path: on the path from the predecessor the function is the predecessor's, for
+	                // all arguments (also of calls in quantifiers). Put once in the join heap's axiom block, which
+	                // every path through the join runs, not at this call, which may be in a conditional (#1341)
+	                if (heapInfo.methodAxiomsBlock != null && heapInfo.joinLinks.add(newCalleeSym.toString() + "#" + oldHeapInfo.heapID)) {
+	                    heapInfo.methodAxiomsBlock.stats = heapInfo.methodAxiomsBlock.stats
+	                        .append(comment(pos, "   A join leaves " + calleeMethodSym + " unchanged from heap " + oldHeapInfo.heapID, null))
+	                        .append(M.at(pos).If(copy(target.condition()), noChangeAxiom, null));
+	                }
+	                continue;
+	            }
 	            if (target.path().stream().allMatch(h -> h.havocs == null || h.havocs instanceof JCNewClass)
 	                    && target.path().stream().anyMatch(h -> h.havocs instanceof JCNewClass)) {
 	                // Only pure constructors on the path: the value is unchanged unless the receiver or a reference
@@ -27778,6 +27859,70 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    throw new IllegalStateException("No \\string method " + name + "(" + paramType + ")");
 	}
 
+	/** Triggers for a method axiom: the call, and each T of a top-level conjunct call == T or T == call (the call
+	 * possibly cast) where T is headed by a field or array read, is otherwise built only from the bound variables,
+	 * constants, field reads and array reads, and mentions every bound variable. Then a fact assumed about the call
+	 * is used where only T occurs (#1294). With no method call in T, instantiating at T cannot create new T terms,
+	 * so no matching loop. */
+	protected List<JCExpression> axiomTriggers(JCMethodInvocation call, JCExpression axiom, List<JCVariableDecl> bound) {
+	    ListBuffer<JCExpression> triggers = new ListBuffer<>();
+	    triggers.add(call);
+	    Symbol callee = TreeInfo.symbol(call.meth);
+	    java.util.ArrayDeque<JCExpression> todo = new java.util.ArrayDeque<>();
+	    todo.add(axiom);
+	    while (!todo.isEmpty()) {
+	        JCExpression e = TreeInfo.skipParens(todo.pop());
+	        if (!(e instanceof JCBinary b)) continue;
+	        if (b.getTag() == JCTree.Tag.AND || b.getTag() == JCTree.Tag.BITAND) {
+	            todo.add(b.lhs);
+	            todo.add(b.rhs);
+	        } else if (b.getTag() == JCTree.Tag.EQ) {
+	            JCExpression lhs = TreeInfo.skipParens(b.lhs);
+	            JCExpression rhs = TreeInfo.skipParens(b.rhs);
+	            JCExpression other = isCallOf(lhs, callee) ? rhs : isCallOf(rhs, callee) ? lhs : null;
+	            Set<Symbol> used = new HashSet<>();
+	            if (other != null && isTriggerTop(other) && isTriggerTerm(other, used) && bound.stream().allMatch(d -> used.contains(d.sym))) {
+	                triggers.add(other);
+	            }
+	        }
+	    }
+	    return triggers.toList();
+	}
+
+	/** Whether e can head a trigger: an SMT function application, so an array read or an instance field read, not
+	 * a variable, constant or static field */
+	private static boolean isTriggerTop(JCExpression e) {
+	    e = TreeInfo.skipParens(e);
+	    return e instanceof JCArrayAccess || (e instanceof JCFieldAccess fa && fa.sym != null && !fa.sym.isStatic());
+	}
+
+	/** Whether e, ignoring parentheses and casts, is a call of callee */
+	private static boolean isCallOf(JCExpression e, Symbol callee) {
+	    while (e instanceof JCTypeCast || e instanceof JCParens) {
+	        e = e instanceof JCTypeCast c ? c.expr : ((JCParens)e).expr;
+	    }
+	    return e instanceof JCMethodInvocation m && m.meth != null && TreeInfo.symbol(m.meth) == callee; // meth is null for \old etc.
+	}
+
+	/** Whether e is made only of identifiers, literals, field reads and array reads (a valid trigger term
+	 * containing no method call); the symbols of its identifiers are added to used */
+	private static boolean isTriggerTerm(JCExpression e, Set<Symbol> used) {
+	    e = TreeInfo.skipParens(e);
+	    if (e instanceof JCIdent id) {
+	        if (id.sym == null || id.sym instanceof MethodSymbol) return false;
+	        used.add(id.sym);
+	        return true;
+	    }
+	    if (e instanceof JCLiteral) return true;
+	    if (e instanceof JCFieldAccess fa) {
+	        return fa.sym instanceof VarSymbol && isTriggerTerm(fa.selected, used);
+	    }
+	    if (e instanceof JCArrayAccess aa) {
+	        return isTriggerTerm(aa.indexed, used) && isTriggerTerm(aa.index, used);
+	    }
+	    return false;
+	}
+
 	/** Whether a postcondition of msym is not used because the Strings theory makes it unnecessary (#1043):
 	 * all of those of an operation the theory defines, and the quantified (character-by-character) ones of
 	 * the other \string methods, which only slow the prover */
@@ -28232,7 +28377,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 																													// expression
 											// FIXME - if not, we have to conjoin all the ensures
 											copy(pre), e);
-									qe.triggers = List.<JCExpression>of(call);
+									qe.triggers = axiomTriggers(call, e, newDeclsList);
 									e = qe;
 									e.type = syms.booleanType;
 								}
@@ -29874,6 +30019,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
         /** We have the same Map for the whole method translation, but the content of the Map does change */
         public Map<Integer, HeapInfo> allHeaps = new HashMap<>();
+
+        /** Heaps a jump (or a fall-through into a try's finally or past its catches) left from; see joinHeaps */
+        public java.util.Set<HeapInfo> jumpHeaps = new java.util.HashSet<>();
         
         public MethodEnv popEnv() {
             // System.out.println("POPENV " + this.hashCode() + " TO " + previousEnv.hashCode());

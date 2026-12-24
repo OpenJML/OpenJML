@@ -756,6 +756,19 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // An assumed quantified fact about a pure method call is usable where only its spec's result term occurs (#1294)
+    @Test
+    public void gitbug1294() {
+        helpEscSimple();
+    }
+
+    // Code after a join that jumps reach (method exit, catch, finally, labeled block) gets the method axioms of a
+    // heap on every incoming path (#1341)
+    @Test
+    public void gitbug1341() {
+        helpEscSimple();
+    }
+
     // An invariant guarding a pure method's axioms leaves no well-definedness checks in them (#1154)
     @Test
     public void gitbug1154() {

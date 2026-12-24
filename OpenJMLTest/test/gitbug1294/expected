@@ -1,0 +1,40 @@
+Proving methods in J
+Starting proof of J.J() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of J.J() with prover !!!! - no warnings
+Starting proof of J.ok(java.util.@NonNull ArrayList<E>,@NonNull E) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of J.ok(java.util.@NonNull ArrayList<E>,@NonNull E) with prover !!!! - no warnings
+Starting proof of J.viaValues(java.util.@NonNull ArrayList<E>,@NonNull E) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of J.viaValues(java.util.@NonNull ArrayList<E>,@NonNull E) with prover !!!! - no warnings
+Starting proof of J.viaGet(java.util.@NonNull ArrayList<E>,@NonNull E) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of J.viaGet(java.util.@NonNull ArrayList<E>,@NonNull E) with prover !!!! - no warnings
+Starting proof of J.noHeapChange(java.util.@NonNull ArrayList<E>,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of J.noHeapChange(java.util.@NonNull ArrayList<E>,int) with prover !!!! - no warnings
+Starting proof of J.id(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of J.id(int) with prover !!!! - no warnings
+Starting proof of J.k(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of J.k(int) with prover !!!! - no warnings
+Starting proof of J.bareTerms() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of J.bareTerms() with prover !!!! - no warnings
+Starting proof of J.stillUnprovable(java.util.@NonNull ArrayList<E>,int) with prover !!!!
+test/gitbug1294/J.java:50: verify: The prover cannot establish an assertion (Assert) in method stillUnprovable
+        //@ assert list.values[k] != null; // ERROR: k may be the last index
+            ^
+Completed proof of J.stillUnprovable(java.util.@NonNull ArrayList<E>,int) with prover !!!! - with warnings
+Completed proving methods in J
+1 verification failure
