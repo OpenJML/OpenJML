@@ -10880,7 +10880,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 
             } else {
                 //System.out.println("MJSR " + aa + " " + paramActuals_ );
-                checkNDR(aa, condition, arr);
+                // A non-null variable or field is non-null: convertJML drops the guard it adds for that (#1366)
+                if (!(treeutils.getSym(aa.indexed) instanceof VarSymbol vs && specs.isNonNull(vs))) checkNDR(aa, condition, arr);
                 if (aa.index == null) {
                     r = M.at(aa.index).JmlRange(null, null);
                 } else if (!(aa.index instanceof JmlRange rr)) {
