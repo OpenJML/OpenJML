@@ -12,11 +12,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamField/TestObjectStrea
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
         //@ check f.getName() != "count";
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
-        //@ check !g.isUnshared();
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
         //@ check g.getName() != "next";
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !g.isUnshared();
             ^
 Completed proof of TestObjectStreamField.wrong_construct() with prover !!!! - with warnings
 Completed proving methods in TestObjectStreamField
