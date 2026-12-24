@@ -18514,14 +18514,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             }
             boolean fromFloating = expr.type.getTag() == TypeTag.FLOAT || expr.type.getTag() == TypeTag.DOUBLE;
             if (fromFloating && (newtype.tsym == REAL.tsym || newtype.tsym == BIGINT.tsym)) {
-                // A NaN or infinite value has no \real (or \bigint) value (#1298): -MAX <= v <= MAX is false for
-                // exactly those. RAC then converts 0 instead, so that the runtime library does not see the value.
+                // A NaN or infinite value has no \real (or \bigint) value (#1298): v == v & v != +INF & v != -INF.
+                // (Not -MAX <= v <= MAX: with --fpreal a finite value may exceed MAX, as there is no overflow.)
+                // RAC then converts 0 instead, so that the runtime library does not see the value.
                 Type ft = expr.type.getTag() == TypeTag.FLOAT ? syms.floatType : syms.doubleType;
-                Object max = ft == syms.floatType ? (Object)Float.MAX_VALUE : (Object)Double.MAX_VALUE;
-                Object min = ft == syms.floatType ? (Object)(-Float.MAX_VALUE) : (Object)(-Double.MAX_VALUE);
+                Object pinf = ft == syms.floatType ? (Object)Float.POSITIVE_INFINITY : (Object)Double.POSITIVE_INFINITY;
+                Object ninf = ft == syms.floatType ? (Object)Float.NEGATIVE_INFINITY : (Object)Double.NEGATIVE_INFINITY;
                 JCExpression e = treeutils.makeAnd(pos,
-                        treeutils.makeBinary(pos, JCTree.Tag.LE, treeutils.makeLit(pos, ft, min), expr),
-                        treeutils.makeBinary(pos, JCTree.Tag.LE, expr, treeutils.makeLit(pos, ft, max)));
+                        treeutils.makeBinary(pos, JCTree.Tag.EQ, expr, expr),
+                        treeutils.makeBinary(pos, JCTree.Tag.NE, expr, treeutils.makeLit(pos, ft, pinf)),
+                        treeutils.makeBinary(pos, JCTree.Tag.NE, expr, treeutils.makeLit(pos, ft, ninf)));
                 addAssert(pos, Label.UNDEFINED_NONFINITE, e);
                 if (rac) {
                     expr = M.at(pos).Conditional(e, expr, treeutils.makeZeroEquivalentLit(pos, ft)).setType(ft);
@@ -18530,9 +18532,23 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             if (oldtype.tsym == syms.bigIntegerType.tsym || oldtype.tsym == syms.bigDecimalType.tsym) {
                 // the JML analog of unboxing: BigInteger to \bigint (or \real), BigDecimal to \real (#1298)
                 if (!isNonNullExplicit(expr.type)) addAssert(expr, Label.UNDEFINED_NULL_UNBOX, treeutils.makeNotNull(expr,expr));
-                JCExpression ty = treeutils.makeType(pos.getPreferredPosition(), newtype);
-                JCExpression e = makeMethodInvocation(pos, ty, names.of, expr);
-                eresult = convertExpr(e);
+                if (esc && oldtype.tsym == syms.bigDecimalType.tsym) {
+                    // BigDecimal's model field value, read here rather than in the specs of real.of(BigDecimal), so
+                    // that real.jml does not load BigDecimal's specs in every run
+                    specs.getAttrSpecs((ClassSymbol)oldtype.tsym);
+                    VarSymbol fsym = getField(oldtype, names.fromString("value"));
+                    if (fsym == null) {
+                        utils.error(expr, "jml.no.unboxing.field", oldtype, newtype, "value");
+                        eresult = treeutils.makeZeroEquivalentLit(pos, REAL);
+                    } else {
+                        JCExpression fa = M.at(expr).Select(expr, fsym).setType(REAL);
+                        eresult = newtype.tsym == REAL.tsym ? fa : addConversion(pos, newtype, fa, explicitCast, checkRange);
+                    }
+                } else {
+                    JCExpression ty = treeutils.makeType(pos.getPreferredPosition(), newtype);
+                    JCExpression e = makeMethodInvocation(pos, ty, names.of, expr);
+                    eresult = convertExpr(e);
+                }
             } else if (rac && fromFloating && newtype.tsym == BIGINT.tsym) {
                 // float/double to \bigint: through \real, which truncates toward zero as Java does
                 JCExpression ty = treeutils.makeType(pos.getPreferredPosition(), REAL);
