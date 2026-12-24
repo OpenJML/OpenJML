@@ -31,6 +31,18 @@ public class V {
         //@ check false;
     }
 
+    public static void removeIndex(Vector<Integer> a) {
+        //@ assume a.size() > 0;
+        a.remove(0);
+        //@ check false;
+    }
+
+    public static void removeElement(Vector<Integer> a) {
+        Integer one = 1;
+        a.removeElement(one);
+        //@ check false;
+    }
+
     public static void removeElementAt(Vector<Integer> a) {
         //@ assume a.size() > 0;
         a.removeElementAt(0);
