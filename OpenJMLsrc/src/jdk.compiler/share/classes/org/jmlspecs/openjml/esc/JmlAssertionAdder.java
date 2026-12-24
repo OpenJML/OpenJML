@@ -7953,6 +7953,71 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	boolean translatingLambda = false;
 
+	/** RAC of lambda 'that' (#1338): its body, made a block, is translated with its own exception, termination and
+	 * result variables (generated code may not assign the enclosing method's, which the body captures), its own
+	 * refining statements and finally blocks, and no break-for-return, so a return leaves the lambda */
+	protected JCLambda racLambda(JCLambda that) {
+		Type rt = types.findDescriptorType(that.type).getReturnType();
+		boolean isVoid = rt.hasTag(TypeTag.VOID);
+		int p = that.pos;
+		JCBlock body = that.body instanceof JCExpression e
+				? M.at(e).Block(0L, List.of(isVoid ? M.at(e).Exec(e) : M.at(e).Return(e)))
+				: (JCBlock)that.body;
+		var savedExceptionSym = exceptionSym;
+		var savedTerminationSym = terminationSym;
+		var savedResultSym = resultSym;
+		var savedResultExpr = resultExpr;
+		var savedBreakName = breakName;
+		var savedFinalizers = finalizerStack;
+		var savedRefiningExits = refiningExits;
+		var savedContinuation = continuation;
+		boolean savedTL = translatingLambda;
+		ListBuffer<JCStatement> check = pushBlock();
+		JCBlock newBody;
+		try {
+			translatingLambda = true;
+			breakName = null;
+			finalizerStack = new java.util.ArrayDeque<>();
+			refiningExits = new java.util.ArrayDeque<>();
+			JCVariableDecl ex = treeutils.makeVarDef(syms.throwableType, names.fromString("_JML__lambdaException_" + p), methodDecl.sym, treeutils.makeNullLiteral(p));
+			addStat(ex);
+			exceptionSym = ex.sym;
+			JCVariableDecl term = treeutils.makeVarDef(syms.intType, names.fromString("_JML__lambdaTermination_" + p), methodDecl.sym, treeutils.makeIntLiteral(p, 0));
+			addStat(term);
+			terminationSym = term.sym;
+			if (isVoid) {
+				resultSym = null;
+				resultExpr = null;
+			} else {
+				// initialized, as a refining statement's return dispatch reads it after a labeled block
+				JCVariableDecl r = treeutils.makeVarDef(rt, names.fromString("_JML__lambdaResult_" + p), methodDecl.sym, treeutils.makeZeroEquivalentLit(that, rt));
+				addStat(r);
+				resultSym = r.sym;
+				resultExpr = treeutils.makeIdent(p, r.sym);
+			}
+			scan(body.stats);
+		} finally {
+			newBody = popBlock(body, check);
+			exceptionSym = savedExceptionSym;
+			terminationSym = savedTerminationSym;
+			resultSym = savedResultSym;
+			resultExpr = savedResultExpr;
+			breakName = savedBreakName;
+			finalizerStack = savedFinalizers;
+			refiningExits = savedRefiningExits;
+			continuation = savedContinuation;
+			translatingLambda = savedTL;
+		}
+		JmlLambda lam = M.at(that).JmlLambda(that.params, newBody, ((JmlLambda)that).jmlType);
+		lam.sourceLocation = ((JmlLambda)that).sourceLocation;
+		lam.type = that.type;
+		lam.target = that.target;
+		lam.paramKind = that.paramKind;
+		lam.polyKind = that.polyKind;
+		lam.canCompleteNormally = that.body instanceof JCExpression ? isVoid : that.canCompleteNormally;
+		return lam;
+	}
+
 	Map<String, Pair<JCLambda, JCExpression>> lambdaLiterals = new HashMap<>();
 
 	@Override
@@ -7962,8 +8027,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			return;
 		}
 		if (rac) {
-			// FIXME - currently there is no rewriting for checking within RAC
-			result = eresult = withoutRefiningSpecs(copy(that));
+			result = eresult = racLambda(that);
 			return;
 		}
 
@@ -8198,12 +8262,35 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            newSwitch.hasUnconditionalPattern = that.hasUnconditionalPattern;
 	            newSwitch.patternSwitch = that.patternSwitch;
 	            newSwitch.wasEnumSelector = that.wasEnumSelector;
+	            if (rac && !that.patternSwitch && newSwitch.cases.stream().flatMap(c -> c.labels.stream())
+	                    .noneMatch(l -> l instanceof JCDefaultCaseLabel)) {
+	                // An exhaustive enum switch statement gets no implicit default from Lower, as the
+	                // expression did: add javac's, so the result is definitely assigned (#1343)
+	                newSwitch.cases = newSwitch.cases.append(M.at(that).Case(JCCase.STATEMENT,
+	                        List.of(M.at(that).DefaultCaseLabel()), null, List.of(matchExceptionThrow(that)), null));
+	            }
 	            addStat(newSwitch);
 	            result = eresult = currentEnv.yieldIdent;
 	        }
 	    } finally {
 	        currentEnv = currentEnv.popEnv();
 	    }
+	}
+
+	/** Makes 'throw new MatchException(null, null);', as javac's Lower does for an exhaustive switch */
+	protected JCStatement matchExceptionThrow(DiagnosticPosition p) {
+	    Type ex = syms.matchExceptionType;
+	    JCNewClass nc = M.at(p).NewClass(null, null, M.at(p).Type(ex).setType(ex),
+	            List.of(treeutils.makeNullLiteral(p.getPreferredPosition()), treeutils.makeNullLiteral(p.getPreferredPosition())), null);
+	    nc.setType(ex);
+	    for (Symbol c : ex.tsym.getEnclosedElements()) {
+	        if (c.isConstructor() && ((MethodSymbol) c).getParameters().size() == 2) {
+	            nc.constructor = c;
+	            nc.constructorType = c.type;
+	            break;
+	        }
+	    }
+	    return M.at(p).Throw(nc);
 	}
 
 	protected static boolean hasNullCase(List<JCCase> cases) {
@@ -9703,7 +9790,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		int p = that.pos;
 		if (retValue != null) {
 			retValue = addImplicitConversion(that, resultExpr.type, retValue);
-			if (resultSym != null && !translatingLambda) {
+			if (resultSym != null && (!translatingLambda || rac)) {
 				JCIdent resultId;
 				resultId = treeutils.makeIdent(p, resultSym);
 				JCStatement stat = treeutils.makeAssignStat(p, resultId, retValue);
@@ -9768,6 +9855,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             e = addImplicitConversion(that, currentEnv.yieldIdent.type, e);
             addStat(treeutils.makeAssignStat(that.pos, copy(currentEnv.yieldIdent), e)); // FIXME - what if yield not at end of block
             if (esc) addStat(M.at(that.pos).Break(null));  // FIXME _ what if the yield is inside a loop inside a switch
+            if (rac) {
+                // The switch expression became a switch statement: leave it, not fall through (#1343)
+                JCBreak br = M.at(that.pos).Break(null);
+                br.target = treeMap.get(that.target);
+                addStat(br);
+            }
 	        //}
 	    } else {
 	        // This error should always have been caught by JmlAttr
@@ -19694,7 +19787,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             //System.out.println("ESC SUPER " + that + " " + that.type + " " + eresult);
             return;
         }
-		if (translatingLambda && that.sym.name == names._this) {
+		if (translatingLambda && !rac && that.sym.name == names._this) {
 			copy(currentEnv.currentReceiver); // FIXME - needs to assign the copy to something?
 			return;
 		}
@@ -26024,7 +26117,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
      * 'target', null for a return) leaves it; else null */
     protected RefiningExit leavingRefining(JCTree jump, JCTree target) {
         RefiningExit rx = refiningExits.peek();
-        if (rx == null || translatingLambda || rx.method != methodDecl || !rx.inside.contains(jump)) return null;
+        if (rx == null || (translatingLambda && !rac) || rx.method != methodDecl || !rx.inside.contains(jump)) return null;
         if (target != null && rx.inside.contains(target)) return null;
         return rx;
     }
@@ -26090,25 +26183,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         JCExpression pred = cl == null ? treeutils.falseLit : convertJML(((JmlMethodClauseExpr)cl).expression);
         // without a clause, the associated declaration is the refining statement
         addAssert(j, Label.ABRUPT_POSTCONDITION, pred, cl != null ? cl : rx.spec, cl != null ? cl.source() : log.currentSourceFile());
-    }
-
-    /** Replaces each refining statement in 'tree' (a copy) by its statements, unchecked: RAC does not translate
-     * lambda bodies (#1285), and an untranslated refining statement would lose its statements. In a statement
-     * list the statements are spliced in, so exported declarations stay in scope */
-    protected <T extends JCTree> T withoutRefiningSpecs(T tree) {
-        return new org.jmlspecs.openjml.visitors.JmlTreeTranslator() {
-            List<JCStatement> splice(List<JCStatement> stats) {
-                ListBuffer<JCStatement> out = new ListBuffer<>();
-                for (JCStatement st: stats) {
-                    if (st instanceof JmlStatementSpec sp) out.addAll(splice(sp.statements));
-                    else out.add(st);
-                }
-                return out.toList();
-            }
-            @Override public void visitBlock(JCBlock b) { b.stats = splice(b.stats); super.visitBlock(b); }
-            @Override public void visitCase(JCCase c) { c.stats = splice(c.stats); super.visitCase(c); }
-            @Override public void visitJmlStatementSpec(JmlStatementSpec sp) { result = M.at(sp).Block(0L, translate(splice(sp.statements))); }
-        }.translate(tree);
     }
 
     /** RAC of refining statement 'that' (#1279), using only its first spec case:
@@ -26846,10 +26920,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							long flags = that.mods.flags & Flags.STATIC;
 
 							// Create a initializer block
-							if (nn != null)
+							// RAC checks the field after the assignment, so the initializer is evaluated, and its
+							// tree used, once: a lambda used twice is emitted twice (#1339)
+							if (nn != null && rac && !(nn instanceof JCLiteral))
+								nn = treeutils.makeNeqObject(that.pos, treeutils.makeIdent(that.pos, stat.sym), treeutils.nullLit);
+							if (nn != null && !rac)
 								addAssert(that, Label.POSSIBLY_NULL_INITIALIZATION, nn, that.name);
 							// init is null when it could not be translated: the field keeps its default (#1203)
 							if (init != null) addStat(treeutils.makeAssignStat(that.pos, treeutils.makeIdent(that.pos, stat.sym), init));
+							if (nn != null && rac)
+								addAssert(that, Label.POSSIBLY_NULL_INITIALIZATION, nn, that.name);
 							if (esc && !utils.isJavaOrJmlPrimitiveType(that.type)) {
 								addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeDynamicTypeInEquality(that,
 										treeutils.makeIdent(that.pos, that.sym), that.type));

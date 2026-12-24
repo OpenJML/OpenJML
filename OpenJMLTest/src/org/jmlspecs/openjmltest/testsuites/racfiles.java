@@ -572,6 +572,24 @@ public class racfiles extends RacBase {
     }
 
     @Test
+    public void gitbug1339() {
+        // A lambda initializing a non-null field is emitted once, so the class loads (#1339)
+        helpCompileRun("H1");
+    }
+
+    @Test
+    public void gitbug1338() {
+        // JML statements in lambda bodies are checked, refining statements included (#1338, #1285)
+        helpCompileRun("L");
+    }
+
+    @Test
+    public void gitbug1343() {
+        // A switch expression leaves after its yield; an enum one without default is exhaustive (#1343)
+        helpCompileRun("W2");
+    }
+
+    @Test
     public void gitbug1288() {
         // A refining statement spec as an unbraced branch or loop body takes no further statement (#1288)
         helpCompileRun("Branches");
