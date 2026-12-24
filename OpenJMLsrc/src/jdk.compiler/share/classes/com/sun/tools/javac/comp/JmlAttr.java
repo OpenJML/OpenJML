@@ -5052,7 +5052,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 Env<AttrContext> localEnv = localEnv(env,tree);
             	attribStat(tree.statementSpecs,localEnv);
             	checkBlockExitClauses(tree.statementSpecs);
-            	if ((utils.esc || utils.rac) && inLambda(env)) utils.notImplemented(tree.statementSpecs, "refining statement specification in a lambda expression"); // cf. #1285
+            	if (utils.esc && inLambda(env)) utils.notImplemented(tree.statementSpecs, "refining statement specification in a lambda expression"); // cf. #1285
             }
             checkNoYieldExit(tree);
         } finally {
@@ -5111,8 +5111,13 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         }
     }
     
+    /** The expected return type of the lambda body that 'env' is in, or null */
+    public Type lambdaReturnType(Env<AttrContext> env) {
+        return env.info.returnResult == null ? null : env.info.returnResult.pt;
+    }
+
     /** Whether 'env' is inside a lambda expression, within the current method */
-    protected boolean inLambda(Env<AttrContext> env) {
+    public boolean inLambda(Env<AttrContext> env) {
         for (Env<AttrContext> e = env; e != null; e = e.next) {
             var tag = e.tree.getTag();
             if (tag == JCTree.Tag.LAMBDA) return true;

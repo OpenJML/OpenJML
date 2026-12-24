@@ -38,14 +38,20 @@ public class SingletonExpressions extends JmlExtension {
         
         @Override
         public Type typecheck(JmlAttr attr, JCTree that, Env<AttrContext> localEnv) {
-            JCTree.JCMethodDecl md = attr.jmlenv.enclosingMethodDecl;
-            JCTree res = md.getReturnType();
+            Type rt;
+            if (attr.inLambda(localEnv)) {
+                // in a lambda body (a refining statement's returns clause), the lambda's return type (#1285)
+                rt = attr.lambdaReturnType(localEnv);
+            } else {
+                JCTree res = attr.jmlenv.enclosingMethodDecl.getReturnType();
+                rt = res == null ? null : res.type;
+            }
             Type t;
-            if (res == null || (!res.type.isErroneous() && JmlTypes.instance(attr.context).isSameType(res.type,attr.syms.voidType))) {
+            if (rt == null || (!rt.isErroneous() && JmlTypes.instance(attr.context).isSameType(rt,attr.syms.voidType))) {
                 Utils.instance(attr.context).error(that.pos+1, "jml.void.result");
                 t = attr.syms.errType;
             } else {
-                t = res.type;
+                t = rt;
             }
             if (attr.jmlenv.currentLabel != null) {
                 Utils.instance(attr.context).error(that.pos, "jml.no.result.in.old");
