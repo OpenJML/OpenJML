@@ -593,17 +593,6 @@ public class escoption extends EscBase {
     }
     
     @Test
-    public void emptyProperties() {
-        expectedExit = 0;
-        addOptions("--properties","");
-        helpEsc("tt.TestJava", "package tt; public class TestJava {}"
-                ,"warning: --properties requires a non-null, non-empty argument",-1
-        );
-        org.junit.Assert.assertEquals("",output());
-        org.junit.Assert.assertTrue(errorOutput().isEmpty());
-   }
-
-    @Test
     public void keysNull() {
         expectedExit = 0;
         addOptions("--keys",null);

@@ -939,7 +939,10 @@ public class Utils {
                 if (p.getKey().startsWith(prefix)) {
                     String kk = Strings.optionPropertyPrefix + p.getKey().substring(prefix.length());
                     kk = kk.replace('_','-');
-                    properties.put(kk, p.getValue());
+                    // Other OPENJML_ variables (INSTALL, SPECS, JVM, ...) are not options (#1364)
+                    if (JmlOption.find("--" + kk.substring(Strings.optionPropertyPrefix.length())) != null) {
+                        properties.put(kk, p.getValue());
+                    }
                 }
             }
         }

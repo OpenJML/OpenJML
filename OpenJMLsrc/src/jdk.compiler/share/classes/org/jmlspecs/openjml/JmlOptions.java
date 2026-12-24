@@ -451,6 +451,10 @@ public class JmlOptions extends Options {
                     Utils.instance(context).error("jml.properties.no.prefix", k);
                     continue;
                 }
+                if (JmlOption.find("--" + rest) == null) { // #1364
+                    Utils.instance(context).warning("jml.properties.unknown.option", k);
+                    continue;
+                }
                 jmloptions.processOption("--" + rest, p.getValue().toString());
             }
         }
