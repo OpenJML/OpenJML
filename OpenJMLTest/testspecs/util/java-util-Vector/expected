@@ -1,14 +1,190 @@
 Proving methods in TestVector
+Starting proof of TestVector.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVector.empty() with prover !!!! - no warnings
+Starting proof of TestVector.wrong_empty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+        //@ check !(a.size() == 0);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+        //@ check !(a.isEmpty());
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+        //@ check !(k == -1);
+            ^
+Completed proof of TestVector.wrong_empty() with prover !!!! - with warnings
+Starting proof of TestVector.addElement() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVector.addElement() with prover !!!! - no warnings
+Starting proof of TestVector.wrong_addElement() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_addElement
+        //@ check !(!a.isEmpty());
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_addElement
+        //@ check !(a.size() == 2);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_addElement
+        //@ check !(a.elementAt(0) == 1);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_addElement
+        //@ check !(a.elementAt(1) == 2);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_addElement
+        //@ check !(f == 1);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_addElement
+        //@ check !(l == 2);
+            ^
+Completed proof of TestVector.wrong_addElement() with prover !!!! - with warnings
+Starting proof of TestVector.add() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVector.add() with prover !!!! - no warnings
+Starting proof of TestVector.wrong_add() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_add
+        //@ check !(a.size() == 1);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_add
+        //@ check !(b);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_add
+        //@ check !(a.get(0) == 3);
+            ^
+Completed proof of TestVector.wrong_add() with prover !!!! - with warnings
+Starting proof of TestVector.set() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVector.set() with prover !!!! - no warnings
+Starting proof of TestVector.wrong_set() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:113: verify: The prover cannot establish an assertion (Assert) in method wrong_set
+        //@ check !(a.size() == 1);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_set
+        //@ check !(old == 3);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_set
+        //@ check !(a.get(0) == 4);
+            ^
+Completed proof of TestVector.wrong_set() with prover !!!! - with warnings
+Starting proof of TestVector.insertAtEnd() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVector.insertAtEnd() with prover !!!! - no warnings
+Starting proof of TestVector.wrong_insertAtEnd() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_insertAtEnd
+        //@ check !(a.size() == 2);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_insertAtEnd
+        //@ check !(a.get(0) == 1);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_insertAtEnd
+        //@ check !(a.get(1) == 2);
+            ^
+Completed proof of TestVector.wrong_insertAtEnd() with prover !!!! - with warnings
+Starting proof of TestVector.insertAtFront() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVector.insertAtFront() with prover !!!! - no warnings
+Starting proof of TestVector.wrong_insertAtFront() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_insertAtFront
+        //@ check !(a.size() == 2);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_insertAtFront
+        //@ check !(a.get(0) == 2);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:150: verify: The prover cannot establish an assertion (Assert) in method wrong_insertAtFront
+        //@ check !(a.get(1) == 1);
+            ^
+Completed proof of TestVector.wrong_insertAtFront() with prover !!!! - with warnings
+Starting proof of TestVector.setElementAt() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVector.setElementAt() with prover !!!! - no warnings
+Starting proof of TestVector.wrong_setElementAt() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_setElementAt
+        //@ check !(a.size() == 2);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:169: verify: The prover cannot establish an assertion (Assert) in method wrong_setElementAt
+        //@ check !(a.get(0) == 1);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:170: verify: The prover cannot establish an assertion (Assert) in method wrong_setElementAt
+        //@ check !(a.get(1) == 5);
+            ^
+Completed proof of TestVector.wrong_setElementAt() with prover !!!! - with warnings
+Starting proof of TestVector.removeElementAt() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVector.removeElementAt() with prover !!!! - no warnings
+Starting proof of TestVector.wrong_removeElementAt() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:187: verify: The prover cannot establish an assertion (Assert) in method wrong_removeElementAt
+        //@ check !(a.size() == 1);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:188: verify: The prover cannot establish an assertion (Assert) in method wrong_removeElementAt
+        //@ check !(a.get(0) == 2);
+            ^
+Completed proof of TestVector.wrong_removeElementAt() with prover !!!! - with warnings
+Starting proof of TestVector.removeAll() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVector.removeAll() with prover !!!! - no warnings
+Starting proof of TestVector.wrong_removeAll() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:202: verify: The prover cannot establish an assertion (Assert) in method wrong_removeAll
+        //@ check !(a.isEmpty());
+            ^
+Completed proof of TestVector.wrong_removeAll() with prover !!!! - with warnings
+Starting proof of TestVector.setSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVector.setSize() with prover !!!! - no warnings
+Starting proof of TestVector.wrong_setSize() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:219: verify: The prover cannot establish an assertion (Assert) in method wrong_setSize
+        //@ check !(a.size() == 1);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:220: verify: The prover cannot establish an assertion (Assert) in method wrong_setSize
+        //@ check !(a.get(0) == 1);
+            ^
+Completed proof of TestVector.wrong_setSize() with prover !!!! - with warnings
+Starting proof of TestVector.ensureCapacity() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVector.ensureCapacity() with prover !!!! - no warnings
+Starting proof of TestVector.wrong_ensureCapacity() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:235: verify: The prover cannot establish an assertion (Assert) in method wrong_ensureCapacity
+        //@ check !(a.size() == 1);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:236: verify: The prover cannot establish an assertion (Assert) in method wrong_ensureCapacity
+        //@ check !(a.get(0) == 1);
+            ^
+Completed proof of TestVector.wrong_ensureCapacity() with prover !!!! - with warnings
+Starting proof of TestVector.trimToSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVector.trimToSize() with prover !!!! - no warnings
+Starting proof of TestVector.wrong_trimToSize() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:252: verify: The prover cannot establish an assertion (Assert) in method wrong_trimToSize
+        //@ check !(a.size() == 1);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:254: verify: The prover cannot establish an assertion (Assert) in method wrong_trimToSize
+        //@ check !(a.capacity() == 1);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:253: verify: The prover cannot establish an assertion (Assert) in method wrong_trimToSize
+        //@ check !(a.get(0) == 1);
+            ^
+Completed proof of TestVector.wrong_trimToSize() with prover !!!! - with warnings
+Starting proof of TestVector.indexFrom() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVector.indexFrom() with prover !!!! - no warnings
+Starting proof of TestVector.wrong_indexFrom() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:274: verify: The prover cannot establish an assertion (Assert) in method wrong_indexFrom
+        //@ check !(k == -1);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:276: verify: The prover cannot establish an assertion (Assert) in method wrong_indexFrom
+        //@ check !(k == -1);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:278: verify: The prover cannot establish an assertion (Assert) in method wrong_indexFrom
+        //@ check !(k == 0);
+            ^
+Completed proof of TestVector.wrong_indexFrom() with prover !!!! - with warnings
 Starting proof of TestVector.nulls() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestVector.nulls() with prover !!!! - no warnings
 Starting proof of TestVector.wrong_nulls() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:24: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:292: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
         //@ check !(b == a.contains(null));
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:26: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector/TestVector.java:294: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
         //@ check !(k >= -1);
             ^
 Completed proof of TestVector.wrong_nulls() with prover !!!! - with warnings
 Completed proving methods in TestVector
-2 verification failures
+39 verification failures

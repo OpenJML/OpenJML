@@ -10513,7 +10513,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 }
             } else if (item instanceof JCFieldAccess) {
                JCFieldAccess fa = (JCFieldAccess) item;
-               if (fa.sym.isStatic()) {
+               if (utils.isJMLStatic(fa.sym)) { // an instance model field of an interface has javac's STATIC flag (#1347)
                    expandModelField(fa, out, fa.sym.owner.type); // FIXME - the base should be the type that is seeing the symbol, but should include the sysmbol
                } else {
                 // FIXME - what class declaration to use here?

@@ -1,0 +1,96 @@
+Proving methods in GI
+Completed proving methods in GI
+Proving methods in NI
+Completed proving methods in NI
+Proving methods in GC
+Starting proof of GC.GC() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of GC.GC() with prover !!!! - no warnings
+Starting proof of GC.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of GC.m() with prover !!!! - no warnings
+Starting proof of GC.n() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of GC.n() with prover !!!! - no warnings
+Completed proving methods in GC
+Proving methods in G
+Starting proof of G.G() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of G.G() with prover !!!! - no warnings
+Starting proof of G.m(GC) with prover !!!!
+test/gitbug1347/G.java:29: verify: The prover cannot establish an assertion (Assert) in method m
+        //@ check false; // reported: reachable
+            ^
+Completed proof of G.m(GC) with prover !!!! - with warnings
+Starting proof of G.n(GC) with prover !!!!
+test/gitbug1347/G.java:35: verify: The prover cannot establish an assertion (Assert) in method n
+        //@ check false; // reported: reachable
+            ^
+Completed proof of G.n(GC) with prover !!!! - with warnings
+Completed proving methods in G
+Proving methods in V
+Starting proof of V.V() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of V.V() with prover !!!! - no warnings
+Starting proof of V.addElement() with prover !!!!
+test/gitbug1347/V.java:8: verify: The prover cannot establish an assertion (Assert) in method addElement
+        //@ check false;
+            ^
+Completed proof of V.addElement() with prover !!!! - with warnings
+Starting proof of V.add() with prover !!!!
+test/gitbug1347/V.java:14: verify: The prover cannot establish an assertion (Assert) in method add
+        //@ check false;
+            ^
+Completed proof of V.add() with prover !!!! - with warnings
+Starting proof of V.insertElementAt(java.util.Vector<Integer>) with prover !!!!
+test/gitbug1347/V.java:19: verify: The prover cannot establish an assertion (Assert) in method insertElementAt
+        //@ check false;
+            ^
+Completed proof of V.insertElementAt(java.util.Vector<Integer>) with prover !!!! - with warnings
+Starting proof of V.setElementAt(java.util.Vector<Integer>) with prover !!!!
+test/gitbug1347/V.java:25: verify: The prover cannot establish an assertion (Assert) in method setElementAt
+        //@ check false;
+            ^
+Completed proof of V.setElementAt(java.util.Vector<Integer>) with prover !!!! - with warnings
+Starting proof of V.set(java.util.Vector<Integer>) with prover !!!!
+test/gitbug1347/V.java:31: verify: The prover cannot establish an assertion (Assert) in method set
+        //@ check false;
+            ^
+Completed proof of V.set(java.util.Vector<Integer>) with prover !!!! - with warnings
+Starting proof of V.removeElementAt(java.util.Vector<Integer>) with prover !!!!
+test/gitbug1347/V.java:37: verify: The prover cannot establish an assertion (Assert) in method removeElementAt
+        //@ check false;
+            ^
+Completed proof of V.removeElementAt(java.util.Vector<Integer>) with prover !!!! - with warnings
+Starting proof of V.removeAllElements(java.util.Vector<Integer>) with prover !!!!
+test/gitbug1347/V.java:42: verify: The prover cannot establish an assertion (Assert) in method removeAllElements
+        //@ check false;
+            ^
+Completed proof of V.removeAllElements(java.util.Vector<Integer>) with prover !!!! - with warnings
+Starting proof of V.setSize(java.util.Vector<Integer>) with prover !!!!
+test/gitbug1347/V.java:47: verify: The prover cannot establish an assertion (Assert) in method setSize
+        //@ check false;
+            ^
+Completed proof of V.setSize(java.util.Vector<Integer>) with prover !!!! - with warnings
+Starting proof of V.trimToSize(java.util.Vector<Integer>) with prover !!!!
+test/gitbug1347/V.java:52: verify: The prover cannot establish an assertion (Assert) in method trimToSize
+        //@ check false;
+            ^
+Completed proof of V.trimToSize(java.util.Vector<Integer>) with prover !!!! - with warnings
+Starting proof of V.ensureCapacity(java.util.Vector<Integer>) with prover !!!!
+test/gitbug1347/V.java:57: verify: The prover cannot establish an assertion (Assert) in method ensureCapacity
+        //@ check false;
+            ^
+Completed proof of V.ensureCapacity(java.util.Vector<Integer>) with prover !!!! - with warnings
+Starting proof of V.many() with prover !!!!
+test/gitbug1347/V.java:66: verify: The prover cannot establish an assertion (Assert) in method many
+        //@ check false;
+            ^
+Completed proof of V.many() with prover !!!! - with warnings
+Completed proving methods in V
+13 verification failures
