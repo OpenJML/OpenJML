@@ -20,8 +20,10 @@ public class bigint extends Number implements IJmlPrimitiveType {
     
     public static bigint empty() { return zero; }
     
+    // RAC converts a BigInteger to \bigint here after it reports a null value; it then continues with zero, as it
+    // does for a null Integer (#1298)
     public static bigint of(BigInteger i) {
-        return new bigint(i);
+        return new bigint(i == null ? BigInteger.ZERO : i);
     }
     
     public static bigint of(bigint i) {

@@ -182,11 +182,17 @@ public class JmlTypes extends Types {
         return tag == TypeTag.FLOAT || tag == TypeTag.DOUBLE;
     }
     
-    /** The JML analog of unboxing: a wrapper type unboxes to its primitive type and java.math.BigInteger to
-     * \\bigint; any other type is returned unchanged. */
+    /** The JML analog of unboxing: a wrapper type unboxes to its primitive type, java.math.BigInteger to \\bigint
+     * and java.math.BigDecimal to \\real (#1298); any other type is returned unchanged. */
     public Type jmlUnboxedTypeOrType(Type t) {
         if (t.tsym == syms.bigIntegerType.tsym) return BIGINTsym().type;
+        if (t.tsym == syms.bigDecimalType.tsym) return REALsym().type;
         return unboxedTypeOrType(t);
+    }
+
+    /** The JML analog of boxing: \\bigint boxes to java.math.BigInteger; \\real has no boxed type (#1298). */
+    public /*@ nullable */ Type jmlBoxedType(Type t) {
+        return t.tsym == BIGINTsym() ? syms.bigIntegerType : null;
     }
     
     /** True if the JML numeric type s is a widening of t, the analog of primitive subtyping in javac:
@@ -303,6 +309,8 @@ public class JmlTypes extends Types {
                 Type u = jmlUnboxedTypeOrType(t);
                 return u != t && isSubtypeUnchecked(u, s, warn);
             }
+            Type box = jmlBoxedType(t);
+            if (box != null && !isJmlType(s)) return isSubtype(box, s); // boxing, then widening (#1298)
             if (s.tsym == STRINGsym) {
                 if (t.tsym == syms.stringType.tsym) return true;
                 if (t.tsym == syms.charType.tsym) return true;
@@ -410,11 +418,14 @@ public class JmlTypes extends Types {
         if (isJmlNumeric(s) || isJmlNumeric(t)) {
             if (isConvertible(t,s)) return true;
             // Explicit numeric conversions (#1298), as javac's casting context: beyond the conversions above, a
-            // narrowing between numeric primitive types, \\bigint and \\real. As in javac, a boxed value is not
-            // unboxed and then narrowed (e.g. (\\bigint)aDouble, cf. (long)aDouble), nor is a value narrowed and then
-            // boxed (e.g. (Integer)g, cf. (Integer)aLong).
+            // narrowing between numeric primitive types, \\bigint and \\real, and a narrowing reference conversion
+            // then unboxing. As in javac, a boxed value is not unboxed and then narrowed (e.g. (\\bigint)aDouble, cf.
+            // (long)aDouble), nor is a value narrowed and then boxed (e.g. (Integer)g, cf. (Integer)aLong).
             if (isJmlNumeric(s)) {
-                return isJmlNumeric(t) || (t.isPrimitive() && isNumeric(t));
+                if (isJmlNumeric(t) || (t.isPrimitive() && isNumeric(t))) return true;
+                // a narrowing reference conversion to the type that unboxes to s, then unboxing, as (int)anObject
+                Type box = s.tsym == BIGINTsym() ? syms.bigIntegerType : syms.bigDecimalType;
+                return !t.isPrimitive() && t.getTag() != TypeTag.BOT && !isJmlType(t) && isCastable(t, box, warn);
             }
             return s.isPrimitive() && isNumeric(s);
         }

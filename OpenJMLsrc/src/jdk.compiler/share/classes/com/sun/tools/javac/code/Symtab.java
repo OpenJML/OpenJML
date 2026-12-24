@@ -232,6 +232,7 @@ public class Symtab {
     public final Type enumDescType;
     public final Type jmlPrimitiveType; // OPENJML
     public final Type bigIntegerType; // OPENJML
+    public final Type bigDecimalType; // OPENJML -- cf Issue 1298
 
     // For serialization lint checking
     public final Type objectStreamFieldType;
@@ -622,6 +623,7 @@ public class Symtab {
         enumDescType = enterClass("java.lang.Enum$EnumDesc");
         jmlPrimitiveType = enterClass("org.jmlspecs.lang.IJmlPrimitiveType"); // OPENJML
         bigIntegerType = enterClass("java.math.BigInteger"); // OPENJML
+        bigDecimalType = enterClass("java.math.BigDecimal"); // OPENJML -- cf Issue 1298
         // For serialization lint checking
         objectStreamFieldType = enterClass("java.io.ObjectStreamField");
         objectInputStreamType = enterClass("java.io.ObjectInputStream");

@@ -41,29 +41,43 @@ Feasibility check - at program exit : OK
 Completed proof of A.casts(Double) with prover !!!! - no warnings
 Skipping proof of A.castsToFloating() (Skipping A.castsToFloating because it matches the exclusion castsToFloating)
 Starting proof of A.nullArg(@Nullable Integer) with prover !!!!
-test/gitbug1298/A.java:68: verify: The prover cannot establish an assertion (UndefinedNullUnbox) in method nullArg
+test/gitbug1298/A.java:69: verify: The prover cannot establish an assertion (UndefinedNullUnbox) in method nullArg
         //@ ghost \bigint v = z(i); // ERROR: null unbox
                                 ^
 Completed proof of A.nullArg(@Nullable Integer) with prover !!!! - with warnings
 Starting proof of A.nonFinite(double) with prover !!!!
-test/gitbug1298/A.java:73: verify: The prover cannot establish an assertion (UndefinedNonFinite) in method nonFinite
+test/gitbug1298/A.java:74: verify: The prover cannot establish an assertion (UndefinedNonFinite) in method nonFinite
         //@ ghost \real s = dd; // ERROR: not finite
                             ^
 Completed proof of A.nonFinite(double) with prover !!!! - with warnings
 Starting proof of A.nonFiniteCast(double) with prover !!!!
-test/gitbug1298/A.java:76: verify: The prover cannot establish an assertion (UndefinedNonFinite) in method nonFiniteCast
+test/gitbug1298/A.java:77: verify: The prover cannot establish an assertion (UndefinedNonFinite) in method nonFiniteCast
         //@ ghost \bigint s = (\bigint)dd; // ERROR: not finite
                               ^
 Completed proof of A.nonFiniteCast(double) with prover !!!! - with warnings
 Starting proof of A.nonFiniteArg(Double) with prover !!!!
-test/gitbug1298/A.java:79: verify: The prover cannot establish an assertion (UndefinedNonFinite) in method nonFiniteArg
+test/gitbug1298/A.java:80: verify: The prover cannot establish an assertion (UndefinedNonFinite) in method nonFiniteArg
         //@ check r(d) == 0 || true; // ERROR: not finite
                     ^
 Completed proof of A.nonFiniteArg(Double) with prover !!!! - with warnings
 Skipping proof of A.shifts(int,long) (Skipping A.shifts because it matches the exclusion shifts)
+Starting proof of A.bigNumbers(java.math.BigInteger,java.math.BigDecimal,int,boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.bigNumbers(java.math.BigInteger,java.math.BigDecimal,int,boolean) with prover !!!! - no warnings
+Starting proof of A.nullBigNumber(java.math.@Nullable BigInteger) with prover !!!!
+test/gitbug1298/A.java:118: verify: The prover cannot establish an assertion (UndefinedNullUnbox) in method nullBigNumber
+        //@ ghost \bigint v = B + 1; // ERROR: null unbox
+                              ^
+Completed proof of A.nullBigNumber(java.math.@Nullable BigInteger) with prover !!!! - with warnings
+Starting proof of A.objectCast(Object) with prover !!!!
+test/gitbug1298/A.java:121: verify: The prover cannot establish an assertion (UndefinedBadCast) in method objectCast: a Object cannot be proved to be a java.math.BigInteger
+        //@ ghost \bigint v = (\bigint)o; // ERROR: o may not be a BigInteger
+                              ^
+Completed proof of A.objectCast(Object) with prover !!!! - with warnings
 Starting proof of A.main(String...) with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of A.main(String...) with prover !!!! - no warnings
 Completed proving methods in A
-4 verification failures
+6 verification failures

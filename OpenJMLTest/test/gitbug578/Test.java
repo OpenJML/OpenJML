@@ -16,8 +16,8 @@ public class Test {
     
     //@ public normal_behavior
     //@   old \real b = 10;
-    //@   ensures \result == b;
-    public double mr(String s) {
+    //@   ensures \result == b; // (an int result: a double one would also need to be finite (#1298))
+    public int mr(String s) {
         return 10;
     }
     

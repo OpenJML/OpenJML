@@ -1,4 +1,5 @@
 import java.math.BigInteger;
+import java.math.BigDecimal;
 
 // Conversions among \bigint, \real, Java primitives, wrappers and BigInteger follow javac's rules (#1298)
 public class A {
@@ -88,8 +89,36 @@ public class A {
         //@ ghost long s2 = j << g;
         //@ ghost \bigint s3 = g << 2;
         //@ check s1 == 2 && s2 == 2 && s3 == 260;
-        //@ set s1 <<= g;
+        //@ ghost \bigint h = 1;
+        //@ set s1 <<= h;
         //@ check s1 == 4;
+    }
+
+    // in JML, BigInteger and BigDecimal unbox to \bigint and \real in every operator; \bigint boxes to BigInteger
+    //@ requires B != null && E != null && B == 10 && E == 2.5 && i == 7;
+    public static void bigNumbers(BigInteger B, BigDecimal E, int i, boolean c) {
+        //@ check B + i == 17 && !(B < i) && B == 10 && 10 == B && -B == -10 && ~B == -11;
+        //@ check E + 1 == 3.5 && E * B == 25 && (\real)E == 2.5 && E < B;
+        //@ ghost \bigint g = c ? B : 1;
+        //@ check g == (c ? 10 : 1);
+        //@ ghost BigInteger b2 = g;
+        //@ check b2 == g;
+        //@ ghost Object ob = g;
+        //@ check (\bigint)ob == g;
+        //@ ghost BigInteger b3 = B;
+        //@ set b3 += 1;
+        //@ check b3 == 11;
+        //@ set b3++;
+        //@ check b3 == 12;
+        //@ ghost int k = i;
+        //@ set k += B;
+        //@ check k == 17;
+    }
+    public static void nullBigNumber(/*@ nullable */ BigInteger B) {
+        //@ ghost \bigint v = B + 1; // ERROR: null unbox
+    }
+    public static void objectCast(Object o) {
+        //@ ghost \bigint v = (\bigint)o; // ERROR: o may not be a BigInteger
     }
 
     public static void main(String... args) {
@@ -102,5 +131,9 @@ public class A {
         nonFiniteCast(Double.POSITIVE_INFINITY);
         nonFiniteArg(Double.NEGATIVE_INFINITY);
         shifts(1, 1);
+        bigNumbers(BigInteger.TEN, BigDecimal.valueOf(25, 1), 7, true);
+        bigNumbers(BigInteger.TEN, BigDecimal.valueOf(25, 1), 7, false);
+        nullBigNumber(null);
+        objectCast(BigInteger.ONE); // RAC does not report a bad cast in JML (it throws, as on dev-21)
     }
 }
