@@ -3,14 +3,14 @@ Starting proof of TestIllformedLocaleException.construct_all() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestIllformedLocaleException.construct_all() with prover !!!! - no warnings
 Starting proof of TestIllformedLocaleException.wrong_construct_all() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllformedLocaleException/TestIllformedLocaleException.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check e0.getMessage() != null;
+            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllformedLocaleException/TestIllformedLocaleException.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllformedLocaleException/TestIllformedLocaleException.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check !(e0.getErrorIndex() == -1);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllformedLocaleException/TestIllformedLocaleException.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
-        //@ check e0.getMessage() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllformedLocaleException/TestIllformedLocaleException.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check !(!thrown & e0.getCause() == c2);
@@ -24,11 +24,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllformedLocaleException/Test
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllformedLocaleException/TestIllformedLocaleException.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e2.getMessage() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllformedLocaleException/TestIllformedLocaleException.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
-        //@ check e3.getMessage() == null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllformedLocaleException/TestIllformedLocaleException.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e3.getErrorIndex() != 5;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllformedLocaleException/TestIllformedLocaleException.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check e3.getMessage() == null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllformedLocaleException/TestIllformedLocaleException.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e3.getCause() != null;

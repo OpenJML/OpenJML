@@ -572,6 +572,18 @@ public class racfiles extends RacBase {
     }
 
     @Test
+    public void gitbug1338() {
+        // JML statements in lambda bodies are checked, refining statements included (#1338, #1285)
+        helpCompileRun("L");
+    }
+
+    @Test
+    public void gitbug1288() {
+        // A refining statement spec as an unbraced branch or loop body takes no further statement (#1288)
+        helpCompileRun("Branches");
+    }
+
+    @Test
     public void gitbug1019() {
         // Constant expressions with converted operands (e.g. Long.MIN_VALUE + 49) evaluate as javac does (#1019)
         helpCompileRun("ConstExpr");

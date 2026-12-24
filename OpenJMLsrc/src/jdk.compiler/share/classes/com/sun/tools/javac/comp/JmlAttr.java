@@ -3157,7 +3157,15 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             boolean isEnum = (javaFlags & Flags.ENUM) != 0;
             boolean isRecord = (javaFlags & Flags.RECORD) != 0;
             if (isEnum||isRecord) diffs &= ~Flags.FINAL;
-            
+            if (isEnum) {
+                // javac marks an enum with an unimplemented abstract method ABSTRACT implicitly; the modifier
+                // itself is illegal on an enum, as javac reports for a .java (#1266)
+                diffs &= ~Flags.ABSTRACT;
+                if ((specf & Flags.ABSTRACT) != 0 && specTree != null) {
+                    utils.error(specTree.source(), specTree.pos(), "mod.not.allowed.here", "abstract");
+                }
+            }
+
             key = "jml.mismatched.modifiers";
         }
         if (symForFlags instanceof VarSymbol) {
@@ -4195,10 +4203,6 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 t = attribExpr(tree.expression, env, syms.booleanType);
                 break;
 
-            case callableID:
-                // FIXME - should be implemented somewhere else
-                break;
-                
             default:
                 log.error(tree.pos,"jml.unknown.construct",tree.keyword,"JmlAttr.visitJmlMethodClauseExpr");
                 break;
@@ -4227,9 +4231,70 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     public void visitJmlMethodClauseCallable(JmlMethodClauseCallable tree) {
         if (tree.methodSignatures != null) {
             for (JmlMethodSig sig : tree.methodSignatures) {
-                visitJmlMethodSig(sig);
+                if (sig.argtypes == null) {
+                    sig.methodSymbols = resolveMethodName(sig);
+                } else {
+                    visitJmlMethodSig(sig);
+                    sig.methodSymbols = sig.methodSymbol == null ? List.nil() : List.of(sig.methodSymbol);
+                }
             }
         }
+    }
+
+    /** The methods a callable-clause name without a parameter list stands for: all overloads of the name, or all
+     *  constructors if it names a class; an overridden method is not included (#1277) */
+    protected List<MethodSymbol> resolveMethodName(JmlMethodSig sig) {
+        Env<AttrContext> localEnv = env.dup(sig.expression, env.info.dup());
+        Name name = TreeInfo.name(sig.expression);
+        if (sig.expression instanceof JCFieldAccess fa) {
+            Type site;
+            if (TreeInfo.name(fa.selected) == names._this) site = enclosingClassEnv.enclClass.sym.type;
+            else if (TreeInfo.name(fa.selected) == names._super) site = types.supertype(enclosingClassEnv.enclClass.sym.type);
+            else site = attribTree(fa.selected, localEnv, new ResultInfo(KindSelector.TYP_PCK, Type.noType));
+            if (site.isErroneous()) return List.nil();
+            Symbol selsym = TreeInfo.symbol(fa.selected);
+            if (selsym instanceof PackageSymbol psym) {
+                Symbol c = rs.findIdentInPackage(fa.pos(), localEnv, psym, name, KindSelector.TYP);
+                if (c instanceof ClassSymbol csym) return constructors(csym);
+            } else {
+                var ms = methodsNamed(site, name);
+                if (!ms.isEmpty()) return ms;
+                for (Symbol c : site.tsym.members().getSymbolsByName(name)) {
+                    if (c instanceof ClassSymbol csym) return constructors(csym);
+                }
+            }
+            utils.error(sig, "jml.no.method.named", name, site);
+            return List.nil();
+        }
+        Symbol t = rs.findType(localEnv, name);
+        if (t instanceof ClassSymbol csym) return constructors(csym);
+        for (ClassSymbol c = enclosingClassEnv.enclClass.sym; c != null; c = c.owner.enclClass()) {
+            var ms = methodsNamed(c.type, name);
+            if (!ms.isEmpty()) return ms;
+        }
+        utils.error(sig, "jml.no.method.named", name, enclosingClassEnv.enclClass.sym);
+        return List.nil();
+    }
+
+    private List<MethodSymbol> constructors(ClassSymbol csym) {
+        ListBuffer<MethodSymbol> list = new ListBuffer<>();
+        for (Symbol s : csym.members().getSymbolsByName(names.init)) if (s instanceof MethodSymbol m) list.add(m);
+        return list.toList();
+    }
+
+    private List<MethodSymbol> methodsNamed(Type site, Name name) {
+        ListBuffer<MethodSymbol> all = new ListBuffer<>();
+        for (Symbol s : types.membersClosure(site, false).getSymbolsByName(name)) {
+            if (s instanceof MethodSymbol m && !m.isConstructor()) all.add(m);
+        }
+        ListBuffer<MethodSymbol> list = new ListBuffer<>();
+        outer: for (MethodSymbol m : all) {
+            for (MethodSymbol m2 : all) {
+                if (m2 != m && m2.overrides(m, site.tsym, types, true)) continue outer;
+            }
+            list.add(m);
+        }
+        return list.toList();
     }
 
     /** This is an implementation that does the type attribution for 
@@ -4987,7 +5052,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 Env<AttrContext> localEnv = localEnv(env,tree);
             	attribStat(tree.statementSpecs,localEnv);
             	checkBlockExitClauses(tree.statementSpecs);
-            	if ((utils.esc || utils.rac) && inLambda(env)) utils.notImplemented(tree.statementSpecs, "refining statement specification in a lambda expression"); // cf. #1285
+            	if (utils.esc && inLambda(env)) utils.notImplemented(tree.statementSpecs, "refining statement specification in a lambda expression"); // cf. #1285
             }
             checkNoYieldExit(tree);
         } finally {
@@ -5046,8 +5111,13 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         }
     }
     
+    /** The expected return type of the lambda body that 'env' is in, or null */
+    public Type lambdaReturnType(Env<AttrContext> env) {
+        return env.info.returnResult == null ? null : env.info.returnResult.pt;
+    }
+
     /** Whether 'env' is inside a lambda expression, within the current method */
-    protected boolean inLambda(Env<AttrContext> env) {
+    public boolean inLambda(Env<AttrContext> env) {
         for (Env<AttrContext> e = env; e != null; e = e.next) {
             var tag = e.tree.getTag();
             if (tag == JCTree.Tag.LAMBDA) return true;
@@ -6436,6 +6506,8 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                         && !localVariables.contains(sym) && !special(v,sym)) { 
                     utils.error(pos, "jml.visibility", visibility(v), visibility(jmlVisibility), jmlenv.currentClauseKind.keyword());
                 }
+            } else if (jmlenv.currentClauseKind == callableClause) {
+                // A callable clause may name a method of any visibility; callers skip the ones they cannot access (#1277)
             } else if (jmlenv.currentClauseKind == representsClause) {
                 //log.error(tree.pos,"jml.internal","Case not handled in JmlAttr.visitIdent: " + jmlenv.currentClauseKind.internedName());
                 if (!moreOrEqualVisibleThan(v,jmlVisibility) && !special(v,sym)) {
@@ -8412,7 +8484,9 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             return; // This can happen if, for example, we are parsing 'require true' (with the typo)
         }
         if (Utils.isJML(that.mods.flags) && !this.attribJmlDecls) return;
-        if (env.enclMethod != null) {
+        // A local variable, as in Attr.visitVarDef; a field of a local or anonymous class also has an enclMethod (#1268)
+        boolean isLocal = env.info.scope.owner.kind == Kinds.Kind.MTH || env.info.scope.owner.kind == Kinds.Kind.VAR;
+        if (isLocal) {
             if (that.vartype instanceof JCTypeApply ft) {
                 var nn = specs.defaultNullity(env.enclClass.sym);
                 var nt = insertDefaultNullityInTypeArgs(ft.arguments, nn);
@@ -8468,7 +8542,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 utils.error(that, "jml.message", "A JML primitive type may not be assigned or cast to a non-JML type");
             }
 
-        	if (env.enclMethod != null) {
+        	if (isLocal) {
                 if (that.vartype instanceof JCTypeApply) {
                 	var ft = (JCTypeApply)that.vartype;
                 	ListBuffer<JCExpression> ntypes = new ListBuffer<>();
@@ -8736,6 +8810,15 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                     typeargtypes);
             that.methodSymbol = (MethodSymbol)constructor.baseSymbol();
             
+        } else if (jmlenv.currentClauseKind == callableClause && that.expression instanceof JCFieldAccess fa
+                && TreeInfo.name(fa.selected) != names._this && TreeInfo.name(fa.selected) != names._super) {
+            // In a callable clause, a type-qualified name may name an instance method (#1277)
+            Type site = attribType(fa.selected, localEnv);
+            if (!site.isErroneous()) {
+                Symbol sym = rs.resolveQualifiedMethod(fa.pos(), localEnv, site, fa.name, argtypes, typeargtypes);
+                fa.sym = sym;
+                if (sym instanceof MethodSymbol m) that.methodSymbol = m;
+            }
         } else {
             // Adapted from Attr.visitMethodDef // FIXME - may not be general enough
             KindSelector kind = KindSelector.VAL; // FIXME - could also be POLY
@@ -9003,6 +9086,16 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             if (tree instanceof JmlChained) return true;
             utils.error(tree,"jml.internal", "Unimplemented option in JmlAttr:isBooleanOrNumeric -- "  + tree.getClass());
             return false;
+        }
+        if (tree instanceof JmlMethodInvocation jmi && jmi.meth == null) {
+            // A JML function (e.g. \java_math, \old): javac's APPLY case needs a method expression, so attribute
+            // speculatively as javac's default case does; the function's kind supplies the type (#1225).
+            // All diagnostics are discarded: javac's default handler keeps only those positioned at a node of the
+            // copy, and some JML checks report at an int position (e.g. \fresh's misplaced-token error).
+            Type t = deferredAttr.attribSpeculative(tree, env, unknownExprInfo, deferredAttr.treeCopier,
+                    () -> new Log.DeferredDiagnosticHandler(log), DeferredAttr.AttributionMode.SPECULATIVE,
+                    argumentAttr.withLocalCacheContext()).type;
+            return primitiveOrBoxed(t);
         }
         return super.isBooleanOrNumeric(env,tree);
     }

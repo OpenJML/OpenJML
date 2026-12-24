@@ -707,6 +707,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--check-feasibility=none");
     }
 
+    // In a constructor, callee frames and reads of bare field names are frame-checked (#1262)
+    @Test
+    public void gitbug1262() {
+        helpEscSimple("--check-feasibility=none");
+    }
+
     // A null argument to a model method's String parameter, in a spec translated twice (#1242)
     @Test
     public void gitbug1242() {
@@ -725,10 +731,28 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Method frames with 2-D array ranges: havoc at calls, frame containment by row and column ranges (#1329)
+    @Test
+    public void gitbug1329() {
+        helpEscSimple();
+    }
+
+    // 2-D array ranges in frames with non-literal bounds translate to SMT (#1275)
+    @Test
+    public void gitbug1275() {
+        helpEscSimple();
+    }
+
     // Method axioms bind 'old' variables: String '+' in specs (#1276)
     @Test
     public void gitbug1276() {
         helpEscSimple("--method=m9,m10,m11");
+    }
+
+    // A String literal's length and characters are known in quantifier bodies and method axioms (#1290)
+    @Test
+    public void gitbug1290() {
+        helpEscSimple();
     }
 
     // An invariant guarding a pure method's axioms leaves no well-definedness checks in them (#1154)
@@ -741,6 +765,30 @@ public class escfiles3 extends EscBaseFiles {
     @Test
     public void gitbug1300() {
         helpEscSimple();
+    }
+
+    // An enum made implicitly abstract by its constant bodies matches its specification (#1266)
+    @Test
+    public void gitbug1266() {
+        helpEscSimple();
+    }
+
+    // Same, with a separate .jml (#1266)
+    @Test
+    public void gitbug1266_jml() {
+        helpEscSimple("--specs-path", "test/gitbug1266_jml/specs");
+    }
+
+    // Same, for an enum known only from its class file (#1266)
+    @Test
+    public void gitbug1266_binary() {
+        helpEscSimple("--specs-path", "test/gitbug1266_binary/specs");
+    }
+
+    // 'abstract' on an enum declaration in a .jml is an error (#1266)
+    @Test
+    public void gitbug1266_abstractSpec() {
+        helpEscSimple("--specs-path", "test/gitbug1266_abstractSpec/specs");
     }
 
     // The well-definedness check of an invariant assumed on entry is reported at the invariant (#1154)
@@ -806,6 +854,79 @@ public class escfiles3 extends EscBaseFiles {
     // A call that assigns a member of a model field's group havocs the model field (#1303)
     @Test
     public void gitbug1303() {
+        helpEscSimple();
+    }
+
+    // TreeSet's mutators are not pure (#1317)
+    @Test
+    public void gitbug1317() {
+        helpEscSimple();
+    }
+
+    // A library method with no specification or .jml declaration may change pure-method values (#1318)
+    @Test
+    public void gitbug1318() {
+        helpEscSimple();
+    }
+
+    // A multi-dimensional range in a frame condition may change pure-method values (#1320)
+    @Test
+    public void gitbug1320() {
+        helpEscSimple();
+    }
+
+    // callable clauses: constructors, bare and qualified names, library defaults, inaccessible items (#1277)
+    @Test
+    public void gitbug1277() {
+        helpEscSimple();
+    }
+
+    // A compound assignment to an outer field from an inner class does not null-check the enclosing instance (#1260)
+    @Test
+    public void gitbug1260() {
+        helpEscSimple();
+    }
+
+    // Fields with type arguments in anonymous and local classes declared in a method (#1268)
+    @Test
+    public void gitbug1268() {
+        helpEscSimple();
+    }
+
+    // nullable_by_default inherited by local and anonymous classes (#1326)
+    @Test
+    public void gitbug1326() {
+        helpEscSimple();
+    }
+
+    // non_null_by_default inherited by local and anonymous classes under --nullable-by-default (#1326)
+    @Test
+    public void gitbug1326_nonnull() {
+        helpEscSimple("--nullable-by-default");
+    }
+
+    // A no- prefix on an option property is an error (#1331)
+    @Test
+    public void gitbug1331() {
+        expectedExit = 2;
+        helpEscSimple("--nullable-by-default", "--properties", "test/gitbug1331/no.properties");
+    }
+
+    // An option property set to false turns the option off (#1331)
+    @Test
+    public void gitbug1331_false() {
+        helpEscSimple("--nullable-by-default", "--properties", "test/gitbug1331_false/false.properties");
+    }
+
+    // X.this in an old state: frame clauses and \old (#1315)
+    @Test
+    public void gitbug1315() {
+        helpEscSimple();
+    }
+
+    // In an inner class, a frame clause naming an outer field by its simple name denotes the enclosing instance's field (#1314)
+    @Test
+    public void gitbug1314() {
         helpEscSimple();
     }
 

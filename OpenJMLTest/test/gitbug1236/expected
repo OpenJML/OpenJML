@@ -29,7 +29,7 @@ test/gitbug1236/TestJava.java:33: verify: Associated declaration: test/gitbug123
 Completed proof of TestJava.TestJava(long) with prover !!!! - with warnings
 Proving methods in TestJava.Inner
 Starting proof of TestJava.Inner.Inner() with prover !!!!
-test/gitbug1236/TestJava.java:43: verify: The prover cannot establish an assertion (Assignable: test/gitbug1236/TestJava.java:41:) in method Inner: f
+test/gitbug1236/TestJava.java:43: verify: The prover cannot establish an assertion (Assignable: test/gitbug1236/TestJava.java:41:) in method Inner: TestJava.this.f
             f = 5; // ERROR: writes TestJava.this.f
               ^
 test/gitbug1236/TestJava.java:41: verify: Associated declaration: test/gitbug1236/TestJava.java:43:

@@ -296,6 +296,7 @@ public class Strings {
     static final public String feas_return = "return";
     static final public String feas_throw = "throw";
     static final public String feas_if = "if";
+    static final public String feas_conditional = "conditional";
     static final public String feas_switch = "switch";
     static final public String feas_catch = "catch";
     static final public String feas_finally = "finally";
@@ -316,7 +317,7 @@ public class Strings {
     static final public String feas_basics = "precondition,spec,exit,reachable,assume,assert,halt";
     
     static final public String[] feasibilities_alone = new String[]{ feas_none, feas_preOnly, feas_debug, feas_all};
-    static final public String[] feasibilities = new String[]{feas_pre, feas_if, feas_halt, feas_switch, feas_catch, feas_finally, feas_return, feas_throw, feas_call, feas_summary, feas_exit, feas_reachable, feas_assume, feas_assert, 
+    static final public String[] feasibilities = new String[]{feas_pre, feas_if, feas_conditional, feas_halt, feas_switch, feas_catch, feas_finally, feas_return, feas_throw, feas_call, feas_summary, feas_exit, feas_reachable, feas_assume, feas_assert, 
                                                               feas_loopcondition, feas_loopbody, feas_loopcontinue, feas_loopexit, feas_methodaxioms, feas_break};
     static final public String feas_alls = Utils.join(",", feasibilities);
 

@@ -1022,6 +1022,32 @@ public class typechecking extends TCBase {
                 );
     }
 
+    // Attributing a .jml class must not change the bounds of its binary methods' type variables (#1269)
+    @Test public void gitbug1269() {
+        helpTCText("A.java","import java.lang.annotation.*; import java.util.EnumSet;\n"
+                + "@Target(ElementType.TYPE_USE) @interface N {}\n"
+                + "public class A<E extends Enum<E>> { @N EnumSet<E> set;\n"
+                + "  void add(E e, Class<E> c) { EnumSet<E> s = EnumSet.of(e); s = EnumSet.noneOf(c); set = s; }\n}"
+                );
+    }
+
+    // Same, without a type annotation: an earlier class names EnumSet and Collections as types (#1269)
+    @Test public void gitbug1269_order() {
+        helpTCText("A.java","import java.util.*;\n"
+                + "class B { EnumSet<?> s; Collections c; }\n"
+                + "public class A { enum K { X }\n"
+                + "  void m(List<String> l) { EnumSet<K> s = EnumSet.of(K.X); Collections.sort(l); }\n}"
+                );
+    }
+
+    // Same, for Enum.valueOf, once exempted from the matching of binary methods to their specs (#1269)
+    @Test public void gitbug1269_valueOf() {
+        helpTCText("A.java","class B { Enum<?> e; }\n"
+                + "public class A { enum K { X }\n"
+                + "  K m(String s) { return Enum.valueOf(K.class, s); }\n}"
+                );
+    }
+
     @Test public void testLockCompareX() {
         helpTCText("A.java","public class A { Integer o,oo; //@ invariant o < oo; \n }"
                 );
@@ -1978,6 +2004,40 @@ public class typechecking extends TCBase {
                         // FIXME - additional kinds of clauses in block contracts
         );
        
+    }
+
+    @Test public void gitbug1288() {
+        // A refining begin-end pair may not be an unbraced branch or loop body (#1288)
+        helpTCText("TestJava.java",
+                """
+                public class TestJava {
+                  public static void m(int i) {
+                    if (i > 0)
+                      //@ refining
+                      //@   ensures true;
+                      //@ begin
+                      i = 1;
+                      i = 2;
+                      //@ end
+                    while (i > 5)
+                      //@ refining
+                      //@   ensures true;
+                      //@ begin
+                      i--;
+                      //@ end
+                    if (i > 0) {
+                      //@ refining
+                      //@   ensures true;
+                      //@ begin
+                      i = 1;
+                      //@ end
+                    }
+                  }
+                }
+                """
+                ,"/TestJava.java:4: error: A refining statement with a begin-end pair may not be an unbraced if, else or loop body: enclose it in braces", 11
+                ,"/TestJava.java:11: error: A refining statement with a begin-end pair may not be an unbraced if, else or loop body: enclose it in braces", 11
+                );
     }
 
     @Test public void testCastingExplicit() {
