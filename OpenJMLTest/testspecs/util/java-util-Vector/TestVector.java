@@ -1,17 +1,285 @@
+import org.jmlspecs.annotation.Nullable;
 import java.util.Vector;
 
-// Queries accept a null argument (#1340). Vector's mutator specs are infeasible and elementCount is not linked to
-// values, so little more can be checked yet
+// Each wrong_ method negates every check of its twin, so each of its checks is reported (#1347)
 public class TestVector {
 
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
+        empty();
+        wrong_empty();
+        addElement();
+        wrong_addElement();
+        add();
+        wrong_add();
+        set();
+        wrong_set();
+        insertAtEnd();
+        wrong_insertAtEnd();
+        insertAtFront();
+        wrong_insertAtFront();
+        setElementAt();
+        wrong_setElementAt();
+        removeElementAt();
+        wrong_removeElementAt();
+        removeAll();
+        wrong_removeAll();
+        setSize();
+        wrong_setSize();
+        ensureCapacity();
+        wrong_ensureCapacity();
+        trimToSize();
+        wrong_trimToSize();
+        indexFrom();
+        wrong_indexFrom();
         nulls();
         wrong_nulls();
     }
 
-    public static void nulls() {
+    public static void empty() {
         Vector<Integer> a = new Vector<Integer>();
+        //@ check a.isEmpty();
+        //@ check a.size() == 0;
+        int k = a.indexOf(1);
+        //@ check k == -1;
+    }
+
+    public static void wrong_empty() {
+        Vector<Integer> a = new Vector<Integer>();
+        //@ check !(a.isEmpty());
+        //@ check !(a.size() == 0);
+        int k = a.indexOf(1);
+        //@ check !(k == -1);
+    }
+
+    public static void addElement() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.addElement(2);
+        //@ check a.size() == 2;
+        //@ check !a.isEmpty();
+        //@ check a.elementAt(0) == 1;
+        //@ check a.elementAt(1) == 2;
+        Integer f = a.firstElement();
+        //@ check f == 1;
+        Integer l = a.lastElement();
+        //@ check l == 2;
+    }
+
+    public static void wrong_addElement() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.addElement(2);
+        //@ check !(a.size() == 2);
+        //@ check !(!a.isEmpty());
+        //@ check !(a.elementAt(0) == 1);
+        //@ check !(a.elementAt(1) == 2);
+        Integer f = a.firstElement();
+        //@ check !(f == 1);
+        Integer l = a.lastElement();
+        //@ check !(l == 2);
+    }
+
+    public static void add() {
+        Vector<Integer> a = new Vector<Integer>();
+        boolean b = a.add(3);
+        //@ check b;
+        //@ check a.size() == 1;
+        //@ check a.get(0) == 3;
+    }
+
+    public static void wrong_add() {
+        Vector<Integer> a = new Vector<Integer>();
+        boolean b = a.add(3);
+        //@ check !(b);
+        //@ check !(a.size() == 1);
+        //@ check !(a.get(0) == 3);
+    }
+
+    public static void set() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(3);
+        Integer old = a.set(0, 4);
+        //@ check old == 3;
+        //@ check a.size() == 1;
+        //@ check a.get(0) == 4;
+    }
+
+    public static void wrong_set() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(3);
+        Integer old = a.set(0, 4);
+        //@ check !(old == 3);
+        //@ check !(a.size() == 1);
+        //@ check !(a.get(0) == 4);
+    }
+
+    public static void insertAtEnd() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.insertElementAt(2, a.size());
+        //@ check a.size() == 2;
+        //@ check a.get(0) == 1;
+        //@ check a.get(1) == 2;
+    }
+
+    public static void wrong_insertAtEnd() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.insertElementAt(2, a.size());
+        //@ check !(a.size() == 2);
+        //@ check !(a.get(0) == 1);
+        //@ check !(a.get(1) == 2);
+    }
+
+    public static void insertAtFront() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.insertElementAt(2, 0);
+        //@ check a.size() == 2;
+        //@ check a.get(0) == 2;
+        //@ check a.get(1) == 1;
+    }
+
+    public static void wrong_insertAtFront() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.insertElementAt(2, 0);
+        //@ check !(a.size() == 2);
+        //@ check !(a.get(0) == 2);
+        //@ check !(a.get(1) == 1);
+    }
+
+    public static void setElementAt() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.addElement(2);
+        a.setElementAt(5, 1);
+        //@ check a.size() == 2;
+        //@ check a.get(0) == 1;
+        //@ check a.get(1) == 5;
+    }
+
+    public static void wrong_setElementAt() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.addElement(2);
+        a.setElementAt(5, 1);
+        //@ check !(a.size() == 2);
+        //@ check !(a.get(0) == 1);
+        //@ check !(a.get(1) == 5);
+    }
+
+    public static void removeElementAt() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.addElement(2);
+        a.removeElementAt(0);
+        //@ check a.size() == 1;
+        //@ check a.get(0) == 2;
+    }
+
+    public static void wrong_removeElementAt() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.addElement(2);
+        a.removeElementAt(0);
+        //@ check !(a.size() == 1);
+        //@ check !(a.get(0) == 2);
+    }
+
+    public static void removeAll() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.removeAllElements();
+        //@ check a.isEmpty();
+    }
+
+    public static void wrong_removeAll() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.removeAllElements();
+        //@ check !(a.isEmpty());
+    }
+
+    public static void setSize() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.addElement(2);
+        a.setSize(1);
+        //@ check a.size() == 1;
+        //@ check a.get(0) == 1;
+    }
+
+    public static void wrong_setSize() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.addElement(2);
+        a.setSize(1);
+        //@ check !(a.size() == 1);
+        //@ check !(a.get(0) == 1);
+    }
+
+    public static void ensureCapacity() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.ensureCapacity(20);
+        //@ check a.size() == 1;
+        //@ check a.get(0) == 1;
+    }
+
+    public static void wrong_ensureCapacity() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.ensureCapacity(20);
+        //@ check !(a.size() == 1);
+        //@ check !(a.get(0) == 1);
+    }
+
+    public static void trimToSize() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.trimToSize();
+        //@ check a.size() == 1;
+        //@ check a.get(0) == 1;
+        //@ check a.capacity() == 1;
+    }
+
+    public static void wrong_trimToSize() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.trimToSize();
+        //@ check !(a.size() == 1);
+        //@ check !(a.get(0) == 1);
+        //@ check !(a.capacity() == 1);
+    }
+
+    public static void indexFrom() {
+        Vector<Integer> a = new Vector<Integer>();
+        Integer one = 1;
+        a.addElement(one);
+        int k = a.indexOf(one, 5);
+        //@ check k == -1;
+        k = a.lastIndexOf(one, -1);
+        //@ check k == -1;
+        k = a.indexOf(one, 0);
+        //@ check k == 0;
+    }
+
+    public static void wrong_indexFrom() {
+        Vector<Integer> a = new Vector<Integer>();
+        Integer one = 1;
+        a.addElement(one);
+        int k = a.indexOf(one, 5);
+        //@ check !(k == -1);
+        k = a.lastIndexOf(one, -1);
+        //@ check !(k == -1);
+        k = a.indexOf(one, 0);
+        //@ check !(k == 0);
+    }
+
+    public static void nulls() {
+        Vector<@Nullable Integer> a = new Vector<@Nullable Integer>();
         boolean b = a.contains(null);
         //@ check b == a.contains(null);
         int k = a.indexOf(null);
@@ -19,7 +287,7 @@ public class TestVector {
     }
 
     public static void wrong_nulls() {
-        Vector<Integer> a = new Vector<Integer>();
+        Vector<@Nullable Integer> a = new Vector<@Nullable Integer>();
         boolean b = a.contains(null);
         //@ check !(b == a.contains(null));
         int k = a.indexOf(null);
