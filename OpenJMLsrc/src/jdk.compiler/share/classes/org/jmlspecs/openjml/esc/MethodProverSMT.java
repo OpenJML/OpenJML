@@ -614,6 +614,8 @@ public class MethodProverSMT {
                     String scriptString = program.toString();
                     boolean warnedNonlinear = false; // the esc.feasibility.nonlinear warning is given at most once per method
                     checkingFeasibility = true;
+                    // A check reached only through checks already found infeasible is not made (#1271)
+                    FeasibilityPaths paths = new FeasibilityPaths(program);
                     if (checks != null) for (JmlStatementExpr stat: checks) {
                         if (aborted) {
                         	throw new Main.JmlCanceledException("Aborted by user");
@@ -629,6 +631,15 @@ public class MethodProverSMT {
                         if (prevErrors != log.nerrors) break;
                         //System.out.println("FEAS " + usePushPop + " " + feasibilityCheckNumber + " " + scriptString.contains(Strings.feasCheckVar + " != " + feasibilityCheckNumber + ")"));
                         if (!scriptString.contains(Strings.feasCheckVar + " != " + feasibilityCheckNumber + ");")) {
+                            continue;
+                        }
+                        if (paths.isDead(feasibilityCheckNumber)) {
+                            boolean numbered = utils.jmlverbose > Utils.PROGRESS || (utils.jmlverbose == Utils.PROGRESS
+                                    && (!utils.testingMode || Strings.feasibilityContains(Strings.feas_debug,context)));
+                            String where = utils.testingMode ? loc : utils.locationString(stat.pos, log.currentSourceFile());
+                            utils.progress(0, Utils.PROGRESS, where + (numbered
+                                    ? "Feasibility check #" + feasibilityCheckNumber + " - " : "Feasibility check - ")
+                                    + stat.description + " : not made; every path to it passes an infeasible check");
                             continue;
                         }
                        
@@ -696,6 +707,7 @@ public class MethodProverSMT {
                         if (utils.testingMode) fileLocation = loc;
                         String msgOK = fileLocation + msg2 + "OK" + (utils.testingMode || !JmlOption.SHOW_SUMMARY.isSet(context) ? "" : String.format(" [%4.2f secs]", duration));
                         if (infeasible) {
+                            paths.addInfeasible(feasibilityCheckNumber);
                             utils.progress(0,Utils.PROGRESS,fileLocation + msg2 + "infeasible" + (utils.testingMode || !JmlOption.SHOW_SUMMARY.isSet(context) ? "" : String.format(" [%4.2f secs]", duration)));
                             if (Strings.preconditionFeasCheckDescription.equals(description)) {
                             	utils.verify(stat, "esc.infeasible.preconditions", utils.qualifiedMethodSig(methodDecl.sym));

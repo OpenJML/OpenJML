@@ -51,6 +51,13 @@ public class HeapInfo {
     // havocs might be: JCIdent, JCFieldAccess, JCArrayAccess, Loop specs, method call
     public Object havocs = null;
     
+    /** True for a heap that starts at a join reached by jumps, with no state change: it equals whichever
+     * predecessor control came from, each linked under the condition that the path ended in it (#1341) */
+    public boolean isJoin = false;
+
+    /** The method functions (and predecessor heap ids) already linked to a predecessor of this join heap */
+    public java.util.Set<String> joinLinks = new java.util.HashSet<>();
+
     /** A reference to the block (which already exist in the translation) into which new function definitions
      * for this heap can be placed.
      */

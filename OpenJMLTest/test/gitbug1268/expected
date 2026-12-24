@@ -1,0 +1,59 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Box
+Starting proof of TestJava.Box.Box() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Box.Box() with prover !!!! - no warnings
+Starting proof of TestJava.Box.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Box.get() with prover !!!! - no warnings
+Completed proving methods in TestJava.Box
+Proving methods in TestJava.NBox
+Starting proof of TestJava.NBox.NBox(T) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.NBox.NBox(T) with prover !!!! - no warnings
+Starting proof of TestJava.NBox.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.NBox.get() with prover !!!! - no warnings
+Completed proving methods in TestJava.NBox
+Proving methods in TestJava.1
+Starting proof of TestJava.1.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.1.m() with prover !!!! - no warnings
+Completed proving methods in TestJava.1
+Starting proof of TestJava.anon() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.anon() with prover !!!! - no warnings
+Proving methods in Loc
+Starting proof of Loc.Loc() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Loc.Loc() with prover !!!! - no warnings
+Starting proof of Loc.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Loc.m() with prover !!!! - no warnings
+Completed proving methods in Loc
+Starting proof of TestJava.local() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.local() with prover !!!! - no warnings
+Proving methods in TestJava.2
+Skipping proof of TestJava.2.iterator() (excluded by skipesc)
+Completed proving methods in TestJava.2
+Starting proof of TestJava.iter() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.iter() with prover !!!! - no warnings
+Proving methods in TestJava.3
+Completed proving methods in TestJava.3
+Completed proving methods in TestJava

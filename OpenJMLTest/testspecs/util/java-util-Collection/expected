@@ -1,0 +1,20 @@
+Proving methods in TestCollection
+Starting proof of TestCollection.nulls() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollection.nulls() with prover !!!! - no warnings
+Starting proof of TestCollection.wrong_nulls() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Collection/TestCollection.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+        //@ check !(b);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Collection/TestCollection.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+        //@ check !(b);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Collection/TestCollection.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+        //@ check !(b);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Collection/TestCollection.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+        //@ check !(a.size() == 0);
+            ^
+Completed proof of TestCollection.wrong_nulls() with prover !!!! - with warnings
+Completed proving methods in TestCollection
+4 verification failures

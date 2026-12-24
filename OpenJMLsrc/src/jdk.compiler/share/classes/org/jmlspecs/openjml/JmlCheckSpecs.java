@@ -9,7 +9,8 @@ import com.sun.tools.javac.comp.AttrContext;
 import org.jmlspecs.openjml.visitors.*;
 import static org.jmlspecs.openjml.JmlTree.*;
 
-
+// FIXME - Potentially dead code, for later review (#1230): nothing calls JmlCheckSpecs. If revived, check()
+// iterates JmlSpecs' Symbol-keyed HashMaps, so attribution order (and diagnostics) would follow identity hashes.
 public class JmlCheckSpecs extends JmlTreeScanner {
 	
 	Context context;

@@ -1,0 +1,63 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava(TestJava) with prover !!!!
+test/gitbug1262/TestJava.java:10: verify: The prover cannot establish an assertion (Assignable: test/gitbug1262/TestJava.java:8:) in method TestJava: x
+        other.setX(); // ERROR: other.x
+                  ^
+test/gitbug1262/TestJava.java:8: verify: Associated declaration: test/gitbug1262/TestJava.java:10:
+    //@ assignable \nothing;
+        ^
+Completed proof of TestJava.TestJava(TestJava) with prover !!!! - with warnings
+Starting proof of TestJava.TestJava(int) with prover !!!!
+test/gitbug1262/TestJava.java:15: verify: The prover cannot establish an assertion (Assignable: test/gitbug1262/TestJava.java:13:) in method TestJava: s
+        setS(); // ERROR: s
+            ^
+test/gitbug1262/TestJava.java:13: verify: Associated declaration: test/gitbug1262/TestJava.java:15:
+    //@ assignable \nothing;
+        ^
+Completed proof of TestJava.TestJava(int) with prover !!!! - with warnings
+Starting proof of TestJava.TestJava(long) with prover !!!!
+test/gitbug1262/TestJava.java:20: verify: The prover cannot establish an assertion (Accessible: test/gitbug1262/TestJava.java:18:) in method TestJava: s
+        int j = s; // ERROR: reads s
+                ^
+test/gitbug1262/TestJava.java:18: verify: Associated declaration: test/gitbug1262/TestJava.java:20:
+    //@ accessible \nothing;
+        ^
+Completed proof of TestJava.TestJava(long) with prover !!!! - with warnings
+Starting proof of TestJava.TestJava(boolean) with prover !!!!
+Completed proof of TestJava.TestJava(boolean) with prover !!!! - no warnings
+Starting proof of TestJava.TestJava(short) with prover !!!!
+Completed proof of TestJava.TestJava(short) with prover !!!! - no warnings
+Starting proof of TestJava.TestJava(char) with prover !!!!
+Completed proof of TestJava.TestJava(char) with prover !!!! - no warnings
+Starting proof of TestJava.setX() with prover !!!!
+Completed proof of TestJava.setX() with prover !!!! - no warnings
+Starting proof of TestJava.setS() with prover !!!!
+Completed proof of TestJava.setS() with prover !!!! - no warnings
+Proving methods in TestJava.Inner
+Starting proof of TestJava.Inner.Inner() with prover !!!!
+test/gitbug1262/TestJava.java:53: verify: The prover cannot establish an assertion (Accessible: test/gitbug1262/TestJava.java:51:) in method Inner: TestJava.this.x
+            int j = x; // ERROR: reads TestJava.this.x
+                    ^
+test/gitbug1262/TestJava.java:51: verify: Associated declaration: test/gitbug1262/TestJava.java:53:
+        //@ accessible \nothing;
+            ^
+Completed proof of TestJava.Inner.Inner() with prover !!!! - with warnings
+Starting proof of TestJava.Inner.Inner(int) with prover !!!!
+Completed proof of TestJava.Inner.Inner(int) with prover !!!! - no warnings
+Starting proof of TestJava.Inner.setOuterX() with prover !!!!
+Completed proof of TestJava.Inner.setOuterX() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.Inner(long) with prover !!!!
+test/gitbug1262/TestJava.java:69: verify: The prover cannot establish an assertion (Assignable: test/gitbug1262/TestJava.java:67:) in method Inner: TestJava.this.x
+            setOuterX(); // ERROR: TestJava.this.x
+                     ^
+test/gitbug1262/TestJava.java:67: verify: Associated declaration: test/gitbug1262/TestJava.java:69:
+        //@ assignable \nothing;
+            ^
+Completed proof of TestJava.Inner.Inner(long) with prover !!!! - with warnings
+Completed proving methods in TestJava.Inner
+Proving methods in TestJava.Sub
+Starting proof of TestJava.Sub.Sub() with prover !!!!
+Completed proof of TestJava.Sub.Sub() with prover !!!! - no warnings
+Completed proving methods in TestJava.Sub
+Completed proving methods in TestJava
+10 verification failures

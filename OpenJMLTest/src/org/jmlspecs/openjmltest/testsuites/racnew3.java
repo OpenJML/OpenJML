@@ -1307,4 +1307,26 @@ public class racnew3 extends RacBase {
                 ,"END"
                 );
     }
+
+    /** A call not permitted by a callable clause is reported at run time (#1277) */
+    @Test public void testCallable() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                    public static void main(String... args) {
+                        m();
+                        System.out.println("END");
+                    }
+                    //@ callable \\nothing;
+                    static void m() { p(); }
+                    //@ callable \\nothing;
+                    static void p() {}
+                }
+                """
+                ,"/tt/TestJava.java:8: JML A method is called that is not in the callable clause: tt.TestJava.p() is not callable"
+                ,"/tt/TestJava.java:7: Associated declaration: /tt/TestJava.java:8:"
+                ,"END"
+                );
+    }
 }

@@ -1564,12 +1564,9 @@ public class JmlSpecs {
             } else if (utils.hasMod(spec.modifiers, Modifiers.NON_NULL_BY_DEFAULT)) {
                 t =  Modifiers.NON_NULL;
             } else {
-                Symbol sym = csymbol.owner; // The owner might be a package - currently no annotations for packages
-                if (sym instanceof ClassSymbol) {
-                    t = defaultNullity((ClassSymbol)sym);
-                } else {
-                    t = defaultNullity(null);
-                }
+                // The nearest enclosing class, also for local and anonymous classes (#1326);
+                // null for a top-level class (no annotations for packages)
+                t = defaultNullity(csymbol.owner == null ? null : csymbol.owner.enclClass());
             }
             spec.defaultNullity = t;
         }
@@ -1845,6 +1842,12 @@ public class JmlSpecs {
         if (jmltypes.isJmlType(type)) return true;
         if (pr) Utils.debugOut().println("NNF-A1 " + argtype + " " + findAnnotation(argtype, Modifiers.NULLABLE) + " " + findAnnotation(argtype, Modifiers.NON_NULL));
         if (pr) Utils.debugOut().println("NNF-A2 " + type + " " + findAnnotation(type, Modifiers.NULLABLE) + " " + findAnnotation(type, Modifiers.NON_NULL));
+        if (calleeSpecs.decl != null && calleeSpecs.decl.params.get(i).type instanceof Type.TypeVar) {
+            // An explicit nullity on a type-variable formal overrides the nullity of the type argument (#1340)
+            var decl = (JmlVariableDecl)calleeSpecs.decl.params.get(i);
+            if (hasTypeAnnotation(decl.vartype, Modifiers.NULLABLE) || utils.hasModOrAnn((JmlModifiers)decl.mods, Modifiers.NULLABLE)) return false;
+            if (hasTypeAnnotation(decl.vartype, Modifiers.NON_NULL) || utils.hasModOrAnn((JmlModifiers)decl.mods, Modifiers.NON_NULL)) return true;
+        }
         // type is the declared type of the callee parameter
         if (findAnnotation(type, Modifiers.NULLABLE)) return false;
         if (findAnnotation(type, Modifiers.NON_NULL)) return true;

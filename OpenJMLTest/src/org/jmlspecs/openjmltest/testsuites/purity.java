@@ -123,13 +123,13 @@ public class purity extends TCBase {
     @Test
     public void testModelMethodIncDec() {
         expectedExit = 6; // Doing an esc run so the assignable clause is checked
-        addOptions("--esc", "--spec-math=java"); // FIXME - : `THIS.b should be a non-translated expression
+        addOptions("--esc", "--spec-math=java");
         helpTCText(null, " class A {  int b;  \n //@ pure model boolean m() { return (b++)==(++b) && (b--) == (--b); } \n}"
                 ,anyorder(
-                seq("/TEST.java:2: verify: The prover cannot establish an assertion (Assignable: /TEST.java:2:) in method m: `THIS.b",46
+                seq("/TEST.java:2: verify: The prover cannot establish an assertion (Assignable: /TEST.java:2:) in method m: b",46
                 ,"/TEST.java:2: verify: Associated declaration: /TEST.java:2:",6
                 )
-                ,seq("/TEST.java:2: verify: The prover cannot establish an assertion (Assignable: /TEST.java:2:) in method m: `THIS.b",40
+                ,seq("/TEST.java:2: verify: The prover cannot establish an assertion (Assignable: /TEST.java:2:) in method m: b",40
                 ,"/TEST.java:2: verify: Associated declaration: /TEST.java:2:",6
                 )
                 )
@@ -142,10 +142,10 @@ public class purity extends TCBase {
         addOptions("--esc", "--code-math=java");
         helpTCText(null, " class A {  int b;  \n //@ pure \n boolean m() { return (b++)==(++b) && (b--) == (--b); } \n}"
                 ,anyorder(
-                seq("/TEST.java:3: verify: The prover cannot establish an assertion (Assignable: /TEST.java:2:) in method m: `THIS.b",31
+                seq("/TEST.java:3: verify: The prover cannot establish an assertion (Assignable: /TEST.java:2:) in method m: b",31
                 ,"/TEST.java:2: verify: Associated declaration: /TEST.java:3:",6
                 )
-                ,seq("/TEST.java:3: verify: The prover cannot establish an assertion (Assignable: /TEST.java:2:) in method m: `THIS.b",25
+                ,seq("/TEST.java:3: verify: The prover cannot establish an assertion (Assignable: /TEST.java:2:) in method m: b",25
                 ,"/TEST.java:2: verify: Associated declaration: /TEST.java:3:",6
                 )
                 )

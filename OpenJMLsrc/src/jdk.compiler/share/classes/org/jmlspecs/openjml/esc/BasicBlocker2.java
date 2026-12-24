@@ -2613,7 +2613,7 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
                 s.append(",");
             }
             Iterator<Map.Entry<TypeSymbol,Long>> entriest = maptypeSAVersion.entrySet().iterator();
-            while (entries.hasNext()) {
+            while (entriest.hasNext()) {
                 Map.Entry<TypeSymbol,Long> entry = entriest.next();
                 s.append(entry.getKey());
                 s.append("=");

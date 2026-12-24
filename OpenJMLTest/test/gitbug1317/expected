@@ -1,0 +1,37 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.add(java.util.TreeSet<String>) with prover !!!!
+test/gitbug1317/TestJava.java:8: verify: The prover cannot establish an assertion (Assert) in method add
+        //@ check t.size() == n;   // ERROR
+            ^
+Completed proof of TestJava.add(java.util.TreeSet<String>) with prover !!!! - with warnings
+Starting proof of TestJava.remove(java.util.TreeSet<String>) with prover !!!!
+test/gitbug1317/TestJava.java:14: verify: The prover cannot establish an assertion (Assert) in method remove
+        //@ check t.size() == n;   // ERROR
+            ^
+Completed proof of TestJava.remove(java.util.TreeSet<String>) with prover !!!! - with warnings
+Starting proof of TestJava.clear(java.util.TreeSet<String>) with prover !!!!
+test/gitbug1317/TestJava.java:20: verify: The prover cannot establish an assertion (Assert) in method clear
+        //@ check t.size() == n;   // ERROR
+            ^
+Completed proof of TestJava.clear(java.util.TreeSet<String>) with prover !!!! - with warnings
+Starting proof of TestJava.addAll(java.util.TreeSet<String>,java.util.List<String>) with prover !!!!
+test/gitbug1317/TestJava.java:27: verify: The prover cannot establish an assertion (Assert) in method addAll
+        //@ check t.size() == n;   // ERROR
+            ^
+Completed proof of TestJava.addAll(java.util.TreeSet<String>,java.util.List<String>) with prover !!!! - with warnings
+Starting proof of TestJava.pollFirst(java.util.TreeSet<String>) with prover !!!!
+test/gitbug1317/TestJava.java:33: verify: The prover cannot establish an assertion (Assert) in method pollFirst
+        //@ check t.size() == n;   // ERROR
+            ^
+Completed proof of TestJava.pollFirst(java.util.TreeSet<String>) with prover !!!! - with warnings
+Starting proof of TestJava.pollLast(java.util.TreeSet<String>) with prover !!!!
+test/gitbug1317/TestJava.java:39: verify: The prover cannot establish an assertion (Assert) in method pollLast
+        //@ check t.size() == n;   // ERROR
+            ^
+Completed proof of TestJava.pollLast(java.util.TreeSet<String>) with prover !!!! - with warnings
+Completed proving methods in TestJava
+6 verification failures

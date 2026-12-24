@@ -1,0 +1,113 @@
+Proving methods in AtSymbolBugShort
+Skipping proof of AtSymbolBugShort.AtSymbolBugShort() (Skipping AtSymbolBugShort.AtSymbolBugShort because it does not match alt_size)
+Proving methods in AtSymbolBugShort.Node
+Skipping proof of AtSymbolBugShort.Node.Node(@NonNull Object,@NonNull Object,AtSymbolBugShort.Node) (Skipping AtSymbolBugShort.Node.Node because it does not match alt_size)
+Skipping proof of AtSymbolBugShort.Node.getf(int) (Skipping AtSymbolBugShort.Node.getf because it does not match alt_size)
+Skipping proof of AtSymbolBugShort.Node.lemma_getf_basics() (Skipping AtSymbolBugShort.Node.lemma_getf_basics because it does not match alt_size)
+Skipping proof of AtSymbolBugShort.Node.size() (Skipping AtSymbolBugShort.Node.size because it does not match alt_size)
+Starting proof of AtSymbolBugShort.Node.alt_size() with prover !!!!
+Feasibility check - after static initialization : OK
+Feasibility check - after field assumption: java.lang.Object toStringModeled : OK
+Feasibility check - after field assumption: java.lang.Object theHashCode : OK
+Feasibility check - after field assumption: java.lang.Object uniqueHash : OK
+Feasibility check - after field assumption: java.lang.Object __owner : OK
+Feasibility check - after field assumption: java.lang.Object chars : OK
+Feasibility check - after field assumption: java.lang.Object modelString : OK
+Feasibility check - after field assumption: AtSymbolBugShort.Node next_ : OK
+Feasibility check - after field assumption: AtSymbolBugShort.Node payload_ : OK
+Feasibility check - after field assumption: AtSymbolBugShort.Node owner_ : OK
+Feasibility check - after inherited fields : OK
+Feasibility check - after allocation assumption : OK
+Feasibility check - after invariants for receiver of alt_size() : OK
+Feasibility check - end of preconditions : OK
+Feasibility check - before call : OK
+Feasibility check - end of axioms for getf(int) : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - before call : infeasible
+test/gitbug1271/AtSymbolBugShort.java:34: verify: There is no feasible path to program point before call in method AtSymbolBugShort.Node.alt_size()
+        ensures \result==(n==0?this: (getf(n-1) == null? null:getf(n-1).next_)); //2 rev_ind
+                                          ^
+Feasibility check - after call : not made; every path to it passes an infeasible check
+Feasibility check - before call : not made; every path to it passes an infeasible check
+Feasibility check - after call : not made; every path to it passes an infeasible check
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - end of axioms for getf(int) : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - after call : OK
+Feasibility check - at loop exit branch (false condition) : OK
+Feasibility check - before call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - after call : OK
+Feasibility check - at beginning of loop body : OK
+Feasibility check - at end of loop body : OK
+Feasibility check - before call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - after call : OK
+Feasibility check - before explicit assert statement : OK
+Feasibility check - before call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - after call : OK
+Feasibility check - before explicit assert statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at program exit : OK
+Feasibility check - before call : OK
+Feasibility check - end of axioms for size() : OK
+Feasibility check - before call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - before call : OK
+Feasibility check - after call : OK
+Feasibility check - after call : OK
+Feasibility check - after call : OK
+Completed proof of AtSymbolBugShort.Node.alt_size() with prover !!!! - INFEASIBLE
+Completed proving methods in AtSymbolBugShort.Node
+Completed proving methods in AtSymbolBugShort
+1 verification failure

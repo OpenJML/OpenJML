@@ -830,7 +830,8 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             if (tree.lhs instanceof JCIdent && ((JCIdent)tree.lhs).sym.owner.kind == MTH) return;
             log.error(tree.pos,"jml.no.assign.in.pure");
         }
-        if (jmltypes.isJmlType(tree.rhs.type) && !jmltypes.isJmlType(tree.lhs.type)) {
+        // (for \bigint and \real the assignment conversions decide, e.g. boxing a \bigint (#1298))
+        if (jmltypes.isJmlType(tree.rhs.type) && !jmltypes.isJmlNumeric(tree.rhs.type) && !jmltypes.isJmlType(tree.lhs.type)) {
 //            System.out.println(tree.rhs + " " + tree.rhs.type + " " + tree.rhs.getClass() + " " + jmltypes.isJmlType(tree.rhs.type) + " " + tree.lhs.type + " " + !jmltypes.isJmlType(tree.lhs.type));
 //            System.out.println(tree.rhs.type.isReference() + " " + jmltypes().isSubtype(ct, interfaceForPrimitiveTypes()));
             utils.error(tree, "jml.message", "A JML primitive type may not be assigned or cast to a non-JML type");
@@ -3157,7 +3158,15 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             boolean isEnum = (javaFlags & Flags.ENUM) != 0;
             boolean isRecord = (javaFlags & Flags.RECORD) != 0;
             if (isEnum||isRecord) diffs &= ~Flags.FINAL;
-            
+            if (isEnum) {
+                // javac marks an enum with an unimplemented abstract method ABSTRACT implicitly; the modifier
+                // itself is illegal on an enum, as javac reports for a .java (#1266)
+                diffs &= ~Flags.ABSTRACT;
+                if ((specf & Flags.ABSTRACT) != 0 && specTree != null) {
+                    utils.error(specTree.source(), specTree.pos(), "mod.not.allowed.here", "abstract");
+                }
+            }
+
             key = "jml.mismatched.modifiers";
         }
         if (symForFlags instanceof VarSymbol) {
@@ -4195,10 +4204,6 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 t = attribExpr(tree.expression, env, syms.booleanType);
                 break;
 
-            case callableID:
-                // FIXME - should be implemented somewhere else
-                break;
-                
             default:
                 log.error(tree.pos,"jml.unknown.construct",tree.keyword,"JmlAttr.visitJmlMethodClauseExpr");
                 break;
@@ -4227,9 +4232,70 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     public void visitJmlMethodClauseCallable(JmlMethodClauseCallable tree) {
         if (tree.methodSignatures != null) {
             for (JmlMethodSig sig : tree.methodSignatures) {
-                visitJmlMethodSig(sig);
+                if (sig.argtypes == null) {
+                    sig.methodSymbols = resolveMethodName(sig);
+                } else {
+                    visitJmlMethodSig(sig);
+                    sig.methodSymbols = sig.methodSymbol == null ? List.nil() : List.of(sig.methodSymbol);
+                }
             }
         }
+    }
+
+    /** The methods a callable-clause name without a parameter list stands for: all overloads of the name, or all
+     *  constructors if it names a class; an overridden method is not included (#1277) */
+    protected List<MethodSymbol> resolveMethodName(JmlMethodSig sig) {
+        Env<AttrContext> localEnv = env.dup(sig.expression, env.info.dup());
+        Name name = TreeInfo.name(sig.expression);
+        if (sig.expression instanceof JCFieldAccess fa) {
+            Type site;
+            if (TreeInfo.name(fa.selected) == names._this) site = enclosingClassEnv.enclClass.sym.type;
+            else if (TreeInfo.name(fa.selected) == names._super) site = types.supertype(enclosingClassEnv.enclClass.sym.type);
+            else site = attribTree(fa.selected, localEnv, new ResultInfo(KindSelector.TYP_PCK, Type.noType));
+            if (site.isErroneous()) return List.nil();
+            Symbol selsym = TreeInfo.symbol(fa.selected);
+            if (selsym instanceof PackageSymbol psym) {
+                Symbol c = rs.findIdentInPackage(fa.pos(), localEnv, psym, name, KindSelector.TYP);
+                if (c instanceof ClassSymbol csym) return constructors(csym);
+            } else {
+                var ms = methodsNamed(site, name);
+                if (!ms.isEmpty()) return ms;
+                for (Symbol c : site.tsym.members().getSymbolsByName(name)) {
+                    if (c instanceof ClassSymbol csym) return constructors(csym);
+                }
+            }
+            utils.error(sig, "jml.no.method.named", name, site);
+            return List.nil();
+        }
+        Symbol t = rs.findType(localEnv, name);
+        if (t instanceof ClassSymbol csym) return constructors(csym);
+        for (ClassSymbol c = enclosingClassEnv.enclClass.sym; c != null; c = c.owner.enclClass()) {
+            var ms = methodsNamed(c.type, name);
+            if (!ms.isEmpty()) return ms;
+        }
+        utils.error(sig, "jml.no.method.named", name, enclosingClassEnv.enclClass.sym);
+        return List.nil();
+    }
+
+    private List<MethodSymbol> constructors(ClassSymbol csym) {
+        ListBuffer<MethodSymbol> list = new ListBuffer<>();
+        for (Symbol s : csym.members().getSymbolsByName(names.init)) if (s instanceof MethodSymbol m) list.add(m);
+        return list.toList();
+    }
+
+    private List<MethodSymbol> methodsNamed(Type site, Name name) {
+        ListBuffer<MethodSymbol> all = new ListBuffer<>();
+        for (Symbol s : types.membersClosure(site, false).getSymbolsByName(name)) {
+            if (s instanceof MethodSymbol m && !m.isConstructor()) all.add(m);
+        }
+        ListBuffer<MethodSymbol> list = new ListBuffer<>();
+        outer: for (MethodSymbol m : all) {
+            for (MethodSymbol m2 : all) {
+                if (m2 != m && m2.overrides(m, site.tsym, types, true)) continue outer;
+            }
+            list.add(m);
+        }
+        return list.toList();
     }
 
     /** This is an implementation that does the type attribution for 
@@ -4987,7 +5053,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 Env<AttrContext> localEnv = localEnv(env,tree);
             	attribStat(tree.statementSpecs,localEnv);
             	checkBlockExitClauses(tree.statementSpecs);
-            	if ((utils.esc || utils.rac) && inLambda(env)) utils.notImplemented(tree.statementSpecs, "refining statement specification in a lambda expression"); // cf. #1285
+            	if (utils.esc && inLambda(env)) utils.notImplemented(tree.statementSpecs, "refining statement specification in a lambda expression"); // cf. #1285
             }
             checkNoYieldExit(tree);
         } finally {
@@ -5046,8 +5112,13 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         }
     }
     
+    /** The expected return type of the lambda body that 'env' is in, or null */
+    public Type lambdaReturnType(Env<AttrContext> env) {
+        return env.info.returnResult == null ? null : env.info.returnResult.pt;
+    }
+
     /** Whether 'env' is inside a lambda expression, within the current method */
-    protected boolean inLambda(Env<AttrContext> env) {
+    public boolean inLambda(Env<AttrContext> env) {
         for (Env<AttrContext> e = env; e != null; e = e.next) {
             var tag = e.tree.getTag();
             if (tag == JCTree.Tag.LAMBDA) return true;
@@ -5277,13 +5348,43 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     
     @Override
     Type condType(List<DiagnosticPosition> positions, List<Type> condTypes) {
-        var BIGINT = JmlPrimitiveTypes.bigintTypeKind.getType(context);
-        var REAL = JmlPrimitiveTypes.realTypeKind.getType(context);
-        boolean hasBigint = condTypes.stream().anyMatch(t->t==BIGINT);
-        if (condTypes.stream().anyMatch(t->t==REAL) && condTypes.stream().allMatch(t->jmltypes.isNumeric(t))) return REAL;
-        if (hasBigint && condTypes.stream().allMatch(t->jmltypes.isAnyIntegral(t))) return BIGINT;
-        if (hasBigint && condTypes.stream().anyMatch(t->jmltypes.isAnyNumeric(t))) return REAL;
+        // As javac does, in JML with BigInteger and BigDecimal unboxing to \bigint and \real (#1298): numeric
+        // operands, unless all of the same type, have the binary numeric promotion of their unboxed types; otherwise
+        // \bigint is boxed to BigInteger, and \real, which has no boxed type, is an error
+        boolean jml = jmlresolve.allowJML();
+        if (condTypes.stream().anyMatch(t -> jmltypes.isJmlNumeric(t) || (jml && jmltypes.isJmlNumeric(jmltypes.jmlUnboxedTypeOrType(t))))
+                && !condTypes.tail.stream().allMatch(t -> jmltypes.isSameType(t, condTypes.head))) {
+            boolean numeric = true, real = false;
+            for (Type t: condTypes) {
+                Type u = jml ? jmltypes.jmlUnboxedTypeOrType(t) : t;
+                if (!jmltypes.isNumeric(u)) numeric = false;
+                else if (u.tsym == jmltypes.REALsym() || jmltypes.isAnyFloating(u)) real = true;
+            }
+            if (numeric) return real ? jmltypes.REALsym().type : jmltypes.BIGINTsym().type;
+            ListBuffer<Type> boxed = new ListBuffer<>();
+            var pos = positions.iterator();
+            for (Type t: condTypes) {
+                DiagnosticPosition dp = pos.next();
+                if (jmltypes.isJmlNumeric(t)) {
+                    Type b = jmltypes.jmlBoxedType(t);
+                    if (b == null) {
+                        log.error(dp, Errors.ProbFoundReq(diags.fragment(Fragments.IncompatibleTypeInConditional(
+                                diags.fragment(Fragments.InconvertibleTypes(t, syms.objectType))))));
+                        return types.createErrorType(t);
+                    }
+                    t = b;
+                }
+                boxed.append(t);
+            }
+            return super.condType(positions, boxed.toList());
+        }
         return super.condType(positions, condTypes);
+    }
+
+    @Override
+    boolean primitiveOrBoxed(Type t) {
+        // in JML, \bigint and \real, and BigInteger and BigDecimal, which unbox to them, are numeric (#1298)
+        return super.primitiveOrBoxed(t) || (!t.isErroneous() && jmlresolve.allowJML() && jmltypes.isJmlNumeric(jmltypes.jmlUnboxedTypeOrType(t)));
     }
     
     @Override
@@ -5296,7 +5397,8 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         // attribution, which condType cannot handle (#671)
         var BIGINT = JmlPrimitiveTypes.bigintTypeKind.getType(context);
         var REAL = JmlPrimitiveTypes.realTypeKind.getType(context);
-        if (that.truepart.type == BIGINT || that.truepart.type == REAL || that.falsepart.type == BIGINT || that.falsepart.type == REAL)
+        if ((that.truepart.type == BIGINT || that.truepart.type == REAL || that.falsepart.type == BIGINT || that.falsepart.type == REAL)
+                && !that.type.isErroneous()) // (an error is not reported twice)
             result = that.type = condType(List.of(that.truepart, that.falsepart), List.of(that.truepart.type, that.falsepart.type));
 //                ;        var BIGINT = JmlPrimitiveTypes.bigintTypeKind.getType(context);
 //        var REAL = JmlPrimitiveTypes.realTypeKind.getType(context);
@@ -5335,7 +5437,8 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             if (jmltypes.isJmlType(right) && that.lhs instanceof JCLiteral lit && lit.getValue() == null) {
                 utils.error(that, "jml.message", "JML primitive types may not be compared to null");
             }
-            if (!jmltypes.isConvertible(left, right) && !jmltypes.isConvertible(right,left)) {
+            if (jmltypes.jmlBinaryPromotion(left, right) == null // numeric operands are promoted (#1298)
+                    && !jmltypes.isConvertible(left, right) && !jmltypes.isConvertible(right,left)) {
                 // FIXME - fix how to get a type with the type variable resolved
                 if (left.getTypeArguments().length() > 0 && left.getTypeArguments().get(0) instanceof Type.TypeVar) {
                 } else if (right.getTypeArguments().length() > 0 && right.getTypeArguments().get(0) instanceof Type.TypeVar) {
@@ -6436,6 +6539,8 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                         && !localVariables.contains(sym) && !special(v,sym)) { 
                     utils.error(pos, "jml.visibility", visibility(v), visibility(jmlVisibility), jmlenv.currentClauseKind.keyword());
                 }
+            } else if (jmlenv.currentClauseKind == callableClause) {
+                // A callable clause may name a method of any visibility; callers skip the ones they cannot access (#1277)
             } else if (jmlenv.currentClauseKind == representsClause) {
                 //log.error(tree.pos,"jml.internal","Case not handled in JmlAttr.visitIdent: " + jmlenv.currentClauseKind.internedName());
                 if (!moreOrEqualVisibleThan(v,jmlVisibility) && !special(v,sym)) {
@@ -8412,7 +8517,9 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             return; // This can happen if, for example, we are parsing 'require true' (with the typo)
         }
         if (Utils.isJML(that.mods.flags) && !this.attribJmlDecls) return;
-        if (env.enclMethod != null) {
+        // A local variable, as in Attr.visitVarDef; a field of a local or anonymous class also has an enclMethod (#1268)
+        boolean isLocal = env.info.scope.owner.kind == Kinds.Kind.MTH || env.info.scope.owner.kind == Kinds.Kind.VAR;
+        if (isLocal) {
             if (that.vartype instanceof JCTypeApply ft) {
                 var nn = specs.defaultNullity(env.enclClass.sym);
                 var nt = insertDefaultNullityInTypeArgs(ft.arguments, nn);
@@ -8463,12 +8570,12 @@ public class JmlAttr extends Attr implements IJmlVisitor {
 
             // FIXME - should this be checking for error types?
             if (that.init != null && that.init.type != null && !that.init.type.isErroneous() &&
-                    jmltypes.isJmlType(that.init.type) && !jmltypes.isJmlType(that.type)) {
+                    jmltypes.isJmlType(that.init.type) && !jmltypes.isJmlNumeric(that.init.type) && !jmltypes.isJmlType(that.type)) { // cf. visitAssign
                 //System.out.println(that.init.type + " TO " + that.type + " " + that.init + " " + that.init.getClass());
                 utils.error(that, "jml.message", "A JML primitive type may not be assigned or cast to a non-JML type");
             }
 
-        	if (env.enclMethod != null) {
+        	if (isLocal) {
                 if (that.vartype instanceof JCTypeApply) {
                 	var ft = (JCTypeApply)that.vartype;
                 	ListBuffer<JCExpression> ntypes = new ListBuffer<>();
@@ -8736,6 +8843,15 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                     typeargtypes);
             that.methodSymbol = (MethodSymbol)constructor.baseSymbol();
             
+        } else if (jmlenv.currentClauseKind == callableClause && that.expression instanceof JCFieldAccess fa
+                && TreeInfo.name(fa.selected) != names._this && TreeInfo.name(fa.selected) != names._super) {
+            // In a callable clause, a type-qualified name may name an instance method (#1277)
+            Type site = attribType(fa.selected, localEnv);
+            if (!site.isErroneous()) {
+                Symbol sym = rs.resolveQualifiedMethod(fa.pos(), localEnv, site, fa.name, argtypes, typeargtypes);
+                fa.sym = sym;
+                if (sym instanceof MethodSymbol m) that.methodSymbol = m;
+            }
         } else {
             // Adapted from Attr.visitMethodDef // FIXME - may not be general enough
             KindSelector kind = KindSelector.VAL; // FIXME - could also be POLY
@@ -9004,6 +9120,16 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             utils.error(tree,"jml.internal", "Unimplemented option in JmlAttr:isBooleanOrNumeric -- "  + tree.getClass());
             return false;
         }
+        if (tree instanceof JmlMethodInvocation jmi && jmi.meth == null) {
+            // A JML function (e.g. \java_math, \old): javac's APPLY case needs a method expression, so attribute
+            // speculatively as javac's default case does; the function's kind supplies the type (#1225).
+            // All diagnostics are discarded: javac's default handler keeps only those positioned at a node of the
+            // copy, and some JML checks report at an int position (e.g. \fresh's misplaced-token error).
+            Type t = deferredAttr.attribSpeculative(tree, env, unknownExprInfo, deferredAttr.treeCopier,
+                    () -> new Log.DeferredDiagnosticHandler(log), DeferredAttr.AttributionMode.SPECULATIVE,
+                    argumentAttr.withLocalCacheContext()).type;
+            return primitiveOrBoxed(t);
+        }
         return super.isBooleanOrNumeric(env,tree);
     }
 
@@ -9051,25 +9177,9 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 return found; // FIXME - explain why this test for strings
             }
             if (types.isSameType(resultInfo.pt, found)) return found;
+            // Implicit conversions to \bigint and \real are checked by the check context, as in javac
+            // (assignment: JmlTypes.isAssignable; method arguments: isConvertible) (#1298)
 
-            // integral, BigInteger -> \bigint
-            var BIGINT = JmlPrimitiveTypes.bigintTypeKind.getType(context);
-            if (resultInfo.pt.tsym == BIGINT.tsym) {
-                if (jmltypes.isAnyIntegral(found)) return resultInfo.pt; // includes BigInteger
-                if (tree instanceof JCConditional cc) {
-                    if (jmltypes.isAnyIntegral(cc.truepart.type) && jmltypes.isAnyIntegral(cc.falsepart.type)) return resultInfo.pt;
-                }
-            }
-            
-            // numeric -> \real
-            var REAL = JmlPrimitiveTypes.realTypeKind.getType(context);
-            if (resultInfo.pt.tsym == REAL.tsym) {
-                if (jmltypes.isNumeric(jmltypes.unboxedTypeOrType(found))) return resultInfo.pt;
-                if (found.tsym == syms.bigIntegerType.tsym) return resultInfo.pt;
-                if (tree instanceof JCConditional cc) {
-                    if (jmltypes.isNumeric(cc.truepart.type) && jmltypes.isNumeric(cc.falsepart.type)) return resultInfo.pt;
-                }
-            }
             if (found.isParameterized() == resultInfo.pt.isParameterized()) {
             	if (found.tsym == resultInfo.pt.tsym) {
             		// There are cases where two parameterized types with type variable parameters appear equal

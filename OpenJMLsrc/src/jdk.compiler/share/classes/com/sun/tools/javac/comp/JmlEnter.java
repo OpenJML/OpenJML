@@ -1264,23 +1264,24 @@ public class JmlEnter extends Enter {
 							msym.enclClass().fullname + "." + msym.toString(), t, msym.getReturnType());
 				}
 			}
-			// FIXME - why does the escfiles.enums test fail without this guard
-			if (!(msym.owner == Symtab.instance(context).enumSym && msym.name == names.valueOf)) {
-			    JmlSpecs.instance(context).applySpecNullness(mdecl, msym);
-			    if (mdecl.restype != null) {
-	                mdecl.restype.type = msym.getReturnType();
-			    }
-			    int k = 0;
-			    for (var p: mdecl.params) {
-			        p.type = msym.params.get(k).type;
-			        p.sym.type = p.type;
-			        k++;
-			    }
-			    k = 0;
-			    for (var p: mdecl.typarams) {
-			        p.type = msym.getTypeParameters().get(k).type;
-			        k++;
-			    }
+			JmlSpecs.instance(context).applySpecNullness(mdecl, msym);
+			if (mdecl.restype != null) {
+			    mdecl.restype.type = msym.getReturnType();
+			}
+			int k = 0;
+			for (var p: mdecl.params) {
+			    p.type = msym.params.get(k).type;
+			    p.sym.type = p.type;
+			    k++;
+			}
+			// The bounds use the Java method's type parameters too: Attr sets the type variable's bound from them (#1269)
+			List<Type> specTVs = TreeInfo.types(mdecl.typarams);
+			List<Type> javaTVs = msym.type.getTypeArguments();
+			k = 0;
+			for (var p: mdecl.typarams) {
+			    p.type = msym.getTypeParameters().get(k).type;
+			    for (var b: p.bounds) b.type = types.subst(b.type, specTVs, javaTVs);
+			    k++;
 			}
 
 //            // FIXME - moved to Attr - delete if tests are OK

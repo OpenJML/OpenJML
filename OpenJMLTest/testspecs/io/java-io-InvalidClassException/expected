@@ -3,11 +3,11 @@ Starting proof of TestInvalidClassException.construct_all() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestInvalidClassException.construct_all() with prover !!!! - no warnings
 Starting proof of TestInvalidClassException.wrong_construct_all() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
-        //@ check e0.getCause() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e0.classname != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check !(!thrown & e0.getCause() == c2);
@@ -15,11 +15,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalid
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e1.classname != "C";
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
-        //@ check e2.classname != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e1.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check e2.classname != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e3.classname != null;
@@ -30,14 +30,14 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalid
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check !(thrown & e3.getCause() == c);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
-        //@ check e4.classname != "C";
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e4.getCause() != c;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e5.getCause() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check e4.classname != "C";
             ^
 Completed proof of TestInvalidClassException.wrong_construct_all() with prover !!!! - with warnings
 Completed proving methods in TestInvalidClassException

@@ -71,10 +71,8 @@ public class escgeneric extends EscBase {
                   }
                 }
                 """
+                // the points after the infeasible assume are not reported (#1271)
                 ,"/tt/TestJava.java:7: verify: There is no feasible path to program point after explicit assume statement in method tt.TestJava.ma(java.lang.Object)",9
-                ,"/tt/TestJava.java:8: verify: There is no feasible path to program point before explicit assert statement in method tt.TestJava.ma(java.lang.Object)",9
-                ,"/tt/TestJava.java:9: verify: There is no feasible path to program point at implicit return in method tt.TestJava.ma(java.lang.Object)",3
-                ,"/tt/TestJava.java:9: verify: There is no feasible path to program point at program exit in method tt.TestJava.ma(java.lang.Object)",3
                 ,"/tt/TestJava.java:11: verify: The prover cannot establish an assertion (Assert) in method mb",9
                 );
     }

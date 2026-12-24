@@ -1,0 +1,147 @@
+Proving methods in app.TestJava
+Starting proof of app.TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of app.TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of app.TestJava.newNotListed() with prover !!!!
+test/gitbug1277/app/TestJava.java:12: verify: The prover cannot establish an assertion (Callable: test/gitbug1277/app/TestJava.java:11:) in method newNotListed: app.Quiet.Quiet() is not callable
+    void newNotListed() { new Quiet(); }         // ERROR: Quiet() is not callable
+                          ^
+test/gitbug1277/app/TestJava.java:11: verify: Associated declaration: test/gitbug1277/app/TestJava.java:12:
+    //@ callable \nothing;
+        ^
+Completed proof of app.TestJava.newNotListed() with prover !!!! - with warnings
+Starting proof of app.TestJava.newListed() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of app.TestJava.newListed() with prover !!!! - no warnings
+Starting proof of app.TestJava.bareName() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of app.TestJava.bareName() with prover !!!! - no warnings
+Starting proof of app.TestJava.qualified(app.Quiet) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of app.TestJava.qualified(app.Quiet) with prover !!!! - no warnings
+Starting proof of app.TestJava.overridden(app.Quiet) with prover !!!!
+test/gitbug1277/app/TestJava.java:24: verify: The prover cannot establish an assertion (Callable: test/gitbug1277/app/TestJava.java:23:) in method overridden: app.Quiet.q() is not callable
+    void overridden(Quiet x) { x.q(); }          // ERROR: Sub.q does not cover Quiet.q
+                                  ^
+test/gitbug1277/app/TestJava.java:23: verify: Associated declaration: test/gitbug1277/app/TestJava.java:24:
+    //@ callable Sub.q;
+        ^
+Completed proof of app.TestJava.overridden(app.Quiet) with prover !!!! - with warnings
+Starting proof of app.TestJava.library() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of app.TestJava.library() with prover !!!! - no warnings
+Starting proof of app.TestJava.abstractLibrary(Runnable) with prover !!!!
+test/gitbug1277/app/TestJava.java:30: verify: The prover cannot establish an assertion (Callable: test/gitbug1277/app/TestJava.java:29:) in method abstractLibrary: \everything is not callable
+    void abstractLibrary(Runnable r) { r.run(); } // ERROR: an abstract library method stays \everything
+                                            ^
+test/gitbug1277/app/TestJava.java:29: verify: Associated declaration: test/gitbug1277/app/TestJava.java:30:
+    //@ callable Runnable.run;
+        ^
+Completed proof of app.TestJava.abstractLibrary(Runnable) with prover !!!! - with warnings
+Starting proof of app.TestJava.hidden() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of app.TestJava.hidden() with prover !!!! - no warnings
+Starting proof of app.TestJava.visible() with prover !!!!
+test/gitbug1277/lib/Lib.java:7: verify: The prover cannot establish an assertion (Callable: test/gitbug1277/app/TestJava.java:35:) in method visible: lib.Lib.pub() is not callable
+    //@ callable pub, helper;
+                 ^
+test/gitbug1277/app/TestJava.java:35: verify: Associated declaration: test/gitbug1277/lib/Lib.java:7:
+    //@ callable Lib.leaky;
+        ^
+Completed proof of app.TestJava.visible() with prover !!!! - with warnings
+Starting proof of app.TestJava.protectedHidden() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of app.TestJava.protectedHidden() with prover !!!! - no warnings
+Starting proof of app.TestJava.otherFile() with prover !!!!
+test/gitbug1277/app/TestJava.java:42: verify: The prover cannot establish an assertion (Callable: test/gitbug1277/app/TestJava.java:41:) in method otherFile: \everything is not callable
+    void otherFile() { Lib.open(); }             // ERROR: \everything, reported at this line
+                               ^
+test/gitbug1277/app/TestJava.java:41: verify: Associated declaration: test/gitbug1277/app/TestJava.java:42:
+    //@ callable Lib.open;
+        ^
+Completed proof of app.TestJava.otherFile() with prover !!!! - with warnings
+Starting proof of app.TestJava.n(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of app.TestJava.n(int) with prover !!!! - no warnings
+Starting proof of app.TestJava.n(String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of app.TestJava.n(String) with prover !!!! - no warnings
+Completed proving methods in app.TestJava
+Proving methods in app.Quiet
+Starting proof of app.Quiet.Quiet() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of app.Quiet.Quiet() with prover !!!! - no warnings
+Starting proof of app.Quiet.q() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of app.Quiet.q() with prover !!!! - no warnings
+Completed proving methods in app.Quiet
+Proving methods in app.Sub
+Starting proof of app.Sub.Sub() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of app.Sub.Sub() with prover !!!! - no warnings
+Starting proof of app.Sub.q() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of app.Sub.q() with prover !!!! - no warnings
+Completed proving methods in app.Sub
+Proving methods in app.Heir
+Starting proof of app.Heir.Heir() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of app.Heir.Heir() with prover !!!! - no warnings
+Starting proof of app.Heir.protectedVisible() with prover !!!!
+test/gitbug1277/lib/Lib.java:10: verify: The prover cannot establish an assertion (Callable: test/gitbug1277/app/TestJava.java:65:) in method protectedVisible: lib.Lib.prot() is not callable
+    //@ callable prot;
+                 ^
+test/gitbug1277/app/TestJava.java:65: verify: Associated declaration: test/gitbug1277/lib/Lib.java:10:
+    //@ callable Lib.api2;
+        ^
+Completed proof of app.Heir.protectedVisible() with prover !!!! - with warnings
+Completed proving methods in app.Heir
+Proving methods in lib.Lib
+Starting proof of lib.Lib.Lib() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of lib.Lib.Lib() with prover !!!! - no warnings
+Starting proof of lib.Lib.api() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of lib.Lib.api() with prover !!!! - no warnings
+Starting proof of lib.Lib.leaky() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of lib.Lib.leaky() with prover !!!! - no warnings
+Starting proof of lib.Lib.api2() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of lib.Lib.api2() with prover !!!! - no warnings
+Starting proof of lib.Lib.open() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of lib.Lib.open() with prover !!!! - no warnings
+Starting proof of lib.Lib.helper() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of lib.Lib.helper() with prover !!!! - no warnings
+Starting proof of lib.Lib.pub() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of lib.Lib.pub() with prover !!!! - no warnings
+Starting proof of lib.Lib.prot() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of lib.Lib.prot() with prover !!!! - no warnings
+Completed proving methods in lib.Lib
+12 verification failures

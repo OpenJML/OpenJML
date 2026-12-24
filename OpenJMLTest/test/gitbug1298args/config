@@ -1,0 +1,1 @@
+ARGS+=" -Xmaxerrs 1000 "

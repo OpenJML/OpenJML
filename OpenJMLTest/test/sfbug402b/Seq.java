@@ -23,7 +23,7 @@ public interface Seq<E extends Object> {
       @   requires !_pastEnd;
       @   ensures \result == _pos;
       @*/
-    /*@ pure non_null @*/ Integer pos();
+    /*@ spec_pure non_null @*/ Integer pos();
 
     /*@
       @ requires !_pastEnd;
@@ -35,9 +35,9 @@ public interface Seq<E extends Object> {
       @ ensures \result == _length;
       @ ensures 0 <= \result;
       @*/
-    /*@ pure non_null helper @*/ Integer length();
+    /*@ spec_pure non_null helper @*/ Integer length();
 
     //@ public normal_behavior
     //@   ensures \result == _pastEnd;
-    /*@ pure non_null @*/ Boolean pastEnd();
+    /*@ spec_pure non_null @*/ Boolean pastEnd();
 }

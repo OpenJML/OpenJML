@@ -280,6 +280,9 @@ public class Label {
     /** Used to designate an undefined pure expression because of a potential divide by 0 */
     /*@ non_null*/ public final static Label UNDEFINED_DIV0 = new Label("UndefinedDivideByZero");
     
+    /** Used to designate an undefined conversion of a NaN or infinite floating-point value to \\real or \\bigint */
+    /*@ non_null*/ public final static Label UNDEFINED_NONFINITE = new Label("UndefinedNonFinite");
+    
     /** Used to designate an undefined pure expression because of a potential unsigned shift on negative bigint */
     /*@ non_null*/ public final static Label UNDEFINED_USR = new Label("UndefinedBigintUSR");
     

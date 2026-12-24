@@ -87,10 +87,7 @@ escfiles3.sfbug420X
 escfiles3.sfbug420e                   # overflow warning in push reported instead of PossiblyTooLargeIndex
 escfiles3.sfbug420eOK
 escfiles.valuestrings           # string specs; golden deleted 2026-10-21 (stale format, see git history for intended outcomes): needs a new one
-escfiles3.gitbug814d              # variable output: which warning is reported first varies from run to run (7 accepted expected files, still not all)
-escfiles3.gitbug814e              # variable output: warning order varies from run to run (#1238)
 escfiles.bag                     # warning order nondeterministic under --esc-max-warnings=1; test source is the original submission
-escfiles3.gitbug1018             # nondeterministic: the order of the four ArithmeticCastRange warnings in safeMode varies (#1028); expected/expected2 hold two orders
 escfiles2.gitbug450b		#	ArrayList contains
 escfiles2.gitbug763		#	times out in the test runner (2026-10-21 full run); not yet investigated
 escfileslist1.test[dynamicFrames]
@@ -101,6 +98,7 @@ escfileslist3.test[gitbug785]   #   Google guava library
 #escfileslist3.test[gitbug882]	#	Java complaint about uninitialized variable
 escfileslist3.test[gitbug897]   # substring and loop
 escfileslist3.test[listNullity]
+escfileslist3.test[jmlreal]     # Treal.main times out (on dev-21 before #1298 too)
 escfileslist3.test[locsetTests]
 escfileslist3.test[record2]
 escfileslist3.test[gitbug908]   # THe weird OJ= problem
@@ -116,6 +114,7 @@ esclambdas.testIdentity2
 escfiles2.gitbug812a
 
 SpecsEscUtil.testSpecificationFile[java-util-ArrayList] ## Times out; slower still with the #8 library specs (#1252)
+SpecsEscUtil.testSpecificationFile[java-util-Vector-escfail] ## Vector client tests ESC does not yet verify: timeouts, weak inherited specs (#1374)
 ## Issue 842 -- specs for 812 and 814
 
 escwebexamples.HeapSort
@@ -130,7 +129,6 @@ escfiles3.gitbug814                   # proof problem <<<<<<<<<<<<<<<<<<<<<<<<<<
 escfileslist3.test[gitbug944]         # bad translation for \seq<\bigint>
 
 escfiles2.gitbug890                   # z3-5.1.0 lost proof in model_test; MBQI does not recover it
-escfiles2.gitbug880                   # flaky: getFormat 9 s to >300 s; solver input order follows identity hashes (#1081)
 escfiles3.gitbug963a                  # no expected output file yet (partial fix for #963)
 escfiles3.buggyCalculatorBV           # times out (bit-vector arithmetic)
 escfiles3.gitbug971a                  # Associated declaration reported at ScreenPoint.java:7, expected :6
@@ -142,5 +140,6 @@ escfiles2.gitbug898b
 ##SpecsVerify.testVerify[java-time-Duration]   # z3 rejects create/isPositive scripts: BigInteger.value (\bigint) gets a bit-vector sort (#1152)
 escsmtstrings.smtstringsCvc5Array   # character reasoning in constant strings, in cvc5
 escfiles3.gitbug1256   # ESC uses a code spec case whatever the receiver's dynamic type (unsound) (#1256)
+escfiles3.gitbug1365   # one Assignable violation at a call to Object.equals reported three times (#1365)
 escfiles3.gitbug1254_inherited   # an inherited spec case's reads of obj.equalityState (obj: Object) misses subclass maps clauses (unsound) (#1254, #1302)
 SpecsEscBigdecimal.testSpecificationFile[java-math-BigDecimal] ## wrong_arithmetic proof does not finish (#1274)

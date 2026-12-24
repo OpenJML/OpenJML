@@ -1,0 +1,24 @@
+Proving methods in E
+Starting proof of E.E() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of E.E() with prover !!!! - no warnings
+Proving methods in E.1
+Starting proof of E.1.f() with prover !!!!
+test/gitbug1266_jml/E.java:3: warning: To check a specific method of an anonymous class, you must also check any containing methods
+    A { int f() { return 1; } },
+            ^
+Completed proof of E.1.f() with prover !!!! - SKIPPED
+Completed proving methods in E.1
+Proving methods in E.2
+Starting proof of E.2.f() with prover !!!!
+test/gitbug1266_jml/E.java:4: warning: To check a specific method of an anonymous class, you must also check any containing methods
+    B { int f() { return 2; } };
+            ^
+Completed proof of E.2.f() with prover !!!! - SKIPPED
+Completed proving methods in E.2
+Starting proof of E.f() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of E.f() with prover !!!! - no warnings
+Completed proving methods in E
+2 warnings

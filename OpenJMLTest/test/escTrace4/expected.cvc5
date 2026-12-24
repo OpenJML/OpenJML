@@ -64,8 +64,8 @@ test/escTrace4/trace.java:18: 	ArithmeticOperationRange assertion: _JML__tmp`54 
 			VALUE: !(_JML__tmp`43 < 0 && _JML__tmp`45 < 0) || -2147483648 - _JML__tmp`45 <= _JML__tmp`43	 === true
 test/escTrace4/trace.java:19: 	return 0;
 			VALUE: 0	 === 0
-test/escTrace4/trace.java:5: 	NullField assertion: _JML__tmp`57
 test/escTrace4/trace.java:5: 	NullField assertion: _JML__tmp`58
+test/escTrace4/trace.java:5: 	NullField assertion: _JML__tmp`59
 test/escTrace4/trace.java:13: 	ensures \result != 0; 
 			VALUE: \result	 === 0
 			VALUE: 0	 === 0

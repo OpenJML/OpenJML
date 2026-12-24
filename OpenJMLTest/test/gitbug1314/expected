@@ -1,0 +1,141 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Inner
+Starting proof of TestJava.Inner.Inner() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Inner() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.a() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.a() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.b() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.b() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.c() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.c() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.d() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.d() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.bad() with prover !!!!
+test/gitbug1314/TestJava.java:23: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:22:) in method bad: TestJava.this.g
+        void bad() { g = 5; }
+                       ^
+test/gitbug1314/TestJava.java:22: verify: Associated declaration: test/gitbug1314/TestJava.java:23:
+        //@ assignable f;
+            ^
+Completed proof of TestJava.Inner.bad() with prover !!!! - with warnings
+Starting proof of TestJava.Inner.badCompound() with prover !!!!
+test/gitbug1314/TestJava.java:27: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:26:) in method badCompound: TestJava.this.f
+        void badCompound() { f += 5; f++; }
+                               ^
+test/gitbug1314/TestJava.java:26: verify: Associated declaration: test/gitbug1314/TestJava.java:27:
+        //@ assignable g;
+            ^
+test/gitbug1314/TestJava.java:27: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:26:) in method badCompound: TestJava.this.f
+        void badCompound() { f += 5; f++; }
+                                      ^
+test/gitbug1314/TestJava.java:26: verify: Associated declaration: test/gitbug1314/TestJava.java:27:
+        //@ assignable g;
+            ^
+Completed proof of TestJava.Inner.badCompound() with prover !!!! - with warnings
+Starting proof of TestJava.Inner.setF() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.setF() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.caller() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.caller() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.badCaller() with prover !!!!
+test/gitbug1314/TestJava.java:36: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:35:) in method badCaller: TestJava.this.f
+        void badCaller() { setF(); }
+                               ^
+test/gitbug1314/TestJava.java:35: verify: Associated declaration: test/gitbug1314/TestJava.java:36:
+        //@ assignable g;
+            ^
+Completed proof of TestJava.Inner.badCaller() with prover !!!! - with warnings
+Proving methods in TestJava.Inner.Inner2
+Starting proof of TestJava.Inner.Inner2.Inner2() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Inner2.Inner2() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.Inner2.e() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Inner2.e() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.Inner2.k() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Inner2.k() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.Inner2.bad2() with prover !!!!
+test/gitbug1314/TestJava.java:48: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:47:) in method bad2: TestJava.this.f
+            void bad2() { f = 5; }
+                            ^
+test/gitbug1314/TestJava.java:47: verify: Associated declaration: test/gitbug1314/TestJava.java:48:
+            //@ assignable h;
+                ^
+Completed proof of TestJava.Inner.Inner2.bad2() with prover !!!! - with warnings
+Starting proof of TestJava.Inner.Inner2.bad2Compound() with prover !!!!
+test/gitbug1314/TestJava.java:52: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:51:) in method bad2Compound: p
+            void bad2Compound() { h += 5; p = 1; }
+                                            ^
+test/gitbug1314/TestJava.java:51: verify: Associated declaration: test/gitbug1314/TestJava.java:52:
+            //@ assignable f;
+                ^
+test/gitbug1314/TestJava.java:52: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:51:) in method bad2Compound: Inner.this.h
+            void bad2Compound() { h += 5; p = 1; }
+                                    ^
+test/gitbug1314/TestJava.java:51: verify: Associated declaration: test/gitbug1314/TestJava.java:52:
+            //@ assignable f;
+                ^
+Completed proof of TestJava.Inner.Inner2.bad2Compound() with prover !!!! - with warnings
+Starting proof of TestJava.Inner.Inner2.bad2Caller() with prover !!!!
+test/gitbug1314/TestJava.java:55: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:54:) in method bad2Caller: TestJava.this.f
+            void bad2Caller() { setF(); }
+                                    ^
+test/gitbug1314/TestJava.java:54: verify: Associated declaration: test/gitbug1314/TestJava.java:55:
+            //@ assignable h;
+                ^
+Completed proof of TestJava.Inner.Inner2.bad2Caller() with prover !!!! - with warnings
+Proving methods in TestJava.Inner.Inner2.Inner3
+Starting proof of TestJava.Inner.Inner2.Inner3.Inner3() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Inner2.Inner3.Inner3() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.Inner2.Inner3.ok3() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Inner2.Inner3.ok3() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.Inner2.Inner3.bad3() with prover !!!!
+test/gitbug1314/TestJava.java:62: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:61:) in method bad3: Inner2.this.p
+                void bad3() { f = 1; h = 2; p = 3; }
+                                              ^
+test/gitbug1314/TestJava.java:61: verify: Associated declaration: test/gitbug1314/TestJava.java:62:
+                //@ assignable \nothing;
+                    ^
+test/gitbug1314/TestJava.java:62: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:61:) in method bad3: Inner.this.h
+                void bad3() { f = 1; h = 2; p = 3; }
+                                       ^
+test/gitbug1314/TestJava.java:61: verify: Associated declaration: test/gitbug1314/TestJava.java:62:
+                //@ assignable \nothing;
+                    ^
+test/gitbug1314/TestJava.java:62: verify: The prover cannot establish an assertion (Assignable: test/gitbug1314/TestJava.java:61:) in method bad3: TestJava.this.f
+                void bad3() { f = 1; h = 2; p = 3; }
+                                ^
+test/gitbug1314/TestJava.java:61: verify: Associated declaration: test/gitbug1314/TestJava.java:62:
+                //@ assignable \nothing;
+                    ^
+Completed proof of TestJava.Inner.Inner2.Inner3.bad3() with prover !!!! - with warnings
+Completed proving methods in TestJava.Inner.Inner2.Inner3
+Completed proving methods in TestJava.Inner.Inner2
+Completed proving methods in TestJava.Inner
+Completed proving methods in TestJava
+22 verification failures

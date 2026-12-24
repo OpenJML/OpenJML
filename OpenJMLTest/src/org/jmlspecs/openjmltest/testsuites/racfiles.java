@@ -572,6 +572,30 @@ public class racfiles extends RacBase {
     }
 
     @Test
+    public void gitbug1339() {
+        // A lambda initializing a non-null field is emitted once, so the class loads (#1339)
+        helpCompileRun("H1");
+    }
+
+    @Test
+    public void gitbug1338() {
+        // JML statements in lambda bodies are checked, refining statements included (#1338, #1285)
+        helpCompileRun("L");
+    }
+
+    @Test
+    public void gitbug1343() {
+        // A switch expression leaves after its yield; an enum one without default is exhaustive (#1343)
+        helpCompileRun("W2");
+    }
+
+    @Test
+    public void gitbug1288() {
+        // A refining statement spec as an unbraced branch or loop body takes no further statement (#1288)
+        helpCompileRun("Branches");
+    }
+
+    @Test
     public void gitbug1019() {
         // Constant expressions with converted operands (e.g. Long.MIN_VALUE + 49) evaluate as javac does (#1019)
         helpCompileRun("ConstExpr");
@@ -814,6 +838,12 @@ public class racfiles extends RacBase {
     @Test
     public void gitbug1203() {
         helpRac("test/gitbug1203/A.java", "test/gitbug1203", "A");
+    }
+
+    // Conversions among \\bigint, \\real, primitives, wrappers and BigInteger, as javac converts (#1298)
+    @Test
+    public void gitbug1298() {
+        helpRac("test/gitbug1298/A.java", "test/gitbug1298", "A");
     }
 
     // A qualified super call is not dynamically dispatched (#1129)

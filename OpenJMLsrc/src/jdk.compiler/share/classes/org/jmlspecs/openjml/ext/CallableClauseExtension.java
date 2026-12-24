@@ -28,9 +28,6 @@ public class CallableClauseExtension extends JmlExtension {
         @Override
         public JmlMethodClauseCallable parse(JCModifiers mods, String keyword, IJmlClauseKind clauseType, JmlParser parser) {
             int pp = parser.pos();
-            int pe = parser.endPos();
-
-            parser.warnNotImplemented(pp, keyword, "JmlParser");
             parser.nextToken();
             var n = parser.parseOptionalName();
 
@@ -49,11 +46,10 @@ public class CallableClauseExtension extends JmlExtension {
             ec.name = n;
             return ec;
         }
-        
+
         @Override
         public Type typecheck(JmlAttr attr, JCTree expr, Env<AttrContext> env) {
-            // TODO Auto-generated method stub
-            return null;
+            return null; // attributed by JmlAttr.visitJmlMethodClauseCallable
         }
     };
 }

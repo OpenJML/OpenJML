@@ -1,4 +1,4 @@
-src/A.java:30: verify: The prover cannot establish an assertion (Assignable: src/A.java:28:) in method bad: `THIS.f
+src/A.java:30: verify: The prover cannot establish an assertion (Assignable: src/A.java:28:) in method bad: f
         f += 1; // ERROR: f is not assignable
           ^
 src/A.java:28: verify: Associated declaration: src/A.java:30:

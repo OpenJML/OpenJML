@@ -81,8 +81,8 @@ public class feasibility extends EscBase {
                   }
                 }
                 """
+                // the after-call check follows the infeasible before-call check, so it is not made (#1271)
                 ,"/tt/TestJava.java:5: verify: There is no feasible path to program point before call in method tt.TestJava.m()", 6
-                ,"/tt/TestJava.java:5: verify: There is no feasible path to program point after call in method tt.TestJava.m()", 6
                 );
     }
 
@@ -203,6 +203,74 @@ public class feasibility extends EscBase {
                 """
                 ,"/tt/TestJava.java:5: verify: There is no feasible path to program point at then branch in method tt.TestJava.m(int)", 17
                 ,"/tt/TestJava.java:12: verify: There is no feasible path to program point at else branch in method tt.TestJava.q(int)", 12
+                );
+    }
+
+    @Test
+    public void fconditional() {
+        // Branches of ?: in the method's own code and specs are checked; those in an inlined callee spec are not (#1271)
+        helpFeas("conditional",
+                """
+                package tt;
+                public class TestJava {
+                  //@ requires i == 0;
+                  public int m(int i) {
+                    return i != 0 ? 1 : 2;
+                  }
+                  //@ requires i == 0;
+                  //@ ensures \\result == (i == 0 ? 1 : 2);
+                  public int q(int i) {
+                    return 1;
+                  }
+                  //@ requires k == 0;
+                  public void r(int k) {
+                    int x = f(k);
+                  }
+                  //@ ensures \\result == (k == 0 ? 1 : 2);
+                  //@ pure
+                  public int f(int k) { return k == 0 ? 1 : 2; }
+                }
+                """
+                ,"/tt/TestJava.java:5: verify: There is no feasible path to program point at then part of conditional expression in method tt.TestJava.m(int)", 21
+                ,"/tt/TestJava.java:8: verify: There is no feasible path to program point at else part of conditional expression in method tt.TestJava.q(int)", 40
+                );
+    }
+
+    @Test
+    public void fconditionalAll() {
+        // 'all' includes the conditional checks
+        helpFeas("all",
+                """
+                package tt;
+                public class TestJava {
+                  //@ requires i == 0;
+                  public int m(int i) {
+                    return i != 0 ? 1 : 2;
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:5: verify: There is no feasible path to program point at then part of conditional expression in method tt.TestJava.m(int)", 21
+                );
+    }
+
+    @Test
+    public void fdominated() {
+        // Checks reachable only through an infeasible check are not reported (#1271)
+        helpFeas("if,call",
+                """
+                package tt;
+                public class TestJava {
+                  //@ requires i == 0;
+                  public void m(int i) {
+                    if (i != 0) {
+                      m(0);
+                      if (i > 0) m(1); else m(2);
+                    }
+                    m(0);
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:5: verify: There is no feasible path to program point at then branch in method tt.TestJava.m(int)", 17
                 );
     }
 

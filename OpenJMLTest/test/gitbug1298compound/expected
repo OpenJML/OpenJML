@@ -1,0 +1,1247 @@
+test/gitbug1298compound/Compound.java:7: error: bad operand types for binary operator '+'
+    //@ model static void plus_int(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { i += i; i += l; i += d; i += I; i += D; i += g; i += r; i += B; i += E; i += c; i += o; } // OK: int long double Integer Double \bigint \real BigInteger BigDecimal
+                                                                                                                                                                                                                                  ^
+  first type:  int
+  second type: boolean
+test/gitbug1298compound/Compound.java:7: error: bad operand types for binary operator '+'
+    //@ model static void plus_int(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { i += i; i += l; i += d; i += I; i += D; i += g; i += r; i += B; i += E; i += c; i += o; } // OK: int long double Integer Double \bigint \real BigInteger BigDecimal
+                                                                                                                                                                                                                                          ^
+  first type:  int
+  second type: Object
+test/gitbug1298compound/Compound.java:8: error: bad operand types for binary operator '+'
+    //@ model static void plus_long(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { l += i; l += l; l += d; l += I; l += D; l += g; l += r; l += B; l += E; l += c; l += o; } // OK: int long double Integer Double \bigint \real BigInteger BigDecimal
+                                                                                                                                                                                                                                   ^
+  first type:  long
+  second type: boolean
+test/gitbug1298compound/Compound.java:8: error: bad operand types for binary operator '+'
+    //@ model static void plus_long(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { l += i; l += l; l += d; l += I; l += D; l += g; l += r; l += B; l += E; l += c; l += o; } // OK: int long double Integer Double \bigint \real BigInteger BigDecimal
+                                                                                                                                                                                                                                           ^
+  first type:  long
+  second type: Object
+test/gitbug1298compound/Compound.java:9: error: bad operand types for binary operator '+'
+    //@ model static void plus_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d += i; d += l; d += d; d += I; d += D; d += g; d += r; d += B; d += E; d += c; d += o; } // OK: int long double Integer Double \bigint \real BigInteger BigDecimal
+                                                                                                                                                                                                                                     ^
+  first type:  double
+  second type: boolean
+test/gitbug1298compound/Compound.java:9: error: bad operand types for binary operator '+'
+    //@ model static void plus_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d += i; d += l; d += d; d += I; d += D; d += g; d += r; d += B; d += E; d += c; d += o; } // OK: int long double Integer Double \bigint \real BigInteger BigDecimal
+                                                                                                                                                                                                                                             ^
+  first type:  double
+  second type: Object
+test/gitbug1298compound/Compound.java:10: error: incompatible types: long cannot be converted to Integer
+    //@ model static void plus_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I += i; I += l; I += d; I += I; I += D; I += g; I += r; I += B; I += E; I += c; I += o; } // OK: int Integer
+                                                                                                                                                                         ^
+test/gitbug1298compound/Compound.java:10: error: incompatible types: double cannot be converted to Integer
+    //@ model static void plus_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I += i; I += l; I += d; I += I; I += D; I += g; I += r; I += B; I += E; I += c; I += o; } // OK: int Integer
+                                                                                                                                                                                 ^
+test/gitbug1298compound/Compound.java:10: error: incompatible types: double cannot be converted to Integer
+    //@ model static void plus_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I += i; I += l; I += d; I += I; I += D; I += g; I += r; I += B; I += E; I += c; I += o; } // OK: int Integer
+                                                                                                                                                                                                 ^
+test/gitbug1298compound/Compound.java:10: error: A \bigint may not be cast to a java.lang.Integer
+    //@ model static void plus_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I += i; I += l; I += d; I += I; I += D; I += g; I += r; I += B; I += E; I += c; I += o; } // OK: int Integer
+                                                                                                                                                                                                         ^
+test/gitbug1298compound/Compound.java:10: error: A \real may not be cast to a java.lang.Integer
+    //@ model static void plus_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I += i; I += l; I += d; I += I; I += D; I += g; I += r; I += B; I += E; I += c; I += o; } // OK: int Integer
+                                                                                                                                                                                                                 ^
+test/gitbug1298compound/Compound.java:10: error: A \bigint may not be cast to a java.lang.Integer
+    //@ model static void plus_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I += i; I += l; I += d; I += I; I += D; I += g; I += r; I += B; I += E; I += c; I += o; } // OK: int Integer
+                                                                                                                                                                                                                         ^
+test/gitbug1298compound/Compound.java:10: error: A \real may not be cast to a java.lang.Integer
+    //@ model static void plus_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I += i; I += l; I += d; I += I; I += D; I += g; I += r; I += B; I += E; I += c; I += o; } // OK: int Integer
+                                                                                                                                                                                                                                 ^
+test/gitbug1298compound/Compound.java:10: error: bad operand types for binary operator '+'
+    //@ model static void plus_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I += i; I += l; I += d; I += I; I += D; I += g; I += r; I += B; I += E; I += c; I += o; } // OK: int Integer
+                                                                                                                                                                                                                                      ^
+  first type:  Integer
+  second type: boolean
+test/gitbug1298compound/Compound.java:10: error: bad operand types for binary operator '+'
+    //@ model static void plus_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I += i; I += l; I += d; I += I; I += D; I += g; I += r; I += B; I += E; I += c; I += o; } // OK: int Integer
+                                                                                                                                                                                                                                              ^
+  first type:  Integer
+  second type: Object
+test/gitbug1298compound/Compound.java:11: error: A \real may not be cast to a java.lang.Double
+    //@ model static void plus_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D += i; D += l; D += d; D += I; D += D; D += g; D += r; D += B; D += E; D += c; D += o; } // OK: int long double Integer Double
+                                                                                                                                                                                                        ^
+test/gitbug1298compound/Compound.java:11: error: A \real may not be cast to a java.lang.Double
+    //@ model static void plus_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D += i; D += l; D += d; D += I; D += D; D += g; D += r; D += B; D += E; D += c; D += o; } // OK: int long double Integer Double
+                                                                                                                                                                                                                ^
+test/gitbug1298compound/Compound.java:11: error: A \real may not be cast to a java.lang.Double
+    //@ model static void plus_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D += i; D += l; D += d; D += I; D += D; D += g; D += r; D += B; D += E; D += c; D += o; } // OK: int long double Integer Double
+                                                                                                                                                                                                                        ^
+test/gitbug1298compound/Compound.java:11: error: A \real may not be cast to a java.lang.Double
+    //@ model static void plus_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D += i; D += l; D += d; D += I; D += D; D += g; D += r; D += B; D += E; D += c; D += o; } // OK: int long double Integer Double
+                                                                                                                                                                                                                                ^
+test/gitbug1298compound/Compound.java:11: error: bad operand types for binary operator '+'
+    //@ model static void plus_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D += i; D += l; D += d; D += I; D += D; D += g; D += r; D += B; D += E; D += c; D += o; } // OK: int long double Integer Double
+                                                                                                                                                                                                                                     ^
+  first type:  Double
+  second type: boolean
+test/gitbug1298compound/Compound.java:11: error: bad operand types for binary operator '+'
+    //@ model static void plus_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D += i; D += l; D += d; D += I; D += D; D += g; D += r; D += B; D += E; D += c; D += o; } // OK: int long double Integer Double
+                                                                                                                                                                                                                                             ^
+  first type:  Double
+  second type: Object
+test/gitbug1298compound/Compound.java:12: error: bad operand types for binary operator '+'
+    //@ model static void plus_bigint(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { g += i; g += l; g += d; g += I; g += D; g += g; g += r; g += B; g += E; g += c; g += o; } // OK: int long double Integer Double \bigint \real BigInteger BigDecimal
+                                                                                                                                                                                                                                     ^
+  first type:  \bigint
+  second type: boolean
+test/gitbug1298compound/Compound.java:12: error: bad operand types for binary operator '+'
+    //@ model static void plus_bigint(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { g += i; g += l; g += d; g += I; g += D; g += g; g += r; g += B; g += E; g += c; g += o; } // OK: int long double Integer Double \bigint \real BigInteger BigDecimal
+                                                                                                                                                                                                                                             ^
+  first type:  \bigint
+  second type: Object
+test/gitbug1298compound/Compound.java:13: error: bad operand types for binary operator '+'
+    //@ model static void plus_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r += i; r += l; r += d; r += I; r += D; r += g; r += r; r += B; r += E; r += c; r += o; } // OK: int long double Integer Double \bigint \real BigInteger BigDecimal
+                                                                                                                                                                                                                                   ^
+  first type:  \real
+  second type: boolean
+test/gitbug1298compound/Compound.java:13: error: bad operand types for binary operator '+'
+    //@ model static void plus_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r += i; r += l; r += d; r += I; r += D; r += g; r += r; r += B; r += E; r += c; r += o; } // OK: int long double Integer Double \bigint \real BigInteger BigDecimal
+                                                                                                                                                                                                                                           ^
+  first type:  \real
+  second type: Object
+test/gitbug1298compound/Compound.java:14: error: A \real may not be cast to a java.math.BigInteger
+    //@ model static void plus_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B += i; B += l; B += d; B += I; B += D; B += g; B += r; B += B; B += E; B += c; B += o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                    ^
+test/gitbug1298compound/Compound.java:14: error: A \real may not be cast to a java.math.BigInteger
+    //@ model static void plus_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B += i; B += l; B += d; B += I; B += D; B += g; B += r; B += B; B += E; B += c; B += o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                    ^
+test/gitbug1298compound/Compound.java:14: error: A \real may not be cast to a java.math.BigInteger
+    //@ model static void plus_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B += i; B += l; B += d; B += I; B += D; B += g; B += r; B += B; B += E; B += c; B += o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                    ^
+test/gitbug1298compound/Compound.java:14: error: A \real may not be cast to a java.math.BigInteger
+    //@ model static void plus_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B += i; B += l; B += d; B += I; B += D; B += g; B += r; B += B; B += E; B += c; B += o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                    ^
+test/gitbug1298compound/Compound.java:14: error: bad operand types for binary operator '+'
+    //@ model static void plus_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B += i; B += l; B += d; B += I; B += D; B += g; B += r; B += B; B += E; B += c; B += o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                         ^
+  first type:  BigInteger
+  second type: boolean
+test/gitbug1298compound/Compound.java:14: error: bad operand types for binary operator '+'
+    //@ model static void plus_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B += i; B += l; B += d; B += I; B += D; B += g; B += r; B += B; B += E; B += c; B += o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                                 ^
+  first type:  BigInteger
+  second type: Object
+test/gitbug1298compound/Compound.java:15: error: A \real may not be cast to a java.math.BigDecimal
+    //@ model static void plus_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E += i; E += l; E += d; E += I; E += D; E += g; E += r; E += B; E += E; E += c; E += o; } // OK: none
+                                                                                                                                                                    ^
+test/gitbug1298compound/Compound.java:15: error: A \real may not be cast to a java.math.BigDecimal
+    //@ model static void plus_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E += i; E += l; E += d; E += I; E += D; E += g; E += r; E += B; E += E; E += c; E += o; } // OK: none
+                                                                                                                                                                            ^
+test/gitbug1298compound/Compound.java:15: error: A \real may not be cast to a java.math.BigDecimal
+    //@ model static void plus_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E += i; E += l; E += d; E += I; E += D; E += g; E += r; E += B; E += E; E += c; E += o; } // OK: none
+                                                                                                                                                                                    ^
+test/gitbug1298compound/Compound.java:15: error: A \real may not be cast to a java.math.BigDecimal
+    //@ model static void plus_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E += i; E += l; E += d; E += I; E += D; E += g; E += r; E += B; E += E; E += c; E += o; } // OK: none
+                                                                                                                                                                                            ^
+test/gitbug1298compound/Compound.java:15: error: A \real may not be cast to a java.math.BigDecimal
+    //@ model static void plus_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E += i; E += l; E += d; E += I; E += D; E += g; E += r; E += B; E += E; E += c; E += o; } // OK: none
+                                                                                                                                                                                                    ^
+test/gitbug1298compound/Compound.java:15: error: A \real may not be cast to a java.math.BigDecimal
+    //@ model static void plus_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E += i; E += l; E += d; E += I; E += D; E += g; E += r; E += B; E += E; E += c; E += o; } // OK: none
+                                                                                                                                                                                                            ^
+test/gitbug1298compound/Compound.java:15: error: A \real may not be cast to a java.math.BigDecimal
+    //@ model static void plus_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E += i; E += l; E += d; E += I; E += D; E += g; E += r; E += B; E += E; E += c; E += o; } // OK: none
+                                                                                                                                                                                                                    ^
+test/gitbug1298compound/Compound.java:15: error: A \real may not be cast to a java.math.BigDecimal
+    //@ model static void plus_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E += i; E += l; E += d; E += I; E += D; E += g; E += r; E += B; E += E; E += c; E += o; } // OK: none
+                                                                                                                                                                                                                            ^
+test/gitbug1298compound/Compound.java:15: error: A \real may not be cast to a java.math.BigDecimal
+    //@ model static void plus_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E += i; E += l; E += d; E += I; E += D; E += g; E += r; E += B; E += E; E += c; E += o; } // OK: none
+                                                                                                                                                                                                                                    ^
+test/gitbug1298compound/Compound.java:15: error: bad operand types for binary operator '+'
+    //@ model static void plus_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E += i; E += l; E += d; E += I; E += D; E += g; E += r; E += B; E += E; E += c; E += o; } // OK: none
+                                                                                                                                                                                                                                         ^
+  first type:  BigDecimal
+  second type: boolean
+test/gitbug1298compound/Compound.java:15: error: bad operand types for binary operator '+'
+    //@ model static void plus_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E += i; E += l; E += d; E += I; E += D; E += g; E += r; E += B; E += E; E += c; E += o; } // OK: none
+                                                                                                                                                                                                                                                 ^
+  first type:  BigDecimal
+  second type: Object
+test/gitbug1298compound/Compound.java:16: error: bad operand types for binary operator '+'
+    //@ model static void plus_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c += i; c += l; c += d; c += I; c += D; c += g; c += r; c += B; c += E; c += c; c += o; } // OK: none
+                                                                                                                                                              ^
+  first type:  boolean
+  second type: int
+test/gitbug1298compound/Compound.java:16: error: bad operand types for binary operator '+'
+    //@ model static void plus_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c += i; c += l; c += d; c += I; c += D; c += g; c += r; c += B; c += E; c += c; c += o; } // OK: none
+                                                                                                                                                                      ^
+  first type:  boolean
+  second type: long
+test/gitbug1298compound/Compound.java:16: error: bad operand types for binary operator '+'
+    //@ model static void plus_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c += i; c += l; c += d; c += I; c += D; c += g; c += r; c += B; c += E; c += c; c += o; } // OK: none
+                                                                                                                                                                              ^
+  first type:  boolean
+  second type: double
+test/gitbug1298compound/Compound.java:16: error: bad operand types for binary operator '+'
+    //@ model static void plus_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c += i; c += l; c += d; c += I; c += D; c += g; c += r; c += B; c += E; c += c; c += o; } // OK: none
+                                                                                                                                                                                      ^
+  first type:  boolean
+  second type: Integer
+test/gitbug1298compound/Compound.java:16: error: bad operand types for binary operator '+'
+    //@ model static void plus_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c += i; c += l; c += d; c += I; c += D; c += g; c += r; c += B; c += E; c += c; c += o; } // OK: none
+                                                                                                                                                                                              ^
+  first type:  boolean
+  second type: Double
+test/gitbug1298compound/Compound.java:16: error: bad operand types for binary operator '+'
+    //@ model static void plus_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c += i; c += l; c += d; c += I; c += D; c += g; c += r; c += B; c += E; c += c; c += o; } // OK: none
+                                                                                                                                                                                                      ^
+  first type:  boolean
+  second type: \bigint
+test/gitbug1298compound/Compound.java:16: error: bad operand types for binary operator '+'
+    //@ model static void plus_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c += i; c += l; c += d; c += I; c += D; c += g; c += r; c += B; c += E; c += c; c += o; } // OK: none
+                                                                                                                                                                                                              ^
+  first type:  boolean
+  second type: \real
+test/gitbug1298compound/Compound.java:16: error: bad operand types for binary operator '+'
+    //@ model static void plus_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c += i; c += l; c += d; c += I; c += D; c += g; c += r; c += B; c += E; c += c; c += o; } // OK: none
+                                                                                                                                                                                                                      ^
+  first type:  boolean
+  second type: BigInteger
+test/gitbug1298compound/Compound.java:16: error: bad operand types for binary operator '+'
+    //@ model static void plus_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c += i; c += l; c += d; c += I; c += D; c += g; c += r; c += B; c += E; c += c; c += o; } // OK: none
+                                                                                                                                                                                                                              ^
+  first type:  boolean
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:16: error: bad operand types for binary operator '+'
+    //@ model static void plus_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c += i; c += l; c += d; c += I; c += D; c += g; c += r; c += B; c += E; c += c; c += o; } // OK: none
+                                                                                                                                                                                                                                      ^
+  first type:  boolean
+  second type: boolean
+test/gitbug1298compound/Compound.java:16: error: bad operand types for binary operator '+'
+    //@ model static void plus_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c += i; c += l; c += d; c += I; c += D; c += g; c += r; c += B; c += E; c += c; c += o; } // OK: none
+                                                                                                                                                                                                                                              ^
+  first type:  boolean
+  second type: Object
+test/gitbug1298compound/Compound.java:17: error: bad operand types for binary operator '+'
+    //@ model static void plus_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o += i; o += l; o += d; o += I; o += D; o += g; o += r; o += B; o += E; o += c; o += o; } // OK: none
+                                                                                                                                                             ^
+  first type:  Object
+  second type: int
+test/gitbug1298compound/Compound.java:17: error: bad operand types for binary operator '+'
+    //@ model static void plus_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o += i; o += l; o += d; o += I; o += D; o += g; o += r; o += B; o += E; o += c; o += o; } // OK: none
+                                                                                                                                                                     ^
+  first type:  Object
+  second type: long
+test/gitbug1298compound/Compound.java:17: error: bad operand types for binary operator '+'
+    //@ model static void plus_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o += i; o += l; o += d; o += I; o += D; o += g; o += r; o += B; o += E; o += c; o += o; } // OK: none
+                                                                                                                                                                             ^
+  first type:  Object
+  second type: double
+test/gitbug1298compound/Compound.java:17: error: bad operand types for binary operator '+'
+    //@ model static void plus_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o += i; o += l; o += d; o += I; o += D; o += g; o += r; o += B; o += E; o += c; o += o; } // OK: none
+                                                                                                                                                                                     ^
+  first type:  Object
+  second type: Integer
+test/gitbug1298compound/Compound.java:17: error: bad operand types for binary operator '+'
+    //@ model static void plus_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o += i; o += l; o += d; o += I; o += D; o += g; o += r; o += B; o += E; o += c; o += o; } // OK: none
+                                                                                                                                                                                             ^
+  first type:  Object
+  second type: Double
+test/gitbug1298compound/Compound.java:17: error: bad operand types for binary operator '+'
+    //@ model static void plus_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o += i; o += l; o += d; o += I; o += D; o += g; o += r; o += B; o += E; o += c; o += o; } // OK: none
+                                                                                                                                                                                                     ^
+  first type:  Object
+  second type: \bigint
+test/gitbug1298compound/Compound.java:17: error: bad operand types for binary operator '+'
+    //@ model static void plus_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o += i; o += l; o += d; o += I; o += D; o += g; o += r; o += B; o += E; o += c; o += o; } // OK: none
+                                                                                                                                                                                                             ^
+  first type:  Object
+  second type: \real
+test/gitbug1298compound/Compound.java:17: error: bad operand types for binary operator '+'
+    //@ model static void plus_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o += i; o += l; o += d; o += I; o += D; o += g; o += r; o += B; o += E; o += c; o += o; } // OK: none
+                                                                                                                                                                                                                     ^
+  first type:  Object
+  second type: BigInteger
+test/gitbug1298compound/Compound.java:17: error: bad operand types for binary operator '+'
+    //@ model static void plus_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o += i; o += l; o += d; o += I; o += D; o += g; o += r; o += B; o += E; o += c; o += o; } // OK: none
+                                                                                                                                                                                                                             ^
+  first type:  Object
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:17: error: bad operand types for binary operator '+'
+    //@ model static void plus_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o += i; o += l; o += d; o += I; o += D; o += g; o += r; o += B; o += E; o += c; o += o; } // OK: none
+                                                                                                                                                                                                                                     ^
+  first type:  Object
+  second type: boolean
+test/gitbug1298compound/Compound.java:17: error: bad operand types for binary operator '+'
+    //@ model static void plus_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o += i; o += l; o += d; o += I; o += D; o += g; o += r; o += B; o += E; o += c; o += o; } // OK: none
+                                                                                                                                                                                                                                             ^
+  first type:  Object
+  second type: Object
+test/gitbug1298compound/Compound.java:18: error: bad operand types for binary operator '&'
+    //@ model static void and_int(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { i &= i; i &= l; i &= d; i &= I; i &= D; i &= g; i &= r; i &= B; i &= E; i &= c; i &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                         ^
+  first type:  int
+  second type: double
+test/gitbug1298compound/Compound.java:18: error: bad operand types for binary operator '&'
+    //@ model static void and_int(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { i &= i; i &= l; i &= d; i &= I; i &= D; i &= g; i &= r; i &= B; i &= E; i &= c; i &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                         ^
+  first type:  int
+  second type: Double
+test/gitbug1298compound/Compound.java:18: error: bad operand types for binary operator '&'
+    //@ model static void and_int(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { i &= i; i &= l; i &= d; i &= I; i &= D; i &= g; i &= r; i &= B; i &= E; i &= c; i &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                         ^
+  first type:  int
+  second type: \real
+test/gitbug1298compound/Compound.java:18: error: bad operand types for binary operator '&'
+    //@ model static void and_int(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { i &= i; i &= l; i &= d; i &= I; i &= D; i &= g; i &= r; i &= B; i &= E; i &= c; i &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                         ^
+  first type:  int
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:18: error: bad operand types for binary operator '&'
+    //@ model static void and_int(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { i &= i; i &= l; i &= d; i &= I; i &= D; i &= g; i &= r; i &= B; i &= E; i &= c; i &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                 ^
+  first type:  int
+  second type: boolean
+test/gitbug1298compound/Compound.java:18: error: bad operand types for binary operator '&'
+    //@ model static void and_int(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { i &= i; i &= l; i &= d; i &= I; i &= D; i &= g; i &= r; i &= B; i &= E; i &= c; i &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                         ^
+  first type:  int
+  second type: Object
+test/gitbug1298compound/Compound.java:19: error: bad operand types for binary operator '&'
+    //@ model static void and_long(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { l &= i; l &= l; l &= d; l &= I; l &= D; l &= g; l &= r; l &= B; l &= E; l &= c; l &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                          ^
+  first type:  long
+  second type: double
+test/gitbug1298compound/Compound.java:19: error: bad operand types for binary operator '&'
+    //@ model static void and_long(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { l &= i; l &= l; l &= d; l &= I; l &= D; l &= g; l &= r; l &= B; l &= E; l &= c; l &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                          ^
+  first type:  long
+  second type: Double
+test/gitbug1298compound/Compound.java:19: error: bad operand types for binary operator '&'
+    //@ model static void and_long(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { l &= i; l &= l; l &= d; l &= I; l &= D; l &= g; l &= r; l &= B; l &= E; l &= c; l &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                          ^
+  first type:  long
+  second type: \real
+test/gitbug1298compound/Compound.java:19: error: bad operand types for binary operator '&'
+    //@ model static void and_long(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { l &= i; l &= l; l &= d; l &= I; l &= D; l &= g; l &= r; l &= B; l &= E; l &= c; l &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                          ^
+  first type:  long
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:19: error: bad operand types for binary operator '&'
+    //@ model static void and_long(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { l &= i; l &= l; l &= d; l &= I; l &= D; l &= g; l &= r; l &= B; l &= E; l &= c; l &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                  ^
+  first type:  long
+  second type: boolean
+test/gitbug1298compound/Compound.java:19: error: bad operand types for binary operator '&'
+    //@ model static void and_long(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { l &= i; l &= l; l &= d; l &= I; l &= D; l &= g; l &= r; l &= B; l &= E; l &= c; l &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                          ^
+  first type:  long
+  second type: Object
+test/gitbug1298compound/Compound.java:20: error: bad operand types for binary operator '&'
+    //@ model static void and_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d &= i; d &= l; d &= d; d &= I; d &= D; d &= g; d &= r; d &= B; d &= E; d &= c; d &= o; } // OK: none
+                                                                                                                                                            ^
+  first type:  double
+  second type: int
+test/gitbug1298compound/Compound.java:20: error: bad operand types for binary operator '&'
+    //@ model static void and_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d &= i; d &= l; d &= d; d &= I; d &= D; d &= g; d &= r; d &= B; d &= E; d &= c; d &= o; } // OK: none
+                                                                                                                                                                    ^
+  first type:  double
+  second type: long
+test/gitbug1298compound/Compound.java:20: error: bad operand types for binary operator '&'
+    //@ model static void and_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d &= i; d &= l; d &= d; d &= I; d &= D; d &= g; d &= r; d &= B; d &= E; d &= c; d &= o; } // OK: none
+                                                                                                                                                                            ^
+  first type:  double
+  second type: double
+test/gitbug1298compound/Compound.java:20: error: bad operand types for binary operator '&'
+    //@ model static void and_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d &= i; d &= l; d &= d; d &= I; d &= D; d &= g; d &= r; d &= B; d &= E; d &= c; d &= o; } // OK: none
+                                                                                                                                                                                    ^
+  first type:  double
+  second type: Integer
+test/gitbug1298compound/Compound.java:20: error: bad operand types for binary operator '&'
+    //@ model static void and_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d &= i; d &= l; d &= d; d &= I; d &= D; d &= g; d &= r; d &= B; d &= E; d &= c; d &= o; } // OK: none
+                                                                                                                                                                                            ^
+  first type:  double
+  second type: Double
+test/gitbug1298compound/Compound.java:20: error: bad operand types for binary operator '&'
+    //@ model static void and_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d &= i; d &= l; d &= d; d &= I; d &= D; d &= g; d &= r; d &= B; d &= E; d &= c; d &= o; } // OK: none
+                                                                                                                                                                                                    ^
+  first type:  double
+  second type: \bigint
+test/gitbug1298compound/Compound.java:20: error: bad operand types for binary operator '&'
+    //@ model static void and_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d &= i; d &= l; d &= d; d &= I; d &= D; d &= g; d &= r; d &= B; d &= E; d &= c; d &= o; } // OK: none
+                                                                                                                                                                                                            ^
+  first type:  double
+  second type: \real
+test/gitbug1298compound/Compound.java:20: error: bad operand types for binary operator '&'
+    //@ model static void and_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d &= i; d &= l; d &= d; d &= I; d &= D; d &= g; d &= r; d &= B; d &= E; d &= c; d &= o; } // OK: none
+                                                                                                                                                                                                                    ^
+  first type:  double
+  second type: BigInteger
+test/gitbug1298compound/Compound.java:20: error: bad operand types for binary operator '&'
+    //@ model static void and_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d &= i; d &= l; d &= d; d &= I; d &= D; d &= g; d &= r; d &= B; d &= E; d &= c; d &= o; } // OK: none
+                                                                                                                                                                                                                            ^
+  first type:  double
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:20: error: bad operand types for binary operator '&'
+    //@ model static void and_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d &= i; d &= l; d &= d; d &= I; d &= D; d &= g; d &= r; d &= B; d &= E; d &= c; d &= o; } // OK: none
+                                                                                                                                                                                                                                    ^
+  first type:  double
+  second type: boolean
+test/gitbug1298compound/Compound.java:20: error: bad operand types for binary operator '&'
+    //@ model static void and_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d &= i; d &= l; d &= d; d &= I; d &= D; d &= g; d &= r; d &= B; d &= E; d &= c; d &= o; } // OK: none
+                                                                                                                                                                                                                                            ^
+  first type:  double
+  second type: Object
+test/gitbug1298compound/Compound.java:21: error: incompatible types: long cannot be converted to Integer
+    //@ model static void and_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I &= i; I &= l; I &= d; I &= I; I &= D; I &= g; I &= r; I &= B; I &= E; I &= c; I &= o; } // OK: int Integer
+                                                                                                                                                                        ^
+test/gitbug1298compound/Compound.java:21: error: bad operand types for binary operator '&'
+    //@ model static void and_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I &= i; I &= l; I &= d; I &= I; I &= D; I &= g; I &= r; I &= B; I &= E; I &= c; I &= o; } // OK: int Integer
+                                                                                                                                                                             ^
+  first type:  Integer
+  second type: double
+test/gitbug1298compound/Compound.java:21: error: bad operand types for binary operator '&'
+    //@ model static void and_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I &= i; I &= l; I &= d; I &= I; I &= D; I &= g; I &= r; I &= B; I &= E; I &= c; I &= o; } // OK: int Integer
+                                                                                                                                                                                             ^
+  first type:  Integer
+  second type: Double
+test/gitbug1298compound/Compound.java:21: error: A \bigint may not be cast to a java.lang.Integer
+    //@ model static void and_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I &= i; I &= l; I &= d; I &= I; I &= D; I &= g; I &= r; I &= B; I &= E; I &= c; I &= o; } // OK: int Integer
+                                                                                                                                                                                                        ^
+test/gitbug1298compound/Compound.java:21: error: bad operand types for binary operator '&'
+    //@ model static void and_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I &= i; I &= l; I &= d; I &= I; I &= D; I &= g; I &= r; I &= B; I &= E; I &= c; I &= o; } // OK: int Integer
+                                                                                                                                                                                                             ^
+  first type:  Integer
+  second type: \real
+test/gitbug1298compound/Compound.java:21: error: A \bigint may not be cast to a java.lang.Integer
+    //@ model static void and_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I &= i; I &= l; I &= d; I &= I; I &= D; I &= g; I &= r; I &= B; I &= E; I &= c; I &= o; } // OK: int Integer
+                                                                                                                                                                                                                        ^
+test/gitbug1298compound/Compound.java:21: error: bad operand types for binary operator '&'
+    //@ model static void and_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I &= i; I &= l; I &= d; I &= I; I &= D; I &= g; I &= r; I &= B; I &= E; I &= c; I &= o; } // OK: int Integer
+                                                                                                                                                                                                                             ^
+  first type:  Integer
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:21: error: bad operand types for binary operator '&'
+    //@ model static void and_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I &= i; I &= l; I &= d; I &= I; I &= D; I &= g; I &= r; I &= B; I &= E; I &= c; I &= o; } // OK: int Integer
+                                                                                                                                                                                                                                     ^
+  first type:  Integer
+  second type: boolean
+test/gitbug1298compound/Compound.java:21: error: bad operand types for binary operator '&'
+    //@ model static void and_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I &= i; I &= l; I &= d; I &= I; I &= D; I &= g; I &= r; I &= B; I &= E; I &= c; I &= o; } // OK: int Integer
+                                                                                                                                                                                                                                             ^
+  first type:  Integer
+  second type: Object
+test/gitbug1298compound/Compound.java:22: error: bad operand types for binary operator '&'
+    //@ model static void and_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D &= i; D &= l; D &= d; D &= I; D &= D; D &= g; D &= r; D &= B; D &= E; D &= c; D &= o; } // OK: none
+                                                                                                                                                            ^
+  first type:  Double
+  second type: int
+test/gitbug1298compound/Compound.java:22: error: bad operand types for binary operator '&'
+    //@ model static void and_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D &= i; D &= l; D &= d; D &= I; D &= D; D &= g; D &= r; D &= B; D &= E; D &= c; D &= o; } // OK: none
+                                                                                                                                                                    ^
+  first type:  Double
+  second type: long
+test/gitbug1298compound/Compound.java:22: error: bad operand types for binary operator '&'
+    //@ model static void and_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D &= i; D &= l; D &= d; D &= I; D &= D; D &= g; D &= r; D &= B; D &= E; D &= c; D &= o; } // OK: none
+                                                                                                                                                                            ^
+  first type:  Double
+  second type: double
+test/gitbug1298compound/Compound.java:22: error: bad operand types for binary operator '&'
+    //@ model static void and_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D &= i; D &= l; D &= d; D &= I; D &= D; D &= g; D &= r; D &= B; D &= E; D &= c; D &= o; } // OK: none
+                                                                                                                                                                                    ^
+  first type:  Double
+  second type: Integer
+test/gitbug1298compound/Compound.java:22: error: bad operand types for binary operator '&'
+    //@ model static void and_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D &= i; D &= l; D &= d; D &= I; D &= D; D &= g; D &= r; D &= B; D &= E; D &= c; D &= o; } // OK: none
+                                                                                                                                                                                            ^
+  first type:  Double
+  second type: Double
+test/gitbug1298compound/Compound.java:22: error: bad operand types for binary operator '&'
+    //@ model static void and_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D &= i; D &= l; D &= d; D &= I; D &= D; D &= g; D &= r; D &= B; D &= E; D &= c; D &= o; } // OK: none
+                                                                                                                                                                                                    ^
+  first type:  Double
+  second type: \bigint
+test/gitbug1298compound/Compound.java:22: error: bad operand types for binary operator '&'
+    //@ model static void and_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D &= i; D &= l; D &= d; D &= I; D &= D; D &= g; D &= r; D &= B; D &= E; D &= c; D &= o; } // OK: none
+                                                                                                                                                                                                            ^
+  first type:  Double
+  second type: \real
+test/gitbug1298compound/Compound.java:22: error: bad operand types for binary operator '&'
+    //@ model static void and_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D &= i; D &= l; D &= d; D &= I; D &= D; D &= g; D &= r; D &= B; D &= E; D &= c; D &= o; } // OK: none
+                                                                                                                                                                                                                    ^
+  first type:  Double
+  second type: BigInteger
+test/gitbug1298compound/Compound.java:22: error: bad operand types for binary operator '&'
+    //@ model static void and_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D &= i; D &= l; D &= d; D &= I; D &= D; D &= g; D &= r; D &= B; D &= E; D &= c; D &= o; } // OK: none
+                                                                                                                                                                                                                            ^
+  first type:  Double
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:22: error: bad operand types for binary operator '&'
+    //@ model static void and_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D &= i; D &= l; D &= d; D &= I; D &= D; D &= g; D &= r; D &= B; D &= E; D &= c; D &= o; } // OK: none
+                                                                                                                                                                                                                                    ^
+  first type:  Double
+  second type: boolean
+test/gitbug1298compound/Compound.java:22: error: bad operand types for binary operator '&'
+    //@ model static void and_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D &= i; D &= l; D &= d; D &= I; D &= D; D &= g; D &= r; D &= B; D &= E; D &= c; D &= o; } // OK: none
+                                                                                                                                                                                                                                            ^
+  first type:  Double
+  second type: Object
+test/gitbug1298compound/Compound.java:23: error: bad operand types for binary operator '&'
+    //@ model static void and_bigint(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { g &= i; g &= l; g &= d; g &= I; g &= D; g &= g; g &= r; g &= B; g &= E; g &= c; g &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                            ^
+  first type:  \bigint
+  second type: double
+test/gitbug1298compound/Compound.java:23: error: bad operand types for binary operator '&'
+    //@ model static void and_bigint(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { g &= i; g &= l; g &= d; g &= I; g &= D; g &= g; g &= r; g &= B; g &= E; g &= c; g &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                            ^
+  first type:  \bigint
+  second type: Double
+test/gitbug1298compound/Compound.java:23: error: bad operand types for binary operator '&'
+    //@ model static void and_bigint(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { g &= i; g &= l; g &= d; g &= I; g &= D; g &= g; g &= r; g &= B; g &= E; g &= c; g &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                            ^
+  first type:  \bigint
+  second type: \real
+test/gitbug1298compound/Compound.java:23: error: bad operand types for binary operator '&'
+    //@ model static void and_bigint(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { g &= i; g &= l; g &= d; g &= I; g &= D; g &= g; g &= r; g &= B; g &= E; g &= c; g &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                            ^
+  first type:  \bigint
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:23: error: bad operand types for binary operator '&'
+    //@ model static void and_bigint(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { g &= i; g &= l; g &= d; g &= I; g &= D; g &= g; g &= r; g &= B; g &= E; g &= c; g &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                    ^
+  first type:  \bigint
+  second type: boolean
+test/gitbug1298compound/Compound.java:23: error: bad operand types for binary operator '&'
+    //@ model static void and_bigint(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { g &= i; g &= l; g &= d; g &= I; g &= D; g &= g; g &= r; g &= B; g &= E; g &= c; g &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                            ^
+  first type:  \bigint
+  second type: Object
+test/gitbug1298compound/Compound.java:24: error: bad operand types for binary operator '&'
+    //@ model static void and_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r &= i; r &= l; r &= d; r &= I; r &= D; r &= g; r &= r; r &= B; r &= E; r &= c; r &= o; } // OK: none
+                                                                                                                                                          ^
+  first type:  \real
+  second type: int
+test/gitbug1298compound/Compound.java:24: error: bad operand types for binary operator '&'
+    //@ model static void and_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r &= i; r &= l; r &= d; r &= I; r &= D; r &= g; r &= r; r &= B; r &= E; r &= c; r &= o; } // OK: none
+                                                                                                                                                                  ^
+  first type:  \real
+  second type: long
+test/gitbug1298compound/Compound.java:24: error: bad operand types for binary operator '&'
+    //@ model static void and_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r &= i; r &= l; r &= d; r &= I; r &= D; r &= g; r &= r; r &= B; r &= E; r &= c; r &= o; } // OK: none
+                                                                                                                                                                          ^
+  first type:  \real
+  second type: double
+test/gitbug1298compound/Compound.java:24: error: bad operand types for binary operator '&'
+    //@ model static void and_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r &= i; r &= l; r &= d; r &= I; r &= D; r &= g; r &= r; r &= B; r &= E; r &= c; r &= o; } // OK: none
+                                                                                                                                                                                  ^
+  first type:  \real
+  second type: Integer
+test/gitbug1298compound/Compound.java:24: error: bad operand types for binary operator '&'
+    //@ model static void and_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r &= i; r &= l; r &= d; r &= I; r &= D; r &= g; r &= r; r &= B; r &= E; r &= c; r &= o; } // OK: none
+                                                                                                                                                                                          ^
+  first type:  \real
+  second type: Double
+test/gitbug1298compound/Compound.java:24: error: bad operand types for binary operator '&'
+    //@ model static void and_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r &= i; r &= l; r &= d; r &= I; r &= D; r &= g; r &= r; r &= B; r &= E; r &= c; r &= o; } // OK: none
+                                                                                                                                                                                                  ^
+  first type:  \real
+  second type: \bigint
+test/gitbug1298compound/Compound.java:24: error: bad operand types for binary operator '&'
+    //@ model static void and_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r &= i; r &= l; r &= d; r &= I; r &= D; r &= g; r &= r; r &= B; r &= E; r &= c; r &= o; } // OK: none
+                                                                                                                                                                                                          ^
+  first type:  \real
+  second type: \real
+test/gitbug1298compound/Compound.java:24: error: bad operand types for binary operator '&'
+    //@ model static void and_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r &= i; r &= l; r &= d; r &= I; r &= D; r &= g; r &= r; r &= B; r &= E; r &= c; r &= o; } // OK: none
+                                                                                                                                                                                                                  ^
+  first type:  \real
+  second type: BigInteger
+test/gitbug1298compound/Compound.java:24: error: bad operand types for binary operator '&'
+    //@ model static void and_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r &= i; r &= l; r &= d; r &= I; r &= D; r &= g; r &= r; r &= B; r &= E; r &= c; r &= o; } // OK: none
+                                                                                                                                                                                                                          ^
+  first type:  \real
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:24: error: bad operand types for binary operator '&'
+    //@ model static void and_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r &= i; r &= l; r &= d; r &= I; r &= D; r &= g; r &= r; r &= B; r &= E; r &= c; r &= o; } // OK: none
+                                                                                                                                                                                                                                  ^
+  first type:  \real
+  second type: boolean
+test/gitbug1298compound/Compound.java:24: error: bad operand types for binary operator '&'
+    //@ model static void and_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r &= i; r &= l; r &= d; r &= I; r &= D; r &= g; r &= r; r &= B; r &= E; r &= c; r &= o; } // OK: none
+                                                                                                                                                                                                                                          ^
+  first type:  \real
+  second type: Object
+test/gitbug1298compound/Compound.java:25: error: bad operand types for binary operator '&'
+    //@ model static void and_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B &= i; B &= l; B &= d; B &= I; B &= D; B &= g; B &= r; B &= B; B &= E; B &= c; B &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                ^
+  first type:  BigInteger
+  second type: double
+test/gitbug1298compound/Compound.java:25: error: bad operand types for binary operator '&'
+    //@ model static void and_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B &= i; B &= l; B &= d; B &= I; B &= D; B &= g; B &= r; B &= B; B &= E; B &= c; B &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                ^
+  first type:  BigInteger
+  second type: Double
+test/gitbug1298compound/Compound.java:25: error: bad operand types for binary operator '&'
+    //@ model static void and_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B &= i; B &= l; B &= d; B &= I; B &= D; B &= g; B &= r; B &= B; B &= E; B &= c; B &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                ^
+  first type:  BigInteger
+  second type: \real
+test/gitbug1298compound/Compound.java:25: error: bad operand types for binary operator '&'
+    //@ model static void and_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B &= i; B &= l; B &= d; B &= I; B &= D; B &= g; B &= r; B &= B; B &= E; B &= c; B &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                ^
+  first type:  BigInteger
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:25: error: bad operand types for binary operator '&'
+    //@ model static void and_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B &= i; B &= l; B &= d; B &= I; B &= D; B &= g; B &= r; B &= B; B &= E; B &= c; B &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                        ^
+  first type:  BigInteger
+  second type: boolean
+test/gitbug1298compound/Compound.java:25: error: bad operand types for binary operator '&'
+    //@ model static void and_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B &= i; B &= l; B &= d; B &= I; B &= D; B &= g; B &= r; B &= B; B &= E; B &= c; B &= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                                ^
+  first type:  BigInteger
+  second type: Object
+test/gitbug1298compound/Compound.java:26: error: bad operand types for binary operator '&'
+    //@ model static void and_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E &= i; E &= l; E &= d; E &= I; E &= D; E &= g; E &= r; E &= B; E &= E; E &= c; E &= o; } // OK: none
+                                                                                                                                                                ^
+  first type:  BigDecimal
+  second type: int
+test/gitbug1298compound/Compound.java:26: error: bad operand types for binary operator '&'
+    //@ model static void and_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E &= i; E &= l; E &= d; E &= I; E &= D; E &= g; E &= r; E &= B; E &= E; E &= c; E &= o; } // OK: none
+                                                                                                                                                                        ^
+  first type:  BigDecimal
+  second type: long
+test/gitbug1298compound/Compound.java:26: error: bad operand types for binary operator '&'
+    //@ model static void and_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E &= i; E &= l; E &= d; E &= I; E &= D; E &= g; E &= r; E &= B; E &= E; E &= c; E &= o; } // OK: none
+                                                                                                                                                                                ^
+  first type:  BigDecimal
+  second type: double
+test/gitbug1298compound/Compound.java:26: error: bad operand types for binary operator '&'
+    //@ model static void and_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E &= i; E &= l; E &= d; E &= I; E &= D; E &= g; E &= r; E &= B; E &= E; E &= c; E &= o; } // OK: none
+                                                                                                                                                                                        ^
+  first type:  BigDecimal
+  second type: Integer
+test/gitbug1298compound/Compound.java:26: error: bad operand types for binary operator '&'
+    //@ model static void and_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E &= i; E &= l; E &= d; E &= I; E &= D; E &= g; E &= r; E &= B; E &= E; E &= c; E &= o; } // OK: none
+                                                                                                                                                                                                ^
+  first type:  BigDecimal
+  second type: Double
+test/gitbug1298compound/Compound.java:26: error: bad operand types for binary operator '&'
+    //@ model static void and_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E &= i; E &= l; E &= d; E &= I; E &= D; E &= g; E &= r; E &= B; E &= E; E &= c; E &= o; } // OK: none
+                                                                                                                                                                                                        ^
+  first type:  BigDecimal
+  second type: \bigint
+test/gitbug1298compound/Compound.java:26: error: bad operand types for binary operator '&'
+    //@ model static void and_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E &= i; E &= l; E &= d; E &= I; E &= D; E &= g; E &= r; E &= B; E &= E; E &= c; E &= o; } // OK: none
+                                                                                                                                                                                                                ^
+  first type:  BigDecimal
+  second type: \real
+test/gitbug1298compound/Compound.java:26: error: bad operand types for binary operator '&'
+    //@ model static void and_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E &= i; E &= l; E &= d; E &= I; E &= D; E &= g; E &= r; E &= B; E &= E; E &= c; E &= o; } // OK: none
+                                                                                                                                                                                                                        ^
+  first type:  BigDecimal
+  second type: BigInteger
+test/gitbug1298compound/Compound.java:26: error: bad operand types for binary operator '&'
+    //@ model static void and_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E &= i; E &= l; E &= d; E &= I; E &= D; E &= g; E &= r; E &= B; E &= E; E &= c; E &= o; } // OK: none
+                                                                                                                                                                                                                                ^
+  first type:  BigDecimal
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:26: error: bad operand types for binary operator '&'
+    //@ model static void and_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E &= i; E &= l; E &= d; E &= I; E &= D; E &= g; E &= r; E &= B; E &= E; E &= c; E &= o; } // OK: none
+                                                                                                                                                                                                                                        ^
+  first type:  BigDecimal
+  second type: boolean
+test/gitbug1298compound/Compound.java:26: error: bad operand types for binary operator '&'
+    //@ model static void and_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E &= i; E &= l; E &= d; E &= I; E &= D; E &= g; E &= r; E &= B; E &= E; E &= c; E &= o; } // OK: none
+                                                                                                                                                                                                                                                ^
+  first type:  BigDecimal
+  second type: Object
+test/gitbug1298compound/Compound.java:27: error: bad operand types for binary operator '&'
+    //@ model static void and_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c &= i; c &= l; c &= d; c &= I; c &= D; c &= g; c &= r; c &= B; c &= E; c &= c; c &= o; } // OK: boolean
+                                                                                                                                                             ^
+  first type:  boolean
+  second type: int
+test/gitbug1298compound/Compound.java:27: error: bad operand types for binary operator '&'
+    //@ model static void and_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c &= i; c &= l; c &= d; c &= I; c &= D; c &= g; c &= r; c &= B; c &= E; c &= c; c &= o; } // OK: boolean
+                                                                                                                                                                     ^
+  first type:  boolean
+  second type: long
+test/gitbug1298compound/Compound.java:27: error: bad operand types for binary operator '&'
+    //@ model static void and_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c &= i; c &= l; c &= d; c &= I; c &= D; c &= g; c &= r; c &= B; c &= E; c &= c; c &= o; } // OK: boolean
+                                                                                                                                                                             ^
+  first type:  boolean
+  second type: double
+test/gitbug1298compound/Compound.java:27: error: bad operand types for binary operator '&'
+    //@ model static void and_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c &= i; c &= l; c &= d; c &= I; c &= D; c &= g; c &= r; c &= B; c &= E; c &= c; c &= o; } // OK: boolean
+                                                                                                                                                                                     ^
+  first type:  boolean
+  second type: Integer
+test/gitbug1298compound/Compound.java:27: error: bad operand types for binary operator '&'
+    //@ model static void and_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c &= i; c &= l; c &= d; c &= I; c &= D; c &= g; c &= r; c &= B; c &= E; c &= c; c &= o; } // OK: boolean
+                                                                                                                                                                                             ^
+  first type:  boolean
+  second type: Double
+test/gitbug1298compound/Compound.java:27: error: bad operand types for binary operator '&'
+    //@ model static void and_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c &= i; c &= l; c &= d; c &= I; c &= D; c &= g; c &= r; c &= B; c &= E; c &= c; c &= o; } // OK: boolean
+                                                                                                                                                                                                     ^
+  first type:  boolean
+  second type: \bigint
+test/gitbug1298compound/Compound.java:27: error: bad operand types for binary operator '&'
+    //@ model static void and_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c &= i; c &= l; c &= d; c &= I; c &= D; c &= g; c &= r; c &= B; c &= E; c &= c; c &= o; } // OK: boolean
+                                                                                                                                                                                                             ^
+  first type:  boolean
+  second type: \real
+test/gitbug1298compound/Compound.java:27: error: bad operand types for binary operator '&'
+    //@ model static void and_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c &= i; c &= l; c &= d; c &= I; c &= D; c &= g; c &= r; c &= B; c &= E; c &= c; c &= o; } // OK: boolean
+                                                                                                                                                                                                                     ^
+  first type:  boolean
+  second type: BigInteger
+test/gitbug1298compound/Compound.java:27: error: bad operand types for binary operator '&'
+    //@ model static void and_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c &= i; c &= l; c &= d; c &= I; c &= D; c &= g; c &= r; c &= B; c &= E; c &= c; c &= o; } // OK: boolean
+                                                                                                                                                                                                                             ^
+  first type:  boolean
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:27: error: bad operand types for binary operator '&'
+    //@ model static void and_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c &= i; c &= l; c &= d; c &= I; c &= D; c &= g; c &= r; c &= B; c &= E; c &= c; c &= o; } // OK: boolean
+                                                                                                                                                                                                                                             ^
+  first type:  boolean
+  second type: Object
+test/gitbug1298compound/Compound.java:28: error: bad operand types for binary operator '&'
+    //@ model static void and_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o &= i; o &= l; o &= d; o &= I; o &= D; o &= g; o &= r; o &= B; o &= E; o &= c; o &= o; } // OK: none
+                                                                                                                                                            ^
+  first type:  Object
+  second type: int
+test/gitbug1298compound/Compound.java:28: error: bad operand types for binary operator '&'
+    //@ model static void and_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o &= i; o &= l; o &= d; o &= I; o &= D; o &= g; o &= r; o &= B; o &= E; o &= c; o &= o; } // OK: none
+                                                                                                                                                                    ^
+  first type:  Object
+  second type: long
+test/gitbug1298compound/Compound.java:28: error: bad operand types for binary operator '&'
+    //@ model static void and_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o &= i; o &= l; o &= d; o &= I; o &= D; o &= g; o &= r; o &= B; o &= E; o &= c; o &= o; } // OK: none
+                                                                                                                                                                            ^
+  first type:  Object
+  second type: double
+test/gitbug1298compound/Compound.java:28: error: bad operand types for binary operator '&'
+    //@ model static void and_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o &= i; o &= l; o &= d; o &= I; o &= D; o &= g; o &= r; o &= B; o &= E; o &= c; o &= o; } // OK: none
+                                                                                                                                                                                    ^
+  first type:  Object
+  second type: Integer
+test/gitbug1298compound/Compound.java:28: error: bad operand types for binary operator '&'
+    //@ model static void and_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o &= i; o &= l; o &= d; o &= I; o &= D; o &= g; o &= r; o &= B; o &= E; o &= c; o &= o; } // OK: none
+                                                                                                                                                                                            ^
+  first type:  Object
+  second type: Double
+test/gitbug1298compound/Compound.java:28: error: bad operand types for binary operator '&'
+    //@ model static void and_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o &= i; o &= l; o &= d; o &= I; o &= D; o &= g; o &= r; o &= B; o &= E; o &= c; o &= o; } // OK: none
+                                                                                                                                                                                                    ^
+  first type:  Object
+  second type: \bigint
+test/gitbug1298compound/Compound.java:28: error: bad operand types for binary operator '&'
+    //@ model static void and_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o &= i; o &= l; o &= d; o &= I; o &= D; o &= g; o &= r; o &= B; o &= E; o &= c; o &= o; } // OK: none
+                                                                                                                                                                                                            ^
+  first type:  Object
+  second type: \real
+test/gitbug1298compound/Compound.java:28: error: bad operand types for binary operator '&'
+    //@ model static void and_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o &= i; o &= l; o &= d; o &= I; o &= D; o &= g; o &= r; o &= B; o &= E; o &= c; o &= o; } // OK: none
+                                                                                                                                                                                                                    ^
+  first type:  Object
+  second type: BigInteger
+test/gitbug1298compound/Compound.java:28: error: bad operand types for binary operator '&'
+    //@ model static void and_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o &= i; o &= l; o &= d; o &= I; o &= D; o &= g; o &= r; o &= B; o &= E; o &= c; o &= o; } // OK: none
+                                                                                                                                                                                                                            ^
+  first type:  Object
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:28: error: bad operand types for binary operator '&'
+    //@ model static void and_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o &= i; o &= l; o &= d; o &= I; o &= D; o &= g; o &= r; o &= B; o &= E; o &= c; o &= o; } // OK: none
+                                                                                                                                                                                                                                    ^
+  first type:  Object
+  second type: boolean
+test/gitbug1298compound/Compound.java:28: error: bad operand types for binary operator '&'
+    //@ model static void and_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o &= i; o &= l; o &= d; o &= I; o &= D; o &= g; o &= r; o &= B; o &= E; o &= c; o &= o; } // OK: none
+                                                                                                                                                                                                                                            ^
+  first type:  Object
+  second type: Object
+test/gitbug1298compound/Compound.java:29: error: bad operand types for binary operator '<<'
+    //@ model static void shl_int(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { i <<= i; i <<= l; i <<= d; i <<= I; i <<= D; i <<= g; i <<= r; i <<= B; i <<= E; i <<= c; i <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                           ^
+  first type:  int
+  second type: double
+test/gitbug1298compound/Compound.java:29: error: bad operand types for binary operator '<<'
+    //@ model static void shl_int(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { i <<= i; i <<= l; i <<= d; i <<= I; i <<= D; i <<= g; i <<= r; i <<= B; i <<= E; i <<= c; i <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                             ^
+  first type:  int
+  second type: Double
+test/gitbug1298compound/Compound.java:29: error: bad operand types for binary operator '<<'
+    //@ model static void shl_int(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { i <<= i; i <<= l; i <<= d; i <<= I; i <<= D; i <<= g; i <<= r; i <<= B; i <<= E; i <<= c; i <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                               ^
+  first type:  int
+  second type: \real
+test/gitbug1298compound/Compound.java:29: error: bad operand types for binary operator '<<'
+    //@ model static void shl_int(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { i <<= i; i <<= l; i <<= d; i <<= I; i <<= D; i <<= g; i <<= r; i <<= B; i <<= E; i <<= c; i <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                 ^
+  first type:  int
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:29: error: bad operand types for binary operator '<<'
+    //@ model static void shl_int(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { i <<= i; i <<= l; i <<= d; i <<= I; i <<= D; i <<= g; i <<= r; i <<= B; i <<= E; i <<= c; i <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                          ^
+  first type:  int
+  second type: boolean
+test/gitbug1298compound/Compound.java:29: error: bad operand types for binary operator '<<'
+    //@ model static void shl_int(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { i <<= i; i <<= l; i <<= d; i <<= I; i <<= D; i <<= g; i <<= r; i <<= B; i <<= E; i <<= c; i <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                                   ^
+  first type:  int
+  second type: Object
+test/gitbug1298compound/Compound.java:30: error: bad operand types for binary operator '<<'
+    //@ model static void shl_long(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { l <<= i; l <<= l; l <<= d; l <<= I; l <<= D; l <<= g; l <<= r; l <<= B; l <<= E; l <<= c; l <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                            ^
+  first type:  long
+  second type: double
+test/gitbug1298compound/Compound.java:30: error: bad operand types for binary operator '<<'
+    //@ model static void shl_long(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { l <<= i; l <<= l; l <<= d; l <<= I; l <<= D; l <<= g; l <<= r; l <<= B; l <<= E; l <<= c; l <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                              ^
+  first type:  long
+  second type: Double
+test/gitbug1298compound/Compound.java:30: error: bad operand types for binary operator '<<'
+    //@ model static void shl_long(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { l <<= i; l <<= l; l <<= d; l <<= I; l <<= D; l <<= g; l <<= r; l <<= B; l <<= E; l <<= c; l <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                ^
+  first type:  long
+  second type: \real
+test/gitbug1298compound/Compound.java:30: error: bad operand types for binary operator '<<'
+    //@ model static void shl_long(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { l <<= i; l <<= l; l <<= d; l <<= I; l <<= D; l <<= g; l <<= r; l <<= B; l <<= E; l <<= c; l <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                  ^
+  first type:  long
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:30: error: bad operand types for binary operator '<<'
+    //@ model static void shl_long(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { l <<= i; l <<= l; l <<= d; l <<= I; l <<= D; l <<= g; l <<= r; l <<= B; l <<= E; l <<= c; l <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                           ^
+  first type:  long
+  second type: boolean
+test/gitbug1298compound/Compound.java:30: error: bad operand types for binary operator '<<'
+    //@ model static void shl_long(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { l <<= i; l <<= l; l <<= d; l <<= I; l <<= D; l <<= g; l <<= r; l <<= B; l <<= E; l <<= c; l <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                                    ^
+  first type:  long
+  second type: Object
+test/gitbug1298compound/Compound.java:31: error: bad operand types for binary operator '<<'
+    //@ model static void shl_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d <<= i; d <<= l; d <<= d; d <<= I; d <<= D; d <<= g; d <<= r; d <<= B; d <<= E; d <<= c; d <<= o; } // OK: none
+                                                                                                                                                            ^
+  first type:  double
+  second type: int
+test/gitbug1298compound/Compound.java:31: error: bad operand types for binary operator '<<'
+    //@ model static void shl_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d <<= i; d <<= l; d <<= d; d <<= I; d <<= D; d <<= g; d <<= r; d <<= B; d <<= E; d <<= c; d <<= o; } // OK: none
+                                                                                                                                                                     ^
+  first type:  double
+  second type: long
+test/gitbug1298compound/Compound.java:31: error: bad operand types for binary operator '<<'
+    //@ model static void shl_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d <<= i; d <<= l; d <<= d; d <<= I; d <<= D; d <<= g; d <<= r; d <<= B; d <<= E; d <<= c; d <<= o; } // OK: none
+                                                                                                                                                                              ^
+  first type:  double
+  second type: double
+test/gitbug1298compound/Compound.java:31: error: bad operand types for binary operator '<<'
+    //@ model static void shl_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d <<= i; d <<= l; d <<= d; d <<= I; d <<= D; d <<= g; d <<= r; d <<= B; d <<= E; d <<= c; d <<= o; } // OK: none
+                                                                                                                                                                                       ^
+  first type:  double
+  second type: Integer
+test/gitbug1298compound/Compound.java:31: error: bad operand types for binary operator '<<'
+    //@ model static void shl_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d <<= i; d <<= l; d <<= d; d <<= I; d <<= D; d <<= g; d <<= r; d <<= B; d <<= E; d <<= c; d <<= o; } // OK: none
+                                                                                                                                                                                                ^
+  first type:  double
+  second type: Double
+test/gitbug1298compound/Compound.java:31: error: bad operand types for binary operator '<<'
+    //@ model static void shl_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d <<= i; d <<= l; d <<= d; d <<= I; d <<= D; d <<= g; d <<= r; d <<= B; d <<= E; d <<= c; d <<= o; } // OK: none
+                                                                                                                                                                                                         ^
+  first type:  double
+  second type: \bigint
+test/gitbug1298compound/Compound.java:31: error: bad operand types for binary operator '<<'
+    //@ model static void shl_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d <<= i; d <<= l; d <<= d; d <<= I; d <<= D; d <<= g; d <<= r; d <<= B; d <<= E; d <<= c; d <<= o; } // OK: none
+                                                                                                                                                                                                                  ^
+  first type:  double
+  second type: \real
+test/gitbug1298compound/Compound.java:31: error: bad operand types for binary operator '<<'
+    //@ model static void shl_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d <<= i; d <<= l; d <<= d; d <<= I; d <<= D; d <<= g; d <<= r; d <<= B; d <<= E; d <<= c; d <<= o; } // OK: none
+                                                                                                                                                                                                                           ^
+  first type:  double
+  second type: BigInteger
+test/gitbug1298compound/Compound.java:31: error: bad operand types for binary operator '<<'
+    //@ model static void shl_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d <<= i; d <<= l; d <<= d; d <<= I; d <<= D; d <<= g; d <<= r; d <<= B; d <<= E; d <<= c; d <<= o; } // OK: none
+                                                                                                                                                                                                                                    ^
+  first type:  double
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:31: error: bad operand types for binary operator '<<'
+    //@ model static void shl_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d <<= i; d <<= l; d <<= d; d <<= I; d <<= D; d <<= g; d <<= r; d <<= B; d <<= E; d <<= c; d <<= o; } // OK: none
+                                                                                                                                                                                                                                             ^
+  first type:  double
+  second type: boolean
+test/gitbug1298compound/Compound.java:31: error: bad operand types for binary operator '<<'
+    //@ model static void shl_double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { d <<= i; d <<= l; d <<= d; d <<= I; d <<= D; d <<= g; d <<= r; d <<= B; d <<= E; d <<= c; d <<= o; } // OK: none
+                                                                                                                                                                                                                                                      ^
+  first type:  double
+  second type: Object
+test/gitbug1298compound/Compound.java:32: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I <<= i; I <<= l; I <<= d; I <<= I; I <<= D; I <<= g; I <<= r; I <<= B; I <<= E; I <<= c; I <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                               ^
+  first type:  Integer
+  second type: double
+test/gitbug1298compound/Compound.java:32: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I <<= i; I <<= l; I <<= d; I <<= I; I <<= D; I <<= g; I <<= r; I <<= B; I <<= E; I <<= c; I <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                 ^
+  first type:  Integer
+  second type: Double
+test/gitbug1298compound/Compound.java:32: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I <<= i; I <<= l; I <<= d; I <<= I; I <<= D; I <<= g; I <<= r; I <<= B; I <<= E; I <<= c; I <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                   ^
+  first type:  Integer
+  second type: \real
+test/gitbug1298compound/Compound.java:32: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I <<= i; I <<= l; I <<= d; I <<= I; I <<= D; I <<= g; I <<= r; I <<= B; I <<= E; I <<= c; I <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                     ^
+  first type:  Integer
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:32: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I <<= i; I <<= l; I <<= d; I <<= I; I <<= D; I <<= g; I <<= r; I <<= B; I <<= E; I <<= c; I <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                              ^
+  first type:  Integer
+  second type: boolean
+test/gitbug1298compound/Compound.java:32: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Integer(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { I <<= i; I <<= l; I <<= d; I <<= I; I <<= D; I <<= g; I <<= r; I <<= B; I <<= E; I <<= c; I <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                                       ^
+  first type:  Integer
+  second type: Object
+test/gitbug1298compound/Compound.java:33: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D <<= i; D <<= l; D <<= d; D <<= I; D <<= D; D <<= g; D <<= r; D <<= B; D <<= E; D <<= c; D <<= o; } // OK: none
+                                                                                                                                                            ^
+  first type:  Double
+  second type: int
+test/gitbug1298compound/Compound.java:33: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D <<= i; D <<= l; D <<= d; D <<= I; D <<= D; D <<= g; D <<= r; D <<= B; D <<= E; D <<= c; D <<= o; } // OK: none
+                                                                                                                                                                     ^
+  first type:  Double
+  second type: long
+test/gitbug1298compound/Compound.java:33: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D <<= i; D <<= l; D <<= d; D <<= I; D <<= D; D <<= g; D <<= r; D <<= B; D <<= E; D <<= c; D <<= o; } // OK: none
+                                                                                                                                                                              ^
+  first type:  Double
+  second type: double
+test/gitbug1298compound/Compound.java:33: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D <<= i; D <<= l; D <<= d; D <<= I; D <<= D; D <<= g; D <<= r; D <<= B; D <<= E; D <<= c; D <<= o; } // OK: none
+                                                                                                                                                                                       ^
+  first type:  Double
+  second type: Integer
+test/gitbug1298compound/Compound.java:33: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D <<= i; D <<= l; D <<= d; D <<= I; D <<= D; D <<= g; D <<= r; D <<= B; D <<= E; D <<= c; D <<= o; } // OK: none
+                                                                                                                                                                                                ^
+  first type:  Double
+  second type: Double
+test/gitbug1298compound/Compound.java:33: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D <<= i; D <<= l; D <<= d; D <<= I; D <<= D; D <<= g; D <<= r; D <<= B; D <<= E; D <<= c; D <<= o; } // OK: none
+                                                                                                                                                                                                         ^
+  first type:  Double
+  second type: \bigint
+test/gitbug1298compound/Compound.java:33: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D <<= i; D <<= l; D <<= d; D <<= I; D <<= D; D <<= g; D <<= r; D <<= B; D <<= E; D <<= c; D <<= o; } // OK: none
+                                                                                                                                                                                                                  ^
+  first type:  Double
+  second type: \real
+test/gitbug1298compound/Compound.java:33: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D <<= i; D <<= l; D <<= d; D <<= I; D <<= D; D <<= g; D <<= r; D <<= B; D <<= E; D <<= c; D <<= o; } // OK: none
+                                                                                                                                                                                                                           ^
+  first type:  Double
+  second type: BigInteger
+test/gitbug1298compound/Compound.java:33: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D <<= i; D <<= l; D <<= d; D <<= I; D <<= D; D <<= g; D <<= r; D <<= B; D <<= E; D <<= c; D <<= o; } // OK: none
+                                                                                                                                                                                                                                    ^
+  first type:  Double
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:33: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D <<= i; D <<= l; D <<= d; D <<= I; D <<= D; D <<= g; D <<= r; D <<= B; D <<= E; D <<= c; D <<= o; } // OK: none
+                                                                                                                                                                                                                                             ^
+  first type:  Double
+  second type: boolean
+test/gitbug1298compound/Compound.java:33: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Double(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { D <<= i; D <<= l; D <<= d; D <<= I; D <<= D; D <<= g; D <<= r; D <<= B; D <<= E; D <<= c; D <<= o; } // OK: none
+                                                                                                                                                                                                                                                      ^
+  first type:  Double
+  second type: Object
+test/gitbug1298compound/Compound.java:34: error: bad operand types for binary operator '<<'
+    //@ model static void shl_bigint(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { g <<= i; g <<= l; g <<= d; g <<= I; g <<= D; g <<= g; g <<= r; g <<= B; g <<= E; g <<= c; g <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                              ^
+  first type:  \bigint
+  second type: double
+test/gitbug1298compound/Compound.java:34: error: bad operand types for binary operator '<<'
+    //@ model static void shl_bigint(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { g <<= i; g <<= l; g <<= d; g <<= I; g <<= D; g <<= g; g <<= r; g <<= B; g <<= E; g <<= c; g <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                ^
+  first type:  \bigint
+  second type: Double
+test/gitbug1298compound/Compound.java:34: error: bad operand types for binary operator '<<'
+    //@ model static void shl_bigint(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { g <<= i; g <<= l; g <<= d; g <<= I; g <<= D; g <<= g; g <<= r; g <<= B; g <<= E; g <<= c; g <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                  ^
+  first type:  \bigint
+  second type: \real
+test/gitbug1298compound/Compound.java:34: error: bad operand types for binary operator '<<'
+    //@ model static void shl_bigint(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { g <<= i; g <<= l; g <<= d; g <<= I; g <<= D; g <<= g; g <<= r; g <<= B; g <<= E; g <<= c; g <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                    ^
+  first type:  \bigint
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:34: error: bad operand types for binary operator '<<'
+    //@ model static void shl_bigint(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { g <<= i; g <<= l; g <<= d; g <<= I; g <<= D; g <<= g; g <<= r; g <<= B; g <<= E; g <<= c; g <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                             ^
+  first type:  \bigint
+  second type: boolean
+test/gitbug1298compound/Compound.java:34: error: bad operand types for binary operator '<<'
+    //@ model static void shl_bigint(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { g <<= i; g <<= l; g <<= d; g <<= I; g <<= D; g <<= g; g <<= r; g <<= B; g <<= E; g <<= c; g <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                                      ^
+  first type:  \bigint
+  second type: Object
+test/gitbug1298compound/Compound.java:35: error: bad operand types for binary operator '<<'
+    //@ model static void shl_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r <<= i; r <<= l; r <<= d; r <<= I; r <<= D; r <<= g; r <<= r; r <<= B; r <<= E; r <<= c; r <<= o; } // OK: none
+                                                                                                                                                          ^
+  first type:  \real
+  second type: int
+test/gitbug1298compound/Compound.java:35: error: bad operand types for binary operator '<<'
+    //@ model static void shl_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r <<= i; r <<= l; r <<= d; r <<= I; r <<= D; r <<= g; r <<= r; r <<= B; r <<= E; r <<= c; r <<= o; } // OK: none
+                                                                                                                                                                   ^
+  first type:  \real
+  second type: long
+test/gitbug1298compound/Compound.java:35: error: bad operand types for binary operator '<<'
+    //@ model static void shl_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r <<= i; r <<= l; r <<= d; r <<= I; r <<= D; r <<= g; r <<= r; r <<= B; r <<= E; r <<= c; r <<= o; } // OK: none
+                                                                                                                                                                            ^
+  first type:  \real
+  second type: double
+test/gitbug1298compound/Compound.java:35: error: bad operand types for binary operator '<<'
+    //@ model static void shl_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r <<= i; r <<= l; r <<= d; r <<= I; r <<= D; r <<= g; r <<= r; r <<= B; r <<= E; r <<= c; r <<= o; } // OK: none
+                                                                                                                                                                                     ^
+  first type:  \real
+  second type: Integer
+test/gitbug1298compound/Compound.java:35: error: bad operand types for binary operator '<<'
+    //@ model static void shl_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r <<= i; r <<= l; r <<= d; r <<= I; r <<= D; r <<= g; r <<= r; r <<= B; r <<= E; r <<= c; r <<= o; } // OK: none
+                                                                                                                                                                                              ^
+  first type:  \real
+  second type: Double
+test/gitbug1298compound/Compound.java:35: error: bad operand types for binary operator '<<'
+    //@ model static void shl_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r <<= i; r <<= l; r <<= d; r <<= I; r <<= D; r <<= g; r <<= r; r <<= B; r <<= E; r <<= c; r <<= o; } // OK: none
+                                                                                                                                                                                                       ^
+  first type:  \real
+  second type: \bigint
+test/gitbug1298compound/Compound.java:35: error: bad operand types for binary operator '<<'
+    //@ model static void shl_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r <<= i; r <<= l; r <<= d; r <<= I; r <<= D; r <<= g; r <<= r; r <<= B; r <<= E; r <<= c; r <<= o; } // OK: none
+                                                                                                                                                                                                                ^
+  first type:  \real
+  second type: \real
+test/gitbug1298compound/Compound.java:35: error: bad operand types for binary operator '<<'
+    //@ model static void shl_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r <<= i; r <<= l; r <<= d; r <<= I; r <<= D; r <<= g; r <<= r; r <<= B; r <<= E; r <<= c; r <<= o; } // OK: none
+                                                                                                                                                                                                                         ^
+  first type:  \real
+  second type: BigInteger
+test/gitbug1298compound/Compound.java:35: error: bad operand types for binary operator '<<'
+    //@ model static void shl_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r <<= i; r <<= l; r <<= d; r <<= I; r <<= D; r <<= g; r <<= r; r <<= B; r <<= E; r <<= c; r <<= o; } // OK: none
+                                                                                                                                                                                                                                  ^
+  first type:  \real
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:35: error: bad operand types for binary operator '<<'
+    //@ model static void shl_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r <<= i; r <<= l; r <<= d; r <<= I; r <<= D; r <<= g; r <<= r; r <<= B; r <<= E; r <<= c; r <<= o; } // OK: none
+                                                                                                                                                                                                                                           ^
+  first type:  \real
+  second type: boolean
+test/gitbug1298compound/Compound.java:35: error: bad operand types for binary operator '<<'
+    //@ model static void shl_real(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { r <<= i; r <<= l; r <<= d; r <<= I; r <<= D; r <<= g; r <<= r; r <<= B; r <<= E; r <<= c; r <<= o; } // OK: none
+                                                                                                                                                                                                                                                    ^
+  first type:  \real
+  second type: Object
+test/gitbug1298compound/Compound.java:36: error: bad operand types for binary operator '<<'
+    //@ model static void shl_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B <<= i; B <<= l; B <<= d; B <<= I; B <<= D; B <<= g; B <<= r; B <<= B; B <<= E; B <<= c; B <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                  ^
+  first type:  BigInteger
+  second type: double
+test/gitbug1298compound/Compound.java:36: error: bad operand types for binary operator '<<'
+    //@ model static void shl_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B <<= i; B <<= l; B <<= d; B <<= I; B <<= D; B <<= g; B <<= r; B <<= B; B <<= E; B <<= c; B <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                    ^
+  first type:  BigInteger
+  second type: Double
+test/gitbug1298compound/Compound.java:36: error: bad operand types for binary operator '<<'
+    //@ model static void shl_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B <<= i; B <<= l; B <<= d; B <<= I; B <<= D; B <<= g; B <<= r; B <<= B; B <<= E; B <<= c; B <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                      ^
+  first type:  BigInteger
+  second type: \real
+test/gitbug1298compound/Compound.java:36: error: bad operand types for binary operator '<<'
+    //@ model static void shl_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B <<= i; B <<= l; B <<= d; B <<= I; B <<= D; B <<= g; B <<= r; B <<= B; B <<= E; B <<= c; B <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                        ^
+  first type:  BigInteger
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:36: error: bad operand types for binary operator '<<'
+    //@ model static void shl_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B <<= i; B <<= l; B <<= d; B <<= I; B <<= D; B <<= g; B <<= r; B <<= B; B <<= E; B <<= c; B <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                                 ^
+  first type:  BigInteger
+  second type: boolean
+test/gitbug1298compound/Compound.java:36: error: bad operand types for binary operator '<<'
+    //@ model static void shl_BigInteger(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { B <<= i; B <<= l; B <<= d; B <<= I; B <<= D; B <<= g; B <<= r; B <<= B; B <<= E; B <<= c; B <<= o; } // OK: int long Integer \bigint BigInteger
+                                                                                                                                                                                                                                                          ^
+  first type:  BigInteger
+  second type: Object
+test/gitbug1298compound/Compound.java:37: error: bad operand types for binary operator '<<'
+    //@ model static void shl_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E <<= i; E <<= l; E <<= d; E <<= I; E <<= D; E <<= g; E <<= r; E <<= B; E <<= E; E <<= c; E <<= o; } // OK: none
+                                                                                                                                                                ^
+  first type:  BigDecimal
+  second type: int
+test/gitbug1298compound/Compound.java:37: error: bad operand types for binary operator '<<'
+    //@ model static void shl_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E <<= i; E <<= l; E <<= d; E <<= I; E <<= D; E <<= g; E <<= r; E <<= B; E <<= E; E <<= c; E <<= o; } // OK: none
+                                                                                                                                                                         ^
+  first type:  BigDecimal
+  second type: long
+test/gitbug1298compound/Compound.java:37: error: bad operand types for binary operator '<<'
+    //@ model static void shl_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E <<= i; E <<= l; E <<= d; E <<= I; E <<= D; E <<= g; E <<= r; E <<= B; E <<= E; E <<= c; E <<= o; } // OK: none
+                                                                                                                                                                                  ^
+  first type:  BigDecimal
+  second type: double
+test/gitbug1298compound/Compound.java:37: error: bad operand types for binary operator '<<'
+    //@ model static void shl_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E <<= i; E <<= l; E <<= d; E <<= I; E <<= D; E <<= g; E <<= r; E <<= B; E <<= E; E <<= c; E <<= o; } // OK: none
+                                                                                                                                                                                           ^
+  first type:  BigDecimal
+  second type: Integer
+test/gitbug1298compound/Compound.java:37: error: bad operand types for binary operator '<<'
+    //@ model static void shl_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E <<= i; E <<= l; E <<= d; E <<= I; E <<= D; E <<= g; E <<= r; E <<= B; E <<= E; E <<= c; E <<= o; } // OK: none
+                                                                                                                                                                                                    ^
+  first type:  BigDecimal
+  second type: Double
+test/gitbug1298compound/Compound.java:37: error: bad operand types for binary operator '<<'
+    //@ model static void shl_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E <<= i; E <<= l; E <<= d; E <<= I; E <<= D; E <<= g; E <<= r; E <<= B; E <<= E; E <<= c; E <<= o; } // OK: none
+                                                                                                                                                                                                             ^
+  first type:  BigDecimal
+  second type: \bigint
+test/gitbug1298compound/Compound.java:37: error: bad operand types for binary operator '<<'
+    //@ model static void shl_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E <<= i; E <<= l; E <<= d; E <<= I; E <<= D; E <<= g; E <<= r; E <<= B; E <<= E; E <<= c; E <<= o; } // OK: none
+                                                                                                                                                                                                                      ^
+  first type:  BigDecimal
+  second type: \real
+test/gitbug1298compound/Compound.java:37: error: bad operand types for binary operator '<<'
+    //@ model static void shl_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E <<= i; E <<= l; E <<= d; E <<= I; E <<= D; E <<= g; E <<= r; E <<= B; E <<= E; E <<= c; E <<= o; } // OK: none
+                                                                                                                                                                                                                               ^
+  first type:  BigDecimal
+  second type: BigInteger
+test/gitbug1298compound/Compound.java:37: error: bad operand types for binary operator '<<'
+    //@ model static void shl_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E <<= i; E <<= l; E <<= d; E <<= I; E <<= D; E <<= g; E <<= r; E <<= B; E <<= E; E <<= c; E <<= o; } // OK: none
+                                                                                                                                                                                                                                        ^
+  first type:  BigDecimal
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:37: error: bad operand types for binary operator '<<'
+    //@ model static void shl_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E <<= i; E <<= l; E <<= d; E <<= I; E <<= D; E <<= g; E <<= r; E <<= B; E <<= E; E <<= c; E <<= o; } // OK: none
+                                                                                                                                                                                                                                                 ^
+  first type:  BigDecimal
+  second type: boolean
+test/gitbug1298compound/Compound.java:37: error: bad operand types for binary operator '<<'
+    //@ model static void shl_BigDecimal(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { E <<= i; E <<= l; E <<= d; E <<= I; E <<= D; E <<= g; E <<= r; E <<= B; E <<= E; E <<= c; E <<= o; } // OK: none
+                                                                                                                                                                                                                                                          ^
+  first type:  BigDecimal
+  second type: Object
+test/gitbug1298compound/Compound.java:38: error: bad operand types for binary operator '<<'
+    //@ model static void shl_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c <<= i; c <<= l; c <<= d; c <<= I; c <<= D; c <<= g; c <<= r; c <<= B; c <<= E; c <<= c; c <<= o; } // OK: none
+                                                                                                                                                             ^
+  first type:  boolean
+  second type: int
+test/gitbug1298compound/Compound.java:38: error: bad operand types for binary operator '<<'
+    //@ model static void shl_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c <<= i; c <<= l; c <<= d; c <<= I; c <<= D; c <<= g; c <<= r; c <<= B; c <<= E; c <<= c; c <<= o; } // OK: none
+                                                                                                                                                                      ^
+  first type:  boolean
+  second type: long
+test/gitbug1298compound/Compound.java:38: error: bad operand types for binary operator '<<'
+    //@ model static void shl_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c <<= i; c <<= l; c <<= d; c <<= I; c <<= D; c <<= g; c <<= r; c <<= B; c <<= E; c <<= c; c <<= o; } // OK: none
+                                                                                                                                                                               ^
+  first type:  boolean
+  second type: double
+test/gitbug1298compound/Compound.java:38: error: bad operand types for binary operator '<<'
+    //@ model static void shl_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c <<= i; c <<= l; c <<= d; c <<= I; c <<= D; c <<= g; c <<= r; c <<= B; c <<= E; c <<= c; c <<= o; } // OK: none
+                                                                                                                                                                                        ^
+  first type:  boolean
+  second type: Integer
+test/gitbug1298compound/Compound.java:38: error: bad operand types for binary operator '<<'
+    //@ model static void shl_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c <<= i; c <<= l; c <<= d; c <<= I; c <<= D; c <<= g; c <<= r; c <<= B; c <<= E; c <<= c; c <<= o; } // OK: none
+                                                                                                                                                                                                 ^
+  first type:  boolean
+  second type: Double
+test/gitbug1298compound/Compound.java:38: error: bad operand types for binary operator '<<'
+    //@ model static void shl_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c <<= i; c <<= l; c <<= d; c <<= I; c <<= D; c <<= g; c <<= r; c <<= B; c <<= E; c <<= c; c <<= o; } // OK: none
+                                                                                                                                                                                                          ^
+  first type:  boolean
+  second type: \bigint
+test/gitbug1298compound/Compound.java:38: error: bad operand types for binary operator '<<'
+    //@ model static void shl_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c <<= i; c <<= l; c <<= d; c <<= I; c <<= D; c <<= g; c <<= r; c <<= B; c <<= E; c <<= c; c <<= o; } // OK: none
+                                                                                                                                                                                                                   ^
+  first type:  boolean
+  second type: \real
+test/gitbug1298compound/Compound.java:38: error: bad operand types for binary operator '<<'
+    //@ model static void shl_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c <<= i; c <<= l; c <<= d; c <<= I; c <<= D; c <<= g; c <<= r; c <<= B; c <<= E; c <<= c; c <<= o; } // OK: none
+                                                                                                                                                                                                                            ^
+  first type:  boolean
+  second type: BigInteger
+test/gitbug1298compound/Compound.java:38: error: bad operand types for binary operator '<<'
+    //@ model static void shl_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c <<= i; c <<= l; c <<= d; c <<= I; c <<= D; c <<= g; c <<= r; c <<= B; c <<= E; c <<= c; c <<= o; } // OK: none
+                                                                                                                                                                                                                                     ^
+  first type:  boolean
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:38: error: bad operand types for binary operator '<<'
+    //@ model static void shl_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c <<= i; c <<= l; c <<= d; c <<= I; c <<= D; c <<= g; c <<= r; c <<= B; c <<= E; c <<= c; c <<= o; } // OK: none
+                                                                                                                                                                                                                                              ^
+  first type:  boolean
+  second type: boolean
+test/gitbug1298compound/Compound.java:38: error: bad operand types for binary operator '<<'
+    //@ model static void shl_boolean(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { c <<= i; c <<= l; c <<= d; c <<= I; c <<= D; c <<= g; c <<= r; c <<= B; c <<= E; c <<= c; c <<= o; } // OK: none
+                                                                                                                                                                                                                                                       ^
+  first type:  boolean
+  second type: Object
+test/gitbug1298compound/Compound.java:39: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o <<= i; o <<= l; o <<= d; o <<= I; o <<= D; o <<= g; o <<= r; o <<= B; o <<= E; o <<= c; o <<= o; } // OK: none
+                                                                                                                                                            ^
+  first type:  Object
+  second type: int
+test/gitbug1298compound/Compound.java:39: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o <<= i; o <<= l; o <<= d; o <<= I; o <<= D; o <<= g; o <<= r; o <<= B; o <<= E; o <<= c; o <<= o; } // OK: none
+                                                                                                                                                                     ^
+  first type:  Object
+  second type: long
+test/gitbug1298compound/Compound.java:39: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o <<= i; o <<= l; o <<= d; o <<= I; o <<= D; o <<= g; o <<= r; o <<= B; o <<= E; o <<= c; o <<= o; } // OK: none
+                                                                                                                                                                              ^
+  first type:  Object
+  second type: double
+test/gitbug1298compound/Compound.java:39: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o <<= i; o <<= l; o <<= d; o <<= I; o <<= D; o <<= g; o <<= r; o <<= B; o <<= E; o <<= c; o <<= o; } // OK: none
+                                                                                                                                                                                       ^
+  first type:  Object
+  second type: Integer
+test/gitbug1298compound/Compound.java:39: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o <<= i; o <<= l; o <<= d; o <<= I; o <<= D; o <<= g; o <<= r; o <<= B; o <<= E; o <<= c; o <<= o; } // OK: none
+                                                                                                                                                                                                ^
+  first type:  Object
+  second type: Double
+test/gitbug1298compound/Compound.java:39: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o <<= i; o <<= l; o <<= d; o <<= I; o <<= D; o <<= g; o <<= r; o <<= B; o <<= E; o <<= c; o <<= o; } // OK: none
+                                                                                                                                                                                                         ^
+  first type:  Object
+  second type: \bigint
+test/gitbug1298compound/Compound.java:39: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o <<= i; o <<= l; o <<= d; o <<= I; o <<= D; o <<= g; o <<= r; o <<= B; o <<= E; o <<= c; o <<= o; } // OK: none
+                                                                                                                                                                                                                  ^
+  first type:  Object
+  second type: \real
+test/gitbug1298compound/Compound.java:39: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o <<= i; o <<= l; o <<= d; o <<= I; o <<= D; o <<= g; o <<= r; o <<= B; o <<= E; o <<= c; o <<= o; } // OK: none
+                                                                                                                                                                                                                           ^
+  first type:  Object
+  second type: BigInteger
+test/gitbug1298compound/Compound.java:39: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o <<= i; o <<= l; o <<= d; o <<= I; o <<= D; o <<= g; o <<= r; o <<= B; o <<= E; o <<= c; o <<= o; } // OK: none
+                                                                                                                                                                                                                                    ^
+  first type:  Object
+  second type: BigDecimal
+test/gitbug1298compound/Compound.java:39: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o <<= i; o <<= l; o <<= d; o <<= I; o <<= D; o <<= g; o <<= r; o <<= B; o <<= E; o <<= c; o <<= o; } // OK: none
+                                                                                                                                                                                                                                             ^
+  first type:  Object
+  second type: boolean
+test/gitbug1298compound/Compound.java:39: error: bad operand types for binary operator '<<'
+    //@ model static void shl_Object(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { o <<= i; o <<= l; o <<= d; o <<= I; o <<= D; o <<= g; o <<= r; o <<= B; o <<= E; o <<= c; o <<= o; } // OK: none
+                                                                                                                                                                                                                                                      ^
+  first type:  Object
+  second type: Object
+test/gitbug1298compound/Compound.java:40: error: bad operand type BigDecimal for unary operator '++'
+    //@ model static void increment(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { i++; l++; d++; I++; D++; g++; r++; B++; E++; c++; o++; } // OK: int long double Integer Double \bigint \real BigInteger
+                                                                                                                                                                                                  ^
+test/gitbug1298compound/Compound.java:40: error: bad operand type boolean for unary operator '++'
+    //@ model static void increment(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { i++; l++; d++; I++; D++; g++; r++; B++; E++; c++; o++; } // OK: int long double Integer Double \bigint \real BigInteger
+                                                                                                                                                                                                       ^
+test/gitbug1298compound/Compound.java:40: error: bad operand type Object for unary operator '++'
+    //@ model static void increment(int i, long l, double d, Integer I, Double D, \bigint g, \real r, BigInteger B, BigDecimal E, boolean c, Object o) { i++; l++; d++; I++; D++; g++; r++; B++; E++; c++; o++; } // OK: int long double Integer Double \bigint \real BigInteger
+                                                                                                                                                                                                            ^
+Operation not performed because of parse or type errors
+261 errors

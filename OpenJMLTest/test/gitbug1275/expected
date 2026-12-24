@@ -1,0 +1,26 @@
+Proving methods in M
+Starting proof of M.M() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.M() with prover !!!! - no warnings
+Starting proof of M.m(int[][]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.m(int[][]) with prover !!!! - no warnings
+Starting proof of M.rows() with prover !!!!
+test/gitbug1275/M.java:27: verify: The prover cannot establish an assertion (Assert) in method rows
+        //@ assert c[0][1] == 6; // ERROR
+            ^
+Completed proof of M.rows() with prover !!!! - with warnings
+Starting proof of M.cols() with prover !!!!
+test/gitbug1275/M.java:41: verify: The prover cannot establish an assertion (Assert) in method cols
+        //@ assert c[1][0] == 5; // ERROR
+            ^
+Completed proof of M.cols() with prover !!!! - with warnings
+Starting proof of M.single() with prover !!!!
+test/gitbug1275/M.java:55: verify: The prover cannot establish an assertion (Assert) in method single
+        //@ assert c[0][1] == 6; // ERROR
+            ^
+Completed proof of M.single() with prover !!!! - with warnings
+Completed proving methods in M
+3 verification failures

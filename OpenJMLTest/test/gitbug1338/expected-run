@@ -1,0 +1,14 @@
+OUT:
+test/gitbug1338/L.java:5: verify: JML assertion is false
+            //@ assert args.length > 5;
+                ^
+lambda
+test/gitbug1338/L.java:12: verify: JML returns, breaks or continues condition is false
+            { if (i != 0) return i; }
+                          ^
+test/gitbug1338/L.java:11: verify: Associated declaration: test/gitbug1338/L.java:12:
+            //@   returns \result > 0;
+                  ^
+-2
+
+ERR:

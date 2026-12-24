@@ -1,0 +1,8 @@
+test/gitbug1225err/Lossy.java:4: error: incompatible types: possible lossy conversion from long to int
+        //@ ghost int g = p ? \java_math(v) : 0; // ERROR - a long conditional: lossy conversion
+                            ^
+test/gitbug1225err/Lossy.java:5: error: A \fresh expression may not be in a jml declaration clause
+        //@ ghost boolean f = p ? \fresh(a) : false; // ERROR - \fresh not allowed in a declaration
+                                         ^
+Operation not performed because of parse or type errors
+2 errors

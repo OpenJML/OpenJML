@@ -2358,7 +2358,7 @@ public class JmlTreeUtils {
     }
     
     public Map<Symbol.TypeSymbol,Type> accumulateTypeInstantiations(List<Type> formals, List<JCExpression> exprs) {
-        Map<Symbol.TypeSymbol,Type> map = new java.util.HashMap<>();
+        Map<Symbol.TypeSymbol,Type> map = new java.util.LinkedHashMap<>();
         while (formals.head != null && exprs.head != null) {
             accumulateTypeInstantiations(formals.head, exprs.head.type, map);
             formals = formals.tail;

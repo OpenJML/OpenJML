@@ -222,9 +222,13 @@ public class JmlTreeCopier extends TreeCopier<Void> implements JmlTreeVisitor<JC
     @Override
     public JCTree visitJmlMethodSig(JmlMethodSig that,
             Void p) {
-        return M.at(that.pos).JmlMethodSig(
+        JmlMethodSig r = M.at(that.pos).JmlMethodSig(
                 copy(that.expression,p),
-                copy(that.argtypes,p)).setType(that.type);
+                copy(that.argtypes,p));
+        r.setType(that.type);
+        r.methodSymbol = that.methodSymbol;
+        r.methodSymbols = that.methodSymbols;
+        return r;
     }
 
     @Override

@@ -344,7 +344,7 @@ public class esc1 extends EscBase {
                   public void m4bad() {
                     Set<Integer> a = new HashSet<Integer>(); //@ assume a != null;
                     Iterator<Integer> it = a.iterator(); //@ assume it != null;
-                    for (; it.hasNext();  ) { // ERROR - should fail frame checks -- problem is with allocation check
+                    for (; it.hasNext();  ) { // OK - the loop frame includes what it.next() writes (#1293)
                         it.next();
                     }
                   }
@@ -364,14 +364,6 @@ public class esc1 extends EscBase {
                 ,"/tt/TestJava.java:12: verify: Associated declaration: /tt/TestJava.java:19:", 14
                 ,"/tt/TestJava.java:26: verify: The prover cannot establish an assertion (ExceptionalPostcondition: /tt/TestJava.java:22:) in method m3bad", 12
                 ,"/tt/TestJava.java:22: verify: Associated declaration: /tt/TestJava.java:26:", 14
-                ,anyorder(
-                seq("/tt/TestJava.java:33: verify: The prover cannot establish an assertion (Assignable: /tt/TestJava.java:32:) in method m4bad: objectState", 16
-                ,"/tt/TestJava.java:32: verify: Associated declaration: /tt/TestJava.java:33:", 5)
-                ,seq("/tt/TestJava.java:33: verify: The prover cannot establish an assertion (Assignable: /tt/TestJava.java:32:) in method m4bad: moreElements", 16
-                ,"/tt/TestJava.java:32: verify: Associated declaration: /tt/TestJava.java:33:", 5)
-                ,seq("/tt/TestJava.java:33: verify: The prover cannot establish an assertion (Assignable: /tt/TestJava.java:32:) in method m4bad: remove_called_since", 16
-                ,"/tt/TestJava.java:32: verify: Associated declaration: /tt/TestJava.java:33:", 5)
-                )
                 );
     }
 
@@ -1758,15 +1750,11 @@ public class esc1 extends EscBase {
                   public TestJava() {}
                 }
                 """
+                // Points reached only through an infeasible one are not reported (#1271)
                 ,"/tt/TestJava.java:5: verify: There is no feasible path to program point after explicit assume statement in method tt.TestJava.bassumeBADASSUMP(boolean)",56
-                ,"/tt/TestJava.java:5: verify: There is no feasible path to program point before explicit assert statement in method tt.TestJava.bassumeBADASSUMP(boolean)",77
-                ,"/tt/TestJava.java:5: verify: There is no feasible path to program point at program exit in method tt.TestJava.bassumeBADASSUMP(boolean)",94
                 ,"/tt/TestJava.java:7: verify: The prover cannot establish an assertion (Assert) in method bifOK",113
                 ,"/tt/TestJava.java:9: verify: There is no feasible path to program point after explicit assume statement in method tt.TestJava.bifBAD(boolean,boolean)",84
-                ,"/tt/TestJava.java:9: verify: There is no feasible path to program point before explicit assert statement in method tt.TestJava.bifBAD(boolean,boolean)",101
                 ,"/tt/TestJava.java:12: verify: There is no feasible path to program point after explicit assume statement in method tt.TestJava.bassumeBADASSUMP2(boolean)",68
-                ,"/tt/TestJava.java:12: verify: There is no feasible path to program point before explicit assert statement in method tt.TestJava.bassumeBADASSUMP2(boolean)",89
-                ,"/tt/TestJava.java:12: verify: There is no feasible path to program point at program exit in method tt.TestJava.bassumeBADASSUMP2(boolean)",105
                 // The following error is required, but can occur before or
                 // after the error on the same line
 //                ,anyorder(
@@ -1780,8 +1768,6 @@ public class esc1 extends EscBase {
                 seq("/tt/TestJava.java:15: verify: There is no feasible path to program point after explicit assume statement in method tt.TestJava.bassumeMULT(boolean,boolean)",83)
                 ,seq("/tt/TestJava.java:15: verify: There is no feasible path to program point after explicit assume statement in method tt.TestJava.bassumeMULT(boolean,boolean)",142)
                 )
-                ,"/tt/TestJava.java:15: verify: There is no feasible path to program point after explicit assume statement in method tt.TestJava.bassumeMULT(boolean,boolean)",153
-                ,"/tt/TestJava.java:15: verify: There is no feasible path to program point at program exit in method tt.TestJava.bassumeMULT(boolean,boolean)",201
                 );
     }
 

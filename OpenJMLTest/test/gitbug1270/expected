@@ -1,0 +1,21 @@
+Proving methods in R
+Skipping proof of R.R() (Skipping R.R because it does not match m)
+Skipping proof of R.getf(int) (Skipping R.getf because it does not match m)
+Starting proof of R.m() with prover !!!!
+test/gitbug1270/R.java:12: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1270/R.java:11:) in method m
+  /*@ pure */ public R m() { return next_; }
+                             ^
+test/gitbug1270/R.java:11: verify: Associated declaration: test/gitbug1270/R.java:12:
+  //@ ensures \result == getf(1);
+      ^
+Completed proof of R.m() with prover !!!! - with warnings
+Completed proving methods in R
+Proving methods in RS
+Skipping proof of RS.RS() (Skipping RS.RS because it does not match m)
+Skipping proof of RS.getf(int) (Skipping RS.getf because it does not match m)
+Starting proof of RS.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of RS.m() with prover !!!! - no warnings
+Completed proving methods in RS
+2 verification failures

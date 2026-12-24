@@ -1,4 +1,5 @@
 package java.math;
 
-public class BigDecimal extends Number implements Comparable<BigDecimal> {
+// The specs of the stub in ../../../java/math: the same supertypes, and no members
+public class BigDecimal implements Comparable<BigDecimal> {
 }

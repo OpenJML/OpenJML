@@ -80,8 +80,6 @@ public class JmlCheck extends Check {
         if (found.isErroneous()) {
             // continue
         } else if (jmltypes.isJmlType(req) || jmltypes.isJmlType(found)) {
-            var REAL = JmlPrimitiveTypes.realTypeKind.getType(context);
-            var BIGINT = JmlPrimitiveTypes.bigintTypeKind.getType(context);
             var STRING = JmlPrimitiveTypes.stringTypeKind.getType(context);
             var TYPE = JmlPrimitiveTypes.TYPETypeKind.getType(context);
             var javaString = Symtab.instance(context).stringType;
@@ -97,21 +95,9 @@ public class JmlCheck extends Check {
                 // String -> \string 
                 return req;
             }
-            if (types.isSameType(req, REAL) && jtypes.isAnyNumeric(found)) {
-                // numeric -> \real
-                return req;                
-            }
-            if (types.isSameType(found, REAL) && jtypes.isAnyNumeric(req)) {
-                // \real -> numeric
-                return req;                
-            }
-            if (types.isSameType(found, BIGINT) && jtypes.isAnyIntegral(req)) {
-                // \bigint -> integral
-                return req;                
-            }
-            if (types.isSameType(req, BIGINT) && jtypes.isAnyIntegral(found)) {
-                // integral -> \bigint
-                return req;                
+            if ((jtypes.isJmlNumeric(req) || jtypes.isJmlNumeric(found)) && jtypes.isCastable(found, req)) {
+                // numeric casts to and from \bigint and \real, as JmlTypes.isCastable states them (#1298)
+                return req;
             }
             if (types.isSameType(req, TYPE) && types.isSameType(types.erasure(found), javaClass)) {
                 // Class<> -> \TYPE
@@ -164,7 +150,6 @@ public class JmlCheck extends Check {
     public Type checkType(DiagnosticPosition pos, Type found, Type req, final CheckContext checkContext) {
         JmlTypes jmltypes = JmlTypes.instance(context);
         var TYPE = jmltypes.TYPEsym();
-        Symbol BIGINT = jmltypes.BIGINTsym();
 
         if (found != null && found.getTag() == TypeTag.ARRAY && req.getTag() == TypeTag.ARRAY &&
                 ((Type.ArrayType)found).getComponentType().tsym == TYPE &&
@@ -172,12 +157,7 @@ public class JmlCheck extends Check {
             return req;
         }
         if (found == req) return found;
-        // FIXME - all this in isAssignable?
-        if (req.tsym == jmltypes.REALsym()) {
-        	if (found.isNumeric() || found.tsym == BIGINT) return found;
-        } else if (req.tsym == BIGINT) {
-        	if (found.isIntegral()) return found;
-        }
+        // Conversions to \bigint and \real are decided by the check context, as in javac (#1298)
         return super.checkType(pos, found, req, checkContext);
     }
     

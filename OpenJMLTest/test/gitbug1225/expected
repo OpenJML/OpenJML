@@ -1,0 +1,30 @@
+Proving methods in Ghost
+Starting proof of Ghost.Ghost() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Ghost.Ghost() with prover !!!! - no warnings
+Starting proof of Ghost.m(boolean,int,int[]) with prover !!!!
+test/gitbug1225/Ghost.java:14: verify: The prover cannot establish an assertion (Assert) in method m
+        //@ assert g1 == 0; // ERROR
+            ^
+Completed proof of Ghost.m(boolean,int,int[]) with prover !!!! - with warnings
+Completed proving methods in Ghost
+Proving methods in Rep
+Starting proof of Rep.Rep() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Rep.Rep() with prover !!!! - no warnings
+Starting proof of Rep.hashCode() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Rep.hashCode() with prover !!!! - no warnings
+Starting proof of Rep.hashCodeBad() with prover !!!!
+test/gitbug1225/Rep.java:20: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1225/Rep.java:17:) in method hashCodeBad
+        return p ? v + 2 : 0; // ERROR - differs from the represents when p
+        ^
+test/gitbug1225/Rep.java:17: verify: Associated declaration: test/gitbug1225/Rep.java:20:
+    //@   ensures \result == theHashCode;
+          ^
+Completed proof of Rep.hashCodeBad() with prover !!!! - with warnings
+Completed proving methods in Rep
+3 verification failures

@@ -1,0 +1,62 @@
+test/gitbug1293_everything/D.java:6: warning: Method noFrame() has 'assignable \everything', making its caller likely impossible to verify
+    public void noFrame() { }
+                ^
+test/gitbug1293_everything/D.java:17: warning: Associated declaration: test/gitbug1293_everything/D.java:6:
+        for (int i = 0; i < n; i++) noFrame();
+                                           ^
+test/gitbug1293_everything/D.java:8: warning: Method everything() has 'assignable \everything', making its caller likely impossible to verify
+    //@ public normal_behavior
+               ^
+test/gitbug1293_everything/D.java:25: warning: Associated declaration: test/gitbug1293_everything/D.java:8:
+        for (int i = 0; i < n; i++) everything();
+                                              ^
+test/gitbug1293_everything/D.java:6: warning: Method noFrame() has 'assignable \everything', making its caller likely impossible to verify
+    public void noFrame() { }
+                ^
+test/gitbug1293_everything/D.java:33: warning: Associated declaration: test/gitbug1293_everything/D.java:6:
+        for (int i = 0; i < n; i++) noFrame();
+                                           ^
+Proving methods in D
+Starting proof of D.D() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of D.D() with prover !!!! - no warnings
+Starting proof of D.noFrame() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of D.noFrame() with prover !!!! - no warnings
+Starting proof of D.everything() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of D.everything() with prover !!!! - no warnings
+Starting proof of D.callerEverything(int) with prover !!!!
+test/gitbug1293_everything/D.java:17: verify: The prover cannot establish an assertion (Assignable: test/gitbug1293_everything/D.java:17:) in method callerEverything: \everything
+        for (int i = 0; i < n; i++) noFrame();
+                                           ^
+test/gitbug1293_everything/D.java:17: verify: Associated declaration: test/gitbug1293_everything/D.java:17:
+        for (int i = 0; i < n; i++) noFrame();
+        ^
+Completed proof of D.callerEverything(int) with prover !!!! - with warnings
+Starting proof of D.callerEverythingExplicit(int) with prover !!!!
+test/gitbug1293_everything/D.java:25: verify: The prover cannot establish an assertion (Assignable: test/gitbug1293_everything/D.java:25:) in method callerEverythingExplicit: \everything
+        for (int i = 0; i < n; i++) everything();
+                                              ^
+test/gitbug1293_everything/D.java:25: verify: Associated declaration: test/gitbug1293_everything/D.java:25:
+        for (int i = 0; i < n; i++) everything();
+        ^
+Completed proof of D.callerEverythingExplicit(int) with prover !!!! - with warnings
+Starting proof of D.callerFrame(int) with prover !!!!
+test/gitbug1293_everything/D.java:33: verify: The prover cannot establish an assertion (Assignable: test/gitbug1293_everything/D.java:33:) in method callerFrame: \everything
+        for (int i = 0; i < n; i++) noFrame();
+                                           ^
+test/gitbug1293_everything/D.java:33: verify: Associated declaration: test/gitbug1293_everything/D.java:33:
+        for (int i = 0; i < n; i++) noFrame();
+        ^
+Completed proof of D.callerFrame(int) with prover !!!! - with warnings
+Starting proof of D.noLoop() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of D.noLoop() with prover !!!! - no warnings
+Completed proving methods in D
+6 warnings
+6 verification failures

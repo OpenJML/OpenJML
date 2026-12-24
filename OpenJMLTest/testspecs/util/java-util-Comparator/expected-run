@@ -1,0 +1,6 @@
+OUT:
+testspecs/util/java-util-Comparator/TestComparator.java:20: verify: JML assertion is false
+        //@ check !(r == cmp.compare(null, null));
+            ^
+
+ERR:

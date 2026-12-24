@@ -100,10 +100,10 @@ test/escTrace6/trace.java:24: 	Exception thrown by mm()
 test/escTrace6/trace.java:20: 	Terminated with exception
 			VALUE: `exception	 === REF!val!7
 test/escTrace6/trace.java:20: 	signals (Exception e) k == 1; 
-			VALUE: k	 === 0
+			VALUE: k	 === 2
 			VALUE: 1	 === 1
 			VALUE: k == 1	 === false
-test/escTrace6/trace.java:20: 	ExceptionalPostcondition assertion: !true || _JML__tmp`13
+test/escTrace6/trace.java:20: 	ExceptionalPostcondition assertion: !true || _JML__tmp`15
 test/escTrace6/trace.java:24: Invalid assertion (ExceptionalPostcondition)
 test/escTrace6/trace.java:20: Associated location
 
@@ -152,8 +152,8 @@ test/escTrace6/trace.java:37: 	Exception thrown by mm()
 			VALUE: `exceptionCall	 === REF!val!43
 test/escTrace6/trace.java:39: 	Exception caught
 				 = null
-test/escTrace6/trace.java:39: 	PossiblyNullDeReference assertion: _JML__tmp`15 != null
-test/escTrace6/trace.java:39: 	PossiblyNullDeReference assertion: _JML__tmp`54 != null
+test/escTrace6/trace.java:39: 	PossiblyNullDeReference assertion: _JML__tmp`16 != null
+test/escTrace6/trace.java:39: 	PossiblyNullDeReference assertion: _JML__tmp`55 != null
 test/escTrace6/trace.java:31: 	ensures k == 2; 
 			VALUE: k	 === 0
 			VALUE: 2	 === 2
