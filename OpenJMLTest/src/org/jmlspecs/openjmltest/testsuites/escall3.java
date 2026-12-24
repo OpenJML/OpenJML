@@ -1631,6 +1631,45 @@ public class escall3 extends EscBase {
                     Object oo = new Object();
                     int[] x = new int[1];
                     Object o = new Object[2];
+                    /*@ nullable */ Object[] oa = new Object[2];
+                
+                    //@ assert  \\isarray(\\typeof(x));
+                    //@ assert  \\isarray(\\type(int[]));
+                    //@ assert  \\isarray(\\typeof(o));
+                    //@ assert  \\isarray(\\type(Object[]));
+                    //@ assert !\\isarray(\\typeof(i));
+                    //@ assert !\\isarray(\\type(int));
+                    //@ assert !\\isarray(\\typeof(oo));
+                    //@ assert !\\isarray(\\type(Object));
+                
+                    //@ assert \\isarray(x.getClass());
+                    //@ assert \\isarray(int[].class);
+                    //@ assert \\isarray(o.getClass());
+                    //@ assert \\isarray(Object[].class);
+                    //  assert !\\isarray(i.getClass()); // Invalid syntax
+                    //@ assert !\\isarray(int.class);
+                    //@ assert !\\isarray(oo.getClass());
+                    //@ assert !\\isarray(Object.class);
+                    //@ assert  \\isarray(oa.getClass());
+                  }
+                }
+                """
+                 );
+        
+    }
+
+    /** testIsArray with its original non-null element type: the new array's null elements are reported (#1372) */
+    @Test
+    public void testIsArrayNullElement() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  public static void main(String[] args) {
+                    int i = 0;
+                    Object oo = new Object();
+                    int[] x = new int[1];
+                    Object o = new Object[2];
                     Object[] oa = new Object[2];
                 
                     //@ assert  \\isarray(\\typeof(x));
@@ -1654,6 +1693,7 @@ public class escall3 extends EscBase {
                   }
                 }
                 """
+                ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (NullElement) in method main",19
                  );
         
     }
