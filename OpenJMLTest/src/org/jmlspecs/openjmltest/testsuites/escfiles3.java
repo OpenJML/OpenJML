@@ -930,6 +930,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A pure method's value survives a chain of calls when an intermediate state uses it at another argument (#1323)
+    @Test
+    public void gitbug1323() {
+        helpEscSimple();
+    }
+
     // Trace readability: callee clauses cited in their own file, call preconditions named by the call,
     // no 'requires true' or library-spec lines, spec-case header wording, associated-location line (#505)
     @Test
