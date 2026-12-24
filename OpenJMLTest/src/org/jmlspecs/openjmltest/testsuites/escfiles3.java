@@ -1007,4 +1007,16 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1254_inherited() {
         helpEscSimple();
     }
+
+    // A .jml may specify the source class's implicit default constructor (#1375)
+    @Test
+    public void gitbug1375() {
+        helpEscSimple();
+    }
+
+    // A Java method declared in a .jml that the source class only inherits is an error, not a crash (#1375)
+    @Test
+    public void gitbug1375_inherited() {
+        helpEscSimple();
+    }
 }
