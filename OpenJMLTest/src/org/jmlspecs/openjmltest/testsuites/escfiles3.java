@@ -678,7 +678,7 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
-    // A caller may use a code spec case only when the receiver's dynamic type is exactly the declaring class (#1256)
+    // A frame location with a null receiver denotes no locations (#1257)
     @Test
     public void gitbug1257() {
         helpEscSimple();
@@ -696,6 +696,7 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--timeout=-5", "--timeout-method=-1");
     }
 
+    // A caller may use a code spec case only when the receiver's dynamic type is exactly the declaring class (#1256)
     @Test
     public void gitbug1256() {
         helpEscSimple();
@@ -945,6 +946,26 @@ public class escfiles3 extends EscBaseFiles {
     // One Assignable violation at a call to a multi-case callee is reported once (#1365)
     @Test
     public void gitbug1365() {
+        helpEscSimple();
+    }
+
+    // A reads frame includes the locations that maps clauses put into its data groups; maps clauses are expanded
+    // with the frame's receiver (#1254)
+    @Test
+    public void gitbug1254() {
+        helpEscSimple();
+    }
+
+    // The data groups of the elements of an array (a[*].g) or \seq (s.g) in maps clauses, frames and havocs (#1254)
+    @Test
+    public void gitbug1254_elems() {
+        helpEscSimple();
+    }
+
+    // An inherited spec case whose reads names obj.equalityState with obj: Object does not see a subclass's maps
+    // clauses (#1254, #1302)
+    @Test
+    public void gitbug1254_inherited() {
         helpEscSimple();
     }
 }

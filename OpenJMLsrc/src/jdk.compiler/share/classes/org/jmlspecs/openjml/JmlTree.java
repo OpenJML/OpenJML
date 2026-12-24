@@ -3894,6 +3894,20 @@ public class JmlTree {
             @Override
 		    public String toString() { return "ARS[" + recv.toString() + "]"; }
 		}
+
+        /** The receiver of an element-set store-ref: the elements of an array (a[*].g) or of a \seq (s.g),
+         * as receivers of a field (#1254). Visitors see the collection expression. */
+        static public class ElementSet extends JmlTree.JmlExpression {
+            public JCExpression coll;
+            public ElementSet(JCExpression coll) { this.coll = coll; this.pos = coll.pos; this.type = coll.type; }
+
+            @Override
+            public void accept(Visitor v) { coll.accept(v); }
+            @Override
+            public <R, D> R accept(TreeVisitor<R, D> v, D d) { return coll.accept(v, d); }
+            @Override
+            public String toString() { return "ELEMS[" + coll + "]"; }
+        }
     }
 
     /** Represents a nothing, everything or informal comment token */
