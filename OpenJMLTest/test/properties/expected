@@ -18,3 +18,20 @@ warning: the argument of --properties must be a file: zzz
 1 warning
 Test of mal-formed file
 error: exception on reading properties file: bad2.properties java.lang.IllegalArgumentException: Malformed \uxxxx encoding.
+Test of empty argument
+warning: --properties requires a non-null, non-empty argument
+1 warning
+Test of no- prefix (#1331)
+error: An option property may not use the no- prefix (set the property without it to false): org.openjml.option.no-nullable-by-default
+Test of a false property overriding the command line (#1331)
+Test of no- prefix in a startup openjml.properties (#1331)
+error: An option property may not use the no- prefix (set the property without it to false): org.openjml.option.no-nullable-by-default
+Test of an unknown option in a startup openjml.properties (#1364)
+warning: No such option for property org.openjml.option.nulable-by-default
+1 warning
+Test of an OPENJML_ variable that is not an option (#1364)
+Test of an OPENJML_ variable that is an option
+Deref.java:3: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method m
+        return o.hashCode();
+                ^
+1 verification failure
