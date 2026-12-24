@@ -73,6 +73,32 @@ public class TestVector {
         wrong_firstEmpty();
         lastEmpty();
         wrong_lastEmpty();
+        addAt();
+        wrong_addAt();
+        clear();
+        wrong_clear();
+        elementsEmpty();
+        wrong_elementsEmpty();
+        toArray();
+        wrong_toArray();
+        toArrayT();
+        wrong_toArrayT();
+        toArrayNull();
+        wrong_toArrayNull();
+        containsAllNull();
+        wrong_containsAllNull();
+        addAllNull();
+        wrong_addAllNull();
+        removeAllNull();
+        wrong_removeAllNull();
+        retainAllNull();
+        wrong_retainAllNull();
+        toStringTest();
+        wrong_toStringTest();
+        subList();
+        wrong_subList();
+        subListBad();
+        wrong_subListBad();
     }
 
     public static void empty() {
@@ -782,6 +808,262 @@ public class TestVector {
         } catch (RuntimeException e) {
             //@ check !(e instanceof java.util.NoSuchElementException);
             //@ check !(a.isEmpty());
+        }
+    }
+
+    public static void addAt() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.add(0, 2);
+        //@ check a.size() == 2;
+        //@ check a.get(0) == 2;
+        //@ check a.get(1) == 1;
+    }
+
+    public static void wrong_addAt() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.add(0, 2);
+        //@ check !(a.size() == 2);
+        //@ check !(a.get(0) == 2);
+        //@ check !(a.get(1) == 1);
+    }
+
+    public static void clear() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.clear();
+        //@ check a.isEmpty();
+        //@ check a.size() == 0;
+    }
+
+    public static void wrong_clear() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.clear();
+        //@ check !(a.isEmpty());
+        //@ check !(a.size() == 0);
+    }
+
+    public static void elementsEmpty() {
+        Vector<Integer> a = new Vector<Integer>();
+        java.util.Enumeration<Integer> en = a.elements();
+        boolean h = en.hasMoreElements();
+        //@ check !h;
+    }
+
+    public static void wrong_elementsEmpty() {
+        Vector<Integer> a = new Vector<Integer>();
+        java.util.Enumeration<Integer> en = a.elements();
+        boolean h = en.hasMoreElements();
+        //@ check !(!h);
+    }
+
+    public static void toArray() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        Object[] t = a.toArray();
+        //@ check t.length == 1;
+        //@ check t[0] == a.get(0);
+    }
+
+    public static void wrong_toArray() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        Object[] t = a.toArray();
+        //@ check !(t.length == 1);
+        //@ check !(t[0] == a.get(0));
+    }
+
+    public static void toArrayT() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        Integer[] t = a.toArray(new Integer[0]);
+        //@ check t.length == 1;
+        //@ check t[0] == a.get(0);
+    }
+
+    public static void wrong_toArrayT() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        Integer[] t = a.toArray(new Integer[0]);
+        //@ check !(t.length == 1);
+        //@ check !(t[0] == a.get(0));
+    }
+
+    public static void toArrayNull() {
+        Vector<Integer> a = new Vector<Integer>();
+        Integer /*@ nullable */ [] t = null;
+        try {
+            a.toArray(t);
+            //@ unreachable;
+        } catch (RuntimeException e) {
+            //@ check e instanceof NullPointerException;
+            //@ check a.isEmpty();
+        }
+    }
+
+    public static void wrong_toArrayNull() {
+        Vector<Integer> a = new Vector<Integer>();
+        Integer /*@ nullable */ [] t = null;
+        try {
+            a.toArray(t);
+            //@ unreachable;
+        } catch (RuntimeException e) {
+            //@ check !(e instanceof NullPointerException);
+            //@ check !(a.isEmpty());
+        }
+    }
+
+    public static void containsAllNull() {
+        Vector<Integer> a = new Vector<Integer>();
+        /*@ nullable */ java.util.Collection<Integer> c = null;
+        try {
+            a.containsAll(c);
+            //@ unreachable;
+        } catch (RuntimeException e) {
+            //@ check e instanceof NullPointerException;
+            //@ check a.isEmpty();
+        }
+    }
+
+    public static void wrong_containsAllNull() {
+        Vector<Integer> a = new Vector<Integer>();
+        /*@ nullable */ java.util.Collection<Integer> c = null;
+        try {
+            a.containsAll(c);
+            //@ unreachable;
+        } catch (RuntimeException e) {
+            //@ check !(e instanceof NullPointerException);
+            //@ check !(a.isEmpty());
+        }
+    }
+
+    public static void addAllNull() {
+        Vector<Integer> a = new Vector<Integer>();
+        /*@ nullable */ java.util.Collection<Integer> c = null;
+        try {
+            a.addAll(c);
+            //@ unreachable;
+        } catch (RuntimeException e) {
+            //@ check e instanceof NullPointerException;
+            //@ check a.isEmpty();
+        }
+    }
+
+    public static void wrong_addAllNull() {
+        Vector<Integer> a = new Vector<Integer>();
+        /*@ nullable */ java.util.Collection<Integer> c = null;
+        try {
+            a.addAll(c);
+            //@ unreachable;
+        } catch (RuntimeException e) {
+            //@ check !(e instanceof NullPointerException);
+            //@ check !(a.isEmpty());
+        }
+    }
+
+    public static void removeAllNull() {
+        Vector<Integer> a = new Vector<Integer>();
+        /*@ nullable */ java.util.Collection<Integer> c = null;
+        try {
+            a.removeAll(c);
+            //@ unreachable;
+        } catch (RuntimeException e) {
+            //@ check e instanceof NullPointerException;
+            //@ check a.isEmpty();
+        }
+    }
+
+    public static void wrong_removeAllNull() {
+        Vector<Integer> a = new Vector<Integer>();
+        /*@ nullable */ java.util.Collection<Integer> c = null;
+        try {
+            a.removeAll(c);
+            //@ unreachable;
+        } catch (RuntimeException e) {
+            //@ check !(e instanceof NullPointerException);
+            //@ check !(a.isEmpty());
+        }
+    }
+
+    public static void retainAllNull() {
+        Vector<Integer> a = new Vector<Integer>();
+        /*@ nullable */ java.util.Collection<Integer> c = null;
+        try {
+            a.retainAll(c);
+            //@ unreachable;
+        } catch (RuntimeException e) {
+            //@ check e instanceof NullPointerException;
+            //@ check a.isEmpty();
+        }
+    }
+
+    public static void wrong_retainAllNull() {
+        Vector<Integer> a = new Vector<Integer>();
+        /*@ nullable */ java.util.Collection<Integer> c = null;
+        try {
+            a.retainAll(c);
+            //@ unreachable;
+        } catch (RuntimeException e) {
+            //@ check !(e instanceof NullPointerException);
+            //@ check !(a.isEmpty());
+        }
+    }
+
+    public static void toStringTest() {
+        Vector<Integer> a = new Vector<Integer>();
+        String s = a.toString();
+        //@ check s != null;
+        //@ check a.isEmpty();
+    }
+
+    public static void wrong_toStringTest() {
+        Vector<Integer> a = new Vector<Integer>();
+        String s = a.toString();
+        //@ check !(s != null);
+        //@ check !(a.isEmpty());
+    }
+
+    public static void subList() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.addElement(2);
+        java.util.List<Integer> s = a.subList(1, 2);
+        //@ check s.size() == 1;
+        //@ check s.get(0) == 2;
+    }
+
+    public static void wrong_subList() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.addElement(2);
+        java.util.List<Integer> s = a.subList(1, 2);
+        //@ check !(s.size() == 1);
+        //@ check !(s.get(0) == 2);
+    }
+
+    public static void subListBad() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.subList(0, 2);
+            //@ unreachable;
+        } catch (RuntimeException e) {
+            //@ check e instanceof IndexOutOfBoundsException;
+            //@ check a.size() == 1;
+        }
+    }
+
+    public static void wrong_subListBad() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.subList(0, 2);
+            //@ unreachable;
+        } catch (RuntimeException e) {
+            //@ check !(e instanceof IndexOutOfBoundsException);
+            //@ check !(a.size() == 1);
         }
     }
 }

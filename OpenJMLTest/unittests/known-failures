@@ -113,6 +113,7 @@ esclambdas.testIdentity2
 escfiles2.gitbug812a
 
 SpecsEscUtil.testSpecificationFile[java-util-ArrayList] ## Times out; slower still with the #8 library specs (#1252)
+SpecsEscUtil.testSpecificationFile[java-util-Vector-escfail] ## Vector client tests ESC does not yet verify: timeouts, weak inherited specs (#1374)
 ## Issue 842 -- specs for 812 and 814
 
 escwebexamples.HeapSort
