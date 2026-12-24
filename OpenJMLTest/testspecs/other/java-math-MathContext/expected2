@@ -1,0 +1,60 @@
+Proving methods in TestMathContext
+Starting proof of TestMathContext.constants() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathContext.constants() with prover !!!! - no warnings
+Starting proof of TestMathContext.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathContext.construct() with prover !!!! - no warnings
+Starting proof of TestMathContext.equality() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathContext.equality() with prover !!!! - no warnings
+Starting proof of TestMathContext.exceptions() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathContext.exceptions() with prover !!!! - no warnings
+Starting proof of TestMathContext.wrong_constants() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check MathContext.UNLIMITED.getPrecision() != 0;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check MathContext.DECIMAL128.getRoundingMode() != RoundingMode.HALF_EVEN;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check MathContext.DECIMAL128.getPrecision() != 34;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check MathContext.DECIMAL64.getPrecision() != 16;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check MathContext.DECIMAL32.getPrecision() != 7;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.java:65: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+        //@ check MathContext.UNLIMITED.getRoundingMode() != RoundingMode.HALF_UP;
+            ^
+Completed proof of TestMathContext.wrong_constants() with prover !!!! - with warnings
+Starting proof of TestMathContext.wrong_construct() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(a.getPrecision() == 5 && a.getRoundingMode() == RoundingMode.HALF_UP);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(b.getPrecision() == 3 && b.getRoundingMode() == RoundingMode.FLOOR);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check !(c.getPrecision() >= 0);
+            ^
+Completed proof of TestMathContext.wrong_construct() with prover !!!! - with warnings
+Starting proof of TestMathContext.wrong_equality() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check !a.equals(MathContext.DECIMAL32);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check b.equals(MathContext.DECIMAL32);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check a.hashCode() != MathContext.DECIMAL32.hashCode();
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-MathContext/TestMathContext.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check !(!a.equals("precision=7"));
+            ^
+Completed proof of TestMathContext.wrong_equality() with prover !!!! - with warnings
+Completed proving methods in TestMathContext
+13 verification failures

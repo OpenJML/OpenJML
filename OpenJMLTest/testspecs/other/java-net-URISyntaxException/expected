@@ -24,11 +24,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URISyntaxException/TestURISyn
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URISyntaxException/TestURISyntaxException.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e1.getInput() != "in";
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URISyntaxException/TestURISyntaxException.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
-        //@ check e1.getReason() != "r";
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URISyntaxException/TestURISyntaxException.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check !(e1.getIndex() == -1);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URISyntaxException/TestURISyntaxException.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
+        //@ check e1.getReason() != "r";
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URISyntaxException/TestURISyntaxException.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check !(e2.getIndex() == -1);
