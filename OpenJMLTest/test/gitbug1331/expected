@@ -1,0 +1,1 @@
+error: An option property may not use the no- prefix (set the property without it to false): org.openjml.option.no-nullable-by-default
