@@ -1,0 +1,43 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.calendarSet(java.util.Calendar) with prover !!!!
+test/gitbug1330/TestJava.java:10: verify: The prover cannot establish an assertion (Assert) in method calendarSet
+        //@ check c.get(Calendar.YEAR) == y; // ERROR
+            ^
+Completed proof of TestJava.calendarSet(java.util.Calendar) with prover !!!! - with warnings
+Starting proof of TestJava.calendarSet5(java.util.Calendar) with prover !!!!
+test/gitbug1330/TestJava.java:16: verify: The prover cannot establish an assertion (Assert) in method calendarSet5
+        //@ check c.get(Calendar.YEAR) == y; // ERROR
+            ^
+Completed proof of TestJava.calendarSet5(java.util.Calendar) with prover !!!! - with warnings
+Starting proof of TestJava.calendarSet6(java.util.Calendar) with prover !!!!
+test/gitbug1330/TestJava.java:22: verify: The prover cannot establish an assertion (Assert) in method calendarSet6
+        //@ check c.get(Calendar.YEAR) == y; // ERROR
+            ^
+Completed proof of TestJava.calendarSet6(java.util.Calendar) with prover !!!! - with warnings
+Starting proof of TestJava.sort(java.util.List<Integer>) with prover !!!!
+test/gitbug1330/TestJava.java:31: verify: The prover cannot establish an assertion (Assert) in method sort
+        //@ check l.get(0) == x; // ERROR
+            ^
+Completed proof of TestJava.sort(java.util.List<Integer>) with prover !!!! - with warnings
+Starting proof of TestJava.replaceAll(java.util.regex.Matcher) with prover !!!!
+test/gitbug1330/TestJava.java:36: verify: The prover cannot establish an assertion (Assignable: test/gitbug1330/TestJava.java:34:) in method replaceAll: objectState
+        return m.replaceAll("x"); // ERROR: changes m
+                           ^
+test/gitbug1330/TestJava.java:34: verify: Associated declaration: test/gitbug1330/TestJava.java:36:
+    //@ pure
+        ^
+Completed proof of TestJava.replaceAll(java.util.regex.Matcher) with prover !!!! - with warnings
+Starting proof of TestJava.replaceFirst(java.util.regex.Matcher) with prover !!!!
+test/gitbug1330/TestJava.java:41: verify: The prover cannot establish an assertion (Assignable: test/gitbug1330/TestJava.java:39:) in method replaceFirst: objectState
+        return m.replaceFirst("x"); // ERROR: changes m
+                             ^
+test/gitbug1330/TestJava.java:39: verify: Associated declaration: test/gitbug1330/TestJava.java:41:
+    //@ pure
+        ^
+Completed proof of TestJava.replaceFirst(java.util.regex.Matcher) with prover !!!! - with warnings
+Completed proving methods in TestJava
+8 verification failures
