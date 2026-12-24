@@ -1,0 +1,46 @@
+Proving methods in Elem
+Starting proof of Elem.Elem() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Elem.Elem() with prover !!!! - no warnings
+Starting proof of Elem.val() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Elem.val() with prover !!!! - no warnings
+Completed proving methods in Elem
+Proving methods in Box
+Starting proof of Box.Box() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Box.Box() with prover !!!! - no warnings
+Starting proof of Box.put(Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Box.put(Elem) with prover !!!! - no warnings
+Starting proof of Box.touch() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Box.touch() with prover !!!! - no warnings
+Completed proving methods in Box
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.chain(Box,Elem,Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.chain(Box,Elem,Elem) with prover !!!! - no warnings
+Starting proof of TestJava.chainMentioned(Box,Elem,Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.chainMentioned(Box,Elem,Elem) with prover !!!! - no warnings
+Starting proof of TestJava.twoCalls(Box,Elem,Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.twoCalls(Box,Elem,Elem) with prover !!!! - no warnings
+Starting proof of TestJava.changed(Box,Elem,Elem) with prover !!!!
+test/gitbug1323/TestJava.java:50: verify: The prover cannot establish an assertion (Assert) in method changed
+        //@ assert h == j.val(); // ERROR
+            ^
+Completed proof of TestJava.changed(Box,Elem,Elem) with prover !!!! - with warnings
+Completed proving methods in TestJava
+1 verification failure
