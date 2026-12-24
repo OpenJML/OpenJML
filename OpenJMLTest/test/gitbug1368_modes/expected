@@ -1,0 +1,99 @@
+exit 0
+MODE stdout check
+JML undefined assertion - exception thrown
+java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
+	at M.main(M.java:13)
+END
+exit 0
+MODE stdout pre
+JML undefined precondition - exception thrown
+java.lang.ArithmeticException: / by zero
+	at M.main(M.java:4)
+verify: JML precondition is false
+verify: Associated declaration: M.java:14:
+Runtime exception while evaluating preconditions - preconditions are undefined in JML
+java.lang.ArithmeticException: / by zero
+	at M.pre(M.java:4)
+	at M.main(M.java:14)
+END
+exit 0
+MODE stdout post
+Runtime exception while evaluating postconditions - postconditions are undefined in JML
+java.lang.ArithmeticException: / by zero
+	at M.post(M.java:7)
+	at M.main(M.java:15)
+JML undefined postcondition - exception thrown
+java.lang.ArithmeticException: / by zero
+	at M.main(M.java:7)
+END
+exit 0
+MODE showstack check
+JML undefined assertion - exception thrown
+java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
+	at M.main(M.java:13)
+END
+exit 0
+MODE showstack pre
+JML undefined precondition - exception thrown
+java.lang.ArithmeticException: / by zero
+	at M.main(M.java:4)
+org.jmlspecs.runtime.JmlAssertionError$Precondition: verify: JML precondition is false
+verify: Associated declaration: M.java:14:
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:127)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at M.main(M.java:14)
+Runtime exception while evaluating preconditions - preconditions are undefined in JML
+java.lang.ArithmeticException: / by zero
+	at M.pre(M.java:4)
+	at M.main(M.java:14)
+END
+exit 0
+MODE showstack post
+Runtime exception while evaluating postconditions - postconditions are undefined in JML
+java.lang.ArithmeticException: / by zero
+	at M.post(M.java:7)
+	at M.main(M.java:15)
+JML undefined postcondition - exception thrown
+java.lang.ArithmeticException: / by zero
+	at M.main(M.java:7)
+END
+exit 0
+MODE exception check
+Exception in thread "main" java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
+	at M.main(M.java:13)
+exit 1
+MODE exception pre
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+	at M.main(M.java:4)
+exit 1
+MODE exception post
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+	at M.post(M.java:7)
+	at M.main(M.java:15)
+exit 1
+MODE assertionerror check
+Exception in thread "main" java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
+	at M.main(M.java:13)
+exit 1
+MODE assertionerror pre
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+	at M.main(M.java:4)
+exit 1
+MODE assertionerror post
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+	at M.post(M.java:7)
+	at M.main(M.java:15)
+exit 1
+MODE javaassert check
+Exception in thread "main" java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
+	at M.main(M.java:13)
+exit 1
+MODE javaassert pre
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+	at M.main(M.java:4)
+exit 1
+MODE javaassert post
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+	at M.post(M.java:7)
+	at M.main(M.java:15)
+exit 1
