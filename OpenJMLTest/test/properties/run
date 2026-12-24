@@ -7,33 +7,33 @@ PATH=$(cd "$BIN"; pwd):$PATH
 
 ( \
 echo Test of my.properties ;\
-openjml --esc --properties=my.properties Test.java ;\
+openjml --esc --properties=my.properties Test.java ; echo "exit $?" ;\
 echo Test of openjml.properties ;\
-openjml Test.java ;\
+openjml Test.java ; echo "exit $?" ;\
 echo Test of bad.properties ;\
-openjml --check --properties=bad.properties Test.java ;\
+openjml --check --properties=bad.properties Test.java ; echo "exit $?" ;\
 echo Test of no properties ;\
-openjml --properties ;\
+openjml --properties ; echo "exit $?" ;\
 echo Test of folder ;\
-openjml --properties folder --check Test.java ;\
+openjml --properties folder --check Test.java ; echo "exit $?" ;\
 echo Test of non-existent file ;\
-openjml --properties zzz --check Test.java ;\
+openjml --properties zzz --check Test.java ; echo "exit $?" ;\
 echo Test of mal-formed file ;\
-openjml --properties=bad2.properties Test.java ;\
+openjml --properties=bad2.properties Test.java ; echo "exit $?" ;\
 echo Test of empty argument ;\
-openjml --properties "" --check Test.java ;\
+openjml --properties "" --check Test.java ; echo "exit $?" ;\
 echo "Test of no- prefix (#1331)" ;\
-openjml --esc --nullable-by-default --properties noprefix.properties Deref.java ;\
+openjml --esc --nullable-by-default --properties noprefix.properties Deref.java ; echo "exit $?" ;\
 echo "Test of a false property overriding the command line (#1331)" ;\
-openjml --esc --nullable-by-default --properties false.properties Deref.java ;\
+openjml --esc --nullable-by-default --properties false.properties Deref.java ; echo "exit $?" ;\
 echo "Test of no- prefix in a startup openjml.properties (#1331)" ;\
-( cd startup-noprefix; openjml --esc ../Deref.java ) ;\
+( cd startup-noprefix; openjml --esc ../Deref.java ) ; echo "exit $?" ;\
 echo "Test of an unknown option in a startup openjml.properties (#1364)" ;\
-( cd startup-unknown; openjml --check ../Test.java ) ;\
+( cd startup-unknown; openjml --check ../Test.java ) ; echo "exit $?" ;\
 echo "Test of an OPENJML_ variable that is not an option (#1364)" ;\
-OPENJML_FOO=x openjml --check Test.java ;\
+OPENJML_FOO=x openjml --check Test.java ; echo "exit $?" ;\
 echo "Test of an OPENJML_ variable that is an option" ;\
-env OPENJML_nullable_by_default=true openjml --esc Deref.java ;\
+env OPENJML_nullable_by_default=true openjml --esc Deref.java ; echo "exit $?" ;\
 ) >& actual
 diff expected actual && rm -rf actual
 exit $?
