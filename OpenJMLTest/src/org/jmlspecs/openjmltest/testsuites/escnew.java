@@ -2786,7 +2786,7 @@ public class escnew extends EscBase {
                 package tt;
                 public class TestJava {
                   public void m() {
-                    Object[] a = new Object[10];
+                    /*@ nullable */ Object[] a = new Object[10];
                     //@ maintaining 0 <= i <= 10 && a.length == 10;
                     //@ loop_invariant (\\forall int j; 0<=j && j<i; \\fresh(a[j], LoopInit));
                     //@ loop_invariant (\\forall int j; 0<=j && j<i; \\fresh(a[j], \\LoopInit));
@@ -2798,6 +2798,28 @@ public class escnew extends EscBase {
                   }
                 }
                 """);
+    }
+
+    /** testFreshLoopInit with its original non-null element type: the new array's null elements are reported (#1372) */
+    @Test
+    public void testFreshLoopInitNullElement() {
+        helpEsc("tt.TestJava", """
+                package tt;
+                public class TestJava {
+                  public void m() {
+                    Object[] a = new Object[10];
+                    //@ maintaining 0 <= i <= 10 && a.length == 10;
+                    //@ loop_invariant (\\forall int j; 0<=j && j<i; \\fresh(a[j], LoopInit));
+                    //@ loop_invariant (\\forall int j; 0<=j && j<i; \\fresh(a[j], \\LoopInit));
+                    //@ loop_modifies a[*];
+                    //@ decreasing 10 - i;
+                    for (int i = 0; i < 10; ++i) {
+                      a[i] = new Object();
+                    }
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:4: verify: The prover cannot establish an assertion (NullElement) in method m",18);
     }
 
     // gitbug751: a callee spec that inlines a model program (StrictMath.max calls Float.compare)
