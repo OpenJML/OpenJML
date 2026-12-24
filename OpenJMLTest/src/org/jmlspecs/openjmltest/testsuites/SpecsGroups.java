@@ -23,10 +23,11 @@ public class SpecsGroups extends JmlTestSuite {
         }
     }
 
-    /** testspecs holds only group folders and the README */
+    /** testspecs holds only group folders and the README (and perhaps macOS Finder's .DS_Store, which git ignores) */
     @Test
     public void onlyGroupFolders() {
         for (File f: new File(SpecsFolders.testdir).listFiles()) {
+            if (f.getName().equals(".DS_Store")) continue;
             assertTrue("unexpected file in testspecs: " + f.getName(), f.isDirectory() || f.getName().equals("README"));
         }
     }
