@@ -581,6 +581,22 @@ public class escoption extends EscBase {
         org.junit.Assert.assertTrue(errorOutput().isEmpty());
     }
     
+    // Startup option properties: an unrecognized option is a warning (#1364); a no- prefix is an error (#1331)
+    @Test
+    public void startupOptionProperties() {
+        collectSystemOutput(false);
+        var p = new java.util.Properties();
+        p.setProperty("org.openjml.option.esc", "false");
+        p.setProperty("org.openjml.option.no-esc", "true");
+        p.setProperty("org.openjml.option.zzz", "true");
+        JmlOptions.setOptionsFromProperties(p, context);
+        var msgs = ((FilteredDiagnosticCollector<?>)collector).getDiagnostics().stream()
+                .map(d -> d.getKind() + ": " + d.getMessage(null)).toList();
+        Assert.assertEquals(java.util.List.of(
+                "ERROR: An option property may not use the no- prefix (set the property without it to false): org.openjml.option.no-esc",
+                "WARNING: No such option for property org.openjml.option.zzz"), msgs);
+    }
+
     @Test
     public void nullProperties() {
         expectedExit = 0;
