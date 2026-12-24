@@ -25611,6 +25611,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		
 		boolean saved = assumingPostConditions;
 		assumingPostConditions = false;
+		// RAC: an exception while evaluating an assertion is reported, and the program continues (#1368)
+		ListBuffer<JCStatement> racCheck = rac && (that.clauseType == assertClause || that.clauseType == checkClause
+				|| that.clauseType == assumeClause) ? pushBlock() : null;
 		try {
 			if (that.clauseType == assertClause || that.clauseType == checkClause) {
 				addTraceableComment(that);
@@ -25724,6 +25727,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					+ " " + that.expression.hashCode() + " " + that.expression.type + " " + e.getMessage());
 			if (System.getenv("ERROR") != null) Utils.conditionalPrintStack(e);
 		} finally {
+			if (racCheck != null) {
+				JCBlock bl = popBlock(that, racCheck);
+				addStat(wrapRuntimeException(that, bl, "JML undefined assertion - exception thrown", null));
+			}
 			checkAccessEnabled = pv;
 			assumingPostConditions = saved;
 		     currentEnv = currentEnv.popEnv();
