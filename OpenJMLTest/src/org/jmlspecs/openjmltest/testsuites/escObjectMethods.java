@@ -24,8 +24,8 @@ public class escObjectMethods extends EscBase {
                     public String toString() { return "" + a; }
                 }
                 """
-                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:199:) in method toString",32
-                ,"$SPECS/java/lang/Object.jml:199: verify: Associated declaration: /tt/TestJava.java:5:",11
+                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:203:) in method toString",32
+                ,"$SPECS/java/lang/Object.jml:203: verify: Associated declaration: /tt/TestJava.java:5:",11
                 );
     }
 
@@ -110,8 +110,8 @@ public class escObjectMethods extends EscBase {
                     public String toString() { return getClass().getName() + "[x]"; }
                 }
                 """
-                ,"/tt/TestJava.java:4: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:199:) in method toString",32
-                ,"$SPECS/java/lang/Object.jml:199: verify: Associated declaration: /tt/TestJava.java:4:",11
+                ,"/tt/TestJava.java:4: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:203:) in method toString",32
+                ,"$SPECS/java/lang/Object.jml:203: verify: Associated declaration: /tt/TestJava.java:4:",11
                 );
     }
 
@@ -127,8 +127,8 @@ public class escObjectMethods extends EscBase {
                     public int hashCode() { return x; }
                 }
                 """
-                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:76:) in method hashCode",29
-                ,"$SPECS/java/lang/Object.jml:76: verify: Associated declaration: /tt/TestJava.java:5:",13
+                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:80:) in method hashCode",29
+                ,"$SPECS/java/lang/Object.jml:80: verify: Associated declaration: /tt/TestJava.java:5:",13
                 );
     }
 

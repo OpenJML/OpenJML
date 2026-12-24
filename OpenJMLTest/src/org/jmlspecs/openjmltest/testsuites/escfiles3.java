@@ -949,6 +949,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A container's equality follows its elements' state; theHashCode agrees with isEqualTo (#1255)
+    @Test
+    public void gitbug1255() {
+        helpEscSimple();
+    }
+
     // Trace readability: callee clauses cited in their own file, call preconditions named by the call,
     // no 'requires true' or library-spec lines, spec-case header wording, associated-location line (#505)
     @Test

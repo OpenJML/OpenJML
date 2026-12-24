@@ -88,7 +88,7 @@ escfiles3.sfbug420e                   # overflow warning in push reported instea
 escfiles3.sfbug420eOK
 escfiles.valuestrings           # string specs; golden deleted 2026-10-21 (stale format, see git history for intended outcomes): needs a new one
 escfiles.bag                     # warning order nondeterministic under --esc-max-warnings=1; test source is the original submission
-escfiles2.gitbug450b		#	ArrayList contains
+escfiles2.gitbug450b		#	ArrayList contains: through Object, Integer's isEqualTo is not used (#1143)
 escfiles2.gitbug763		#	times out in the test runner (2026-10-21 full run); not yet investigated
 escfileslist1.test[dynamicFrames]
 escfileslist2.test[gitbug489]   # try with resources and exceptions in finally block

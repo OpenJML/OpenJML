@@ -16,7 +16,7 @@ public class M {
         //@ assert map.containsValue(null);
     }
     public void frameOtherKey(Map<String,Integer> map, String k, String j, Integer v, Integer w) {
-        //@ assume k.uniqueHash() != j.uniqueHash(); // not !k.equals(j): see #1094
+        //@ assume k.uniqueHash != j.uniqueHash; // not !k.equals(j): see #1094
         map.put(k, v);
         map.put(j, w);
         //@ assert map.get(k) == v;
@@ -50,7 +50,7 @@ public class M {
         //@ assert map.get(k) == v;
     }
     public void removeFrame(Map<String,Integer> map, String k, String j, Integer v) {
-        //@ assume k.uniqueHash() != j.uniqueHash(); // not !k.equals(j): see #1094
+        //@ assume k.uniqueHash != j.uniqueHash; // not !k.equals(j): see #1094
         map.put(k, v);
         map.remove(j);
         //@ assert map.get(k) == v;

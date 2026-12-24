@@ -1,0 +1,99 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Elem
+Starting proof of TestJava.Elem.Elem() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Elem.Elem() with prover !!!! - no warnings
+Starting proof of TestJava.Elem.isEqualTo(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.Elem.isEqualTo(@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in TestJava.Elem
+Starting proof of TestJava.touch(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.touch(Object) with prover !!!! - no warnings
+Starting proof of TestJava.touchZone(java.util.Calendar) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.touchZone(java.util.Calendar) with prover !!!! - no warnings
+Starting proof of TestJava.listElement(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.listElement(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!! - no warnings
+Starting proof of TestJava.listOther(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.listOther(java.util.List<TestJava.Elem>,java.util.List<TestJava.Elem>,TestJava.Elem) with prover !!!! - no warnings
+Starting proof of TestJava.entryKey(java.util.Map.Entry<TestJava.Elem,TestJava.Elem>,java.util.Map.Entry<TestJava.Elem,TestJava.Elem>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.entryKey(java.util.Map.Entry<TestJava.Elem,TestJava.Elem>,java.util.Map.Entry<TestJava.Elem,TestJava.Elem>) with prover !!!! - no warnings
+Starting proof of TestJava.entryOther(java.util.Map.Entry<TestJava.Elem,TestJava.Elem>,java.util.Map.Entry<TestJava.Elem,TestJava.Elem>,TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.entryOther(java.util.Map.Entry<TestJava.Elem,TestJava.Elem>,java.util.Map.Entry<TestJava.Elem,TestJava.Elem>,TestJava.Elem) with prover !!!! - no warnings
+Starting proof of TestJava.calendarOther(java.util.Calendar,java.util.Calendar,java.util.TimeZone) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.calendarOther(java.util.Calendar,java.util.Calendar,java.util.TimeZone) with prover !!!! - no warnings
+Starting proof of TestJava.calendarZone(java.util.Calendar,java.util.Calendar) with prover !!!!
+test/gitbug1255/TestJava.java:65: verify: The prover cannot establish an assertion (Assert) in method calendarZone
+        //@ check r == a.isEqualTo(b); // ERROR
+            ^
+Completed proof of TestJava.calendarZone(java.util.Calendar,java.util.Calendar) with prover !!!! - with warnings
+Starting proof of TestJava.year(java.time.Year,java.time.Year) with prover !!!!
+test/gitbug1255/TestJava.java:74: verify: The prover cannot establish an assertion (Assert) in method year
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.year(java.time.Year,java.time.Year) with prover !!!! - with warnings
+Starting proof of TestJava.duration(java.time.Duration,java.time.Duration) with prover !!!!
+Note: Using bit-vector arithmetic
+test/gitbug1255/TestJava.java:82: verify: The prover cannot establish an assertion (Assert) in method duration
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.duration(java.time.Duration,java.time.Duration) with prover !!!! - with warnings
+Starting proof of TestJava.instant(java.time.Instant,java.time.Instant) with prover !!!!
+Note: Using bit-vector arithmetic
+test/gitbug1255/TestJava.java:90: verify: The prover cannot establish an assertion (Assert) in method instant
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.instant(java.time.Instant,java.time.Instant) with prover !!!! - with warnings
+Starting proof of TestJava.localDate(java.time.LocalDate,java.time.LocalDate) with prover !!!!
+Note: Using bit-vector arithmetic
+test/gitbug1255/TestJava.java:98: verify: The prover cannot establish an assertion (Assert) in method localDate
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.localDate(java.time.LocalDate,java.time.LocalDate) with prover !!!! - with warnings
+Starting proof of TestJava.optionalInt(java.util.OptionalInt,java.util.OptionalInt) with prover !!!!
+test/gitbug1255/TestJava.java:106: verify: The prover cannot establish an assertion (Assert) in method optionalInt
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.optionalInt(java.util.OptionalInt,java.util.OptionalInt) with prover !!!! - with warnings
+Starting proof of TestJava.optionalLong(java.util.OptionalLong,java.util.OptionalLong) with prover !!!!
+Note: Using bit-vector arithmetic
+test/gitbug1255/TestJava.java:114: verify: The prover cannot establish an assertion (Assert) in method optionalLong
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.optionalLong(java.util.OptionalLong,java.util.OptionalLong) with prover !!!! - with warnings
+Starting proof of TestJava.fieldPosition(java.text.FieldPosition,java.text.FieldPosition) with prover !!!!
+Note: Using bit-vector arithmetic
+test/gitbug1255/TestJava.java:122: verify: The prover cannot establish an assertion (Assert) in method fieldPosition
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.fieldPosition(java.text.FieldPosition,java.text.FieldPosition) with prover !!!! - with warnings
+Starting proof of TestJava.parsePosition(java.text.ParsePosition,java.text.ParsePosition) with prover !!!!
+Note: Using bit-vector arithmetic
+test/gitbug1255/TestJava.java:130: verify: The prover cannot establish an assertion (Assert) in method parsePosition
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.parsePosition(java.text.ParsePosition,java.text.ParsePosition) with prover !!!! - with warnings
+Starting proof of TestJava.shortInteger() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.shortInteger() with prover !!!! - no warnings
+Completed proving methods in TestJava
+9 verification failures
