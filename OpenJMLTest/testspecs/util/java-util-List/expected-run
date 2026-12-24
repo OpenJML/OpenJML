@@ -1,0 +1,18 @@
+OUT:
+testspecs/util/java-util-List/TestList.java:30: verify: JML assertion is false
+        //@ check !(b);
+            ^
+testspecs/util/java-util-List/TestList.java:32: verify: JML assertion is false
+        //@ check !(old == null);
+            ^
+testspecs/util/java-util-List/TestList.java:34: verify: JML assertion is false
+        //@ check !(k == 0);
+            ^
+testspecs/util/java-util-List/TestList.java:36: verify: JML assertion is false
+        //@ check !(b);
+            ^
+testspecs/util/java-util-List/TestList.java:37: verify: JML assertion is false
+        //@ check !(a.size() == 0);
+            ^
+
+ERR:

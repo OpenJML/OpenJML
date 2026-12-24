@@ -1,0 +1,15 @@
+OUT:
+testspecs/util/java-util-Collection/TestCollection.java:28: verify: JML assertion is false
+        //@ check !(b);
+            ^
+testspecs/util/java-util-Collection/TestCollection.java:30: verify: JML assertion is false
+        //@ check !(b);
+            ^
+testspecs/util/java-util-Collection/TestCollection.java:32: verify: JML assertion is false
+        //@ check !(b);
+            ^
+testspecs/util/java-util-Collection/TestCollection.java:33: verify: JML assertion is false
+        //@ check !(a.size() == 0);
+            ^
+
+ERR:

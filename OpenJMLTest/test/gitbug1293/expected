@@ -1,0 +1,90 @@
+test/gitbug1293/C.java:127: warning: The loop frame cannot be inferred from what set(int) writes here: add a loop_writes clause to the loop
+            if (a[i] != null) a[i].set(i);
+                                      ^
+test/gitbug1293/C.java:139: warning: The loop frame cannot be inferred from what set(int) writes here: add a loop_writes clause to the loop
+            x.set(i);
+                 ^
+Proving methods in C
+Starting proof of C.set(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.set(int) with prover !!!! - no warnings
+Starting proof of C.fill(int @NonNull []) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.fill(int @NonNull []) with prover !!!! - no warnings
+Starting proof of C.step() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.step() with prover !!!! - no warnings
+Starting proof of C.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.get() with prover !!!! - no warnings
+Starting proof of C.C() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.C() with prover !!!! - no warnings
+Starting proof of C.noFrame() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.noFrame() with prover !!!! - no warnings
+Starting proof of C.implicitThis(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.implicitThis(int) with prover !!!! - no warnings
+Starting proof of C.fieldReceiver(E[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.fieldReceiver(E[]) with prover !!!! - no warnings
+Starting proof of C.stableLocal(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.stableLocal(int) with prover !!!! - no warnings
+Starting proof of C.argument(int @NonNull [],int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.argument(int @NonNull [],int) with prover !!!! - no warnings
+Starting proof of C.inCondition() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.inCondition() with prover !!!! - no warnings
+Starting proof of C.nested(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.nested(int) with prover !!!! - no warnings
+Starting proof of C.pureAndNew(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.pureAndNew(int) with prover !!!! - no warnings
+Starting proof of C.freshLocal(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.freshLocal(int) with prover !!!! - no warnings
+Starting proof of C.varyingReceiver(C<E> @NonNull []) with prover !!!!
+test/gitbug1293/C.java:127: verify: The prover cannot establish an assertion (Assignable: test/gitbug1293/C.java:126:) in method varyingReceiver: this.f
+            if (a[i] != null) a[i].set(i);
+                                      ^
+test/gitbug1293/C.java:126: verify: Associated declaration: test/gitbug1293/C.java:127:
+        for (int i = 0; i < a.length; i++) {
+        ^
+Completed proof of C.varyingReceiver(C<E> @NonNull []) with prover !!!! - with warnings
+Starting proof of C.aliasLocal(int) with prover !!!!
+test/gitbug1293/C.java:139: verify: The prover cannot establish an assertion (Assignable: test/gitbug1293/C.java:137:) in method aliasLocal: this.f
+            x.set(i);
+                 ^
+test/gitbug1293/C.java:137: verify: Associated declaration: test/gitbug1293/C.java:139:
+        for (int i = 0; i < n; i++) {
+        ^
+Completed proof of C.aliasLocal(int) with prover !!!! - with warnings
+Starting proof of C.calleeEverything(int) with prover !!!!
+test/gitbug1293/C.java:149: verify: The prover cannot establish an assertion (Assignable: test/gitbug1293/C.java:149:) in method calleeEverything: \everything
+        for (int i = 0; i < n; i++) noFrame();
+                                           ^
+test/gitbug1293/C.java:149: verify: Associated declaration: test/gitbug1293/C.java:149:
+        for (int i = 0; i < n; i++) noFrame();
+        ^
+Completed proof of C.calleeEverything(int) with prover !!!! - with warnings
+Completed proving methods in C
+2 warnings
+6 verification failures

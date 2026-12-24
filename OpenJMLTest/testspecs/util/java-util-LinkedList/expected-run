@@ -1,0 +1,39 @@
+OUT:
+testspecs/util/java-util-LinkedList/TestLinkedList.java:34: verify: JML assertion is false
+        //@ check !(b);
+            ^
+testspecs/util/java-util-LinkedList/TestLinkedList.java:35: verify: JML assertion is false
+        //@ check !(a.size() == 1);
+            ^
+testspecs/util/java-util-LinkedList/TestLinkedList.java:36: verify: JML assertion is false
+        //@ check !(a.get(0) == null);
+            ^
+testspecs/util/java-util-LinkedList/TestLinkedList.java:38: verify: JML assertion is false
+        //@ check !(b);
+            ^
+testspecs/util/java-util-LinkedList/TestLinkedList.java:40: verify: JML assertion is false
+        //@ check !(k == 0);
+            ^
+testspecs/util/java-util-LinkedList/TestLinkedList.java:42: verify: JML assertion is false
+        //@ check !(k == 0);
+            ^
+testspecs/util/java-util-LinkedList/TestLinkedList.java:60: verify: JML assertion is false
+        //@ check !(a.size() == 2);
+            ^
+testspecs/util/java-util-LinkedList/TestLinkedList.java:61: verify: JML assertion is false
+        //@ check !(a.get(0) == null);
+            ^
+testspecs/util/java-util-LinkedList/TestLinkedList.java:63: verify: JML assertion is false
+        //@ check !(old == 5);
+            ^
+testspecs/util/java-util-LinkedList/TestLinkedList.java:64: verify: JML assertion is false
+        //@ check !(a.get(1) == null);
+            ^
+testspecs/util/java-util-LinkedList/TestLinkedList.java:79: verify: JML assertion is false
+        //@ check !(b);
+            ^
+testspecs/util/java-util-LinkedList/TestLinkedList.java:80: verify: JML assertion is false
+        //@ check !(a.size() == 0);
+            ^
+
+ERR:

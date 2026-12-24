@@ -2,7 +2,56 @@ Proving methods in TestArrayList
 Starting proof of TestArrayList.esc(int) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestArrayList.esc(int) with prover !!!! - no warnings
+Starting proof of TestArrayList.nulls1() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayList.nulls1() with prover !!!! - no warnings
+Starting proof of TestArrayList.wrong_nulls1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList/TestArrayList.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1
+        //@ check !(b);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList/TestArrayList.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1
+        //@ check !(a.size() == 1);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList/TestArrayList.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1
+        //@ check !(b);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList/TestArrayList.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1
+        //@ check !(a.get(0) == null);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList/TestArrayList.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1
+        //@ check !(k == 0);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList/TestArrayList.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1
+        //@ check !(k == 0);
+            ^
+Completed proof of TestArrayList.wrong_nulls1() with prover !!!! - with warnings
+Starting proof of TestArrayList.nulls2() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayList.nulls2() with prover !!!! - no warnings
+Starting proof of TestArrayList.wrong_nulls2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList/TestArrayList.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls2
+        //@ check !(a.size() == 2);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList/TestArrayList.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls2
+        //@ check !(a.get(0) == null);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList/TestArrayList.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls2
+        //@ check !(a.get(1) == null);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList/TestArrayList.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls2
+        //@ check !(old == 5);
+            ^
+Completed proof of TestArrayList.wrong_nulls2() with prover !!!! - with warnings
+Starting proof of TestArrayList.nulls3() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayList.nulls3() with prover !!!! - no warnings
+Starting proof of TestArrayList.wrong_nulls3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList/TestArrayList.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls3
+        //@ check !(a.size() == 0);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList/TestArrayList.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls3
+        //@ check !(b);
+            ^
+Completed proof of TestArrayList.wrong_nulls3() with prover !!!! - with warnings
 Completed proving methods in TestArrayList
-Note: $SPECS/java/util/ArrayList.jml uses unchecked or unsafe operations.
-Note: Recompile with -Xlint:unchecked for details.
-1 warning
+12 verification failures

@@ -1,23 +1,14 @@
 Proving methods in ListSeq
 Starting proof of ListSeq.ListSeq(E @NonNull []) with prover !!!!
-test/sfbug402b/ListSeq.java:28: verify: The prover cannot establish an assertion (Assignable: test/sfbug402b/ListSeq.java:27:) in method ListSeq: values
-            list.add(element);
-                    ^
-test/sfbug402b/ListSeq.java:27: verify: Associated declaration: test/sfbug402b/ListSeq.java:28:
-        for (E element : elements) {
-        ^
-test/sfbug402b/ListSeq.java:28: verify: The prover cannot establish an assertion (Assignable: test/sfbug402b/ListSeq.java:27:) in method ListSeq: values
-            list.add(element);
-                    ^
-test/sfbug402b/ListSeq.java:27: verify: Associated declaration: test/sfbug402b/ListSeq.java:28:
-        for (E element : elements) {
-        ^
+test/sfbug402b/ListSeq.java:25: verify: The prover cannot establish an assertion (LoopInvariant) in method ListSeq
+    	//@ loop_invariant \forall int i; 0 <= i < \count; list.get(i) != null;
+    	    ^
 Completed proof of ListSeq.ListSeq(E @NonNull []) with prover !!!! - with warnings
 Starting proof of ListSeq.forth() with prover !!!!
-test/sfbug402b/ListSeq.java:39: verify: The prover cannot establish an assertion (InvariantExit: test/sfbug402b/ListSeq.java:8:) in method forth
-    public void forth() {
-                ^
-test/sfbug402b/ListSeq.java:8: verify: Associated declaration: test/sfbug402b/ListSeq.java:39:
+test/sfbug402b/ListSeq.java:40: verify: The prover cannot establish an assertion (InvariantExit: test/sfbug402b/ListSeq.java:8:) in method forth
+        if (pastEnd()) return;
+                       ^
+test/sfbug402b/ListSeq.java:8: verify: Associated declaration: test/sfbug402b/ListSeq.java:40:
     //@ public invariant \forall int i; 0 <= i < list.size(); list.get(i) != null;
                ^
 Completed proof of ListSeq.forth() with prover !!!! - with warnings
@@ -55,4 +46,4 @@ Starting proof of Seq.pastEnd() with prover !!!!
 Feasibility check - end of preconditions : OK
 Completed proof of Seq.pastEnd() with prover !!!! - no warnings
 Completed proving methods in Seq
-6 verification failures
+3 verification failures

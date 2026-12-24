@@ -344,7 +344,7 @@ public class esc1 extends EscBase {
                   public void m4bad() {
                     Set<Integer> a = new HashSet<Integer>(); //@ assume a != null;
                     Iterator<Integer> it = a.iterator(); //@ assume it != null;
-                    for (; it.hasNext();  ) { // ERROR - should fail frame checks -- problem is with allocation check
+                    for (; it.hasNext();  ) { // OK - the loop frame includes what it.next() writes (#1293)
                         it.next();
                     }
                   }
@@ -364,14 +364,6 @@ public class esc1 extends EscBase {
                 ,"/tt/TestJava.java:12: verify: Associated declaration: /tt/TestJava.java:19:", 14
                 ,"/tt/TestJava.java:26: verify: The prover cannot establish an assertion (ExceptionalPostcondition: /tt/TestJava.java:22:) in method m3bad", 12
                 ,"/tt/TestJava.java:22: verify: Associated declaration: /tt/TestJava.java:26:", 14
-                ,anyorder(
-                seq("/tt/TestJava.java:33: verify: The prover cannot establish an assertion (Assignable: /tt/TestJava.java:32:) in method m4bad: objectState", 16
-                ,"/tt/TestJava.java:32: verify: Associated declaration: /tt/TestJava.java:33:", 5)
-                ,seq("/tt/TestJava.java:33: verify: The prover cannot establish an assertion (Assignable: /tt/TestJava.java:32:) in method m4bad: moreElements", 16
-                ,"/tt/TestJava.java:32: verify: Associated declaration: /tt/TestJava.java:33:", 5)
-                ,seq("/tt/TestJava.java:33: verify: The prover cannot establish an assertion (Assignable: /tt/TestJava.java:32:) in method m4bad: remove_called_since", 16
-                ,"/tt/TestJava.java:32: verify: Associated declaration: /tt/TestJava.java:33:", 5)
-                )
                 );
     }
 

@@ -1,0 +1,78 @@
+Proving methods in A
+Starting proof of A.A() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.A() with prover !!!! - no warnings
+Starting proof of A.nullableAdd() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.nullableAdd() with prover !!!! - no warnings
+Starting proof of A.nullableSet() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.nullableSet() with prover !!!! - no warnings
+Starting proof of A.nullableGet(java.util.List<@Nullable Integer>) with prover !!!!
+test/gitbug1340/A.java:23: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method nullableGet
+            int k = i.intValue(); // ERROR - the element may be null
+                     ^
+Completed proof of A.nullableGet(java.util.List<@Nullable Integer>) with prover !!!! - with warnings
+Starting proof of A.nonnullGet(java.util.List<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.nonnullGet(java.util.List<Integer>) with prover !!!! - no warnings
+Starting proof of A.nonnullAdd() with prover !!!!
+test/gitbug1340/A.java:36: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/ArrayList.jml:144:) in method nonnullAdd
+        list.add(null); // ERROR - Integer elements are non-null
+                ^
+$SPECS/java/util/ArrayList.jml:144: verify: Associated declaration: test/gitbug1340/A.java:36:
+    public boolean add(E o);
+                   ^
+test/gitbug1340/A.java:36: verify: Precondition conjunct is false: o != null
+        list.add(null); // ERROR - Integer elements are non-null
+                 ^
+test/gitbug1340/A.java:36: verify: Precondition conjunct is false: o != null
+        list.add(null); // ERROR - Integer elements are non-null
+                 ^
+Completed proof of A.nonnullAdd() with prover !!!! - with warnings
+Starting proof of A.nonnullSet() with prover !!!!
+test/gitbug1340/A.java:42: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/ArrayList.jml:141:) in method nonnullSet
+        list.set(0, null); // ERROR - Integer elements are non-null
+                ^
+$SPECS/java/util/ArrayList.jml:141: verify: Associated declaration: test/gitbug1340/A.java:42:
+    public E set(int index, E element);
+             ^
+test/gitbug1340/A.java:42: verify: Precondition conjunct is false: element != null
+        list.set(0, null); // ERROR - Integer elements are non-null
+                    ^
+$SPECS/java/util/List.jml:194: verify: Precondition conjunct is false: !containsNull ==> element != null
+      @ requires !containsNull ==> element != null;
+                               ^
+Completed proof of A.nonnullSet() with prover !!!! - with warnings
+Starting proof of A.queries() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.queries() with prover !!!! - no warnings
+Starting proof of A.typeVariable(E) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.typeVariable(E) with prover !!!! - no warnings
+Starting proof of A.typeVariableNull() with prover !!!!
+test/gitbug1340/A.java:60: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/ArrayList.jml:144:) in method typeVariableNull
+        list.add(null); // ERROR - E is non-null by default
+                ^
+$SPECS/java/util/ArrayList.jml:144: verify: Associated declaration: test/gitbug1340/A.java:60:
+    public boolean add(E o);
+                   ^
+test/gitbug1340/A.java:60: verify: Precondition conjunct is false: o != null
+        list.add(null); // ERROR - E is non-null by default
+                 ^
+test/gitbug1340/A.java:60: verify: Precondition conjunct is false: o != null
+        list.add(null); // ERROR - E is non-null by default
+                 ^
+Completed proof of A.typeVariableNull() with prover !!!! - with warnings
+Starting proof of A.addAll(E[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.addAll(E[]) with prover !!!! - no warnings
+Completed proving methods in A
+13 verification failures

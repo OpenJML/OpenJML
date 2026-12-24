@@ -1,0 +1,9 @@
+OUT:
+testspecs/util/java-util-Vector/TestVector.java:24: verify: JML assertion is false
+        //@ check !(b == a.contains(null));
+            ^
+testspecs/util/java-util-Vector/TestVector.java:26: verify: JML assertion is false
+        //@ check !(k >= -1);
+            ^
+
+ERR:

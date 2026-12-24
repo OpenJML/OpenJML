@@ -943,6 +943,21 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--trace");
     }
 
+    @Test
+    public void gitbug1340() {
+        helpEscSimple();
+    }
+
+    @Test
+    public void gitbug1293() {
+        helpEscSimple();
+    }
+
+    @Test
+    public void gitbug1293_everything() {
+        helpEscSimple("--warn=implicit-everything");
+    }
+
     // Calendar.set(y,m,d...), Collections.sort and Matcher.replaceAll/replaceFirst are not pure (#1330)
     @Test
     public void gitbug1330() {

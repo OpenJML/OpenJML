@@ -919,6 +919,34 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	Map<TypeSymbol, Type> typevarMapping;
 
+	/** The class type variables of the callee whose specs are being translated, and of its supertypes, mapped to the
+	 *  receiver's type arguments, annotations included, so that element nullity follows the type argument (#1340) */
+	Map<TypeSymbol, Type> receiverTypeArgs = new java.util.HashMap<>();
+
+	/** outer, extended with the type arguments of receiverType's class and its supertypes, in which the type
+	 *  variables of enclosing callees are replaced by their entries in outer */
+	protected Map<TypeSymbol, Type> receiverTypeArgs(Type receiverType, Map<TypeSymbol, Type> outer) {
+	    if (!(receiverType instanceof Type.ClassType)) return outer;
+	    Map<TypeSymbol, Type> map = new java.util.HashMap<>(outer);
+	    for (Type st: types.closure(receiverType)) {
+	        var params = st.tsym.type.getTypeArguments();
+	        var args = st.getTypeArguments();
+	        if (params.size() != args.size()) continue; // a raw type
+	        for (; params.nonEmpty(); params = params.tail, args = args.tail) {
+	            Type a = args.head;
+	            if (a instanceof Type.TypeVar tv && outer.get(tv.tsym) != null) a = outer.get(tv.tsym);
+	            if (a instanceof Type.TypeVar || a instanceof Type.ClassType) map.put(params.head.tsym, a);
+	        }
+	    }
+	    return map;
+	}
+
+	/** The type, for nullity, of what callee returns: a class type variable takes the receiver's type argument */
+	protected Type calleeReturnType(MethodSymbol callee, Map<TypeSymbol, Type> typeArgs, Type callType) {
+	    if (callee.getReturnType() instanceof Type.TypeVar tv && typeArgs.get(tv.tsym) != null) return typeArgs.get(tv.tsym);
+	    return callType;
+	}
+
 	protected boolean assumingPostConditions;
 
 	protected JCBlock discoveredFields;
@@ -3244,6 +3272,20 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 	
 	/** Is pure or has some assignable that is not implicitly or explicitly \\everything */
+    /** Reports, as the implicit-everything warning category directs, that a spec case of a callee writes
+     * \everything (implicitly, if it has no assignable clause), at a call in callSource */
+    protected void reportEverythingCallee(MethodSymbol callee, JmlSpecificationCase scase, JavaFileObject callSource,
+            DiagnosticPosition call, boolean implicit) {
+        var action = WarningCategory.instance(context).action(WarningCategory.IMPLICIT_EVERYTHING);
+        if (action == WarningCategory.WarnAction.QUIET) return;
+        String key = implicit ? "esc.callee.everything.implicit" : "esc.callee.everything";
+        if (action == WarningCategory.WarnAction.WARN) {
+            utils.warningAndAssociatedDeclaration(scase.sourcefile, scase, callSource, call, key, callee);
+        } else {
+            utils.errorAndAssociatedDeclaration(scase.sourcefile, scase, callSource, call, key, callee);
+        }
+    }
+
 	protected boolean hasSomeAssignable(MethodSymbol msym) {
 	    if (isPure(msym)) return true;
         for (MethodSymbol parentMethodSym : utils.parents(msym,true)) {
@@ -12067,6 +12109,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		ClassSymbol savedEnclosingClass = this.enclosingClass;
 		Map<TypeSymbol, Type> savedTypeVarMapping = this.typevarMapping;
 		Map<TypeSymbol, Type> newTypeVarMapping = this.typevarMapping;
+		Map<TypeSymbol, Type> savedReceiverTypeArgs = this.receiverTypeArgs;
+		Map<TypeSymbol, Type> calleeTypeArgs = savedReceiverTypeArgs;
         var savedCurrentOldLabel = currentOldLabel;
         var savedCurrentPreLabel = currentPreLabel;
 		var applySource = log.currentSourceFile();
@@ -12331,6 +12375,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				error(that, "Unknown alternative in interpreting method call");
 				return;
 			}
+			calleeTypeArgs = receiverTypeArgs(receiverType, savedReceiverTypeArgs);
+			receiverTypeArgs = calleeTypeArgs;
 //	        if (!receiverType.toString().contains("<") && calleeMethodSym.owner.type.toString().contains("<")
 //	                                && calleeMethodSym.owner.type.toString().startsWith(receiverType.toString())) {
 //	            //System.out.println("REPLACING " + receiverType + " WITH " + calleeMethodSym.owner.type);  // FIXME - a temporary hack
@@ -12410,28 +12456,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			        }
 			        if (printb) Utils.debugOut().println("EVERYTHING? " + calleeMethodSym + " " + isEverything + " " + hasAssignable + " " + info.parentMethodSymbol.owner + "." + info.parentMethodSymbol);
 			        // FIXME - enable the following when we can adjust all the tests. Also decide whether to issue the warning if the caller has assignable \everythig; also find the name of the caller
-                    var action = WarningCategory.instance(context).action(WarningCategory.IMPLICIT_EVERYTHING);
-                    if (action != WarningCategory.WarnAction.QUIET) {
-                        if (!hasAssignable && utils.esc && !calleeMethodSym.isConstructor()) {
-                            if (action == WarningCategory.WarnAction.WARN) {
-                                utils.warningAndAssociatedDeclaration(info.specCase.sourcefile, info.specCase, applySource, that,
-                                    "jml.message", "Method " + calleeMethodSym + " has no assignable clause, so it is implicitly 'assignable \\everything', making its caller likely impossible to verify");
-                            } else {
-                                utils.errorAndAssociatedDeclaration(info.specCase.sourcefile, info.specCase, applySource, that,
-                                        "jml.message", "Method " + calleeMethodSym + " has no assignable clause, so it is implicitly 'assignable \\everything', making its caller likely impossible to verify");
-                            }
-                        }
-                        if (hasAssignable && isEverything && utils.esc && hasSomeAssignable(methodDecl.sym)) {
-                            if (action == WarningCategory.WarnAction.WARN) {
-                                utils.warningAndAssociatedDeclaration(info.specCase.sourcefile, info.specCase, applySource, that,
-                                    "jml.message", "Method " + calleeMethodSym + 
-                                    " has 'assignable \\everything', making its caller likely impossible to verify");
-                            } else {
-                                utils.errorAndAssociatedDeclaration(info.specCase.sourcefile, info.specCase, applySource, that,
-                                        "jml.message", "Method " + calleeMethodSym + 
-                                        " has 'assignable \\everything', making its caller likely impossible to verify");
-                            }
-                        }
+                    if (!hasAssignable && utils.esc && !calleeMethodSym.isConstructor()) {
+                        reportEverythingCallee(calleeMethodSym, info.specCase, applySource, that, true);
+                    }
+                    if (hasAssignable && isEverything && utils.esc && hasSomeAssignable(methodDecl.sym)) {
+                        reportEverythingCallee(calleeMethodSym, info.specCase, applySource, that, false);
                     }
 			    }
                 if (print) Utils.debugOut().println("   MAPPING " + info.decl.params + " -> " + trArgs);
@@ -12961,7 +12990,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                 Utils.dumpStack();
                                 ft = null;
                             }
-                            if (mpsym != calleeMethodSym && ft != null) {
+                            if (v.type instanceof Type.TypeVar tv && calleeTypeArgs.get(tv.tsym) != null) {
+                                // A formal whose type is a class type variable takes the receiver's type argument,
+                                // with its nullity (#1340)
+                                ft = calleeTypeArgs.get(tv.tsym);
+                            } else if (mpsym != calleeMethodSym && ft != null) {
                                 // The call's type carries the invoked method's nullity annotations, not mpsym's;
                                 // without them mpsym's own declaration decides (#1066)
                                 ft = ft.stripMetadata();
@@ -14131,7 +14164,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			        // Add invariants on the type of the return value only if normal termination
 			        ListBuffer<JCStatement> check6 = pushBlock();
 			        if (esc && !utils.isJavaOrJmlPrimitiveType(retType)) {
-			            boolean nnull = specs.isCheckNonNullReturn(retType, calleeMethodSym);
+			            boolean nnull = specs.isCheckNonNullReturn(calleeReturnType(calleeMethodSym, calleeTypeArgs, retType), calleeMethodSym);
 			            //System.out.println("RET TYPE " + calleeMethodSym + " " + calleeMethodSym.type 
 			            //+ " " + calleeMethodSym.getReturnType() + " " + retType + " " + nnull);
 			            addStat(comment(that, "Return is " + (nnull?"non-null":"nullable") + ": " + calleeMethodSym, null));
@@ -14235,7 +14268,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					if (apply != null && calleeMethodSym.getReturnType() != null
 							&& !utils.isJavaOrJmlPrimitiveOrVoidType(calleeMethodSym.getReturnType())
 							&& resultExpr != null && meth != null) { 
-						if (specs.isCheckNonNullReturn(that.type, calleeMethodSym)) {
+						if (specs.isCheckNonNullReturn(calleeReturnType(calleeMethodSym, calleeTypeArgs, that.type), calleeMethodSym)) {
 						    JCExpression nn = treeutils.makeNotNull(that.pos, resultExpr);
 						    var p = (mspecs != null && mspecs.specDecl != null) ? mspecs.specDecl.pos() : that.pos(); // FIXME - sort out cases
 						                            // where specDecl is null -- implicit methods like Enum.values()?
@@ -14636,6 +14669,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			enclosingMethod = savedEnclosingMethod;
 			enclosingClass = savedEnclosingClass;
 			typevarMapping = savedTypeVarMapping;
+			receiverTypeArgs = savedReceiverTypeArgs;
             nestedCallLocation = savedNestedCallLocation;
             nestedCallSource = savedNestedCallSource;
 			applyNesting--;
@@ -21825,6 +21859,171 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return indexDecl;
 	}
 
+    /** The locations written by the calls in a loop that has no loop_writes clause, stated at the loop head (#1293):
+     * each callee's assignable items with its receiver and arguments substituted. An item that needs a value that can
+     * change in the loop is left out, with a warning unless that value is an object allocated in the loop; the call
+     * is then checked against the loop frame as usual. A callee writing \everything adds nothing and is reported. */
+    protected java.util.List<JCExpression> calleeFrameItems(TargetFinder finder, List<JCExpression> targets,
+            java.util.List<VarSymbol> locals) {
+        java.util.List<JCExpression> items = new java.util.ArrayList<>();
+        for (JCExpression call : finder.calls) {
+            MethodSymbol msym;
+            JCExpression receiver; // null for the caller's own this
+            List<JCExpression> args;
+            boolean fresh;
+            if (call instanceof JCNewClass nc) {
+                if (!(nc.constructor instanceof MethodSymbol m)) continue;
+                msym = m;
+                receiver = null;
+                args = nc.args;
+                fresh = true;
+            } else {
+                var app = (JCMethodInvocation)call;
+                if (!(TreeInfo.symbol(app.meth) instanceof MethodSymbol m)) continue;
+                msym = m;
+                args = app.args;
+                receiver = app.meth instanceof JCFieldAccess fa && !utils.isJMLStatic(msym) ? fa.selected : null;
+                if (receiver instanceof JCIdent id && (id.name == names._this || id.name == names._super)) receiver = null;
+                fresh = receiver instanceof JCNewClass
+                        || (receiver instanceof JCIdent id && id.sym instanceof VarSymbol v
+                                && finder.freshLocals.contains(v) && !isTarget(v, targets));
+                if (receiver == null && !utils.isJMLStatic(msym) && !classDecl.sym.isSubClass(msym.owner, types)) {
+                    receiver = call; // a method of an enclosing instance: not stated here
+                }
+            }
+            if (specs.isPureMethod(msym)) continue;
+            boolean receiverStable = receiver == null || isLoopStable(receiver, targets, locals);
+            boolean cannotInfer = false;
+            JmlSpecificationCase everythingCase = null;
+            JavaFileObject loopSource = log.currentSourceFile();
+            var iter = new SpecCaseIterator(msym, false, true);
+            while (iter.hasNext()) {
+                var info = iter.next();
+                if (info.specCase().callee_only) continue;
+                java.util.Map<Symbol,Integer> params = new java.util.HashMap<>();
+                var psyms = info.parentMethodSymbol().params;
+                for (int i = 0; i < psyms.size(); i++) params.put(psyms.get(i), i);
+                if (info.decl() != null) {
+                    for (int i = 0; i < info.decl().params.size(); i++) params.put(info.decl().params.get(i).sym, i);
+                }
+                int varargsIndex = (msym.flags() & Flags.VARARGS) != 0 ? psyms.size() - 1 : -1;
+                for (JmlMethodClause clause : info.specCase().clauses) {
+                    if (clause.clauseKind != assignableClauseKind || !(clause instanceof JmlMethodClauseStoreRef sr)) continue;
+                    for (JCExpression item : sr.list) {
+                        if (item instanceof JmlSingleton sing && sing.kind == nothingKind) continue;
+                        if (item instanceof JmlSingleton sing && sing.kind == everythingKind) {
+                            if (everythingCase == null) everythingCase = info.specCase();
+                            continue;
+                        }
+                        var sub = new CalleeFrameSubstituter(receiver, args, params, varargsIndex, call.pos);
+                        JCExpression newitem = sub.copy(item);
+                        boolean ok = !sub.unsupported;
+                        if (sub.usedReceiver && !receiverStable) {
+                            if (fresh) continue;
+                            ok = false;
+                        }
+                        for (JCExpression a : sub.usedArgs) ok &= isLoopStable(a, targets, locals);
+                        if (ok) items.add(newitem);
+                        else cannotInfer = true;
+                    }
+                }
+            }
+            var prev = log.useSource(loopSource);
+            try {
+                // a caller with a frame other than \everything already reports the callee at the call
+                if (everythingCase != null && !hasSomeAssignable(methodDecl.sym)) {
+                    reportEverythingCallee(msym, everythingCase, loopSource, call, false);
+                }
+                if (cannotInfer) utils.warning(call, "esc.loop.frame.not.inferred", msym);
+            } finally {
+                log.useSource(prev);
+            }
+        }
+        return items;
+    }
+
+    /** Whether v is the variable or field of one of the loop's assignment targets */
+    private static boolean isTarget(Symbol v, List<JCExpression> targets) {
+        for (JCExpression t : targets) {
+            JCExpression e = t;
+            while (e instanceof JCArrayAccess aa) e = aa.indexed;
+            if (TreeInfo.symbol(e) == v) return true;
+        }
+        return false;
+    }
+
+    /** Whether e has the same value at the loop head and throughout the loop, as far as its syntax tells */
+    private boolean isLoopStable(JCExpression e, List<JCExpression> targets, java.util.List<VarSymbol> locals) {
+        if (e instanceof JCLiteral) return true;
+        if (e instanceof JCParens p) return isLoopStable(p.expr, targets, locals);
+        if (e instanceof JCTypeCast c) return isLoopStable(c.expr, targets, locals);
+        if (e instanceof JCIdent id) {
+            if (id.name == names._this || id.name == names._super) return true;
+            if (!(id.sym instanceof VarSymbol v)) return id.sym != null;
+            return !locals.contains(v) && !isTarget(v, targets);
+        }
+        if (e instanceof JCFieldAccess fa) {
+            if (!(fa.sym instanceof VarSymbol v)) return fa.sym != null;
+            return isLoopStable(fa.selected, targets, locals) && !isTarget(v, targets);
+        }
+        return false;
+    }
+
+    /** Copies a callee's frame item, replacing its receiver (this, and fields used without one) and its parameters
+     * by the call's receiver and arguments, positioned at the call; records what it replaced */
+    private class CalleeFrameSubstituter extends JmlTreeCopier {
+        final JCExpression receiver; // null: keep this
+        final List<JCExpression> args;
+        final java.util.Map<Symbol,Integer> params;
+        final int varargsIndex; // the varargs parameter, or -1
+        final int pos;
+        boolean usedReceiver = false;
+        boolean unsupported = false;
+        final java.util.List<JCExpression> usedArgs = new java.util.ArrayList<>();
+
+        CalleeFrameSubstituter(JCExpression receiver, List<JCExpression> args, java.util.Map<Symbol,Integer> params,
+                int varargsIndex, int pos) {
+            super(JmlAssertionAdder.this.context, JmlAssertionAdder.this.M);
+            this.receiver = receiver;
+            this.args = args;
+            this.params = params;
+            this.varargsIndex = varargsIndex;
+            this.pos = pos;
+        }
+
+        @Override
+        public <T extends JCTree> T copy(T tree, Void p) {
+            T t = super.copy(tree, p);
+            if (t != null) t.pos = pos;
+            return t;
+        }
+
+        @Override
+        public JCTree visitIdentifier(com.sun.source.tree.IdentifierTree node, Void p) {
+            JCIdent id = (JCIdent)node;
+            if (id.name == names._this || id.name == names._super) {
+                usedReceiver = true;
+                if (receiver != null) return JmlAssertionAdder.this.copy(receiver);
+            } else if (id.sym instanceof VarSymbol v) {
+                Integer i = params.get(v);
+                if (i != null) {
+                    if (i >= args.size() || i == varargsIndex) {
+                        unsupported = true;
+                        return super.visitIdentifier(node, p);
+                    }
+                    JCExpression a = args.get(i);
+                    usedArgs.add(a);
+                    return JmlAssertionAdder.this.copy(a);
+                }
+                if (v.owner instanceof ClassSymbol && !utils.isJMLStatic(v)) {
+                    usedReceiver = true;
+                    if (receiver != null) return M.at(pos).Select(JmlAssertionAdder.this.copy(receiver), v).setType(id.type);
+                }
+            }
+            return super.visitIdentifier(node, p);
+        }
+    }
+
 	/** Finds variables assigned in the loop body and adds a havoc statement */
 	// OK
 	// FIXME - needs checking that we are getting all of needed variables
@@ -21859,13 +22058,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         ListBuffer<JCExpression> targets = new ListBuffer<JCExpression>();
         java.util.List<Symbol.VarSymbol> locals = new java.util.ArrayList<>();
         locals.add(indexStack.get(0).sym);
+        TargetFinder finder = new TargetFinder(context);
         if (steps != null) {
             for (JCTree t : steps) {
-                TargetFinder.findVars(t, targets, locals, context);
+                finder.find(t, targets, locals);
             }
         }
         for (JCTree t : trees) {
-            TargetFinder.findVars(t, targets, locals, context);
+            finder.find(t, targets, locals);
         }
         boolean anyAdded = false;
         if (InferCategory.instance(context).action(InferCategory.LOOP_ASSIGNS) == InferCategory.InferAction.NO) {
@@ -21890,6 +22090,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 }
                 newlist.add(convertNoSplit(newtarget));
                 newtargets.add(newtarget);
+            }
+            Set<String> seen = new HashSet<>();
+            for (JCExpression t : newtargets) seen.add(t.toString());
+            if (esc) for (JCExpression item : calleeFrameItems(finder, targets.toList(), locals)) { // the loop frame is checked only by ESC
+                if (!seen.add(item.toString())) continue;
+                newlist.add(convertNoSplit(item));
+                newtargets.add(item);
             }
             foundLoopMod.storerefs = foundLoopMod.storerefs.appendList(newtargets.toList());
             loopSpecs = loopSpecs == null ? List.<JmlStatementLoop>of(foundLoopMod) : loopSpecs.append(foundLoopMod);
