@@ -10884,8 +10884,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             } else {
                 //System.out.println("MJSR " + aa + " " + paramActuals_ );
                 // A null array denotes no locations, so it is not checked, nor are the indices against it (#1366)
-                JCExpression guard = treeutils.makeNotNull(aa.pos, arr);
-                if (condition != null) guard = treeutils.makeAndSimp(aa.pos, condition, guard);
+                JCExpression guard = nullArrayGuard(aa.pos, arr);
+                if (condition != null) guard = guard == null ? condition : treeutils.makeAndSimp(aa.pos, condition, guard);
                 if (aa.index == null) {
                     r = M.at(aa.index).JmlRange(null, null);
                 } else if (!(aa.index instanceof JmlRange rr)) {
@@ -15740,7 +15740,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		if (elems == null || !(that.type instanceof Type.ArrayType at) || !isNonNullLocal(at.getComponentType())) return;
 		for (JCExpression e : elems) {
 			if (utils.isJavaOrJmlPrimitiveType(e.type)) continue; // boxed when stored
-			addAssert(e, Label.NULL_ELEMENT, treeutils.makeNotNull(e.pos, e));
+			addCheck(e, Label.NULL_ELEMENT, treeutils.makeNotNull(e.pos, e)); // not assumed: the path stays feasible
 		}
 	}
 
@@ -15772,7 +15772,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				JCExpression q = M.at(pos).JmlQuantifiedExpr(qforallKind, decls.toList(), guard,
 						treeutils.makeNotNull(p, copy(elem)));
 				q.setType(syms.booleanType);
-				addAssert(pos, Label.NULL_ELEMENT, q);
+				addCheck(pos, Label.NULL_ELEMENT, q); // not assumed: the elements may be null (fresh arrays' are)
 			}
 			guard = treeutils.makeBitAnd(p, guard, treeutils.makeNotNull(p, copy(elem)));
 		}
@@ -16478,6 +16478,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** Inserts a check that the argument is non-null; the check is conditioned on 'condition',
 	 * and also uses translatingJML to determine the assertion label to use.
 	 */
+    /** The condition that array expr is non-null, or null if that is known (#1366) */
+    protected JCExpression nullArrayGuard(int pos, JCExpression expr) {
+        if (jmltypes.isJmlType(expr.type) || isNonNullReceiver(expr)) return null;
+        return treeutils.makeNotNull(pos, expr);
+    }
+
     protected void checkNDR(DiagnosticPosition pos, JCExpression condition, JCExpression expr) {
         if (jmltypes.isJmlType(expr.type) || isNonNullReceiver(expr)) return;
         JCExpression nonnull = treeutils.makeNotNull(expr.pos, expr);
@@ -25926,7 +25932,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 var arr = newTempIfNeeded(convertJML(aa.indexed));
                 // A null array denotes no locations, so it is not checked, nor is the index against it (#1366)
                 var index = newTempIfNeeded(convertJML(aa.index));
-                addArrayIndexChecks(aa, index, arr, treeutils.makeNotNull(aa.pos, arr));
+                addArrayIndexChecks(aa, index, arr, nullArrayGuard(aa.pos, arr));
                 return new JmlBBArrayAccess(null, arr, index, aa.pos, aa.type);
                 //return M.at(aa.pos).Indexed(arr, index).setType(e.type);
             } else if (k == 1) {
@@ -28735,7 +28741,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			        if (includeFreshTest) ft = freshTest(smaller, sr.receiver, targetEnv.allocCount);
 			        JCExpression ok = containsArray(smaller, targetEnv, isSmallerConverted, sr.receiver, sr.range, bigger);
 			        // A null array denotes no locations (#1366)
-			        if (!treeutils.isTrueLit(ok)) ok = treeutils.makeOrSimp(smaller, treeutils.makeEqNull(smaller.getPreferredPosition(), copy(sr.receiver)), ok);
+			        if (!treeutils.isTrueLit(ok) && nullArrayGuard(smaller.getPreferredPosition(), sr.receiver) != null) ok = treeutils.makeOrSimp(smaller, treeutils.makeEqNull(smaller.getPreferredPosition(), copy(sr.receiver)), ok);
 			        result = ft == null ? ok : treeutils.makeOrSimp(smaller, ft, ok);
 			    }
 			} else if (sr.receiver instanceof JmlStoreRef.ElementSet es) {
