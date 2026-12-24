@@ -403,10 +403,9 @@ public class JmlOptions extends Options {
             String v = properties.getProperty(key);
             if (key.startsWith(Strings.optionPropertyPrefix)) {
                 String rest = key.substring(Strings.optionPropertyPrefix.length());
-                boolean negate = false;
-                if (rest.startsWith("no-")) {
-                    negate = true;
-                    rest = rest.substring(3); // 3 == "no-".length()
+                if (rest.startsWith("no-")) { // a property sets the value directly (#1331)
+                    Utils.instance(context).error("jml.properties.no.prefix", key);
+                    continue;
                 }
                 rest = "--" + rest;
                 JmlOption opt = JmlOption.find(rest);
@@ -416,7 +415,7 @@ public class JmlOptions extends Options {
                     } else {
                         opts.put(rest, v);
                     }
-                    opt.check(context, negate);
+                    opt.check(context, false);
                 } else {
                     Log.instance(context).error("jml.message","No such option: " + rest);
                 }
@@ -447,8 +446,12 @@ public class JmlOptions extends Options {
         for (var p: entries) {
             String k = p.getKey().toString();
             if (k.startsWith(Strings.optionPropertyPrefix)) {
-                String kk = "--" + k.substring(Strings.optionPropertyPrefix.length());
-                jmloptions.processOption(kk, p.getValue().toString());
+                String rest = k.substring(Strings.optionPropertyPrefix.length());
+                if (rest.startsWith("no-")) { // #1331
+                    Utils.instance(context).error("jml.properties.no.prefix", k);
+                    continue;
+                }
+                jmloptions.processOption("--" + rest, p.getValue().toString());
             }
         }
     }

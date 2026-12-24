@@ -565,8 +565,7 @@ public class racrefining extends RacBase {
 
     @Test
     public void testLambda() {
-        // not implemented in a lambda body (#1285): the specification is not checked, but its statements run
-        // (they used to be dropped), and an exported declaration stays in scope
+        // checked in a lambda body (#1285); an exported declaration stays in scope
         helpRacText("tt.TestJava",
                 """
                 package tt;
@@ -587,10 +586,87 @@ public class racrefining extends RacBase {
                   }
                 }
                 """
-                ,"/tt/TestJava.java:6: warning: Not implemented for runtime assertion checking: refining statement specification in a lambda expression", 13
-                ,"/tt/TestJava.java:9: warning: Not implemented for runtime assertion checking: refining statement specification in a lambda expression", 13
                 ,"IN"
+                ,"/tt/TestJava.java:6: JML postcondition is false"
+                ,"/tt/TestJava.java:9: JML postcondition is false"
                 ,"A 5"
+                );
+    }
+
+    @Test
+    public void testLambdaReturns() {
+        // a return leaving a refining statement in a lambda is checked against its returns clause, \result being
+        // the lambda's value, and then leaves the lambda with that value
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                import java.util.function.IntUnaryOperator;
+                public class TestJava {
+                  public static void main(String... args) {
+                    IntUnaryOperator op = i -> {
+                      //@ refining
+                      //@   returns \\result > 1;
+                      { if (i > 0) return i; }
+                      return 0;
+                    };
+                    System.out.println(op.applyAsInt(5));
+                    System.out.println(op.applyAsInt(1));
+                    System.out.println(op.applyAsInt(0));
+                  }
+                }
+                """
+                ,"5"
+                ,"/tt/TestJava.java:8: JML returns, breaks or continues condition is false"
+                ,"/tt/TestJava.java:7: Associated declaration: /tt/TestJava.java:8:"
+                ,"1"
+                ,"0"
+                );
+    }
+
+    @Test
+    public void testLambdaInRefining() {
+        // a return inside a lambda defined in a refining statement does not leave that statement
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                import java.util.function.IntSupplier;
+                public class TestJava {
+                  public static void main(String... args) { System.out.println(m(4)); }
+                  static int m(int i) {
+                    int k;
+                    //@ refining
+                    //@   ensures k == i + 1;
+                    {
+                      IntSupplier s = () -> { return i; };
+                      k = s.getAsInt() + 1;
+                    }
+                    return k;
+                  }
+                }
+                """
+                ,"5"
+                );
+    }
+
+    @Test
+    public void testLambdaThrows() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  public static void main(String... args) {
+                    Runnable r = () -> {
+                      //@ refining
+                      //@   throws args.length > 0;
+                      { throw new RuntimeException("X"); }
+                    };
+                    try { r.run(); } catch (RuntimeException e) { System.out.println("CAUGHT " + e.getMessage()); }
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:5: JML signals condition is false"
+                ,"/tt/TestJava.java:6: Associated declaration: /tt/TestJava.java:5:"
+                ,"CAUGHT X"
                 );
     }
 }
