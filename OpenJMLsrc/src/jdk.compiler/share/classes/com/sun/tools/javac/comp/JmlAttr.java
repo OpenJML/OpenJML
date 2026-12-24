@@ -830,7 +830,8 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             if (tree.lhs instanceof JCIdent && ((JCIdent)tree.lhs).sym.owner.kind == MTH) return;
             log.error(tree.pos,"jml.no.assign.in.pure");
         }
-        if (jmltypes.isJmlType(tree.rhs.type) && !jmltypes.isJmlType(tree.lhs.type)) {
+        // (for \bigint and \real the assignment conversions decide, e.g. boxing a \bigint (#1298))
+        if (jmltypes.isJmlType(tree.rhs.type) && !jmltypes.isJmlNumeric(tree.rhs.type) && !jmltypes.isJmlType(tree.lhs.type)) {
 //            System.out.println(tree.rhs + " " + tree.rhs.type + " " + tree.rhs.getClass() + " " + jmltypes.isJmlType(tree.rhs.type) + " " + tree.lhs.type + " " + !jmltypes.isJmlType(tree.lhs.type));
 //            System.out.println(tree.rhs.type.isReference() + " " + jmltypes().isSubtype(ct, interfaceForPrimitiveTypes()));
             utils.error(tree, "jml.message", "A JML primitive type may not be assigned or cast to a non-JML type");
@@ -5347,13 +5348,43 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     
     @Override
     Type condType(List<DiagnosticPosition> positions, List<Type> condTypes) {
-        var BIGINT = JmlPrimitiveTypes.bigintTypeKind.getType(context);
-        var REAL = JmlPrimitiveTypes.realTypeKind.getType(context);
-        boolean hasBigint = condTypes.stream().anyMatch(t->t==BIGINT);
-        if (condTypes.stream().anyMatch(t->t==REAL) && condTypes.stream().allMatch(t->jmltypes.isNumeric(t))) return REAL;
-        if (hasBigint && condTypes.stream().allMatch(t->jmltypes.isAnyIntegral(t))) return BIGINT;
-        if (hasBigint && condTypes.stream().anyMatch(t->jmltypes.isAnyNumeric(t))) return REAL;
+        // As javac does, in JML with BigInteger and BigDecimal unboxing to \bigint and \real (#1298): numeric
+        // operands, unless all of the same type, have the binary numeric promotion of their unboxed types; otherwise
+        // \bigint is boxed to BigInteger, and \real, which has no boxed type, is an error
+        boolean jml = jmlresolve.allowJML();
+        if (condTypes.stream().anyMatch(t -> jmltypes.isJmlNumeric(t) || (jml && jmltypes.isJmlNumeric(jmltypes.jmlUnboxedTypeOrType(t))))
+                && !condTypes.tail.stream().allMatch(t -> jmltypes.isSameType(t, condTypes.head))) {
+            boolean numeric = true, real = false;
+            for (Type t: condTypes) {
+                Type u = jml ? jmltypes.jmlUnboxedTypeOrType(t) : t;
+                if (!jmltypes.isNumeric(u)) numeric = false;
+                else if (u.tsym == jmltypes.REALsym() || jmltypes.isAnyFloating(u)) real = true;
+            }
+            if (numeric) return real ? jmltypes.REALsym().type : jmltypes.BIGINTsym().type;
+            ListBuffer<Type> boxed = new ListBuffer<>();
+            var pos = positions.iterator();
+            for (Type t: condTypes) {
+                DiagnosticPosition dp = pos.next();
+                if (jmltypes.isJmlNumeric(t)) {
+                    Type b = jmltypes.jmlBoxedType(t);
+                    if (b == null) {
+                        log.error(dp, Errors.ProbFoundReq(diags.fragment(Fragments.IncompatibleTypeInConditional(
+                                diags.fragment(Fragments.InconvertibleTypes(t, syms.objectType))))));
+                        return types.createErrorType(t);
+                    }
+                    t = b;
+                }
+                boxed.append(t);
+            }
+            return super.condType(positions, boxed.toList());
+        }
         return super.condType(positions, condTypes);
+    }
+
+    @Override
+    boolean primitiveOrBoxed(Type t) {
+        // in JML, \bigint and \real, and BigInteger and BigDecimal, which unbox to them, are numeric (#1298)
+        return super.primitiveOrBoxed(t) || (!t.isErroneous() && jmlresolve.allowJML() && jmltypes.isJmlNumeric(jmltypes.jmlUnboxedTypeOrType(t)));
     }
     
     @Override
@@ -5366,7 +5397,8 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         // attribution, which condType cannot handle (#671)
         var BIGINT = JmlPrimitiveTypes.bigintTypeKind.getType(context);
         var REAL = JmlPrimitiveTypes.realTypeKind.getType(context);
-        if (that.truepart.type == BIGINT || that.truepart.type == REAL || that.falsepart.type == BIGINT || that.falsepart.type == REAL)
+        if ((that.truepart.type == BIGINT || that.truepart.type == REAL || that.falsepart.type == BIGINT || that.falsepart.type == REAL)
+                && !that.type.isErroneous()) // (an error is not reported twice)
             result = that.type = condType(List.of(that.truepart, that.falsepart), List.of(that.truepart.type, that.falsepart.type));
 //                ;        var BIGINT = JmlPrimitiveTypes.bigintTypeKind.getType(context);
 //        var REAL = JmlPrimitiveTypes.realTypeKind.getType(context);
@@ -5405,7 +5437,8 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             if (jmltypes.isJmlType(right) && that.lhs instanceof JCLiteral lit && lit.getValue() == null) {
                 utils.error(that, "jml.message", "JML primitive types may not be compared to null");
             }
-            if (!jmltypes.isConvertible(left, right) && !jmltypes.isConvertible(right,left)) {
+            if (jmltypes.jmlBinaryPromotion(left, right) == null // numeric operands are promoted (#1298)
+                    && !jmltypes.isConvertible(left, right) && !jmltypes.isConvertible(right,left)) {
                 // FIXME - fix how to get a type with the type variable resolved
                 if (left.getTypeArguments().length() > 0 && left.getTypeArguments().get(0) instanceof Type.TypeVar) {
                 } else if (right.getTypeArguments().length() > 0 && right.getTypeArguments().get(0) instanceof Type.TypeVar) {
@@ -8537,7 +8570,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
 
             // FIXME - should this be checking for error types?
             if (that.init != null && that.init.type != null && !that.init.type.isErroneous() &&
-                    jmltypes.isJmlType(that.init.type) && !jmltypes.isJmlType(that.type)) {
+                    jmltypes.isJmlType(that.init.type) && !jmltypes.isJmlNumeric(that.init.type) && !jmltypes.isJmlType(that.type)) { // cf. visitAssign
                 //System.out.println(that.init.type + " TO " + that.type + " " + that.init + " " + that.init.getClass());
                 utils.error(that, "jml.message", "A JML primitive type may not be assigned or cast to a non-JML type");
             }
@@ -9144,25 +9177,9 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 return found; // FIXME - explain why this test for strings
             }
             if (types.isSameType(resultInfo.pt, found)) return found;
+            // Implicit conversions to \bigint and \real are checked by the check context, as in javac
+            // (assignment: JmlTypes.isAssignable; method arguments: isConvertible) (#1298)
 
-            // integral, BigInteger -> \bigint
-            var BIGINT = JmlPrimitiveTypes.bigintTypeKind.getType(context);
-            if (resultInfo.pt.tsym == BIGINT.tsym) {
-                if (jmltypes.isAnyIntegral(found)) return resultInfo.pt; // includes BigInteger
-                if (tree instanceof JCConditional cc) {
-                    if (jmltypes.isAnyIntegral(cc.truepart.type) && jmltypes.isAnyIntegral(cc.falsepart.type)) return resultInfo.pt;
-                }
-            }
-            
-            // numeric -> \real
-            var REAL = JmlPrimitiveTypes.realTypeKind.getType(context);
-            if (resultInfo.pt.tsym == REAL.tsym) {
-                if (jmltypes.isNumeric(jmltypes.unboxedTypeOrType(found))) return resultInfo.pt;
-                if (found.tsym == syms.bigIntegerType.tsym) return resultInfo.pt;
-                if (tree instanceof JCConditional cc) {
-                    if (jmltypes.isNumeric(cc.truepart.type) && jmltypes.isNumeric(cc.falsepart.type)) return resultInfo.pt;
-                }
-            }
             if (found.isParameterized() == resultInfo.pt.isParameterized()) {
             	if (found.tsym == resultInfo.pt.tsym) {
             		// There are cases where two parameterized types with type variable parameters appear equal

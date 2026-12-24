@@ -48,8 +48,9 @@ public abstract class real extends Number implements org.jmlspecs.lang.IJmlPrimi
     public static real of(short v) { return proto.from(v); } // FIXME - have matching problems if this method is not present (cf. racfiles.racreal)
     public static real of(byte v) { return proto.from(v); } // FIXME - have matching problems if this method is not present (cf. racfiles.racreal)
     public static real of(bigint v) { return proto.from(v); }
-    public static real of(java.math.BigInteger v) { return proto.from(v); }
-    public static real of(java.math.BigDecimal v) { return proto.from(v); }
+    // after RAC reports a null value, it continues with zero, as for a null Double (#1298)
+    public static real of(java.math.BigInteger v) { return proto.from(v == null ? java.math.BigInteger.ZERO : v); }
+    public static real of(java.math.BigDecimal v) { return proto.from(v == null ? java.math.BigDecimal.ZERO : v); }
     
     abstract protected real from(double v);
     abstract protected real from(long v);

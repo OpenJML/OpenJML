@@ -16200,7 +16200,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				utils.error(expr, "jml.message", "Could not find method " + methodName);
 				// ERROR - throw something
 			}
-			var decl = newTempDecl(expr, expr.type);
+			// The temporary may hold null (tested below), so it is nullable (#1298)
+			var nullable = new Attribute.TypeCompound(new Attribute.Compound(attr.nullableAnnotationSymbol.type, List.nil()), null);
+			var decl = newTempDecl(expr, expr.type.stripMetadata().annotatedType(List.of(nullable)));
 			decl.init = expr;
 			var declId = treeutils.makeIdent(expr, decl.sym);
             JCFieldAccess fa = M.at(expr).Select(declId, id);
@@ -16963,21 +16965,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             // TODO: Check mappings for trace and counterexample
             return;
         }
-        if (types.isSameType(that.type, REAL)) {  // FIXME - does this evaluate lhs twice?
-            JCExpression rhs1 = copy(lhs);
-            JCBinary bin = treeutils.makeBinary(that.pos, op, rhs1, rhs);
-            bin.operator = that.operator;
-            JCAssign e = treeutils.makeAssign(that.pos, lhs, bin);
-            e.type = that.type;
-            visitAssign(e);
-            // TODO: Check mappings for trace and counterexample
-            return;
-        }
-        if (that.type == BIGINT) {  // FIXME - does this evaluate lhs twice?
-            JCExpression rhs1 = copy(lhs);
-            JCBinary bin = treeutils.makeBinary(that.pos, op, rhs1, rhs);
-            bin.operator = that.operator;
-            JCAssign e = treeutils.makeAssign(that.pos, lhs, bin);
+        Type opType = that.operator.type.getParameterTypes().head;
+        boolean bigintShift = (op == JCTree.Tag.SL || op == JCTree.Tag.SR || op == JCTree.Tag.USR)
+                && jmltypes.jmlUnboxedTypeOrType(rhs.type).tsym == BIGINT.tsym;
+        if (jmltypes.isJmlNumeric(opType) || bigintShift) {  // FIXME - does this evaluate lhs twice?
+            // As in javac, t op= x is t = (T)(t op x), e.g. for i += g, b += 1 with a BigInteger b, i <<= g (#1298)
+            JCBinary bin = treeutils.makeBinary(that.pos, op, that.operator, copy(lhs), rhs);
+            bin.type = that.operator.type.getReturnType();
+            JCExpression val = types.isSameType(bin.type, that.type) ? bin : treeutils.makeTypeCast(that, that.type, bin);
+            JCAssign e = treeutils.makeAssign(that.pos, lhs, val);
             e.type = that.type;
             visitAssign(e);
             // TODO: Check mappings for trace and counterexample
@@ -17225,10 +17221,29 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	// FIXME - check boxing conversions for ++ --?
 
+	/** The operator of x += 1 or x -= 1 for x++ and the like; for a \bigint, \real, BigInteger or BigDecimal x, that
+	 * of the JML type (#1298) */
+	private OperatorSymbol incDecOperator(JCUnary that, JCTree.Tag tag, Type t) {
+		Type u = jmltypes.jmlUnboxedTypeOrType(that.type);
+		if (jmltypes.isJmlNumeric(u)) return JmlOperators.instance(context).resolveBinary(that, tag, u, u);
+		return treeutils.findUnaryOpSymbol(tag, t);
+	}
+
 	/** This translates Java unary operations: ++ -- ! ~ - + */
 	@Override
 	public void visitUnary(JCUnary that) {
 		JCTree.Tag tag = that.getTag();
+		if (!tag.isIncOrDecUnaryOp() && !types.isJmlType(that.arg.type)
+				&& jmltypes.isJmlNumeric(jmltypes.jmlUnboxedTypeOrType(that.arg.type))) {
+			// -B, ~B for a BigInteger B are -(\bigint)B, ~(\bigint)B (#1298)
+			Type u = jmltypes.jmlUnboxedTypeOrType(that.arg.type);
+			JCUnary un = M.at(that.pos).Unary(tag, M.at(that.arg.pos).TypeCast(u, that.arg).setType(u));
+			un.operator = that.operator;
+			un.type = that.type;
+			treeutils.copyEndPosition(un, that);
+			visitUnary(un);
+			return;
+		}
 		if (tag == JCTree.Tag.PREDEC || tag == JCTree.Tag.PREINC) {
 			JCAssignOp b = M.at(that.getStartPosition()).Assignop(
 					tag == JCTree.Tag.PREDEC ? JCTree.Tag.MINUS_ASG : JCTree.Tag.PLUS_ASG, that.getExpression(),
@@ -17236,7 +17251,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			treeutils.copyEndPosition(b, that);
 			b.setType(that.type);
 			Type t = that.type.getTag().ordinal() < TypeTag.INT.ordinal() ? syms.intType : unboxedType(that.type);
-			b.operator = treeutils.findUnaryOpSymbol(tag == JCTree.Tag.PREDEC ? JCTree.Tag.MINUS : JCTree.Tag.PLUS, t);
+			b.operator = incDecOperator(that, tag == JCTree.Tag.PREDEC ? JCTree.Tag.MINUS : JCTree.Tag.PLUS, t);
 			visitAssignopHelper(b, false);
 		} else if (tag == JCTree.Tag.POSTDEC || tag == JCTree.Tag.POSTINC) {
 			JCExpression arg = convertExpr(that.getExpression());
@@ -17248,7 +17263,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			TypeTag typetag = that.type.getTag();
 			Type t = (typetag == TypeTag.INT || typetag == TypeTag.BYTE || typetag == TypeTag.SHORT
 					|| typetag == TypeTag.CHAR) ? syms.intType : unboxedType(that.type);
-			b.operator = treeutils.findUnaryOpSymbol(tag == JCTree.Tag.POSTDEC ? JCTree.Tag.MINUS : JCTree.Tag.PLUS, t);
+			b.operator = incDecOperator(that, tag == JCTree.Tag.POSTDEC ? JCTree.Tag.MINUS : JCTree.Tag.PLUS, t);
 			visitAssignopHelper(b, true);
 			saveMapping(that.getExpression(), eresult);
 			result = eresult = id;
@@ -17594,7 +17609,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		    throw new JmlNotImplementedException(that, "bit operations on \\bigint values");
 		}
 
-        if (that.type.tsym == REAL.tsym || that.lhs.type.tsym == REAL.tsym || that.rhs.type.tsym == REAL.tsym) {
+        // the type of the operands, after promotion: e.g. \\bigint for B < i with a BigInteger B (#1298)
+        Type opArgType = that.getOperator() == null ? null : that.getOperator().type.getParameterTypes().head;
+        boolean realOp = opArgType != null && opArgType.tsym == REAL.tsym;
+        boolean bigintOp = opArgType != null && opArgType.tsym == BIGINT.tsym;
+        if (realOp || that.type.tsym == REAL.tsym || that.lhs.type.tsym == REAL.tsym || that.rhs.type.tsym == REAL.tsym) {
             JCExpression lhs = convertExpr(that.getLeftOperand());
             JCExpression rhs = convertExpr(that.getRightOperand());
             lhs = addImplicitConversion(lhs, REAL, lhs);
@@ -17608,7 +17627,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             }
             return;
         }
-        if (that.type.tsym == BIGINT.tsym || that.lhs.type.tsym == BIGINT.tsym || that.rhs.type.tsym == BIGINT.tsym) {
+        if (bigintOp || that.type.tsym == BIGINT.tsym || that.lhs.type.tsym == BIGINT.tsym || (!shift && that.rhs.type.tsym == BIGINT.tsym)) { // int << \bigint is an int (#1298)
             JCExpression lhs = convertExpr(that.getLeftOperand());
             JCExpression rhs = convertExpr(that.getRightOperand());
             lhs = addImplicitConversion(lhs, BIGINT, lhs);
@@ -17920,6 +17939,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			// The following is only valid for numeric types
 			if (lhsIsPrim && rhsIsPrim)
 				maxJmlType = treeutils.maxType(lhs.type, rhs.type);
+			if (shift) maxJmlType = that.type; // the type of the promoted lhs, e.g. for int << \bigint (#1298)
 
 			if (equality && maxJmlType == TYPE) {
 				if (rac)
@@ -18071,9 +18091,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					rhs = addImplicitConversion(rhs, t, rhs);
 				} else if (shift) {
 					Type tt = unboxedType(that.rhs.type);
-					if (!tt.equals(syms.longType))
-						tt = syms.intType;
-					rhs = addImplicitConversion(rhs, tt, rhs);
+					if (jmltypes.jmlUnboxedTypeOrType(that.rhs.type).tsym == BIGINT.tsym) {
+						// a shift uses only the low-order bits of its distance, so this narrowing has no range check (#1298)
+						rhs = addImplicitConversion(rhs, BIGINT, rhs); // unboxes a BigInteger
+						rhs = addConversion(rhs, syms.intType, rhs, false, false);
+					} else {
+						if (!tt.equals(syms.longType))
+							tt = syms.intType;
+						rhs = addImplicitConversion(rhs, tt, rhs);
+					}
 				} else {
 					rhs = addImplicitConversion(rhs, that.type, rhs);
 				}
@@ -18483,6 +18509,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 } else if (esc) {
                     eresult = castexpr;
                 }
+            } else if (types.isSameType(oldtype, BIGINT) && !newtype.isPrimitive() && !types.isJmlType(newtype)) {
+                // boxing a \bigint to a BigInteger, perhaps then widened, e.g. to Object (#1298); ESC uses the
+                // specification of bigValue
+                JCExpression e = makeMethodInvocation(pos, expr, names.fromString("bigValue"));
+                eresult = rac ? e : convertExpr(e);
             } else if (types.erasure(oldtype).tsym == types.SEQsym()) {
                 // In this and the following, the oldtype and newtype are not equal because typically the newtype is \seq<T>
                 // But we know there can be no needed conversions because these types do not participate in conversions
@@ -18534,12 +18565,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 }
             }
 
+        } else if (jmltypes.isJmlNumeric(newtype) && oldtype.isReference() && !types.isJmlType(oldtype)
+                && !jmltypes.isNumeric(jmltypes.jmlUnboxedTypeOrType(oldtype))) {
+            // e.g. (\bigint)anObject: a cast to BigInteger (or BigDecimal for \real), then unboxing, as (int)anObject (#1298)
+            Type box = newtype.tsym == BIGINT.tsym ? syms.bigIntegerType : syms.bigDecimalType;
+            eresult = addConversion(pos, newtype, addConversion(pos, box, expr, true, true), explicitCast, checkRange);
         } else if (types.isJmlType(newtype)) {
             // oldtype must be non-JML
             // Any conversions must be implemented using JMLTYPE.of() for the given JMLTYPE
             if (oldtype.isReference() && !types.isJmlType(oldtype)
-                    && ((types.isSameType(newtype, BIGINT) && jmltypes.isJavaIntegral(jmltypes.unboxedTypeOrType(oldtype))) 
-                     || (types.isSameType(newtype, REAL) && jmltypes.isNumeric(jmltypes.unboxedTypeOrType(oldtype))))) {
+                    && (types.isSameType(newtype, BIGINT) || types.isSameType(newtype, REAL))
+                    && jmltypes.isNumeric(jmltypes.unboxedTypeOrType(oldtype))) {
+                // (an explicit cast may also unbox a floating-point value to \bigint (#1298))
                     // FIXME - what if this is in JML where it cannot be a new statement
                 if (!isNonNullExplicit(expr.type)) addAssert(expr, Label.UNDEFINED_NULL_UNBOX, treeutils.makeNotNull(expr,expr));
                 expr = createUnboxingExpr(expr);
@@ -18552,18 +18589,47 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 }
                 treeutils.copyEndPosition(castexpr, expr);
             }
-            if ((oldtype == syms.floatType || oldtype == syms.doubleType) && newtype == REAL) {
-                String nm = (newtype == syms.doubleType ? "Double":"Float");
-                ClassSymbol cls = attr.createClass("java.lang." + nm);
-                JCIdent id = treeutils.makeIdent(expr.pos, names.fromString(nm), cls);
-                JCExpression e = treeutils.makeMethodInvocation(expr, id, "isFinite", expr);
-                // FIXME - enable this check when finiteness of double values is propagated more effectively
-                //addAssert(expr, Label.ARITHMETIC_CAST_RANGE, e); // FIXME - could be a clearer message - that is call out Infinty/Nan specifically
+            boolean fromFloating = expr.type.getTag() == TypeTag.FLOAT || expr.type.getTag() == TypeTag.DOUBLE;
+            if (fromFloating && (newtype.tsym == REAL.tsym || newtype.tsym == BIGINT.tsym)) {
+                // A NaN or infinite value has no \real (or \bigint) value (#1298): v == v & v != +INF & v != -INF.
+                // (Not -MAX <= v <= MAX: with --fpreal a finite value may exceed MAX, as there is no overflow.)
+                // RAC then converts 0 instead, so that the runtime library does not see the value.
+                Type ft = expr.type.getTag() == TypeTag.FLOAT ? syms.floatType : syms.doubleType;
+                Object pinf = ft == syms.floatType ? (Object)Float.POSITIVE_INFINITY : (Object)Double.POSITIVE_INFINITY;
+                Object ninf = ft == syms.floatType ? (Object)Float.NEGATIVE_INFINITY : (Object)Double.NEGATIVE_INFINITY;
+                JCExpression e = treeutils.makeAnd(pos,
+                        treeutils.makeBinary(pos, JCTree.Tag.EQ, expr, expr),
+                        treeutils.makeBinary(pos, JCTree.Tag.NE, expr, treeutils.makeLit(pos, ft, pinf)),
+                        treeutils.makeBinary(pos, JCTree.Tag.NE, expr, treeutils.makeLit(pos, ft, ninf)));
+                addAssert(pos, Label.UNDEFINED_NONFINITE, e);
+                if (rac) {
+                    expr = M.at(pos).Conditional(e, expr, treeutils.makeZeroEquivalentLit(pos, ft)).setType(ft);
+                }
             }
-            if (oldtype.tsym == syms.bigIntegerType.tsym) {
-                JCExpression ty = treeutils.makeType(pos.getPreferredPosition(), newtype);
-                JCExpression e = makeMethodInvocation(pos, ty, names.of, expr);
-                eresult = convertExpr(e);
+            if (oldtype.tsym == syms.bigIntegerType.tsym || oldtype.tsym == syms.bigDecimalType.tsym) {
+                // the JML analog of unboxing: BigInteger to \bigint (or \real), BigDecimal to \real (#1298)
+                if (!isNonNullExplicit(expr.type)) addAssert(expr, Label.UNDEFINED_NULL_UNBOX, treeutils.makeNotNull(expr,expr));
+                if (esc && oldtype.tsym == syms.bigDecimalType.tsym) {
+                    // BigDecimal's model field value, read here rather than in the specs of real.of(BigDecimal), so
+                    // that real.jml does not load BigDecimal's specs in every run
+                    specs.getAttrSpecs((ClassSymbol)oldtype.tsym);
+                    VarSymbol fsym = getField(oldtype, names.fromString("value"));
+                    if (fsym == null) {
+                        utils.error(expr, "jml.no.unboxing.field", oldtype, newtype, "value");
+                        eresult = treeutils.makeZeroEquivalentLit(pos, REAL);
+                    } else {
+                        JCExpression fa = M.at(expr).Select(expr, fsym).setType(REAL);
+                        eresult = newtype.tsym == REAL.tsym ? fa : addConversion(pos, newtype, fa, explicitCast, checkRange);
+                    }
+                } else {
+                    JCExpression ty = treeutils.makeType(pos.getPreferredPosition(), newtype);
+                    JCExpression e = makeMethodInvocation(pos, ty, names.of, expr);
+                    eresult = convertExpr(e);
+                }
+            } else if (rac && fromFloating && newtype.tsym == BIGINT.tsym) {
+                // float/double to \bigint: through \real, which truncates toward zero as Java does
+                JCExpression ty = treeutils.makeType(pos.getPreferredPosition(), REAL);
+                eresult = makeMethodInvocation(pos, makeMethodInvocation(pos, ty, names.of, expr), names.fromString("bigintValue"));
             } else if (rac) {
                 //System.out.println("CONVERTING-RAC " + oldtype + " " + newtype + " " + expr);
                 JCExpression ty = treeutils.makeType(pos.getPreferredPosition(), newtype);

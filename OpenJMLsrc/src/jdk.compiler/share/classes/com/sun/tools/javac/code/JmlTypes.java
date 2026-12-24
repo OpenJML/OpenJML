@@ -147,8 +147,8 @@ public class JmlTypes extends Types {
     }
     
     /** Overrides Types.isAssignable with functionality for JML primitive types. */
-    // is a t assignable to a variable of s, that is, is t implicitly convertible to s
-    // FIXME - not sure when this is called
+    // As in javac, assignment conversion is loose invocation conversion (isConvertible) plus the narrowing of
+    // constants, so the JML conversions are stated only in isConvertible and isSubtypeUnchecked (#1298)
     @Override
     public boolean isAssignable(Type t, Type s, Warner warn) {
         //if (isJmlType(s) || isJmlType(t)) System.out.println("ISASSIGNABLE " + t + " " + s);
@@ -156,12 +156,6 @@ public class JmlTypes extends Types {
         // Only for JML types: during inference isSameType adds equality bounds to inference variables,
         // where javac's isAssignable adds only subtype bounds (#784)
         if ((isJmlType(s) || isJmlType(t)) && isSameType(s,t)) return true;
-        if (s.tsym == BIGINTsym) {
-            return isJavaIntegral(t) || t.tsym == syms.bigIntegerType.tsym;
-        }
-        if (s.tsym == REALsym) {
-            return isNumeric(t) || t.tsym == syms.bigIntegerType.tsym;
-        }
         // FIXME - should get rid of the following - not sure why it is here
         if ((s instanceof JmlListType) != (t instanceof JmlListType)) return false;
         if ((s instanceof JmlListType) && (t instanceof JmlListType)) {
@@ -174,6 +168,53 @@ public class JmlTypes extends Types {
         }
         
         return super.isAssignable(t, s, warn);
+    }
+    
+    /** True for \\bigint and \\real, the JML numeric types. */
+    // Uses the fields: it is called from isSubtype, also before the JML types are initialized
+    public boolean isJmlNumeric(Type t) {
+        return BIGINTsym != null && (t.tsym == BIGINTsym || t.tsym == REALsym);
+    }
+    
+    /** True if t is a Java floating-point type, primitive or boxed. */
+    public boolean isAnyFloating(Type t) {
+        var tag = unboxedTypeOrType(t).getTag();
+        return tag == TypeTag.FLOAT || tag == TypeTag.DOUBLE;
+    }
+    
+    /** The JML analog of unboxing: a wrapper type unboxes to its primitive type, java.math.BigInteger to \\bigint
+     * and java.math.BigDecimal to \\real (#1298); any other type is returned unchanged. */
+    public Type jmlUnboxedTypeOrType(Type t) {
+        if (t.tsym == syms.bigIntegerType.tsym) return BIGINTsym().type;
+        if (t.tsym == syms.bigDecimalType.tsym) return REALsym().type;
+        return unboxedTypeOrType(t);
+    }
+
+    /** The JML analog of boxing: \\bigint boxes to java.math.BigInteger; \\real has no boxed type (#1298). */
+    public /*@ nullable */ Type jmlBoxedType(Type t) {
+        return t.tsym == BIGINTsym() ? syms.bigIntegerType : null;
+    }
+    
+    /** True if the JML numeric type s is a widening of t, the analog of primitive subtyping in javac:
+     * integral types widen to \\bigint, and numeric types and \\bigint widen to \\real (#1298). */
+    private boolean jmlWidens(Type t, Type s) {
+        if (BIGINTsym == null) return false;
+        if (s.tsym == BIGINTsym) return t.tsym == BIGINTsym || (t.isPrimitive() && isJavaIntegral(t));
+        if (s.tsym == REALsym) return isJmlNumeric(t) || (t.isPrimitive() && isNumeric(t));
+        return false;
+    }
+    
+    /** The type to which binary numeric promotion brings two operands, at least one of them \\bigint or \\real:
+     * each is unboxed, then the result is \\real if either is \\real or floating-point, else \\bigint.
+     * Returns null if either operand is not numeric (#1298). */
+    public Type jmlBinaryPromotion(Type t, Type s) {
+        Type tu = jmlUnboxedTypeOrType(t);
+        Type su = jmlUnboxedTypeOrType(s);
+        if (!isJmlNumeric(tu) && !isJmlNumeric(su)) return null;
+        if (!(isJmlNumeric(tu) || (tu.isPrimitive() && isNumeric(tu)))) return null;
+        if (!(isJmlNumeric(su) || (su.isPrimitive() && isNumeric(su)))) return null;
+        if (tu.tsym == REALsym() || su.tsym == REALsym() || isAnyFloating(tu) || isAnyFloating(su)) return REALsym().type;
+        return BIGINTsym().type;
     }
     
     /** True if t is a primitive Java numeric type, \\bigint or \\real; not boxed types (cf. isAnyNumeric). */
@@ -249,31 +290,27 @@ public class JmlTypes extends Types {
     }
     
     /** Overrides Types.isConvertible with functionality for JML primitive types. */
-    // FIXME - not sure when this is called
-    // Called at least to check whether an actual argument of a method call can be converted to a formal argument
+    // As in javac, loose invocation conversion: strict conversion (isSubtypeUnchecked), or unboxing followed by
+    // widening; JML values are never boxed. java.math.BigInteger unboxes to \\bigint (#1298).
+    // Also:  String, char -> \\string
     @Override
     public boolean isConvertible(Type t, Type s, Warner warn) {
-        // For JML primitive types, these implicit conversions are allowed.
-        //  t -> t
-        //  integral -> \\bigint
-        //  numeric -> \\real
-        //  \\bigint -> \\real
-        //  String -> \string
         if (isJmlType(s) || isJmlType(t)) {
-            if (isSameType(t,s)) return true;
-             if (t.getTag() == TypeTag.BOT) return false;
+            if (t.hasTag(TypeTag.ERROR)) return true;
+            if (t.getTag() == TypeTag.BOT) return false;
             
             //System.out.println("ISCONVERTIBLE " + t + " " + s);
+            if (isSubtypeUnchecked(t, s, warn)) return true;
             if (t.tsym == s.tsym) {
                 if (t.getTypeArguments().nonEmpty()) return isSameType(t,s);
                 return true;
             }
-            if (s.tsym == BIGINTsym) {
-                return isJavaIntegral(t) || t.tsym == syms.bigIntegerType.tsym;
+            if (isJmlNumeric(s)) {
+                Type u = jmlUnboxedTypeOrType(t);
+                return u != t && isSubtypeUnchecked(u, s, warn);
             }
-            if (s.tsym == REALsym) {
-                return isNumeric(t);
-            }
+            Type box = jmlBoxedType(t);
+            if (box != null && !isJmlType(s)) return isSubtype(box, s); // boxing, then widening (#1298)
             if (s.tsym == STRINGsym) {
                 if (t.tsym == syms.stringType.tsym) return true;
                 if (t.tsym == syms.charType.tsym) return true;
@@ -284,13 +321,28 @@ public class JmlTypes extends Types {
         return super.isConvertible(t, s, warn);
     }
     
+    /** Overrides Types.isSubtype with functionality for JML primitive types. */
+    // As javac treats primitive widening as primitive subtyping, integral types are subtypes of \\bigint, and
+    // numeric types and \\bigint of \\real; an array of JML numeric elements, like one of primitive elements,
+    // is a subtype only of an array of the same element type (#1298)
+    @Override
+    public boolean isSubtype(Type t, Type s, boolean capture) {
+        if (isJmlNumeric(s) && (t.isPrimitive() || isJmlNumeric(t))) return jmlWidens(t, s);
+        if (t instanceof Type.ArrayType && s instanceof Type.ArrayType && isJmlNumeric(elemtype(t))) {
+            return isSameType(elemtype(t), elemtype(s));
+        }
+        return super.isSubtype(t, s, capture);
+    }
+    
     /** Overrides Types.isSubtypeUnchecked with functionality for JML primitive types. */
-    // This call affects whether actuals match formals (perhaps among other things).
-    // JML Primitive types are not considered subtypes of anything but themselves, not even of Object.
-    // Permitted implicit conversions are implemented in isConvertible().
+    // This call affects whether actuals match formals in the strict phase of method resolution.
+    // JML primitive types are subtypes only of themselves and of their widenings (cf. isSubtype), not even of Object.
     @Override
     public boolean isSubtypeUnchecked(Type t, Type s, Warner warn) {
-        if (isJmlType(s) || isJmlType(t)) return isSameType(t, s);  // FIXME - should this use the Warner?
+        if (isJmlType(s) || isJmlType(t)) return isSameType(t, s) || jmlWidens(t, s);  // FIXME - should this use the Warner?
+        if (t instanceof Type.ArrayType && s instanceof Type.ArrayType && isJmlNumeric(elemtype(t))) {
+            return isSameType(elemtype(t), elemtype(s));
+        }
         return super.isSubtypeUnchecked(t, s, warn);
     }
             
@@ -363,24 +415,23 @@ public class JmlTypes extends Types {
     // FIXME - not sure when this is called, e.g. compared to isConvertible
     @Override
     public boolean isCastable(Type t, Type s, Warner warn) {
+        if (isJmlNumeric(s) || isJmlNumeric(t)) {
+            if (isConvertible(t,s)) return true;
+            // Explicit numeric conversions (#1298), as javac's casting context: beyond the conversions above, a
+            // narrowing between numeric primitive types, \\bigint and \\real, and a narrowing reference conversion
+            // then unboxing. As in javac, a boxed value is not unboxed and then narrowed (e.g. (\\bigint)aDouble, cf.
+            // (long)aDouble), nor is a value narrowed and then boxed (e.g. (Integer)g, cf. (Integer)aLong).
+            if (isJmlNumeric(s)) {
+                if (isJmlNumeric(t) || (t.isPrimitive() && isNumeric(t))) return true;
+                // a narrowing reference conversion to the type that unboxes to s, then unboxing, as (int)anObject
+                Type box = s.tsym == BIGINTsym() ? syms.bigIntegerType : syms.bigDecimalType;
+                return !t.isPrimitive() && t.getTag() != TypeTag.BOT && !isJmlType(t) && isCastable(t, box, warn);
+            }
+            return s.isPrimitive() && isNumeric(s);
+        }
         if (isJmlType(s) || isJmlType(t)) {
             if (isConvertible(t,s)) return true;
             if (t.tsym == s.tsym) return false;
-            // allow explicit cast (that are not already allowed implicitly)
-            var BIGINT = BIGINTsym;
-            var REAL = REALsym;
-            if (s.tsym == BIGINT) {
-                return isJavaIntegral(t) || t.tsym == REAL;
-            }
-            if (s.tsym == REAL) {
-                return isNumeric(t);
-            }
-            if (t.tsym == BIGINT) {
-                return isJavaIntegral(s);
-            }
-            if (t.tsym == REAL) {
-                return isNumeric(s);
-            }
         }
         return super.isCastable(t, s, warn);
     }

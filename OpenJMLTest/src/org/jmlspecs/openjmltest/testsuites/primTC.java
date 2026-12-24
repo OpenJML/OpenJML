@@ -9,6 +9,9 @@ public class primTC extends TCBase {
 
     // bigint tests
 
+    // Conversions and operators of \bigint and \real (and BigInteger, BigDecimal) are tested in
+    // test/gitbug1298assign, gitbug1298args, gitbug1298casts, gitbug1298ops and gitbug1298compound (#1298)
+
     @Test public void jmlbigint() {
         helpTCText(null, 
             """
@@ -21,40 +24,14 @@ public class primTC extends TCBase {
                 //@ set b = b.multiply(true);
                 //@ set b = b.divide(true);
                 //@ set b = b.mod(true);
-                //@ check (b+true) == \\bigint.zero; // Line 10
-                //@ check (b-true) == \\bigint.zero;
-                //@ check (b*true) == \\bigint.zero;
-                //@ check (b/true) == \\bigint.zero;
-                //@ check (b%true) == \\bigint.zero;
-                //@ check b.and("s") == \\bigint.zero;
+                //@ check b.and("s") == \\bigint.zero; // Line 10
                 //@ check b.or("s") == \\bigint.zero;
                 //@ check b.xor("s") == \\bigint.zero;
                 //@ check b.shiftLeft("s") == \\bigint.zero;
                 //@ check b.shiftRight("s") == \\bigint.zero;
-                //@ check b.equals("s"); // Line 20
+                //@ check b.equals("s"); // Line 15
                 //@ check b.compareTo("s") == 0;
-                //@ ghost \\bigint br = (\\real)0;
-                //@ set br = (\\bigint)\\real.empty(); // OK
-                //@ check b == true;
-                //@ check b != true;
-                //@ check b <= true;
-                //@ check b >= true;
-                //@ check true < b;
-                //@ check true > b;
-              }
-              void test2 () {
-                //@ ghost \\bigint a = 0;
-                //@ ghost \\real r = 0;
-                //@ ghost float k = a; // ERROR
-                //@ ghost double d = a; // ERROR
-                //@ set k = (float)a; // ERROR
-                //@ set d = (double)a; // ERROR
-                //@ set a = r; // ERROR
-                //@ ghost int j = a; // ERROR
-                //@ set j = (int)a; // OK
-                //@ check a != null; // ERROR
-                //@ check a.compareTo(null) == 0; // ERROR
-                //@ set a = (\\bigint)null; // ERROR
+                //@ check b.compareTo(null) == 0; // ERROR
               }
             }
             """
@@ -80,46 +57,23 @@ public class primTC extends TCBase {
             ,"/TEST.java:7: error: incompatible types: boolean cannot be converted to \\bigint",28
             ,"/TEST.java:8: error: incompatible types: boolean cannot be converted to \\bigint",26
             ,"/TEST.java:9: error: incompatible types: boolean cannot be converted to \\bigint",23
-            ,"/TEST.java:10: error: No allowed implicit conversion permits this operation on JML types: \\bigint + boolean", 17
-            ,"/TEST.java:11: error: No allowed implicit conversion permits this operation on JML types: \\bigint - boolean", 17
-            ,"/TEST.java:12: error: No allowed implicit conversion permits this operation on JML types: \\bigint * boolean", 17
-            ,"/TEST.java:13: error: No allowed implicit conversion permits this operation on JML types: \\bigint / boolean", 17
-            ,"/TEST.java:14: error: No allowed implicit conversion permits this operation on JML types: \\bigint % boolean", 17
-            ,"/TEST.java:15: error: incompatible types: java.lang.String cannot be converted to \\bigint",21
-            ,"/TEST.java:16: error: incompatible types: java.lang.String cannot be converted to \\bigint",20
-            ,"/TEST.java:17: error: incompatible types: java.lang.String cannot be converted to \\bigint",21
+            ,"/TEST.java:10: error: incompatible types: java.lang.String cannot be converted to \\bigint",21
+            ,"/TEST.java:11: error: incompatible types: java.lang.String cannot be converted to \\bigint",20
+            ,"/TEST.java:12: error: incompatible types: java.lang.String cannot be converted to \\bigint",21
             ,"""
-             /TEST.java:18: error: no suitable method found for shiftLeft(java.lang.String)
+             /TEST.java:13: error: no suitable method found for shiftLeft(java.lang.String)
                  method org.jmlspecs.lang.internal.bigint.shiftLeft(\\bigint) is not applicable
                    (argument mismatch; java.lang.String cannot be converted to \\bigint)
                  method org.jmlspecs.lang.internal.bigint.shiftLeft(int) is not applicable
                    (argument mismatch; java.lang.String cannot be converted to int)""", 16
             ,"""
-             /TEST.java:19: error: no suitable method found for shiftRight(java.lang.String)
+             /TEST.java:14: error: no suitable method found for shiftRight(java.lang.String)
                  method org.jmlspecs.lang.internal.bigint.shiftRight(\\bigint) is not applicable
                    (argument mismatch; java.lang.String cannot be converted to \\bigint)
                  method org.jmlspecs.lang.internal.bigint.shiftRight(int) is not applicable
                    (argument mismatch; java.lang.String cannot be converted to int)""", 16
-            ,"/TEST.java:21: error: incompatible types: java.lang.String cannot be converted to \\bigint",27
-            ,"/TEST.java:22: error: incompatible types: \\real cannot be converted to \\bigint",28
-            ,"/TEST.java:24: error: No allowed implicit conversion permits this operation on JML types: \\bigint == boolean", 17
-            ,"/TEST.java:25: error: No allowed implicit conversion permits this operation on JML types: \\bigint != boolean", 17
-            ,"/TEST.java:26: error: No allowed implicit conversion permits this operation on JML types: \\bigint <= boolean", 17
-            ,"/TEST.java:27: error: No allowed implicit conversion permits this operation on JML types: \\bigint >= boolean", 17
-            ,"/TEST.java:28: error: No allowed implicit conversion permits this operation on JML types: boolean < \\bigint", 20
-            ,"/TEST.java:29: error: No allowed implicit conversion permits this operation on JML types: boolean > \\bigint", 20
-
-            ,"/TEST.java:34: error: incompatible types: \\bigint cannot be converted to float", 25
-            ,"/TEST.java:35: error: incompatible types: \\bigint cannot be converted to double", 26
-            ,"/TEST.java:36: error: A \\bigint may not be cast to a float", 24
-            ,"/TEST.java:37: error: A \\bigint may not be cast to a double", 25
-            ,"/TEST.java:38: error: incompatible types: \\real cannot be converted to \\bigint", 17
-            ,"/TEST.java:39: error: incompatible types: \\bigint cannot be converted to int", 23
-            ,"/TEST.java:41: error: JML primitive types may not be compared to null", 17
-            ,"/TEST.java:41: error: No allowed implicit conversion permits this operation on JML types: \\bigint != <nulltype>", 17
-            ,"/TEST.java:42: error: incompatible types: <nulltype> cannot be converted to \\bigint", 27
-            ,"/TEST.java:43: error: A <nulltype> may not be cast to a \\bigint", 26
-
+            ,"/TEST.java:16: error: incompatible types: java.lang.String cannot be converted to \\bigint",27
+            ,"/TEST.java:17: error: incompatible types: <nulltype> cannot be converted to \\bigint", 27
         );
     }
 
@@ -142,23 +96,6 @@ public class primTC extends TCBase {
 
     // real tests
 
-    // Implicit conversions to \\real of method arguments (Types.isConvertible)
-    @Test public void jmlrealArgConversion() {
-        helpTCText(null,
-            """
-            class A {
-              //@ model pure static boolean r(\\real x) { return true; }
-              public void test1(int i, double d) {
-                //@ ghost \\bigint b = 7;
-                //@ check r(b) && r(i) && r(d);
-                //@ check r(true);
-              }
-            }
-            """
-            ,"/TEST.java:6: error: incompatible types: boolean cannot be converted to \\real", 17
-        );
-    }
-
     @Test public void jmlreal() {
         helpTCText(null, 
                 """
@@ -171,19 +108,8 @@ public class primTC extends TCBase {
                     //@ set b = b.multiply(true);
                     //@ set b = b.divide(true);
                     //@ set b = b.mod(true);
-                    //@ check (b+true) == (\\real)0; // Line 10
-                    //@ check (b-true) == (\\real)0;
-                    //@ check (b*true) == (\\real)0;
-                    //@ check (b/true) == (\\real)0;
-                    //@ check (b%true) == (\\real)0;
-                    //@ check b.equals("s"); // Line 15
+                    //@ check b.equals("s"); // Line 10
                     //@ check b.compareTo("s") == 0;
-                    //@ check b == true;
-                    //@ check b != true;
-                    //@ check b <= true;
-                    //@ check b >= true;
-                    //@ check true < b;
-                    //@ check true > b;
                   }
                 }
                 """
@@ -215,18 +141,7 @@ public class primTC extends TCBase {
                 ,"/TEST.java:7: error: incompatible types: boolean cannot be converted to \\real",28
                 ,"/TEST.java:8: error: incompatible types: boolean cannot be converted to \\real",26
                 ,"/TEST.java:9: error: incompatible types: boolean cannot be converted to \\real",23
-                ,"/TEST.java:10: error: No allowed implicit conversion permits this operation on JML types: \\real + boolean", 17
-                ,"/TEST.java:11: error: No allowed implicit conversion permits this operation on JML types: \\real - boolean", 17
-                ,"/TEST.java:12: error: No allowed implicit conversion permits this operation on JML types: \\real * boolean", 17
-                ,"/TEST.java:13: error: No allowed implicit conversion permits this operation on JML types: \\real / boolean", 17
-                ,"/TEST.java:14: error: No allowed implicit conversion permits this operation on JML types: \\real % boolean", 17
-                ,"/TEST.java:16: error: incompatible types: java.lang.String cannot be converted to \\real",27
-                ,"/TEST.java:17: error: No allowed implicit conversion permits this operation on JML types: \\real == boolean", 17
-                ,"/TEST.java:18: error: No allowed implicit conversion permits this operation on JML types: \\real != boolean", 17
-                ,"/TEST.java:19: error: No allowed implicit conversion permits this operation on JML types: \\real <= boolean", 17
-                ,"/TEST.java:20: error: No allowed implicit conversion permits this operation on JML types: \\real >= boolean", 17
-                ,"/TEST.java:21: error: No allowed implicit conversion permits this operation on JML types: boolean < \\real", 20
-                ,"/TEST.java:22: error: No allowed implicit conversion permits this operation on JML types: boolean > \\real", 20
+                ,"/TEST.java:11: error: incompatible types: java.lang.String cannot be converted to \\real",27
         );
     }
 

@@ -3224,6 +3224,7 @@ public class SMTTranslator extends JmlTreeScanner {
                         // float/double to \real -- OK
                     } else if (tree.type.tsym == BIGINT) {
                         // float/double to \bigint
+                        addReal(); // toward_zero is defined when reals are used (#1298)
                         result = F.fcn(F.symbol("toward_zero"), result);
                     } else {
                         // FIXME - error
