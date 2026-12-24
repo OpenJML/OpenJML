@@ -72,11 +72,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-NoSuchAlgorithmException
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-NoSuchAlgorithmException/TestNoSuchAlgorithmException.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check !(thrown & e0.getCause() == c);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-NoSuchAlgorithmException/TestNoSuchAlgorithmException.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check e1.getCause() != null;
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-NoSuchAlgorithmException/TestNoSuchAlgorithmException.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e1.getMessage() != null;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-NoSuchAlgorithmException/TestNoSuchAlgorithmException.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+        //@ check e1.getCause() != null;
             ^
 Completed proof of TestNoSuchAlgorithmException.wrong_construct_Throwable() with prover !!!! - with warnings
 Completed proving methods in TestNoSuchAlgorithmException

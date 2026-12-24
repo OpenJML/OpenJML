@@ -9,13 +9,13 @@ import com.sun.tools.javac.util.List;
 
 public class StoreRefGroup {
 
-    public enum Kind { NOTHING, EVERYTHING, STATIC_FIELD, INSTANCE_FIELD, ARRAY_ELEMENTS, EXPRESSION, LOCAL };
+    public enum Kind { NOTHING, EVERYTHING, STATIC_FIELD, INSTANCE_FIELD, ARRAY_ELEMENTS, ELEMENT_FIELDS, EXPRESSION, LOCAL };
     
     public static class Item {
         public Kind kind;
         public JCExpression expression; // for EXPRESSION
-        public JCExpression receiver; // for INSTANCE_FIELD or ARRAY_ELEMENTS (null: an array not identified)
-        public Symbol.VarSymbol field; // STATIC_FIELD, INSTANCE_FIELD, LOCAL
+        public JCExpression receiver; // for INSTANCE_FIELD or ARRAY_ELEMENTS (null: an array not identified); the collection for ELEMENT_FIELDS
+        public Symbol.VarSymbol field; // STATIC_FIELD, INSTANCE_FIELD, ELEMENT_FIELDS, LOCAL
         public JmlRange range;  // ARRAY_ELEMENTS
         
         public Item(Kind kind) { this.kind = kind; }
@@ -24,6 +24,8 @@ public class StoreRefGroup {
         // a null array a stands for arrays not identified (multi-dimensional ranges, #1320)
         public Item(JCExpression a, JmlRange range) { this(Kind.ARRAY_ELEMENTS); this.receiver = a; this.range = range; }
         public Item(JCExpression e) { this(Kind.EXPRESSION); this.expression = e; }
+        /** The field 'field' of every element of the collection coll (#1254) */
+        public static Item elements(JCExpression coll, Symbol.VarSymbol field) { var i = new Item(Kind.ELEMENT_FIELDS); i.receiver = coll; i.field = field; return i; }
         
         public String toString() {
             return switch (this.kind) {
@@ -33,6 +35,7 @@ public class StoreRefGroup {
                 case STATIC_FIELD -> field.owner + "." + field;
                 case INSTANCE_FIELD -> receiver + "." + field;
                 case ARRAY_ELEMENTS -> (receiver == null ? "?" : receiver) + "[" + range + "]";
+                case ELEMENT_FIELDS -> receiver + "[*]." + field;
                 case EXPRESSION -> expression.toString();
             };
         }

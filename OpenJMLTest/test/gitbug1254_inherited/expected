@@ -1,0 +1,38 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Elem
+Starting proof of TestJava.Elem.Elem() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Elem.Elem() with prover !!!! - no warnings
+Starting proof of TestJava.Elem.set(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Elem.set(int) with prover !!!! - no warnings
+Starting proof of TestJava.Elem.isEqualTo(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.Elem.isEqualTo(@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in TestJava.Elem
+Proving methods in TestJava.Box
+Starting proof of TestJava.Box.Box(TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Box.Box(TestJava.Elem) with prover !!!! - no warnings
+Starting proof of TestJava.Box.isEqualTo(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.Box.isEqualTo(@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in TestJava.Box
+Starting proof of TestJava.elementChanged(TestJava.Box,TestJava.Box) with prover !!!!
+test/gitbug1254_inherited/TestJava.java:34: verify: The prover cannot establish an assertion (Assert) in method elementChanged
+        //@ check false; // ERROR: the state must not be contradictory
+            ^
+Completed proof of TestJava.elementChanged(TestJava.Box,TestJava.Box) with prover !!!! - with warnings
+Starting proof of TestJava.elementChangedResult(TestJava.Box,TestJava.Box) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.elementChangedResult(TestJava.Box,TestJava.Box) with prover !!!! - no warnings
+Completed proving methods in TestJava
+1 verification failure

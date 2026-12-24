@@ -1,0 +1,11 @@
+Proving methods in TestComparator
+Starting proof of TestComparator.nulls(java.util.@NonNull Comparator<Integer>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestComparator.nulls(java.util.@NonNull Comparator<Integer>) with prover !!!! - no warnings
+Starting proof of TestComparator.wrong_nulls(java.util.@NonNull Comparator<Integer>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Comparator/TestComparator.java:20: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+        //@ check !(r == cmp.compare(null, null));
+            ^
+Completed proof of TestComparator.wrong_nulls(java.util.@NonNull Comparator<Integer>) with prover !!!! - with warnings
+Completed proving methods in TestComparator
+1 verification failure

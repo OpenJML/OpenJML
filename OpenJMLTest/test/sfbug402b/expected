@@ -1,18 +1,8 @@
 Proving methods in ListSeq
 Starting proof of ListSeq.ListSeq(E @NonNull []) with prover !!!!
-test/sfbug402b/ListSeq.java:28: verify: The prover cannot establish an assertion (Assignable: test/sfbug402b/ListSeq.java:27:) in method ListSeq: values
-            list.add(element);
-                    ^
-test/sfbug402b/ListSeq.java:27: verify: Associated declaration: test/sfbug402b/ListSeq.java:28:
-        for (E element : elements) {
-        ^
-test/sfbug402b/ListSeq.java:28: verify: The prover cannot establish an assertion (Assignable: test/sfbug402b/ListSeq.java:27:) in method ListSeq: values
-            list.add(element);
-                    ^
-test/sfbug402b/ListSeq.java:27: verify: Associated declaration: test/sfbug402b/ListSeq.java:28:
-        for (E element : elements) {
-        ^
-Completed proof of ListSeq.ListSeq(E @NonNull []) with prover !!!! - with warnings
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of ListSeq.ListSeq(E @NonNull []) with prover !!!! - no warnings
 Starting proof of ListSeq.forth() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
@@ -51,4 +41,3 @@ Starting proof of Seq.pastEnd() with prover !!!!
 Feasibility check - end of preconditions : OK
 Completed proof of Seq.pastEnd() with prover !!!! - no warnings
 Completed proving methods in Seq
-4 verification failures

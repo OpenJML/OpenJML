@@ -1,3 +1,4 @@
+import org.jmlspecs.annotation.Nullable;
 import java.util.HashSet;
 
 public class TestHashSet {
@@ -6,6 +7,8 @@ public class TestHashSet {
 	public static void main(String... args) {
 		esc(10);
 		wrong_esc(10);
+		nulls();
+		wrong_nulls();
 	}
 	
 	public static void esc(int i) {
@@ -87,4 +90,29 @@ public class TestHashSet {
 
 	// anything inherited from Collection, Iterable,  Cloneable, Serializable, 
 }
+
+    // A collection whose type argument is @Nullable holds null (#1340)
+    public static void nulls() {
+        HashSet<@Nullable Integer> a = new HashSet<@Nullable Integer>();
+        boolean b = a.add(null);
+        //@ check b;
+        //@ check a.size() == 1;
+        b = a.contains(null);
+        //@ check b;
+        b = a.remove(null);
+        //@ check b;
+        //@ check a.size() == 0;
+    }
+
+    public static void wrong_nulls() {
+        HashSet<@Nullable Integer> a = new HashSet<@Nullable Integer>();
+        boolean b = a.add(null);
+        //@ check !(b);
+        //@ check !(a.size() == 1);
+        b = a.contains(null);
+        //@ check !(b);
+        b = a.remove(null);
+        //@ check !(b);
+        //@ check !(a.size() == 0);
+    }
 }

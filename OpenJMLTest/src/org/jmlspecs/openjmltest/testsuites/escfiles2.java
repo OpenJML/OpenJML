@@ -409,7 +409,7 @@ public class escfiles2 extends EscBaseFiles {
     }
     
     // forth()'s spec (<==>) calls pos() where its precondition fails: the failure is intended; the test checks
-    // where it is reported. The other failures are an OpenJML gap: inferred loop frame (#1293)
+    // where it is reported.
     @Test public void sfbug402() {
         helpEscSimple();
     }
@@ -421,8 +421,7 @@ public class escfiles2 extends EscBaseFiles {
         helpEscSimple();
     }
     
-    // The working version of sfbug402 (==> in forth(), pure methods): it should verify (#1348). Its failures are an
-    // OpenJML gap: inferred loop frame (#1293)
+    // The working version of sfbug402 (==> in forth(), pure methods): it verifies (#1348)
     @Test public void sfbug402b() {
         helpEscSimple();
     }

@@ -1,0 +1,49 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Elem
+Starting proof of TestJava.Elem.Elem() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Elem.Elem() with prover !!!! - no warnings
+Starting proof of TestJava.Elem.set(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Elem.set(int) with prover !!!! - no warnings
+Starting proof of TestJava.Elem.isEqualTo(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.Elem.isEqualTo(@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in TestJava.Elem
+Proving methods in TestJava.Box
+Starting proof of TestJava.Box.Box(TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Box.Box(TestJava.Elem) with prover !!!! - no warnings
+Starting proof of TestJava.Box.writeOther(TestJava.Box) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Box.writeOther(TestJava.Box) with prover !!!! - no warnings
+Starting proof of TestJava.Box.writeThis(TestJava.Box) with prover !!!!
+test/gitbug1254/TestJava.java:31: verify: The prover cannot establish an assertion (Assignable: test/gitbug1254/TestJava.java:30:) in method writeThis: e.k
+        public void writeThis(Box other) { e.k = 3; } // ERROR: this.e.k is not in other.equalityState
+                                               ^
+test/gitbug1254/TestJava.java:30: verify: Associated declaration: test/gitbug1254/TestJava.java:31:
+        //@   assignable other.equalityState;
+              ^
+Completed proof of TestJava.Box.writeThis(TestJava.Box) with prover !!!! - with warnings
+Starting proof of TestJava.Box.isEqualTo(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.Box.isEqualTo(@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in TestJava.Box
+Starting proof of TestJava.otherChanged(TestJava.Box,TestJava.Box,TestJava.Elem) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.otherChanged(TestJava.Box,TestJava.Box,TestJava.Elem) with prover !!!! - no warnings
+Starting proof of TestJava.writeParam(TestJava.Box) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.writeParam(TestJava.Box) with prover !!!! - no warnings
+Completed proving methods in TestJava
+2 verification failures
