@@ -1,0 +1,70 @@
+Proving methods in SwitchJoin
+Starting proof of SwitchJoin.SwitchJoin() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of SwitchJoin.SwitchJoin() with prover !!!! - no warnings
+Starting proof of SwitchJoin.p() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of SwitchJoin.p() with prover !!!! - no warnings
+Starting proof of SwitchJoin.colon(int) with prover !!!!
+test/gitbug1384/SwitchJoin.java:21: verify: The prover cannot establish an assertion (Assert) in method colon
+        //@ assert a == b; // ERROR: false when k == 1
+            ^
+Completed proof of SwitchJoin.colon(int) with prover !!!! - with warnings
+Starting proof of SwitchJoin.colonOK(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of SwitchJoin.colonOK(int) with prover !!!! - no warnings
+Starting proof of SwitchJoin.arrow(int) with prover !!!!
+test/gitbug1384/SwitchJoin.java:44: verify: The prover cannot establish an assertion (Assert) in method arrow
+        //@ assert a == b; // ERROR: false when k == 1
+            ^
+Completed proof of SwitchJoin.arrow(int) with prover !!!! - with warnings
+Starting proof of SwitchJoin.expression(int) with prover !!!!
+test/gitbug1384/SwitchJoin.java:55: verify: The prover cannot establish an assertion (Assert) in method expression
+        //@ assert a == b; // ERROR: false when k == 1
+            ^
+Completed proof of SwitchJoin.expression(int) with prover !!!! - with warnings
+Starting proof of SwitchJoin.fallThrough(int) with prover !!!!
+test/gitbug1384/SwitchJoin.java:67: verify: The prover cannot establish an assertion (Assert) in method fallThrough
+        //@ assert a == b; // ERROR: false when k == 1 or k == 2
+            ^
+Completed proof of SwitchJoin.fallThrough(int) with prover !!!! - with warnings
+Starting proof of SwitchJoin.fallThroughOK(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of SwitchJoin.fallThroughOK(int) with prover !!!! - no warnings
+Starting proof of SwitchJoin.noDefault(int) with prover !!!!
+test/gitbug1384/SwitchJoin.java:90: verify: The prover cannot establish an assertion (Assert) in method noDefault
+        //@ assert a == b; // ERROR: false when k == 1
+            ^
+Completed proof of SwitchJoin.noDefault(int) with prover !!!! - with warnings
+Starting proof of SwitchJoin.noDefaultOK(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of SwitchJoin.noDefaultOK(int) with prover !!!! - no warnings
+Starting proof of SwitchJoin.fallThroughDisjoint(int) with prover !!!!
+test/gitbug1384/SwitchJoin.java:114: verify: The prover cannot establish an assertion (Assert) in method fallThroughDisjoint
+        //@ assert a == b; // ERROR: false when k == 1
+            ^
+Completed proof of SwitchJoin.fallThroughDisjoint(int) with prover !!!! - with warnings
+Starting proof of SwitchJoin.fallThroughDisjointOK(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of SwitchJoin.fallThroughDisjointOK(int) with prover !!!! - no warnings
+Starting proof of SwitchJoin.arrowValue(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of SwitchJoin.arrowValue(int) with prover !!!! - no warnings
+Starting proof of SwitchJoin.arrowBlockValue(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of SwitchJoin.arrowBlockValue(int) with prover !!!! - no warnings
+Starting proof of SwitchJoin.arrowValueWrong(int) with prover !!!!
+test/gitbug1384/SwitchJoin.java:154: verify: The prover cannot establish an assertion (Assert) in method arrowValueWrong
+        //@ assert k == 1 ==> g == 2; // ERROR: false
+            ^
+Completed proof of SwitchJoin.arrowValueWrong(int) with prover !!!! - with warnings
+Completed proving methods in SwitchJoin
+7 verification failures

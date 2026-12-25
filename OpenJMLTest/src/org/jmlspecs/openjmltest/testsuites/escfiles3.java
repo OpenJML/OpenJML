@@ -769,6 +769,13 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // After a switch, a pure method keeps its earlier value only on the paths through cases that leave its reads
+    // set alone; arrow cases do not fall through (#1384)
+    @Test
+    public void gitbug1384() {
+        helpEscSimple();
+    }
+
     // An invariant guarding a pure method's axioms leaves no well-definedness checks in them (#1154)
     @Test
     public void gitbug1154() {
