@@ -1,9 +1,13 @@
-// #1380: the axiom of a pure method whose spec case may throw (a signals clause) holds only
-// where the call terminates normally; a call in a spec where it may throw is undefined
+// #1380: a call in a specification must not throw, so in ESC only the spec cases that promise normal
+// termination (normal_behavior, or signals_only \nothing) describe it: they give the pure method's axioms
+// and its well-definedness. Other cases (behavior with signals, lightweight without signals_only \nothing)
+// still describe calls in Java code.
 import java.math.BigDecimal;
 
 class Q {
     public int n;
+
+    // A behavior case does not describe calls in specifications
     //@ public behavior
     //@   ensures \result == n & n >= 0;
     //@   signals_only IllegalStateException;
@@ -20,12 +24,18 @@ class Q {
     //@ spec_pure
     public int get2() { if (n < 0) throw new IllegalStateException(); return n; }
 
-    // IllegalStateException is listed but no signals clause covers it: it may be thrown whenever
-    //@ public behavior
-    //@   ensures \result == n & n >= 0;
-    //@   signals_only IllegalStateException;
+    // A lightweight case with signals_only \nothing describes calls in specifications
+    //@ requires n >= 0;
+    //@ ensures \result == n;
+    //@ signals_only \nothing;
     //@ spec_pure
-    public int get3() { if (n < 0) throw new IllegalStateException(); return n; }
+    public int get3() { return n; }
+
+    // A lightweight case without signals_only \nothing may throw a RuntimeException
+    //@ requires n >= 0;
+    //@ ensures \result == n;
+    //@ spec_pure
+    public int get4() { return n; }
 }
 
 interface I {
@@ -37,7 +47,7 @@ interface I {
     int f(int k);
 }
 
-// The override promises normal termination, so its calls are defined even where I's case may throw
+// The override promises normal termination, so its calls are defined
 class C implements I {
     //@ also public normal_behavior
     //@   ensures \result == 0;
@@ -46,44 +56,38 @@ class C implements I {
 }
 
 public class TestJava {
-    //@ requires a.n == -1 & b.n == 5;
-    static void behavior(Q a, Q b) {
-        //@ check b.get() == 5;
-        //@ check false;   // reported
-    }
-
-    //@ requires a.n == 1 & b.n == 5;
-    static void bothOK(Q a, Q b) {
-        //@ check b.get() == 5;
-        //@ check false;   // reported
+    //@ requires b.n == 5;
+    static void behavior(Q b) {
+        //@ check b.get() == 5;   // undefined: get's only case is behavior
     }
 
     //@ requires a.n == -1 & b.n == 5;
     static void split(Q a, Q b) {
         //@ check b.get2() == 5;
-        //@ check false;   // reported
+        //@ check false;   // reported: the axiom is not assumed for a, so nothing is infeasible
+    }
+
+    //@ requires a.n == -1;
+    static void splitUndefined(Q a) {
+        //@ check a.get2() >= 0;   // undefined: the call throws
     }
 
     //@ requires a.n == -1 & b.n == 5;
     static void javaCall(Q a, Q b) {
         int k = b.get();
-        //@ check false;   // reported
-    }
-
-    //@ requires a.n == -1;
-    static void undefined(Q a) {
-        //@ check a.get() >= 0;   // undefined: the call throws
-    }
-
-    //@ requires a.n == -1 & b.n == 5;
-    static void uncoveredAxiom(Q a, Q b) {
-        int k = b.get3();
+        //@ check k == 5;
         //@ check false;   // reported
     }
 
     //@ requires b.n == 5;
-    static void uncovered(Q b) {
-        //@ check b.get3() == 5;   // undefined: the call may throw
+    static void lightweightNothing(Q b) {
+        //@ check b.get3() == 5;
+        //@ check false;   // reported
+    }
+
+    //@ requires b.n == 5;
+    static void lightweight(Q b) {
+        //@ check b.get4() == 5;   // undefined: the case may throw
     }
 
     static void alsoNormal(C c) {
@@ -91,12 +95,10 @@ public class TestJava {
     }
 
     static void alsoThrows(I i) {
-        //@ check i.f(1) >= 0;
-        //@ check i.f(-1) >= 0;   // undefined: I's case may throw
+        //@ check i.f(1) >= 0;   // undefined: I's only case is behavior
     }
 
     static void bigDecimal() {
-        BigDecimal a = BigDecimal.valueOf(-275, 2);
         BigDecimal b = BigDecimal.valueOf(300, 1);
         //@ check b.intValueExact() == 30;
         //@ check false;   // reported

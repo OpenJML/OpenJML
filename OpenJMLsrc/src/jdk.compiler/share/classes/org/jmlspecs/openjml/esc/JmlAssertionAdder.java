@@ -6236,12 +6236,20 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	// parentMethodSym - symbol for the method or overriding method to which spec case belongs
 	// scase - the particular specification case
 	public boolean doSpecificationCase(JCMethodDecl methodDecl, MethodSymbol baseMethodSym, MethodSymbol parentMethodSym, JmlSpecificationCase scase, boolean forCaller) {
-		if (forCaller && scase.callee_only) return false; 
+		if (!isVisibleSpecificationCase(methodDecl, baseMethodSym, parentMethodSym, scase, forCaller)) return false;
+		if (translatingJML) {
+			// A call in a specification must not throw: in ESC only the spec cases that promise normal
+			// termination describe it (#1380)
+            return esc ? attr.promisesNormalTermination(parentMethodSym, scase) : attr.isEffectivelyNormal(scase);
+		}
+		return true;
+	}
+
+	/** Whether the specification case applies at all, before considering whether it may throw */
+	public boolean isVisibleSpecificationCase(JCMethodDecl methodDecl, MethodSymbol baseMethodSym, MethodSymbol parentMethodSym, JmlSpecificationCase scase, boolean forCaller) {
+		if (forCaller && scase.callee_only) return false;
 	    if (!utils.jmlvisible(parentMethodSym, methodDecl.sym.owner, parentMethodSym.owner, scase.modifiers.flags, methodDecl.mods.flags)) return false;
 		if (parentMethodSym != baseMethodSym && scase.code)  return false;
-		if (translatingJML) {
-            return attr.isEffectivelyNormal(scase);
-		}
 		return true;
 	}
 
@@ -12921,6 +12929,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				}
 
 				boolean anyVisibleSpecCases = false;
+				boolean anyThrowingSpecCases = false; // visible spec cases left out because they may throw (#1380)
 				int preconditionDetail2 = 0;
 				// Arguments whose formal is non-null in every overridden method, for the RAC report (#1066)
 				int nargs = trArgs.size();
@@ -13077,7 +13086,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					elseExpression = treeutils.falseLit;
 					for (JmlSpecificationCase cs : calleeSpecs.cases) {
 					    if (cs.callee_only) continue; 
-                        if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) continue;
+                        if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) {
+                        	if (translatingJML && esc && isVisibleSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) anyThrowingSpecCases = true;
+                        	continue;
+                        }
 						addStat(comment(cs, "Spec Case: " + cs, cs.sourcefile));
 						if (cs.block != null)
 							hasAModelProgram = true;
@@ -13348,13 +13360,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						//System.out.println("PUTPRE " + preId + " " + mpsym.owner + "." + mpsym + " " + cs.hashCode() + " " + cs);
 						calleePreconditions.put(cs, preId);
 						pre = preId;
-						// A call in a specification must terminate normally: where a signals clause allows an
-						// exception, this case does not promise it (#1380)
-						JCExpression mayThrow = translatingJML && esc && !noModel ? signalsConditionAtCall(cs, pre, mpsym) : null;
-						JCExpression normalPre = mayThrow == null ? pre
-								: treeutils.isTrueLit(mayThrow) ? treeutils.makeBooleanLiteral(pre.pos, false)
-								: treeutils.makeAndSimp(pre.pos, pre, treeutils.makeNot(pre.pos, mayThrow));
-						combinedPrecondition = treeutils.makeOrSimp(pre.pos, combinedPrecondition, normalPre);
+						combinedPrecondition = treeutils.makeOrSimp(pre.pos, combinedPrecondition, pre);
 
 						// addStat(treeutils.makeUtilsMethodStat(pre.pos, "reportBoolean",
 						// treeutils.makeStringLiteral(that.pos, "C"), combinedPrecondition));
@@ -13373,6 +13379,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				}
 				if (print) Utils.debugOut().println("APPLYHELPER-P " + calleeMethodSym.owner + " " + calleeMethodSym);
 
+				if (!anyVisibleSpecCases && anyThrowingSpecCases) {
+					// Every visible spec case may throw: a call in a specification is undefined (#1380)
+					combinedPrecondition = treeutils.makeBooleanLiteral(that.pos, false);
+					anyVisibleSpecCases = true;
+				}
 				if (!anyVisibleSpecCases) {
 					utils.warning(that.pos, "jml.message",
 							"No visible specifications for this call site: " + utils.qualifiedMethodSig(calleeMethodSym)
@@ -28093,9 +28104,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         addStat(comment(callLocation, "Axioms for method " + utils.qualifiedMethodSig(msym), null));
 		JCExpression combinedPre = null;
 		JCExpression falses = null;
-		// The ensures axioms of spec cases that may throw, emitted once the condition for normal termination is known (#1380)
-		record DeferredAxiom(DiagnosticPosition dpos, JCExpression ens, JCExpression pre, JavaFileObject source, JCMethodInvocation call) {}
-		java.util.List<DeferredAxiom> deferredAxioms = new java.util.ArrayList<>();
 
 		JmlMethodClause clauseToReference = null;
 		try {
@@ -28247,6 +28255,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				for (JmlSpecificationCase cs : calleeSpecs.cases) {
 					//if (!utils.jmlvisible(mpsym, classDecl.sym, mpsym.owner, cs.modifiers.flags, methodDecl.mods.flags)) continue;
 	                if (!doSpecificationCase(methodDecl, msym, mpsym, cs, true)) continue;
+					// The logical function describes only calls that terminate normally (#1380)
+					if (!attr.promisesNormalTermination(mpsym, cs)) continue;
 					// if (!utils.visible(classDecl.sym, mpsym.owner, cs.modifiers.flags/*,
 					// methodDecl.mods.flags*/)) continue;
 					//if (cs.token == exceptionalBehaviorClause) continue;
@@ -28314,18 +28324,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						currentStatements = savedForAxioms;
 					}
 
-					if (treeutils.isFalseLit(pre)) {
-						combinedPre = treeutils.makeOrSimp(pre.pos, combinedPre, copy(pre));
-						continue; // Don't bother with postconditions if corresponding precondition is explicitly false
-					}
-					// Where a signals clause allows an exception the case does not promise normal termination; the call
-					// terminates normally, and so is well-defined, where some case promises it, and the ensures of a case
-					// that may throw hold only there (#1380)
-					JCExpression mayThrow = signalsCondition(cs, pre, ignore);
-					JCExpression normalPre = mayThrow == null ? pre
-							: treeutils.isTrueLit(mayThrow) ? treeutils.makeBooleanLiteral(pre.pos, false)
-							: treeutils.makeAndSimp(pre.pos, copy(pre), treeutils.makeNot(pre.pos, mayThrow));
-					combinedPre = treeutils.makeOrSimp(pre.pos, combinedPre, copy(normalPre));
+					combinedPre = treeutils.makeOrSimp(pre.pos, combinedPre, copy(pre));
+					if (treeutils.isFalseLit(pre)) continue; // Don't bother with postconditions if corresponding precondition is explicitly false
 					if (oldUnbound) continue; // No postcondition axioms without the old variables' values
 
 					for (JmlMethodClause clause : cs.clauses) {
@@ -28350,10 +28350,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									continue;
 								}
 								elseExpression = treeutils.makeBitOr(cs.pos, elseExpression, pre);
-								if (mayThrow != null) {
-									deferredAxioms.add(new DeferredAxiom(dpos, e, copy(pre), clauseSource, call));
-									continue;
-								}
 								if (newDeclsList.isEmpty()) {
 									e = treeutils.makeImplies(e, copy(pre), e);
 								} else {
@@ -28405,21 +28401,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 			if (falses != null) {
 				combinedPre = combinedPre != null ? treeutils.makeAnd(combinedPre.pos, combinedPre, falses) : falses;
-			}
-			currentStatements = savedForAxioms;
-			for (DeferredAxiom d : deferredAxioms) {
-				JCExpression guard = combinedPre == null || treeutils.isTrueLit(combinedPre) ? d.pre()
-						: treeutils.makeAndSimp(d.pre().pos, d.pre(), copy(combinedPre));
-				JCExpression e = d.ens();
-				if (newDeclsList.isEmpty()) {
-					e = treeutils.makeImplies(e, guard, e);
-				} else {
-					JmlQuantifiedExpr qe = M.at(d.dpos()).JmlQuantifiedExpr(qforallKind, newDeclsList, guard, e);
-					qe.triggers = axiomTriggers(d.call(), e, newDeclsList);
-					qe.type = syms.booleanType;
-					e = qe;
-				}
-				addAssume(d.dpos(), Label.IMPLICIT_ASSUME, e, d.dpos(), d.source());
 			}
 
 			currentStatements = savedForAxioms;
@@ -28488,110 +28469,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		if (target != null) target.stats = target.stats.append(bl);
 		else currentStatements.add(bl); // outside a method, e.g. a class's static invariants (#1154)
 		return null;
-	}
-
-	/** For method axioms (#1380): the disjunction of the converted predicates of the spec case's signals clauses,
-	 * under which the call may throw, or null if the case has none (other than signals false). A predicate that
-	 * names the exception, or cannot be converted, counts as true. The conversion's statements go to ignore. */
-	protected JCExpression signalsCondition(JmlSpecificationCase cs, JCExpression pre, ListBuffer<JCStatement> ignore) {
-		JmlMethodClause uncovered = uncoveredSignalsOnly(cs);
-		if (uncovered != null) return treeutils.makeBooleanLiteral(uncovered.pos, true);
-		JCExpression result = null;
-		ListBuffer<JCStatement> saved = currentStatements;
-		try {
-			for (JmlMethodClause clause : cs.clauses) {
-				if (clause.clauseKind != SignalsClauseExtension.signalsClauseKind) continue;
-				JmlMethodClauseSignals sig = (JmlMethodClauseSignals) clause;
-				JCExpression ex = sig.expression;
-				if (treeutils.isFalseLit(ex)) continue;
-				JCExpression c;
-				if (ex instanceof JmlSingleton || (sig.vardef != null && sig.vardef.sym != null && mentions(ex, sig.vardef.sym))) {
-					c = treeutils.makeBooleanLiteral(clause.pos, true);
-				} else {
-					try {
-						currentStatements = ignore;
-						c = convertNoSplitClauseExpression(clause, ex, pre);
-					} catch (JmlNotImplementedException | NoModelMethod e) {
-						c = treeutils.makeBooleanLiteral(clause.pos, true);
-					}
-				}
-				if (treeutils.isTrueLit(c)) return c;
-				result = result == null ? c : treeutils.makeOr(clause.pos, result, c);
-			}
-		} finally {
-			currentStatements = saved;
-		}
-		return result;
-	}
-
-	/** At a call in a specification: the disjunction of the spec case's signals predicates (other than false),
-	 * converted, under which the call may throw; true if one names the exception, cannot be converted, or an
-	 * explicit signals_only type is not covered; null if there are none (#1380) */
-	protected JCExpression signalsConditionAtCall(JmlSpecificationCase cs, JCExpression pre, MethodSymbol mpsym) {
-		JmlMethodClause uncovered = uncoveredSignalsOnly(cs);
-		if (uncovered != null) return treeutils.makeBooleanLiteral(uncovered.pos, true);
-		JCExpression result = null;
-		boolean savedAssuming = assumingPureMethod;
-		try {
-			assumingPureMethod = true; // the predicates' own well-definedness is the callee's to check
-			for (JmlMethodClause clause : cs.clauses) {
-				if (clause.clauseKind != SignalsClauseExtension.signalsClauseKind) continue;
-				JmlMethodClauseSignals sig = (JmlMethodClauseSignals) clause;
-				JCExpression ex = sig.expression;
-				if (treeutils.isFalseLit(ex)) continue;
-				JCExpression c;
-				if (ex instanceof JmlSingleton || (sig.vardef != null && sig.vardef.sym != null && mentions(ex, sig.vardef.sym))) {
-					c = treeutils.makeBooleanLiteral(clause.pos, true);
-				} else {
-					JavaFileObject prev = log.useSource(clause.sourcefile == null ? log.currentSourceFile() : clause.sourcefile);
-					try {
-						c = convertJML(ex, pre, false, mpsym);
-					} catch (NoModelMethod | JmlNotImplementedException e) {
-						c = treeutils.makeBooleanLiteral(clause.pos, true);
-					} finally {
-						log.useSource(prev);
-					}
-				}
-				if (treeutils.isTrueLit(c)) return c;
-				result = result == null ? c : treeutils.makeOr(clause.pos, result, c);
-			}
-		} finally {
-			assumingPureMethod = savedAssuming;
-		}
-		return result;
-	}
-
-	/** The spec case's explicit signals_only clause if it lists an exception type that no signals clause
-	 * covers (one whose type is a supertype), so that the exception may be thrown whenever the case
-	 * applies; otherwise null. A default signals_only clause gives no such exception (#1380). */
-	protected JmlMethodClause uncoveredSignalsOnly(JmlSpecificationCase cs) {
-		for (JmlMethodClause clause : cs.clauses) {
-			if (!(clause instanceof JmlMethodClauseSignalsOnly so) || so.defaultClause) continue;
-			for (JCExpression t : so.exceptions) {
-				if (t.type == null) continue;
-				boolean covered = false;
-				for (JmlMethodClause c : cs.clauses) {
-					if (c.clauseKind != SignalsClauseExtension.signalsClauseKind) continue;
-					JmlMethodClauseSignals sig = (JmlMethodClauseSignals) c;
-					Type st = sig.vardef != null && sig.vardef.type != null ? sig.vardef.type : syms.exceptionType;
-					if (types.isSubtype(t.type, st)) { covered = true; break; }
-				}
-				if (!covered) return clause;
-			}
-		}
-		return null;
-	}
-
-	/** Whether the tree refers to the symbol */
-	protected static boolean mentions(JCTree tree, Symbol sym) {
-		boolean[] found = { false };
-		new JmlTreeScanner() {
-			@Override
-			public void visitIdent(JCIdent id) {
-				if (id.sym == sym) found[0] = true;
-			}
-		}.scan(tree);
-		return found[0];
 	}
 
 	/** Whether, in the <clinit> or constructor being translated, msym may read a final field not yet assigned:

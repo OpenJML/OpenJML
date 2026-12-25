@@ -10023,9 +10023,29 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         // FIXME - check that JML annotations are ok
     }
     
-    // Must be either normal_behavior
-    // or have a signals_only \nothing clause
-    // or have a signals (Exception) false clause
+    /** Whether the spec case promises normal termination wherever it applies: a normal_behavior case, or one
+     * with an explicit signals_only \nothing or a signals false for every exception. Only such cases describe a
+     * method called in a specification (in ESC): a call there must not throw (#1380). A model method, and a
+     * method of a built-in JML type, is a logical function: its cases other than exceptional_behavior describe
+     * it even without a spec. */
+    public boolean promisesNormalTermination(MethodSymbol msym, JmlSpecificationCase scase) {
+        if (scase.token == exceptionalBehaviorClause) return false;
+        if (msym != null && (utils.isModel(msym)
+                || msym.owner.packge().toString().equals("org.jmlspecs.lang.internal"))) return true;
+        if (scase.token == normalBehaviorClause) return true;
+        for (var clause: scase.clauses) {
+            if (clause instanceof JmlMethodClauseSignalsOnly sco) {
+                if (!sco.defaultClause && sco.exceptions.isEmpty()) return true;
+            } else if (clause.clauseKind == signalsClauseKind) {
+                var scg = (JmlMethodClauseSignals)clause;
+                if (treeutils.isFalseLit(scg.expression) && (scg.vardef == null || scg.vardef.type == null
+                        || types.isSameType(scg.vardef.type, syms.exceptionType)
+                        || types.isSameType(scg.vardef.type, syms.throwableType))) return true;
+            }
+        }
+        return false;
+    }
+
     public boolean isEffectivelyNormal(JmlSpecificationCase scase) {
         if (scase.token == exceptionalBehaviorClause) return false;
         return true;
