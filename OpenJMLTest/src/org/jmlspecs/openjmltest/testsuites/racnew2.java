@@ -577,6 +577,7 @@ public class racnew2 extends RacBase {
 
     /** Test a type tests and casts in JML */
     @Test public void testTypeCast5() {
+        expectedRACExit = 1;
         addOptions("--rac-show-source=line");
         helpRacText("tt.TestJava",
                 """
@@ -595,10 +596,8 @@ public class racnew2 extends RacBase {
                 }
                 """
                 ,"/tt/TestJava.java:10: JML A cast is invalid - from java.lang.Object to java.lang.Integer"
-                ,"JML undefined assertion - exception thrown"
-                ,"java.lang.ClassCastException: class java.lang.Boolean cannot be cast to class java.lang.Integer (java.lang.Boolean and java.lang.Integer are in module java.base of loader 'bootstrap')"
+                ,"Exception in thread \"main\" java.lang.ClassCastException: class java.lang.Boolean cannot be cast to class java.lang.Integer (java.lang.Boolean and java.lang.Integer are in module java.base of loader 'bootstrap')"
                 ,"\tat tt.TestJava.main(TestJava.java:10)"
-                ,"END"
         );
     }
 
@@ -825,6 +824,7 @@ public class racnew2 extends RacBase {
 
     /** Checks select expressions. */
     @Test public void testSelect() {
+        expectedRACExit = 1;
         helpRacText("tt.TestJava",
             """
             package tt;
@@ -841,10 +841,8 @@ public class racnew2 extends RacBase {
             """
             ,"/tt/TestJava.java:5: JML assertion is false"
             ,"/tt/TestJava.java:6: JML A null object is dereferenced within a JML expression"
-            ,"JML undefined assertion - exception thrown"
-            ,"java.lang.NullPointerException: Cannot read the array length because \"tt.TestJava.b\" is null"
+            ,"Exception in thread \"main\" java.lang.NullPointerException: Cannot read the array length because \"tt.TestJava.b\" is null"
             ,"\tat tt.TestJava.main(TestJava.java:6)"
-            ,"END"
         );
     }
 

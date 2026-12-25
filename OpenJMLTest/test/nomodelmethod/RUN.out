@@ -1,1 +1,2 @@
-Skipping a specification clause because it contains an uncompiled model method: 'int P.q
+Exception in thread "main" java.lang.NoSuchMethodError: 'int P.q()'
+	at T.main(T.java:4)
