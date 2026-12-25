@@ -128,9 +128,26 @@ test/gitbug1373/TestJava.java:127: verify: The prover cannot establish an assert
                 ^
 Completed proof of TestJava.Inner.local() with prover !!!! - with warnings
 Completed proving methods in TestJava.Inner
+Starting proof of TestJava.interfaceState(Counter) with prover !!!!
+test/gitbug1373/TestJava.java:136: verify: The prover cannot establish an assertion (Assert) in method interfaceState
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.interfaceState(Counter) with prover !!!! - with warnings
+Starting proof of TestJava.interfaceThrows(Counter) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.interfaceThrows(Counter) with prover !!!! - no warnings
 Starting proof of TestJava.<clinit>() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.<clinit>() with prover !!!! - no warnings
 Completed proving methods in TestJava
-13 verification failures
+Proving methods in Counter
+Starting proof of Counter.set(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Counter.set(int) with prover !!!! - no warnings
+Starting proof of Counter.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Counter.get() with prover !!!! - no warnings
+Completed proving methods in Counter
+14 verification failures

@@ -127,4 +127,33 @@ public class TestJava {
             //@ check v == o; // ERROR
         }
     }
+
+    // objectState, a field of Object, which is not a supertype of an interface
+    public static void interfaceState(Counter x) {
+        x.set(1);
+        x.set(2);
+        //@ check x.get() == 2; // OK
+        //@ check false; // ERROR
+    }
+    public static void interfaceThrows(Counter x) {
+        int o = x.get();
+        try { x.set(-1); } catch (IllegalArgumentException e) { }
+        //@ check x.get() == o; // OK
+    }
+}
+
+interface Counter {
+    //@ public normal_behavior
+    //@   requires p >= 0;
+    //@   assignable objectState;
+    //@   ensures get() == p;
+    //@ also public exceptional_behavior
+    //@   requires p < 0;
+    //@   assignable \nothing;
+    //@   signals_only IllegalArgumentException;
+    public void set(int p);
+    //@ public normal_behavior
+    //@   ensures true;
+    //@ pure
+    public int get();
 }
