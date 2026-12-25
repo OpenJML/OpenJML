@@ -19,6 +19,13 @@ class Q {
     //@   signals_only IllegalStateException;
     //@ spec_pure
     public int get2() { if (n < 0) throw new IllegalStateException(); return n; }
+
+    // IllegalStateException is listed but no signals clause covers it: it may be thrown whenever
+    //@ public behavior
+    //@   ensures \result == n & n >= 0;
+    //@   signals_only IllegalStateException;
+    //@ spec_pure
+    public int get3() { if (n < 0) throw new IllegalStateException(); return n; }
 }
 
 public class TestJava {
@@ -49,6 +56,17 @@ public class TestJava {
     //@ requires a.n == -1;
     static void undefined(Q a) {
         //@ check a.get() >= 0;   // undefined: the call throws
+    }
+
+    //@ requires a.n == -1 & b.n == 5;
+    static void uncoveredAxiom(Q a, Q b) {
+        int k = b.get3();
+        //@ check false;   // reported
+    }
+
+    //@ requires b.n == 5;
+    static void uncovered(Q b) {
+        //@ check b.get3() == 5;   // undefined: the call may throw
     }
 
     static void bigDecimal() {

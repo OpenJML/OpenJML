@@ -28472,6 +28472,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 * under which the call may throw, or null if the case has none (other than signals false). A predicate that
 	 * names the exception, or cannot be converted, counts as true. The conversion's statements go to ignore. */
 	protected JCExpression signalsCondition(JmlSpecificationCase cs, JCExpression pre, ListBuffer<JCStatement> ignore) {
+		JmlMethodClause uncovered = uncoveredSignalsOnly(cs);
+		if (uncovered != null) return treeutils.makeBooleanLiteral(uncovered.pos, true);
 		JCExpression result = null;
 		ListBuffer<JCStatement> saved = currentStatements;
 		try {
@@ -28503,6 +28505,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** A call in a specification must terminate normally: asserts, for each signals clause of the spec case
 	 * (other than signals false), that its predicate is false (#1380) */
 	protected void assertNoSignals(JCExpression that, JmlSpecificationCase cs, MethodSymbol mpsym) {
+		JmlMethodClause uncovered = uncoveredSignalsOnly(cs);
+		if (uncovered != null) {
+			JavaFileObject src = uncovered.sourcefile == null ? log.currentSourceFile() : uncovered.sourcefile;
+			addAssert(that, Label.UNDEFINED_PRECONDITION, treeutils.makeBooleanLiteral(uncovered.pos, false), uncovered, src);
+			return;
+		}
 		for (JmlMethodClause clause : cs.clauses) {
 			if (clause.clauseKind != SignalsClauseExtension.signalsClauseKind) continue;
 			JmlMethodClauseSignals sig = (JmlMethodClauseSignals) clause;
@@ -28531,6 +28539,27 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				log.useSource(prev);
 			}
 		}
+	}
+
+	/** The spec case's explicit signals_only clause if it lists an exception type that no signals clause
+	 * covers (one whose type is a supertype), so that the exception may be thrown whenever the case
+	 * applies; otherwise null. A default signals_only clause gives no such exception (#1380). */
+	protected JmlMethodClause uncoveredSignalsOnly(JmlSpecificationCase cs) {
+		for (JmlMethodClause clause : cs.clauses) {
+			if (!(clause instanceof JmlMethodClauseSignalsOnly so) || so.defaultClause) continue;
+			for (JCExpression t : so.exceptions) {
+				if (t.type == null) continue;
+				boolean covered = false;
+				for (JmlMethodClause c : cs.clauses) {
+					if (c.clauseKind != SignalsClauseExtension.signalsClauseKind) continue;
+					JmlMethodClauseSignals sig = (JmlMethodClauseSignals) c;
+					Type st = sig.vardef != null && sig.vardef.type != null ? sig.vardef.type : syms.exceptionType;
+					if (types.isSubtype(t.type, st)) { covered = true; break; }
+				}
+				if (!covered) return clause;
+			}
+		}
+		return null;
 	}
 
 	/** Whether the tree refers to the symbol */
