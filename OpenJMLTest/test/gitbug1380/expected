@@ -1,0 +1,54 @@
+Proving methods in Q
+Starting proof of Q.Q() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.Q() with prover !!!! - no warnings
+Starting proof of Q.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.get() with prover !!!! - no warnings
+Starting proof of Q.get2() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.get2() with prover !!!! - no warnings
+Completed proving methods in Q
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.behavior(Q,Q) with prover !!!!
+test/gitbug1380/TestJava.java:28: verify: The prover cannot establish an assertion (Assert) in method behavior
+        //@ check false;   // reported
+            ^
+Completed proof of TestJava.behavior(Q,Q) with prover !!!! - with warnings
+Starting proof of TestJava.bothOK(Q,Q) with prover !!!!
+test/gitbug1380/TestJava.java:34: verify: The prover cannot establish an assertion (Assert) in method bothOK
+        //@ check false;   // reported
+            ^
+Completed proof of TestJava.bothOK(Q,Q) with prover !!!! - with warnings
+Starting proof of TestJava.split(Q,Q) with prover !!!!
+test/gitbug1380/TestJava.java:40: verify: The prover cannot establish an assertion (Assert) in method split
+        //@ check false;   // reported
+            ^
+Completed proof of TestJava.split(Q,Q) with prover !!!! - with warnings
+Starting proof of TestJava.javaCall(Q,Q) with prover !!!!
+test/gitbug1380/TestJava.java:46: verify: The prover cannot establish an assertion (Assert) in method javaCall
+        //@ check false;   // reported
+            ^
+Completed proof of TestJava.javaCall(Q,Q) with prover !!!! - with warnings
+Starting proof of TestJava.undefined(Q) with prover !!!!
+test/gitbug1380/TestJava.java:51: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1380/TestJava.java:10:) in method undefined
+        //@ check a.get() >= 0;   // undefined: the call throws
+                       ^
+test/gitbug1380/TestJava.java:10: verify: Associated declaration: test/gitbug1380/TestJava.java:51:
+    //@   signals (IllegalStateException) n < 0;
+          ^
+Completed proof of TestJava.undefined(Q) with prover !!!! - with warnings
+Starting proof of TestJava.bigDecimal() with prover !!!!
+test/gitbug1380/TestJava.java:58: verify: The prover cannot establish an assertion (Assert) in method bigDecimal
+        //@ check false;   // reported
+            ^
+Completed proof of TestJava.bigDecimal() with prover !!!! - with warnings
+Completed proving methods in TestJava
+7 verification failures

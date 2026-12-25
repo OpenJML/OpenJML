@@ -14304,6 +14304,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
                         currentStatements = ensuresStats;
                         pushArithMode(mpsym, true);
+                        if (translatingJML && esc) assertNoSignals(that, cs, mpsym);
 
                         for (JmlMethodClause clause : cs.clauses) {
 							JavaFileObject clauseSource = clause.sourcefile == null ? log.currentSourceFile()
@@ -28305,8 +28306,22 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						currentStatements = savedForAxioms;
 					}
 
+					if (treeutils.isFalseLit(pre)) {
+						combinedPre = treeutils.makeOrSimp(pre.pos, combinedPre, copy(pre));
+						continue; // Don't bother with postconditions if corresponding precondition is explicitly false
+					}
+					// The falses below keep the unguarded pre: a case whose ensures is false must throw
+					JCExpression unguardedPre = pre;
+					// Where a signals clause allows an exception the call may throw: the ensures and the call's
+					// well-definedness hold only where none does (#1380)
+					JCExpression mayThrow = signalsCondition(cs, pre, ignore);
+					if (mayThrow == null) {
+					} else if (treeutils.isTrueLit(mayThrow)) {
+						pre = treeutils.makeBooleanLiteral(pre.pos, false);
+					} else {
+						pre = treeutils.makeAndSimp(pre.pos, pre, treeutils.makeNot(pre.pos, mayThrow));
+					}
 					combinedPre = treeutils.makeOrSimp(pre.pos, combinedPre, copy(pre));
-					if (treeutils.isFalseLit(pre)) continue; // Don't bother with postconditions if corresponding precondition is explicitly false
 					if (oldUnbound) continue; // No postcondition axioms without the old variables' values
 
 					for (JmlMethodClause clause : cs.clauses) {
@@ -28326,10 +28341,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								JCExpression e = convertNoSplitClauseExpression(clause, enclause.expression, condition);
 								//if (msym.toString().contains("empty")) System.out.println("MAX FOR " + enclause + " IS " + e);
 								if (treeutils.isFalseLit(e)) {
-									JCExpression not = treeutils.makeNot(pre, copy(pre));
+									JCExpression not = treeutils.makeNot(unguardedPre, copy(unguardedPre));
 									falses = falses == null ? not : treeutils.makeAndSimp(falses.pos, falses, not);
 									continue;
 								}
+								if (treeutils.isFalseLit(pre)) continue; // the case may always throw (#1380)
 								elseExpression = treeutils.makeBitOr(cs.pos, elseExpression, pre);
 								if (newDeclsList.isEmpty()) {
 									e = treeutils.makeImplies(e, copy(pre), e);
@@ -28450,6 +28466,83 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		if (target != null) target.stats = target.stats.append(bl);
 		else currentStatements.add(bl); // outside a method, e.g. a class's static invariants (#1154)
 		return null;
+	}
+
+	/** For method axioms (#1380): the disjunction of the converted predicates of the spec case's signals clauses,
+	 * under which the call may throw, or null if the case has none (other than signals false). A predicate that
+	 * names the exception, or cannot be converted, counts as true. The conversion's statements go to ignore. */
+	protected JCExpression signalsCondition(JmlSpecificationCase cs, JCExpression pre, ListBuffer<JCStatement> ignore) {
+		JCExpression result = null;
+		ListBuffer<JCStatement> saved = currentStatements;
+		try {
+			for (JmlMethodClause clause : cs.clauses) {
+				if (clause.clauseKind != SignalsClauseExtension.signalsClauseKind) continue;
+				JmlMethodClauseSignals sig = (JmlMethodClauseSignals) clause;
+				JCExpression ex = sig.expression;
+				if (treeutils.isFalseLit(ex)) continue;
+				JCExpression c;
+				if (ex instanceof JmlSingleton || (sig.vardef != null && sig.vardef.sym != null && mentions(ex, sig.vardef.sym))) {
+					c = treeutils.makeBooleanLiteral(clause.pos, true);
+				} else {
+					try {
+						currentStatements = ignore;
+						c = convertNoSplitClauseExpression(clause, ex, pre);
+					} catch (JmlNotImplementedException | NoModelMethod e) {
+						c = treeutils.makeBooleanLiteral(clause.pos, true);
+					}
+				}
+				if (treeutils.isTrueLit(c)) return c;
+				result = result == null ? c : treeutils.makeOr(clause.pos, result, c);
+			}
+		} finally {
+			currentStatements = saved;
+		}
+		return result;
+	}
+
+	/** A call in a specification must terminate normally: asserts, for each signals clause of the spec case
+	 * (other than signals false), that its predicate is false (#1380) */
+	protected void assertNoSignals(JCExpression that, JmlSpecificationCase cs, MethodSymbol mpsym) {
+		for (JmlMethodClause clause : cs.clauses) {
+			if (clause.clauseKind != SignalsClauseExtension.signalsClauseKind) continue;
+			JmlMethodClauseSignals sig = (JmlMethodClauseSignals) clause;
+			JCExpression ex = sig.expression;
+			if (treeutils.isFalseLit(ex)) continue;
+			JavaFileObject clauseSource = clause.sourcefile == null ? log.currentSourceFile() : clause.sourcefile;
+			JavaFileObject prev = log.useSource(clauseSource);
+			boolean savedAssuming = assumingPureMethod;
+			try {
+				assumingPureMethod = true; // the predicate's own well-definedness is the callee's to check
+				JCExpression c;
+				if (ex instanceof JmlSingleton || (sig.vardef != null && sig.vardef.sym != null && mentions(ex, sig.vardef.sym))) {
+					c = treeutils.makeBooleanLiteral(clause.pos, true);
+				} else {
+					c = convertJML(ex, condition, false, mpsym);
+				}
+				log.useSource(prev); // the assertion is at the call
+				addAssert(that, Label.UNDEFINED_PRECONDITION, treeutils.makeNot(clause.pos, c), clause, clauseSource);
+			} catch (NoModelMethod e) {
+				log.useSource(prev);
+				addAssert(that, Label.UNDEFINED_PRECONDITION, treeutils.makeBooleanLiteral(clause.pos, false), clause, clauseSource);
+			} catch (JmlNotImplementedException e) {
+				notImplemented(clause.keyword + " clause containing ", e, clause.source());
+			} finally {
+				assumingPureMethod = savedAssuming;
+				log.useSource(prev);
+			}
+		}
+	}
+
+	/** Whether the tree refers to the symbol */
+	protected static boolean mentions(JCTree tree, Symbol sym) {
+		boolean[] found = { false };
+		new JmlTreeScanner() {
+			@Override
+			public void visitIdent(JCIdent id) {
+				if (id.sym == sym) found[0] = true;
+			}
+		}.scan(tree);
+		return found[0];
 	}
 
 	/** Whether, in the <clinit> or constructor being translated, msym may read a final field not yet assigned:
