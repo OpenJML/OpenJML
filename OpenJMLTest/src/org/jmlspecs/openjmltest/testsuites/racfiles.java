@@ -590,6 +590,20 @@ public class racfiles extends RacBase {
     }
 
     @Test
+    public void gitbug1368() {
+        // A bad cast in JML: UndefinedBadCast is reported, then the ClassCastException propagates (#1368)
+        expectedRACExit = 1;
+        helpCompileRun("U", "--rac-java-checks");
+    }
+
+    @Test
+    public void gitbug1368_nojavachecks() {
+        // Without --rac-java-checks only the ClassCastException is thrown (#1368)
+        expectedRACExit = 1;
+        helpCompileRun("U", "--no-rac-java-checks");
+    }
+
+    @Test
     public void gitbug1343() {
         // A switch expression leaves after its yield; an enum one without default is exhaustive (#1343)
         helpCompileRun("W2");
