@@ -1,0 +1,8 @@
+OUT:
+caught check
+caught ghost
+caught set
+
+ERR:
+Exception in thread "main" java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
+	at U.main(U.java:13)
