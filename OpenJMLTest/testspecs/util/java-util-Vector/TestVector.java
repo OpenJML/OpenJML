@@ -49,6 +49,8 @@ public class TestVector {
         wrong_toStringTest();
         subList();
         wrong_subList();
+        removeAt();
+        wrong_removeAt();
     }
 
     public static void empty() {
@@ -425,4 +427,23 @@ public class TestVector {
         //@ check !(s.get(0) == 2);
     }
 
+    public static void removeAt() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.addElement(2);
+        Integer r = a.remove(0);
+        //@ check r == 1;
+        //@ check a.size() == 1;
+        //@ check a.get(0) == 2;
+    }
+
+    public static void wrong_removeAt() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.addElement(2);
+        Integer r = a.remove(0);
+        //@ check !(r == 1);
+        //@ check !(a.size() == 1);
+        //@ check !(a.get(0) == 2);
+    }
 }
