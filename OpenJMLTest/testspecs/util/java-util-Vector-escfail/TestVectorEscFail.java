@@ -42,6 +42,8 @@ public class TestVectorEscFail {
         wrong_retainAll();
         equalsTest();
         wrong_equalsTest();
+        setSize();
+        wrong_setSize();
     }
 
     public static void setHigh() {
@@ -422,5 +424,23 @@ public class TestVectorEscFail {
         b.addElement(one);
         q = a.equals(b);
         //@ check !(!q);
+    }
+
+    public static void setSize() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.addElement(2);
+        a.setSize(1);
+        //@ check a.size() == 1;
+        //@ check a.get(0) == 1;
+    }
+
+    public static void wrong_setSize() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.addElement(2);
+        a.setSize(1);
+        //@ check !(a.size() == 1);
+        //@ check !(a.get(0) == 1);
     }
 }
