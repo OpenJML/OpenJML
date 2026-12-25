@@ -12894,9 +12894,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// System.out.println("GETTING SPECS FOR CALLEE " + calleeMethodSym + " " +
 				// calleeMethodSym.hashCode() + " " + s);
 				if (s == null) {
-					JmlMethodSpecs defaults = JmlSpecs.instance(context).defaultSpecs(methodDecl, methodDecl.sym,
-							methodDecl.pos).cases;
-					s = new JmlSpecs.MethodSpecs(methodDecl.mods, defaults);
+					// The callee's defaults (not the caller's): they depend on its thrown types and purity (#1380)
+					s = JmlSpecs.instance(context).defaultSpecs(null, calleeMethodSym, that.pos);
 					specs.putAttrSpecs(calleeMethodSym, s); // FIXME - are these specs all attributed? Should we mark
 																// the specs status? will we actually need the specsEnv?
 					s.cases.deSugared = null;
@@ -12904,7 +12903,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					JmlMethodDecl decl = s.cases.decl;
 					JmlMethodSpecs defaults = JmlSpecs.instance(context).defaultSpecs(decl,
 							decl == null ? calleeMethodSym : decl.sym, // FIXME - why is decl ever null?
-							decl == null ? methodDecl.pos : decl.pos).cases;
+							decl == null ? that.pos : decl.pos).cases;
 					s.cases = defaults;
 					s.cases.deSugared = null;
 				}
