@@ -1038,4 +1038,11 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1381() {
         helpEscSimple();
     }
+
+    // An inherited postcondition calling a model method the receiver's class overrides binds the override's
+    // formals (#1245)
+    @Test
+    public void gitbug1245() {
+        helpEscSimple();
+    }
 }

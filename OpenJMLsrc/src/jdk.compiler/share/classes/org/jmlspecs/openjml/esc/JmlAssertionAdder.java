@@ -12523,6 +12523,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			        popArithMode();
 			    }
 			}
+			// The spec cases used below come from 'overridden', which includes overrides in the receiver's
+			// dynamic type that SpecCaseIterator does not visit; map their formals too (#1245)
+			for (var pair: overridden) {
+			    var ds = specs.getDenestedSpecs(pair.first);
+			    java.util.List<VarSymbol> formals = ds != null && ds.decl != null
+			            ? ds.decl.params.stream().map(d -> d.sym).toList() : pair.first.params;
+			    if (formals == null || formals.size() != trArgs.size()) continue;
+			    var iter = trArgs.iterator();
+			    for (VarSymbol v: formals) pmap.putIfAbsent(v, iter.next());
+			}
             if (print) Utils.debugOut().println("ALL PA " + paramActuals_);
 			}
 
@@ -20260,6 +20270,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			            if (print) Utils.debugOut().println("VISITIDENT-K " + that + " " + eresult + " " + eresult.type + " " + condition);
 						break;
 					}
+				}
+				// A callee's formal with no actual would become a free variable shared by every call (#1245)
+				if (esc && eresult == null && sym.owner != methodDecl.sym && sym.owner instanceof MethodSymbol
+						&& (sym.flags() & Flags.PARAMETER) != 0) {
+					utils.error(that, "jml.internal", "Formal parameter " + sym + " of " + sym.owner.owner + "." + sym.owner
+							+ " has no actual argument");
 				}
 				if (sym.owner == methodDecl.sym || eresult == null) {
 					JCExpression id = treeutils.makeIdent(that.pos, sym);
