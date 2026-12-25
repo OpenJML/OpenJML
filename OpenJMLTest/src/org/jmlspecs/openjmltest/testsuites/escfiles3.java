@@ -1008,6 +1008,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A call havocs p.f for a formal p whose type is unrelated to the callee's class (#1373)
+    @Test
+    public void gitbug1373() {
+        helpEscSimple();
+    }
+
     // A .jml may specify the source class's implicit default constructor (#1375)
     @Test
     public void gitbug1375() {

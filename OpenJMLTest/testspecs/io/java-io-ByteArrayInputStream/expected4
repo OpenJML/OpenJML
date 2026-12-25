@@ -74,11 +74,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayInputStream/TestByteArra
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:224: verify: The prover cannot establish an assertion (Assert) in method wrong_t3a
         //@ check !(k <= 3);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:226: verify: The prover cannot establish an assertion (Assert) in method wrong_t3a
-        //@ check !(k > 2 ==> r[2] == 'd');
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:225: verify: The prover cannot establish an assertion (Assert) in method wrong_t3a
         //@ check !(k > 0 ==> r[0] == 'b');
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:226: verify: The prover cannot establish an assertion (Assert) in method wrong_t3a
+        //@ check !(k > 2 ==> r[2] == 'd');
             ^
 Completed proof of TestByteArrayInputStream.wrong_t3a() with prover !!!! - with warnings
 Starting proof of TestByteArrayInputStream.wrong_t3b() with prover !!!!
@@ -137,14 +137,14 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayInputStream/TestByteArra
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:292: verify: The prover cannot establish an assertion (Assert) in method wrong_t8
         //@ check !(k == 'a');
             ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:295: verify: The prover cannot establish an assertion (Assert) in method wrong_t8
+        //@ check !(k == 'b');
+            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:298: verify: The prover cannot establish an assertion (Assert) in method wrong_t8
         //@ check !(k == 'c');
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:302: verify: The prover cannot establish an assertion (Assert) in method wrong_t8
         //@ check !(k == 'c');
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:295: verify: The prover cannot establish an assertion (Assert) in method wrong_t8
-        //@ check !(k == 'b');
             ^
 Completed proof of TestByteArrayInputStream.wrong_t8() with prover !!!! - with warnings
 Starting proof of TestByteArrayInputStream.wrong_t9() with prover !!!!
@@ -168,11 +168,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayInputStream/TestByteArra
             ^
 Completed proof of TestByteArrayInputStream.wrong_t9() with prover !!!! - with warnings
 Starting proof of TestByteArrayInputStream.wrong_t10() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:326: verify: The prover cannot establish an assertion (Assert) in method wrong_t10
-        //@ check !(k[0] == 'b');
-            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:325: verify: The prover cannot establish an assertion (Assert) in method wrong_t10
         //@ check k.length != 1;
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayInputStream/TestByteArrayInputStream.java:326: verify: The prover cannot establish an assertion (Assert) in method wrong_t10
+        //@ check !(k[0] == 'b');
             ^
 Completed proof of TestByteArrayInputStream.wrong_t10() with prover !!!! - with warnings
 Completed proving methods in TestByteArrayInputStream

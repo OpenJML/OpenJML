@@ -1,0 +1,158 @@
+Proving methods in P
+Starting proof of P.P() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of P.P() with prover !!!! - no warnings
+Completed proving methods in P
+Proving methods in PS
+Starting proof of PS.PS() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of PS.PS() with prover !!!! - no warnings
+Completed proving methods in PS
+Proving methods in Un
+Starting proof of Un.Un() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Un.Un() with prover !!!! - no warnings
+Starting proof of Un.set(P) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Un.set(P) with prover !!!! - no warnings
+Starting proof of Un.first(P,P) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Un.first(P,P) with prover !!!! - no warnings
+Starting proof of Un.group(P) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Un.group(P) with prover !!!! - no warnings
+Starting proof of Un.instance(P) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Un.instance(P) with prover !!!! - no warnings
+Starting proof of Un.sub(PS) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Un.sub(PS) with prover !!!! - no warnings
+Starting proof of Un.<T>typevar(T) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Un.<T>typevar(T) with prover !!!! - no warnings
+Starting proof of Un.values(java.util.List<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Un.values(java.util.List<Integer>) with prover !!!! - no warnings
+Starting proof of Un.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Un.<clinit>() with prover !!!! - no warnings
+Completed proving methods in Un
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.same(P) with prover !!!!
+test/gitbug1373/TestJava.java:41: verify: The prover cannot establish an assertion (Assert) in method same
+        //@ check p.f == o; // ERROR
+            ^
+Completed proof of TestJava.same(P) with prover !!!! - with warnings
+Starting proof of TestJava.different(P) with prover !!!!
+test/gitbug1373/TestJava.java:47: verify: The prover cannot establish an assertion (Assert) in method different
+        //@ check x.f == o; // ERROR
+            ^
+Completed proof of TestJava.different(P) with prover !!!! - with warnings
+Starting proof of TestJava.other(P,P) with prover !!!!
+test/gitbug1373/TestJava.java:56: verify: The prover cannot establish an assertion (Assert) in method other
+        //@ check x.f == ox; // ERROR
+            ^
+Completed proof of TestJava.other(P,P) with prover !!!! - with warnings
+Starting proof of TestJava.swapped(P,P) with prover !!!!
+test/gitbug1373/TestJava.java:65: verify: The prover cannot establish an assertion (Assert) in method swapped
+        //@ check q.f == oq; // ERROR
+            ^
+Completed proof of TestJava.swapped(P,P) with prover !!!! - with warnings
+Starting proof of TestJava.hidden(P) with prover !!!!
+test/gitbug1373/TestJava.java:74: verify: The prover cannot establish an assertion (Assert) in method hidden
+        //@ check x.f == ox; // ERROR
+            ^
+Completed proof of TestJava.hidden(P) with prover !!!! - with warnings
+Starting proof of TestJava.field() with prover !!!!
+test/gitbug1373/TestJava.java:80: verify: The prover cannot establish an assertion (Assert) in method field
+        //@ check r.f == o; // ERROR
+            ^
+Completed proof of TestJava.field() with prover !!!! - with warnings
+Starting proof of TestJava.group(P) with prover !!!!
+test/gitbug1373/TestJava.java:89: verify: The prover cannot establish an assertion (Assert) in method group
+        //@ check x.h == o; // ERROR
+            ^
+Completed proof of TestJava.group(P) with prover !!!! - with warnings
+Starting proof of TestJava.maps(P) with prover !!!!
+test/gitbug1373/TestJava.java:95: verify: The prover cannot establish an assertion (Assert) in method maps
+        //@ check x.a[0] == o; // ERROR
+            ^
+Completed proof of TestJava.maps(P) with prover !!!! - with warnings
+Starting proof of TestJava.instance(Un,P) with prover !!!!
+test/gitbug1373/TestJava.java:100: verify: The prover cannot establish an assertion (Assert) in method instance
+        //@ check x.h == o; // ERROR
+            ^
+Completed proof of TestJava.instance(Un,P) with prover !!!! - with warnings
+Starting proof of TestJava.sub(PS) with prover !!!!
+test/gitbug1373/TestJava.java:105: verify: The prover cannot establish an assertion (Assert) in method sub
+        //@ check x.k == o; // ERROR
+            ^
+Completed proof of TestJava.sub(PS) with prover !!!! - with warnings
+Starting proof of TestJava.typevar(P) with prover !!!!
+test/gitbug1373/TestJava.java:110: verify: The prover cannot establish an assertion (Assert) in method typevar
+        //@ check x.h == o; // ERROR
+            ^
+Completed proof of TestJava.typevar(P) with prover !!!! - with warnings
+Starting proof of TestJava.values(java.util.List<Integer>) with prover !!!!
+test/gitbug1373/TestJava.java:116: verify: The prover cannot establish an assertion (Assert) in method values
+        //@ check x.size() == o; // ERROR
+            ^
+Completed proof of TestJava.values(java.util.List<Integer>) with prover !!!! - with warnings
+Proving methods in TestJava.Inner
+Starting proof of TestJava.Inner.Inner() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Inner() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.set() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.set() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.local() with prover !!!!
+test/gitbug1373/TestJava.java:127: verify: The prover cannot establish an assertion (Assert) in method local
+            //@ check v == o; // ERROR
+                ^
+Completed proof of TestJava.Inner.local() with prover !!!! - with warnings
+Completed proving methods in TestJava.Inner
+Starting proof of TestJava.interfaceState(Counter) with prover !!!!
+test/gitbug1373/TestJava.java:136: verify: The prover cannot establish an assertion (Assert) in method interfaceState
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.interfaceState(Counter) with prover !!!! - with warnings
+Starting proof of TestJava.interfaceThrows(Counter) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.interfaceThrows(Counter) with prover !!!! - no warnings
+Starting proof of TestJava.interfaceObjectFields(Counter) with prover !!!!
+test/gitbug1373/TestJava.java:147: verify: The prover cannot establish an assertion (Assert) in method interfaceObjectFields
+        //@ check x.theHashCode == o; // ERROR
+            ^
+Completed proof of TestJava.interfaceObjectFields(Counter) with prover !!!! - with warnings
+Starting proof of TestJava.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.<clinit>() with prover !!!! - no warnings
+Completed proving methods in TestJava
+Proving methods in Counter
+Starting proof of Counter.set(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Counter.set(int) with prover !!!! - no warnings
+Starting proof of Counter.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Counter.get() with prover !!!! - no warnings
+Completed proving methods in Counter
+15 verification failures
