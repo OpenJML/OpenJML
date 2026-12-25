@@ -4,6 +4,9 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Tarray.Tarray() with prover !!!! - no warnings
 Starting proof of Tarray.errors1() with prover !!!!
+test/jmlarray/Tarray.java:5: verify: The prover cannot establish an assertion (NullElement) in method errors1
+        Object[] a = new Object[5];
+                     ^
 test/jmlarray/Tarray.java:8: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/org/jmlspecs/lang/internal/array.jml:31:) in method errors1
             //@ ghost var o = s.get(-1);
                                    ^
@@ -15,14 +18,23 @@ $SPECS/org/jmlspecs/lang/internal/array.jml:29: verify: Precondition conjunct is
                                      ^
 Completed proof of Tarray.errors1() with prover !!!! - with warnings
 Starting proof of Tarray.errors2() with prover !!!!
+test/jmlarray/Tarray.java:15: verify: The prover cannot establish an assertion (NullElement) in method errors2
+        Object[] a = new Object[5];
+                     ^
 test/jmlarray/Tarray.java:18: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/org/jmlspecs/lang/internal/array.jml:31:) in method errors2
             //@ ghost var o = s.get(5);
                                    ^
 $SPECS/org/jmlspecs/lang/internal/array.jml:31: verify: Associated declaration: test/jmlarray/Tarray.java:18:
     public T get(bigint i);
              ^
+$SPECS/org/jmlspecs/lang/internal/array.jml:29: verify: Precondition conjunct is false: \bigint.zero <= i < length
+    //@   requires \bigint.zero <= i < length; //-RAC@ ensures \result == this[i];
+                                     ^
 Completed proof of Tarray.errors2() with prover !!!! - with warnings
 Starting proof of Tarray.errors3() with prover !!!!
+test/jmlarray/Tarray.java:25: verify: The prover cannot establish an assertion (NullElement) in method errors3
+        Object[] a = new Object[5];
+                     ^
 test/jmlarray/Tarray.java:28: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/org/jmlspecs/lang/internal/array.jml:46:) in method errors3
             //@ ghost var o = s.put(-1, oo);
                                    ^
@@ -34,14 +46,23 @@ $SPECS/org/jmlspecs/lang/internal/array.jml:40: verify: Precondition conjunct is
                                      ^
 Completed proof of Tarray.errors3() with prover !!!! - with warnings
 Starting proof of Tarray.errors4() with prover !!!!
+test/jmlarray/Tarray.java:35: verify: The prover cannot establish an assertion (NullElement) in method errors4
+        Object[] a = new Object[5];
+                     ^
 test/jmlarray/Tarray.java:38: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/org/jmlspecs/lang/internal/array.jml:46:) in method errors4
             //@ ghost var o = s.put(5, oo);
                                    ^
 $SPECS/org/jmlspecs/lang/internal/array.jml:46: verify: Associated declaration: test/jmlarray/Tarray.java:38:
     public array<T> put(bigint i, T t);
                     ^
+$SPECS/org/jmlspecs/lang/internal/array.jml:40: verify: Precondition conjunct is false: \bigint.zero <= i < length
+    //@   requires \bigint.zero <= i < length;
+                                     ^
 Completed proof of Tarray.errors4() with prover !!!! - with warnings
 Starting proof of Tarray.errors5() with prover !!!!
+test/jmlarray/Tarray.java:44: verify: The prover cannot establish an assertion (NullElement) in method errors5
+        Object[] a = new Object[5];
+                     ^
 test/jmlarray/Tarray.java:48: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/org/jmlspecs/lang/internal/array.jml:68:) in method errors5
             //@ assert s.equals(o);
                                ^
@@ -61,9 +82,10 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Tarray.test3() with prover !!!! - no warnings
 Starting proof of Tarray.test4() with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of Tarray.test4() with prover !!!! - no warnings
+test/jmlarray/Tarray.java:77: verify: The prover cannot establish an assertion (NullElement) in method test4
+        Object[] o = new Object[4];
+                     ^
+Completed proof of Tarray.test4() with prover !!!! - with warnings
 Starting proof of Tarray.test5() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
@@ -89,4 +111,4 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Tarray.main(String...) with prover !!!! - no warnings
 Completed proving methods in Tarray
-13 verification failures
+21 verification failures

@@ -1556,6 +1556,47 @@ public class escnew3 extends EscBase {
                 """
                 package tt;
                 public class TestJava {
+                  /*@ nullable */ Object[] oo = new String[10];  //@ invariant oo.length > 1;
+                  //@ public normal_behavior
+                  public void foo(int a) {
+                     oo[0] = 1;
+                  }
+                  //@ public normal_behavior
+                  public void fooA(int a) {
+                     try { oo[0] = 1; } catch (ArrayStoreException e) {}
+                  }
+                  //@ public normal_behavior
+                  //@   requires true;
+                  //@ also public exceptional_behavior
+                  //@   requires false;
+                  //@   signals_only ArrayStoreException;
+                  public void fooB(int a) {
+                     oo[0] = 1;
+                  }
+                  //@ public normal_behavior
+                  //@   requires \\type(Integer) <:= \\elemtype(\\typeof(ooo)) ;
+                  //@ also public exceptional_behavior
+                  //@   requires !(\\type(Integer) <:= \\elemtype(\\typeof(ooo)));
+                  //@   signals_only ArrayStoreException;
+                  public void fooC(Object[] ooo, int a) {
+                     //@ assume ooo.length > 1 ;
+                     ooo[0] = 1;
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (PossiblyBadArrayAssignment) in method foo",12
+                ,"/tt/TestJava.java:18: verify: The prover cannot establish an assertion (ExceptionalPostcondition: /tt/TestJava.java:12:) in method fooB",12
+                ,"/tt/TestJava.java:12: verify: Associated declaration: /tt/TestJava.java:18:",14
+                );
+    }
+
+    /** testExceptionArrayStore with its original non-null element type: the new array's null elements are reported (#1372) */
+    @Test
+    public void testExceptionArrayStoreNullElement() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
                   Object[] oo = new String[10];  //@ invariant oo.length > 1;
                   //@ public normal_behavior
                   public void foo(int a) {
@@ -1584,6 +1625,7 @@ public class escnew3 extends EscBase {
                   }
                 }
                 """
+                ,"/tt/TestJava.java:3: verify: The prover cannot establish an assertion (NullElement) in method TestJava",17
                 ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (PossiblyBadArrayAssignment) in method foo",12
                 ,"/tt/TestJava.java:18: verify: The prover cannot establish an assertion (ExceptionalPostcondition: /tt/TestJava.java:12:) in method fooB",12
                 ,"/tt/TestJava.java:12: verify: Associated declaration: /tt/TestJava.java:18:",14
@@ -2316,6 +2358,25 @@ public class escnew3 extends EscBase {
                 """
                 package tt;
                 public class TestJava {
+                  /*@ spec_public nullable */ Object /*@ non_null */ [] t = new Object[4];
+                  //@ public invariant t.length == 4;
+                  //@ public behavior
+                  //@   signals_only NullPointerException;
+                  public boolean has(Object o) {
+                    return t[0] == o;
+                  }
+                }
+                """
+                );
+    }
+
+    /** gitbug1056_SignalsOnlyFieldAssumptions with its original non-null element type: the new array's null elements are reported (#1372) */
+    @Test
+    public void gitbug1056_SignalsOnlyFieldAssumptionsNullElement() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
                   /*@ spec_public non_null */ Object[] t = new Object[4];
                   //@ public invariant t.length == 4;
                   //@ public behavior
@@ -2325,6 +2386,7 @@ public class escnew3 extends EscBase {
                   }
                 }
                 """
+                ,"/tt/TestJava.java:3: verify: The prover cannot establish an assertion (NullElement) in method TestJava",44
                 );
     }
 

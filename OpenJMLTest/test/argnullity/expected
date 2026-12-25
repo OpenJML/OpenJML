@@ -84,9 +84,10 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of VarargNullity.VarargNullity() with prover !!!! - no warnings
 Starting proof of VarargNullity.m(@Nullable Integer) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of VarargNullity.m(@Nullable Integer) with prover !!!! - no warnings
+test/argnullity/VarargNullity.java:9: verify: The prover cannot establish an assertion (NullElement) in method m
+    //@ ghost var s2 = \seq.<@NonNull Integer>of(ii,in);
+                                                    ^
+Completed proof of VarargNullity.m(@Nullable Integer) with prover !!!! - with warnings
 Starting proof of VarargNullity.v(@NonNull Integer...) with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
@@ -108,9 +109,13 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of VarargNullity2.VarargNullity2() with prover !!!! - no warnings
 Starting proof of VarargNullity2.m(@Nullable Integer) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of VarargNullity2.m(@Nullable Integer) with prover !!!! - no warnings
+test/argnullity/VarargNullity.java:32: verify: The prover cannot establish an assertion (NullElement) in method m
+    //@ ghost var s1 = \seq.<Integer>of(ii,in);
+                                           ^
+test/argnullity/VarargNullity.java:33: verify: The prover cannot establish an assertion (NullElement) in method m
+    //@ ghost var s2 = \seq.<@NonNull Integer>of(ii,in);
+                                                    ^
+Completed proof of VarargNullity2.m(@Nullable Integer) with prover !!!! - with warnings
 Starting proof of VarargNullity2.vv1(@NonNull Integer...) with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
@@ -125,4 +130,4 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of VarargNullity2.vv3(Integer...) with prover !!!! - no warnings
 Completed proving methods in VarargNullity2
-15 verification failures
+18 verification failures
