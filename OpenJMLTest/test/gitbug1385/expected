@@ -8,7 +8,6 @@ Skipping proof of AtSymbolBugShort.Node.size() (Skipping AtSymbolBugShort.Node.s
 Starting proof of AtSymbolBugShort.Node.alt_size() with prover !!!!
 Feasibility check - after static initialization : OK
 Feasibility check - after field assumption: java.lang.Object toStringModeled : OK
-Feasibility check - after field assumption: java.lang.Object theHashCode : OK
 Feasibility check - after field assumption: java.lang.Object uniqueHash : OK
 Feasibility check - after field assumption: java.lang.Object __owner : OK
 Feasibility check - after field assumption: java.lang.Object chars : OK

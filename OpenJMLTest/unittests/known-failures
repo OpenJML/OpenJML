@@ -93,7 +93,6 @@ escfiles2.gitbug763		#	times out in the test runner (2026-10-21 full run); not y
 escfileslist1.test[dynamicFrames]
 escfileslist2.test[gitbug489]   # try with resources and exceptions in finally block
 escfileslist2.test[escchoose]   # variable output: with --z3=mbqi, T.m's \choose well-definedness is sometimes not proved (z3 MBQI)
-escfileslist2.test[gitbug1271] # times out or not by z3 luck: alt_size's sum postcondition is a matching loop (#1385)
 escfunction.testMethodAxioms2   # z3 luck: with --z3=mbqi the assert fails when Object has one field fewer (#1385)
 escfileslist3.test[gitbug778a]  #   Needs to handle bit-vector and Int together
 escfileslist3.test[gitbug785]   #   Google guava library
