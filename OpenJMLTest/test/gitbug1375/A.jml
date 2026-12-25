@@ -1,0 +1,8 @@
+public class A {
+    public int x;
+
+    //@ ensures x == 5;
+    //@ also
+    //@ ensures x == 6; // not proved
+    public A();
+}
