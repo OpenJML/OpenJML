@@ -1,12 +1,16 @@
 Proving methods in Vector
 Starting proof of Vector.Vector(int,int) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of Vector.Vector(int,int) with prover !!!! - no warnings
+test/escVector/Vector.java:57: verify: The prover cannot establish an assertion (NullElement) in method Vector
+    my_element_data = new Object[the_initial_capacity];
+                    ^
+Completed proof of Vector.Vector(int,int) with prover !!!! - with warnings
 Starting proof of Vector.add(Object) with prover !!!!
 test/escVector/Vector.java:69: verify: The prover cannot establish an assertion (PossiblyNegativeSize) in method add
       final Object[] new_data = new Object[my_element_count + my_capacity_increment]; // ERROR - could be negative under Java math
                                                             ^
+test/escVector/Vector.java:69: verify: The prover cannot establish an assertion (NullElement) in method add
+      final Object[] new_data = new Object[my_element_count + my_capacity_increment]; // ERROR - could be negative under Java math
+                                ^
 Completed proof of Vector.add(Object) with prover !!!! - with warnings
 Starting proof of Vector.copyInto(Object[]) with prover !!!!
 test/escVector/Vector.java:90: verify: The prover cannot establish an assertion (LoopInvariantAfterLoop) in method copyInto
@@ -27,4 +31,4 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Vector.elementAt(int) with prover !!!! - no warnings
 Completed proving methods in Vector
-4 verification failures
+6 verification failures
