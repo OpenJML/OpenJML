@@ -1,7 +1,8 @@
 // #1380: a call in a specification must not throw, so in ESC only the spec cases that promise normal
-// termination (normal_behavior, or signals_only \nothing) describe it: they give the pure method's axioms
-// and its well-definedness. Other cases (behavior with signals, lightweight without signals_only \nothing)
-// still describe calls in Java code.
+// termination (normal_behavior, signals_only \nothing, signals false) describe it: they give the pure method's
+// axioms and its well-definedness. Other cases (behavior with signals, exceptional_behavior) still describe
+// calls in Java code. A case of a method usable in specs that says nothing about exceptions defaults to
+// signals_only \nothing, and its body is checked against that.
 import java.math.BigDecimal;
 
 class Q {
@@ -31,11 +32,31 @@ class Q {
     //@ spec_pure
     public int get3() { return n; }
 
-    // A lightweight case without signals_only \nothing may throw a RuntimeException
+    // A lightweight case that says nothing about exceptions defaults to signals_only \nothing
     //@ requires n >= 0;
     //@ ensures \result == n;
     //@ spec_pure
     public int get4() { return n; }
+
+    // So does an unspecified method usable in specs
+    //@ spec_pure
+    public int get5() { return n; }
+
+    // ... and its body is checked against that default
+    //@ ensures \result == n;
+    //@ spec_pure
+    public int get6() { if (n < 0) throw new IllegalStateException(); return n; }   // reported
+
+    // A case with a signals clause keeps the JML default (RuntimeException), so it may throw
+    //@ ensures \result == n;
+    //@ signals (IllegalStateException) n < 0;
+    //@ spec_pure
+    public int get7() { if (n < 0) throw new IllegalStateException(); return n; }
+
+    // A constructor keeps the JML default
+    //@ ensures this.n == n;
+    //@ pure
+    public Q(int n) { if (n < 0) throw new IllegalArgumentException(); this.n = n; }
 }
 
 interface I {
@@ -87,7 +108,14 @@ public class TestJava {
 
     //@ requires b.n == 5;
     static void lightweight(Q b) {
-        //@ check b.get4() == 5;   // undefined: the case may throw
+        //@ check b.get4() == 5;
+        //@ check b.get5() == b.get5();
+        //@ check false;   // reported
+    }
+
+    //@ requires b.n == 5;
+    static void signals(Q b) {
+        //@ check b.get7() == 5;   // undefined: the case may throw
     }
 
     static void alsoNormal(C c) {

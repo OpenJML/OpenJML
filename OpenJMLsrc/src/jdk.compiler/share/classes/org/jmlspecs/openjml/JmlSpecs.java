@@ -1305,7 +1305,7 @@ public class JmlSpecs {
         //   <same access as method> behavior
         //        assignable \everything;
         //        accessible \everything;
-        //        signals_only RuntimeException, <list of declared exceptions>;
+        //        signals_only RuntimeException, <list of declared exceptions>;  (\nothing if usable in specs)
         
         ListBuffer<JCExpression> list = new ListBuffer<JCExpression>();
         // sym can be null if the method call is in a field initializer (and not in the body of a method)
@@ -1326,6 +1326,9 @@ public class JmlSpecs {
                 com.sun.tools.javac.util.List.<JCExpression>of(new JmlTree.JmlStoreRefKeyword(pos,everythingKind).setType(JmlPrimitiveTypes.locsetTypeKind.getType(context))));
 
         list.add(JmlTreeUtils.instance(context).makeType(pos, Symtab.instance(context).runtimeExceptionType));
+        // A method that may be used in specifications must terminate normally there (JML RM), so its default is
+        // signals_only \nothing; ESC checks its body against that (#1380)
+        if (sym != null && !sym.isConstructor() && isSpecOKMethod(sym)) list.clear();
         JmlMethodClauseSignalsOnly cl = M.at(pos).JmlMethodClauseSignalsOnly(signalsOnlyID, signalsOnlyClauseKind, list.toList());
         cl.defaultClause = true;
         com.sun.tools.javac.util.List<JmlMethodClause> clauses;
