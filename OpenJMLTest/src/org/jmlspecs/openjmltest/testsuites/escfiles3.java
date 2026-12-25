@@ -1025,4 +1025,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1375_inherited() {
         helpEscSimple();
     }
+
+    // A pure method keeps its value along every path back to an earlier heap, not only the first one found (#1381)
+    @Test
+    public void gitbug1381() {
+        helpEscSimple();
+    }
 }
