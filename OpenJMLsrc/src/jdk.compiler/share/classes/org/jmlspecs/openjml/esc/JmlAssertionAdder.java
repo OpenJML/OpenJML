@@ -8292,7 +8292,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                newSwitch.cases = newSwitch.cases.append(M.at(that).Case(JCCase.STATEMENT,
 	                        List.of(M.at(that).DefaultCaseLabel()), null, List.of(matchExceptionThrow(that)), null));
 	            }
-	            addStat(newSwitch);
+	            addSwitch(that, newSwitch);
 	            result = eresult = currentEnv.yieldIdent;
 	        }
 	    } finally {
@@ -8586,6 +8586,22 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    }
 	}
 
+    /** The heaps the switch just translated by switchHelper joins, or null if every case ends in one heap */
+    protected java.util.List<HeapInfo> switchJoinPreds = null;
+
+    /** Adds the translated switch 'newSwitch' and then the heap after it, which follows each heap a case may end
+     * in, under the condition that the path ended in it (#1384) */
+    protected JCStatement addSwitch(DiagnosticPosition pos, JCSwitch newSwitch) {
+        var preds = switchJoinPreds;
+        switchJoinPreds = null;
+        var r = addStat(newSwitch);
+        if (preds != null) {
+            if (esc || infer) linkJoin(pos, preds);
+            else changeState(pos, null, null);
+        }
+        return r;
+    }
+
     public JCSwitch switchHelper(DiagnosticPosition pos, boolean isExhaustive, boolean isPatternSwitch, JCExpression switchExpr, List<JCCase> cases) {
         boolean hasNullCase = false;
         boolean isEnum = false;
@@ -8669,7 +8685,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	        // CONTINUE if any branch is CONTINUE (not HALT or EXIT) -- does not consider whether the branch is feasible
 	        Continuation combined = Continuation.HALT;
 	        //boolean hasDefault = false;
+	        switchJoinPreds = null;
 	        var initialHeapState = saveState();
+	        int initialHeapCount = topHeapCount;
 	        java.util.List<HeapInfo> collectedStates = new LinkedList<>();
             int caseIndex = -1;
             int p = pos.getPreferredPosition();
@@ -8707,11 +8725,23 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //                        addAssume(pos, Label.IMPLICIT_ASSUME, treeutils.makeBinary(p, JCTree.Tag.LE, caseIndexID, treeutils.makeIntLiteral(p, caseIndex)));
 //                    }
 	            }
+	            if ((esc || infer) && caseIndex > 0 && topHeapCount > initialHeapCount) {
+	                var prev = cases.get(caseIndex-1);
+	                if (prev.caseKind == JCCase.STATEMENT && prev.completesNormally) {
+	                    // Control may fall through from the previous case, in a heap made since the switch began (#1384)
+	                    linkJoin(_case, joinPredecessors(initialHeapState, initialHeapCount, topHeapCount));
+	                }
+	            }
 	            boolean prevArrow = currentEnv.inArrowCase;
 	            currentEnv.inArrowCase = isArrow;
 	            addFeasibilityCheck(_case, currentStatements, Strings.feas_switch, "after case condition");
 	            convert(_case.stats); // This might change 'continuation'
                 currentEnv.inArrowCase = prevArrow;
+	            if (!rac && isArrow && continuation == Continuation.CONTINUE && !((JCTree)pos instanceof JCSwitchExpression)) {
+	                // The case becomes a statement case: it must not fall through into the next (#1384).
+	                // (A switch expression's arrow cases end in a yield, which adds a break)
+	                addStat(M.at(_case).Break(null));
+	            }
 	            JCBlock bl = popBlock(_case);
 //                System.out.println("CASE " + isArrow + " " + _case.completesNormally + " " + bl);
 	            // Have to be careful about blocks:
@@ -8770,9 +8800,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            var hc = collectedStates.get(0).heapID;
 	            // Skip if no branch had a change in heap state
 	            if (collectedStates.stream().anyMatch(h->h.heapID!=hc)) {
-	                changeState(pos, null, null);
-	                for (var h: collectedStates) currentHeap.previousHeaps.put(h, null);
-	                // FIXME - do we need to add a condition into the currentHeap?
+	                // A break may leave a case from any heap made in it
+	                switchJoinPreds = joinPredecessors(initialHeapState, initialHeapCount, topHeapCount);
 	            }
 	        }
 	    } finally {
@@ -8793,7 +8822,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             newSwitch.wasEnumSelector = that.wasEnumSelector;
 		    ((JmlSwitchStatement) newSwitch).split = ((JmlSwitchStatement) that).split;
 		    // record the translation from old to new AST  // FIXME - this used to be before trabnslating the body. Does it matter?
-		    result = addStat(newSwitch.setType(that.type)); // But actually, statements do not have a type
+		    newSwitch.setType(that.type); // But actually, statements do not have a type
+		    result = addSwitch(that, newSwitch);
 		} else {
 	        JCExpression selector = switchCheck(that.selector, that.patternSwitch, that.cases);
 	        JCSwitch newswitch = M.at(that).Switch(selector, null); // cases filled in later, but we need the new tree reference now
@@ -8821,7 +8851,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            newSwitch.patternSwitch = that.patternSwitch;
 	            newSwitch.wasEnumSelector = that.wasEnumSelector;
 		        ((JmlSwitchStatement) newSwitch).split = ((JmlSwitchStatement) that).split;
-		        result = addStat(newSwitch.setType(that.type));
+		        newSwitch.setType(that.type);
+		        result = addSwitch(that, newSwitch);
 		        return;
 		    }
 		    // caseToDo == null when the original switch has no default case -- skip if no case condition matches
@@ -11819,14 +11850,25 @@ public class JmlAssertionAdder extends JmlTreeScanner {
      * whose method axioms hold only on that path (#1341). */
     protected void joinHeaps(DiagnosticPosition pos, HeapInfo startHeap, int startCount, int endCount) {
         if (!(esc || infer) || endCount == startCount) return; // no heap made since startHeap: every path is in it
+        var preds = joinPredecessors(startHeap, startCount, endCount);
+        // Every path arrives in the current heap: no jump left from another heap since startHeap
+        if (preds.stream().noneMatch(h -> h != currentHeap && methodEnv.jumpHeaps.contains(h))) return;
+        linkJoin(pos, preds);
+    }
+
+    /** 'startHeap' and every heap made after heap count 'startCount' up to 'endCount' */
+    protected java.util.List<HeapInfo> joinPredecessors(HeapInfo startHeap, int startCount, int endCount) {
         var preds = new java.util.ArrayList<HeapInfo>();
         preds.add(startHeap);
         for (int id = startCount + 1; id <= endCount; id++) {
             HeapInfo h = methodEnv.allHeaps.get(id);
             if (h != null) preds.add(h);
         }
-        // Every path arrives in the current heap: no jump left from another heap since startHeap
-        if (preds.stream().noneMatch(h -> h != currentHeap && methodEnv.jumpHeaps.contains(h))) return;
+        return preds;
+    }
+
+    /** Starts a heap following each heap in 'preds', linked under the condition that the path ended in it */
+    protected void linkJoin(DiagnosticPosition pos, java.util.List<HeapInfo> preds) {
         int p = pos.getPreferredPosition();
         addStat(comment(pos, "Heap after a join", null));
         JCIdent endHeap = newTemp(treeutils.makeIdent(p, heapSym)); // the heap the path came from
