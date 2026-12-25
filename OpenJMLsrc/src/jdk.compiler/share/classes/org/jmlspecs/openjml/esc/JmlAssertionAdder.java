@@ -4455,6 +4455,28 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 	}
 
+	/** RAC: the method that computes model field varsym for an object of the given type, or null if there is none.
+	 *  If it is only a place-holder, created because there is no represents clause, its JMLADDED flag is set. */
+	protected JmlMethodDecl racModelFieldMethod(Type type, Symbol varsym) {
+		Name mmName = names.fromString(Strings.modelFieldMethodPrefix + varsym.toString());
+		java.util.List<Type> p = parents(type, false);
+		ListIterator<Type> iter = p.listIterator(p.size());
+		while (iter.hasPrevious()) {
+			for (var md : specs.getAttrSpecs((ClassSymbol) iter.previous().tsym).modelFieldMethods) {
+				if (md.name == mmName) return md;
+			}
+		}
+		return null;
+	}
+
+	/** RAC: whether sym is a model field of the current class whose uses are skipped because it has no
+	 *  representation (cf. --rac-missing-model-field-rep); then its implicit checks are skipped too (#1387) */
+	protected boolean racUnrepresentedModelField(Symbol sym) {
+		if (!isModel(sym) || !JmlOption.RAC_MISSING_MODEL_FIELD_REP.value(context).startsWith("skip")) return false;
+		JmlMethodDecl md = racModelFieldMethod(classDecl.type, sym);
+		return md == null || (md.mods.flags & Utils.JMLADDED) != 0;
+	}
+
 	public void addRepresentsAxioms(TypeSymbol clsym, Symbol varsym, JCTree that, JCExpression translatedSelector) {
 		locksetUnsupported++;
 		try {
@@ -4494,28 +4516,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 		try {
 			if (rac) {
-				Name mmName = names.fromString(Strings.modelFieldMethodPrefix + varsym.toString());
-				java.util.List<Type> p = parents(staticBasetype, false);
-				ListIterator<Type> iter = p.listIterator(p.size());
-				outer: while (iter.hasPrevious()) {
-					JmlSpecs.TypeSpecs tyspecs = specs.getAttrSpecs((ClassSymbol) iter.previous().tsym);
-					for (var md : tyspecs.modelFieldMethods) {
-					    //System.out.println("MODEL FIELD METHOD " + varsym.owner + " " + varsym+ " " + md);
-						//if (x.decl instanceof JmlMethodDecl md) {
-							// THe DEFAULT Flag is used to indicate that the method is just the place-holder
-							// method
-							// created in JmlMemberEnter. It should be ignored as it is not a user supplied
-							// method.
-							if (md.name == mmName) { // && (md.mods.flags & Flags.DEFAULT) == 0) {
-								JCMethodInvocation app = treeutils.makeMethodInvocation(that, translatedSelector,
-										md.sym);
-								result = eresult = app;
-								treeutils.copyEndPosition(eresult, that);
-				                if ((md.mods.flags & Utils.JMLADDED) == 0) return; // model field has a real rep
-								break outer;
-							}
-						//}
-					}
+				JmlMethodDecl md = racModelFieldMethod(staticBasetype, varsym);
+				if (md != null) {
+					JCMethodInvocation app = treeutils.makeMethodInvocation(that, translatedSelector, md.sym);
+					result = eresult = app;
+					treeutils.copyEndPosition(eresult, that);
+					if ((md.mods.flags & Utils.JMLADDED) == 0) return; // model field has a real rep
 				}
 				// The current model method has no representation
 				
@@ -6266,7 +6272,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (isHelper(methodDecl.sym) && d.sym.type.tsym == methodDecl.sym.owner.type.tsym) continue;
             if (attr.isHelper(d.sym)) continue;
             if (rac && racUntranslatedGhost(d.sym)) continue; // its value is only the default (#1203)
-            
+            if (rac && racUnrepresentedModelField(d.sym)) continue; // it has no value to check (#1387)
+
 			if (dd.type.isParameterized()) {
 				List<Type> argtypes = dd.type.getTypeArguments();
 				List<Type> formals = dd.type.tsym.type.getTypeArguments();
@@ -6805,6 +6812,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					if (utils.isJMLStatic(d.sym) && isPureConstructor(methodDecl.sym))
 						continue; // #1156
 					if (rac && racUntranslatedGhost(d.sym)) continue; // its value is only the default (#1203)
+					if (rac && racUnrepresentedModelField(d.sym)) continue; // it has no value to check (#1387)
 					if (kk == 0 && specs.isNonNull(d.sym)) {
 						JCExpression id = treeutils.makeIdent(d.pos, d.sym);
 						addAssert(d.sourcefile, d, Label.NULL_FIELD, convertJML(treeutils.makeNotNull(d.pos, id)), null, null); // d may be in a .jml file (#1006)
@@ -14456,6 +14464,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										addStat(wrapRuntimeException(clause,
 												M.at(clause).Block(0, List.<JCStatement>of(st)),
 												"JML undefined exceptional postcondition - exception thrown", null));
+									} catch (NoModelMethod e) {
+										// Skip the clause; the missing representation has already been reported (#1387)
+										popBlock(that, check8);
+										if (((JmlMethodClauseSignals) clause).vardef != null)
+											paramActuals_.remove(((JmlMethodClauseSignals) clause).vardef.sym);
 									} catch (JmlNotImplementedException e) {
 										popBlock(that, check8);
 										notImplemented(clause.keyword + " clause containing ", e, clause.source());
@@ -21437,6 +21450,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (utils.isJMLStatic(s) && s instanceof VarSymbol && !utils.isJavaOrJmlPrimitiveType(s.type)) {
 				VarSymbol v = (VarSymbol) s;
 				if (rac && racUntranslatedGhost(v)) continue; // its value is only the default (#1203)
+				if (rac && isModel(v)) continue; // not a field of the compiled class (#1387)
 				if (specs.isNonNull(v)) {
 					JCIdent id = treeutils.makeIdent(v.pos, v);
 					JCExpression e = treeutils.makeNeqObject(v.pos, id, treeutils.nullLit);
