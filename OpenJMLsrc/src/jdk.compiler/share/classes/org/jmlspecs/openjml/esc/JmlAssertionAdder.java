@@ -29178,7 +29178,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	public List<JmlStoreRef> collectModelFieldContents(DiagnosticPosition pos, ClassSymbol rootClass, JCExpression receiver, VarSymbol modelField) {
 		//System.out.println("COLLECTING MODEL FIELD CONTENTS " + modelField.owner + " " + modelField + " " + rootClass);
 		ListBuffer<JmlStoreRef> maps = new ListBuffer<>();
-		for (Type t : parents(rootClass.type, false)) {
+		var supertypes = new java.util.ArrayList<Type>(parents(rootClass.type, false));
+		// Object is not a supertype of an interface, but its fields are members of any object (#1373)
+		if (modelField != null && rootClass.isInterface() && modelField.owner == syms.objectType.tsym) supertypes.add(0, syms.objectType);
+		for (Type t : supertypes) {
 			if (modelField == null) {
 				// wild-card field -- include all fields, Java and JML
 //				for (Symbol s : t.tsym.getEnclosedElements()) {

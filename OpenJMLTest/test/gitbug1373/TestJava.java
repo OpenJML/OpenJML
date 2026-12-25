@@ -140,6 +140,12 @@ public class TestJava {
         try { x.set(-1); } catch (IllegalArgumentException e) { }
         //@ check x.get() == o; // OK
     }
+    // a field of Object that is in objectState
+    public static void interfaceObjectFields(Counter x) {
+        //@ ghost int o = x.theHashCode;
+        x.set(1);
+        //@ check x.theHashCode == o; // ERROR
+    }
 }
 
 interface Counter {
