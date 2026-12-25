@@ -23,10 +23,17 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Queue.Queue() with prover !!!! - no warnings
 Starting proof of Queue.size() with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of Queue.size() with prover !!!! - no warnings
+test/gitbug963b/SeqConditional.java:29: verify: The prover cannot establish an assertion (NullElement) in method size
+    //@ private represents q = two ? \seq.<E>of(first) + \seq.<E>of(second) : \seq.<E>of(first);
+                                                ^
+test/gitbug963b/SeqConditional.java:34: verify: Associated method exit
+    public int size() { return 2; }
+                        ^
+test/gitbug963b/SeqConditional.java:29: verify: The prover cannot establish an assertion (NullElement) in method size
+    //@ private represents q = two ? \seq.<E>of(first) + \seq.<E>of(second) : \seq.<E>of(first);
+                                                                    ^
+Completed proof of Queue.size() with prover !!!! - with warnings
 Completed proving methods in Queue
 Note: test/gitbug963b/SeqConditional.java uses unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-1 verification failure
+4 verification failures

@@ -1,0 +1,30 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.set(int,Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.set(int,Object) with prover !!!! - no warnings
+Starting proof of TestJava.selfCall(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.selfCall(Object) with prover !!!! - no warnings
+Starting proof of TestJava.wrong(Object) with prover !!!!
+test/gitbug1366/TestJava.java:18: verify: The prover cannot establish an assertion (Assert) in method wrong
+        //@ check arr[0] == \old(arr[0]);
+            ^
+Completed proof of TestJava.wrong(Object) with prover !!!! - with warnings
+Completed proving methods in TestJava
+Proving methods in Client
+Starting proof of Client.Client() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Client.Client() with prover !!!! - no warnings
+Starting proof of Client.call(TestJava,Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Client.call(TestJava,Object) with prover !!!! - no warnings
+Completed proving methods in Client
+1 verification failure

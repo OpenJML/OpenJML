@@ -8,11 +8,14 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of esc.SimpleString.SimpleString(int @NonNull []) with prover !!!! - no warnings
 Starting proof of esc.SimpleString.SimpleString(Object @NonNull []) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of esc.SimpleString.SimpleString(Object @NonNull []) with prover !!!! - no warnings
+test/escSimpleString/SimpleString.java:69: verify: The prover cannot establish an assertion (NullElement) in method SimpleString
+        my_Objects = new Object[the_array.length];
+                   ^
+Completed proof of esc.SimpleString.SimpleString(Object @NonNull []) with prover !!!! - with warnings
 Starting proof of esc.SimpleString.SimpleString(Integer @NonNull []) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of esc.SimpleString.SimpleString(Integer @NonNull []) with prover !!!! - no warnings
+test/escSimpleString/SimpleString.java:76: verify: The prover cannot establish an assertion (NullElement) in method SimpleString
+        my_Integers = new Integer[the_array.length];
+                    ^
+Completed proof of esc.SimpleString.SimpleString(Integer @NonNull []) with prover !!!! - with warnings
 Completed proving methods in esc.SimpleString
+2 verification failures
