@@ -28,6 +28,23 @@ class Q {
     public int get3() { if (n < 0) throw new IllegalStateException(); return n; }
 }
 
+interface I {
+    //@ public behavior
+    //@   ensures \result >= 0;
+    //@   signals_only IllegalArgumentException;
+    //@   signals (IllegalArgumentException) k < 0;
+    //@ pure
+    int f(int k);
+}
+
+// The override promises normal termination, so its calls are defined even where I's case may throw
+class C implements I {
+    //@ also public normal_behavior
+    //@   ensures \result == 0;
+    //@ pure
+    public int f(int k) { return 0; }
+}
+
 public class TestJava {
     //@ requires a.n == -1 & b.n == 5;
     static void behavior(Q a, Q b) {
@@ -67,6 +84,15 @@ public class TestJava {
     //@ requires b.n == 5;
     static void uncovered(Q b) {
         //@ check b.get3() == 5;   // undefined: the call may throw
+    }
+
+    static void alsoNormal(C c) {
+        //@ check c.f(-1) == 0;   // defined: C's case terminates normally
+    }
+
+    static void alsoThrows(I i) {
+        //@ check i.f(1) >= 0;
+        //@ check i.f(-1) >= 0;   // undefined: I's case may throw
     }
 
     static void bigDecimal() {
