@@ -31,7 +31,7 @@ public class esclambdas extends EscBase {
                   }
                 }
                 """
-                ,"$SPECS/java/lang/Iterable.jml:51: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method m1",40
+                ,"$SPECS/java/lang/Iterable.jml:53: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method m1",40
                 );
     }
     
