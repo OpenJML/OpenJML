@@ -20391,7 +20391,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			// Note that since 'this' is a ClassSymbol, not a VarSymbol, no check for
 			// non-null is made here, which is just fine.
 			// Also lambda expressions as actual arguments are automatically non-null
-			if (translatingJML && !utils.isJavaOrJmlPrimitiveType(that.type) && sym instanceof VarSymbol
+			// The target of an assignment is not read, so its non-null declaration does not guard the right-hand side (#1382)
+			if (translatingJML && !translatingLHS && !utils.isJavaOrJmlPrimitiveType(that.type) && sym instanceof VarSymbol
 					&& specs.isNonNull(sym) && eresult != null && !(eresult instanceof JCLambda)
 					&& !(eresult instanceof JCMemberReference)) {
 				//System.out.println("VISIT-IDENT-Z " + that + " " + eresult + " " + condition);
