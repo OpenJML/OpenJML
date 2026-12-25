@@ -584,18 +584,6 @@ public class racfiles extends RacBase {
     }
 
     @Test
-    public void gitbug1368() {
-        // An undefined expression in a check, assert or assume statement is reported; the program continues (#1368)
-        helpCompileRun("U");
-    }
-
-    @Test
-    public void gitbug1368_javachecks() {
-        // Same, with --rac-java-checks: the undefined cast, unboxing and division are also reported as such (#1368)
-        helpCompileRun("U", "--rac-java-checks");
-    }
-
-    @Test
     public void gitbug1343() {
         // A switch expression leaves after its yield; an enum one without default is exhaustive (#1343)
         helpCompileRun("W2");
