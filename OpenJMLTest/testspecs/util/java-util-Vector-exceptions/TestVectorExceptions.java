@@ -186,7 +186,7 @@ public class TestVectorExceptions {
     public static void copyIntoStore() {
         Vector<Object> a = new Vector<Object>();
         a.addElement(1);
-        String[] t = new String[1];
+        @Nullable String[] t = new String[1];
         try {
             a.copyInto(t);
             //@ unreachable;
@@ -199,7 +199,7 @@ public class TestVectorExceptions {
     public static void wrong_copyIntoStore() {
         Vector<Object> a = new Vector<Object>();
         a.addElement(1);
-        String[] t = new String[1];
+        @Nullable String[] t = new String[1];
         try {
             a.copyInto(t);
             //@ unreachable;
