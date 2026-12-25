@@ -307,10 +307,8 @@ public class Utils {
         report(msg);
     }
     
-    /** Reports an exception thrown while evaluating JML: prints the message, the exception message and the stack,
-     * or, in the reporting modes that throw (exception, assertionerror, javaassert), rethrows the exception (#1368) */
+    /** Prints out a message, the exception message, and the exception stack */
     public static void reportException(String str, RuntimeException e) {
-        if (useExceptions || useJavaException || useJavaAssert) throw e;
         System.out.println(str);
         e.printStackTrace(System.out);
     }

@@ -33,11 +33,6 @@ public class runscripts1 extends RunBase {
         doTest();
     }
 
-    // An exception while RAC evaluates JML follows the RAC reporting mode (#1368)
-    @Test public void gitbug1368_modes() {
-        doTest();
-    }
-
     @Test public void gitbug784() {
         doTest();
     }
