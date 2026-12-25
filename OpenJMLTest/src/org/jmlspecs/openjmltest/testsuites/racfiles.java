@@ -584,6 +584,12 @@ public class racfiles extends RacBase {
     }
 
     @Test
+    public void gitbug1382() {
+        // The target of a set statement does not guard the bad-cast check of its right-hand side (#1382)
+        helpCompileRun("U", "--rac-java-checks");
+    }
+
+    @Test
     public void gitbug1343() {
         // A switch expression leaves after its yield; an enum one without default is exhaustive (#1343)
         helpCompileRun("W2");
