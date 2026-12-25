@@ -20272,8 +20272,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					}
 				}
 				// A callee's formal with no actual would become a free variable shared by every call (#1245)
-				if (esc && eresult == null && sym.owner != methodDecl.sym && sym.owner instanceof MethodSymbol
-						&& (sym.flags() & Flags.PARAMETER) != 0) {
+				// (not a catch or lambda parameter, nor a formal captured by a local class)
+				if (esc && eresult == null && sym.owner != methodDecl.sym && sym.owner instanceof MethodSymbol msym
+						&& msym.params != null && msym.params.contains(sym) && !encloses(msym, classDecl.sym)) {
 					utils.error(that, "jml.internal", "Formal parameter " + sym + " of " + sym.owner.owner + "." + sym.owner
 							+ " has no actual argument");
 				}
@@ -27710,6 +27711,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 		}
 		return vars;
+	}
+
+	/** Whether sym is outer, or declared (at any depth) within outer */
+	private static boolean encloses(Symbol outer, Symbol sym) {
+		for (Symbol s = sym; s != null; s = s.owner) if (s == outer) return true;
+		return false;
 	}
 
 	public java.util.List<Pair<MethodSymbol, Type>> parents(MethodSymbol m, Type classType) {
