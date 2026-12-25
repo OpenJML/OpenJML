@@ -426,6 +426,7 @@ public class escCounterexamples extends EscBase {
                 }
                 """
                 ,"/tt/TestJava.java:9: verify: The prover cannot establish an assertion (Assert) in method m1",11
+                ,"/tt/TestJava.java:7: verify: The prover cannot establish an assertion (NullElement) in method m1",19
                 );
     }
 

@@ -1,0 +1,5 @@
+test/gitbug1375_inherited/A.jml:5: error: There is no method to match this Java declaration in the specification file: A.toString()
+    public String toString();
+                  ^
+Operation not performed because of parse or type errors
+1 error

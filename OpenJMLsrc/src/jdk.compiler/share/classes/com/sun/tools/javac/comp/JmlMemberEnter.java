@@ -960,6 +960,8 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
             // (up to renaming) and parameter types, using the Java type of a parameter given a JML type (#1136)
             if (msym == null && !types.hasSameArgs(match.type,
                     types.createMethodTypeWithParameters(mtemp.type, paramTypes.toList()))) match = null;
+            // A method the class only inherits does not match a declaration in its specification file (#1375)
+            if (match != null && match.owner != csym) match = null;
         }
         
         if (msym == null && match != null) {

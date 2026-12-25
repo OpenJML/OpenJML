@@ -1014,6 +1014,24 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A call havocs p.f for a formal p whose type is unrelated to the callee's class (#1373)
+    @Test
+    public void gitbug1373() {
+        helpEscSimple();
+    }
+
+    // A .jml may specify the source class's implicit default constructor (#1375)
+    @Test
+    public void gitbug1375() {
+        helpEscSimple();
+    }
+
+    // A Java method declared in a .jml that the source class only inherits is an error, not a crash (#1375)
+    @Test
+    public void gitbug1375_inherited() {
+        helpEscSimple();
+    }
+
     // Object.hashCode's identityHashCode case applies only to an exact Object (#1263)
     @Test
     public void gitbug1263() {

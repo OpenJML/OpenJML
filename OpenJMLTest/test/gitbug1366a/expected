@@ -1,0 +1,68 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.set(int,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.set(int,int) with prover !!!! - no warnings
+Starting proof of TestJava.setAll(int @Nullable []) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setAll(int @Nullable []) with prover !!!! - no warnings
+Starting proof of TestJava.setOne(int @Nullable [],int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setOne(int @Nullable [],int) with prover !!!! - no warnings
+Starting proof of TestJava.setRange(int @Nullable []) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setRange(int @Nullable []) with prover !!!! - no warnings
+Starting proof of TestJava.loop(int @Nullable [],int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.loop(int @Nullable [],int) with prover !!!! - no warnings
+Starting proof of TestJava.havocNull(int @Nullable []) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.havocNull(int @Nullable []) with prover !!!! - no warnings
+Starting proof of TestJava.callerNothing(int[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callerNothing(int[]) with prover !!!! - no warnings
+Starting proof of TestJava.first(int @Nullable []) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.first(int @Nullable []) with prover !!!! - no warnings
+Starting proof of TestJava.callFirst() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callFirst() with prover !!!! - no warnings
+Starting proof of TestJava.callMaps(TestJava,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callMaps(TestJava,int) with prover !!!! - no warnings
+Starting proof of TestJava.deref(int @Nullable []) with prover !!!!
+test/gitbug1366a/TestJava.java:70: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method deref
+    public static void deref(int /*@ nullable */ [] a) { a[0] = 1; } // ERROR: a may be null
+                                                          ^
+Completed proof of TestJava.deref(int @Nullable []) with prover !!!! - with warnings
+Starting proof of TestJava.callerOther(int @Nullable []) with prover !!!!
+test/gitbug1366a/TestJava.java:75: verify: The prover cannot establish an assertion (Assignable: test/gitbug1366a/TestJava.java:73:) in method callerOther: a[*]
+        setAll(b);                     // ERROR: b may be non-null
+              ^
+test/gitbug1366a/TestJava.java:73: verify: Associated declaration: test/gitbug1366a/TestJava.java:75:
+    //@   assignable \nothing;
+          ^
+Completed proof of TestJava.callerOther(int @Nullable []) with prover !!!! - with warnings
+Starting proof of TestJava.wrong(int[]) with prover !!!!
+test/gitbug1366a/TestJava.java:81: verify: The prover cannot establish an assertion (Assignable: test/gitbug1366a/TestJava.java:80:) in method wrong: a[1]
+    public static void wrong(int[] a) { a[1] = 1; } // ERROR: a[1] is not in the frame
+                                             ^
+test/gitbug1366a/TestJava.java:80: verify: Associated declaration: test/gitbug1366a/TestJava.java:81:
+    //@   assignable a[0];
+          ^
+Completed proof of TestJava.wrong(int[]) with prover !!!! - with warnings
+Completed proving methods in TestJava
+5 verification failures

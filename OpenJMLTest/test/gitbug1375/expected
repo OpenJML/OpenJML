@@ -1,0 +1,11 @@
+Proving methods in A
+Starting proof of A.A() with prover !!!!
+test/gitbug1375/A.java:2: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1375/A.jml:6:) in method A
+public class A {
+       ^
+test/gitbug1375/A.jml:6: verify: Associated declaration: test/gitbug1375/A.java:2:
+    //@ ensures x == 6; // not proved
+        ^
+Completed proof of A.A() with prover !!!! - with warnings
+Completed proving methods in A
+2 verification failures

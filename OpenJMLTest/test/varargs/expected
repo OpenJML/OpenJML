@@ -16,6 +16,9 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Test.mm() with prover !!!! - no warnings
 Starting proof of Test.mmbad() with prover !!!!
+test/varargs/Test.java:28: verify: The prover cannot establish an assertion (NullElement) in method mmbad
+        Object p = mk(1,o2,null);
+                           ^
 test/varargs/Test.java:28: verify: The prover cannot establish an assertion (Precondition: test/varargs/Test.java:16:) in method mmbad
         Object p = mk(1,o2,null);
                      ^
@@ -42,4 +45,4 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Test.mn() with prover !!!! - no warnings
 Completed proving methods in Test
-6 verification failures
+7 verification failures

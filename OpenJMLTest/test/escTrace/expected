@@ -333,11 +333,11 @@ test/escTrace/trace.java:67: 	PossiblyNegativeIndex assertion: 2 >= 0
 test/escTrace/trace.java:67: 	PossiblyTooLargeIndex assertion: _JML__tmp`287.length > 2
 			VALUE: _JML__tmp`287	 === REF!val!58
 			VALUE: 2	 === 2
-test/escTrace/trace.java:67: 	PossiblyNullDeReference assertion: _JML__tmp`287 != null
+test/escTrace/trace.java:67: 	PossiblyNegativeIndex assertion: !(_JML__tmp`287 != null) || 0 <= 2
 			VALUE: _JML__tmp`287	 === REF!val!58
-test/escTrace/trace.java:67: 	PossiblyNegativeIndex assertion: 0 <= 2
 			VALUE: 2	 === 2
-test/escTrace/trace.java:67: 	PossiblyTooLargeIndex assertion: 2 < _JML__tmp`287.length
+test/escTrace/trace.java:67: 	PossiblyTooLargeIndex assertion: !(_JML__tmp`287 != null) || 2 < _JML__tmp`287.length
+			VALUE: _JML__tmp`287	 === REF!val!58
 			VALUE: 2	 === 2
 			VALUE: _JML__tmp`287	 === REF!val!58
 test/escTrace/trace.java:68: 	m = a[1 + 1] - a[2]
@@ -362,11 +362,11 @@ test/escTrace/trace.java:68: 	PossiblyNegativeIndex assertion: 0 <= _JML__tmp`29
 test/escTrace/trace.java:68: 	PossiblyTooLargeIndex assertion: _JML__tmp`291.length > _JML__tmp`296
 			VALUE: _JML__tmp`291	 === REF!val!58
 			VALUE: _JML__tmp`296	 === 2
-test/escTrace/trace.java:68: 	PossiblyNullDeReference assertion: _JML__tmp`291 != null
+test/escTrace/trace.java:68: 	PossiblyNegativeIndex assertion: !(_JML__tmp`291 != null) || 0 <= _JML__tmp`296
 			VALUE: _JML__tmp`291	 === REF!val!58
-test/escTrace/trace.java:68: 	PossiblyNegativeIndex assertion: 0 <= _JML__tmp`296
 			VALUE: _JML__tmp`296	 === 2
-test/escTrace/trace.java:68: 	PossiblyTooLargeIndex assertion: _JML__tmp`296 < _JML__tmp`291.length
+test/escTrace/trace.java:68: 	PossiblyTooLargeIndex assertion: !(_JML__tmp`291 != null) || _JML__tmp`296 < _JML__tmp`291.length
+			VALUE: _JML__tmp`291	 === REF!val!58
 			VALUE: _JML__tmp`296	 === 2
 			VALUE: _JML__tmp`291	 === REF!val!58
 test/escTrace/trace.java:68: 	PossiblyNullDeReference assertion: _JML__tmp`298 != null
@@ -374,11 +374,11 @@ test/escTrace/trace.java:68: 	PossiblyNullDeReference assertion: _JML__tmp`298 !
 test/escTrace/trace.java:68: 	PossiblyTooLargeIndex assertion: _JML__tmp`298.length > 2
 			VALUE: _JML__tmp`298	 === REF!val!58
 			VALUE: 2	 === 2
-test/escTrace/trace.java:68: 	PossiblyNullDeReference assertion: _JML__tmp`298 != null
+test/escTrace/trace.java:68: 	PossiblyNegativeIndex assertion: !(_JML__tmp`298 != null) || 0 <= 2
 			VALUE: _JML__tmp`298	 === REF!val!58
-test/escTrace/trace.java:68: 	PossiblyNegativeIndex assertion: 0 <= 2
 			VALUE: 2	 === 2
-test/escTrace/trace.java:68: 	PossiblyTooLargeIndex assertion: 2 < _JML__tmp`298.length
+test/escTrace/trace.java:68: 	PossiblyTooLargeIndex assertion: !(_JML__tmp`298 != null) || 2 < _JML__tmp`298.length
+			VALUE: _JML__tmp`298	 === REF!val!58
 			VALUE: 2	 === 2
 			VALUE: _JML__tmp`298	 === REF!val!58
 test/escTrace/trace.java:68: 	ArithmeticOperationRange assertion: _JML__tmp`301 || (!(0 <= _JML__tmp`297 && _JML__tmp`299 < 0) || _JML__tmp`297 <= 2147483647 + _JML__tmp`299)
@@ -398,11 +398,11 @@ test/escTrace/trace.java:69: 	PossiblyNegativeIndex assertion: 1 >= 0
 test/escTrace/trace.java:69: 	PossiblyTooLargeIndex assertion: _JML__tmp`306.length > 1
 			VALUE: _JML__tmp`306	 === REF!val!58
 			VALUE: 1	 === 1
-test/escTrace/trace.java:69: 	PossiblyNullDeReference assertion: _JML__tmp`306 != null
+test/escTrace/trace.java:69: 	PossiblyNegativeIndex assertion: !(_JML__tmp`306 != null) || 0 <= 1
 			VALUE: _JML__tmp`306	 === REF!val!58
-test/escTrace/trace.java:69: 	PossiblyNegativeIndex assertion: 0 <= 1
 			VALUE: 1	 === 1
-test/escTrace/trace.java:69: 	PossiblyTooLargeIndex assertion: 1 < _JML__tmp`306.length
+test/escTrace/trace.java:69: 	PossiblyTooLargeIndex assertion: !(_JML__tmp`306 != null) || 1 < _JML__tmp`306.length
+			VALUE: _JML__tmp`306	 === REF!val!58
 			VALUE: 1	 === 1
 			VALUE: _JML__tmp`306	 === REF!val!58
 test/escTrace/trace.java:69: 	ArithmeticOperationRange assertion: _JML__tmp`309 || (!(0 < _JML__tmp`307 && 0 < 1) || _JML__tmp`307 <= 2147483647 - 1)
@@ -423,16 +423,15 @@ test/escTrace/trace.java:70: 	PossiblyNegativeIndex assertion: 1 >= 0
 test/escTrace/trace.java:70: 	PossiblyTooLargeIndex assertion: 1 < _JML__tmp`315.length
 			VALUE: 1	 === 1
 			VALUE: _JML__tmp`315	 === REF!val!58
-test/escTrace/trace.java:70: 	PossiblyNullDeReference assertion: _JML__tmp`316 != null
+test/escTrace/trace.java:70: 	PossiblyTooLargeIndex assertion: !(_JML__tmp`316 != null) || _JML__tmp`316.length > 1
 			VALUE: _JML__tmp`316	 === REF!val!58
-test/escTrace/trace.java:70: 	PossiblyTooLargeIndex assertion: _JML__tmp`316.length > 1
 			VALUE: _JML__tmp`316	 === REF!val!58
 			VALUE: 1	 === 1
-test/escTrace/trace.java:70: 	PossiblyNullDeReference assertion: _JML__tmp`316 != null
+test/escTrace/trace.java:70: 	PossiblyNegativeIndex assertion: !(_JML__tmp`316 != null) || 0 <= 1
 			VALUE: _JML__tmp`316	 === REF!val!58
-test/escTrace/trace.java:70: 	PossiblyNegativeIndex assertion: 0 <= 1
 			VALUE: 1	 === 1
-test/escTrace/trace.java:70: 	PossiblyTooLargeIndex assertion: 1 < _JML__tmp`316.length
+test/escTrace/trace.java:70: 	PossiblyTooLargeIndex assertion: !(_JML__tmp`316 != null) || 1 < _JML__tmp`316.length
+			VALUE: _JML__tmp`316	 === REF!val!58
 			VALUE: 1	 === 1
 			VALUE: _JML__tmp`316	 === REF!val!58
 test/escTrace/trace.java:70: 	ArithmeticOperationRange assertion: _JML__tmp`319 || (!(0 < _JML__tmp`317 && 0 < 1) || _JML__tmp`317 <= 2147483647 - 1)

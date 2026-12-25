@@ -1,0 +1,288 @@
+Proving methods in TestVectorExceptions
+Starting proof of TestVectorExceptions.ctorNegative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.ctorNegative() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_ctorNegative() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_ctorNegative
+            //@ check !(e instanceof IllegalArgumentException);
+                ^
+Completed proof of TestVectorExceptions.wrong_ctorNegative() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.ctorNegative2() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.ctorNegative2() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_ctorNegative2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_ctorNegative2
+            //@ check !(e instanceof IllegalArgumentException);
+                ^
+Completed proof of TestVectorExceptions.wrong_ctorNegative2() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.negativeIncrement() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.negativeIncrement() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_negativeIncrement() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:106: verify: The prover cannot establish an assertion (Assert) in method wrong_negativeIncrement
+        //@ check !(a.capacity() == 2);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_negativeIncrement
+        //@ check !(a.capacity() == 4);
+            ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_negativeIncrement
+        //@ check !(a.isEmpty());
+            ^
+Completed proof of TestVectorExceptions.wrong_negativeIncrement() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.ctorNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.ctorNull() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_ctorNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_ctorNull
+            //@ check !(e instanceof NullPointerException);
+                ^
+Completed proof of TestVectorExceptions.wrong_ctorNull() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.copyIntoNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.copyIntoNull() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_copyIntoNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_copyIntoNull
+            //@ check !(e instanceof NullPointerException);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_copyIntoNull
+            //@ check !(a.size() == 1);
+                ^
+Completed proof of TestVectorExceptions.wrong_copyIntoNull() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.copyIntoShort() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.copyIntoShort() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_copyIntoShort() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:181: verify: The prover cannot establish an assertion (Assert) in method wrong_copyIntoShort
+            //@ check !(e instanceof IndexOutOfBoundsException);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_copyIntoShort
+            //@ check !(t[0] == null);
+                ^
+Completed proof of TestVectorExceptions.wrong_copyIntoShort() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.copyIntoStore() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.copyIntoStore() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_copyIntoStore() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:207: verify: The prover cannot establish an assertion (Assert) in method wrong_copyIntoStore
+            //@ check !(e instanceof ArrayStoreException);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:208: verify: The prover cannot establish an assertion (Assert) in method wrong_copyIntoStore
+            //@ check !(a.size() == 1);
+                ^
+Completed proof of TestVectorExceptions.wrong_copyIntoStore() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.elementAtHigh() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.elementAtHigh() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_elementAtHigh() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:232: verify: The prover cannot establish an assertion (Assert) in method wrong_elementAtHigh
+            //@ check !(e instanceof ArrayIndexOutOfBoundsException);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:233: verify: The prover cannot establish an assertion (Assert) in method wrong_elementAtHigh
+            //@ check !(a.size() == 1);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:234: verify: The prover cannot establish an assertion (Assert) in method wrong_elementAtHigh
+            //@ check !(a.get(0) == 1);
+                ^
+Completed proof of TestVectorExceptions.wrong_elementAtHigh() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.elementAtLow() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.elementAtLow() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_elementAtLow() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:258: verify: The prover cannot establish an assertion (Assert) in method wrong_elementAtLow
+            //@ check !(e instanceof ArrayIndexOutOfBoundsException);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:259: verify: The prover cannot establish an assertion (Assert) in method wrong_elementAtLow
+            //@ check !(a.size() == 1);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:260: verify: The prover cannot establish an assertion (Assert) in method wrong_elementAtLow
+            //@ check !(a.get(0) == 1);
+                ^
+Completed proof of TestVectorExceptions.wrong_elementAtLow() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.getHigh() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.getHigh() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_getHigh() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:284: verify: The prover cannot establish an assertion (Assert) in method wrong_getHigh
+            //@ check !(e instanceof ArrayIndexOutOfBoundsException);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:285: verify: The prover cannot establish an assertion (Assert) in method wrong_getHigh
+            //@ check !(a.size() == 1);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:286: verify: The prover cannot establish an assertion (Assert) in method wrong_getHigh
+            //@ check !(a.get(0) == 1);
+                ^
+Completed proof of TestVectorExceptions.wrong_getHigh() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.setElementAtHigh() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.setElementAtHigh() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_setElementAtHigh() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:310: verify: The prover cannot establish an assertion (Assert) in method wrong_setElementAtHigh
+            //@ check !(e instanceof ArrayIndexOutOfBoundsException);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:311: verify: The prover cannot establish an assertion (Assert) in method wrong_setElementAtHigh
+            //@ check !(a.size() == 1);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:312: verify: The prover cannot establish an assertion (Assert) in method wrong_setElementAtHigh
+            //@ check !(a.get(0) == 1);
+                ^
+Completed proof of TestVectorExceptions.wrong_setElementAtHigh() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.removeElementAtHigh() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.removeElementAtHigh() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_removeElementAtHigh() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:336: verify: The prover cannot establish an assertion (Assert) in method wrong_removeElementAtHigh
+            //@ check !(e instanceof ArrayIndexOutOfBoundsException);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:337: verify: The prover cannot establish an assertion (Assert) in method wrong_removeElementAtHigh
+            //@ check !(a.size() == 1);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:338: verify: The prover cannot establish an assertion (Assert) in method wrong_removeElementAtHigh
+            //@ check !(a.get(0) == 1);
+                ^
+Completed proof of TestVectorExceptions.wrong_removeElementAtHigh() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.insertElementAtHigh() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.insertElementAtHigh() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_insertElementAtHigh() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:363: verify: The prover cannot establish an assertion (Assert) in method wrong_insertElementAtHigh
+            //@ check !(a.size() == 1);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:364: verify: The prover cannot establish an assertion (Assert) in method wrong_insertElementAtHigh
+            //@ check !(a.get(0) == 1);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:362: verify: The prover cannot establish an assertion (Assert) in method wrong_insertElementAtHigh
+            //@ check !(e instanceof ArrayIndexOutOfBoundsException);
+                ^
+Completed proof of TestVectorExceptions.wrong_insertElementAtHigh() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.setSizeNegative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.setSizeNegative() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_setSizeNegative() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:388: verify: The prover cannot establish an assertion (Assert) in method wrong_setSizeNegative
+            //@ check !(e instanceof ArrayIndexOutOfBoundsException);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:389: verify: The prover cannot establish an assertion (Assert) in method wrong_setSizeNegative
+            //@ check !(a.size() == 1);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:390: verify: The prover cannot establish an assertion (Assert) in method wrong_setSizeNegative
+            //@ check !(a.get(0) == 1);
+                ^
+Completed proof of TestVectorExceptions.wrong_setSizeNegative() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.indexOfNegative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.indexOfNegative() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_indexOfNegative() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:414: verify: The prover cannot establish an assertion (Assert) in method wrong_indexOfNegative
+            //@ check !(e instanceof ArrayIndexOutOfBoundsException);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:415: verify: The prover cannot establish an assertion (Assert) in method wrong_indexOfNegative
+            //@ check !(a.size() == 1);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:416: verify: The prover cannot establish an assertion (Assert) in method wrong_indexOfNegative
+            //@ check !(a.get(0) == 1);
+                ^
+Completed proof of TestVectorExceptions.wrong_indexOfNegative() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.lastIndexOfHigh() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.lastIndexOfHigh() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_lastIndexOfHigh() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:440: verify: The prover cannot establish an assertion (Assert) in method wrong_lastIndexOfHigh
+            //@ check !(e instanceof IndexOutOfBoundsException);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:441: verify: The prover cannot establish an assertion (Assert) in method wrong_lastIndexOfHigh
+            //@ check !(a.size() == 1);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:442: verify: The prover cannot establish an assertion (Assert) in method wrong_lastIndexOfHigh
+            //@ check !(a.get(0) == 1);
+                ^
+Completed proof of TestVectorExceptions.wrong_lastIndexOfHigh() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.firstEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.firstEmpty() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_firstEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:464: verify: The prover cannot establish an assertion (Assert) in method wrong_firstEmpty
+            //@ check !(a.isEmpty());
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:463: verify: The prover cannot establish an assertion (Assert) in method wrong_firstEmpty
+            //@ check !(e instanceof java.util.NoSuchElementException);
+                ^
+Completed proof of TestVectorExceptions.wrong_firstEmpty() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.lastEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.lastEmpty() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_lastEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:486: verify: The prover cannot establish an assertion (Assert) in method wrong_lastEmpty
+            //@ check !(a.isEmpty());
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:485: verify: The prover cannot establish an assertion (Assert) in method wrong_lastEmpty
+            //@ check !(e instanceof java.util.NoSuchElementException);
+                ^
+Completed proof of TestVectorExceptions.wrong_lastEmpty() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.toArrayNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.toArrayNull() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_toArrayNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:509: verify: The prover cannot establish an assertion (Assert) in method wrong_toArrayNull
+            //@ check !(e instanceof NullPointerException);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:510: verify: The prover cannot establish an assertion (Assert) in method wrong_toArrayNull
+            //@ check !(a.isEmpty());
+                ^
+Completed proof of TestVectorExceptions.wrong_toArrayNull() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.containsAllNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.containsAllNull() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_containsAllNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:534: verify: The prover cannot establish an assertion (Assert) in method wrong_containsAllNull
+            //@ check !(a.isEmpty());
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:533: verify: The prover cannot establish an assertion (Assert) in method wrong_containsAllNull
+            //@ check !(e instanceof NullPointerException);
+                ^
+Completed proof of TestVectorExceptions.wrong_containsAllNull() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.addAllNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.addAllNull() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_addAllNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:557: verify: The prover cannot establish an assertion (Assert) in method wrong_addAllNull
+            //@ check !(e instanceof NullPointerException);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:558: verify: The prover cannot establish an assertion (Assert) in method wrong_addAllNull
+            //@ check !(a.isEmpty());
+                ^
+Completed proof of TestVectorExceptions.wrong_addAllNull() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.removeAllNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.removeAllNull() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_removeAllNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:582: verify: The prover cannot establish an assertion (Assert) in method wrong_removeAllNull
+            //@ check !(a.isEmpty());
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:581: verify: The prover cannot establish an assertion (Assert) in method wrong_removeAllNull
+            //@ check !(e instanceof NullPointerException);
+                ^
+Completed proof of TestVectorExceptions.wrong_removeAllNull() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.retainAllNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.retainAllNull() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_retainAllNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:606: verify: The prover cannot establish an assertion (Assert) in method wrong_retainAllNull
+            //@ check !(a.isEmpty());
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:605: verify: The prover cannot establish an assertion (Assert) in method wrong_retainAllNull
+            //@ check !(e instanceof NullPointerException);
+                ^
+Completed proof of TestVectorExceptions.wrong_retainAllNull() with prover !!!! - with warnings
+Starting proof of TestVectorExceptions.subListBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestVectorExceptions.subListBad() with prover !!!! - no warnings
+Starting proof of TestVectorExceptions.wrong_subListBad() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:629: verify: The prover cannot establish an assertion (Assert) in method wrong_subListBad
+            //@ check !(e instanceof IndexOutOfBoundsException);
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Vector-exceptions/TestVectorExceptions.java:630: verify: The prover cannot establish an assertion (Assert) in method wrong_subListBad
+            //@ check !(a.size() == 1);
+                ^
+Completed proof of TestVectorExceptions.wrong_subListBad() with prover !!!! - with warnings
+Completed proving methods in TestVectorExceptions
+55 verification failures

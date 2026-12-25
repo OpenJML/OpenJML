@@ -1,0 +1,6 @@
+public class A {
+    //@ ensures \result == 0;
+    public int m();
+
+    public String toString();
+}

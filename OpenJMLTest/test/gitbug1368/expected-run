@@ -1,0 +1,20 @@
+OUT:
+test/gitbug1368/U.java:6: verify: JML A cast is invalid - from java.lang.Object to java.lang.Integer
+        try { //@ check ((Integer)o) > 0;
+                         ^
+caught check
+test/gitbug1368/U.java:8: verify: JML A cast is invalid - from java.lang.Object to java.lang.Integer
+        try { //@ ghost Integer i = (Integer)o;
+                                    ^
+caught ghost
+test/gitbug1368/U.java:11: verify: JML A cast is invalid - from java.lang.Object to java.lang.Integer
+        try { //@ set g = (Integer)o;
+                          ^
+caught set
+test/gitbug1368/U.java:13: verify: JML A cast is invalid - from java.lang.Object to java.lang.Integer
+        //@ check ((Integer)o) > 0;
+                   ^
+
+ERR:
+Exception in thread "main" java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
+	at U.main(U.java:13)

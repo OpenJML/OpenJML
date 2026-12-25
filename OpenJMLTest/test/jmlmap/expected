@@ -14,6 +14,9 @@ Completed proof of Tmap.test5() with prover !!!! - no warnings
 Starting proof of Tmap.test6() with prover !!!!
 Completed proof of Tmap.test6() with prover !!!! - no warnings
 Starting proof of Tmap.errors5() with prover !!!!
+test/jmlmap/Tmap.java:87: verify: The prover cannot establish an assertion (NullElement) in method errors5
+        Object[] a = new Object[5];
+                     ^
 test/jmlmap/Tmap.java:91: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/org/jmlspecs/lang/internal/map.jml:127:) in method errors5
             //@ check !s.equals(o);
                                ^
@@ -37,4 +40,4 @@ Completed proving methods in Tmap.Axioms
 Starting proof of Tmap.main(String...) with prover !!!!
 Completed proof of Tmap.main(String...) with prover !!!! - no warnings
 Completed proving methods in Tmap
-3 verification failures
+4 verification failures
