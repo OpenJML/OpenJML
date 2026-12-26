@@ -1880,13 +1880,8 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                     if (parentPurity == null) continue; // OK for purity to become stronger
                     if (selfPurity == null) continue; // Inherits purity
                     
-                    // A pure method with a primitive (or void) result counts as spec_pure here, as it does where specs
-                    // may call it (JmlSpecs.isSpecOKMethod; #1392, #1393)
-                    boolean selfGrandfathered = selfPurity != null && selfPurity.jmlclausekind == PURE
-                            && utils.isJavaOrJmlPrimitiveOrVoidType(msym.getReturnType());
                     if (selfPurity == null ||
-                            (selfPurity.jmlclausekind == PURE && parentPurity.jmlclausekind != PURE
-                                && !(selfGrandfathered && parentPurity.jmlclausekind == SPEC_PURE)) ||
+                            (selfPurity.jmlclausekind == PURE && parentPurity.jmlclausekind != PURE) ||
                             (parentPurity.jmlclausekind == NO_STATE && selfPurity.jmlclausekind != NO_STATE) ||
                             (parentPurity.jmlclausekind == STRICTLY_PURE && selfPurity.jmlclausekind == SPEC_PURE)) {
                         if (parentPurity.source != null && parentPurity.pos >= 0)
