@@ -40,6 +40,27 @@ public class BitwiseInt {
             return null;
         }
         if (e instanceof JCParens p) return constantValue(p.expr, resolver);
+        if (e instanceof JCTree.JCBinary b && e.type != null && isIntegral(e.type.getTag())) {
+            // javac folds constant expressions only in the source tree, not in the copies ESC makes of it
+            Long l = constantValue(b.lhs, resolver);
+            Long r = l == null ? null : constantValue(b.rhs, resolver);
+            if (r == null) return null;
+            boolean isLong = e.type.getTag() == TypeTag.LONG;
+            long v;
+            switch (b.getTag()) {
+                case PLUS: v = l + r; break;
+                case MINUS: v = l - r; break;
+                case MUL: v = l * r; break;
+                case BITAND: v = l & r; break;
+                case BITOR: v = l | r; break;
+                case BITXOR: v = l ^ r; break;
+                case SL: v = isLong ? l << r : (long)(l.intValue() << r); break;
+                case SR: v = isLong ? l >> r : (long)(l.intValue() >> r); break;
+                case USR: v = isLong ? l >>> r : (long)(l.intValue() >>> r); break;
+                default: return null;
+            }
+            return isLong ? v : (long)(int)v;
+        }
         if (e instanceof JCUnary u) {
             Long v = constantValue(u.arg, resolver);
             if (v == null) return null;
@@ -69,11 +90,34 @@ public class BitwiseInt {
         return null;
     }
 
+    /** The most runs of one bits a constant operand of '&', '|' or '^' may have for the exact Int form to be used: each
+     *  run adds two 'mod' terms, and solvers do better with bit-vectors on masks such as 0x5555... (#1391) */
+    public static final int MAX_RUNS = 2;
+
+    /** The constant operand of '&', '|' or '^' on [lhs] and [rhs] that has an exact Int form, or null */
+    public static /*@nullable*/ Long exactConstant(JCExpression lhs, JCExpression rhs, /*@nullable*/ Function<JCIdent, JCExpression> resolver) {
+        Long c = constantValue(rhs, resolver);
+        if (c == null) c = constantValue(lhs, resolver);
+        return c != null && runCount(c) <= MAX_RUNS ? c : null;
+    }
+
+    /** The number of maximal runs of one bits in the 64-bit pattern of c */
+    public static int runCount(long c) {
+        int n = 0;
+        boolean in = false;
+        for (int i = 0; i < 64; i++) {
+            boolean bit = ((c >>> i) & 1) != 0;
+            if (bit && !in) n++;
+            in = bit;
+        }
+        return n;
+    }
+
     /** Whether the integer operation [op] on [lhs] and [rhs] has an exact form in mathematical integers */
     public static boolean hasExactIntForm(JCTree.Tag op, JCExpression lhs, JCExpression rhs, /*@nullable*/ Function<JCIdent, JCExpression> resolver) {
         return switch (op) {
             case BITAND, BITOR, BITXOR, BITAND_ASG, BITOR_ASG, BITXOR_ASG ->
-                constantValue(rhs, resolver) != null || constantValue(lhs, resolver) != null;
+                exactConstant(lhs, rhs, resolver) != null;
             case SL, SR, USR, SL_ASG, SR_ASG, USR_ASG ->
                 constantValue(rhs, resolver) != null;
             default -> true;

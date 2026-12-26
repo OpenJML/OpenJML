@@ -3049,13 +3049,9 @@ public class SMTTranslator extends JmlTreeScanner {
                 } else if (useBV) {
                     result = F.fcn(F.symbol(op == JCTree.Tag.BITAND ? "bvand" : op == JCTree.Tag.BITOR ? "bvor" : "bvxor"), args);
                 } else {
-                    Long c = BitwiseInt.constantValue(tree.rhs, this::definition);
-                    IExpr x = lhs;
-                    if (c == null) {
-                        c = BitwiseInt.constantValue(tree.lhs, this::definition);
-                        x = rhs;
-                    }
+                    Long c = BitwiseInt.exactConstant(tree.lhs, tree.rhs, this::definition);
                     if (c == null) notImplBV(tree, "Bit-operation " + op);
+                    IExpr x = c.equals(BitwiseInt.constantValue(tree.rhs, this::definition)) ? lhs : rhs;
                     result = bitwiseWithConstant(op, x, c);
                 }
                 break;

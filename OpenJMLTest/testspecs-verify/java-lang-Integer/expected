@@ -18,7 +18,6 @@ Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.lang.Integer.lowestOneBit(int) with prover !!!! - no warnings
 Starting proof of java.lang.Integer.numberOfLeadingZeros(int) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Feasibility check - at return statement : OK
 Completed proof of java.lang.Integer.numberOfLeadingZeros(int) with prover !!!! - no warnings

@@ -15,7 +15,6 @@ Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.util.UUID.timestamp() with prover !!!! - no warnings
 Starting proof of java.util.UUID.clockSequence() with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.util.UUID.clockSequence() with prover !!!! - no warnings
 Starting proof of java.util.UUID.node() with prover !!!!
