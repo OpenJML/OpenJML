@@ -1,0 +1,26 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.<clinit>() with prover !!!!
+test/gitbug1399static/TestJava.java:3: verify: The prover cannot establish an assertion (StaticInit) in method <clinit>
+    public static /*@ non_null */ Object o;
+                                         ^
+Completed proof of TestJava.<clinit>() with prover !!!! - with warnings
+Completed proving methods in TestJava
+Proving methods in Inv
+Starting proof of Inv.Inv() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Inv.Inv() with prover !!!! - no warnings
+Starting proof of Inv.<clinit>() with prover !!!!
+test/gitbug1399static/TestJava.java:6: verify: The prover cannot establish an assertion (StaticInvariant: test/gitbug1399static/TestJava.java:8:) in method <clinit>
+class Inv {
+^
+test/gitbug1399static/TestJava.java:8: verify: Associated declaration: test/gitbug1399static/TestJava.java:6:
+    //@ public static invariant count >= 0;
+                      ^
+Completed proof of Inv.<clinit>() with prover !!!! - with warnings
+Completed proving methods in Inv
+3 verification failures
