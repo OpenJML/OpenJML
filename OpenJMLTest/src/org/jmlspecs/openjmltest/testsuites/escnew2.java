@@ -238,7 +238,7 @@ public class escnew2 extends EscBase {
                 //@ pure
                  public A(int k) { i = k; }
                  public int i;
-                 public static A x;
+                 public static /*@ nullable */ A x;
                 public static void main(String[] args) {
                   A a = new A(1);
                   A b = new A(1);
