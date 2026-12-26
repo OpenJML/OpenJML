@@ -137,8 +137,6 @@ public class SMTTranslator extends JmlTreeScanner {
      *  useBV is then the representation of the expression being translated */
     protected boolean mixed;
 
-    /** Translate as --esc-bv=mixed whatever the option: set for a late bit-vector switch under auto (#1388, #1391) */
-    public boolean forceMixed;
     /** Under --esc-bv=mixed, whether some group is bit-vector */
     protected boolean mixedBV;
     protected IntClassifier classifier;
@@ -983,7 +981,7 @@ public class SMTTranslator extends JmlTreeScanner {
         groundDivMods.clear();
         recursiveFunctions.clear();
         collectDefinitions(program);
-        mixed = !useBV && (forceMixed || "mixed".equals(JmlOption.ESC_BV.value(context)));
+        mixed = !useBV && "mixed".equals(JmlOption.ESC_BV.value(context));
         classifier = mixed ? new IntClassifier(program) : null;
         mixedBV = mixed && classifier.anyBV();
         
@@ -2126,8 +2124,8 @@ public class SMTTranslator extends JmlTreeScanner {
     
     /** Issues an error message about bit-vector operations */
     public void notImplBV(DiagnosticPosition pos, String msg) {
-        if ("auto".equals(JmlOption.ESC_BV.value(context))) throw new JmlBVException();
-        utils.error(pos, "jml.message","This method uses bit-vector operations and must be run with --esc-bv=true (or auto) [" + msg + "]");
+        if (mixed) utils.error(pos, "jml.internal", "A bit-vector operation outside a bit-vector group under --esc-bv=mixed (#1391) [" + msg + "]");
+        else utils.error(pos, "jml.message","This method uses bit-vector operations and must be run with --esc-bv=mixed or true [" + msg + "]");
         throw new JmlBVException();
     }
     
@@ -3377,8 +3375,8 @@ public class SMTTranslator extends JmlTreeScanner {
             }
             String bits = bitPatternMethod(tree);
             if (bits != null) {
-                // Solvers do badly relating a bit pattern held as an Int to its float or double value (cf.
-                // bitPatternsNeedBV): a natively translated bit pattern is a bit-vector
+                // Solvers time out relating a bit pattern held as an Int to its float or double value, even for
+                // bv2nat(int2bv(i)): a natively translated bit pattern is a bit-vector
                 parent.putIfAbsent(tree, tree);
                 seeds.add(tree);
                 result(tree, tree);
@@ -4005,7 +4003,6 @@ public class SMTTranslator extends JmlTreeScanner {
                 case "isPositiveZero": return F.fcn(andSym, F.fcn(F.symbol("fp.isZero"), a), F.fcn(F.symbol("fp.isPositive"), a));
                 case "isNegativeZero": return F.fcn(andSym, F.fcn(F.symbol("fp.isZero"), a), F.fcn(F.symbol("fp.isNegative"), a));
                 case "intBitsToFloat": case "longBitsToDouble": {
-                    bitPatternsNeedBV();
                     TypeTag t = owner.equals("java.lang.Float") ? TypeTag.FLOAT : TypeTag.DOUBLE;
                     return F.fcn(fpId("to_fp", t), useBV ? a : intToBV(bits(t == TypeTag.FLOAT ? TypeTag.INT : TypeTag.LONG), a));
                 }
@@ -4069,7 +4066,6 @@ public class SMTTranslator extends JmlTreeScanner {
      * also takes an index unique to each occurrence; two occurrences on the same NaN are then unrelated (cf. #1047).
      * In integer (not bit-vector) mode, which solvers handle badly here, the result is a signed Int. */
     protected IExpr fpBits(TypeTag t, IExpr e) {
-        bitPatternsNeedBV();
         boolean isFloat = t == TypeTag.FLOAT;
         int w = isFloat ? 32 : 64;
         String fcn = isFloat ? "|#floatBits#|" : "|#doubleBits#|";
@@ -4093,11 +4089,6 @@ public class SMTTranslator extends JmlTreeScanner {
         return F.fcn(F.symbol(fcn), e, F.numeral(fpBitsCount++));
     }
 
-    /** With --esc-bv=auto, switches to bit-vector arithmetic: solvers time out relating a bit pattern held as an Int
-     * to its float or double value, even for bv2nat(int2bv(i)) */
-    protected void bitPatternsNeedBV() {
-        if (!useBV && "auto".equals(JmlOption.ESC_BV.value(context))) throw new JmlBVException();
-    }
 
     /** The name of the Int to bit-vector conversion: int_to_bv is the SMT-LIB 2.7 name, which strict cvc5 requires;
      * z3 before 4.13 knows only int2bv */

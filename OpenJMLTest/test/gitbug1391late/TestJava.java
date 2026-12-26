@@ -1,5 +1,5 @@
-// Under --esc-bv=auto, the bit operation in Q.h()'s spec is found only during SMT translation, which then
-// translates the method as --esc-bv=mixed: the String literals stay in the Strings theory (#1388, #1391)
+// The bit operation in Q.h()'s spec is reached only through the call of q.k(): its values are bit-vectors,
+// and the String literals stay in the Strings theory (#1388, #1391)
 public class TestJava {
     public static void literal(Q q) {
         int v = q.k();

@@ -358,15 +358,17 @@ public class JmlOption {
             return true;
         }
     };
-    public static final JmlOption ESC_BV = new JmlOption("--esc-bv",true,"mixed","ESC: Integer values as SMT Int or bit-vectors (mixed, the default: chosen per value; auto: per method; true: all bit-vectors; false: no bit-vectors)",null) {
+    public static final JmlOption ESC_BV = new JmlOption("--esc-bv",true,"mixed","ESC: Integer values as SMT Int or bit-vectors (mixed, the default: bit-vectors only for the values bit operations need; true or all: all bit-vectors; false or none: no bit-vectors)",null) {
         public boolean check(Context context, boolean negate) {
             JmlOptions options = JmlOptions.instance(context);
             var nm = JmlOption.ESC_BV.optionName();
             String val = options.get(nm);
             {
-                if("auto".equals(val) || "true".equals(val) || "false".equals(val) || "mixed".equals(val)) {
+                if ("all".equals(val)) options.put(nm, "true");
+                else if ("none".equals(val)) options.put(nm, "false");
+                else if ("true".equals(val) || "false".equals(val) || "mixed".equals(val)) {
                 } else {
-                    clWarning(context, "Command-line argument error: Expected 'auto', 'true', 'false' or 'mixed' for "+nm+": " + val);
+                    clWarning(context, "Command-line argument error: Expected 'mixed', 'true' (or 'all') or 'false' (or 'none') for "+nm+": " + val);
                     options.put(nm,(String)JmlOption.ESC_BV.defaultValue());
                     return false;
                 }

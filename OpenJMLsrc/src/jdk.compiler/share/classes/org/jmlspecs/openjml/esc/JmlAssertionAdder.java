@@ -1068,7 +1068,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 		{
 			String bv = JmlOption.ESC_BV.value(context);
-			useBV = !rac && ((collector.useBV && "auto".equals(bv)) || "true".equals(bv));
+			useBV = !rac && "true".equals(bv);
 			pmethodDecl.usedBitVectors = useBV;
 			useSmtStrings = esc && !useBV && JmlOption.useSmtStrings(context);
 			pmethodDecl.usedSmtStrings = useSmtStrings;

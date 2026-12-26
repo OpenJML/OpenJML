@@ -23,10 +23,10 @@ public class escbitvector extends EscBase {
         //print = true;
     }
 
-    // auto BV, with precondition
+    // mixed BV, with precondition
     @Test
     public void testBV2() {
-        addOptions("--esc-bv=auto");
+        addOptions("--esc-bv=mixed");
         helpEsc("tt.TestJava",
                 """
                 package tt;
@@ -169,7 +169,7 @@ public class escbitvector extends EscBase {
                   }
                 }
                 """
-                ,"warning: Command-line argument error: Expected 'auto', 'true', 'false' or 'mixed' for --esc-bv: --normal",-1
+                ,"warning: Command-line argument error: Expected 'mixed', 'true' (or 'all') or 'false' (or 'none') for --esc-bv: --normal",-1
           );
     }
 
@@ -188,14 +188,14 @@ public class escbitvector extends EscBase {
                   }
                 }
                 """
-                ,"warning: Command-line argument error: Expected 'auto', 'true', 'false' or 'mixed' for --esc-bv: xx",-1
+                ,"warning: Command-line argument error: Expected 'mixed', 'true' (or 'all') or 'false' (or 'none') for --esc-bv: xx",-1
          );
     }
 
     // OK option, with precondition
     @Test
     public void testBVe3() {
-        addOptions("--esc-bv=");  // Should revert to auto
+        addOptions("--esc-bv=");  // Should revert to mixed
         helpEsc("tt.TestJava",
                 """
                 package tt;
@@ -236,12 +236,12 @@ public class escbitvector extends EscBase {
           );
     }
 
-    // Simple use of explicit BV auto
+    // Simple use of explicit BV mixed
     @Test
     public void testBVauto() {
-        // This test first tries SMT translation without BV, which fails, and then it tries with, and succeeds.
+        // (i&5) has an exact Int form, so no value is a bit-vector
         expectedExit = 0;
-        addOptions("--esc-bv=auto","--method=m1");
+        addOptions("--esc-bv=mixed","--method=m1");
         helpEsc("tt.TestJava",
                 """
                 package tt;
@@ -279,8 +279,8 @@ public class escbitvector extends EscBase {
                   }
                 }
                 """
-                ,"/tt/TestJava.java:3: error: This method uses bit-vector operations and must be run with --esc-bv=true (or auto) [Bit-operation BITAND]",19
-                ,optional("/tt/TestJava.java:3: error: This method uses bit-vector operations and must be run with --esc-bv=true (or auto) [Bit-operation BITAND]",19)
+                ,"/tt/TestJava.java:3: error: This method uses bit-vector operations and must be run with --esc-bv=mixed or true [Bit-operation BITAND]",19
+                ,optional("/tt/TestJava.java:3: error: This method uses bit-vector operations and must be run with --esc-bv=mixed or true [Bit-operation BITAND]",19)
           );
     }
 
@@ -342,7 +342,7 @@ public class escbitvector extends EscBase {
                   }
                 }
                 """
-                ,"/tt/TestJava.java:4: error: This method uses bit-vector operations and must be run with --esc-bv=true (or auto) [Bit-operation BITAND]", 14
+                ,"/tt/TestJava.java:4: error: This method uses bit-vector operations and must be run with --esc-bv=mixed or true [Bit-operation BITAND]", 14
           );
     }
 
@@ -364,7 +364,7 @@ public class escbitvector extends EscBase {
                   }
                 }
                 """
-                ,"/tt/TestJava.java:4: error: This method uses bit-vector operations and must be run with --esc-bv=true (or auto) [Bit-operation BITOR]", 14
+                ,"/tt/TestJava.java:4: error: This method uses bit-vector operations and must be run with --esc-bv=mixed or true [Bit-operation BITOR]", 14
           );
     }
 
@@ -386,7 +386,7 @@ public class escbitvector extends EscBase {
 
     @Test
     public void testBVSwitch2() {
-        addOptions("--esc-bv=auto");
+        addOptions("--esc-bv=mixed");
         helpEsc("tt.TestJava",
                 """
                 package tt;

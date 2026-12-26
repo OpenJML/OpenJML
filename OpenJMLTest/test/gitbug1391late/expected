@@ -4,12 +4,12 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.TestJava() with prover !!!! - no warnings
 Starting proof of TestJava.literal(Q) with prover !!!!
-test/gitbug1391auto/TestJava.java:9: verify: The prover cannot establish an assertion (Assert) in method literal
+test/gitbug1391late/TestJava.java:9: verify: The prover cannot establish an assertion (Assert) in method literal
         //@ check false; // ERROR
             ^
 Completed proof of TestJava.literal(Q) with prover !!!! - with warnings
 Starting proof of TestJava.equalsLiteral(Q) with prover !!!!
-test/gitbug1391auto/TestJava.java:15: verify: The prover cannot establish an assertion (Assert) in method equalsLiteral
+test/gitbug1391late/TestJava.java:15: verify: The prover cannot establish an assertion (Assert) in method equalsLiteral
         //@ check false; // ERROR
             ^
 Completed proof of TestJava.equalsLiteral(Q) with prover !!!! - with warnings
@@ -20,11 +20,9 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Q.Q() with prover !!!! - no warnings
 Starting proof of Q.h() with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - end of preconditions : OK
 Completed proof of Q.h() with prover !!!! - no warnings
 Starting proof of Q.k() with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Q.k() with prover !!!! - no warnings
