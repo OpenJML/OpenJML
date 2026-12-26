@@ -1,0 +1,62 @@
+Proving methods in Node
+Starting proof of Node.Node() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Node.Node() with prover !!!! - no warnings
+Starting proof of Node.getNext() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Node.getNext() with prover !!!! - no warnings
+Starting proof of Node.nextOf(Node) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Node.nextOf(Node) with prover !!!! - no warnings
+Starting proof of Node.nextNext() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Node.nextNext() with prover !!!! - no warnings
+Starting proof of Node.self() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Node.self() with prover !!!! - no warnings
+Starting proof of Node.arg(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Node.arg(Object) with prover !!!! - no warnings
+Starting proof of Node.fresh() with prover !!!!
+test/gitbug1392/TestJava.java:24: verify: The prover cannot establish an assertion (PossiblyFreshReturn: test/gitbug1392/TestJava.java:24:) in method fresh
+    public Object fresh() { return new Object(); }   // reported
+           ^
+test/gitbug1392/TestJava.java:24: verify: Associated declaration: test/gitbug1392/TestJava.java:24:
+    public Object fresh() { return new Object(); }   // reported
+                  ^
+Completed proof of Node.fresh() with prover !!!! - with warnings
+Starting proof of Node.freshPure() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Node.freshPure() with prover !!!! - no warnings
+Completed proving methods in Node
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.caller(Node) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.caller(Node) with prover !!!! - no warnings
+Starting proof of TestJava.viaCall(Node) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.viaCall(Node) with prover !!!! - no warnings
+Starting proof of TestJava.library(java.util.TreeSet<Object>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.library(java.util.TreeSet<Object>) with prover !!!! - no warnings
+Starting proof of TestJava.callerPure(Node) with prover !!!!
+test/gitbug1392/TestJava.java:51: verify: The prover cannot establish an assertion (Assert) in method callerPure
+        //@ check !\fresh(r);   // reported
+            ^
+Completed proof of TestJava.callerPure(Node) with prover !!!! - with warnings
+Completed proving methods in TestJava
+3 verification failures

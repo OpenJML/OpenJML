@@ -408,6 +408,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** A counter used to make distinct ids for newly allocated Objects */
 	protected int allocCounter = 0;
 
+	/** The value of allocCounter when the body of the method being translated begins: objects with an alloc__
+	 *  value at most this existed before the body (#1392) */
+	protected int preBodyAllocCounter = 0;
+
 	/** Exception Symbols used for various methods */
 	protected Map<JCMethodDecl, VarSymbol> exceptionSymbols = new HashMap<>();
 
@@ -1025,6 +1029,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JCBlock savedDiscoveredFields = discoveredFields;
 		Set<Symbol> savedAlreadyDiscoveredFields = alreadyDiscoveredFields;
 		int savedAllocCounter = allocCounter;
+		int savedPreBodyAllocCounter = preBodyAllocCounter;
         var savedNestedCallLocation = nestedCallLocation;
         nestedCallLocation = null;
         var savedNestedCallSource = nestedCallSource;
@@ -1287,6 +1292,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				//System.out.println("ADD PRE CONDITIONS");
 				addPreConditions(initialStatements, collector, divergesExpressions);
 				allocCounter = 2;
+				preBodyAllocCounter = allocCounter;
+				// \fresh in the body and postconditions means allocated during the body: objects of the precondition
+				// evaluation (alloc__ 1..2) are not program allocations (#1392)
+				lp.allocCounter = preBodyAllocCounter;
                 //System.out.println("HANDLE FRAME CONDITIONS");
 				handleFrameConditions(methodDecl, initialStatements);
 				addStat(mark);
@@ -1386,6 +1395,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			    }
 			}
             allocCounter = 2;
+            preBodyAllocCounter = allocCounter;
+            // \fresh in the body and postconditions means allocated during the body: objects of the precondition
+            // evaluation (alloc__ 1..2) are not program allocations (#1392)
+            lp.allocCounter = preBodyAllocCounter;
             //System.out.println("HANDLE FRAME CONDITIONS");
 			handleFrameConditions(methodDecl, initialStatements);
 			initialStatements.add(mark);
@@ -1617,6 +1630,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			this.alreadyDiscoveredFields = savedAlreadyDiscoveredFields;
 			this.discoveredFields = savedDiscoveredFields;
 			this.allocCounter = savedAllocCounter;
+			this.preBodyAllocCounter = savedPreBodyAllocCounter;
             this.nestedCallLocation = savedNestedCallLocation;
             this.nestedCallSource = savedNestedCallSource;
 			this.activeExceptions = savedActiveExceptions;
@@ -6887,6 +6901,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					treeutils.makeNotNull(methodDecl.restype.pos, ret), methodDecl.pos(),
 					((JmlMethodDecl) methodDecl).sourcefile, info);
 		}
+		if (esc && rt != null && !utils.isJavaOrJmlPrimitiveOrVoidType(rt) && resultSym != null
+				&& !methodDecl.sym.isConstructor() && specs.isAtLeastSpecPureMethod(methodDecl.sym)) {
+			// A spec_pure (or stronger) method is deterministic: a reference result is not fresh (JML RM) (#1392)
+			currentStatements = ensuresStats;
+			addStat(comment(methodDecl.restype, "Adding non-fresh return check by callee " + methodDecl.sym, null));
+			JCIdent ret = treeutils.makeIdent(methodDecl.restype.pos, resultSym);
+			JCExpression notFresh = treeutils.makeOr(methodDecl.restype.pos,
+					treeutils.makeEqNull(methodDecl.restype.pos, ret),
+					allocCounterLE(methodDecl.restype, copy(ret), preBodyAllocCounter));
+			addAssert(methodDecl.restype, Label.POSSIBLY_FRESH_RETURN, notFresh, methodDecl.pos(),
+					((JmlMethodDecl) methodDecl).sourcefile);
+		}
 		popArithMode();
 
 		// Iterate over all methods that methodDecl overrides, collecting specs
@@ -10122,7 +10148,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	protected boolean bodilessSpecCheck = false;
 
 	/** The assertions of a method's own contract, assumed when it has no body (#896) */
-	static final Set<Label> bodilessContractLabels = Set.of(Label.POSTCONDITION, Label.POSSIBLY_NULL_RETURN, Label.NULL_FIELD, Label.SIGNALS, Label.SIGNALS_ONLY,
+	static final Set<Label> bodilessContractLabels = Set.of(Label.POSTCONDITION, Label.POSSIBLY_NULL_RETURN, Label.POSSIBLY_FRESH_RETURN, Label.NULL_FIELD, Label.SIGNALS, Label.SIGNALS_ONLY,
 			Label.INVARIANT_EXIT, Label.CONSTRAINT);
 
 	/** Havocs the locations of one assignable clause of spec case cs of calleeMethodSym, evaluated in calleeEnv
@@ -12698,6 +12724,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //							 specs.isNonNull(calleeMethodSym) + " " + nn);
 						}
 						addNullnessAllocationTypeCondition(that, resultSym, false, false, false, null);
+						if (!utils.isJavaOrJmlPrimitiveType(resultType) && specs.isAtLeastSpecPureMethod(calleeMethodSym)) {
+							// The result of a spec_pure (or stronger) callee existed before the call (#1392)
+							addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeOr(that.pos,
+									treeutils.makeEqNull(that.pos, copy(resultExpr)),
+									allocCounterLE(that, copy(resultExpr), preAllocCounter)));
+						}
 					} else {
 						resultSym = null;
 						resultExpr = makeDeterminismCall(that, calleeMethodSym, convertedReceiver, extendedArgs);
@@ -19908,6 +19940,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //			if (!utils.isJMLStatic(s) && !types.isJmlType(that.selected.type)) eee = convertExpr(eee);
 //            System.out.println("EEE-Z " + eee);
 			eee = (!var || convertingAssignable || !splitExpressions || rac) ? eee : newTemp(eee);
+			if (esc && var && splitExpressions && !convertingAssignable && !translatingJML && !translatingLHS
+					&& currentEnv.stateLabel == null && eee instanceof JCIdent && s instanceof VarSymbol
+					&& !utils.isJavaOrJmlPrimitiveType(s.type) && !isDataGroup(s.type)) {
+				// A reference read from the heap is null or already allocated (#1392)
+				addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeOr(that.pos,
+						treeutils.makeEqNull(that.pos, copy(eee)), allocCounterLE(that, copy(eee), allocCounter)));
+			}
 		}
 		treeutils.copyEndPosition(result, that);
 		if (!utils.isJavaOrJmlPrimitiveType(that.selected.type)) {
