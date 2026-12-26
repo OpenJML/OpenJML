@@ -18,7 +18,7 @@ import org.jmlspecs.openjml.Utils;
  * assignment to an object field or array element does change the heap.
  * 
  * Heaps are distinguished by a 'heapID' which is a unique integer. The integers monotonically
- * increase, but that is just to keep them unique. The ordering is unimportant.
+ * increase, so a heap's predecessors have smaller IDs; JmlAssertionAdder.heapsToCompare relies on that.
  * 
  * The heap is important for two reasons. First, the result of a (pure) function depends on the 
  * heap (except for no_state) function -- that is, the heap is an implicit parameter to the function.

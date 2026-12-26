@@ -12,10 +12,10 @@ test/gitbug1010/FirstTest.java:4: verify: Associated declaration: test/gitbug101
                ^
 Completed proof of FirstTest.setA(int) with prover !!!! - with warnings
 Starting proof of FirstTest.toString() with prover !!!!
-test/gitbug1010/FirstTest.java:12: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:205:) in method toString
+test/gitbug1010/FirstTest.java:12: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:203:) in method toString
         return ""+a;
         ^
-$SPECS/java/lang/Object.jml:205: verify: Associated declaration: test/gitbug1010/FirstTest.java:12:
+$SPECS/java/lang/Object.jml:203: verify: Associated declaration: test/gitbug1010/FirstTest.java:12:
     @     ensures toStringModeled ==> \result.chars == modelString; // Overrides: represent modelString, or toStringModeled = false
           ^
 Completed proof of FirstTest.toString() with prover !!!! - with warnings

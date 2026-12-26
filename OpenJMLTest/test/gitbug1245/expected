@@ -1,0 +1,72 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.eqConsistent(Q,Q,Object) with prover !!!!
+test/gitbug1245/TestJava.java:9: verify: The prover cannot establish an assertion (Assert) in method eqConsistent
+        //@ check false; // ERROR: the assumptions are consistent
+            ^
+Completed proof of TestJava.eqConsistent(Q,Q,Object) with prover !!!! - with warnings
+Starting proof of TestJava.eqValue(Q,Q) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.eqValue(Q,Q) with prover !!!! - no warnings
+Starting proof of TestJava.equalsConsistent(F,F,Object) with prover !!!!
+test/gitbug1245/TestJava.java:20: verify: The prover cannot establish an assertion (Assert) in method equalsConsistent
+        //@ check false; // ERROR: the assumptions are consistent
+            ^
+Completed proof of TestJava.equalsConsistent(F,F,Object) with prover !!!! - with warnings
+Starting proof of TestJava.equalsValue(F,F) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.equalsValue(F,F) with prover !!!! - no warnings
+Completed proving methods in TestJava
+Proving methods in Q
+Starting proof of Q.Q() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.Q() with prover !!!! - no warnings
+Starting proof of Q.isEq(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Q.isEq(@Nullable Object) with prover !!!! - no warnings
+Starting proof of Q.eq(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.eq(@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in Q
+Proving methods in P
+Starting proof of P.P() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of P.P() with prover !!!! - no warnings
+Starting proof of P.isEq(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of P.isEq(@Nullable Object) with prover !!!! - no warnings
+Starting proof of P.eq(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of P.eq(@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in P
+Proving methods in F
+Starting proof of F.F() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of F.F() with prover !!!! - no warnings
+Starting proof of F.isEqualTo(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of F.isEqualTo(@Nullable Object) with prover !!!! - no warnings
+Starting proof of F.equals(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of F.equals(@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in F
+Proving methods in E
+Starting proof of E.E() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of E.E() with prover !!!! - no warnings
+Starting proof of E.equals(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of E.equals(@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in E
+2 verification failures

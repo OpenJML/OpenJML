@@ -1,0 +1,42 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.foo(int[]) with prover !!!!
+test/testquant/Test.java:8: verify: The prover cannot establish an assertion (ArithmeticCastRange) in method foo
+     //@ loop_invariant sum == (\sum int j; 0<=j && j<\count; a[j]);
+                                ^
+test/testquant/Test.java:8: verify: The prover cannot establish an assertion (ArithmeticCastRange) in method foo
+     //@ loop_invariant sum == (\sum int j; 0<=j && j<\count; a[j]);
+                                ^
+test/testquant/Test.java:4: verify: The prover cannot establish an assertion (ArithmeticCastRange) in method foo
+  //@ ensures \result == (\sum int i; 0 <= i && i < a.length; a[i]);
+                          ^
+test/testquant/Test.java:12: verify: Associated method exit
+     return sum;
+     ^
+test/testquant/Test.java:8: verify: The prover cannot establish an assertion (ArithmeticCastRange) in method foo
+     //@ loop_invariant sum == (\sum int j; 0<=j && j<\count; a[j]);
+                                ^
+test/testquant/Test.java:8: verify: The prover cannot establish an assertion (ArithmeticCastRange) in method foo
+     //@ loop_invariant sum == (\sum int j; 0<=j && j<\count; a[j]);
+                                ^
+test/testquant/Test.java:4: verify: The prover cannot establish an assertion (ArithmeticCastRange) in method foo
+  //@ ensures \result == (\sum int i; 0 <= i && i < a.length; a[i]);
+                          ^
+test/testquant/Test.java:12: verify: Associated method exit
+     return sum;
+     ^
+test/testquant/Test.java:8: verify: The prover cannot establish an assertion (ArithmeticCastRange) in method foo
+     //@ loop_invariant sum == (\sum int j; 0<=j && j<\count; a[j]);
+                                ^
+test/testquant/Test.java:8: verify: The prover cannot establish an assertion (LoopInvariant) in method foo
+     //@ loop_invariant sum == (\sum int j; 0<=j && j<\count; a[j]);
+         ^
+test/testquant/Test.java:8: verify: The prover cannot establish an assertion (ArithmeticCastRange) in method foo
+     //@ loop_invariant sum == (\sum int j; 0<=j && j<\count; a[j]);
+                                ^
+Completed proof of Test.foo(int[]) with prover !!!! - with warnings
+Completed proving methods in Test
+11 verification failures

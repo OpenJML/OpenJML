@@ -39,6 +39,9 @@ Completed proof of java.util.OptionalLong.equals(Object) with prover !!!! - no w
 Starting proof of java.util.OptionalLong.toString() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.util.OptionalLong.toString() with prover !!!! - no warnings
+Starting proof of java.util.OptionalLong.theHashCode() with prover !!!!
+Note: Using bit-vector arithmetic
+Completed proof of java.util.OptionalLong.theHashCode() with prover !!!! - no warnings
 Starting proof of java.util.OptionalLong.<clinit>() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of java.util.OptionalLong.<clinit>() with prover !!!! - no warnings

@@ -14,16 +14,19 @@ Starting proof of Rep.Rep() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Rep.Rep() with prover !!!! - no warnings
+Starting proof of Rep.theHashCode() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Rep.theHashCode() with prover !!!! - no warnings
 Starting proof of Rep.hashCode() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Rep.hashCode() with prover !!!! - no warnings
 Starting proof of Rep.hashCodeBad() with prover !!!!
-test/gitbug1225/Rep.java:20: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1225/Rep.java:17:) in method hashCodeBad
+test/gitbug1225/Rep.java:26: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1225/Rep.java:23:) in method hashCodeBad
         return p ? v + 2 : 0; // ERROR - differs from the represents when p
         ^
-test/gitbug1225/Rep.java:17: verify: Associated declaration: test/gitbug1225/Rep.java:20:
-    //@   ensures \result == theHashCode;
+test/gitbug1225/Rep.java:23: verify: Associated declaration: test/gitbug1225/Rep.java:26:
+    //@   ensures \result == hc;
           ^
 Completed proof of Rep.hashCodeBad() with prover !!!! - with warnings
 Completed proving methods in Rep

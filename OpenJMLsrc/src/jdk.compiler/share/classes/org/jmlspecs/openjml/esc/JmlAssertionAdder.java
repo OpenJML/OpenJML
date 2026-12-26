@@ -8300,7 +8300,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                newSwitch.cases = newSwitch.cases.append(M.at(that).Case(JCCase.STATEMENT,
 	                        List.of(M.at(that).DefaultCaseLabel()), null, List.of(matchExceptionThrow(that)), null));
 	            }
-	            addStat(newSwitch);
+	            addSwitch(that, newSwitch);
 	            result = eresult = currentEnv.yieldIdent;
 	        }
 	    } finally {
@@ -8594,6 +8594,22 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    }
 	}
 
+    /** The heaps the switch just translated by switchHelper joins, or null if every case ends in one heap */
+    protected java.util.List<HeapInfo> switchJoinPreds = null;
+
+    /** Adds the translated switch 'newSwitch' and then the heap after it, which follows each heap a case may end
+     * in, under the condition that the path ended in it (#1384) */
+    protected JCStatement addSwitch(DiagnosticPosition pos, JCSwitch newSwitch) {
+        var preds = switchJoinPreds;
+        switchJoinPreds = null;
+        var r = addStat(newSwitch);
+        if (preds != null) {
+            if (esc || infer) linkJoin(pos, preds);
+            else changeState(pos, null, null);
+        }
+        return r;
+    }
+
     public JCSwitch switchHelper(DiagnosticPosition pos, boolean isExhaustive, boolean isPatternSwitch, JCExpression switchExpr, List<JCCase> cases) {
         boolean hasNullCase = false;
         boolean isEnum = false;
@@ -8677,7 +8693,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	        // CONTINUE if any branch is CONTINUE (not HALT or EXIT) -- does not consider whether the branch is feasible
 	        Continuation combined = Continuation.HALT;
 	        //boolean hasDefault = false;
+	        switchJoinPreds = null;
 	        var initialHeapState = saveState();
+	        int initialHeapCount = topHeapCount;
 	        java.util.List<HeapInfo> collectedStates = new LinkedList<>();
             int caseIndex = -1;
             int p = pos.getPreferredPosition();
@@ -8715,11 +8733,23 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //                        addAssume(pos, Label.IMPLICIT_ASSUME, treeutils.makeBinary(p, JCTree.Tag.LE, caseIndexID, treeutils.makeIntLiteral(p, caseIndex)));
 //                    }
 	            }
+	            if ((esc || infer) && caseIndex > 0 && topHeapCount > initialHeapCount) {
+	                var prev = cases.get(caseIndex-1);
+	                if (prev.caseKind == JCCase.STATEMENT && prev.completesNormally) {
+	                    // Control may fall through from the previous case, in a heap made since the switch began (#1384)
+	                    linkJoin(_case, joinPredecessors(initialHeapState, initialHeapCount, topHeapCount));
+	                }
+	            }
 	            boolean prevArrow = currentEnv.inArrowCase;
 	            currentEnv.inArrowCase = isArrow;
 	            addFeasibilityCheck(_case, currentStatements, Strings.feas_switch, "after case condition");
 	            convert(_case.stats); // This might change 'continuation'
                 currentEnv.inArrowCase = prevArrow;
+	            if (!rac && isArrow && continuation == Continuation.CONTINUE && !((JCTree)pos instanceof JCSwitchExpression)) {
+	                // The case becomes a statement case: it must not fall through into the next (#1384).
+	                // (A switch expression's arrow cases end in a yield, which adds a break)
+	                addStat(M.at(_case).Break(null));
+	            }
 	            JCBlock bl = popBlock(_case);
 //                System.out.println("CASE " + isArrow + " " + _case.completesNormally + " " + bl);
 	            // Have to be careful about blocks:
@@ -8778,9 +8808,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            var hc = collectedStates.get(0).heapID;
 	            // Skip if no branch had a change in heap state
 	            if (collectedStates.stream().anyMatch(h->h.heapID!=hc)) {
-	                changeState(pos, null, null);
-	                for (var h: collectedStates) currentHeap.previousHeaps.put(h, null);
-	                // FIXME - do we need to add a condition into the currentHeap?
+	                // A break may leave a case from any heap made in it
+	                switchJoinPreds = joinPredecessors(initialHeapState, initialHeapCount, topHeapCount);
 	            }
 	        }
 	    } finally {
@@ -8801,7 +8830,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             newSwitch.wasEnumSelector = that.wasEnumSelector;
 		    ((JmlSwitchStatement) newSwitch).split = ((JmlSwitchStatement) that).split;
 		    // record the translation from old to new AST  // FIXME - this used to be before trabnslating the body. Does it matter?
-		    result = addStat(newSwitch.setType(that.type)); // But actually, statements do not have a type
+		    newSwitch.setType(that.type); // But actually, statements do not have a type
+		    result = addSwitch(that, newSwitch);
 		} else {
 	        JCExpression selector = switchCheck(that.selector, that.patternSwitch, that.cases);
 	        JCSwitch newswitch = M.at(that).Switch(selector, null); // cases filled in later, but we need the new tree reference now
@@ -8829,7 +8859,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            newSwitch.patternSwitch = that.patternSwitch;
 	            newSwitch.wasEnumSelector = that.wasEnumSelector;
 		        ((JmlSwitchStatement) newSwitch).split = ((JmlSwitchStatement) that).split;
-		        result = addStat(newSwitch.setType(that.type));
+		        newSwitch.setType(that.type);
+		        result = addSwitch(that, newSwitch);
 		        return;
 		    }
 		    // caseToDo == null when the original switch has no default case -- skip if no case condition matches
@@ -11827,14 +11858,25 @@ public class JmlAssertionAdder extends JmlTreeScanner {
      * whose method axioms hold only on that path (#1341). */
     protected void joinHeaps(DiagnosticPosition pos, HeapInfo startHeap, int startCount, int endCount) {
         if (!(esc || infer) || endCount == startCount) return; // no heap made since startHeap: every path is in it
+        var preds = joinPredecessors(startHeap, startCount, endCount);
+        // Every path arrives in the current heap: no jump left from another heap since startHeap
+        if (preds.stream().noneMatch(h -> h != currentHeap && methodEnv.jumpHeaps.contains(h))) return;
+        linkJoin(pos, preds);
+    }
+
+    /** 'startHeap' and every heap made after heap count 'startCount' up to 'endCount' */
+    protected java.util.List<HeapInfo> joinPredecessors(HeapInfo startHeap, int startCount, int endCount) {
         var preds = new java.util.ArrayList<HeapInfo>();
         preds.add(startHeap);
         for (int id = startCount + 1; id <= endCount; id++) {
             HeapInfo h = methodEnv.allHeaps.get(id);
             if (h != null) preds.add(h);
         }
-        // Every path arrives in the current heap: no jump left from another heap since startHeap
-        if (preds.stream().noneMatch(h -> h != currentHeap && methodEnv.jumpHeaps.contains(h))) return;
+        return preds;
+    }
+
+    /** Starts a heap following each heap in 'preds', linked under the condition that the path ended in it */
+    protected void linkJoin(DiagnosticPosition pos, java.util.List<HeapInfo> preds) {
         int p = pos.getPreferredPosition();
         addStat(comment(pos, "Heap after a join", null));
         JCIdent endHeap = newTemp(treeutils.makeIdent(p, heapSym)); // the heap the path came from
@@ -12488,6 +12530,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			    } finally {
 			        popArithMode();
 			    }
+			}
+			// The spec cases used below come from 'overridden', which includes overrides in the receiver's
+			// dynamic type that SpecCaseIterator does not visit; map their formals too (#1245)
+			for (var pair: overridden) {
+			    var ds = specs.getDenestedSpecs(pair.first);
+			    java.util.List<VarSymbol> formals = ds != null && ds.decl != null
+			            ? ds.decl.params.stream().map(d -> d.sym).toList() : pair.first.params;
+			    if (formals == null || formals.size() != trArgs.size()) continue;
+			    var iter = trArgs.iterator();
+			    for (VarSymbol v: formals) pmap.putIfAbsent(v, iter.next());
 			}
             if (print) Utils.debugOut().println("ALL PA " + paramActuals_);
 			}
@@ -14711,39 +14763,60 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return e;
     }
 	
-	/** An earlier heap to compare a pure method's value against: the writes on the path from it to the current heap
-	 * (nearest first) and the conjunction of the branch conditions on that path (null if none) */
-	record HeapTarget(HeapInfo heap, java.util.List<HeapInfo> path, JCExpression condition) {
-	    java.util.List<Object> havocs() { return path.stream().map(h -> h.havocs).toList(); }
-	}
+	/** An earlier heap to compare a pure method's value against, and the condition under which control reached the
+	 * current heap from it by a path on which the value is unchanged */
+	record HeapTarget(HeapInfo heap, JCExpression condition) {}
 
-	/** At most this many earlier heaps are visited looking for an instance of a method (#1221) */
+	/** At most this many heaps are searched back from the current one for an instance of a method (#1221) */
 	static final int MAX_HEAPS_SEARCHED = 50;
 
-	/** The earlier heaps, along each path back from 'heapInfo', that have an instance of 'calleeMethodSym'.
-	 * The search passes through a heap only if the writes into it are a location list, so that
-	 * the axiom can require the method's reads to be disjoint from every write on the path (#1221), or a pure
-	 * constructor's allocation, which changes no pre-existing object (#1158). It passes through a heap that has
-	 * an instance too: that instance may be at other arguments, which links nothing for these (#1323). */
-	protected java.util.List<HeapTarget> heapsToCompare(MethodSymbol calleeMethodSym, HeapInfo heapInfo) {
+	/** The earlier heaps that have an instance of 'calleeMethodSym' and are reached from 'start' by a path back on
+	 * which the method's value is unchanged. 'unchanged' gives the condition under which entering a heap leaves the
+	 * value unchanged. Only heaps with a path through a heap satisfying 'counted' are returned.
+	 * <br>Heaps are visited once each, newest first; a heap is older than those it precedes, so all the paths to it
+	 * are known by then, and its condition is their disjunction (#1381). The search goes on past a heap that has an
+	 * instance: that instance may be at other arguments, which links nothing for these (#1323).
+	 * May add declarations of temporaries to the current statements. */
+	protected java.util.List<HeapTarget> heapsToCompare(DiagnosticPosition pos, MethodSymbol calleeMethodSym, HeapInfo start,
+	        java.util.function.Predicate<HeapInfo> counted, java.util.function.Function<HeapInfo, JCExpression> unchanged) {
+	    java.util.function.Predicate<HeapInfo> hasInstance = h -> getNewMethodSymbol(calleeMethodSym, h.heapID) != null;
+	    var pending = new java.util.TreeSet<HeapInfo>(java.util.Comparator.comparingInt((HeapInfo h) -> h.heapID).reversed());
+	    var searched = new java.util.ArrayList<HeapInfo>();
+	    pending.add(start);
+	    while (!pending.isEmpty() && searched.size() < MAX_HEAPS_SEARCHED) {
+	        var h = pending.pollFirst();
+	        searched.add(h);
+	        pending.addAll(h.previousHeaps.keySet());
+	    }
+	    // The heaps from which going further back finds an instance
+	    var leadsToInstance = new HashSet<HeapInfo>();
+	    for (int i = searched.size() - 1; i >= 0; i--) {
+	        var h = searched.get(i);
+	        if (h.previousHeaps.keySet().stream().anyMatch(p -> hasInstance.test(p) || leadsToInstance.contains(p))) leadsToInstance.add(h);
+	    }
+
 	    var result = new java.util.ArrayList<HeapTarget>();
-	    var work = new java.util.ArrayDeque<HeapTarget>();
-	    var visited = new java.util.HashSet<HeapInfo>();
-	    work.add(new HeapTarget(heapInfo, java.util.List.of(), null));
-	    while (!work.isEmpty() && visited.size() < MAX_HEAPS_SEARCHED) {
-	        var t = work.poll();
-	        var h = t.heap();
-	        if (!visited.add(h)) continue;
-	        var path = new java.util.ArrayList<HeapInfo>(t.path());
-	        path.add(h);
+	    var reached = new java.util.TreeMap<HeapInfo, JCExpression>(pending.comparator()); // not yet visited
+	    var viaCounted = new HashSet<HeapInfo>();
+	    reached.put(start, treeutils.trueLit);
+	    int visited = 0;
+	    while (!reached.isEmpty()) {
+	        var entry = reached.pollFirstEntry();
+	        var h = entry.getKey();
+	        JCExpression cond = entry.getValue();
+	        if (h != start && viaCounted.contains(h) && hasInstance.test(h)) {
+	            cond = newTempIfNeeded(cond);
+	            result.add(new HeapTarget(h, cond));
+	        }
+	        if (++visited > MAX_HEAPS_SEARCHED || !leadsToInstance.contains(h)) continue;
+	        cond = treeutils.makeAndSimp(pos, copy(cond), unchanged.apply(h));
+	        if (treeutils.isFalseLit(cond)) continue;
+	        if (h.previousHeaps.size() > 1) cond = newTempIfNeeded(cond);
 	        for (var link: h.previousHeaps.entrySet()) {
 	            var prev = link.getKey();
-	            var linkCond = link.getValue();
-	            JCExpression cond = linkCond == null ? t.condition()
-	                : t.condition() == null ? linkCond : treeutils.makeAndSimp(linkCond, t.condition(), linkCond);
-	            var next = new HeapTarget(prev, path, cond);
-	            if (getNewMethodSymbol(calleeMethodSym, prev.heapID) != null) result.add(next);
-	            if (h.havocs == null || h.havocs instanceof List<?> || h.havocs instanceof JCNewClass) work.add(next);
+	            var linkCond = link.getValue() == null ? copy(cond) : treeutils.makeAndSimp(pos, copy(cond), copy(link.getValue()));
+	            reached.merge(prev, linkCond, (c1, c2) -> treeutils.makeOrSimp(pos, c1, c2));
+	            if (counted.test(h) || viaCounted.contains(h)) viaCounted.add(prev);
 	        }
 	    }
 	    return result;
@@ -14828,112 +14901,106 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    return result;
 	}
 
+	/** Adds 'stat', guarded by 'cond' unless that is literally true */
+	protected void addStatIf(DiagnosticPosition pos, JCExpression cond, JCStatement stat) {
+	    addStat(treeutils.isTrueLit(cond) ? stat : M.at(pos).If(newTempIfNeeded(cond), stat, null));
+	}
+
+	/** Assumes that two instances of a pure method (for two heaps) have the same value for 'args' */
+	protected JCStatement sameValue(DiagnosticPosition pos, MethodSymbol newSym, MethodSymbol oldSym, List<JCExpression> args, Type returnType) {
+	    var e1 = M.at(pos).Apply(List.<JCExpression>nil(), M.Ident(newSym), copy(args));
+	    var e2 = M.at(pos).Apply(List.<JCExpression>nil(), M.Ident(oldSym), copy(args));
+	    e1.type = e2.type = returnType;
+	    return M.at(pos).JmlStatementExpr("assume", StatementExprExtensions.assumeClause, Label.METHODAXIOM,
+	            treeutils.makeEquality(pos.getPreferredPosition(), e1, e2));
+	}
+
+	/** Assumes that two instances of a pure method (for two heaps) have the same value for all arguments */
+	protected JCStatement sameValueForAll(DiagnosticPosition pos, MethodSymbol newSym, MethodSymbol oldSym, Type returnType) {
+	    ListBuffer<JCVariableDecl> decls = new ListBuffer<>();
+	    ListBuffer<JCExpression> args1 = new ListBuffer<>();
+	    ListBuffer<JCExpression> args2 = new ListBuffer<>();
+	    if (newSym.getParameters() != null) for (var p: newSym.getParameters()) {
+	        JCVariableDecl d = newTempDecl(pos, p.type);
+	        decls.add(d);
+	        args1.add(M.at(pos).Ident(d.sym));
+	        args2.add(M.at(pos).Ident(d.sym));
+	    }
+	    var e1 = M.at(pos).Apply(List.<JCExpression>nil(), M.Ident(newSym), args1.toList());
+	    var e2 = M.at(pos).Apply(List.<JCExpression>nil(), M.Ident(oldSym), args2.toList());
+	    e1.type = e2.type = returnType;
+	    JCExpression eq = treeutils.makeEquality(pos.getPreferredPosition(), e1, e2);
+	    if (!decls.isEmpty()) eq = M.at(pos).JmlQuantifiedExpr(qforallKind, decls.toList(), treeutils.trueLit, eq);
+	    return M.at(pos).JmlStatementExpr("assume", StatementExprExtensions.assumeClause, Label.METHODAXIOM, eq);
+	}
+
 	public void makeMethodHavocAxiom(DiagnosticPosition pos, Type receiverType, MethodSymbol calleeMethodSym, Type returnType, Object havocs,
 	                        Map<JmlSpecificationCase, java.util.List<StoreRefGroup>> readsByCase, List<JCExpression> args) {
-	    int hc = currentHeap.heapID;
-        //System.out.println("HAVOCAXIOM " + calleeMethodSym + " " + hc + " " + args);
 	    try {
 	        var heapInfo = currentHeap;
 	        if (heapInfo == null) return; // FIXME - can happen for a constructor checking static invariants that contain method calls
-	        //System.out.println(" CALLING FOR " + calleeMethodSym + " " + hc + " " + heapInfo.heapID + " " + heapInfo.previousHeaps);
 	        if (heapInfo.previousHeaps.isEmpty()) return;
-	        for (var target: heapsToCompare(calleeMethodSym, heapInfo)) {
-	            var oldHeapInfo = target.heap();
-	            //System.out.println("   OLDHC " + oldHeapInfo.heapID + " " + hc);
-	            if (hc == oldHeapInfo.heapID) continue; // No need for axioms if it is the same heap
-	            MethodSymbol newCalleeSym = getNewMethodSymbol(calleeMethodSym);
-	            MethodSymbol oldMethodSym = getNewMethodSymbol(calleeMethodSym, oldHeapInfo.heapID);
-                //System.out.println("   SYMS " + newCalleeSym + " " + oldMethodSym);
-	            if (oldMethodSym == null) continue; // heapsToCompare returns only heaps with an instance of the method
-	            if (newCalleeSym == null) {
-	                // FIXME - not sure why there is no option -- cf. gitbug768
-	                // If there is no heap axiom, the result is only harder to prove programs
-	                continue;
-	            }
-	            //System.out.println("HEAPFUCNAXIOM " + calleeMethodSym + " " + hc + " " + newCalleeSym + " " + oldHeapInfo.heapID + " " + oldMethodSym);
-	            ListBuffer<JCVariableDecl> quantDecls = new ListBuffer<>();
-	            ListBuffer<JCExpression> argList1 = new ListBuffer<>();
-	            ListBuffer<JCExpression> argList2 = new ListBuffer<>();
-	            //System.out.println("CALLEE " + calleeMethodSym + " " + calleeMethodSym.getReceiverType() + " " + calleeMethodSym.getParameters() + " " + calleeMethodSym.getReturnType());
-	            JCVariableDecl d;
-	            if (newCalleeSym.getParameters() != null) for (var p: newCalleeSym.getParameters()) {
-	                d = newTempDecl(pos, p.type);
-	                quantDecls.add(d);
-	                argList1.add(M.at(pos).Ident(d.sym));
-	                argList2.add(M.at(pos).Ident(d.sym));
-	            }
-	            var e1 = M.at(pos).Apply(List.<JCExpression>nil(), M.Ident(newCalleeSym), argList1.toList());
-	            var e2 = M.at(pos).Apply(List.<JCExpression>nil(), M.Ident(oldMethodSym), argList2.toList());
-	            e1.type = e2.type = returnType;
-	            JCExpression ee = treeutils.makeEquality(pos.getPreferredPosition(), e1,  e2);
-	            if (!quantDecls.isEmpty()) ee = M.at(pos).JmlQuantifiedExpr(qforallKind, quantDecls.toList(), treeutils.trueLit, ee);
-	            JCStatement noChangeAxiom = M.at(pos).JmlStatementExpr("assume", StatementExprExtensions.assumeClause, Label.METHODAXIOM, ee);
-	            JCExpression e3 = M.at(pos).Apply(List.<JCExpression>nil(), M.Ident(newCalleeSym), copy(args));
-	            JCExpression e4 = M.at(pos).Apply(List.<JCExpression>nil(), M.Ident(oldMethodSym), copy(args));
-	            e3.type = e4.type = returnType;
-	            JCStatement noChangeInstantiation = M.at(pos).JmlStatementExpr("assume", StatementExprExtensions.assumeClause, Label.METHODAXIOM, 
-	                treeutils.makeEquality(pos.getPreferredPosition(), e3, e4));
-	            //System.out.println("NOCHANGEINST " + newCalleeSym + " " + noChangeInstantiation);
+	        MethodSymbol newCalleeSym = getNewMethodSymbol(calleeMethodSym);
+	        // FIXME - not sure why there might be no symbol -- cf. gitbug768
+	        // If there is no heap axiom, the result is only harder to prove programs
+	        if (newCalleeSym == null) return;
 
-	            if (target.path().stream().allMatch(h -> h.isJoin) && target.condition() != null) {
-	                // Only joins on the path: on the path from the predecessor the function is the predecessor's, for
-	                // all arguments (also of calls in quantifiers). Put once in the join heap's axiom block, which
-	                // every path through the join runs, not at this call, which may be in a conditional (#1341)
-	                if (heapInfo.methodAxiomsBlock != null && heapInfo.joinLinks.add(newCalleeSym.toString() + "#" + oldHeapInfo.heapID)) {
-	                    heapInfo.methodAxiomsBlock.stats = heapInfo.methodAxiomsBlock.stats
-	                        .append(comment(pos, "   A join leaves " + calleeMethodSym + " unchanged from heap " + oldHeapInfo.heapID, null))
-	                        .append(M.at(pos).If(copy(target.condition()), noChangeAxiom, null));
+	        if (heapInfo.isJoin && heapInfo.methodAxiomsBlock != null) {
+	            // Paths of joins only: on the path from the predecessor the function is the predecessor's, for
+	            // all arguments (also of calls in quantifiers). Put once in the join heap's axiom block, which
+	            // every path through the join runs, not at this call, which may be in a conditional (#1341)
+	            boolean anyNew = false;
+	            JCBlock links;
+	            pushBlock();
+	            try {
+	                for (var target: heapsToCompare(pos, calleeMethodSym, heapInfo, h -> true,
+	                                            h -> h.isJoin ? treeutils.trueLit : treeutils.falseLit)) {
+	                    if (!heapInfo.joinLinks.add(newCalleeSym.toString() + "#" + target.heap().heapID)) continue;
+	                    anyNew = true;
+	                    addStat(comment(pos, "   A join leaves " + calleeMethodSym + " unchanged from heap " + target.heap().heapID, null));
+	                    addStatIf(pos, target.condition(), sameValueForAll(pos, newCalleeSym, getNewMethodSymbol(calleeMethodSym, target.heap().heapID), returnType));
 	                }
-	                continue;
+	            } finally {
+	                links = popBlock(pos);
 	            }
-	            if (target.path().stream().allMatch(h -> h.havocs == null || h.havocs instanceof JCNewClass)
-	                    && target.path().stream().anyMatch(h -> h.havocs instanceof JCNewClass)) {
-	                // Only pure constructors on the path: the value is unchanged unless the receiver or a reference
-	                // argument was allocated by one of them, whatever the callee's accessible clause (#1108, #1158)
-	                JCExpression unchanged = treeutils.trueLit;
-	                for (HeapInfo h: target.path()) unchanged = treeutils.makeAndSimp(pos, unchanged, notAllocatedBy(pos, h, args));
-	                if (target.condition() != null) unchanged = treeutils.makeAndSimp(pos, target.condition(), unchanged);
-	                addStat(comment(pos, "   Pure constructors leave " + calleeMethodSym + " unchanged on pre-existing objects", null));
-	                addStat(treeutils.isTrueLit(unchanged) ? noChangeInstantiation : M.at(pos).If(newTempIfNeeded(unchanged), noChangeInstantiation, null));
-	                continue;
-	            }
+	            if (anyNew) heapInfo.methodAxiomsBlock.stats = heapInfo.methodAxiomsBlock.stats.append(links);
+	        }
 
-	            // Per spec case (#896): the value is unchanged if the case's precondition holds and nothing in its
-	            // reads set was written. Its requires read only that set, so the precondition is the same in both states.
-	            SpecCaseIterable specCases = new SpecCaseIterable(calleeMethodSym, false, true);
-	            for (var info: specCases) {
-	                var scase = info.specCase();
-	                var caseReads = readsByCase.get(scase);
-	                if (caseReads == null) continue; // reads \everything
-	                JCExpression preid = calleePreconditions.get(scase);
-	                if (preid == null || treeutils.isFalseLit(preid)) continue;
-	                ListBuffer<JCExpression> readsList = new ListBuffer<>();
-	                for (var clause : scase.clauses) {
-	                    if (clause.clauseKind == accessibleClauseKind && clause instanceof JmlMethodClauseStoreRef sc) readsList.addAll(sc.list);
+	        // Pure constructors, and no writes, on the path: the value is unchanged unless the receiver or a reference
+	        // argument was allocated by one of them, whatever the callee's accessible clause (#1108, #1158)
+	        for (var target: heapsToCompare(pos, calleeMethodSym, heapInfo, h -> h.havocs instanceof JCNewClass,
+	                                    h -> h.havocs == null || h.havocs instanceof JCNewClass ? notAllocatedBy(pos, h, args) : treeutils.falseLit)) {
+	            addStat(comment(pos, "   Pure constructors leave " + calleeMethodSym + " unchanged on pre-existing objects", null));
+	            addStatIf(pos, target.condition(), sameValue(pos, newCalleeSym, getNewMethodSymbol(calleeMethodSym, target.heap().heapID), args, returnType));
+	        }
+
+	        // Per spec case (#896): the value is unchanged if the case's precondition holds and nothing in its
+	        // reads set was written. Its requires read only that set, so the precondition is the same in both states.
+	        SpecCaseIterable specCases = new SpecCaseIterable(calleeMethodSym, false, true);
+	        for (var info: specCases) {
+	            var scase = info.specCase();
+	            var caseReads = readsByCase.get(scase);
+	            if (caseReads == null) continue; // reads \everything
+	            JCExpression preid = calleePreconditions.get(scase);
+	            if (preid == null || treeutils.isFalseLit(preid)) continue;
+	            ListBuffer<JCExpression> readsList = new ListBuffer<>();
+	            for (var clause : scase.clauses) {
+	                if (clause.clauseKind == accessibleClauseKind && clause instanceof JmlMethodClauseStoreRef sc) readsList.addAll(sc.list);
+	            }
+	            currentEnv = currentEnv.pushEnvCopy();
+	            try {
+	                currentEnv.enclosingClauseKind = accessibleClauseKind;
+	                // Paths of joins only, or of pure constructors and no writes, are handled above
+	                for (var target: heapsToCompare(pos, calleeMethodSym, heapInfo, h -> !h.isJoin && !(h.havocs instanceof JCNewClass),
+	                                            h -> h.havocs instanceof JCNewClass ? notAllocatedBy(pos, h, args)
+	                                                : disjointFrom(pos, h.havocs, h, caseReads, readsList.toList(), calleeMethodSym))) {
+	                    addStat(comment(methodDecl, "   Reads clause " + readsList + " (receiver " + currentEnv.currentReceiver
+	                            + ") is disjoint from the writes since heap " + target.heap().heapID + "  Precondition: " + preid, null));
+	                    addStatIf(scase, treeutils.makeAndSimp(scase, copy(preid), target.condition()),
+	                            sameValue(pos, newCalleeSym, getNewMethodSymbol(calleeMethodSym, target.heap().heapID), args, returnType));
 	                }
-	                currentEnv = currentEnv.pushEnvCopy();
-	                try {
-	                    currentEnv.enclosingClauseKind = accessibleClauseKind;
-	                    JCExpression disjoint = treeutils.trueLit;
-	                    for (HeapInfo h: target.path()) {
-	                        disjoint = treeutils.makeAndSimp(pos, disjoint, h.havocs instanceof JCNewClass
-	                            ? notAllocatedBy(pos, h, args)
-	                            : disjointFrom(pos, h.havocs, h, caseReads, readsList.toList(), calleeMethodSym));
-	                    }
-	                    Object oldhavocs = target.havocs().size() == 1 ? target.havocs().get(0) : target.havocs();
-	                    String msg = "   Reads clause " + readsList + " (receiver " + currentEnv.currentReceiver + ")";
-	                    if (treeutils.isFalseLit(disjoint)) {
-	                        addStat(comment(methodDecl, msg + " is never disjoint from " + oldhavocs , null));
-	                    } else {
-	                        var ex = treeutils.makeAndSimp(scase, copy(preid), disjoint);
-	                        if (target.condition() != null) ex = treeutils.makeAndSimp(scase, target.condition(), ex);
-	                        ex = newTempIfNeeded(ex);
-	                        addStat(comment(methodDecl, msg + " is disjoint from " + oldhavocs + "  Precondition: " + preid, null));
-	                        addStat(treeutils.isTrueLit(ex) ? noChangeInstantiation : M.at(scase).If(ex, noChangeInstantiation, null));
-	                    }
-	                } finally {
-	                    currentEnv = currentEnv.popEnv();
-	                }
+	            } finally {
+	                currentEnv = currentEnv.popEnv();
 	            }
 	        }
 
@@ -20219,6 +20286,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			            if (print) Utils.debugOut().println("VISITIDENT-K " + that + " " + eresult + " " + eresult.type + " " + condition);
 						break;
 					}
+				}
+				// A callee's formal with no actual would become a free variable shared by every call (#1245)
+				// (not a catch or lambda parameter, nor a formal captured by a local class)
+				if (esc && eresult == null && sym.owner != methodDecl.sym && sym.owner instanceof MethodSymbol msym
+						&& msym.params != null && msym.params.contains(sym) && !encloses(msym, classDecl.sym)) {
+					utils.error(that, "jml.internal", "Formal parameter " + sym + " of " + sym.owner.owner + "." + sym.owner
+							+ " has no actual argument");
 				}
 				if (sym.owner == methodDecl.sym || eresult == null) {
 					JCExpression id = treeutils.makeIdent(that.pos, sym);
@@ -27653,6 +27727,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 		}
 		return vars;
+	}
+
+	/** Whether sym is outer, or declared (at any depth) within outer */
+	private static boolean encloses(Symbol outer, Symbol sym) {
+		for (Symbol s = sym; s != null; s = s.owner) if (s == outer) return true;
+		return false;
 	}
 
 	public java.util.List<Pair<MethodSymbol, Type>> parents(MethodSymbol m, Type classType) {
