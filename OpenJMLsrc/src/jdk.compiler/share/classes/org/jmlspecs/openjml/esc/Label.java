@@ -76,9 +76,6 @@ public class Label {
     /** Used for assert statements generated from invariants */
     /*@ non_null */ public final static Label INVARIANT = new Label("Invariant");
     
-    /** Used for assume statements generated from invariants */
-    /*@ non_null */ public final static Label INVARIANT_ASSUME = new Label("InvariantAssume");
-    
     /** Used for assume or assert statements generated from invariants */
     /*@ non_null */ public final static Label INVARIANT_ENTRANCE = new Label("InvariantEntrance");
     
@@ -123,9 +120,6 @@ public class Label {
 
     /** Used to assert well-definedness of \min expressions (the range is not empty) */
     /*@ non_null*/ public final static Label MIN = new Label("MinNotDefined");
-    
-    /** Used for asserts generated from user-specified reachable statements */
-    /*@ non_null*/ public final static Label REACHABLE = new Label("Reachable");
     
     /** Used for asserts generated from user-specified unreachable statements */
     /*@ non_null*/ public final static Label UNREACHABLE = new Label("Unreachable");
@@ -172,8 +166,6 @@ public class Label {
     /** Used for situations in which an method argument is illegal for some reason other than a null value */
     /*@ non_null*/ public final static Label ILLEGAL_ARGUMENT = new Label("IllegalArgument");
     
-    /** Used for assume or assert statements for a cast to a NonNull type */
-    /*@ non_null*/ public final static Label NULL_CAST = new Label("NullCast");
     
     /** Used for assume or assert statements generated when checking static initialization */
     /*@ non_null*/ public final static Label STATIC_INIT = new Label("StaticInit");
@@ -220,8 +212,6 @@ public class Label {
     /** Used to designate an undefined pure expression because of a failed precondition in a called method */
     /*@ non_null*/ public final static Label UNDEFINED_PRECONDITION = new Label("UndefinedCalledMethodPrecondition");
     
-    /** Used to designate an undefined pure expression because of a failed precondition in a called method */
-    /*@ non_null*/ public final static Label UNDEFINED_NULL_PRECONDITION = new Label("UndefinedCalledMethodNullPrecondition");
     
     /** Used to designate an undefined pure expression because of a failed precondition for a lemma */
     /*@ non_null*/ public final static Label UNDEFINED_LEMMA = new Label("UndefinedLemmaPrecondition");

@@ -2744,7 +2744,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			treeutils.copyEndPosition(st, translatedExpr); // Note that the position of the expression may be that of
 															// the associatedPos, not of the original assert, if there
 															// even is one
-			if ((label == Label.UNDEFINED_PRECONDITION || label == Label.UNDEFINED_NULL_PRECONDITION)
+			if ((label == Label.UNDEFINED_PRECONDITION)
 					&& callStack.size() > 1) {
 				String cat = String.join("\n", callStack);
 				cat = "Call stack\n" + cat + "\n";
