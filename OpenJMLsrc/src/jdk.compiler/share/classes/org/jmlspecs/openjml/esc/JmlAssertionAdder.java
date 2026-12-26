@@ -7569,7 +7569,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (rac && racUntranslatedGhost(vd.sym)) continue; // its value is only the default (#1203)
 			if (isFinal(vd.sym) && (vd.init != null || assigned.contains(vd.sym))) continue;
 			JCExpression field = convertJML(treeutils.makeIdent(vd.pos, vd.sym));
-			addAssumeEqual(vd.pos(), Label.IMPLICIT_ASSUME, field, treeutils.makeZeroEquivalentLit(vd, vd.type));
+			// translated: for a JML type the default is a call such as \seq.empty(), whose specs give its value (#1399)
+			addAssumeEqual(vd.pos(), Label.IMPLICIT_ASSUME, field, convertJML(treeutils.makeZeroEquivalentLit(vd, vd.type)));
 		}
 	}
 
