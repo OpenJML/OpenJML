@@ -8,7 +8,6 @@ Starting proof of java.time.Duration.ofNanos(long) with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.time.Duration.ofNanos(long) with prover !!!! - no warnings
 Starting proof of java.time.Duration.create(long,int) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Feasibility check - at return statement : OK
 Completed proof of java.time.Duration.create(long,int) with prover !!!! - no warnings
@@ -18,11 +17,9 @@ Completed proof of java.time.Duration.Duration(long,int) with prover !!!! - no w
 Proving methods in java.time.Duration.DurationUnits
 Completed proving methods in java.time.Duration.DurationUnits
 Starting proof of java.time.Duration.isPositive() with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.time.Duration.isPositive() with prover !!!! - no warnings
 Starting proof of java.time.Duration.isZero() with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.time.Duration.isZero() with prover !!!! - no warnings
 Starting proof of java.time.Duration.isNegative() with prover !!!!
@@ -62,7 +59,6 @@ Starting proof of java.time.Duration.toNanosPart() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.time.Duration.toNanosPart() with prover !!!! - no warnings
 Starting proof of java.time.Duration.hashCode() with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.time.Duration.hashCode() with prover !!!! - no warnings
 Starting proof of java.time.Duration.<clinit>() with prover !!!!
