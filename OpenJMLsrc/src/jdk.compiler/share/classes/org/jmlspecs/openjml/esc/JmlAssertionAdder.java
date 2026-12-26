@@ -2744,7 +2744,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			treeutils.copyEndPosition(st, translatedExpr); // Note that the position of the expression may be that of
 															// the associatedPos, not of the original assert, if there
 															// even is one
-			if ((label == Label.UNDEFINED_PRECONDITION || label == Label.UNDEFINED_NULL_PRECONDITION)
+			if ((label == Label.UNDEFINED_PRECONDITION)
 					&& callStack.size() > 1) {
 				String cat = String.join("\n", callStack);
 				cat = "Call stack\n" + cat + "\n";
@@ -6624,7 +6624,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             currentEnv.currentReceiver = savedThis;
             if (!isPure || isConstructor)
                 addInvariants(methodDecl, owner.type, receiver, currentStatements, true, methodDecl.sym,
-                        false, true, false, Label.INVARIANT_EXIT);
+                        false, true, false, isClinit(methodDecl) ? Label.STATIC_INVARIANT : Label.INVARIANT_EXIT); // as RAC (#1399)
             addConstraintInitiallyChecks(methodDecl, owner, receiver, currentStatements, true,
                     methodDecl.sym.isConstructor(), false, isHelper(methodDecl.sym), true, false, null);
             var bl = popBlock(methodDecl);
@@ -7477,16 +7477,26 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	/** For ESC and inference, a synthetic static initialization method of class cd (#1152): its body is the static
 	 *  field initializers and static blocks in textual order, and its specification is the class's static_initializer
-	 *  clause. Returns null if the class has nothing to check: no static block, no static_initializer clause, and no
-	 *  static initializer other than a literal constant. */
+	 *  clause. Returns null if the class has nothing to check: no static block, no static_initializer clause, no
+	 *  static invariant, no non-null static field without an initializer, and no static initializer other than a
+	 *  literal constant. */
 	protected JmlMethodDecl makeClinit(JmlClassDecl cd) {
 		if (cd.sym == null || cd.sym.isEnum()) return null; // FIXME - enum constants are initialized by constructor calls
 		JmlSpecs.TypeSpecs tspecs = specs.getAttrSpecs(cd.sym);
 		JmlTypeClauseInitializer tci = tspecs == null ? null : tspecs.staticInitializerSpec;
 		boolean hasSpec = tci != null && tci.specs != null && !tci.specs.cases.isEmpty();
 		boolean needed = hasSpec;
+		if (tspecs != null) {
+			for (JmlTypeClause t : tspecs.clauses) {
+				if (t.clauseType == invariantClause && utils.isJMLStatic(t.modifiers, cd.sym)) needed = true; // #1399
+			}
+		}
 		ListBuffer<JCStatement> stats = new ListBuffer<>();
 		for (JCTree t : cd.defs) {
+			if (t instanceof JmlVariableDecl vd && vd.sym != null && vd.init == null && utils.isJMLStatic(vd.sym)
+					&& !isModel(vd.sym) && !utils.isJavaOrJmlPrimitiveType(vd.sym.type) && specs.isNonNull(vd.sym, vd)) {
+				needed = true; // its value is null (#1399)
+			}
 			if (t instanceof JmlVariableDecl vd && vd.sym != null && vd.init != null && utils.isJMLStatic(vd.sym)
 					&& !isModel(vd.sym)) {
 				if (!(vd.init instanceof JCLiteral && vd.sym.getConstValue() != null)) needed = true;
@@ -7559,7 +7569,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (rac && racUntranslatedGhost(vd.sym)) continue; // its value is only the default (#1203)
 			if (isFinal(vd.sym) && (vd.init != null || assigned.contains(vd.sym))) continue;
 			JCExpression field = convertJML(treeutils.makeIdent(vd.pos, vd.sym));
-			addAssumeEqual(vd.pos(), Label.IMPLICIT_ASSUME, field, treeutils.makeZeroEquivalentLit(vd, vd.type));
+			// translated: for a JML type the default is a call such as \seq.empty(), whose specs give its value (#1399)
+			addAssumeEqual(vd.pos(), Label.IMPLICIT_ASSUME, field, convertJML(treeutils.makeZeroEquivalentLit(vd, vd.type)));
 		}
 	}
 
@@ -7573,7 +7584,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (isModel(vd.sym) || utils.isJavaOrJmlPrimitiveType(vd.sym.type) || !specs.isNonNull(vd.sym)) continue;
 			if (rac && racUntranslatedGhost(vd.sym)) continue; // its value is only the default (#1203)
 			JCExpression field = treeutils.makeIdent(vd.pos, vd.sym);
-			addAssert(vd.sourcefile, vd, Label.NULL_FIELD, convertJML(treeutils.makeNotNull(vd.pos, field)), null, null);
+			addAssert(vd.sourcefile, vd, Label.STATIC_INIT, convertJML(treeutils.makeNotNull(vd.pos, field)), null, null); // as RAC (#1399)
 		}
 		addSpecInitializerChecks(true);
 	}

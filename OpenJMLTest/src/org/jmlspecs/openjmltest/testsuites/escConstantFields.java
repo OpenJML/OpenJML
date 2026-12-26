@@ -191,11 +191,11 @@ public class escConstantFields extends EscBase {
                 }
                 """
                 // z() is pure with no specification: its result is unknown, and it may throw
-                // z3 reports these in this order; cvc5 reports the InvariantExit first
+                // z3 reports these in this order; cvc5 reports the StaticInvariant first
                 ,anyorder(
                   seq("/tt/TestJava.java:4: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method <clinit>: overflow in int sum",43)
                   ,seq("/tt/TestJava.java:3: verify: The prover cannot establish an assertion (ExceptionInInitializer) in method <clinit>",32)
-                  ,seq("/tt/TestJava.java:2: verify: The prover cannot establish an assertion (InvariantExit: /tt/TestJava.java:5:) in method <clinit>",8
+                  ,seq("/tt/TestJava.java:2: verify: The prover cannot establish an assertion (StaticInvariant: /tt/TestJava.java:5:) in method <clinit>",8
                       ,"/tt/TestJava.java:5: verify: Associated declaration: /tt/TestJava.java:2:",21)
                 )
                 );

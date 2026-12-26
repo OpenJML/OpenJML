@@ -598,6 +598,7 @@ public class esc2 extends EscBase {
 
     @Test
     public void testFieldsOK() {
+        addOptions("--exclude=<clinit>"); // nothing establishes the static invariant (see test/gitbug1399static)
         helpEsc("tt.TestJava",
                 """
                 package tt; import org.jmlspecs.annotation.*;/*@ nullable_by_default */

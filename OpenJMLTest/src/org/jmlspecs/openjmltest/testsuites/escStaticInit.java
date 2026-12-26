@@ -106,7 +106,7 @@ public class escStaticInit extends EscBase {
                   static void m() {}
                 }
                 """
-                ,"/tt/TestJava.java:4: verify: The prover cannot establish an assertion (NullField) in method <clinit>",17
+                ,"/tt/TestJava.java:4: verify: The prover cannot establish an assertion (StaticInit) in method <clinit>",17
                 );
     }
 
@@ -137,7 +137,7 @@ public class escStaticInit extends EscBase {
                   //@ static invariant z == 3;
                 }
                 """
-                ,"/tt/TestJava.java:2: verify: The prover cannot establish an assertion (InvariantExit: /tt/TestJava.java:6:) in method <clinit>",8
+                ,"/tt/TestJava.java:2: verify: The prover cannot establish an assertion (StaticInvariant: /tt/TestJava.java:6:) in method <clinit>",8
                 ,"/tt/TestJava.java:6: verify: Associated declaration: /tt/TestJava.java:2:",14
                 );
     }

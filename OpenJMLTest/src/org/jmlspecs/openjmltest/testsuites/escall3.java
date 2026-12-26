@@ -1064,7 +1064,7 @@ public class escall3 extends EscBase {
 
     @Test
     public void testHavocA() {
-    	addOptions("--exclude=TestJava");
+    	addOptions("--exclude=TestJava,<clinit>");
         helpEsc("tt.TestJava",
                 """
                 package tt;
