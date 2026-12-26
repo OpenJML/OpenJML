@@ -1063,7 +1063,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			isAllocSym.flags_field |= Utils.JMLINSTANCE;
 		}
 
-		// Collect all classes that are mentioned in the method, plus some other information
+		// Collect all classes that are mentioned in the method
 		ClassCollector collector = ClassCollector.collect(pclassDecl, pmethodDecl, context);
 
 		{

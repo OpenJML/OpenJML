@@ -13,8 +13,8 @@ import com.sun.tools.javac.tree.JCTree.JCTypeCast;
 import com.sun.tools.javac.tree.JCTree.JCUnary;
 
 /** Which bitwise operations have an exact form in mathematical integers (#1391): '&', '|' and '^' with a constant
- *  operand, shifts by a constant, and '~'. ClassCollector and SMTTranslator both use it, so that a method is given
- *  bit-vector arithmetic only for an operation that has no such form. */
+ *  operand, shifts by a constant, and '~'. Under --esc-bv=mixed, SMTTranslator makes bit-vectors only of the values
+ *  connected to an operation that has no such form. */
 public class BitwiseInt {
 
     /** The value of an integer constant expression (a literal, possibly negated, complemented, cast or
