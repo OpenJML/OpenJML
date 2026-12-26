@@ -358,15 +358,15 @@ public class JmlOption {
             return true;
         }
     };
-    public static final JmlOption ESC_BV = new JmlOption("--esc-bv",true,"auto","ESC: If enabled, use bit-vector arithmetic (auto, true, false)",null) {
+    public static final JmlOption ESC_BV = new JmlOption("--esc-bv",true,"auto","ESC: If enabled, use bit-vector arithmetic (auto, true, false, mixed: per value, #1391)",null) {
         public boolean check(Context context, boolean negate) {
             JmlOptions options = JmlOptions.instance(context);
             var nm = JmlOption.ESC_BV.optionName();
             String val = options.get(nm);
             {
-                if("auto".equals(val) || "true".equals(val) || "false".equals(val)) {
+                if("auto".equals(val) || "true".equals(val) || "false".equals(val) || "mixed".equals(val)) {
                 } else {
-                    clWarning(context, "Command-line argument error: Expected 'auto', 'true' or 'false' for "+nm+": " + val);
+                    clWarning(context, "Command-line argument error: Expected 'auto', 'true', 'false' or 'mixed' for "+nm+": " + val);
                     options.put(nm,(String)JmlOption.ESC_BV.defaultValue());
                     return false;
                 }

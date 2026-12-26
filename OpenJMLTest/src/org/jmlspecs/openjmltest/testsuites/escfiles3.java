@@ -1063,4 +1063,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1391() {
         helpEscSimple();
     }
+
+    // --esc-bv=mixed: only values joined to a bitwise operation with no exact Int form are bit-vectors (#1391)
+    @Test
+    public void gitbug1391mixed() {
+        helpEscSimple("--esc-bv=mixed");
+    }
 }

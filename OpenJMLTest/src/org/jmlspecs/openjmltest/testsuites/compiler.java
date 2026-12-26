@@ -887,7 +887,7 @@ public class compiler extends JmlTestSuite{
     public void testOptionBVBad() {
         helper(new String[] {"--esc-bv=zzz","-sourcepath",src + "testNoErrors",src + "testNoErrors/A.java"}, 0, 0,
                 """
-                warning: Command-line argument error: Expected 'auto', 'true' or 'false' for --esc-bv: zzz
+                warning: Command-line argument error: Expected 'auto', 'true', 'false' or 'mixed' for --esc-bv: zzz
                 1 warning
                 """);
     }

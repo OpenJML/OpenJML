@@ -169,7 +169,7 @@ public class escbitvector extends EscBase {
                   }
                 }
                 """
-                ,"warning: Command-line argument error: Expected 'auto', 'true' or 'false' for --esc-bv: --normal",-1
+                ,"warning: Command-line argument error: Expected 'auto', 'true', 'false' or 'mixed' for --esc-bv: --normal",-1
           );
     }
 
@@ -188,7 +188,7 @@ public class escbitvector extends EscBase {
                   }
                 }
                 """
-                ,"warning: Command-line argument error: Expected 'auto', 'true' or 'false' for --esc-bv: xx",-1
+                ,"warning: Command-line argument error: Expected 'auto', 'true', 'false' or 'mixed' for --esc-bv: xx",-1
          );
     }
 

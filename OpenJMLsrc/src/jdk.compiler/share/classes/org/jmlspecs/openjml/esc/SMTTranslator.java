@@ -133,6 +133,12 @@ public class SMTTranslator extends JmlTreeScanner {
     final protected IExpr.ISymbol stringLengthSym;
     
     public boolean useBV;
+    /** --esc-bv=mixed (#1391): each integer value is an Int or a bit-vector according to its group (IntClassifier);
+     *  useBV is then the representation of the expression being translated */
+    protected boolean mixed;
+    /** Under --esc-bv=mixed, whether some group is bit-vector */
+    protected boolean mixedBV;
+    protected IntClassifier classifier;
     /** Whether \string is the SMT-LIB String sort and its operations are the Strings theory's (#1043) */
     public boolean useStrings;
     /** Whether float and double are modeled with the SMT FloatingPoint theory (rather than as reals); cf. --fpreal */
@@ -974,6 +980,9 @@ public class SMTTranslator extends JmlTreeScanner {
         groundDivMods.clear();
         recursiveFunctions.clear();
         collectDefinitions(program);
+        mixed = !useBV && "mixed".equals(JmlOption.ESC_BV.value(context));
+        classifier = mixed ? new IntClassifier(program) : null;
+        mixedBV = mixed && classifier.anyBV();
         
         // FIXME - use factory for the commands?
         // set any options
@@ -1004,7 +1013,7 @@ public class SMTTranslator extends JmlTreeScanner {
         // define NULL as a REF: (declare-fun NULL () REF)
         c = new C_declare_fun(nullSym,emptyList, refSort);
         startCommands.add(c);
-        if (useBV) {
+        if (useBV || mixedBV) {
             c = command(smt,"(define-sort |#BV32#| () (_ BitVec 32))");
             startCommands.add(c);
             c = command(smt,"(define-sort |#BV64#| () (_ BitVec 64))");
@@ -1121,14 +1130,15 @@ public class SMTTranslator extends JmlTreeScanner {
 //        }
         
         // Constants
-        if (useBV) {
+        if (useBV || mixedBV) {
             addCommand(smt,"(define-fun |#max32BV#| () |#BV32#| #x7fffffff)");
             addCommand(smt,"(define-fun |#min32BV#| () |#BV32#| #x80000000)");
             addCommand(smt,"(define-fun |#zero32BV#| () |#BV32#| #x00000000)");
             addCommand(smt,"(define-fun |#max64BV#| () |#BV64#| #x7fffffffffffffff)");
             addCommand(smt,"(define-fun |#min64BV#| () |#BV64#| #x8000000000000000)");
             addCommand(smt,"(define-fun |#zero64BV#| () |#BV64#| #x0000000000000000)");
-        } else {
+        }
+        if (!useBV) {
             addCommand(smt,"(define-fun |#is_byte#| ((x Int)) Bool (and (<= (- " + -Byte.MIN_VALUE + ") x) (<= x " + Byte.MAX_VALUE + ")) )");
             addCommand(smt,"(define-fun |#is_short#| ((x Int)) Bool (and (<= (- " + -Short.MIN_VALUE + ") x) (<= x " + Short.MAX_VALUE + ")) )");
             addCommand(smt,"(define-fun |#is_char#| ((x Int)) Bool (and (<= 0 x) (<= x " + Short.toUnsignedInt((short)Character.MAX_VALUE) + ")) )");
@@ -1149,7 +1159,7 @@ public class SMTTranslator extends JmlTreeScanner {
         }
         
         // Predicates to check for over/underflow - note different predicates for BV vs. Int arithmetic
-        if (useBV) {
+        if (useBV || mixedBV) {
             addCommand(smt,"(define-fun |#isAddOverflow32BV#| ((x |#BV32#|) (y |#BV32#|)) Bool (and (bvsge x |#zero32BV#|) (bvsge y |#zero32BV#|) (bvslt (bvadd x y) |#zero32BV#|)))");
             addCommand(smt,"(define-fun |#isAddOverflow64BV#| ((x |#BV64#|) (y |#BV64#|)) Bool (and (bvsge x |#zero64BV#|) (bvsge y |#zero64BV#|) (bvslt (bvadd x y) |#zero64BV#|)))");
             addCommand(smt,"(define-fun |#isAddUnderflow32BV#| ((x |#BV32#|) (y |#BV32#|)) Bool (and (bvsle x |#zero32BV#|) (bvsle y |#zero32BV#|) (bvsgt (bvadd x y) |#zero32BV#|)))");
@@ -1159,7 +1169,8 @@ public class SMTTranslator extends JmlTreeScanner {
             addCommand(smt,"(define-fun |#isSubUnderflow32BV#| ((x |#BV32#|) (y |#BV32#|)) Bool (and (bvsle x |#zero32BV#|) (bvsge y |#zero32BV#|) (bvsgt (bvsub x y) |#zero32BV#|)))");
             addCommand(smt,"(define-fun |#isSubUnderflow64BV#| ((x |#BV64#|) (y |#BV64#|)) Bool (and (bvsle x |#zero64BV#|) (bvsge y |#zero64BV#|) (bvsgt (bvsub x y) |#zero64BV#|)))");
             addCommand(smt,"(define-fun |#isMulOverflow32BV#| ((x |#BV32#|) (y |#BV32#|)) Bool (let ((prod (bvmul x y))) (and (distinct y #x00000000) (= x (bvsdiv prod y)))))");
-       } else {
+        }
+        if (!useBV) {
 //            addCommand(smt,"(define-fun |#isAddOverflow32#| ((x Int) (y Int)) Bool (> (+ x y) |#max32#|))");
 //            addCommand(smt,"(define-fun |#isAddOverflow64#| ((x Int) (y Int)) Bool (> (+ x y) |#max64#|))");
 //            addCommand(smt,"(define-fun |#isAddUnderflow32#| ((x Int) (y Int)) Bool (< (+ x y) |#min32#|))");
@@ -1249,8 +1260,7 @@ public class SMTTranslator extends JmlTreeScanner {
         // The program's background assertions, after the declarations of the variables they use
         for (JCExpression e: program.background()) {
             try {
-                scan(e);
-                commands.add(new C_assert(result));
+                commands.add(new C_assert(convertExpr(e)));
             } catch (RuntimeException ee) {
                 // skip - error already issued // FIXME - better error recovery?
             }
@@ -1258,17 +1268,21 @@ public class SMTTranslator extends JmlTreeScanner {
 
         // add definitions
         for (BasicProgram.Definition e: program.definitions()) {
+            boolean outer = useBV;
             try {
-                scan(e.value);
+                if (mixed) useBV = classifier.isBV(e.id);
+                IExpr value = convertExpr(e.value);
                 ISymbol sym = F.symbol(e.id.toString());
                 c = new C_define_fun(sym,
                         new LinkedList<IDeclaration>(),
                         convertSort(e.id.type),
-                        result);
+                        value);
                 commands.add(c);
                 bimap.put(e.id,sym);
             } catch (RuntimeException ee) {
                 // skip - error already issued // FIXME - better error recovery?
+            } finally {
+                useBV = outer;
             }
         }
         
@@ -1339,6 +1353,8 @@ public class SMTTranslator extends JmlTreeScanner {
 
         //String nm = makeBarEnclosedString(id.name.toString());
         if (defined.add(nm)) {
+            boolean outer = useBV;
+            if (mixed) useBV = classifier.isBV(id);
             try {
                 ISort sort = convertSort(id.type);
                 // FIXME - I don't think 'this' should ever get this far
@@ -1353,7 +1369,7 @@ public class SMTTranslator extends JmlTreeScanner {
                 } else if (nm.startsWith(arrays_)) {
                     // FIXME - review modeling of arrays
                     sort = convertSort(((Type.ArrayType)id.type).getComponentType());
-                    sort = F.createSortExpression(arraySym,useBV ? bv32Sort : intSort,sort); // The type of the index is Int
+                    sort = F.createSortExpression(arraySym,useBV && !mixed ? bv32Sort : intSort,sort); // The type of the index is Int
                     sort = F.createSortExpression(arraySym,refSort,sort);
                 }
                 ISymbol sym = F.symbol(nm);
@@ -1362,6 +1378,8 @@ public class SMTTranslator extends JmlTreeScanner {
                 bimap.put(id,sym);
             } catch (RuntimeException ee) {
                 // skip - error already issued// FIXME - better error recovery?
+            } finally {
+                useBV = outer;
             }
         }
     }
@@ -1692,6 +1710,8 @@ public class SMTTranslator extends JmlTreeScanner {
      */
     public void convertDeclaration(JCStatement stat) {
         if (stat instanceof JmlVariableDecl decl) {
+            boolean outer = useBV;
+            if (mixed) useBV = classifier.isBV(decl);
             try {
                 // convert to a declaration or definition
                 IExpr init = null;
@@ -1738,6 +1758,8 @@ public class SMTTranslator extends JmlTreeScanner {
                 throw ee;
             } catch (RuntimeException ee) {
                 // skip - error already issued // FIXME - better recovery
+            } finally {
+                useBV = outer;
             }
         }
     }
@@ -1757,7 +1779,7 @@ public class SMTTranslator extends JmlTreeScanner {
                 if (stat instanceof JmlVariableDecl) {
                     JmlVariableDecl decl = (JmlVariableDecl)stat;
                     if (!useFcnDef && decl.init != null) {
-                        IExpr exx = convertExpr(decl.init);
+                        IExpr exx = mixed ? convertExprAs(decl.init, classifier.isBV(decl)) : convertExpr(decl.init);
                         exx = F.fcn(F.symbol("="), F.symbol(decl.name.toString()), exx);
                         ISymbol newsym = F.symbol(blockid + "__A" + (++count));
                         commands.add(new C_define_fun(newsym,new LinkedList<IDeclaration>(),boolSort,exx));
@@ -1778,8 +1800,9 @@ public class SMTTranslator extends JmlTreeScanner {
                         } else if (s.label == Label.ASSIGNMENT && (s.expression instanceof JCBinary bin)) {
                             // This is an assumption that lhs == rhs because of an assignment.
                             // It is translated as an identiity equality
-                            var lhs = convertExpr(bin.lhs);
-                            var rhs = convertExpr(bin.rhs);
+                            boolean bv = mixed ? classifier.isBV(bin) : useBV;
+                            var lhs = convertExprAs(bin.lhs, bv);
+                            var rhs = convertExprAs(bin.rhs, bv);
                             IExpr exx = F.fcn(eqSym, lhs, rhs);
                             ISymbol newsym = F.symbol(blockid + "__A" + (++count));
                             commands.add(new C_define_fun(newsym,new LinkedList<IDeclaration>(),boolSort,exx));
@@ -2035,15 +2058,41 @@ public class SMTTranslator extends JmlTreeScanner {
     
     /** Converts an AST expression into SMT form. */
     public IExpr convertExpr(JCExpression expr) {
-        scan(expr);
+        if (!mixed || expr == null || expr instanceof JCLiteral) {
+            // Under --esc-bv=mixed a literal is written in the representation of its context
+            scan(expr);
+            return result;
+        }
+        boolean outer = useBV;
+        boolean mine = classifier.isBV(expr);
+        useBV = mine;
+        try {
+            scan(expr);
+        } finally {
+            useBV = outer;
+        }
+        if (mine != outer && result != null && isJavaIntegral(expr.type) && !isFieldHeap(expr)) {
+            TypeTag tag = expr.type.getTag();
+            result = mine ? bvToInt(tag, result) : intToBV(bits(tag), result);
+        }
         return result;
     }
-    
+
+    /** Translates expr as a value of the given representation (bit-vector or Int), under --esc-bv=mixed */
+    protected IExpr convertExprAs(JCExpression expr, boolean bv) {
+        boolean outer = useBV;
+        useBV = bv;
+        try {
+            return convertExpr(expr);
+        } finally {
+            useBV = outer;
+        }
+    }
+
     public List<IExpr> convertExprList(List<JCExpression> list) {
         List<IExpr> newargs = new LinkedList<IExpr>();
         for (JCExpression e: list) {
-            scan(e);
-            newargs.add(result);
+            newargs.add(convertExpr(e));
         }
         return newargs;
     }
@@ -2440,7 +2489,7 @@ public class SMTTranslator extends JmlTreeScanner {
                 IExpr.IFcnExpr right = F.fcn(F.symbol("store"),
                         convertExpr(tree.args.get(1)),
                         convertExpr(tree.args.get(2)),
-                        convertExpr(tree.args.get(3))
+                        mixed ? convertExprAs(tree.args.get(3), classifier.isBV(tree.args.get(0))) : convertExpr(tree.args.get(3))
                         );
                 result = F.fcn(eqSym, convertExpr(tree.args.get(0)),right);
                 return;
@@ -2519,8 +2568,8 @@ public class SMTTranslator extends JmlTreeScanner {
                             );
                     IExpr.IFcnExpr newarray = F.fcn(F.symbol("store"),
                             sel,
-                            convertExpr(tree.args.get(3)),
-                            convertExpr(tree.args.get(4))
+                            mixed ? convertExprAs(tree.args.get(3), false) : convertExpr(tree.args.get(3)),
+                            mixed ? convertExprAs(tree.args.get(4), classifier.isBV(tree.args.get(0))) : convertExpr(tree.args.get(4))
                             );
 
                     IExpr.IFcnExpr right = F.fcn(F.symbol("store"),
@@ -3043,6 +3092,253 @@ public class SMTTranslator extends JmlTreeScanner {
         if (i < 63) return F.numeral(1L<<i);
         else return F.numeral(java.math.BigInteger.ONE.shiftLeft(i).toString());
 
+    }
+
+    /** Whether e names the heap of a non-static field (an SMT array from objects to values), as addConstant declares it */
+    protected boolean isFieldHeap(JCExpression e) {
+        return e instanceof JCIdent id && id.sym != null && id.sym.owner instanceof Symbol.ClassSymbol
+                && !Utils.instance(context).isJMLStatic(id.sym) && !id.sym.name.toString().equals("this");
+    }
+
+    protected boolean isJavaIntegral(Type t) {
+        return t != null && BitwiseInt.isIntegral(t.getTag());
+    }
+
+    /** The bit-vector e, of the width of integral type tag, as an Int: unsigned for char, else signed */
+    protected IExpr bvToInt(TypeTag tag, IExpr e) {
+        int w = bits(tag);
+        IExpr nat = F.fcn(F.symbol("bv2nat"), e);
+        if (tag == TypeTag.CHAR) return nat;
+        return F.fcn(iteSym, F.fcn(F.symbol("bvslt"), e, F.hex("0".repeat(w/4))),
+                F.fcn(F.symbol("-"), nat, powToNumeral(w)), nat);
+    }
+
+    /** The SMT name of a field read o.f, as visitSelect declares it */
+    protected String fieldEncName(JCFieldAccess tree) {
+        String ostr = tree.sym.owner.toString();
+        String nstr = tree.name.toString();
+        if (!nstr.startsWith(ostr)) nstr = ostr + "_" + nstr;
+        return makeBarEnclosedString(nstr);
+    }
+
+    /** Whether tree is a read of a field (not a length, a range part, ...), as visitSelect translates it */
+    protected boolean isFieldRead(JCFieldAccess tree) {
+        JCExpression object = tree.selected;
+        if (object == null || object.type == null || tree.sym == null) return false;
+        if (object.type.tsym == RANGE) return false;
+        if (object.type.tsym == TYPE && tree.sym.name.toString().equals("numargs")) return false;
+        return tree.sym.name != names.length || !object.type.tsym.toString().startsWith("org.jmlspecs.lang");
+    }
+
+    /** Whether aa is an element of a Java array (held in the arrays_ heap), not of a string or JML container */
+    protected boolean isJavaArrayAccess(JmlBBArrayAccess aa) {
+        if (aa.arraysId == null) return false;
+        if (useStrings && aa.indexed.type.tsym == STRING) return false;
+        return !typeString(aa.indexed.type).startsWith("org_jmlspecs_lang_");
+    }
+
+    /** --esc-bv=mixed (#1391), following KotlinSL#299: union-find over the integer values of one BasicProgram. A node is
+     *  a variable or field (by SMT name), the elements of the Java arrays of one element type, or an expression node.
+     *  Arithmetic, casts, conditionals, comparisons, definitions and heap stores join their operands' nodes; array
+     *  indexes, lengths, quantified variables, function arguments and results and \bigint or \real operands join
+     *  nothing, so stay Int. A group holding a bitwise operation with no exact Int form (BitwiseInt) is bit-vector. */
+    protected class IntClassifier extends JmlTreeScanner {
+        private final Map<Object,Object> parent = new HashMap<>();
+        private final List<Object> seeds = new LinkedList<>();
+        private final Set<Object> bvRoots = new HashSet<>();
+        private final Set<Name> bound = new HashSet<>();
+        private Object last;
+        private JCTree lastTree;
+
+        IntClassifier(BasicProgram program) {
+            for (BasicProgram.BasicBlock b: program.blocks()) {
+                for (JCStatement st: b.statements()) {
+                    if (st instanceof JCVariableDecl d) {
+                        Object v = node(d.init);
+                        if (isJavaIntegral(d.type)) union(key(d), v);
+                    } else if (st instanceof JmlStatementExpr se) {
+                        node(se.expression);
+                    }
+                }
+            }
+            for (JCExpression e: program.background()) node(e);
+            for (BasicProgram.Definition d: program.definitions()) {
+                Object v = node(d.value);
+                if (isJavaIntegral(d.id.type)) union(key(d.id), v);
+            }
+            for (Object sd: seeds) bvRoots.add(find(sd));
+        }
+
+        boolean anyBV() { return !bvRoots.isEmpty(); }
+
+        /** Whether the value of t (an expression or a declaration) is a bit-vector */
+        boolean isBV(Object t) {
+            Object k = key(t);
+            return parent.containsKey(k) && bvRoots.contains(find(k));
+        }
+
+        Object key(Object t) {
+            if (t instanceof JCParens p) return key(p.expr);
+            if (t instanceof JCVariableDecl d) return "v:" + makeBarEnclosedString(d.name.toString());
+            if (t instanceof JCIdent id) {
+                if (id.name.toString().startsWith(arrays_) && id.type instanceof Type.ArrayType at) return "a:" + at.getComponentType();
+                return "v:" + makePQBarEnclosedString(id);
+            }
+            if (t instanceof JmlBBArrayAccess aa && isJavaArrayAccess(aa)) return key(aa.arraysId);
+            if (t instanceof JCFieldAccess fa && isFieldRead(fa)) return "v:" + fieldEncName(fa);
+            return t;
+        }
+
+        private Object find(Object x) {
+            Object root = x;
+            Object p;
+            while ((p = parent.get(root)) != null && p != root) root = p;
+            while (x != root) { Object nx = parent.put(x, root); x = nx == null ? root : nx; }
+            return root;
+        }
+
+        private void union(Object a, Object b) {
+            if (a == null || b == null) return;
+            parent.putIfAbsent(a, a);
+            parent.putIfAbsent(b, b);
+            Object ra = find(a), rb = find(b);
+            if (ra != rb) parent.put(rb, ra);
+        }
+
+        /** The node of e's integer value after joining the nodes inside it, or null */
+        private Object node(JCExpression e) {
+            if (e == null) return null;
+            scan(e);
+            Object r = lastTree == e ? last : null;
+            lastTree = e;
+            last = r;
+            return r;
+        }
+
+        private void result(JCTree t, Object v) { lastTree = t; last = v; }
+
+        private boolean isComparison(JCTree.Tag op) {
+            return op == JCTree.Tag.EQ || op == JCTree.Tag.NE || op == JCTree.Tag.LT || op == JCTree.Tag.LE || op == JCTree.Tag.GT || op == JCTree.Tag.GE;
+        }
+
+        @Override public void visitIdent(JCIdent tree) {
+            String n = tree.name.toString();
+            boolean arrays = n.startsWith(arrays_) && tree.type instanceof Type.ArrayType;
+            boolean hardInt = bound.contains(tree.name) || n.startsWith(Strings.feasCheckVar);
+            result(tree, (isJavaIntegral(tree.type) || arrays) && !hardInt ? key(tree) : null);
+        }
+
+        @Override public void visitLiteral(JCLiteral tree) { result(tree, null); }
+
+        @Override public void visitParens(JCParens tree) { result(tree, node(tree.expr)); }
+
+        @Override public void visitBinary(JCBinary tree) {
+            Object l = node(tree.lhs), r = node(tree.rhs);
+            JCTree.Tag op = tree.getTag();
+            boolean intOperands = isJavaIntegral(tree.lhs.type) && isJavaIntegral(tree.rhs.type);
+            if (intOperands && isComparison(op)) {
+                union(tree, l);
+                union(tree, r);
+                result(tree, null);
+            } else if (intOperands && isJavaIntegral(tree.type)) {
+                parent.putIfAbsent(tree, tree);
+                union(tree, l);
+                union(tree, r);
+                if (!BitwiseInt.hasExactIntForm(op, tree.lhs, tree.rhs, SMTTranslator.this::definition)) seeds.add(tree);
+                result(tree, tree);
+            } else {
+                result(tree, null);
+            }
+        }
+
+        @Override public void visitUnary(JCUnary tree) {
+            Object a = node(tree.arg);
+            if (isJavaIntegral(tree.type) && isJavaIntegral(tree.arg.type)) {
+                parent.putIfAbsent(tree, tree);
+                union(tree, a);
+                result(tree, tree);
+            } else {
+                result(tree, null);
+            }
+        }
+
+        @Override public void visitTypeCast(JCTypeCast tree) {
+            Object a = node(tree.expr);
+            if (isJavaIntegral(tree.type) && isJavaIntegral(tree.expr.type)) {
+                parent.putIfAbsent(tree, tree);
+                union(tree, a);
+                result(tree, tree);
+            } else {
+                result(tree, null);
+            }
+        }
+
+        @Override public void visitConditional(JCConditional tree) {
+            node(tree.cond);
+            Object t = node(tree.truepart), f = node(tree.falsepart);
+            if (isJavaIntegral(tree.type)) {
+                parent.putIfAbsent(tree, tree);
+                union(tree, t);
+                union(tree, f);
+                result(tree, tree);
+            } else {
+                result(tree, null);
+            }
+        }
+
+        @Override public void visitSelect(JCFieldAccess tree) {
+            node(tree.selected);
+            result(tree, isJavaIntegral(tree.type) && isFieldRead(tree) ? key(tree) : null);
+        }
+
+        @Override public void visitIndexed(JCArrayAccess tree) {
+            node(tree.indexed);
+            node(tree.index);
+            result(tree, tree instanceof JmlBBArrayAccess aa && isJavaIntegral(tree.type) && isJavaArrayAccess(aa) ? key(aa) : null);
+        }
+
+        @Override public void visitApply(JCMethodInvocation tree) {
+            List<Object> args = new LinkedList<>();
+            for (JCExpression a: tree.args) args.add(node(a));
+            if (tree instanceof JmlBBFieldAssignment) {
+                // newfield == store(oldfield, o, value)
+                union(key(tree.args.get(0)), key(tree.args.get(1)));
+                if (isJavaIntegral(tree.args.get(3).type)) union(key(tree.args.get(0)), args.get(3));
+            } else if (tree instanceof JmlBBArrayAssignment && tree.args.size() == 5) {
+                // newarrs == store(oldarrs, a, store(oldarrs[a], index, value))
+                union(key(tree.args.get(0)), key(tree.args.get(1)));
+                if (isJavaIntegral(tree.args.get(4).type)) union(key(tree.args.get(0)), args.get(4));
+            } else if (tree instanceof JmlBBArrayAssignment && tree.args.size() <= 3) {
+                union(key(tree.args.get(0)), key(tree.args.get(1)));
+            } else if (tree instanceof JmlBBArray2DHavoc) {
+                union(key(tree.args.get(1)), key(tree.args.get(2)));
+            }
+            result(tree, null);
+        }
+
+        @Override public void visitJmlQuantifiedExpr(JmlQuantifiedExpr tree) {
+            for (JCVariableDecl d: tree.decls) bound.add(d.name);
+            node(tree.range);
+            node(tree.value);
+            result(tree, null);
+        }
+
+        @Override public void visitLetExpr(LetExpr tree) {
+            for (JCStatement st: tree.defs) {
+                if (st instanceof JCVariableDecl d) {
+                    Object v = node(d.init);
+                    if (isJavaIntegral(d.type)) union(key(d), v);
+                }
+            }
+            Object v = node(tree.expr);
+            if (isJavaIntegral(tree.type)) {
+                parent.putIfAbsent(tree, tree);
+                union(tree, v);
+                result(tree, tree);
+            } else {
+                result(tree, null);
+            }
+        }
     }
 
     /** Each SSA incarnation's one definition (a declaration's initializer), by name, so that a
@@ -3870,7 +4166,8 @@ public class SMTTranslator extends JmlTreeScanner {
                 && treeutils.isIntegral(cast.type.getTag())) {
             return convertExpr(cast.expr);
         }
-        return convertExpr(index);
+        // Under --esc-bv=mixed an index is always an Int
+        return mixed ? convertExprAs(index, false) : convertExpr(index);
     }
 
     @Override
@@ -4228,10 +4525,8 @@ public class SMTTranslator extends JmlTreeScanner {
             bindingScope.addAll(params);
             IExpr range, value;
             try {
-                scan(that.range);
-                range = result;
-                scan(that.value);
-                value = result;
+                range = convertExpr(that.range);
+                value = convertExpr(that.value);
             } finally {
                 for (int i = 0; i < params.size(); i++) bindingScope.removeLast();
             }
