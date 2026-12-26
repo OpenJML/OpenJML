@@ -1,0 +1,88 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.afterTry(A) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.afterTry(A) with prover !!!! - no warnings
+Starting proof of TestJava.inCatch(A) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.inCatch(A) with prover !!!! - no warnings
+Starting proof of TestJava.afterTryUnknown(A,int) with prover !!!!
+test/gitbug1381/TestJava.java:26: verify: The prover cannot establish an assertion (Assert) in method afterTryUnknown
+        //@ check a.get() == g; // ERROR: set may succeed
+            ^
+Completed proof of TestJava.afterTryUnknown(A,int) with prover !!!! - with warnings
+Starting proof of TestJava.nestedTry(A) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.nestedTry(A) with prover !!!! - no warnings
+Completed proving methods in TestJava
+Proving methods in A
+Starting proof of A.A() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.A() with prover !!!! - no warnings
+Starting proof of A.end() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of A.end() with prover !!!! - no warnings
+Starting proof of A.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of A.get() with prover !!!! - no warnings
+Starting proof of A.set(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of A.set(int) with prover !!!! - no warnings
+Completed proving methods in A
+Proving methods in D
+Starting proof of D.D() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of D.D() with prover !!!! - no warnings
+Starting proof of D.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of D.get() with prover !!!! - no warnings
+Starting proof of D.set(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of D.set(int) with prover !!!! - no warnings
+Starting proof of D.diamond(boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of D.diamond(boolean) with prover !!!! - no warnings
+Starting proof of D.diamondWrong(boolean) with prover !!!!
+test/gitbug1381/TestJava.java:87: verify: The prover cannot establish an assertion (Assert) in method diamondWrong
+        //@ check get() == v; // ERROR: the else branch writes f
+            ^
+Completed proof of D.diamondWrong(boolean) with prover !!!! - with warnings
+Starting proof of D.beforeDiamondWrong(boolean) with prover !!!!
+test/gitbug1381/TestJava.java:94: verify: The prover cannot establish an assertion (Assert) in method beforeDiamondWrong
+        //@ check get() == v; // ERROR: f is written before the if
+            ^
+Completed proof of D.beforeDiamondWrong(boolean) with prover !!!! - with warnings
+Starting proof of D.twoDiamonds(boolean,boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of D.twoDiamonds(boolean,boolean) with prover !!!! - no warnings
+Starting proof of D.branches(boolean,boolean) with prover !!!!
+test/gitbug1381/TestJava.java:109: verify: The prover cannot establish an assertion (Assert) in method branches
+        //@ check get() == 3; // ERROR
+            ^
+Completed proof of D.branches(boolean,boolean) with prover !!!! - with warnings
+Starting proof of D.manyDiamonds(boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of D.manyDiamonds(boolean) with prover !!!! - no warnings
+Starting proof of D.allocations(A,boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of D.allocations(A,boolean) with prover !!!! - no warnings
+Completed proving methods in D
+Proving methods in P
+Starting proof of P.P() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of P.P() with prover !!!! - no warnings
+Completed proving methods in P
+4 verification failures

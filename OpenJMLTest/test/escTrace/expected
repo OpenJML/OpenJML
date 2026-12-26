@@ -58,9 +58,9 @@ test/escTrace/trace.java:20: 	ArithmeticOperationRange assertion: _JML__tmp`54 |
 test/escTrace/trace.java:20: 	ArithmeticOperationRange assertion: _JML__tmp`56 || (!(_JML__tmp`52 < 0 && 9 < 0) || -2147483648 - 9 <= _JML__tmp`52)
 			VALUE: !(_JML__tmp`52 < 0 && 9 < 0) || -2147483648 - 9 <= _JML__tmp`52	 === true
 test/escTrace/trace.java:20: 	ArithmeticOperationRange assertion: _JML__tmp`59 || (!(0 < `THIS.fxxx && 0 < _JML__tmp`57) || `THIS.fxxx <= 2147483647 - _JML__tmp`57)
-			VALUE: !(0 < `THIS.fxxx_41_364___35 && 0 < _JML__tmp`57) || `THIS.fxxx_41_364___35 <= 2147483647 - _JML__tmp`57	 === true
+			VALUE: !(0 < `THIS.fxxx_41_364___34 && 0 < _JML__tmp`57) || `THIS.fxxx_41_364___34 <= 2147483647 - _JML__tmp`57	 === true
 test/escTrace/trace.java:20: 	ArithmeticOperationRange assertion: _JML__tmp`61 || (!(`THIS.fxxx < 0 && _JML__tmp`57 < 0) || -2147483648 - _JML__tmp`57 <= `THIS.fxxx)
-			VALUE: !(`THIS.fxxx_41_364___35 < 0 && _JML__tmp`57 < 0) || -2147483648 - _JML__tmp`57 <= `THIS.fxxx_41_364___35	 === true
+			VALUE: !(`THIS.fxxx_41_364___34 < 0 && _JML__tmp`57 < 0) || -2147483648 - _JML__tmp`57 <= `THIS.fxxx_41_364___34	 === true
 test/escTrace/trace.java:21: 	this.fxxx = k + 9
 			VALUE: this	 === |`THIS|
 			VALUE: k	 === 14
@@ -84,9 +84,9 @@ test/escTrace/trace.java:22: 	ArithmeticOperationRange assertion: _JML__tmp`77 |
 test/escTrace/trace.java:22: 	ArithmeticOperationRange assertion: _JML__tmp`79 || (!(_JML__tmp`75 < 0 && 9 < 0) || -2147483648 - 9 <= _JML__tmp`75)
 			VALUE: !(_JML__tmp`75 < 0 && 9 < 0) || -2147483648 - 9 <= _JML__tmp`75	 === true
 test/escTrace/trace.java:22: 	ArithmeticOperationRange assertion: _JML__tmp`82 || (!(0 < _JML__tmp`74.fxxx && 0 < _JML__tmp`80) || _JML__tmp`74.fxxx <= 2147483647 - _JML__tmp`80)
-			VALUE: !(0 < _JML__tmp`74.fxxx_41_449___42 && 0 < _JML__tmp`80) || _JML__tmp`74.fxxx_41_449___42 <= 2147483647 - _JML__tmp`80	 === true
+			VALUE: !(0 < _JML__tmp`74.fxxx_41_449___41 && 0 < _JML__tmp`80) || _JML__tmp`74.fxxx_41_449___41 <= 2147483647 - _JML__tmp`80	 === true
 test/escTrace/trace.java:22: 	ArithmeticOperationRange assertion: _JML__tmp`84 || (!(_JML__tmp`74.fxxx < 0 && _JML__tmp`80 < 0) || -2147483648 - _JML__tmp`80 <= _JML__tmp`74.fxxx)
-			VALUE: !(_JML__tmp`74.fxxx_41_449___42 < 0 && _JML__tmp`80 < 0) || -2147483648 - _JML__tmp`80 <= _JML__tmp`74.fxxx_41_449___42	 === true
+			VALUE: !(_JML__tmp`74.fxxx_41_449___41 < 0 && _JML__tmp`80 < 0) || -2147483648 - _JML__tmp`80 <= _JML__tmp`74.fxxx_41_449___41	 === true
 test/escTrace/trace.java:23: 	mm(k + k, k == 0)
 			VALUE: k	 === 14
 			VALUE: k	 === 14
@@ -249,9 +249,9 @@ test/escTrace/trace.java:58: 	x = x + 9
 			VALUE: x + 9	 === 18
 			VALUE: x = x + 9	 === 18
 test/escTrace/trace.java:58: 	ArithmeticOperationRange assertion: _JML__tmp`229 || (!(0 < x && 0 < 9) || x <= 2147483647 - 9)
-			VALUE: !(0 < x_1402_1402___158 && 0 < 9) || x_1402_1402___158 <= 2147483647 - 9	 === true
+			VALUE: !(0 < x_1402_1402___153 && 0 < 9) || x_1402_1402___153 <= 2147483647 - 9	 === true
 test/escTrace/trace.java:58: 	ArithmeticOperationRange assertion: _JML__tmp`231 || (!(x < 0 && 9 < 0) || -2147483648 - 9 <= x)
-			VALUE: !(x_1402_1402___158 < 0 && 9 < 0) || -2147483648 - 9 <= x_1402_1402___158	 === true
+			VALUE: !(x_1402_1402___153 < 0 && 9 < 0) || -2147483648 - 9 <= x_1402_1402___153	 === true
 test/escTrace/trace.java:60: 	set x = (\lbl AAA k + 1)
 			VALUE: k	 === 16
 			VALUE: 1	 === 1
@@ -267,9 +267,9 @@ test/escTrace/trace.java:60: 	x = (\lbl AAA k + 1)
 			VALUE: (\lbl AAA k + 1)	 === 17
 			VALUE: x = (\lbl AAA k + 1)	 === 17
 test/escTrace/trace.java:60: 	ArithmeticOperationRange assertion: _JML__tmp`235 || (!(0 < k && 0 < 1) || k <= 2147483647 - 1)
-			VALUE: !(0 < k_305_1017___151 && 0 < 1) || k_305_1017___151 <= 2147483647 - 1	 === true
+			VALUE: !(0 < k_305_1017___146 && 0 < 1) || k_305_1017___146 <= 2147483647 - 1	 === true
 test/escTrace/trace.java:60: 	ArithmeticOperationRange assertion: _JML__tmp`237 || (!(k < 0 && 1 < 0) || -2147483648 - 1 <= k)
-			VALUE: !(k_305_1017___151 < 0 && 1 < 0) || -2147483648 - 1 <= k_305_1017___151	 === true
+			VALUE: !(k_305_1017___146 < 0 && 1 < 0) || -2147483648 - 1 <= k_305_1017___146	 === true
 test/escTrace/trace.java:63: 	int z = 0
 			VALUE: 0	 === 0
 			VALUE: z	 === 0
@@ -454,14 +454,14 @@ test/escTrace/trace.java:73: 	m = sf + trace.sf
 			VALUE: sf + trace.sf	 === 10
 			VALUE: m = sf + trace.sf	 === 10
 test/escTrace/trace.java:73: 	ArithmeticOperationRange assertion: _JML__tmp`339 || (!(0 < _JML__tmp`337 && 0 < trace.sf) || _JML__tmp`337 <= 2147483647 - trace.sf)
-			VALUE: !(0 < _JML__tmp`337 && 0 < sf_69_1831___179) || _JML__tmp`337 <= 2147483647 - sf_69_1831___179	 === true
+			VALUE: !(0 < _JML__tmp`337 && 0 < sf_69_1831___174) || _JML__tmp`337 <= 2147483647 - sf_69_1831___174	 === true
 test/escTrace/trace.java:73: 	ArithmeticOperationRange assertion: _JML__tmp`341 || (!(_JML__tmp`337 < 0 && trace.sf < 0) || -2147483648 - trace.sf <= _JML__tmp`337)
-			VALUE: !(_JML__tmp`337 < 0 && sf_69_1831___179 < 0) || -2147483648 - sf_69_1831___179 <= _JML__tmp`337	 === true
+			VALUE: !(_JML__tmp`337 < 0 && sf_69_1831___174 < 0) || -2147483648 - sf_69_1831___174 <= _JML__tmp`337	 === true
 test/escTrace/trace.java:75: 	m = 8
 			VALUE: 8	 === 8
 			VALUE: m = 8	 === 8
 test/escTrace/trace.java:76: 	throw new Exception();
-			VALUE: new Exception()	 === REF!val!65
+			VALUE: new Exception()	 === REF!val!67
 test/escTrace/trace.java:76: 	Precondition assertion for new Exception(): always true
 			VALUE: _$CPRE__12	 === true
 test/escTrace/trace.java:79: 	Exception caught

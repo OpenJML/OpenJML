@@ -46,6 +46,8 @@ Completed proof of java.util.OptionalInt.hashCode() with prover !!!! - no warnin
 Starting proof of java.util.OptionalInt.toString() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.util.OptionalInt.toString() with prover !!!! - no warnings
+Starting proof of java.util.OptionalInt.theHashCode() with prover !!!!
+Completed proof of java.util.OptionalInt.theHashCode() with prover !!!! - no warnings
 Starting proof of java.util.OptionalInt.<clinit>() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of java.util.OptionalInt.<clinit>() with prover !!!! - no warnings

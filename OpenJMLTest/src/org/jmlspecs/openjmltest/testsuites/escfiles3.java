@@ -769,6 +769,13 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // After a switch, a pure method keeps its earlier value only on the paths through cases that leave its reads
+    // set alone; arrow cases do not fall through (#1384)
+    @Test
+    public void gitbug1384() {
+        helpEscSimple();
+    }
+
     // An invariant guarding a pure method's axioms leaves no well-definedness checks in them (#1154)
     @Test
     public void gitbug1154() {
@@ -949,6 +956,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A container's equality follows its elements' state; theHashCode agrees with isEqualTo (#1255)
+    @Test
+    public void gitbug1255() {
+        helpEscSimple();
+    }
+
     // Trace readability: callee clauses cited in their own file, call preconditions named by the call,
     // no 'requires true' or library-spec lines, spec-case header wording, associated-location line (#505)
     @Test
@@ -1023,6 +1036,25 @@ public class escfiles3 extends EscBaseFiles {
     // A Java method declared in a .jml that the source class only inherits is an error, not a crash (#1375)
     @Test
     public void gitbug1375_inherited() {
+        helpEscSimple();
+    }
+
+    // A pure method keeps its value along every path back to an earlier heap, not only the first one found (#1381)
+    @Test
+    public void gitbug1381() {
+        helpEscSimple();
+    }
+
+    // An inherited postcondition calling a model method the receiver's class overrides binds the override's
+    // formals (#1245)
+    @Test
+    public void gitbug1245() {
+        helpEscSimple();
+    }
+
+    // Object.hashCode's identityHashCode case applies only to an exact Object (#1263)
+    @Test
+    public void gitbug1263() {
         helpEscSimple();
     }
 }

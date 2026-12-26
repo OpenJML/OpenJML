@@ -1,166 +1,175 @@
 OUT:
-testspecs/util/java-util-Vector/TestVector.java:64: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:66: verify: JML assertion is false
         //@ check !(a.isEmpty());
-            ^
-testspecs/util/java-util-Vector/TestVector.java:65: verify: JML assertion is false
-        //@ check !(a.size() == 0);
             ^
 testspecs/util/java-util-Vector/TestVector.java:67: verify: JML assertion is false
+        //@ check !(a.size() == 0);
+            ^
+testspecs/util/java-util-Vector/TestVector.java:69: verify: JML assertion is false
         //@ check !(k == -1);
             ^
-testspecs/util/java-util-Vector/TestVector.java:88: verify: JML assertion is false
-        //@ check !(a.size() == 2);
-            ^
-testspecs/util/java-util-Vector/TestVector.java:89: verify: JML assertion is false
-        //@ check !(!a.isEmpty());
-            ^
 testspecs/util/java-util-Vector/TestVector.java:90: verify: JML assertion is false
-        //@ check !(a.elementAt(0) == 1);
+        //@ check !(a.size() == 2);
             ^
 testspecs/util/java-util-Vector/TestVector.java:91: verify: JML assertion is false
-        //@ check !(a.elementAt(1) == 2);
+        //@ check !(!a.isEmpty());
+            ^
+testspecs/util/java-util-Vector/TestVector.java:92: verify: JML assertion is false
+        //@ check !(a.elementAt(0) == 1);
             ^
 testspecs/util/java-util-Vector/TestVector.java:93: verify: JML assertion is false
-        //@ check !(f == 1);
+        //@ check !(a.elementAt(1) == 2);
             ^
 testspecs/util/java-util-Vector/TestVector.java:95: verify: JML assertion is false
+        //@ check !(f == 1);
+            ^
+testspecs/util/java-util-Vector/TestVector.java:97: verify: JML assertion is false
         //@ check !(l == 2);
             ^
-testspecs/util/java-util-Vector/TestVector.java:109: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:111: verify: JML assertion is false
         //@ check !(b);
             ^
-testspecs/util/java-util-Vector/TestVector.java:110: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:112: verify: JML assertion is false
         //@ check !(a.size() == 1);
             ^
-testspecs/util/java-util-Vector/TestVector.java:111: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:113: verify: JML assertion is false
         //@ check !(a.get(0) == 3);
             ^
-testspecs/util/java-util-Vector/TestVector.java:127: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:129: verify: JML assertion is false
         //@ check !(old == 3);
             ^
-testspecs/util/java-util-Vector/TestVector.java:128: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:130: verify: JML assertion is false
         //@ check !(a.size() == 1);
             ^
-testspecs/util/java-util-Vector/TestVector.java:129: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:131: verify: JML assertion is false
         //@ check !(a.get(0) == 4);
             ^
-testspecs/util/java-util-Vector/TestVector.java:145: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:147: verify: JML assertion is false
         //@ check !(a.size() == 2);
             ^
-testspecs/util/java-util-Vector/TestVector.java:146: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:148: verify: JML assertion is false
         //@ check !(a.get(0) == 1);
             ^
-testspecs/util/java-util-Vector/TestVector.java:147: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:149: verify: JML assertion is false
         //@ check !(a.get(1) == 2);
             ^
-testspecs/util/java-util-Vector/TestVector.java:163: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:165: verify: JML assertion is false
         //@ check !(a.size() == 2);
             ^
-testspecs/util/java-util-Vector/TestVector.java:164: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:166: verify: JML assertion is false
         //@ check !(a.get(0) == 2);
             ^
-testspecs/util/java-util-Vector/TestVector.java:165: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:167: verify: JML assertion is false
         //@ check !(a.get(1) == 1);
             ^
-testspecs/util/java-util-Vector/TestVector.java:183: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:185: verify: JML assertion is false
         //@ check !(a.size() == 2);
             ^
-testspecs/util/java-util-Vector/TestVector.java:184: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:186: verify: JML assertion is false
         //@ check !(a.get(0) == 1);
             ^
-testspecs/util/java-util-Vector/TestVector.java:185: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:187: verify: JML assertion is false
         //@ check !(a.get(1) == 5);
             ^
-testspecs/util/java-util-Vector/TestVector.java:202: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:204: verify: JML assertion is false
         //@ check !(a.size() == 1);
             ^
-testspecs/util/java-util-Vector/TestVector.java:203: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:205: verify: JML assertion is false
         //@ check !(a.get(0) == 2);
             ^
-testspecs/util/java-util-Vector/TestVector.java:217: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:219: verify: JML assertion is false
         //@ check !(a.isEmpty());
             ^
-testspecs/util/java-util-Vector/TestVector.java:232: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:234: verify: JML assertion is false
         //@ check !(a.size() == 1);
             ^
-testspecs/util/java-util-Vector/TestVector.java:233: verify: JML assertion is false
-        //@ check !(a.get(0) == 1);
-            ^
-testspecs/util/java-util-Vector/TestVector.java:249: verify: JML assertion is false
-        //@ check !(a.size() == 1);
-            ^
-testspecs/util/java-util-Vector/TestVector.java:250: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:235: verify: JML assertion is false
         //@ check !(a.get(0) == 1);
             ^
 testspecs/util/java-util-Vector/TestVector.java:251: verify: JML assertion is false
-        //@ check !(a.capacity() == 1);
+        //@ check !(a.size() == 1);
             ^
-testspecs/util/java-util-Vector/TestVector.java:271: verify: JML assertion is false
-        //@ check !(k == -1);
+testspecs/util/java-util-Vector/TestVector.java:252: verify: JML assertion is false
+        //@ check !(a.get(0) == 1);
+            ^
+testspecs/util/java-util-Vector/TestVector.java:253: verify: JML assertion is false
+        //@ check !(a.capacity() == 1);
             ^
 testspecs/util/java-util-Vector/TestVector.java:273: verify: JML assertion is false
         //@ check !(k == -1);
             ^
 testspecs/util/java-util-Vector/TestVector.java:275: verify: JML assertion is false
+        //@ check !(k == -1);
+            ^
+testspecs/util/java-util-Vector/TestVector.java:277: verify: JML assertion is false
         //@ check !(k == 0);
             ^
-testspecs/util/java-util-Vector/TestVector.java:289: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:291: verify: JML assertion is false
         //@ check !(b == a.contains(null));
             ^
-testspecs/util/java-util-Vector/TestVector.java:291: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:293: verify: JML assertion is false
         //@ check !(k >= -1);
             ^
-testspecs/util/java-util-Vector/TestVector.java:311: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:313: verify: JML assertion is false
         //@ check !(t[0] == 1);
             ^
-testspecs/util/java-util-Vector/TestVector.java:312: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:314: verify: JML assertion is false
         //@ check !(t[1] == 2);
             ^
-testspecs/util/java-util-Vector/TestVector.java:313: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:315: verify: JML assertion is false
         //@ check !(t[2] == null);
             ^
-testspecs/util/java-util-Vector/TestVector.java:329: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:331: verify: JML assertion is false
         //@ check !(a.size() == 2);
             ^
-testspecs/util/java-util-Vector/TestVector.java:330: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:332: verify: JML assertion is false
         //@ check !(a.get(0) == 2);
             ^
-testspecs/util/java-util-Vector/TestVector.java:331: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:333: verify: JML assertion is false
         //@ check !(a.get(1) == 1);
             ^
-testspecs/util/java-util-Vector/TestVector.java:346: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:348: verify: JML assertion is false
         //@ check !(a.isEmpty());
             ^
-testspecs/util/java-util-Vector/TestVector.java:347: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:349: verify: JML assertion is false
         //@ check !(a.size() == 0);
             ^
-testspecs/util/java-util-Vector/TestVector.java:361: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:363: verify: JML assertion is false
         //@ check !(!h);
             ^
 Skipping a specification clause because it contains an uncompiled model method: 'boolean java.util.Vector.containsObject
-testspecs/util/java-util-Vector/TestVector.java:376: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:378: verify: JML assertion is false
         //@ check !(t.length == 1);
             ^
-testspecs/util/java-util-Vector/TestVector.java:377: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:379: verify: JML assertion is false
         //@ check !(t[0] == a.get(0));
             ^
-testspecs/util/java-util-Vector/TestVector.java:392: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:394: verify: JML assertion is false
         //@ check !(t.length == 1);
             ^
-testspecs/util/java-util-Vector/TestVector.java:393: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:395: verify: JML assertion is false
         //@ check !(t[0] == a.get(0));
             ^
-testspecs/util/java-util-Vector/TestVector.java:406: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:408: verify: JML assertion is false
         //@ check !(s != null);
             ^
-testspecs/util/java-util-Vector/TestVector.java:407: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:409: verify: JML assertion is false
         //@ check !(a.isEmpty());
             ^
-testspecs/util/java-util-Vector/TestVector.java:424: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:426: verify: JML assertion is false
         //@ check !(s.size() == 1);
             ^
-testspecs/util/java-util-Vector/TestVector.java:425: verify: JML assertion is false
+testspecs/util/java-util-Vector/TestVector.java:427: verify: JML assertion is false
         //@ check !(s.get(0) == 2);
+            ^
+testspecs/util/java-util-Vector/TestVector.java:445: verify: JML assertion is false
+        //@ check !(r == 1);
+            ^
+testspecs/util/java-util-Vector/TestVector.java:446: verify: JML assertion is false
+        //@ check !(a.size() == 1);
+            ^
+testspecs/util/java-util-Vector/TestVector.java:447: verify: JML assertion is false
+        //@ check !(a.get(0) == 2);
             ^
 
 ERR:

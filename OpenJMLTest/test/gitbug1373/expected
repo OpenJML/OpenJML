@@ -139,7 +139,7 @@ Feasibility check - at program exit : OK
 Completed proof of TestJava.interfaceThrows(Counter) with prover !!!! - no warnings
 Starting proof of TestJava.interfaceObjectFields(Counter) with prover !!!!
 test/gitbug1373/TestJava.java:147: verify: The prover cannot establish an assertion (Assert) in method interfaceObjectFields
-        //@ check x.theHashCode == o; // ERROR
+        //@ check x.uniqueHash == o; // ERROR
             ^
 Completed proof of TestJava.interfaceObjectFields(Counter) with prover !!!! - with warnings
 Starting proof of TestJava.<clinit>() with prover !!!!

@@ -15,7 +15,8 @@ public class ArrList {
         //@ assert theList.values.length == 1;
         //@ assert theList.values[0].theInteger == a;
         //@ assert theList.values[0] == a;
-        //@ assert theList.values[0].uniqueHash == a;
+        // An Integer-typed isEqualTo: through Object, Integer's isEqualTo is not used (#1143)
+        //@ assert theList.values[0].isEqualTo((Integer)a);
         //@ assert theList.values[0].uniqueHash == ((Integer)a).uniqueHash;
         //@ assert (\exists int i; (0 <= i < theList.size()) ==> theList.values[i] == a);
         //@ assert (\forall int i; (0 <= i < theList.size()) ==> theList.values[i] == a);
