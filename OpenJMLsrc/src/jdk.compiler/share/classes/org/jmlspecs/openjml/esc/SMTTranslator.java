@@ -2092,14 +2092,6 @@ public class SMTTranslator extends JmlTreeScanner {
         }
     }
 
-    /** Trigger terms, each in its own representation: a coerced term would match no term of the formula (#1391) */
-    protected List<IExpr> convertTriggers(List<JCExpression> list) {
-        if (!mixed) return convertExprList(list);
-        List<IExpr> newargs = new LinkedList<IExpr>();
-        for (JCExpression e: list) newargs.add(convertExprAs(e, classifier.isBV(e)));
-        return newargs;
-    }
-
     public List<IExpr> convertExprList(List<JCExpression> list) {
         List<IExpr> newargs = new LinkedList<IExpr>();
         for (JCExpression e: list) {
@@ -4832,11 +4824,15 @@ public class SMTTranslator extends JmlTreeScanner {
         }
     }
 
-    /** Translates the triggers of a quantified expression */
-    protected List<IExpr> convertTriggers(com.sun.tools.javac.util.List<JCExpression> triggers) {
+    /** Translates the triggers of a quantified expression, each in its own representation: a coerced term
+     * would match no term of the formula (#1391) */
+    protected List<IExpr> convertTriggers(List<JCExpression> triggers) {
         inTriggers = true;
         try {
-            return convertExprList(triggers);
+            if (!mixed) return convertExprList(triggers);
+            List<IExpr> newargs = new LinkedList<IExpr>();
+            for (JCExpression e: triggers) newargs.add(convertExprAs(e, classifier.isBV(e)));
+            return newargs;
         } finally {
             inTriggers = false;
         }

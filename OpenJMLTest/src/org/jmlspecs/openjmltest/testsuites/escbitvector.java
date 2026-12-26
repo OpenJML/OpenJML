@@ -399,4 +399,30 @@ public class escbitvector extends EscBase {
           );
 
     }
+
+    // A trigger whose value is a bit-vector is the bare term, not one coerced to Int (#1391)
+    @Test
+    public void gitbug1391_BVTrigger() throws Exception {
+        java.io.File smt = java.io.File.createTempFile("escbitvector", ".smt2");
+        smt.deleteOnExit();
+        addOptions("--esc-bv=mixed", "--method=q", "--smt=" + smt.getPath());
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  //@ requires (\\forall int i; 0 <= i < 10; (f(i) ^ k) == i : f(i));
+                  //@ requires 0 <= j < 10;
+                  //@ pure
+                  public void q(int j, int k) {
+                    //@ assert (f(j) ^ k) == j;
+                  }
+                  //@ pure
+                  public int f(int i) { return i; }
+                }
+                """
+          );
+        String text = java.nio.file.Files.readString(smt.toPath());
+        Assert.assertTrue("No trigger on f", text.contains(":pattern ((|tt_TestJava_f$"));
+        Assert.assertFalse("Coerced trigger", text.contains(":pattern ((ite"));
+    }
 }
