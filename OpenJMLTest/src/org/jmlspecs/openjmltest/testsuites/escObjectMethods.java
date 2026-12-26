@@ -6,8 +6,8 @@ import org.junit.runner.RunWith;
 import org.openjml.runners.ParameterizedWithNames;
 
 /** ESC of user overrides of toString and hashCode against Object.jml, whose postconditions refer to the model
- * fields modelString and theHashCode: an override verifies once its class represents the model field (or, for
- * toString, declares toStringModeled false) */
+ * field modelString and the model method theHashCode(): an override verifies once its class represents modelString
+ * (or declares toStringModeled false), or defines theHashCode() */
 @org.junit.FixMethodOrder(org.junit.runners.MethodSorters.NAME_ASCENDING)
 @RunWith(ParameterizedWithNames.class)
 public class escObjectMethods extends EscBase {
@@ -24,8 +24,8 @@ public class escObjectMethods extends EscBase {
                     public String toString() { return "" + a; }
                 }
                 """
-                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:205:) in method toString",32
-                ,"$SPECS/java/lang/Object.jml:205: verify: Associated declaration: /tt/TestJava.java:5:",11
+                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:203:) in method toString",32
+                ,"$SPECS/java/lang/Object.jml:203: verify: Associated declaration: /tt/TestJava.java:5:",11
                 );
     }
 
@@ -110,14 +110,14 @@ public class escObjectMethods extends EscBase {
                     public String toString() { return getClass().getName() + "[x]"; }
                 }
                 """
-                ,"/tt/TestJava.java:4: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:205:) in method toString",32
-                ,"$SPECS/java/lang/Object.jml:205: verify: Associated declaration: /tt/TestJava.java:4:",11
+                ,"/tt/TestJava.java:4: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:203:) in method toString",32
+                ,"$SPECS/java/lang/Object.jml:203: verify: Associated declaration: /tt/TestJava.java:4:",11
                 );
     }
 
-    /** #1130: without a represents clause for theHashCode, the inherited postcondition cannot be established */
+    /** #1130: without a definition of theHashCode(), the inherited postcondition cannot be established */
     @Test
-    public void testHashCodeNoRepresents() {
+    public void testHashCodeUndefined() {
         helpEsc("tt.TestJava",
                 """
                 package tt;
@@ -127,21 +127,25 @@ public class escObjectMethods extends EscBase {
                     public int hashCode() { return x; }
                 }
                 """
-                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:81:) in method hashCode",29
-                ,"$SPECS/java/lang/Object.jml:81: verify: Associated declaration: /tt/TestJava.java:5:",13
+                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:80:) in method hashCode",29
+                ,"$SPECS/java/lang/Object.jml:80: verify: Associated declaration: /tt/TestJava.java:5:",13
                 );
     }
 
-    /** #1130: with a represents clause for theHashCode, a hashCode override verifies */
+    /** #1130, #1255: with theHashCode() defined, a hashCode override verifies */
     @Test
-    public void testHashCodeRepresents() {
+    public void testHashCodeDefined() {
         main.addOptions("--check-feasibility=exit");
         helpEsc("tt.TestJava",
                 """
                 package tt;
                 public class TestJava {
-                    public int x; //@ in theHashCode;
-                    //@ private represents theHashCode = x;
+                    public int x; //@ in equalityState;
+                    /*@ also public normal_behavior
+                      @   reads this.equalityState;
+                      @   ensures \\result == x;
+                      @ public model pure int theHashCode();
+                      @*/
                     @Override
                     public int hashCode() { return x; }
                 }
