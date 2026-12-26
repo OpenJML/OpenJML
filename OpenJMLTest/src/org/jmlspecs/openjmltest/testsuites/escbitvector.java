@@ -262,8 +262,31 @@ public class escbitvector extends EscBase {
     // Simple use of explicit BV false
     @Test
     public void testBVauto2() {
-        // This test, the same code as above, only tries SMT translation without BV, which fails.
+        // This test only tries SMT translation without BV, which fails: (i&j) has no exact Int form (#1391).
         expectedExit = 1;
+        addOptions("--esc-bv=false","--method=m1");
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                 class A {
+                   //@ requires (i&j) == 1;
+                   //@ pure
+                   public static boolean mm(int i, int j) { return true; }
+                }
+                 public class TestJava {
+                  //@ requires A.mm(k, k+1);
+                  public void m1(int k) {
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:3: error: This method uses bit-vector operations and must be run with --esc-bv=true (or auto) [Bit-operation BITAND]",19
+                ,optional("/tt/TestJava.java:3: error: This method uses bit-vector operations and must be run with --esc-bv=true (or auto) [Bit-operation BITAND]",19)
+          );
+    }
+
+    // A bit operation with a constant operand has an exact Int form: no bit-vectors needed (#1391)
+    @Test
+    public void testBVauto2a() {
         addOptions("--esc-bv=false","--method=m1");
         helpEsc("tt.TestJava",
                 """
@@ -279,8 +302,6 @@ public class escbitvector extends EscBase {
                   }
                 }
                 """
-                ,"/tt/TestJava.java:3: error: This method uses bit-vector operations and must be run with --esc-bv=true (or auto) [Bit-operation BITAND]",19
-                ,optional("/tt/TestJava.java:3: error: This method uses bit-vector operations and must be run with --esc-bv=true (or auto) [Bit-operation BITAND]",19)
           );
     }
 

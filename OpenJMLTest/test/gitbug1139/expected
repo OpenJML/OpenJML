@@ -12,7 +12,6 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of A.safe(int,int,int,long) with prover !!!! - no warnings
 Starting proof of A.compound(int) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of A.compound(int) with prover !!!! - no warnings

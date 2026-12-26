@@ -114,6 +114,11 @@ class ClassCollector extends JmlTreeScanner {
         super.visitIdent(tree);
     }
     
+    /** The actual argument a callee's formal stands for, or null */
+    private JCExpression formalValue(JCIdent id) {
+        return id.sym instanceof VarSymbol vs ? formals.get(vs) : null;
+    }
+
     public boolean isLiteralRec(JCExpression e) {
         if (e instanceof JCLiteral) return true;
         if (e instanceof JCUnary p) return isLiteralRec(p.arg);
@@ -133,31 +138,12 @@ class ClassCollector extends JmlTreeScanner {
     public void visitBinary(JCTree.JCBinary tree) {
         JCTree.Tag op = tree.getTag();
         boolean was = useBV;
-        // FIXME - the tree may not always be typed, but this is likely not the correct behavior
-        if (tree.type != null && tree.type.getTag() != TypeTag.BOOLEAN && !com.sun.tools.javac.code.JmlTypes.instance(context).isJmlType(tree.lhs.type)) {
-            if (op == JCTree.Tag.BITAND || op == JCTree.Tag.BITAND_ASG) {
-                if (!useBV && tree.rhs instanceof JCLiteral) {
-                    Object o = ((JCLiteral)tree.rhs).getValue();
-                    if (o instanceof Number) {
-                        long v = ((Number)o).longValue();
-                        if (v > 0 && Long.bitCount(v+1) == 1) {
-                            // OK
-                        } else {
-                            useBV = true;
-                        }
-                    } else {
-                        useBV = true;
-                    }
-                } else {
-                    useBV = true;
-                }
-            } else if (op == JCTree.Tag.BITOR || op == JCTree.Tag.BITOR_ASG || op == JCTree.Tag.BITXOR || op == JCTree.Tag.BITXOR_ASG) {
-                useBV = true;
-            }
-        }
-        if (op == JCTree.Tag.SL || op == JCTree.Tag.SL_ASG || op == JCTree.Tag.SR || op == JCTree.Tag.SR_ASG || op == JCTree.Tag.USR || op == JCTree.Tag.USR_ASG    ) {
-            if (!isLiteralRec(tree.rhs)) {
-                //Utils.instance(context).warning(tree, "jml.message", "Using BV " + tree);
+        if (op == JCTree.Tag.SL || op == JCTree.Tag.SR || op == JCTree.Tag.USR) {
+            if (!BitwiseInt.hasExactIntForm(op, tree.lhs, tree.rhs, this::formalValue)) useBV = true;
+        } else if (op == JCTree.Tag.BITAND || op == JCTree.Tag.BITOR || op == JCTree.Tag.BITXOR) {
+            // FIXME - the tree may not always be typed, but this is likely not the correct behavior
+            if (tree.type != null && tree.type.getTag() != TypeTag.BOOLEAN && !com.sun.tools.javac.code.JmlTypes.instance(context).isJmlType(tree.lhs.type)
+                    && !BitwiseInt.hasExactIntForm(op, tree.lhs, tree.rhs, this::formalValue)) {
                 useBV = true;
             }
         }
@@ -171,11 +157,12 @@ class ClassCollector extends JmlTreeScanner {
         if (useBV) {
             // skip
         } else if (op == JCTree.Tag.BITAND_ASG ||  op == JCTree.Tag.BITOR_ASG  || op == JCTree.Tag.BITXOR_ASG) {  
-            if (tree.type.getTag() != TypeTag.BOOLEAN && Types.instance(context).unboxedTypeOrType(tree.type).getTag() != TypeTag.BOOLEAN) {
+            if (tree.type.getTag() != TypeTag.BOOLEAN && Types.instance(context).unboxedTypeOrType(tree.type).getTag() != TypeTag.BOOLEAN
+                    && !BitwiseInt.hasExactIntForm(op, tree.lhs, tree.rhs, this::formalValue)) {
                 useBV = true;
                 if (Utils.debug("bv")) Utils.debugOut().println("Using bit-vector because of " + tree);
             }
-        } else if (op == JCTree.Tag.SL_ASG || op == JCTree.Tag.SR_ASG || op == JCTree.Tag.USR_ASG    ) {
+        } else if ((op == JCTree.Tag.SL_ASG || op == JCTree.Tag.SR_ASG || op == JCTree.Tag.USR_ASG) && !BitwiseInt.hasExactIntForm(op, tree.lhs, tree.rhs, this::formalValue)) {
             useBV = true;
             if (Utils.debug("bv")) { Utils.debugOut().println("Using bit-vector because of " + tree); }
         }

@@ -1,0 +1,47 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.andMask(int) with prover !!!!
+test/gitbug1391/TestJava.java:9: verify: The prover cannot establish an assertion (Assert) in method andMask
+        //@ check y == 0; // ERROR
+            ^
+Completed proof of TestJava.andMask(int) with prover !!!! - with warnings
+Starting proof of TestJava.negativeMask(int) with prover !!!!
+test/gitbug1391/TestJava.java:16: verify: The prover cannot establish an assertion (Assert) in method negativeMask
+        //@ check y == x; // ERROR
+            ^
+Completed proof of TestJava.negativeMask(int) with prover !!!! - with warnings
+Starting proof of TestJava.orMask(int) with prover !!!!
+test/gitbug1391/TestJava.java:23: verify: The prover cannot establish an assertion (Assert) in method orMask
+        //@ check y == x; // ERROR
+            ^
+Completed proof of TestJava.orMask(int) with prover !!!! - with warnings
+Starting proof of TestJava.xorMask(int) with prover !!!!
+test/gitbug1391/TestJava.java:30: verify: The prover cannot establish an assertion (Assert) in method xorMask
+        //@ check y == x; // ERROR
+            ^
+Completed proof of TestJava.xorMask(int) with prover !!!! - with warnings
+Starting proof of TestJava.longMask(long) with prover !!!!
+test/gitbug1391/TestJava.java:38: verify: The prover cannot establish an assertion (Assert) in method longMask
+        //@ check y == 1; // ERROR
+            ^
+Completed proof of TestJava.longMask(long) with prover !!!! - with warnings
+Starting proof of TestJava.charMask(char) with prover !!!!
+test/gitbug1391/TestJava.java:44: verify: The prover cannot establish an assertion (Assert) in method charMask
+        //@ check y == 1; // ERROR
+            ^
+Completed proof of TestJava.charMask(char) with prover !!!! - with warnings
+Starting proof of TestJava.constants() with prover !!!!
+test/gitbug1391/TestJava.java:53: verify: The prover cannot establish an assertion (Assert) in method constants
+        //@ check (a & 0xF0) == 0; // ERROR
+            ^
+Completed proof of TestJava.constants() with prover !!!! - with warnings
+Starting proof of TestJava.compoundAndNamed(int) with prover !!!!
+test/gitbug1391/TestJava.java:70: verify: The prover cannot establish an assertion (Assert) in method compoundAndNamed
+        //@ check z == x; // ERROR
+            ^
+Completed proof of TestJava.compoundAndNamed(int) with prover !!!! - with warnings
+Completed proving methods in TestJava
+8 verification failures

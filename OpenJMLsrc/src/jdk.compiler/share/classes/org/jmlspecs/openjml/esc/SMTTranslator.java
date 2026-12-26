@@ -973,6 +973,7 @@ public class SMTTranslator extends JmlTreeScanner {
         fpBitsCount = 0;
         groundDivMods.clear();
         recursiveFunctions.clear();
+        collectDefinitions(program);
         
         // FIXME - use factory for the commands?
         // set any options
@@ -2992,53 +2993,21 @@ public class SMTTranslator extends JmlTreeScanner {
                 break;
                 // FIXME - implement bit operations
             case BITAND:
-                if (tree.type.getTag() == TypeTag.BOOLEAN) {
-                    result = F.fcn(andSym, args);
-                } else if (useBV) {
-                	result = F.fcn(F.symbol("bvand"), args);
-                } else {
-                    Object val;
-                    IExpr arg = null;
-                    JCLiteral num = null;
-                    result = null;
-                    if (tree.rhs instanceof JCLiteral literal) {
-                        arg = lhs;
-                        num = literal;
-                    } else if (tree.rhs instanceof JCTypeCast cast && cast.expr instanceof JCLiteral literal) {
-                        arg = lhs;
-                        num = literal;
-                    } else if (tree.lhs instanceof JCLiteral literal) {
-                        arg = rhs;
-                        num = literal;
-                    } else if (tree.lhs instanceof JCTypeCast cast && cast.expr instanceof JCLiteral literal) {
-                        arg = rhs;
-                        num = literal;
-                    }
-                    if (num != null && num.getValue() instanceof Number numb) {
-                        long v = numb.longValue();
-                        if (v > 0 && Long.bitCount(v+1) == 1) {
-                            result = F.fcn(F.symbol("mod"), arg, F.numeral(v+1));
-                        }
-                    }
-                    if (result == null) notImplBV(tree, "Bit-operation " + op);
-                }
-                break;
             case BITOR:
-                if (tree.type.getTag() == TypeTag.BOOLEAN) {
-                    result = F.fcn(orSym, args);
-                } else if (useBV) {
-                	result = F.fcn(F.symbol("bvor"), args);
-                } else {
-                    notImplBV(tree, "Bit-operation " + op);
-                }
-                break;
             case BITXOR:
                 if (tree.type.getTag() == TypeTag.BOOLEAN) {
-                    result = F.fcn(F.symbol("distinct"), args);
+                    result = F.fcn(op == JCTree.Tag.BITAND ? andSym : op == JCTree.Tag.BITOR ? orSym : F.symbol("distinct"), args);
                 } else if (useBV) {
-                	result = F.fcn(F.symbol("bvxor"), args);
+                    result = F.fcn(F.symbol(op == JCTree.Tag.BITAND ? "bvand" : op == JCTree.Tag.BITOR ? "bvor" : "bvxor"), args);
                 } else {
-                    notImplBV(tree, "Bit-operation " + op);
+                    Long c = BitwiseInt.constantValue(tree.rhs, this::definition);
+                    IExpr x = lhs;
+                    if (c == null) {
+                        c = BitwiseInt.constantValue(tree.lhs, this::definition);
+                        x = rhs;
+                    }
+                    if (c == null) notImplBV(tree, "Bit-operation " + op);
+                    result = bitwiseWithConstant(op, x, c);
                 }
                 break;
             case SL:
@@ -3076,25 +3045,48 @@ public class SMTTranslator extends JmlTreeScanner {
 
     }
 
+    /** Each SSA incarnation's one definition (a declaration's initializer), by name, so that a
+     *  temporary holding a constant counts as that constant (#1391) */
+    private final Map<Name, JCExpression> definitions = new HashMap<>();
+
+    private void collectDefinitions(BasicProgram program) {
+        definitions.clear();
+        for (BasicProgram.BasicBlock b: program.blocks()) {
+            for (JCStatement st: b.statements()) {
+                // An assumed equality is not a definition: it may hold only on the path through its block
+                if (st instanceof JCVariableDecl d && d.init != null) definitions.put(d.name, d.init);
+            }
+        }
+    }
+
+    private /*@nullable*/ JCExpression definition(JCIdent id) {
+        return definitions.get(id.name);
+    }
+
+    /** [x] & [c], [x] | [c] or [x] ^ [c] in mathematical integers, exact for two's-complement integers of any width
+     *  (#1391). x & c is the sum, over each run of one bits [lo,hi) of c, of (x mod 2^hi) - (x mod 2^lo); a negative c's
+     *  top run is unbounded, and its x mod 2^hi is x itself. Then x | c = x + c - (x & c) and x ^ c = x + c - 2(x & c). */
+    private IExpr bitwiseWithConstant(JCTree.Tag op, IExpr x, long c) {
+        List<IExpr> terms = new LinkedList<>();
+        int i = 0;
+        while (i < 64) {
+            if (((c >>> i) & 1) == 0) { i++; continue; }
+            int lo = i;
+            while (i < 64 && ((c >>> i) & 1) != 0) i++;
+            IExpr hi = i == 64 ? x : F.fcn(F.symbol("mod"), x, powToNumeral(i));
+            terms.add(lo == 0 ? hi : F.fcn(F.symbol("-"), hi, F.fcn(F.symbol("mod"), x, powToNumeral(lo))));
+        }
+        IExpr and = terms.isEmpty() ? F.numeral(0) : terms.size() == 1 ? terms.get(0) : F.fcn(F.symbol("+"), terms);
+        return switch (op) {
+            case BITAND -> and;
+            case BITOR -> F.fcn(F.symbol("-"), F.fcn(F.symbol("+"), x, numeral(c)), and);
+            default -> F.fcn(F.symbol("-"), F.fcn(F.symbol("+"), x, numeral(c)), F.fcn(F.symbol("*"), F.numeral(2), and));
+        };
+    }
+
     /** The value of a shift distance that is a literal, possibly negated or cast; null otherwise */
     private /*@nullable*/ Long literalShiftDistance(JCExpression e) {
-        if (e instanceof JCLiteral lit && lit.getValue() instanceof Number n) return n.longValue();
-        if (e instanceof JCTree.JCUnary u && u.getTag() == JCTree.Tag.NEG) {
-            Long v = literalShiftDistance(u.arg);
-            return v == null ? null : -v;
-        }
-        if (e instanceof JCTypeCast cast) {
-            Long v = literalShiftDistance(cast.expr);
-            if (v == null) return null;
-            return switch (cast.type.getTag()) {
-                case INT -> (long)v.intValue();
-                case SHORT -> (long)v.shortValue();
-                case BYTE -> (long)v.byteValue();
-                case CHAR -> (long)(char)v.longValue();
-                default -> v;
-            };
-        }
-        return null;
+        return BitwiseInt.constantValue(e, this::definition);
     }
 
     /** A shift by a literal distance in mathematical integers. An int or long lhs follows Java: the distance
