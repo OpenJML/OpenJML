@@ -1258,6 +1258,8 @@ public class SMTTranslator extends JmlTreeScanner {
 //            }
         }
         
+        findRecursiveFcns(program);
+
         // The program's background assertions, after the declarations of the variables they use
         for (JCExpression e: program.background()) {
             try {
@@ -2352,6 +2354,105 @@ public class SMTTranslator extends JmlTreeScanner {
         
     }
     
+    /** The method functions f with an axiom whose body has a quantified fact that calls f on arithmetic combining
+     * two or more of the quantified variables, such as (\forall int i,j; ...; f(i).f(j) == f(i+j)). Each instance of
+     * the fact combines existing calls of f into another one to match, without end, so within quantifiers such calls
+     * use a limited copy of f instead (#1385). The copy equals f, by an axiom triggered on calls of f only, so these
+     * instances create no new calls of f. Calls such as f(n-1) or (\forall int i; ...; f(i) == ... f(i-1)) are not
+     * limited: they unfold a recursive definition, which proofs need. */
+    protected final Set<Name> recursiveFcns = new HashSet<>();
+
+    /** The variables of the quantified expressions being translated, except the formals of method axioms (see
+     * recursiveFcns) */
+    protected final Set<Symbol> quantifiedVars = new HashSet<>();
+
+    /** True when translating the triggers of a quantified expression */
+    boolean inTriggers = false;
+
+    /** Fills recursiveFcns from the method axioms in the program */
+    protected void findRecursiveFcns(BasicProgram program) {
+        recursiveFcns.clear();
+        var finder = new org.jmlspecs.openjml.visitors.JmlTreeScanner(context) {
+            /** The functions whose axioms enclose the current expression, and the variables quantified within them */
+            final LinkedList<Name> callees = new LinkedList<>();
+            final Set<Symbol> bound = new HashSet<>();
+
+            @Override
+            public void visitJmlQuantifiedExpr(JmlQuantifiedExpr that) {
+                Name callee = axiomCallee(that);
+                if (callee != null) callees.add(callee);
+                else for (JCVariableDecl d: that.decls) bound.add(d.sym);
+                try {
+                    super.visitJmlQuantifiedExpr(that);
+                } finally {
+                    for (JCVariableDecl d: that.decls) bound.remove(d.sym);
+                    if (callee != null) callees.removeLast();
+                }
+            }
+
+            @Override
+            public void visitApply(JCMethodInvocation that) {
+                if (that.meth instanceof JCIdent id && callees.contains(id.name) && combinesVariables(that, bound)) {
+                    recursiveFcns.add(id.name);
+                }
+                super.visitApply(that);
+            }
+        };
+        for (JCExpression e: program.background()) finder.scan(e);
+        for (BasicProgram.Definition d: program.definitions()) finder.scan(d.value);
+        for (BasicProgram.BasicBlock b: program.blocks()) finder.scan(b.statements());
+    }
+
+    /** If the expression is a method axiom, which is triggered on a call of the method's function on just the axiom's
+     * variables (and perhaps a heap), the name of that function; otherwise null */
+    protected static Name axiomCallee(JmlQuantifiedExpr that) {
+        if (that.triggers == null || !(that.triggers.head instanceof JCMethodInvocation call) || !(call.meth instanceof JCIdent id)) return null;
+        Set<Symbol> args = new HashSet<>();
+        for (JCExpression a: call.args) {
+            if (!(a instanceof JCIdent aid)) return null;
+            args.add(aid.sym);
+        }
+        for (JCVariableDecl d: that.decls) if (!args.contains(d.sym)) return null;
+        return id.name;
+    }
+
+    /** Whether some argument of the call is an arithmetic expression that mentions at least two of the given variables */
+    protected boolean combinesVariables(JCMethodInvocation call, Set<Symbol> vars) {
+        for (JCExpression arg: call.args) {
+            JCExpression a = TreeInfo.skipParens(arg);
+            while (a instanceof JCTypeCast c) a = TreeInfo.skipParens(c.expr);
+            if (!(a instanceof JCBinary || a instanceof JCUnary) || a.type == null || !JmlTypes.instance(context).isNumeric(a.type)) continue;
+            Set<Symbol> used = new HashSet<>();
+            new com.sun.tools.javac.tree.TreeScanner() {
+                @Override
+                public void visitIdent(JCIdent id) {
+                    if (vars.contains(id.sym)) used.add(id.sym);
+                }
+            }.scan(a);
+            if (used.size() >= 2) return true;
+        }
+        return false;
+    }
+
+    /** Declares the limited copy of a function that is already declared, if not already done, and returns its name (see
+     * recursiveFcns) */
+    protected String addLimitedFcn(String name, JCMethodInvocation tree) {
+        String limited = makeBarEnclosedString(name.replace("|","") + "$limited");
+        if (!fcnsDefined.contains(limited)) {
+            addFcn(limited, tree);
+            List<IDeclaration> params = new LinkedList<>();
+            List<IExpr> args = new LinkedList<>();
+            for (JCExpression e: tree.args) {
+                ISymbol a = F.symbol("a" + args.size());
+                params.add(F.declaration(a, convertSort(e.type)));
+                args.add(a);
+            }
+            IExpr call = F.fcn(F.symbol(name), args);
+            commands.add(new C_assert(F.forall(params, F.fcn(eqSym, call, F.fcn(F.symbol(limited), args)), Arrays.asList(call))));
+        }
+        return limited;
+    }
+
     protected void addFunctionDefinition(String newname, List<JCExpression> args, JCExpression expr) {
         String bnewname = makeBarEnclosedString(newname);
         if (fcnsDefined.add(bnewname)) {
@@ -2497,6 +2598,9 @@ public class SMTTranslator extends JmlTreeScanner {
             String name = makeBarEnclosedString(((JCIdent)m).name.toString());
             String newname = name;
             addFcn(newname,tree);
+            if (inQuant && !inTriggers && recursiveFcns.contains(((JCIdent)m).name) && combinesVariables(tree, quantifiedVars)) {
+                newname = addLimitedFcn(newname, tree);
+            }
             List<IExpr> newargs = new LinkedList<IExpr>();
             if (mixed && classifier.bitsToFpMethod(tree) != null) {
                 // a bit pattern, as a bit-vector, to the float or double (#1391)
@@ -4649,6 +4753,7 @@ public class SMTTranslator extends JmlTreeScanner {
         try {
             IExpr typeConstraint = null;
             inQuant = true;
+            if (axiomCallee(that) == null) for (JCVariableDecl decl: that.decls) quantifiedVars.add(decl.sym);
             inUntriggeredQuant = that.triggers == null || that.triggers.isEmpty();
             List<IDeclaration> params = new LinkedList<IDeclaration>();
             for (JCVariableDecl decl: that.decls) {
@@ -4723,6 +4828,17 @@ public class SMTTranslator extends JmlTreeScanner {
         } finally {
             inQuant = prev;
             inUntriggeredQuant = prevUntriggered;
+            for (JCVariableDecl decl: that.decls) quantifiedVars.remove(decl.sym);
+        }
+    }
+
+    /** Translates the triggers of a quantified expression */
+    protected List<IExpr> convertTriggers(com.sun.tools.javac.util.List<JCExpression> triggers) {
+        inTriggers = true;
+        try {
+            return convertExprList(triggers);
+        } finally {
+            inTriggers = false;
         }
     }
 

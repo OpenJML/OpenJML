@@ -936,4 +936,11 @@ public class racfiles extends RacBase {
     public void gitbug117_rac() {
         helpRac("test/gitbug117_rac/A.java", "test/gitbug117_rac", "A");
     }
+
+    // A signals clause reading a model field without a representation is skipped, at exit and at a call; so is the
+    // implicit non-null check of such a field (#1387)
+    @Test
+    public void gitbug1387() {
+        helpRac("test/gitbug1387/A.java", "test/gitbug1387", "A");
+    }
 }
