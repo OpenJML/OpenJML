@@ -860,9 +860,35 @@ public class compiler extends JmlTestSuite{
                 """);
     }
 
+    // auto was removed (#1391): the warning, then the default
     @Test
     public void testOptionBVAuto() {
         helper(new String[] {"--esc-bv=auto","-sourcepath",src + "testNoErrors",src + "testNoErrors/A.java"}, 0, 0,
+                """
+                warning: Command-line argument error: Expected 'mixed', 'true' (or 'all') or 'false' (or 'none') for --esc-bv: auto
+                1 warning
+                """);
+    }
+
+    @Test
+    public void testOptionBVMixed() {
+        helper(new String[] {"--esc-bv=mixed","-sourcepath",src + "testNoErrors",src + "testNoErrors/A.java"}, 0, 0,
+                "",
+                """
+                """);
+    }
+
+    @Test
+    public void testOptionBVAll() {
+        helper(new String[] {"--esc-bv=all","-sourcepath",src + "testNoErrors",src + "testNoErrors/A.java"}, 0, 0,
+                "",
+                """
+                """);
+    }
+
+    @Test
+    public void testOptionBVNone() {
+        helper(new String[] {"--esc-bv=none","-sourcepath",src + "testNoErrors",src + "testNoErrors/A.java"}, 0, 0,
                 "",
                 """
                 """);
@@ -887,7 +913,7 @@ public class compiler extends JmlTestSuite{
     public void testOptionBVBad() {
         helper(new String[] {"--esc-bv=zzz","-sourcepath",src + "testNoErrors",src + "testNoErrors/A.java"}, 0, 0,
                 """
-                warning: Command-line argument error: Expected 'auto', 'true' or 'false' for --esc-bv: zzz
+                warning: Command-line argument error: Expected 'mixed', 'true' (or 'all') or 'false' (or 'none') for --esc-bv: zzz
                 1 warning
                 """);
     }

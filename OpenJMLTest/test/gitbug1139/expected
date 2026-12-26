@@ -12,18 +12,15 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of A.safe(int,int,int,long) with prover !!!! - no warnings
 Starting proof of A.compound(int) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of A.compound(int) with prover !!!! - no warnings
 Starting proof of A.distance(int,int) with prover !!!!
-Note: Using bit-vector arithmetic
 test/gitbug1139/A.java:74: verify: The prover cannot establish an assertion (PossiblyLargeShift) in method distance
         int x = k >> n; // reported: n may be 32
                   ^
 Completed proof of A.distance(int,int) with prover !!!! - with warnings
 Starting proof of A.distanceOK(int,long,int) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of A.distanceOK(int,long,int) with prover !!!! - no warnings

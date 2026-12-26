@@ -51,19 +51,16 @@ test/gitbug1255/TestJava.java:74: verify: The prover cannot establish an asserti
             ^
 Completed proof of TestJava.year(java.time.Year,java.time.Year) with prover !!!! - with warnings
 Starting proof of TestJava.duration(java.time.Duration,java.time.Duration) with prover !!!!
-Note: Using bit-vector arithmetic
 test/gitbug1255/TestJava.java:82: verify: The prover cannot establish an assertion (Assert) in method duration
         //@ check false; // ERROR
             ^
 Completed proof of TestJava.duration(java.time.Duration,java.time.Duration) with prover !!!! - with warnings
 Starting proof of TestJava.instant(java.time.Instant,java.time.Instant) with prover !!!!
-Note: Using bit-vector arithmetic
 test/gitbug1255/TestJava.java:90: verify: The prover cannot establish an assertion (Assert) in method instant
         //@ check false; // ERROR
             ^
 Completed proof of TestJava.instant(java.time.Instant,java.time.Instant) with prover !!!! - with warnings
 Starting proof of TestJava.localDate(java.time.LocalDate,java.time.LocalDate) with prover !!!!
-Note: Using bit-vector arithmetic
 test/gitbug1255/TestJava.java:98: verify: The prover cannot establish an assertion (Assert) in method localDate
         //@ check false; // ERROR
             ^
@@ -74,19 +71,16 @@ test/gitbug1255/TestJava.java:106: verify: The prover cannot establish an assert
             ^
 Completed proof of TestJava.optionalInt(java.util.OptionalInt,java.util.OptionalInt) with prover !!!! - with warnings
 Starting proof of TestJava.optionalLong(java.util.OptionalLong,java.util.OptionalLong) with prover !!!!
-Note: Using bit-vector arithmetic
 test/gitbug1255/TestJava.java:114: verify: The prover cannot establish an assertion (Assert) in method optionalLong
         //@ check false; // ERROR
             ^
 Completed proof of TestJava.optionalLong(java.util.OptionalLong,java.util.OptionalLong) with prover !!!! - with warnings
 Starting proof of TestJava.fieldPosition(java.text.FieldPosition,java.text.FieldPosition) with prover !!!!
-Note: Using bit-vector arithmetic
 test/gitbug1255/TestJava.java:122: verify: The prover cannot establish an assertion (Assert) in method fieldPosition
         //@ check false; // ERROR
             ^
 Completed proof of TestJava.fieldPosition(java.text.FieldPosition,java.text.FieldPosition) with prover !!!! - with warnings
 Starting proof of TestJava.parsePosition(java.text.ParsePosition,java.text.ParsePosition) with prover !!!!
-Note: Using bit-vector arithmetic
 test/gitbug1255/TestJava.java:130: verify: The prover cannot establish an assertion (Assert) in method parsePosition
         //@ check false; // ERROR
             ^

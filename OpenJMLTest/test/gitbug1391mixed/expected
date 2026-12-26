@@ -1,0 +1,56 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.swap(int,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.swap(int,int) with prover !!!! - no warnings
+Starting proof of TestJava.andLe(int,int) with prover !!!!
+test/gitbug1391mixed/TestJava.java:17: verify: The prover cannot establish an assertion (Assert) in method andLe
+        //@ check z == x; // ERROR
+            ^
+Completed proof of TestJava.andLe(int,int) with prover !!!! - with warnings
+Starting proof of TestJava.field(int,int) with prover !!!!
+test/gitbug1391mixed/TestJava.java:25: verify: The prover cannot establish an assertion (Assert) in method field
+        //@ check f == x; // ERROR
+            ^
+Completed proof of TestJava.field(int,int) with prover !!!! - with warnings
+Starting proof of TestJava.array(int[],int) with prover !!!!
+test/gitbug1391mixed/TestJava.java:34: verify: The prover cannot establish an assertion (Assert) in method array
+        //@ check a[0] == k; // ERROR
+            ^
+Completed proof of TestJava.array(int[],int) with prover !!!! - with warnings
+Starting proof of TestJava.index(int[],int,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.index(int[],int,int) with prover !!!! - no warnings
+Starting proof of TestJava.localDate(java.time.LocalDate) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.localDate(java.time.LocalDate) with prover !!!! - no warnings
+Starting proof of TestJava.signum(int) with prover !!!!
+test/gitbug1391mixed/TestJava.java:55: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method signum: int negation
+        return (i >> 31) | (-i >>> 31); // ERROR (int negation)
+                            ^
+Completed proof of TestJava.signum(int) with prover !!!! - with warnings
+Starting proof of TestJava.lcg(long,long) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.lcg(long,long) with prover !!!! - no warnings
+Starting proof of TestJava.lcgSame(long,long) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.lcgSame(long,long) with prover !!!! - no warnings
+Starting proof of TestJava.mulChecked(long,long) with prover !!!!
+test/gitbug1391mixed/TestJava.java:73: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method mulChecked: long multiply out of range
+        return (s ^ t) * 3; // ERROR (long multiply)
+                       ^
+Completed proof of TestJava.mulChecked(long,long) with prover !!!! - with warnings
+Starting proof of TestJava.mulCheckedOK(long,long) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.mulCheckedOK(long,long) with prover !!!! - no warnings
+Completed proving methods in TestJava
+5 verification failures

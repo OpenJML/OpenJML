@@ -4,7 +4,6 @@ Completed proof of Test.Test() with prover !!!! - no warnings
 Starting proof of Test.lemma(int) with prover !!!!
 Completed proof of Test.lemma(int) with prover !!!! - no warnings
 Starting proof of Test.mbit(int) with prover !!!!
-Note: Using bit-vector arithmetic
 Completed proof of Test.mbit(int) with prover !!!! - no warnings
 Starting proof of Test.m(int) with prover !!!!
 test/escLemma/Test.java:19: verify: Show statement expression k has value (- 1)

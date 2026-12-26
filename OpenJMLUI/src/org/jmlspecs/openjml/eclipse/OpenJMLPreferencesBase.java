@@ -378,7 +378,7 @@ abstract class OpenJMLPreferencesBase extends PreferencePage
         addEditor(new ComboFieldEditor(OpenJMLOptions.escBvKey,
                 "Bit-vector arithmetic (--esc-bv):",
                 new String[][] {
-                    { "auto",  "auto"  },
+                    { "mixed", "mixed" },
                     { "true",  "true"  },
                     { "false", "false" } },
                 parent));

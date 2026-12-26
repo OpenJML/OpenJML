@@ -1,6 +1,5 @@
 Proving methods in java.time.LocalTime
 Starting proof of java.time.LocalTime.create(int,int,int,int) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Feasibility check - at return statement : OK
 Completed proof of java.time.LocalTime.create(int,int,int,int) with prover !!!! - no warnings

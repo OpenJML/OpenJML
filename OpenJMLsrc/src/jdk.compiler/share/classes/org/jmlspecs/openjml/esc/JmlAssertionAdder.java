@@ -1063,12 +1063,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			isAllocSym.flags_field |= Utils.JMLINSTANCE;
 		}
 
-		// Collect all classes that are mentioned in the method, plus some other information
+		// Collect all classes that are mentioned in the method
 		ClassCollector collector = ClassCollector.collect(pclassDecl, pmethodDecl, context);
 
 		{
 			String bv = JmlOption.ESC_BV.value(context);
-			useBV = !rac && ((collector.useBV && "auto".equals(bv)) || "true".equals(bv));
+			useBV = !rac && "true".equals(bv);
 			pmethodDecl.usedBitVectors = useBV;
 			useSmtStrings = esc && !useBV && JmlOption.useSmtStrings(context);
 			pmethodDecl.usedSmtStrings = useSmtStrings;

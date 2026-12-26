@@ -445,21 +445,12 @@ public class MethodProverSMT {
 
             // convert the basic block form to SMT
             try {
-                var escbv = JmlOption.ESC_BV.value(context);
                 try {
-                    if (utils.progress() && methodDecl.usedBitVectors && !"true".equals(escbv)) {
-                    	utils.note("Using bit-vector arithmetic");
-                    }
                     smttrans.useStrings = methodDecl.usedSmtStrings && !methodDecl.usedBitVectors;
                     script = smttrans.convert(program,smt,methodDecl.usedBitVectors);
                 } catch (SMTTranslator.JmlBVException e) {
-                    if ("false".equals(escbv)) {
-                        return factory.makeProverResult(methodDecl,proverToUse,IProverResult.ERROR,new Date());
-                    }
-                    if (!utils.testingMode && utils.progress()) {
-                    	utils.note(false, "Switching to bit-vector arithmetic");
-                    }
-                    script = new SMTTranslator(context, methodDecl.sym.toString(), smt.smtConfig).convert(program,smt,true);
+                    // a bit-vector operation under --esc-bv=false, or one --esc-bv=mixed did not classify: error reported
+                    return factory.makeProverResult(methodDecl,proverToUse,IProverResult.ERROR,new Date());
                 }
                 if (printSMT) {
                     try {

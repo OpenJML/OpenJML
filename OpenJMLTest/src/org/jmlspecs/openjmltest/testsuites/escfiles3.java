@@ -1057,4 +1057,22 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1263() {
         helpEscSimple();
     }
+
+    // Bitwise operations with a constant operand have exact Int forms and need no bit-vectors (#1391)
+    @Test
+    public void gitbug1391() {
+        helpEscSimple();
+    }
+
+    // --esc-bv=mixed: only values joined to a bitwise operation with no exact Int form are bit-vectors (#1391)
+    @Test
+    public void gitbug1391mixed() {
+        helpEscSimple("--esc-bv=mixed");
+    }
+
+    // A bit operation reached only through a callee's spec, with String literals (#1388, #1391)
+    @Test
+    public void gitbug1391late() {
+        helpEscSimple();
+    }
 }

@@ -121,7 +121,7 @@ public class OpenJMLOptions {
     public static final String subexpressionsKey       = "openjml.subexpressions";
     /** Output complete raw counterexample (--counterexample). */
     public static final String counterexampleKey       = "openjml.counterexample";
-    /** Bit-vector arithmetic (--esc-bv): auto/true/false. */
+    /** Bit-vector arithmetic (--esc-bv): mixed/true/false. */
     public static final String escBvKey                = "openjml.escBv";
     /** Find all counterexample paths to each invalid assert (--esc-warnings-path). */
     public static final String escWarningsPathKey      = "openjml.escWarningsPath";
@@ -289,7 +289,7 @@ public class OpenJMLOptions {
         store.setDefault(traceKey,                    "false");
         store.setDefault(subexpressionsKey,           "false");
         store.setDefault(counterexampleKey,           "false");
-        store.setDefault(escBvKey,                    "auto");
+        store.setDefault(escBvKey,                    "mixed");
         store.setDefault(escWarningsPathKey,          "false");
         store.setDefault(splitKey,                    "");
         store.setDefault(solverSeedKey,               "0");
@@ -356,7 +356,7 @@ public class OpenJMLOptions {
         new ToolOption(traceKey,                   "--trace",                       "false",      true),
         new ToolOption(subexpressionsKey,          "--subexpressions",              "false",      true),
         new ToolOption(counterexampleKey,          "--counterexample",              "false",      true),
-        new ToolOption(escBvKey,                   "--esc-bv",                      "auto",       false),
+        new ToolOption(escBvKey,                   "--esc-bv",                      "mixed",      false),
         new ToolOption(escWarningsPathKey,         "--esc-warnings-path",           "false",      true),
         new ToolOption(splitKey,                   "--split",                       "",           false),
         new ToolOption(solverSeedKey,              "--solver-seed",                 "0",          false),

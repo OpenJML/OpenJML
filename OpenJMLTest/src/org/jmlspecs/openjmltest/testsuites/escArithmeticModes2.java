@@ -31,7 +31,7 @@ public class escArithmeticModes2 extends EscBase {
     }
     
     public boolean bvCheck() {
-    	return options == null || !(options.contains("-escBV=true")||options.contains("-escBV=auto"));
+    	return options == null || !options.contains("-escBV=true");
     }
  
     // Checks the value and sign of int division and mod
