@@ -1,0 +1,30 @@
+Proving methods in Rec
+Starting proof of Rec.Rec() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Rec.Rec() with prover !!!! - no warnings
+Starting proof of Rec.sum(\bigint) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Rec.sum(\bigint) with prover !!!! - no warnings
+Starting proof of Rec.symbolicSteps(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Rec.symbolicSteps(int) with prover !!!! - no warnings
+Starting proof of Rec.literal() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Rec.literal() with prover !!!! - no warnings
+Starting proof of Rec.sumq(\bigint) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Rec.sumq(\bigint) with prover !!!! - no warnings
+Starting proof of Rec.lemma() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Rec.lemma() with prover !!!! - no warnings
+Starting proof of Rec.wrong() with prover !!!!
+test/gitbug1385a/Rec.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong
+        //@ assert sum(2) == 4; // ERROR
+            ^
+Completed proof of Rec.wrong() with prover !!!! - with warnings
+Completed proving methods in Rec
+1 verification failure
