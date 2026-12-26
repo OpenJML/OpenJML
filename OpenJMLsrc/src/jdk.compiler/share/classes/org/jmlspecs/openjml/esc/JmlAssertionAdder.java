@@ -5774,6 +5774,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						JCExpression preexpr = null;
 						boolean preTrue = true; // all requires clauses so far are literally true (#271)
 						boolean preFalse = false; // some requires clause is literally false (#271)
+						boolean preUnknown = false; // RAC skipped a requires clause, e.g. a model field without a representation (#1396)
 						JCExpression diverges = null;
 						JmlSource divergesPosition = scase;
 						var clauses = scase.clauses;
@@ -5937,7 +5938,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									preexpr = nextPreExpr;
 									clauseIds.put(clause, preexpr);
 								} catch (NoModelMethod e) {
-									// FIXME - what to do
+									// Only RAC skips a clause for a missing model method or representation; the case's
+									// precondition is then unknown (#1396)
+									if (rac) preUnknown = true;
 								} catch (JmlNotImplementedException e) {
 									notImplemented("requires clause containing ", e); // FIXME - needs source
 								} finally {
@@ -5964,7 +5967,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							preident = treeutils.makeIdent(scase.pos, dx.sym);
 							addStat(initialStats, dx);
 							addStat(currentStatements, treeutils.makeAssignStat(scase.pos, preident,
-									preexpr == null ? treeutils.trueLit : preexpr));
+									preUnknown ? treeutils.falseLit : preexpr == null ? treeutils.trueLit : preexpr));
 						} else {
 							JCVariableDecl dx = treeutils.makeVarDef(syms.booleanType, prename, methodDecl.sym,
 									preexpr == null ? treeutils.trueLit : preexpr);
@@ -5981,11 +5984,24 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						}
 						//System.out.println("CALLER PUT " + preident + " " + scase + " " + scase.hashCode());
 						prelist.add(scase);
+						// A case with an unknown precondition (RAC, #1396) has preident false, so its postconditions are not
+						// checked; for the combined precondition the skipped clauses count as true and only the others
+						// count, so that calls the case might permit are not reported
+						JCIdent combinedIdent = preident;
+						if (preUnknown) {
+							JCVariableDecl dk = treeutils.makeVarDef(syms.booleanType,
+									names.fromString(prename + "_known"), methodDecl.sym, treeutils.falseLit);
+							dk.pos = scase.pos;
+							combinedIdent = treeutils.makeIdent(scase.pos, dk.sym);
+							addStat(initialStats, dk);
+							addStat(currentStatements, treeutils.makeAssignStat(scase.pos, combinedIdent,
+									preexpr == null ? treeutils.trueLit : preexpr));
+						}
 						preconditions.put(scase, rac || !(preTrue || preFalse) ? preident : treeutils.makeBooleanLiteral(scase.pos, preTrue));
 						if (combinedPrecondition == null || preexpr == null) {
-							combinedPrecondition = preident;
+							combinedPrecondition = combinedIdent;
 						} else {
-							combinedPrecondition = treeutils.makeBitOr(scase.pos, combinedPrecondition, preident);
+							combinedPrecondition = treeutils.makeBitOr(scase.pos, combinedPrecondition, combinedIdent);
 						}
 						combinedPreconditionSource = scase.sourcefile;
 						elseExpression = treeutils.makeBitOr(scase.pos, elseExpression, preident);
@@ -9571,8 +9587,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                result = eresult = treeutils.makeIdent(that.pos, vdecl.sym);
 	            }
 	        }
-	    } catch (JmlNotImplementedException e) {
-	        throw e; // reported and skipped by the enclosing clause (#1214)
+	    } catch (JmlNotImplementedException | NoModelMethod e) {
+	        throw e; // reported and skipped by the enclosing clause (#1214, #1395)
 	    } catch (Throwable e) {
 	        utils.warning(that,"jml.message","Unexpected exception in visitConditional: " +  that + " : " + that.type);
 	        Utils.conditionalPrintStack(e);
@@ -13352,7 +13368,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										prex = nextPreExpr;
 										clauseIds.put(clause, nextPreExpr);
 									} catch (NoModelMethod ex) {
-										// FIXME - what to do
+										// The case's precondition is unknown: the handler below does not check the case
+										// and skips the combined precondition check (#1396)
+										throw ex;
 									} catch (JmlNotImplementedException ex) {
 										notImplemented("requires clause containing ", ex); // FIXME - needs source
 									} finally {

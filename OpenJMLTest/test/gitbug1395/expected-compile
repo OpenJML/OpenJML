@@ -1,0 +1,19 @@
+test/gitbug1395/q/V.java:19: warning: JML model field does not have a representation: _m
+    //@ public model nullable String _m;
+                                     ^
+test/gitbug1395/specs/p/L.jml:9: warning: JML ignoring statement because model field does not have a representation: p.L._m
+    //@   requires _m != null && f(_m);
+                   ^
+test/gitbug1395/specs/p/L.jml:13: warning: JML ignoring statement because model field does not have a representation: p.L._m
+    //@   requires _m == null || f(_m);
+                   ^
+test/gitbug1395/specs/p/L.jml:17: warning: JML ignoring statement because model field does not have a representation: p.L._m
+    //@   requires _m != null ? f(_m) : true;
+                   ^
+test/gitbug1395/q/V.java:23: warning: JML ignoring statement because model field does not have a representation: q.S._m
+    //@   requires _m != null && f(_m);
+                   ^
+test/gitbug1395/q/V.java:23: warning: JML ignoring statement because model field does not have a representation: q.S._m
+    //@   requires _m != null && f(_m);
+                   ^
+6 warnings
