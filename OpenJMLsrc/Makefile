@@ -83,7 +83,7 @@ include $(topdir)/make/Init.gmk
 #### OpenJML-specific build targets
 
 .PHONY: release clean-jml clean-release version version-info tutorial annotation post \
-        openjml-lsp openjml-ui userguide-examples update-docs push-docs \
+        openjml-lsp openjml-ui userguide-examples update-docs check-common-latex push-docs \
         trial release-test openjml smt git-hooks codeql
 
 ## This Makefile assumes that the OpenJML, JMLAnnotations, Specs, openjml.github.io, OpenJML_Demo, Solvers
@@ -249,16 +249,30 @@ TEMPDOCS=tempDocs
 DOWNLOADS ?= $(HOME)/Desktop
 ## Pulls the JML reference manual and the OpenJML User Guide LaTeX sources from Overleaf and then builds the pdfs locally (not using Overleaf to build)
 ## Requires a local installation of pdflatex
+## Ends with a non-blocking check that the LaTeX files common to the two documents are identical
 update-docs:
 	rm -rf ${DOWNLOADS}/OpenJMLUserGuide.pdf ${DOWNLOADS}/JML_Reference_Manual.pdf
 	$(MAKE) userguide-examples
 	@ ( rm -rf $(TEMPDOCS); mkdir -p ${TEMPDOCS}; cd ${TEMPDOCS}; git clone https://git@git.overleaf.com/${REFMANID} ; cd ${REFMANID}; pdflatex JMLReferenceManual.tex --interaction batchmode ; bibtex JMLReferenceManual ; pdflatex JMLReferenceManual.tex --interaction batchmode; pdflatex JMLReferenceManual.tex --interaction batchmode ; mv *.pdf ${DOWNLOADS}/JML_Reference_Manual.pdf; )
-	@ ( rm -rf $(TEMPDOCS); mkdir -p ${TEMPDOCS}; cd ${TEMPDOCS}; git clone https://git@git.overleaf.com/${USERGUIDEID} ; cd ${USERGUIDEID} ; pdflatex OpenJMLUserGuide.tex --interaction batchmode; bibtex OpenJMLUserGuide; pdflatex OpenJMLUserGuide.tex --interaction batchmode ; pdflatex OpenJMLUserGuide.tex --interaction batchmode ; mv *.pdf ${DOWNLOADS}; )
+	@ ( cd ${TEMPDOCS}; git clone https://git@git.overleaf.com/${USERGUIDEID} ; cd ${USERGUIDEID} ; pdflatex OpenJMLUserGuide.tex --interaction batchmode; bibtex OpenJMLUserGuide; pdflatex OpenJMLUserGuide.tex --interaction batchmode ; pdflatex OpenJMLUserGuide.tex --interaction batchmode ; mv *.pdf ${DOWNLOADS}; )
 	cp "${DOWNLOADS}/OpenJMLUserGuide.pdf" ../../openjml.github.io/documentation
 	cp "${DOWNLOADS}/OpenJMLUserGuide.pdf" "$(RELFILES)"
 	cp "${DOWNLOADS}/JML_Reference_Manual.pdf" ../../openjml.github.io/documentation
 	cp "${DOWNLOADS}/JML_Reference_Manual.pdf" "$(RELFILES)"
 	cp ../OpenJMLUI/html/JMLHelp.html ../../openjml.github.io/documentation
+	-@ $(MAKE) --no-print-directory check-common-latex
+
+## LaTeX files that must be the same in the JML reference manual and the OpenJML User Guide
+COMMONLATEX = jml-grammar.tex jml-listings.tex jmlbookdefinitions.tex jmlbookpackages.tex
+## The folders to compare; the defaults are the clones left by update-docs
+REFMANDIR ?= $(TEMPDOCS)/$(REFMANID)
+USERGUIDEDIR ?= $(TEMPDOCS)/$(USERGUIDEID)
+## Fails if any of the common LaTeX files differ or are missing
+check-common-latex:
+	@ X=0; for f in $(COMMONLATEX); do \
+	    cmp "$(REFMANDIR)/$$f" "$(USERGUIDEDIR)/$$f" || { X=1; echo "ERROR: $$f must be the same in the JML reference manual and the OpenJML User Guide"; }; \
+	  done; \
+	  if [ $$X = 0 ]; then echo "The LaTeX files common to the two manuals are identical"; fi; exit $$X
 
 ## Commits and pushes the builds produced by `update-docs` to openjml.github.io
 ## (Does not commit them to the current branch of OpenJMLsrc)
