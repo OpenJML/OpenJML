@@ -30,5 +30,10 @@ Starting proof of TestJava.localDate(java.time.LocalDate) with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.localDate(java.time.LocalDate) with prover !!!! - no warnings
+Starting proof of TestJava.signum(int) with prover !!!!
+test/gitbug1391mixed/TestJava.java:55: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method signum: int negation
+        return (i >> 31) | (-i >>> 31); // ERROR (int negation)
+                            ^
+Completed proof of TestJava.signum(int) with prover !!!! - with warnings
 Completed proving methods in TestJava
-3 verification failures
+4 verification failures

@@ -48,4 +48,10 @@ public class TestJava {
         boolean b = d.equals("2024-05-10");
         //@ check !b;
     }
+
+    // The adder's conditional for -i carries the constant type of its literal branch: not a constant (#1391)
+    //@ ensures \result == (i>0? 1: i == 0? 0: -1);
+    public static int signum(int i) {
+        return (i >> 31) | (-i >>> 31); // ERROR (int negation)
+    }
 }

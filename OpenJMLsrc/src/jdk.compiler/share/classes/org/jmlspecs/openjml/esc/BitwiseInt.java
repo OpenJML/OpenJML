@@ -22,11 +22,7 @@ public class BitwiseInt {
      *  stands for (a callee's formal to its actual argument, an SSA incarnation to its one definition), or gives null. */
     public static /*@nullable*/ Long constantValue(JCExpression e, /*@nullable*/ Function<JCIdent, JCExpression> resolver) {
         if (e == null) return null;
-        if (e.type != null) {
-            Object cv = e.type.constValue();
-            if (cv instanceof Integer || cv instanceof Long || cv instanceof Short || cv instanceof Byte) return ((Number)cv).longValue();
-            if (cv instanceof Character c) return (long)c.charValue();
-        }
+        // Not e.type.constValue(): ESC's copies of trees may carry the constant type of one operand (#1391)
         Symbol sym = e instanceof JCIdent id ? id.sym : e instanceof JCTree.JCFieldAccess fa ? fa.sym : null;
         if (sym instanceof Symbol.VarSymbol vs) {
             Object cv = vs.getConstValue();

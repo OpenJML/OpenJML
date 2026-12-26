@@ -2321,15 +2321,22 @@ public class SMTTranslator extends JmlTreeScanner {
             if (TreeInfo.symbolFor(tree.meth) != null) rt = TreeInfo.symbolFor(tree.meth).type.getReturnType();
             // Was not already present
             ISymbol n = F.symbol(bnewname);
+            String fn = mixed ? fnKey(tree) : null;
+            boolean outer = useBV;
+            if (mixed) useBV = fn != null && classifier.isBV(fn + "#r");
             ISort resultSort = convertSort(rt);
             List<ISort> argSorts = new LinkedList<ISort>();
             // Adds an argument for the receiver, if the function is not static
             if (tree.meth instanceof JCFieldAccess && ((JCFieldAccess)tree.meth).selected != null && !((JCFieldAccess)tree.meth).sym.isStatic()) {  // FIXME _ JML sstatic?
                 argSorts.add(refSort);
             }
+            int ai = 0;
             for (JCExpression e: tree.args) {
+                if (mixed) useBV = fn != null && classifier.isBV(fn + "#" + ai);
                 argSorts.add(convertSort(e.type));
+                ai++;
             }
+            useBV = outer;
             C_declare_fun c = new C_declare_fun(n,argSorts,resultSort);
             commands.add(c);
         }
@@ -2341,21 +2348,28 @@ public class SMTTranslator extends JmlTreeScanner {
         if (fcnsDefined.add(bnewname)) {
             // Was not already present
             ISymbol n = F.symbol(bnewname);
+            String fn = "fn:" + newname;
+            boolean outer = useBV;
+            if (mixed) useBV = classifier.isBV(fn + "#r");
             ISort resultSort = convertSort(expr.type);
+            boolean resultBV = useBV;
             List<IDeclaration> argDecls = new LinkedList<IDeclaration>();
 //            // Adds an argument for the receiver, if the function is not static - TODO: do we ever use this?
 //            if (tree.meth instanceof JCFieldAccess && ((JCFieldAccess)tree.meth).selected != null && !((JCFieldAccess)tree.meth).sym.isStatic()) {
 //                argSorts.add(refSort);
 //            }
+            int ai = 0;
             for (JCExpression e: args) {
+                if (mixed) useBV = classifier.isBV(fn + "#" + (ai++));
                 IDeclaration d = F.declaration(F.symbol(e.toString()),convertSort(e.type));
                 boundNames.add(d.parameter().toString());
                 argDecls.add(d);
             }
+            useBV = outer;
             bindingScope.addAll(argDecls);
             IExpr body;
             try {
-                body = convertExpr(expr);
+                body = mixed ? convertExprAs(expr, resultBV) : convertExpr(expr);
             } finally {
                 for (int i = 0; i < argDecls.size(); i++) bindingScope.removeLast();
             }
@@ -2475,8 +2489,25 @@ public class SMTTranslator extends JmlTreeScanner {
             String newname = name;
             addFcn(newname,tree);
             List<IExpr> newargs = new LinkedList<IExpr>();
+            if (mixed && classifier.bitsToFpMethod(tree) != null) {
+                // a bit pattern, as a bit-vector, to the float or double (#1391)
+                newargs.add(convertExprAs(tree.args.get(0), true));
+                boolean outer = useBV;
+                useBV = true;
+                try {
+                    result = fpPredicate(((JCIdent)m).sym, newargs);
+                } finally {
+                    useBV = outer;
+                }
+                if (result != null) return;
+                newargs.clear();
+            }
+            String fn = mixed ? fnKey(tree) : null;
+            int ai = 0;
             for (JCExpression arg: tree.args) {
-                newargs.add(convertExpr(arg));
+                // under --esc-bv=mixed each argument has its position's representation
+                newargs.add(fn != null && isJavaIntegral(arg.type) ? convertExprAs(arg, classifier.isBV(fn + "#" + ai)) : convertExpr(arg));
+                ai++;
             }
             if (useFP && (result = fpPredicate(fpCallee(((JCIdent)m).sym, newargs), newargs)) != null) return;
             if (!useFP && (result = fprMethod(fpCallee(((JCIdent)m).sym, newargs), newargs)) != null) return;
@@ -3133,6 +3164,11 @@ public class SMTTranslator extends JmlTreeScanner {
         return !typeString(aa.indexed.type).startsWith("org_jmlspecs_lang_");
     }
 
+    /** Under --esc-bv=mixed, the classifier's name for the function a call of a named method applies, or null */
+    protected /*@nullable*/ String fnKey(JCMethodInvocation tree) {
+        return tree.meth instanceof JCIdent mid ? "fn:" + mid.name.toString() : null;
+    }
+
     /** --esc-bv=mixed (#1391), following KotlinSL#299: union-find over the integer values of one BasicProgram. A node is
      *  a variable or field (by SMT name), the elements of the Java arrays of one element type, or an expression node.
      *  Arithmetic, casts, conditionals, comparisons, definitions and heap stores join their operands' nodes; array
@@ -3296,6 +3332,39 @@ public class SMTTranslator extends JmlTreeScanner {
         @Override public void visitApply(JCMethodInvocation tree) {
             List<Object> args = new LinkedList<>();
             for (JCExpression a: tree.args) args.add(node(a));
+            if (bitsToFpMethod(tree) != null && args.get(0) != null) {
+                // the argument of a natively translated intBitsToFloat or longBitsToDouble is a bit pattern
+                parent.putIfAbsent(args.get(0), args.get(0));
+                seeds.add(args.get(0));
+                result(tree, null);
+                return;
+            }
+            String bits = bitPatternMethod(tree);
+            if (bits != null) {
+                // Solvers do badly relating a bit pattern held as an Int to its float or double value (cf.
+                // bitPatternsNeedBV): a natively translated bit pattern is a bit-vector
+                parent.putIfAbsent(tree, tree);
+                seeds.add(tree);
+                result(tree, tree);
+                return;
+            }
+            String fn = fnKey(tree);
+            if (fn != null && !(tree instanceof JmlBBFieldAssignment) && !(tree instanceof JmlBBArrayAssignment) && !(tree instanceof JmlBBArray2DHavoc)) {
+                // each integer argument and result position of a function is a node, so the function has one signature
+                for (int i = 0; i < tree.args.size(); i++) {
+                    if (!isJavaIntegral(tree.args.get(i).type)) continue;
+                    parent.putIfAbsent(fn + "#" + i, fn + "#" + i);
+                    union(fn + "#" + i, args.get(i));
+                }
+                if (isJavaIntegral(tree.type)) {
+                    parent.putIfAbsent(tree, tree);
+                    union(tree, fn + "#r");
+                    result(tree, tree);
+                    return;
+                }
+                result(tree, null);
+                return;
+            }
             if (tree instanceof JmlBBFieldAssignment) {
                 // newfield == store(oldfield, o, value)
                 union(key(tree.args.get(0)), key(tree.args.get(1)));
@@ -3312,8 +3381,40 @@ public class SMTTranslator extends JmlTreeScanner {
             result(tree, null);
         }
 
+        /** The name of the Float or Double method (intBitsToFloat or longBitsToDouble) from a bit pattern that tree
+         *  calls and that fpPredicate translates natively (with useFP), or null */
+        /*@nullable*/ String bitsToFpMethod(JCMethodInvocation tree) {
+            if (!useFP || !(tree.meth instanceof JCIdent mid) || !(mid.sym instanceof Symbol.MethodSymbol ms) || !ms.isStatic() || tree.args.size() != 1) return null;
+            String owner = ms.owner.getQualifiedName().toString();
+            String n = ms.name.toString();
+            return (owner.equals("java.lang.Float") && n.equals("intBitsToFloat")) || (owner.equals("java.lang.Double") && n.equals("longBitsToDouble")) ? n : null;
+        }
+
+        /** The name of the Float or Double method returning a bit pattern that tree calls and that is translated
+         *  natively, or null */
+        private /*@nullable*/ String bitPatternMethod(JCMethodInvocation tree) {
+            if (!(tree.meth instanceof JCIdent mid) || !(mid.sym instanceof Symbol.MethodSymbol ms0)) return null;
+            // as fpCallee resolves it: a logical function stands for the method only if that is translated natively
+            Symbol.MethodSymbol orig = treeutils.calleeOriginals.get(ms0);
+            Symbol.MethodSymbol ms = orig != null && orig.params().size() == tree.args.size() && isNativeFpMethod(orig) ? orig : ms0;
+            if (!ms.isStatic() || tree.args.size() != 1) return null;
+            String owner = ms.owner.getQualifiedName().toString();
+            if (!owner.equals("java.lang.Float") && !owner.equals("java.lang.Double")) return null;
+            String n = ms.name.toString();
+            // the methods fpPredicate (with useFP) or FpRealModel.method translate natively
+            return switch (n) {
+                case "floatToRawIntBits", "doubleToRawLongBits" -> n;
+                case "floatToIntBits", "doubleToLongBits" -> useFP ? n : null;
+                default -> null;
+            };
+        }
+
         @Override public void visitJmlQuantifiedExpr(JmlQuantifiedExpr tree) {
-            for (JCVariableDecl d: tree.decls) bound.add(d.name);
+            // The variables of \sum, \product and \num_of stay Int (recursiveQuantifier); others are ordinary nodes
+            String kw = tree.kind.keyword();
+            if (kw.equals(QuantifiedExpressions.qsumID) || kw.equals(QuantifiedExpressions.qproductID) || kw.equals(QuantifiedExpressions.qnumofID)) {
+                for (JCVariableDecl d: tree.decls) bound.add(d.name);
+            }
             node(tree.range);
             node(tree.value);
             result(tree, null);
@@ -4510,7 +4611,10 @@ public class SMTTranslator extends JmlTreeScanner {
             for (JCVariableDecl decl: that.decls) {
                 IExpr.ISymbol sym = F.symbol(makeBarEnclosedString(decl.name.toString()));
                 boundNames.add(sym.toString());
+                boolean outer = useBV;
+                if (mixed) useBV = classifier.isBV(decl);
                 ISort sort = convertSort(decl.type);
+                useBV = outer;
                 params.add(F.declaration(sym, sort));
                 if (decl.type.isPrimitive() && sort == intSort && !decl.type.toString().contains("\\")) {
                     IExpr c = makeTypeConstraint(decl.type, sym);
