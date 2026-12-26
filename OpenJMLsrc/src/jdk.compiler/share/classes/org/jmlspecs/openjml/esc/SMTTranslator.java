@@ -136,6 +136,9 @@ public class SMTTranslator extends JmlTreeScanner {
     /** --esc-bv=mixed (#1391): each integer value is an Int or a bit-vector according to its group (IntClassifier);
      *  useBV is then the representation of the expression being translated */
     protected boolean mixed;
+
+    /** Translate as --esc-bv=mixed whatever the option: set for a late bit-vector switch under auto (#1388, #1391) */
+    public boolean forceMixed;
     /** Under --esc-bv=mixed, whether some group is bit-vector */
     protected boolean mixedBV;
     protected IntClassifier classifier;
@@ -980,7 +983,7 @@ public class SMTTranslator extends JmlTreeScanner {
         groundDivMods.clear();
         recursiveFunctions.clear();
         collectDefinitions(program);
-        mixed = !useBV && "mixed".equals(JmlOption.ESC_BV.value(context));
+        mixed = !useBV && (forceMixed || "mixed".equals(JmlOption.ESC_BV.value(context)));
         classifier = mixed ? new IntClassifier(program) : null;
         mixedBV = mixed && classifier.anyBV();
         
@@ -2089,6 +2092,14 @@ public class SMTTranslator extends JmlTreeScanner {
         }
     }
 
+    /** Trigger terms, each in its own representation: a coerced term would match no term of the formula (#1391) */
+    protected List<IExpr> convertTriggers(List<JCExpression> list) {
+        if (!mixed) return convertExprList(list);
+        List<IExpr> newargs = new LinkedList<IExpr>();
+        for (JCExpression e: list) newargs.add(convertExprAs(e, classifier.isBV(e)));
+        return newargs;
+    }
+
     public List<IExpr> convertExprList(List<JCExpression> list) {
         List<IExpr> newargs = new LinkedList<IExpr>();
         for (JCExpression e: list) {
@@ -2693,6 +2704,20 @@ public class SMTTranslator extends JmlTreeScanner {
             }
             return;
         }
+        Integer mulWidth = mixed && that.kind == null ? wrappingMul(that) : null;
+        if (mulWidth != null && classifier.isBV(that.name.endsWith("ok#|") ? that.args.get(0) : that)) {
+            // in a bit-vector group (#1391): bvmul wraps; the range check multiplies exactly in twice the width
+            IExpr a = convertExprAs(that.args.get(0), true), b = convertExprAs(that.args.get(1), true);
+            if (that.name.endsWith("ok#|")) {
+                List<IIndex> w = new LinkedList<>(); w.add(F.numeral(mulWidth));
+                List<IIndex> lo = new LinkedList<>(); lo.add(F.numeral(mulWidth-1)); lo.add(F.numeral(0));
+                IExpr p = F.fcn(F.symbol("bvmul"), F.fcn(F.id(F.symbol("sign_extend"), w), a), F.fcn(F.id(F.symbol("sign_extend"), w), b));
+                result = F.fcn(eqSym, F.fcn(F.id(F.symbol("sign_extend"), w), F.fcn(F.id(F.symbol("extract"), lo), p)), p);
+            } else {
+                result = F.fcn(F.symbol("bvmul"), a, b);
+            }
+            return;
+        }
         List<IExpr> newargs = convertExprList(that.args);
         if (that.kind == typeofKind) {
             ISymbol s = that.javaType ? F.symbol("javaTypeOf") : F.symbol("jmlTypeOf");
@@ -3165,6 +3190,17 @@ public class SMTTranslator extends JmlTreeScanner {
     }
 
     /** Under --esc-bv=mixed, the classifier's name for the function a call of a named method applies, or null */
+    /** The width (32 or 64) of a wrapping multiplication |#mulNN#| or its range check |#mulNNok#| that the adder
+     *  writes for Int arithmetic, or null */
+    protected /*@nullable*/ Integer wrappingMul(JmlMethodInvocation tree) {
+        if (tree.name == null || tree.args.size() != 2) return null;
+        return switch (tree.name) {
+            case "|#mul32#|", "|#mul32ok#|" -> 32;
+            case "|#mul64#|", "|#mul64ok#|" -> 64;
+            default -> null;
+        };
+    }
+
     protected /*@nullable*/ String fnKey(JCMethodInvocation tree) {
         return tree.meth instanceof JCIdent mid ? "fn:" + mid.name.toString() : null;
     }
@@ -3409,6 +3445,21 @@ public class SMTTranslator extends JmlTreeScanner {
             };
         }
 
+        @Override public void visitJmlMethodInvocation(JmlMethodInvocation tree) {
+            if (tree.kind == null && wrappingMul(tree) != null) {
+                // Java multiplication as the adder writes it for Int: arithmetic on its operands' group
+                Object l = node(tree.args.get(0)), r = node(tree.args.get(1));
+                boolean ok = tree.name.endsWith("ok#|");
+                if (!ok) parent.putIfAbsent(tree, tree);
+                union(ok ? l : tree, ok ? r : l);
+                union(ok ? l : tree, r);
+                result(tree, ok ? null : tree);
+                return;
+            }
+            super.visitJmlMethodInvocation(tree);
+            result(tree, null);
+        }
+
         @Override public void visitJmlQuantifiedExpr(JmlQuantifiedExpr tree) {
             // The variables of \sum, \product and \num_of stay Int (recursiveQuantifier); others are ordinary nodes
             String kw = tree.kind.keyword();
@@ -3417,6 +3468,7 @@ public class SMTTranslator extends JmlTreeScanner {
             }
             node(tree.range);
             node(tree.value);
+            if (tree.triggers != null) for (JCExpression tr: tree.triggers) node(tr);
             result(tree, null);
         }
 
@@ -4635,7 +4687,7 @@ public class SMTTranslator extends JmlTreeScanner {
                 if (range != null) value = F.fcn(impliesSym,range,value);
                 if (typeConstraint != null && (that.range == null || treeutils.isTrueLit(that.range))) value = F.fcn(impliesSym, typeConstraint, value);
                 if (that.triggers != null && !that.triggers.isEmpty()) {
-                    List<IExpr> triggers = convertExprList(that.triggers);
+                    List<IExpr> triggers = convertTriggers(that.triggers);
                     result = F.forall(params,value,triggers);
                 } else {
                     result = F.forall(params,value);
@@ -4645,7 +4697,7 @@ public class SMTTranslator extends JmlTreeScanner {
                 if (range != null) value = F.fcn(andSym,range,value);
                 if (typeConstraint != null && (that.range == null || treeutils.isTrueLit(that.range))) value = F.fcn(andSym, typeConstraint, value);
                 if (that.triggers != null && !that.triggers.isEmpty()) {
-                    List<IExpr> triggers = convertExprList(that.triggers);
+                    List<IExpr> triggers = convertTriggers(that.triggers);
                     result = F.exists(params,value,triggers);
                 } else {
                     result = F.exists(params,value);

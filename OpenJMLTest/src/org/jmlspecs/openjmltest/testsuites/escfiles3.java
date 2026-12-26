@@ -1069,4 +1069,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1391mixed() {
         helpEscSimple("--esc-bv=mixed");
     }
+
+    // --esc-bv=auto: a bit operation found only during SMT translation translates the method as mixed (#1388, #1391)
+    @Test
+    public void gitbug1391auto() {
+        helpEscSimple("--esc-bv=auto");
+    }
 }

@@ -1,0 +1,44 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.literal(Q) with prover !!!!
+test/gitbug1391auto/TestJava.java:9: verify: The prover cannot establish an assertion (Assert) in method literal
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.literal(Q) with prover !!!! - with warnings
+Starting proof of TestJava.equalsLiteral(Q) with prover !!!!
+test/gitbug1391auto/TestJava.java:15: verify: The prover cannot establish an assertion (Assert) in method equalsLiteral
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.equalsLiteral(Q) with prover !!!! - with warnings
+Completed proving methods in TestJava
+Proving methods in Q
+Starting proof of Q.Q() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.Q() with prover !!!! - no warnings
+Starting proof of Q.h() with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - end of preconditions : OK
+Completed proof of Q.h() with prover !!!! - no warnings
+Starting proof of Q.k() with prover !!!!
+Note: Using bit-vector arithmetic
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.k() with prover !!!! - no warnings
+Completed proving methods in Q
+Proving methods in P
+Starting proof of P.P() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of P.P() with prover !!!! - no warnings
+Starting proof of P.h() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of P.h() with prover !!!! - no warnings
+Starting proof of P.k() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of P.k() with prover !!!! - no warnings
+Completed proving methods in P
+2 verification failures

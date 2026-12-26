@@ -457,9 +457,18 @@ public class MethodProverSMT {
                         return factory.makeProverResult(methodDecl,proverToUse,IProverResult.ERROR,new Date());
                     }
                     if (!utils.testingMode && utils.progress()) {
-                    	utils.note(false, "Switching to bit-vector arithmetic");
+                    	utils.note(false, "Switching to mixed Int and bit-vector arithmetic");
                     }
-                    script = new SMTTranslator(context, methodDecl.sym.toString(), smt.smtConfig).convert(program,smt,true);
+                    // The program was built for Int arithmetic (and maybe the Strings theory): translate it per value,
+                    // as with --esc-bv=mixed, rather than all in bit-vectors (#1388, #1391)
+                    var mixedTrans = new SMTTranslator(context, methodDecl.sym.toString(), smt.smtConfig);
+                    mixedTrans.forceMixed = true;
+                    mixedTrans.useStrings = smttrans.useStrings;
+                    try {
+                        script = mixedTrans.convert(program,smt,false);
+                    } catch (SMTTranslator.JmlBVException ee) {
+                        script = new SMTTranslator(context, methodDecl.sym.toString(), smt.smtConfig).convert(program,smt,true);
+                    }
                 }
                 if (printSMT) {
                     try {

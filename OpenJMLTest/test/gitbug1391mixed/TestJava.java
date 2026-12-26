@@ -54,4 +54,26 @@ public class TestJava {
     public static int signum(int i) {
         return (i >> 31) | (-i >>> 31); // ERROR (int negation)
     }
+
+    // Wrapping multiplication of a bit-vector value is bvmul, not Int multiplication between conversions (#1391)
+    //@ ensures \result == (((s ^ t) * 0x5DEECE66DL + 0xBL) & ((1L << 48) - 1));
+    /*@ code_java_math spec_java_math */ public static long lcg(long s, long t) {
+        return ((s ^ t) * 0x5DEECE66DL + 0xBL) & ((1L << 48) - 1);
+    }
+
+    /*@ code_java_math spec_java_math */ public static void lcgSame(long s, long t) {
+        long a = lcg(s, t);
+        long b = lcg(s, t);
+        //@ check a == b;
+        //@ check 0 <= a < (1L << 48);
+    }
+
+    // Safe math: the range check of a bit-vector product is exact
+    public static long mulChecked(long s, long t) {
+        return (s ^ t) * 3; // ERROR (long multiply)
+    }
+
+    public static long mulCheckedOK(long s, long t) {
+        return ((s ^ t) & 0xFFFF) * 3; // OK
+    }
 }
