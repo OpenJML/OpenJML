@@ -1,0 +1,56 @@
+OUT:
+instance
+stat
+others 0
+others 1
+test/gitbug1387/A.java:32: verify: JML postcondition is false
+    public void others(int i) {
+                ^
+test/gitbug1387/A.java:27: verify: Associated declaration: test/gitbug1387/A.java:32:
+    //@   ensures i != 1;
+          ^
+test/gitbug1387/A.java:56: verify: JML postcondition is false
+            try { a.others(i); } catch (IllegalStateException e) { System.out.println("threw"); }
+                          ^
+test/gitbug1387/A.java:27: verify: Associated declaration: test/gitbug1387/A.java:56:
+    //@   ensures i != 1;
+          ^
+others 2
+test/gitbug1387/A.java:32: verify: JML signals condition is false
+    public void others(int i) {
+                ^
+test/gitbug1387/A.java:29: verify: Associated declaration: test/gitbug1387/A.java:32:
+    //@   signals (IllegalStateException e) i != 2;
+          ^
+test/gitbug1387/A.java:56: verify: JML signals condition is false
+            try { a.others(i); } catch (IllegalStateException e) { System.out.println("threw"); }
+                          ^
+test/gitbug1387/A.java:29: verify: Associated declaration: test/gitbug1387/A.java:56:
+    //@   signals (IllegalStateException e) i != 2;
+          ^
+threw
+others 3
+test/gitbug1387/A.java:32: verify: JML signals condition is false
+    public void others(int i) {
+                ^
+test/gitbug1387/A.java:31: verify: Associated declaration: test/gitbug1387/A.java:32:
+    //@   signals (IllegalStateException e) i != 3;
+          ^
+test/gitbug1387/A.java:56: verify: JML signals condition is false
+            try { a.others(i); } catch (IllegalStateException e) { System.out.println("threw"); }
+                          ^
+test/gitbug1387/A.java:31: verify: Associated declaration: test/gitbug1387/A.java:56:
+    //@   signals (IllegalStateException e) i != 3;
+          ^
+threw
+others 4
+threw
+test/gitbug1387/A.java:67: verify: JML non-null field is null
+    //@ public model String _t;
+                            ^
+test/gitbug1387/A.java:67: verify: JML non-null field is null
+    //@ public model String _t;
+                            ^
+END
+
+ERR:
