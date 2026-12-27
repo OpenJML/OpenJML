@@ -114,7 +114,7 @@ public class esccode extends EscBase {
         helpEsc("tt.TestJava",
                 """
                 package tt;
-                public class TestJava extends A {
+                public final class TestJava extends A {
                   //@ public code normal_behavior
                   //@    ensures \\result > 10;
                   public int n() {
@@ -173,7 +173,7 @@ public class esccode extends EscBase {
         helpEsc("tt.TestJava",
                 """
                 package tt;
-                public class TestJava extends A {
+                public final class TestJava extends A {
                   //@ public code normal_behavior
                   //@    ensures \\result >= 10;
                   public int n() {
@@ -232,6 +232,68 @@ public class esccode extends EscBase {
         helpEsc("tt.TestJava",
                 """
                 package tt;
+                public final class TestJava extends A {
+                  //@ public code normal_behavior
+                  //@    ensures \\result > 10;
+                  public int n() {
+                    return m();
+                  }
+                }
+                 class A {
+                  //@ public code normal_behavior
+                  //@    ensures \\result > 10;
+                  public int m() {
+                    return 20;
+                  }
+                }
+                """
+                );
+    }
+
+    // As testCode7, but an override of m might run, so its code case does not apply (#1256)
+    @Test
+    public void gitbug1256_testCode7() {
+        main.addOptions("--method=n"); // This is part of the test, not debugging
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava extends A {
+                  //@ public code normal_behavior
+                  //@    ensures \\result >= 10;
+                  public int n() {
+                    return m();
+                  }
+                  //@ also public code normal_behavior
+                  //@    ensures \\result >= 10;
+                  public int m() {
+                    return 0;
+                  }
+                }
+                 class A {
+                  //@ public code normal_behavior
+                  //@    ensures true;
+                  public int m() {
+                    return 20;
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:6: warning: Method m() has only 'code' specification cases, which do not apply if the receiver's class overrides it; the call is assumed to write \\everything in that case",13
+                ,"/tt/TestJava.java:8: warning: Associated declaration: /tt/TestJava.java:6:",24
+                ,anyorder(
+                    seq("/tt/TestJava.java:6: verify: The prover cannot establish an assertion (Postcondition: /tt/TestJava.java:4:) in method n",5
+                       ,"/tt/TestJava.java:4: verify: Associated declaration: /tt/TestJava.java:6:",10),
+                    seq("/tt/TestJava.java:6: verify: The prover cannot establish an assertion (ExceptionalPostcondition: /tt/TestJava.java:3:) in method n",13
+                       ,"/tt/TestJava.java:3: verify: Associated declaration: /tt/TestJava.java:6:",19))
+                );
+    }
+
+    // As testCode9, but an override of m might run, so its code case does not apply (#1256)
+    @Test
+    public void gitbug1256_testCode9() {
+        main.addOptions("--method=n"); // This is part of the test, not debugging
+        helpEsc("tt.TestJava",
+                """
+                package tt;
                 public class TestJava extends A {
                   //@ public code normal_behavior
                   //@    ensures \\result > 10;
@@ -247,6 +309,13 @@ public class esccode extends EscBase {
                   }
                 }
                 """
+                ,"/tt/TestJava.java:6: warning: Method m() has only 'code' specification cases, which do not apply if the receiver's class overrides it; the call is assumed to write \\everything in that case",13
+                ,"/tt/TestJava.java:10: warning: Associated declaration: /tt/TestJava.java:6:",19
+                ,anyorder(
+                    seq("/tt/TestJava.java:6: verify: The prover cannot establish an assertion (Postcondition: /tt/TestJava.java:4:) in method n",5
+                       ,"/tt/TestJava.java:4: verify: Associated declaration: /tt/TestJava.java:6:",10),
+                    seq("/tt/TestJava.java:6: verify: The prover cannot establish an assertion (ExceptionalPostcondition: /tt/TestJava.java:3:) in method n",13
+                       ,"/tt/TestJava.java:3: verify: Associated declaration: /tt/TestJava.java:6:",19))
                 );
     }
 }

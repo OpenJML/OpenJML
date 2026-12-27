@@ -11575,8 +11575,63 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** Call-stack notes, keyed by assertion variable: assertion names are reused across methods */
 	Map<Symbol, String> callStacks = new HashMap<>();
 
-	public boolean checkCodeModifier(MethodSymbol calleeMethodSym, MethodSymbol mpsym, JmlSpecificationCase cs) {
-		return !(mpsym != calleeMethodSym && cs.code);
+	/** Whether a call of callee certainly runs callee's own body, whatever the receiver's dynamic type (#1256).
+	 * receiverType is the receiver's static type, or null if not known. */
+	protected boolean runsDeclaredBody(MethodSymbol callee, boolean viaSuper, /*@ nullable */ Type receiverType) {
+		if (viaSuper || callee.isConstructor() || utils.isJMLStatic(callee)) return true;
+		if ((callee.flags() & (Flags.PRIVATE | Flags.FINAL)) != 0) return true;
+		if ((callee.owner.flags() & Flags.FINAL) != 0 || callee.owner.isAnonymous()) return true;
+		if (receiverType == null) return false;
+		Type t = types.skipTypeVars(receiverType, false);
+		// Arrays do not override Object's methods
+		return t.hasTag(TypeTag.ARRAY) || (t.tsym.flags() & Flags.FINAL) != 0;
+	}
+
+	/** The condition under which callee's code cases are used when an override might run (#1256): the receiver's dynamic
+	 * class is exactly the class that declares callee. The receiver is already translated, and so is the result. */
+	protected JCExpression codeCaseGuard(DiagnosticPosition pos, MethodSymbol callee, /*@ nullable */ JCExpression receiver) {
+		if (receiver == null) return treeutils.falseLit;
+		int p = pos.getPreferredPosition();
+		JCExpression ctype = treeutils.makeType(p, types.erasure(callee.owner.type));
+		if (rac) {
+			// The class literal must be accessible in the instrumented code
+			var env = Enter.instance(context).getEnv(classDecl.sym);
+			if (env != null && !Resolve.instance(context).isAccessible(env, (TypeSymbol)callee.owner)) return treeutils.falseLit;
+			JCExpression eq = treeutils.makeEqObject(p, methodCallgetClass(copy(receiver)), treeutils.makeDotClass(p, types.erasure(callee.owner.type)));
+			return treeutils.makeAnd(p, treeutils.makeNotNull(p, copy(receiver)), eq);
+		}
+		JCExpression dynamicClass = treeutils.makeJmlMethodInvocation(pos, erasureKind, syms.classType,
+				treeutils.makeTypeof(copy(receiver)));
+		return treeutils.makeEqObject(p, dynamicClass, treeutils.makeJavaTypelc(ctype));
+	}
+
+	/** The code cases a call of callee has to consider: some of callee's own (own), or only those of methods it
+	 * overrides, which it does not inherit (dropped); onlyCode is true if no other spec case applies to the call. */
+	protected record CodeCases(/*@ nullable */ JmlSpecificationCase own, /*@ nullable */ JmlSpecificationCase dropped, boolean onlyCode) {}
+
+	protected CodeCases findCodeCases(MethodSymbol callee, java.util.List<Pair<MethodSymbol, Type>> overridden) {
+		JmlSpecificationCase own = null, dropped = null;
+		boolean onlyCode = true;
+		for (var pair : overridden) {
+			JmlMethodSpecs s = specs.getDenestedSpecs(pair.first);
+			if (s == null) continue;
+			for (JmlSpecificationCase cs : s.cases) {
+				if (cs.callee_only) continue;
+				if (cs.code && pair.first != callee) {
+					if (dropped == null) dropped = cs;
+				} else if (doSpecificationCase(methodDecl, callee, pair.first, cs, true)) {
+					if (!cs.code) onlyCode = false;
+					else if (own == null) own = cs;
+				}
+			}
+		}
+		return new CodeCases(own, dropped, onlyCode);
+	}
+
+	/** The spec cases of m that a call of callee uses, with the call's default spec case, if it has one, added to callee's own */
+	protected List<JmlSpecificationCase> callerCases(JmlMethodSpecs mspecs, MethodSymbol m, MethodSymbol callee,
+			/*@ nullable */ JmlSpecificationCase defaultCase) {
+		return defaultCase == null || m != callee ? mspecs.cases : mspecs.cases.append(defaultCase);
 	}
 
 	/** Whether a method can be named (per Java access rules) from the class of the method being checked */
@@ -12500,10 +12555,29 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             boolean calleeIsEffectivelySpecPure = specs.isEffectivelySpecPureMethod(calleeMethodSym) && !isVoid; // FIXME - why is !isVOid needed
             //if (calleeMethodSym.toString().contains("ok")) System.out.println("ISPURE-Z " + calleeIsPure + " " + calleeMethodSym.owner + "." + calleeMethodSym);
             boolean effectivelyPure = true;
+
+			// A code case describes only the declaring class's body. If an override might run, the case is guarded by the
+			// receiver's dynamic class; if there is no other case, a default spec case covers the overrides (#1256)
+			CodeCases codeCases = findCodeCases(calleeMethodSym, overridden);
+			boolean viaSuper = meth instanceof JCFieldAccess mfa && TreeInfo.name(mfa.selected) == names._super;
+			boolean guardCodeCases = codeCases.own != null && !runsDeclaredBody(calleeMethodSym, viaSuper, receiverType);
+			boolean needsDefault = codeCases.onlyCode && !inliningCall
+					&& (guardCodeCases || (codeCases.own == null && codeCases.dropped != null));
+			JmlSpecificationCase codeDefault = !needsDefault ? null
+					: attr.defaultSpecCase(calleeMethodSym, codeCases.own != null ? codeCases.own : codeCases.dropped);
+			if (needsDefault && esc && !calleeIsPure && !translatingJML) {
+				if (guardCodeCases) {
+					utils.warningAndAssociatedDeclaration(applySource, that, codeCases.own.source(), codeCases.own,
+							"esc.callee.code.case", calleeMethodSym);
+				} else if (hasSomeAssignable(methodDecl.sym)) {
+					reportEverythingCallee(calleeMethodSym, codeDefault, applySource, that, true);
+				}
+			}
 			{
 			var pmap = paramActuals_ = new HashMap<Object,JCExpression>();
 			if (savedParamActuals != null) pmap.putAll(savedParamActuals); // FIXME - I think we need this in the case where the current call can see out to an outer call -- but review and document the cases where this is needed
 			if (print) Utils.debugOut().println("INHERTIED PA " + paramActuals_);
+			if (codeDefault != null && !calleeIsPure) effectivelyPure = false;
 			var specsIter = new SpecCaseIterator(calleeMethodSym, false, true);
 			//if (print) System.out.println("ITERATOR HAS NEXT " + specsIter.hasNext() + " " + calleeIsPure + " " + effectivelyPure);
 			while (specsIter.hasNext()) {
@@ -13179,7 +13253,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					Map<Object, JCExpression> clauseIds = new HashMap<>();
 					JCExpression savedElseExpression = elseExpression;
 					elseExpression = treeutils.falseLit;
-					for (JmlSpecificationCase cs : calleeSpecs.cases) {
+					for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault)) {
 					    if (cs.callee_only) continue; 
                         if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) continue;
 						addStat(comment(cs, "Spec Case: " + cs, cs.sourcefile));
@@ -13203,6 +13277,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						}
 						JCExpression pre = copy(translatingJML ? savedCondition : treeutils.trueLit);
 						JCExpression prex = treeutils.trueLit;
+						if (guardCodeCases && (cs.code || cs == codeDefault)) {
+							prex = codeCaseGuard(that, calleeMethodSym, newThisExpr);
+							if (cs == codeDefault) prex = treeutils.makeNotSimp(that.pos, prex);
+						}
 						boolean noModel = false;
 						JavaFileObject prev = log.useSource(cs.source());
 						try {
@@ -13617,7 +13695,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         continue; // FIXME - not sure about this - should get a default?
 
                     currentEnv.arithmeticMode = Arithmetic.Math.instance(context).defaultArithmeticMode(parentSym, true);
-                    for (JmlSpecificationCase cs : calleeSpecs.cases) {
+                    for (JmlSpecificationCase cs : callerCases(calleeSpecs, parentSym, calleeMethodSym, codeDefault)) {
                         //System.out.println("   SPECCASE " + cs);
                         if (!doSpecificationCase(methodDecl, calleeMethodSym, parentSym, cs, true)) continue;
                         //if (translatingJML && cs.token == exceptionalBehaviorClause) continue;
@@ -13747,7 +13825,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						//System.out.println("PARAMACTUALS-A " + mpsym + " " + paramActuals);
                         currentEnv.arithmeticMode = calleeEnv.arithmeticMode = Arithmetic.Math.instance(context).defaultArithmeticMode(mpsym, true);
 
-						for (JmlSpecificationCase cs : calleeSpecs.cases) {
+						for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault)) {
 						    if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) continue;
 							//if (!utils.jmlvisible(mpsym, classDecl.sym, mpsym.owner, cs.modifiers.flags, methodDecl.mods.flags)) continue;
 							//if (translatingJML && cs.token == exceptionalBehaviorClause) continue;
@@ -14072,7 +14150,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					boolean isPure = isPure(mpsym);
 					// FIXME - we should set condition
 					calleeEnv.arithmeticMode = Arithmetic.Math.instance(context).defaultArithmeticMode(mpsym, true);
-					for (JmlSpecificationCase cs : calleeSpecs.cases) {
+					for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault)) {
 						if (print)
 							Utils.debugOut().println("APPLYHELPER-V2 " + mpsym + " " + cs);
 						if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) continue;
@@ -14380,7 +14458,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					// FIXME - we should set condition
 					// Be sure to do assignable (havoc) clauses, then invariants, and then
 					// postcondition clauses
-					for (JmlSpecificationCase cs : calleeSpecs.cases) {
+					for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault)) {
 						if (print) Utils.debugOut().println("APPLYHELPER-X3");
 						if (cs.block != null)
 							hasModelProgramBlocks = true;
@@ -28232,6 +28310,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
         addStat(comment(callLocation, "Axioms for method " + utils.qualifiedMethodSig(msym), null));
 		JCExpression combinedPre = null;
+		// The axioms hold for every receiver, so code cases need the guard unless no override exists (#1256)
+		CodeCases codeCases = findCodeCases(msym, overridden);
+		boolean guardCodeCases = codeCases.own != null && !runsDeclaredBody(msym, false, null);
 		JCExpression falses = null;
 
 		JmlMethodClause clauseToReference = null;
@@ -28410,6 +28491,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					} else {
 						pre = copy(pre);
 						pre.pos = cs.pos;
+					}
+					if (cs.code && guardCodeCases) {
+						JCExpression guard = codeCaseGuard(cs, msym, currentEnv.currentReceiver);
+						// Overrides have the default specification, if there is no other case: any call is well-defined
+						if (codeCases.onlyCode) combinedPre = treeutils.makeOrSimp(cs.pos, combinedPre == null ? treeutils.falseLit : combinedPre,
+								treeutils.makeAndSimp(cs.pos, copy(pre), treeutils.makeNotSimp(cs.pos, copy(guard))));
+						pre = treeutils.makeAndSimp(cs.pos, pre, guard);
 					}
 					boolean oldUnbound = false;
 					try {

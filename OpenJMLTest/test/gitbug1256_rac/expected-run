@@ -1,0 +1,55 @@
+OUT:
+override 2
+base ok 1
+test/gitbug1256_rac/TestJava.java:7: verify: JML postcondition is false
+        public int m(int i) { return i; }
+                   ^
+test/gitbug1256_rac/TestJava.java:6: verify: Associated declaration: test/gitbug1256_rac/TestJava.java:7:
+        //@   ensures \result == 1;
+              ^
+test/gitbug1256_rac/TestJava.java:22: verify: JML postcondition is false
+        System.out.println("base " + new Base().m(2)); // postcondition
+                                                 ^
+test/gitbug1256_rac/TestJava.java:6: verify: Associated declaration: test/gitbug1256_rac/TestJava.java:22:
+        //@   ensures \result == 1;
+              ^
+base 2
+test/gitbug1256_rac/TestJava.java:23: verify: JML precondition is false
+        System.out.println("base " + new Base().m(0)); // precondition
+                                                 ^
+test/gitbug1256_rac/TestJava.java:7: verify: Associated declaration: test/gitbug1256_rac/TestJava.java:23:
+        public int m(int i) { return i; }
+                   ^
+test/gitbug1256_rac/TestJava.java:4: verify: JML precondition is false
+        //@ public code normal_behavior
+                        ^
+base 0
+test/gitbug1256_rac/TestJava.java:7: verify: JML postcondition is false
+        public int m(int i) { return i; }
+                   ^
+test/gitbug1256_rac/TestJava.java:6: verify: Associated declaration: test/gitbug1256_rac/TestJava.java:7:
+        //@   ensures \result == 1;
+              ^
+test/gitbug1256_rac/TestJava.java:13: verify: JML postcondition is false
+        public int sup() { return super.m(3); }
+                                         ^
+test/gitbug1256_rac/TestJava.java:6: verify: Associated declaration: test/gitbug1256_rac/TestJava.java:13:
+        //@   ensures \result == 1;
+              ^
+super 3
+test/gitbug1256_rac/TestJava.java:7: verify: JML postcondition is false
+        public int m(int i) { return i; }
+                   ^
+test/gitbug1256_rac/TestJava.java:6: verify: Associated declaration: test/gitbug1256_rac/TestJava.java:7:
+        //@   ensures \result == 1;
+              ^
+test/gitbug1256_rac/TestJava.java:25: verify: JML postcondition is false
+        System.out.println("final " + new Fin().m(4)); // postcondition
+                                                 ^
+test/gitbug1256_rac/TestJava.java:6: verify: Associated declaration: test/gitbug1256_rac/TestJava.java:25:
+        //@   ensures \result == 1;
+              ^
+final 4
+END
+
+ERR:
