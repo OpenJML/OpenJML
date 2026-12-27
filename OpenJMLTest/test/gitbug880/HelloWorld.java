@@ -36,7 +36,7 @@ public class HelloWorld {
 
     //@ requires true;
     //@ ensures \result == false; // FAILS
-    //@ pure
+    //@ signals_only RuntimeException; pure // new Date(...) may throw (#1380)
     public static boolean test3() {
         Date date = new Date("025", "21", "31", "14:00:00");
         String result = getFormat(date);
@@ -48,7 +48,7 @@ public class HelloWorld {
 
     //@ requires true;
     //@ ensures \result == true;
-    //@ pure
+    //@ signals_only RuntimeException; pure // new Date(...) may throw (#1380)
     public static boolean test4() {
         Date date = new Date();
         date.year = "2025";
