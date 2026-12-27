@@ -1660,7 +1660,7 @@ public class esc1 extends EscBase {
                   public boolean binstance2;
                   /*@ non_null */ Object o;
                   //@ ghost nullable Object oo;
-                  //@ public static invariant bstatic;  // FIXME - static initialization should fail
+                  //@ public static invariant bstatic;  // static initialization fails (#1399)
                   //@ public invariant binstance;
                   //@ public initially binstance2;  // Line 10
                   //@ public constraint binstance2 == \\old(binstance2);
@@ -1700,6 +1700,8 @@ public class esc1 extends EscBase {
                 ,"/tt/TestJava.java:32: verify: The prover cannot establish an assertion (InvariantExit: /tt/TestJava.java:9:) in method TestJava",10 // nothing sets binstance true
                 ,"/tt/TestJava.java:9: verify: Associated declaration: /tt/TestJava.java:32:", 14
                 ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (NullField) in method TestJava", 26
+                ,"/tt/TestJava.java:2: verify: The prover cannot establish an assertion (StaticInvariant: /tt/TestJava.java:8:) in method <clinit>", 8
+                ,"/tt/TestJava.java:8: verify: Associated declaration: /tt/TestJava.java:2:", 21
                 );
     }
 

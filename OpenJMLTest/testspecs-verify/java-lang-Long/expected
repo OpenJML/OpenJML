@@ -2,7 +2,6 @@ Proving methods in java.lang.Long
 Proving methods in java.lang.Long.LongCache
 Completed proving methods in java.lang.Long.LongCache
 Starting proof of java.lang.Long.hashCode(long) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.lang.Long.hashCode(long) with prover !!!! - no warnings
 Starting proof of java.lang.Long.compare(long,long) with prover !!!!
@@ -12,11 +11,9 @@ Starting proof of java.lang.Long.compareUnsigned(long,long) with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.lang.Long.compareUnsigned(long,long) with prover !!!! - no warnings
 Starting proof of java.lang.Long.highestOneBit(long) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.lang.Long.highestOneBit(long) with prover !!!! - no warnings
 Starting proof of java.lang.Long.lowestOneBit(long) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.lang.Long.lowestOneBit(long) with prover !!!! - no warnings
 Starting proof of java.lang.Long.numberOfLeadingZeros(long) with prover !!!!
@@ -26,27 +23,21 @@ Starting proof of java.lang.Long.numberOfTrailingZeros(long) with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.lang.Long.numberOfTrailingZeros(long) with prover !!!! - no warnings
 Starting proof of java.lang.Long.bitCount(long) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.lang.Long.bitCount(long) with prover !!!! - no warnings
 Starting proof of java.lang.Long.rotateLeft(long,int) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.lang.Long.rotateLeft(long,int) with prover !!!! - no warnings
 Starting proof of java.lang.Long.rotateRight(long,int) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.lang.Long.rotateRight(long,int) with prover !!!! - no warnings
 Starting proof of java.lang.Long.reverse(long) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.lang.Long.reverse(long) with prover !!!! - no warnings
 Starting proof of java.lang.Long.signum(long) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.lang.Long.signum(long) with prover !!!! - no warnings
 Starting proof of java.lang.Long.reverseBytes(long) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.lang.Long.reverseBytes(long) with prover !!!! - no warnings
 Starting proof of java.lang.Long.sum(long,long) with prover !!!!

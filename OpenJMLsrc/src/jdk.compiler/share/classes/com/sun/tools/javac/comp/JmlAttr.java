@@ -2579,6 +2579,28 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         }
     }
 
+    /** The default specification of msym (cf. JmlSpecs.defaultSpecs) as a desugared spec case, located at the given case.
+     * It is for a call at which that case, a code case, might not apply (#1256). */
+    public JmlSpecificationCase defaultSpecCase(MethodSymbol msym, JmlSpecificationCase at) {
+        JavaFileObject prev = log.useSource(at.source());
+        try {
+            JmlTree.Maker maker = ((JmlTree.Maker)make).at(at.pos);
+            ListBuffer<JCExpression> thrown = new ListBuffer<>();
+            for (Type t: msym.getThrownTypes()) thrown.add(treeutils.makeType(at.pos, t));
+            thrown.add(treeutils.makeType(at.pos, syms.runtimeExceptionType));
+            JmlMethodClauseSignalsOnly sig = maker.JmlMethodClauseSignalsOnly(signalsOnlyID,
+                    SignalsOnlyClauseExtension.signalsOnlyClauseKind, thrown.toList());
+            sig.defaultClause = true;
+            JCModifiers mods = maker.Modifiers(Flags.PUBLIC);
+            JmlSpecificationCase cs = maker.JmlSpecificationCase(mods, false, behaviorClause, null, List.<JmlMethodClause>of(sig), null);
+            cs.sourcefile = at.source();
+            addDefaultClauses(null, mods, msym, specs.determinePurity(msym), cs, treeutils.trueLit);
+            return cs;
+        } finally {
+            log.useSource(prev);
+        }
+    }
+
     protected void addDefaultClauses(JmlMethodDecl decl, JCModifiers mods, MethodSymbol msym, JmlToken pure, JmlSpecificationCase cs, JCExpression nnexpr) {
 //		boolean inliningCall = mods != null && utsl.hasModifier(mods, Modifiers.INLINE);
 //		if (inliningCall) return;

@@ -1,0 +1,15 @@
+OUT:
+threw
+MID
+test/gitbug1396/A.java:32: verify: JML precondition is false
+        new A().p(-1);
+                 ^
+test/gitbug1396/A.java:24: verify: Associated declaration: test/gitbug1396/A.java:32:
+    public void p(int x) { }
+                ^
+test/gitbug1396/A.java:21: verify: JML precondition is false
+    //@ also public normal_behavior
+                    ^
+END
+
+ERR:

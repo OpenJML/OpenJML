@@ -1,0 +1,63 @@
+test/gitbug1398/TestJava.java:45: warning: --esc is not yet sound for pattern-matching switch statements and expressions
+        boolean b = (switch (o) { case String s -> s.isEmpty(); default -> false; }) || false;
+                     ^
+test/gitbug1398/TestJava.java:50: warning: --esc is not yet sound for pattern-matching switch statements and expressions
+        boolean b = (switch (o) { case Integer n when n > 0 -> true; default -> false; }) || false;
+                     ^
+test/gitbug1398/TestJava.java:55: warning: --esc is not yet sound for pattern-matching switch statements and expressions
+        boolean b = (switch (o) { case R(int x) -> x == 1; default -> false; }) || false;
+                     ^
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.E
+Starting proof of TestJava.E.E() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.E.E() with prover !!!! - no warnings
+Completed proving methods in TestJava.E
+Proving methods in TestJava.R
+Completed proving methods in TestJava.R
+Starting proof of TestJava.jmlOr(int) with prover !!!!
+test/gitbug1398/TestJava.java:8: verify: The prover cannot establish an assertion (Assert) in method jmlOr
+        //@ check (switch (i) { case 1 -> true; default -> false; }) || i == 2;  // ERROR
+            ^
+Completed proof of TestJava.jmlOr(int) with prover !!!! - with warnings
+Starting proof of TestJava.jmlAnd(int) with prover !!!!
+test/gitbug1398/TestJava.java:13: verify: The prover cannot establish an assertion (Assert) in method jmlAnd
+        //@ check (switch (i) { case 1 -> true; default -> false; }) && true; // ERROR
+            ^
+Completed proof of TestJava.jmlAnd(int) with prover !!!! - with warnings
+Starting proof of TestJava.javaOr(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.javaOr(int) with prover !!!! - no warnings
+Starting proof of TestJava.fallThrough(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.fallThrough(int) with prover !!!! - no warnings
+Starting proof of TestJava.fallThroughHeap(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.fallThroughHeap(int) with prover !!!! - no warnings
+Starting proof of TestJava.enumOr(TestJava.E) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.enumOr(TestJava.E) with prover !!!! - no warnings
+Starting proof of TestJava.patternOr(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.patternOr(Object) with prover !!!! - no warnings
+Starting proof of TestJava.guardOr(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.guardOr(Object) with prover !!!! - no warnings
+Starting proof of TestJava.recordOr(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.recordOr(Object) with prover !!!! - no warnings
+Completed proving methods in TestJava
+3 warnings
+2 verification failures

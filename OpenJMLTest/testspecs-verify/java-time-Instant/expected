@@ -9,7 +9,6 @@ Starting proof of java.time.Instant.ofEpochMilli(long) with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.time.Instant.ofEpochMilli(long) with prover !!!! - no warnings
 Starting proof of java.time.Instant.create(long,int) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Feasibility check - at return statement : OK
 Completed proof of java.time.Instant.create(long,int) with prover !!!! - no warnings
@@ -59,7 +58,6 @@ Feasibility check - at return statement : OK
 Feasibility check - at return statement : OK
 Completed proof of java.time.Instant.equals(@Nullable Object) with prover !!!! - no warnings
 Starting proof of java.time.Instant.hashCode() with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.time.Instant.hashCode() with prover !!!! - no warnings
 Completed proving methods in java.time.Instant

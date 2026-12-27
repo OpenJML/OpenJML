@@ -202,7 +202,7 @@ public class escfilesdemo extends EscBaseFiles {
     
     @Test
     public void demoInvertInjection() {
-        expectedExit = 0;
+        expectedExit = 6; // StaticInit: the static field a is never assigned (#1399)
         helpDemoFile("verifythis/InvertInjection.java","demoInvertInjection","--code-math=safe","--check-feasibility=basic");
     }
 

@@ -76,9 +76,6 @@ public class Label {
     /** Used for assert statements generated from invariants */
     /*@ non_null */ public final static Label INVARIANT = new Label("Invariant");
     
-    /** Used for assume statements generated from invariants */
-    /*@ non_null */ public final static Label INVARIANT_ASSUME = new Label("InvariantAssume");
-    
     /** Used for assume or assert statements generated from invariants */
     /*@ non_null */ public final static Label INVARIANT_ENTRANCE = new Label("InvariantEntrance");
     
@@ -124,9 +121,6 @@ public class Label {
     /** Used to assert well-definedness of \min expressions (the range is not empty) */
     /*@ non_null*/ public final static Label MIN = new Label("MinNotDefined");
     
-    /** Used for asserts generated from user-specified reachable statements */
-    /*@ non_null*/ public final static Label REACHABLE = new Label("Reachable");
-    
     /** Used for asserts generated from user-specified unreachable statements */
     /*@ non_null*/ public final static Label UNREACHABLE = new Label("Unreachable");
     
@@ -139,14 +133,14 @@ public class Label {
     /** Used for asserts generated from diverges clauses */
     /*@ non_null*/ public final static Label DIVERGES = new Label("Diverges");
     
-    /** Used for asserts generated from captures clauses */
-    /*@ non_null*/ public final static Label CAPTURES = new Label("Captures");
+    /** Used for asserts generated from captures clauses (ESC only: RAC does not check captures clauses) */
+    /*@ non_null*/ public final static Label CAPTURES = new Label("Captures", false);
     
     /** Used for asserts generated from assignable clauses */
     /*@ non_null*/ public final static Label ASSIGNABLE = new Label("Assignable");
     
-    /** Used for asserts generated from accessible clauses */
-    /*@ non_null*/ public final static Label ACCESSIBLE = new Label("Accessible");
+    /** Used for asserts generated from accessible clauses (ESC only: RAC does not check accessible clauses) */
+    /*@ non_null*/ public final static Label ACCESSIBLE = new Label("Accessible", false);
     
     /** Used for asserts generated from callable clauses */
     /*@ non_null*/ public final static Label CALLABLE = new Label("Callable");
@@ -172,8 +166,6 @@ public class Label {
     /** Used for situations in which an method argument is illegal for some reason other than a null value */
     /*@ non_null*/ public final static Label ILLEGAL_ARGUMENT = new Label("IllegalArgument");
     
-    /** Used for assume or assert statements for a cast to a NonNull type */
-    /*@ non_null*/ public final static Label NULL_CAST = new Label("NullCast");
     
     /** Used for assume or assert statements generated when checking static initialization */
     /*@ non_null*/ public final static Label STATIC_INIT = new Label("StaticInit");
@@ -200,7 +192,7 @@ public class Label {
     /*@ non_null*/ public final static Label INITIALLY = new Label("Initially");
     
     /** Used for assert statements generated to check that assume statements are feasible (ESC only) */
-    /*@ non_null*/ public final static Label FEASIBILITY_CHECK = new Label("FeasibilityCheck");
+    /*@ non_null*/ public final static Label FEASIBILITY_CHECK = new Label("FeasibilityCheck", false);
     
     /** Used for the loop invariant assertion at end of loop body. */
     /*@ non_null*/ public final static Label LOOP_INVARIANT = new Label("LoopInvariant");
@@ -220,8 +212,6 @@ public class Label {
     /** Used to designate an undefined pure expression because of a failed precondition in a called method */
     /*@ non_null*/ public final static Label UNDEFINED_PRECONDITION = new Label("UndefinedCalledMethodPrecondition");
     
-    /** Used to designate an undefined pure expression because of a failed precondition in a called method */
-    /*@ non_null*/ public final static Label UNDEFINED_NULL_PRECONDITION = new Label("UndefinedCalledMethodNullPrecondition");
     
     /** Used to designate an undefined pure expression because of a failed precondition for a lemma */
     /*@ non_null*/ public final static Label UNDEFINED_LEMMA = new Label("UndefinedLemmaPrecondition");
@@ -256,8 +246,9 @@ public class Label {
     /** Used for assert statements generated from non-null checks when unboxing */
     /*@ non_null*/ public final static Label UNDEFINED_NULL_UNBOX = new Label("UndefinedNullUnbox");
 
-    /** Used for the check that the operands of a lock-order operator (<#, <#=) are not null (#117) */
-    /*@ non_null*/ public final static Label UNDEFINED_NULL_LOCK_ORDER = new Label("UndefinedNullLockOrder");
+    /** Used for the check that the operands of a lock-order operator (<#, <#=) are not null (#117)
+     *  (ESC only: RAC does not implement lock ordering) */
+    /*@ non_null*/ public final static Label UNDEFINED_NULL_LOCK_ORDER = new Label("UndefinedNullLockOrder", false);
     
     /** Used to designate a possible exception because of a potential negative size */
     /*@ non_null*/ public final static Label POSSIBLY_NEGATIVESIZE = new Label("PossiblyNegativeSize");
@@ -304,8 +295,9 @@ public class Label {
     /** Used for checks of compatible specifications for functional interfaces */
     /*@ non_null*/ public final static Label POSSIBLY_INCOMPATIBLE_FUNCTIONAL_SPECS = new Label("PossiblyIncompatibleFunctionalSpecs");
 
-    /** Used for cases that likely indicate an internal error or unimplemented option */
-    /*@ non_null*/ public final static Label UNKNOWN = new Label("Unknown");
+    /** Used for cases that likely indicate an internal error or unimplemented option (ESC only: the fallback
+     *  label of a frame check, for a clause kind that cannot occur) */
+    /*@ non_null*/ public final static Label UNKNOWN = new Label("Unknown", false);
 
     // The following are used only for assumptions, which may be checked in RAC if --rac-check-assumptions is enabled
     
@@ -321,19 +313,19 @@ public class Label {
     // ESC only
 
     /** Used for assume statements corresponding to a new array allocation and initialization, only in ESC */
-    /*@ non_null*/ public final static Label ARRAY_INIT = new Label("ArrayInit");
+    /*@ non_null*/ public final static Label ARRAY_INIT = new Label("ArrayInit", false);
     
-    /** Used for assume or assert statements generated from axiom clauses */
-    /*@ non_null*/ public final static Label AXIOM = new Label("Axiom");
+    /** Used for assume statements generated from axiom clauses (ESC only: RAC does not implement axioms) */
+    /*@ non_null*/ public final static Label AXIOM = new Label("Axiom", false);
     
-    /** Used to mark method axioms; SMT then creates corresponding function definitions */
-    /*@ non_null*/ public final static Label METHOD_DEFINITION = new Label("MethodDefinition");
+    /** Used to mark method axioms; SMT then creates corresponding function definitions (ESC only) */
+    /*@ non_null*/ public final static Label METHOD_DEFINITION = new Label("MethodDefinition", false);
     
     /** Used for the axioms defining the predicates for \invariant_for; BasicBlocker moves them to the header (#1212) */
     /*@ non_null*/ public final static Label PREDICATE_DEFINITION = new Label("PredicateDefinition", false);
 
-    /** Used to mark assumptions related to method determinism */
-    /*@ non_null*/ public final static Label METHOD_ASSUME = new Label("MethodAssume");
+    /** Used to mark assumptions related to method determinism (ESC only) */
+    /*@ non_null*/ public final static Label METHOD_ASSUME = new Label("MethodAssume", false);
     
     /** Used for assume statements generated from uses of pure methods in specifications */ // FIXME - might be present in RAC
     /*@ non_null*/ public final static Label METHODAXIOM = new Label("MethodAxiom", false);
@@ -370,7 +362,7 @@ public class Label {
     /*@ non_null*/ public final static Label SOURCEBLOCK = new Label("SOURCEBLOCK", false);
 
     /** Used for assume statements generated to capture the switch value, in ESC only */
-    /*@ non_null*/ public final static Label SWITCH_VALUE = new Label("SwitchValue");
+    /*@ non_null*/ public final static Label SWITCH_VALUE = new Label("SwitchValue", false);
     
 
 

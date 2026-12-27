@@ -23,10 +23,10 @@ public class escbitvector extends EscBase {
         //print = true;
     }
 
-    // auto BV, with precondition
+    // mixed BV, with precondition
     @Test
     public void testBV2() {
-        addOptions("--esc-bv=auto");
+        addOptions("--esc-bv=mixed");
         helpEsc("tt.TestJava",
                 """
                 package tt;
@@ -169,7 +169,7 @@ public class escbitvector extends EscBase {
                   }
                 }
                 """
-                ,"warning: Command-line argument error: Expected 'auto', 'true' or 'false' for --esc-bv: --normal",-1
+                ,"warning: Command-line argument error: Expected 'mixed', 'true' (or 'all') or 'false' (or 'none') for --esc-bv: --normal",-1
           );
     }
 
@@ -188,14 +188,14 @@ public class escbitvector extends EscBase {
                   }
                 }
                 """
-                ,"warning: Command-line argument error: Expected 'auto', 'true' or 'false' for --esc-bv: xx",-1
+                ,"warning: Command-line argument error: Expected 'mixed', 'true' (or 'all') or 'false' (or 'none') for --esc-bv: xx",-1
          );
     }
 
     // OK option, with precondition
     @Test
     public void testBVe3() {
-        addOptions("--esc-bv=");  // Should revert to auto
+        addOptions("--esc-bv=");  // Should revert to mixed
         helpEsc("tt.TestJava",
                 """
                 package tt;
@@ -236,12 +236,12 @@ public class escbitvector extends EscBase {
           );
     }
 
-    // Simple use of explicit BV auto
+    // Simple use of explicit BV mixed
     @Test
     public void testBVauto() {
-        // This test first tries SMT translation without BV, which fails, and then it tries with, and succeeds.
+        // (i&5) has an exact Int form, so no value is a bit-vector
         expectedExit = 0;
-        addOptions("--esc-bv=auto","--method=m1");
+        addOptions("--esc-bv=mixed","--method=m1");
         helpEsc("tt.TestJava",
                 """
                 package tt;
@@ -262,8 +262,31 @@ public class escbitvector extends EscBase {
     // Simple use of explicit BV false
     @Test
     public void testBVauto2() {
-        // This test, the same code as above, only tries SMT translation without BV, which fails.
+        // This test only tries SMT translation without BV, which fails: (i&j) has no exact Int form (#1391).
         expectedExit = 1;
+        addOptions("--esc-bv=false","--method=m1");
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                 class A {
+                   //@ requires (i&j) == 1;
+                   //@ pure
+                   public static boolean mm(int i, int j) { return true; }
+                }
+                 public class TestJava {
+                  //@ requires A.mm(k, k+1);
+                  public void m1(int k) {
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:3: error: This method uses bit-vector operations and must be run with --esc-bv=mixed or true [Bit-operation BITAND]",19
+                ,optional("/tt/TestJava.java:3: error: This method uses bit-vector operations and must be run with --esc-bv=mixed or true [Bit-operation BITAND]",19)
+          );
+    }
+
+    // A bit operation with a constant operand has an exact Int form: no bit-vectors needed (#1391)
+    @Test
+    public void testBVauto2a() {
         addOptions("--esc-bv=false","--method=m1");
         helpEsc("tt.TestJava",
                 """
@@ -279,8 +302,6 @@ public class escbitvector extends EscBase {
                   }
                 }
                 """
-                ,"/tt/TestJava.java:3: error: This method uses bit-vector operations and must be run with --esc-bv=true (or auto) [Bit-operation BITAND]",19
-                ,optional("/tt/TestJava.java:3: error: This method uses bit-vector operations and must be run with --esc-bv=true (or auto) [Bit-operation BITAND]",19)
           );
     }
 
@@ -321,7 +342,7 @@ public class escbitvector extends EscBase {
                   }
                 }
                 """
-                ,"/tt/TestJava.java:4: error: This method uses bit-vector operations and must be run with --esc-bv=true (or auto) [Bit-operation BITAND]", 14
+                ,"/tt/TestJava.java:4: error: This method uses bit-vector operations and must be run with --esc-bv=mixed or true [Bit-operation BITAND]", 14
           );
     }
 
@@ -343,7 +364,7 @@ public class escbitvector extends EscBase {
                   }
                 }
                 """
-                ,"/tt/TestJava.java:4: error: This method uses bit-vector operations and must be run with --esc-bv=true (or auto) [Bit-operation BITOR]", 14
+                ,"/tt/TestJava.java:4: error: This method uses bit-vector operations and must be run with --esc-bv=mixed or true [Bit-operation BITOR]", 14
           );
     }
 
@@ -365,7 +386,7 @@ public class escbitvector extends EscBase {
 
     @Test
     public void testBVSwitch2() {
-        addOptions("--esc-bv=auto");
+        addOptions("--esc-bv=mixed");
         helpEsc("tt.TestJava",
                 """
                 package tt;
@@ -377,5 +398,31 @@ public class escbitvector extends EscBase {
                 """
           );
 
+    }
+
+    // A trigger whose value is a bit-vector is the bare term, not one coerced to Int (#1391)
+    @Test
+    public void gitbug1391_BVTrigger() throws Exception {
+        java.io.File smt = java.io.File.createTempFile("escbitvector", ".smt2");
+        smt.deleteOnExit();
+        addOptions("--esc-bv=mixed", "--method=q", "--smt=" + smt.getPath());
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  //@ requires (\\forall int i; 0 <= i < 10; (f(i) ^ k) == i : f(i));
+                  //@ requires 0 <= j < 10;
+                  //@ pure
+                  public void q(int j, int k) {
+                    //@ assert (f(j) ^ k) == j;
+                  }
+                  //@ pure
+                  public int f(int i) { return i; }
+                }
+                """
+          );
+        String text = java.nio.file.Files.readString(smt.toPath());
+        Assert.assertTrue("No trigger on f", text.contains(":pattern ((|tt_TestJava_f$"));
+        Assert.assertFalse("Coerced trigger", text.contains(":pattern ((ite"));
     }
 }

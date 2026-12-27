@@ -1,0 +1,61 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Base
+Starting proof of TestJava.Base.Base(String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Base.Base(String) with prover !!!! - no warnings
+Starting proof of TestJava.Base.msg() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Base.msg() with prover !!!! - no warnings
+Completed proving methods in TestJava.Base
+Proving methods in TestJava.Sub
+Starting proof of TestJava.Sub.Sub(String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Sub.Sub(String) with prover !!!! - no warnings
+Starting proof of TestJava.Sub.msg() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Sub.msg() with prover !!!! - no warnings
+Starting proof of TestJava.Sub.stored() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Sub.stored() with prover !!!! - no warnings
+Completed proving methods in TestJava.Sub
+Proving methods in TestJava.Inherits
+Starting proof of TestJava.Inherits.Inherits(String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inherits.Inherits(String) with prover !!!! - no warnings
+Completed proving methods in TestJava.Inherits
+Starting proof of TestJava.sub() with prover !!!!
+test/gitbug1243/TestJava.java:44: verify: The prover cannot establish an assertion (Assert) in method sub
+        //@ check s.msg() == s.stored; // ERROR
+            ^
+Completed proof of TestJava.sub() with prover !!!! - with warnings
+Starting proof of TestJava.subAsBase() with prover !!!!
+test/gitbug1243/TestJava.java:49: verify: The prover cannot establish an assertion (Assert) in method subAsBase
+        //@ check b.msg() == b.stored; // ERROR
+            ^
+Completed proof of TestJava.subAsBase() with prover !!!! - with warnings
+Starting proof of TestJava.unknown(TestJava.Base) with prover !!!!
+test/gitbug1243/TestJava.java:54: verify: The prover cannot establish an assertion (Assert) in method unknown
+        //@ check r == b.stored; // ERROR: b might be a Sub
+            ^
+Completed proof of TestJava.unknown(TestJava.Base) with prover !!!! - with warnings
+Starting proof of TestJava.exact() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.exact() with prover !!!! - no warnings
+Starting proof of TestJava.inherits() with prover !!!!
+test/gitbug1243/TestJava.java:67: verify: The prover cannot establish an assertion (Assert) in method inherits
+        //@ check r == b.stored; // ERROR: should verify
+            ^
+Completed proof of TestJava.inherits() with prover !!!! - with warnings
+Completed proving methods in TestJava
+4 verification failures

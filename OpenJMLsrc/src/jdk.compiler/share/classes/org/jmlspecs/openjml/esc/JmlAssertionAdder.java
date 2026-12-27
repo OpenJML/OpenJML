@@ -1068,12 +1068,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			isAllocSym.flags_field |= Utils.JMLINSTANCE;
 		}
 
-		// Collect all classes that are mentioned in the method, plus some other information
+		// Collect all classes that are mentioned in the method
 		ClassCollector collector = ClassCollector.collect(pclassDecl, pmethodDecl, context);
 
 		{
 			String bv = JmlOption.ESC_BV.value(context);
-			useBV = !rac && ((collector.useBV && "auto".equals(bv)) || "true".equals(bv));
+			useBV = !rac && "true".equals(bv);
 			pmethodDecl.usedBitVectors = useBV;
 			useSmtStrings = esc && !useBV && JmlOption.useSmtStrings(context);
 			pmethodDecl.usedSmtStrings = useSmtStrings;
@@ -2758,7 +2758,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			treeutils.copyEndPosition(st, translatedExpr); // Note that the position of the expression may be that of
 															// the associatedPos, not of the original assert, if there
 															// even is one
-			if ((label == Label.UNDEFINED_PRECONDITION || label == Label.UNDEFINED_NULL_PRECONDITION)
+			if ((label == Label.UNDEFINED_PRECONDITION)
 					&& callStack.size() > 1) {
 				String cat = String.join("\n", callStack);
 				cat = "Call stack\n" + cat + "\n";
@@ -5788,6 +5788,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						JCExpression preexpr = null;
 						boolean preTrue = true; // all requires clauses so far are literally true (#271)
 						boolean preFalse = false; // some requires clause is literally false (#271)
+						boolean preUnknown = false; // RAC skipped a requires clause, e.g. a model field without a representation (#1396)
 						JCExpression diverges = null;
 						JmlSource divergesPosition = scase;
 						var clauses = scase.clauses;
@@ -5951,7 +5952,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									preexpr = nextPreExpr;
 									clauseIds.put(clause, preexpr);
 								} catch (NoModelMethod e) {
-									// FIXME - what to do
+									// Only RAC skips a clause for a missing model method or representation; the case's
+									// precondition is then unknown (#1396)
+									if (rac) preUnknown = true;
 								} catch (JmlNotImplementedException e) {
 									notImplemented("requires clause containing ", e); // FIXME - needs source
 								} finally {
@@ -5978,7 +5981,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							preident = treeutils.makeIdent(scase.pos, dx.sym);
 							addStat(initialStats, dx);
 							addStat(currentStatements, treeutils.makeAssignStat(scase.pos, preident,
-									preexpr == null ? treeutils.trueLit : preexpr));
+									preUnknown ? treeutils.falseLit : preexpr == null ? treeutils.trueLit : preexpr));
 						} else {
 							JCVariableDecl dx = treeutils.makeVarDef(syms.booleanType, prename, methodDecl.sym,
 									preexpr == null ? treeutils.trueLit : preexpr);
@@ -5995,11 +5998,24 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						}
 						//System.out.println("CALLER PUT " + preident + " " + scase + " " + scase.hashCode());
 						prelist.add(scase);
+						// A case with an unknown precondition (RAC, #1396) has preident false, so its postconditions are not
+						// checked; for the combined precondition the skipped clauses count as true and only the others
+						// count, so that calls the case might permit are not reported
+						JCIdent combinedIdent = preident;
+						if (preUnknown) {
+							JCVariableDecl dk = treeutils.makeVarDef(syms.booleanType,
+									names.fromString(prename + "_known"), methodDecl.sym, treeutils.falseLit);
+							dk.pos = scase.pos;
+							combinedIdent = treeutils.makeIdent(scase.pos, dk.sym);
+							addStat(initialStats, dk);
+							addStat(currentStatements, treeutils.makeAssignStat(scase.pos, combinedIdent,
+									preexpr == null ? treeutils.trueLit : preexpr));
+						}
 						preconditions.put(scase, rac || !(preTrue || preFalse) ? preident : treeutils.makeBooleanLiteral(scase.pos, preTrue));
 						if (combinedPrecondition == null || preexpr == null) {
-							combinedPrecondition = preident;
+							combinedPrecondition = combinedIdent;
 						} else {
-							combinedPrecondition = treeutils.makeBitOr(scase.pos, combinedPrecondition, preident);
+							combinedPrecondition = treeutils.makeBitOr(scase.pos, combinedPrecondition, combinedIdent);
 						}
 						combinedPreconditionSource = scase.sourcefile;
 						elseExpression = treeutils.makeBitOr(scase.pos, elseExpression, preident);
@@ -6646,7 +6662,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             currentEnv.currentReceiver = savedThis;
             if (!isPure || isConstructor)
                 addInvariants(methodDecl, owner.type, receiver, currentStatements, true, methodDecl.sym,
-                        false, true, false, Label.INVARIANT_EXIT);
+                        false, true, false, isClinit(methodDecl) ? Label.STATIC_INVARIANT : Label.INVARIANT_EXIT); // as RAC (#1399)
             addConstraintInitiallyChecks(methodDecl, owner, receiver, currentStatements, true,
                     methodDecl.sym.isConstructor(), false, isHelper(methodDecl.sym), true, false, null);
             var bl = popBlock(methodDecl);
@@ -7519,16 +7535,26 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	/** For ESC and inference, a synthetic static initialization method of class cd (#1152): its body is the static
 	 *  field initializers and static blocks in textual order, and its specification is the class's static_initializer
-	 *  clause. Returns null if the class has nothing to check: no static block, no static_initializer clause, and no
-	 *  static initializer other than a literal constant. */
+	 *  clause. Returns null if the class has nothing to check: no static block, no static_initializer clause, no
+	 *  static invariant, no non-null static field without an initializer, and no static initializer other than a
+	 *  literal constant. */
 	protected JmlMethodDecl makeClinit(JmlClassDecl cd) {
 		if (cd.sym == null || cd.sym.isEnum()) return null; // FIXME - enum constants are initialized by constructor calls
 		JmlSpecs.TypeSpecs tspecs = specs.getAttrSpecs(cd.sym);
 		JmlTypeClauseInitializer tci = tspecs == null ? null : tspecs.staticInitializerSpec;
 		boolean hasSpec = tci != null && tci.specs != null && !tci.specs.cases.isEmpty();
 		boolean needed = hasSpec;
+		if (tspecs != null) {
+			for (JmlTypeClause t : tspecs.clauses) {
+				if (t.clauseType == invariantClause && utils.isJMLStatic(t.modifiers, cd.sym)) needed = true; // #1399
+			}
+		}
 		ListBuffer<JCStatement> stats = new ListBuffer<>();
 		for (JCTree t : cd.defs) {
+			if (t instanceof JmlVariableDecl vd && vd.sym != null && vd.init == null && utils.isJMLStatic(vd.sym)
+					&& !isModel(vd.sym) && !utils.isJavaOrJmlPrimitiveType(vd.sym.type) && specs.isNonNull(vd.sym, vd)) {
+				needed = true; // its value is null (#1399)
+			}
 			if (t instanceof JmlVariableDecl vd && vd.sym != null && vd.init != null && utils.isJMLStatic(vd.sym)
 					&& !isModel(vd.sym)) {
 				if (!(vd.init instanceof JCLiteral && vd.sym.getConstValue() != null)) needed = true;
@@ -7601,7 +7627,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (rac && racUntranslatedGhost(vd.sym)) continue; // its value is only the default (#1203)
 			if (isFinal(vd.sym) && (vd.init != null || assigned.contains(vd.sym))) continue;
 			JCExpression field = convertJML(treeutils.makeIdent(vd.pos, vd.sym));
-			addAssumeEqual(vd.pos(), Label.IMPLICIT_ASSUME, field, treeutils.makeZeroEquivalentLit(vd, vd.type));
+			// translated: for a JML type the default is a call such as \seq.empty(), whose specs give its value (#1399)
+			addAssumeEqual(vd.pos(), Label.IMPLICIT_ASSUME, field, convertJML(treeutils.makeZeroEquivalentLit(vd, vd.type)));
 		}
 	}
 
@@ -7615,7 +7642,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (isModel(vd.sym) || utils.isJavaOrJmlPrimitiveType(vd.sym.type) || !specs.isNonNull(vd.sym)) continue;
 			if (rac && racUntranslatedGhost(vd.sym)) continue; // its value is only the default (#1203)
 			JCExpression field = treeutils.makeIdent(vd.pos, vd.sym);
-			addAssert(vd.sourcefile, vd, Label.NULL_FIELD, convertJML(treeutils.makeNotNull(vd.pos, field)), null, null);
+			addAssert(vd.sourcefile, vd, Label.STATIC_INIT, convertJML(treeutils.makeNotNull(vd.pos, field)), null, null); // as RAC (#1399)
 		}
 		addSpecInitializerChecks(true);
 	}
@@ -8271,6 +8298,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JCTree.JCMemberReference mref = M.Reference(that.mode, that.name, expr, that.typeargs);
 		mref.type = that.type;
 		mref.sym = that.sym;
+		// LambdaToMethod (RAC) needs the attribution results too (#1402)
+		mref.target = that.target;
+		mref.kind = that.kind;
+		mref.varargsElement = that.varargsElement;
+		mref.refPolyKind = that.refPolyKind;
+		mref.ownerAccessible = that.ownerAccessible;
+		mref.referentType = that.referentType;
+		mref.setOverloadKind(that.getOverloadKind());
+		mref.pos = that.pos;
 		result = eresult = mref;
 	}
 
@@ -8325,7 +8361,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    currentEnv = currentEnv.pushEnvCopy();
 	    try {
 	        if (!splitExpressions) {
-                notImplemented(that,  "Switch expression in a quantified expression");
+                throw new JmlNotImplementedException(that, "a switch expression in a quantified expression"); // #1398
 	        } else {
 	            var d = newTempDecl(that, uniqueTempString("switchResult_"), that.type);
 	            addStat(d);
@@ -8762,37 +8798,45 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            boolean hasNull = _case.getLabels().stream()
 	                    .anyMatch(l -> TreeInfo.isNullCaseLabel(l));
 
-	            pushBlock();
-	            if (((JCTree)pos instanceof JCSwitch sw && sw.patternSwitch)
-	                    || ((JCTree)pos instanceof JCSwitchExpression swexpr && swexpr.patternSwitch)
-	                    || _case.labels.stream().anyMatch(l -> l instanceof JCPatternCaseLabel)) {
-	                // A case reached by falling through does not imply that the earlier cases did not match
-	                if (esc && splitExpressions && (isArrow || caseIndex == 0 || !cases.get(caseIndex-1).completesNormally)) {
-	                    assumeEarlierCasesNotMatched(cases.subList(0, caseIndex), selector);
-	                }
-	                translatePatternLabels(_case, selector);
+	            // Popped even when the case's translation throws, so that the error is not masked by a block mismatch (#1398)
+	            ListBuffer<JCStatement> outerStatements = pushBlock();
+	            JCBlock bl;
+	            try {
+	                if (((JCTree)pos instanceof JCSwitch sw && sw.patternSwitch)
+	                        || ((JCTree)pos instanceof JCSwitchExpression swexpr && swexpr.patternSwitch)
+	                        || _case.labels.stream().anyMatch(l -> l instanceof JCPatternCaseLabel)) {
+	                    // A case reached by falling through does not imply that the earlier cases did not match
+	                    if (esc && splitExpressions && (isArrow || caseIndex == 0 || !cases.get(caseIndex-1).completesNormally)) {
+	                        assumeEarlierCasesNotMatched(cases.subList(0, caseIndex), selector);
+	                    }
+	                    translatePatternLabels(_case, selector);
 //                    if (!rac) {
 //                        addAssume(pos, Label.IMPLICIT_ASSUME, treeutils.makeBinary(p, JCTree.Tag.LE, caseIndexID, treeutils.makeIntLiteral(p, caseIndex)));
 //                    }
-	            }
-	            if ((esc || infer) && caseIndex > 0 && topHeapCount > initialHeapCount) {
-	                var prev = cases.get(caseIndex-1);
-	                if (prev.caseKind == JCCase.STATEMENT && prev.completesNormally) {
-	                    // Control may fall through from the previous case, in a heap made since the switch began (#1384)
-	                    linkJoin(_case, joinPredecessors(initialHeapState, initialHeapCount, topHeapCount));
 	                }
+	                if ((esc || infer) && caseIndex > 0 && topHeapCount > initialHeapCount) {
+	                    var prev = cases.get(caseIndex-1);
+	                    if (prev.caseKind == JCCase.STATEMENT && prev.completesNormally) {
+	                        // Control may fall through from the previous case, in a heap made since the switch began (#1384)
+	                        linkJoin(_case, joinPredecessors(initialHeapState, initialHeapCount, topHeapCount));
+	                    }
+	                }
+	                boolean prevArrow = currentEnv.inArrowCase;
+	                currentEnv.inArrowCase = isArrow;
+	                try {
+	                    addFeasibilityCheck(_case, currentStatements, Strings.feas_switch, "after case condition");
+	                    convert(_case.stats); // This might change 'continuation'
+	                } finally {
+	                    currentEnv.inArrowCase = prevArrow;
+	                }
+	                if (!rac && isArrow && continuation == Continuation.CONTINUE && !((JCTree)pos instanceof JCSwitchExpression)) {
+	                    // The case becomes a statement case: it must not fall through into the next (#1384).
+	                    // (A switch expression's arrow cases end in a yield, which adds a break)
+	                    addStat(M.at(_case).Break(null));
+	                }
+	            } finally {
+	                bl = popBlock(_case, outerStatements);
 	            }
-	            boolean prevArrow = currentEnv.inArrowCase;
-	            currentEnv.inArrowCase = isArrow;
-	            addFeasibilityCheck(_case, currentStatements, Strings.feas_switch, "after case condition");
-	            convert(_case.stats); // This might change 'continuation'
-                currentEnv.inArrowCase = prevArrow;
-	            if (!rac && isArrow && continuation == Continuation.CONTINUE && !((JCTree)pos instanceof JCSwitchExpression)) {
-	                // The case becomes a statement case: it must not fall through into the next (#1384).
-	                // (A switch expression's arrow cases end in a yield, which adds a break)
-	                addStat(M.at(_case).Break(null));
-	            }
-	            JCBlock bl = popBlock(_case);
 //                System.out.println("CASE " + isArrow + " " + _case.completesNormally + " " + bl);
 	            // Have to be careful about blocks:
 	            // If the case statements are not a block, we cannot convert them into a block because
@@ -9613,8 +9657,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	                result = eresult = treeutils.makeIdent(that.pos, vdecl.sym);
 	            }
 	        }
-	    } catch (JmlNotImplementedException e) {
-	        throw e; // reported and skipped by the enclosing clause (#1214)
+	    } catch (JmlNotImplementedException | NoModelMethod e) {
+	        throw e; // reported and skipped by the enclosing clause (#1214, #1395)
 	    } catch (Throwable e) {
 	        utils.warning(that,"jml.message","Unexpected exception in visitConditional: " +  that + " : " + that.type);
 	        Utils.conditionalPrintStack(e);
@@ -11573,8 +11617,63 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** Call-stack notes, keyed by assertion variable: assertion names are reused across methods */
 	Map<Symbol, String> callStacks = new HashMap<>();
 
-	public boolean checkCodeModifier(MethodSymbol calleeMethodSym, MethodSymbol mpsym, JmlSpecificationCase cs) {
-		return !(mpsym != calleeMethodSym && cs.code);
+	/** Whether a call of callee certainly runs callee's own body, whatever the receiver's dynamic type (#1256).
+	 * receiverType is the receiver's static type, or null if not known. */
+	protected boolean runsDeclaredBody(MethodSymbol callee, boolean viaSuper, /*@ nullable */ Type receiverType) {
+		if (viaSuper || callee.isConstructor() || utils.isJMLStatic(callee)) return true;
+		if ((callee.flags() & (Flags.PRIVATE | Flags.FINAL)) != 0) return true;
+		if ((callee.owner.flags() & Flags.FINAL) != 0 || callee.owner.isAnonymous()) return true;
+		if (receiverType == null) return false;
+		Type t = types.skipTypeVars(receiverType, false);
+		// Arrays do not override Object's methods
+		return t.hasTag(TypeTag.ARRAY) || (t.tsym.flags() & Flags.FINAL) != 0;
+	}
+
+	/** The condition under which callee's code cases are used when an override might run (#1256): the receiver's dynamic
+	 * class is exactly the class that declares callee. The receiver is already translated, and so is the result. */
+	protected JCExpression codeCaseGuard(DiagnosticPosition pos, MethodSymbol callee, /*@ nullable */ JCExpression receiver) {
+		if (receiver == null) return treeutils.falseLit;
+		int p = pos.getPreferredPosition();
+		JCExpression ctype = treeutils.makeType(p, types.erasure(callee.owner.type));
+		if (rac) {
+			// The class literal must be accessible in the instrumented code
+			var env = Enter.instance(context).getEnv(classDecl.sym);
+			if (env != null && !Resolve.instance(context).isAccessible(env, (TypeSymbol)callee.owner)) return treeutils.falseLit;
+			JCExpression eq = treeutils.makeEqObject(p, methodCallgetClass(copy(receiver)), treeutils.makeDotClass(p, types.erasure(callee.owner.type)));
+			return treeutils.makeAnd(p, treeutils.makeNotNull(p, copy(receiver)), eq);
+		}
+		JCExpression dynamicClass = treeutils.makeJmlMethodInvocation(pos, erasureKind, syms.classType,
+				treeutils.makeTypeof(copy(receiver)));
+		return treeutils.makeEqObject(p, dynamicClass, treeutils.makeJavaTypelc(ctype));
+	}
+
+	/** The code cases a call of callee has to consider: some of callee's own (own), or only those of methods it
+	 * overrides, which it does not inherit (dropped); onlyCode is true if no other spec case applies to the call. */
+	protected record CodeCases(/*@ nullable */ JmlSpecificationCase own, /*@ nullable */ JmlSpecificationCase dropped, boolean onlyCode) {}
+
+	protected CodeCases findCodeCases(MethodSymbol callee, java.util.List<Pair<MethodSymbol, Type>> overridden) {
+		JmlSpecificationCase own = null, dropped = null;
+		boolean onlyCode = true;
+		for (var pair : overridden) {
+			JmlMethodSpecs s = specs.getDenestedSpecs(pair.first);
+			if (s == null) continue;
+			for (JmlSpecificationCase cs : s.cases) {
+				if (cs.callee_only) continue;
+				if (cs.code && pair.first != callee) {
+					if (dropped == null) dropped = cs;
+				} else if (doSpecificationCase(methodDecl, callee, pair.first, cs, true)) {
+					if (!cs.code) onlyCode = false;
+					else if (own == null) own = cs;
+				}
+			}
+		}
+		return new CodeCases(own, dropped, onlyCode);
+	}
+
+	/** The spec cases of m that a call of callee uses, with the call's default spec case, if it has one, added to callee's own */
+	protected List<JmlSpecificationCase> callerCases(JmlMethodSpecs mspecs, MethodSymbol m, MethodSymbol callee,
+			/*@ nullable */ JmlSpecificationCase defaultCase) {
+		return defaultCase == null || m != callee ? mspecs.cases : mspecs.cases.append(defaultCase);
 	}
 
 	/** Whether a method can be named (per Java access rules) from the class of the method being checked */
@@ -12505,10 +12604,29 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             boolean calleeIsEffectivelySpecPure = specs.isEffectivelySpecPureMethod(calleeMethodSym) && !isVoid; // FIXME - why is !isVOid needed
             //if (calleeMethodSym.toString().contains("ok")) System.out.println("ISPURE-Z " + calleeIsPure + " " + calleeMethodSym.owner + "." + calleeMethodSym);
             boolean effectivelyPure = true;
+
+			// A code case describes only the declaring class's body. If an override might run, the case is guarded by the
+			// receiver's dynamic class; if there is no other case, a default spec case covers the overrides (#1256)
+			CodeCases codeCases = findCodeCases(calleeMethodSym, overridden);
+			boolean viaSuper = meth instanceof JCFieldAccess mfa && TreeInfo.name(mfa.selected) == names._super;
+			boolean guardCodeCases = codeCases.own != null && !runsDeclaredBody(calleeMethodSym, viaSuper, receiverType);
+			boolean needsDefault = codeCases.onlyCode && !inliningCall
+					&& (guardCodeCases || (codeCases.own == null && codeCases.dropped != null));
+			JmlSpecificationCase codeDefault = !needsDefault ? null
+					: attr.defaultSpecCase(calleeMethodSym, codeCases.own != null ? codeCases.own : codeCases.dropped);
+			if (needsDefault && esc && !calleeIsPure && !translatingJML) {
+				if (guardCodeCases) {
+					utils.warningAndAssociatedDeclaration(applySource, that, codeCases.own.source(), codeCases.own,
+							"esc.callee.code.case", calleeMethodSym);
+				} else if (hasSomeAssignable(methodDecl.sym)) {
+					reportEverythingCallee(calleeMethodSym, codeDefault, applySource, that, true);
+				}
+			}
 			{
 			var pmap = paramActuals_ = new HashMap<Object,JCExpression>();
 			if (savedParamActuals != null) pmap.putAll(savedParamActuals); // FIXME - I think we need this in the case where the current call can see out to an outer call -- but review and document the cases where this is needed
 			if (print) Utils.debugOut().println("INHERTIED PA " + paramActuals_);
+			if (codeDefault != null && !calleeIsPure) effectivelyPure = false;
 			var specsIter = new SpecCaseIterator(calleeMethodSym, false, true);
 			//if (print) System.out.println("ITERATOR HAS NEXT " + specsIter.hasNext() + " " + calleeIsPure + " " + effectivelyPure);
 			while (specsIter.hasNext()) {
@@ -13190,7 +13308,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					Map<Object, JCExpression> clauseIds = new HashMap<>();
 					JCExpression savedElseExpression = elseExpression;
 					elseExpression = treeutils.falseLit;
-					for (JmlSpecificationCase cs : calleeSpecs.cases) {
+					for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault)) {
 					    if (cs.callee_only) continue; 
                         if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) {
                         	if (translatingJML && esc && isVisibleSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) anyThrowingSpecCases = true;
@@ -13217,6 +13335,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						}
 						JCExpression pre = copy(translatingJML ? savedCondition : treeutils.trueLit);
 						JCExpression prex = treeutils.trueLit;
+						if (guardCodeCases && (cs.code || cs == codeDefault)) {
+							prex = codeCaseGuard(that, calleeMethodSym, newThisExpr);
+							if (cs == codeDefault) prex = treeutils.makeNotSimp(that.pos, prex);
+						}
 						boolean noModel = false;
 						JavaFileObject prev = log.useSource(cs.source());
 						try {
@@ -13410,7 +13532,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										prex = nextPreExpr;
 										clauseIds.put(clause, nextPreExpr);
 									} catch (NoModelMethod ex) {
-										// FIXME - what to do
+										// The case's precondition is unknown: the handler below does not check the case
+										// and skips the combined precondition check (#1396)
+										throw ex;
 									} catch (JmlNotImplementedException ex) {
 										notImplemented("requires clause containing ", ex); // FIXME - needs source
 									} finally {
@@ -13634,7 +13758,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         continue; // FIXME - not sure about this - should get a default?
 
                     currentEnv.arithmeticMode = Arithmetic.Math.instance(context).defaultArithmeticMode(parentSym, true);
-                    for (JmlSpecificationCase cs : calleeSpecs.cases) {
+                    for (JmlSpecificationCase cs : callerCases(calleeSpecs, parentSym, calleeMethodSym, codeDefault)) {
                         //System.out.println("   SPECCASE " + cs);
                         if (!doSpecificationCase(methodDecl, calleeMethodSym, parentSym, cs, true)) continue;
                         //if (translatingJML && cs.token == exceptionalBehaviorClause) continue;
@@ -13764,7 +13888,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						//System.out.println("PARAMACTUALS-A " + mpsym + " " + paramActuals);
                         currentEnv.arithmeticMode = calleeEnv.arithmeticMode = Arithmetic.Math.instance(context).defaultArithmeticMode(mpsym, true);
 
-						for (JmlSpecificationCase cs : calleeSpecs.cases) {
+						for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault)) {
 						    if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) continue;
 							//if (!utils.jmlvisible(mpsym, classDecl.sym, mpsym.owner, cs.modifiers.flags, methodDecl.mods.flags)) continue;
 							//if (translatingJML && cs.token == exceptionalBehaviorClause) continue;
@@ -14089,7 +14213,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					boolean isPure = isPure(mpsym);
 					// FIXME - we should set condition
 					calleeEnv.arithmeticMode = Arithmetic.Math.instance(context).defaultArithmeticMode(mpsym, true);
-					for (JmlSpecificationCase cs : calleeSpecs.cases) {
+					for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault)) {
 						if (print)
 							Utils.debugOut().println("APPLYHELPER-V2 " + mpsym + " " + cs);
 						if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) continue;
@@ -14397,7 +14521,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					// FIXME - we should set condition
 					// Be sure to do assignable (havoc) clauses, then invariants, and then
 					// postcondition clauses
-					for (JmlSpecificationCase cs : calleeSpecs.cases) {
+					for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault)) {
 						if (print) Utils.debugOut().println("APPLYHELPER-X3");
 						if (cs.block != null)
 							hasModelProgramBlocks = true;
@@ -16094,6 +16218,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		// other problems, what about for MemberReferences?
 //	    if (true) {
 	        //System.out.println("AIC " + annotatedNewtype + " " + expr.type + " " + types.isSameType(annotatedNewtype, expr.type) + " " + expr);
+	        if (annotatedNewtype == null || expr.type == null) {
+	            // A translation step lost attribution, e.g. a tree copy (#1398)
+	            String msg = "No type for " + (annotatedNewtype == null ? "the target of an implicit conversion of " : "") + expr;
+	            utils.error(pos, "jml.internal", msg);
+	            throw new RuntimeException(msg);
+	        }
 	        if (esc && !translatingJML) checkElementNullity(pos, nullityType, expr);
 	        if (types.isSameType(annotatedNewtype, expr.type)) return expr;
 	        return addConversion(pos, annotatedNewtype, expr, false, esc || splitExpressions); // FIXME -- need to add in RAC checks as expressions
@@ -28256,6 +28386,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
         addStat(comment(callLocation, "Axioms for method " + utils.qualifiedMethodSig(msym), null));
 		JCExpression combinedPre = null;
+		// The axioms hold for every receiver, so code cases need the guard unless no override exists (#1256)
+		CodeCases codeCases = findCodeCases(msym, overridden);
+		boolean guardCodeCases = codeCases.own != null && !runsDeclaredBody(msym, false, null);
 		JCExpression falses = null;
 
 		JmlMethodClause clauseToReference = null;
@@ -28436,6 +28569,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					} else {
 						pre = copy(pre);
 						pre.pos = cs.pos;
+					}
+					if (cs.code && guardCodeCases) {
+						JCExpression guard = codeCaseGuard(cs, msym, currentEnv.currentReceiver);
+						// Overrides have the default specification, if there is no other case: any call is well-defined
+						if (codeCases.onlyCode) combinedPre = treeutils.makeOrSimp(cs.pos, combinedPre == null ? treeutils.falseLit : combinedPre,
+								treeutils.makeAndSimp(cs.pos, copy(pre), treeutils.makeNotSimp(cs.pos, copy(guard))));
+						pre = treeutils.makeAndSimp(cs.pos, pre, guard);
 					}
 					boolean oldUnbound = false;
 					try {

@@ -702,6 +702,18 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A code case is not used for a call that might run an override (#1243)
+    @Test
+    public void gitbug1243() {
+        helpEscSimple();
+    }
+
+    // Code cases at super calls, final methods and classes, calls on this, frames, and as the only spec case (#1256, #1243)
+    @Test
+    public void gitbug1256_calls() {
+        helpEscSimple();
+    }
+
     // A constructor's writes to objects other than the one it constructs are frame-checked (#1236)
     @Test
     public void gitbug1236() {
@@ -1067,6 +1079,36 @@ public class escfiles3 extends EscBaseFiles {
     // A reference read from an array element is null or already allocated (#1409)
     @Test
     public void gitbug1409() {
+        helpEscSimple();
+    }
+
+    // Bitwise operations with a constant operand have exact Int forms and need no bit-vectors (#1391)
+    @Test
+    public void gitbug1391() {
+        helpEscSimple();
+    }
+
+    // --esc-bv=mixed: only values joined to a bitwise operation with no exact Int form are bit-vectors (#1391)
+    @Test
+    public void gitbug1391mixed() {
+        helpEscSimple("--esc-bv=mixed");
+    }
+
+    // A bit operation reached only through a callee's spec, with String literals (#1388, #1391)
+    @Test
+    public void gitbug1391late() {
+        helpEscSimple();
+    }
+
+    // A switch expression as an operand of && or || (#1398)
+    @Test
+    public void gitbug1398() {
+        helpEscSimple();
+    }
+
+    // A switch expression in a quantified expression is not implemented (#1398)
+    @Test
+    public void gitbug1398quant() {
         helpEscSimple();
     }
 }
