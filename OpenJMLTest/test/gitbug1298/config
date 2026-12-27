@@ -1,1 +1,1 @@
-ARGS+=" --exclude=castsToFloating,shifts "
+ARGS+=" --exclude=shifts "

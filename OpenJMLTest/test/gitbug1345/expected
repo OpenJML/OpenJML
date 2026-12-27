@@ -1,0 +1,55 @@
+Proving methods in A
+Starting proof of A.A() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.A() with prover !!!! - no warnings
+Starting proof of A.real() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.real() with prover !!!! - no warnings
+Starting proof of A.bigint() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.bigint() with prover !!!! - no warnings
+Starting proof of A.zero() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.zero() with prover !!!! - no warnings
+Starting proof of A.rounded() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.rounded() with prover !!!! - no warnings
+Starting proof of A.range(\real) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.range(\real) with prover !!!! - no warnings
+Starting proof of A.roundTrip(double,float) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.roundTrip(double,float) with prover !!!! - no warnings
+Starting proof of A.integral(int,long) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.integral(int,long) with prover !!!! - no warnings
+Starting proof of A.badReal() with prover !!!!
+test/gitbug1345/A.java:43: verify: The prover cannot establish an assertion (Assert) in method badReal
+        //@ check (double)rr == 3.5; // ERROR
+            ^
+Completed proof of A.badReal() with prover !!!! - with warnings
+Starting proof of A.badBigint() with prover !!!!
+test/gitbug1345/A.java:48: verify: The prover cannot establish an assertion (Assert) in method badBigint
+        //@ check (float)g == 4.0f; // ERROR
+            ^
+Completed proof of A.badBigint() with prover !!!! - with warnings
+Starting proof of A.badZero() with prover !!!!
+test/gitbug1345/A.java:54: verify: The prover cannot establish an assertion (Assert) in method badZero
+        //@ check 1 / (double)rr < 0; // ERROR
+            ^
+Completed proof of A.badZero() with prover !!!! - with warnings
+Starting proof of A.badStrict(\real,\real) with prover !!!!
+test/gitbug1345/A.java:59: verify: The prover cannot establish an assertion (Assert) in method badStrict
+    //@ model public static void badStrict(\real x, \real y) { check (double)x < (double)y; } // ERROR
+                                                               ^
+Completed proof of A.badStrict(\real,\real) with prover !!!! - with warnings
+Completed proving methods in A
+4 verification failures
