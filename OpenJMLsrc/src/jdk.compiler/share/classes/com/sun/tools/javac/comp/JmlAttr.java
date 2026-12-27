@@ -2623,11 +2623,9 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         }
         ListBuffer<JmlMethodClause> newClauseList = new ListBuffer<>();
         if (!hasAssignableClause && cs.block == null) {
-            JmlMethodClause defaultClause;
-            if (utils.hasModifier(mods,Modifiers.INLINE)) {
-                // If inlined, do not add any clauses
-                defaultClause = null;
-            } else if (pure != null || constructorDefault.equals("pure")) {
+            // An inline method has default clauses too, for verifying the method itself; calls that inline it ignore them (#1404)
+            JmlMethodClauseStoreRef defaultClause;
+            if (pure != null || (msym.isConstructor() && constructorDefault.equals("pure"))) {
                 if (msym.isConstructor()) {
                     // FIXME - or should this just be \nothing
                     JCIdent t = jmlMaker.Ident(names._this);
@@ -2646,27 +2644,19 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 defaultClause = jmlMaker.at(cs.pos).JmlMethodClauseStoreRef(assignableID, assignableClauseKind,
                         List.<JCExpression>of(kw));
             }
-            if (defaultClause != null) {
-                defaultClause.sourcefile = log.currentSourceFile();
-                newClauseList.add(defaultClause);
-            }
+            defaultClause.defaultClause = true;
+            defaultClause.sourcefile = log.currentSourceFile();
+            newClauseList.add(defaultClause);
         }
         if (!hasAccessibleClause) {
-            JmlMethodClause defaultClause;
             jmlMaker.at(cs.pos);
-            if (utils.findModifier(mods,Modifiers.INLINE) != null) {
-                // If inlined, do not add any clauses
-                defaultClause = null;
-            } else {
-                // A no_state method reads only final locations, which need no reads entry (#1300)
-                var kind = pure != null && pure.jmlclausekind == NO_STATE ? nothingKind : everythingKind;
-                defaultClause = jmlMaker.JmlMethodClauseStoreRef(accessibleID, accessibleClauseKind,
-                        List.<JCExpression>of(jmlMaker.JmlSingleton(kind).setType(JmlPrimitiveTypes.locsetTypeKind.getType(context))));
-            }
-            if (defaultClause != null) {
-                defaultClause.sourcefile = log.currentSourceFile();
-                newClauseList.add(defaultClause);
-            }
+            // A no_state method reads only final locations, which need no reads entry (#1300)
+            var kind = pure != null && pure.jmlclausekind == NO_STATE ? nothingKind : everythingKind;
+            JmlMethodClauseStoreRef defaultClause = jmlMaker.JmlMethodClauseStoreRef(accessibleID, accessibleClauseKind,
+                    List.<JCExpression>of(jmlMaker.JmlSingleton(kind).setType(JmlPrimitiveTypes.locsetTypeKind.getType(context))));
+            defaultClause.defaultClause = true;
+            defaultClause.sourcefile = log.currentSourceFile();
+            newClauseList.add(defaultClause);
         }
         // FIXME - add this in later
 //        if (!hasSignalsOnlyClause) {

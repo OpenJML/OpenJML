@@ -2877,6 +2877,9 @@ public class JmlTree {
         
         /** The 'list' converted to a (converted) locset expression */
         public JCExpression locset;
+
+        /** Whether the clause is a default added by desugaring, rather than written in the specification */
+        public boolean defaultClause = false;
         
         /** The constructor for the AST node - but use the factory to get new nodes, not this */
         protected JmlMethodClauseStoreRef(int pos, String keyword, IJmlClauseKind clauseType, List<JCExpression> list) {

@@ -2481,8 +2481,11 @@ public class JmlTreeUtils {
         return r;
     }
     
-    public JCExpression makeLocsetNothing(DiagnosticPosition pos){
-        return makeLocsetUnion(pos, List.<JCExpression>nil());
+    public JmlStoreRef makeLocsetNothing(DiagnosticPosition pos){
+        JCExpression e = makeLocsetUnion(pos, List.<JCExpression>nil());
+        var r = factory.at(e.pos).JmlStoreRef(false, null, e, null, null, null, null);
+        r.type = JmlPrimitiveTypes.locsetTypeKind.getType(context);
+        return r;
     }
     
      

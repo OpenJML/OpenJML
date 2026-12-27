@@ -1,0 +1,55 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.local(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.local(int) with prover !!!! - no warnings
+Starting proof of TestJava.branches(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.branches(int) with prover !!!! - no warnings
+Starting proof of TestJava.formal(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.formal(int) with prover !!!! - no warnings
+Starting proof of TestJava.loop() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.loop() with prover !!!! - no warnings
+Starting proof of TestJava.fresh() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.fresh() with prover !!!! - no warnings
+Starting proof of TestJava.writesField() with prover !!!!
+test/gitbug1404/TestJava.java:47: verify: The prover cannot establish an assertion (Assignable: test/gitbug1404/TestJava.java:45:) in method writesField: f
+        f = 1; // ERROR
+          ^
+test/gitbug1404/TestJava.java:45: verify: Associated declaration: test/gitbug1404/TestJava.java:47:
+    //@ pure inline
+        ^
+Completed proof of TestJava.writesField() with prover !!!! - with warnings
+Starting proof of TestJava.setf(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setf(int) with prover !!!! - no warnings
+Starting proof of TestJava.callsLocal() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callsLocal() with prover !!!! - no warnings
+Starting proof of TestJava.callsSetf() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callsSetf() with prover !!!! - no warnings
+Starting proof of TestJava.callsSetfBad() with prover !!!!
+test/gitbug1404/TestJava.java:53: verify: The prover cannot establish an assertion (Assignable: test/gitbug1404/TestJava.java:73:) in method callsSetfBad: f
+        f = x;
+          ^
+test/gitbug1404/TestJava.java:73: verify: Associated declaration: test/gitbug1404/TestJava.java:53:
+    //@ assignable g;
+        ^
+Completed proof of TestJava.callsSetfBad() with prover !!!! - with warnings
+Completed proving methods in TestJava
+4 verification failures
