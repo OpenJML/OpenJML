@@ -1,0 +1,100 @@
+Proving methods in M
+Starting proof of M.M() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.M() with prover !!!! - no warnings
+Proving methods in M.Localized
+Starting proof of M.Localized.Localized(String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.Localized.Localized(String) with prover !!!! - no warnings
+Starting proof of M.Localized.getLocalizedMessage() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.Localized.getLocalizedMessage() with prover !!!! - no warnings
+Completed proving methods in M.Localized
+Proving methods in M.CallsSuper
+Starting proof of M.CallsSuper.CallsSuper() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.CallsSuper.CallsSuper() with prover !!!! - no warnings
+Starting proof of M.CallsSuper.getLocalizedMessage() with prover !!!!
+test/gitbug1392d/M.java:34: verify: The prover cannot establish an assertion (Assert) in method getLocalizedMessage
+            //@ check false; // ERROR - the specs are consistent
+                ^
+Completed proof of M.CallsSuper.getLocalizedMessage() with prover !!!! - with warnings
+Completed proving methods in M.CallsSuper
+Starting proof of M.models(Throwable) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.models(Throwable) with prover !!!! - no warnings
+Starting proof of M.localizedTwice(Throwable) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.localizedTwice(Throwable) with prover !!!! - no warnings
+Starting proof of M.wrong_same(Throwable) with prover !!!!
+test/gitbug1392d/M.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_same
+        //@ check s.chars == l.chars; // ERROR - getLocalizedMessage may be overridden
+            ^
+Completed proof of M.wrong_same(Throwable) with prover !!!! - with warnings
+Starting proof of M.differ() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.differ() with prover !!!! - no warnings
+Starting proof of M.wrong_differ() with prover !!!!
+test/gitbug1392d/M.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_differ
+        //@ check false; // ERROR - the specs are consistent
+            ^
+Completed proof of M.wrong_differ() with prover !!!! - with warnings
+Starting proof of M.exact() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.exact() with prover !!!! - no warnings
+Starting proof of M.exactToString() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.exactToString() with prover !!!! - no warnings
+Starting proof of M.wrong_exact() with prover !!!!
+test/gitbug1392d/M.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_exact
+        //@ check false; // ERROR - the specs are consistent
+            ^
+Completed proof of M.wrong_exact() with prover !!!! - with warnings
+Proving methods in M.Computed
+Starting proof of M.Computed.Computed() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : infeasible
+test/gitbug1392d/M.java:108: verify: There is no feasible path to program point at program exit in method M.Computed.Computed()
+        public Computed() {}
+                           ^
+Completed proof of M.Computed.Computed() with prover !!!! - INFEASIBLE
+Starting proof of M.Computed.getMessage() with prover !!!!
+test/gitbug1392d/M.java:114: verify: The prover cannot establish an assertion (Assert) in method getMessage
+            //@ check false; // ERROR - the specs are consistent
+                ^
+Completed proof of M.Computed.getMessage() with prover !!!! - with warnings
+Completed proving methods in M.Computed
+Starting proof of M.sameObject(@Nullable String,@Nullable Throwable) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.sameObject(@Nullable String,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of M.subclass(@Nullable String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.subclass(@Nullable String) with prover !!!! - no warnings
+Starting proof of M.subclassSame(@Nullable String) with prover !!!!
+test/gitbug1392d/M.java:142: verify: The prover cannot establish an assertion (Assert) in method subclassSame
+        //@ check s == m; // ERROR - FIXME: true, but code cases are used only for receivers of exactly the declaring class (#1243)
+            ^
+Completed proof of M.subclassSame(@Nullable String) with prover !!!! - with warnings
+Starting proof of M.wrong_sameObject(Throwable) with prover !!!!
+test/gitbug1392d/M.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_sameObject
+        //@ check s == t.detailMessage; // ERROR - getMessage may be overridden
+            ^
+Completed proof of M.wrong_sameObject(Throwable) with prover !!!! - with warnings
+Starting proof of M.wrong_consistent(String,Throwable) with prover !!!!
+test/gitbug1392d/M.java:156: verify: The prover cannot establish an assertion (Assert) in method wrong_consistent
+        //@ check false; // ERROR - the specs are consistent
+            ^
+Completed proof of M.wrong_consistent(String,Throwable) with prover !!!! - with warnings
+Completed proving methods in M
+9 verification failures

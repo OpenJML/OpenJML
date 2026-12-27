@@ -1,62 +1,62 @@
 OUT:
-testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:76: verify: JML assertion is false
-        /*@ nullable */ String msg9 = e0.getMessage(); //@ check msg9 != null;
-                                                           ^
-testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:77: verify: JML assertion is false
+testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:92: verify: JML assertion is false
+        //@ check msg9 != null;
+            ^
+testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:97: verify: JML assertion is false
         //@ check e0.getCause() != null;
-            ^
-testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:80: verify: JML assertion is false
-        //@ check !(!thrown & e0.getCause() == c2);
-            ^
-testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:87: verify: JML assertion is false
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
-                                                            ^
-testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:88: verify: JML assertion is false
-        //@ check e0.getCause() != null;
-            ^
-testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:91: verify: JML assertion is false
-        //@ check !(!thrown & e0.getCause() == c2);
-            ^
-testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:93: verify: JML assertion is false
-        /*@ nullable */ String msg11 = e1.getMessage(); //@ check msg11 != null;
-                                                            ^
-testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:94: verify: JML assertion is false
-        //@ check e1.getCause() != null;
-            ^
-testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:101: verify: JML assertion is false
-        /*@ nullable */ String msg12 = e0.getMessage(); //@ check !msg12.equals("m");
-                                                            ^
-testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:102: verify: JML assertion is false
-        //@ check e0.getCause() != c;
             ^
 testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:105: verify: JML assertion is false
-        //@ check !(thrown & e0.getCause() == c);
+        //@ check !(!thrown & e0.getCause() == c2);
             ^
-testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:107: verify: JML assertion is false
-        /*@ nullable */ String msg13 = e1.getMessage(); //@ check msg13 != null;
-                                                            ^
-testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:108: verify: JML assertion is false
-        //@ check e1.getCause() != c;
-            ^
-testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:110: verify: JML assertion is false
-        /*@ nullable */ String msg14 = e2.getMessage(); //@ check !msg14.equals("m");
-                                                            ^
 testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:111: verify: JML assertion is false
-        //@ check e2.getCause() != null;
+        //@ check !msg10.equals("m");
             ^
-testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:118: verify: JML assertion is false
-        /*@ nullable */ String msg15 = e0.getMessage(); //@ check msg15 == null;
-                                                            ^
-testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:119: verify: JML assertion is false
-        //@ check e0.getCause() != c;
-            ^
-testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:122: verify: JML assertion is false
-        //@ check !(thrown & e0.getCause() == c);
+testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:116: verify: JML assertion is false
+        //@ check e0.getCause() != null;
             ^
 testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:124: verify: JML assertion is false
-        /*@ nullable */ String msg16 = e1.getMessage(); //@ check msg16 != null;
-                                                            ^
-testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:125: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:134: verify: JML assertion is false
+        //@ check msg11 != null;
+            ^
+testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:143: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:150: verify: JML assertion is false
+        //@ check !msg12.equals("m");
+            ^
+testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:156: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:165: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:176: verify: JML assertion is false
+        //@ check msg13 != null;
+            ^
+testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:186: verify: JML assertion is false
+        //@ check e1.getCause() != c;
+            ^
+testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:197: verify: JML assertion is false
+        //@ check !msg14.equals("m");
+            ^
+testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:207: verify: JML assertion is false
+        //@ check e2.getCause() != null;
+            ^
+testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:214: verify: JML assertion is false
+        //@ check msg15 == null;
+            ^
+testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:220: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:229: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:240: verify: JML assertion is false
+        //@ check msg16 != null;
+            ^
+testspecs/other/java-security-GeneralSecurityException/TestGeneralSecurityException.java:250: verify: JML assertion is false
         //@ check e1.getCause() != null;
             ^
 DONE
