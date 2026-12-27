@@ -702,6 +702,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A code case is not used for a call that might run an override (#1243)
+    @Test
+    public void gitbug1243() {
+        helpEscSimple();
+    }
+
     // Code cases at super calls, final methods and classes, calls on this, frames, and as the only spec case (#1256, #1243)
     @Test
     public void gitbug1256_calls() {
