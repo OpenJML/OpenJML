@@ -1095,8 +1095,14 @@ public class JmlTreeCopier extends TreeCopier<Void> implements JmlTreeVisitor<JC
     }
 
     public JCTree visitSwitch(SwitchTree node, Void p) {
-        JCTree t = super.visitSwitch(node,p).setType(((JCTree)node).type);
-        ((JmlSwitchStatement)t).split = ((JmlSwitchStatement)node).split;
+        var that = (JmlSwitchStatement)node;
+        var t = (JmlSwitchStatement)super.visitSwitch(node,p).setType(that.type);
+        t.split = that.split;
+        t.endpos = that.endpos;
+        t.hasUnconditionalPattern = that.hasUnconditionalPattern;
+        t.isExhaustive = that.isExhaustive;
+        t.patternSwitch = that.patternSwitch;
+        t.wasEnumSelector = that.wasEnumSelector;
         return t;
     }
 
