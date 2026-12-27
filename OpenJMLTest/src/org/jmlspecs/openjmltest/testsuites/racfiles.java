@@ -943,4 +943,25 @@ public class racfiles extends RacBase {
     public void gitbug1387() {
         helpRac("test/gitbug1387/A.java", "test/gitbug1387", "A");
     }
+
+    @Test
+    public void gitbug1395() {
+        // A requires clause whose right-hand part of &&, || or ?: reads a model field without a representation is
+        // skipped as a whole, with no compiler abort or bogus precondition report (#1395)
+        // p.L is a binary class: compiled here with plain javac; its specs are in specs/p/L.jml
+        String bin = setupOutdir() + "-bin";
+        int ex = javax.tools.ToolProvider.getSystemJavaCompiler().run(null, null, null,
+                "-d", bin, "test/gitbug1395/bin-src/p/L.java");
+        if (ex != 0) fail("javac failed on bin-src/p/L.java");
+        rac = new String[]{jdk, "-ea", "-classpath", outdir + z + bin, null};
+        helpRac("test/gitbug1395/q", "test/gitbug1395", "q.V",
+                "-cp", bin, "--specs-path", "test/gitbug1395/specs");
+    }
+
+    // A specification case whose requires clause is skipped (model field without a representation) is not checked;
+    // its other requires clauses still count for the method's precondition (#1396)
+    @Test
+    public void gitbug1396() {
+        helpRac("test/gitbug1396/A.java", "test/gitbug1396", "A");
+    }
 }

@@ -1,0 +1,23 @@
+package p;
+
+// Issue #1395: _m has no represents clause, so RAC skips each requires clause below, whose right-hand part reads it
+public class L {
+    //@ public model nullable String _m;
+    //@ public static model pure helper boolean f(nullable String s);
+
+    //@ public normal_behavior
+    //@   requires _m != null && f(_m);
+    public void m();
+
+    //@ public normal_behavior
+    //@   requires _m == null || f(_m);
+    public void n();
+
+    //@ public normal_behavior
+    //@   requires _m != null ? f(_m) : true;
+    public void k();
+
+    //@ public normal_behavior
+    //@ pure
+    public L();
+}
