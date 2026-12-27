@@ -11954,6 +11954,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				treeutils.makeIntLiteral(pos, counter));
 	}
 
+	/** Assumes that a reference is null or already allocated, as is true of any reference that is read from the heap
+	 * or given an arbitrary value (#1392, #1408, #1409). Objects allocated later are then known to be different. */
+	protected void assumeAllocated(DiagnosticPosition pos, JCExpression expr) {
+		addAssume(pos, Label.IMPLICIT_ASSUME, treeutils.makeOr(pos.getPreferredPosition(),
+				treeutils.makeEqNull(pos.getPreferredPosition(), copy(expr)), allocCounterLE(pos, copy(expr), allocCounter)));
+	}
+
 	// expr.alloc == counter (that is, expr was allocated in the state corresponding
 	// to counter)
 	protected JCExpression allocCounterEQ(DiagnosticPosition pos, JCExpression expr, int counter) {
@@ -19644,6 +19651,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		                e1 = treeutils.makeNotNull(save, save);
 		                addAssume(that, Label.IMPLICIT_ASSUME, e1);
 		            }
+		            // As in visitSelect: only for a value read by Java code in the current state
+		            if (splitExpressions && !convertingAssignable && !translatingJML && !translatingLHS
+		                    && currentEnv.stateLabel == null && save instanceof JCIdent) {
+		                assumeAllocated(that, save);
+		            }
 				}
 			}
 			if (!translatingJML) {
@@ -20034,9 +20046,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (esc && var && splitExpressions && !convertingAssignable && !translatingJML && !translatingLHS
 					&& currentEnv.stateLabel == null && eee instanceof JCIdent && s instanceof VarSymbol
 					&& !utils.isJavaOrJmlPrimitiveType(s.type) && !isDataGroup(s.type)) {
-				// A reference read from the heap is null or already allocated (#1392)
-				addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeOr(that.pos,
-						treeutils.makeEqNull(that.pos, copy(eee)), allocCounterLE(that, copy(eee), allocCounter)));
+				assumeAllocated(that, eee);
 			}
 		}
 		treeutils.copyEndPosition(result, that);
@@ -25927,6 +25937,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             for (var sr: lst) {
                 JCExpression pred = typeAssumption(sr);
                 if (pred != null) addAssume(sr, Label.IMPLICIT_ASSUME, pred);
+                // allocCounter was advanced above, so this includes objects allocated by whatever the havoc stands for,
+                // such as earlier iterations of a loop
+                if (esc && isSingleReference(sr)) assumeAllocated(sr, sr);
             }
             result = stat; // I don't think this matters
             //System.out.println("HAVOC HELPER - Z " + stat);
@@ -26063,6 +26076,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return noStars(a.indexed);
     }
     
+    /** True for a store-ref that is one variable, field or array element holding a Java reference */
+    protected boolean isSingleReference(JCExpression sr) {
+        if (sr.type == null || !sr.type.isReference() || utils.isJavaOrJmlPrimitiveType(sr.type) || isDataGroup(sr.type)) return false;
+        if (sr instanceof JCIdent id) return id.sym instanceof VarSymbol;
+        if (sr instanceof JCFieldAccess fa) return fa.name != null && fa.sym instanceof VarSymbol;
+        return sr instanceof JCArrayAccess && noStars(sr);
+    }
+
     public JCExpression typeAssumption(JCExpression sr) {
         // FIXME - won't work for anything with wild-cards; also not all types here, nor explicit invariants like nullity
         if (sr.type == null) return null; // e.g. t.* has a null type

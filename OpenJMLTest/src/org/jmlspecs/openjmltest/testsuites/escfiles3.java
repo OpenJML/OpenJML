@@ -1057,4 +1057,16 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1263() {
         helpEscSimple();
     }
+
+    // A reference local assigned in a loop, or given a value by havoc, is null or allocated by then (#1408)
+    @Test
+    public void gitbug1408() {
+        helpEscSimple();
+    }
+
+    // A reference read from an array element is null or already allocated (#1409)
+    @Test
+    public void gitbug1409() {
+        helpEscSimple();
+    }
 }
