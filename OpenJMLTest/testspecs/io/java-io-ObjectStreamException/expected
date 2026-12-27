@@ -13,40 +13,50 @@ Starting proof of TestObjectStreamException.Sub.Sub(@Nullable Throwable) with pr
 Feasibility check - at implicit return : OK
 Completed proof of TestObjectStreamException.Sub.Sub(@Nullable Throwable) with prover !!!! - no warnings
 Completed proving methods in TestObjectStreamException.Sub
-Proving methods in TestObjectStreamException.WrongSub
-Starting proof of TestObjectStreamException.WrongSub.WrongSub(@Nullable String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:48: verify: The prover cannot establish an assertion (Assert) in method WrongSub
+Proving methods in TestObjectStreamException.WrongSub_1
+Starting proof of TestObjectStreamException.WrongSub_1.WrongSub_1(@Nullable String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:48: verify: The prover cannot establish an assertion (Assert) in method WrongSub_1
+            //@ check !(message == null ? msg5 == null : message.equals(msg5));
+                ^
+Completed proof of TestObjectStreamException.WrongSub_1.WrongSub_1(@Nullable String) with prover !!!! - with warnings
+Starting proof of TestObjectStreamException.WrongSub_1.WrongSub_1(@Nullable String,@Nullable Throwable) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:54: verify: The prover cannot establish an assertion (Assert) in method WrongSub_1
+            //@ check !(message == null ? msg6 == null : message.equals(msg6));
+                ^
+Completed proof of TestObjectStreamException.WrongSub_1.WrongSub_1(@Nullable String,@Nullable Throwable) with prover !!!! - with warnings
+Starting proof of TestObjectStreamException.WrongSub_1.WrongSub_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:60: verify: The prover cannot establish an assertion (Assert) in method WrongSub_1
+            //@ check msg7 != null;
+                ^
+Completed proof of TestObjectStreamException.WrongSub_1.WrongSub_1() with prover !!!! - with warnings
+Starting proof of TestObjectStreamException.WrongSub_1.WrongSub_1(@Nullable Throwable) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:66: verify: The prover cannot establish an assertion (Assert) in method WrongSub_1
+            //@ check !((msg8 == null) == (cause == null));
+                ^
+Completed proof of TestObjectStreamException.WrongSub_1.WrongSub_1(@Nullable Throwable) with prover !!!! - with warnings
+Completed proving methods in TestObjectStreamException.WrongSub_1
+Proving methods in TestObjectStreamException.WrongSub_2
+Starting proof of TestObjectStreamException.WrongSub_2.WrongSub_2(@Nullable String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:73: verify: The prover cannot establish an assertion (Assert) in method WrongSub_2
             //@ check this.getCause() != null;
                 ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:47: verify: The prover cannot establish an assertion (Assert) in method WrongSub
-            /*@ nullable */ String msg5 = this.getMessage(); //@ check !(message == null ? msg5 == null : message.equals(msg5));
-                                                                 ^
-Completed proof of TestObjectStreamException.WrongSub.WrongSub(@Nullable String) with prover !!!! - with warnings
-Starting proof of TestObjectStreamException.WrongSub.WrongSub(@Nullable String,@Nullable Throwable) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:53: verify: The prover cannot establish an assertion (Assert) in method WrongSub
-            /*@ nullable */ String msg6 = this.getMessage(); //@ check !(message == null ? msg6 == null : message.equals(msg6));
-                                                                 ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:54: verify: The prover cannot establish an assertion (Assert) in method WrongSub
+Completed proof of TestObjectStreamException.WrongSub_2.WrongSub_2(@Nullable String) with prover !!!! - with warnings
+Starting proof of TestObjectStreamException.WrongSub_2.WrongSub_2(@Nullable String,@Nullable Throwable) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:78: verify: The prover cannot establish an assertion (Assert) in method WrongSub_2
             //@ check this.getCause() != cause;
                 ^
-Completed proof of TestObjectStreamException.WrongSub.WrongSub(@Nullable String,@Nullable Throwable) with prover !!!! - with warnings
-Starting proof of TestObjectStreamException.WrongSub.WrongSub() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:60: verify: The prover cannot establish an assertion (Assert) in method WrongSub
+Completed proof of TestObjectStreamException.WrongSub_2.WrongSub_2(@Nullable String,@Nullable Throwable) with prover !!!! - with warnings
+Starting proof of TestObjectStreamException.WrongSub_2.WrongSub_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:83: verify: The prover cannot establish an assertion (Assert) in method WrongSub_2
             //@ check this.getCause() != null;
                 ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:59: verify: The prover cannot establish an assertion (Assert) in method WrongSub
-            /*@ nullable */ String msg7 = this.getMessage(); //@ check msg7 != null;
-                                                                 ^
-Completed proof of TestObjectStreamException.WrongSub.WrongSub() with prover !!!! - with warnings
-Starting proof of TestObjectStreamException.WrongSub.WrongSub(@Nullable Throwable) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:65: verify: The prover cannot establish an assertion (Assert) in method WrongSub
-            /*@ nullable */ String msg8 = this.getMessage(); //@ check !((msg8 == null) == (cause == null));
-                                                                 ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:66: verify: The prover cannot establish an assertion (Assert) in method WrongSub
+Completed proof of TestObjectStreamException.WrongSub_2.WrongSub_2() with prover !!!! - with warnings
+Starting proof of TestObjectStreamException.WrongSub_2.WrongSub_2(@Nullable Throwable) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:88: verify: The prover cannot establish an assertion (Assert) in method WrongSub_2
             //@ check this.getCause() != cause;
                 ^
-Completed proof of TestObjectStreamException.WrongSub.WrongSub(@Nullable Throwable) with prover !!!! - with warnings
-Completed proving methods in TestObjectStreamException.WrongSub
+Completed proof of TestObjectStreamException.WrongSub_2.WrongSub_2(@Nullable Throwable) with prover !!!! - with warnings
+Completed proving methods in TestObjectStreamException.WrongSub_2
 Starting proof of TestObjectStreamException.sub_String() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestObjectStreamException.sub_String() with prover !!!! - no warnings

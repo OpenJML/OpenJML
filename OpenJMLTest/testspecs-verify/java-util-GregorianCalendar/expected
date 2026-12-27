@@ -1,0 +1,17 @@
+Proving methods in java.util.GregorianCalendar
+Starting proof of java.util.GregorianCalendar.getGregorianChange() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.GregorianCalendar.getGregorianChange() with prover !!!! - no warnings
+Starting proof of java.util.GregorianCalendar.getCalendarType() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.GregorianCalendar.getCalendarType() with prover !!!! - no warnings
+Starting proof of java.util.GregorianCalendar.equals(@Nullable Object) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.GregorianCalendar.equals(@Nullable Object) with prover !!!! - no warnings
+Starting proof of java.util.GregorianCalendar.roll(int,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.GregorianCalendar.roll(int,boolean) with prover !!!! - no warnings
+Starting proof of java.util.GregorianCalendar.isWeekDateSupported() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.GregorianCalendar.isWeekDateSupported() with prover !!!! - no warnings
+Completed proving methods in java.util.GregorianCalendar

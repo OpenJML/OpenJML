@@ -2,37 +2,55 @@ Proving methods in TestEnumConstantNotPresentException
 Starting proof of TestEnumConstantNotPresentException.construct_Class_String() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestEnumConstantNotPresentException.construct_Class_String() with prover !!!! - no warnings
-Starting proof of TestEnumConstantNotPresentException.wrong_construct_Class_String() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String
-        //@ check e0.constantName() != "X";
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String
+Starting proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String_1
         //@ check e0.enumType() != t;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String
+Completed proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_1() with prover !!!! - with warnings
+Starting proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String_2
+        //@ check e0.constantName() != "X";
+            ^
+Completed proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_2() with prover !!!! - with warnings
+Starting proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String_3
+        //@ check msg3 == null;
+            ^
+Completed proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_3() with prover !!!! - with warnings
+Starting proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String_4
         //@ check e0.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String
-        /*@ nullable */ String msg3 = e0.getMessage(); //@ check msg3 == null;
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String
+Completed proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_4() with prover !!!! - with warnings
+Starting proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String_5
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String
+Completed proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_5() with prover !!!! - with warnings
+Starting proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String_6
         //@ check e1.enumType() != t;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String
+Completed proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_6() with prover !!!! - with warnings
+Starting proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_7() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String_7
         //@ check e1.constantName() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String
+Completed proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_7() with prover !!!! - with warnings
+Starting proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_8() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String_8
+        //@ check msg4 == null;
+            ^
+Completed proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_8() with prover !!!! - with warnings
+Starting proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_9() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String_9
         //@ check e1.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String
-        /*@ nullable */ String msg4 = e1.getMessage(); //@ check msg4 == null;
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String
+Completed proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_9() with prover !!!! - with warnings
+Starting proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_10() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-EnumConstantNotPresentException/TestEnumConstantNotPresentException.java:134: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Class_String_10
         //@ check !thrown;
             ^
-Completed proof of TestEnumConstantNotPresentException.wrong_construct_Class_String() with prover !!!! - with warnings
+Completed proof of TestEnumConstantNotPresentException.wrong_construct_Class_String_10() with prover !!!! - with warnings
 Completed proving methods in TestEnumConstantNotPresentException
 10 verification failures

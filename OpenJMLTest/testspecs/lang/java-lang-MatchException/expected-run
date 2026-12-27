@@ -1,23 +1,23 @@
 OUT:
-testspecs/lang/java-lang-MatchException/TestMatchException.java:32: verify: JML assertion is false
-        /*@ nullable */ String msg4 = e0.getMessage(); //@ check !msg4.equals("m");
-                                                           ^
-testspecs/lang/java-lang-MatchException/TestMatchException.java:33: verify: JML assertion is false
+testspecs/lang/java-lang-MatchException/TestMatchException.java:38: verify: JML assertion is false
+        //@ check !msg4.equals("m");
+            ^
+testspecs/lang/java-lang-MatchException/TestMatchException.java:44: verify: JML assertion is false
         //@ check e0.getCause() != c;
             ^
-testspecs/lang/java-lang-MatchException/TestMatchException.java:36: verify: JML assertion is false
+testspecs/lang/java-lang-MatchException/TestMatchException.java:53: verify: JML assertion is false
         //@ check !(thrown & e0.getCause() == c);
             ^
-testspecs/lang/java-lang-MatchException/TestMatchException.java:38: verify: JML assertion is false
-        /*@ nullable */ String msg5 = e1.getMessage(); //@ check msg5 != null;
-                                                           ^
-testspecs/lang/java-lang-MatchException/TestMatchException.java:39: verify: JML assertion is false
+testspecs/lang/java-lang-MatchException/TestMatchException.java:64: verify: JML assertion is false
+        //@ check msg5 != null;
+            ^
+testspecs/lang/java-lang-MatchException/TestMatchException.java:74: verify: JML assertion is false
         //@ check e1.getCause() != c;
             ^
-testspecs/lang/java-lang-MatchException/TestMatchException.java:41: verify: JML assertion is false
-        /*@ nullable */ String msg6 = e2.getMessage(); //@ check !msg6.equals("m");
-                                                           ^
-testspecs/lang/java-lang-MatchException/TestMatchException.java:42: verify: JML assertion is false
+testspecs/lang/java-lang-MatchException/TestMatchException.java:85: verify: JML assertion is false
+        //@ check !msg6.equals("m");
+            ^
+testspecs/lang/java-lang-MatchException/TestMatchException.java:95: verify: JML assertion is false
         //@ check e2.getCause() != null;
             ^
 DONE

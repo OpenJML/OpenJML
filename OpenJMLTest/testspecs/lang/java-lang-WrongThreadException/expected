@@ -11,73 +11,105 @@ Completed proof of TestWrongThreadException.construct_String_Throwable() with pr
 Starting proof of TestWrongThreadException.construct_Throwable() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestWrongThreadException.construct_Throwable() with prover !!!! - no warnings
-Starting proof of TestWrongThreadException.wrong_construct_noargs() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+Starting proof of TestWrongThreadException.wrong_construct_noargs_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_1
+        //@ check msg9 != null;
+            ^
+Completed proof of TestWrongThreadException.wrong_construct_noargs_1() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_noargs_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_2
         //@ check e0.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
-        /*@ nullable */ String msg9 = e0.getMessage(); //@ check msg9 != null;
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+Completed proof of TestWrongThreadException.wrong_construct_noargs_2() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_noargs_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_3
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-Completed proof of TestWrongThreadException.wrong_construct_noargs() with prover !!!! - with warnings
-Starting proof of TestWrongThreadException.wrong_construct_String() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestWrongThreadException.wrong_construct_noargs_3() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_String_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_1
+        //@ check !msg10.equals("m");
+            ^
+Completed proof of TestWrongThreadException.wrong_construct_String_1() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_String_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_2
         //@ check e0.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
-                                                            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestWrongThreadException.wrong_construct_String_2() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_String_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_3
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg11 = e1.getMessage(); //@ check msg11 != null;
-                                                            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestWrongThreadException.wrong_construct_String_3() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_String_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_4
+        //@ check msg11 != null;
+            ^
+Completed proof of TestWrongThreadException.wrong_construct_String_4() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_String_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_5
         //@ check e1.getCause() != null;
             ^
-Completed proof of TestWrongThreadException.wrong_construct_String() with prover !!!! - with warnings
-Starting proof of TestWrongThreadException.wrong_construct_String_Throwable() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+Completed proof of TestWrongThreadException.wrong_construct_String_5() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_String_Throwable_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_1
+        //@ check !msg12.equals("m");
+            ^
+Completed proof of TestWrongThreadException.wrong_construct_String_Throwable_1() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_String_Throwable_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_2
         //@ check e0.getCause() != c;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        /*@ nullable */ String msg12 = e0.getMessage(); //@ check !msg12.equals("m");
-                                                            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+Completed proof of TestWrongThreadException.wrong_construct_String_Throwable_2() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_String_Throwable_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_3
         //@ check !(thrown & e0.getCause() == c);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:106: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+Completed proof of TestWrongThreadException.wrong_construct_String_Throwable_3() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_String_Throwable_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:174: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_4
+        //@ check msg13 != null;
+            ^
+Completed proof of TestWrongThreadException.wrong_construct_String_Throwable_4() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_String_Throwable_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:184: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_5
         //@ check e1.getCause() != c;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        /*@ nullable */ String msg13 = e1.getMessage(); //@ check msg13 != null;
-                                                            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        /*@ nullable */ String msg14 = e2.getMessage(); //@ check !msg14.equals("m");
-                                                            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+Completed proof of TestWrongThreadException.wrong_construct_String_Throwable_5() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_String_Throwable_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:195: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_6
+        //@ check !msg14.equals("m");
+            ^
+Completed proof of TestWrongThreadException.wrong_construct_String_Throwable_6() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_String_Throwable_7() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:205: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_7
         //@ check e2.getCause() != null;
             ^
-Completed proof of TestWrongThreadException.wrong_construct_String_Throwable() with prover !!!! - with warnings
-Starting proof of TestWrongThreadException.wrong_construct_Throwable() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        /*@ nullable */ String msg15 = e0.getMessage(); //@ check msg15 == null;
-                                                            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+Completed proof of TestWrongThreadException.wrong_construct_String_Throwable_7() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_Throwable_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:212: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_1
+        //@ check msg15 == null;
+            ^
+Completed proof of TestWrongThreadException.wrong_construct_Throwable_1() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_Throwable_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:218: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_2
         //@ check e0.getCause() != c;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+Completed proof of TestWrongThreadException.wrong_construct_Throwable_2() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_Throwable_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:227: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_3
         //@ check !(thrown & e0.getCause() == c);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        /*@ nullable */ String msg16 = e1.getMessage(); //@ check msg16 != null;
-                                                            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+Completed proof of TestWrongThreadException.wrong_construct_Throwable_3() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_Throwable_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:238: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_4
+        //@ check msg16 != null;
+            ^
+Completed proof of TestWrongThreadException.wrong_construct_Throwable_4() with prover !!!! - with warnings
+Starting proof of TestWrongThreadException.wrong_construct_Throwable_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-WrongThreadException/TestWrongThreadException.java:248: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_5
         //@ check e1.getCause() != null;
             ^
-Completed proof of TestWrongThreadException.wrong_construct_Throwable() with prover !!!! - with warnings
+Completed proof of TestWrongThreadException.wrong_construct_Throwable_5() with prover !!!! - with warnings
 Completed proving methods in TestWrongThreadException
 20 verification failures
