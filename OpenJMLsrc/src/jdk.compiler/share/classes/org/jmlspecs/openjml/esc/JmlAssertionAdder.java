@@ -15644,7 +15644,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //						continue;
 
 					if (cs.block != null && !localVariables.isEmpty()) {
-						utils.warning(cs.block.pos, "jml.message",
+						utils.warning(cs.source(), cs.block.pos, "jml.message",
 								"Cannot use functions with model methods within quantified expressions");
 						break;
 					}
@@ -23555,6 +23555,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		switch (tag) {
 		case ARRAY:
 		case CLASS:
+		case TYPEVAR:
             arg = convertExpr(arg);
             checkNARG(arg);
 			eresult = methodCallgetClass(arg);

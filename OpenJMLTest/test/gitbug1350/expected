@@ -1,17 +1,17 @@
-$SPECS/java/util/Arrays.jml:331: warning: Cannot use functions with model methods within quantified expressions
-      @   ensures \forall int i; fromIndex <= i < toIndex; 
+$SPECS/java/lang/Float.jml:383: warning: Cannot use functions with model methods within quantified expressions
+      @    { return Float.valueOf(f1).compareTo(Float.valueOf(f2)); }
            ^
-$SPECS/java/util/Arrays.jml:331: warning: Cannot use functions with model methods within quantified expressions
-      @   ensures \forall int i; fromIndex <= i < toIndex; 
+$SPECS/java/lang/Float.jml:383: warning: Cannot use functions with model methods within quantified expressions
+      @    { return Float.valueOf(f1).compareTo(Float.valueOf(f2)); }
            ^
-$SPECS/java/util/Arrays.jml:331: warning: Cannot use functions with model methods within quantified expressions
-      @   ensures \forall int i; fromIndex <= i < toIndex; 
+$SPECS/java/lang/Float.jml:383: warning: Cannot use functions with model methods within quantified expressions
+      @    { return Float.valueOf(f1).compareTo(Float.valueOf(f2)); }
            ^
-$SPECS/java/util/Arrays.jml:331: warning: Cannot use functions with model methods within quantified expressions
-      @   ensures \forall int i; fromIndex <= i < toIndex; 
+$SPECS/java/lang/Float.jml:383: warning: Cannot use functions with model methods within quantified expressions
+      @    { return Float.valueOf(f1).compareTo(Float.valueOf(f2)); }
            ^
-$SPECS/java/util/Arrays.jml:331: warning: Cannot use functions with model methods within quantified expressions
-      @   ensures \forall int i; fromIndex <= i < toIndex; 
+$SPECS/java/lang/Float.jml:383: warning: Cannot use functions with model methods within quantified expressions
+      @    { return Float.valueOf(f1).compareTo(Float.valueOf(f2)); }
            ^
 Proving methods in TestJava
 Starting proof of TestJava.TestJava() with prover !!!!

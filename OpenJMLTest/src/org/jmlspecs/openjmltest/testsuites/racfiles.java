@@ -590,6 +590,12 @@ public class racfiles extends RacBase {
     }
 
     @Test
+    public void gitbug1350rac_objects() {
+        // Sorting objects, and \typeof of an expression whose type is a type variable (#1350)
+        helpCompileRun("A");
+    }
+
+    @Test
     public void gitbug1380rac() {
         // A pure method may not throw unless its signals_only says so (#1380)
         helpCompileRun("P");
