@@ -10,8 +10,18 @@ public class TestExecutionException {
         construct_Throwable();
         wrong_sub_noargs();
         wrong_sub_String();
-        wrong_construct_String_Throwable();
-        wrong_construct_Throwable();
+        wrong_construct_String_Throwable_1();
+        wrong_construct_String_Throwable_2();
+        wrong_construct_String_Throwable_3();
+        wrong_construct_String_Throwable_4();
+        wrong_construct_String_Throwable_5();
+        wrong_construct_String_Throwable_6();
+        wrong_construct_String_Throwable_7();
+        wrong_construct_Throwable_1();
+        wrong_construct_Throwable_2();
+        wrong_construct_Throwable_3();
+        wrong_construct_Throwable_4();
+        wrong_construct_Throwable_5();
         System.out.println("DONE");
     }
 
@@ -29,16 +39,28 @@ public class TestExecutionException {
         }
     }
 
-    static class WrongSub extends ExecutionException {
-        WrongSub() {
+    static class WrongSub_1 extends ExecutionException {
+        WrongSub_1() {
             super();
-            /*@ nullable */ String msg3 = this.getMessage(); //@ check msg3 != null;
+            /*@ nullable */ String msg3 = this.getMessage();
+            //@ check msg3 != null;
+        }
+
+        WrongSub_1(/*@ nullable */ String message) {
+            super(message);
+            /*@ nullable */ String msg4 = this.getMessage();
+            //@ check !(message == null ? msg4 == null : message.equals(msg4));
+        }
+    }
+
+    static class WrongSub_2 extends ExecutionException {
+        WrongSub_2() {
+            super();
             //@ check this.getCause() != null;
         }
 
-        WrongSub(/*@ nullable */ String message) {
+        WrongSub_2(/*@ nullable */ String message) {
             super(message);
-            /*@ nullable */ String msg4 = this.getMessage(); //@ check !(message == null ? msg4 == null : message.equals(msg4));
             //@ check this.getCause() != null;
         }
     }
@@ -85,43 +107,121 @@ public class TestExecutionException {
     }
 
     public static void wrong_sub_noargs() {
-        new WrongSub();
+        new WrongSub_1();
+        new WrongSub_2();
     }
 
     public static void wrong_sub_String() {
-        new WrongSub("m");
-        new WrongSub((String) null);
+        new WrongSub_1("m");
+        new WrongSub_2("m");
+        new WrongSub_1((String) null);
+        new WrongSub_2((String) null);
     }
 
-    public static void wrong_construct_String_Throwable() {
+    public static void wrong_construct_String_Throwable_1() {
+        Throwable c = new RuntimeException();
+        ExecutionException e0 = new ExecutionException("m", c);
+        /*@ nullable */ String msg10 = e0.getMessage();
+        //@ check !msg10.equals("m");
+    }
+
+    public static void wrong_construct_String_Throwable_2() {
+        Throwable c = new RuntimeException();
+        ExecutionException e0 = new ExecutionException("m", c);
+        //@ check e0.getCause() != c;
+    }
+
+    public static void wrong_construct_String_Throwable_3() {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         ExecutionException e0 = new ExecutionException("m", c);
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
-        //@ check e0.getCause() != c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(thrown & e0.getCause() == c);
-        ExecutionException e1 = new ExecutionException((String) null, c);
-        /*@ nullable */ String msg11 = e1.getMessage(); //@ check msg11 != null;
-        //@ check e1.getCause() != c;
-        ExecutionException e2 = new ExecutionException("m", (Throwable) null);
-        /*@ nullable */ String msg12 = e2.getMessage(); //@ check !msg12.equals("m");
-        //@ check e2.getCause() != null;
-        Exception s = e0;
     }
 
-    public static void wrong_construct_Throwable() {
+    public static void wrong_construct_String_Throwable_4() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        ExecutionException e0 = new ExecutionException("m", c);
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        ExecutionException e1 = new ExecutionException((String) null, c);
+        /*@ nullable */ String msg11 = e1.getMessage();
+        //@ check msg11 != null;
+    }
+
+    public static void wrong_construct_String_Throwable_5() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        ExecutionException e0 = new ExecutionException("m", c);
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        ExecutionException e1 = new ExecutionException((String) null, c);
+        //@ check e1.getCause() != c;
+    }
+
+    public static void wrong_construct_String_Throwable_6() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        ExecutionException e0 = new ExecutionException("m", c);
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        ExecutionException e2 = new ExecutionException("m", (Throwable) null);
+        /*@ nullable */ String msg12 = e2.getMessage();
+        //@ check !msg12.equals("m");
+    }
+
+    public static void wrong_construct_String_Throwable_7() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        ExecutionException e0 = new ExecutionException("m", c);
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        ExecutionException e2 = new ExecutionException("m", (Throwable) null);
+        //@ check e2.getCause() != null;
+    }
+
+    public static void wrong_construct_Throwable_1() {
+        Throwable c = new RuntimeException();
+        ExecutionException e0 = new ExecutionException(c);
+        /*@ nullable */ String msg13 = e0.getMessage();
+        //@ check msg13 == null;
+    }
+
+    public static void wrong_construct_Throwable_2() {
+        Throwable c = new RuntimeException();
+        ExecutionException e0 = new ExecutionException(c);
+        //@ check e0.getCause() != c;
+    }
+
+    public static void wrong_construct_Throwable_3() {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         ExecutionException e0 = new ExecutionException(c);
-        /*@ nullable */ String msg13 = e0.getMessage(); //@ check msg13 == null;
-        //@ check e0.getCause() != c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(thrown & e0.getCause() == c);
+    }
+
+    public static void wrong_construct_Throwable_4() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        ExecutionException e0 = new ExecutionException(c);
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         ExecutionException e1 = new ExecutionException((Throwable) null);
-        /*@ nullable */ String msg14 = e1.getMessage(); //@ check msg14 != null;
+        /*@ nullable */ String msg14 = e1.getMessage();
+        //@ check msg14 != null;
+    }
+
+    public static void wrong_construct_Throwable_5() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        ExecutionException e0 = new ExecutionException(c);
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        ExecutionException e1 = new ExecutionException((Throwable) null);
         //@ check e1.getCause() != null;
     }
 }

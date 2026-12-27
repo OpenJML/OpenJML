@@ -5,33 +5,45 @@ Completed proof of TestShortBufferException.construct_noargs() with prover !!!! 
 Starting proof of TestShortBufferException.construct_String() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestShortBufferException.construct_String() with prover !!!! - no warnings
-Starting proof of TestShortBufferException.wrong_construct_noargs() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+Starting proof of TestShortBufferException.wrong_construct_noargs_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_1
+        //@ check msg4 != null;
+            ^
+Completed proof of TestShortBufferException.wrong_construct_noargs_1() with prover !!!! - with warnings
+Starting proof of TestShortBufferException.wrong_construct_noargs_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_2
         //@ check e0.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
-        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 != null;
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+Completed proof of TestShortBufferException.wrong_construct_noargs_2() with prover !!!! - with warnings
+Starting proof of TestShortBufferException.wrong_construct_noargs_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_3
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-Completed proof of TestShortBufferException.wrong_construct_noargs() with prover !!!! - with warnings
-Starting proof of TestShortBufferException.wrong_construct_String() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestShortBufferException.wrong_construct_noargs_3() with prover !!!! - with warnings
+Starting proof of TestShortBufferException.wrong_construct_String_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_1
+        //@ check !msg5.equals("m");
+            ^
+Completed proof of TestShortBufferException.wrong_construct_String_1() with prover !!!! - with warnings
+Starting proof of TestShortBufferException.wrong_construct_String_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_2
         //@ check e0.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg5 = e0.getMessage(); //@ check !msg5.equals("m");
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestShortBufferException.wrong_construct_String_2() with prover !!!! - with warnings
+Starting proof of TestShortBufferException.wrong_construct_String_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_3
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestShortBufferException.wrong_construct_String_3() with prover !!!! - with warnings
+Starting proof of TestShortBufferException.wrong_construct_String_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_4
+        //@ check msg6 != null;
+            ^
+Completed proof of TestShortBufferException.wrong_construct_String_4() with prover !!!! - with warnings
+Starting proof of TestShortBufferException.wrong_construct_String_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_5
         //@ check e1.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-ShortBufferException/TestShortBufferException.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg6 = e1.getMessage(); //@ check msg6 != null;
-                                                           ^
-Completed proof of TestShortBufferException.wrong_construct_String() with prover !!!! - with warnings
+Completed proof of TestShortBufferException.wrong_construct_String_5() with prover !!!! - with warnings
 Completed proving methods in TestShortBufferException
 8 verification failures

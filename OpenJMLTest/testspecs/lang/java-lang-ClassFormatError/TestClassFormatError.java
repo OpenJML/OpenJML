@@ -4,8 +4,14 @@ public class TestClassFormatError {
     public static void main(String... args) {
         construct_noargs();
         construct_String();
-        wrong_construct_noargs();
-        wrong_construct_String();
+        wrong_construct_noargs_1();
+        wrong_construct_noargs_2();
+        wrong_construct_noargs_3();
+        wrong_construct_String_1();
+        wrong_construct_String_2();
+        wrong_construct_String_3();
+        wrong_construct_String_4();
+        wrong_construct_String_5();
         System.out.println("DONE");
     }
 
@@ -33,27 +39,60 @@ public class TestClassFormatError {
         //@ check e1.getCause() == null;
     }
 
-    public static void wrong_construct_noargs() {
-        Throwable c2 = new RuntimeException();
+    public static void wrong_construct_noargs_1() {
         ClassFormatError e0 = new ClassFormatError();
-        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 != null;
-        //@ check e0.getCause() != null;
-        boolean thrown = false;
-        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
-        //@ check !(!thrown & e0.getCause() == c2);
-        LinkageError s = e0;
+        /*@ nullable */ String msg4 = e0.getMessage();
+        //@ check msg4 != null;
     }
 
-    public static void wrong_construct_String() {
-        Throwable c2 = new RuntimeException();
-        ClassFormatError e0 = new ClassFormatError("m");
-        /*@ nullable */ String msg5 = e0.getMessage(); //@ check !msg5.equals("m");
+    public static void wrong_construct_noargs_2() {
+        ClassFormatError e0 = new ClassFormatError();
         //@ check e0.getCause() != null;
+    }
+
+    public static void wrong_construct_noargs_3() {
+        Throwable c2 = new RuntimeException();
+        ClassFormatError e0 = new ClassFormatError();
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(!thrown & e0.getCause() == c2);
+    }
+
+    public static void wrong_construct_String_1() {
+        ClassFormatError e0 = new ClassFormatError("m");
+        /*@ nullable */ String msg5 = e0.getMessage();
+        //@ check !msg5.equals("m");
+    }
+
+    public static void wrong_construct_String_2() {
+        ClassFormatError e0 = new ClassFormatError("m");
+        //@ check e0.getCause() != null;
+    }
+
+    public static void wrong_construct_String_3() {
+        Throwable c2 = new RuntimeException();
+        ClassFormatError e0 = new ClassFormatError("m");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        //@ check !(!thrown & e0.getCause() == c2);
+    }
+
+    public static void wrong_construct_String_4() {
+        Throwable c2 = new RuntimeException();
+        ClassFormatError e0 = new ClassFormatError("m");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         ClassFormatError e1 = new ClassFormatError((String) null);
-        /*@ nullable */ String msg6 = e1.getMessage(); //@ check msg6 != null;
+        /*@ nullable */ String msg6 = e1.getMessage();
+        //@ check msg6 != null;
+    }
+
+    public static void wrong_construct_String_5() {
+        Throwable c2 = new RuntimeException();
+        ClassFormatError e0 = new ClassFormatError("m");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        ClassFormatError e1 = new ClassFormatError((String) null);
         //@ check e1.getCause() != null;
     }
 }

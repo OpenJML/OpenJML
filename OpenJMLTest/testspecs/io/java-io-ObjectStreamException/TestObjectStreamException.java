@@ -41,28 +41,50 @@ public class TestObjectStreamException {
         }
     }
 
-    static class WrongSub extends ObjectStreamException {
-        WrongSub(/*@ nullable */ String message) {
+    static class WrongSub_1 extends ObjectStreamException {
+        WrongSub_1(/*@ nullable */ String message) {
             super(message);
-            /*@ nullable */ String msg5 = this.getMessage(); //@ check !(message == null ? msg5 == null : message.equals(msg5));
+            /*@ nullable */ String msg5 = this.getMessage();
+            //@ check !(message == null ? msg5 == null : message.equals(msg5));
+        }
+
+        WrongSub_1(/*@ nullable */ String message, /*@ nullable */ Throwable cause) {
+            super(message, cause);
+            /*@ nullable */ String msg6 = this.getMessage();
+            //@ check !(message == null ? msg6 == null : message.equals(msg6));
+        }
+
+        WrongSub_1() {
+            super();
+            /*@ nullable */ String msg7 = this.getMessage();
+            //@ check msg7 != null;
+        }
+
+        WrongSub_1(/*@ nullable */ Throwable cause) {
+            super(cause);
+            /*@ nullable */ String msg8 = this.getMessage();
+            //@ check !((msg8 == null) == (cause == null));
+        }
+    }
+
+    static class WrongSub_2 extends ObjectStreamException {
+        WrongSub_2(/*@ nullable */ String message) {
+            super(message);
             //@ check this.getCause() != null;
         }
 
-        WrongSub(/*@ nullable */ String message, /*@ nullable */ Throwable cause) {
+        WrongSub_2(/*@ nullable */ String message, /*@ nullable */ Throwable cause) {
             super(message, cause);
-            /*@ nullable */ String msg6 = this.getMessage(); //@ check !(message == null ? msg6 == null : message.equals(msg6));
             //@ check this.getCause() != cause;
         }
 
-        WrongSub() {
+        WrongSub_2() {
             super();
-            /*@ nullable */ String msg7 = this.getMessage(); //@ check msg7 != null;
             //@ check this.getCause() != null;
         }
 
-        WrongSub(/*@ nullable */ Throwable cause) {
+        WrongSub_2(/*@ nullable */ Throwable cause) {
             super(cause);
-            /*@ nullable */ String msg8 = this.getMessage(); //@ check !((msg8 == null) == (cause == null));
             //@ check this.getCause() != cause;
         }
     }
@@ -90,24 +112,32 @@ public class TestObjectStreamException {
     }
 
     public static void wrong_sub_String() {
-        new WrongSub("m");
-        new WrongSub((String) null);
+        new WrongSub_1("m");
+        new WrongSub_2("m");
+        new WrongSub_1((String) null);
+        new WrongSub_2((String) null);
     }
 
     public static void wrong_sub_String_Throwable() {
         Throwable c = new RuntimeException();
-        new WrongSub("m", c);
-        new WrongSub((String) null, c);
-        new WrongSub("m", (Throwable) null);
+        new WrongSub_1("m", c);
+        new WrongSub_2("m", c);
+        new WrongSub_1((String) null, c);
+        new WrongSub_2((String) null, c);
+        new WrongSub_1("m", (Throwable) null);
+        new WrongSub_2("m", (Throwable) null);
     }
 
     public static void wrong_sub_noargs() {
-        new WrongSub();
+        new WrongSub_1();
+        new WrongSub_2();
     }
 
     public static void wrong_sub_Throwable() {
         Throwable c = new RuntimeException();
-        new WrongSub(c);
-        new WrongSub((Throwable) null);
+        new WrongSub_1(c);
+        new WrongSub_2(c);
+        new WrongSub_1((Throwable) null);
+        new WrongSub_2((Throwable) null);
     }
 }
