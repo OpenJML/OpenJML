@@ -151,7 +151,7 @@ STARTING PROOF OF Test.mtest4(int)
     requires i > 11; 
     requires i > 20; 
     ensures \result == 0; 
-    signals_only java.lang.RuntimeException; 
+    signals_only \nothing; 
     assignable \nothing; 
     accessible \everything; 
 also
@@ -161,7 +161,7 @@ also
     requires i > 12; 
     requires i > 20; 
     ensures \result == 0; 
-    signals_only java.lang.RuntimeException; 
+    signals_only \nothing; 
     assignable \nothing; 
     accessible \everything; 
  */

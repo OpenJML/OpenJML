@@ -26,9 +26,13 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of ListSeq.current() with prover !!!! - no warnings
 Starting proof of ListSeq.length() with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of ListSeq.length() with prover !!!! - no warnings
+test/sfbug402/ListSeq.java:60: verify: The prover cannot establish an assertion (PossiblyFreshReturn: test/sfbug402/ListSeq.java:60:) in method length
+    public  /*@ non_null */ Integer length() {
+                            ^
+test/sfbug402/ListSeq.java:60: verify: Associated declaration: test/sfbug402/ListSeq.java:60:
+    public  /*@ non_null */ Integer length() {
+                                    ^
+Completed proof of ListSeq.length() with prover !!!! - with warnings
 Starting proof of ListSeq.pastEnd() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
@@ -59,4 +63,4 @@ Starting proof of Seq.pastEnd() with prover !!!!
 Feasibility check - end of preconditions : OK
 Completed proof of Seq.pastEnd() with prover !!!! - no warnings
 Completed proving methods in Seq
-7 verification failures
+9 verification failures
