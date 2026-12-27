@@ -49,24 +49,24 @@ test/gitbug1350/TestJava.java:41: verify: The prover cannot establish an asserti
             ^
 Completed proof of TestJava.wrong_fillRange() with prover !!!! - with warnings
 Starting proof of TestJava.wrong_copyOfRangeChar() with prover !!!!
-test/gitbug1350/TestJava.java:45: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Arrays.jml:1793:) in method wrong_copyOfRangeChar
+test/gitbug1350/TestJava.java:45: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Arrays.jml:1765:) in method wrong_copyOfRangeChar
         Arrays.copyOfRange(new char[2], 3, 4); // Precondition
                           ^
-$SPECS/java/util/Arrays.jml:1793: verify: Associated declaration: test/gitbug1350/TestJava.java:45:
+$SPECS/java/util/Arrays.jml:1765: verify: Associated declaration: test/gitbug1350/TestJava.java:45:
     public static char[] copyOfRange(char /*@ nullable @*/ [] original, int from, int to);
                          ^
-$SPECS/java/util/Arrays.jml:1775: verify: Precondition conjunct is false: from <= original.length
+$SPECS/java/util/Arrays.jml:1747: verify: Precondition conjunct is false: from <= original.length
     //@   requires 0 <= from <= to && from <= original.length;
                                            ^
 Completed proof of TestJava.wrong_copyOfRangeChar() with prover !!!! - with warnings
 Starting proof of TestJava.wrong_copyOfRangeObject() with prover !!!!
-test/gitbug1350/TestJava.java:49: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Arrays.jml:1815:) in method wrong_copyOfRangeObject
+test/gitbug1350/TestJava.java:49: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Arrays.jml:1787:) in method wrong_copyOfRangeObject
         Arrays.copyOfRange(new String[]{"a", "b"}, 3, 4); // Precondition
                           ^
-$SPECS/java/util/Arrays.jml:1815: verify: Associated declaration: test/gitbug1350/TestJava.java:49:
+$SPECS/java/util/Arrays.jml:1787: verify: Associated declaration: test/gitbug1350/TestJava.java:49:
     public static <T> T[] copyOfRange(T /*@ nullable @*/ [] original, int from, int to);
                           ^
-$SPECS/java/util/Arrays.jml:1797: verify: Precondition conjunct is false: from <= original.length
+$SPECS/java/util/Arrays.jml:1769: verify: Precondition conjunct is false: from <= original.length
     //@   requires 0 <= from <= to && from <= original.length;
                                            ^
 Completed proof of TestJava.wrong_copyOfRangeObject() with prover !!!! - with warnings
@@ -112,6 +112,47 @@ Starting proof of TestJava.inRange() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.inRange() with prover !!!! - no warnings
+Starting proof of TestJava.sortStrings() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.sortStrings() with prover !!!! - no warnings
+Starting proof of TestJava.sortStringsRange() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.sortStringsRange() with prover !!!! - no warnings
+Starting proof of TestJava.sortStringsNaturalOrder() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.sortStringsNaturalOrder() with prover !!!! - no warnings
+Starting proof of TestJava.sortStringsRangeNaturalOrder() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.sortStringsRangeNaturalOrder() with prover !!!! - no warnings
+Starting proof of TestJava.wrong_sortStrings() with prover !!!!
+test/gitbug1350/TestJava.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_sortStrings
+        //@ check false;
+            ^
+Completed proof of TestJava.wrong_sortStrings() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_sortNotComparable() with prover !!!!
+test/gitbug1350/TestJava.java:145: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Arrays.jml:415:) in method wrong_sortNotComparable
+        Arrays.sort(a); // Precondition
+                   ^
+$SPECS/java/util/Arrays.jml:415: verify: Associated declaration: test/gitbug1350/TestJava.java:145:
+    public static void sort(Object[] a);
+                       ^
+$SPECS/java/util/Arrays.jml:400: verify: Precondition conjunct is false: (\forall int i; 0 <= i < a.length; a[i] instanceof Comparable)
+      @   requires (\forall int i; 0 <= i < a.length; 
+                   ^
+Completed proof of TestJava.wrong_sortNotComparable() with prover !!!! - with warnings
+Starting proof of TestJava.binarySearchNotFound() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.binarySearchNotFound() with prover !!!! - no warnings
+Starting proof of TestJava.wrong_binarySearchNotFound() with prover !!!!
+test/gitbug1350/TestJava.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_binarySearchNotFound
+        //@ check false;
+            ^
+Completed proof of TestJava.wrong_binarySearchNotFound() with prover !!!! - with warnings
 Completed proving methods in TestJava
 5 warnings
-18 verification failures
+23 verification failures

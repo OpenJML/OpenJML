@@ -111,4 +111,55 @@ public class TestJava {
         char[] c = Arrays.copyOfRange(new char[]{'a', 'b'}, 1, 3);
         //@ check c.length == 2 && c[0] == 'b';
     }
+
+    // Elements must be Comparable; String is a Comparable<String>, not a Comparable<Object>
+
+    public static void sortStrings() {
+        String[] a = {"b", "a"};
+        Arrays.sort(a);
+    }
+
+    public static void sortStringsRange() {
+        String[] a = {"b", "a"};
+        Arrays.sort(a, 0, 2);
+    }
+
+    public static void sortStringsNaturalOrder() {
+        String[] a = {"b", "a"};
+        Arrays.sort(a, null);
+    }
+
+    public static void sortStringsRangeNaturalOrder() {
+        String[] a = {"b", "a"};
+        Arrays.sort(a, 0, 2, null);
+    }
+
+    public static void wrong_sortStrings() {
+        String[] a = {"b", "a"};
+        Arrays.sort(a);
+        //@ check false;
+    }
+
+    public static void wrong_sortNotComparable() {
+        Object[] a = {new Object(), new Object()};
+        Arrays.sort(a); // Precondition
+    }
+
+    // The not-found case of binarySearch is well-defined
+
+    public static void binarySearchNotFound() {
+        int r = Arrays.binarySearch(new long[]{1, 3}, 2L);
+        //@ check r == -2;
+        r = Arrays.binarySearch(new short[]{1, 3}, (short)2);
+        //@ check r == -2;
+        r = Arrays.binarySearch(new char[]{'a', 'c'}, 'b');
+        //@ check r == -2;
+        r = Arrays.binarySearch(new byte[]{1, 3}, (byte)2);
+        //@ check r == -2;
+    }
+
+    public static void wrong_binarySearchNotFound() {
+        int r = Arrays.binarySearch(new long[]{1, 3}, 2L);
+        //@ check false;
+    }
 }
