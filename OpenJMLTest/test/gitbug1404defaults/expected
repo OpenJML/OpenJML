@@ -1,0 +1,19 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.TestJava(int) with prover !!!!
+test/gitbug1404defaults/TestJava.java:11: verify: The prover cannot establish an assertion (Assignable: test/gitbug1404defaults/TestJava.java:10:) in method TestJava: s
+        s = x; // ERROR: not a field of the new object
+          ^
+test/gitbug1404defaults/TestJava.java:10: verify: Associated declaration: test/gitbug1404defaults/TestJava.java:11:
+    public TestJava(int x) {
+           ^
+Completed proof of TestJava.TestJava(int) with prover !!!! - with warnings
+Starting proof of TestJava.method() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.method() with prover !!!! - no warnings
+Completed proving methods in TestJava
+2 verification failures

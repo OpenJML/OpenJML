@@ -42,7 +42,8 @@ included; methods that override a supertype method inherit its specs):
   T2  ERROR   the client test calls every specified method and constructor declared in the .jml (in Java code
               or in JML, matched by declaring class and erased signature)
   T3  ERROR   every client-test method with a check (other than 'check false') has a wrong_ twin whose checks are
-              negated, and some other method (normally main) calls the twin (cf. tools/jml_wrong.py)
+              negated, possibly split into wrong_<name>_1, ..., and some other method (normally main) calls each
+              of these (cf. tools/jml_wrong.py)
   T4  REVIEW  under nullable_by_default, the client test passes null to some call (when the class has methods or
               constructors with reference parameters)
   V1  ERROR   the class (not an interface without default or static methods) has a SpecsVerify entry,
@@ -217,10 +218,13 @@ def review(info, calls_by_file):
             body = re.sub(r'/\*.*?\*/', '', t, flags=re.S)
             checks = [l for l in body.split('\n') if re.match(r'\s*//(-RAC)?@\s*check\b', l) and 'check false;' not in l]
             if checks:
-                if 'wrong_' + n not in names:
+                # the twin, or its parts wrong_<n>_1, wrong_<n>_2, ... with one check each
+                twins = [x for x in names if re.fullmatch('wrong_' + n + r'(_\d+)?', x)]
+                uncalled = [x for x in twins if not any(re.search(r'\b' + x + r'\s*\(', t2) for _, _, n2, t2 in meths if n2 != x)]
+                if not twins:
                     f.append(('ERROR', 'T3', n, 'has checks but no wrong_' + n + ' twin'))
-                elif not any(re.search(r'\bwrong_' + n + r'\s*\(', t2) for _, _, n2, t2 in meths if n2 != 'wrong_' + n):
-                    f.append(('ERROR', 'T3', n, 'nothing calls wrong_' + n))
+                for x in sorted(uncalled):
+                    f.append(('ERROR', 'T3', n, 'nothing calls ' + x))
         refparams = any(p['ref'] for m in members if m['kind'] in ('method', 'constructor') and m['declared']
                         for p in m.get('params', []))
         if nullable and refparams and not re.search(r'[(,]\s*(\([\w.<>\[\]]+\)\s*)?null\s*[,)]', src):

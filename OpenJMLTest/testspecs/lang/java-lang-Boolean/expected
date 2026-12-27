@@ -5,117 +5,185 @@ Completed proof of TestBoolean.esc(boolean,boolean) with prover !!!! - no warnin
 Starting proof of TestBoolean.escStatic(boolean,boolean) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestBoolean.escStatic(boolean,boolean) with prover !!!! - no warnings
-Starting proof of TestBoolean.wrong_esc(boolean,boolean) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-		//@ check f.booleanValue();
-		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-		//@ check !t.booleanValue();
-		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-		//@ check f == null;
-		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Starting proof of TestBoolean.wrong_esc_1(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:145: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_1
 		//@ check !(p ==> t == Boolean.TRUE);
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_1(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_2(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_2
 		//@ check t == null;
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_2(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_3(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_3
+		//@ check f == null;
+		    ^
+Completed proof of TestBoolean.wrong_esc_3(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_4(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_4
+		//@ check !t.booleanValue();
+		    ^
+Completed proof of TestBoolean.wrong_esc_4(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_5(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_5
+		//@ check f.booleanValue();
+		    ^
+Completed proof of TestBoolean.wrong_esc_5(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_6(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:174: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_6
 		//@ check t.hashCode() == f.hashCode();
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-		//@ check f.hashCode() != Boolean.FALSE.hashCode();
-		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:121: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_6(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_7(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:179: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_7
 		//@ check t.hashCode() != Boolean.TRUE.hashCode();
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_7(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_8(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:184: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_8
+		//@ check f.hashCode() != Boolean.FALSE.hashCode();
+		    ^
+Completed proof of TestBoolean.wrong_esc_8(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_9(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:189: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_9
 		//@ check !t.equals(t);
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_9(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_10(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_10
 		//@ check !f.equals(f);
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:126: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_10(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_11(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:200: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_11
 		//@ check t.equals(f);
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-		//@ check f.equals(null);
-		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_11(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_12(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:205: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_12
 		//@ check t.equals(null);
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_12(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_13(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:210: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_13
+		//@ check f.equals(null);
+		    ^
+Completed proof of TestBoolean.wrong_esc_13(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_14(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:215: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_14
 		//@ check !tt.booleanValue();
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:177: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-		//@ check Boolean.TYPE != boolean.class;
-		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:175: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-		//@ check !(\typeof(ff) != \type(Integer));
-		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:157: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-		//@ check ff != fff;
-		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_14(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_15(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:220: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_15
 		//@ check ff.booleanValue();
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:156: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_15(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_16(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:226: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_16
 		//@ check tt != ttt;
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:174: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_16(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_17(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:232: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_17
+		//@ check ff != fff;
+		    ^
+Completed proof of TestBoolean.wrong_esc_17(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_18(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:237: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_18
 		//@ check !(\typeof(tt) == \type(Boolean));
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_18(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_19(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:242: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_19
+		//@ check !(\typeof(ff) != \type(Integer));
+		    ^
+Completed proof of TestBoolean.wrong_esc_19(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_20(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:247: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_20
 		//@ check !(\typeof(t) != \type(Object));
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-		//@ check !(Boolean.compare(false,false) == 0);
+Completed proof of TestBoolean.wrong_esc_20(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_21(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:251: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_21
+		//@ check Boolean.TYPE != boolean.class;
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:181: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_21(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_22(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:255: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_22
 		//@ check !(Boolean.compare(true,true) == 0);
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:184: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-		//@ check !(Boolean.compare(false,true) < 0);
+Completed proof of TestBoolean.wrong_esc_22(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_23(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:259: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_23
+		//@ check !(Boolean.compare(false,false) == 0);
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:183: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_23(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_24(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:263: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_24
 		//@ check !(Boolean.compare(true,false) > 0);
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:186: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_24(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_25(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:267: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_25
+		//@ check !(Boolean.compare(false,true) < 0);
+		    ^
+Completed proof of TestBoolean.wrong_esc_25(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_26(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:272: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_26
 		//@ check t.compareTo(t) != 0;
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:187: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_26(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_27(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:277: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_27
 		//@ check f.compareTo(f) != 0;
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:188: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_27(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_28(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:283: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_28
 		//@ check !(t.compareTo(f) > 0);
 		    ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:189: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestBoolean.wrong_esc_28(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_esc_29(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:289: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_29
 		//@ check !(f.compareTo(t) < 0);
 		    ^
-Completed proof of TestBoolean.wrong_esc(boolean,boolean) with prover !!!! - with warnings
-Starting proof of TestBoolean.wrong_escStatic(boolean,boolean) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic
+Completed proof of TestBoolean.wrong_esc_29(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_escStatic_1(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:293: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic_1
         //@ check Boolean.hashCode(true) != Boolean.TRUE.hashCode();
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:197: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic
-        //@ check !(Boolean.logicalAnd(p, q) == (p && q));
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:196: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic
-        //@ check !(Boolean.hashCode(p) != Boolean.hashCode(!p));
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:195: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic
+Completed proof of TestBoolean.wrong_escStatic_1(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_escStatic_2(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:297: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic_2
         //@ check Boolean.hashCode(false) != Boolean.FALSE.hashCode();
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:200: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic
-        //@ check !(Boolean.logicalXor(p, p) == false);
+Completed proof of TestBoolean.wrong_escStatic_2(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_escStatic_3(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:301: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic_3
+        //@ check !(Boolean.hashCode(p) != Boolean.hashCode(!p));
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:199: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic
-        //@ check !(Boolean.logicalXor(p, q) == (p != q));
+Completed proof of TestBoolean.wrong_escStatic_3(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_escStatic_4(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:305: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic_4
+        //@ check !(Boolean.logicalAnd(p, q) == (p && q));
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:198: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic
+Completed proof of TestBoolean.wrong_escStatic_4(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_escStatic_5(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:309: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic_5
         //@ check !(Boolean.logicalOr(p, q) == (p || q));
             ^
-Completed proof of TestBoolean.wrong_escStatic(boolean,boolean) with prover !!!! - with warnings
+Completed proof of TestBoolean.wrong_escStatic_5(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_escStatic_6(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:313: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic_6
+        //@ check !(Boolean.logicalXor(p, q) == (p != q));
+            ^
+Completed proof of TestBoolean.wrong_escStatic_6(boolean,boolean) with prover !!!! - with warnings
+Starting proof of TestBoolean.wrong_escStatic_7(boolean,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Boolean/TestBoolean.java:317: verify: The prover cannot establish an assertion (Assert) in method wrong_escStatic_7
+        //@ check !(Boolean.logicalXor(p, p) == false);
+            ^
+Completed proof of TestBoolean.wrong_escStatic_7(boolean,boolean) with prover !!!! - with warnings
 Completed proving methods in TestBoolean
 36 verification failures

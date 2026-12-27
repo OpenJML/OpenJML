@@ -11676,6 +11676,22 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return defaultCase == null || m != callee ? mspecs.cases : mspecs.cases.append(defaultCase);
 	}
 
+	/** Whether calls of m are replaced by its body; RAC makes the actual call instead (#1211) */
+	protected boolean isInlinedAtCalls(MethodSymbol m) {
+		if (rac) return false;
+		var ms = specs.getAttrSpecs(m);
+		return ms != null && ms.specDecl != null && ms.specDecl.mods != null && utils.hasModifier(ms.specDecl.mods, Modifiers.INLINE);
+	}
+
+	/** The clauses of a callee's spec case that a call uses: an inlined call shows its effects itself, so it does not use
+	 *  default frame clauses (#1404) */
+	protected List<JmlMethodClause> callClauses(JmlSpecificationCase cs, boolean inliningCall) {
+		if (!inliningCall) return cs.clauses;
+		var list = new ListBuffer<JmlMethodClause>();
+		for (var c: cs.clauses) if (!(c instanceof JmlMethodClauseStoreRef sr && sr.defaultClause)) list.add(c);
+		return list.toList();
+	}
+
 	/** Whether a method can be named (per Java access rules) from the class of the method being checked */
 	protected boolean isAccessibleFromCaller(MethodSymbol m) {
 		var env = Enter.instance(context).getEnv(methodDecl.sym.enclClass());
@@ -12583,8 +12599,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			var mspecs = specs.getAttrSpecs(calleeMethodSym);
 			if (print) Utils.debugOut().println("MSPECS " + calleeMethodSym.owner + " " + calleeMethodSym + " " + mspecs);
 			// inline replaces specs for reasoning; RAC makes the actual call instead (#1211)
-			boolean inliningCall = !rac && mspecs != null && mspecs.specDecl != null && mspecs.specDecl.mods != null
-					&& utils.hasModifier(mspecs.specDecl.mods, Modifiers.INLINE);
+			boolean inliningCall = isInlinedAtCalls(calleeMethodSym);
 			if (print && inliningCall) Utils.debugOut().println("INLINING " + calleeMethodSym);
 			
 			// Collect all the methods overridden by the method being called, including the
@@ -12643,7 +12658,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			            isEverything = false;
 			            hasAssignable = true;
 			            effectivelyPure = false;
-			        } else for (var clause: info.specCase.clauses) {
+			        } else for (var clause: callClauses(info.specCase, inliningCall)) {
 			            if (clause.clauseKind == assignableClauseKind && clause instanceof JmlMethodClauseStoreRef ext) {
 	                        if (printb) Utils.debugOut().println("CLAUSE " + clause + " " + info.parentMethodSymbol.owner + "." + info.parentMethodSymbol);
 			                hasAssignable = true;
@@ -12658,7 +12673,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			        }
 			        if (printb) Utils.debugOut().println("EVERYTHING? " + calleeMethodSym + " " + isEverything + " " + hasAssignable + " " + info.parentMethodSymbol.owner + "." + info.parentMethodSymbol);
 			        // FIXME - enable the following when we can adjust all the tests. Also decide whether to issue the warning if the caller has assignable \everythig; also find the name of the caller
-                    if (!hasAssignable && utils.esc && !calleeMethodSym.isConstructor()) {
+                    if (!hasAssignable && utils.esc && !calleeMethodSym.isConstructor() && !inliningCall) {
                         reportEverythingCallee(calleeMethodSym, info.specCase, applySource, that, true);
                     }
                     if (hasAssignable && isEverything && utils.esc && hasSomeAssignable(methodDecl.sym)) {
@@ -13775,7 +13790,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                 // Handle assignable & accessible clauses
                                 boolean anyReads = false;
                                 boolean anyAssigns = false;
-                                for (JmlMethodClause clause : cs.clauses) {
+                                for (JmlMethodClause clause : callClauses(cs, inliningCall)) {
                                     JavaFileObject prevSource = log.useSource(clause.source());
                                     // We iterate over each storeref item in each assignable clause
                                     // of each specification case of the callee - for each item we check
@@ -13907,7 +13922,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									ListBuffer<JCStatement> check2 = pushBlock(); // A block for assignable and
 																					// accessible tests
 									boolean anyCallableClauses = false;
-									for (JmlMethodClause clause : cs.clauses) {
+									for (JmlMethodClause clause : callClauses(cs, inliningCall)) {
 									    //System.out.println("CHECKING CLAUSE " + clause);
 										JavaFileObject prevSource = log.useSource(clause.source());
 										// We iterate over each storeref item in each assignable clause
@@ -14235,7 +14250,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							//condition = pre; // FIXME - is this right? what about the havoc statement?
 
 							boolean useDefault = true;
-							for (JmlMethodClause clause : cs.clauses) {
+							for (JmlMethodClause clause : callClauses(cs, inliningCall)) {
 								if (print) Utils.debugOut().println("APPLYHELPER-V3 " + mpsym + " " + clause);
 								try {
 									IJmlClauseKind token = clause.clauseKind;
@@ -22333,7 +22348,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     for (int i = 0; i < info.decl().params.size(); i++) params.put(info.decl().params.get(i).sym, i);
                 }
                 int varargsIndex = (msym.flags() & Flags.VARARGS) != 0 ? psyms.size() - 1 : -1;
-                for (JmlMethodClause clause : info.specCase().clauses) {
+                for (JmlMethodClause clause : callClauses(info.specCase(), isInlinedAtCalls(msym))) {
                     if (clause.clauseKind != assignableClauseKind || !(clause instanceof JmlMethodClauseStoreRef sr)) continue;
                     for (JCExpression item : sr.list) {
                         if (item instanceof JmlSingleton sing && sing.kind == nothingKind) continue;
@@ -23308,6 +23323,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	public void visitJmlMethodClauseStoreRef(JmlMethodClauseStoreRef that) {
 		JmlMethodClauseStoreRef mc = M.at(that).JmlMethodClauseStoreRef(that.clauseKind.keyword(), that.clauseKind,
 				convertExprList(that.list));
+		mc.defaultClause = that.defaultClause;
 		mc.setType(that.type);
 		mc.sourcefile = that.sourcefile;
 		result = mc;
