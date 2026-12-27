@@ -16831,8 +16831,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     //System.out.println("CHECK LOCAL " + v + " " + loopwrites.nestedLocals + " " + loopwrites + " " + loopwrites.storerefs + " " + loopwrites.asLocset);
                     if (loopwrites.nestedLocals.contains(v)) continue;
                     if (v.owner instanceof Symbol.MethodSymbol) {
-                        if (loopwrites.storerefs.stream().anyMatch(s->(s instanceof JCIdent id && id.sym == v))) continue;
-                        utils.error(lhs, "jml.message", "Local variable is assigned but not present in loop frame clause: " + lhsUnconverted + " not in " + loopwrites);
+                        var frame = loopFrames(loopwrites).stream().filter(fr -> !hasLocal(fr, v)).findFirst().orElse(null);
+                        if (frame == null) continue;
+                        utils.error(lhs, "jml.message", "Local variable is assigned but not present in loop frame clause: " + lhsUnconverted + " not in " + frame);
                     }
                 }
                 pushBlock();
@@ -16968,7 +16969,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							boolean untranslatable = false;
 							if (lsexpr == null) {
 							    for (var clause : specCase.clauses) {
-							        // FIXME - account for other than just one clause
+							        // Only a callee's first clause is used: it contains the intersection of all of them, so this
+							        // is sound. The result selects which of the callee's items are havocked, and testing whole
+							        // items against the intersection would drop items that partially overlap (#1414, #1416)
 							        if (clause.clauseKind == kind) {
 							            try {
 							                lsexpr = convertAssignableToLocsetExpression(clause,
@@ -22481,10 +22484,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					for (JCExpression stref : loopmod.storerefs) {
 						newlist.add(spec.translated ? copy(stref) : convertLHS2(copy(stref)));
 					}
-					foundLoopMod.storerefs = loopmod.storerefs;
-					foundLoopMod.pos = loopmod.pos;
-					loopSource = loopmod.source();
-					useDefaultModifies = false;
+					if (useDefaultModifies) {
+						foundLoopMod.storerefs = loopmod.storerefs;
+						foundLoopMod.pos = loopmod.pos;
+						loopSource = loopmod.source();
+						useDefaultModifies = false;
+					} else {
+						// The body is checked against the intersection of the clauses; the havoc is of their union (#1414)
+						foundLoopMod.otherFrames = foundLoopMod.otherFrames.append(
+						        M.at(loopmod.pos).JmlStatementLoopModifies(loopmod.clauseType, loopmod.storerefs));
+					}
 				}
 			}
 		}
@@ -22492,7 +22501,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		    // This adds the \count internal variable
 			JCIdent id = treeutils.makeIdent(pos.getPreferredPosition(), indexStack.get(0).name, indexStack.get(0).sym);
 			newlist.add(convertNoSplit(id));
-			foundLoopMod.storerefs = foundLoopMod.storerefs.append(id);
+			for (var frame: loopFrames(foundLoopMod)) frame.storerefs = frame.storerefs.append(id);
 		}
         // synthesize a modifies list - it includes anything detected as assigned in the
         // steps and body and condition and initialization 
@@ -22551,17 +22560,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 for (JCTree t : initlist) {
                     x: if (t instanceof JmlVariableDecl tt) {
                         JCIdent idd = tt.ident;
-                        for (var sr: foundLoopMod.storerefs) {
-                            if (sr instanceof JCIdent idt && idt.sym == idd.sym) {
-                                // The initialization variable is already in the loop frame
-                                break x;
-                            }
-                        }
+                        var framesWithout = loopFrames(foundLoopMod).stream().filter(frame -> !hasLocal(frame, idd.sym)).toList();
+                        if (framesWithout.isEmpty()) break x; // The initialization variable is already in the loop frame
                         for (var target: targets) {
                             if (target instanceof JCIdent idt && idt.sym == idd.sym) {
                                 // The initialization variable is indeed an assignment target in the loop baody
                                 newlist.add(convertNoSplit(idd));
-                                foundLoopMod.storerefs = foundLoopMod.storerefs.append(idd);
+                                for (var frame: framesWithout) frame.storerefs = frame.storerefs.append(idd);
                                 anyAdded = true;
                                 break x;
                             }
@@ -23002,10 +23007,23 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         }
         var o = frameStack.peek();
         if (o instanceof JmlStatementLoopModifies fm) {
-            var ls = convertAssignableToLocsetExpression(fm, fm.storerefs, enclosingClass, true);
-            fm.asLocset = ls;
+            var locsets = new ListBuffer<JCExpression>();
+            for (var frame: loopFrames(fm)) {
+                locsets.add(convertAssignableToLocsetExpression(frame, frame.storerefs, enclosingClass, true));
+            }
+            fm.asLocset = fm.otherFrames.isEmpty() ? locsets.first() : treeutils.makeLocsetIntersection(fm, locsets.toList());
         }
         translatingFrame = false;
+    }
+
+    /** The frames whose intersection is the combined frame of a loop: its own and its otherFrames (#1414) */
+    private List<JmlStatementLoopModifies> loopFrames(JmlStatementLoopModifies loopFrame) {
+        return loopFrame.otherFrames.prepend(loopFrame);
+    }
+
+    /** Whether the local variable v is listed in the loop frame clause */
+    private boolean hasLocal(JmlStatementLoopModifies frame, Symbol v) {
+        return frame.storerefs.stream().anyMatch(s -> s instanceof JCIdent id && id.sym == v);
     }
     
     public void debugLM(String title, List<JmlStatementLoop> loopSpecs) {
@@ -29330,6 +29348,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			for (JCExpression ee : mi.args) {
 				var eee = a.apply(ee);
 				e = treeutils.makeOrSimp(pos.getPreferredPosition(), e, eee);
+			}
+			return e;
+		} else if (srexpr instanceof JmlMethodInvocation mi && mi.kind == LocsetExtensions.intersectionKind) {
+			// In an intersection if in each of its operands (#1414)
+			JCExpression e = treeutils.makeBooleanLiteral(pos, true);
+			for (JCExpression ee : mi.args) {
+				e = treeutils.makeAndSimp(pos.getPreferredPosition(), e, a.apply(ee));
 			}
 			return e;
 		} else if (srexpr instanceof JmlMethodInvocation mi && mi.kind == oldKind) {
