@@ -2588,6 +2588,8 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             ListBuffer<JCExpression> thrown = new ListBuffer<>();
             for (Type t: msym.getThrownTypes()) thrown.add(treeutils.makeType(at.pos, t));
             thrown.add(treeutils.makeType(at.pos, syms.runtimeExceptionType));
+            // As in JmlSpecs.defaultSpecs: a method usable in specifications defaults to signals_only \nothing (#1380)
+            if (!msym.isConstructor() && specs.isSpecOKMethod(msym)) thrown.clear();
             JmlMethodClauseSignalsOnly sig = maker.JmlMethodClauseSignalsOnly(signalsOnlyID,
                     SignalsOnlyClauseExtension.signalsOnlyClauseKind, thrown.toList());
             sig.defaultClause = true;
