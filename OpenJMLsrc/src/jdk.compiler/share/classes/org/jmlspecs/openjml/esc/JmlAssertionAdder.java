@@ -16786,7 +16786,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					try {
 						for (JmlSpecificationCase specCase : denestedSpecs.cases) {
 
-							if (!doSpecificationCase(methodDecl, methodSym, parentMethodSym, specCase, true)) continue; // FIXME - something different for targetENv
+							// The frame of a case applies whether or not the case may throw: not doSpecificationCase, which, while
+							// a specification is translated, keeps only the cases promising normal termination (#1380)
+							if (!isVisibleSpecificationCase(methodDecl, methodSym, parentMethodSym, specCase, true)) continue; // FIXME - something different for targetENv
+							if (translatingJML && !attr.isEffectivelyNormal(specCase)) continue;
 							boolean specClauseCheck = specAccessCase != null && kind == accessibleClauseKind && !comparingToCallee;
 							if (specClauseCheck && specCase != specAccessCase) continue;
 							//System.out.println("SPECCASE " + specCase + "\n  FRAME: " + specCase.writeFrame + " " + specCase.readFrame + " " + kind);
