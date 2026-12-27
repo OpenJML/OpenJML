@@ -7,19 +7,19 @@ public class TestJava {
     public static void calendarSet(Calendar c) {
         int y = c.get(Calendar.YEAR);
         c.set(2000, 0, 1);
-        //@ check c.get(Calendar.YEAR) == y; // ERROR
+        int z = c.get(Calendar.YEAR); //@ check z == y; // ERROR
     }
 
     public static void calendarSet5(Calendar c) {
         int y = c.get(Calendar.YEAR);
         c.set(2000, 0, 1, 12, 30);
-        //@ check c.get(Calendar.YEAR) == y; // ERROR
+        int z = c.get(Calendar.YEAR); //@ check z == y; // ERROR
     }
 
     public static void calendarSet6(Calendar c) {
         int y = c.get(Calendar.YEAR);
         c.set(2000, 0, 1, 12, 30, 15);
-        //@ check c.get(Calendar.YEAR) == y; // ERROR
+        int z = c.get(Calendar.YEAR); //@ check z == y; // ERROR
     }
 
     //@ requires l.size() > 0;
