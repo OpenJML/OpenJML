@@ -584,6 +584,12 @@ public class racfiles extends RacBase {
     }
 
     @Test
+    public void gitbug1380rac() {
+        // A pure method may not throw unless its signals_only says so (#1380)
+        helpCompileRun("P");
+    }
+
+    @Test
     public void gitbug1382() {
         // The target of a set statement does not guard the bad-cast check of its right-hand side (#1382)
         helpCompileRun("U", "--rac-java-checks");
