@@ -4733,6 +4733,13 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         				}
         			}
 
+        			// A code case applies only to the body of the method it specifies, so it is not allowed on an abstract method (#1410).
+        			// A method in a .jml file has no body, so the symbol's flags are tested; javac marks default methods both ABSTRACT and DEFAULT.
+        			if (c.code && tree.decl != null && tree.decl.sym != null
+        					&& (tree.decl.sym.flags() & (Flags.ABSTRACT|Flags.DEFAULT)) == Flags.ABSTRACT) {
+        				utils.error(c.source(), c, "jml.no.code.abstract", tree.decl.sym.owner + "." + tree.decl.sym);
+        			}
+
         			c.accept(this);
         		} catch (JmlInternalAbort|PropagatedException e) {
         			throw e;
