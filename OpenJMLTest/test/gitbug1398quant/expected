@@ -1,0 +1,19 @@
+test/gitbug1398quant/TestJava.java:4: warning: No term in this quantified expression can serve as an SMT trigger for k: it is used only in arithmetic, comparisons or logical operations, so the solver may not use the quantifier, or may instantiate it without end; consider stating the property with a model function or pure method
+        //@ check (\forall int k; 0 < k & k < 2; (switch (k) { case 1 -> true; default -> false; }));
+                   ^
+test/gitbug1398quant/TestJava.java:4: Note: Not implemented for static checking: check statement containing a switch expression in a quantified expression
+        //@ check (\forall int k; 0 < k & k < 2; (switch (k) { case 1 -> true; default -> false; }));
+                                                  ^
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.m(int) with prover !!!!
+test/gitbug1398quant/TestJava.java:5: verify: The prover cannot establish an assertion (Assert) in method m
+        //@ check i == 0; // ERROR
+            ^
+Completed proof of TestJava.m(int) with prover !!!! - with warnings
+Completed proving methods in TestJava
+1 warning
+1 verification failure
