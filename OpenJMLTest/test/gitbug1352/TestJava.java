@@ -1,4 +1,4 @@
-// Removal through an iterator or a view (subList, keySet, values, entrySet) changes the underlying collection (#1352)
+// Removal through an iterator changes the underlying collection (#1352)
 import java.util.*;
 
 public class TestJava {
@@ -13,34 +13,54 @@ public class TestJava {
         }
     }
 
-    //@ requires l.size() == 2;
-    public static void subListClear(List<Integer> l) {
-        l.subList(0, 1).clear();
-        //@ check l.size() == 2; // ERROR
+    //@ requires s.size() == 1;
+    public static void setIteratorRemove(Set<Integer> s) {
+        Iterator<Integer> it = s.iterator();
+        if (it.hasNext()) {
+            it.next();
+            it.remove();
+            //@ check s.size() == 1; // ERROR
+        }
     }
 
-    //@ requires m.size() == 1;
-    public static void keySetClear(Map<String,Integer> m) {
-        m.keySet().clear();
-        //@ check m.size() == 1; // ERROR
+    //@ requires l.size() == 1;
+    public static void listIteratorRemove(List<Integer> l) {
+        ListIterator<Integer> it = l.listIterator(0);
+        if (it.hasNext()) {
+            it.next();
+            it.remove();
+            //@ check l.size() == 1; // ERROR
+        }
     }
 
-    //@ requires m.size() == 1;
-    public static void valuesClear(Map<String,Integer> m) {
-        m.values().clear();
-        //@ check m.size() == 1; // ERROR
+    //@ requires d.size() == 1;
+    public static void descendingRemove(Deque<Integer> d) {
+        Iterator<Integer> it = d.descendingIterator();
+        if (it.hasNext()) {
+            it.next();
+            it.remove();
+            //@ check d.size() == 1; // ERROR
+        }
     }
 
-    //@ requires m.size() == 1;
-    public static void entrySetClear(Map<String,Integer> m) {
-        m.entrySet().clear();
-        //@ check m.size() == 1; // ERROR
+    //@ requires l != other && other.size() == 1;
+    //@ assignable l.values;
+    public static void otherList(List<Integer> l, List<Integer> other) {
+        Iterator<Integer> it = l.iterator();
+        if (it.hasNext()) {
+            it.next();
+            it.remove();
+            //@ check other.size() == 1; // OK: only l changes
+        }
     }
 
-    //@ requires m.size() == 1;
-    public static void mapClear(Map<String,Integer> m) {
-        m.clear();
-        //@ check m.size() == 1; // ERROR
+    //@ assignable \nothing;
+    public static void frame(List<Integer> l) {
+        Iterator<Integer> it = l.iterator();
+        if (it.hasNext()) {
+            it.next();
+            it.remove(); // ERROR: changes l
+        }
     }
 
     //@ requires l.size() == 1;
@@ -50,11 +70,5 @@ public class TestJava {
             it.next();
             //@ check l.size() == 1; // OK: only remove changes the list
         }
-    }
-
-    //@ requires l.size() == 2;
-    public static void subListSize(List<Integer> l) {
-        int n = l.subList(0, 1).size();
-        //@ check n == 1 && l.size() == 2; // OK: no change
     }
 }
