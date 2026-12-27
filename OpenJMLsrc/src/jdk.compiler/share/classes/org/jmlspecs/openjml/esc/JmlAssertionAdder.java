@@ -8240,6 +8240,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JCTree.JCMemberReference mref = M.Reference(that.mode, that.name, expr, that.typeargs);
 		mref.type = that.type;
 		mref.sym = that.sym;
+		// LambdaToMethod (RAC) needs the attribution results too (#1402)
+		mref.target = that.target;
+		mref.kind = that.kind;
+		mref.varargsElement = that.varargsElement;
+		mref.refPolyKind = that.refPolyKind;
+		mref.ownerAccessible = that.ownerAccessible;
+		mref.referentType = that.referentType;
+		mref.setOverloadKind(that.getOverloadKind());
+		mref.pos = that.pos;
 		result = eresult = mref;
 	}
 

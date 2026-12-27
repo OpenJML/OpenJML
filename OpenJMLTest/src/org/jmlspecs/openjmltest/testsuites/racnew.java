@@ -4364,4 +4364,50 @@ public class racnew extends RacBase {
                 ,"END"
                 );
     }
+
+    // RAC compiles method references of each kind, and checks the referenced method's specs (#1402)
+    @Test
+    public void gitbug1402() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                import java.util.function.*;
+                public class TestJava {
+                  //@ requires i >= 0;
+                  public static int id(int i) { return i; }
+                  public int k = 5;
+                  public int add(int i) { return i + k; }
+                  public static void main(String... args) {
+                    IntUnaryOperator f = TestJava::id;
+                    System.out.println(f.applyAsInt(1));
+                    Function<Integer,Integer> g = TestJava::id;
+                    System.out.println(g.apply(2));
+                    TestJava t = new TestJava();
+                    IntUnaryOperator h = t::add;
+                    System.out.println(h.applyAsInt(3));
+                    Supplier<TestJava> s = TestJava::new;
+                    System.out.println(s.get().k);
+                    Function<String,Integer> len = String::length;
+                    System.out.println(len.apply("abcd"));
+                    IntFunction<int[]> a = int[]::new;
+                    System.out.println(a.apply(6).length);
+                    Function<String,String> fmt = String::format;
+                    System.out.println(fmt.apply("x"));
+                    System.out.println(f.applyAsInt(-1));
+                    System.out.println("END");
+                  }
+                }
+                """
+                ,"1"
+                ,"2"
+                ,"8"
+                ,"5"
+                ,"4"
+                ,"6"
+                ,"x"
+                ,"/tt/TestJava.java:4: JML precondition is false"
+                ,"-1"
+                ,"END"
+                );
+    }
 }
