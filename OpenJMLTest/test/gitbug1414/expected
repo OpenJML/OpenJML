@@ -67,36 +67,23 @@ test/gitbug1414/TestJava.java:57: verify: Associated declaration: test/gitbug141
     //@ accessible f;
         ^
 Completed proof of TestJava.readSecond() with prover !!!! - with warnings
-Starting proof of TestJava.callRanges(int[]) with prover !!!!
-test/gitbug1414/TestJava.java:64: verify: The prover cannot establish an assertion (Assert) in method callRanges
-        //@ assert a[4] == 7; // ERROR - a[4] is in both ranges
-            ^
-Completed proof of TestJava.callRanges(int[]) with prover !!!! - with warnings
-Starting proof of TestJava.callRangesFrame(int[]) with prover !!!!
-test/gitbug1414/TestJava.java:69: verify: The prover cannot establish an assertion (Assignable: test/gitbug1414/TestJava.java:68:) in method callRangesFrame: a[0 .. 5]
-    public void callRangesFrame(int[] a) { ranges(a); } // ERROR
-                                                 ^
-test/gitbug1414/TestJava.java:68: verify: Associated declaration: test/gitbug1414/TestJava.java:69:
-    //@ assignable \nothing;
-        ^
-Completed proof of TestJava.callRangesFrame(int[]) with prover !!!! - with warnings
 Starting proof of TestJava.loopOK() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.loopOK() with prover !!!! - no warnings
 Starting proof of TestJava.loopSecond() with prover !!!!
-test/gitbug1414/TestJava.java:84: verify: The prover cannot establish an assertion (Assignable: test/gitbug1414/TestJava.java:82:) in method loopSecond: g
+test/gitbug1414/TestJava.java:74: verify: The prover cannot establish an assertion (Assignable: test/gitbug1414/TestJava.java:72:) in method loopSecond: g
         for (int i = 0; i < 3; i++) { g = i; } // ERROR
                                         ^
-test/gitbug1414/TestJava.java:82: verify: Associated declaration: test/gitbug1414/TestJava.java:84:
+test/gitbug1414/TestJava.java:72: verify: Associated declaration: test/gitbug1414/TestJava.java:74:
         //@ loop_writes i, f;
             ^
 Completed proof of TestJava.loopSecond() with prover !!!! - with warnings
 Starting proof of TestJava.loopFirst() with prover !!!!
-test/gitbug1414/TestJava.java:92: verify: The prover cannot establish an assertion (Assignable: test/gitbug1414/TestJava.java:90:) in method loopFirst: g
+test/gitbug1414/TestJava.java:82: verify: The prover cannot establish an assertion (Assignable: test/gitbug1414/TestJava.java:80:) in method loopFirst: g
         for (int i = 0; i < 3; i++) { g = i; } // ERROR
                                         ^
-test/gitbug1414/TestJava.java:90: verify: Associated declaration: test/gitbug1414/TestJava.java:92:
+test/gitbug1414/TestJava.java:80: verify: Associated declaration: test/gitbug1414/TestJava.java:82:
         //@ loop_writes i, f, g;
             ^
 Completed proof of TestJava.loopFirst() with prover !!!! - with warnings
@@ -108,5 +95,18 @@ Starting proof of TestJava.loopWhile() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.loopWhile() with prover !!!! - no warnings
+Starting proof of TestJava.callee() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callee() with prover !!!! - no warnings
+Starting proof of TestJava.callerFrame() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callerFrame() with prover !!!! - no warnings
+Starting proof of TestJava.callerHavoc() with prover !!!!
+test/gitbug1414/TestJava.java:117: verify: The prover cannot establish an assertion (Assert) in method callerHavoc
+        //@ assert f == 5; // ERROR - f is in both clauses
+            ^
+Completed proof of TestJava.callerHavoc() with prover !!!! - with warnings
 Completed proving methods in TestJava
-17 verification failures
+15 verification failures

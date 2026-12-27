@@ -16960,74 +16960,74 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								// FIXME - this can happen during assignable and accessible checking for a method called in a precondition
 							}
 							precondition = treeutils.makeAndSimp(precondition,  guard, precondition);
-							int depth = statementStack.size();
-                            pushBlock();
-							// Cannot use specCase.writeFrame here because it will not have the correct receiver and parameters substituted
-							// FIXME - but should not do this repeatedly for each storeref being tested
-							JCExpression lsexpr = null;
-							if (targetEnv == callerEnv) lsexpr = kind == assignableClauseKind ? specCase.writeFrame : specCase.readFrame;
-							boolean untranslatable = false;
-							if (lsexpr == null) {
-							    for (var clause : specCase.clauses) {
-							        // Only a callee's first clause is used: it contains the intersection of all of them, so this
-							        // is sound. The result selects which of the callee's items are havocked, and testing whole
-							        // items against the intersection would drop items that partially overlap (#1414, #1416)
-							        if (clause.clauseKind == kind) {
-							            try {
-							                lsexpr = convertAssignableToLocsetExpression(clause,
-							                        ((JmlMethodClauseStoreRef) clause).list, (ClassSymbol) methodSym.owner,
-							                        true);
-							            } catch (JmlNotImplementedException e) {
-							                // An untranslatable frame clause stands for \everything, which allows any location (#1316)
-							                discardBlocksTo(depth);
-							                notImplementedFrame(clause, e);
-							                untranslatable = true;
-							            }
-							            break;
-							        }
-							    }
+							// The caller's own frame has all its clauses combined already. Otherwise each clause is checked in turn,
+							// just as each case is: the location must be in all of them (#1414). With no clause, lsexpr stays null.
+							JCExpression combinedFrame = targetEnv != callerEnv ? null
+									: kind == assignableClauseKind ? specCase.writeFrame : specCase.readFrame;
+							var frameClauses = new ArrayList<JmlMethodClause>();
+							if (combinedFrame == null) {
+								for (var clause : specCase.clauses) if (clause.clauseKind == kind) frameClauses.add(clause);
 							}
-							if (untranslatable) continue;
-							try {
-                                //System.out.println("CHECKING " + sr + " WITH " + currentEnv.currentReceiver + " VS " + lsexpr + " IN " + parentMethodSym.owner + ":" + parentMethodSym + " " + kind + " "  + emitAsserts);
-                                addStat(comment("CHECKING " + sr + " WITH " + currentEnv.currentReceiver + " VS " + lsexpr + " IN " + parentMethodSym.owner + ":" + parentMethodSym + " " + kind + " "  + emitAsserts));
-									JCExpression ss = treeutils.makeSubset(sr, sr, lsexpr);
-                                    //System.out.println("SS " + ss + " " + isConverted+ " " + comparingToCallee);
-									JCExpression convertedCondition = simplifySubset(ss, targetEnv, isConverted, !comparingToCallee);
-                                    //System.out.println("  CC " + ss + " :: " + convertedCondition + " " + emitAsserts);
-                                    addStat(comment("  CC " + ss + " :: " + convertedCondition + " " + emitAsserts));
-									if (!emitAsserts) {
-										convertedCondition = treeutils.makeImpliesSimp(pos, precondition, convertedCondition);
-										okCondition = treeutils.makeAndSimp(pos,  convertedCondition, okCondition);
-										popBlock(specCase);
-										//System.out.println("CONVERTED " + convertedCondition);
-										//System.out.println("OKCONDITION " + okCondition);
-									} else {
-										//convertedCondition = conditionedAssertion(convertedCondition, convertedCondition); // FIXME - verify that we need this
-										if (!treeutils.isTrueLit(convertedCondition)) {
-											convertedCondition = makeAssertionOptional(convertedCondition);
-											//System.out.println("Assertion checking [C] if " + lhsUnconverted + " is in " + lsexpr + " : " + kind + " " + convertedCondition);
-											if (emitAsserts) addStat(comment(pos, "Assertion checking [" + kind + " - C] if " + lhsUnconverted + " is in " + lsexpr, specCase.sourcefile));
-                                            //System.out.println("PRIMARY SOURCE " + primarySource);
-                                            //System.out.println("PREVC " + prevc);
-                                            //System.out.println("CURRENT " + log.currentSourceFile());
-											if (emitAsserts) addAssertZ(true, pos, primarySource, kindLabel, convertedCondition, lsexpr, specCase.sourcefile, null, frameTargetDisplay(lhsUnconverted));
-											//System.out.println("SS RES " + sst);
-											var bl = popBlock(specCase);
-											addPreIfSimp(specCase, precondition, bl);
-											//System.out.println("TEST " + precondition + " " + bl);
-                                        } else {
-                                            var bl = popBlock(specCase);
-                                            //System.out.println("BLOCK-D " + precondition + " " + bl);
-                                            // There might be some well-definedness checks, so we still include the block
-                                            addPreIfSimp(specCase, precondition, bl);
-                                            addStat(comment(pos, "Assertion checking [D] if " + lhsUnconverted + " is in " + lsexpr + " <<< always true", specCase.sourcefile));                                            
-                                        }
+							if (frameClauses.isEmpty()) frameClauses.add(null);
+							for (JmlMethodClause clause : frameClauses) {
+								int depth = statementStack.size();
+								pushBlock();
+								// Cannot use specCase.writeFrame here because it will not have the correct receiver and parameters substituted
+								// FIXME - but should not do this repeatedly for each storeref being tested
+								JCExpression lsexpr = combinedFrame;
+								if (clause != null) {
+									try {
+										lsexpr = convertAssignableToLocsetExpression(clause,
+												((JmlMethodClauseStoreRef) clause).list, (ClassSymbol) methodSym.owner,
+												true);
+									} catch (JmlNotImplementedException e) {
+										// An untranslatable frame clause stands for \everything, which allows any location (#1316)
+										discardBlocksTo(depth);
+										notImplementedFrame(clause, e);
+										continue;
 									}
-									//System.out.println("DONE CHECKING " );
-							} catch (Exception e) {
-							    Utils.debugOut().println("UNEXPECTED EXCEPTION");
-							    Utils.conditionalPrintStack(e);
+								}
+								try {
+	                                //System.out.println("CHECKING " + sr + " WITH " + currentEnv.currentReceiver + " VS " + lsexpr + " IN " + parentMethodSym.owner + ":" + parentMethodSym + " " + kind + " "  + emitAsserts);
+	                                addStat(comment("CHECKING " + sr + " WITH " + currentEnv.currentReceiver + " VS " + lsexpr + " IN " + parentMethodSym.owner + ":" + parentMethodSym + " " + kind + " "  + emitAsserts));
+										JCExpression ss = treeutils.makeSubset(sr, sr, lsexpr);
+	                                    //System.out.println("SS " + ss + " " + isConverted+ " " + comparingToCallee);
+										JCExpression convertedCondition = simplifySubset(ss, targetEnv, isConverted, !comparingToCallee);
+	                                    //System.out.println("  CC " + ss + " :: " + convertedCondition + " " + emitAsserts);
+	                                    addStat(comment("  CC " + ss + " :: " + convertedCondition + " " + emitAsserts));
+										if (!emitAsserts) {
+											convertedCondition = treeutils.makeImpliesSimp(pos, precondition, convertedCondition);
+											okCondition = treeutils.makeAndSimp(pos,  convertedCondition, okCondition);
+											popBlock(specCase);
+											//System.out.println("CONVERTED " + convertedCondition);
+											//System.out.println("OKCONDITION " + okCondition);
+										} else {
+											//convertedCondition = conditionedAssertion(convertedCondition, convertedCondition); // FIXME - verify that we need this
+											if (!treeutils.isTrueLit(convertedCondition)) {
+												convertedCondition = makeAssertionOptional(convertedCondition);
+												//System.out.println("Assertion checking [C] if " + lhsUnconverted + " is in " + lsexpr + " : " + kind + " " + convertedCondition);
+												if (emitAsserts) addStat(comment(pos, "Assertion checking [" + kind + " - C] if " + lhsUnconverted + " is in " + lsexpr, specCase.sourcefile));
+	                                            //System.out.println("PRIMARY SOURCE " + primarySource);
+	                                            //System.out.println("PREVC " + prevc);
+	                                            //System.out.println("CURRENT " + log.currentSourceFile());
+												if (emitAsserts) addAssertZ(true, pos, primarySource, kindLabel, convertedCondition, lsexpr, specCase.sourcefile, null, frameTargetDisplay(lhsUnconverted));
+												//System.out.println("SS RES " + sst);
+												var bl = popBlock(specCase);
+												addPreIfSimp(specCase, precondition, bl);
+												//System.out.println("TEST " + precondition + " " + bl);
+	                                        } else {
+	                                            var bl = popBlock(specCase);
+	                                            //System.out.println("BLOCK-D " + precondition + " " + bl);
+	                                            // There might be some well-definedness checks, so we still include the block
+	                                            addPreIfSimp(specCase, precondition, bl);
+	                                            addStat(comment(pos, "Assertion checking [D] if " + lhsUnconverted + " is in " + lsexpr + " <<< always true", specCase.sourcefile));                                            
+	                                        }
+										}
+										//System.out.println("DONE CHECKING " );
+								} catch (Exception e) {
+								    Utils.debugOut().println("UNEXPECTED EXCEPTION");
+								    Utils.conditionalPrintStack(e);
+								}
 							}
 						}
 					} finally {

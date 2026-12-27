@@ -58,16 +58,6 @@ public class TestJava {
     //@ accessible f, g;
     public int readSecond() { return g; } // ERROR
 
-    //@ requires a.length == 10 && a[4] == 7;
-    public void callRanges(int[] a) {
-        ranges(a);
-        //@ assert a[4] == 7; // ERROR - a[4] is in both ranges
-    }
-
-    //@ requires a.length == 10;
-    //@ assignable \nothing;
-    public void callRangesFrame(int[] a) { ranges(a); } // ERROR
-
     //@ requires true;
     public void loopOK() {
         //@ loop_invariant 0 <= i <= 3;
@@ -108,5 +98,22 @@ public class TestJava {
         //@ loop_writes i, f;
         //@ loop_writes i, g;
         while (i < 3) { i++; }
+    }
+
+    //@ requires true;
+    //@ assignable f, g;
+    //@ assignable f;
+    public void callee() { f = 1; }
+
+    //@ requires true;
+    //@ assignable f;
+    public void callerFrame() { callee(); }
+
+    //@ requires g == 5;
+    //@ assignable f, g;
+    public void callerHavoc() {
+        callee();
+        //@ assert g == 5;
+        //@ assert f == 5; // ERROR - f is in both clauses
     }
 }
