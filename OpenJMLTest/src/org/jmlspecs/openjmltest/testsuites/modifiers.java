@@ -1394,6 +1394,132 @@ public class modifiers extends TCBase {
                 ); // OK
     }
 
+    // A spec case of an abstract method may not be a code case (#1410)
+    @Test public void gitbug1410() {
+        helpTCText("A.java",
+                """
+                public abstract class A {
+                  //@ public code normal_behavior
+                  //@   ensures true;
+                  public abstract int m();
+                  //@ public normal_behavior
+                  //@   ensures true;
+                  //@ also public code behavior
+                  //@   ensures true;
+                  public abstract int mm();
+                  interface I {
+                    //@ public code exceptional_behavior
+                    //@   signals_only RuntimeException;
+                    int i();
+                  }
+                }
+                """
+                ,"/A.java:2: error: A specification case of an abstract method may not be labeled as 'code': A.m()",19
+                ,"/A.java:7: error: A specification case of an abstract method may not be labeled as 'code': A.mm()",24
+                ,"/A.java:11: error: A specification case of an abstract method may not be labeled as 'code': A.I.i()",21
+                );
+    }
+
+    // Code cases are allowed on methods that are not abstract, even if no body is given (#1410)
+    @Test public void gitbug1410_ok() {
+        helpTCText("A.java",
+                """
+                public abstract class A {
+                  //@ public code normal_behavior
+                  //@   ensures true;
+                  public A() {}
+                  //@ public code normal_behavior
+                  //@   ensures true;
+                  public int m() { return 1; }
+                  //@ public code normal_behavior
+                  //@   ensures true;
+                  public native int n();
+                  //@ public code normal_behavior
+                  //@   ensures true;
+                  //@ model pure public int mm();
+                  interface I {
+                    //@ public code normal_behavior
+                    //@   ensures true;
+                    default int d() { return 1; }
+                    //@ public code normal_behavior
+                    //@   ensures true;
+                    static int s() { return 1; }
+                    //@ public code normal_behavior
+                    //@   ensures true;
+                    //@ model pure public int im();
+                  }
+                }
+                """
+                );
+    }
+
+    // The same for a .jml file, where no method has a body (#1410)
+    @Test public void gitbug1410_jml() {
+        addMockFile("$A/A.jml",
+                """
+                public abstract class A {
+                  //@ public code normal_behavior
+                  //@   ensures true;
+                  public abstract int m();
+                  //@ public code normal_behavior
+                  //@   ensures true;
+                  public int c();
+                  interface I {
+                    //@ public code normal_behavior
+                    //@   ensures true;
+                    int i();
+                    //@ public code normal_behavior
+                    //@   ensures true;
+                    default int d();
+                  }
+                }
+                """);
+        helpTCText("A.java",
+                """
+                public abstract class A {
+                  public abstract int m();
+                  public int c() { return 1; }
+                  interface I {
+                    int i();
+                    default int d() { return 1; }
+                  }
+                }
+                """
+                ,"/$A/A.jml:2: error: A specification case of an abstract method may not be labeled as 'code': A.m()",19
+                ,"/$A/A.jml:9: error: A specification case of an abstract method may not be labeled as 'code': A.I.i()",21
+                );
+    }
+
+    // The same for the .jml file of a binary class (#1410)
+    @Test public void gitbug1410_binary() {
+        addMockFile("$A/java/io/Flushable.jml",
+                """
+                package java.io;
+                public interface Flushable {
+                  //@ public code behavior
+                  //@   ensures true;
+                  void flush() throws IOException;
+                }
+                """);
+        addMockFile("$A/java/util/function/LongPredicate.jml",
+                """
+                package java.util.function;
+                public interface LongPredicate {
+                  //@ public code behavior
+                  //@   ensures true;
+                  default LongPredicate negate();
+                }
+                """);
+        helpTCText("A.java",
+                """
+                public class A {
+                  void m(java.io.Flushable f, java.util.function.LongPredicate p) throws java.io.IOException { f.flush(); p.negate(); }
+                }
+                """
+                ,"/$A/java/io/Flushable.jml:3: error: A specification case of an abstract method may not be labeled as 'code': java.io.Flushable.flush()",19
+                );
+    }
+
     @Test public void testSpec7() {
     	expectedExit = 0;
         helpTCText("A.java",
