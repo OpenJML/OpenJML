@@ -9,8 +9,8 @@ testspecs/other/java-net-URISyntaxException/TestURISyntaxException.java:49: veri
         //@ check e0.getIndex() != 3;
             ^
 testspecs/other/java-net-URISyntaxException/TestURISyntaxException.java:50: verify: JML assertion is false
-        //@ check e0.getMessage() == null;
-            ^
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == null;
+                                                           ^
 testspecs/other/java-net-URISyntaxException/TestURISyntaxException.java:51: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^

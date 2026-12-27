@@ -1,7 +1,7 @@
 OUT:
 testspecs/other/java-time-temporal-UnsupportedTemporalTypeException/TestUnsupportedTemporalTypeException.java:48: verify: JML assertion is false
-        //@ check e0.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg6 = e0.getMessage(); //@ check msg6 != "m";
+                                                           ^
 testspecs/other/java-time-temporal-UnsupportedTemporalTypeException/TestUnsupportedTemporalTypeException.java:49: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^
@@ -9,14 +9,14 @@ testspecs/other/java-time-temporal-UnsupportedTemporalTypeException/TestUnsuppor
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 testspecs/other/java-time-temporal-UnsupportedTemporalTypeException/TestUnsupportedTemporalTypeException.java:54: verify: JML assertion is false
-        //@ check e1.getMessage() != null;
-            ^
+        /*@ nullable */ String msg7 = e1.getMessage(); //@ check msg7 != null;
+                                                           ^
 testspecs/other/java-time-temporal-UnsupportedTemporalTypeException/TestUnsupportedTemporalTypeException.java:55: verify: JML assertion is false
         //@ check e1.getCause() != null;
             ^
 testspecs/other/java-time-temporal-UnsupportedTemporalTypeException/TestUnsupportedTemporalTypeException.java:63: verify: JML assertion is false
-        //@ check e0.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg8 = e0.getMessage(); //@ check msg8 != "m";
+                                                           ^
 testspecs/other/java-time-temporal-UnsupportedTemporalTypeException/TestUnsupportedTemporalTypeException.java:64: verify: JML assertion is false
         //@ check e0.getCause() != c;
             ^
@@ -24,14 +24,14 @@ testspecs/other/java-time-temporal-UnsupportedTemporalTypeException/TestUnsuppor
         //@ check !(thrown & e0.getCause() == c);
             ^
 testspecs/other/java-time-temporal-UnsupportedTemporalTypeException/TestUnsupportedTemporalTypeException.java:69: verify: JML assertion is false
-        //@ check e1.getMessage() != null;
-            ^
+        /*@ nullable */ String msg9 = e1.getMessage(); //@ check msg9 != null;
+                                                           ^
 testspecs/other/java-time-temporal-UnsupportedTemporalTypeException/TestUnsupportedTemporalTypeException.java:70: verify: JML assertion is false
         //@ check e1.getCause() != c;
             ^
 testspecs/other/java-time-temporal-UnsupportedTemporalTypeException/TestUnsupportedTemporalTypeException.java:72: verify: JML assertion is false
-        //@ check e2.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg10 = e2.getMessage(); //@ check msg10 != "m";
+                                                            ^
 testspecs/other/java-time-temporal-UnsupportedTemporalTypeException/TestUnsupportedTemporalTypeException.java:73: verify: JML assertion is false
         //@ check e2.getCause() != null;
             ^

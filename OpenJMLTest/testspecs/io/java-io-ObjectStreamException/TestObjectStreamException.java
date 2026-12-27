@@ -18,25 +18,25 @@ public class TestObjectStreamException {
     static class Sub extends ObjectStreamException {
         Sub(/*@ nullable */ String message) {
             super(message);
-            //@ check this.getMessage() == message;
+            /*@ nullable */ String msg1 = this.getMessage(); //@ check msg1 == message;
             //@ check this.getCause() == null;
         }
 
         Sub(/*@ nullable */ String message, /*@ nullable */ Throwable cause) {
             super(message, cause);
-            //@ check this.getMessage() == message;
+            /*@ nullable */ String msg2 = this.getMessage(); //@ check msg2 == message;
             //@ check this.getCause() == cause;
         }
 
         Sub() {
             super();
-            //@ check this.getMessage() == null;
+            /*@ nullable */ String msg3 = this.getMessage(); //@ check msg3 == null;
             //@ check this.getCause() == null;
         }
 
         Sub(/*@ nullable */ Throwable cause) {
             super(cause);
-            //@ check (this.getMessage() == null) == (cause == null);
+            /*@ nullable */ String msg4 = this.getMessage(); //@ check (msg4 == null) == (cause == null);
             //@ check this.getCause() == cause;
         }
     }
@@ -44,25 +44,25 @@ public class TestObjectStreamException {
     static class WrongSub extends ObjectStreamException {
         WrongSub(/*@ nullable */ String message) {
             super(message);
-            //@ check this.getMessage() != message;
+            /*@ nullable */ String msg5 = this.getMessage(); //@ check msg5 != message;
             //@ check this.getCause() != null;
         }
 
         WrongSub(/*@ nullable */ String message, /*@ nullable */ Throwable cause) {
             super(message, cause);
-            //@ check this.getMessage() != message;
+            /*@ nullable */ String msg6 = this.getMessage(); //@ check msg6 != message;
             //@ check this.getCause() != cause;
         }
 
         WrongSub() {
             super();
-            //@ check this.getMessage() != null;
+            /*@ nullable */ String msg7 = this.getMessage(); //@ check msg7 != null;
             //@ check this.getCause() != null;
         }
 
         WrongSub(/*@ nullable */ Throwable cause) {
             super(cause);
-            //@ check !((this.getMessage() == null) == (cause == null));
+            /*@ nullable */ String msg8 = this.getMessage(); //@ check !((msg8 == null) == (cause == null));
             //@ check this.getCause() != cause;
         }
     }

@@ -7,8 +7,8 @@ Completed proving methods in TestInvocationTargetException.Sub
 Proving methods in TestInvocationTargetException.WrongSub
 Starting proof of TestInvocationTargetException.WrongSub.WrongSub() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:19: verify: The prover cannot establish an assertion (Assert) in method WrongSub
-            //@ check this.getMessage() != null;
-                ^
+            /*@ nullable */ String msg2 = this.getMessage(); //@ check msg2 != null;
+                                                                 ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:18: verify: The prover cannot establish an assertion (Assert) in method WrongSub
             //@ check this.getCause() != null;
                 ^
@@ -31,8 +31,8 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetExce
         //@ check e0.getCause() != t;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check e0.getMessage() != null;
-            ^
+        /*@ nullable */ String msg6 = e0.getMessage(); //@ check msg6 != null;
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check !(thrown & e0.getCause() == t);
             ^
@@ -43,11 +43,11 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetExce
         //@ check e1.getCause() != t;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check e1.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg7 = e1.getMessage(); //@ check msg7 != "m";
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check e2.getMessage() != null;
-            ^
+        /*@ nullable */ String msg8 = e2.getMessage(); //@ check msg8 != null;
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e2.getCause() != null;
             ^

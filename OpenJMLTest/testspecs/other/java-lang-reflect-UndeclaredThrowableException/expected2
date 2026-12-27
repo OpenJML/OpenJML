@@ -10,8 +10,8 @@ Feasibility check - at implicit return : OK
 Completed proof of TestUndeclaredThrowableException.getUndeclaredThrowable() with prover !!!! - no warnings
 Starting proof of TestUndeclaredThrowableException.wrong_construct_Throwable() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check e0.getMessage() != null;
-            ^
+        /*@ nullable */ String msg6 = e0.getMessage(); //@ check msg6 != null;
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e0.getCause() != c;
             ^
@@ -19,16 +19,16 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-UndeclaredThrowableE
         //@ check !(thrown & e0.getCause() == c);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check e1.getMessage() != null;
-            ^
+        /*@ nullable */ String msg7 = e1.getMessage(); //@ check msg7 != null;
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e1.getCause() != null;
             ^
 Completed proof of TestUndeclaredThrowableException.wrong_construct_Throwable() with prover !!!! - with warnings
 Starting proof of TestUndeclaredThrowableException.wrong_construct_Throwable_String() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_String
-        //@ check e0.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg8 = e0.getMessage(); //@ check msg8 != "m";
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_String
         //@ check e0.getCause() != c;
             ^
@@ -36,14 +36,14 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-UndeclaredThrowableE
         //@ check !(thrown & e0.getCause() == c);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_String
-        //@ check e1.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg9 = e1.getMessage(); //@ check msg9 != "m";
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_String
         //@ check e1.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_String
-        //@ check e2.getMessage() != null;
-            ^
+        /*@ nullable */ String msg10 = e2.getMessage(); //@ check msg10 != null;
+                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_String
         //@ check e2.getCause() != c;
             ^

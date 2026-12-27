@@ -16,8 +16,8 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIll
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIllegalStateException.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
-        //@ check e0.getMessage() != null;
-            ^
+        /*@ nullable */ String msg9 = e0.getMessage(); //@ check msg9 != null;
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIllegalStateException.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check !(!thrown & e0.getCause() == c2);
             ^
@@ -27,22 +27,22 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIll
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIllegalStateException.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e0.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg10 = e0.getMessage(); //@ check msg10 != "m";
+                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIllegalStateException.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIllegalStateException.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e1.getMessage() != null;
-            ^
+        /*@ nullable */ String msg11 = e1.getMessage(); //@ check msg11 != null;
+                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIllegalStateException.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e1.getCause() != null;
             ^
 Completed proof of TestIllegalStateException.wrong_construct_String() with prover !!!! - with warnings
 Starting proof of TestIllegalStateException.wrong_construct_String_Throwable() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIllegalStateException.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e0.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg12 = e0.getMessage(); //@ check msg12 != "m";
+                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIllegalStateException.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e0.getCause() != c;
             ^
@@ -53,19 +53,19 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIll
         //@ check e1.getCause() != c;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIllegalStateException.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e1.getMessage() != null;
-            ^
+        /*@ nullable */ String msg13 = e1.getMessage(); //@ check msg13 != null;
+                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIllegalStateException.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e2.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg14 = e2.getMessage(); //@ check msg14 != "m";
+                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIllegalStateException.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getCause() != null;
             ^
 Completed proof of TestIllegalStateException.wrong_construct_String_Throwable() with prover !!!! - with warnings
 Starting proof of TestIllegalStateException.wrong_construct_Throwable() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIllegalStateException.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check e0.getMessage() == null;
-            ^
+        /*@ nullable */ String msg15 = e0.getMessage(); //@ check msg15 == null;
+                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIllegalStateException.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e0.getCause() != c;
             ^
@@ -73,8 +73,8 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIll
         //@ check !(thrown & e0.getCause() == c);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIllegalStateException.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check e1.getMessage() != null;
-            ^
+        /*@ nullable */ String msg16 = e1.getMessage(); //@ check msg16 != null;
+                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IllegalStateException/TestIllegalStateException.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e1.getCause() != null;
             ^

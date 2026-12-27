@@ -1,7 +1,7 @@
 OUT:
 testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:78: verify: JML assertion is false
-        //@ check e0.getMessage() != null;
-            ^
+        /*@ nullable */ String msg9 = e0.getMessage(); //@ check msg9 != null;
+                                                           ^
 testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:79: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^
@@ -9,8 +9,8 @@ testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:82: 
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:89: verify: JML assertion is false
-        //@ check e0.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg10 = e0.getMessage(); //@ check msg10 != "m";
+                                                            ^
 testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:90: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^
@@ -18,14 +18,14 @@ testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:93: 
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:95: verify: JML assertion is false
-        //@ check e1.getMessage() != null;
-            ^
+        /*@ nullable */ String msg11 = e1.getMessage(); //@ check msg11 != null;
+                                                            ^
 testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:96: verify: JML assertion is false
         //@ check e1.getCause() != null;
             ^
 testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:103: verify: JML assertion is false
-        //@ check e0.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg12 = e0.getMessage(); //@ check msg12 != "m";
+                                                            ^
 testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:104: verify: JML assertion is false
         //@ check e0.getCause() != c;
             ^
@@ -33,20 +33,20 @@ testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:107:
         //@ check !(thrown & e0.getCause() == c);
             ^
 testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:109: verify: JML assertion is false
-        //@ check e1.getMessage() != null;
-            ^
+        /*@ nullable */ String msg13 = e1.getMessage(); //@ check msg13 != null;
+                                                            ^
 testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:110: verify: JML assertion is false
         //@ check e1.getCause() != c;
             ^
 testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:112: verify: JML assertion is false
-        //@ check e2.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg14 = e2.getMessage(); //@ check msg14 != "m";
+                                                            ^
 testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:113: verify: JML assertion is false
         //@ check e2.getCause() != null;
             ^
 testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:120: verify: JML assertion is false
-        //@ check e0.getMessage() == null;
-            ^
+        /*@ nullable */ String msg15 = e0.getMessage(); //@ check msg15 == null;
+                                                            ^
 testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:121: verify: JML assertion is false
         //@ check e0.getCause() != c;
             ^
@@ -54,8 +54,8 @@ testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:125:
         //@ check !(thrown & e0.getCause() == c);
             ^
 testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:127: verify: JML assertion is false
-        //@ check e1.getMessage() != null;
-            ^
+        /*@ nullable */ String msg16 = e1.getMessage(); //@ check msg16 != null;
+                                                            ^
 testspecs/lang/java-lang-BootstrapMethodError/TestBootstrapMethodError.java:128: verify: JML assertion is false
         //@ check e1.getCause() != null;
             ^

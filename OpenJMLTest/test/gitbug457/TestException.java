@@ -1,5 +1,5 @@
 public class TestException extends RuntimeException {
-    //@ requires cause.getMessage()!=null;
+    //@ requires cause._message!=null;
     public TestException(final Throwable cause) {
         super(cause.getMessage(), cause);
     }

@@ -1,7 +1,7 @@
 OUT:
 testspecs/other/java-nio-channels-ClosedChannelException/TestClosedChannelException.java:26: verify: JML assertion is false
-        //@ check e0.getMessage() != null;
-            ^
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 != null;
+                                                           ^
 testspecs/other/java-nio-channels-ClosedChannelException/TestClosedChannelException.java:27: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^

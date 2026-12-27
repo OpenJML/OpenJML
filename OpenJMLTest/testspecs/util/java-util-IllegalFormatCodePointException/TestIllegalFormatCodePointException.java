@@ -13,7 +13,7 @@ public class TestIllegalFormatCodePointException {
         Throwable c2 = new RuntimeException();
         IllegalFormatCodePointException e0 = new IllegalFormatCodePointException(-3);
         //@ check e0.getCodePoint() == -3;
-        //@ check e0.getMessage() != null;
+        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1 != null;
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -25,7 +25,7 @@ public class TestIllegalFormatCodePointException {
         Throwable c2 = new RuntimeException();
         IllegalFormatCodePointException e0 = new IllegalFormatCodePointException(-3);
         //@ check !(e0.getCodePoint() == -3);
-        //@ check e0.getMessage() == null;
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == null;
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }

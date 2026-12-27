@@ -13,16 +13,16 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InterruptedIOException/TestInterr
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InterruptedIOException/TestInterruptedIOException.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
-        //@ check e0.getMessage() != null;
-            ^
+        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 != null;
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InterruptedIOException/TestInterruptedIOException.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 Completed proof of TestInterruptedIOException.wrong_construct_noargs() with prover !!!! - with warnings
 Starting proof of TestInterruptedIOException.wrong_construct_String() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InterruptedIOException/TestInterruptedIOException.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e0.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg5 = e0.getMessage(); //@ check msg5 != "m";
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InterruptedIOException/TestInterruptedIOException.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e0.getCause() != null;
             ^
@@ -33,8 +33,8 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InterruptedIOException/TestInterr
         //@ check e1.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InterruptedIOException/TestInterruptedIOException.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e1.getMessage() != null;
-            ^
+        /*@ nullable */ String msg6 = e1.getMessage(); //@ check msg6 != null;
+                                                           ^
 Completed proof of TestInterruptedIOException.wrong_construct_String() with prover !!!! - with warnings
 Starting proof of TestInterruptedIOException.wrong_fields() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InterruptedIOException/TestInterruptedIOException.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_fields

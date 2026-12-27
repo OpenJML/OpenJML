@@ -16,16 +16,16 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNo
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
-        //@ check e0.getMessage() != null;
-            ^
+        /*@ nullable */ String msg9 = e0.getMessage(); //@ check msg9 != null;
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 Completed proof of TestNoSuchElementException.wrong_construct_noargs() with prover !!!! - with warnings
 Starting proof of TestNoSuchElementException.wrong_construct_String_Throwable() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e0.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg10 = e0.getMessage(); //@ check msg10 != "m";
+                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e0.getCause() != c;
             ^
@@ -33,22 +33,22 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNo
         //@ check !(thrown & e0.getCause() == c);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e1.getMessage() != null;
-            ^
+        /*@ nullable */ String msg11 = e1.getMessage(); //@ check msg11 != null;
+                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e1.getCause() != c;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e2.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg12 = e2.getMessage(); //@ check msg12 != "m";
+                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getCause() != null;
             ^
 Completed proof of TestNoSuchElementException.wrong_construct_String_Throwable() with prover !!!! - with warnings
 Starting proof of TestNoSuchElementException.wrong_construct_Throwable() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check e0.getMessage() == null;
-            ^
+        /*@ nullable */ String msg13 = e0.getMessage(); //@ check msg13 == null;
+                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:106: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
         //@ check e0.getCause() != c;
             ^
@@ -59,22 +59,22 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNo
         //@ check e1.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        //@ check e1.getMessage() != null;
-            ^
+        /*@ nullable */ String msg14 = e1.getMessage(); //@ check msg14 != null;
+                                                            ^
 Completed proof of TestNoSuchElementException.wrong_construct_Throwable() with prover !!!! - with warnings
 Starting proof of TestNoSuchElementException.wrong_construct_String() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e0.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg15 = e0.getMessage(); //@ check msg15 != "m";
+                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e1.getMessage() != null;
-            ^
+        /*@ nullable */ String msg16 = e1.getMessage(); //@ check msg16 != null;
+                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e1.getCause() != null;
             ^

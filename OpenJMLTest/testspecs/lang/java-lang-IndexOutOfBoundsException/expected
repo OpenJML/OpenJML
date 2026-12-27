@@ -16,8 +16,8 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IndexOutOfBoundsException/Tes
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
-        //@ check e0.getMessage() != null;
-            ^
+        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 != null;
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:65: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check !(!thrown & e0.getCause() == c2);
             ^
@@ -27,14 +27,14 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IndexOutOfBoundsException/Tes
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e0.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg5 = e0.getMessage(); //@ check msg5 != "m";
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e1.getMessage() != null;
-            ^
+        /*@ nullable */ String msg6 = e1.getMessage(); //@ check msg6 != null;
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-IndexOutOfBoundsException/TestIndexOutOfBoundsException.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e1.getCause() != null;
             ^

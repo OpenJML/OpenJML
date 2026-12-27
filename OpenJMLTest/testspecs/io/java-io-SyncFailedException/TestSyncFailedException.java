@@ -12,13 +12,13 @@ public class TestSyncFailedException {
     public static void construct_String() {
         Throwable c2 = new RuntimeException();
         SyncFailedException e0 = new SyncFailedException("m");
-        //@ check e0.getMessage() == "m";
+        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1 == "m";
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !thrown & e0.getCause() == c2;
         SyncFailedException e1 = new SyncFailedException((String) null);
-        //@ check e1.getMessage() == null;
+        /*@ nullable */ String msg2 = e1.getMessage(); //@ check msg2 == null;
         //@ check e1.getCause() == null;
         IOException s = e0;
     }
@@ -26,13 +26,13 @@ public class TestSyncFailedException {
     public static void wrong_construct_String() {
         Throwable c2 = new RuntimeException();
         SyncFailedException e0 = new SyncFailedException("m");
-        //@ check e0.getMessage() != "m";
+        /*@ nullable */ String msg3 = e0.getMessage(); //@ check msg3 != "m";
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(!thrown & e0.getCause() == c2);
         SyncFailedException e1 = new SyncFailedException((String) null);
-        //@ check e1.getMessage() != null;
+        /*@ nullable */ String msg4 = e1.getMessage(); //@ check msg4 != null;
         //@ check e1.getCause() != null;
         IOException s = e0;
     }

@@ -6,8 +6,8 @@ testspecs/util/java-util-IllegalFormatConversionException/TestIllegalFormatConve
         //@ check e0.getArgumentClass() != k;
             ^
 testspecs/util/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:35: verify: JML assertion is false
-        //@ check e0.getMessage() == null;
-            ^
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == null;
+                                                           ^
 testspecs/util/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:36: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^

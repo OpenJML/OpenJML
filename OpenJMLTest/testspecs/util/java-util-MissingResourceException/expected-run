@@ -1,7 +1,7 @@
 OUT:
 testspecs/util/java-util-MissingResourceException/TestMissingResourceException.java:33: verify: JML assertion is false
-        //@ check e0.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg3 = e0.getMessage(); //@ check msg3 != "m";
+                                                           ^
 testspecs/util/java-util-MissingResourceException/TestMissingResourceException.java:34: verify: JML assertion is false
         //@ check e0.getClassName() != "C";
             ^
@@ -15,8 +15,8 @@ testspecs/util/java-util-MissingResourceException/TestMissingResourceException.j
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 testspecs/util/java-util-MissingResourceException/TestMissingResourceException.java:41: verify: JML assertion is false
-        //@ check e1.getMessage() != null;
-            ^
+        /*@ nullable */ String msg4 = e1.getMessage(); //@ check msg4 != null;
+                                                           ^
 testspecs/util/java-util-MissingResourceException/TestMissingResourceException.java:42: verify: JML assertion is false
         //@ check e1.getClassName() != null;
             ^
