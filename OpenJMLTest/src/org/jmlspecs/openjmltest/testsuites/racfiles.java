@@ -584,6 +584,12 @@ public class racfiles extends RacBase {
     }
 
     @Test
+    public void gitbug1350rac() {
+        // The postconditions of Arrays.sort hold at runtime (#1350)
+        helpCompileRun("A");
+    }
+
+    @Test
     public void gitbug1380rac() {
         // A pure method may not throw unless its signals_only says so (#1380)
         helpCompileRun("P");
