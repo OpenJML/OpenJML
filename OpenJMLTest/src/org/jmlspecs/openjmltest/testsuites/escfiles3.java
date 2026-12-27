@@ -708,6 +708,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Default frame clauses of an inline method are used to verify it, but not at calls (#1404)
+    @Test
+    public void gitbug1404() {
+        helpEscSimple();
+    }
+
     // --defaults=constructor:pure applies only to constructors, not to ordinary methods (#1404)
     @Test
     public void gitbug1404defaults() {
