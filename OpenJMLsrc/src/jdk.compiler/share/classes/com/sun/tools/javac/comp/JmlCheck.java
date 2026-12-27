@@ -135,6 +135,21 @@ public class JmlCheck extends Check {
         return k;
     }
     
+    /** Overridden to use JmlSerialTypeVisitor */
+    @Override
+    public void checkSerialStructure(JCTree.JCClassDecl tree, Symbol.ClassSymbol c) {
+        (new JmlSerialTypeVisitor()).visit(c, tree);
+    }
+
+    /** Does not warn (-Xlint:serial) about fields of JML types (e.g. the JML string type): they are ghost or model
+     * fields, which are not serialized (#1392) */
+    protected class JmlSerialTypeVisitor extends SerialTypeVisitor {
+        @Override
+        boolean canBeSerialized(Type type) {
+            return jmltypes.isJmlType(type) || super.canBeSerialized(type);
+        }
+    }
+
     @Override
     protected boolean is292targetTypeCast(JCTypeCast tree) { // OPENJML - changed from private to protected
         JCExpression expr = TreeInfo.skipParens(tree.expr);

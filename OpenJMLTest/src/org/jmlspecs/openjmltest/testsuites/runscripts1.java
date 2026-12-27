@@ -92,6 +92,11 @@ public class runscripts1 extends RunBase {
         doTest();
     }
 
+    // -Xlint:serial and fields of JML types
+    @Test public void gitbug1392c() {
+        doTest();
+    }
+
     @Test public void javaonly() {
         doTest();
     }
