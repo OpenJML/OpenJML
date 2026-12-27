@@ -261,10 +261,12 @@ update-docs:
 	cp "${DOWNLOADS}/JML_Reference_Manual.pdf" "$(RELFILES)"
 	cp ../OpenJMLUI/html/JMLHelp.html ../../openjml.github.io/documentation
 	-@ $(MAKE) --no-print-directory check-common-latex
+	rm -rf $(TEMPDOCS)
 
 ## LaTeX files that must be the same in the JML reference manual and the OpenJML User Guide
 COMMONLATEX = jml-grammar.tex jml-listings.tex jmlbookdefinitions.tex jmlbookpackages.tex
-## The folders to compare; the defaults are the clones left by update-docs
+## The folders to compare; the defaults are the clones made (and then deleted) by update-docs,
+## so set these to run check-common-latex by itself
 REFMANDIR ?= $(TEMPDOCS)/$(REFMANID)
 USERGUIDEDIR ?= $(TEMPDOCS)/$(USERGUIDEID)
 ## Fails if any of the common LaTeX files differ or are missing
