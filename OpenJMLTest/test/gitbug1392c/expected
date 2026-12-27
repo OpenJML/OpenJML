@@ -1,0 +1,11 @@
+S.java:14: warning: [serial] non-transient instance field of a serializable class declared with a non-serializable type
+    public N bad = new N(); // WARNS
+             ^
+S.java:15: warning: [serial] non-transient instance field of a serializable class declared with an array having a non-serializable base component type N
+    public N[] bads = new N[1]; // WARNS
+               ^
+$SPECS/java/lang/Throwable.jml:57: warning: [serial] non-transient instance field of a serializable class declared with a non-serializable type
+    private java.util.List<Throwable> suppressedExceptions;
+                                      ^
+3 warnings
+exit 0

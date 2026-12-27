@@ -4820,7 +4820,7 @@ public class Check {
      * public void writeExternal(ObjectOutput) throws IOException
      * public void readExternal(ObjectInput) throws IOException
      */
-    private class SerialTypeVisitor extends ElementKindVisitor14<Void, JCClassDecl> {
+    protected class SerialTypeVisitor extends ElementKindVisitor14<Void, JCClassDecl> { // OPENJML - private to protected -- cf Issue 1392
         SerialTypeVisitor() {
             this.lint = Check.this.lint;
         }

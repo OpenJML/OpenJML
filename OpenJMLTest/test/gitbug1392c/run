@@ -1,0 +1,10 @@
+#! /usr/bin/env bash
+
+LOCAL=$(dirname "$BASH_SOURCE[0]" )
+. "$LOCAL/../setup-script"
+
+## -Xlint:serial reported ghost and model fields of JML types, which are not serialized
+rm -rf actual
+openjml --check -Xlint:serial S.java >& actual
+echo "exit $?" >> actual
+expected_output expected | diff actual - && rm -rf actual
