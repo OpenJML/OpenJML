@@ -55,7 +55,7 @@ public class M {
         map.remove(j);
         //@ assert map.get(k) == v;
     }
-    public void sizes(Map<String,Integer> map, String k, Integer v) {
+    public void sizes(Map<String,Integer> map, String k, Integer v) { //@ assume !map.nullQueryThrows; // (#1380; cf gitbug1093a)
         map.clear();
         //@ assert map.isEmpty() && map.size() == 0;
         //@ assert !map.containsKey(null);

@@ -1,0 +1,44 @@
+Proving methods in M
+Starting proof of M.M(Object[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.M(Object[]) with prover !!!! - no warnings
+Starting proof of M.paramElement(Object[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.paramElement(Object[]) with prover !!!! - no warnings
+Starting proof of M.nested(Object[][]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.nested(Object[][]) with prover !!!! - no warnings
+Starting proof of M.fieldElement() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.fieldElement() with prover !!!! - no warnings
+Starting proof of M.otherFieldElement(M) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.otherFieldElement(M) with prover !!!! - no warnings
+Starting proof of M.newElement() with prover !!!!
+test/gitbug1409/M.java:28: verify: The prover cannot establish an assertion (PossiblyFreshReturn: test/gitbug1409/M.java:28:) in method newElement
+    public static Object newElement() {
+                  ^
+test/gitbug1409/M.java:28: verify: Associated declaration: test/gitbug1409/M.java:28:
+    public static Object newElement() {
+                         ^
+Completed proof of M.newElement() with prover !!!! - with warnings
+Starting proof of M.later(Object[][]) with prover !!!!
+test/gitbug1409/M.java:39: verify: The prover cannot establish an assertion (Assert) in method later
+        //@ check false;   // reported: the assumptions are consistent
+            ^
+Completed proof of M.later(Object[][]) with prover !!!! - with warnings
+Starting proof of M.otherFieldLoop(M,Object) with prover !!!!
+test/gitbug1409/M.java:44: verify: The prover cannot establish an assertion (PossiblyFreshReturn: test/gitbug1409/M.java:44:) in method otherFieldLoop
+    public static Object otherFieldLoop(M m, Object d) {
+                  ^
+test/gitbug1409/M.java:44: verify: Associated declaration: test/gitbug1409/M.java:44:
+    public static Object otherFieldLoop(M m, Object d) {
+                         ^
+Completed proof of M.otherFieldLoop(M,Object) with prover !!!! - with warnings
+Completed proving methods in M
+5 verification failures

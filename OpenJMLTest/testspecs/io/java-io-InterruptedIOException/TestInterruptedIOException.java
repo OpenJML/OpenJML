@@ -16,7 +16,7 @@ public class TestInterruptedIOException {
     public static void construct_noargs() {
         Throwable c2 = new RuntimeException();
         InterruptedIOException e0 = new InterruptedIOException();
-        //@ check e0.getMessage() == null;
+        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1 == null;
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -27,13 +27,13 @@ public class TestInterruptedIOException {
     public static void construct_String() {
         Throwable c2 = new RuntimeException();
         InterruptedIOException e0 = new InterruptedIOException("m");
-        //@ check e0.getMessage() == "m";
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2.equals("m");
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !thrown & e0.getCause() == c2;
         InterruptedIOException e1 = new InterruptedIOException((String) null);
-        //@ check e1.getMessage() == null;
+        /*@ nullable */ String msg3 = e1.getMessage(); //@ check msg3 == null;
         //@ check e1.getCause() == null;
     }
 
@@ -47,7 +47,7 @@ public class TestInterruptedIOException {
     public static void wrong_construct_noargs() {
         Throwable c2 = new RuntimeException();
         InterruptedIOException e0 = new InterruptedIOException();
-        //@ check e0.getMessage() != null;
+        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 != null;
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -58,13 +58,13 @@ public class TestInterruptedIOException {
     public static void wrong_construct_String() {
         Throwable c2 = new RuntimeException();
         InterruptedIOException e0 = new InterruptedIOException("m");
-        //@ check e0.getMessage() != "m";
+        /*@ nullable */ String msg5 = e0.getMessage(); //@ check !msg5.equals("m");
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(!thrown & e0.getCause() == c2);
         InterruptedIOException e1 = new InterruptedIOException((String) null);
-        //@ check e1.getMessage() != null;
+        /*@ nullable */ String msg6 = e1.getMessage(); //@ check msg6 != null;
         //@ check e1.getCause() != null;
     }
 

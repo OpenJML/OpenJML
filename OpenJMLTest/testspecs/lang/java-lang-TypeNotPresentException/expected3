@@ -7,8 +7,8 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-TypeNotPresentException/TestT
         //@ check e0.typeName() != "T";
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e0.getMessage() == null;
-            ^
+        /*@ nullable */ String msg3 = e0.getMessage(); //@ check msg3 == null;
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e0.getCause() != c;
             ^
@@ -22,8 +22,8 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-TypeNotPresentException/TestT
         //@ check e1.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e1.getMessage() == null;
-            ^
+        /*@ nullable */ String msg4 = e1.getMessage(); //@ check msg4 == null;
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check !(thrown & e1.getCause() == null);
             ^

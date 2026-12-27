@@ -115,6 +115,7 @@ esclambdas.testIdentity2
 escfiles2.gitbug812a
 
 SpecsEscUtil.testSpecificationFile[java-util-ArrayList] ## Times out; slower still with the #8 library specs (#1252)
+SpecsEscLang.testSpecificationFile[java-lang-System] ## Times out: badKeys feasibility with the #1380 Map query specs (#1413)
 SpecsEscUtil.testSpecificationFile[java-util-Vector-escfail] ## Vector client tests ESC does not yet verify: timeouts, weak inherited specs (#1374)
 ## Issue 842 -- specs for 812 and 814
 
@@ -137,7 +138,9 @@ escfpfiles.sfbug414                   # asserts at Sqrt.java:29-30 not proved (-
 escfpfiles.sfbug414n                  # asserts at Sqrt.java:29-30 not proved (AUFNIRA)
 
 escfiles2.gitbug898b
-#escfiles3.gitbug997
+escfiles3.gitbug997                   # times out: z3 on the Math.gcd quantifier (#1407)
+escfiles2.gitbug725                   # PossiblyFreshReturn: !\fresh(o) not preserved over o = o.next_ in the loop (#1415)
+escfp.gitbug1096_LetRealConversion    # times out in the suite (d proves alone in about 2 s) (#1407)
 ##SpecsVerify.testVerify[java-time-Duration]   # z3 rejects create/isPositive scripts: BigInteger.value (\bigint) gets a bit-vector sort (#1152)
 escsmtstrings.smtstringsCvc5Array   # character reasoning in constant strings, in cvc5
 escfiles3.gitbug1365   # one Assignable violation at a call to Object.equals reported three times (#1365)

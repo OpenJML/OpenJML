@@ -13,8 +13,8 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URISyntaxException/TestURISyn
         //@ check e0.getIndex() != 3;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URISyntaxException/TestURISyntaxException.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
-        //@ check e0.getMessage() == null;
-            ^
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == null;
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URISyntaxException/TestURISyntaxException.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check e0.getCause() != null;
             ^

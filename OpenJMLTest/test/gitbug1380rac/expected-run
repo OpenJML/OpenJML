@@ -1,0 +1,17 @@
+OUT:
+test/gitbug1380rac/P.java:10: verify: JML unexpected exception for the signals_only clause: java.lang.IllegalStateException
+    public static void bad() { throw new IllegalStateException(); } // reported
+                       ^
+test/gitbug1380rac/P.java:10: verify: Associated declaration: test/gitbug1380rac/P.java:10:
+    public static void bad() { throw new IllegalStateException(); } // reported
+                       ^
+test/gitbug1380rac/P.java:5: verify: JML unexpected exception for the signals_only clause: java.lang.IllegalStateException
+        try { bad(); } catch (IllegalStateException e) { System.out.println("caught 1"); }
+                 ^
+test/gitbug1380rac/P.java:10: verify: Associated declaration: test/gitbug1380rac/P.java:5:
+    public static void bad() { throw new IllegalStateException(); } // reported
+                       ^
+caught 1
+caught 2
+
+ERR:

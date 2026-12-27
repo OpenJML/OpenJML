@@ -35,12 +35,6 @@ test/gitbug1256_calls/TestJava.java:20: verify: The prover cannot establish an a
 test/gitbug1256_calls/TestJava.java:18: verify: Associated declaration: test/gitbug1256_calls/TestJava.java:20:
         //@   ensures \result == 1;
               ^
-test/gitbug1256_calls/TestJava.java:20: verify: The prover cannot establish an assertion (ExceptionalPostcondition: test/gitbug1256_calls/TestJava.java:17:) in method self
-        public int self() { return m(); } // ERROR: an override of m might run
-                                    ^
-test/gitbug1256_calls/TestJava.java:17: verify: Associated declaration: test/gitbug1256_calls/TestJava.java:20:
-        //@ public normal_behavior
-                   ^
 Completed proof of TestJava.Base.self() with prover !!!! - with warnings
 Starting proof of TestJava.Base.frame() with prover !!!!
 Feasibility check - end of preconditions : OK
@@ -186,4 +180,4 @@ test/gitbug1256_calls/TestJava.java:141: verify: The prover cannot establish an 
 Completed proof of TestJava.frameOverride(TestJava.Sub) with prover !!!! - with warnings
 Completed proving methods in TestJava
 4 warnings
-17 verification failures
+15 verification failures

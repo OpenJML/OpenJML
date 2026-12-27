@@ -3,8 +3,8 @@ testspecs/util/java-util-UnknownFormatConversionException/TestUnknownFormatConve
         //@ check e0.getConversion() != "f";
             ^
 testspecs/util/java-util-UnknownFormatConversionException/TestUnknownFormatConversionException.java:31: verify: JML assertion is false
-        //@ check e0.getMessage() == null;
-            ^
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == null;
+                                                           ^
 testspecs/util/java-util-UnknownFormatConversionException/TestUnknownFormatConversionException.java:32: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^

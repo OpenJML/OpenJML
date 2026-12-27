@@ -1,2 +1,3 @@
-# Fragile: main's feasibility check times out with many z3 seeds; seed 2 works for now (#1251)
-ARGS+="--solver-seed=2"
+# TODO: main's feasibility check times out with some z3 seeds (#1251): with fix-1392's specs, seeds 2, 3 and 5 of 0-7
+# time out (none on dev-21). Seed 1 works for now; remove the seed when the timeouts are fixed.
+ARGS+="--solver-seed=1"

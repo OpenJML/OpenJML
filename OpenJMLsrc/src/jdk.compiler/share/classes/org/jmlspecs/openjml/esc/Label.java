@@ -225,6 +225,9 @@ public class Label {
     /** Used to designate a possible exception because of a potential null return value */
     /*@ non_null*/ public final static Label POSSIBLY_NULL_RETURN = new Label("PossiblyNullReturn");
     
+    /** Used to designate a possibly fresh (newly allocated) result of a spec_pure (or stronger) method (#1392) */
+    /*@ non_null*/ public final static Label POSSIBLY_FRESH_RETURN = new Label("PossiblyFreshReturn");
+    
     /** Used to designate a possible exception because of a potential null reference */
     /*@ non_null*/ public final static Label POSSIBLY_NULL_VALUE = new Label("PossiblyNullValue");
     

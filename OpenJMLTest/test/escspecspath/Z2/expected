@@ -6,7 +6,7 @@ test/specspath/AZC.java:6: verify: The prover cannot establish an assertion (Ass
     m();
      ^
 test/specspath/AZC.java:3: verify: Associated declaration: test/specspath/AZC.java:6:
-  //@ assignable \nothing;
+  //@ assignable \nothing; signals_only RuntimeException; // m() may throw (#1380)
       ^
 Completed proof of AZC.mm() with prover !!!! - with warnings
 Completed proving methods in AZC

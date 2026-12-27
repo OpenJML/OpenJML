@@ -9,11 +9,11 @@ public interface Seq<E extends Object> {
 	//@ public invariant !_pastEnd ==> (1 <= _pos <= _length);
 
 
-    /*@   requires !pastEnd();
+    /*@   requires !_pastEnd;
       @   writes _pos;
-      @   ensures !pastEnd() ==> ( pos().equals( \old(pos()) + 1) );
+      @   ensures !_pastEnd ==> ( pos().equals( \old(pos()) + 1) );
       @ also
-      @   requires pastEnd();
+      @   requires _pastEnd;
       @   writes \nothing;
       @*/
     void forth();
@@ -35,9 +35,9 @@ public interface Seq<E extends Object> {
       @ ensures \result == _length;
       @ ensures 0 <= \result;
       @*/
-    /*@ spec_pure non_null helper @*/ Integer length();
+    /*@ pure non_null helper @*/ Integer length();
 
     //@ public normal_behavior
     //@   ensures \result == _pastEnd;
-    /*@ spec_pure non_null @*/ Boolean pastEnd();
+    /*@ pure non_null @*/ Boolean pastEnd();
 }

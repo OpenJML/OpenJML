@@ -730,6 +730,12 @@ public class Utils {
     public static void noModelMethodImplementation(String name) {
         throw new NoModelMethodImplementationException(name);
     }
+
+    /** True if e is RAC's signal that a model method has no implementation: not an exception of the
+     *  program, so it is not checked against signals and signals_only clauses (#1380) */
+    public static boolean isNoModelMethodImplementation(Throwable e) {
+        return e instanceof NoModelMethodImplementationException;
+    }
     
     /** Used just for debugging - a breakpoint is kept set within the method */
     public boolean print(String msg) {

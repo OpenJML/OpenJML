@@ -6,8 +6,8 @@ test/specspath/AC.java:5: verify: The prover cannot establish an assertion (Assi
     m();
      ^
 test/specspath/AC.java:3: verify: Associated declaration: test/specspath/AC.java:5:
-  //@ pure
-      ^
+  //@ signals_only RuntimeException; pure // m() may throw (#1380)
+                                     ^
 Completed proof of AC.mm() with prover !!!! - with warnings
 Completed proving methods in AC
 2 verification failures

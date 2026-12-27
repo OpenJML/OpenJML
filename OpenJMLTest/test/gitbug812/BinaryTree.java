@@ -67,7 +67,7 @@ public /*@ nullable_by_default @*/ class BinaryTree {
         int min;
         int max;
 
-        //@ pure
+        //@ signals_only \nothing; pure
         public Interval(int i, int j) {
             min = i;
             max = j;
@@ -80,7 +80,7 @@ public /*@ nullable_by_default @*/ class BinaryTree {
             return 0;
         }
     }
-    /*@ pure
+    /*@ signals_only \nothing; pure
      */ @NonNull
     Interval depthOfNull(Node n) {
         if(n==null) return new Interval(0,0);

@@ -15,13 +15,13 @@ public class TestInvalidPropertiesFormatException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         InvalidPropertiesFormatException e0 = new InvalidPropertiesFormatException(c);
-        //@ check e0.getMessage() != null;
+        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1 != null;
         //@ check e0.getCause() == c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check thrown & e0.getCause() == c;
         InvalidPropertiesFormatException e1 = new InvalidPropertiesFormatException((Throwable) null);
-        //@ check e1.getMessage() == null;
+        /*@ nullable */ String msg2 = e1.getMessage(); //@ check msg2 == null;
         //@ check e1.getCause() == null;
         java.io.IOException s = e0;
     }
@@ -29,13 +29,13 @@ public class TestInvalidPropertiesFormatException {
     public static void construct_String() {
         Throwable c2 = new RuntimeException();
         InvalidPropertiesFormatException e0 = new InvalidPropertiesFormatException("m");
-        //@ check e0.getMessage() == "m";
+        /*@ nullable */ String msg3 = e0.getMessage(); //@ check msg3.equals("m");
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !thrown & e0.getCause() == c2;
         InvalidPropertiesFormatException e1 = new InvalidPropertiesFormatException((String) null);
-        //@ check e1.getMessage() == null;
+        /*@ nullable */ String msg4 = e1.getMessage(); //@ check msg4 == null;
         //@ check e1.getCause() == null;
     }
 
@@ -43,13 +43,13 @@ public class TestInvalidPropertiesFormatException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         InvalidPropertiesFormatException e0 = new InvalidPropertiesFormatException(c);
-        //@ check e0.getMessage() == null;
+        /*@ nullable */ String msg5 = e0.getMessage(); //@ check msg5 == null;
         //@ check e0.getCause() != c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(thrown & e0.getCause() == c);
         InvalidPropertiesFormatException e1 = new InvalidPropertiesFormatException((Throwable) null);
-        //@ check e1.getMessage() != null;
+        /*@ nullable */ String msg6 = e1.getMessage(); //@ check msg6 != null;
         //@ check e1.getCause() != null;
         java.io.IOException s = e0;
     }
@@ -57,13 +57,13 @@ public class TestInvalidPropertiesFormatException {
     public static void wrong_construct_String() {
         Throwable c2 = new RuntimeException();
         InvalidPropertiesFormatException e0 = new InvalidPropertiesFormatException("m");
-        //@ check e0.getMessage() != "m";
+        /*@ nullable */ String msg7 = e0.getMessage(); //@ check !msg7.equals("m");
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(!thrown & e0.getCause() == c2);
         InvalidPropertiesFormatException e1 = new InvalidPropertiesFormatException((String) null);
-        //@ check e1.getMessage() != null;
+        /*@ nullable */ String msg8 = e1.getMessage(); //@ check msg8 != null;
         //@ check e1.getCause() != null;
     }
 }

@@ -15,9 +15,9 @@ public class A {
     //@ spec_pure
     public /*@ nullable */ Object r0() { return null; }
     //@ spec_pure
-    public /*@ nullable */ Object[] r1() { return new Object[1]; }
+    public /*@ nullable */ Object[] r1() { return f1; }
     //@ spec_pure
     public Object /*@ nullable */ [] r2() { return null; }
     //@ spec_pure
-    public /*@ nullable */ Object /*@ non_null */ [] r3() { return new Object[1]; }
+    public /*@ nullable */ Object /*@ non_null */ [] r3() { return f1; }
 }

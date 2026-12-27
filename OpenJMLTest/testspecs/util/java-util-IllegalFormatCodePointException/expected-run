@@ -3,8 +3,8 @@ testspecs/util/java-util-IllegalFormatCodePointException/TestIllegalFormatCodePo
         //@ check !(e0.getCodePoint() == -3);
             ^
 testspecs/util/java-util-IllegalFormatCodePointException/TestIllegalFormatCodePointException.java:28: verify: JML assertion is false
-        //@ check e0.getMessage() == null;
-            ^
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == null;
+                                                           ^
 testspecs/util/java-util-IllegalFormatCodePointException/TestIllegalFormatCodePointException.java:29: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^

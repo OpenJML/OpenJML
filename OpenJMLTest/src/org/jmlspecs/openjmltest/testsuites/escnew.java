@@ -2073,13 +2073,13 @@ public class escnew extends EscBase {
                 package tt;
                 public class TestJava<T> {
                   public /*@ nullable */ Object o;
-                  //@ ensures \\fresh(\\result);
+                  //@ ensures \\fresh(\\result); signals_only \\nothing;
                   //@ pure
                   public Object mm(int i) { return new Object(); }
-                  //@ ensures \\result == o;
+                  //@ ensures \\result == o; signals_only \\nothing;
                   //@ pure
                   public /*@ nullable */ Object mm2(int i) { return o; } // Line 7
-                  //@ ensures true;
+                  //@ ensures true; signals_only \\nothing;
                   //@ pure
                   public Object mm3(int i) { return new Object(); }
                   //@ ensures \\fresh(\\result); // Line 10
@@ -2105,6 +2105,31 @@ public class escnew extends EscBase {
                 ,"/tt/TestJava.java:14: verify: Associated declaration: /tt/TestJava.java:16:",7
                 ,"/tt/TestJava.java:25: verify: The prover cannot establish an assertion (Postcondition: /tt/TestJava.java:23:) in method m3",7
                 ,"/tt/TestJava.java:23: verify: Associated declaration: /tt/TestJava.java:25:",7
+                );
+    }
+
+    /** A pure (not spec_pure) method may return a fresh object, so it is not usable in specifications and keeps
+     *  the JML default signals_only; a call of it in a specification is then also undefined (#1380). */
+    @Test
+    public void testDeterminismFreshThrows() {
+        addOptions("--no-allow-pure-in-specs");
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava<T> {
+                  //@ ensures \\fresh(\\result);
+                  //@ pure
+                  public Object mm(int i) { return new Object(); }
+                  //@ ensures mm(i) != null;
+                  public Object m1(int i) {
+                      return mm(i);
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:6: warning: A non-spec_pure method is being called where it is not permitted: tt.TestJava.mm(int)", 17
+                ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: /tt/TestJava.java:5:) in method m1",17
+                ,"/tt/TestJava.java:5: verify: Associated declaration: /tt/TestJava.java:6:",17
+                ,"/tt/TestJava.java:8: verify: Associated method exit",7
                 );
     }
 

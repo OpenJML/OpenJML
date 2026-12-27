@@ -417,7 +417,7 @@ public class racrefining extends RacBase {
                   }
                   static void m(int i) {
                     //@ refining
-                    //@   throws (IllegalArgumentException e) e.getMessage() != null;
+                    //@   throws (IllegalArgumentException e) i == 0;
                     {
                       if (i == 0) throw new IllegalArgumentException("A");
                       if (i == 1) throw new IllegalArgumentException();

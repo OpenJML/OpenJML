@@ -1,0 +1,249 @@
+Proving methods in I1380
+Starting proof of I1380.f() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of I1380.f() with prover !!!! - no warnings
+Completed proving methods in I1380
+Proving methods in Good1380
+Starting proof of Good1380.Good1380() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Good1380.Good1380() with prover !!!! - no warnings
+Starting proof of Good1380.f() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Good1380.f() with prover !!!! - no warnings
+Completed proving methods in Good1380
+Proving methods in Bad1380
+Starting proof of Bad1380.Bad1380() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Bad1380.Bad1380() with prover !!!! - no warnings
+Starting proof of Bad1380.f() with prover !!!!
+test/gitbug1380/Callers.java:13: verify: The prover cannot establish an assertion (ExceptionList: test/gitbug1380/Callers.java:5:) in method f
+    public int f() { throw new IllegalStateException(); }   // reported: the inherited default forbids it
+                     ^
+test/gitbug1380/Callers.java:5: verify: Associated declaration: test/gitbug1380/Callers.java:13:
+    int f();          // unspecified, usable in specs: signals_only \nothing
+        ^
+Completed proof of Bad1380.f() with prover !!!! - with warnings
+Completed proving methods in Bad1380
+Proving methods in Base1380
+Starting proof of Base1380.Base1380() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Base1380.Base1380() with prover !!!! - no warnings
+Starting proof of Base1380.g() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Base1380.g() with prover !!!! - no warnings
+Completed proving methods in Base1380
+Proving methods in SubBad1380
+Starting proof of SubBad1380.SubBad1380() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of SubBad1380.SubBad1380() with prover !!!! - no warnings
+Starting proof of SubBad1380.g() with prover !!!!
+test/gitbug1380/Callers.java:23: verify: The prover cannot establish an assertion (PossiblyTooLargeIndex) in method g
+    public int g() { int[] a = new int[0]; return a[0]; }   // reported
+                                                   ^
+Completed proof of SubBad1380.g() with prover !!!! - with warnings
+Completed proving methods in SubBad1380
+Proving methods in Callers
+Starting proof of Callers.Callers() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Callers.Callers() with prover !!!! - no warnings
+Starting proof of Callers.light() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Callers.light() with prover !!!! - no warnings
+Starting proof of Callers.noSpec() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Callers.noSpec() with prover !!!! - no warnings
+Starting proof of Callers.notPure() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Callers.notPure() with prover !!!! - no warnings
+Starting proof of Callers.thrower() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Callers.thrower() with prover !!!! - no warnings
+Starting proof of Callers.callLight() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Callers.callLight() with prover !!!! - no warnings
+Starting proof of Callers.callNoSpec() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Callers.callNoSpec() with prover !!!! - no warnings
+Starting proof of Callers.callInterface(I1380) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Callers.callInterface(I1380) with prover !!!! - no warnings
+Starting proof of Callers.callBase(Base1380) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Callers.callBase(Base1380) with prover !!!! - no warnings
+Starting proof of Callers.callLibrary(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Callers.callLibrary(int) with prover !!!! - no warnings
+Starting proof of Callers.callNotPure() with prover !!!!
+test/gitbug1380/Callers.java:71: verify: The prover cannot establish an assertion (Unreachable) in method callNotPure
+        try { notPure(); } catch (RuntimeException e) { //@ unreachable;   // reported
+                                                            ^
+Completed proof of Callers.callNotPure() with prover !!!! - with warnings
+Starting proof of Callers.callsLight() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Callers.callsLight() with prover !!!! - no warnings
+Starting proof of Callers.callsNoSpec() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Callers.callsNoSpec() with prover !!!! - no warnings
+Starting proof of Callers.callsThrower() with prover !!!!
+test/gitbug1380/Callers.java:85: verify: The prover cannot establish an assertion (ExceptionList: test/gitbug1380/Callers.java:85:) in method callsThrower
+    public int callsThrower() { return thrower(); }   // reported: IllegalStateException is not declared
+                                              ^
+test/gitbug1380/Callers.java:85: verify: Associated declaration: test/gitbug1380/Callers.java:85:
+    public int callsThrower() { return thrower(); }   // reported: IllegalStateException is not declared
+               ^
+Completed proof of Callers.callsThrower() with prover !!!! - with warnings
+Starting proof of Callers.callsLibrary(String) with prover !!!!
+test/gitbug1380/Callers.java:88: verify: The prover cannot establish an assertion (ExceptionList: test/gitbug1380/Callers.java:88:) in method callsLibrary
+    public int callsLibrary(String s) { return s.charAt(0); }   // reported: charAt may throw
+                                                       ^
+test/gitbug1380/Callers.java:88: verify: Associated declaration: test/gitbug1380/Callers.java:88:
+    public int callsLibrary(String s) { return s.charAt(0); }   // reported: charAt may throw
+               ^
+Completed proof of Callers.callsLibrary(String) with prover !!!! - with warnings
+Starting proof of Callers.callsLibraryOK(String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Callers.callsLibraryOK(String) with prover !!!! - no warnings
+Completed proving methods in Callers
+Proving methods in Q
+Starting proof of Q.get() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.get() with prover !!!! - no warnings
+Starting proof of Q.get2() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.get2() with prover !!!! - no warnings
+Starting proof of Q.get3() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.get3() with prover !!!! - no warnings
+Starting proof of Q.get4() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.get4() with prover !!!! - no warnings
+Starting proof of Q.get5() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.get5() with prover !!!! - no warnings
+Starting proof of Q.get6() with prover !!!!
+test/gitbug1380/TestJava.java:48: verify: The prover cannot establish an assertion (ExceptionList: test/gitbug1380/TestJava.java:48:) in method get6
+    public int get6() { if (n < 0) throw new IllegalStateException(); return n; }   // reported
+                                   ^
+test/gitbug1380/TestJava.java:48: verify: Associated declaration: test/gitbug1380/TestJava.java:48:
+    public int get6() { if (n < 0) throw new IllegalStateException(); return n; }   // reported
+               ^
+Completed proof of Q.get6() with prover !!!! - with warnings
+Starting proof of Q.get7() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.get7() with prover !!!! - no warnings
+Starting proof of Q.Q(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.Q(int) with prover !!!! - no warnings
+Completed proving methods in Q
+Proving methods in I
+Starting proof of I.f(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of I.f(int) with prover !!!! - no warnings
+Completed proving methods in I
+Proving methods in C
+Starting proof of C.C() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.C() with prover !!!! - no warnings
+Starting proof of C.f(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of C.f(int) with prover !!!! - no warnings
+Completed proving methods in C
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.behavior(Q) with prover !!!!
+test/gitbug1380/TestJava.java:82: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1380/TestJava.java:17:) in method behavior
+        //@ check b.get() == 5;   // undefined: get's only case is behavior
+                       ^
+test/gitbug1380/TestJava.java:17: verify: Associated declaration: test/gitbug1380/TestJava.java:82:
+    public int get() { if (n < 0) throw new IllegalStateException(); return n; }
+               ^
+Completed proof of TestJava.behavior(Q) with prover !!!! - with warnings
+Starting proof of TestJava.split(Q,Q) with prover !!!!
+test/gitbug1380/TestJava.java:88: verify: The prover cannot establish an assertion (Assert) in method split
+        //@ check false;   // reported: the axiom is not assumed for a, so nothing is infeasible
+            ^
+Completed proof of TestJava.split(Q,Q) with prover !!!! - with warnings
+Starting proof of TestJava.splitUndefined(Q) with prover !!!!
+test/gitbug1380/TestJava.java:93: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1380/TestJava.java:26:) in method splitUndefined
+        //@ check a.get2() >= 0;   // undefined: the call throws
+                        ^
+test/gitbug1380/TestJava.java:26: verify: Associated declaration: test/gitbug1380/TestJava.java:93:
+    public int get2() { if (n < 0) throw new IllegalStateException(); return n; }
+               ^
+test/gitbug1380/TestJava.java:20: verify: Precondition conjunct is false: n >= 0
+    //@   requires n >= 0;
+                     ^
+Completed proof of TestJava.splitUndefined(Q) with prover !!!! - with warnings
+Starting proof of TestJava.javaCall(Q,Q) with prover !!!!
+test/gitbug1380/TestJava.java:100: verify: The prover cannot establish an assertion (Assert) in method javaCall
+        //@ check false;   // reported
+            ^
+Completed proof of TestJava.javaCall(Q,Q) with prover !!!! - with warnings
+Starting proof of TestJava.lightweightNothing(Q) with prover !!!!
+test/gitbug1380/TestJava.java:106: verify: The prover cannot establish an assertion (Assert) in method lightweightNothing
+        //@ check false;   // reported
+            ^
+Completed proof of TestJava.lightweightNothing(Q) with prover !!!! - with warnings
+Starting proof of TestJava.lightweight(Q) with prover !!!!
+test/gitbug1380/TestJava.java:113: verify: The prover cannot establish an assertion (Assert) in method lightweight
+        //@ check false;   // reported
+            ^
+Completed proof of TestJava.lightweight(Q) with prover !!!! - with warnings
+Starting proof of TestJava.signals(Q) with prover !!!!
+test/gitbug1380/TestJava.java:118: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1380/TestJava.java:54:) in method signals
+        //@ check b.get7() == 5;   // undefined: the case may throw
+                        ^
+test/gitbug1380/TestJava.java:54: verify: Associated declaration: test/gitbug1380/TestJava.java:118:
+    public int get7() { if (n < 0) throw new IllegalStateException(); return n; }
+               ^
+Completed proof of TestJava.signals(Q) with prover !!!! - with warnings
+Starting proof of TestJava.alsoNormal(C) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.alsoNormal(C) with prover !!!! - no warnings
+Starting proof of TestJava.alsoThrows(I) with prover !!!!
+test/gitbug1380/TestJava.java:126: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1380/TestJava.java:68:) in method alsoThrows
+        //@ check i.f(1) >= 0;   // undefined: I's only case is behavior
+                     ^
+test/gitbug1380/TestJava.java:68: verify: Associated declaration: test/gitbug1380/TestJava.java:126:
+    int f(int k);
+        ^
+Completed proof of TestJava.alsoThrows(I) with prover !!!! - with warnings
+Starting proof of TestJava.bigDecimal() with prover !!!!
+test/gitbug1380/TestJava.java:132: verify: The prover cannot establish an assertion (Assert) in method bigDecimal
+        //@ check false;   // reported
+            ^
+Completed proof of TestJava.bigDecimal() with prover !!!! - with warnings
+Completed proving methods in TestJava
+24 verification failures

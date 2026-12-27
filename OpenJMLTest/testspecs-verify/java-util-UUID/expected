@@ -26,4 +26,6 @@ Completed proof of java.util.UUID.equals(Object) with prover !!!! - no warnings
 Starting proof of java.util.UUID.compareTo(java.util.UUID) with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.util.UUID.compareTo(java.util.UUID) with prover !!!! - no warnings
+Starting proof of java.util.UUID.isUUIDString(String) with prover !!!!
+Completed proof of java.util.UUID.isUUIDString(String) with prover !!!! - no warnings
 Completed proving methods in java.util.UUID

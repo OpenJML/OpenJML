@@ -408,6 +408,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** A counter used to make distinct ids for newly allocated Objects */
 	protected int allocCounter = 0;
 
+	/** The value of allocCounter when the body of the method being translated begins: objects with an alloc__
+	 *  value at most this existed before the body (#1392) */
+	protected int preBodyAllocCounter = 0;
+
 	/** Exception Symbols used for various methods */
 	protected Map<JCMethodDecl, VarSymbol> exceptionSymbols = new HashMap<>();
 
@@ -1025,6 +1029,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JCBlock savedDiscoveredFields = discoveredFields;
 		Set<Symbol> savedAlreadyDiscoveredFields = alreadyDiscoveredFields;
 		int savedAllocCounter = allocCounter;
+		int savedPreBodyAllocCounter = preBodyAllocCounter;
         var savedNestedCallLocation = nestedCallLocation;
         nestedCallLocation = null;
         var savedNestedCallSource = nestedCallSource;
@@ -1287,6 +1292,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				//System.out.println("ADD PRE CONDITIONS");
 				addPreConditions(initialStatements, collector, divergesExpressions);
 				allocCounter = 2;
+				preBodyAllocCounter = allocCounter;
+				// \fresh in the body and postconditions means allocated during the body: objects of the precondition
+				// evaluation (alloc__ 1..2) are not program allocations (#1392)
+				lp.allocCounter = preBodyAllocCounter;
                 //System.out.println("HANDLE FRAME CONDITIONS");
 				handleFrameConditions(methodDecl, initialStatements);
 				addStat(mark);
@@ -1386,6 +1395,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			    }
 			}
             allocCounter = 2;
+            preBodyAllocCounter = allocCounter;
+            // \fresh in the body and postconditions means allocated during the body: objects of the precondition
+            // evaluation (alloc__ 1..2) are not program allocations (#1392)
+            lp.allocCounter = preBodyAllocCounter;
             //System.out.println("HANDLE FRAME CONDITIONS");
 			handleFrameConditions(methodDecl, initialStatements);
 			initialStatements.add(mark);
@@ -1617,6 +1630,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			this.alreadyDiscoveredFields = savedAlreadyDiscoveredFields;
 			this.discoveredFields = savedDiscoveredFields;
 			this.allocCounter = savedAllocCounter;
+			this.preBodyAllocCounter = savedPreBodyAllocCounter;
             this.nestedCallLocation = savedNestedCallLocation;
             this.nestedCallSource = savedNestedCallSource;
 			this.activeExceptions = savedActiveExceptions;
@@ -6258,12 +6272,20 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	// parentMethodSym - symbol for the method or overriding method to which spec case belongs
 	// scase - the particular specification case
 	public boolean doSpecificationCase(JCMethodDecl methodDecl, MethodSymbol baseMethodSym, MethodSymbol parentMethodSym, JmlSpecificationCase scase, boolean forCaller) {
-		if (forCaller && scase.callee_only) return false; 
+		if (!isVisibleSpecificationCase(methodDecl, baseMethodSym, parentMethodSym, scase, forCaller)) return false;
+		if (translatingJML) {
+			// A call in a specification must not throw: in ESC only the spec cases that promise normal
+			// termination describe it (#1380)
+            return esc ? attr.promisesNormalTermination(parentMethodSym, scase) : attr.isEffectivelyNormal(scase);
+		}
+		return true;
+	}
+
+	/** Whether the specification case applies at all, before considering whether it may throw */
+	public boolean isVisibleSpecificationCase(JCMethodDecl methodDecl, MethodSymbol baseMethodSym, MethodSymbol parentMethodSym, JmlSpecificationCase scase, boolean forCaller) {
+		if (forCaller && scase.callee_only) return false;
 	    if (!utils.jmlvisible(parentMethodSym, methodDecl.sym.owner, parentMethodSym.owner, scase.modifiers.flags, methodDecl.mods.flags)) return false;
 		if (parentMethodSym != baseMethodSym && scase.code)  return false;
-		if (translatingJML) {
-            return attr.isEffectivelyNormal(scase);
-		}
 		return true;
 	}
 
@@ -6903,6 +6925,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					treeutils.makeNotNull(methodDecl.restype.pos, ret), methodDecl.pos(),
 					((JmlMethodDecl) methodDecl).sourcefile, info);
 		}
+		if (esc && rt != null && !utils.isJavaOrJmlPrimitiveOrVoidType(rt) && resultSym != null
+				&& !methodDecl.sym.isConstructor() && specs.isAtLeastSpecPureMethod(methodDecl.sym)) {
+			// A spec_pure (or stronger) method is deterministic: a reference result is not fresh (JML RM) (#1392)
+			currentStatements = ensuresStats;
+			addStat(comment(methodDecl.restype, "Adding non-fresh return check by callee " + methodDecl.sym, null));
+			JCIdent ret = treeutils.makeIdent(methodDecl.restype.pos, resultSym);
+			JCExpression notFresh = treeutils.makeOr(methodDecl.restype.pos,
+					treeutils.makeEqNull(methodDecl.restype.pos, ret),
+					allocCounterLE(methodDecl.restype, copy(ret), preBodyAllocCounter));
+			addAssert(methodDecl.restype, Label.POSSIBLY_FRESH_RETURN, notFresh, methodDecl.pos(),
+					((JmlMethodDecl) methodDecl).sourcefile);
+		}
 		popArithMode();
 
 		// Iterate over all methods that methodDecl overrides, collecting specs
@@ -7241,6 +7275,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				JCBlock bl = M.at(methodDecl.pos).Block(0, List.<JCStatement>of(st));
 				JCCatch catcher = M.at(methodDecl.pos).Catch(vd, bl);
 				bl = M.at(methodDecl.pos).Block(0, exsuresStats.toList());
+				if (!bl.stats.isEmpty() && !isOnlyComment(bl)) {
+					// RAC's signal that a model method has no implementation is not an exception of the program:
+					// skip the exceptional postconditions, notably the default signals_only \nothing (#1380)
+					JCExpression noModel = treeutils.makeUtilsMethodCall(methodDecl.pos, "isNoModelMethodImplementation",
+							treeutils.makeIdent(methodDecl.pos, exceptionSym));
+					bl = M.at(methodDecl.pos).Block(0, List.<JCStatement>of(
+							M.at(methodDecl.pos).If(treeutils.makeNot(methodDecl.pos, noModel), bl, null)));
+				}
 				exsuresStats = new ListBuffer<JCStatement>();
 				boolean quiet = utils.jmlverbose == 0;
 				DiagnosticPosition pos = methodDecl;
@@ -10197,7 +10239,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	protected boolean bodilessSpecCheck = false;
 
 	/** The assertions of a method's own contract, assumed when it has no body (#896) */
-	static final Set<Label> bodilessContractLabels = Set.of(Label.POSTCONDITION, Label.POSSIBLY_NULL_RETURN, Label.NULL_FIELD, Label.SIGNALS, Label.SIGNALS_ONLY,
+	static final Set<Label> bodilessContractLabels = Set.of(Label.POSTCONDITION, Label.POSSIBLY_NULL_RETURN, Label.POSSIBLY_FRESH_RETURN, Label.NULL_FIELD, Label.SIGNALS, Label.SIGNALS_ONLY,
 			Label.INVARIANT_EXIT, Label.CONSTRAINT);
 
 	/** Havocs the locations of one assignable clause of spec case cs of calleeMethodSym, evaluated in calleeEnv
@@ -12027,6 +12069,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				treeutils.makeIntLiteral(pos, counter));
 	}
 
+	/** Assumes that a reference is null or already allocated, as is true of any reference that is read from the heap
+	 * (#1392, #1409). Objects allocated later are then known to be different. */
+	protected void assumeAllocated(DiagnosticPosition pos, JCExpression expr) {
+		addAssume(pos, Label.IMPLICIT_ASSUME, treeutils.makeOr(pos.getPreferredPosition(),
+				treeutils.makeEqNull(pos.getPreferredPosition(), copy(expr)), allocCounterLE(pos, copy(expr), allocCounter)));
+	}
+
 	// expr.alloc == counter (that is, expr was allocated in the state corresponding
 	// to counter)
 	protected JCExpression allocCounterEQ(DiagnosticPosition pos, JCExpression expr, int counter) {
@@ -12883,6 +12932,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //							 specs.isNonNull(calleeMethodSym) + " " + nn);
 						}
 						addNullnessAllocationTypeCondition(that, resultSym, false, false, false, null);
+						if (!utils.isJavaOrJmlPrimitiveType(resultType) && specs.isAtLeastSpecPureMethod(calleeMethodSym)) {
+							// The result of a spec_pure (or stronger) callee existed before the call (#1392)
+							addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeOr(that.pos,
+									treeutils.makeEqNull(that.pos, copy(resultExpr)),
+									allocCounterLE(that, copy(resultExpr), preAllocCounter)));
+						}
 					} else {
 						resultSym = null;
 						resultExpr = makeDeterminismCall(that, calleeMethodSym, convertedReceiver, extendedArgs);
@@ -13079,9 +13134,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// System.out.println("GETTING SPECS FOR CALLEE " + calleeMethodSym + " " +
 				// calleeMethodSym.hashCode() + " " + s);
 				if (s == null) {
-					JmlMethodSpecs defaults = JmlSpecs.instance(context).defaultSpecs(methodDecl, methodDecl.sym,
-							methodDecl.pos).cases;
-					s = new JmlSpecs.MethodSpecs(methodDecl.mods, defaults);
+					// The callee's defaults (not the caller's): they depend on its thrown types and purity (#1380)
+					s = JmlSpecs.instance(context).defaultSpecs(null, calleeMethodSym, that.pos);
 					specs.putAttrSpecs(calleeMethodSym, s); // FIXME - are these specs all attributed? Should we mark
 																// the specs status? will we actually need the specsEnv?
 					s.cases.deSugared = null;
@@ -13089,7 +13143,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					JmlMethodDecl decl = s.cases.decl;
 					JmlMethodSpecs defaults = JmlSpecs.instance(context).defaultSpecs(decl,
 							decl == null ? calleeMethodSym : decl.sym, // FIXME - why is decl ever null?
-							decl == null ? methodDecl.pos : decl.pos).cases;
+							decl == null ? that.pos : decl.pos).cases;
 					s.cases = defaults;
 					s.cases.deSugared = null;
 				}
@@ -13114,6 +13168,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				}
 
 				boolean anyVisibleSpecCases = false;
+				boolean anyThrowingSpecCases = false; // visible spec cases left out because they may throw (#1380)
 				int preconditionDetail2 = 0;
 				// Arguments whose formal is non-null in every overridden method, for the RAC report (#1066)
 				int nargs = trArgs.size();
@@ -13270,7 +13325,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					elseExpression = treeutils.falseLit;
 					for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault)) {
 					    if (cs.callee_only) continue; 
-                        if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) continue;
+                        if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) {
+                        	if (translatingJML && esc && isVisibleSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) anyThrowingSpecCases = true;
+                        	continue;
+                        }
 						addStat(comment(cs, "Spec Case: " + cs, cs.sourcefile));
 						if (cs.block != null)
 							hasAModelProgram = true;
@@ -13566,6 +13624,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				}
 				if (print) Utils.debugOut().println("APPLYHELPER-P " + calleeMethodSym.owner + " " + calleeMethodSym);
 
+				if (!anyVisibleSpecCases && anyThrowingSpecCases) {
+					// Every visible spec case may throw: a call in a specification is undefined (#1380)
+					combinedPrecondition = treeutils.makeBooleanLiteral(that.pos, false);
+					anyVisibleSpecCases = true;
+				}
 				if (!anyVisibleSpecCases) {
 					utils.warning(that.pos, "jml.message",
 							"No visible specifications for this call site: " + utils.qualifiedMethodSig(calleeMethodSym)
@@ -16875,7 +16938,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					try {
 						for (JmlSpecificationCase specCase : denestedSpecs.cases) {
 
-							if (!doSpecificationCase(methodDecl, methodSym, parentMethodSym, specCase, true)) continue; // FIXME - something different for targetENv
+							// The frame of a case applies whether or not the case may throw: not doSpecificationCase, which, while
+							// a specification is translated, keeps only the cases promising normal termination (#1380)
+							if (!isVisibleSpecificationCase(methodDecl, methodSym, parentMethodSym, specCase, true)) continue; // FIXME - something different for targetENv
+							if (translatingJML && !attr.isEffectivelyNormal(specCase)) continue;
 							boolean specClauseCheck = specAccessCase != null && kind == accessibleClauseKind && !comparingToCallee;
 							if (specClauseCheck && specCase != specAccessCase) continue;
 							//System.out.println("SPECCASE " + specCase + "\n  FRAME: " + specCase.writeFrame + " " + specCase.readFrame + " " + kind);
@@ -19730,6 +19796,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		                e1 = treeutils.makeNotNull(save, save);
 		                addAssume(that, Label.IMPLICIT_ASSUME, e1);
 		            }
+		            // As in visitSelect: only for a value read by Java code in the current state
+		            if (splitExpressions && !convertingAssignable && !translatingJML && !translatingLHS
+		                    && currentEnv.stateLabel == null && save instanceof JCIdent) {
+		                assumeAllocated(that, save);
+		            }
 				}
 			}
 			if (!translatingJML) {
@@ -20117,6 +20188,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //			if (!utils.isJMLStatic(s) && !types.isJmlType(that.selected.type)) eee = convertExpr(eee);
 //            System.out.println("EEE-Z " + eee);
 			eee = (!var || convertingAssignable || !splitExpressions || rac) ? eee : newTemp(eee);
+			if (esc && var && splitExpressions && !convertingAssignable && !translatingJML && !translatingLHS
+					&& currentEnv.stateLabel == null && eee instanceof JCIdent && s instanceof VarSymbol
+					&& !utils.isJavaOrJmlPrimitiveType(s.type) && !isDataGroup(s.type)) {
+				assumeAllocated(that, eee);
+			}
 		}
 		treeutils.copyEndPosition(result, that);
 		if (!utils.isJavaOrJmlPrimitiveType(that.selected.type)) {
@@ -20692,6 +20768,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			addNullnessAllocationTypeCondition(that, id.sym, true, false, false, null);
 
 			if (esc) {
+				// A String literal is interned when its class is loaded, so it is not fresh: it was allocated before
+				// the pre-state of the method being checked (#1392)
+				addAssume(that, Label.IMPLICIT_ASSUME, allocCounterLE(that, copy(id), 0));
 				String str = (String) that.getValue();
                 // These assumptions are necessary so that String literals are
                 // known to satisfy the invariants about Strings
@@ -28481,6 +28560,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				for (JmlSpecificationCase cs : calleeSpecs.cases) {
 					//if (!utils.jmlvisible(mpsym, classDecl.sym, mpsym.owner, cs.modifiers.flags, methodDecl.mods.flags)) continue;
 	                if (!doSpecificationCase(methodDecl, msym, mpsym, cs, true)) continue;
+					// The logical function describes only calls that terminate normally (#1380)
+					if (!attr.promisesNormalTermination(mpsym, cs)) continue;
 					// if (!utils.visible(classDecl.sym, mpsym.owner, cs.modifiers.flags/*,
 					// methodDecl.mods.flags*/)) continue;
 					//if (cs.token == exceptionalBehaviorClause) continue;

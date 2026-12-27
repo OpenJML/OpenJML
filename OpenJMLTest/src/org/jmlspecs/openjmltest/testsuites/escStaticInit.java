@@ -73,7 +73,26 @@ public class escStaticInit extends EscBase {
                 ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:4:) in method <clinit>",23
                 ,"/tt/TestJava.java:4: verify: Associated declaration: /tt/TestJava.java:6:",26
                 ,"/tt/TestJava.java:3: verify: Precondition conjunct is false: i > 0",18
-                // pos has a lightweight specification, so it may throw
+                // pos is pure, so by default it does not throw: no ExceptionInInitializer for good (#1380)
+                );
+    }
+
+    // As testPrecondition, but pos may throw: the initializer of good may then throw (#1380)
+    @Test
+    public void testPreconditionMayThrow() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  //@ requires i > 0; signals_only RuntimeException;
+                  static /*@ pure */ int pos(int i) { return i; }
+                  static int good = pos(1);
+                  static int bad = pos(0);
+                }
+                """
+                ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (Precondition: /tt/TestJava.java:4:) in method <clinit>",23
+                ,"/tt/TestJava.java:4: verify: Associated declaration: /tt/TestJava.java:6:",26
+                ,"/tt/TestJava.java:3: verify: Precondition conjunct is false: i > 0",18
                 ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (ExceptionInInitializer) in method <clinit>",24
                 );
     }

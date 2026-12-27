@@ -1,8 +1,8 @@
 test/gitbug1281/Flags.java:7: warning: A non-spec_pure method is being called where it is not permitted: Flags.notPast()
-    //@ ensures \result == !notPast();
+    //@ ensures \result == !notPast(); signals_only \nothing;
                                    ^
 test/gitbug1281/Flags.java:11: warning: A non-spec_pure method is being called where it is not permitted: Flags.past()
-    //@ ensures \result == !past();
+    //@ ensures \result == !past(); signals_only \nothing;
                                 ^
 test/gitbug1281/Flags.java:16: warning: A non-spec_pure method is being called where it is not permitted: Flags.past()
         //@ assert past();
@@ -14,7 +14,7 @@ test/gitbug1281/Seq.java:7: warning: A non-spec_pure method is being called wher
     //@ requires !pastEnd();
                          ^
 test/gitbug1281/Seq.java:12: warning: A non-spec_pure method is being called where it is not permitted: Seq.pos()
-    //@ ensures \result == (pos() > len);
+    //@ ensures \result == (pos() > len); signals_only \nothing;
                                ^
 test/gitbug1281/Seq.java:17: warning: A non-spec_pure method is being called where it is not permitted: Seq.pastEnd()
         //@ assert !pastEnd();
@@ -44,7 +44,7 @@ Feasibility check - at program exit : OK
 Completed proof of Seq.Seq() with prover !!!! - no warnings
 Starting proof of Seq.pos() with prover !!!!
 test/gitbug1281/Seq.java:12: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1281/Seq.java:9:) in method pos
-    //@ ensures \result == (pos() > len);
+    //@ ensures \result == (pos() > len); signals_only \nothing;
                                ^
 Note: Call stack
   test/gitbug1281/Seq.java:12: Seq.pos
@@ -61,7 +61,7 @@ test/gitbug1281/Seq.java:7: verify: Precondition conjunct is false: !pastEnd()
 Completed proof of Seq.pos() with prover !!!! - with warnings
 Starting proof of Seq.pastEnd() with prover !!!!
 test/gitbug1281/Seq.java:12: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1281/Seq.java:9:) in method pastEnd
-    //@ ensures \result == (pos() > len);
+    //@ ensures \result == (pos() > len); signals_only \nothing;
                                ^
 test/gitbug1281/Seq.java:9: verify: Associated declaration: test/gitbug1281/Seq.java:12:
     public /*@ pure @*/ Integer pos() { return p; }
@@ -72,7 +72,7 @@ test/gitbug1281/Seq.java:7: verify: Precondition conjunct is false: !pastEnd()
 Completed proof of Seq.pastEnd() with prover !!!! - with warnings
 Starting proof of Seq.m() with prover !!!!
 test/gitbug1281/Seq.java:12: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1281/Seq.java:9:) in method m
-    //@ ensures \result == (pos() > len);
+    //@ ensures \result == (pos() > len); signals_only \nothing;
                                ^
 Note: Call stack
   test/gitbug1281/Seq.java:12: Seq.pos

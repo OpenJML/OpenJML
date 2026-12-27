@@ -9,8 +9,8 @@ public class ListSeq<E extends Object> implements Seq<E> {
 
 	//@ spec_public non_null
     private Integer pos = 1; //@ in _pos;
-    //@ public invariant 1 <= pos <= length() + 1;
-    //@ public invariant length() < 1000;
+    //@ public invariant 1 <= pos <= _length + 1;
+    //@ public invariant _length < 1000;
     //@ public invariant list.size() < 1000;
 
     //@ represents _pos = pos;
@@ -31,9 +31,9 @@ public class ListSeq<E extends Object> implements Seq<E> {
     }
 
     // Interface Seq
-    /*@ also requires !pastEnd();
+    /*@ also requires !_pastEnd;
     @   writes _pos;
-    @   ensures pastEnd() ==> ( \old(pos()).equals(length()) );
+    @   ensures _pastEnd ==> ( \old(pos()).equals(_length) );
     @*/
     @Override
     public void forth() {
@@ -42,10 +42,10 @@ public class ListSeq<E extends Object> implements Seq<E> {
     }
 
     //@ also public normal_behavior
-    //@   requires !pastEnd();
+    //@   requires !_pastEnd;
     //@   ensures \result == pos;
     //@ also public exceptional_behavior
-    //@   requires pastEnd();
+    //@   requires _pastEnd;
     @Override //@ spec_pure
     public /*@ non_null */ Integer pos() {
         if (pastEnd()) throw new IndexOutOfBoundsException("There is no position past the end of the sequence.");
@@ -59,14 +59,16 @@ public class ListSeq<E extends Object> implements Seq<E> {
 
     //@ also public normal_behavior
     //@   ensures \result.theInteger == _length;
-    //@ spec_pure helper
+    // pure, not spec_pure: the boxed result may be a new object (#1392); specs use _length
+    //@ pure helper
     @Override 
     public  /*@ non_null */ Integer length() {
         Integer r = list.size();
         return r;
     }
 
-    //@ spec_pure
+    // pure, not spec_pure: as for length(); specs use _pastEnd
+    //@ pure
     @Override 
     public  /*@ non_null */ Boolean pastEnd() {
         //return pos.equals(length()+1);

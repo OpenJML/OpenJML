@@ -382,6 +382,30 @@ public class escsf3 extends SFBugsBase {
         expectedExit = 6;
         helpEscSimple();
     }
+
+    @Test
+    public void gitbug1093a() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
+
+    @Test
+    public void gitbug1094() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
+
+    @Test
+    public void gitbug1392a() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
+
+    @Test
+    public void gitbug1392b() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
     
     @Test
     public void rise4fun() {

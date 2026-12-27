@@ -12,7 +12,7 @@ public class TestFormatterClosedException {
     public static void construct_noargs() {
         Throwable c2 = new RuntimeException();
         FormatterClosedException e0 = new FormatterClosedException();
-        //@ check e0.getMessage() == null;
+        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1 == null;
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -23,7 +23,7 @@ public class TestFormatterClosedException {
     public static void wrong_construct_noargs() {
         Throwable c2 = new RuntimeException();
         FormatterClosedException e0 = new FormatterClosedException();
-        //@ check e0.getMessage() != null;
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 != null;
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }

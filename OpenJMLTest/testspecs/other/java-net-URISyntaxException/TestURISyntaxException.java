@@ -15,7 +15,7 @@ public class TestURISyntaxException {
         //@ check e0.getInput() == "in";
         //@ check e0.getReason() == "r";
         //@ check e0.getIndex() == 3;
-        //@ check e0.getMessage() != null;
+        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1 != null;
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -47,7 +47,7 @@ public class TestURISyntaxException {
         //@ check e0.getInput() != "in";
         //@ check e0.getReason() != "r";
         //@ check e0.getIndex() != 3;
-        //@ check e0.getMessage() == null;
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == null;
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }

@@ -5,11 +5,11 @@ public class Seq {
     public int len;
 
     //@ requires !pastEnd();
-    //@ ensures \result == p;
+    //@ ensures \result == p; signals_only \nothing;
     public /*@ pure @*/ Integer pos() { return p; }
 
     //@ ensures \result != null;
-    //@ ensures \result == (pos() > len);
+    //@ ensures \result == (pos() > len); signals_only \nothing;
     public /*@ pure @*/ Boolean pastEnd() { return p > len; }
 
     public void m() {

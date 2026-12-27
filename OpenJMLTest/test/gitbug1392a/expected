@@ -1,0 +1,49 @@
+test/gitbug1392a/U.java:14: warning: A non-spec_pure method is being called where it is not permitted: U.e(java.lang.Object)
+    //@ ensures e(this) != null; // ERROR: undefined
+                 ^
+test/gitbug1392a/U.java:17: warning: A non-spec_pure method is being called where it is not permitted: U.en(java.lang.Object)
+    //@ ensures en(this) != null; // defined, and verifies: the result is non-null by default; the call is still warned about
+                  ^
+Proving methods in U
+Starting proof of U.U() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of U.U() with prover !!!! - no warnings
+Starting proof of U.e(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of U.e(Object) with prover !!!! - no warnings
+Starting proof of U.en(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of U.en(Object) with prover !!!! - no warnings
+Starting proof of U.p(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of U.p(int) with prover !!!! - no warnings
+Starting proof of U.m1() with prover !!!!
+test/gitbug1392a/U.java:14: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1392a/U.java:6:) in method m1
+    //@ ensures e(this) != null; // ERROR: undefined
+                 ^
+test/gitbug1392a/U.java:6: verify: Associated declaration: test/gitbug1392a/U.java:14:
+    static Object e(Object o) { return o; }
+                  ^
+test/gitbug1392a/U.java:15: verify: Associated method exit
+    void m1() { }
+                 ^
+Completed proof of U.m1() with prover !!!! - with warnings
+Starting proof of U.m2() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of U.m2() with prover !!!! - no warnings
+Starting proof of U.m3() with prover !!!!
+test/gitbug1392a/U.java:21: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1392a/U.java:20:) in method m3
+    void m3() { }
+         ^
+test/gitbug1392a/U.java:20: verify: Associated declaration: test/gitbug1392a/U.java:21:
+    //@ ensures p(1) == 1; // no warning, defined; not provable (p has no ensures)
+        ^
+Completed proof of U.m3() with prover !!!! - with warnings
+Completed proving methods in U
+2 warnings
+5 verification failures

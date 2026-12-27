@@ -1082,6 +1082,18 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // The result of a spec_pure method, assigned in a loop, needs an invariant relating it to existing objects (#1408)
+    @Test
+    public void gitbug1408() {
+        helpEscSimple();
+    }
+
+    // A reference read from an array element is null or already allocated (#1409)
+    @Test
+    public void gitbug1409() {
+        helpEscSimple();
+    }
+
     // Bitwise operations with a constant operand have exact Int forms and need no bit-vectors (#1391)
     @Test
     public void gitbug1391() {

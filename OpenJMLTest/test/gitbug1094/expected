@@ -1,0 +1,91 @@
+Proving methods in M
+Starting proof of M.M() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.M() with prover !!!! - no warnings
+Proving methods in M.P
+Starting proof of M.P.P(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.P.P(int) with prover !!!! - no warnings
+Starting proof of M.P.isEqualTo(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of M.P.isEqualTo(@Nullable Object) with prover !!!! - no warnings
+Starting proof of M.P.theHashCode() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of M.P.theHashCode() with prover !!!! - no warnings
+Starting proof of M.P.equals(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.P.equals(@Nullable Object) with prover !!!! - no warnings
+Starting proof of M.P.hashCode() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.P.hashCode() with prover !!!! - no warnings
+Completed proving methods in M.P
+Proving methods in M.P2
+Starting proof of M.P2.P2(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.P2.P2(int) with prover !!!! - no warnings
+Starting proof of M.P2.isEqualTo(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of M.P2.isEqualTo(@Nullable Object) with prover !!!! - no warnings
+Starting proof of M.P2.theHashCode() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of M.P2.theHashCode() with prover !!!! - no warnings
+Starting proof of M.P2.equals(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.P2.equals(@Nullable Object) with prover !!!! - no warnings
+Starting proof of M.P2.hashCode() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.P2.hashCode() with prover !!!! - no warnings
+Completed proving methods in M.P2
+Proving methods in M.Q
+Starting proof of M.Q.Q(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.Q.Q(int) with prover !!!! - no warnings
+Starting proof of M.Q.equals(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.Q.equals(@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in M.Q
+Starting proof of M.stringKey(java.util.HashMap<String,Integer>,String,String,Integer) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.stringKey(java.util.HashMap<String,Integer>,String,String,Integer) with prover !!!! - no warnings
+Starting proof of M.integerKey(java.util.HashMap<Integer,String>,Integer,Integer,String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.integerKey(java.util.HashMap<Integer,String>,Integer,Integer,String) with prover !!!! - no warnings
+Starting proof of M.distinctKeys(java.util.HashMap<String,Integer>,String,String,Integer,Integer) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.distinctKeys(java.util.HashMap<String,Integer>,String,String,Integer,Integer) with prover !!!! - no warnings
+Starting proof of M.stringValue(java.util.HashMap<Integer,String>,Integer) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.stringValue(java.util.HashMap<Integer,String>,Integer) with prover !!!! - no warnings
+Starting proof of M.stringValueNoEquals(java.util.HashMap<Integer,String>,Integer) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.stringValueNoEquals(java.util.HashMap<Integer,String>,Integer) with prover !!!! - no warnings
+Starting proof of M.userKey(java.util.HashMap<M.P,Integer>,M.P,M.P,Integer) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.userKey(java.util.HashMap<M.P,Integer>,M.P,M.P,Integer) with prover !!!! - no warnings
+Starting proof of M.nonFinalUserKey(java.util.HashMap<M.P2,Integer>,M.P2,M.P2,Integer) with prover !!!!
+test/gitbug1094/M.java:124: verify: The prover cannot establish an assertion (Assert) in method nonFinalUserKey
+        //@ assert map.get(b) == v; // ERROR: map might alias a or b (#1401)
+            ^
+Completed proof of M.nonFinalUserKey(java.util.HashMap<M.P2,Integer>,M.P2,M.P2,Integer) with prover !!!! - with warnings
+Starting proof of M.unlinkedUserKey(java.util.HashMap<M.Q,Integer>,M.Q,M.Q,Integer) with prover !!!!
+test/gitbug1094/M.java:130: verify: The prover cannot establish an assertion (Assert) in method unlinkedUserKey
+        //@ assert map.get(b) == v; // ERROR: Q.equals is not linked to uniqueHash
+            ^
+Completed proof of M.unlinkedUserKey(java.util.HashMap<M.Q,Integer>,M.Q,M.Q,Integer) with prover !!!! - with warnings
+Completed proving methods in M
+2 verification failures

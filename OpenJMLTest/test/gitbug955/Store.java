@@ -1,6 +1,6 @@
 public interface Store {
     //@ requires name != null;
-    //@ ensures \result == null || \result.name().equals(name);
+    //@ ensures \result == null || \result.name().equals(name); signals_only \nothing;
     /*@ pure nullable @*/ Item find(String name);
 
     //@ requires item != null;

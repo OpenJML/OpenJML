@@ -18,7 +18,7 @@ class xATransport {
 }
 
 class Crypto {
-  //@ pure
+  //@ signals_only \nothing; pure
   static BitSet encrypt(Object plainTextMessage){
     return new BitSet(); //return encrypted message
   }

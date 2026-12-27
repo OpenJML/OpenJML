@@ -38,6 +38,7 @@ getClassName(java.lang.Object)
 hasNext(java.util.Iterator<?>)
 intRangeCheck(java.lang.String,int,int,int)
 invariantMethodString
+isNoModelMethodImplementation(java.lang.Throwable)
 isRACCompiled(java.lang.Class<?>)
 makeTYPE0(java.lang.Class<?>)
 noModelMethodImplementation(java.lang.String)

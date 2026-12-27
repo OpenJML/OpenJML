@@ -126,14 +126,10 @@ public class escConstantFields extends EscBase {
                   static public int z() { return 10; }
                 }
                 """
-                // z3 reports these in this order; cvc5 in the reverse order
-                ,anyorder(
-                  // z() is not a helper, so it asserts the static invariant as a precondition, which does not yet hold
-                  seq("/tt/TestJava.java:3: verify: The prover cannot establish an assertion (InvariantEntrance: /tt/TestJava.java:5:) in method <clinit>: (Caller: tt.TestJava.<clinit>(), Callee: tt.TestJava.z())",32
-                     ,"/tt/TestJava.java:5: verify: Associated declaration: /tt/TestJava.java:3:",21)
-                  // z() has a lightweight specification, so it may throw
-                  ,seq("/tt/TestJava.java:3: verify: The prover cannot establish an assertion (ExceptionInInitializer) in method <clinit>",32)
-                )
+                // z() is not a helper, so it asserts the static invariant as a precondition, which does not yet hold
+                // (z() is pure, so by default it does not throw: no ExceptionInInitializer, #1380)
+                ,"/tt/TestJava.java:3: verify: The prover cannot establish an assertion (InvariantEntrance: /tt/TestJava.java:5:) in method <clinit>: (Caller: tt.TestJava.<clinit>(), Callee: tt.TestJava.z())",32
+                ,"/tt/TestJava.java:5: verify: Associated declaration: /tt/TestJava.java:3:",21
                 );
     }
 
@@ -160,9 +156,23 @@ public class escConstantFields extends EscBase {
                 """
                 ,"/tt/TestJava.java:6: verify: The prover cannot establish an assertion (Assert) in method TestJava",10
                 ,"/tt/TestJava.java:9: verify: The prover cannot establish an assertion (Assert) in method m",10
-                // z() has a lightweight specification, so either call of it may throw: z3 reports the one on line 3, cvc5 the one on line 4
-                ,oneof(seq("/tt/TestJava.java:3: verify: The prover cannot establish an assertion (ExceptionInInitializer) in method <clinit>",32)
-                      ,seq("/tt/TestJava.java:4: verify: The prover cannot establish an assertion (ExceptionInInitializer) in method <clinit>",46))
+                // z() is pure, so by default it does not throw: no ExceptionInInitializer (#1380)
+                );
+    }
+
+    // As testFieldsNotConstantWithHelper, but z() may throw: the static initializer may then throw (#1380)
+    @Test
+    public void testFieldsNotConstantMayThrow() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  public final static int I = z();
+                  //@ ensures \\result == 10; signals_only RuntimeException;
+                  /*@ pure helper */ static private int z() { return 10; }
+                }
+                """
+                ,"/tt/TestJava.java:3: verify: The prover cannot establish an assertion (ExceptionInInitializer) in method <clinit>",32
                 );
     }
 
@@ -190,11 +200,10 @@ public class escConstantFields extends EscBase {
                   /*@ pure helper */ static private int z() { return 10; }
                 }
                 """
-                // z() is pure with no specification: its result is unknown, and it may throw
+                // z() is pure with no specification: its result is unknown; by default it does not throw (#1380)
                 // z3 reports these in this order; cvc5 reports the StaticInvariant first
                 ,anyorder(
                   seq("/tt/TestJava.java:4: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method <clinit>: overflow in int sum",43)
-                  ,seq("/tt/TestJava.java:3: verify: The prover cannot establish an assertion (ExceptionInInitializer) in method <clinit>",32)
                   ,seq("/tt/TestJava.java:2: verify: The prover cannot establish an assertion (StaticInvariant: /tt/TestJava.java:5:) in method <clinit>",8
                       ,"/tt/TestJava.java:5: verify: Associated declaration: /tt/TestJava.java:2:",21)
                 )
@@ -255,7 +264,7 @@ public class escConstantFields extends EscBase {
                   /*@ pure helper */ static private int z() { return 10; }
                 }
                 """
-                ,"/tt/TestJava.java:3: verify: The prover cannot establish an assertion (ExceptionInInitializer) in method <clinit>",32
+                // z() is pure, so by default it does not throw: no ExceptionInInitializer (#1380)
                 );
     }
 
@@ -516,8 +525,7 @@ public class escConstantFields extends EscBase {
                 }
                 """
                 ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Assert) in method m",10
-                // z() has a lightweight specification, so it may throw
-                ,"/tt/TestJava.java:3: verify: The prover cannot establish an assertion (ExceptionInInitializer) in method <clinit>",32
+                // z() is pure, so by default it does not throw: no ExceptionInInitializer (#1380)
                 );
         } finally {
             org.jmlspecs.openjml.Utils.setDebugOut(null);

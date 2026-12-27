@@ -3,8 +3,8 @@ testspecs/util/java-util-MissingFormatArgumentException/TestMissingFormatArgumen
         //@ check e0.getFormatSpecifier() != "f";
             ^
 testspecs/util/java-util-MissingFormatArgumentException/TestMissingFormatArgumentException.java:31: verify: JML assertion is false
-        //@ check e0.getMessage() == null;
-            ^
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == null;
+                                                           ^
 testspecs/util/java-util-MissingFormatArgumentException/TestMissingFormatArgumentException.java:32: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^

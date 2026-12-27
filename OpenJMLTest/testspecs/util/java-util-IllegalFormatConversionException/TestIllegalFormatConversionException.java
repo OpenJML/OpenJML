@@ -15,7 +15,7 @@ public class TestIllegalFormatConversionException {
         IllegalFormatConversionException e0 = new IllegalFormatConversionException('x', k);
         //@ check e0.getConversion() == 'x';
         //@ check e0.getArgumentClass() == k;
-        //@ check e0.getMessage() != null;
+        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1 != null;
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -32,7 +32,7 @@ public class TestIllegalFormatConversionException {
         IllegalFormatConversionException e0 = new IllegalFormatConversionException('x', k);
         //@ check !(e0.getConversion() == 'x');
         //@ check e0.getArgumentClass() != k;
-        //@ check e0.getMessage() == null;
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == null;
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }

@@ -8,7 +8,7 @@ public class A {
     public void m1(Object[] p) {}
     public void m2(Object[] p) {}
     public Object r0() { return null; }
-    public Object[] r1() { return new Object[1]; }
+    public Object[] r1() { return f1; }
     public Object[] r2() { return null; }
-    public Object[] r3() { return new Object[1]; }
+    public Object[] r3() { return f1; }
 }
