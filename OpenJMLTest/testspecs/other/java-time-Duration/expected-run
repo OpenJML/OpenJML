@@ -78,8 +78,8 @@ testspecs/other/java-time-Duration/TestDuration.java:200: verify: JML assertion 
         //@ check !w;
             ^
 testspecs/other/java-time-Duration/TestDuration.java:201: verify: JML assertion is false
-        //@ check !(a.withSeconds(4).getSeconds() == 4 && a.withSeconds(4).getNano() == 5);
-            ^
+        Duration w4 = a.withSeconds(4); //@ check !(w4.getSeconds() == 4 && w4.getNano() == 5);
+                                            ^
 DONE
 
 ERR:
