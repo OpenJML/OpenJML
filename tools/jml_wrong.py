@@ -6,9 +6,13 @@ checks are negated, and a call to it after each call of the original. A correct 
 and RAC finds true has a negation that ESC cannot prove and RAC finds false, so the twins show the
 specs are not vacuous and that wrong claims about the class are rejected.
 
-Usage: jml_wrong.py [--assert-to-check] Test*.java...
+ESC can report the failures of one method in any order, so a twin with several checks is split into methods
+wrong_<name>_1, wrong_<name>_2, ... with one check each, which keeps the expected output stable.
+
+Usage: jml_wrong.py [--assert-to-check | --split] Test*.java...
   Rewrites each file in place, replacing any earlier twins. Multi-line checks are not negated;
   they are reported for hand work. --assert-to-check first turns '//@ assert' into '//@ check'.
+  --split only splits the twins that are there, which may be edited by hand, and does not generate any.
 """
 import re
 import sys
@@ -68,6 +72,70 @@ def strip_twins(src):
     return re.sub(r'^[ \t]*wrong_\w+\(.*\);[ \t]*\n', '', src, flags=re.M)
 
 
+def split_one(text, name, k):
+    """The k-th part of the twin: its k-th check, and the code that check needs"""
+    lines = text.rstrip('\n').split('\n')
+    out, depth, seen, last, kept = [], 0, 0, None, None
+    for l in lines:
+        if is_failing_check(l):
+            seen += 1
+            if seen != k:
+                continue
+            last, kept = depth, len(out)
+        depth += l.count('{') - l.count('}')
+        out.append(l)
+    if last == 1:
+        # straight-line code: what follows the check is not needed
+        out = out[:kept + 1] + [re.match(r'\s*', lines[-1]).group(0) + '}']
+    # comments and blank lines, except a comment directly above the check
+    first = kept
+    while first > 0 and re.match(r'\s*//(?!(?:[-+]\w+)?@)', out[first - 1]):
+        first -= 1
+    out = [l for i, l in enumerate(out) if first <= i <= kept or not re.match(r'\s*(//(?!(?:[-+]\w+)?@).*)?$', l)]
+    # declarations of local variables that are not used
+    while True:
+        for i, l in enumerate(out):
+            m = re.match(r'\s+[\w.<>\[\]]+ (\w+) = .*;$', l)
+            if m and l.count('{') == 0 and not re.search(r'(?<![\w.])' + m.group(1) + r'\b', '\n'.join(out[:i] + out[i + 1:])):
+                del out[i]
+                break
+        else:
+            break
+    return re.sub(r'\b' + name + r'(\s*\()', f'{name}_{k}' + r'\1', '\n'.join(out), count=1) + '\n'
+
+
+def is_failing_check(line):
+    m = CHECK.match(line)
+    return bool(m) and m.group(3).strip() != 'false'
+
+
+def split_twins(src, path):
+    """Splits each twin that has more than one check"""
+    problems, parts = [], []
+    for start, end, name, text in reversed(methods(src)):
+        n = sum(map(is_failing_check, text.split('\n')))
+        if not name.startswith('wrong_') or n < 2:
+            continue
+        # RAC-only blocks are not negated; the original method has them too
+        blocks = re.findall(r'^[ \t]*/\*\+RAC@.*?\*/[ \t]*\n', text, re.M | re.S)
+        rest = text
+        for b in blocks:
+            if src.count(b) > text.count(b):
+                rest = rest.replace(b, '')
+        if '/*+RAC@' in rest or any(re.search(r'//(?:[-+]\w+)?@\s*check', l) and not CHECK.match(l) for l in rest.split('\n')):
+            problems.append(f'{path}: {name} not split: it has a check that is not a one-line check')
+            continue
+        src = src[:start] + '\n'.join(split_one(rest, name, k) for k in range(1, n + 1)) + src[end:]
+        parts.append((name, n))
+    # the calls last, as they change the positions of the methods
+    for name, n in parts:
+        src, calls = re.subn(r'^([ \t]*)' + name + r'(\(.*\);)[ \t]*\n',
+                             lambda m: ''.join(f'{m.group(1)}{name}_{k}{m.group(2)}\n' for k in range(1, n + 1)), src, flags=re.M)
+        if calls == 0:
+            problems.append(f'{path}: no call of {name} found')
+    return src, problems
+
+
 def add_wrong(src, path):
     src = strip_twins(src)
     twins, names, problems = [], [], []
@@ -111,7 +179,11 @@ def main(args):
         src = open(f).read()
         if a2c:
             src = re.sub(r'//@(\s*)assert\b', r'//@\1check', src)
-        src, problems = add_wrong(src, f)
+        problems = []
+        if '--split' not in args:
+            src, problems = add_wrong(src, f)
+        src, more = split_twins(src, f)
+        problems += more
         open(f, 'w').write(src)
         allp += problems
     for p in allp:
