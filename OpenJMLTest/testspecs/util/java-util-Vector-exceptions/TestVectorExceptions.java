@@ -12,49 +12,80 @@ public class TestVectorExceptions {
         ctorNegative2();
         wrong_ctorNegative2();
         negativeIncrement();
-        wrong_negativeIncrement();
+        wrong_negativeIncrement_1();
+        wrong_negativeIncrement_2();
+        wrong_negativeIncrement_3();
         ctorNull();
         wrong_ctorNull();
         copyIntoNull();
-        wrong_copyIntoNull();
+        wrong_copyIntoNull_1();
+        wrong_copyIntoNull_2();
         copyIntoShort();
-        wrong_copyIntoShort();
+        wrong_copyIntoShort_1();
+        wrong_copyIntoShort_2();
         copyIntoStore();
-        wrong_copyIntoStore();
+        wrong_copyIntoStore_1();
+        wrong_copyIntoStore_2();
         elementAtHigh();
-        wrong_elementAtHigh();
+        wrong_elementAtHigh_1();
+        wrong_elementAtHigh_2();
+        wrong_elementAtHigh_3();
         elementAtLow();
-        wrong_elementAtLow();
+        wrong_elementAtLow_1();
+        wrong_elementAtLow_2();
+        wrong_elementAtLow_3();
         getHigh();
-        wrong_getHigh();
+        wrong_getHigh_1();
+        wrong_getHigh_2();
+        wrong_getHigh_3();
         setElementAtHigh();
-        wrong_setElementAtHigh();
+        wrong_setElementAtHigh_1();
+        wrong_setElementAtHigh_2();
+        wrong_setElementAtHigh_3();
         removeElementAtHigh();
-        wrong_removeElementAtHigh();
+        wrong_removeElementAtHigh_1();
+        wrong_removeElementAtHigh_2();
+        wrong_removeElementAtHigh_3();
         insertElementAtHigh();
-        wrong_insertElementAtHigh();
+        wrong_insertElementAtHigh_1();
+        wrong_insertElementAtHigh_2();
+        wrong_insertElementAtHigh_3();
         setSizeNegative();
-        wrong_setSizeNegative();
+        wrong_setSizeNegative_1();
+        wrong_setSizeNegative_2();
+        wrong_setSizeNegative_3();
         indexOfNegative();
-        wrong_indexOfNegative();
+        wrong_indexOfNegative_1();
+        wrong_indexOfNegative_2();
+        wrong_indexOfNegative_3();
         lastIndexOfHigh();
-        wrong_lastIndexOfHigh();
+        wrong_lastIndexOfHigh_1();
+        wrong_lastIndexOfHigh_2();
+        wrong_lastIndexOfHigh_3();
         firstEmpty();
-        wrong_firstEmpty();
+        wrong_firstEmpty_1();
+        wrong_firstEmpty_2();
         lastEmpty();
-        wrong_lastEmpty();
+        wrong_lastEmpty_1();
+        wrong_lastEmpty_2();
         toArrayNull();
-        wrong_toArrayNull();
+        wrong_toArrayNull_1();
+        wrong_toArrayNull_2();
         containsAllNull();
-        wrong_containsAllNull();
+        wrong_containsAllNull_1();
+        wrong_containsAllNull_2();
         addAllNull();
-        wrong_addAllNull();
+        wrong_addAllNull_1();
+        wrong_addAllNull_2();
         removeAllNull();
-        wrong_removeAllNull();
+        wrong_removeAllNull_1();
+        wrong_removeAllNull_2();
         retainAllNull();
-        wrong_retainAllNull();
+        wrong_retainAllNull_1();
+        wrong_retainAllNull_2();
         subListBad();
-        wrong_subListBad();
+        wrong_subListBad_1();
+        wrong_subListBad_2();
     }
 
     public static void ctorNegative() {
@@ -101,11 +132,20 @@ public class TestVectorExceptions {
         //@ check a.isEmpty();
     }
 
-    public static void wrong_negativeIncrement() {
+    public static void wrong_negativeIncrement_1() {
         Vector<Integer> a = new Vector<Integer>(2, -1);
         //@ check !(a.capacity() == 2);
+    }
+
+    public static void wrong_negativeIncrement_2() {
+        Vector<Integer> a = new Vector<Integer>(2, -1);
         a.ensureCapacity(3);
         //@ check !(a.capacity() == 4);
+    }
+
+    public static void wrong_negativeIncrement_3() {
+        Vector<Integer> a = new Vector<Integer>(2, -1);
+        a.ensureCapacity(3);
         //@ check !(a.isEmpty());
     }
 
@@ -142,7 +182,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_copyIntoNull() {
+    public static void wrong_copyIntoNull_1() {
         Vector<Integer> a = new Vector<Integer>();
         a.addElement(1);
         Integer /*@ nullable */ [] t = null;
@@ -151,6 +191,17 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof NullPointerException);
+        }
+    }
+
+    public static void wrong_copyIntoNull_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        Integer /*@ nullable */ [] t = null;
+        try {
+            a.copyInto(t);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.size() == 1);
         }
     }
@@ -169,7 +220,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_copyIntoShort() {
+    public static void wrong_copyIntoShort_1() {
         Vector<Integer> a = new Vector<Integer>();
         a.addElement(1);
         a.addElement(2);
@@ -179,6 +230,18 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof IndexOutOfBoundsException);
+        }
+    }
+
+    public static void wrong_copyIntoShort_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        a.addElement(2);
+        @Nullable Integer[] t = new Integer[1];
+        try {
+            a.copyInto(t);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(t[0] == null);
         }
     }
@@ -196,7 +259,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_copyIntoStore() {
+    public static void wrong_copyIntoStore_1() {
         Vector<Object> a = new Vector<Object>();
         a.addElement(1);
         @Nullable String[] t = new String[1];
@@ -205,6 +268,17 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof ArrayStoreException);
+        }
+    }
+
+    public static void wrong_copyIntoStore_2() {
+        Vector<Object> a = new Vector<Object>();
+        a.addElement(1);
+        @Nullable String[] t = new String[1];
+        try {
+            a.copyInto(t);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.size() == 1);
         }
     }
@@ -222,7 +296,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_elementAtHigh() {
+    public static void wrong_elementAtHigh_1() {
         Vector<Integer> a = new Vector<Integer>();
         a.addElement(1);
         try {
@@ -230,7 +304,27 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof ArrayIndexOutOfBoundsException);
+        }
+    }
+
+    public static void wrong_elementAtHigh_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.elementAt(1);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.size() == 1);
+        }
+    }
+
+    public static void wrong_elementAtHigh_3() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.elementAt(1);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.get(0) == 1);
         }
     }
@@ -248,7 +342,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_elementAtLow() {
+    public static void wrong_elementAtLow_1() {
         Vector<Integer> a = new Vector<Integer>();
         a.addElement(1);
         try {
@@ -256,7 +350,27 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof ArrayIndexOutOfBoundsException);
+        }
+    }
+
+    public static void wrong_elementAtLow_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.elementAt(-1);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.size() == 1);
+        }
+    }
+
+    public static void wrong_elementAtLow_3() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.elementAt(-1);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.get(0) == 1);
         }
     }
@@ -274,7 +388,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_getHigh() {
+    public static void wrong_getHigh_1() {
         Vector<Integer> a = new Vector<Integer>();
         a.addElement(1);
         try {
@@ -282,7 +396,27 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof ArrayIndexOutOfBoundsException);
+        }
+    }
+
+    public static void wrong_getHigh_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.get(1);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.size() == 1);
+        }
+    }
+
+    public static void wrong_getHigh_3() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.get(1);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.get(0) == 1);
         }
     }
@@ -300,7 +434,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_setElementAtHigh() {
+    public static void wrong_setElementAtHigh_1() {
         Vector<Integer> a = new Vector<Integer>();
         a.addElement(1);
         try {
@@ -308,7 +442,27 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof ArrayIndexOutOfBoundsException);
+        }
+    }
+
+    public static void wrong_setElementAtHigh_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.setElementAt(5, 1);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.size() == 1);
+        }
+    }
+
+    public static void wrong_setElementAtHigh_3() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.setElementAt(5, 1);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.get(0) == 1);
         }
     }
@@ -326,7 +480,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_removeElementAtHigh() {
+    public static void wrong_removeElementAtHigh_1() {
         Vector<Integer> a = new Vector<Integer>();
         a.addElement(1);
         try {
@@ -334,7 +488,27 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof ArrayIndexOutOfBoundsException);
+        }
+    }
+
+    public static void wrong_removeElementAtHigh_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.removeElementAt(1);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.size() == 1);
+        }
+    }
+
+    public static void wrong_removeElementAtHigh_3() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.removeElementAt(1);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.get(0) == 1);
         }
     }
@@ -352,7 +526,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_insertElementAtHigh() {
+    public static void wrong_insertElementAtHigh_1() {
         Vector<Integer> a = new Vector<Integer>();
         a.addElement(1);
         try {
@@ -360,7 +534,27 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof ArrayIndexOutOfBoundsException);
+        }
+    }
+
+    public static void wrong_insertElementAtHigh_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.insertElementAt(5, 2);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.size() == 1);
+        }
+    }
+
+    public static void wrong_insertElementAtHigh_3() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.insertElementAt(5, 2);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.get(0) == 1);
         }
     }
@@ -378,7 +572,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_setSizeNegative() {
+    public static void wrong_setSizeNegative_1() {
         Vector<Integer> a = new Vector<Integer>();
         a.addElement(1);
         try {
@@ -386,7 +580,27 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof ArrayIndexOutOfBoundsException);
+        }
+    }
+
+    public static void wrong_setSizeNegative_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.setSize(-1);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.size() == 1);
+        }
+    }
+
+    public static void wrong_setSizeNegative_3() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.setSize(-1);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.get(0) == 1);
         }
     }
@@ -404,7 +618,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_indexOfNegative() {
+    public static void wrong_indexOfNegative_1() {
         Vector<Integer> a = new Vector<Integer>();
         a.addElement(1);
         try {
@@ -412,7 +626,27 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof ArrayIndexOutOfBoundsException);
+        }
+    }
+
+    public static void wrong_indexOfNegative_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.indexOf(1, -1);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.size() == 1);
+        }
+    }
+
+    public static void wrong_indexOfNegative_3() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.indexOf(1, -1);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.get(0) == 1);
         }
     }
@@ -430,7 +664,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_lastIndexOfHigh() {
+    public static void wrong_lastIndexOfHigh_1() {
         Vector<Integer> a = new Vector<Integer>();
         a.addElement(1);
         try {
@@ -438,7 +672,27 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof IndexOutOfBoundsException);
+        }
+    }
+
+    public static void wrong_lastIndexOfHigh_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.lastIndexOf(1, 1);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.size() == 1);
+        }
+    }
+
+    public static void wrong_lastIndexOfHigh_3() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.lastIndexOf(1, 1);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.get(0) == 1);
         }
     }
@@ -454,13 +708,22 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_firstEmpty() {
+    public static void wrong_firstEmpty_1() {
         Vector<Integer> a = new Vector<Integer>();
         try {
             a.firstElement();
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof java.util.NoSuchElementException);
+        }
+    }
+
+    public static void wrong_firstEmpty_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        try {
+            a.firstElement();
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.isEmpty());
         }
     }
@@ -476,13 +739,22 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_lastEmpty() {
+    public static void wrong_lastEmpty_1() {
         Vector<Integer> a = new Vector<Integer>();
         try {
             a.lastElement();
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof java.util.NoSuchElementException);
+        }
+    }
+
+    public static void wrong_lastEmpty_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        try {
+            a.lastElement();
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.isEmpty());
         }
     }
@@ -499,7 +771,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_toArrayNull() {
+    public static void wrong_toArrayNull_1() {
         Vector<Integer> a = new Vector<Integer>();
         Integer /*@ nullable */ [] t = null;
         try {
@@ -507,6 +779,16 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof NullPointerException);
+        }
+    }
+
+    public static void wrong_toArrayNull_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        Integer /*@ nullable */ [] t = null;
+        try {
+            a.toArray(t);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.isEmpty());
         }
     }
@@ -523,7 +805,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_containsAllNull() {
+    public static void wrong_containsAllNull_1() {
         Vector<Integer> a = new Vector<Integer>();
         /*@ nullable */ java.util.Collection<Integer> c = null;
         try {
@@ -531,6 +813,16 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof NullPointerException);
+        }
+    }
+
+    public static void wrong_containsAllNull_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        /*@ nullable */ java.util.Collection<Integer> c = null;
+        try {
+            a.containsAll(c);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.isEmpty());
         }
     }
@@ -547,7 +839,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_addAllNull() {
+    public static void wrong_addAllNull_1() {
         Vector<Integer> a = new Vector<Integer>();
         /*@ nullable */ java.util.Collection<Integer> c = null;
         try {
@@ -555,6 +847,16 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof NullPointerException);
+        }
+    }
+
+    public static void wrong_addAllNull_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        /*@ nullable */ java.util.Collection<Integer> c = null;
+        try {
+            a.addAll(c);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.isEmpty());
         }
     }
@@ -571,7 +873,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_removeAllNull() {
+    public static void wrong_removeAllNull_1() {
         Vector<Integer> a = new Vector<Integer>();
         /*@ nullable */ java.util.Collection<Integer> c = null;
         try {
@@ -579,6 +881,16 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof NullPointerException);
+        }
+    }
+
+    public static void wrong_removeAllNull_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        /*@ nullable */ java.util.Collection<Integer> c = null;
+        try {
+            a.removeAll(c);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.isEmpty());
         }
     }
@@ -595,7 +907,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_retainAllNull() {
+    public static void wrong_retainAllNull_1() {
         Vector<Integer> a = new Vector<Integer>();
         /*@ nullable */ java.util.Collection<Integer> c = null;
         try {
@@ -603,6 +915,16 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof NullPointerException);
+        }
+    }
+
+    public static void wrong_retainAllNull_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        /*@ nullable */ java.util.Collection<Integer> c = null;
+        try {
+            a.retainAll(c);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.isEmpty());
         }
     }
@@ -619,7 +941,7 @@ public class TestVectorExceptions {
         }
     }
 
-    public static void wrong_subListBad() {
+    public static void wrong_subListBad_1() {
         Vector<Integer> a = new Vector<Integer>();
         a.addElement(1);
         try {
@@ -627,6 +949,16 @@ public class TestVectorExceptions {
             //@ unreachable;
         } catch (RuntimeException e) {
             //@ check !(e instanceof IndexOutOfBoundsException);
+        }
+    }
+
+    public static void wrong_subListBad_2() {
+        Vector<Integer> a = new Vector<Integer>();
+        a.addElement(1);
+        try {
+            a.subList(0, 2);
+            //@ unreachable;
+        } catch (RuntimeException e) {
             //@ check !(a.size() == 1);
         }
     }
