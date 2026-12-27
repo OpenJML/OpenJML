@@ -98,7 +98,7 @@ public class TestDuration {
         //@ check e;
         boolean w = a.withNanos(7).equals(b);
         //@ check w;
-        //@ check a.withSeconds(4).getSeconds() == 4 && a.withSeconds(4).getNano() == 5;
+        Duration w4 = a.withSeconds(4); //@ check w4.getSeconds() == 4 && w4.getNano() == 5;
     }
 
     public static void overflow() {
@@ -198,6 +198,6 @@ public class TestDuration {
         //@ check !e;
         boolean w = a.withNanos(7).equals(b);
         //@ check !w;
-        //@ check !(a.withSeconds(4).getSeconds() == 4 && a.withSeconds(4).getNano() == 5);
+        Duration w4 = a.withSeconds(4); //@ check !(w4.getSeconds() == 4 && w4.getNano() == 5);
     }
 }

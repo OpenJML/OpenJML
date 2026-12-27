@@ -34,7 +34,7 @@ public class TestByteArrayInputStream {
         }
     }
     
-    /*@ pure */ public static void t1() {
+    /*@ signals_only NullPointerException; */ /*@ pure */ public static void t1() {
         // Null input
         var st = new ByteArrayInputStream(null);
         st.read();
@@ -47,7 +47,7 @@ public class TestByteArrayInputStream {
         //@ check k == -1;
     }
     
-    /*@ pure */ public static void t2b() throws IOException {
+    /*@ signals_only IOException; */ /*@ pure */ public static void t2b() throws IOException {
         // Read into empty array
         var st = new ByteArrayInputStream(new byte[] {(byte)'a', (byte)'b'});
         var j = st.read();
@@ -68,7 +68,7 @@ public class TestByteArrayInputStream {
         //@ check n == 'b'; 
     }
     
-    /*@ pure */ public static void t3a() throws IOException {
+    /*@ signals_only IOException; */ /*@ pure */ public static void t3a() throws IOException {
         // Read into overly long array
         var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
         var st = new ByteArrayInputStream(ba);
@@ -81,7 +81,7 @@ public class TestByteArrayInputStream {
         //@ check k > 2 ==> r[2] == 'd';
     }
     
-    /*@ pure */ public static void t3b() throws IOException {
+    /*@ signals_only IOException; */ /*@ pure */ public static void t3b() throws IOException {
         // Read into short array
         var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
         var st = new ByteArrayInputStream(ba);
@@ -94,7 +94,7 @@ public class TestByteArrayInputStream {
         //@ check k > 1 ==> r[1] == 'c';
     }
     
-    /*@ pure */ public static void t3c() throws IOException {
+    /*@ signals_only IOException; */ /*@ pure */ public static void t3c() throws IOException {
         // Read into empty array at EOF
         var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
         var st = new ByteArrayInputStream(ba);
@@ -172,7 +172,7 @@ public class TestByteArrayInputStream {
         //@ check k[1] == 'c';
     }
     
-    /*@ pure */ public static void t10() throws IOException {
+    /*@ signals_only IOException; */ /*@ pure */ public static void t10() throws IOException {
         // Constructor with offset
         var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
         var st = new ByteArrayInputStream(ba, 1, 1);
@@ -192,7 +192,7 @@ public class TestByteArrayInputStream {
         //@ check k != -1;
     }
 
-    /*@ pure */ public static void wrong_t2b() throws IOException {
+    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t2b() throws IOException {
         // Read into empty array
         var st = new ByteArrayInputStream(new byte[] {(byte)'a', (byte)'b'});
         var j = st.read();
@@ -213,7 +213,7 @@ public class TestByteArrayInputStream {
         //@ check !(n == 'b');
     }
 
-    /*@ pure */ public static void wrong_t3a() throws IOException {
+    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t3a() throws IOException {
         // Read into overly long array
         var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
         var st = new ByteArrayInputStream(ba);
@@ -226,7 +226,7 @@ public class TestByteArrayInputStream {
         //@ check !(k > 2 ==> r[2] == 'd');
     }
 
-    /*@ pure */ public static void wrong_t3b() throws IOException {
+    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t3b() throws IOException {
         // Read into short array
         var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
         var st = new ByteArrayInputStream(ba);
@@ -239,7 +239,7 @@ public class TestByteArrayInputStream {
         //@ check !(k > 1 ==> r[1] == 'c');
     }
 
-    /*@ pure */ public static void wrong_t3c() throws IOException {
+    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t3c() throws IOException {
         // Read into empty array at EOF
         var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
         var st = new ByteArrayInputStream(ba);
@@ -317,7 +317,7 @@ public class TestByteArrayInputStream {
         //@ check !(k[1] == 'c');
     }
 
-    /*@ pure */ public static void wrong_t10() throws IOException {
+    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t10() throws IOException {
         // Constructor with offset
         var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
         var st = new ByteArrayInputStream(ba, 1, 1);
