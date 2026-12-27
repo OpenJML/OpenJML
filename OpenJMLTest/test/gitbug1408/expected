@@ -3,61 +3,30 @@ Starting proof of M.M() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of M.M() with prover !!!! - no warnings
-Starting proof of M.noInvariant(Object[],Object) with prover !!!!
-test/gitbug1408/M.java:8: verify: The prover cannot establish an assertion (PossiblyFreshReturn: test/gitbug1408/M.java:8:) in method noInvariant
-    public static Object noInvariant(Object[] a, Object d) {
+Starting proof of M.last(Object[],Object) with prover !!!!
+test/gitbug1408/M.java:6: verify: The prover cannot establish an assertion (PossiblyFreshReturn: test/gitbug1408/M.java:6:) in method last
+    public static Object last(Object[] a, Object d) {
                   ^
-test/gitbug1408/M.java:8: verify: Associated declaration: test/gitbug1408/M.java:8:
-    public static Object noInvariant(Object[] a, Object d) {
+test/gitbug1408/M.java:6: verify: Associated declaration: test/gitbug1408/M.java:6:
+    public static Object last(Object[] a, Object d) {
                          ^
-Completed proof of M.noInvariant(Object[],Object) with prover !!!! - with warnings
-Starting proof of M.invariant(Object[],Object) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of M.invariant(Object[],Object) with prover !!!! - no warnings
-Starting proof of M.invariantWrites(Object[],Object) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of M.invariantWrites(Object[],Object) with prover !!!! - no warnings
-Starting proof of M.member(Object[],Object) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of M.member(Object[],Object) with prover !!!! - no warnings
-Starting proof of M.whileLoop(Object[],Object) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of M.whileLoop(Object[],Object) with prover !!!! - no warnings
-Starting proof of M.forEach(Object[],Object) with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of M.forEach(Object[],Object) with prover !!!! - no warnings
-Starting proof of M.allocates(Object[],Object) with prover !!!!
-test/gitbug1408/M.java:70: verify: The prover cannot establish an assertion (PossiblyFreshReturn: test/gitbug1408/M.java:70:) in method allocates
-    public static Object allocates(Object[] a, Object d) {
+Completed proof of M.last(Object[],Object) with prover !!!! - with warnings
+Starting proof of M.last2(Object[],Object) with prover !!!!
+test/gitbug1408/M.java:17: verify: The prover cannot establish an assertion (PossiblyFreshReturn: test/gitbug1408/M.java:17:) in method last2
+    public static Object last2(Object[] a, Object d) {
                   ^
-test/gitbug1408/M.java:70: verify: Associated declaration: test/gitbug1408/M.java:70:
-    public static Object allocates(Object[] a, Object d) {
+test/gitbug1408/M.java:17: verify: Associated declaration: test/gitbug1408/M.java:17:
+    public static Object last2(Object[] a, Object d) {
                          ^
-Completed proof of M.allocates(Object[],Object) with prover !!!! - with warnings
-Starting proof of M.allocatesInvariant(Object[],Object) with prover !!!!
-test/gitbug1408/M.java:83: verify: The prover cannot establish an assertion (LoopInvariant) in method allocatesInvariant
-        //@ loop_invariant !\fresh(r);
+Completed proof of M.last2(Object[],Object) with prover !!!! - with warnings
+Starting proof of M.last3(Object[],Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.last3(Object[],Object) with prover !!!! - no warnings
+Starting proof of M.last3new(Object[],Object) with prover !!!!
+test/gitbug1408/M.java:44: verify: The prover cannot establish an assertion (LoopInvariant) in method last3new
+        //@ loop_invariant r == d || (\exists int j; 0 <= j < i; r == a[j]);
             ^
-Completed proof of M.allocatesInvariant(Object[],Object) with prover !!!! - with warnings
-Starting proof of M.later(int) with prover !!!!
-test/gitbug1408/M.java:103: verify: The prover cannot establish an assertion (Assert) in method later
-        //@ check false;   // reported: the assumptions are consistent
-            ^
-Completed proof of M.later(int) with prover !!!! - with warnings
-Starting proof of M.havoc(Object) with prover !!!!
-test/gitbug1408/M.java:112: verify: The prover cannot establish an assertion (Assert) in method havoc
-        //@ check !\fresh(r);   // reported
-            ^
-Completed proof of M.havoc(Object) with prover !!!! - with warnings
-Starting proof of M.nth(int) with prover !!!!
-test/gitbug1408/M.java:121: verify: The prover cannot establish an assertion (LoopInvariant) in method nth
-        //@ loop_invariant !\fresh(o);
-            ^
-Completed proof of M.nth(int) with prover !!!! - with warnings
+Completed proof of M.last3new(Object[],Object) with prover !!!! - with warnings
 Completed proving methods in M
-8 verification failures
+5 verification failures

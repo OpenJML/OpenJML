@@ -1058,7 +1058,7 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
-    // A reference local assigned in a loop, or given a value by havoc, is null or allocated by then (#1408)
+    // The result of a spec_pure method, assigned in a loop, needs an invariant relating it to existing objects (#1408)
     @Test
     public void gitbug1408() {
         helpEscSimple();
