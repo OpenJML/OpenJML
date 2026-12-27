@@ -32,190 +32,280 @@ Completed proof of TestBigInteger.exact() with prover !!!! - no warnings
 Starting proof of TestBigInteger.exceptions() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestBigInteger.exceptions() with prover !!!! - no warnings
-Starting proof of TestBigInteger.wrong_constants() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:212: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+Starting proof of TestBigInteger.wrong_constants_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:257: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_1
         //@ check BigInteger.ZERO.signum() != 0;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:213: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+Completed proof of TestBigInteger.wrong_constants_1() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_constants_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:261: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_2
         //@ check BigInteger.ONE.intValue() != 1;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:214: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+Completed proof of TestBigInteger.wrong_constants_2() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_constants_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:265: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_3
         //@ check BigInteger.TWO.intValue() != 2;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:215: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+Completed proof of TestBigInteger.wrong_constants_3() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_constants_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:269: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_4
         //@ check BigInteger.TEN.longValue() != 10L;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:217: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+Completed proof of TestBigInteger.wrong_constants_4() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_constants_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:274: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_5
         //@ check a.signum() != -1;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:218: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+Completed proof of TestBigInteger.wrong_constants_5() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_constants_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:279: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_6
         //@ check a.intValue() != -5;
             ^
-Completed proof of TestBigInteger.wrong_constants() with prover !!!! - with warnings
-Starting proof of TestBigInteger.wrong_arithmetic() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:225: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+Completed proof of TestBigInteger.wrong_constants_6() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_arithmetic_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:286: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_1
         //@ check r.intValue() != 4;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:227: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+Completed proof of TestBigInteger.wrong_arithmetic_1() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_arithmetic_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:294: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_2
         //@ check r.intValue() != 10;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:229: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+Completed proof of TestBigInteger.wrong_arithmetic_2() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_arithmetic_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:303: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_3
         //@ check r.intValue() != -21;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:231: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+Completed proof of TestBigInteger.wrong_arithmetic_3() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_arithmetic_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:313: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_4
         //@ check r.intValue() != -21;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:233: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+Completed proof of TestBigInteger.wrong_arithmetic_4() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_arithmetic_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:324: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_5
         //@ check r.intValue() != 3;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:235: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+Completed proof of TestBigInteger.wrong_arithmetic_5() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_arithmetic_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:336: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_6
         //@ check r.intValue() != 3;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:237: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+Completed proof of TestBigInteger.wrong_arithmetic_6() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_arithmetic_7() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:349: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_7
         //@ check r != a;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:240: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+Completed proof of TestBigInteger.wrong_arithmetic_7() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_arithmetic_8() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:364: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_8
         //@ check big.signum() != 1;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:241: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+Completed proof of TestBigInteger.wrong_arithmetic_8() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_arithmetic_9() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:379: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_9
         //@ check big.compareTo(max) != 1;
             ^
-Completed proof of TestBigInteger.wrong_arithmetic() with prover !!!! - with warnings
-Starting proof of TestBigInteger.wrong_division() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:249: verify: The prover cannot establish an assertion (Assert) in method wrong_division
+Completed proof of TestBigInteger.wrong_arithmetic_9() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_division_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:386: verify: The prover cannot establish an assertion (Assert) in method wrong_division_1
         //@ check q.intValue() != -3;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:251: verify: The prover cannot establish an assertion (Assert) in method wrong_division
+Completed proof of TestBigInteger.wrong_division_1() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_division_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:393: verify: The prover cannot establish an assertion (Assert) in method wrong_division_2
         //@ check r.intValue() != -1;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:256: verify: The prover cannot establish an assertion (Assert) in method wrong_division
-        //@ check m.intValue() != 1;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:253: verify: The prover cannot establish an assertion (Assert) in method wrong_division
+Completed proof of TestBigInteger.wrong_division_2() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_division_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:400: verify: The prover cannot establish an assertion (Assert) in method wrong_division_3
         //@ check !(qr[0].intValue() == -3 && qr[1].intValue() == -1);
             ^
-Completed proof of TestBigInteger.wrong_division() with prover !!!! - with warnings
-Starting proof of TestBigInteger.wrong_powAndSqrt() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:262: verify: The prover cannot establish an assertion (Assert) in method wrong_powAndSqrt
+Completed proof of TestBigInteger.wrong_division_3() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_division_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:407: verify: The prover cannot establish an assertion (Assert) in method wrong_division_4
+        //@ check m.intValue() != 1;
+            ^
+Completed proof of TestBigInteger.wrong_division_4() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_powAndSqrt_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:413: verify: The prover cannot establish an assertion (Assert) in method wrong_powAndSqrt_1
         //@ check !p.equals(BigInteger.ONE);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:266: verify: The prover cannot establish an assertion (Assert) in method wrong_powAndSqrt
-        //@ check p.intValue() != -8;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:264: verify: The prover cannot establish an assertion (Assert) in method wrong_powAndSqrt
+Completed proof of TestBigInteger.wrong_powAndSqrt_1() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_powAndSqrt_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:420: verify: The prover cannot establish an assertion (Assert) in method wrong_powAndSqrt_2
         //@ check p.intValue() != 81;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:269: verify: The prover cannot establish an assertion (Assert) in method wrong_powAndSqrt
+Completed proof of TestBigInteger.wrong_powAndSqrt_2() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_powAndSqrt_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:428: verify: The prover cannot establish an assertion (Assert) in method wrong_powAndSqrt_3
+        //@ check p.intValue() != -8;
+            ^
+Completed proof of TestBigInteger.wrong_powAndSqrt_3() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_powAndSqrt_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:438: verify: The prover cannot establish an assertion (Assert) in method wrong_powAndSqrt_4
         //@ check s.intValue() != 4;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:271: verify: The prover cannot establish an assertion (Assert) in method wrong_powAndSqrt
+Completed proof of TestBigInteger.wrong_powAndSqrt_4() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_powAndSqrt_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:448: verify: The prover cannot establish an assertion (Assert) in method wrong_powAndSqrt_5
         //@ check !(sr[0].intValue() == 4 && sr[1].intValue() == 1);
             ^
-Completed proof of TestBigInteger.wrong_powAndSqrt() with prover !!!! - with warnings
-Starting proof of TestBigInteger.wrong_gcd() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:278: verify: The prover cannot establish an assertion (Assert) in method wrong_gcd
-        //@ check g.intValue() != 5;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:276: verify: The prover cannot establish an assertion (Assert) in method wrong_gcd
+Completed proof of TestBigInteger.wrong_powAndSqrt_5() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_gcd_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:453: verify: The prover cannot establish an assertion (Assert) in method wrong_gcd_1
         //@ check g.intValue() != 12;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:281: verify: The prover cannot establish an assertion (Assert) in method wrong_gcd
+Completed proof of TestBigInteger.wrong_gcd_1() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_gcd_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:459: verify: The prover cannot establish an assertion (Assert) in method wrong_gcd_2
+        //@ check g.intValue() != 5;
+            ^
+Completed proof of TestBigInteger.wrong_gcd_2() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_gcd_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:467: verify: The prover cannot establish an assertion (Assert) in method wrong_gcd_3
         //@ check g.signum() != 1;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:283: verify: The prover cannot establish an assertion (Assert) in method wrong_gcd
+Completed proof of TestBigInteger.wrong_gcd_3() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_gcd_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:476: verify: The prover cannot establish an assertion (Assert) in method wrong_gcd_4
         //@ check r.signum() != 0;
             ^
-Completed proof of TestBigInteger.wrong_gcd() with prover !!!! - with warnings
-Starting proof of TestBigInteger.wrong_modular() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:290: verify: The prover cannot establish an assertion (Assert) in method wrong_modular
+Completed proof of TestBigInteger.wrong_gcd_4() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_modular_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:483: verify: The prover cannot establish an assertion (Assert) in method wrong_modular_1
         //@ check r.intValue() != 1;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:292: verify: The prover cannot establish an assertion (Assert) in method wrong_modular
+Completed proof of TestBigInteger.wrong_modular_1() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_modular_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:491: verify: The prover cannot establish an assertion (Assert) in method wrong_modular_2
         //@ check !(0 <= r.intValue() && r.intValue() < 7);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:294: verify: The prover cannot establish an assertion (Assert) in method wrong_modular
+Completed proof of TestBigInteger.wrong_modular_2() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_modular_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:500: verify: The prover cannot establish an assertion (Assert) in method wrong_modular_3
         //@ check inv.intValue() != 5;
             ^
-Completed proof of TestBigInteger.wrong_modular() with prover !!!! - with warnings
-Starting proof of TestBigInteger.wrong_shifts() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:300: verify: The prover cannot establish an assertion (Assert) in method wrong_shifts
+Completed proof of TestBigInteger.wrong_modular_3() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_shifts_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:506: verify: The prover cannot establish an assertion (Assert) in method wrong_shifts_1
         //@ check r.intValue() != -20;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:303: verify: The prover cannot establish an assertion (Assert) in method wrong_shifts
+Completed proof of TestBigInteger.wrong_shifts_1() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_shifts_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:513: verify: The prover cannot establish an assertion (Assert) in method wrong_shifts_2
         //@ check r.intValue() != -3;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:305: verify: The prover cannot establish an assertion (Assert) in method wrong_shifts
+Completed proof of TestBigInteger.wrong_shifts_2() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_shifts_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:521: verify: The prover cannot establish an assertion (Assert) in method wrong_shifts_3
         //@ check r.intValue() != -3;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:309: verify: The prover cannot establish an assertion (Assert) in method wrong_shifts
-        //@ check r.intValue() != 4;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:307: verify: The prover cannot establish an assertion (Assert) in method wrong_shifts
+Completed proof of TestBigInteger.wrong_shifts_3() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_shifts_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:530: verify: The prover cannot establish an assertion (Assert) in method wrong_shifts_4
         //@ check r.intValue() != 2;
             ^
-Completed proof of TestBigInteger.wrong_shifts() with prover !!!! - with warnings
-Starting proof of TestBigInteger.wrong_bits() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:318: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
+Completed proof of TestBigInteger.wrong_shifts_4() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_shifts_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:540: verify: The prover cannot establish an assertion (Assert) in method wrong_shifts_5
         //@ check r.intValue() != 4;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:316: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
-        //@ check r.intValue() != 7;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:314: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
+Completed proof of TestBigInteger.wrong_shifts_5() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_bits_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:545: verify: The prover cannot establish an assertion (Assert) in method wrong_bits_1
         //@ check !(five.testBit(0) && !five.testBit(1) && five.testBit(2));
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:322: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
-        //@ check BigInteger.ZERO.getLowestSetBit() != -1;
+Completed proof of TestBigInteger.wrong_bits_1() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_bits_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:551: verify: The prover cannot establish an assertion (Assert) in method wrong_bits_2
+        //@ check r.intValue() != 7;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:320: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
+Completed proof of TestBigInteger.wrong_bits_2() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_bits_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:558: verify: The prover cannot establish an assertion (Assert) in method wrong_bits_3
+        //@ check r.intValue() != 4;
+            ^
+Completed proof of TestBigInteger.wrong_bits_3() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_bits_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:566: verify: The prover cannot establish an assertion (Assert) in method wrong_bits_4
         //@ check r.intValue() != 13;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:321: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
+Completed proof of TestBigInteger.wrong_bits_4() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_bits_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:574: verify: The prover cannot establish an assertion (Assert) in method wrong_bits_5
         //@ check five.getLowestSetBit() != 0;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:324: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
-        //@ check BigInteger.ZERO.bitLength() != 0;
+Completed proof of TestBigInteger.wrong_bits_5() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_bits_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:582: verify: The prover cannot establish an assertion (Assert) in method wrong_bits_6
+        //@ check BigInteger.ZERO.getLowestSetBit() != -1;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:323: verify: The prover cannot establish an assertion (Assert) in method wrong_bits
+Completed proof of TestBigInteger.wrong_bits_6() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_bits_7() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:590: verify: The prover cannot establish an assertion (Assert) in method wrong_bits_7
         //@ check five.bitLength() != 3;
             ^
-Completed proof of TestBigInteger.wrong_bits() with prover !!!! - with warnings
-Starting proof of TestBigInteger.wrong_comparison() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:330: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+Completed proof of TestBigInteger.wrong_bits_7() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_bits_8() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:598: verify: The prover cannot establish an assertion (Assert) in method wrong_bits_8
+        //@ check BigInteger.ZERO.bitLength() != 0;
+            ^
+Completed proof of TestBigInteger.wrong_bits_8() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_comparison_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:604: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison_1
         //@ check !(a.compareTo(b) == -1 && b.compareTo(a) == 1 && a.compareTo(a) == 0);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:332: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+Completed proof of TestBigInteger.wrong_comparison_1() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_comparison_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:611: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison_2
         //@ check !r.equals(a);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:334: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+Completed proof of TestBigInteger.wrong_comparison_2() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_comparison_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:619: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison_3
         //@ check !r.equals(b);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:338: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
-        //@ check BigInteger.ONE.isProbablePrime(10);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:336: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
-        //@ check !a.equals(BigInteger.TWO);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:335: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+Completed proof of TestBigInteger.wrong_comparison_3() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_comparison_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:627: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison_4
         //@ check !(!a.equals(b) && !a.equals("2") && !a.equals(null));
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:337: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+Completed proof of TestBigInteger.wrong_comparison_4() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_comparison_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:635: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison_5
+        //@ check !a.equals(BigInteger.TWO);
+            ^
+Completed proof of TestBigInteger.wrong_comparison_5() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_comparison_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:643: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison_6
         //@ check !BigInteger.ONE.isProbablePrime(0);
             ^
-Completed proof of TestBigInteger.wrong_comparison() with prover !!!! - with warnings
-Starting proof of TestBigInteger.wrong_exact() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:343: verify: The prover cannot establish an assertion (Assert) in method wrong_exact
+Completed proof of TestBigInteger.wrong_comparison_6() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_comparison_7() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:651: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison_7
+        //@ check BigInteger.ONE.isProbablePrime(10);
+            ^
+Completed proof of TestBigInteger.wrong_comparison_7() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_exact_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:656: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_1
         //@ check a.byteValueExact() != -128;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:345: verify: The prover cannot establish an assertion (Assert) in method wrong_exact
+Completed proof of TestBigInteger.wrong_exact_1() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_exact_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:662: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_2
         //@ check a.shortValueExact() != 300;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:347: verify: The prover cannot establish an assertion (Assert) in method wrong_exact
+Completed proof of TestBigInteger.wrong_exact_2() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_exact_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:669: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_3
         //@ check a.intValueExact() != Integer.MIN_VALUE;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:349: verify: The prover cannot establish an assertion (Assert) in method wrong_exact
+Completed proof of TestBigInteger.wrong_exact_3() with prover !!!! - with warnings
+Starting proof of TestBigInteger.wrong_exact_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-BigInteger/TestBigInteger.java:677: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_4
         //@ check a.longValueExact() != Long.MAX_VALUE;
             ^
-Completed proof of TestBigInteger.wrong_exact() with prover !!!! - with warnings
+Completed proof of TestBigInteger.wrong_exact_4() with prover !!!! - with warnings
 Completed proving methods in TestBigInteger
 55 verification failures
