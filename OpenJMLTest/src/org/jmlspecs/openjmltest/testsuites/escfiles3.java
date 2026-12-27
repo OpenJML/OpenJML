@@ -1129,4 +1129,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1345() {
         helpEscSimple();
     }
+
+    // Removal through an iterator or a view (subList, keySet, values, entrySet) changes the underlying collection (#1352)
+    @Test
+    public void gitbug1352() {
+        helpEscSimple();
+    }
 }
