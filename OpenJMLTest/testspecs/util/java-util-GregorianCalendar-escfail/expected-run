@@ -1,0 +1,55 @@
+OUT:
+testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:40: verify: JML assertion is false
+        //@ check !g.isLenient(); // ERROR
+            ^
+testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:45: verify: JML precondition is false
+            GregorianCalendar g = new GregorianCalendar((TimeZone)null); // ERROR
+                                  ^
+testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:45: verify: JML actual argument may not be null: zone in java.util.GregorianCalendar.GregorianCalendar(java.util.TimeZone)
+            GregorianCalendar g = new GregorianCalendar((TimeZone)null); // ERROR
+                                                        ^
+$SPECS/java/util/GregorianCalendar.jml:102: verify: Associated declaration: testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:45:
+    public GregorianCalendar(TimeZone zone);
+           ^
+testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:53: verify: JML assertion is false
+        //@ check d == 30; // ERROR
+            ^
+testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:59: verify: JML assertion is false
+        //@ check g.getTimeInMillis() == 1000000000000L; // ERROR
+            ^
+testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:66: verify: JML assertion is false
+        //@ check d == e; // ERROR
+            ^
+testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:72: verify: JML precondition is false
+            g.setTime(null); // ERROR
+                     ^
+testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:72: verify: JML actual argument may not be null: date in java.util.Calendar.setTime(java.util.Date)
+            g.setTime(null); // ERROR
+                      ^
+$SPECS/java/util/Calendar.jml:223: verify: Associated declaration: testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:72:
+    public final void setTime(Date date);
+                      ^
+testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:78: verify: JML assertion is false
+        //@ check g.get(Calendar.MONTH) >= 12; // ERROR
+            ^
+testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:86: verify: JML assertion is false
+        //@ check a == b; // ERROR
+            ^
+testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:94: verify: JML assertion is false
+            //@ check false; // ERROR
+                ^
+testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:100: verify: JML assertion is false
+        //@ check g.isLeapYear(1900); // ERROR
+            ^
+testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:105: verify: JML assertion is false
+        //@ check !g.isLeapYear(1500); // ERROR
+            ^
+testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:110: verify: JML assertion is false
+        //@ check g.getMaximum(Calendar.MONTH) == 12; // ERROR
+            ^
+testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:115: verify: JML assertion is false
+        //@ check g.getActualMaximum(Calendar.DAY_OF_MONTH) == 31; // ERROR
+            ^
+DONE
+
+ERR:
