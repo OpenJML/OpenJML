@@ -214,7 +214,7 @@ public class esclambdas extends EscBase {
                   static /*@ immutable */ public interface Fun<T,R> {
                      //@ public normal_behavior
                      //@   ensures true;
-                     //@   spec_pure
+                     //@   pure // it returns a new lambda, so not spec_pure (#1392)
                      static <T> Identity<T> identity() { return (x -> x); }
                   }
                   //@ public normal_behavior
@@ -244,7 +244,7 @@ public class esclambdas extends EscBase {
                   static /*@ immutable */ public interface Fun<T,R> {
                      //@ public normal_behavior
                      //@   ensures true;
-                     //@   spec_pure
+                     //@   pure // it returns a new lambda, so not spec_pure (#1392)
                      static <T> Identity<T> identity() { return (x->x); }
                   }
                   //@ public normal_behavior
