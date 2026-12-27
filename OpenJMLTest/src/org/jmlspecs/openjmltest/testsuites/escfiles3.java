@@ -708,6 +708,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // --defaults=constructor:pure applies only to constructors, not to ordinary methods (#1404)
+    @Test
+    public void gitbug1404defaults() {
+        helpEscSimple("--defaults=constructor:pure");
+    }
+
     // Code cases at super calls, final methods and classes, calls on this, frames, and as the only spec case (#1256, #1243)
     @Test
     public void gitbug1256_calls() {

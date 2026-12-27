@@ -2627,7 +2627,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             if (utils.hasModifier(mods,Modifiers.INLINE)) {
                 // If inlined, do not add any clauses
                 defaultClause = null;
-            } else if (pure != null || constructorDefault.equals("pure")) {
+            } else if (pure != null || (msym.isConstructor() && constructorDefault.equals("pure"))) {
                 if (msym.isConstructor()) {
                     // FIXME - or should this just be \nothing
                     JCIdent t = jmlMaker.Ident(names._this);
