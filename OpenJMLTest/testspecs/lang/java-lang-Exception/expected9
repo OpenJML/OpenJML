@@ -7,7 +7,7 @@ Completed proving methods in TestException.Sub
 Proving methods in TestException.WrongSub
 Starting proof of TestException.WrongSub.WrongSub(@Nullable String,@Nullable Throwable,boolean,boolean) with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Exception/TestException.java:29: verify: The prover cannot establish an assertion (Assert) in method WrongSub
-            /*@ nullable */ String msg2 = this.getMessage(); //@ check msg2 != message;
+            /*@ nullable */ String msg2 = this.getMessage(); //@ check !(message == null ? msg2 == null : message.equals(msg2));
                                                                  ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Exception/TestException.java:30: verify: The prover cannot establish an assertion (Assert) in method WrongSub
             //@ check this.getCause() != cause;
@@ -45,7 +45,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Exception/TestException.java:
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Exception/TestException.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg12 = e0.getMessage(); //@ check msg12 != "m";
+        /*@ nullable */ String msg12 = e0.getMessage(); //@ check !msg12.equals("m");
                                                             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Exception/TestException.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
@@ -76,7 +76,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Exception/TestException.java:
 Completed proof of TestException.wrong_construct_Throwable() with prover !!!! - with warnings
 Starting proof of TestException.wrong_construct_String_Throwable() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Exception/TestException.java:138: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        /*@ nullable */ String msg16 = e0.getMessage(); //@ check msg16 != "m";
+        /*@ nullable */ String msg16 = e0.getMessage(); //@ check !msg16.equals("m");
                                                             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Exception/TestException.java:139: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e0.getCause() != c;
@@ -88,7 +88,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Exception/TestException.java:
         //@ check e1.getCause() != c;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Exception/TestException.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        /*@ nullable */ String msg18 = e2.getMessage(); //@ check msg18 != "m";
+        /*@ nullable */ String msg18 = e2.getMessage(); //@ check !msg18.equals("m");
                                                             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Exception/TestException.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getCause() != null;

@@ -24,7 +24,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-LinkageError/TestLinkageError
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-LinkageError/TestLinkageError.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg8 = e0.getMessage(); //@ check msg8 != "m";
+        /*@ nullable */ String msg8 = e0.getMessage(); //@ check !msg8.equals("m");
                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-LinkageError/TestLinkageError.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
@@ -41,7 +41,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-LinkageError/TestLinkageError
         //@ check e0.getCause() != c;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-LinkageError/TestLinkageError.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check msg10 != "m";
+        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
                                                             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-LinkageError/TestLinkageError.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check !(thrown & e0.getCause() == c);
@@ -53,7 +53,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-LinkageError/TestLinkageError
         //@ check e1.getCause() != c;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-LinkageError/TestLinkageError.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        /*@ nullable */ String msg12 = e2.getMessage(); //@ check msg12 != "m";
+        /*@ nullable */ String msg12 = e2.getMessage(); //@ check !msg12.equals("m");
                                                             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-LinkageError/TestLinkageError.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getCause() != null;

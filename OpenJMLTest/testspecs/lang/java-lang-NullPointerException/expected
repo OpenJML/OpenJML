@@ -24,7 +24,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-NullPointerException/TestNull
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-NullPointerException/TestNullPointerException.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg6 = e0.getMessage(); //@ check msg6 != "m";
+        /*@ nullable */ String msg6 = e0.getMessage(); //@ check !msg6.equals("m");
                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-NullPointerException/TestNullPointerException.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
@@ -38,7 +38,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-NullPointerException/TestNull
 Completed proof of TestNullPointerException.wrong_construct_String() with prover !!!! - with warnings
 Starting proof of TestNullPointerException.wrong_stackTrace() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-NullPointerException/TestNullPointerException.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_stackTrace
-        /*@ nullable */ String msg8 = e0.getMessage(); //@ check msg8 != "m";
+        /*@ nullable */ String msg8 = e0.getMessage(); //@ check !msg8.equals("m");
                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-NullPointerException/TestNullPointerException.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_stackTrace
         //@ check r != e0;

@@ -1,7 +1,7 @@
 Proving methods in TestException
 Starting proof of TestException.TestException(Throwable) with prover !!!!
 test/gitbug457/TestException.java:2: verify: The prover cannot establish an assertion (UndefinedNullDeReference) in method TestException
-    //@ requires cause._message!=null;
+    //@ requires cause._hasMessage;
                       ^
 Completed proof of TestException.TestException(Throwable) with prover !!!! - with warnings
 Completed proving methods in TestException

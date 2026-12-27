@@ -19,7 +19,7 @@ public class TestIllformedLocaleException {
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !thrown & e0.getCause() == c2;
         IllformedLocaleException e1 = new IllformedLocaleException("m");
-        /*@ nullable */ String msg2 = e1.getMessage(); //@ check msg2 == "m";
+        /*@ nullable */ String msg2 = e1.getMessage(); //@ check msg2.equals("m");
         //@ check e1.getErrorIndex() == -1;
         IllformedLocaleException e2 = new IllformedLocaleException((String) null);
         /*@ nullable */ String msg3 = e2.getMessage(); //@ check msg3 == null;
@@ -42,7 +42,7 @@ public class TestIllformedLocaleException {
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(!thrown & e0.getCause() == c2);
         IllformedLocaleException e1 = new IllformedLocaleException("m");
-        /*@ nullable */ String msg7 = e1.getMessage(); //@ check msg7 != "m";
+        /*@ nullable */ String msg7 = e1.getMessage(); //@ check !msg7.equals("m");
         //@ check !(e1.getErrorIndex() == -1);
         IllformedLocaleException e2 = new IllformedLocaleException((String) null);
         /*@ nullable */ String msg8 = e2.getMessage(); //@ check msg8 != null;

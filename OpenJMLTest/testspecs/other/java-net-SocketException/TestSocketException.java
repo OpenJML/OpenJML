@@ -18,7 +18,7 @@ public class TestSocketException {
     public static void construct_String() {
         Throwable c2 = new RuntimeException();
         SocketException e0 = new SocketException("m");
-        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1 == "m";
+        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1.equals("m");
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -43,7 +43,7 @@ public class TestSocketException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         SocketException e0 = new SocketException("m", c);
-        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 == "m";
+        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4.equals("m");
         //@ check e0.getCause() == c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -52,7 +52,7 @@ public class TestSocketException {
         /*@ nullable */ String msg5 = e1.getMessage(); //@ check msg5 == null;
         //@ check e1.getCause() == c;
         SocketException e2 = new SocketException("m", (Throwable) null);
-        /*@ nullable */ String msg6 = e2.getMessage(); //@ check msg6 == "m";
+        /*@ nullable */ String msg6 = e2.getMessage(); //@ check msg6.equals("m");
         //@ check e2.getCause() == null;
     }
 
@@ -73,7 +73,7 @@ public class TestSocketException {
     public static void wrong_construct_String() {
         Throwable c2 = new RuntimeException();
         SocketException e0 = new SocketException("m");
-        /*@ nullable */ String msg9 = e0.getMessage(); //@ check msg9 != "m";
+        /*@ nullable */ String msg9 = e0.getMessage(); //@ check !msg9.equals("m");
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -98,7 +98,7 @@ public class TestSocketException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         SocketException e0 = new SocketException("m", c);
-        /*@ nullable */ String msg12 = e0.getMessage(); //@ check msg12 != "m";
+        /*@ nullable */ String msg12 = e0.getMessage(); //@ check !msg12.equals("m");
         //@ check e0.getCause() != c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -107,7 +107,7 @@ public class TestSocketException {
         /*@ nullable */ String msg13 = e1.getMessage(); //@ check msg13 != null;
         //@ check e1.getCause() != c;
         SocketException e2 = new SocketException("m", (Throwable) null);
-        /*@ nullable */ String msg14 = e2.getMessage(); //@ check msg14 != "m";
+        /*@ nullable */ String msg14 = e2.getMessage(); //@ check !msg14.equals("m");
         //@ check e2.getCause() != null;
     }
 

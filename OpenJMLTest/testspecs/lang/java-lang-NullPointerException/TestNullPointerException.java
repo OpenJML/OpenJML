@@ -25,7 +25,7 @@ public class TestNullPointerException {
     public static void construct_String() {
         Throwable c2 = new RuntimeException();
         NullPointerException e0 = new NullPointerException("m");
-        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == "m";
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2.equals("m");
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -39,7 +39,7 @@ public class TestNullPointerException {
         NullPointerException e0 = new NullPointerException("m");
         Throwable r = e0.fillInStackTrace();
         //@ check r == e0;
-        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 == "m";
+        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4.equals("m");
     }
 
     public static void wrong_construct_noargs() {
@@ -56,7 +56,7 @@ public class TestNullPointerException {
     public static void wrong_construct_String() {
         Throwable c2 = new RuntimeException();
         NullPointerException e0 = new NullPointerException("m");
-        /*@ nullable */ String msg6 = e0.getMessage(); //@ check msg6 != "m";
+        /*@ nullable */ String msg6 = e0.getMessage(); //@ check !msg6.equals("m");
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -70,6 +70,6 @@ public class TestNullPointerException {
         NullPointerException e0 = new NullPointerException("m");
         Throwable r = e0.fillInStackTrace();
         //@ check r != e0;
-        /*@ nullable */ String msg8 = e0.getMessage(); //@ check msg8 != "m";
+        /*@ nullable */ String msg8 = e0.getMessage(); //@ check !msg8.equals("m");
     }
 }

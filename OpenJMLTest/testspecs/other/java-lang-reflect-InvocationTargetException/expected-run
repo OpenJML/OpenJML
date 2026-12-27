@@ -18,7 +18,7 @@ testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTarget
         //@ check e1.getCause() != t;
             ^
 testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:74: verify: JML assertion is false
-        /*@ nullable */ String msg7 = e1.getMessage(); //@ check msg7 != "m";
+        /*@ nullable */ String msg7 = e1.getMessage(); //@ check !msg7.equals("m");
                                                            ^
 testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:76: verify: JML assertion is false
         //@ check e2.getTargetException() != null;

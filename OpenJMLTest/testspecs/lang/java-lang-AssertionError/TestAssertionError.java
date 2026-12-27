@@ -98,7 +98,7 @@ public class TestAssertionError {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         AssertionError e0 = new AssertionError("m", c);
-        /*@ nullable */ String msg8 = e0.getMessage(); //@ check msg8 == "m";
+        /*@ nullable */ String msg8 = e0.getMessage(); //@ check msg8.equals("m");
         //@ check e0.getCause() == c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -107,7 +107,7 @@ public class TestAssertionError {
         /*@ nullable */ String msg9 = e1.getMessage(); //@ check msg9 == null;
         //@ check e1.getCause() == c;
         AssertionError e2 = new AssertionError("m", (Throwable) null);
-        /*@ nullable */ String msg10 = e2.getMessage(); //@ check msg10 == "m";
+        /*@ nullable */ String msg10 = e2.getMessage(); //@ check msg10.equals("m");
         //@ check e2.getCause() == null;
     }
 
@@ -115,7 +115,7 @@ public class TestAssertionError {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         AssertionError e0 = new AssertionError((Object) "m");
-        /*@ nullable */ String msg11 = e0.getMessage(); //@ check msg11 == "m";
+        /*@ nullable */ String msg11 = e0.getMessage(); //@ check msg11.equals("m");
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -209,7 +209,7 @@ public class TestAssertionError {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         AssertionError e0 = new AssertionError("m", c);
-        /*@ nullable */ String msg22 = e0.getMessage(); //@ check msg22 != "m";
+        /*@ nullable */ String msg22 = e0.getMessage(); //@ check !msg22.equals("m");
         //@ check e0.getCause() != c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -218,7 +218,7 @@ public class TestAssertionError {
         /*@ nullable */ String msg23 = e1.getMessage(); //@ check msg23 != null;
         //@ check e1.getCause() != c;
         AssertionError e2 = new AssertionError("m", (Throwable) null);
-        /*@ nullable */ String msg24 = e2.getMessage(); //@ check msg24 != "m";
+        /*@ nullable */ String msg24 = e2.getMessage(); //@ check !msg24.equals("m");
         //@ check e2.getCause() != null;
     }
 
@@ -226,7 +226,7 @@ public class TestAssertionError {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         AssertionError e0 = new AssertionError((Object) "m");
-        /*@ nullable */ String msg25 = e0.getMessage(); //@ check msg25 != "m";
+        /*@ nullable */ String msg25 = e0.getMessage(); //@ check !msg25.equals("m");
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }

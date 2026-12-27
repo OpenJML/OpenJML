@@ -29,7 +29,7 @@ public class TestConcurrentModificationException {
     public static void construct_String() {
         Throwable c2 = new RuntimeException();
         ConcurrentModificationException e0 = new ConcurrentModificationException("m");
-        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == "m";
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2.equals("m");
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -57,7 +57,7 @@ public class TestConcurrentModificationException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         ConcurrentModificationException e0 = new ConcurrentModificationException("m", c);
-        /*@ nullable */ String msg6 = e0.getMessage(); //@ check msg6 == "m";
+        /*@ nullable */ String msg6 = e0.getMessage(); //@ check msg6.equals("m");
         //@ check e0.getCause() == c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -66,7 +66,7 @@ public class TestConcurrentModificationException {
         /*@ nullable */ String msg7 = e1.getMessage(); //@ check msg7 == null;
         //@ check e1.getCause() == c;
         ConcurrentModificationException e2 = new ConcurrentModificationException("m", (Throwable) null);
-        /*@ nullable */ String msg8 = e2.getMessage(); //@ check msg8 == "m";
+        /*@ nullable */ String msg8 = e2.getMessage(); //@ check msg8.equals("m");
         //@ check e2.getCause() == null;
     }
 
@@ -84,7 +84,7 @@ public class TestConcurrentModificationException {
     public static void wrong_construct_String() {
         Throwable c2 = new RuntimeException();
         ConcurrentModificationException e0 = new ConcurrentModificationException("m");
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check msg10 != "m";
+        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -112,7 +112,7 @@ public class TestConcurrentModificationException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         ConcurrentModificationException e0 = new ConcurrentModificationException("m", c);
-        /*@ nullable */ String msg14 = e0.getMessage(); //@ check msg14 != "m";
+        /*@ nullable */ String msg14 = e0.getMessage(); //@ check !msg14.equals("m");
         //@ check e0.getCause() != c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -121,7 +121,7 @@ public class TestConcurrentModificationException {
         /*@ nullable */ String msg15 = e1.getMessage(); //@ check msg15 != null;
         //@ check e1.getCause() != c;
         ConcurrentModificationException e2 = new ConcurrentModificationException("m", (Throwable) null);
-        /*@ nullable */ String msg16 = e2.getMessage(); //@ check msg16 != "m";
+        /*@ nullable */ String msg16 = e2.getMessage(); //@ check !msg16.equals("m");
         //@ check e2.getCause() != null;
     }
 }

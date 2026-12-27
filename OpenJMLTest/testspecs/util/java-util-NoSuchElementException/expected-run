@@ -9,7 +9,7 @@ testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:88: verify: JML assertion is false
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check msg10 != "m";
+        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
                                                             ^
 testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:89: verify: JML assertion is false
         //@ check e0.getCause() != c;
@@ -24,7 +24,7 @@ testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:
         //@ check e1.getCause() != c;
             ^
 testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:97: verify: JML assertion is false
-        /*@ nullable */ String msg12 = e2.getMessage(); //@ check msg12 != "m";
+        /*@ nullable */ String msg12 = e2.getMessage(); //@ check !msg12.equals("m");
                                                             ^
 testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:98: verify: JML assertion is false
         //@ check e2.getCause() != null;
@@ -45,7 +45,7 @@ testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:
         //@ check e1.getCause() != null;
             ^
 testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:118: verify: JML assertion is false
-        /*@ nullable */ String msg15 = e0.getMessage(); //@ check msg15 != "m";
+        /*@ nullable */ String msg15 = e0.getMessage(); //@ check !msg15.equals("m");
                                                             ^
 testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:119: verify: JML assertion is false
         //@ check e0.getCause() != null;

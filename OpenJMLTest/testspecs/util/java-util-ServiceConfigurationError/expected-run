@@ -1,6 +1,6 @@
 OUT:
 testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:48: verify: JML assertion is false
-        /*@ nullable */ String msg6 = e0.getMessage(); //@ check msg6 != "m";
+        /*@ nullable */ String msg6 = e0.getMessage(); //@ check !msg6.equals("m");
                                                            ^
 testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:49: verify: JML assertion is false
         //@ check e0.getCause() != null;
@@ -15,7 +15,7 @@ testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError
         //@ check e1.getCause() != null;
             ^
 testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:63: verify: JML assertion is false
-        /*@ nullable */ String msg8 = e0.getMessage(); //@ check msg8 != "m";
+        /*@ nullable */ String msg8 = e0.getMessage(); //@ check !msg8.equals("m");
                                                            ^
 testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:64: verify: JML assertion is false
         //@ check e0.getCause() != c;
@@ -30,7 +30,7 @@ testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError
         //@ check e1.getCause() != c;
             ^
 testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:72: verify: JML assertion is false
-        /*@ nullable */ String msg10 = e2.getMessage(); //@ check msg10 != "m";
+        /*@ nullable */ String msg10 = e2.getMessage(); //@ check !msg10.equals("m");
                                                             ^
 testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:73: verify: JML assertion is false
         //@ check e2.getCause() != null;

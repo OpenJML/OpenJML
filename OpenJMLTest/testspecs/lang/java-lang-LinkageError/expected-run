@@ -9,7 +9,7 @@ testspecs/lang/java-lang-LinkageError/TestLinkageError.java:62: verify: JML asse
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 testspecs/lang/java-lang-LinkageError/TestLinkageError.java:69: verify: JML assertion is false
-        /*@ nullable */ String msg8 = e0.getMessage(); //@ check msg8 != "m";
+        /*@ nullable */ String msg8 = e0.getMessage(); //@ check !msg8.equals("m");
                                                            ^
 testspecs/lang/java-lang-LinkageError/TestLinkageError.java:70: verify: JML assertion is false
         //@ check e0.getCause() != null;
@@ -24,7 +24,7 @@ testspecs/lang/java-lang-LinkageError/TestLinkageError.java:76: verify: JML asse
         //@ check e1.getCause() != null;
             ^
 testspecs/lang/java-lang-LinkageError/TestLinkageError.java:83: verify: JML assertion is false
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check msg10 != "m";
+        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
                                                             ^
 testspecs/lang/java-lang-LinkageError/TestLinkageError.java:84: verify: JML assertion is false
         //@ check e0.getCause() != c;
@@ -39,7 +39,7 @@ testspecs/lang/java-lang-LinkageError/TestLinkageError.java:90: verify: JML asse
         //@ check e1.getCause() != c;
             ^
 testspecs/lang/java-lang-LinkageError/TestLinkageError.java:92: verify: JML assertion is false
-        /*@ nullable */ String msg12 = e2.getMessage(); //@ check msg12 != "m";
+        /*@ nullable */ String msg12 = e2.getMessage(); //@ check !msg12.equals("m");
                                                             ^
 testspecs/lang/java-lang-LinkageError/TestLinkageError.java:93: verify: JML assertion is false
         //@ check e2.getCause() != null;

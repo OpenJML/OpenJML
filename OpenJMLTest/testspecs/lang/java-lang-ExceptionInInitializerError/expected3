@@ -41,7 +41,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ExceptionInInitializerError/T
 Completed proof of TestExceptionInInitializerError.wrong_construct_Throwable() with prover !!!! - with warnings
 Starting proof of TestExceptionInInitializerError.wrong_construct_String() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg9 = e0.getMessage(); //@ check msg9 != "m";
+        /*@ nullable */ String msg9 = e0.getMessage(); //@ check !msg9.equals("m");
                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e0.getCause() != null;

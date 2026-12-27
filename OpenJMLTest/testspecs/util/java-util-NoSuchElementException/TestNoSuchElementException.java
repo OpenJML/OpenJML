@@ -30,7 +30,7 @@ public class TestNoSuchElementException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         NoSuchElementException e0 = new NoSuchElementException("m", c);
-        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == "m";
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2.equals("m");
         //@ check e0.getCause() == c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -39,7 +39,7 @@ public class TestNoSuchElementException {
         /*@ nullable */ String msg3 = e1.getMessage(); //@ check msg3 == null;
         //@ check e1.getCause() == c;
         NoSuchElementException e2 = new NoSuchElementException("m", (Throwable) null);
-        /*@ nullable */ String msg4 = e2.getMessage(); //@ check msg4 == "m";
+        /*@ nullable */ String msg4 = e2.getMessage(); //@ check msg4.equals("m");
         //@ check e2.getCause() == null;
     }
 
@@ -60,7 +60,7 @@ public class TestNoSuchElementException {
     public static void construct_String() {
         Throwable c2 = new RuntimeException();
         NoSuchElementException e0 = new NoSuchElementException("m");
-        /*@ nullable */ String msg7 = e0.getMessage(); //@ check msg7 == "m";
+        /*@ nullable */ String msg7 = e0.getMessage(); //@ check msg7.equals("m");
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -85,7 +85,7 @@ public class TestNoSuchElementException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         NoSuchElementException e0 = new NoSuchElementException("m", c);
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check msg10 != "m";
+        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
         //@ check e0.getCause() != c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -94,7 +94,7 @@ public class TestNoSuchElementException {
         /*@ nullable */ String msg11 = e1.getMessage(); //@ check msg11 != null;
         //@ check e1.getCause() != c;
         NoSuchElementException e2 = new NoSuchElementException("m", (Throwable) null);
-        /*@ nullable */ String msg12 = e2.getMessage(); //@ check msg12 != "m";
+        /*@ nullable */ String msg12 = e2.getMessage(); //@ check !msg12.equals("m");
         //@ check e2.getCause() != null;
     }
 
@@ -115,7 +115,7 @@ public class TestNoSuchElementException {
     public static void wrong_construct_String() {
         Throwable c2 = new RuntimeException();
         NoSuchElementException e0 = new NoSuchElementException("m");
-        /*@ nullable */ String msg15 = e0.getMessage(); //@ check msg15 != "m";
+        /*@ nullable */ String msg15 = e0.getMessage(); //@ check !msg15.equals("m");
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }

@@ -10,7 +10,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ProtocolException/TestProtoco
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ProtocolException/TestProtocolException.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 != "m";
+        /*@ nullable */ String msg4 = e0.getMessage(); //@ check !msg4.equals("m");
                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ProtocolException/TestProtocolException.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);

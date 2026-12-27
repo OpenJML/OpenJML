@@ -63,7 +63,7 @@ testspecs/lang/java-lang-AssertionError/TestAssertionError.java:205: verify: JML
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 testspecs/lang/java-lang-AssertionError/TestAssertionError.java:212: verify: JML assertion is false
-        /*@ nullable */ String msg22 = e0.getMessage(); //@ check msg22 != "m";
+        /*@ nullable */ String msg22 = e0.getMessage(); //@ check !msg22.equals("m");
                                                             ^
 testspecs/lang/java-lang-AssertionError/TestAssertionError.java:213: verify: JML assertion is false
         //@ check e0.getCause() != c;
@@ -78,13 +78,13 @@ testspecs/lang/java-lang-AssertionError/TestAssertionError.java:219: verify: JML
         //@ check e1.getCause() != c;
             ^
 testspecs/lang/java-lang-AssertionError/TestAssertionError.java:221: verify: JML assertion is false
-        /*@ nullable */ String msg24 = e2.getMessage(); //@ check msg24 != "m";
+        /*@ nullable */ String msg24 = e2.getMessage(); //@ check !msg24.equals("m");
                                                             ^
 testspecs/lang/java-lang-AssertionError/TestAssertionError.java:222: verify: JML assertion is false
         //@ check e2.getCause() != null;
             ^
 testspecs/lang/java-lang-AssertionError/TestAssertionError.java:229: verify: JML assertion is false
-        /*@ nullable */ String msg25 = e0.getMessage(); //@ check msg25 != "m";
+        /*@ nullable */ String msg25 = e0.getMessage(); //@ check !msg25.equals("m");
                                                             ^
 testspecs/lang/java-lang-AssertionError/TestAssertionError.java:230: verify: JML assertion is false
         //@ check e0.getCause() != null;

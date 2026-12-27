@@ -12,7 +12,7 @@ public class TestSyncFailedException {
     public static void construct_String() {
         Throwable c2 = new RuntimeException();
         SyncFailedException e0 = new SyncFailedException("m");
-        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1 == "m";
+        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1.equals("m");
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -26,7 +26,7 @@ public class TestSyncFailedException {
     public static void wrong_construct_String() {
         Throwable c2 = new RuntimeException();
         SyncFailedException e0 = new SyncFailedException("m");
-        /*@ nullable */ String msg3 = e0.getMessage(); //@ check msg3 != "m";
+        /*@ nullable */ String msg3 = e0.getMessage(); //@ check !msg3.equals("m");
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }

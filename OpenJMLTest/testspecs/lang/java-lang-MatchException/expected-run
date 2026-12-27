@@ -1,6 +1,6 @@
 OUT:
 testspecs/lang/java-lang-MatchException/TestMatchException.java:32: verify: JML assertion is false
-        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 != "m";
+        /*@ nullable */ String msg4 = e0.getMessage(); //@ check !msg4.equals("m");
                                                            ^
 testspecs/lang/java-lang-MatchException/TestMatchException.java:33: verify: JML assertion is false
         //@ check e0.getCause() != c;
@@ -15,7 +15,7 @@ testspecs/lang/java-lang-MatchException/TestMatchException.java:39: verify: JML 
         //@ check e1.getCause() != c;
             ^
 testspecs/lang/java-lang-MatchException/TestMatchException.java:41: verify: JML assertion is false
-        /*@ nullable */ String msg6 = e2.getMessage(); //@ check msg6 != "m";
+        /*@ nullable */ String msg6 = e2.getMessage(); //@ check !msg6.equals("m");
                                                            ^
 testspecs/lang/java-lang-MatchException/TestMatchException.java:42: verify: JML assertion is false
         //@ check e2.getCause() != null;

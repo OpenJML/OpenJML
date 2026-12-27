@@ -27,7 +27,7 @@ public class TestClassNotFoundException {
     public static void construct_String() {
         Throwable c2 = new RuntimeException();
         ClassNotFoundException e0 = new ClassNotFoundException("m");
-        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == "m";
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2.equals("m");
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -41,7 +41,7 @@ public class TestClassNotFoundException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         ClassNotFoundException e0 = new ClassNotFoundException("m", c);
-        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 == "m";
+        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4.equals("m");
         //@ check e0.getCause() == c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -50,7 +50,7 @@ public class TestClassNotFoundException {
         /*@ nullable */ String msg5 = e1.getMessage(); //@ check msg5 == null;
         //@ check e1.getCause() == c;
         ClassNotFoundException e2 = new ClassNotFoundException("m", (Throwable) null);
-        /*@ nullable */ String msg6 = e2.getMessage(); //@ check msg6 == "m";
+        /*@ nullable */ String msg6 = e2.getMessage(); //@ check msg6.equals("m");
         //@ check e2.getCause() == null;
     }
 
@@ -78,7 +78,7 @@ public class TestClassNotFoundException {
     public static void wrong_construct_String() {
         Throwable c2 = new RuntimeException();
         ClassNotFoundException e0 = new ClassNotFoundException("m");
-        /*@ nullable */ String msg8 = e0.getMessage(); //@ check msg8 != "m";
+        /*@ nullable */ String msg8 = e0.getMessage(); //@ check !msg8.equals("m");
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -92,7 +92,7 @@ public class TestClassNotFoundException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         ClassNotFoundException e0 = new ClassNotFoundException("m", c);
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check msg10 != "m";
+        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
         //@ check e0.getCause() != c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -101,7 +101,7 @@ public class TestClassNotFoundException {
         /*@ nullable */ String msg11 = e1.getMessage(); //@ check msg11 != null;
         //@ check e1.getCause() != c;
         ClassNotFoundException e2 = new ClassNotFoundException("m", (Throwable) null);
-        /*@ nullable */ String msg12 = e2.getMessage(); //@ check msg12 != "m";
+        /*@ nullable */ String msg12 = e2.getMessage(); //@ check !msg12.equals("m");
         //@ check e2.getCause() != null;
     }
 

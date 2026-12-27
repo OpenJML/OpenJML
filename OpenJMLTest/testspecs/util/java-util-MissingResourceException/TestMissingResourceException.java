@@ -12,7 +12,7 @@ public class TestMissingResourceException {
     public static void construct_String_String_String() {
         Throwable c2 = new RuntimeException();
         MissingResourceException e0 = new MissingResourceException("m", "C", "K");
-        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1 == "m";
+        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1.equals("m");
         //@ check e0.getClassName() == "C";
         //@ check e0.getKey() == "K";
         //@ check e0.getCause() == null;
@@ -30,7 +30,7 @@ public class TestMissingResourceException {
     public static void wrong_construct_String_String_String() {
         Throwable c2 = new RuntimeException();
         MissingResourceException e0 = new MissingResourceException("m", "C", "K");
-        /*@ nullable */ String msg3 = e0.getMessage(); //@ check msg3 != "m";
+        /*@ nullable */ String msg3 = e0.getMessage(); //@ check !msg3.equals("m");
         //@ check e0.getClassName() != "C";
         //@ check e0.getKey() != "K";
         //@ check e0.getCause() != null;

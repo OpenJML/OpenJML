@@ -43,7 +43,7 @@ public class TestInvocationTargetException {
         InvocationTargetException e1 = new InvocationTargetException(t, "m");
         //@ check e1.getTargetException() == t;
         //@ check e1.getCause() == t;
-        /*@ nullable */ String msg4 = e1.getMessage(); //@ check msg4 == "m";
+        /*@ nullable */ String msg4 = e1.getMessage(); //@ check msg4.equals("m");
         InvocationTargetException e2 = new InvocationTargetException(null, null);
         //@ check e2.getTargetException() == null;
         //@ check e2.getCause() == null;
@@ -71,7 +71,7 @@ public class TestInvocationTargetException {
         InvocationTargetException e1 = new InvocationTargetException(t, "m");
         //@ check e1.getTargetException() != t;
         //@ check e1.getCause() != t;
-        /*@ nullable */ String msg7 = e1.getMessage(); //@ check msg7 != "m";
+        /*@ nullable */ String msg7 = e1.getMessage(); //@ check !msg7.equals("m");
         InvocationTargetException e2 = new InvocationTargetException(null, null);
         //@ check e2.getTargetException() != null;
         //@ check e2.getCause() != null;

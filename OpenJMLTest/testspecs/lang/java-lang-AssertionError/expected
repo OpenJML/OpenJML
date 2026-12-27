@@ -105,7 +105,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-AssertionError/TestAssertionE
 Completed proof of TestAssertionError.wrong_construct_double() with prover !!!! - with warnings
 Starting proof of TestAssertionError.wrong_construct_String_Throwable() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-AssertionError/TestAssertionError.java:212: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        /*@ nullable */ String msg22 = e0.getMessage(); //@ check msg22 != "m";
+        /*@ nullable */ String msg22 = e0.getMessage(); //@ check !msg22.equals("m");
                                                             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-AssertionError/TestAssertionError.java:213: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e0.getCause() != c;
@@ -117,7 +117,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-AssertionError/TestAssertionE
         //@ check e1.getCause() != c;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-AssertionError/TestAssertionError.java:221: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        /*@ nullable */ String msg24 = e2.getMessage(); //@ check msg24 != "m";
+        /*@ nullable */ String msg24 = e2.getMessage(); //@ check !msg24.equals("m");
                                                             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-AssertionError/TestAssertionError.java:222: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getCause() != null;
@@ -131,7 +131,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-AssertionError/TestAssertionE
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-AssertionError/TestAssertionError.java:229: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Object
-        /*@ nullable */ String msg25 = e0.getMessage(); //@ check msg25 != "m";
+        /*@ nullable */ String msg25 = e0.getMessage(); //@ check !msg25.equals("m");
                                                             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-AssertionError/TestAssertionError.java:233: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Object
         //@ check !(!thrown & e0.getCause() == c2);

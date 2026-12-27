@@ -21,7 +21,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-NoSuchMethodException/TestNoS
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-NoSuchMethodException/TestNoSuchMethodException.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg5 = e0.getMessage(); //@ check msg5 != "m";
+        /*@ nullable */ String msg5 = e0.getMessage(); //@ check !msg5.equals("m");
                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-NoSuchMethodException/TestNoSuchMethodException.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);

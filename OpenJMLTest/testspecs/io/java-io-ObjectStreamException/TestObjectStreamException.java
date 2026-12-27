@@ -18,13 +18,13 @@ public class TestObjectStreamException {
     static class Sub extends ObjectStreamException {
         Sub(/*@ nullable */ String message) {
             super(message);
-            /*@ nullable */ String msg1 = this.getMessage(); //@ check msg1 == message;
+            /*@ nullable */ String msg1 = this.getMessage(); //@ check message == null ? msg1 == null : message.equals(msg1);
             //@ check this.getCause() == null;
         }
 
         Sub(/*@ nullable */ String message, /*@ nullable */ Throwable cause) {
             super(message, cause);
-            /*@ nullable */ String msg2 = this.getMessage(); //@ check msg2 == message;
+            /*@ nullable */ String msg2 = this.getMessage(); //@ check message == null ? msg2 == null : message.equals(msg2);
             //@ check this.getCause() == cause;
         }
 
@@ -44,13 +44,13 @@ public class TestObjectStreamException {
     static class WrongSub extends ObjectStreamException {
         WrongSub(/*@ nullable */ String message) {
             super(message);
-            /*@ nullable */ String msg5 = this.getMessage(); //@ check msg5 != message;
+            /*@ nullable */ String msg5 = this.getMessage(); //@ check !(message == null ? msg5 == null : message.equals(msg5));
             //@ check this.getCause() != null;
         }
 
         WrongSub(/*@ nullable */ String message, /*@ nullable */ Throwable cause) {
             super(message, cause);
-            /*@ nullable */ String msg6 = this.getMessage(); //@ check msg6 != message;
+            /*@ nullable */ String msg6 = this.getMessage(); //@ check !(message == null ? msg6 == null : message.equals(msg6));
             //@ check this.getCause() != cause;
         }
 

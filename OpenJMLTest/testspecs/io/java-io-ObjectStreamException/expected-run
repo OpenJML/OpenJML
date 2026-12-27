@@ -1,30 +1,30 @@
 OUT:
 testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:47: verify: JML assertion is false
-            /*@ nullable */ String msg5 = this.getMessage(); //@ check msg5 != message;
+            /*@ nullable */ String msg5 = this.getMessage(); //@ check !(message == null ? msg5 == null : message.equals(msg5));
                                                                  ^
 testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:48: verify: JML assertion is false
             //@ check this.getCause() != null;
                 ^
 testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:47: verify: JML assertion is false
-            /*@ nullable */ String msg5 = this.getMessage(); //@ check msg5 != message;
+            /*@ nullable */ String msg5 = this.getMessage(); //@ check !(message == null ? msg5 == null : message.equals(msg5));
                                                                  ^
 testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:48: verify: JML assertion is false
             //@ check this.getCause() != null;
                 ^
 testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:53: verify: JML assertion is false
-            /*@ nullable */ String msg6 = this.getMessage(); //@ check msg6 != message;
+            /*@ nullable */ String msg6 = this.getMessage(); //@ check !(message == null ? msg6 == null : message.equals(msg6));
                                                                  ^
 testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:54: verify: JML assertion is false
             //@ check this.getCause() != cause;
                 ^
 testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:53: verify: JML assertion is false
-            /*@ nullable */ String msg6 = this.getMessage(); //@ check msg6 != message;
+            /*@ nullable */ String msg6 = this.getMessage(); //@ check !(message == null ? msg6 == null : message.equals(msg6));
                                                                  ^
 testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:54: verify: JML assertion is false
             //@ check this.getCause() != cause;
                 ^
 testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:53: verify: JML assertion is false
-            /*@ nullable */ String msg6 = this.getMessage(); //@ check msg6 != message;
+            /*@ nullable */ String msg6 = this.getMessage(); //@ check !(message == null ? msg6 == null : message.equals(msg6));
                                                                  ^
 testspecs/io/java-io-ObjectStreamException/TestObjectStreamException.java:54: verify: JML assertion is false
             //@ check this.getCause() != cause;

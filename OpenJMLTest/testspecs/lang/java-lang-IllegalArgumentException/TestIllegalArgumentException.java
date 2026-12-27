@@ -27,7 +27,7 @@ public class TestIllegalArgumentException {
     public static void construct_String() {
         Throwable c2 = new RuntimeException();
         IllegalArgumentException e0 = new IllegalArgumentException("m");
-        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == "m";
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2.equals("m");
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -41,7 +41,7 @@ public class TestIllegalArgumentException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         IllegalArgumentException e0 = new IllegalArgumentException("m", c);
-        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 == "m";
+        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4.equals("m");
         //@ check e0.getCause() == c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -50,7 +50,7 @@ public class TestIllegalArgumentException {
         /*@ nullable */ String msg5 = e1.getMessage(); //@ check msg5 == null;
         //@ check e1.getCause() == c;
         IllegalArgumentException e2 = new IllegalArgumentException("m", (Throwable) null);
-        /*@ nullable */ String msg6 = e2.getMessage(); //@ check msg6 == "m";
+        /*@ nullable */ String msg6 = e2.getMessage(); //@ check msg6.equals("m");
         //@ check e2.getCause() == null;
     }
 
@@ -82,7 +82,7 @@ public class TestIllegalArgumentException {
     public static void wrong_construct_String() {
         Throwable c2 = new RuntimeException();
         IllegalArgumentException e0 = new IllegalArgumentException("m");
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check msg10 != "m";
+        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -96,7 +96,7 @@ public class TestIllegalArgumentException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         IllegalArgumentException e0 = new IllegalArgumentException("m", c);
-        /*@ nullable */ String msg12 = e0.getMessage(); //@ check msg12 != "m";
+        /*@ nullable */ String msg12 = e0.getMessage(); //@ check !msg12.equals("m");
         //@ check e0.getCause() != c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -105,7 +105,7 @@ public class TestIllegalArgumentException {
         /*@ nullable */ String msg13 = e1.getMessage(); //@ check msg13 != null;
         //@ check e1.getCause() != c;
         IllegalArgumentException e2 = new IllegalArgumentException("m", (Throwable) null);
-        /*@ nullable */ String msg14 = e2.getMessage(); //@ check msg14 != "m";
+        /*@ nullable */ String msg14 = e2.getMessage(); //@ check !msg14.equals("m");
         //@ check e2.getCause() != null;
     }
 

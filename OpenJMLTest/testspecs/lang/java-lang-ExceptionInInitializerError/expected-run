@@ -24,7 +24,7 @@ testspecs/lang/java-lang-ExceptionInInitializerError/TestExceptionInInitializerE
         //@ check e1.getCause() != null;
             ^
 testspecs/lang/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:92: verify: JML assertion is false
-        /*@ nullable */ String msg9 = e0.getMessage(); //@ check msg9 != "m";
+        /*@ nullable */ String msg9 = e0.getMessage(); //@ check !msg9.equals("m");
                                                            ^
 testspecs/lang/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:93: verify: JML assertion is false
         //@ check e0.getCause() != null;

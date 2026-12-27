@@ -25,7 +25,7 @@ public class TestInputMismatchException {
     public static void construct_String() {
         Throwable c2 = new RuntimeException();
         InputMismatchException e0 = new InputMismatchException("m");
-        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == "m";
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2.equals("m");
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -49,7 +49,7 @@ public class TestInputMismatchException {
     public static void wrong_construct_String() {
         Throwable c2 = new RuntimeException();
         InputMismatchException e0 = new InputMismatchException("m");
-        /*@ nullable */ String msg5 = e0.getMessage(); //@ check msg5 != "m";
+        /*@ nullable */ String msg5 = e0.getMessage(); //@ check !msg5.equals("m");
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }

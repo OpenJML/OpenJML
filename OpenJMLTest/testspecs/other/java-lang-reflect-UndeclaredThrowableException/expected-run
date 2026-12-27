@@ -15,7 +15,7 @@ testspecs/other/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThr
         //@ check e1.getCause() != null;
             ^
 testspecs/other/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:77: verify: JML assertion is false
-        /*@ nullable */ String msg8 = e0.getMessage(); //@ check msg8 != "m";
+        /*@ nullable */ String msg8 = e0.getMessage(); //@ check !msg8.equals("m");
                                                            ^
 testspecs/other/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:78: verify: JML assertion is false
         //@ check e0.getCause() != c;
@@ -24,7 +24,7 @@ testspecs/other/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThr
         //@ check !(thrown & e0.getCause() == c);
             ^
 testspecs/other/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:83: verify: JML assertion is false
-        /*@ nullable */ String msg9 = e1.getMessage(); //@ check msg9 != "m";
+        /*@ nullable */ String msg9 = e1.getMessage(); //@ check !msg9.equals("m");
                                                            ^
 testspecs/other/java-lang-reflect-UndeclaredThrowableException/TestUndeclaredThrowableException.java:84: verify: JML assertion is false
         //@ check e1.getCause() != null;

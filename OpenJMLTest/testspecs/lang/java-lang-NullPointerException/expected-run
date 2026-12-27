@@ -9,7 +9,7 @@ testspecs/lang/java-lang-NullPointerException/TestNullPointerException.java:52: 
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 testspecs/lang/java-lang-NullPointerException/TestNullPointerException.java:59: verify: JML assertion is false
-        /*@ nullable */ String msg6 = e0.getMessage(); //@ check msg6 != "m";
+        /*@ nullable */ String msg6 = e0.getMessage(); //@ check !msg6.equals("m");
                                                            ^
 testspecs/lang/java-lang-NullPointerException/TestNullPointerException.java:60: verify: JML assertion is false
         //@ check e0.getCause() != null;
@@ -27,7 +27,7 @@ testspecs/lang/java-lang-NullPointerException/TestNullPointerException.java:72: 
         //@ check r != e0;
             ^
 testspecs/lang/java-lang-NullPointerException/TestNullPointerException.java:73: verify: JML assertion is false
-        /*@ nullable */ String msg8 = e0.getMessage(); //@ check msg8 != "m";
+        /*@ nullable */ String msg8 = e0.getMessage(); //@ check !msg8.equals("m");
                                                            ^
 DONE
 

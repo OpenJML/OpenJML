@@ -6,31 +6,31 @@ testspecs/lang/java-lang-VirtualMachineError/TestVirtualMachineError.java:46: ve
             //@ check this.getCause() != null;
                 ^
 testspecs/lang/java-lang-VirtualMachineError/TestVirtualMachineError.java:51: verify: JML assertion is false
-            /*@ nullable */ String msg6 = this.getMessage(); //@ check msg6 != message;
+            /*@ nullable */ String msg6 = this.getMessage(); //@ check !(message == null ? msg6 == null : message.equals(msg6));
                                                                  ^
 testspecs/lang/java-lang-VirtualMachineError/TestVirtualMachineError.java:52: verify: JML assertion is false
             //@ check this.getCause() != null;
                 ^
 testspecs/lang/java-lang-VirtualMachineError/TestVirtualMachineError.java:51: verify: JML assertion is false
-            /*@ nullable */ String msg6 = this.getMessage(); //@ check msg6 != message;
+            /*@ nullable */ String msg6 = this.getMessage(); //@ check !(message == null ? msg6 == null : message.equals(msg6));
                                                                  ^
 testspecs/lang/java-lang-VirtualMachineError/TestVirtualMachineError.java:52: verify: JML assertion is false
             //@ check this.getCause() != null;
                 ^
 testspecs/lang/java-lang-VirtualMachineError/TestVirtualMachineError.java:57: verify: JML assertion is false
-            /*@ nullable */ String msg7 = this.getMessage(); //@ check msg7 != message;
+            /*@ nullable */ String msg7 = this.getMessage(); //@ check !(message == null ? msg7 == null : message.equals(msg7));
                                                                  ^
 testspecs/lang/java-lang-VirtualMachineError/TestVirtualMachineError.java:58: verify: JML assertion is false
             //@ check this.getCause() != cause;
                 ^
 testspecs/lang/java-lang-VirtualMachineError/TestVirtualMachineError.java:57: verify: JML assertion is false
-            /*@ nullable */ String msg7 = this.getMessage(); //@ check msg7 != message;
+            /*@ nullable */ String msg7 = this.getMessage(); //@ check !(message == null ? msg7 == null : message.equals(msg7));
                                                                  ^
 testspecs/lang/java-lang-VirtualMachineError/TestVirtualMachineError.java:58: verify: JML assertion is false
             //@ check this.getCause() != cause;
                 ^
 testspecs/lang/java-lang-VirtualMachineError/TestVirtualMachineError.java:57: verify: JML assertion is false
-            /*@ nullable */ String msg7 = this.getMessage(); //@ check msg7 != message;
+            /*@ nullable */ String msg7 = this.getMessage(); //@ check !(message == null ? msg7 == null : message.equals(msg7));
                                                                  ^
 testspecs/lang/java-lang-VirtualMachineError/TestVirtualMachineError.java:58: verify: JML assertion is false
             //@ check this.getCause() != cause;

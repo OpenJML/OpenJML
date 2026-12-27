@@ -15,7 +15,7 @@ testspecs/util/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesF
         //@ check e1.getCause() != null;
             ^
 testspecs/util/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:60: verify: JML assertion is false
-        /*@ nullable */ String msg7 = e0.getMessage(); //@ check msg7 != "m";
+        /*@ nullable */ String msg7 = e0.getMessage(); //@ check !msg7.equals("m");
                                                            ^
 testspecs/util/java-util-InvalidPropertiesFormatException/TestInvalidPropertiesFormatException.java:61: verify: JML assertion is false
         //@ check e0.getCause() != null;

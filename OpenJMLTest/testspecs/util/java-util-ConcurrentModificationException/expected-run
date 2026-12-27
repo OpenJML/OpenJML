@@ -9,7 +9,7 @@ testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificat
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:87: verify: JML assertion is false
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check msg10 != "m";
+        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
                                                             ^
 testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:88: verify: JML assertion is false
         //@ check e0.getCause() != null;
@@ -39,7 +39,7 @@ testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificat
         //@ check e1.getCause() != null;
             ^
 testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:115: verify: JML assertion is false
-        /*@ nullable */ String msg14 = e0.getMessage(); //@ check msg14 != "m";
+        /*@ nullable */ String msg14 = e0.getMessage(); //@ check !msg14.equals("m");
                                                             ^
 testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:116: verify: JML assertion is false
         //@ check e0.getCause() != c;
@@ -54,7 +54,7 @@ testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificat
         //@ check e1.getCause() != c;
             ^
 testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:124: verify: JML assertion is false
-        /*@ nullable */ String msg16 = e2.getMessage(); //@ check msg16 != "m";
+        /*@ nullable */ String msg16 = e2.getMessage(); //@ check !msg16.equals("m");
                                                             ^
 testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:125: verify: JML assertion is false
         //@ check e2.getCause() != null;

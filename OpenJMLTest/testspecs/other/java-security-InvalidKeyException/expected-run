@@ -9,7 +9,7 @@ testspecs/other/java-security-InvalidKeyException/TestInvalidKeyException.java:8
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 testspecs/other/java-security-InvalidKeyException/TestInvalidKeyException.java:87: verify: JML assertion is false
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check msg10 != "m";
+        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
                                                             ^
 testspecs/other/java-security-InvalidKeyException/TestInvalidKeyException.java:88: verify: JML assertion is false
         //@ check e0.getCause() != null;
@@ -24,7 +24,7 @@ testspecs/other/java-security-InvalidKeyException/TestInvalidKeyException.java:9
         //@ check e1.getCause() != null;
             ^
 testspecs/other/java-security-InvalidKeyException/TestInvalidKeyException.java:101: verify: JML assertion is false
-        /*@ nullable */ String msg12 = e0.getMessage(); //@ check msg12 != "m";
+        /*@ nullable */ String msg12 = e0.getMessage(); //@ check !msg12.equals("m");
                                                             ^
 testspecs/other/java-security-InvalidKeyException/TestInvalidKeyException.java:102: verify: JML assertion is false
         //@ check e0.getCause() != c;
@@ -39,7 +39,7 @@ testspecs/other/java-security-InvalidKeyException/TestInvalidKeyException.java:1
         //@ check e1.getCause() != c;
             ^
 testspecs/other/java-security-InvalidKeyException/TestInvalidKeyException.java:110: verify: JML assertion is false
-        /*@ nullable */ String msg14 = e2.getMessage(); //@ check msg14 != "m";
+        /*@ nullable */ String msg14 = e2.getMessage(); //@ check !msg14.equals("m");
                                                             ^
 testspecs/other/java-security-InvalidKeyException/TestInvalidKeyException.java:111: verify: JML assertion is false
         //@ check e2.getCause() != null;

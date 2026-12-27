@@ -12,7 +12,7 @@ testspecs/util/java-util-IllformedLocaleException/TestIllformedLocaleException.j
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 testspecs/util/java-util-IllformedLocaleException/TestIllformedLocaleException.java:45: verify: JML assertion is false
-        /*@ nullable */ String msg7 = e1.getMessage(); //@ check msg7 != "m";
+        /*@ nullable */ String msg7 = e1.getMessage(); //@ check !msg7.equals("m");
                                                            ^
 testspecs/util/java-util-IllformedLocaleException/TestIllformedLocaleException.java:46: verify: JML assertion is false
         //@ check !(e1.getErrorIndex() == -1);

@@ -24,7 +24,7 @@ public class TestExecutionException {
 
         Sub(/*@ nullable */ String message) {
             super(message);
-            /*@ nullable */ String msg2 = this.getMessage(); //@ check msg2 == message;
+            /*@ nullable */ String msg2 = this.getMessage(); //@ check message == null ? msg2 == null : message.equals(msg2);
             //@ check this.getCause() == null;
         }
     }
@@ -38,7 +38,7 @@ public class TestExecutionException {
 
         WrongSub(/*@ nullable */ String message) {
             super(message);
-            /*@ nullable */ String msg4 = this.getMessage(); //@ check msg4 != message;
+            /*@ nullable */ String msg4 = this.getMessage(); //@ check !(message == null ? msg4 == null : message.equals(msg4));
             //@ check this.getCause() != null;
         }
     }
@@ -56,7 +56,7 @@ public class TestExecutionException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         ExecutionException e0 = new ExecutionException("m", c);
-        /*@ nullable */ String msg5 = e0.getMessage(); //@ check msg5 == "m";
+        /*@ nullable */ String msg5 = e0.getMessage(); //@ check msg5.equals("m");
         //@ check e0.getCause() == c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -65,7 +65,7 @@ public class TestExecutionException {
         /*@ nullable */ String msg6 = e1.getMessage(); //@ check msg6 == null;
         //@ check e1.getCause() == c;
         ExecutionException e2 = new ExecutionException("m", (Throwable) null);
-        /*@ nullable */ String msg7 = e2.getMessage(); //@ check msg7 == "m";
+        /*@ nullable */ String msg7 = e2.getMessage(); //@ check msg7.equals("m");
         //@ check e2.getCause() == null;
         Exception s = e0;
     }
@@ -97,7 +97,7 @@ public class TestExecutionException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         ExecutionException e0 = new ExecutionException("m", c);
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check msg10 != "m";
+        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
         //@ check e0.getCause() != c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -106,7 +106,7 @@ public class TestExecutionException {
         /*@ nullable */ String msg11 = e1.getMessage(); //@ check msg11 != null;
         //@ check e1.getCause() != c;
         ExecutionException e2 = new ExecutionException("m", (Throwable) null);
-        /*@ nullable */ String msg12 = e2.getMessage(); //@ check msg12 != "m";
+        /*@ nullable */ String msg12 = e2.getMessage(); //@ check !msg12.equals("m");
         //@ check e2.getCause() != null;
         Exception s = e0;
     }

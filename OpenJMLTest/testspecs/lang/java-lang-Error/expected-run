@@ -9,7 +9,7 @@ testspecs/lang/java-lang-Error/TestError.java:103: verify: JML assertion is fals
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 testspecs/lang/java-lang-Error/TestError.java:110: verify: JML assertion is false
-        /*@ nullable */ String msg12 = e0.getMessage(); //@ check msg12 != "m";
+        /*@ nullable */ String msg12 = e0.getMessage(); //@ check !msg12.equals("m");
                                                             ^
 testspecs/lang/java-lang-Error/TestError.java:111: verify: JML assertion is false
         //@ check e0.getCause() != null;
@@ -39,7 +39,7 @@ testspecs/lang/java-lang-Error/TestError.java:131: verify: JML assertion is fals
         //@ check e1.getCause() != null;
             ^
 testspecs/lang/java-lang-Error/TestError.java:138: verify: JML assertion is false
-        /*@ nullable */ String msg16 = e0.getMessage(); //@ check msg16 != "m";
+        /*@ nullable */ String msg16 = e0.getMessage(); //@ check !msg16.equals("m");
                                                             ^
 testspecs/lang/java-lang-Error/TestError.java:139: verify: JML assertion is false
         //@ check e0.getCause() != c;
@@ -54,25 +54,25 @@ testspecs/lang/java-lang-Error/TestError.java:145: verify: JML assertion is fals
         //@ check e1.getCause() != c;
             ^
 testspecs/lang/java-lang-Error/TestError.java:147: verify: JML assertion is false
-        /*@ nullable */ String msg18 = e2.getMessage(); //@ check msg18 != "m";
+        /*@ nullable */ String msg18 = e2.getMessage(); //@ check !msg18.equals("m");
                                                             ^
 testspecs/lang/java-lang-Error/TestError.java:148: verify: JML assertion is false
         //@ check e2.getCause() != null;
             ^
 testspecs/lang/java-lang-Error/TestError.java:29: verify: JML assertion is false
-            /*@ nullable */ String msg2 = this.getMessage(); //@ check msg2 != message;
+            /*@ nullable */ String msg2 = this.getMessage(); //@ check !(message == null ? msg2 == null : message.equals(msg2));
                                                                  ^
 testspecs/lang/java-lang-Error/TestError.java:30: verify: JML assertion is false
             //@ check this.getCause() != cause;
                 ^
 testspecs/lang/java-lang-Error/TestError.java:29: verify: JML assertion is false
-            /*@ nullable */ String msg2 = this.getMessage(); //@ check msg2 != message;
+            /*@ nullable */ String msg2 = this.getMessage(); //@ check !(message == null ? msg2 == null : message.equals(msg2));
                                                                  ^
 testspecs/lang/java-lang-Error/TestError.java:30: verify: JML assertion is false
             //@ check this.getCause() != cause;
                 ^
 testspecs/lang/java-lang-Error/TestError.java:29: verify: JML assertion is false
-            /*@ nullable */ String msg2 = this.getMessage(); //@ check msg2 != message;
+            /*@ nullable */ String msg2 = this.getMessage(); //@ check !(message == null ? msg2 == null : message.equals(msg2));
                                                                  ^
 testspecs/lang/java-lang-Error/TestError.java:30: verify: JML assertion is false
             //@ check this.getCause() != cause;

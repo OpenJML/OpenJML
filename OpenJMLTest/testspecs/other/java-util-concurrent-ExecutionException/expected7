@@ -18,7 +18,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-ExecutionExceptio
 Completed proof of TestExecutionException.WrongSub.WrongSub() with prover !!!! - with warnings
 Starting proof of TestExecutionException.WrongSub.WrongSub(@Nullable String) with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-ExecutionException/TestExecutionException.java:41: verify: The prover cannot establish an assertion (Assert) in method WrongSub
-            /*@ nullable */ String msg4 = this.getMessage(); //@ check msg4 != message;
+            /*@ nullable */ String msg4 = this.getMessage(); //@ check !(message == null ? msg4 == null : message.equals(msg4));
                                                                  ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-ExecutionException/TestExecutionException.java:42: verify: The prover cannot establish an assertion (Assert) in method WrongSub
             //@ check this.getCause() != null;
@@ -45,7 +45,7 @@ Feasibility check - at implicit return : OK
 Completed proof of TestExecutionException.wrong_sub_String() with prover !!!! - no warnings
 Starting proof of TestExecutionException.wrong_construct_String_Throwable() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-ExecutionException/TestExecutionException.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check msg10 != "m";
+        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
                                                             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-ExecutionException/TestExecutionException.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e0.getCause() != c;
@@ -60,7 +60,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-ExecutionExceptio
         /*@ nullable */ String msg11 = e1.getMessage(); //@ check msg11 != null;
                                                             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-ExecutionException/TestExecutionException.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        /*@ nullable */ String msg12 = e2.getMessage(); //@ check msg12 != "m";
+        /*@ nullable */ String msg12 = e2.getMessage(); //@ check !msg12.equals("m");
                                                             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-ExecutionException/TestExecutionException.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getCause() != null;

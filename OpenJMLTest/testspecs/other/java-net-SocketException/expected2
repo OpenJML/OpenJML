@@ -16,7 +16,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketException/TestSocketExc
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketException/TestSocketException.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg9 = e0.getMessage(); //@ check msg9 != "m";
+        /*@ nullable */ String msg9 = e0.getMessage(); //@ check !msg9.equals("m");
                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketException/TestSocketException.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
@@ -41,7 +41,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketException/TestSocketExc
 Completed proof of TestSocketException.wrong_construct_noargs() with prover !!!! - with warnings
 Starting proof of TestSocketException.wrong_construct_String_Throwable() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketException/TestSocketException.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        /*@ nullable */ String msg12 = e0.getMessage(); //@ check msg12 != "m";
+        /*@ nullable */ String msg12 = e0.getMessage(); //@ check !msg12.equals("m");
                                                             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketException/TestSocketException.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check !(thrown & e0.getCause() == c);
@@ -56,7 +56,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketException/TestSocketExc
         //@ check e1.getCause() != c;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketException/TestSocketException.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        /*@ nullable */ String msg14 = e2.getMessage(); //@ check msg14 != "m";
+        /*@ nullable */ String msg14 = e2.getMessage(); //@ check !msg14.equals("m");
                                                             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketException/TestSocketException.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getCause() != null;

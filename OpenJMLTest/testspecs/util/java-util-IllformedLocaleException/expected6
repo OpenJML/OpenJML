@@ -16,7 +16,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllformedLocaleException/Test
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllformedLocaleException/TestIllformedLocaleException.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
-        /*@ nullable */ String msg7 = e1.getMessage(); //@ check msg7 != "m";
+        /*@ nullable */ String msg7 = e1.getMessage(); //@ check !msg7.equals("m");
                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllformedLocaleException/TestIllformedLocaleException.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all
         //@ check !(e1.getErrorIndex() == -1);

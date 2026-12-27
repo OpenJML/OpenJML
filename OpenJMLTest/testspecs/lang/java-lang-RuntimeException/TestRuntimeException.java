@@ -18,7 +18,7 @@ public class TestRuntimeException {
     static class Sub extends RuntimeException {
         Sub(/*@ nullable */ String message, /*@ nullable */ Throwable cause, boolean enableSuppression, boolean writableStackTrace) {
             super(message, cause, enableSuppression, writableStackTrace);
-            /*@ nullable */ String msg1 = this.getMessage(); //@ check msg1 == message;
+            /*@ nullable */ String msg1 = this.getMessage(); //@ check message == null ? msg1 == null : message.equals(msg1);
             //@ check this.getCause() == cause;
         }
     }
@@ -26,7 +26,7 @@ public class TestRuntimeException {
     static class WrongSub extends RuntimeException {
         WrongSub(/*@ nullable */ String message, /*@ nullable */ Throwable cause, boolean enableSuppression, boolean writableStackTrace) {
             super(message, cause, enableSuppression, writableStackTrace);
-            /*@ nullable */ String msg2 = this.getMessage(); //@ check msg2 != message;
+            /*@ nullable */ String msg2 = this.getMessage(); //@ check !(message == null ? msg2 == null : message.equals(msg2));
             //@ check this.getCause() != cause;
         }
     }
@@ -45,7 +45,7 @@ public class TestRuntimeException {
     public static void construct_String() {
         Throwable c2 = new RuntimeException();
         RuntimeException e0 = new RuntimeException("m");
-        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 == "m";
+        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4.equals("m");
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -59,7 +59,7 @@ public class TestRuntimeException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         RuntimeException e0 = new RuntimeException("m", c);
-        /*@ nullable */ String msg6 = e0.getMessage(); //@ check msg6 == "m";
+        /*@ nullable */ String msg6 = e0.getMessage(); //@ check msg6.equals("m");
         //@ check e0.getCause() == c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -68,7 +68,7 @@ public class TestRuntimeException {
         /*@ nullable */ String msg7 = e1.getMessage(); //@ check msg7 == null;
         //@ check e1.getCause() == c;
         RuntimeException e2 = new RuntimeException("m", (Throwable) null);
-        /*@ nullable */ String msg8 = e2.getMessage(); //@ check msg8 == "m";
+        /*@ nullable */ String msg8 = e2.getMessage(); //@ check msg8.equals("m");
         //@ check e2.getCause() == null;
     }
 
@@ -107,7 +107,7 @@ public class TestRuntimeException {
     public static void wrong_construct_String() {
         Throwable c2 = new RuntimeException();
         RuntimeException e0 = new RuntimeException("m");
-        /*@ nullable */ String msg12 = e0.getMessage(); //@ check msg12 != "m";
+        /*@ nullable */ String msg12 = e0.getMessage(); //@ check !msg12.equals("m");
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -121,7 +121,7 @@ public class TestRuntimeException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         RuntimeException e0 = new RuntimeException("m", c);
-        /*@ nullable */ String msg14 = e0.getMessage(); //@ check msg14 != "m";
+        /*@ nullable */ String msg14 = e0.getMessage(); //@ check !msg14.equals("m");
         //@ check e0.getCause() != c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -130,7 +130,7 @@ public class TestRuntimeException {
         /*@ nullable */ String msg15 = e1.getMessage(); //@ check msg15 != null;
         //@ check e1.getCause() != c;
         RuntimeException e2 = new RuntimeException("m", (Throwable) null);
-        /*@ nullable */ String msg16 = e2.getMessage(); //@ check msg16 != "m";
+        /*@ nullable */ String msg16 = e2.getMessage(); //@ check !msg16.equals("m");
         //@ check e2.getCause() != null;
     }
 

@@ -44,7 +44,7 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ExceptionInInitializerError/T
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg9 = e0.getMessage(); //@ check msg9 != "m";
+        /*@ nullable */ String msg9 = e0.getMessage(); //@ check !msg9.equals("m");
                                                            ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ExceptionInInitializerError/TestExceptionInInitializerError.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(thrown & e0.getCause() == null);

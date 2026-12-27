@@ -18,7 +18,7 @@ public class TestException {
     static class Sub extends Exception {
         Sub(/*@ nullable */ String message, /*@ nullable */ Throwable cause, boolean enableSuppression, boolean writableStackTrace) {
             super(message, cause, enableSuppression, writableStackTrace);
-            /*@ nullable */ String msg1 = this.getMessage(); //@ check msg1 == message;
+            /*@ nullable */ String msg1 = this.getMessage(); //@ check message == null ? msg1 == null : message.equals(msg1);
             //@ check this.getCause() == cause;
         }
     }
@@ -26,7 +26,7 @@ public class TestException {
     static class WrongSub extends Exception {
         WrongSub(/*@ nullable */ String message, /*@ nullable */ Throwable cause, boolean enableSuppression, boolean writableStackTrace) {
             super(message, cause, enableSuppression, writableStackTrace);
-            /*@ nullable */ String msg2 = this.getMessage(); //@ check msg2 != message;
+            /*@ nullable */ String msg2 = this.getMessage(); //@ check !(message == null ? msg2 == null : message.equals(msg2));
             //@ check this.getCause() != cause;
         }
     }
@@ -45,7 +45,7 @@ public class TestException {
     public static void construct_String() {
         Throwable c2 = new RuntimeException();
         Exception e0 = new Exception("m");
-        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 == "m";
+        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4.equals("m");
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -73,7 +73,7 @@ public class TestException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         Exception e0 = new Exception("m", c);
-        /*@ nullable */ String msg8 = e0.getMessage(); //@ check msg8 == "m";
+        /*@ nullable */ String msg8 = e0.getMessage(); //@ check msg8.equals("m");
         //@ check e0.getCause() == c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -82,7 +82,7 @@ public class TestException {
         /*@ nullable */ String msg9 = e1.getMessage(); //@ check msg9 == null;
         //@ check e1.getCause() == c;
         Exception e2 = new Exception("m", (Throwable) null);
-        /*@ nullable */ String msg10 = e2.getMessage(); //@ check msg10 == "m";
+        /*@ nullable */ String msg10 = e2.getMessage(); //@ check msg10.equals("m");
         //@ check e2.getCause() == null;
     }
 
@@ -107,7 +107,7 @@ public class TestException {
     public static void wrong_construct_String() {
         Throwable c2 = new RuntimeException();
         Exception e0 = new Exception("m");
-        /*@ nullable */ String msg12 = e0.getMessage(); //@ check msg12 != "m";
+        /*@ nullable */ String msg12 = e0.getMessage(); //@ check !msg12.equals("m");
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -135,7 +135,7 @@ public class TestException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         Exception e0 = new Exception("m", c);
-        /*@ nullable */ String msg16 = e0.getMessage(); //@ check msg16 != "m";
+        /*@ nullable */ String msg16 = e0.getMessage(); //@ check !msg16.equals("m");
         //@ check e0.getCause() != c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -144,7 +144,7 @@ public class TestException {
         /*@ nullable */ String msg17 = e1.getMessage(); //@ check msg17 != null;
         //@ check e1.getCause() != c;
         Exception e2 = new Exception("m", (Throwable) null);
-        /*@ nullable */ String msg18 = e2.getMessage(); //@ check msg18 != "m";
+        /*@ nullable */ String msg18 = e2.getMessage(); //@ check !msg18.equals("m");
         //@ check e2.getCause() != null;
     }
 

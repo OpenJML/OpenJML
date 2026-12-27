@@ -22,13 +22,13 @@ public class TestVirtualMachineError {
 
         Sub(/*@ nullable */ String message) {
             super(message);
-            /*@ nullable */ String msg2 = this.getMessage(); //@ check msg2 == message;
+            /*@ nullable */ String msg2 = this.getMessage(); //@ check message == null ? msg2 == null : message.equals(msg2);
             //@ check this.getCause() == null;
         }
 
         Sub(/*@ nullable */ String message, /*@ nullable */ Throwable cause) {
             super(message, cause);
-            /*@ nullable */ String msg3 = this.getMessage(); //@ check msg3 == message;
+            /*@ nullable */ String msg3 = this.getMessage(); //@ check message == null ? msg3 == null : message.equals(msg3);
             //@ check this.getCause() == cause;
         }
 
@@ -48,13 +48,13 @@ public class TestVirtualMachineError {
 
         WrongSub(/*@ nullable */ String message) {
             super(message);
-            /*@ nullable */ String msg6 = this.getMessage(); //@ check msg6 != message;
+            /*@ nullable */ String msg6 = this.getMessage(); //@ check !(message == null ? msg6 == null : message.equals(msg6));
             //@ check this.getCause() != null;
         }
 
         WrongSub(/*@ nullable */ String message, /*@ nullable */ Throwable cause) {
             super(message, cause);
-            /*@ nullable */ String msg7 = this.getMessage(); //@ check msg7 != message;
+            /*@ nullable */ String msg7 = this.getMessage(); //@ check !(message == null ? msg7 == null : message.equals(msg7));
             //@ check this.getCause() != cause;
         }
 

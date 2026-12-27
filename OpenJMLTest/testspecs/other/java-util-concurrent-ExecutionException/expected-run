@@ -6,19 +6,19 @@ testspecs/other/java-util-concurrent-ExecutionException/TestExecutionException.j
             //@ check this.getCause() != null;
                 ^
 testspecs/other/java-util-concurrent-ExecutionException/TestExecutionException.java:41: verify: JML assertion is false
-            /*@ nullable */ String msg4 = this.getMessage(); //@ check msg4 != message;
+            /*@ nullable */ String msg4 = this.getMessage(); //@ check !(message == null ? msg4 == null : message.equals(msg4));
                                                                  ^
 testspecs/other/java-util-concurrent-ExecutionException/TestExecutionException.java:42: verify: JML assertion is false
             //@ check this.getCause() != null;
                 ^
 testspecs/other/java-util-concurrent-ExecutionException/TestExecutionException.java:41: verify: JML assertion is false
-            /*@ nullable */ String msg4 = this.getMessage(); //@ check msg4 != message;
+            /*@ nullable */ String msg4 = this.getMessage(); //@ check !(message == null ? msg4 == null : message.equals(msg4));
                                                                  ^
 testspecs/other/java-util-concurrent-ExecutionException/TestExecutionException.java:42: verify: JML assertion is false
             //@ check this.getCause() != null;
                 ^
 testspecs/other/java-util-concurrent-ExecutionException/TestExecutionException.java:100: verify: JML assertion is false
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check msg10 != "m";
+        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
                                                             ^
 testspecs/other/java-util-concurrent-ExecutionException/TestExecutionException.java:101: verify: JML assertion is false
         //@ check e0.getCause() != c;
@@ -33,7 +33,7 @@ testspecs/other/java-util-concurrent-ExecutionException/TestExecutionException.j
         //@ check e1.getCause() != c;
             ^
 testspecs/other/java-util-concurrent-ExecutionException/TestExecutionException.java:109: verify: JML assertion is false
-        /*@ nullable */ String msg12 = e2.getMessage(); //@ check msg12 != "m";
+        /*@ nullable */ String msg12 = e2.getMessage(); //@ check !msg12.equals("m");
                                                             ^
 testspecs/other/java-util-concurrent-ExecutionException/TestExecutionException.java:110: verify: JML assertion is false
         //@ check e2.getCause() != null;

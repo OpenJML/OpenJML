@@ -29,7 +29,7 @@ public class TestInvalidPropertiesFormatException {
     public static void construct_String() {
         Throwable c2 = new RuntimeException();
         InvalidPropertiesFormatException e0 = new InvalidPropertiesFormatException("m");
-        /*@ nullable */ String msg3 = e0.getMessage(); //@ check msg3 == "m";
+        /*@ nullable */ String msg3 = e0.getMessage(); //@ check msg3.equals("m");
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -57,7 +57,7 @@ public class TestInvalidPropertiesFormatException {
     public static void wrong_construct_String() {
         Throwable c2 = new RuntimeException();
         InvalidPropertiesFormatException e0 = new InvalidPropertiesFormatException("m");
-        /*@ nullable */ String msg7 = e0.getMessage(); //@ check msg7 != "m";
+        /*@ nullable */ String msg7 = e0.getMessage(); //@ check !msg7.equals("m");
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
