@@ -109,7 +109,7 @@ public class M {
     public void stringValueNoEquals(HashMap<Integer,String> map, Integer k) {
         String s = new String("abc");
         map.put(k, s);
-        //@ assert map.containsValue("abc"); // ERROR: equal contents do not give equal uniqueHash without an equals term (#1094)
+        //@ assert map.containsValue("abc"); // equal contents give equal uniqueHash (String axiom, #1094)
     }
 
     //@ requires a.equals(b) && a != b;
