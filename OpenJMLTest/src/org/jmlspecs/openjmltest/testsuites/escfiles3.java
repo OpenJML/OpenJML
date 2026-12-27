@@ -1123,4 +1123,16 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1398quant() {
         helpEscSimple();
     }
+
+    // java.io specs that left no normal return, or gave a wrong value (#1349)
+    @Test
+    public void gitbug1349() {
+        helpEscSimple();
+    }
+
+    // Output to a closed PrintStream returns normally and sets the error state (#1349)
+    @Test
+    public void gitbug1349closed() {
+        helpEscSimple();
+    }
 }

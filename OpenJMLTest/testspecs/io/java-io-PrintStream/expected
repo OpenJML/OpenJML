@@ -1,0 +1,23 @@
+Proving methods in TestPrintStream
+Starting proof of TestPrintStream.open() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintStream.open() with prover !!!! - no warnings
+Starting proof of TestPrintStream.text() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintStream.text() with prover !!!! - no warnings
+Starting proof of TestPrintStream.chained() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintStream.chained() with prover !!!! - no warnings
+Starting proof of TestPrintStream.closed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintStream.closed() with prover !!!! - no warnings
+Starting proof of TestPrintStream.wrong_closed() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintStream/TestPrintStream.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_closed
+        //-RAC@ check p.isOpen;
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintStream/TestPrintStream.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_closed
+        //@ check !e;
+            ^
+Completed proof of TestPrintStream.wrong_closed() with prover !!!! - with warnings
+Completed proving methods in TestPrintStream
+2 verification failures

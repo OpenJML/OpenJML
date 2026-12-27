@@ -1,0 +1,18 @@
+Proving methods in TestFileOutputStream
+Starting proof of TestFileOutputStream.append(java.io.File,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileOutputStream.append(java.io.File,boolean) with prover !!!! - no warnings
+Starting proof of TestFileOutputStream.notFound(java.io.File) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of TestFileOutputStream.notFound(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileOutputStream.wrong_open(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileOutputStream/TestFileOutputStream.java:25: verify: The prover cannot establish an assertion (Assert) in method wrong_open
+        //-RAC@ check !out.isOpen;
+                ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileOutputStream/TestFileOutputStream.java:27: verify: The prover cannot establish an assertion (Assert) in method wrong_open
+        //-RAC@ check !out.wasClosed;
+                ^
+Completed proof of TestFileOutputStream.wrong_open(String) with prover !!!! - with warnings
+Completed proving methods in TestFileOutputStream
+2 verification failures
