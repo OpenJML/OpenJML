@@ -2,28 +2,40 @@ Proving methods in TestObject
 Starting proof of TestObject.esc() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestObject.esc() with prover !!!! - no warnings
-Starting proof of TestObject.wrong_esc() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Object/TestObject.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check a == b;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Object/TestObject.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check b == null;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Object/TestObject.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Starting proof of TestObject.wrong_esc_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Object/TestObject.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_1
         //@ check a == null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Object/TestObject.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestObject.wrong_esc_1() with prover !!!! - with warnings
+Starting proof of TestObject.wrong_esc_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Object/TestObject.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_2
+        //@ check b == null;
+            ^
+Completed proof of TestObject.wrong_esc_2() with prover !!!! - with warnings
+Starting proof of TestObject.wrong_esc_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Object/TestObject.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_3
+        //@ check a == b;
+            ^
+Completed proof of TestObject.wrong_esc_3() with prover !!!! - with warnings
+Starting proof of TestObject.wrong_esc_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Object/TestObject.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_4
         //@ check i1 != i2;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Object/TestObject.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestObject.wrong_esc_4() with prover !!!! - with warnings
+Starting proof of TestObject.wrong_esc_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Object/TestObject.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_5
         //@ check !(e1 && !e2 && !e3);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Object/TestObject.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestObject.wrong_esc_5() with prover !!!! - with warnings
+Starting proof of TestObject.wrong_esc_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Object/TestObject.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_6
         //@ check a.getClass() != b.getClass();
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Object/TestObject.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestObject.wrong_esc_6() with prover !!!! - with warnings
+Starting proof of TestObject.wrong_esc_7() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Object/TestObject.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_7
         //@ check !(\typeof(a) == \typeof(b));
             ^
-Completed proof of TestObject.wrong_esc() with prover !!!! - with warnings
+Completed proof of TestObject.wrong_esc_7() with prover !!!! - with warnings
 Completed proving methods in TestObject
 7 verification failures

@@ -2,13 +2,15 @@ Proving methods in TestClass
 Starting proof of TestClass.test() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestClass.test() with prover !!!! - no warnings
-Starting proof of TestClass.wrong_test() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Class/TestClass.java:18: verify: The prover cannot establish an assertion (Assert) in method wrong_test
-        //@ check !void.class.isPrimitive();
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Class/TestClass.java:17: verify: The prover cannot establish an assertion (Assert) in method wrong_test
+Starting proof of TestClass.wrong_test_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Class/TestClass.java:18: verify: The prover cannot establish an assertion (Assert) in method wrong_test_1
         //@ check !int.class.isPrimitive();
             ^
-Completed proof of TestClass.wrong_test() with prover !!!! - with warnings
+Completed proof of TestClass.wrong_test_1() with prover !!!! - with warnings
+Starting proof of TestClass.wrong_test_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Class/TestClass.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_test_2
+        //@ check !void.class.isPrimitive();
+            ^
+Completed proof of TestClass.wrong_test_2() with prover !!!! - with warnings
 Completed proving methods in TestClass
 2 verification failures

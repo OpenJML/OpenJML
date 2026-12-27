@@ -14,70 +14,100 @@ Completed proof of TestObjects.indexChecks() with prover !!!! - no warnings
 Starting proof of TestObjects.indexFailures() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestObjects.indexFailures() with prover !!!! - no warnings
-Starting proof of TestObjects.wrong_nulls() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
-        //@ check Objects.hashCode(null) != 0;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
-        //@ check !Objects.nonNull(o);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
-        //@ check Objects.isNull(o);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+Starting proof of TestObjects.wrong_nulls_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:113: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls_1
         //@ check !Objects.isNull(null);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+Completed proof of TestObjects.wrong_nulls_1() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_nulls_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls_2
+        //@ check Objects.isNull(o);
+            ^
+Completed proof of TestObjects.wrong_nulls_2() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_nulls_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls_3
+        //@ check !Objects.nonNull(o);
+            ^
+Completed proof of TestObjects.wrong_nulls_3() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_nulls_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls_4
+        //@ check Objects.hashCode(null) != 0;
+            ^
+Completed proof of TestObjects.wrong_nulls_4() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_nulls_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls_5
         //@ check s != "dflt";
             ^
-Completed proof of TestObjects.wrong_nulls() with prover !!!! - with warnings
-Starting proof of TestObjects.wrong_equality() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+Completed proof of TestObjects.wrong_nulls_5() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_equality_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
         //@ check !b1;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+Completed proof of TestObjects.wrong_equality_1() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_equality_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
         //@ check b2;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
-        //@ check b4;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+Completed proof of TestObjects.wrong_equality_2() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_equality_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
         //@ check !b3;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+Completed proof of TestObjects.wrong_equality_3() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_equality_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:161: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_4
+        //@ check b4;
+            ^
+Completed proof of TestObjects.wrong_equality_4() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_equality_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:171: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_5
         //@ check c != 0;
             ^
-Completed proof of TestObjects.wrong_equality() with prover !!!! - with warnings
-Starting proof of TestObjects.wrong_requireNonNull() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_requireNonNull
+Completed proof of TestObjects.wrong_equality_5() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_requireNonNull_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_requireNonNull_1
         //@ check Objects.requireNonNull(s) != s;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_requireNonNull
+Completed proof of TestObjects.wrong_requireNonNull_1() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_requireNonNull_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:181: verify: The prover cannot establish an assertion (Assert) in method wrong_requireNonNull_2
         //@ check !(Objects.requireNonNullElse(null, s) == s);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_requireNonNull
+Completed proof of TestObjects.wrong_requireNonNull_2() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_requireNonNull_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:186: verify: The prover cannot establish an assertion (Assert) in method wrong_requireNonNull_3
         //@ check !(Objects.requireNonNullElse(s, "y") == s);
             ^
-Completed proof of TestObjects.wrong_requireNonNull() with prover !!!! - with warnings
-Starting proof of TestObjects.wrong_indexChecks() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:145: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks
-        //@ check !(Objects.checkFromToIndex(1, 4, 5) == 1);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks
-        //@ check !(Objects.checkFromIndexSize(1, 4, 5) == 1);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks
+Completed proof of TestObjects.wrong_requireNonNull_3() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_indexChecks_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:190: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks_1
         //@ check !(Objects.checkIndex(3, 5) == 3);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks
+Completed proof of TestObjects.wrong_indexChecks_1() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_indexChecks_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks_2
+        //@ check !(Objects.checkFromToIndex(1, 4, 5) == 1);
+            ^
+Completed proof of TestObjects.wrong_indexChecks_2() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_indexChecks_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:198: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks_3
+        //@ check !(Objects.checkFromIndexSize(1, 4, 5) == 1);
+            ^
+Completed proof of TestObjects.wrong_indexChecks_3() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_indexChecks_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:202: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks_4
         //@ check !(Objects.checkIndex(3L, 5L) == 3L);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks
+Completed proof of TestObjects.wrong_indexChecks_4() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_indexChecks_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:206: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks_5
         //@ check !(Objects.checkFromToIndex(0L, 5L, 5L) == 0L);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks
+Completed proof of TestObjects.wrong_indexChecks_5() with prover !!!! - with warnings
+Starting proof of TestObjects.wrong_indexChecks_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Objects/TestObjects.java:210: verify: The prover cannot establish an assertion (Assert) in method wrong_indexChecks_6
         //@ check !(Objects.checkFromIndexSize(5L, 0L, 5L) == 5L);
             ^
-Completed proof of TestObjects.wrong_indexChecks() with prover !!!! - with warnings
+Completed proof of TestObjects.wrong_indexChecks_6() with prover !!!! - with warnings
 Completed proving methods in TestObjects
 19 verification failures

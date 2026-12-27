@@ -2,53 +2,71 @@ Proving methods in TestLinkedList
 Starting proof of TestLinkedList.nulls1() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestLinkedList.nulls1() with prover !!!! - no warnings
-Starting proof of TestLinkedList.wrong_nulls1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1
+Starting proof of TestLinkedList.wrong_nulls1_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1_1
         //@ check !(b);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1
+Completed proof of TestLinkedList.wrong_nulls1_1() with prover !!!! - with warnings
+Starting proof of TestLinkedList.wrong_nulls1_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1_2
         //@ check !(a.size() == 1);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1
+Completed proof of TestLinkedList.wrong_nulls1_2() with prover !!!! - with warnings
+Starting proof of TestLinkedList.wrong_nulls1_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1_3
         //@ check !(a.get(0) == null);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1
+Completed proof of TestLinkedList.wrong_nulls1_3() with prover !!!! - with warnings
+Starting proof of TestLinkedList.wrong_nulls1_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1_4
         //@ check !(b);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1
+Completed proof of TestLinkedList.wrong_nulls1_4() with prover !!!! - with warnings
+Starting proof of TestLinkedList.wrong_nulls1_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1_5
         //@ check !(k == 0);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1
+Completed proof of TestLinkedList.wrong_nulls1_5() with prover !!!! - with warnings
+Starting proof of TestLinkedList.wrong_nulls1_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls1_6
         //@ check !(k == 0);
             ^
-Completed proof of TestLinkedList.wrong_nulls1() with prover !!!! - with warnings
+Completed proof of TestLinkedList.wrong_nulls1_6() with prover !!!! - with warnings
 Starting proof of TestLinkedList.nulls2() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestLinkedList.nulls2() with prover !!!! - no warnings
-Starting proof of TestLinkedList.wrong_nulls2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls2
+Starting proof of TestLinkedList.wrong_nulls2_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls2_1
         //@ check !(a.size() == 2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls2
+Completed proof of TestLinkedList.wrong_nulls2_1() with prover !!!! - with warnings
+Starting proof of TestLinkedList.wrong_nulls2_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls2_2
         //@ check !(a.get(0) == null);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls2
+Completed proof of TestLinkedList.wrong_nulls2_2() with prover !!!! - with warnings
+Starting proof of TestLinkedList.wrong_nulls2_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls2_3
         //@ check !(old == 5);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls2
+Completed proof of TestLinkedList.wrong_nulls2_3() with prover !!!! - with warnings
+Starting proof of TestLinkedList.wrong_nulls2_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls2_4
         //@ check !(a.get(1) == null);
             ^
-Completed proof of TestLinkedList.wrong_nulls2() with prover !!!! - with warnings
+Completed proof of TestLinkedList.wrong_nulls2_4() with prover !!!! - with warnings
 Starting proof of TestLinkedList.nulls3() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestLinkedList.nulls3() with prover !!!! - no warnings
-Starting proof of TestLinkedList.wrong_nulls3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls3
-        //@ check !(a.size() == 0);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls3
+Starting proof of TestLinkedList.wrong_nulls3_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls3_1
         //@ check !(b);
             ^
-Completed proof of TestLinkedList.wrong_nulls3() with prover !!!! - with warnings
+Completed proof of TestLinkedList.wrong_nulls3_1() with prover !!!! - with warnings
+Starting proof of TestLinkedList.wrong_nulls3_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList/TestLinkedList.java:142: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls3_2
+        //@ check !(a.size() == 0);
+            ^
+Completed proof of TestLinkedList.wrong_nulls3_2() with prover !!!! - with warnings
 Completed proving methods in TestLinkedList
 12 verification failures

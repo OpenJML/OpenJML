@@ -13,13 +13,15 @@ Completed proof of TestTimer.cancelUnscheduled() with prover !!!! - no warnings
 Starting proof of TestTimer.badArguments() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestTimer.badArguments() with prover !!!! - no warnings
-Starting proof of TestTimer.wrong_cancelUnscheduled() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Timer/TestTimer.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_cancelUnscheduled
+Starting proof of TestTimer.wrong_cancelUnscheduled_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Timer/TestTimer.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_cancelUnscheduled_1
         //@ check b;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Timer/TestTimer.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_cancelUnscheduled
+Completed proof of TestTimer.wrong_cancelUnscheduled_1() with prover !!!! - with warnings
+Starting proof of TestTimer.wrong_cancelUnscheduled_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Timer/TestTimer.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_cancelUnscheduled_2
         //@ check c;
             ^
-Completed proof of TestTimer.wrong_cancelUnscheduled() with prover !!!! - with warnings
+Completed proof of TestTimer.wrong_cancelUnscheduled_2() with prover !!!! - with warnings
 Completed proving methods in TestTimer
 2 verification failures

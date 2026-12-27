@@ -5,45 +5,65 @@ Completed proof of TestServiceConfigurationError.construct_String() with prover 
 Starting proof of TestServiceConfigurationError.construct_String_Throwable() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestServiceConfigurationError.construct_String_Throwable() with prover !!!! - no warnings
-Starting proof of TestServiceConfigurationError.wrong_construct_String() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Starting proof of TestServiceConfigurationError.wrong_construct_String_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_1
+        //@ check !msg6.equals("m");
+            ^
+Completed proof of TestServiceConfigurationError.wrong_construct_String_1() with prover !!!! - with warnings
+Starting proof of TestServiceConfigurationError.wrong_construct_String_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_2
         //@ check e0.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg6 = e0.getMessage(); //@ check !msg6.equals("m");
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestServiceConfigurationError.wrong_construct_String_2() with prover !!!! - with warnings
+Starting proof of TestServiceConfigurationError.wrong_construct_String_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_3
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg7 = e1.getMessage(); //@ check msg7 != null;
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestServiceConfigurationError.wrong_construct_String_3() with prover !!!! - with warnings
+Starting proof of TestServiceConfigurationError.wrong_construct_String_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_4
+        //@ check msg7 != null;
+            ^
+Completed proof of TestServiceConfigurationError.wrong_construct_String_4() with prover !!!! - with warnings
+Starting proof of TestServiceConfigurationError.wrong_construct_String_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_5
         //@ check e1.getCause() != null;
             ^
-Completed proof of TestServiceConfigurationError.wrong_construct_String() with prover !!!! - with warnings
-Starting proof of TestServiceConfigurationError.wrong_construct_String_Throwable() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        /*@ nullable */ String msg8 = e0.getMessage(); //@ check !msg8.equals("m");
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+Completed proof of TestServiceConfigurationError.wrong_construct_String_5() with prover !!!! - with warnings
+Starting proof of TestServiceConfigurationError.wrong_construct_String_Throwable_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_1
+        //@ check !msg8.equals("m");
+            ^
+Completed proof of TestServiceConfigurationError.wrong_construct_String_Throwable_1() with prover !!!! - with warnings
+Starting proof of TestServiceConfigurationError.wrong_construct_String_Throwable_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_2
         //@ check e0.getCause() != c;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+Completed proof of TestServiceConfigurationError.wrong_construct_String_Throwable_2() with prover !!!! - with warnings
+Starting proof of TestServiceConfigurationError.wrong_construct_String_Throwable_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_3
         //@ check !(thrown & e0.getCause() == c);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        /*@ nullable */ String msg9 = e1.getMessage(); //@ check msg9 != null;
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+Completed proof of TestServiceConfigurationError.wrong_construct_String_Throwable_3() with prover !!!! - with warnings
+Starting proof of TestServiceConfigurationError.wrong_construct_String_Throwable_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_4
+        //@ check msg9 != null;
+            ^
+Completed proof of TestServiceConfigurationError.wrong_construct_String_Throwable_4() with prover !!!! - with warnings
+Starting proof of TestServiceConfigurationError.wrong_construct_String_Throwable_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:133: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_5
         //@ check e1.getCause() != c;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        /*@ nullable */ String msg10 = e2.getMessage(); //@ check !msg10.equals("m");
-                                                            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
+Completed proof of TestServiceConfigurationError.wrong_construct_String_Throwable_5() with prover !!!! - with warnings
+Starting proof of TestServiceConfigurationError.wrong_construct_String_Throwable_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_6
+        //@ check !msg10.equals("m");
+            ^
+Completed proof of TestServiceConfigurationError.wrong_construct_String_Throwable_6() with prover !!!! - with warnings
+Starting proof of TestServiceConfigurationError.wrong_construct_String_Throwable_7() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ServiceConfigurationError/TestServiceConfigurationError.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_7
         //@ check e2.getCause() != null;
             ^
-Completed proof of TestServiceConfigurationError.wrong_construct_String_Throwable() with prover !!!! - with warnings
+Completed proof of TestServiceConfigurationError.wrong_construct_String_Throwable_7() with prover !!!! - with warnings
 Completed proving methods in TestServiceConfigurationError
 12 verification failures

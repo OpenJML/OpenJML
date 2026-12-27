@@ -2,22 +2,30 @@ Proving methods in TestList
 Starting proof of TestList.nulls() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestList.nulls() with prover !!!! - no warnings
-Starting proof of TestList.wrong_nulls() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List/TestList.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+Starting proof of TestList.wrong_nulls_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List/TestList.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls_1
         //@ check !(b);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List/TestList.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+Completed proof of TestList.wrong_nulls_1() with prover !!!! - with warnings
+Starting proof of TestList.wrong_nulls_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List/TestList.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls_2
         //@ check !(old == null);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List/TestList.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+Completed proof of TestList.wrong_nulls_2() with prover !!!! - with warnings
+Starting proof of TestList.wrong_nulls_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List/TestList.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls_3
         //@ check !(k == 0);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List/TestList.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+Completed proof of TestList.wrong_nulls_3() with prover !!!! - with warnings
+Starting proof of TestList.wrong_nulls_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List/TestList.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls_4
         //@ check !(b);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List/TestList.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls
+Completed proof of TestList.wrong_nulls_4() with prover !!!! - with warnings
+Starting proof of TestList.wrong_nulls_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List/TestList.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls_5
         //@ check !(a.size() == 0);
             ^
-Completed proof of TestList.wrong_nulls() with prover !!!! - with warnings
+Completed proof of TestList.wrong_nulls_5() with prover !!!! - with warnings
 Completed proving methods in TestList
 5 verification failures

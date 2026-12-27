@@ -5,16 +5,18 @@ Completed proof of TestTemporalAccessor.repeatable(java.time.temporal.TemporalAc
 Starting proof of TestTemporalAccessor.repeatableGet(java.time.temporal.TemporalAccessor,java.time.temporal.TemporalField) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestTemporalAccessor.repeatableGet(java.time.temporal.TemporalAccessor,java.time.temporal.TemporalField) with prover !!!! - no warnings
-Starting proof of TestTemporalAccessor.wrong_repeatable(java.time.temporal.TemporalAccessor,java.time.temporal.TemporalField) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-TemporalAccessor/TestTemporalAccessor.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_repeatable
+Starting proof of TestTemporalAccessor.wrong_repeatable_1(java.time.temporal.TemporalAccessor,java.time.temporal.TemporalField) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-TemporalAccessor/TestTemporalAccessor.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_repeatable_1
         //@ check a != b;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-TemporalAccessor/TestTemporalAccessor.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_repeatable
+Completed proof of TestTemporalAccessor.wrong_repeatable_1(java.time.temporal.TemporalAccessor,java.time.temporal.TemporalField) with prover !!!! - with warnings
+Starting proof of TestTemporalAccessor.wrong_repeatable_2(java.time.temporal.TemporalAccessor,java.time.temporal.TemporalField) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-TemporalAccessor/TestTemporalAccessor.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_repeatable_2
             //@ check x != y;
                 ^
-Completed proof of TestTemporalAccessor.wrong_repeatable(java.time.temporal.TemporalAccessor,java.time.temporal.TemporalField) with prover !!!! - with warnings
+Completed proof of TestTemporalAccessor.wrong_repeatable_2(java.time.temporal.TemporalAccessor,java.time.temporal.TemporalField) with prover !!!! - with warnings
 Starting proof of TestTemporalAccessor.wrong_repeatableGet(java.time.temporal.TemporalAccessor,java.time.temporal.TemporalField) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-TemporalAccessor/TestTemporalAccessor.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_repeatableGet
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-TemporalAccessor/TestTemporalAccessor.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_repeatableGet
             //@ check x != y;
                 ^
 Completed proof of TestTemporalAccessor.wrong_repeatableGet(java.time.temporal.TemporalAccessor,java.time.temporal.TemporalField) with prover !!!! - with warnings

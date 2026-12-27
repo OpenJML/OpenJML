@@ -2,22 +2,30 @@ Proving methods in TestDuplicateFormatFlagsException
 Starting proof of TestDuplicateFormatFlagsException.construct_String() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestDuplicateFormatFlagsException.construct_String() with prover !!!! - no warnings
-Starting proof of TestDuplicateFormatFlagsException.wrong_construct_String() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-DuplicateFormatFlagsException/TestDuplicateFormatFlagsException.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Starting proof of TestDuplicateFormatFlagsException.wrong_construct_String_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-DuplicateFormatFlagsException/TestDuplicateFormatFlagsException.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_1
         //@ check e0.getFlags() != "f";
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-DuplicateFormatFlagsException/TestDuplicateFormatFlagsException.java:31: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == null;
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-DuplicateFormatFlagsException/TestDuplicateFormatFlagsException.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestDuplicateFormatFlagsException.wrong_construct_String_1() with prover !!!! - with warnings
+Starting proof of TestDuplicateFormatFlagsException.wrong_construct_String_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-DuplicateFormatFlagsException/TestDuplicateFormatFlagsException.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_2
+        //@ check msg2 == null;
+            ^
+Completed proof of TestDuplicateFormatFlagsException.wrong_construct_String_2() with prover !!!! - with warnings
+Starting proof of TestDuplicateFormatFlagsException.wrong_construct_String_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-DuplicateFormatFlagsException/TestDuplicateFormatFlagsException.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_3
         //@ check e0.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-DuplicateFormatFlagsException/TestDuplicateFormatFlagsException.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestDuplicateFormatFlagsException.wrong_construct_String_3() with prover !!!! - with warnings
+Starting proof of TestDuplicateFormatFlagsException.wrong_construct_String_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-DuplicateFormatFlagsException/TestDuplicateFormatFlagsException.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_4
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-DuplicateFormatFlagsException/TestDuplicateFormatFlagsException.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestDuplicateFormatFlagsException.wrong_construct_String_4() with prover !!!! - with warnings
+Starting proof of TestDuplicateFormatFlagsException.wrong_construct_String_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-DuplicateFormatFlagsException/TestDuplicateFormatFlagsException.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_5
         //@ check !thrown;
             ^
-Completed proof of TestDuplicateFormatFlagsException.wrong_construct_String() with prover !!!! - with warnings
+Completed proof of TestDuplicateFormatFlagsException.wrong_construct_String_5() with prover !!!! - with warnings
 Completed proving methods in TestDuplicateFormatFlagsException
 5 verification failures

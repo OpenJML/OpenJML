@@ -14,64 +14,90 @@ Completed proof of TestLongSummaryStatistics.combine() with prover !!!! - no war
 Starting proof of TestLongSummaryStatistics.badArguments() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestLongSummaryStatistics.badArguments() with prover !!!! - no warnings
-Starting proof of TestLongSummaryStatistics.wrong_empty() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+Starting proof of TestLongSummaryStatistics.wrong_empty_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_1
         //@ check s.getCount() != 0;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+Completed proof of TestLongSummaryStatistics.wrong_empty_1() with prover !!!! - with warnings
+Starting proof of TestLongSummaryStatistics.wrong_empty_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_2
         //@ check s.getSum() != 0;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+Completed proof of TestLongSummaryStatistics.wrong_empty_2() with prover !!!! - with warnings
+Starting proof of TestLongSummaryStatistics.wrong_empty_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_3
         //@ check s.getMin() != Long.MAX_VALUE;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+Completed proof of TestLongSummaryStatistics.wrong_empty_3() with prover !!!! - with warnings
+Starting proof of TestLongSummaryStatistics.wrong_empty_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_4
         //@ check s.getMax() != Long.MIN_VALUE;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+Completed proof of TestLongSummaryStatistics.wrong_empty_4() with prover !!!! - with warnings
+Starting proof of TestLongSummaryStatistics.wrong_empty_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_5
         //@ check s.getAverage() != 0.0;
             ^
-Completed proof of TestLongSummaryStatistics.wrong_empty() with prover !!!! - with warnings
-Starting proof of TestLongSummaryStatistics.wrong_accumulate() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_accumulate
-        //@ check s.getMax() != 10;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_accumulate
-        //@ check s.getMin() != -2;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_accumulate
-        //@ check s.getSum() != 11;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_accumulate
+Completed proof of TestLongSummaryStatistics.wrong_empty_5() with prover !!!! - with warnings
+Starting proof of TestLongSummaryStatistics.wrong_accumulate_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_accumulate_1
         //@ check s.getCount() != 3;
             ^
-Completed proof of TestLongSummaryStatistics.wrong_accumulate() with prover !!!! - with warnings
-Starting proof of TestLongSummaryStatistics.wrong_withValues() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_withValues
+Completed proof of TestLongSummaryStatistics.wrong_accumulate_1() with prover !!!! - with warnings
+Starting proof of TestLongSummaryStatistics.wrong_accumulate_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_accumulate_2
+        //@ check s.getSum() != 11;
+            ^
+Completed proof of TestLongSummaryStatistics.wrong_accumulate_2() with prover !!!! - with warnings
+Starting proof of TestLongSummaryStatistics.wrong_accumulate_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:133: verify: The prover cannot establish an assertion (Assert) in method wrong_accumulate_3
+        //@ check s.getMin() != -2;
+            ^
+Completed proof of TestLongSummaryStatistics.wrong_accumulate_3() with prover !!!! - with warnings
+Starting proof of TestLongSummaryStatistics.wrong_accumulate_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_accumulate_4
+        //@ check s.getMax() != 10;
+            ^
+Completed proof of TestLongSummaryStatistics.wrong_accumulate_4() with prover !!!! - with warnings
+Starting proof of TestLongSummaryStatistics.wrong_withValues_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_withValues_1
         //@ check s.getCount() != 4;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_withValues
+Completed proof of TestLongSummaryStatistics.wrong_withValues_1() with prover !!!! - with warnings
+Starting proof of TestLongSummaryStatistics.wrong_withValues_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_withValues_2
         //@ check s.getSum() != 20;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_withValues
+Completed proof of TestLongSummaryStatistics.wrong_withValues_2() with prover !!!! - with warnings
+Starting proof of TestLongSummaryStatistics.wrong_withValues_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:156: verify: The prover cannot establish an assertion (Assert) in method wrong_withValues_3
         //@ check !(s.getMin() == 1 && s.getMax() == 9);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_withValues
+Completed proof of TestLongSummaryStatistics.wrong_withValues_3() with prover !!!! - with warnings
+Starting proof of TestLongSummaryStatistics.wrong_withValues_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:161: verify: The prover cannot establish an assertion (Assert) in method wrong_withValues_4
         //@ check !(z.getCount() == 0 && z.getSum() == 0);
             ^
-Completed proof of TestLongSummaryStatistics.wrong_withValues() with prover !!!! - with warnings
-Starting proof of TestLongSummaryStatistics.wrong_combine() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_combine
+Completed proof of TestLongSummaryStatistics.wrong_withValues_4() with prover !!!! - with warnings
+Starting proof of TestLongSummaryStatistics.wrong_combine_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:171: verify: The prover cannot establish an assertion (Assert) in method wrong_combine_1
         //@ check a.getCount() != 3;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_combine
+Completed proof of TestLongSummaryStatistics.wrong_combine_1() with prover !!!! - with warnings
+Starting proof of TestLongSummaryStatistics.wrong_combine_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:181: verify: The prover cannot establish an assertion (Assert) in method wrong_combine_2
         //@ check a.getSum() != 8;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_combine
+Completed proof of TestLongSummaryStatistics.wrong_combine_2() with prover !!!! - with warnings
+Starting proof of TestLongSummaryStatistics.wrong_combine_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:191: verify: The prover cannot establish an assertion (Assert) in method wrong_combine_3
         //@ check !(a.getMin() == 1 && a.getMax() == 5);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:113: verify: The prover cannot establish an assertion (Assert) in method wrong_combine
+Completed proof of TestLongSummaryStatistics.wrong_combine_3() with prover !!!! - with warnings
+Starting proof of TestLongSummaryStatistics.wrong_combine_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LongSummaryStatistics/TestLongSummaryStatistics.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_combine_4
         //@ check b.getCount() != 2;
             ^
-Completed proof of TestLongSummaryStatistics.wrong_combine() with prover !!!! - with warnings
+Completed proof of TestLongSummaryStatistics.wrong_combine_4() with prover !!!! - with warnings
 Completed proving methods in TestLongSummaryStatistics
 17 verification failures
