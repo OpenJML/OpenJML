@@ -11,7 +11,6 @@ Starting proof of java.lang.Short.compareUnsigned(short,short) with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.lang.Short.compareUnsigned(short,short) with prover !!!! - no warnings
 Starting proof of java.lang.Short.reverseBytes(short) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.lang.Short.reverseBytes(short) with prover !!!! - no warnings
 Completed proving methods in java.lang.Short

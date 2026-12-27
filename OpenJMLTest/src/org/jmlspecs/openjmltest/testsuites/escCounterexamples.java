@@ -106,7 +106,7 @@ public class escCounterexamples extends EscBase {
                 """
                 package tt;
                 public class TestJava {
-                  public int j; static public int sj; static public TestJava t;
+                  public int j; static public int sj; static public /*@ nullable */ TestJava t;
                   public TestJava(int i) {}
                 
                   //@ requires t != null;
@@ -138,7 +138,7 @@ public class escCounterexamples extends EscBase {
                 """
                 package tt;
                 public class TestJava {
-                  public int j; static public int sj; static public TestJava t;
+                  public int j; static public int sj; static public /*@ nullable */ TestJava t;
                   public TestJava(int i) {}
                   //@ requires j == 0;
                   public void m1(int j) {

@@ -6,7 +6,6 @@ import java.util.*;
 import org.jmlspecs.openjml.JmlTree.*;
 import org.jmlspecs.openjml.visitors.JmlTreeScanner;
 import org.jmlspecs.openjml.JmlSpecs;
-import org.jmlspecs.openjml.Utils;
 import org.jmlspecs.openjml.ext.SetStatement;
 import org.jmlspecs.openjml.ext.StatementExprExtensions;
 
@@ -15,7 +14,6 @@ import com.sun.tools.javac.code.Symbol.*;
 import com.sun.tools.javac.code.Type;
 import com.sun.tools.javac.code.Type.MethodType;
 import com.sun.tools.javac.code.TypeTag;
-import com.sun.tools.javac.code.Types;
 import com.sun.tools.javac.comp.JmlAttr;
 import com.sun.tools.javac.tree.JCTree;
 import com.sun.tools.javac.tree.TreeInfo;
@@ -29,7 +27,6 @@ class ClassCollector extends JmlTreeScanner {
     public static /*@ non_null pure */ ClassCollector collect(/*@ non_null */JmlClassDecl cd, /*@ nullable */JmlMethodDecl md, Context context) {
         ClassCollector collector = new ClassCollector();
         collector.context = context;
-        collector.useBV = false;
         collector.doMethods = false;
         collector.scan(cd);
         if (md != null) {
@@ -42,8 +39,6 @@ class ClassCollector extends JmlTreeScanner {
     
     Context context;
     boolean doMethods;
-    boolean useBV = false;
-    Map<VarSymbol, JCExpression> formals = new HashMap<>();
     
     // Insertion order, so that per-class axioms come out in the same order in every run (#1238)
     public final Set<ClassSymbol> classes = new LinkedHashSet<ClassSymbol>();
@@ -114,74 +109,6 @@ class ClassCollector extends JmlTreeScanner {
         super.visitIdent(tree);
     }
     
-    public boolean isLiteralRec(JCExpression e) {
-        if (e instanceof JCLiteral) return true;
-        if (e instanceof JCUnary p) return isLiteralRec(p.arg);
-        if (e instanceof JCParens p) return isLiteralRec(p.expr);
-        if (e instanceof JCTypeCast cast) return isLiteralRec(cast.expr);
-        if (e instanceof JCIdent id) {
-            var ex = formals.get(id.sym);
-            //if (ex != null) System.out.println("LOOKUP " + id + " " + ex);
-            if (ex != null) return isLiteralRec(ex);
-        }
-        return false;
-    }
-
-
-    
-    @Override
-    public void visitBinary(JCTree.JCBinary tree) {
-        JCTree.Tag op = tree.getTag();
-        boolean was = useBV;
-        // FIXME - the tree may not always be typed, but this is likely not the correct behavior
-        if (tree.type != null && tree.type.getTag() != TypeTag.BOOLEAN && !com.sun.tools.javac.code.JmlTypes.instance(context).isJmlType(tree.lhs.type)) {
-            if (op == JCTree.Tag.BITAND || op == JCTree.Tag.BITAND_ASG) {
-                if (!useBV && tree.rhs instanceof JCLiteral) {
-                    Object o = ((JCLiteral)tree.rhs).getValue();
-                    if (o instanceof Number) {
-                        long v = ((Number)o).longValue();
-                        if (v > 0 && Long.bitCount(v+1) == 1) {
-                            // OK
-                        } else {
-                            useBV = true;
-                        }
-                    } else {
-                        useBV = true;
-                    }
-                } else {
-                    useBV = true;
-                }
-            } else if (op == JCTree.Tag.BITOR || op == JCTree.Tag.BITOR_ASG || op == JCTree.Tag.BITXOR || op == JCTree.Tag.BITXOR_ASG) {
-                useBV = true;
-            }
-        }
-        if (op == JCTree.Tag.SL || op == JCTree.Tag.SL_ASG || op == JCTree.Tag.SR || op == JCTree.Tag.SR_ASG || op == JCTree.Tag.USR || op == JCTree.Tag.USR_ASG    ) {
-            if (!isLiteralRec(tree.rhs)) {
-                //Utils.instance(context).warning(tree, "jml.message", "Using BV " + tree);
-                useBV = true;
-            }
-        }
-        if (!was && useBV && Utils.debug("bv")) { Utils.debugOut().println("Using bit-vector because of " + tree); }
-        super.visitBinary(tree);
-    }
-    
-    @Override
-    public void visitAssignop(JCTree.JCAssignOp tree) {
-        JCTree.Tag op = tree.getTag();
-        if (useBV) {
-            // skip
-        } else if (op == JCTree.Tag.BITAND_ASG ||  op == JCTree.Tag.BITOR_ASG  || op == JCTree.Tag.BITXOR_ASG) {  
-            if (tree.type.getTag() != TypeTag.BOOLEAN && Types.instance(context).unboxedTypeOrType(tree.type).getTag() != TypeTag.BOOLEAN) {
-                useBV = true;
-                if (Utils.debug("bv")) Utils.debugOut().println("Using bit-vector because of " + tree);
-            }
-        } else if (op == JCTree.Tag.SL_ASG || op == JCTree.Tag.SR_ASG || op == JCTree.Tag.USR_ASG    ) {
-            useBV = true;
-            if (Utils.debug("bv")) { Utils.debugOut().println("Using bit-vector because of " + tree); }
-        }
-        super.visitAssignop(tree);
-    }
-    
     @Override
     public void visitLiteral(JCLiteral tree) {
         save(tree.type);
@@ -196,18 +123,15 @@ class ClassCollector extends JmlTreeScanner {
     
     @Override
     public void visitJmlStatementExpr(JmlStatementExpr tree) {
-        boolean was = useBV;
         if (tree.clauseType == StatementExprExtensions.useClause) {
             // skip
         } else {
             super.visitJmlStatementExpr(tree);
         }
-        if (!was && useBV && Utils.debug("bv")) { Utils.debugOut().println("Using bit-vector because of " + tree);  }
     }
     
     @Override
     public void visitJmlStatement(JmlStatement tree) {
-        boolean was = useBV;
         if (tree.clauseType == SetStatement.setClause) {
             if (tree.statement instanceof JCTree.JCExpressionStatement exec) {
                 JCExpression expr = exec.expr;
@@ -220,14 +144,6 @@ class ClassCollector extends JmlTreeScanner {
             }
         }
         super.visitJmlStatement(tree);
-        if (!was && useBV && Utils.debug("bv")) { Utils.debugOut().println("Using bit-vector because of " + tree);  }
-    }
-    
-    @Override
-    public void visitJmlMethodClauseExpr(JmlMethodClauseExpr tree) {
-        boolean was = useBV;
-        super.visitJmlMethodClauseExpr(tree);
-        if (!was && useBV && Utils.debug("bv")) { Utils.debugOut().println("Using bit-vector because of " + tree); }
     }
     
     @Override
@@ -243,7 +159,6 @@ class ClassCollector extends JmlTreeScanner {
         save(tree.type);
 
         super.visitApply(tree);
-        var jmltypes = com.sun.tools.javac.code.JmlTypes.instance(context);
 
         Symbol sym = (tree.meth instanceof JCIdent) ? ((JCIdent)tree.meth).sym
                 : (tree.meth instanceof JCFieldAccess) ? ((JCFieldAccess)tree.meth).sym : null;
@@ -251,19 +166,7 @@ class ClassCollector extends JmlTreeScanner {
         if (sym instanceof Symbol.MethodSymbol msym) {
             if (methodsVisited.add(msym)) {
                 mspecs = JmlSpecs.instance(context).getAttrSpecs(msym);
-                if (mspecs != null)  {
-                    if (mspecs.specDecl != null && !msym.isVarArgs()) {
-                        int i = 0;
-                        for (JCExpression arg: tree.args) {
-                            var p = mspecs.specDecl.params.get(i);
-                            boolean save = (arg instanceof JCLiteral && jmltypes.isSameType(arg.type, p.type));
-                            formals.put(p.sym, save ? arg : null);
-                            //System.out.println("PUTTING " + save + " " + p.sym + " " + arg + " " + tree);
-                            i++;
-                        }
-                    }
-                    scan(mspecs.cases);
-                }
+                if (mspecs != null) scan(mspecs.cases);
             }
         }
     }

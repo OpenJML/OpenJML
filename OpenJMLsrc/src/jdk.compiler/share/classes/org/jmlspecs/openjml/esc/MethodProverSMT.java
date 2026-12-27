@@ -445,21 +445,12 @@ public class MethodProverSMT {
 
             // convert the basic block form to SMT
             try {
-                var escbv = JmlOption.ESC_BV.value(context);
                 try {
-                    if (utils.progress() && methodDecl.usedBitVectors && !"true".equals(escbv)) {
-                    	utils.note("Using bit-vector arithmetic");
-                    }
                     smttrans.useStrings = methodDecl.usedSmtStrings && !methodDecl.usedBitVectors;
                     script = smttrans.convert(program,smt,methodDecl.usedBitVectors);
                 } catch (SMTTranslator.JmlBVException e) {
-                    if ("false".equals(escbv)) {
-                        return factory.makeProverResult(methodDecl,proverToUse,IProverResult.ERROR,new Date());
-                    }
-                    if (!utils.testingMode && utils.progress()) {
-                    	utils.note(false, "Switching to bit-vector arithmetic");
-                    }
-                    script = new SMTTranslator(context, methodDecl.sym.toString(), smt.smtConfig).convert(program,smt,true);
+                    // a bit-vector operation under --esc-bv=false, or one --esc-bv=mixed did not classify: error reported
+                    return factory.makeProverResult(methodDecl,proverToUse,IProverResult.ERROR,new Date());
                 }
                 if (printSMT) {
                     try {
@@ -1353,7 +1344,7 @@ public class MethodProverSMT {
                         	utils.verify(assertStat.sourcefile,pos,"esc.assertion.invalid",label,associatedLocation,utils.methodName(info.decl.sym),extra); //$NON-NLS-1$
                             loc = utils.locationString(pos,assertStat.sourcefile);
                             tracer.appendln(loc + " Invalid assertion (" + label + ")");
-                            if (label == Label.UNDEFINED_PRECONDITION || label == Label.UNDEFINED_NULL_PRECONDITION || label == Label.NULL_ARGUMENT) {
+                            if (label == Label.UNDEFINED_PRECONDITION || label == Label.NULL_ARGUMENT) {
                                 try {
                                     String s = jmlesc.assertionAdder.callStacks.get(((JCIdent)assertStat.expression).sym);
                                     if (s != null) utils.note(s);
@@ -1392,7 +1383,7 @@ public class MethodProverSMT {
                             }
                         }
 
-                        if (label == Label.PRECONDITION || label == Label.UNDEFINED_PRECONDITION || label == Label.UNDEFINED_NULL_PRECONDITION) {
+                        if (label == Label.PRECONDITION || label == Label.UNDEFINED_PRECONDITION) {
                             //BiMap<JCTree,JCTree> bimap = jmlesc.assertionAdder.exprBiMap;
                             //for (int pdetail=1; pdetail <= jmlesc.assertionAdder.preconditionDetail; pdetail++) 
                             {
@@ -1712,7 +1703,7 @@ public class MethodProverSMT {
                     if (optional != null) {
                         if (optional instanceof JCTree.JCLiteral) extra = ": " + ((JCTree.JCLiteral)optional).getValue().toString(); //$NON-NLS-1$
                     }
-                    if (assertStat.description != null && label != Label.PRECONDITION && label != Label.UNDEFINED_PRECONDITION && label != Label.UNDEFINED_NULL_PRECONDITION) {
+                    if (assertStat.description != null && label != Label.PRECONDITION && label != Label.UNDEFINED_PRECONDITION) {
                         extra = ": " + assertStat.description;
                     }
                     
@@ -1761,7 +1752,7 @@ public class MethodProverSMT {
                         }
                     }
 
-                    if (label == Label.PRECONDITION || label == Label.UNDEFINED_PRECONDITION || label == Label.UNDEFINED_NULL_PRECONDITION) {
+                    if (label == Label.PRECONDITION || label == Label.UNDEFINED_PRECONDITION) {
                         //BiMap<JCTree,JCTree> bimap = jmlesc.assertionAdder.exprBiMap;
                         //for (int pdetail=1; pdetail <= jmlesc.assertionAdder.preconditionDetail; pdetail++) 
                         {

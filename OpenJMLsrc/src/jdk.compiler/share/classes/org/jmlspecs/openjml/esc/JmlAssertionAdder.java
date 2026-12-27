@@ -1063,12 +1063,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			isAllocSym.flags_field |= Utils.JMLINSTANCE;
 		}
 
-		// Collect all classes that are mentioned in the method, plus some other information
+		// Collect all classes that are mentioned in the method
 		ClassCollector collector = ClassCollector.collect(pclassDecl, pmethodDecl, context);
 
 		{
 			String bv = JmlOption.ESC_BV.value(context);
-			useBV = !rac && ((collector.useBV && "auto".equals(bv)) || "true".equals(bv));
+			useBV = !rac && "true".equals(bv);
 			pmethodDecl.usedBitVectors = useBV;
 			useSmtStrings = esc && !useBV && JmlOption.useSmtStrings(context);
 			pmethodDecl.usedSmtStrings = useSmtStrings;
@@ -2744,7 +2744,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			treeutils.copyEndPosition(st, translatedExpr); // Note that the position of the expression may be that of
 															// the associatedPos, not of the original assert, if there
 															// even is one
-			if ((label == Label.UNDEFINED_PRECONDITION || label == Label.UNDEFINED_NULL_PRECONDITION)
+			if ((label == Label.UNDEFINED_PRECONDITION)
 					&& callStack.size() > 1) {
 				String cat = String.join("\n", callStack);
 				cat = "Call stack\n" + cat + "\n";
@@ -6640,7 +6640,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             currentEnv.currentReceiver = savedThis;
             if (!isPure || isConstructor)
                 addInvariants(methodDecl, owner.type, receiver, currentStatements, true, methodDecl.sym,
-                        false, true, false, Label.INVARIANT_EXIT);
+                        false, true, false, isClinit(methodDecl) ? Label.STATIC_INVARIANT : Label.INVARIANT_EXIT); // as RAC (#1399)
             addConstraintInitiallyChecks(methodDecl, owner, receiver, currentStatements, true,
                     methodDecl.sym.isConstructor(), false, isHelper(methodDecl.sym), true, false, null);
             var bl = popBlock(methodDecl);
@@ -7493,16 +7493,26 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	/** For ESC and inference, a synthetic static initialization method of class cd (#1152): its body is the static
 	 *  field initializers and static blocks in textual order, and its specification is the class's static_initializer
-	 *  clause. Returns null if the class has nothing to check: no static block, no static_initializer clause, and no
-	 *  static initializer other than a literal constant. */
+	 *  clause. Returns null if the class has nothing to check: no static block, no static_initializer clause, no
+	 *  static invariant, no non-null static field without an initializer, and no static initializer other than a
+	 *  literal constant. */
 	protected JmlMethodDecl makeClinit(JmlClassDecl cd) {
 		if (cd.sym == null || cd.sym.isEnum()) return null; // FIXME - enum constants are initialized by constructor calls
 		JmlSpecs.TypeSpecs tspecs = specs.getAttrSpecs(cd.sym);
 		JmlTypeClauseInitializer tci = tspecs == null ? null : tspecs.staticInitializerSpec;
 		boolean hasSpec = tci != null && tci.specs != null && !tci.specs.cases.isEmpty();
 		boolean needed = hasSpec;
+		if (tspecs != null) {
+			for (JmlTypeClause t : tspecs.clauses) {
+				if (t.clauseType == invariantClause && utils.isJMLStatic(t.modifiers, cd.sym)) needed = true; // #1399
+			}
+		}
 		ListBuffer<JCStatement> stats = new ListBuffer<>();
 		for (JCTree t : cd.defs) {
+			if (t instanceof JmlVariableDecl vd && vd.sym != null && vd.init == null && utils.isJMLStatic(vd.sym)
+					&& !isModel(vd.sym) && !utils.isJavaOrJmlPrimitiveType(vd.sym.type) && specs.isNonNull(vd.sym, vd)) {
+				needed = true; // its value is null (#1399)
+			}
 			if (t instanceof JmlVariableDecl vd && vd.sym != null && vd.init != null && utils.isJMLStatic(vd.sym)
 					&& !isModel(vd.sym)) {
 				if (!(vd.init instanceof JCLiteral && vd.sym.getConstValue() != null)) needed = true;
@@ -7575,7 +7585,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (rac && racUntranslatedGhost(vd.sym)) continue; // its value is only the default (#1203)
 			if (isFinal(vd.sym) && (vd.init != null || assigned.contains(vd.sym))) continue;
 			JCExpression field = convertJML(treeutils.makeIdent(vd.pos, vd.sym));
-			addAssumeEqual(vd.pos(), Label.IMPLICIT_ASSUME, field, treeutils.makeZeroEquivalentLit(vd, vd.type));
+			// translated: for a JML type the default is a call such as \seq.empty(), whose specs give its value (#1399)
+			addAssumeEqual(vd.pos(), Label.IMPLICIT_ASSUME, field, convertJML(treeutils.makeZeroEquivalentLit(vd, vd.type)));
 		}
 	}
 
@@ -7589,7 +7600,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (isModel(vd.sym) || utils.isJavaOrJmlPrimitiveType(vd.sym.type) || !specs.isNonNull(vd.sym)) continue;
 			if (rac && racUntranslatedGhost(vd.sym)) continue; // its value is only the default (#1203)
 			JCExpression field = treeutils.makeIdent(vd.pos, vd.sym);
-			addAssert(vd.sourcefile, vd, Label.NULL_FIELD, convertJML(treeutils.makeNotNull(vd.pos, field)), null, null);
+			addAssert(vd.sourcefile, vd, Label.STATIC_INIT, convertJML(treeutils.makeNotNull(vd.pos, field)), null, null); // as RAC (#1399)
 		}
 		addSpecInitializerChecks(true);
 	}
@@ -8245,6 +8256,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JCTree.JCMemberReference mref = M.Reference(that.mode, that.name, expr, that.typeargs);
 		mref.type = that.type;
 		mref.sym = that.sym;
+		// LambdaToMethod (RAC) needs the attribution results too (#1402)
+		mref.target = that.target;
+		mref.kind = that.kind;
+		mref.varargsElement = that.varargsElement;
+		mref.refPolyKind = that.refPolyKind;
+		mref.ownerAccessible = that.ownerAccessible;
+		mref.referentType = that.referentType;
+		mref.setOverloadKind(that.getOverloadKind());
+		mref.pos = that.pos;
 		result = eresult = mref;
 	}
 
@@ -8299,7 +8319,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    currentEnv = currentEnv.pushEnvCopy();
 	    try {
 	        if (!splitExpressions) {
-                notImplemented(that,  "Switch expression in a quantified expression");
+                throw new JmlNotImplementedException(that, "a switch expression in a quantified expression"); // #1398
 	        } else {
 	            var d = newTempDecl(that, uniqueTempString("switchResult_"), that.type);
 	            addStat(d);
@@ -8736,37 +8756,45 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            boolean hasNull = _case.getLabels().stream()
 	                    .anyMatch(l -> TreeInfo.isNullCaseLabel(l));
 
-	            pushBlock();
-	            if (((JCTree)pos instanceof JCSwitch sw && sw.patternSwitch)
-	                    || ((JCTree)pos instanceof JCSwitchExpression swexpr && swexpr.patternSwitch)
-	                    || _case.labels.stream().anyMatch(l -> l instanceof JCPatternCaseLabel)) {
-	                // A case reached by falling through does not imply that the earlier cases did not match
-	                if (esc && splitExpressions && (isArrow || caseIndex == 0 || !cases.get(caseIndex-1).completesNormally)) {
-	                    assumeEarlierCasesNotMatched(cases.subList(0, caseIndex), selector);
-	                }
-	                translatePatternLabels(_case, selector);
+	            // Popped even when the case's translation throws, so that the error is not masked by a block mismatch (#1398)
+	            ListBuffer<JCStatement> outerStatements = pushBlock();
+	            JCBlock bl;
+	            try {
+	                if (((JCTree)pos instanceof JCSwitch sw && sw.patternSwitch)
+	                        || ((JCTree)pos instanceof JCSwitchExpression swexpr && swexpr.patternSwitch)
+	                        || _case.labels.stream().anyMatch(l -> l instanceof JCPatternCaseLabel)) {
+	                    // A case reached by falling through does not imply that the earlier cases did not match
+	                    if (esc && splitExpressions && (isArrow || caseIndex == 0 || !cases.get(caseIndex-1).completesNormally)) {
+	                        assumeEarlierCasesNotMatched(cases.subList(0, caseIndex), selector);
+	                    }
+	                    translatePatternLabels(_case, selector);
 //                    if (!rac) {
 //                        addAssume(pos, Label.IMPLICIT_ASSUME, treeutils.makeBinary(p, JCTree.Tag.LE, caseIndexID, treeutils.makeIntLiteral(p, caseIndex)));
 //                    }
-	            }
-	            if ((esc || infer) && caseIndex > 0 && topHeapCount > initialHeapCount) {
-	                var prev = cases.get(caseIndex-1);
-	                if (prev.caseKind == JCCase.STATEMENT && prev.completesNormally) {
-	                    // Control may fall through from the previous case, in a heap made since the switch began (#1384)
-	                    linkJoin(_case, joinPredecessors(initialHeapState, initialHeapCount, topHeapCount));
 	                }
+	                if ((esc || infer) && caseIndex > 0 && topHeapCount > initialHeapCount) {
+	                    var prev = cases.get(caseIndex-1);
+	                    if (prev.caseKind == JCCase.STATEMENT && prev.completesNormally) {
+	                        // Control may fall through from the previous case, in a heap made since the switch began (#1384)
+	                        linkJoin(_case, joinPredecessors(initialHeapState, initialHeapCount, topHeapCount));
+	                    }
+	                }
+	                boolean prevArrow = currentEnv.inArrowCase;
+	                currentEnv.inArrowCase = isArrow;
+	                try {
+	                    addFeasibilityCheck(_case, currentStatements, Strings.feas_switch, "after case condition");
+	                    convert(_case.stats); // This might change 'continuation'
+	                } finally {
+	                    currentEnv.inArrowCase = prevArrow;
+	                }
+	                if (!rac && isArrow && continuation == Continuation.CONTINUE && !((JCTree)pos instanceof JCSwitchExpression)) {
+	                    // The case becomes a statement case: it must not fall through into the next (#1384).
+	                    // (A switch expression's arrow cases end in a yield, which adds a break)
+	                    addStat(M.at(_case).Break(null));
+	                }
+	            } finally {
+	                bl = popBlock(_case, outerStatements);
 	            }
-	            boolean prevArrow = currentEnv.inArrowCase;
-	            currentEnv.inArrowCase = isArrow;
-	            addFeasibilityCheck(_case, currentStatements, Strings.feas_switch, "after case condition");
-	            convert(_case.stats); // This might change 'continuation'
-                currentEnv.inArrowCase = prevArrow;
-	            if (!rac && isArrow && continuation == Continuation.CONTINUE && !((JCTree)pos instanceof JCSwitchExpression)) {
-	                // The case becomes a statement case: it must not fall through into the next (#1384).
-	                // (A switch expression's arrow cases end in a yield, which adds a break)
-	                addStat(M.at(_case).Break(null));
-	            }
-	            JCBlock bl = popBlock(_case);
 //                System.out.println("CASE " + isArrow + " " + _case.completesNormally + " " + bl);
 	            // Have to be careful about blocks:
 	            // If the case statements are not a block, we cannot convert them into a block because
@@ -16049,6 +16077,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		// other problems, what about for MemberReferences?
 //	    if (true) {
 	        //System.out.println("AIC " + annotatedNewtype + " " + expr.type + " " + types.isSameType(annotatedNewtype, expr.type) + " " + expr);
+	        if (annotatedNewtype == null || expr.type == null) {
+	            // A translation step lost attribution, e.g. a tree copy (#1398)
+	            String msg = "No type for " + (annotatedNewtype == null ? "the target of an implicit conversion of " : "") + expr;
+	            utils.error(pos, "jml.internal", msg);
+	            throw new RuntimeException(msg);
+	        }
 	        if (esc && !translatingJML) checkElementNullity(pos, nullityType, expr);
 	        if (types.isSameType(annotatedNewtype, expr.type)) return expr;
 	        return addConversion(pos, annotatedNewtype, expr, false, esc || splitExpressions); // FIXME -- need to add in RAC checks as expressions

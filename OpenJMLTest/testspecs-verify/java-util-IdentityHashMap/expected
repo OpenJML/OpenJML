@@ -12,7 +12,6 @@ Starting proof of java.util.IdentityHashMap.init(int) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of java.util.IdentityHashMap.init(int) with prover !!!! - no warnings
 Starting proof of java.util.IdentityHashMap.hash(Object,int) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.util.IdentityHashMap.hash(Object,int) with prover !!!! - no warnings
 Starting proof of java.util.IdentityHashMap.nextKeyIndex(int,int) with prover !!!!

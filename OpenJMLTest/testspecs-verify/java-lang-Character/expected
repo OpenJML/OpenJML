@@ -47,7 +47,6 @@ Starting proof of java.lang.Character.compare(char,char) with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.lang.Character.compare(char,char) with prover !!!! - no warnings
 Starting proof of java.lang.Character.reverseBytes(char) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - at return statement : OK
 Completed proof of java.lang.Character.reverseBytes(char) with prover !!!! - no warnings
 Completed proving methods in java.lang.Character

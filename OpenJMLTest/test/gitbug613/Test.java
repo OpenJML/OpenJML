@@ -1,7 +1,7 @@
 //@ non_null_by_default
 public class Test {
 	
-	private static int zz;
+	private static int zz = 1;
 	//@ private static invariant zz == 1;
 	private int aa;
 	//@ private invariant aa == 3;
@@ -39,7 +39,7 @@ class TestP {
 
  class Test2 {
 	
-	private static int zz;
+	private static int zz = 1;
 	//@ private static invariant zz == 1;
 	private int aa;
 	//@ private invariant aa == 3;

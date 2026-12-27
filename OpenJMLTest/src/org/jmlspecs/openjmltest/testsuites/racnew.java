@@ -4313,4 +4313,101 @@ public class racnew extends RacBase {
                 ,"/RET.java:5: verify: Associated declaration: /RET.java:3:"
                 );
     }
+
+    // RAC reports a non_null loop variable over an array whose elements may be null (#1399)
+    @Test
+    public void gitbug1399_NullElement() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  public static void main(String... args) {
+                    /*@ nullable */ Object[] b = new Object[2];
+                    for (/*@ non_null */ Object o : b) { }
+                    System.out.println("END");
+                  }
+                }
+                """
+                ,"/tt/TestJava.java:5: warning: o is non_null but the type of b allows null array elements",33
+                ,"/tt/TestJava.java:5: JML array elements may be null where non-null elements are required"
+                ,"END"
+                );
+    }
+
+    // With --rac-java-checks, RAC reports a negative array size in a JML expression (#1399)
+    @Test
+    public void gitbug1399_UndefinedNegativeSize() {
+        addOptions("--rac-java-checks");
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                public class TestJava {
+                  public static void main(String... args) {
+                    m(-1);
+                    System.out.println("END");
+                  }
+                  //@ requires (new int[k]).length >= 0;
+                  public static void m(int k) { }
+                }
+                """
+                ,"/tt/TestJava.java:7: JML expression is undefined because of a negative array size"
+                ,"JML undefined precondition - exception thrown"
+                ,"java.lang.NegativeArraySizeException: -1"
+                ,"\tat tt.TestJava.main(TestJava.java:7)"
+                ,"/tt/TestJava.java:4: JML precondition is false"
+                ,"/tt/TestJava.java:8: Associated declaration: /tt/TestJava.java:4:"
+                ,"/tt/TestJava.java:7: JML expression is undefined because of a negative array size"
+                ,"Runtime exception while evaluating preconditions - preconditions are undefined in JML"
+                ,"java.lang.NegativeArraySizeException: -1"
+                ,"\tat tt.TestJava.m(TestJava.java:7)"
+                ,"\tat tt.TestJava.main(TestJava.java:4)"
+                ,"END"
+                );
+    }
+
+    // RAC compiles method references of each kind, and checks the referenced method's specs (#1402)
+    @Test
+    public void gitbug1402() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                import java.util.function.*;
+                public class TestJava {
+                  //@ requires i >= 0;
+                  public static int id(int i) { return i; }
+                  public int k = 5;
+                  public int add(int i) { return i + k; }
+                  public static void main(String... args) {
+                    IntUnaryOperator f = TestJava::id;
+                    System.out.println(f.applyAsInt(1));
+                    Function<Integer,Integer> g = TestJava::id;
+                    System.out.println(g.apply(2));
+                    TestJava t = new TestJava();
+                    IntUnaryOperator h = t::add;
+                    System.out.println(h.applyAsInt(3));
+                    Supplier<TestJava> s = TestJava::new;
+                    System.out.println(s.get().k);
+                    Function<String,Integer> len = String::length;
+                    System.out.println(len.apply("abcd"));
+                    IntFunction<int[]> a = int[]::new;
+                    System.out.println(a.apply(6).length);
+                    Function<String,String> fmt = String::format;
+                    System.out.println(fmt.apply("x"));
+                    System.out.println(f.applyAsInt(-1));
+                    System.out.println("END");
+                  }
+                }
+                """
+                ,"1"
+                ,"2"
+                ,"8"
+                ,"5"
+                ,"4"
+                ,"6"
+                ,"x"
+                ,"/tt/TestJava.java:4: JML precondition is false"
+                ,"-1"
+                ,"END"
+                );
+    }
 }

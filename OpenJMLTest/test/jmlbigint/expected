@@ -80,7 +80,6 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Tbigint.bit(\bigint,\bigint) with prover !!!! - no warnings
 Starting proof of Tbigint.bitesc(int,int) with prover !!!!
-Note: Using bit-vector arithmetic
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Tbigint.bitesc(int,int) with prover !!!! - no warnings

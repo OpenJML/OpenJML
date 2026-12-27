@@ -541,7 +541,7 @@ public class escall2 extends EscBase {
                 public class TestJava {
                   public static class A { /*@ assignable A.*; */ public A() { q = qq = new String(); r = rr = new String(); }
                       public String q; @NonNull public String qq; @Nullable public String qqq;
-                      static public String r; static @NonNull public String rr; static @Nullable public String rrr;
+                      static public String r = ""; static @NonNull public String rr = ""; static @Nullable public String rrr;
                    }
                   public void m1() {
                     A a = new A();
@@ -581,7 +581,7 @@ public class escall2 extends EscBase {
                 @NonNullByDefault public class TestJava {
                   public static class A {      /*@ assignable A.*; */ public A() { q = qq = new String(); r = rr = new String(); }
                       public String q; @NonNull public String qq; @Nullable public String qqq;
-                      static public String r; static @NonNull public String rr; static @Nullable public String rrr;
+                      static public String r = ""; static @NonNull public String rr = ""; static @Nullable public String rrr;
                    }
                   public void m1() {
                     A a = new A();
@@ -623,7 +623,7 @@ public class escall2 extends EscBase {
                 @NullableByDefault public class TestJava {
                   public static class A { /*@ assignable A.*; */ public A() { q = qq = new String(); r = rr = new String(); }
                       public String q; @NonNull public String qq; @Nullable public String qqq;
-                      static public String r; static @NonNull public String rr; static @Nullable public String rrr;
+                      static public String r = ""; static @NonNull public String rr = ""; static @Nullable public String rrr;
                    }
                   public void m1() {
                     A a = new A();

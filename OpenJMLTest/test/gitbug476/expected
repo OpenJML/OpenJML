@@ -17,4 +17,8 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Foo.In.foo() with prover !!!! - no warnings
 Completed proving methods in Foo.In
+Starting proof of Foo.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Foo.<clinit>() with prover !!!! - no warnings
 Completed proving methods in Foo
