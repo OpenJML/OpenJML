@@ -1,7 +1,5 @@
 Proving methods in java.util.InvalidPropertiesFormatException
 Starting proof of java.util.InvalidPropertiesFormatException.InvalidPropertiesFormatException(Throwable) with prover !!!!
-Feasibility check - at return statement : OK
-Feasibility check - at return statement : OK
 Feasibility check - at implicit return : OK
 Completed proof of java.util.InvalidPropertiesFormatException.InvalidPropertiesFormatException(Throwable) with prover !!!! - no warnings
 Starting proof of java.util.InvalidPropertiesFormatException.InvalidPropertiesFormatException(String) with prover !!!!
