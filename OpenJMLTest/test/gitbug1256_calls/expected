@@ -1,0 +1,189 @@
+test/gitbug1256_calls/TestJava.java:127: warning: Method frame() has only 'code' specification cases, which do not apply if the receiver's class overrides it; the call is assumed to write \everything in that case
+        b.frame();
+               ^
+test/gitbug1256_calls/TestJava.java:22: warning: Associated declaration: test/gitbug1256_calls/TestJava.java:127:
+        //@ public code normal_behavior
+                        ^
+test/gitbug1256_calls/TestJava.java:134: warning: Method frame() has only 'code' specification cases, which do not apply if the receiver's class overrides it; the call is assumed to write \everything in that case
+        b.frame();
+               ^
+test/gitbug1256_calls/TestJava.java:22: warning: Associated declaration: test/gitbug1256_calls/TestJava.java:134:
+        //@ public code normal_behavior
+                        ^
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Base
+Starting proof of TestJava.Base.Base() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Base.Base() with prover !!!! - no warnings
+Starting proof of TestJava.Base.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Base.m() with prover !!!! - no warnings
+Starting proof of TestJava.Base.fin() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Base.fin() with prover !!!! - no warnings
+Starting proof of TestJava.Base.self() with prover !!!!
+test/gitbug1256_calls/TestJava.java:20: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1256_calls/TestJava.java:18:) in method self
+        public int self() { return m(); } // ERROR: an override of m might run
+                            ^
+test/gitbug1256_calls/TestJava.java:18: verify: Associated declaration: test/gitbug1256_calls/TestJava.java:20:
+        //@   ensures \result == 1;
+              ^
+test/gitbug1256_calls/TestJava.java:20: verify: The prover cannot establish an assertion (ExceptionalPostcondition: test/gitbug1256_calls/TestJava.java:17:) in method self
+        public int self() { return m(); } // ERROR: an override of m might run
+                                    ^
+test/gitbug1256_calls/TestJava.java:17: verify: Associated declaration: test/gitbug1256_calls/TestJava.java:20:
+        //@ public normal_behavior
+                   ^
+Completed proof of TestJava.Base.self() with prover !!!! - with warnings
+Starting proof of TestJava.Base.frame() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Base.frame() with prover !!!! - no warnings
+Completed proving methods in TestJava.Base
+Proving methods in TestJava.Sub
+Starting proof of TestJava.Sub.Sub() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Sub.Sub() with prover !!!! - no warnings
+Starting proof of TestJava.Sub.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Sub.m() with prover !!!! - no warnings
+Starting proof of TestJava.Sub.sup() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Sub.sup() with prover !!!! - no warnings
+Starting proof of TestJava.Sub.frame() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Sub.frame() with prover !!!! - no warnings
+Completed proving methods in TestJava.Sub
+Proving methods in TestJava.Fin
+Starting proof of TestJava.Fin.Fin() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Fin.Fin() with prover !!!! - no warnings
+Completed proving methods in TestJava.Fin
+Proving methods in TestJava.Gen
+Starting proof of TestJava.Gen.Gen() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Gen.Gen() with prover !!!! - no warnings
+Starting proof of TestJava.Gen.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Gen.m() with prover !!!! - no warnings
+Completed proving methods in TestJava.Gen
+Proving methods in TestJava.Pre
+Starting proof of TestJava.Pre.Pre() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Pre.Pre() with prover !!!! - no warnings
+Starting proof of TestJava.Pre.m(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Pre.m(int) with prover !!!! - no warnings
+Completed proving methods in TestJava.Pre
+Proving methods in TestJava.FinPre
+Starting proof of TestJava.FinPre.FinPre() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.FinPre.FinPre() with prover !!!! - no warnings
+Completed proving methods in TestJava.FinPre
+Proving methods in TestJava.Both
+Starting proof of TestJava.Both.Both() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Both.Both() with prover !!!! - no warnings
+Starting proof of TestJava.Both.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Both.m() with prover !!!! - no warnings
+Completed proving methods in TestJava.Both
+Starting proof of TestJava.unknown(TestJava.Base) with prover !!!!
+test/gitbug1256_calls/TestJava.java:70: verify: The prover cannot establish an assertion (Assert) in method unknown
+        //@ check r == 1; // ERROR
+            ^
+Completed proof of TestJava.unknown(TestJava.Base) with prover !!!! - with warnings
+Starting proof of TestJava.inSpec(TestJava.Base) with prover !!!!
+test/gitbug1256_calls/TestJava.java:74: verify: The prover cannot establish an assertion (Assert) in method inSpec
+        //@ check b.m() == 1; // ERROR
+            ^
+Completed proof of TestJava.inSpec(TestJava.Base) with prover !!!! - with warnings
+Starting proof of TestJava.exact() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.exact() with prover !!!! - no warnings
+Starting proof of TestJava.finalMethod(TestJava.Base) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.finalMethod(TestJava.Base) with prover !!!! - no warnings
+Starting proof of TestJava.finalClass(TestJava.Fin) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.finalClass(TestJava.Fin) with prover !!!! - no warnings
+Starting proof of TestJava.generic(TestJava.Gen<String>) with prover !!!!
+test/gitbug1256_calls/TestJava.java:96: verify: The prover cannot establish an assertion (Assert) in method generic
+        //@ check r == 1; // ERROR
+            ^
+Completed proof of TestJava.generic(TestJava.Gen<String>) with prover !!!! - with warnings
+Starting proof of TestJava.genericExact() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.genericExact() with prover !!!! - no warnings
+Starting proof of TestJava.preUnknown(TestJava.Pre) with prover !!!!
+test/gitbug1256_calls/TestJava.java:107: verify: The prover cannot establish an assertion (Assert) in method preUnknown
+        //@ check r == 1; // ERROR
+            ^
+Completed proof of TestJava.preUnknown(TestJava.Pre) with prover !!!! - with warnings
+Starting proof of TestJava.preExact() with prover !!!!
+test/gitbug1256_calls/TestJava.java:112: verify: The prover cannot establish an assertion (Precondition: test/gitbug1256_calls/TestJava.java:53:) in method preExact
+        int r = b.m(0); // ERROR: precondition
+                   ^
+test/gitbug1256_calls/TestJava.java:53: verify: Associated declaration: test/gitbug1256_calls/TestJava.java:112:
+        public int m(int i) { return i; }
+                   ^
+test/gitbug1256_calls/TestJava.java:50: verify: Precondition conjunct is false: i > 0
+        //@   requires i > 0;
+                         ^
+Completed proof of TestJava.preExact() with prover !!!! - with warnings
+Starting proof of TestJava.preFinal(TestJava.FinPre) with prover !!!!
+test/gitbug1256_calls/TestJava.java:116: verify: The prover cannot establish an assertion (Precondition: test/gitbug1256_calls/TestJava.java:53:) in method preFinal
+        int r = b.m(0); // ERROR: precondition
+                   ^
+test/gitbug1256_calls/TestJava.java:53: verify: Associated declaration: test/gitbug1256_calls/TestJava.java:116:
+        public int m(int i) { return i; }
+                   ^
+test/gitbug1256_calls/TestJava.java:50: verify: Precondition conjunct is false: i > 0
+        //@   requires i > 0;
+                         ^
+Completed proof of TestJava.preFinal(TestJava.FinPre) with prover !!!! - with warnings
+Starting proof of TestJava.both(TestJava.Both) with prover !!!!
+test/gitbug1256_calls/TestJava.java:122: verify: The prover cannot establish an assertion (Assert) in method both
+        //@ check r == 1; // ERROR
+            ^
+Completed proof of TestJava.both(TestJava.Both) with prover !!!! - with warnings
+Starting proof of TestJava.frameUnknown(TestJava.Base) with prover !!!!
+test/gitbug1256_calls/TestJava.java:128: verify: The prover cannot establish an assertion (Assert) in method frameUnknown
+        //@ check g == 0; // ERROR
+            ^
+Completed proof of TestJava.frameUnknown(TestJava.Base) with prover !!!! - with warnings
+Starting proof of TestJava.frameExact() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.frameExact() with prover !!!! - no warnings
+Starting proof of TestJava.frameOverride(TestJava.Sub) with prover !!!!
+test/gitbug1256_calls/TestJava.java:141: verify: The prover cannot establish an assertion (Assert) in method frameOverride
+        //@ check g == 0; // ERROR
+            ^
+Completed proof of TestJava.frameOverride(TestJava.Sub) with prover !!!! - with warnings
+Completed proving methods in TestJava
+4 warnings
+17 verification failures

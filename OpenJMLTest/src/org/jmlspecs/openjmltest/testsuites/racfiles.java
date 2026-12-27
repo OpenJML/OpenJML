@@ -964,4 +964,10 @@ public class racfiles extends RacBase {
     public void gitbug1396() {
         helpRac("test/gitbug1396/A.java", "test/gitbug1396", "A");
     }
+
+    // A code case is checked at a call only if the receiver's class does not override the method (#1256, #1263)
+    @Test
+    public void gitbug1256_rac() {
+        helpRac("test/gitbug1256_rac/TestJava.java", "test/gitbug1256_rac", "TestJava");
+    }
 }

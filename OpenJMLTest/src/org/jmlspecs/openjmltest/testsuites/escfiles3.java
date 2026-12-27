@@ -702,6 +702,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Code cases at super calls, final methods and classes, calls on this, frames, and as the only spec case (#1256, #1243)
+    @Test
+    public void gitbug1256_calls() {
+        helpEscSimple();
+    }
+
     // A constructor's writes to objects other than the one it constructs are frame-checked (#1236)
     @Test
     public void gitbug1236() {
