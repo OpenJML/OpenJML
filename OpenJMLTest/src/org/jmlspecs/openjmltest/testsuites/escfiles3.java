@@ -1135,4 +1135,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1351() {
         helpEscSimple();
     }
+
+    // Specs of Deque.addFirst, addLast and push (#1351)
+    @Test
+    public void gitbug1351_add() {
+        helpEscSimple();
+    }
 }
