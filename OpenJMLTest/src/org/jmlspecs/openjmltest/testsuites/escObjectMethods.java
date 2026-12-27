@@ -24,8 +24,8 @@ public class escObjectMethods extends EscBase {
                     public String toString() { return "" + a; }
                 }
                 """
-                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:203:) in method toString",32
-                ,"$SPECS/java/lang/Object.jml:203: verify: Associated declaration: /tt/TestJava.java:5:",11
+                ,"/tt/TestJava.java:5: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:202:) in method toString",32
+                ,"$SPECS/java/lang/Object.jml:202: verify: Associated declaration: /tt/TestJava.java:5:",11
                 );
     }
 
@@ -110,8 +110,8 @@ public class escObjectMethods extends EscBase {
                     public String toString() { return getClass().getName() + "[x]"; }
                 }
                 """
-                ,"/tt/TestJava.java:4: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:203:) in method toString",32
-                ,"$SPECS/java/lang/Object.jml:203: verify: Associated declaration: /tt/TestJava.java:4:",11
+                ,"/tt/TestJava.java:4: verify: The prover cannot establish an assertion (Postcondition: $SPECS/java/lang/Object.jml:202:) in method toString",32
+                ,"$SPECS/java/lang/Object.jml:202: verify: Associated declaration: /tt/TestJava.java:4:",11
                 );
     }
 

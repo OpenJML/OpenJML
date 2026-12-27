@@ -7259,6 +7259,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				JCBlock bl = M.at(methodDecl.pos).Block(0, List.<JCStatement>of(st));
 				JCCatch catcher = M.at(methodDecl.pos).Catch(vd, bl);
 				bl = M.at(methodDecl.pos).Block(0, exsuresStats.toList());
+				if (!bl.stats.isEmpty() && !isOnlyComment(bl)) {
+					// RAC's signal that a model method has no implementation is not an exception of the program:
+					// skip the exceptional postconditions, notably the default signals_only \nothing (#1380)
+					JCExpression noModel = treeutils.makeUtilsMethodCall(methodDecl.pos, "isNoModelMethodImplementation",
+							treeutils.makeIdent(methodDecl.pos, exceptionSym));
+					bl = M.at(methodDecl.pos).Block(0, List.<JCStatement>of(
+							M.at(methodDecl.pos).If(treeutils.makeNot(methodDecl.pos, noModel), bl, null)));
+				}
 				exsuresStats = new ListBuffer<JCStatement>();
 				boolean quiet = utils.jmlverbose == 0;
 				DiagnosticPosition pos = methodDecl;
