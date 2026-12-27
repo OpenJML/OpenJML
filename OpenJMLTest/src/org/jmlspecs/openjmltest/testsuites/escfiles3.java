@@ -1129,4 +1129,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1345() {
         helpEscSimple();
     }
+
+    // Queue and Deque methods of ArrayDeque and LinkedList: null results on an empty deque, offer (#1351)
+    @Test
+    public void gitbug1351() {
+        helpEscSimple();
+    }
 }
