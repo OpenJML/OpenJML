@@ -11,6 +11,6 @@ public class APMax implements AProc<Integer> {
             maxSeen = a[i];
         }
     }
-    //@ ensures \result == maxSeen;
+    //@ ensures \result == maxSeen; signals_only \nothing;
     public /*@ pure @*/ Integer getMax() { return maxSeen; }
 }

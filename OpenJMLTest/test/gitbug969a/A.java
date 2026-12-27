@@ -7,7 +7,7 @@ public class A {
     //@ public invariant b.ok(this);
 }
 class B {
-    public boolean ok(A x) { return x != null; }
+    /*@ signals_only \nothing; */ public boolean ok(A x) { return x != null; }
 }
 
 // Since #1104, B.ok(A x) must re-establish x's invariant (b.ok(this)) on exit; that invariant calls the

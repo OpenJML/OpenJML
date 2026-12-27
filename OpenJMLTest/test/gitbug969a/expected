@@ -27,8 +27,8 @@ Feasibility check - at program exit : OK
 Completed proof of B.B() with prover !!!! - no warnings
 Starting proof of B.ok(A) with prover !!!!
 test/gitbug969a/A.java:10: verify: The prover cannot establish an assertion (InvariantExit: test/gitbug969a/A.java:7:) in method ok: B.ok(A) (parameter x)
-    public boolean ok(A x) { return x != null; }
-                        ^
+    /*@ signals_only \nothing; */ public boolean ok(A x) { return x != null; }
+                                                      ^
 test/gitbug969a/A.java:7: verify: Associated declaration: test/gitbug969a/A.java:10:
     //@ public invariant b.ok(this);
                ^

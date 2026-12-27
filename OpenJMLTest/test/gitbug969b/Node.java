@@ -6,5 +6,5 @@
 public class Node {
     public /*@ nullable */ Node next;
     //@ public invariant self(next) == next;
-    public /*@ nullable */ Node self(/*@ nullable */ Node s) { return s; }
+    /*@ signals_only \nothing; */ public /*@ nullable */ Node self(/*@ nullable */ Node s) { return s; }
 }

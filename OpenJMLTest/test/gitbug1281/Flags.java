@@ -4,11 +4,11 @@ public class Flags {
     public int len;
 
     //@ ensures \result == (p > len);
-    //@ ensures \result == !notPast();
+    //@ ensures \result == !notPast(); signals_only \nothing;
     public /*@ pure @*/ Boolean past() { return p > len; }
 
     //@ ensures \result == (p <= len);
-    //@ ensures \result == !past();
+    //@ ensures \result == !past(); signals_only \nothing;
     public /*@ pure @*/ Boolean notPast() { return p <= len; }
 
     public void m() {

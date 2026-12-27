@@ -133,7 +133,7 @@ public class Test {
         //-ESC@ show \arraytype(\type(Integer)) , \type(Integer[]), \type(int), \type(List<Integer>), \type(List<Integer>[][]);
     }
     
-    public static void mc(Class<?> c) {
+    /*@ signals_only \nothing; */ public static void mc(Class<?> c) {
         //@ check \erasure(\TYPE.of(c)) == c;
     }
     
