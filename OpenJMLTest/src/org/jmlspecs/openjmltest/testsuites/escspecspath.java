@@ -129,6 +129,9 @@ public class escspecspath extends EscBaseFiles {
     // and succeeds
     @Test public void C3a() { check("AC.java", "-cp", SRC, "-cp", SRC + "srcta"); }
 
+    // As C3a, but the pure caller has no signals_only: by default it may not throw, and m() may (#1380)
+    @Test public void C3aNothing() { check("ACn.java", "-cp", SRC, "-cp", SRC + "srcta"); }
+
     // Referenced binary class with only a .class file: an assignable verification failure
     @Test public void C4() { check("AC.java", "-cp", SRC, "-cp", SRC + "srctt", "--specs-path=" + SRC + "specsempty"); }
 

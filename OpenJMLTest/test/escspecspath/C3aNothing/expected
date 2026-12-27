@@ -1,0 +1,13 @@
+Proving methods in ACn
+Starting proof of ACn.ACn() with prover !!!!
+Completed proof of ACn.ACn() with prover !!!! - no warnings
+Starting proof of ACn.mm() with prover !!!!
+test/specspath/ACn.java:5: verify: The prover cannot establish an assertion (ExceptionList: test/specspath/ACn.java:4:) in method mm
+    m(); // ERROR: mm is pure, so signals_only \nothing by default, and m() may throw (#1380)
+     ^
+test/specspath/ACn.java:4: verify: Associated declaration: test/specspath/ACn.java:5:
+  public void mm() {
+              ^
+Completed proof of ACn.mm() with prover !!!! - with warnings
+Completed proving methods in ACn
+2 verification failures
