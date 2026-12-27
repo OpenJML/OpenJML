@@ -929,7 +929,9 @@ public class JmlTreeCopier extends TreeCopier<Void> implements JmlTreeVisitor<JC
     }
 
     public JCTree visitCase(CaseTree node, Void p) {
-        return super.visitCase(node,p).setType(((JCCase)node).type);
+        JCCase t = (JCCase)super.visitCase(node,p).setType(((JCCase)node).type);
+        t.completesNormally = ((JCCase)node).completesNormally;
+        return t;
     }
 
     public JCTree visitCatch(CatchTree node, Void p) {
@@ -1095,6 +1097,50 @@ public class JmlTreeCopier extends TreeCopier<Void> implements JmlTreeVisitor<JC
     public JCTree visitSwitch(SwitchTree node, Void p) {
         JCTree t = super.visitSwitch(node,p).setType(((JCTree)node).type);
         ((JmlSwitchStatement)t).split = ((JmlSwitchStatement)node).split;
+        return t;
+    }
+
+    // Keeps the attribution that ESC's switch translation reads (#1398)
+    public JCTree visitSwitchExpression(SwitchExpressionTree node, Void p) {
+        var that = (JCSwitchExpression)node;
+        var t = (JCSwitchExpression)super.visitSwitchExpression(node,p).setType(that.type);
+        t.polyKind = that.polyKind;
+        t.endpos = that.endpos;
+        t.hasUnconditionalPattern = that.hasUnconditionalPattern;
+        t.isExhaustive = that.isExhaustive;
+        t.patternSwitch = that.patternSwitch;
+        t.wasEnumSelector = that.wasEnumSelector;
+        return t;
+    }
+
+    public JCTree visitConstantCaseLabel(ConstantCaseLabelTree node, Void p) {
+        return super.visitConstantCaseLabel(node,p).setType(((JCTree)node).type);
+    }
+
+    public JCTree visitDefaultCaseLabel(DefaultCaseLabelTree node, Void p) {
+        return super.visitDefaultCaseLabel(node,p).setType(((JCTree)node).type);
+    }
+
+    public JCTree visitPatternCaseLabel(PatternCaseLabelTree node, Void p) {
+        var that = (JCPatternCaseLabel)node;
+        var t = (JCPatternCaseLabel)super.visitPatternCaseLabel(node,p).setType(that.type);
+        t.syntheticGuard = copy(that.syntheticGuard,p);
+        return t;
+    }
+
+    public JCTree visitAnyPattern(AnyPatternTree node, Void p) {
+        return super.visitAnyPattern(node,p).setType(((JCTree)node).type);
+    }
+
+    public JCTree visitBindingPattern(BindingPatternTree node, Void p) {
+        return super.visitBindingPattern(node,p).setType(((JCTree)node).type);
+    }
+
+    public JCTree visitDeconstructionPattern(DeconstructionPatternTree node, Void p) {
+        var that = (JCRecordPattern)node;
+        var t = (JCRecordPattern)super.visitDeconstructionPattern(node,p).setType(that.type);
+        t.record = that.record;
+        t.fullComponentTypes = that.fullComponentTypes;
         return t;
     }
 

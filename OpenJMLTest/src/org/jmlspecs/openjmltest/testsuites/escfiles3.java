@@ -1075,4 +1075,16 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1391late() {
         helpEscSimple();
     }
+
+    // A switch expression as an operand of && or || (#1398)
+    @Test
+    public void gitbug1398() {
+        helpEscSimple();
+    }
+
+    // A switch expression in a quantified expression is not implemented (#1398)
+    @Test
+    public void gitbug1398quant() {
+        helpEscSimple();
+    }
 }
