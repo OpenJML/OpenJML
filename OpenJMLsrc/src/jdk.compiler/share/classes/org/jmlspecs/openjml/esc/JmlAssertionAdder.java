@@ -20753,6 +20753,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			addNullnessAllocationTypeCondition(that, id.sym, true, false, false, null);
 
 			if (esc) {
+				// A String literal is interned when its class is loaded, so it is not fresh: it was allocated before
+				// the pre-state of the method being checked (#1392)
+				addAssume(that, Label.IMPLICIT_ASSUME, allocCounterLE(that, copy(id), 0));
 				String str = (String) that.getValue();
                 // These assumptions are necessary so that String literals are
                 // known to satisfy the invariants about Strings
