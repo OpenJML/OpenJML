@@ -13,6 +13,8 @@ public class Closed {
   static void write(PrintStream p) { p.write(new byte[2], 0, 2); boolean b = p.checkError(); /*@ check b & !p.isOpen; */ }
   //@ requires !p.isOpen;
   static void flush(PrintStream p) { p.flush(); boolean b = p.checkError(); /*@ check b & !p.isOpen; */ }
+  //@ requires !p.isOpen;
+  static void stackTrace(PrintStream p, Exception e) { e.printStackTrace(p); boolean b = p.checkError(); /*@ check b & !p.isOpen & p.outputText == \old(p.outputText); */ }
   //@ requires !p.isOpen & !p.error;
   static void close(PrintStream p) { p.close(); boolean b = p.checkError(); /*@ check !b & !p.isOpen; */ }
   //@ requires p.isOpen;
@@ -29,6 +31,8 @@ public class Closed {
   static void wrong_writeByte(PrintStream p) { p.write(1); /*@ check false; */ }
   //@ requires !p.isOpen;
   static void wrong_write(PrintStream p) { p.write(new byte[2], 0, 2); /*@ check false; */ }
+  //@ requires !p.isOpen;
+  static void wrong_stackTrace(PrintStream p, Exception e) { e.printStackTrace(p); /*@ check false; */ }
   //@ requires !p.isOpen;
   static void wrong_flush(PrintStream p) { p.flush(); /*@ check false; */ }
   //@ requires !p.isOpen;
