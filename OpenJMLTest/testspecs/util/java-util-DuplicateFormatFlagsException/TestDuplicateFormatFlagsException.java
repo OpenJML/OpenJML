@@ -13,7 +13,7 @@ public class TestDuplicateFormatFlagsException {
         Throwable c2 = new RuntimeException();
         DuplicateFormatFlagsException e0 = new DuplicateFormatFlagsException("f");
         //@ check e0.getFlags() == "f";
-        //@ check e0.getMessage() != null;
+        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1 != null;
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -28,7 +28,7 @@ public class TestDuplicateFormatFlagsException {
         Throwable c2 = new RuntimeException();
         DuplicateFormatFlagsException e0 = new DuplicateFormatFlagsException("f");
         //@ check e0.getFlags() != "f";
-        //@ check e0.getMessage() == null;
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == null;
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }

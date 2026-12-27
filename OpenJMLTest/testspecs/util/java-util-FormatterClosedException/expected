@@ -7,8 +7,8 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-FormatterClosedException/Test
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-FormatterClosedException/TestFormatterClosedException.java:26: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
-        //@ check e0.getMessage() != null;
-            ^
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 != null;
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-FormatterClosedException/TestFormatterClosedException.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check !(!thrown & e0.getCause() == c2);
             ^

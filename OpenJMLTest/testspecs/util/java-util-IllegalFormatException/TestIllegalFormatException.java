@@ -84,20 +84,20 @@ public class TestIllegalFormatException {
         //@ check e1.getErrorIndex() == 3;
         IllformedLocaleException e2 = new IllformedLocaleException("bad");
         //@ check e2.getErrorIndex() == -1;
-        //@ check e2.getMessage() == "bad";
+        /*@ nullable */ String msg1 = e2.getMessage(); //@ check msg1.equals("bad");
         IllformedLocaleException e3 = new IllformedLocaleException();
         //@ check e3.getErrorIndex() == -1;
-        //@ check e3.getMessage() == null;
+        /*@ nullable */ String msg2 = e3.getMessage(); //@ check msg2 == null;
         InputMismatchException e4 = new InputMismatchException("x");
-        //@ check e4.getMessage() == "x";
+        /*@ nullable */ String msg3 = e4.getMessage(); //@ check msg3.equals("x");
         NoSuchElementException ns = e4;
         FormatterClosedException e5 = new FormatterClosedException();
-        //@ check e5.getMessage() == null;
+        /*@ nullable */ String msg4 = e5.getMessage(); //@ check msg4 == null;
         InvalidPropertiesFormatException e6 = new InvalidPropertiesFormatException("p");
-        //@ check e6.getMessage() == "p";
+        /*@ nullable */ String msg5 = e6.getMessage(); //@ check msg5.equals("p");
         RuntimeException r = new RuntimeException();
         ServiceConfigurationError e7 = new ServiceConfigurationError("s", r);
-        //@ check e7.getMessage() == "s";
+        /*@ nullable */ String msg6 = e7.getMessage(); //@ check msg6.equals("s");
         //@ check e7.getCause() == r;
     }
 
@@ -146,20 +146,20 @@ public class TestIllegalFormatException {
         //@ check e1.getErrorIndex() != 3;
         IllformedLocaleException e2 = new IllformedLocaleException("bad");
         //@ check !(e2.getErrorIndex() == -1);
-        //@ check e2.getMessage() != "bad";
+        /*@ nullable */ String msg7 = e2.getMessage(); //@ check !msg7.equals("bad");
         IllformedLocaleException e3 = new IllformedLocaleException();
         //@ check !(e3.getErrorIndex() == -1);
-        //@ check e3.getMessage() != null;
+        /*@ nullable */ String msg8 = e3.getMessage(); //@ check msg8 != null;
         InputMismatchException e4 = new InputMismatchException("x");
-        //@ check e4.getMessage() != "x";
+        /*@ nullable */ String msg9 = e4.getMessage(); //@ check !msg9.equals("x");
         NoSuchElementException ns = e4;
         FormatterClosedException e5 = new FormatterClosedException();
-        //@ check e5.getMessage() != null;
+        /*@ nullable */ String msg10 = e5.getMessage(); //@ check msg10 != null;
         InvalidPropertiesFormatException e6 = new InvalidPropertiesFormatException("p");
-        //@ check e6.getMessage() != "p";
+        /*@ nullable */ String msg11 = e6.getMessage(); //@ check !msg11.equals("p");
         RuntimeException r = new RuntimeException();
         ServiceConfigurationError e7 = new ServiceConfigurationError("s", r);
-        //@ check e7.getMessage() != "s";
+        /*@ nullable */ String msg12 = e7.getMessage(); //@ check !msg12.equals("s");
         //@ check e7.getCause() != r;
     }
 }

@@ -18,7 +18,7 @@ public class TestInvalidKeyException {
     public static void construct_noargs() {
         Throwable c2 = new RuntimeException();
         InvalidKeyException e0 = new InvalidKeyException();
-        //@ check e0.getMessage() == null;
+        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1 == null;
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -29,13 +29,13 @@ public class TestInvalidKeyException {
     public static void construct_String() {
         Throwable c2 = new RuntimeException();
         InvalidKeyException e0 = new InvalidKeyException("m");
-        //@ check e0.getMessage() == "m";
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2.equals("m");
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !thrown & e0.getCause() == c2;
         InvalidKeyException e1 = new InvalidKeyException((String) null);
-        //@ check e1.getMessage() == null;
+        /*@ nullable */ String msg3 = e1.getMessage(); //@ check msg3 == null;
         //@ check e1.getCause() == null;
     }
 
@@ -43,16 +43,16 @@ public class TestInvalidKeyException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         InvalidKeyException e0 = new InvalidKeyException("m", c);
-        //@ check e0.getMessage() == "m";
+        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4.equals("m");
         //@ check e0.getCause() == c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check thrown & e0.getCause() == c;
         InvalidKeyException e1 = new InvalidKeyException((String) null, c);
-        //@ check e1.getMessage() == null;
+        /*@ nullable */ String msg5 = e1.getMessage(); //@ check msg5 == null;
         //@ check e1.getCause() == c;
         InvalidKeyException e2 = new InvalidKeyException("m", (Throwable) null);
-        //@ check e2.getMessage() == "m";
+        /*@ nullable */ String msg6 = e2.getMessage(); //@ check msg6.equals("m");
         //@ check e2.getCause() == null;
     }
 
@@ -60,20 +60,20 @@ public class TestInvalidKeyException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         InvalidKeyException e0 = new InvalidKeyException(c);
-        //@ check e0.getMessage() != null;
+        /*@ nullable */ String msg7 = e0.getMessage(); //@ check msg7 != null;
         //@ check e0.getCause() == c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check thrown & e0.getCause() == c;
         InvalidKeyException e1 = new InvalidKeyException((Throwable) null);
-        //@ check e1.getMessage() == null;
+        /*@ nullable */ String msg8 = e1.getMessage(); //@ check msg8 == null;
         //@ check e1.getCause() == null;
     }
 
     public static void wrong_construct_noargs() {
         Throwable c2 = new RuntimeException();
         InvalidKeyException e0 = new InvalidKeyException();
-        //@ check e0.getMessage() != null;
+        /*@ nullable */ String msg9 = e0.getMessage(); //@ check msg9 != null;
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -84,13 +84,13 @@ public class TestInvalidKeyException {
     public static void wrong_construct_String() {
         Throwable c2 = new RuntimeException();
         InvalidKeyException e0 = new InvalidKeyException("m");
-        //@ check e0.getMessage() != "m";
+        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(!thrown & e0.getCause() == c2);
         InvalidKeyException e1 = new InvalidKeyException((String) null);
-        //@ check e1.getMessage() != null;
+        /*@ nullable */ String msg11 = e1.getMessage(); //@ check msg11 != null;
         //@ check e1.getCause() != null;
     }
 
@@ -98,16 +98,16 @@ public class TestInvalidKeyException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         InvalidKeyException e0 = new InvalidKeyException("m", c);
-        //@ check e0.getMessage() != "m";
+        /*@ nullable */ String msg12 = e0.getMessage(); //@ check !msg12.equals("m");
         //@ check e0.getCause() != c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(thrown & e0.getCause() == c);
         InvalidKeyException e1 = new InvalidKeyException((String) null, c);
-        //@ check e1.getMessage() != null;
+        /*@ nullable */ String msg13 = e1.getMessage(); //@ check msg13 != null;
         //@ check e1.getCause() != c;
         InvalidKeyException e2 = new InvalidKeyException("m", (Throwable) null);
-        //@ check e2.getMessage() != "m";
+        /*@ nullable */ String msg14 = e2.getMessage(); //@ check !msg14.equals("m");
         //@ check e2.getCause() != null;
     }
 
@@ -115,13 +115,13 @@ public class TestInvalidKeyException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         InvalidKeyException e0 = new InvalidKeyException(c);
-        //@ check e0.getMessage() == null;
+        /*@ nullable */ String msg15 = e0.getMessage(); //@ check msg15 == null;
         //@ check e0.getCause() != c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(thrown & e0.getCause() == c);
         InvalidKeyException e1 = new InvalidKeyException((Throwable) null);
-        //@ check e1.getMessage() != null;
+        /*@ nullable */ String msg16 = e1.getMessage(); //@ check msg16 != null;
         //@ check e1.getCause() != null;
     }
 }

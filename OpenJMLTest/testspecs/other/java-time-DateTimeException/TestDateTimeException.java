@@ -14,13 +14,13 @@ public class TestDateTimeException {
     public static void construct_String() {
         Throwable c2 = new RuntimeException();
         DateTimeException e0 = new DateTimeException("m");
-        //@ check e0.getMessage() == "m";
+        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1.equals("m");
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !thrown & e0.getCause() == c2;
         DateTimeException e1 = new DateTimeException((String) null);
-        //@ check e1.getMessage() == null;
+        /*@ nullable */ String msg2 = e1.getMessage(); //@ check msg2 == null;
         //@ check e1.getCause() == null;
         RuntimeException s = e0;
     }
@@ -29,29 +29,29 @@ public class TestDateTimeException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         DateTimeException e0 = new DateTimeException("m", c);
-        //@ check e0.getMessage() == "m";
+        /*@ nullable */ String msg3 = e0.getMessage(); //@ check msg3.equals("m");
         //@ check e0.getCause() == c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check thrown & e0.getCause() == c;
         DateTimeException e1 = new DateTimeException((String) null, c);
-        //@ check e1.getMessage() == null;
+        /*@ nullable */ String msg4 = e1.getMessage(); //@ check msg4 == null;
         //@ check e1.getCause() == c;
         DateTimeException e2 = new DateTimeException("m", (Throwable) null);
-        //@ check e2.getMessage() == "m";
+        /*@ nullable */ String msg5 = e2.getMessage(); //@ check msg5.equals("m");
         //@ check e2.getCause() == null;
     }
 
     public static void wrong_construct_String() {
         Throwable c2 = new RuntimeException();
         DateTimeException e0 = new DateTimeException("m");
-        //@ check e0.getMessage() != "m";
+        /*@ nullable */ String msg6 = e0.getMessage(); //@ check !msg6.equals("m");
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(!thrown & e0.getCause() == c2);
         DateTimeException e1 = new DateTimeException((String) null);
-        //@ check e1.getMessage() != null;
+        /*@ nullable */ String msg7 = e1.getMessage(); //@ check msg7 != null;
         //@ check e1.getCause() != null;
         RuntimeException s = e0;
     }
@@ -60,16 +60,16 @@ public class TestDateTimeException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         DateTimeException e0 = new DateTimeException("m", c);
-        //@ check e0.getMessage() != "m";
+        /*@ nullable */ String msg8 = e0.getMessage(); //@ check !msg8.equals("m");
         //@ check e0.getCause() != c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(thrown & e0.getCause() == c);
         DateTimeException e1 = new DateTimeException((String) null, c);
-        //@ check e1.getMessage() != null;
+        /*@ nullable */ String msg9 = e1.getMessage(); //@ check msg9 != null;
         //@ check e1.getCause() != c;
         DateTimeException e2 = new DateTimeException("m", (Throwable) null);
-        //@ check e2.getMessage() != "m";
+        /*@ nullable */ String msg10 = e2.getMessage(); //@ check !msg10.equals("m");
         //@ check e2.getCause() != null;
     }
 }

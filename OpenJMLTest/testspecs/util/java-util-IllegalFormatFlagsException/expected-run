@@ -3,8 +3,8 @@ testspecs/util/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsExcep
         //@ check e0.getFlags() != "f";
             ^
 testspecs/util/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsException.java:31: verify: JML assertion is false
-        //@ check e0.getMessage() == null;
-            ^
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == null;
+                                                           ^
 testspecs/util/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsException.java:32: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^

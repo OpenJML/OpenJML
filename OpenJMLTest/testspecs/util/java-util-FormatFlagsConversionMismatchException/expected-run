@@ -6,8 +6,8 @@ testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsC
         //@ check !(e0.getConversion() == 'x');
             ^
 testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:33: verify: JML assertion is false
-        //@ check e0.getMessage() == null;
-            ^
+        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == null;
+                                                           ^
 testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:34: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^

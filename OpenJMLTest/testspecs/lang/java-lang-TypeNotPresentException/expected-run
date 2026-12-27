@@ -3,8 +3,8 @@ testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.jav
         //@ check e0.typeName() != "T";
             ^
 testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:35: verify: JML assertion is false
-        //@ check e0.getMessage() == null;
-            ^
+        /*@ nullable */ String msg3 = e0.getMessage(); //@ check msg3 == null;
+                                                           ^
 testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:36: verify: JML assertion is false
         //@ check e0.getCause() != c;
             ^
@@ -15,8 +15,8 @@ testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.jav
         //@ check e1.typeName() != null;
             ^
 testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:43: verify: JML assertion is false
-        //@ check e1.getMessage() == null;
-            ^
+        /*@ nullable */ String msg4 = e1.getMessage(); //@ check msg4 == null;
+                                                           ^
 testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:44: verify: JML assertion is false
         //@ check e1.getCause() != null;
             ^

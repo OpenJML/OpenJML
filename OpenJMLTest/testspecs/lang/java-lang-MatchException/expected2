@@ -4,8 +4,8 @@ Feasibility check - at implicit return : OK
 Completed proof of TestMatchException.construct_String_Throwable() with prover !!!! - no warnings
 Starting proof of TestMatchException.wrong_construct_String_Throwable() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-MatchException/TestMatchException.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e0.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg4 = e0.getMessage(); //@ check !msg4.equals("m");
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-MatchException/TestMatchException.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e0.getCause() != c;
             ^
@@ -13,14 +13,14 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-MatchException/TestMatchExcep
         //@ check !(thrown & e0.getCause() == c);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-MatchException/TestMatchException.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e1.getMessage() != null;
-            ^
+        /*@ nullable */ String msg5 = e1.getMessage(); //@ check msg5 != null;
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-MatchException/TestMatchException.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e1.getCause() != c;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-MatchException/TestMatchException.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
-        //@ check e2.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg6 = e2.getMessage(); //@ check !msg6.equals("m");
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-MatchException/TestMatchException.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable
         //@ check e2.getCause() != null;
             ^

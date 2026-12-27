@@ -14,7 +14,7 @@ public class TestEnumConstantNotPresentException {
         EnumConstantNotPresentException e0 = new EnumConstantNotPresentException(t, "X");
         //@ check e0.enumType() == t;
         //@ check e0.constantName() == "X";
-        //@ check e0.getMessage() != null;
+        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1 != null;
         //@ check e0.getCause() == null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -22,7 +22,7 @@ public class TestEnumConstantNotPresentException {
         EnumConstantNotPresentException e1 = new EnumConstantNotPresentException(t, null);
         //@ check e1.enumType() == t;
         //@ check e1.constantName() == null;
-        //@ check e1.getMessage() != null;
+        /*@ nullable */ String msg2 = e1.getMessage(); //@ check msg2 != null;
         //@ check e1.getCause() == null;
         thrown = false;
         try { new EnumConstantNotPresentException(null, "X"); } catch (NullPointerException x) { thrown = true; }
@@ -36,7 +36,7 @@ public class TestEnumConstantNotPresentException {
         EnumConstantNotPresentException e0 = new EnumConstantNotPresentException(t, "X");
         //@ check e0.enumType() != t;
         //@ check e0.constantName() != "X";
-        //@ check e0.getMessage() == null;
+        /*@ nullable */ String msg3 = e0.getMessage(); //@ check msg3 == null;
         //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -44,7 +44,7 @@ public class TestEnumConstantNotPresentException {
         EnumConstantNotPresentException e1 = new EnumConstantNotPresentException(t, null);
         //@ check e1.enumType() != t;
         //@ check e1.constantName() != null;
-        //@ check e1.getMessage() == null;
+        /*@ nullable */ String msg4 = e1.getMessage(); //@ check msg4 == null;
         //@ check e1.getCause() != null;
         thrown = false;
         try { new EnumConstantNotPresentException(null, "X"); } catch (NullPointerException x) { thrown = true; }

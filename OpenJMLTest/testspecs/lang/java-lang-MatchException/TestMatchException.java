@@ -11,16 +11,16 @@ public class TestMatchException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         MatchException e0 = new MatchException("m", c);
-        //@ check e0.getMessage() == "m";
+        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1.equals("m");
         //@ check e0.getCause() == c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check thrown & e0.getCause() == c;
         MatchException e1 = new MatchException((String) null, c);
-        //@ check e1.getMessage() == null;
+        /*@ nullable */ String msg2 = e1.getMessage(); //@ check msg2 == null;
         //@ check e1.getCause() == c;
         MatchException e2 = new MatchException("m", (Throwable) null);
-        //@ check e2.getMessage() == "m";
+        /*@ nullable */ String msg3 = e2.getMessage(); //@ check msg3.equals("m");
         //@ check e2.getCause() == null;
         RuntimeException s = e0;
     }
@@ -29,16 +29,16 @@ public class TestMatchException {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         MatchException e0 = new MatchException("m", c);
-        //@ check e0.getMessage() != "m";
+        /*@ nullable */ String msg4 = e0.getMessage(); //@ check !msg4.equals("m");
         //@ check e0.getCause() != c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(thrown & e0.getCause() == c);
         MatchException e1 = new MatchException((String) null, c);
-        //@ check e1.getMessage() != null;
+        /*@ nullable */ String msg5 = e1.getMessage(); //@ check msg5 != null;
         //@ check e1.getCause() != c;
         MatchException e2 = new MatchException("m", (Throwable) null);
-        //@ check e2.getMessage() != "m";
+        /*@ nullable */ String msg6 = e2.getMessage(); //@ check !msg6.equals("m");
         //@ check e2.getCause() != null;
         RuntimeException s = e0;
     }

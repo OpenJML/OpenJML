@@ -16,25 +16,25 @@ public class TestVirtualMachineError {
     static class Sub extends VirtualMachineError {
         Sub() {
             super();
-            //@ check this.getMessage() == null;
+            /*@ nullable */ String msg1 = this.getMessage(); //@ check msg1 == null;
             //@ check this.getCause() == null;
         }
 
         Sub(/*@ nullable */ String message) {
             super(message);
-            //@ check this.getMessage() == message;
+            /*@ nullable */ String msg2 = this.getMessage(); //@ check message == null ? msg2 == null : message.equals(msg2);
             //@ check this.getCause() == null;
         }
 
         Sub(/*@ nullable */ String message, /*@ nullable */ Throwable cause) {
             super(message, cause);
-            //@ check this.getMessage() == message;
+            /*@ nullable */ String msg3 = this.getMessage(); //@ check message == null ? msg3 == null : message.equals(msg3);
             //@ check this.getCause() == cause;
         }
 
         Sub(/*@ nullable */ Throwable cause) {
             super(cause);
-            //@ check (this.getMessage() == null) == (cause == null);
+            /*@ nullable */ String msg4 = this.getMessage(); //@ check (msg4 == null) == (cause == null);
             //@ check this.getCause() == cause;
         }
     }
@@ -42,25 +42,25 @@ public class TestVirtualMachineError {
     static class WrongSub extends VirtualMachineError {
         WrongSub() {
             super();
-            //@ check this.getMessage() != null;
+            /*@ nullable */ String msg5 = this.getMessage(); //@ check msg5 != null;
             //@ check this.getCause() != null;
         }
 
         WrongSub(/*@ nullable */ String message) {
             super(message);
-            //@ check this.getMessage() != message;
+            /*@ nullable */ String msg6 = this.getMessage(); //@ check !(message == null ? msg6 == null : message.equals(msg6));
             //@ check this.getCause() != null;
         }
 
         WrongSub(/*@ nullable */ String message, /*@ nullable */ Throwable cause) {
             super(message, cause);
-            //@ check this.getMessage() != message;
+            /*@ nullable */ String msg7 = this.getMessage(); //@ check !(message == null ? msg7 == null : message.equals(msg7));
             //@ check this.getCause() != cause;
         }
 
         WrongSub(/*@ nullable */ Throwable cause) {
             super(cause);
-            //@ check !((this.getMessage() == null) == (cause == null));
+            /*@ nullable */ String msg8 = this.getMessage(); //@ check !((msg8 == null) == (cause == null));
             //@ check this.getCause() != cause;
         }
     }

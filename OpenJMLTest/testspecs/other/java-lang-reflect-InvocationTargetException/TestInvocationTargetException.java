@@ -7,7 +7,7 @@ public class TestInvocationTargetException {
             super();
             //@ check this.getTargetException() == null;
             //@ check this.getCause() == null;
-            //@ check this.getMessage() == null;
+            /*@ nullable */ String msg1 = this.getMessage(); //@ check msg1 == null;
         }
     }
 
@@ -16,7 +16,7 @@ public class TestInvocationTargetException {
             super();
             //@ check this.getTargetException() != null;
             //@ check this.getCause() != null;
-            //@ check this.getMessage() != null;
+            /*@ nullable */ String msg2 = this.getMessage(); //@ check msg2 != null;
         }
     }
 
@@ -35,7 +35,7 @@ public class TestInvocationTargetException {
         InvocationTargetException e0 = new InvocationTargetException(t);
         //@ check e0.getTargetException() == t;
         //@ check e0.getCause() == t;
-        //@ check e0.getMessage() == null;
+        /*@ nullable */ String msg3 = e0.getMessage(); //@ check msg3 == null;
         boolean thrown;
         thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -43,11 +43,11 @@ public class TestInvocationTargetException {
         InvocationTargetException e1 = new InvocationTargetException(t, "m");
         //@ check e1.getTargetException() == t;
         //@ check e1.getCause() == t;
-        //@ check e1.getMessage() == "m";
+        /*@ nullable */ String msg4 = e1.getMessage(); //@ check msg4.equals("m");
         InvocationTargetException e2 = new InvocationTargetException(null, null);
         //@ check e2.getTargetException() == null;
         //@ check e2.getCause() == null;
-        //@ check e2.getMessage() == null;
+        /*@ nullable */ String msg5 = e2.getMessage(); //@ check msg5 == null;
         InvocationTargetException e3 = new InvocationTargetException((Throwable) null);
         //@ check e3.getTargetException() == null;
         ReflectiveOperationException s = e0;
@@ -63,7 +63,7 @@ public class TestInvocationTargetException {
         InvocationTargetException e0 = new InvocationTargetException(t);
         //@ check e0.getTargetException() != t;
         //@ check e0.getCause() != t;
-        //@ check e0.getMessage() != null;
+        /*@ nullable */ String msg6 = e0.getMessage(); //@ check msg6 != null;
         boolean thrown;
         thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -71,11 +71,11 @@ public class TestInvocationTargetException {
         InvocationTargetException e1 = new InvocationTargetException(t, "m");
         //@ check e1.getTargetException() != t;
         //@ check e1.getCause() != t;
-        //@ check e1.getMessage() != "m";
+        /*@ nullable */ String msg7 = e1.getMessage(); //@ check !msg7.equals("m");
         InvocationTargetException e2 = new InvocationTargetException(null, null);
         //@ check e2.getTargetException() != null;
         //@ check e2.getCause() != null;
-        //@ check e2.getMessage() != null;
+        /*@ nullable */ String msg8 = e2.getMessage(); //@ check msg8 != null;
         InvocationTargetException e3 = new InvocationTargetException((Throwable) null);
         //@ check e3.getTargetException() != null;
         ReflectiveOperationException s = e0;

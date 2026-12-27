@@ -12,7 +12,7 @@ public class TestTypeNotPresentException {
         Throwable c2 = new RuntimeException();
         TypeNotPresentException e0 = new TypeNotPresentException("T", c);
         //@ check e0.typeName() == "T";
-        //@ check e0.getMessage() != null;
+        /*@ nullable */ String msg1 = e0.getMessage(); //@ check msg1 != null;
         //@ check e0.getCause() == c;
         boolean thrown;
         thrown = false;
@@ -20,7 +20,7 @@ public class TestTypeNotPresentException {
         //@ check thrown & e0.getCause() == c;
         TypeNotPresentException e1 = new TypeNotPresentException(null, null);
         //@ check e1.typeName() == null;
-        //@ check e1.getMessage() != null;
+        /*@ nullable */ String msg2 = e1.getMessage(); //@ check msg2 != null;
         //@ check e1.getCause() == null;
         thrown = false;
         try { e1.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
@@ -32,7 +32,7 @@ public class TestTypeNotPresentException {
         Throwable c2 = new RuntimeException();
         TypeNotPresentException e0 = new TypeNotPresentException("T", c);
         //@ check e0.typeName() != "T";
-        //@ check e0.getMessage() == null;
+        /*@ nullable */ String msg3 = e0.getMessage(); //@ check msg3 == null;
         //@ check e0.getCause() != c;
         boolean thrown;
         thrown = false;
@@ -40,7 +40,7 @@ public class TestTypeNotPresentException {
         //@ check !(thrown & e0.getCause() == c);
         TypeNotPresentException e1 = new TypeNotPresentException(null, null);
         //@ check e1.typeName() != null;
-        //@ check e1.getMessage() == null;
+        /*@ nullable */ String msg4 = e1.getMessage(); //@ check msg4 == null;
         //@ check e1.getCause() != null;
         thrown = false;
         try { e1.initCause(c2); } catch (IllegalStateException x) { thrown = true; }

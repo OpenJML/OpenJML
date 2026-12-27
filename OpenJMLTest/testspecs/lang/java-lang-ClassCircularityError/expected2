@@ -10,8 +10,8 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ClassCircularityError/TestCla
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ClassCircularityError/TestClassCircularityError.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
-        //@ check e0.getMessage() != null;
-            ^
+        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 != null;
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ClassCircularityError/TestClassCircularityError.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
         //@ check !(!thrown & e0.getCause() == c2);
             ^
@@ -21,14 +21,14 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ClassCircularityError/TestCla
         //@ check e0.getCause() != null;
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ClassCircularityError/TestClassCircularityError.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e0.getMessage() != "m";
-            ^
+        /*@ nullable */ String msg5 = e0.getMessage(); //@ check !msg5.equals("m");
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ClassCircularityError/TestClassCircularityError.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ClassCircularityError/TestClassCircularityError.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        //@ check e1.getMessage() != null;
-            ^
+        /*@ nullable */ String msg6 = e1.getMessage(); //@ check msg6 != null;
+                                                           ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ClassCircularityError/TestClassCircularityError.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
         //@ check e1.getCause() != null;
             ^
