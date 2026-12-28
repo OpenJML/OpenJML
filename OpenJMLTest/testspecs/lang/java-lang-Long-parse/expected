@@ -1,0 +1,16 @@
+Proving methods in TestLongParse
+Starting proof of TestLongParse.parse() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLongParse.parse() with prover !!!! - no warnings
+Starting proof of TestLongParse.wrong_parse() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Long-parse/TestLongParse.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_parse
+        //@ check a != b;
+            ^
+Completed proof of TestLongParse.wrong_parse() with prover !!!! - with warnings
+Starting proof of TestLongParse.wrong_parseBad() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Long-parse/TestLongParse.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_parseBad
+        //@ check !threw;
+            ^
+Completed proof of TestLongParse.wrong_parseBad() with prover !!!! - with warnings
+Completed proving methods in TestLongParse
+2 verification failures

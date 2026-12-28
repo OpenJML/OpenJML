@@ -1,0 +1,72 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.addFirst(java.util.Deque<String>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.addFirst(java.util.Deque<String>) with prover !!!! - no warnings
+Starting proof of TestJava.push(java.util.Deque<String>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.push(java.util.Deque<String>) with prover !!!! - no warnings
+Starting proof of TestJava.addLast(java.util.Deque<String>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.addLast(java.util.Deque<String>) with prover !!!! - no warnings
+Starting proof of TestJava.array() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.array() with prover !!!! - no warnings
+Starting proof of TestJava.linked() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.linked() with prover !!!! - no warnings
+Starting proof of TestJava.addFirstArrayBad() with prover !!!!
+test/gitbug1351_add/TestJava.java:52: verify: The prover cannot establish an assertion (Assert) in method addFirstArrayBad
+    static void addFirstArrayBad()  { new ArrayDeque<String>().addFirst("a"); assert false; } // ERROR
+                                                                              ^
+Completed proof of TestJava.addFirstArrayBad() with prover !!!! - with warnings
+Starting proof of TestJava.addLastArrayBad() with prover !!!!
+test/gitbug1351_add/TestJava.java:53: verify: The prover cannot establish an assertion (Assert) in method addLastArrayBad
+    static void addLastArrayBad()   { new ArrayDeque<String>().addLast("a");  assert false; } // ERROR
+                                                                              ^
+Completed proof of TestJava.addLastArrayBad() with prover !!!! - with warnings
+Starting proof of TestJava.pushArrayBad() with prover !!!!
+test/gitbug1351_add/TestJava.java:54: verify: The prover cannot establish an assertion (Assert) in method pushArrayBad
+    static void pushArrayBad()      { new ArrayDeque<String>().push("a");     assert false; } // ERROR
+                                                                              ^
+Completed proof of TestJava.pushArrayBad() with prover !!!! - with warnings
+Starting proof of TestJava.addFirstLinkedBad() with prover !!!!
+test/gitbug1351_add/TestJava.java:55: verify: The prover cannot establish an assertion (Assert) in method addFirstLinkedBad
+    static void addFirstLinkedBad() { new LinkedList<String>().addFirst("a"); assert false; } // ERROR
+                                                                              ^
+Completed proof of TestJava.addFirstLinkedBad() with prover !!!! - with warnings
+Starting proof of TestJava.addLastLinkedBad() with prover !!!!
+test/gitbug1351_add/TestJava.java:56: verify: The prover cannot establish an assertion (Assert) in method addLastLinkedBad
+    static void addLastLinkedBad()  { new LinkedList<String>().addLast("a");  assert false; } // ERROR
+                                                                              ^
+Completed proof of TestJava.addLastLinkedBad() with prover !!!! - with warnings
+Starting proof of TestJava.pushLinkedBad() with prover !!!!
+test/gitbug1351_add/TestJava.java:57: verify: The prover cannot establish an assertion (Assert) in method pushLinkedBad
+    static void pushLinkedBad()     { new LinkedList<String>().push("a");     assert false; } // ERROR
+                                                                              ^
+Completed proof of TestJava.pushLinkedBad() with prover !!!! - with warnings
+Starting proof of TestJava.addFirstBad(java.util.Deque<String>) with prover !!!!
+test/gitbug1351_add/TestJava.java:58: verify: The prover cannot establish an assertion (Assert) in method addFirstBad
+    static void addFirstBad(Deque<String> d) { d.addFirst("a"); assert false; } // ERROR
+                                                                ^
+Completed proof of TestJava.addFirstBad(java.util.Deque<String>) with prover !!!! - with warnings
+Starting proof of TestJava.addLastBad(java.util.Deque<String>) with prover !!!!
+test/gitbug1351_add/TestJava.java:59: verify: The prover cannot establish an assertion (Assert) in method addLastBad
+    static void addLastBad(Deque<String> d)  { d.addLast("a");  assert false; } // ERROR
+                                                                ^
+Completed proof of TestJava.addLastBad(java.util.Deque<String>) with prover !!!! - with warnings
+Starting proof of TestJava.pushBad(java.util.Deque<String>) with prover !!!!
+test/gitbug1351_add/TestJava.java:60: verify: The prover cannot establish an assertion (Assert) in method pushBad
+    static void pushBad(Deque<String> d)     { d.push("a");     assert false; } // ERROR
+                                                                ^
+Completed proof of TestJava.pushBad(java.util.Deque<String>) with prover !!!! - with warnings
+Completed proving methods in TestJava
+9 verification failures

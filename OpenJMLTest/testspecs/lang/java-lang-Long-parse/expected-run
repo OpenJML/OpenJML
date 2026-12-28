@@ -1,0 +1,10 @@
+OUT:
+testspecs/lang/java-lang-Long-parse/TestLongParse.java:22: verify: JML assertion is false
+        //@ check a != b;
+            ^
+testspecs/lang/java-lang-Long-parse/TestLongParse.java:32: verify: JML assertion is false
+        //@ check !threw;
+            ^
+DONE
+
+ERR:

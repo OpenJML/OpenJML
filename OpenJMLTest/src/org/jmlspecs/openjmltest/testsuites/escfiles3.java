@@ -1166,9 +1166,39 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Library specs for converting strings to numbers (#1353)
+    @Test
+    public void gitbug1353() {
+        helpEscSimple();
+    }
+
+    // A callee with a model program case and an exceptional case (#1424)
+    @Test
+    public void gitbug1424() {
+        helpEscSimple();
+    }
+
     // Casts of \real and \bigint values to float and double (#1345)
     @Test
     public void gitbug1345() {
+        helpEscSimple();
+    }
+
+    // Queue and Deque methods of ArrayDeque and LinkedList: null results on an empty deque, offer (#1351)
+    @Test
+    public void gitbug1351() {
+        helpEscSimple();
+    }
+
+    // Specs of Deque.addFirst, addLast and push (#1351)
+    @Test
+    public void gitbug1351_add() {
+        helpEscSimple();
+    }
+
+    // Specs of the Queue and Deque methods that remove an end element (#1351)
+    @Test
+    public void gitbug1351_remove() {
         helpEscSimple();
     }
 
