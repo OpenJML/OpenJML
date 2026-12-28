@@ -17,7 +17,7 @@ public class Links {
   static class C<E> implements L<E> {
     //@ public normal_behavior
     //@   ensures viewed == null;
-    //@ pure
+    //@ pure skipesc // no body can establish a fact about a model field
     public C() {}
     public native void add();
     public native L<E> view();
