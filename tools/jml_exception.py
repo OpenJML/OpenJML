@@ -25,6 +25,7 @@ import os
 import re
 import sys
 
+sys.dont_write_bytecode = True  # no __pycache__ in tools
 import jml_wrong
 
 VALUES = {'String': '"m"', 'Throwable': 'c', 'int': '5', 'long': '5L', 'boolean': 'true', 'char': "'x'", 'float': '1.5f', 'double': '1.5'}
@@ -143,6 +144,26 @@ def argsets(params):
     return sets
 
 
+def check_lines(cs, recv, indent, k):
+    """The check statements. A message is compared with equals, through a local variable msg<k>: the specs give its
+    characters but, for an object whose exact class is not known, not which String object it is."""
+    out = []
+    for x in cs:
+        get = recv + '.getMessage()'
+        if get in x:
+            v = f'msg{k}'
+            out.append(f'{indent}/*@ nullable */ String {v} = {get};\n')
+            m = re.fullmatch(re.escape(get) + r' == (.+)', x)
+            if m and m.group(1).startswith('"'):
+                x = f'{v}.equals({m.group(1)})'
+            elif m and m.group(1) != 'null':
+                x = f'({m.group(1)} == null ? {v} == null : {m.group(1)}.equals({v}))'
+            else:
+                x = x.replace(get, v)
+        out.append(f'{indent}//@ check {x};\n')
+    return out
+
+
 def label(params):
     return '_'.join(t for t, n in params) or 'noargs'
 
@@ -164,7 +185,7 @@ def generate(specs, tdir, fq, force):
             ps = ', '.join(('/*@ nullable */ ' if t[0].isupper() else '') + t + ' ' + n for t, n in params)
             cs, _ = checks(spec, [n for t, n in params], params, 'this')
             subctors.append(f'        Sub({ps}) {{\n            super({", ".join(n for t, n in params)});\n'
-                            + ''.join(f'            //@ check {x};\n' for x in cs) + '        }\n')
+                            + ''.join(check_lines(cs, 'this', '            ', 0)) + '        }\n')
             body = []
             for i, a in enumerate(sets):
                 body.append(f'        new Sub({", ".join(a)});\n')
@@ -175,7 +196,7 @@ def generate(specs, tdir, fq, force):
                 v = f'e{i}'
                 cs, causeset = checks(spec, a, params, v)
                 body.append(f'        {cls} {v} = new {cls}({", ".join(a)});\n')
-                body += [f'        //@ check {x};\n' for x in cs]
+                body += check_lines(cs, v, '        ', i)
                 if i == 0:
                     body.append('        boolean thrown = false;\n'
                                 f'        try {{ {v}.initCause(c2); }} catch (IllegalStateException x) {{ thrown = true; }}\n'
