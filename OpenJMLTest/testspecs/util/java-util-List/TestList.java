@@ -13,6 +13,8 @@ public class TestList {
         wrong_nulls_3();
         wrong_nulls_4();
         wrong_nulls_5();
+        removeAbsent();
+        wrong_removeAbsent();
     }
 
     public static void nulls() {
@@ -65,5 +67,17 @@ public class TestList {
         int k = a.lastIndexOf(null);
         b = a.remove(null);
         //@ check !(a.size() == 0);
+    }
+
+    public static void removeAbsent() {
+        List<Integer> a = new ArrayList<Integer>();
+        boolean b = a.remove(Integer.valueOf(1));
+        //@ check !b;
+    }
+
+    public static void wrong_removeAbsent() {
+        List<Integer> a = new ArrayList<Integer>();
+        boolean b = a.remove(Integer.valueOf(1));
+        //@ check !(!b);
     }
 }
