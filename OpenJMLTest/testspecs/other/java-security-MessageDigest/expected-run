@@ -1,0 +1,16 @@
+OUT:
+testspecs/other/java-security-MessageDigest/TestMessageDigest.java:42: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-MessageDigest/TestMessageDigest.java:52: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-MessageDigest/TestMessageDigest.java:62: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-MessageDigest/TestMessageDigest.java:72: verify: JML assertion is false
+        //@ check !threw;
+            ^
+DONE
+
+ERR:

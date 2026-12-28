@@ -1183,4 +1183,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1350() {
         helpEscSimple();
     }
+
+    // Library methods whose specs omitted the exceptions they throw (#1358)
+    @Test
+    public void gitbug1358() {
+        helpEscSimple();
+    }
 }
