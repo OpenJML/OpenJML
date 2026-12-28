@@ -1,168 +1,177 @@
 OUT:
-testspecs/other/java-math-BigInteger/TestBigInteger.java:257: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:263: verify: JML assertion is false
         //@ check BigInteger.ZERO.signum() != 0;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:261: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:267: verify: JML assertion is false
         //@ check BigInteger.ONE.intValue() != 1;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:265: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:271: verify: JML assertion is false
         //@ check BigInteger.TWO.intValue() != 2;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:269: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:275: verify: JML assertion is false
         //@ check BigInteger.TEN.longValue() != 10L;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:274: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:280: verify: JML assertion is false
         //@ check a.signum() != -1;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:279: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:285: verify: JML assertion is false
         //@ check a.intValue() != -5;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:286: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:292: verify: JML assertion is false
         //@ check r.intValue() != 4;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:294: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:300: verify: JML assertion is false
         //@ check r.intValue() != 10;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:303: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:309: verify: JML assertion is false
         //@ check r.intValue() != -21;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:313: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:319: verify: JML assertion is false
         //@ check r.intValue() != -21;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:324: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:330: verify: JML assertion is false
         //@ check r.intValue() != 3;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:336: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:342: verify: JML assertion is false
         //@ check r.intValue() != 3;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:349: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:355: verify: JML assertion is false
         //@ check r != a;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:364: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:370: verify: JML assertion is false
         //@ check big.signum() != 1;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:379: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:385: verify: JML assertion is false
         //@ check big.compareTo(max) != 1;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:386: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:392: verify: JML assertion is false
         //@ check q.intValue() != -3;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:393: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:399: verify: JML assertion is false
         //@ check r.intValue() != -1;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:400: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:406: verify: JML assertion is false
         //@ check !(qr[0].intValue() == -3 && qr[1].intValue() == -1);
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:407: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:413: verify: JML assertion is false
         //@ check m.intValue() != 1;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:413: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:419: verify: JML assertion is false
         //@ check !p.equals(BigInteger.ONE);
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:420: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:426: verify: JML assertion is false
         //@ check p.intValue() != 81;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:428: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:434: verify: JML assertion is false
         //@ check p.intValue() != -8;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:438: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:444: verify: JML assertion is false
         //@ check s.intValue() != 4;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:448: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:454: verify: JML assertion is false
         //@ check !(sr[0].intValue() == 4 && sr[1].intValue() == 1);
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:453: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:459: verify: JML assertion is false
         //@ check g.intValue() != 12;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:459: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:465: verify: JML assertion is false
         //@ check g.intValue() != 5;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:467: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:473: verify: JML assertion is false
         //@ check g.signum() != 1;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:476: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:482: verify: JML assertion is false
         //@ check r.signum() != 0;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:483: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:489: verify: JML assertion is false
         //@ check r.intValue() != 1;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:491: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:497: verify: JML assertion is false
         //@ check !(0 <= r.intValue() && r.intValue() < 7);
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:500: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:506: verify: JML assertion is false
         //@ check inv.intValue() != 5;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:506: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:512: verify: JML assertion is false
         //@ check r.intValue() != -20;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:513: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:519: verify: JML assertion is false
         //@ check r.intValue() != -3;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:521: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:527: verify: JML assertion is false
         //@ check r.intValue() != -3;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:530: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:536: verify: JML assertion is false
         //@ check r.intValue() != 2;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:540: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:546: verify: JML assertion is false
         //@ check r.intValue() != 4;
-            ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:545: verify: JML assertion is false
-        //@ check !(five.testBit(0) && !five.testBit(1) && five.testBit(2));
             ^
 testspecs/other/java-math-BigInteger/TestBigInteger.java:551: verify: JML assertion is false
+        //@ check !(five.testBit(0) && !five.testBit(1) && five.testBit(2));
+            ^
+testspecs/other/java-math-BigInteger/TestBigInteger.java:557: verify: JML assertion is false
         //@ check r.intValue() != 7;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:558: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:564: verify: JML assertion is false
         //@ check r.intValue() != 4;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:566: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:572: verify: JML assertion is false
         //@ check r.intValue() != 13;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:574: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:580: verify: JML assertion is false
         //@ check five.getLowestSetBit() != 0;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:582: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:588: verify: JML assertion is false
         //@ check BigInteger.ZERO.getLowestSetBit() != -1;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:590: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:596: verify: JML assertion is false
         //@ check five.bitLength() != 3;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:598: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:604: verify: JML assertion is false
         //@ check BigInteger.ZERO.bitLength() != 0;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:604: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:610: verify: JML assertion is false
         //@ check !(a.compareTo(b) == -1 && b.compareTo(a) == 1 && a.compareTo(a) == 0);
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:611: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:617: verify: JML assertion is false
         //@ check !r.equals(a);
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:619: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:625: verify: JML assertion is false
         //@ check !r.equals(b);
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:627: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:633: verify: JML assertion is false
         //@ check !(!a.equals(b) && !a.equals("2") && !a.equals(null));
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:635: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:641: verify: JML assertion is false
         //@ check !a.equals(BigInteger.TWO);
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:643: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:649: verify: JML assertion is false
         //@ check !BigInteger.ONE.isProbablePrime(0);
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:651: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:657: verify: JML assertion is false
         //@ check BigInteger.ONE.isProbablePrime(10);
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:656: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:662: verify: JML assertion is false
         //@ check a.byteValueExact() != -128;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:662: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:668: verify: JML assertion is false
         //@ check a.shortValueExact() != 300;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:669: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:675: verify: JML assertion is false
         //@ check a.intValueExact() != Integer.MIN_VALUE;
             ^
-testspecs/other/java-math-BigInteger/TestBigInteger.java:677: verify: JML assertion is false
+testspecs/other/java-math-BigInteger/TestBigInteger.java:683: verify: JML assertion is false
         //@ check a.longValueExact() != Long.MAX_VALUE;
+            ^
+testspecs/other/java-math-BigInteger/TestBigInteger.java:703: verify: JML assertion is false
+        //@ check threw;
+            ^
+testspecs/other/java-math-BigInteger/TestBigInteger.java:723: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-math-BigInteger/TestBigInteger.java:743: verify: JML assertion is false
+        //@ check !threw;
             ^
 DONE
 
