@@ -1,2 +1,0 @@
-readAllBytes()
-readNBytes(byte[],int,int)

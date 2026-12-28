@@ -1,0 +1,162 @@
+Proving methods in TestByteArrayOutputStream
+Starting proof of TestByteArrayOutputStream.open() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestByteArrayOutputStream.open() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.closed() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestByteArrayOutputStream.closed() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closedSize() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_closedSize
+        //@ check n < 0;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closedSize() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.closed_write() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.closed_write() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_write() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_write
+        //@ check thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_write() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.closed_writeRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.closed_writeRange() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_writeRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeRange
+        //@ check thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_writeRange() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.closed_writeEmptyRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.closed_writeEmptyRange() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_writeEmptyRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyRange
+        //@ check thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_writeEmptyRange() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.closed_writeBytes() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.closed_writeBytes() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_writeBytes() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeBytes
+        //@ check thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_writeBytes() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.closed_reset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.closed_reset() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_reset() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_reset
+        //@ check thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_reset() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.closed_toByteArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.closed_toByteArray() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_toByteArray() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_toByteArray
+        //@ check thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_toByteArray() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.closed_toString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.closed_toString() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_toString() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_toString
+        //@ check thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_toString() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.closed_toStringHibyte() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.closed_toStringHibyte() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_toStringHibyte() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:171: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_toStringHibyte
+        //@ check thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_toStringHibyte() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.closed_toStringCharset(java.nio.charset.Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.closed_toStringCharset(java.nio.charset.Charset) with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_toStringCharset(java.nio.charset.Charset) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:188: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_toStringCharset
+        //@ check thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_toStringCharset(java.nio.charset.Charset) with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.closed_toStringName() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.closed_toStringName() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_toStringName_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:204: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_toStringName_throws
+        //@ check thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_toStringName_throws() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_toStringName_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:212: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_toStringName_works
+        //@ check !thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_toStringName_works() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.closed_writeArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.closed_writeArray() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_writeArray_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:228: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeArray_throws
+        //@ check thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_writeArray_throws() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_writeArray_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:236: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeArray_works
+        //@ check !thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_writeArray_works() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.closed_flush() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.closed_flush() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_flush_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:252: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_flush_throws
+        //@ check thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_flush_throws() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_flush_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:260: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_flush_works
+        //@ check !thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_flush_works() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.closed_writeTo() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.closed_writeTo() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_writeTo_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:276: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeTo_throws
+        //@ check thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_writeTo_throws() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_writeTo_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:284: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeTo_works
+        //@ check !thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_writeTo_works() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.closed_writeBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.closed_writeBadRange() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_writeBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:301: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeBadRange
+        //@ check !thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_writeBadRange() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.closed_size() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.closed_size() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_size() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:316: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_size
+        //@ check !(r >= 0);
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_size() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.closed_close() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteArrayOutputStream.closed_close() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closed_close() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:333: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_close
+        //@ check thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closed_close() with prover !!!! - with warnings
+Completed proving methods in TestByteArrayOutputStream
+21 verification failures

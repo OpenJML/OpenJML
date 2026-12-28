@@ -1,0 +1,59 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.wrongRange() with prover !!!!
+test/gitbug1356/TestJava.java:6: verify: The prover cannot establish an assertion (Assert) in method wrongRange
+    assert !threw;
+    ^
+Completed proof of TestJava.wrongRange() with prover !!!! - with warnings
+Starting proof of TestJava.wrongNullArray() with prover !!!!
+test/gitbug1356/TestJava.java:11: verify: The prover cannot establish an assertion (Assert) in method wrongNullArray
+    assert !threw;
+    ^
+Completed proof of TestJava.wrongNullArray() with prover !!!! - with warnings
+Starting proof of TestJava.wrongCodePoint() with prover !!!!
+test/gitbug1356/TestJava.java:16: verify: The prover cannot establish an assertion (Assert) in method wrongCodePoint
+    assert !threw;
+    ^
+Completed proof of TestJava.wrongCodePoint() with prover !!!! - with warnings
+Starting proof of TestJava.wrongSequenceRange() with prover !!!!
+test/gitbug1356/TestJava.java:21: verify: The prover cannot establish an assertion (Assert) in method wrongSequenceRange
+    assert !threw;
+    ^
+Completed proof of TestJava.wrongSequenceRange() with prover !!!! - with warnings
+Starting proof of TestJava.wrongEnsureCapacity() with prover !!!!
+test/gitbug1356/TestJava.java:27: verify: The prover cannot establish an assertion (Assert) in method wrongEnsureCapacity
+    assert c == 16;
+    ^
+Completed proof of TestJava.wrongEnsureCapacity() with prover !!!! - with warnings
+Starting proof of TestJava.wrongAppendCapacity() with prover !!!!
+test/gitbug1356/TestJava.java:33: verify: The prover cannot establish an assertion (Assert) in method wrongAppendCapacity
+    assert c == 16;
+    ^
+Completed proof of TestJava.wrongAppendCapacity() with prover !!!! - with warnings
+Starting proof of TestJava.wrongSelf() with prover !!!!
+test/gitbug1356/TestJava.java:39: verify: The prover cannot establish an assertion (Assert) in method wrongSelf
+    assert n == 5;
+    ^
+Completed proof of TestJava.wrongSelf() with prover !!!! - with warnings
+Starting proof of TestJava.wrongNegativeSize() with prover !!!!
+test/gitbug1356/TestJava.java:44: verify: The prover cannot establish an assertion (Assert) in method wrongNegativeSize
+    assert !threw;
+    ^
+Completed proof of TestJava.wrongNegativeSize() with prover !!!! - with warnings
+Starting proof of TestJava.reversePair() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.reversePair() with prover !!!! - no warnings
+Starting proof of TestJava.bufferOfString() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.bufferOfString() with prover !!!! - no warnings
+Starting proof of TestJava.appendNullString() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.appendNullString() with prover !!!! - no warnings
+Completed proving methods in TestJava
+8 verification failures
