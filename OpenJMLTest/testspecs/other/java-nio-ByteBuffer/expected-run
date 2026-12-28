@@ -1,0 +1,34 @@
+OUT:
+testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:314: verify: JML assertion is false
+        //@ check k == 1;
+            ^
+testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:323: verify: JML assertion is false
+        //@ check false;
+            ^
+testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:330: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:337: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:344: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:350: verify: JML assertion is false
+        //@ check b.position() == 2;
+            ^
+testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:357: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:364: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:372: verify: JML assertion is false
+        //@ check a[1] == 2;
+            ^
+testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:380: verify: JML assertion is false
+        //@ check a[0] == 1;
+            ^
+DONE
+
+ERR:

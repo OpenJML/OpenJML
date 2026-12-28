@@ -1219,4 +1219,16 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1350() {
         helpEscSimple();
     }
+
+    // Buffer and ByteBuffer: undefined mark, bounds, slices and shared arrays (#1355)
+    @Test
+    public void gitbug1355() {
+        helpEscSimple();
+    }
+
+    // StringBuilder and StringBuffer specs: ranges, code points, surrogate pairs, null and self arguments, capacity (#1356)
+    @Test
+    public void gitbug1356() {
+        helpEscSimple();
+    }
 }

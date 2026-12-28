@@ -1,0 +1,49 @@
+OUT:
+testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:246: verify: JML assertion is false
+        //@ check sb.length() == 2;
+            ^
+testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:252: verify: JML assertion is false
+        //@ check sb.length() == 2;
+            ^
+testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:258: verify: JML assertion is false
+        //@ check sb.length() == 5;
+            ^
+testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:264: verify: JML assertion is false
+        //@ check sb.length() == 6;
+            ^
+testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:270: verify: JML assertion is false
+        //@ check sb.length() == 4;
+            ^
+testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:276: verify: JML assertion is false
+        //@ check sb.length() == 5;
+            ^
+testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:282: verify: JML assertion is false
+        //@ check sb.length() == 3;
+            ^
+testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:288: verify: JML assertion is false
+        //@ check sb.charAt(0) == 'a';
+            ^
+testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:294: verify: JML assertion is false
+        //@ check sb.capacity() == 18;
+            ^
+testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:300: verify: JML assertion is false
+        //@ check sb.capacity() == 18;
+            ^
+testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:307: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:314: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:321: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:328: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:334: verify: JML assertion is false
+        //@ check !threw;
+            ^
+DONE
+
+ERR:
