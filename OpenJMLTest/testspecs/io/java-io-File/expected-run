@@ -1,0 +1,10 @@
+OUT:
+testspecs/io/java-io-File/TestFile.java:32: verify: JML assertion is false
+        //@ check p != null;
+            ^
+testspecs/io/java-io-File/TestFile.java:37: verify: JML assertion is false
+        //@ check p != null;
+            ^
+DONE
+
+ERR:

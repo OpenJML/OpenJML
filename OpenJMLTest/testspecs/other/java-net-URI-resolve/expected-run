@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-net-URI-resolve/TestURIResolve.java:71: verify: JML assertion is false
+        //@ check w == v;
+            ^
+testspecs/other/java-net-URI-resolve/TestURIResolve.java:78: verify: JML assertion is false
+        //@ check w.getRawPath() == v.getRawPath();
+            ^
+DONE
+
+ERR:
