@@ -1,0 +1,28 @@
+Proving methods in TestURIResolve
+Starting proof of TestURIResolve.resolve_given() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIResolve.resolve_given() with prover !!!! - no warnings
+Starting proof of TestURIResolve.resolve_fragment() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIResolve.resolve_fragment() with prover !!!! - no warnings
+Starting proof of TestURIResolve.resolve_authority() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIResolve.resolve_authority() with prover !!!! - no warnings
+Starting proof of TestURIResolve.resolve_absolutePath() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIResolve.resolve_absolutePath() with prover !!!! - no warnings
+Starting proof of TestURIResolve.resolve_string() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIResolve.resolve_string() with prover !!!! - no warnings
+Starting proof of TestURIResolve.wrong_resolve() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI-resolve/TestURIResolve.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_resolve
+        //@ check w == v;
+            ^
+Completed proof of TestURIResolve.wrong_resolve() with prover !!!! - with warnings
+Starting proof of TestURIResolve.wrong_resolve_path() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI-resolve/TestURIResolve.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_resolve_path
+        //@ check w.getRawPath() == v.getRawPath();
+            ^
+Completed proof of TestURIResolve.wrong_resolve_path() with prover !!!! - with warnings
+Completed proving methods in TestURIResolve
+2 verification failures

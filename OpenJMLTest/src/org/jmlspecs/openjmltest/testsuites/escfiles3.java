@@ -1232,6 +1232,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // URI constructors do not have contradictory specs; null results of URI, File and Path methods (#1354)
+    @Test
+    public void gitbug1354() {
+        helpEscSimple();
+    }
+
     // Buffer and ByteBuffer: undefined mark, bounds, slices and shared arrays (#1355)
     @Test
     public void gitbug1355() {
