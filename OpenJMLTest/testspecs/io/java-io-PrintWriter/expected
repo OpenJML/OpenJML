@@ -1,0 +1,481 @@
+Proving methods in TestPrintWriter
+Starting proof of TestPrintWriter.open() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.open() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_openIsOpen() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_openIsOpen
+        //-RAC@ check s.isOpen;
+                ^
+Completed proof of TestPrintWriter.wrong_openIsOpen() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closesUnderlying() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closesUnderlying() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closesUnderlying() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_closesUnderlying
+        //@ check !thrown;
+            ^
+Completed proof of TestPrintWriter.wrong_closesUnderlying() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closesUnderlyingStream(java.io.FileOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closesUnderlyingStream(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closesUnderlyingStream(java.io.FileOutputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_closesUnderlyingStream
+        //@ check !thrown;
+            ^
+Completed proof of TestPrintWriter.wrong_closesUnderlyingStream(java.io.FileOutputStream) with prover !!!! - with warnings
+Proving methods in TestPrintWriter.Sub
+Starting proof of TestPrintWriter.Sub.Sub() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.Sub.Sub() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.Sub.set() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.Sub.set() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.Sub.clear() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.Sub.clear() with prover !!!! - no warnings
+Completed proving methods in TestPrintWriter.Sub
+Starting proof of TestPrintWriter.closed_setError() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_setError() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_setError() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_setError
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_setError() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_clearError() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_clearError() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_clearError() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_clearError
+        //@ check e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_clearError() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.open_printf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.open_printf() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.closed_printBoolean() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printBoolean() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printBoolean() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printBoolean
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printBoolean() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printChar() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printChar() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printChar() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printChar
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printChar() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printInt() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printInt() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printInt() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:166: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printInt
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printInt() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printLong() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printLong() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printLong() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:184: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printLong
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printLong() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printFloat() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printFloat() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printFloat() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:202: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printFloat
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printFloat() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printDouble() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printDouble() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printDouble() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:220: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printDouble
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printDouble() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printChars() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printChars() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printChars() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:238: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printChars
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printChars() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printString() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printString() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:256: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printString
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printString() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printNullString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printNullString() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printNullString() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:274: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printNullString
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printNullString() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printObject() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printObject() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printObject() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:292: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printObject
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printObject() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printNullObject() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printNullObject() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printNullObject() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:310: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printNullObject
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printNullObject() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_println() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_println() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_println() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:328: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_println
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_println() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printlnBoolean() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printlnBoolean() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printlnBoolean() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:346: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printlnBoolean
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printlnBoolean() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printlnChar() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printlnChar() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printlnChar() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:364: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printlnChar
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printlnChar() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printlnInt() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printlnInt() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printlnInt() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:382: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printlnInt
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printlnInt() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printlnLong() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printlnLong() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printlnLong() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:400: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printlnLong
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printlnLong() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printlnFloat() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printlnFloat() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printlnFloat() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:418: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printlnFloat
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printlnFloat() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printlnDouble() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printlnDouble() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printlnDouble() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:436: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printlnDouble
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printlnDouble() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printlnChars() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printlnChars() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printlnChars() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:454: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printlnChars
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printlnChars() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printlnString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printlnString() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printlnString() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:472: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printlnString
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printlnString() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printlnNullString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printlnNullString() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printlnNullString() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:490: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printlnNullString
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printlnNullString() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printlnObject() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printlnObject() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printlnObject() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:508: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printlnObject
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printlnObject() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printlnNullObject() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printlnNullObject() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printlnNullObject() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:526: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printlnNullObject
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printlnNullObject() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printf() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printf() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:544: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printf
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printf() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printfLocale() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printfLocale() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printfLocale() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:562: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printfLocale
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printfLocale() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_format() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_format() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_format() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:580: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_format
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_format() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_formatLocale() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_formatLocale() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_formatLocale() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:598: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_formatLocale
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_formatLocale() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printfBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printfBad() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printfBad() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:616: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printfBad
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printfBad() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_formatBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_formatBad() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_formatBad() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:634: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_formatBad
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_formatBad() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_append() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_append() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_append() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:652: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_append
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_append() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_appendNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_appendNull() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_appendNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:670: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendNull
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_appendNull() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_appendRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_appendRange() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_appendRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:688: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendRange
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_appendRange() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_appendChar() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_appendChar() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_appendChar() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:706: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendChar
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_appendChar() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_appendEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_appendEmpty() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_appendEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:724: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendEmpty
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_appendEmpty() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_appendEmptyRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_appendEmptyRange() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_appendEmptyRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:742: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendEmptyRange
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_appendEmptyRange() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_flush() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_flush() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_flush() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:760: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_flush
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_flush() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_printfResult() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_printfResult() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_printfResult() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:775: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_printfResult
+        //@ check !(r == s);
+            ^
+Completed proof of TestPrintWriter.wrong_closed_printfResult() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_formatResult() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_formatResult() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_formatResult() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:790: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_formatResult
+        //@ check !(r == s);
+            ^
+Completed proof of TestPrintWriter.wrong_closed_formatResult() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_appendResult() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_appendResult() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_appendResult() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:805: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendResult
+        //@ check !(r == s);
+            ^
+Completed proof of TestPrintWriter.wrong_closed_appendResult() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_appendBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_appendBadRange() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_appendBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:822: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendBadRange
+        //@ check !thrown;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_appendBadRange() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_checkError() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_checkError() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_checkError() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:837: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_checkError
+        //@ check r;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_checkError() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_close() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_close() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_close() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:854: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_close
+        //@ check thrown;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_close() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_write() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_write() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_write() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:872: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_write
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_write() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_writeArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_writeArray() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_writeArray() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:890: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeArray
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_writeArray() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_writeRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_writeRange() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_writeRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:908: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeRange
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_writeRange() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_writeString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_writeString() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_writeString() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:926: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeString
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_writeString() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_writeStringRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_writeStringRange() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_writeStringRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:944: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeStringRange
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_writeStringRange() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_writeEmptyArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_writeEmptyArray() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_writeEmptyArray() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:962: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyArray
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_writeEmptyArray() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_writeEmptyRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_writeEmptyRange() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_writeEmptyRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:980: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyRange
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_writeEmptyRange() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_writeEmptyString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_writeEmptyString() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_writeEmptyString() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:998: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyString
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_writeEmptyString() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_writeEmptyStringRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_writeEmptyStringRange() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_writeEmptyStringRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:1016: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyStringRange
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_writeEmptyStringRange() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_writeBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_writeBadRange() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_writeBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:1034: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeBadRange
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_writeBadRange() with prover !!!! - with warnings
+Starting proof of TestPrintWriter.closed_writeStringBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintWriter.closed_writeStringBadRange() with prover !!!! - no warnings
+Starting proof of TestPrintWriter.wrong_closed_writeStringBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintWriter/TestPrintWriter.java:1052: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeStringBadRange
+        //@ check !e;
+            ^
+Completed proof of TestPrintWriter.wrong_closed_writeStringBadRange() with prover !!!! - with warnings
+Completed proving methods in TestPrintWriter
+58 verification failures

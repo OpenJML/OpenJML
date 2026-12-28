@@ -1,0 +1,73 @@
+Proving methods in Format
+Starting proof of Format.Format() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Format.Format() with prover !!!! - no warnings
+Starting proof of Format.assumed() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Format.assumed() with prover !!!! - no warnings
+Starting proof of Format.required(String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Format.required(String) with prover !!!! - no warnings
+Starting proof of Format.locale(java.util.Locale,String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Format.locale(java.util.Locale,String) with prover !!!! - no warnings
+Starting proof of Format.string(String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Format.string(String) with prover !!!! - no warnings
+Starting proof of Format.sameContents(String,String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Format.sameContents(String,String) with prover !!!! - no warnings
+Starting proof of Format.declared(String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Format.declared(String) with prover !!!! - no warnings
+Starting proof of Format.noSpec(String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Format.noSpec(String) with prover !!!! - no warnings
+Starting proof of Format.closed(java.io.PrintStream,String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Format.closed(java.io.PrintStream,String) with prover !!!! - no warnings
+Starting proof of Format.wrong_printf(String) with prover !!!!
+test/gitbug1349format/Format.java:38: verify: The prover cannot establish an assertion (ExceptionalPostcondition: test/gitbug1349format/Format.java:36:) in method wrong_printf
+  public static void wrong_printf(String f) { System.out.printf(f, 1); }
+                                                               ^
+test/gitbug1349format/Format.java:36: verify: Associated declaration: test/gitbug1349format/Format.java:38:
+  //@ public normal_behavior
+             ^
+Completed proof of Format.wrong_printf(String) with prover !!!! - with warnings
+Starting proof of Format.wrong_string(String) with prover !!!!
+test/gitbug1349format/Format.java:41: verify: The prover cannot establish an assertion (ExceptionalPostcondition: test/gitbug1349format/Format.java:39:) in method wrong_string
+  public static void wrong_string(String f) { String s = String.format(f, 1); }
+                                                                      ^
+test/gitbug1349format/Format.java:39: verify: Associated declaration: test/gitbug1349format/Format.java:41:
+  //@ public normal_behavior
+             ^
+Completed proof of Format.wrong_string(String) with prover !!!! - with warnings
+Starting proof of Format.wrong_otherFormat() with prover !!!!
+test/gitbug1349format/Format.java:44: verify: The prover cannot establish an assertion (ExceptionalPostcondition: test/gitbug1349format/Format.java:42:) in method wrong_otherFormat
+  public static void wrong_otherFormat() { System.out.printf("%s", 1); }
+                                                            ^
+test/gitbug1349format/Format.java:42: verify: Associated declaration: test/gitbug1349format/Format.java:44:
+  //@ public normal_behavior
+             ^
+Completed proof of Format.wrong_otherFormat() with prover !!!! - with warnings
+Starting proof of Format.wrong_catch(java.io.PrintStream,String) with prover !!!!
+test/gitbug1349format/Format.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_catch
+  static void wrong_catch(PrintStream p, String f) { try { p.printf(f, 1); } catch (IllegalFormatException e) { /*@ check false; */ } }
+                                                                                                                    ^
+Completed proof of Format.wrong_catch(java.io.PrintStream,String) with prover !!!! - with warnings
+Starting proof of Format.wrong_after(java.io.PrintStream,String) with prover !!!!
+test/gitbug1349format/Format.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_after
+  static void wrong_after(PrintStream p, String f) { p.printf(f, 1); /*@ check false; */ }
+                                                                         ^
+Completed proof of Format.wrong_after(java.io.PrintStream,String) with prover !!!! - with warnings
+Completed proving methods in Format
+8 verification failures

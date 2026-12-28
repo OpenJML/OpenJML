@@ -1,0 +1,358 @@
+Proving methods in AfterClose
+Starting proof of AfterClose.AfterClose() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.AfterClose() with prover !!!! - no warnings
+Starting proof of AfterClose.bytesIn(byte[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.bytesIn(byte[]) with prover !!!! - no warnings
+Starting proof of AfterClose.bytesInArrays(byte[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.bytesInArrays(byte[]) with prover !!!! - no warnings
+Starting proof of AfterClose.wrong_bytesInRead(byte[]) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_bytesInRead
+        //@ assert k == -1;
+            ^
+Completed proof of AfterClose.wrong_bytesInRead(byte[]) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bytesInRange(byte[]) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_bytesInRange
+        //@ assert k == -1;
+            ^
+Completed proof of AfterClose.wrong_bytesInRange(byte[]) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bytesInArray(byte[]) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_bytesInArray
+        //@ assert k == -1;
+            ^
+Completed proof of AfterClose.wrong_bytesInArray(byte[]) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bytesInSkip(byte[]) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_bytesInSkip
+        //@ assert k == 0;
+            ^
+Completed proof of AfterClose.wrong_bytesInSkip(byte[]) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bytesInAvailable(byte[]) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_bytesInAvailable
+        //@ assert k == 0;
+            ^
+Completed proof of AfterClose.wrong_bytesInAvailable(byte[]) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bytesInReadAll(byte[]) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_bytesInReadAll
+        //@ assert r.length == 0;
+            ^
+Completed proof of AfterClose.wrong_bytesInReadAll(byte[]) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bytesInMark(byte[]) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_bytesInMark
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_bytesInMark(byte[]) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bytesInReset(byte[]) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_bytesInReset
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_bytesInReset(byte[]) with prover !!!! - with warnings
+Starting proof of AfterClose.fileIn_read(java.io.FileInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.fileIn_read(java.io.FileInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.fileIn_readArray(java.io.FileInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.fileIn_readArray(java.io.FileInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.fileIn_readRange(java.io.FileInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.fileIn_readRange(java.io.FileInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.fileIn_readAll(java.io.FileInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.fileIn_readAll(java.io.FileInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.fileIn_readN(java.io.FileInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.fileIn_readN(java.io.FileInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.fileIn_skip(java.io.FileInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.fileIn_skip(java.io.FileInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.fileIn_available(java.io.FileInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.fileIn_available(java.io.FileInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.fileInNoBytes(java.io.FileInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.fileInNoBytes(java.io.FileInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.wrong_fileInRead(java.io.FileInputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:166: verify: The prover cannot establish an assertion (Assert) in method wrong_fileInRead
+            //@ assert false;
+                ^
+Completed proof of AfterClose.wrong_fileInRead(java.io.FileInputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_fileInNoBytes(java.io.FileInputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:173: verify: The prover cannot establish an assertion (Assert) in method wrong_fileInNoBytes
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_fileInNoBytes(java.io.FileInputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_fileInMark(java.io.FileInputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:179: verify: The prover cannot establish an assertion (Assert) in method wrong_fileInMark
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_fileInMark(java.io.FileInputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.nullIn_read() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.nullIn_read() with prover !!!! - no warnings
+Starting proof of AfterClose.nullIn_readArray() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.nullIn_readArray() with prover !!!! - no warnings
+Starting proof of AfterClose.nullIn_readRange() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.nullIn_readRange() with prover !!!! - no warnings
+Starting proof of AfterClose.nullIn_readAll() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.nullIn_readAll() with prover !!!! - no warnings
+Starting proof of AfterClose.nullIn_readN() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.nullIn_readN() with prover !!!! - no warnings
+Starting proof of AfterClose.nullIn_skip() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.nullIn_skip() with prover !!!! - no warnings
+Starting proof of AfterClose.nullIn_available() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.nullIn_available() with prover !!!! - no warnings
+Starting proof of AfterClose.wrong_nullIn() with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:251: verify: The prover cannot establish an assertion (Assert) in method wrong_nullIn
+            //@ assert false;
+                ^
+Completed proof of AfterClose.wrong_nullIn() with prover !!!! - with warnings
+Starting proof of AfterClose.bufferedIn_read(java.io.BufferedInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.bufferedIn_read(java.io.BufferedInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.bufferedIn_readArray(java.io.BufferedInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.bufferedIn_readArray(java.io.BufferedInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.bufferedIn_readRange(java.io.BufferedInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.bufferedIn_readRange(java.io.BufferedInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.bufferedIn_readAll(java.io.BufferedInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.bufferedIn_readAll(java.io.BufferedInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.bufferedIn_readN(java.io.BufferedInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.bufferedIn_readN(java.io.BufferedInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.bufferedIn_skip(java.io.BufferedInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.bufferedIn_skip(java.io.BufferedInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.bufferedIn_available(java.io.BufferedInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.bufferedIn_available(java.io.BufferedInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.bufferedIn_reset(java.io.BufferedInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.bufferedIn_reset(java.io.BufferedInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.bufferedInUnder(java.io.InputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.bufferedInUnder(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.bufferedInUnderFile(java.io.FileInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.bufferedInUnderFile(java.io.FileInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.wrong_bufferedInUnder(java.io.InputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:340: verify: The prover cannot establish an assertion (Assert) in method wrong_bufferedInUnder
+        //@ assert u.isOpen;
+            ^
+Completed proof of AfterClose.wrong_bufferedInUnder(java.io.InputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bufferedInUnderClosed(java.io.FileInputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:347: verify: The prover cannot establish an assertion (Assert) in method wrong_bufferedInUnderClosed
+            //@ assert false;
+                ^
+Completed proof of AfterClose.wrong_bufferedInUnderClosed(java.io.FileInputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bufferedInRead(java.io.BufferedInputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:354: verify: The prover cannot establish an assertion (Assert) in method wrong_bufferedInRead
+            //@ assert false;
+                ^
+Completed proof of AfterClose.wrong_bufferedInRead(java.io.BufferedInputStream) with prover !!!! - with warnings
+Proving methods in AfterClose.Filter
+Starting proof of AfterClose.Filter.Filter(java.io.InputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.Filter.Filter(java.io.InputStream) with prover !!!! - no warnings
+Completed proving methods in AfterClose.Filter
+Starting proof of AfterClose.filterInFile(java.io.FileInputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.filterInFile(java.io.FileInputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.wrong_filterInBytes(java.io.ByteArrayInputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:384: verify: The prover cannot establish an assertion (Assert) in method wrong_filterInBytes
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_filterInBytes(java.io.ByteArrayInputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_anyInNormal(java.io.InputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:392: verify: The prover cannot establish an assertion (Assert) in method wrong_anyInNormal
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_anyInNormal(java.io.InputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_anyInThrows(java.io.InputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:398: verify: The prover cannot establish an assertion (Assert) in method wrong_anyInThrows
+            //@ assert false;
+                ^
+Completed proof of AfterClose.wrong_anyInThrows(java.io.InputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.bytesOut() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.bytesOut() with prover !!!! - no warnings
+Starting proof of AfterClose.wrong_bytesOut_write() with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:421: verify: The prover cannot establish an assertion (Assert) in method wrong_bytesOut_write
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_bytesOut_write() with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bytesOut_writeArray() with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:428: verify: The prover cannot establish an assertion (Assert) in method wrong_bytesOut_writeArray
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_bytesOut_writeArray() with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bytesOut_writeRange() with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:435: verify: The prover cannot establish an assertion (Assert) in method wrong_bytesOut_writeRange
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_bytesOut_writeRange() with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bytesOut_flush() with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:442: verify: The prover cannot establish an assertion (Assert) in method wrong_bytesOut_flush
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_bytesOut_flush() with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bytesOut_reset() with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:449: verify: The prover cannot establish an assertion (Assert) in method wrong_bytesOut_reset
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_bytesOut_reset() with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bytesOut_bytes() with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:456: verify: The prover cannot establish an assertion (Assert) in method wrong_bytesOut_bytes
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_bytesOut_bytes() with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bytesOut_size() with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:463: verify: The prover cannot establish an assertion (Assert) in method wrong_bytesOut_size
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_bytesOut_size() with prover !!!! - with warnings
+Starting proof of AfterClose.fileOut_write(java.io.FileOutputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.fileOut_write(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.fileOut_writeArray(java.io.FileOutputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.fileOut_writeArray(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.fileOut_writeRange(java.io.FileOutputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.fileOut_writeRange(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.wrong_fileOutWrite(java.io.FileOutputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:495: verify: The prover cannot establish an assertion (Assert) in method wrong_fileOutWrite
+            //@ assert false;
+                ^
+Completed proof of AfterClose.wrong_fileOutWrite(java.io.FileOutputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_fileOutFlush(java.io.FileOutputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:502: verify: The prover cannot establish an assertion (Assert) in method wrong_fileOutFlush
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_fileOutFlush(java.io.FileOutputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_fileOutClose(java.io.FileOutputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:508: verify: The prover cannot establish an assertion (Assert) in method wrong_fileOutClose
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_fileOutClose(java.io.FileOutputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.nullOut_write() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.nullOut_write() with prover !!!! - no warnings
+Starting proof of AfterClose.nullOut_writeArray() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.nullOut_writeArray() with prover !!!! - no warnings
+Starting proof of AfterClose.nullOut_writeRange() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.nullOut_writeRange() with prover !!!! - no warnings
+Starting proof of AfterClose.wrong_nullOut() with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:544: verify: The prover cannot establish an assertion (Assert) in method wrong_nullOut
+            //@ assert false;
+                ^
+Completed proof of AfterClose.wrong_nullOut() with prover !!!! - with warnings
+Starting proof of AfterClose.filterOut_write(java.io.FileOutputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.filterOut_write(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.filterOut_writeArray(java.io.FileOutputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.filterOut_writeArray(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.filterOut_writeRange(java.io.FileOutputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.filterOut_writeRange(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.wrong_filterOutUnder(java.io.OutputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:584: verify: The prover cannot establish an assertion (Assert) in method wrong_filterOutUnder
+        //@ assert u.isOpen;
+            ^
+Completed proof of AfterClose.wrong_filterOutUnder(java.io.OutputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_filterOutBytes(java.io.ByteArrayOutputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:591: verify: The prover cannot establish an assertion (Assert) in method wrong_filterOutBytes
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_filterOutBytes(java.io.ByteArrayOutputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.bufferedOutUnder(java.io.OutputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.bufferedOutUnder(java.io.OutputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.wrong_bufferedOut_write(java.io.FileOutputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:606: verify: The prover cannot establish an assertion (Assert) in method wrong_bufferedOut_write
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_bufferedOut_write(java.io.FileOutputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bufferedOut_writeArray(java.io.FileOutputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:613: verify: The prover cannot establish an assertion (Assert) in method wrong_bufferedOut_writeArray
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_bufferedOut_writeArray(java.io.FileOutputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bufferedOut_writeRange(java.io.FileOutputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:620: verify: The prover cannot establish an assertion (Assert) in method wrong_bufferedOut_writeRange
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_bufferedOut_writeRange(java.io.FileOutputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bufferedOut_flush(java.io.FileOutputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:627: verify: The prover cannot establish an assertion (Assert) in method wrong_bufferedOut_flush
+        //@ assert false;
+            ^
+Completed proof of AfterClose.wrong_bufferedOut_flush(java.io.FileOutputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.wrong_bufferedOutThrows(java.io.FileOutputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:634: verify: The prover cannot establish an assertion (Assert) in method wrong_bufferedOutThrows
+            //@ assert false;
+                ^
+Completed proof of AfterClose.wrong_bufferedOutThrows(java.io.FileOutputStream) with prover !!!! - with warnings
+Starting proof of AfterClose.printStream(java.io.OutputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of AfterClose.printStream(java.io.OutputStream) with prover !!!! - no warnings
+Starting proof of AfterClose.wrong_printStreamUnder(java.io.OutputStream) with prover !!!!
+test/gitbug1349afterclose/AfterClose.java:653: verify: The prover cannot establish an assertion (Assert) in method wrong_printStreamUnder
+        //@ assert u.isOpen;
+            ^
+Completed proof of AfterClose.wrong_printStreamUnder(java.io.OutputStream) with prover !!!! - with warnings
+Completed proving methods in AfterClose
+37 verification failures

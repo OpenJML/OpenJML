@@ -1,0 +1,67 @@
+OUT:
+testspecs/io/java-io-FileWriter/TestFileWriter.java:32: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:49: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:66: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:83: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:100: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:117: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:134: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:151: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:168: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:185: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:209: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:233: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:257: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:281: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:305: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:329: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:353: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:370: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:387: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:404: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FileWriter/TestFileWriter.java:419: verify: JML assertion is false
+        //@ check !(r == null);
+            ^
+END
+
+ERR:

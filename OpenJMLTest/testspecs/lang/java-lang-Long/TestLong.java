@@ -38,6 +38,14 @@ public class TestLong {
         compare();
         wrong_compare_1();
         wrong_compare_2();
+        narrowing();
+        hash();
+        signedInt();
+        wrong_narrowing_1();
+        wrong_narrowing_2();
+        wrong_narrowing_3();
+        wrong_hash();
+        wrong_signedInt();
         System.out.println("DONE");
     }
 
@@ -229,5 +237,56 @@ public class TestLong {
 
     public static void wrong_compare_2() {
         //@ check !(Long.compare(Long.MIN_VALUE, Long.MAX_VALUE) == -1 && Long.compare(-1L, Long.MIN_VALUE) == 1);
+    }
+
+    // The narrowing methods keep the low-order bits (#1359)
+    public static void narrowing() {
+        Long a = (1L << 40) + 300;
+        int i = a.intValue();
+        //@ check i == 300;
+        short s = a.shortValue();
+        //@ check s == 300;
+        byte b = a.byteValue();
+        //@ check b == 44;
+    }
+
+    public static void hash() {
+        Long a = 1L << 32;
+        int h = a.hashCode();
+        //@ check h == 1;
+    }
+
+    public static void signedInt() {
+        //-RAC@ check Long.asSignedInt(5L) == 5;
+        //-RAC@ check Long.asSignedInt(0x8000_0000L) == Integer.MIN_VALUE;
+        //-RAC@ check Long.asSignedInt(0xffff_ffffL) == -1;
+    }
+
+    public static void wrong_narrowing_1() {
+        Long a = (1L << 40) + 300;
+        int i = a.intValue();
+        //@ check i != 300;
+    }
+
+    public static void wrong_narrowing_2() {
+        Long a = (1L << 40) + 300;
+        short s = a.shortValue();
+        //@ check s != 300;
+    }
+
+    public static void wrong_narrowing_3() {
+        Long a = (1L << 40) + 300;
+        byte b = a.byteValue();
+        //@ check b != 44;
+    }
+
+    public static void wrong_hash() {
+        Long a = 1L << 32;
+        int h = a.hashCode();
+        //@ check h != 1;
+    }
+
+    public static void wrong_signedInt() {
+        //-RAC@ check Long.asSignedInt(0xffff_ffffL) != -1;
     }
 }

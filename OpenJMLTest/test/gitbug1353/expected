@@ -1,0 +1,119 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.wrong_byteParse() with prover !!!!
+test/gitbug1353/Test.java:8: verify: The prover cannot establish an assertion (Assert) in method wrong_byteParse
+        //@ assert b == 99;
+            ^
+Completed proof of Test.wrong_byteParse() with prover !!!! - with warnings
+Starting proof of Test.wrong_byteToString() with prover !!!!
+test/gitbug1353/Test.java:13: verify: The prover cannot establish an assertion (Assert) in method wrong_byteToString
+        //@ assert false;
+            ^
+Completed proof of Test.wrong_byteToString() with prover !!!! - with warnings
+Starting proof of Test.wrong_byteToStringZero() with prover !!!!
+test/gitbug1353/Test.java:18: verify: The prover cannot establish an assertion (Assert) in method wrong_byteToStringZero
+        //@ assert false;
+            ^
+Completed proof of Test.wrong_byteToStringZero() with prover !!!! - with warnings
+Starting proof of Test.wrong_byteOutOfRange() with prover !!!!
+test/gitbug1353/Test.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_byteOutOfRange
+        //@ assert !threw;
+            ^
+Completed proof of Test.wrong_byteOutOfRange() with prover !!!! - with warnings
+Starting proof of Test.wrong_shortOutOfRange() with prover !!!!
+test/gitbug1353/Test.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_shortOutOfRange
+        //@ assert !threw;
+            ^
+Completed proof of Test.wrong_shortOutOfRange() with prover !!!! - with warnings
+Starting proof of Test.wrong_shortMinus() with prover !!!!
+test/gitbug1353/Test.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_shortMinus
+        //@ assert !threw;
+            ^
+Completed proof of Test.wrong_shortMinus() with prover !!!! - with warnings
+Starting proof of Test.wrong_bigInteger() with prover !!!!
+test/gitbug1353/Test.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_bigInteger
+        //@ assert !threw;
+            ^
+Completed proof of Test.wrong_bigInteger() with prover !!!! - with warnings
+Starting proof of Test.wrong_doubleValueOf() with prover !!!!
+test/gitbug1353/Test.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_doubleValueOf
+        //@ assert !threw;
+            ^
+Completed proof of Test.wrong_doubleValueOf() with prover !!!! - with warnings
+Starting proof of Test.wrong_longParse() with prover !!!!
+test/gitbug1353/Test.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_longParse
+        //@ assert !threw;
+            ^
+Completed proof of Test.wrong_longParse() with prover !!!! - with warnings
+Starting proof of Test.wrong_byteDecode() with prover !!!!
+test/gitbug1353/Test.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_byteDecode
+        //@ assert !threw;
+            ^
+Completed proof of Test.wrong_byteDecode() with prover !!!! - with warnings
+Starting proof of Test.wrong_control() with prover !!!!
+test/gitbug1353/Test.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_control
+        //@ assert !threw;
+            ^
+Completed proof of Test.wrong_control() with prover !!!! - with warnings
+Starting proof of Test.byteBad() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.byteBad() with prover !!!! - no warnings
+Starting proof of Test.byteGood() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.byteGood() with prover !!!! - no warnings
+Starting proof of Test.shortMinus() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.shortMinus() with prover !!!! - no warnings
+Starting proof of Test.shortPlus() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.shortPlus() with prover !!!! - no warnings
+Starting proof of Test.bigIntegerBad() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.bigIntegerBad() with prover !!!! - no warnings
+Starting proof of Test.bigIntegerSign() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.bigIntegerSign() with prover !!!! - no warnings
+Starting proof of Test.bigIntegerGood() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.bigIntegerGood() with prover !!!! - no warnings
+Starting proof of Test.decodeOctalBad() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.decodeOctalBad() with prover !!!! - no warnings
+Starting proof of Test.decodeHex() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.decodeHex() with prover !!!! - no warnings
+Starting proof of Test.decodeLetterO() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.decodeLetterO() with prover !!!! - no warnings
+Starting proof of Test.badLaterChar() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.badLaterChar() with prover !!!! - no warnings
+Starting proof of Test.afterAllocation() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.afterAllocation() with prover !!!! - no warnings
+Starting proof of Test.digits() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.digits() with prover !!!! - no warnings
+Starting proof of Test.wrong_digit() with prover !!!!
+test/gitbug1353/Test.java:228: verify: The prover cannot establish an assertion (Assert) in method wrong_digit
+        //@ assert Character.digit('\uFF21', 16) == -1;
+            ^
+Completed proof of Test.wrong_digit() with prover !!!! - with warnings
+Completed proving methods in Test
+12 verification failures

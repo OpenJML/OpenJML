@@ -22,6 +22,7 @@ public class TestMathContext {
         wrong_equality_3();
         wrong_equality_4();
         exceptions();
+        wrong_hashCode();
         System.out.println("DONE");
     }
 
@@ -127,5 +128,12 @@ public class TestMathContext {
     public static void wrong_equality_4() {
         MathContext a = new MathContext(7, RoundingMode.HALF_EVEN);
         //@ check a.hashCode() != MathContext.DECIMAL32.hashCode();
+    }
+
+    // The hash code may wrap, so it need not equal the unbounded sum (#1359)
+    public static void wrong_hashCode() {
+        MathContext m = MathContext.DECIMAL32;
+        int h = m.hashCode();
+        //-RAC@ check h == m.getRoundingMode().hashCode() * (\bigint)59 + m.getPrecision();
     }
 }

@@ -1,0 +1,207 @@
+Proving methods in TestBufferedReader
+Starting proof of TestBufferedReader.open() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBufferedReader.open() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_openRead() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:21: verify: The prover cannot establish an assertion (Assert) in method wrong_openRead
+        //@ check a < 0;
+            ^
+Completed proof of TestBufferedReader.wrong_openRead() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.wrong_openIsOpen() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:27: verify: The prover cannot establish an assertion (Assert) in method wrong_openIsOpen
+        //-RAC@ check s.isOpen;
+                ^
+Completed proof of TestBufferedReader.wrong_openIsOpen() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.badSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.badSize() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.closesUnderlying() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closesUnderlying() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closesUnderlying() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_closesUnderlying
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closesUnderlying() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.lines() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBufferedReader.lines() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_readLineNotNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:64: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method wrong_readLineNotNull: r
+        var r = s.readLine();
+            ^
+Completed proof of TestBufferedReader.wrong_readLineNotNull() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_read() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_read() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_read() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_read
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_read() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_readArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_readArray() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_readArray() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readArray
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_readArray() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_readRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_readRange() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_readRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readRange
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_readRange() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_readBuffer(java.nio.CharBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_readBuffer(java.nio.CharBuffer) with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_readBuffer(java.nio.CharBuffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:133: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readBuffer
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_readBuffer(java.nio.CharBuffer) with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_skip() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_skip() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_skip() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:150: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_skip
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_skip() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_ready() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_ready() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_ready() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:167: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_ready
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_ready() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_mark() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_mark() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_mark() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:184: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_mark
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_mark() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_reset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_reset() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_reset() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_reset
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_reset() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_transferTo() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_transferTo() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_transferTo() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:218: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_transferTo
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_transferTo() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_readEmptyArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_readEmptyArray() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_readEmptyArray_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:234: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readEmptyArray_throws
+        //@ check thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_readEmptyArray_throws() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.wrong_closed_readEmptyArray_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:242: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readEmptyArray_works
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_readEmptyArray_works() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_readEmptyRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_readEmptyRange() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_readEmptyRange_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:258: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readEmptyRange_throws
+        //@ check thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_readEmptyRange_throws() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.wrong_closed_readEmptyRange_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:266: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readEmptyRange_works
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_readEmptyRange_works() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_skip0() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_skip0() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_skip0_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:282: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_skip0_throws
+        //@ check thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_skip0_throws() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.wrong_closed_skip0_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:290: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_skip0_works
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_skip0_works() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_skipNegative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_skipNegative() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_skipNegative_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:306: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_skipNegative_throws
+        //@ check thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_skipNegative_throws() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.wrong_closed_skipNegative_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:314: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_skipNegative_works
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_skipNegative_works() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_readBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_readBadRange() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_readBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:331: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readBadRange
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_readBadRange() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_close() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_close() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_close() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:348: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_close
+        //@ check thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_close() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_markNegative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_markNegative() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_markNegative() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:365: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_markNegative
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_markNegative() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_markSupported() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_markSupported() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_markSupported() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:380: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_markSupported
+        //@ check !(r);
+            ^
+Completed proof of TestBufferedReader.wrong_closed_markSupported() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_readLine() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_readLine() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_readLine() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:397: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readLine
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_readLine() with prover !!!! - with warnings
+Starting proof of TestBufferedReader.closed_lines() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedReader.closed_lines() with prover !!!! - no warnings
+Starting proof of TestBufferedReader.wrong_closed_lines() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedReader/TestBufferedReader.java:414: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_lines
+        //@ check thrown;
+            ^
+Completed proof of TestBufferedReader.wrong_closed_lines() with prover !!!! - with warnings
+Completed proving methods in TestBufferedReader
+27 verification failures

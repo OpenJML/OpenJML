@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-nio-Buffer/TestBuffer.java:152: verify: JML assertion is false
+        //@ check false;
+            ^
+testspecs/other/java-nio-Buffer/TestBuffer.java:159: verify: JML assertion is false
+        //@ check b.position() == 5;
+            ^
+testspecs/other/java-nio-Buffer/TestBuffer.java:166: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-nio-Buffer/TestBuffer.java:175: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-nio-Buffer/TestBuffer.java:182: verify: JML assertion is false
+        //@ check b.limit() == 10;
+            ^
+DONE
+
+ERR:

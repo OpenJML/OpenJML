@@ -71,6 +71,12 @@ public class TestBigInteger {
         wrong_exact_3();
         wrong_exact_4();
         exceptions();
+        parseGood();
+        wrong_parseGood();
+        parseBad();
+        wrong_parseBad();
+        parseOnlySign();
+        wrong_parseOnlySign();
         System.out.println("DONE");
     }
 
@@ -675,5 +681,65 @@ public class TestBigInteger {
         a = BigInteger.valueOf(Integer.MIN_VALUE);
         a = BigInteger.valueOf(Long.MAX_VALUE);
         //@ check a.longValueExact() != Long.MAX_VALUE;
+    }
+
+    public static void parseGood() {
+        boolean threw = false;
+        try {
+            new BigInteger("-123");
+        } catch (NumberFormatException e) {
+            threw = true;
+        }
+        //@ check !threw;
+    }
+
+    public static void wrong_parseGood() {
+        boolean threw = false;
+        try {
+            new BigInteger("-123");
+        } catch (NumberFormatException e) {
+            threw = true;
+        }
+        //@ check threw;
+    }
+
+    public static void parseBad() {
+        boolean threw = false;
+        try {
+            new BigInteger("abc");
+        } catch (NumberFormatException e) {
+            threw = true;
+        }
+        //@ check threw;
+    }
+
+    public static void wrong_parseBad() {
+        boolean threw = false;
+        try {
+            new BigInteger("abc");
+        } catch (NumberFormatException e) {
+            threw = true;
+        }
+        //@ check !threw;
+    }
+
+    public static void parseOnlySign() {
+        boolean threw = false;
+        try {
+            new BigInteger("+");
+        } catch (NumberFormatException e) {
+            threw = true;
+        }
+        //@ check threw;
+    }
+
+    public static void wrong_parseOnlySign() {
+        boolean threw = false;
+        try {
+            new BigInteger("+");
+        } catch (NumberFormatException e) {
+            threw = true;
+        }
+        //@ check !threw;
     }
 }
