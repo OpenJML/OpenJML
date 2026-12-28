@@ -2635,15 +2635,23 @@ public class SMTTranslator extends JmlTreeScanner {
 
         } else if (m == null) {
             if (tree instanceof JmlBBFieldAssignment) {
+                if (tree.args.size() > 4) {
+                    // A havoc of the field for several objects: any other object keeps its value.
+                    // Nested stores of the new values say the same, but can make z3 time out (#1352)
+                    IExpr newField = convertExpr(tree.args.get(0));
+                    IExpr oldField = convertExpr(tree.args.get(1));
+                    IExpr.ISymbol o = F.symbol("o");
+                    List<IExpr> cases = new LinkedList<>();
+                    for (int k = 2; k < tree.args.size(); k += 2) cases.add(F.fcn(eqSym, o, convertExpr(tree.args.get(k))));
+                    cases.add(F.fcn(eqSym, F.fcn(selectSym, newField, o), F.fcn(selectSym, oldField, o)));
+                    result = F.forall(List.of(F.declaration(o, refSort)), F.fcn(orSym, cases));
+                    return;
+                }
                 IExpr.IFcnExpr right = F.fcn(F.symbol("store"),
                         convertExpr(tree.args.get(1)),
                         convertExpr(tree.args.get(2)),
                         mixed ? convertExprAs(tree.args.get(3), classifier.isBV(tree.args.get(0))) : convertExpr(tree.args.get(3))
                         );
-                for (int k = 4; k < tree.args.size(); k += 2) { // more objects in the same havoc
-                    right = F.fcn(F.symbol("store"), right, convertExpr(tree.args.get(k)),
-                            mixed ? convertExprAs(tree.args.get(k+1), classifier.isBV(tree.args.get(0))) : convertExpr(tree.args.get(k+1)));
-                }
                 result = F.fcn(eqSym, convertExpr(tree.args.get(0)),right);
                 return;
             } else if (tree instanceof JmlBBArray2DHavoc havoc) {
