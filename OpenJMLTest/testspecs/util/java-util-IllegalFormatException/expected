@@ -14,91 +14,135 @@ Completed proof of TestIllegalFormatException.nullArguments() with prover !!!! -
 Starting proof of TestIllegalFormatException.others() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestIllegalFormatException.others() with prover !!!! - no warnings
-Starting proof of TestIllegalFormatException.wrong_stringValued() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
-        //@ check e1.getCause() != null;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
+Starting proof of TestIllegalFormatException.wrong_stringValued_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:129: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued_1
         //@ check e1.getFlags() != f;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
+Completed proof of TestIllegalFormatException.wrong_stringValued_1() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_stringValued_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued_2
+        //@ check e1.getCause() != null;
+            ^
+Completed proof of TestIllegalFormatException.wrong_stringValued_2() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_stringValued_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued_3
         //@ check e2.getFlags() != f;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
+Completed proof of TestIllegalFormatException.wrong_stringValued_3() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_stringValued_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued_4
         //@ check e3.getFlags() != f;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
+Completed proof of TestIllegalFormatException.wrong_stringValued_4() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_stringValued_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued_5
         //@ check e4.getFormatSpecifier() != f;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
+Completed proof of TestIllegalFormatException.wrong_stringValued_5() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_stringValued_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued_6
         //@ check e5.getFormatSpecifier() != f;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
-        //@ check m == null;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued
+Completed proof of TestIllegalFormatException.wrong_stringValued_6() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_stringValued_7() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued_7
         //@ check e6.getConversion() != f;
             ^
-Completed proof of TestIllegalFormatException.wrong_stringValued() with prover !!!! - with warnings
-Starting proof of TestIllegalFormatException.wrong_intValued() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:126: verify: The prover cannot establish an assertion (Assert) in method wrong_intValued
-        //@ check e1.getCodePoint() != 0x110000;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_intValued
-        //@ check !(e2.getPrecision() == -3);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_intValued
-        //@ check e3.getWidth() != 7;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_intValued
+Completed proof of TestIllegalFormatException.wrong_stringValued_7() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_stringValued_8() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:172: verify: The prover cannot establish an assertion (Assert) in method wrong_stringValued_8
         //@ check m == null;
             ^
-Completed proof of TestIllegalFormatException.wrong_intValued() with prover !!!! - with warnings
-Starting proof of TestIllegalFormatException.wrong_charValued() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_charValued
+Completed proof of TestIllegalFormatException.wrong_stringValued_8() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_intValued_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:177: verify: The prover cannot establish an assertion (Assert) in method wrong_intValued_1
+        //@ check e1.getCodePoint() != 0x110000;
+            ^
+Completed proof of TestIllegalFormatException.wrong_intValued_1() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_intValued_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_intValued_2
+        //@ check !(e2.getPrecision() == -3);
+            ^
+Completed proof of TestIllegalFormatException.wrong_intValued_2() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_intValued_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:187: verify: The prover cannot establish an assertion (Assert) in method wrong_intValued_3
+        //@ check e3.getWidth() != 7;
+            ^
+Completed proof of TestIllegalFormatException.wrong_intValued_3() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_intValued_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:193: verify: The prover cannot establish an assertion (Assert) in method wrong_intValued_4
+        //@ check m == null;
+            ^
+Completed proof of TestIllegalFormatException.wrong_intValued_4() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_charValued_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:198: verify: The prover cannot establish an assertion (Assert) in method wrong_charValued_1
         //@ check !(e1.getConversion() == 'd');
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:138: verify: The prover cannot establish an assertion (Assert) in method wrong_charValued
+Completed proof of TestIllegalFormatException.wrong_charValued_1() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_charValued_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:203: verify: The prover cannot establish an assertion (Assert) in method wrong_charValued_2
         //@ check !(e1.getFlags().equals("#"));
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_charValued
-        //@ check e2.getArgumentClass() != String.class;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_charValued
+Completed proof of TestIllegalFormatException.wrong_charValued_2() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_charValued_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:208: verify: The prover cannot establish an assertion (Assert) in method wrong_charValued_3
         //@ check !(e2.getConversion() == 'd');
             ^
-Completed proof of TestIllegalFormatException.wrong_charValued() with prover !!!! - with warnings
-Starting proof of TestIllegalFormatException.wrong_others() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_others
+Completed proof of TestIllegalFormatException.wrong_charValued_3() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_charValued_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:213: verify: The prover cannot establish an assertion (Assert) in method wrong_charValued_4
+        //@ check e2.getArgumentClass() != String.class;
+            ^
+Completed proof of TestIllegalFormatException.wrong_charValued_4() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_others_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:218: verify: The prover cannot establish an assertion (Assert) in method wrong_others_1
         //@ check e1.getErrorIndex() != 3;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_others
-        /*@ nullable */ String msg7 = e2.getMessage(); //@ check !msg7.equals("bad");
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_others
+Completed proof of TestIllegalFormatException.wrong_others_1() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_others_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:223: verify: The prover cannot establish an assertion (Assert) in method wrong_others_2
         //@ check !(e2.getErrorIndex() == -1);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_others
-        /*@ nullable */ String msg8 = e3.getMessage(); //@ check msg8 != null;
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_others
+Completed proof of TestIllegalFormatException.wrong_others_2() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_others_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:229: verify: The prover cannot establish an assertion (Assert) in method wrong_others_3
+        //@ check !msg7.equals("bad");
+            ^
+Completed proof of TestIllegalFormatException.wrong_others_3() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_others_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:234: verify: The prover cannot establish an assertion (Assert) in method wrong_others_4
         //@ check !(e3.getErrorIndex() == -1);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_others
-        /*@ nullable */ String msg9 = e4.getMessage(); //@ check !msg9.equals("x");
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:157: verify: The prover cannot establish an assertion (Assert) in method wrong_others
-        /*@ nullable */ String msg10 = e5.getMessage(); //@ check msg10 != null;
-                                                            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_others
-        /*@ nullable */ String msg11 = e6.getMessage(); //@ check !msg11.equals("p");
-                                                            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_others
+Completed proof of TestIllegalFormatException.wrong_others_4() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_others_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:240: verify: The prover cannot establish an assertion (Assert) in method wrong_others_5
+        //@ check msg8 != null;
+            ^
+Completed proof of TestIllegalFormatException.wrong_others_5() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_others_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:246: verify: The prover cannot establish an assertion (Assert) in method wrong_others_6
+        //@ check !msg9.equals("x");
+            ^
+Completed proof of TestIllegalFormatException.wrong_others_6() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_others_7() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:252: verify: The prover cannot establish an assertion (Assert) in method wrong_others_7
+        //@ check msg10 != null;
+            ^
+Completed proof of TestIllegalFormatException.wrong_others_7() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_others_8() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:258: verify: The prover cannot establish an assertion (Assert) in method wrong_others_8
+        //@ check !msg11.equals("p");
+            ^
+Completed proof of TestIllegalFormatException.wrong_others_8() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_others_9() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:265: verify: The prover cannot establish an assertion (Assert) in method wrong_others_9
+        //@ check !msg12.equals("s");
+            ^
+Completed proof of TestIllegalFormatException.wrong_others_9() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatException.wrong_others_10() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:271: verify: The prover cannot establish an assertion (Assert) in method wrong_others_10
         //@ check e7.getCause() != r;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatException/TestIllegalFormatException.java:162: verify: The prover cannot establish an assertion (Assert) in method wrong_others
-        /*@ nullable */ String msg12 = e7.getMessage(); //@ check !msg12.equals("s");
-                                                            ^
-Completed proof of TestIllegalFormatException.wrong_others() with prover !!!! - with warnings
+Completed proof of TestIllegalFormatException.wrong_others_10() with prover !!!! - with warnings
 Completed proving methods in TestIllegalFormatException
 26 verification failures

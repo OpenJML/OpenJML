@@ -1,38 +1,38 @@
 OUT:
-testspecs/other/java-time-DateTimeException/TestDateTimeException.java:48: verify: JML assertion is false
-        /*@ nullable */ String msg6 = e0.getMessage(); //@ check !msg6.equals("m");
-                                                           ^
-testspecs/other/java-time-DateTimeException/TestDateTimeException.java:49: verify: JML assertion is false
-        //@ check e0.getCause() != null;
-            ^
-testspecs/other/java-time-DateTimeException/TestDateTimeException.java:52: verify: JML assertion is false
-        //@ check !(!thrown & e0.getCause() == c2);
-            ^
-testspecs/other/java-time-DateTimeException/TestDateTimeException.java:54: verify: JML assertion is false
-        /*@ nullable */ String msg7 = e1.getMessage(); //@ check msg7 != null;
-                                                           ^
-testspecs/other/java-time-DateTimeException/TestDateTimeException.java:55: verify: JML assertion is false
-        //@ check e1.getCause() != null;
+testspecs/other/java-time-DateTimeException/TestDateTimeException.java:58: verify: JML assertion is false
+        //@ check !msg6.equals("m");
             ^
 testspecs/other/java-time-DateTimeException/TestDateTimeException.java:63: verify: JML assertion is false
-        /*@ nullable */ String msg8 = e0.getMessage(); //@ check !msg8.equals("m");
-                                                           ^
-testspecs/other/java-time-DateTimeException/TestDateTimeException.java:64: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/other/java-time-DateTimeException/TestDateTimeException.java:71: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/other/java-time-DateTimeException/TestDateTimeException.java:81: verify: JML assertion is false
+        //@ check msg7 != null;
+            ^
+testspecs/other/java-time-DateTimeException/TestDateTimeException.java:90: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/other/java-time-DateTimeException/TestDateTimeException.java:97: verify: JML assertion is false
+        //@ check !msg8.equals("m");
+            ^
+testspecs/other/java-time-DateTimeException/TestDateTimeException.java:103: verify: JML assertion is false
         //@ check e0.getCause() != c;
             ^
-testspecs/other/java-time-DateTimeException/TestDateTimeException.java:67: verify: JML assertion is false
+testspecs/other/java-time-DateTimeException/TestDateTimeException.java:112: verify: JML assertion is false
         //@ check !(thrown & e0.getCause() == c);
             ^
-testspecs/other/java-time-DateTimeException/TestDateTimeException.java:69: verify: JML assertion is false
-        /*@ nullable */ String msg9 = e1.getMessage(); //@ check msg9 != null;
-                                                           ^
-testspecs/other/java-time-DateTimeException/TestDateTimeException.java:70: verify: JML assertion is false
+testspecs/other/java-time-DateTimeException/TestDateTimeException.java:123: verify: JML assertion is false
+        //@ check msg9 != null;
+            ^
+testspecs/other/java-time-DateTimeException/TestDateTimeException.java:133: verify: JML assertion is false
         //@ check e1.getCause() != c;
             ^
-testspecs/other/java-time-DateTimeException/TestDateTimeException.java:72: verify: JML assertion is false
-        /*@ nullable */ String msg10 = e2.getMessage(); //@ check !msg10.equals("m");
-                                                            ^
-testspecs/other/java-time-DateTimeException/TestDateTimeException.java:73: verify: JML assertion is false
+testspecs/other/java-time-DateTimeException/TestDateTimeException.java:144: verify: JML assertion is false
+        //@ check !msg10.equals("m");
+            ^
+testspecs/other/java-time-DateTimeException/TestDateTimeException.java:154: verify: JML assertion is false
         //@ check e2.getCause() != null;
             ^
 DONE

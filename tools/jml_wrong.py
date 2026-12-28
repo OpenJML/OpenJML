@@ -13,6 +13,9 @@ Usage: jml_wrong.py [--assert-to-check | --split] Test*.java...
   Rewrites each file in place, replacing any earlier twins. Multi-line checks are not negated;
   they are reported for hand work. --assert-to-check first turns '//@ assert' into '//@ check'.
   --split only splits the twins that are there, which may be edited by hand, and does not generate any.
+  A check at the end of a line of code is moved to its own line. A nested class Wrong<name>, whose constructors have
+  several failing checks, becomes classes Wrong<name>_1, Wrong<name>_2, ..., the k-th with the k-th check of each
+  constructor.
 """
 import re
 import sys
@@ -72,6 +75,19 @@ def strip_twins(src):
     return re.sub(r'^[ \t]*wrong_\w+\(.*\);[ \t]*\n', '', src, flags=re.M)
 
 
+def drop_unused(lines):
+    """The lines without the declarations of local variables that are not used"""
+    out = list(lines)
+    while True:
+        for i, l in enumerate(out):
+            m = re.match(r'\s+(?:/\*@ \w+ \*/ )?[\w.<>\[\]]+ (\w+) = .*;$', l)
+            if m and l.count('{') == 0 and not re.search(r'(?<![\w.])' + m.group(1) + r'\b', '\n'.join(out[:i] + out[i + 1:])):
+                del out[i]
+                break
+        else:
+            return out
+
+
 def split_one(text, name, k):
     """The k-th part of the twin: its k-th check, and the code that check needs"""
     lines = text.rstrip('\n').split('\n')
@@ -92,16 +108,46 @@ def split_one(text, name, k):
     while first > 0 and re.match(r'\s*//(?!(?:[-+]\w+)?@)', out[first - 1]):
         first -= 1
     out = [l for i, l in enumerate(out) if first <= i <= kept or not re.match(r'\s*(//(?!(?:[-+]\w+)?@).*)?$', l)]
-    # declarations of local variables that are not used
-    while True:
-        for i, l in enumerate(out):
-            m = re.match(r'\s+[\w.<>\[\]]+ (\w+) = .*;$', l)
-            if m and l.count('{') == 0 and not re.search(r'(?<![\w.])' + m.group(1) + r'\b', '\n'.join(out[:i] + out[i + 1:])):
-                del out[i]
-                break
-        else:
-            break
+    out = drop_unused(out)
     return re.sub(r'\b' + name + r'(\s*\()', f'{name}_{k}' + r'\1', '\n'.join(out), count=1) + '\n'
+
+
+def own_lines(text):
+    """Moves each check that follows code on its line to a line of its own"""
+    return re.sub(r'^([ \t]*)(\S.*?;)[ \t]*(//(?:-RAC)?@[ \t]*check\b.*)$',
+                  lambda m: m.group(0) if m.group(2).startswith('//') else f'{m.group(1)}{m.group(2)}\n{m.group(1)}{m.group(3)}',
+                  text, flags=re.M)
+
+
+def split_classes(src):
+    """Splits each nested class Wrong<name> into classes whose constructors have at most one failing check each"""
+    for m in reversed(list(re.finditer(r'^[ \t]*static class (Wrong\w+)\b[^{]*\{', src, re.M))):
+        name = m.group(1)
+        end = body_end(src, m.end() - 1)
+        text = own_lines(src[m.start():end])
+        starts = [c.start() for c in re.finditer(r'^[ \t]*(?:public |protected )?' + name + r'\([^)]*\)[^{;]*\{', text, re.M)]
+        ctors = [(b, body_end(text, text.index('{', b))) for b in starts]
+        n = max([sum(map(is_failing_check, text[b:e].split('\n'))) for b, e in ctors] or [0])
+        if n < 2:
+            continue
+        parts = []
+        for k in range(1, n + 1):
+            t = text
+            for b, e in reversed(ctors):
+                seen, out = 0, []
+                for l in text[b:e].split('\n'):
+                    if is_failing_check(l):
+                        seen += 1
+                        if seen != k:
+                            continue
+                    out.append(l)
+                t = t[:b] + '\n'.join(drop_unused(out)) + t[e:]
+            parts.append(re.sub(r'\b' + name + r'\b', f'{name}_{k}', t))
+        rest = re.sub(r'^.*\bnew ' + name + r'\(.*\n',
+                      lambda c: ''.join(c.group(0).replace('new ' + name + '(', f'new {name}_{k}(') for k in range(1, n + 1)),
+                      src[end:], flags=re.M)
+        src = src[:m.start()] + '\n\n'.join(parts) + rest
+    return src
 
 
 def is_failing_check(line):
@@ -112,7 +158,10 @@ def is_failing_check(line):
 def split_twins(src, path):
     """Splits each twin that has more than one check"""
     problems, parts = [], []
+    src = split_classes(src)
     for start, end, name, text in reversed(methods(src)):
+        if name.startswith('wrong_'):
+            text = own_lines(text)
         n = sum(map(is_failing_check, text.split('\n')))
         if not name.startswith('wrong_') or n < 2:
             continue

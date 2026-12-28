@@ -1,26 +1,26 @@
 OUT:
-testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:34: verify: JML assertion is false
+testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:40: verify: JML assertion is false
         //@ check e0.typeName() != "T";
             ^
-testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:35: verify: JML assertion is false
-        /*@ nullable */ String msg3 = e0.getMessage(); //@ check msg3 == null;
-                                                           ^
-testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:36: verify: JML assertion is false
+testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:47: verify: JML assertion is false
+        //@ check msg3 == null;
+            ^
+testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:53: verify: JML assertion is false
         //@ check e0.getCause() != c;
             ^
-testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:40: verify: JML assertion is false
+testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:63: verify: JML assertion is false
         //@ check !(thrown & e0.getCause() == c);
             ^
-testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:42: verify: JML assertion is false
+testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:74: verify: JML assertion is false
         //@ check e1.typeName() != null;
             ^
-testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:43: verify: JML assertion is false
-        /*@ nullable */ String msg4 = e1.getMessage(); //@ check msg4 == null;
-                                                           ^
-testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:44: verify: JML assertion is false
+testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:86: verify: JML assertion is false
+        //@ check msg4 == null;
+            ^
+testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:97: verify: JML assertion is false
         //@ check e1.getCause() != null;
             ^
-testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:47: verify: JML assertion is false
+testspecs/lang/java-lang-TypeNotPresentException/TestTypeNotPresentException.java:110: verify: JML assertion is false
         //@ check !(thrown & e1.getCause() == null);
             ^
 DONE

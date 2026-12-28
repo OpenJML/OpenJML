@@ -1,0 +1,83 @@
+Proving methods in TestGregorianCalendarFail
+Starting proof of TestGregorianCalendarFail.at(long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestGregorianCalendarFail.at(long) with prover !!!! - no warnings
+Starting proof of TestGregorianCalendarFail.wrong_constructLenient() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_constructLenient
+        //@ check !g.isLenient(); // ERROR
+            ^
+Completed proof of TestGregorianCalendarFail.wrong_constructLenient() with prover !!!! - with warnings
+Starting proof of TestGregorianCalendarFail.wrong_constructZoneNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:45: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/GregorianCalendar.jml:102:) in method wrong_constructZoneNull
+            GregorianCalendar g = new GregorianCalendar((TimeZone)null); // ERROR
+                                  ^
+$SPECS/java/util/GregorianCalendar.jml:102: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:45:
+    public GregorianCalendar(TimeZone zone);
+           ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:45: verify: Precondition conjunct is false: zone != null
+            GregorianCalendar g = new GregorianCalendar((TimeZone)null); // ERROR
+                                                        ^
+Completed proof of TestGregorianCalendarFail.wrong_constructZoneNull() with prover !!!! - with warnings
+Starting proof of TestGregorianCalendarFail.wrong_constructDateLenient() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_constructDateLenient
+        //@ check d == 30; // ERROR
+            ^
+Completed proof of TestGregorianCalendarFail.wrong_constructDateLenient() with prover !!!! - with warnings
+Starting proof of TestGregorianCalendarFail.wrong_time() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_time
+        //@ check g.getTimeInMillis() == 1000000000000L; // ERROR
+            ^
+Completed proof of TestGregorianCalendarFail.wrong_time() with prover !!!! - with warnings
+Starting proof of TestGregorianCalendarFail.wrong_getTimeFresh() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_getTimeFresh
+        //@ check d == e; // ERROR
+            ^
+Completed proof of TestGregorianCalendarFail.wrong_getTimeFresh() with prover !!!! - with warnings
+Starting proof of TestGregorianCalendarFail.wrong_setTimeNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:72: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Calendar.jml:223:) in method wrong_setTimeNull
+            g.setTime(null); // ERROR
+                     ^
+$SPECS/java/util/Calendar.jml:223: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:72:
+    public final void setTime(Date date);
+                      ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:72: verify: Precondition conjunct is false: date != null
+            g.setTime(null); // ERROR
+                      ^
+Completed proof of TestGregorianCalendarFail.wrong_setTimeNull() with prover !!!! - with warnings
+Starting proof of TestGregorianCalendarFail.wrong_getRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_getRange
+        //@ check g.get(Calendar.MONTH) >= 12; // ERROR
+            ^
+Completed proof of TestGregorianCalendarFail.wrong_getRange() with prover !!!! - with warnings
+Starting proof of TestGregorianCalendarFail.wrong_getAfterChange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_getAfterChange
+        //@ check a == b; // ERROR
+            ^
+Completed proof of TestGregorianCalendarFail.wrong_getAfterChange() with prover !!!! - with warnings
+Starting proof of TestGregorianCalendarFail.wrong_getBadField() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_getBadField
+            //@ check false; // ERROR
+                ^
+Completed proof of TestGregorianCalendarFail.wrong_getBadField() with prover !!!! - with warnings
+Starting proof of TestGregorianCalendarFail.wrong_leapYearGregorian() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_leapYearGregorian
+        //@ check g.isLeapYear(1900); // ERROR
+            ^
+Completed proof of TestGregorianCalendarFail.wrong_leapYearGregorian() with prover !!!! - with warnings
+Starting proof of TestGregorianCalendarFail.wrong_leapYearJulian() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_leapYearJulian
+        //@ check !g.isLeapYear(1500); // ERROR
+            ^
+Completed proof of TestGregorianCalendarFail.wrong_leapYearJulian() with prover !!!! - with warnings
+Starting proof of TestGregorianCalendarFail.wrong_getMaximum() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_getMaximum
+        //@ check g.getMaximum(Calendar.MONTH) == 12; // ERROR
+            ^
+Completed proof of TestGregorianCalendarFail.wrong_getMaximum() with prover !!!! - with warnings
+Starting proof of TestGregorianCalendarFail.wrong_getActualMaximum() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_getActualMaximum
+        //@ check g.getActualMaximum(Calendar.DAY_OF_MONTH) == 31; // ERROR
+            ^
+Completed proof of TestGregorianCalendarFail.wrong_getActualMaximum() with prover !!!! - with warnings
+Completed proving methods in TestGregorianCalendarFail
+17 verification failures

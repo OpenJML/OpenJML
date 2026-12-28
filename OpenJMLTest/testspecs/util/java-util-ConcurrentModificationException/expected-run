@@ -1,62 +1,62 @@
 OUT:
-testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:76: verify: JML assertion is false
-        /*@ nullable */ String msg9 = e0.getMessage(); //@ check msg9 != null;
-                                                           ^
-testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:77: verify: JML assertion is false
+testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:92: verify: JML assertion is false
+        //@ check msg9 != null;
+            ^
+testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:97: verify: JML assertion is false
         //@ check e0.getCause() != null;
-            ^
-testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:80: verify: JML assertion is false
-        //@ check !(!thrown & e0.getCause() == c2);
-            ^
-testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:87: verify: JML assertion is false
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
-                                                            ^
-testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:88: verify: JML assertion is false
-        //@ check e0.getCause() != null;
-            ^
-testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:91: verify: JML assertion is false
-        //@ check !(!thrown & e0.getCause() == c2);
-            ^
-testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:93: verify: JML assertion is false
-        /*@ nullable */ String msg11 = e1.getMessage(); //@ check msg11 != null;
-                                                            ^
-testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:94: verify: JML assertion is false
-        //@ check e1.getCause() != null;
-            ^
-testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:101: verify: JML assertion is false
-        /*@ nullable */ String msg12 = e0.getMessage(); //@ check msg12 == null;
-                                                            ^
-testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:102: verify: JML assertion is false
-        //@ check e0.getCause() != c;
             ^
 testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:105: verify: JML assertion is false
-        //@ check !(thrown & e0.getCause() == c);
+        //@ check !(!thrown & e0.getCause() == c2);
             ^
-testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:107: verify: JML assertion is false
-        /*@ nullable */ String msg13 = e1.getMessage(); //@ check msg13 != null;
-                                                            ^
-testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:108: verify: JML assertion is false
-        //@ check e1.getCause() != null;
+testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:111: verify: JML assertion is false
+        //@ check !msg10.equals("m");
             ^
-testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:115: verify: JML assertion is false
-        /*@ nullable */ String msg14 = e0.getMessage(); //@ check !msg14.equals("m");
-                                                            ^
 testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:116: verify: JML assertion is false
-        //@ check e0.getCause() != c;
-            ^
-testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:119: verify: JML assertion is false
-        //@ check !(thrown & e0.getCause() == c);
-            ^
-testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:121: verify: JML assertion is false
-        /*@ nullable */ String msg15 = e1.getMessage(); //@ check msg15 != null;
-                                                            ^
-testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:122: verify: JML assertion is false
-        //@ check e1.getCause() != c;
+        //@ check e0.getCause() != null;
             ^
 testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:124: verify: JML assertion is false
-        /*@ nullable */ String msg16 = e2.getMessage(); //@ check !msg16.equals("m");
-                                                            ^
-testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:125: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:134: verify: JML assertion is false
+        //@ check msg11 != null;
+            ^
+testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:143: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:150: verify: JML assertion is false
+        //@ check msg12 == null;
+            ^
+testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:156: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:165: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:176: verify: JML assertion is false
+        //@ check msg13 != null;
+            ^
+testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:186: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:193: verify: JML assertion is false
+        //@ check !msg14.equals("m");
+            ^
+testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:199: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:208: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:219: verify: JML assertion is false
+        //@ check msg15 != null;
+            ^
+testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:229: verify: JML assertion is false
+        //@ check e1.getCause() != c;
+            ^
+testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:240: verify: JML assertion is false
+        //@ check !msg16.equals("m");
+            ^
+testspecs/util/java-util-ConcurrentModificationException/TestConcurrentModificationException.java:250: verify: JML assertion is false
         //@ check e2.getCause() != null;
             ^
 DONE

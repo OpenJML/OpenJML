@@ -1,26 +1,26 @@
 OUT:
-testspecs/lang/java-lang-ArithmeticException/TestArithmeticException.java:39: verify: JML assertion is false
-        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 != null;
-                                                           ^
-testspecs/lang/java-lang-ArithmeticException/TestArithmeticException.java:40: verify: JML assertion is false
-        //@ check e0.getCause() != null;
-            ^
-testspecs/lang/java-lang-ArithmeticException/TestArithmeticException.java:43: verify: JML assertion is false
-        //@ check !(!thrown & e0.getCause() == c2);
+testspecs/lang/java-lang-ArithmeticException/TestArithmeticException.java:45: verify: JML assertion is false
+        //@ check msg4 != null;
             ^
 testspecs/lang/java-lang-ArithmeticException/TestArithmeticException.java:50: verify: JML assertion is false
-        /*@ nullable */ String msg5 = e0.getMessage(); //@ check !msg5.equals("m");
-                                                           ^
-testspecs/lang/java-lang-ArithmeticException/TestArithmeticException.java:51: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^
-testspecs/lang/java-lang-ArithmeticException/TestArithmeticException.java:54: verify: JML assertion is false
+testspecs/lang/java-lang-ArithmeticException/TestArithmeticException.java:58: verify: JML assertion is false
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-testspecs/lang/java-lang-ArithmeticException/TestArithmeticException.java:56: verify: JML assertion is false
-        /*@ nullable */ String msg6 = e1.getMessage(); //@ check msg6 != null;
-                                                           ^
-testspecs/lang/java-lang-ArithmeticException/TestArithmeticException.java:57: verify: JML assertion is false
+testspecs/lang/java-lang-ArithmeticException/TestArithmeticException.java:64: verify: JML assertion is false
+        //@ check !msg5.equals("m");
+            ^
+testspecs/lang/java-lang-ArithmeticException/TestArithmeticException.java:69: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/lang/java-lang-ArithmeticException/TestArithmeticException.java:77: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/lang/java-lang-ArithmeticException/TestArithmeticException.java:87: verify: JML assertion is false
+        //@ check msg6 != null;
+            ^
+testspecs/lang/java-lang-ArithmeticException/TestArithmeticException.java:96: verify: JML assertion is false
         //@ check e1.getCause() != null;
             ^
 DONE
