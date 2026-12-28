@@ -10268,8 +10268,22 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		//System.out.println("   WAS " + ((JmlMethodClauseStoreRef) clause).list);
 		//System.out.println("   NOW " + storerefs);
 		JmlStoreRef lsexpr = (JmlStoreRef)convertAssignableToLocsetExpression(clause, storerefs, (ClassSymbol)tsym, true);
+		// A linked field is havocked along with the field of the same group that holds it, under the same guard (#1352)
+		var linkedTo = new java.util.HashMap<JmlStoreRef, java.util.List<JmlStoreRef>>();
+		var merged = new java.util.HashSet<JmlStoreRef>();
+		if (esc) for (var i: ((JmlMethodInvocation)lsexpr.expression).args) {
+			if (!(i instanceof JmlStoreRef link) || !link.linked) continue;
+			for (var j: ((JmlMethodInvocation)lsexpr.expression).args) {
+				if (j instanceof JmlStoreRef root && !root.linked && root.field == link.linkGroup && isLinkedObject(root)) {
+					linkedTo.computeIfAbsent(root, r -> new java.util.ArrayList<>()).add(link);
+					merged.add(link);
+					break;
+				}
+			}
+		}
 		for (var i: ((JmlMethodInvocation)lsexpr.expression).args) {
 		  if (i instanceof JmlStoreRef item) {
+			if (merged.contains(item)) continue;
 			boolean containsEverything = false;
 
 			ListBuffer<JCExpression> newlist = new ListBuffer<JCExpression>();
@@ -10278,7 +10292,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 														: checkAccess2(clause.clauseKind, that, item, item, false,
 															treeutils.makeBooleanLiteral(item, true), false, calleeEnv, true);
 			//prex = convertJML(prex, calleeEnv);
-			addStat(comment(item, ".......... Havocing " + item + " " + prex, null));
+            addStat(comment(item, ".......... Havocing " + item + " " + prex, null));
 			// For a[*].g or s.g: the element collection and the element fields havocked for all objects (#1254)
 			JCIdent elemCollXout = null;
 			java.util.List<VarSymbol> elemFields = java.util.List.of();
@@ -10391,6 +10405,29 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				if (newlist.size() == 1 && newlist.first() instanceof JCFieldAccess fa && fa.sym instanceof VarSymbol vs) {
 					havocModelFields(fa.selected, vs, newlist);
 				}
+				if (linkedTo.containsKey(item)) {
+					// If a link is null, the root object is havocked twice, which avoids a branch
+					JCExpression root = ((JCFieldAccess)newlist.first()).selected;
+					for (JmlStoreRef link : linkedTo.get(item)) {
+						JCExpression isNull = treeutils.falseLit;
+						JCExpression target = null;
+						for (JmlStoreRef k = link; k != null; k = k.linkedFrom) {
+							JCExpression r = convertJML(k.linkReceiver, calleeEnv);
+							if (target == null) target = r;
+							isNull = treeutils.makeOrSimp(link.pos, treeutils.makeEqNull(link.pos, r), isNull);
+						}
+						// Without its type, the linked object might be any object, such as a String (gitbug1352_links)
+						addAssume(link, Label.IMPLICIT_ASSUME, treeutils.makeOrSimp(link.pos, isNull,
+								treeutils.makeDynamicTypeInEquality(link, target, link.receiver.type)));
+						JCIdent obj = newTemp(link, link.receiver.type);
+						// (a different field of a null link is a field of no object)
+						JCExpression cond = treeutils.makeConditional(link.pos, isNull, link.field == link.linkGroup ? root : treeutils.nullLit, target);
+						cond.type = link.receiver.type;
+						addAssume(link, Label.IMPLICIT_ASSUME, treeutils.makeEquality(link.pos, obj, cond));
+						newlist.add(treeutils.makeSelect(link.pos, obj, link.field));
+						havocModelFields(obj, link.field, newlist);
+					}
+				}
 				JCStatement havoc = M.at(clause.pos).JmlHavocStatement(newlist.toList());
 				addStat(havoc);
 				if (containsEverything) {
@@ -10416,6 +10453,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			JCBlock bl = popBlock(cs, check4);
 			//System.out.println("HAVOCBLOCK " + prex + " " + bl);
 			if (!bl.stats.isEmpty()) {
+				if (item.linked) prex = treeutils.makeAndSimp(item.pos, treeutils.makeNotNull(item.pos, convertJML(item.receiver, calleeEnv)), prex);
 				JCStatement st = treeutils.isTrueLit(prex) ? bl : M.at(cs.pos + 1).If(prex, bl, null);
 				if (rac)
 					st = wrapRuntimeException(cs, st,
@@ -10856,7 +10894,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 if (fs == null) continue;
                 for (var cl : fs.list) {
                     if (cl instanceof JmlTypeClauseMaps m && m.list.stream().anyMatch(g -> isContainedIn(g.sym, modelField))) {
-                        result.addAll(m.expressions);
+                        for (JCExpression e : m.expressions) if (!isNullLink(rootClass, e)) result.add(e);
                     }
                 }
             }
@@ -29625,6 +29663,61 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         }
     }
 	
+
+    /** How many further links are followed when a maps clause puts a group of a linked object into the same group,
+     * as 'maps viewed.values \\into values' does for a view of a view (#1352) */
+    static final int MAX_LINKS = 1;
+    private int linkDepth = 0;
+
+    /** Whether sr is a field of one object, not of the elements of an array or sequence */
+    private boolean isLinkedObject(JmlStoreRef sr) {
+        return sr.receiver != null && !(sr.receiver instanceof JmlStoreRef.ElementSet) && sr.range == null
+            && !jmltypes.isJmlType(sr.receiver.type) && !sr.receiver.type.isPrimitive();
+    }
+
+    /** Whether a class invariant of cs, or of a supertype, is 'link == null' for the field link that the maps expression e
+     * starts with, as 'viewed == null' in java.util.ArrayList: then e denotes no location of an object of type cs (#1352) */
+    private boolean isNullLink(ClassSymbol cs, JCExpression e) {
+        if (!(e instanceof JCFieldAccess fa) || !(fa.selected instanceof JCIdent lid) || !(lid.sym instanceof VarSymbol link)
+                || !(link.owner instanceof ClassSymbol) || utils.isJMLStatic(link)) return false;
+        for (Type t : parents(cs.type, false)) {
+            var ts = specs.getAttrSpecs((ClassSymbol)t.tsym);
+            if (ts == null) continue;
+            for (var cl : ts.clauses) {
+                if (cl.clauseType == invariantClause && cl instanceof JmlTypeClauseExpr te && !utils.isJMLStatic(te.modifiers, (ClassSymbol)t.tsym)
+                        && TreeInfo.skipParens(te.expression) instanceof JCBinary b && b.getTag() == JCTree.Tag.EQ
+                        && b.lhs instanceof JCIdent id && id.sym == link && treeutils.isNullLit(b.rhs)) return true;
+            }
+        }
+        return false;
+    }
+
+    /** The contents, by way of its own maps clauses, of the group sr.field of the linked object sr.receiver; none
+     * if that object is null (#1352) */
+    private List<JmlStoreRef> linkedContents(DiagnosticPosition pos, JmlStoreRef sr) {
+        var result = new ListBuffer<JmlStoreRef>();
+        if (linkDepth >= MAX_LINKS || sr.receiver == null || !(sr.receiver.type.tsym instanceof ClassSymbol cs)) return result.toList();
+        linkDepth++;
+        try {
+            for (var s : collectModelFieldContents(pos, cs, sr.receiver, sr.field)) {
+                if (s.field != sr.field || !isLinkedObject(s) || s.receiver == sr.receiver) continue;
+                int p = pos.getPreferredPosition();
+                var recv = treeutils.makeConditional(p, treeutils.makeEqNull(p, sr.receiver),
+                        treeutils.makeNullLiteral(p), s.receiver);
+                recv.type = s.receiver.type;
+                var linked = M.at(p).JmlStoreRef(false, null, null, recv, null, s.field, s.originalStoreRef);
+                linked.linked = true;
+                linked.linkReceiver = s.linkReceiver;
+                linked.linkGroup = sr.linkGroup != null ? sr.linkGroup : sr.field;
+                linked.linkedFrom = s.linkedFrom == null ? sr : s.linkedFrom;
+                result.add(linked);
+            }
+        } finally {
+            linkDepth--;
+        }
+        return result.toList();
+    }
+
 	public List<JmlStoreRef> collectModelFieldContents(DiagnosticPosition pos, ClassSymbol rootClass, JCExpression receiver, VarSymbol modelField) {
 		//System.out.println("COLLECTING MODEL FIELD CONTENTS " + modelField.owner + " " + modelField + " " + rootClass);
 		ListBuffer<JmlStoreRef> maps = new ListBuffer<>();
@@ -29672,8 +29765,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										    if (receiver != null) currentEnv.currentReceiver = receiver;
 										    try {
 										        m.expressions.forEach( e->
-											      { var srs = makeJmlStoreRef(e, e, rootClass, false);
-											        maps.addAll(srs); });
+											      { if (isNullLink(rootClass, e)) return;
+											        var srs = makeJmlStoreRef(e, e, rootClass, false);
+											        maps.addAll(srs);
+											        for (var sr : srs) if (sr.field != null && isLinkedObject(sr)) {
+											            sr.linked = true;
+											            sr.linkReceiver = sr.receiver;
+											            sr.linkGroup = g.sym;
+											            if (sr.field == g.sym) maps.addAll(linkedContents(e, sr));
+											        } });
 										    } finally {
 										        currentEnv.currentReceiver = savedReceiver;
 										    }
