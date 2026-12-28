@@ -1,0 +1,64 @@
+Proving methods in TestBigDecimalArithmetic
+Starting proof of TestBigDecimalArithmetic.arithmetic() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBigDecimalArithmetic.arithmetic() with prover !!!! - no warnings
+Starting proof of TestBigDecimalArithmetic.division() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBigDecimalArithmetic.division() with prover !!!! - no warnings
+Starting proof of TestBigDecimalArithmetic.wrong_arithmetic_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_1
+        //@ check r.scale() != 2;
+            ^
+Completed proof of TestBigDecimalArithmetic.wrong_arithmetic_1() with prover !!!! - with warnings
+Starting proof of TestBigDecimalArithmetic.wrong_arithmetic_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_2
+        //@ check u.intValue() != 175;
+            ^
+Completed proof of TestBigDecimalArithmetic.wrong_arithmetic_2() with prover !!!! - with warnings
+Starting proof of TestBigDecimalArithmetic.wrong_arithmetic_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_3
+        //@ check !(r.scale() == 2 && u.intValue() == 75);
+            ^
+Completed proof of TestBigDecimalArithmetic.wrong_arithmetic_3() with prover !!!! - with warnings
+Starting proof of TestBigDecimalArithmetic.wrong_arithmetic_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_4
+        //@ check !(r.scale() == 3 && u.intValue() == 625);
+            ^
+Completed proof of TestBigDecimalArithmetic.wrong_arithmetic_4() with prover !!!! - with warnings
+Starting proof of TestBigDecimalArithmetic.wrong_arithmetic_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_5
+        //@ check !(r.signum() == -1 && r.scale() == 1);
+            ^
+Completed proof of TestBigDecimalArithmetic.wrong_arithmetic_5() with prover !!!! - with warnings
+Starting proof of TestBigDecimalArithmetic.wrong_arithmetic_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_6
+        //@ check !r2.equals(b);
+            ^
+Completed proof of TestBigDecimalArithmetic.wrong_arithmetic_6() with prover !!!! - with warnings
+Starting proof of TestBigDecimalArithmetic.wrong_arithmetic_7() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_7
+        //@ check !(r.scale() == 2 && u.intValue() == 25);
+            ^
+Completed proof of TestBigDecimalArithmetic.wrong_arithmetic_7() with prover !!!! - with warnings
+Starting proof of TestBigDecimalArithmetic.wrong_arithmetic_8() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_8
+        //@ check r != b;
+            ^
+Completed proof of TestBigDecimalArithmetic.wrong_arithmetic_8() with prover !!!! - with warnings
+Starting proof of TestBigDecimalArithmetic.wrong_division_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:166: verify: The prover cannot establish an assertion (Assert) in method wrong_division_1
+        //@ check !(q.scale() == 0 && u.intValue() == 3);
+            ^
+Completed proof of TestBigDecimalArithmetic.wrong_division_1() with prover !!!! - with warnings
+Starting proof of TestBigDecimalArithmetic.wrong_division_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_division_2
+        //@ check !(r.scale() == 0 && u.intValue() == 1);
+            ^
+Completed proof of TestBigDecimalArithmetic.wrong_division_2() with prover !!!! - with warnings
+Starting proof of TestBigDecimalArithmetic.wrong_division_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:187: verify: The prover cannot establish an assertion (Assert) in method wrong_division_3
+        //@ check x.scale() != 1;
+            ^
+Completed proof of TestBigDecimalArithmetic.wrong_division_3() with prover !!!! - with warnings
+Completed proving methods in TestBigDecimalArithmetic
+11 verification failures
