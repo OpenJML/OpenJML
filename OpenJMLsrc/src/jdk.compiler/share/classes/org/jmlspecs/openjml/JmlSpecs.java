@@ -806,7 +806,9 @@ public class JmlSpecs {
                 // System.out.println("    Formal specs " + d.sym + " " + jsym.hashCode() + " " +  specSym + " " + f.isNonNull + " " + f.mods);
             }
         }
-        setReturnNullity(spec, specSym, decl);
+        // A binary method not declared in its class's specs takes the nullness of its result, like that of its
+        // formals, from the overridden method's declaration, which defaultSpecs puts in cases.decl (#1351)
+        setReturnNullity(spec, specSym, decl != null ? decl : spec.cases.decl);
         //if (specSym.toString().contains("put(")) System.out.println("  NNR " + specSym.owner + " " + specSym + " " + spec.returnNonNull);
         if (utils.verbose()) utils.note("            Saving method specs for " + specSym.owner + "." + specSym + " " + specSym.hashCode() );
         setStatus(specSym, SpecsStatus.SPECS_LOADED);

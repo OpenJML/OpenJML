@@ -1,0 +1,5 @@
+test/gitbug1414_local/TestJava.java:10: error: Local variable is assigned but not present in loop frame clause: k not in //@ loop_writes i, f, \count;
+        for (int i = 0; i < 3; i++) { k = i; } // ERROR
+                                      ^
+Operation not performed because of parse or type errors
+1 error

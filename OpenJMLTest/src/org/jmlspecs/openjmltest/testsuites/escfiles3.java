@@ -1094,6 +1094,24 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Several frame clauses in a specification case or on a loop mean the intersection of their frames
+    @Test
+    public void gitbug1414() {
+        helpEscSimple();
+    }
+
+    // A local variable written in a loop must be in each of the loop frame clauses
+    @Test
+    public void gitbug1414_local() {
+        helpEscSimple();
+    }
+
+    // Partially overlapping frames of a callee: a known failure until #1416 is fixed
+    @Test
+    public void gitbug1416() {
+        helpEscSimple();
+    }
+
     // Bitwise operations with a constant operand have exact Int forms and need no bit-vectors (#1391)
     @Test
     public void gitbug1391() {
@@ -1139,6 +1157,42 @@ public class escfiles3 extends EscBaseFiles {
     // Casts of \real and \bigint values to float and double (#1345)
     @Test
     public void gitbug1345() {
+        helpEscSimple();
+    }
+
+    // Queue and Deque methods of ArrayDeque and LinkedList: null results on an empty deque, offer (#1351)
+    @Test
+    public void gitbug1351() {
+        helpEscSimple();
+    }
+
+    // Specs of Deque.addFirst, addLast and push (#1351)
+    @Test
+    public void gitbug1351_add() {
+        helpEscSimple();
+    }
+
+    // Specs of the Queue and Deque methods that remove an end element (#1351)
+    @Test
+    public void gitbug1351_remove() {
+        helpEscSimple();
+    }
+
+    // Removal through an iterator changes the underlying collection (#1352)
+    @Test
+    public void gitbug1352() {
+        helpEscSimple();
+    }
+
+    // Removal through a view (subList, keySet, values, entrySet) changes the underlying collection (#1352)
+    @Test
+    public void gitbug1352_views() {
+        helpEscSimple();
+    }
+
+    // Library specs of Arrays.sort, binarySearch, fill and copyOfRange agree with Java (#1350)
+    @Test
+    public void gitbug1350() {
         helpEscSimple();
     }
 }

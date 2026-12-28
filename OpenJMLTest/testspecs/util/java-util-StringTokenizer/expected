@@ -11,38 +11,50 @@ Completed proof of TestStringTokenizer.emptyString() with prover !!!! - no warni
 Starting proof of TestStringTokenizer.nullString() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestStringTokenizer.nullString() with prover !!!! - no warnings
-Starting proof of TestStringTokenizer.wrong_tokens() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_tokens
+Starting proof of TestStringTokenizer.wrong_tokens_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_tokens_1
         //-RAC@ check !(t._str.charAt(0) == 'a' && !t._isDelim('a'));
                 ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_tokens
+Completed proof of TestStringTokenizer.wrong_tokens_1() with prover !!!! - with warnings
+Starting proof of TestStringTokenizer.wrong_tokens_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_tokens_2
         //@ check !b;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_tokens
+Completed proof of TestStringTokenizer.wrong_tokens_2() with prover !!!! - with warnings
+Starting proof of TestStringTokenizer.wrong_tokens_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_tokens_3
         //@ check !(s.length() > 0);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_tokens
+Completed proof of TestStringTokenizer.wrong_tokens_3() with prover !!!! - with warnings
+Starting proof of TestStringTokenizer.wrong_tokens_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_tokens_4
         //@ check !(n >= 0);
             ^
-Completed proof of TestStringTokenizer.wrong_tokens() with prover !!!! - with warnings
-Starting proof of TestStringTokenizer.wrong_returnDelims() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_returnDelims
+Completed proof of TestStringTokenizer.wrong_tokens_4() with prover !!!! - with warnings
+Starting proof of TestStringTokenizer.wrong_returnDelims_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_returnDelims_1
         //@ check !b;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_returnDelims
+Completed proof of TestStringTokenizer.wrong_returnDelims_1() with prover !!!! - with warnings
+Starting proof of TestStringTokenizer.wrong_returnDelims_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_returnDelims_2
         //@ check s.length() != 1;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_returnDelims
+Completed proof of TestStringTokenizer.wrong_returnDelims_2() with prover !!!! - with warnings
+Starting proof of TestStringTokenizer.wrong_returnDelims_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_returnDelims_3
         //@ check c;
             ^
-Completed proof of TestStringTokenizer.wrong_returnDelims() with prover !!!! - with warnings
-Starting proof of TestStringTokenizer.wrong_emptyString() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_emptyString
+Completed proof of TestStringTokenizer.wrong_returnDelims_3() with prover !!!! - with warnings
+Starting proof of TestStringTokenizer.wrong_emptyString_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_emptyString_1
         //@ check b;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_emptyString
+Completed proof of TestStringTokenizer.wrong_emptyString_1() with prover !!!! - with warnings
+Starting proof of TestStringTokenizer.wrong_emptyString_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringTokenizer/TestStringTokenizer.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_emptyString_2
         //@ check n != 0;
             ^
-Completed proof of TestStringTokenizer.wrong_emptyString() with prover !!!! - with warnings
+Completed proof of TestStringTokenizer.wrong_emptyString_2() with prover !!!! - with warnings
 Completed proving methods in TestStringTokenizer
 9 verification failures

@@ -2,25 +2,35 @@ Proving methods in TestIllegalFormatConversionException
 Starting proof of TestIllegalFormatConversionException.construct_char_Class() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestIllegalFormatConversionException.construct_char_Class() with prover !!!! - no warnings
-Starting proof of TestIllegalFormatConversionException.wrong_construct_char_Class() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char_Class
-        //@ check e0.getArgumentClass() != k;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char_Class
+Starting proof of TestIllegalFormatConversionException.wrong_construct_char_Class_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char_Class_1
         //@ check !(e0.getConversion() == 'x');
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char_Class
-        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == null;
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char_Class
+Completed proof of TestIllegalFormatConversionException.wrong_construct_char_Class_1() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatConversionException.wrong_construct_char_Class_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char_Class_2
+        //@ check e0.getArgumentClass() != k;
+            ^
+Completed proof of TestIllegalFormatConversionException.wrong_construct_char_Class_2() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatConversionException.wrong_construct_char_Class_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char_Class_3
+        //@ check msg2 == null;
+            ^
+Completed proof of TestIllegalFormatConversionException.wrong_construct_char_Class_3() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatConversionException.wrong_construct_char_Class_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char_Class_4
         //@ check e0.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char_Class
+Completed proof of TestIllegalFormatConversionException.wrong_construct_char_Class_4() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatConversionException.wrong_construct_char_Class_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:65: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char_Class_5
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char_Class
+Completed proof of TestIllegalFormatConversionException.wrong_construct_char_Class_5() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatConversionException.wrong_construct_char_Class_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatConversionException/TestIllegalFormatConversionException.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_char_Class_6
         //@ check !thrown;
             ^
-Completed proof of TestIllegalFormatConversionException.wrong_construct_char_Class() with prover !!!! - with warnings
+Completed proof of TestIllegalFormatConversionException.wrong_construct_char_Class_6() with prover !!!! - with warnings
 Completed proving methods in TestIllegalFormatConversionException
 6 verification failures

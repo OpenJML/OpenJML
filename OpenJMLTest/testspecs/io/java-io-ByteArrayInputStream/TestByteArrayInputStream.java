@@ -8,27 +8,50 @@ public class TestByteArrayInputStream {
             t2();
             wrong_t2();
             t2b();
-            wrong_t2b();
+            wrong_t2b_1();
+            wrong_t2b_2();
             t3();
-            wrong_t3();
+            wrong_t3_1();
+            wrong_t3_2();
             t3a();
-            wrong_t3a();
+            wrong_t3a_1();
+            wrong_t3a_2();
+            wrong_t3a_3();
+            wrong_t3a_4();
             t3b();
-            wrong_t3b();
+            wrong_t3b_1();
+            wrong_t3b_2();
+            wrong_t3b_3();
+            wrong_t3b_4();
             t3c();
             wrong_t3c();
             t5();
-            wrong_t5();
+            wrong_t5_1();
+            wrong_t5_2();
+            wrong_t5_3();
             t6();
-            wrong_t6();
+            wrong_t6_1();
+            wrong_t6_2();
+            wrong_t6_3();
             t7();
-            wrong_t7();
+            wrong_t7_1();
+            wrong_t7_2();
             t8();
-            wrong_t8();
+            wrong_t8_1();
+            wrong_t8_2();
+            wrong_t8_3();
+            wrong_t8_4();
+            wrong_t8_5();
             t9();
-            wrong_t9();
+            wrong_t9_1();
+            wrong_t9_2();
+            wrong_t9_3();
+            wrong_t9_4();
+            wrong_t9_5();
+            wrong_t9_6();
             t10();
-            wrong_t10();
+            wrong_t10_1();
+            wrong_t10_2();
         } catch (Exception e) {
             System.out.println("Unexpected Exception: " + e);
         }
@@ -192,50 +215,102 @@ public class TestByteArrayInputStream {
         //@ check k != -1;
     }
 
-    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t2b() throws IOException {
-        // Read into empty array
+    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t2b_1() throws IOException {
         var st = new ByteArrayInputStream(new byte[] {(byte)'a', (byte)'b'});
         var j = st.read();
         var k = st.read(new byte[0]);
         //@ check k != 0;
+    }
+
+    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t2b_2() throws IOException {
+        var st = new ByteArrayInputStream(new byte[] {(byte)'a', (byte)'b'});
+        var j = st.read();
+        var k = st.read(new byte[0]);
         j = st.read();
         j = st.read();
         //@ check j != -1;
     }
 
-    /*@ pure */ public static void wrong_t3() {
-        // Conventional successive read
+    /*@ pure */ public static void wrong_t3_1() {
         var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
         var st = new ByteArrayInputStream(ba);
         var k = st.read();
         //@ check !(k == 'a');
+    }
+
+    /*@ pure */ public static void wrong_t3_2() {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.read();
         var n = st.read();
         //@ check !(n == 'b');
     }
 
-    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t3a() throws IOException {
-        // Read into overly long array
+    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t3a_1() throws IOException {
         var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
         var st = new ByteArrayInputStream(ba);
         var k = st.read();
         //@ check !(k == 'a');
+    }
+
+    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t3a_2() throws IOException {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.read();
         var r = new byte[5];
         k = st.read(r);
         //@ check !(k <= 3);
+    }
+
+    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t3a_3() throws IOException {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.read();
+        var r = new byte[5];
+        k = st.read(r);
         //@ check !(k > 0 ==> r[0] == 'b');
+    }
+
+    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t3a_4() throws IOException {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.read();
+        var r = new byte[5];
+        k = st.read(r);
         //@ check !(k > 2 ==> r[2] == 'd');
     }
 
-    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t3b() throws IOException {
-        // Read into short array
+    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t3b_1() throws IOException {
         var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
         var st = new ByteArrayInputStream(ba);
         var k = st.read();
         //@ check !(k == 'a');
+    }
+
+    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t3b_2() throws IOException {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.read();
         var r = new byte[2];
         k = st.read(r);
         //@ check !(k <= 2);
+    }
+
+    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t3b_3() throws IOException {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.read();
+        var r = new byte[2];
+        k = st.read(r);
         //@ check !(k > 0 ==> r[0] == 'b');
+    }
+
+    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t3b_4() throws IOException {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.read();
+        var r = new byte[2];
+        k = st.read(r);
         //@ check !(k > 1 ==> r[1] == 'c');
     }
 
@@ -249,80 +324,175 @@ public class TestByteArrayInputStream {
         //+RAC@ check k == -1;
     }
 
-    /*@ pure */ public static void wrong_t5() {
-        // Read with skip(n)
+    /*@ pure */ public static void wrong_t5_1() {
         var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
         var st = new ByteArrayInputStream(ba);
         var k = st.read();
         //@ check !(k == 'a');
+    }
+
+    /*@ pure */ public static void wrong_t5_2() {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.read();
         var j = st.skip(2);
         //@ check j != 2;
+    }
+
+    /*@ pure */ public static void wrong_t5_3() {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.read();
+        var j = st.skip(2);
         k = st.read();
         //@ check !(k == 'd');
     }
 
-    /*@ pure */ public static void wrong_t6() {
-        // Read with skip(n) and large n
+    /*@ pure */ public static void wrong_t6_1() {
         var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
         var st = new ByteArrayInputStream(ba);
         var k = st.read();
         //@ check !(k == 'a');
+    }
+
+    /*@ pure */ public static void wrong_t6_2() {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.read();
         var j = st.skip(5);
         //@ check j != 3;
+    }
+
+    /*@ pure */ public static void wrong_t6_3() {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.read();
+        var j = st.skip(5);
         k = st.read();
         //@ check k != -1;
     }
 
-    /*@ pure */ public static void wrong_t7() {
-        // Constructor with offset
+    /*@ pure */ public static void wrong_t7_1() {
         var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
         var st = new ByteArrayInputStream(ba, 1, 1);
         var k = st.read();
         //@ check !(k == 'b');
+    }
+
+    /*@ pure */ public static void wrong_t7_2() {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba, 1, 1);
+        var k = st.read();
         var j = st.read();
         //@ check j != -1;
     }
 
-    /*@ pure */ public static void wrong_t8() {
-        // Constructor with offset
+    /*@ pure */ public static void wrong_t8_1() {
         var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
         var st = new ByteArrayInputStream(ba);
         //@ check !st.markSupported();
+    }
+
+    /*@ pure */ public static void wrong_t8_2() {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
         var k = st.read();  // read 'a'
         //@ check !(k == 'a');
+    }
+
+    /*@ pure */ public static void wrong_t8_3() {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.read();  // read 'a'
         st.mark(10);
         k = st.read();   // read 'b'
         //@ check !(k == 'b');
+    }
+
+    /*@ pure */ public static void wrong_t8_4() {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.read();  // read 'a'
+        st.mark(10);
+        k = st.read();   // read 'b'
         st.mark(10);
         k = st.read();   // read 'c'
         //@ check !(k == 'c');
+    }
+
+    /*@ pure */ public static void wrong_t8_5() {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.read();  // read 'a'
+        st.mark(10);
+        k = st.read();   // read 'b'
+        st.mark(10);
+        k = st.read();   // read 'c'
         st.reset();
         //@ reachable
         k = st.read();   // read 'c' again
         //@ check !(k == 'c');
     }
 
-    /*@ pure */ public static void wrong_t9() {
-        // Constructor with offset
+    /*@ pure */ public static void wrong_t9_1() {
         var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
         var st = new ByteArrayInputStream(ba);
         var k = st.readAllBytes();
         //@ check k.length != 4;
+    }
+
+    /*@ pure */ public static void wrong_t9_2() {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.readAllBytes();
         //@ check !(k[0] == 'a');
+    }
+
+    /*@ pure */ public static void wrong_t9_3() {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.readAllBytes();
         //@ check !(k[3] == 'd');
+    }
+
+    /*@ pure */ public static void wrong_t9_4() {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.readAllBytes();
         st = new ByteArrayInputStream(ba, 1, 2);
         k = st.readAllBytes();
         //@ check k.length != 2;
+    }
+
+    /*@ pure */ public static void wrong_t9_5() {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.readAllBytes();
+        st = new ByteArrayInputStream(ba, 1, 2);
+        k = st.readAllBytes();
         //@ check !(k[0] == 'b');
+    }
+
+    /*@ pure */ public static void wrong_t9_6() {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba);
+        var k = st.readAllBytes();
+        st = new ByteArrayInputStream(ba, 1, 2);
+        k = st.readAllBytes();
         //@ check !(k[1] == 'c');
     }
 
-    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t10() throws IOException {
-        // Constructor with offset
+    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t10_1() throws IOException {
         var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
         var st = new ByteArrayInputStream(ba, 1, 1);
         var k = st.readNBytes(10);
         //@ check k.length != 1;
+    }
+
+    /*@ signals_only IOException; */ /*@ pure */ public static void wrong_t10_2() throws IOException {
+        var ba = new byte[] {(byte)'a', (byte)'b', (byte)'c', (byte)'d' };
+        var st = new ByteArrayInputStream(ba, 1, 1);
+        var k = st.readNBytes(10);
         //@ check !(k[0] == 'b');
     }
 }

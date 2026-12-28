@@ -5,7 +5,8 @@ public class TestEventObject {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         source();
-        wrong_source();
+        wrong_source_1();
+        wrong_source_2();
         nullSource();
         System.out.println("DONE");
     }
@@ -26,10 +27,15 @@ public class TestEventObject {
         }
     }
 
-    public static void wrong_source() {
+    public static void wrong_source_1() {
         Object src = new Object();
         EventObject e = new EventObject(src);
         //@ check e.getSource() != src;
+    }
+
+    public static void wrong_source_2() {
+        Object src = new Object();
+        EventObject e = new EventObject(src);
         String s = e.toString();
         //@ check s == null;
     }

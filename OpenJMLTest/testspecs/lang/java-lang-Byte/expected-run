@@ -1,23 +1,23 @@
 OUT:
-testspecs/lang/java-lang-Byte/TestByte.java:21: verify: JML assertion is false
+testspecs/lang/java-lang-Byte/TestByte.java:27: verify: JML assertion is false
         //@ check Byte.hashCode(x) != x;
             ^
-testspecs/lang/java-lang-Byte/TestByte.java:22: verify: JML assertion is false
+testspecs/lang/java-lang-Byte/TestByte.java:31: verify: JML assertion is false
         //@ check !(Byte.compare(x, y) > 0 <==> x > y);
             ^
-testspecs/lang/java-lang-Byte/TestByte.java:23: verify: JML assertion is false
+testspecs/lang/java-lang-Byte/TestByte.java:35: verify: JML assertion is false
         //@ check !(Byte.compare(x, y) == 0 <==> x == y);
             ^
-testspecs/lang/java-lang-Byte/TestByte.java:24: verify: JML assertion is false
+testspecs/lang/java-lang-Byte/TestByte.java:39: verify: JML assertion is false
         //@ check !(Byte.compare(x, y) < 0 <==> x < y);
             ^
-testspecs/lang/java-lang-Byte/TestByte.java:25: verify: JML assertion is false
+testspecs/lang/java-lang-Byte/TestByte.java:43: verify: JML assertion is false
         //@ check !(Byte.compareUnsigned((byte)-1, (byte)1) > 0);
             ^
-testspecs/lang/java-lang-Byte/TestByte.java:26: verify: JML assertion is false
+testspecs/lang/java-lang-Byte/TestByte.java:47: verify: JML assertion is false
         //@ check !(Byte.compareUnsigned((byte)1, (byte)2) < 0);
             ^
-testspecs/lang/java-lang-Byte/TestByte.java:27: verify: JML assertion is false
+testspecs/lang/java-lang-Byte/TestByte.java:51: verify: JML assertion is false
         //@ check !(Byte.compareUnsigned(x, x) == 0);
             ^
 

@@ -24,27 +24,35 @@ Completed proof of TestObservable.changed() with prover !!!! - no warnings
 Starting proof of TestObservable.nullObserver() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestObservable.nullObserver() with prover !!!! - no warnings
-Starting proof of TestObservable.wrong_observers() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Observable/TestObservable.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_observers
+Starting proof of TestObservable.wrong_observers_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Observable/TestObservable.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_observers_1
         //@ check s.countObservers() != 0;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Observable/TestObservable.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_observers
+Completed proof of TestObservable.wrong_observers_1() with prover !!!! - with warnings
+Starting proof of TestObservable.wrong_observers_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Observable/TestObservable.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_observers_2
         //@ check !(s.countObservers() <= 1);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Observable/TestObservable.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_observers
+Completed proof of TestObservable.wrong_observers_2() with prover !!!! - with warnings
+Starting proof of TestObservable.wrong_observers_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Observable/TestObservable.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_observers_3
         //@ check s.countObservers() != 0;
             ^
-Completed proof of TestObservable.wrong_observers() with prover !!!! - with warnings
-Starting proof of TestObservable.wrong_changed() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Observable/TestObservable.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_changed
+Completed proof of TestObservable.wrong_observers_3() with prover !!!! - with warnings
+Starting proof of TestObservable.wrong_changed_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Observable/TestObservable.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_changed_1
         //@ check s.hasChanged();
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Observable/TestObservable.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_changed
+Completed proof of TestObservable.wrong_changed_1() with prover !!!! - with warnings
+Starting proof of TestObservable.wrong_changed_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Observable/TestObservable.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_changed_2
         //@ check s.hasChanged();
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Observable/TestObservable.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_changed
+Completed proof of TestObservable.wrong_changed_2() with prover !!!! - with warnings
+Starting proof of TestObservable.wrong_changed_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Observable/TestObservable.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_changed_3
         //@ check !s.hasChanged();
             ^
-Completed proof of TestObservable.wrong_changed() with prover !!!! - with warnings
+Completed proof of TestObservable.wrong_changed_3() with prover !!!! - with warnings
 Completed proving methods in TestObservable
 6 verification failures
