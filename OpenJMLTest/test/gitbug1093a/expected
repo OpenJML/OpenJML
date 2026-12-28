@@ -4,24 +4,24 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of M.M() with prover !!!! - no warnings
 Starting proof of M.cvNull(java.util.Map<String,Integer>) with prover !!!!
-test/gitbug1093a/M.java:7: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/Map.jml:165:) in method cvNull
+test/gitbug1093a/M.java:7: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/Map.jml:166:) in method cvNull
         //@ assert !map.containsValue(null) || map.containsValue(null); // reported
                                      ^
-$SPECS/java/util/Map.jml:165: verify: Associated declaration: test/gitbug1093a/M.java:7:
+$SPECS/java/util/Map.jml:166: verify: Associated declaration: test/gitbug1093a/M.java:7:
     /*@ spec_pure @*/ boolean containsValue(/*@ nullable */ Object value);
                               ^
-$SPECS/java/util/Map.jml:153: verify: Precondition conjunct is false: !(value == null && !nullValuesPermitted && nullQueryThrows)
+$SPECS/java/util/Map.jml:154: verify: Precondition conjunct is false: !(value == null && !nullValuesPermitted && nullQueryThrows)
       @    requires !(value == null && !nullValuesPermitted && nullQueryThrows);
                     ^
 Completed proof of M.cvNull(java.util.Map<String,Integer>) with prover !!!! - with warnings
 Starting proof of M.ckNull(java.util.Map<String,Integer>) with prover !!!!
-test/gitbug1093a/M.java:11: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/Map.jml:148:) in method ckNull
+test/gitbug1093a/M.java:11: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/Map.jml:149:) in method ckNull
         //@ assert !map.containsKey(null); // reported
                                    ^
-$SPECS/java/util/Map.jml:148: verify: Associated declaration: test/gitbug1093a/M.java:11:
+$SPECS/java/util/Map.jml:149: verify: Associated declaration: test/gitbug1093a/M.java:11:
     /*@ spec_pure @*/ boolean containsKey(/*@nullable*/ Object key) throws RuntimeException;
                               ^
-$SPECS/java/util/Map.jml:138: verify: Precondition conjunct is false: !(key == null && !nullKeysPermitted && nullQueryThrows)
+$SPECS/java/util/Map.jml:139: verify: Precondition conjunct is false: !(key == null && !nullKeysPermitted && nullQueryThrows)
       @    requires !(key == null && !nullKeysPermitted && nullQueryThrows);
                     ^
 Completed proof of M.ckNull(java.util.Map<String,Integer>) with prover !!!! - with warnings
@@ -32,7 +32,7 @@ test/gitbug1093a/M.java:14: verify: The prover cannot establish an assertion (Un
 $SPECS/java/util/AbstractMap.jml:44: verify: Associated declaration: test/gitbug1093a/M.java:14:
     public /*@ nullable */ V get(/*@ nullable */ Object key);   // OPENJML FIXME: K key ?
                              ^
-$SPECS/java/util/Map.jml:169: verify: Precondition conjunct is false: !(key == null && !nullKeysPermitted && nullQueryThrows)
+$SPECS/java/util/Map.jml:170: verify: Precondition conjunct is false: !(key == null && !nullKeysPermitted && nullQueryThrows)
       @    requires !(key == null && !nullKeysPermitted && nullQueryThrows);
                     ^
 Completed proof of M.abstractMapGetNull(java.util.AbstractMap<String,Integer>) with prover !!!! - with warnings
