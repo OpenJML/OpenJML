@@ -10284,6 +10284,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		for (var i: ((JmlMethodInvocation)lsexpr.expression).args) {
 		  if (i instanceof JmlStoreRef item) {
 			if (merged.contains(item)) continue;
+			if (esc && coveredByRoot(item, ((JmlMethodInvocation)lsexpr.expression).args)) continue;
 			boolean containsEverything = false;
 
 			ListBuffer<JCExpression> newlist = new ListBuffer<JCExpression>();
@@ -10432,6 +10433,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				JCStatement havoc = M.at(clause.pos).JmlHavocStatement(newlist.toList());
 				addStat(havoc);
 				if (linkers != null) addAssume(item, Label.IMPLICIT_ASSUME, linkers);
+				if (item.range != null && newlist.first() instanceof JCArrayAccess elems) havocArrayLinkers(item, elems.indexed);
 				if (containsEverything) {
 					addNullnessAndTypeConditionsForInheritedFields(classDecl.sym,
 							false, currentEnv.currentReceiver == null);
@@ -17340,6 +17342,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 lhs.type = aa.type;
 			    var saved = newTemp(lhs);
 			    saveMapping(that.lhs, eresult);
+			    havocArrayLinkers(that, array); // before the state change, which states the pure methods' values in the new state
 			    if (!rac) changeState(that, List.<StoreRefGroup>of(convertFrameConditionList(that, treeutils.trueLit, List.<JCExpression>of(lhs))), stt.label);
 			    result = eresult = saved;
 			}
@@ -17615,6 +17618,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			var savedResult = post ? idc : newTemp(lhs);
 			saveMapping(that.lhs, eresult);
 			lastStat = st.expr;
+			havocArrayLinkers(that, array);
 			changeState(that, List.<StoreRefGroup>of(convertFrameConditionList(that, treeutils.trueLit, List.<JCExpression>of(lhs))), stt.label);
             result = eresult = savedResult;
 			// FIXME - what model fields should be havoced?
@@ -26157,6 +26161,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             JmlLabeledStatement sttt = markUniqueLocation(null);
             addStat(sttt);
             addStat(stat);
+            havocLinkers(pos, lst);
             allocCounter++;
             changeState(pos, List.<StoreRefGroup>of(convertFrameConditionList(pos, treeutils.trueLit, lst)), sttt.label);
             for (var sr: lst) {
@@ -29079,6 +29084,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			            }
 			        }
 			    }
+			    // A new object may be linked to one that is not new: what its maps clauses put into the group is checked too (#1352)
+			    if (ft != null) ft = treeutils.makeAndSimp(smaller, ft, mappedAllowed(smaller, sr, bigger, targetEnv));
 			    //System.out.println("CFIELD " + ft + " " + e);
 			    result = ft == null ? e : treeutils.makeOrSimp(smaller, ft, e);
 			}
@@ -29088,6 +29095,34 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 		//System.out.println("   SS-RESULT: " + result);
 		return result;
+	}
+
+	private int mappedDepth = 0;
+
+	/** That the locations which maps clauses put into the group sr.field of the object sr.receiver are new or in bigger (#1352) */
+	private JCExpression mappedAllowed(JCExpression pos, JmlStoreRef sr, JCExpression bigger, TranslationEnv targetEnv) {
+		JCExpression ok = treeutils.makeBooleanLiteral(pos, true);
+		Type rt = sr.receiver.type;
+		while (rt instanceof Type.TypeVar tv) rt = tv.getUpperBound();
+		if (mappedDepth > MAX_LINKS || !isModel(sr.field) || !isLinkedObject(sr) || !(rt.tsym instanceof ClassSymbol cs)) return ok;
+		JCExpression savedReceiver = currentEnv.currentReceiver;
+		currentEnv.currentReceiver = sr.receiver;
+		mappedDepth++;
+		try {
+			for (JCExpression mapped : mappedInto(cs, sr.field)) {
+				for (JmlStoreRef m : makeJmlStoreRef(pos, mapped, cs, false)) {
+					// Only the locations of another object or array; an element set or a 2-D range is not checked
+					if (m.receiver == null || m.receiver == sr.receiver || m.receiver instanceof JmlStoreRef.ElementSet
+							|| m.receiver instanceof JmlStoreRef.ArrayRangeSet || m.receiver.type.isPrimitive() || jmltypes.isJmlType(m.receiver.type)) continue;
+					JCExpression in = simplifySubset(m, bigger, targetEnv, true, true);
+					ok = treeutils.makeAndSimp(pos, ok, treeutils.makeOrSimp(pos, treeutils.makeEqNull(pos.getPreferredPosition(), copy(m.receiver)), in));
+				}
+			}
+		} finally {
+			mappedDepth--;
+			currentEnv.currentReceiver = savedReceiver;
+		}
+		return ok;
 	}
 
 	/** False only for a Java field, which cannot hold array elements; a model field (datagroup) may hold them through
@@ -29691,8 +29726,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     /** Whether a class invariant of cs, or of a supertype, is 'link == null' for the field link that the maps expression e
      * starts with, as 'viewed == null' in java.util.ArrayList: then e denotes no location of an object of type cs (#1352) */
     private boolean isNullLink(ClassSymbol cs, JCExpression e) {
-        if (!(e instanceof JCFieldAccess fa) || !(fa.selected instanceof JCIdent lid) || !(lid.sym instanceof VarSymbol link)
-                || !(link.owner instanceof ClassSymbol) || utils.isJMLStatic(link)) return false;
+        JCExpression start = e instanceof JCFieldAccess fa ? fa.selected : e instanceof JCArrayAccess aa ? aa.indexed : null;
+        return start instanceof JCIdent lid && lid.sym instanceof VarSymbol link && isNullLink(cs, link);
+    }
+
+    private boolean isNullLink(ClassSymbol cs, VarSymbol link) {
+        if (!(link.owner instanceof ClassSymbol) || utils.isJMLStatic(link)) return false;
         for (Type t : parents(cs.type, false)) {
             var ts = specs.getAttrSpecs((ClassSymbol)t.tsym);
             if (ts == null) continue;
@@ -29746,27 +29785,140 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         all.type = f.type;
         newlist.add(all);
         newlist.appendList(rest);
+        ClassSymbol rcs = (ClassSymbol)rt.tsym;
+        for (var link : arrayLinks()) {
+            if (link.f() != f || !jmltypes.isSubtype(jmltypes.erasure(rcs.type), jmltypes.erasure(link.k().owner.type)) || isNullLink(rcs, link.k())) continue;
+            // All the elements, as one store with no quantifier; a null array has none that matter
+            var array = newTemp(treeutils.makeSelect(p, copy(objs.first()), link.k()));
+            JCExpression range = M.at(p).JmlRange(null, null).setType(RANGE);
+            newlist.add(M.at(p).Indexed(array, range).setType(((Type.ArrayType)link.k().type).getComponentType()));
+        }
         var before = markUniqueLocation(null);
         addStat(before);
         var d = newTempDecl(item, f.owner.type);
         JCExpression others = treeutils.makeNotNull(p, treeutils.makeIdent(p, d.sym));
         for (JCExpression o : objs) {
             others = treeutils.makeAnd(p, others, treeutils.makeNeqObject(p, treeutils.makeIdent(p, d.sym), o));
-            for (VarSymbol k : links) {
-                JCExpression notLinked = treeutils.makeNeqObject(p, treeutils.makeSelect(p, treeutils.makeIdent(p, d.sym), k), o);
-                if (k.isFinal()) { // set when the object is made, so not to a newer object
-                    var older = treeutils.makeBinary(p, JCTree.Tag.LT, treeutils.makeSelect(p, treeutils.makeIdent(p, d.sym), allocSym), treeutils.makeSelect(p, o, allocSym));
-                    notLinked = treeutils.makeOr(p, older, notLinked);
-                }
-                others = treeutils.makeAnd(p, others, notLinked);
+            for (VarSymbol k : links) others = treeutils.makeAnd(p, others, notLinked(p, d.sym, k, o));
+            // The objects that hold the elements of the same array; the elements of the array are havocked too, below
+            for (var link : arrayLinks()) if (link.f() == f) {
+                var array = treeutils.makeSelect(p, copy(o), link.k());
+                others = treeutils.makeAnd(p, others, treeutils.makeOr(p, treeutils.makeEqNull(p, array), notLinked(p, d.sym, link.k(), array)));
             }
         }
+        return unchangedFor(p, d, others, f, before.label);
+    }
+
+    /** Whether item comes from a clause 'maps k[*] \\into f', for an o.f that is also among items: the havoc of o.f includes o.k[*]
+     * (replaceByLinkers) (#1352) */
+    private boolean coveredByRoot(JmlStoreRef item, List<JCExpression> items) {
+        if (item.range == null || !(item.originalStoreRef instanceof JCArrayAccess aa) || !(aa.indexed instanceof JCIdent id)) return false;
+        for (var link : arrayLinks()) {
+            if (link.k() == id.sym && items.stream().anyMatch(i -> i instanceof JmlStoreRef root && root.field == link.f() && !root.linked && isLinkedObject(root))) return true;
+        }
+        return false;
+    }
+
+    /** That the link k of the object v is not to o; true if k is final and o is newer than v, as k is set when v is made (#1352) */
+    private JCExpression notLinked(int p, VarSymbol v, VarSymbol k, JCExpression o) {
+        JCExpression e = treeutils.makeNeqObject(p, treeutils.makeSelect(p, treeutils.makeIdent(p, v), k), copy(o));
+        if (!k.isFinal()) return e;
+        var older = treeutils.makeBinary(p, JCTree.Tag.LT, treeutils.makeSelect(p, treeutils.makeIdent(p, v), allocSym), treeutils.makeSelect(p, copy(o), allocSym));
+        return treeutils.makeOr(p, older, e);
+    }
+
+    /** That f of every object d for which cond holds is as it was at label (#1352) */
+    private JCExpression unchangedFor(int p, JCVariableDecl d, JCExpression cond, VarSymbol f, Name label) {
         var now = treeutils.makeSelect(p, treeutils.makeIdent(p, d.sym), f);
-        var old = treeutils.makeOld(item, treeutils.makeSelect(p, treeutils.makeIdent(p, d.sym), f), labelPropertiesStore.get(before.label));
-        var q = M.at(p).JmlQuantifiedExpr(QuantifiedExpressions.qforallKind, List.of(d), others, treeutils.makeEquality(p, now, old));
+        var old = treeutils.makeOld(now, treeutils.makeSelect(p, treeutils.makeIdent(p, d.sym), f), labelPropertiesStore.get(label));
+        var q = M.at(p).JmlQuantifiedExpr(QuantifiedExpressions.qforallKind, List.of(d), cond, treeutils.makeEquality(p, now, old));
         q.triggers = List.of(treeutils.makeSelect(p, treeutils.makeIdent(p, d.sym), f));
         q.setType(syms.booleanType);
         return q;
+    }
+
+    /** Havocs f of the objects whose link k is to o (an object or an array), if o is not null (#1352) */
+    private void havocLinkers(DiagnosticPosition pos, VarSymbol k, VarSymbol f, JCExpression o) {
+        int p = pos.getPreferredPosition();
+        var target = newTemp(copy(o));
+        var before = markUniqueLocation(null);
+        addStat(before);
+        JCFieldAccess all = M.at(p).Select(null, f);
+        all.type = f.type;
+        addStat(M.at(p).JmlHavocStatement(List.<JCExpression>of(all)));
+        var d = newTempDecl(pos, f.owner.type);
+        var cond = treeutils.makeAnd(p, treeutils.makeNotNull(p, treeutils.makeIdent(p, d.sym)),
+                treeutils.makeOr(p, treeutils.makeEqNull(p, copy(target)), notLinked(p, d.sym, k, target)));
+        addAssume(pos, Label.IMPLICIT_ASSUME, unchangedFor(p, d, cond, f, before.label));
+    }
+
+    /** After an assignment to or havoc of elements of an array: also havocs the model fields that hold them by a clause
+     * 'maps k[*] \\into f', such as the values of the lists that Arrays.asList made of the array (#1352) */
+    private void havocArrayLinkers(DiagnosticPosition pos, JCExpression array) {
+        if (!esc || !(array.type instanceof Type.ArrayType at) || at.getComponentType().isPrimitive()) return;
+        for (var link : arrayLinks()) havocLinkers(pos, link.k(), link.f(), array);
+    }
+
+    /** After a havoc statement for the given locations: also havocs the model fields of the objects linked to them (#1352) */
+    private void havocLinkers(DiagnosticPosition pos, List<JCExpression> locations) {
+        if (!esc) return;
+        for (JCExpression e : locations) {
+            if (e instanceof JCFieldAccess fa && fa.selected != null && fa.sym instanceof VarSymbol f && !utils.isJMLStatic(f)) {
+                Type rt = fa.selected.type;
+                while (rt instanceof Type.TypeVar tv) rt = tv.getUpperBound();
+                for (VarSymbol k : selfLinks(rt.tsym instanceof ClassSymbol cs ? cs : null, f)) havocLinkers(pos, k, f, fa.selected);
+            } else if (e instanceof JCArrayAccess aa) {
+                havocArrayLinkers(pos, aa.indexed);
+            }
+        }
+    }
+
+    /** A clause 'maps k[*] \\into f' */
+    private record ArrayLink(VarSymbol k, VarSymbol f) {}
+    private /*@ nullable */ java.util.List<ArrayLink> arrayLinks = null;
+    private /*@ nullable */ JmlClassDecl arrayLinksClass = null;
+
+    /** The clauses 'maps k[*] \\into f', for a model field f and an array k of references, of the types of the expressions and
+     * declarations in the class being translated and of their supertypes. (Lists of other types are not known there.) (#1352) */
+    private java.util.List<ArrayLink> arrayLinks() {
+        if (arrayLinks != null && arrayLinksClass == classDecl) return arrayLinks;
+        var result = new java.util.ArrayList<ArrayLink>();
+        var seen = new java.util.LinkedHashSet<ClassSymbol>();
+        new org.jmlspecs.openjml.visitors.JmlTreeScanner(context) {
+            @Override public void scan(JCTree t) {
+                if (t instanceof JCExpression e) note(e.type);
+                else if (t instanceof JCVariableDecl d && d.sym != null) note(d.sym.type);
+                super.scan(t);
+            }
+            void note(/*@ nullable */ Type t) {
+                while (t instanceof Type.TypeVar tv) t = tv.getUpperBound();
+                if (t instanceof Type.ClassType && t.tsym instanceof ClassSymbol cs && !seen.contains(cs))
+                    for (Type pt : parents(t, false)) if (pt.tsym instanceof ClassSymbol ps) seen.add(ps);
+            }
+        }.scan(classDecl);
+        for (ClassSymbol cs : seen) {
+            for (Symbol sym : cs.getEnclosedElements()) {
+                JmlSpecs.FieldSpecs fs = sym instanceof VarSymbol vs ? specs.getAttrSpecs(vs) : null;
+                if (fs == null) continue;
+                for (var cl : fs.list) {
+                    if (!(cl instanceof JmlTypeClauseMaps m)) continue;
+                    for (JCExpression e : m.expressions) {
+                        if (!(e instanceof JCArrayAccess aa) || !(aa.indexed instanceof JCIdent id) || !(id.sym instanceof VarSymbol k)
+                                || !(k.owner instanceof ClassSymbol) || utils.isJMLStatic(k) || !isModel(k)
+                                || !(k.type instanceof Type.ArrayType at) || at.getComponentType().isPrimitive()) continue;
+                        for (var g : m.list) {
+                            VarSymbol f = g.sym;
+                            if (f != null && isModel(f) && !isDataGroup(f.type) && !utils.isJMLStatic(f)) {
+                                var link = new ArrayLink(k, f);
+                                if (!result.contains(link)) result.add(link);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        arrayLinksClass = classDecl;
+        return arrayLinks = result;
     }
 
     /** The contents, by way of its own maps clauses, of the group sr.field of the linked object sr.receiver; none
