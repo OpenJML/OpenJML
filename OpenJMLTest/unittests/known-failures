@@ -145,5 +145,5 @@ escfp.gitbug1096_LetRealConversion    # times out in the suite (d proves alone i
 escsmtstrings.smtstringsCvc5Array   # character reasoning in constant strings, in cvc5
 escfiles3.gitbug1365   # one Assignable violation at a call to Object.equals reported three times (#1365)
 escfiles3.gitbug1254_inherited   # an inherited spec case's reads of obj.equalityState (obj: Object) misses subclass maps clauses (unsound) (#1254, #1302)
+escfiles3.gitbug1352_views   # views (subList, keySet, values, entrySet) are not linked to their collection (unsound) (#1352)
 escfiles3.gitbug1416   # calls miss locations in partially overlapping callee frames (unsound); no expected output file yet (#1416)
-SpecsEscBigdecimal.testSpecificationFile[java-math-BigDecimal] ## wrong_arithmetic proof does not finish (#1274)
