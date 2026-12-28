@@ -1,0 +1,175 @@
+OUT:
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:40: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:58: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:87: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:105: verify: JML assertion is false
+        //@ check e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:130: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:148: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:166: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:184: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:202: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:220: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:238: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:256: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:274: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:292: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:310: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:328: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:346: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:364: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:382: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:400: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:418: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:436: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:454: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:472: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:490: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:508: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:526: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:544: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:562: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:580: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:598: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:616: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:634: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:652: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:670: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:688: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:706: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:724: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:742: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:760: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:775: verify: JML assertion is false
+        //@ check !(r == s);
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:790: verify: JML assertion is false
+        //@ check !(r == s);
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:805: verify: JML assertion is false
+        //@ check !(r == s);
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:822: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:837: verify: JML assertion is false
+        //@ check r;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:854: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:872: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:890: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:908: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:926: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:944: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:962: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:980: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:998: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:1016: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:1034: verify: JML assertion is false
+        //@ check !e;
+            ^
+testspecs/io/java-io-PrintWriter/TestPrintWriter.java:1052: verify: JML assertion is false
+        //@ check !e;
+            ^
+END
+
+ERR:

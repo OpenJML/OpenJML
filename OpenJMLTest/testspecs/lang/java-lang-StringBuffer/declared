@@ -1,7 +1,4 @@
 StringBuffer(java.lang.CharSequence)
-append(java.lang.CharSequence)
-append(java.lang.CharSequence,int,int)
-appendCodePoint(int)
 codePointAt(int)
 codePointBefore(int)
 codePointCount(int,int)

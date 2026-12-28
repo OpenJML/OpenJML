@@ -1,0 +1,92 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.incrementAndGet() with prover !!!!
+test/gitbug1359/TestJava.java:11: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/atomic/AtomicInteger.jml:85:) in method incrementAndGet
+        new AtomicInteger(Integer.MAX_VALUE).incrementAndGet(); // ERROR
+                                                            ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:85: verify: Associated declaration: test/gitbug1359/TestJava.java:11:
+  public final int incrementAndGet();
+                   ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:81: verify: Precondition conjunct is false: value < Integer.MAX_VALUE
+  //-RAC@   requires value < Integer.MAX_VALUE;
+                           ^
+Completed proof of TestJava.incrementAndGet() with prover !!!! - with warnings
+Starting proof of TestJava.getAndIncrement() with prover !!!!
+test/gitbug1359/TestJava.java:16: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/atomic/AtomicInteger.jml:64:) in method getAndIncrement
+        a.getAndIncrement(); // ERROR
+                         ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:64: verify: Associated declaration: test/gitbug1359/TestJava.java:16:
+  public final int getAndIncrement();
+                   ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:60: verify: Precondition conjunct is false: value < Integer.MAX_VALUE
+  //-RAC@   requires value < Integer.MAX_VALUE;
+                           ^
+Completed proof of TestJava.getAndIncrement() with prover !!!! - with warnings
+Starting proof of TestJava.decrementAndGet() with prover !!!!
+test/gitbug1359/TestJava.java:21: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/atomic/AtomicLong.jml:98:) in method decrementAndGet
+        new AtomicLong(Long.MIN_VALUE).decrementAndGet(); // ERROR
+                                                      ^
+$SPECS/java/util/concurrent/atomic/AtomicLong.jml:98: verify: Associated declaration: test/gitbug1359/TestJava.java:21:
+  public final long decrementAndGet();
+                    ^
+$SPECS/java/util/concurrent/atomic/AtomicLong.jml:94: verify: Precondition conjunct is false: value > Long.MIN_VALUE
+  //-RAC@   requires value > Long.MIN_VALUE;
+                           ^
+Completed proof of TestJava.decrementAndGet() with prover !!!! - with warnings
+Starting proof of TestJava.addAndGet() with prover !!!!
+test/gitbug1359/TestJava.java:25: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/atomic/AtomicInteger.jml:99:) in method addAndGet
+        new AtomicInteger(Integer.MAX_VALUE).addAndGet(1); // ERROR
+                                                      ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:99: verify: Associated declaration: test/gitbug1359/TestJava.java:25:
+  public final int addAndGet(int delta);
+                   ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:95: verify: Precondition conjunct is false: Integer.MIN_VALUE <= value + delta <= Integer.MAX_VALUE
+  //-RAC@   requires Integer.MIN_VALUE <= value + delta <= Integer.MAX_VALUE;
+                                                        ^
+Completed proof of TestJava.addAndGet() with prover !!!! - with warnings
+Starting proof of TestJava.toNanos() with prover !!!!
+test/gitbug1359/TestJava.java:29: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/TimeUnit.jml:48:) in method toNanos
+        TimeUnit.DAYS.toNanos(Long.MIN_VALUE); // ERROR
+                             ^
+$SPECS/java/util/concurrent/TimeUnit.jml:48: verify: Associated declaration: test/gitbug1359/TestJava.java:29:
+  public long toNanos(long t);
+              ^
+$SPECS/java/util/concurrent/TimeUnit.jml:45: verify: Precondition conjunct is false: Long.MIN_VALUE <= t * this._scale <= Long.MAX_VALUE
+  //-RAC@   requires Long.MIN_VALUE <= t * this._scale <= Long.MAX_VALUE;
+                                                       ^
+Completed proof of TestJava.toNanos() with prover !!!! - with warnings
+Starting proof of TestJava.inRange(java.util.concurrent.atomic.AtomicInteger) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.inRange(java.util.concurrent.atomic.AtomicInteger) with prover !!!! - no warnings
+Starting proof of TestJava.mathContextHash() with prover !!!!
+test/gitbug1359/TestJava.java:44: verify: The prover cannot establish an assertion (Assert) in method mathContextHash
+        //@ assert h == unbounded; // ERROR
+            ^
+Completed proof of TestJava.mathContextHash() with prover !!!! - with warnings
+Starting proof of TestJava.narrowing() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.narrowing() with prover !!!! - no warnings
+Starting proof of TestJava.longHashCode() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.longHashCode() with prover !!!! - no warnings
+Starting proof of TestJava.toHexString() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.toHexString() with prover !!!! - no warnings
+Starting proof of TestJava.asSignedInt() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.asSignedInt() with prover !!!! - no warnings
+Starting proof of TestJava.consistent() with prover !!!!
+test/gitbug1359/TestJava.java:74: verify: The prover cannot establish an assertion (Assert) in method consistent
+        //@ assert false; // ERROR
+            ^
+Completed proof of TestJava.consistent() with prover !!!! - with warnings
+Completed proving methods in TestJava
+17 verification failures

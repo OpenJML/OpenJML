@@ -1,0 +1,25 @@
+Proving methods in TestBitSet
+Starting proof of TestBitSet.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSet.empty() with prover !!!! - no warnings
+Starting proof of TestBitSet.sized() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSet.sized() with prover !!!! - no warnings
+Starting proof of TestBitSet.sizedZero() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSet.sizedZero() with prover !!!! - no warnings
+Starting proof of TestBitSet.negativeSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBitSet.negativeSize() with prover !!!! - no warnings
+Starting proof of TestBitSet.wrong_negativeSize() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-BitSet/TestBitSet.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_negativeSize
+        //@ check !threw;
+            ^
+Completed proof of TestBitSet.wrong_negativeSize() with prover !!!! - with warnings
+Starting proof of TestBitSet.wrong_sized() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-BitSet/TestBitSet.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_sized
+        //@ check n != 0;
+            ^
+Completed proof of TestBitSet.wrong_sized() with prover !!!! - with warnings
+Completed proving methods in TestBitSet
+2 verification failures

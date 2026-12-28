@@ -1,0 +1,15 @@
+warning: JML ignoring statement because model field does not have a representation: java.security.MessageDigest.SHA256_SIZE
+warning: JML ignoring statement because model field does not have a representation: java.security.MessageDigest.SHA256_SIZE
+warning: JML ignoring statement because model field does not have a representation: java.security.MessageDigest.SHA256_SIZE
+warning: JML ignoring statement because model field does not have a representation: java.security.MessageDigest.SHA256_SIZE
+warning: JML ignoring statement because model field does not have a representation: java.security.MessageDigest.SHA256_SIZE
+warning: JML ignoring statement because model field does not have a representation: java.security.MessageDigest.SHA256_SIZE
+warning: JML ignoring statement because model field does not have a representation: java.security.MessageDigest.SHA256_SIZE
+warning: JML ignoring statement because model field does not have a representation: java.security.MessageDigest.SHA256_SIZE
+warning: JML ignoring statement because model field does not have a representation: java.security.MessageDigest.SHA256_SIZE
+warning: JML ignoring statement because model field does not have a representation: java.security.MessageDigest.SHA256_SIZE
+warning: JML ignoring statement because model field does not have a representation: java.security.MessageDigest.SHA256_SIZE
+warning: JML ignoring statement because model field does not have a representation: java.security.MessageDigest.SHA256_SIZE
+warning: JML ignoring statement because model field does not have a representation: java.security.MessageDigest.SHA256_SIZE
+13 warnings
+Note: Not implemented for runtime assertion checking: 4 constructs in library specifications (--show-not-implemented lists them)

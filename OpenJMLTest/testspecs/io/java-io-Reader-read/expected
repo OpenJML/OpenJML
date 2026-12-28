@@ -1,0 +1,30 @@
+Proving methods in TestReaderRead
+Starting proof of TestReaderRead.read() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReaderRead.read() with prover !!!! - no warnings
+Starting proof of TestReaderRead.readNothing() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReaderRead.readNothing() with prover !!!! - no warnings
+Starting proof of TestReaderRead.badOffset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReaderRead.badOffset() with prover !!!! - no warnings
+Starting proof of TestReaderRead.badLength() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReaderRead.badLength() with prover !!!! - no warnings
+Starting proof of TestReaderRead.wrong_negativeOffset() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-Reader-read/TestReaderRead.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_negativeOffset
+        //@ check !threw;
+            ^
+Completed proof of TestReaderRead.wrong_negativeOffset() with prover !!!! - with warnings
+Starting proof of TestReaderRead.wrong_negativeLength() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-Reader-read/TestReaderRead.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_negativeLength
+        //@ check !threw;
+            ^
+Completed proof of TestReaderRead.wrong_negativeLength() with prover !!!! - with warnings
+Starting proof of TestReaderRead.wrong_tooLong() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-Reader-read/TestReaderRead.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_tooLong
+        //@ check !threw;
+            ^
+Completed proof of TestReaderRead.wrong_tooLong() with prover !!!! - with warnings
+Completed proving methods in TestReaderRead
+3 verification failures

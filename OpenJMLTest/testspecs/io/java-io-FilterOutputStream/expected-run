@@ -1,0 +1,29 @@
+OUT:
+1
+testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:37: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:54: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:71: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:87: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:111: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:136: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:152: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:177: verify: JML assertion is false
+        //@ check thrown;
+            ^
+END
+
+ERR:

@@ -1142,6 +1142,42 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // java.io specs that left no normal return, or gave a wrong value (#1349)
+    @Test
+    public void gitbug1349() {
+        helpEscSimple();
+    }
+
+    // Output to a closed PrintStream returns normally and sets the error state (#1349)
+    @Test
+    public void gitbug1349closed() {
+        helpEscSimple();
+    }
+
+    // What each java.io stream class does after close() (#1349)
+    @Test
+    public void gitbug1349afterclose() {
+        helpEscSimple();
+    }
+
+    // printf and String.format throw unless String.validFormat(format) (#1349)
+    @Test
+    public void gitbug1349format() {
+        helpEscSimple();
+    }
+
+    // Library specs for converting strings to numbers (#1353)
+    @Test
+    public void gitbug1353() {
+        helpEscSimple();
+    }
+
+    // A callee with a model program case and an exceptional case (#1424)
+    @Test
+    public void gitbug1424() {
+        helpEscSimple();
+    }
+
     // Casts of \real and \bigint values to float and double (#1345)
     @Test
     public void gitbug1345() {
@@ -1187,6 +1223,30 @@ public class escfiles3 extends EscBaseFiles {
     // URI constructors do not have contradictory specs; null results of URI, File and Path methods (#1354)
     @Test
     public void gitbug1354() {
+        helpEscSimple();
+    }
+
+    // Buffer and ByteBuffer: undefined mark, bounds, slices and shared arrays (#1355)
+    @Test
+    public void gitbug1355() {
+        helpEscSimple();
+    }
+
+    // StringBuilder and StringBuffer specs: ranges, code points, surrogate pairs, null and self arguments, capacity (#1356)
+    @Test
+    public void gitbug1356() {
+        helpEscSimple();
+    }
+
+    // Library specs at the limits of int and long: overflow violates a precondition, narrowing truncates (#1359)
+    @Test
+    public void gitbug1359() {
+        helpEscSimple();
+    }
+
+    // Library methods whose specs omitted the exceptions they throw (#1358)
+    @Test
+    public void gitbug1358() {
         helpEscSimple();
     }
 }

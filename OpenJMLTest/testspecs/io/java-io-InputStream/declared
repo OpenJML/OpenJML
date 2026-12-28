@@ -1,2 +1,0 @@
-readNBytes(byte[],int,int)
-skipNBytes(long)

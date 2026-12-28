@@ -3,9 +3,68 @@ Starting proof of TestRandomGenerator.esc() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestRandomGenerator.esc() with prover !!!! - no warnings
 Starting proof of TestRandomGenerator.wrong_esc() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:20: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
         //@ check a == null;
             ^
 Completed proof of TestRandomGenerator.wrong_esc() with prover !!!! - with warnings
+Starting proof of TestRandomGenerator.doubles() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.doubles() with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.floats() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.floats() with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.gaussian() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.gaussian() with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.emptyDoubleRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.emptyDoubleRange() with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.emptyFloatRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.emptyFloatRange() with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.nanDoubleRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.nanDoubleRange() with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.infiniteDoubleOrigin() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.infiniteDoubleOrigin() with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.negativeDeviation() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomGenerator.negativeDeviation() with prover !!!! - no warnings
+Starting proof of TestRandomGenerator.wrong_emptyDoubleRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_emptyDoubleRange
+        //@ check !threw;
+            ^
+Completed proof of TestRandomGenerator.wrong_emptyDoubleRange() with prover !!!! - with warnings
+Starting proof of TestRandomGenerator.wrong_infiniteDouble() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_infiniteDouble
+        //@ check !threw;
+            ^
+Completed proof of TestRandomGenerator.wrong_infiniteDouble() with prover !!!! - with warnings
+Starting proof of TestRandomGenerator.wrong_infiniteDoubleRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:136: verify: The prover cannot establish an assertion (Assert) in method wrong_infiniteDoubleRange
+        //@ check !threw;
+            ^
+Completed proof of TestRandomGenerator.wrong_infiniteDoubleRange() with prover !!!! - with warnings
+Starting proof of TestRandomGenerator.wrong_infiniteFloat() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_infiniteFloat
+        //@ check !threw;
+            ^
+Completed proof of TestRandomGenerator.wrong_infiniteFloat() with prover !!!! - with warnings
+Starting proof of TestRandomGenerator.wrong_infiniteFloatRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_infiniteFloatRange
+        //@ check !threw;
+            ^
+Completed proof of TestRandomGenerator.wrong_infiniteFloatRange() with prover !!!! - with warnings
+Starting proof of TestRandomGenerator.wrong_negativeDeviation() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:169: verify: The prover cannot establish an assertion (Assert) in method wrong_negativeDeviation
+        //@ check !threw;
+            ^
+Completed proof of TestRandomGenerator.wrong_negativeDeviation() with prover !!!! - with warnings
+Starting proof of TestRandomGenerator.wrong_negativeRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:175: verify: The prover cannot establish an assertion (Assert) in method wrong_negativeRange
+        //@ check d >= 0;
+            ^
+Completed proof of TestRandomGenerator.wrong_negativeRange() with prover !!!! - with warnings
 Completed proving methods in TestRandomGenerator
-1 verification failure
+8 verification failures

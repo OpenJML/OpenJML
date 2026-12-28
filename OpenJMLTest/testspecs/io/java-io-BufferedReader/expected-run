@@ -1,0 +1,75 @@
+OUT:
+[97, 2]
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:21: verify: JML assertion is false
+        //@ check a < 0;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:51: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+1
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:64: verify: JML null initialization of non_null variable r
+        var r = s.readLine();
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:65: verify: JML assertion is false
+        //@ check r != null;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:82: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:99: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:116: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:133: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:150: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:167: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:184: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:201: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:218: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:242: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:266: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:290: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:314: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:331: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:348: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:365: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:380: verify: JML assertion is false
+        //@ check !(r);
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:397: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedReader/TestBufferedReader.java:414: verify: JML assertion is false
+        //@ check thrown;
+            ^
+END
+
+ERR:

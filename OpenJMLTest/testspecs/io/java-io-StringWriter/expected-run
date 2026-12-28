@@ -1,0 +1,73 @@
+OUT:
+testspecs/io/java-io-StringWriter/TestStringWriter.java:43: verify: JML assertion is false
+        //@ check !(r == s);
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:60: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:77: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:94: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:111: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:128: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:145: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:162: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:179: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:196: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:213: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:230: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:247: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:264: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:281: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:298: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:315: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:331: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:355: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:380: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:397: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:414: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringWriter/TestStringWriter.java:431: verify: JML assertion is false
+        //@ check thrown;
+            ^
+END
+
+ERR:
