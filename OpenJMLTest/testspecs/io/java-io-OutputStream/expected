@@ -1,0 +1,20 @@
+Proving methods in TestOutputStream
+Starting proof of TestOutputStream.open() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStream.open() with prover !!!! - no warnings
+Starting proof of TestOutputStream.closed_write() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStream.closed_write() with prover !!!! - no warnings
+Starting proof of TestOutputStream.closed_writeArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStream.closed_writeArray() with prover !!!! - no warnings
+Starting proof of TestOutputStream.closed_writeRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStream.closed_writeRange() with prover !!!! - no warnings
+Starting proof of TestOutputStream.wrong_closed() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStream/TestOutputStream.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_closed
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStream.wrong_closed() with prover !!!! - with warnings
+Completed proving methods in TestOutputStream
+1 verification failure

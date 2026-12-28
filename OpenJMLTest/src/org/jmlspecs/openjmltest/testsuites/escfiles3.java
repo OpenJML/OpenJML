@@ -1154,6 +1154,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // What each java.io stream class does after close() (#1349)
+    @Test
+    public void gitbug1349afterclose() {
+        helpEscSimple();
+    }
+
     // printf and String.format throw unless String.validFormat(format) (#1349)
     @Test
     public void gitbug1349format() {

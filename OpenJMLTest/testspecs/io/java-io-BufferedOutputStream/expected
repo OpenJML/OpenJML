@@ -1,0 +1,28 @@
+Proving methods in TestBufferedOutputStream
+Starting proof of TestBufferedOutputStream.open(java.io.FileOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedOutputStream.open(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of TestBufferedOutputStream.closedWrite(java.io.FileOutputStream) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBufferedOutputStream.closedWrite(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of TestBufferedOutputStream.closedFlush(java.io.FileOutputStream) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBufferedOutputStream.closedFlush(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of TestBufferedOutputStream.closesUnderlying(java.io.FileOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedOutputStream.closesUnderlying(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of TestBufferedOutputStream.badSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedOutputStream.badSize() with prover !!!! - no warnings
+Starting proof of TestBufferedOutputStream.wrong_closedThrows(java.io.FileOutputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedOutputStream/TestBufferedOutputStream.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_closedThrows
+        //@ check thrown;
+            ^
+Completed proof of TestBufferedOutputStream.wrong_closedThrows(java.io.FileOutputStream) with prover !!!! - with warnings
+Starting proof of TestBufferedOutputStream.wrong_underlying(java.io.FileOutputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedOutputStream/TestBufferedOutputStream.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_underlying
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedOutputStream.wrong_underlying(java.io.FileOutputStream) with prover !!!! - with warnings
+Completed proving methods in TestBufferedOutputStream
+2 verification failures

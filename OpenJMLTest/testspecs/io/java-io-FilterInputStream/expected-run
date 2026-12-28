@@ -1,0 +1,12 @@
+OUT:
+200
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:38: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+1
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:53: verify: JML assertion is false
+        //@ check b == -1;
+            ^
+END
+
+ERR:

@@ -1,0 +1,7 @@
+OUT:
+testspecs/io/java-io-OutputStream/TestOutputStream.java:43: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+END
+
+ERR:

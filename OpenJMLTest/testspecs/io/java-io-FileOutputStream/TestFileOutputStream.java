@@ -32,12 +32,44 @@ public class TestFileOutputStream {
         //-RAC@ check !out.wasClosed;
     }
 
+    public static void closed_write(FileOutputStream s) throws IOException {
+        s.close();
+        boolean thrown = false;
+        try { s.write(1); } catch (IOException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void closed_writeArray(FileOutputStream s) throws IOException {
+        s.close();
+        boolean thrown = false;
+        try { s.write(new byte[2]); } catch (IOException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void closed_writeRange(FileOutputStream s) throws IOException {
+        s.close();
+        boolean thrown = false;
+        try { s.write(new byte[2], 0, 2); } catch (IOException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void wrong_closed(FileOutputStream s) throws IOException {
+        s.close();
+        boolean thrown = false;
+        try { s.write(1); } catch (IOException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
     public static void main(String... args) throws IOException {
         File f = File.createTempFile("TestFileOutputStream", null);
         f.deleteOnExit();
         append(f, false); append(f, true); wrong_open(f.getPath()); wrong_close(f.getPath());
         System.out.println("not found " + notFound(new File(f, "x"))); // f is not a directory
         System.out.println("length " + f.length());
+        closed_write(new FileOutputStream(f, true));
+        closed_writeArray(new FileOutputStream(f, true));
+        closed_writeRange(new FileOutputStream(f, true));
+        wrong_closed(new FileOutputStream(f, true));
         System.out.println("END");
     }
 }

@@ -2,6 +2,9 @@ OUT:
 testspecs/io/java-io-PrintStream/TestPrintStream.java:48: verify: JML assertion is false
         //@ check !e;
             ^
+testspecs/io/java-io-PrintStream/TestPrintStream.java:73: verify: JML assertion is false
+        //@ check !thrown;
+            ^
 END
 
 ERR:

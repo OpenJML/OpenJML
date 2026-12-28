@@ -1,0 +1,27 @@
+Proving methods in TestFilterInputStream
+Proving methods in TestFilterInputStream.Filter
+Starting proof of TestFilterInputStream.Filter.Filter(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterInputStream.Filter.Filter(java.io.InputStream) with prover !!!! - no warnings
+Completed proving methods in TestFilterInputStream.Filter
+Starting proof of TestFilterInputStream.open(java.io.FileInputStream) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFilterInputStream.open(java.io.FileInputStream) with prover !!!! - no warnings
+Starting proof of TestFilterInputStream.closed(java.io.FileInputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterInputStream.closed(java.io.FileInputStream) with prover !!!! - no warnings
+Starting proof of TestFilterInputStream.wrong_closed(java.io.FileInputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_closed
+        //@ check !thrown;
+            ^
+Completed proof of TestFilterInputStream.wrong_closed(java.io.FileInputStream) with prover !!!! - with warnings
+Starting proof of TestFilterInputStream.closedBytes() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFilterInputStream.closedBytes() with prover !!!! - no warnings
+Starting proof of TestFilterInputStream.wrong_closedBytes() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_closedBytes
+        //@ check b == -1;
+            ^
+Completed proof of TestFilterInputStream.wrong_closedBytes() with prover !!!! - with warnings
+Completed proving methods in TestFilterInputStream
+2 verification failures

@@ -32,6 +32,48 @@ public class TestFileInputStream {
         in.close();
     }
 
+    public static void closed_read(FileInputStream s) throws IOException {
+        s.close();
+        boolean thrown = false;
+        try { s.read(); } catch (IOException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void closed_readArray(FileInputStream s) throws IOException {
+        s.close();
+        boolean thrown = false;
+        try { s.read(new byte[2]); } catch (IOException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void closed_readAll(FileInputStream s) throws IOException {
+        s.close();
+        boolean thrown = false;
+        try { s.readAllBytes(); } catch (IOException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void closed_skip(FileInputStream s) throws IOException {
+        s.close();
+        boolean thrown = false;
+        try { s.skip(1); } catch (IOException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void closed_available(FileInputStream s) throws IOException {
+        s.close();
+        boolean thrown = false;
+        try { s.available(); } catch (IOException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void wrong_closed(FileInputStream s) throws IOException {
+        s.close();
+        boolean thrown = false;
+        try { s.read(); } catch (IOException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
     public static void main(String... args) throws IOException {
         File f = File.createTempFile("TestFileInputStream", null);
         f.deleteOnExit();
@@ -41,6 +83,12 @@ public class TestFileInputStream {
         System.out.println(java.util.Arrays.toString(reads(f)));
         wrong_read(f);
         wrong_readRange(f);
+        closed_read(new FileInputStream(f));
+        closed_readArray(new FileInputStream(f));
+        closed_readAll(new FileInputStream(f));
+        closed_skip(new FileInputStream(f));
+        closed_available(new FileInputStream(f));
+        wrong_closed(new FileInputStream(f));
         System.out.println("END");
     }
 }

@@ -1,0 +1,40 @@
+Proving methods in TestBufferedInputStream
+Starting proof of TestBufferedInputStream.open(java.io.File) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestBufferedInputStream.open(java.io.File) with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.badSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.badSize() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.closed_read() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_read() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.closed_readArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_readArray() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.closed_readAll() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_readAll() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.closed_skip() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_skip() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.closed_available() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_available() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.closed_reset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_reset() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.closesUnderlying(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closesUnderlying(java.io.File) with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closedRead() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_closedRead
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closedRead() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.wrong_underlying(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_underlying
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_underlying(java.io.File) with prover !!!! - with warnings
+Completed proving methods in TestBufferedInputStream
+2 verification failures

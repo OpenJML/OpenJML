@@ -1,6 +1,9 @@
 OUT:
 not found true
 length 0
+testspecs/io/java-io-FileOutputStream/TestFileOutputStream.java:60: verify: JML assertion is false
+        //@ check !thrown;
+            ^
 END
 
 ERR:

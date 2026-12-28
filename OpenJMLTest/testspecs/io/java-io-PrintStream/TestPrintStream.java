@@ -55,9 +55,30 @@ public class TestPrintStream {
         //-RAC@ check p.isOpen;
     }
 
-    public static void main(String... args) {
+    //-RAC@ requires out.isOpen;
+    public static void closesUnderlying(FileOutputStream out) throws IOException {
+        PrintStream p = new PrintStream(out);
+        p.close();
+        boolean thrown = false;
+        try { out.write(1); } catch (IOException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    //-RAC@ requires out.isOpen;
+    public static void wrong_underlying(FileOutputStream out) throws IOException {
+        PrintStream p = new PrintStream(out);
+        p.close();
+        boolean thrown = false;
+        try { out.write(1); } catch (IOException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void main(String... args) throws IOException {
         open(); text(); chained(); closed();
         wrong_closedError(); wrong_closedIsOpen();
+        File f = File.createTempFile("TestPrintStream", null);
+        f.deleteOnExit();
+        closesUnderlying(new FileOutputStream(f)); wrong_underlying(new FileOutputStream(f));
         System.out.println("END");
     }
 }

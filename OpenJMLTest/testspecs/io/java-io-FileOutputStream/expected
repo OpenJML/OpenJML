@@ -16,5 +16,19 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileOutputStream/TestFileOutputSt
         //-RAC@ check !out.wasClosed;
                 ^
 Completed proof of TestFileOutputStream.wrong_close(String) with prover !!!! - with warnings
+Starting proof of TestFileOutputStream.closed_write(java.io.FileOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileOutputStream.closed_write(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of TestFileOutputStream.closed_writeArray(java.io.FileOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileOutputStream.closed_writeArray(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of TestFileOutputStream.closed_writeRange(java.io.FileOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileOutputStream.closed_writeRange(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of TestFileOutputStream.wrong_closed(java.io.FileOutputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileOutputStream/TestFileOutputStream.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_closed
+        //@ check !thrown;
+            ^
+Completed proof of TestFileOutputStream.wrong_closed(java.io.FileOutputStream) with prover !!!! - with warnings
 Completed proving methods in TestFileOutputStream
-2 verification failures
+3 verification failures

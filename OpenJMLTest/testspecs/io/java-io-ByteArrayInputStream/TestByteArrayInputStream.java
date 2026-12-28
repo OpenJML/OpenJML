@@ -52,6 +52,12 @@ public class TestByteArrayInputStream {
             t10();
             wrong_t10_1();
             wrong_t10_2();
+            closed();
+            closedArrays();
+            wrong_closedRead();
+            wrong_closedRange();
+            wrong_closedReadAll();
+            wrong_closedAvailable();
         } catch (Exception e) {
             System.out.println("Unexpected Exception: " + e);
         }
@@ -494,5 +500,57 @@ public class TestByteArrayInputStream {
         var st = new ByteArrayInputStream(ba, 1, 1);
         var k = st.readNBytes(10);
         //@ check !(k[0] == 'b');
+    }
+
+    public static void closed() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ -1, 2, 3, 4 });
+        s.close();
+        //-RAC@ check !s.isOpen;
+        int b = s.read();
+        //@ check b == 255;
+        long j = s.skip(1);
+        //@ check j == 1;
+        int n = s.available();
+        //@ check n == 2;
+        s.reset();
+        n = s.available();
+        //@ check n == 4;
+    }
+
+    public static void closedArrays() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ -1, 2, 3, 4 });
+        s.close();
+        int k = s.read(new byte[3], 0, 3);
+        //@ check k == 3;
+        byte[] r = s.readAllBytes();
+        //@ check r.length == 1;
+    }
+
+    public static void wrong_closedRead() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ -1, 2, 3, 4 });
+        s.close();
+        int b = s.read();
+        //@ check b == -1;
+    }
+
+    public static void wrong_closedRange() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ -1, 2, 3, 4 });
+        s.close();
+        int k = s.read(new byte[3], 0, 3);
+        //@ check k == -1;
+    }
+
+    public static void wrong_closedReadAll() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ -1, 2, 3, 4 });
+        s.close();
+        byte[] r = s.readAllBytes();
+        //@ check r.length == 0;
+    }
+
+    public static void wrong_closedAvailable() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ -1, 2, 3, 4 });
+        s.close();
+        int n = s.available();
+        //@ check n == 0;
     }
 }

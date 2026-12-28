@@ -1,0 +1,8 @@
+OUT:
+testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:48: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+1
+END
+
+ERR:

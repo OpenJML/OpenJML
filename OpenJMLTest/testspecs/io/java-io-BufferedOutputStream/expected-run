@@ -1,0 +1,12 @@
+OUT:
+write throws false
+flush throws true
+testspecs/io/java-io-BufferedOutputStream/TestBufferedOutputStream.java:55: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-BufferedOutputStream/TestBufferedOutputStream.java:64: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+END
+
+ERR:

@@ -1,0 +1,11 @@
+OUT:
+[200, 2]
+testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:92: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:101: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+END
+
+ERR:

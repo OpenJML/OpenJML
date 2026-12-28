@@ -1,0 +1,23 @@
+Proving methods in TestFilterOutputStream
+Starting proof of TestFilterOutputStream.open(java.io.FileOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterOutputStream.open(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of TestFilterOutputStream.closed_write(java.io.FileOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterOutputStream.closed_write(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of TestFilterOutputStream.closed_writeArray(java.io.FileOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterOutputStream.closed_writeArray(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of TestFilterOutputStream.closed_writeRange(java.io.FileOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterOutputStream.closed_writeRange(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of TestFilterOutputStream.wrong_closed(java.io.FileOutputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_closed
+        //@ check !thrown;
+            ^
+Completed proof of TestFilterOutputStream.wrong_closed(java.io.FileOutputStream) with prover !!!! - with warnings
+Starting proof of TestFilterOutputStream.closedBytes() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFilterOutputStream.closedBytes() with prover !!!! - no warnings
+Completed proving methods in TestFilterOutputStream
+1 verification failure

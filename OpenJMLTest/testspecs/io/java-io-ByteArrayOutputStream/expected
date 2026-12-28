@@ -1,0 +1,19 @@
+Proving methods in TestByteArrayOutputStream
+Starting proof of TestByteArrayOutputStream.open() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestByteArrayOutputStream.open() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.closed() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestByteArrayOutputStream.closed() with prover !!!! - no warnings
+Starting proof of TestByteArrayOutputStream.wrong_closedThrows() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_closedThrows
+        //@ check thrown;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closedThrows() with prover !!!! - with warnings
+Starting proof of TestByteArrayOutputStream.wrong_closedSize() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_closedSize
+        //@ check n < 0;
+            ^
+Completed proof of TestByteArrayOutputStream.wrong_closedSize() with prover !!!! - with warnings
+Completed proving methods in TestByteArrayOutputStream
+2 verification failures

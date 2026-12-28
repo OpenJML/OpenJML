@@ -12,5 +12,25 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileInputStream/TestFileInputStre
         //@ check k > 3;
             ^
 Completed proof of TestFileInputStream.wrong_readRange(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileInputStream.closed_read(java.io.FileInputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileInputStream.closed_read(java.io.FileInputStream) with prover !!!! - no warnings
+Starting proof of TestFileInputStream.closed_readArray(java.io.FileInputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileInputStream.closed_readArray(java.io.FileInputStream) with prover !!!! - no warnings
+Starting proof of TestFileInputStream.closed_readAll(java.io.FileInputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileInputStream.closed_readAll(java.io.FileInputStream) with prover !!!! - no warnings
+Starting proof of TestFileInputStream.closed_skip(java.io.FileInputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileInputStream.closed_skip(java.io.FileInputStream) with prover !!!! - no warnings
+Starting proof of TestFileInputStream.closed_available(java.io.FileInputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileInputStream.closed_available(java.io.FileInputStream) with prover !!!! - no warnings
+Starting proof of TestFileInputStream.wrong_closed(java.io.FileInputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileInputStream/TestFileInputStream.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_closed
+        //@ check !thrown;
+            ^
+Completed proof of TestFileInputStream.wrong_closed(java.io.FileInputStream) with prover !!!! - with warnings
 Completed proving methods in TestFileInputStream
-2 verification failures
+3 verification failures

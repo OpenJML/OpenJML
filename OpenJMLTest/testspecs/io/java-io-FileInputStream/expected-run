@@ -6,6 +6,9 @@ testspecs/io/java-io-FileInputStream/TestFileInputStream.java:24: verify: JML as
 testspecs/io/java-io-FileInputStream/TestFileInputStream.java:31: verify: JML assertion is false
         //@ check k > 3;
             ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:74: verify: JML assertion is false
+        //@ check !thrown;
+            ^
 END
 
 ERR:
