@@ -2635,9 +2635,10 @@ public class SMTTranslator extends JmlTreeScanner {
 
         } else if (m == null) {
             if (tree instanceof JmlBBFieldAssignment) {
-                if (tree.args.size() > 4) {
-                    // A havoc of the field for several objects: any other object keeps its value.
-                    // Nested stores of the new values say the same, but can make z3 time out (#1352)
+                if (tree.args.size() > 6) {
+                    // A havoc of the field for more than two objects: any other object keeps its value.
+                    // Nested stores of the new values say the same, but with three or more z3 often times out
+                    // (gitbug1352_links); with two, it is the quantified form that does (java-io-PrintWriter) (#1352)
                     IExpr newField = convertExpr(tree.args.get(0));
                     IExpr oldField = convertExpr(tree.args.get(1));
                     IExpr.ISymbol o = F.symbol("o");
@@ -2652,6 +2653,10 @@ public class SMTTranslator extends JmlTreeScanner {
                         convertExpr(tree.args.get(2)),
                         mixed ? convertExprAs(tree.args.get(3), classifier.isBV(tree.args.get(0))) : convertExpr(tree.args.get(3))
                         );
+                if (tree.args.size() == 6) { // a havoc for two objects
+                    right = F.fcn(F.symbol("store"), right, convertExpr(tree.args.get(4)),
+                            mixed ? convertExprAs(tree.args.get(5), classifier.isBV(tree.args.get(0))) : convertExpr(tree.args.get(5)));
+                }
                 result = F.fcn(eqSym, convertExpr(tree.args.get(0)),right);
                 return;
             } else if (tree instanceof JmlBBArray2DHavoc havoc) {
