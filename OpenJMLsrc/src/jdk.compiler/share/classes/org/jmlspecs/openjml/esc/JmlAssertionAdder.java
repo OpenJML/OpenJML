@@ -10428,8 +10428,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						havocModelFields(obj, link.field, newlist);
 					}
 				}
+				var linkers = replaceByLinkers(item, newlist);
 				JCStatement havoc = M.at(clause.pos).JmlHavocStatement(newlist.toList());
 				addStat(havoc);
+				if (linkers != null) addAssume(item, Label.IMPLICIT_ASSUME, linkers);
 				if (containsEverything) {
 					addNullnessAndTypeConditionsForInheritedFields(classDecl.sym,
 							false, currentEnv.currentReceiver == null);
@@ -29490,6 +29492,17 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							: makeEqObjectSimp(pos.getPreferredPosition(),
 									isSmallerConverted ? receiver : convertJML(receiver),
 											convertJML(sr.receiver, targetEnv));
+					// A callee may change the f of any object linked to r when it may change r.f, so a caller allows it too (#1352)
+					if (field == sr.field && !sr.noContents && receiver != null && !treeutils.isTrueLit(ee)) {
+						Type rt = receiver.type;
+						while (rt instanceof Type.TypeVar tv) rt = tv.getUpperBound();
+						for (VarSymbol k : selfLinks(rt.tsym instanceof ClassSymbol cs ? cs : null, field)) {
+							int p = pos.getPreferredPosition();
+							var link = treeutils.makeSelect(p, isSmallerConverted ? receiver : convertJML(receiver), k);
+							var owner = convertJML(sr.receiver, targetEnv);
+							ee = treeutils.makeOr(p, ee, treeutils.makeAnd(p, treeutils.makeNotNull(p, copy(owner)), treeutils.makeEqObject(p, link, owner)));
+						}
+					}
 					// An indexed model field in the frame contains the same model field only at indices in its range
 					if (sr.noContents && sr.modelIndex != null) {
 						ee = treeutils.makeAndSimp(pos.getPreferredPosition(), ee,
@@ -29690,6 +29703,70 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             }
         }
         return false;
+    }
+
+    /** The fields k declared in cs or its supertypes with a clause 'maps k.f \\into f', such as viewed for
+     * 'maps viewed.values \\into values': the value of o.f may depend on that of o.k.f (#1352) */
+    private java.util.List<VarSymbol> selfLinks(/*@ nullable */ ClassSymbol cs, /*@ nullable */ VarSymbol f) {
+        var result = new java.util.ArrayList<VarSymbol>();
+        if (cs == null || f == null || !isModel(f) || isDataGroup(f.type) || utils.isJMLStatic(f)) return result;
+        for (Type t : parents(cs.type, false)) {
+            for (Symbol s : t.tsym.getEnclosedElements()) {
+                JmlSpecs.FieldSpecs fs = s instanceof VarSymbol vs ? specs.getAttrSpecs(vs) : null;
+                if (fs == null) continue;
+                for (var cl : fs.list) {
+                    if (!(cl instanceof JmlTypeClauseMaps m) || m.list.stream().noneMatch(g -> g.sym == f)) continue;
+                    for (JCExpression e : m.expressions) {
+                        if (e instanceof JCFieldAccess fa && fa.sym == f && fa.selected instanceof JCIdent id && id.sym instanceof VarSymbol k
+                                && k.owner instanceof ClassSymbol && !utils.isJMLStatic(k) && !result.contains(k)) result.add(k);
+                    }
+                }
+            }
+        }
+        return result;
+    }
+
+    /** If a list of locations to be havocked has fields o.f where objects may be linked to o (selfLinks), replaces them by f of all objects
+     * and returns the condition that f is unchanged except for the objects o and the objects linked to them; otherwise returns null (#1352) */
+    private /*@ nullable */ JCExpression replaceByLinkers(JmlStoreRef item, ListBuffer<JCExpression> newlist) {
+        if (item.field == null || !isLinkedObject(item)) return null;
+        Type rt = item.receiver.type;
+        while (rt instanceof Type.TypeVar tv) rt = tv.getUpperBound();
+        VarSymbol f = item.field;
+        var links = selfLinks(rt.tsym instanceof ClassSymbol cs ? cs : null, f);
+        if (links.isEmpty()) return null;
+        int p = item.pos;
+        var objs = new ListBuffer<JCExpression>();
+        var rest = new ListBuffer<JCExpression>();
+        for (JCExpression e : newlist) {
+            if (e instanceof JCFieldAccess fa && fa.sym == f) objs.add(fa.selected); else rest.add(e);
+        }
+        newlist.clear();
+        JCFieldAccess all = M.at(p).Select(null, f);
+        all.type = f.type;
+        newlist.add(all);
+        newlist.appendList(rest);
+        var before = markUniqueLocation(null);
+        addStat(before);
+        var d = newTempDecl(item, f.owner.type);
+        JCExpression others = treeutils.makeNotNull(p, treeutils.makeIdent(p, d.sym));
+        for (JCExpression o : objs) {
+            others = treeutils.makeAnd(p, others, treeutils.makeNeqObject(p, treeutils.makeIdent(p, d.sym), o));
+            for (VarSymbol k : links) {
+                JCExpression notLinked = treeutils.makeNeqObject(p, treeutils.makeSelect(p, treeutils.makeIdent(p, d.sym), k), o);
+                if (k.isFinal()) { // set when the object is made, so not to a newer object
+                    var older = treeutils.makeBinary(p, JCTree.Tag.LT, treeutils.makeSelect(p, treeutils.makeIdent(p, d.sym), allocSym), treeutils.makeSelect(p, o, allocSym));
+                    notLinked = treeutils.makeOr(p, older, notLinked);
+                }
+                others = treeutils.makeAnd(p, others, notLinked);
+            }
+        }
+        var now = treeutils.makeSelect(p, treeutils.makeIdent(p, d.sym), f);
+        var old = treeutils.makeOld(item, treeutils.makeSelect(p, treeutils.makeIdent(p, d.sym), f), labelPropertiesStore.get(before.label));
+        var q = M.at(p).JmlQuantifiedExpr(QuantifiedExpressions.qforallKind, List.of(d), others, treeutils.makeEquality(p, now, old));
+        q.triggers = List.of(treeutils.makeSelect(p, treeutils.makeIdent(p, d.sym), f));
+        q.setType(syms.booleanType);
+        return q;
     }
 
     /** The contents, by way of its own maps clauses, of the group sr.field of the linked object sr.receiver; none
