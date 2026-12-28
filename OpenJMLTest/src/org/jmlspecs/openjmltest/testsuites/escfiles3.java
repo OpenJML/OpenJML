@@ -1238,6 +1238,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // The frame of a call after an exception that a recommends clause describes
+    @Test
+    public void gitbug1431_frame() {
+        helpEscSimple();
+    }
+
     // Library specs of String.concat, split, valueOf(char[],int,int) and getBytes agree with Java (#1357)
     @Test
     public void gitbug1357() {
