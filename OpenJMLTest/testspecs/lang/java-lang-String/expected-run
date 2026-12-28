@@ -1,0 +1,31 @@
+OUT:
+testspecs/lang/java-lang-String/TestString.java:47: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:52: verify: JML assertion is false
+        //@ check r.length() == s.length();
+            ^
+testspecs/lang/java-lang-String/TestString.java:78: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:84: verify: JML assertion is false
+            //@ check r.length >= 1;
+                ^
+testspecs/lang/java-lang-String/TestString.java:92: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:98: verify: JML assertion is false
+            //@ check r.length == 5;
+                ^
+testspecs/lang/java-lang-String/TestString.java:123: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:141: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:147: verify: JML assertion is false
+        //@ check !threw;
+            ^
+END
+
+ERR:

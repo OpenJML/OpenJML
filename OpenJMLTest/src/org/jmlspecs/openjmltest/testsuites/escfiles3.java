@@ -1183,4 +1183,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1350() {
         helpEscSimple();
     }
+
+    // Library specs of String.concat, split, valueOf(char[],int,int) and getBytes agree with Java (#1357)
+    @Test
+    public void gitbug1357() {
+        helpEscSimple();
+    }
 }
