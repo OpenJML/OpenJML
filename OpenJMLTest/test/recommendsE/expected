@@ -1,0 +1,298 @@
+Proving methods in Test
+Starting proof of Test.okLight(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.okLight(Object) with prover !!!! - no warnings
+Starting proof of Test.okBehavior(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.okBehavior(Object) with prover !!!! - no warnings
+Starting proof of Test.okNormal(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.okNormal(Object) with prover !!!! - no warnings
+Starting proof of Test.okTwo(Object,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.okTwo(Object,int) with prover !!!! - no warnings
+Starting proof of Test.okOld(Object,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.okOld(Object,int) with prover !!!! - no warnings
+Starting proof of Test.okGroup(Object,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.okGroup(Object,int) with prover !!!! - no warnings
+Starting proof of Test.badNoThrow(Object) with prover !!!!
+test/recommendsE/Test.java:41: verify: The prover cannot establish an assertion (Postcondition: test/recommendsE/Test.java:39:) in method badNoThrow
+    public static int badNoThrow(Object o) { return 0; }
+                                             ^
+test/recommendsE/Test.java:39: verify: Associated declaration: test/recommendsE/Test.java:41:
+    //@   recommends o != null else NullPointerException;
+          ^
+Completed proof of Test.badNoThrow(Object) with prover !!!! - with warnings
+Starting proof of Test.badWrongException(Object) with prover !!!!
+test/recommendsE/Test.java:45: verify: The prover cannot establish an assertion (ExceptionList: test/recommendsE/Test.java:43:) in method badWrongException
+    public static int badWrongException(Object o) { if (o == null) throw new IllegalArgumentException(); return 0; }
+                                                                   ^
+test/recommendsE/Test.java:43: verify: Associated declaration: test/recommendsE/Test.java:45:
+    //@   recommends o != null else NullPointerException;
+          ^
+Completed proof of Test.badWrongException(Object) with prover !!!! - with warnings
+Starting proof of Test.badThrowsAlways(Object) with prover !!!!
+test/recommendsE/Test.java:49: verify: The prover cannot establish an assertion (ExceptionalPostcondition: test/recommendsE/Test.java:46:) in method badThrowsAlways
+    public static int badThrowsAlways(Object o) { throw new NullPointerException(); }
+                                                  ^
+test/recommendsE/Test.java:46: verify: Associated declaration: test/recommendsE/Test.java:49:
+    //@ public normal_behavior
+               ^
+Completed proof of Test.badThrowsAlways(Object) with prover !!!! - with warnings
+Starting proof of Test.badAssigns(Object) with prover !!!!
+test/recommendsE/Test.java:54: verify: The prover cannot establish an assertion (Assignable: test/recommendsE/Test.java:51:) in method badAssigns: g
+    public static void badAssigns(Object o) { g = 1; if (o == null) throw new NullPointerException(); }
+                                                ^
+test/recommendsE/Test.java:51: verify: Associated declaration: test/recommendsE/Test.java:54:
+    //@   recommends o != null else NullPointerException;
+          ^
+Completed proof of Test.badAssigns(Object) with prover !!!! - with warnings
+Starting proof of Test.badMixed(Object,int) with prover !!!!
+test/recommendsE/Test.java:59: verify: The prover cannot establish an assertion (ExceptionalPostcondition: test/recommendsE/Test.java:56:) in method badMixed
+    public static int badMixed(Object o, int i) { if (o == null || i >= 10) throw new NullPointerException(); return i; }
+                                                                            ^
+test/recommendsE/Test.java:56: verify: Associated declaration: test/recommendsE/Test.java:59:
+    //@   recommends o != null else NullPointerException;
+          ^
+Completed proof of Test.badMixed(Object,int) with prover !!!! - with warnings
+Starting proof of Test.badEnsures(Object) with prover !!!!
+test/recommendsE/Test.java:63: verify: The prover cannot establish an assertion (Postcondition: test/recommendsE/Test.java:62:) in method badEnsures
+    public static int badEnsures(Object o) { if (o == null) throw new NullPointerException(); return 1; }
+                                                                                              ^
+test/recommendsE/Test.java:62: verify: Associated declaration: test/recommendsE/Test.java:63:
+    //@   ensures \result == 2;
+          ^
+Completed proof of Test.badEnsures(Object) with prover !!!! - with warnings
+Starting proof of Test.badGroupRec(Object,int) with prover !!!!
+test/recommendsE/Test.java:69: verify: The prover cannot establish an assertion (Postcondition: test/recommendsE/Test.java:67:) in method badGroupRec
+    public static int badGroupRec(Object o, int i) { return i > 0 ? 1 : 0; }
+                                                     ^
+test/recommendsE/Test.java:67: verify: Associated declaration: test/recommendsE/Test.java:69:
+    //@   recommends o != null else NullPointerException;
+          ^
+Completed proof of Test.badGroupRec(Object,int) with prover !!!! - with warnings
+Starting proof of Test.badGroupReqElse(Object,int) with prover !!!!
+test/recommendsE/Test.java:73: verify: The prover cannot establish an assertion (Postcondition: test/recommendsE/Test.java:71:) in method badGroupReqElse
+    public static int badGroupReqElse(Object o, int i) { return i > 0 ? 1 : 0; }
+                                                         ^
+test/recommendsE/Test.java:71: verify: Associated declaration: test/recommendsE/Test.java:73:
+    //@   requires o != null else NullPointerException;
+          ^
+Completed proof of Test.badGroupReqElse(Object,int) with prover !!!! - with warnings
+Starting proof of Test.badInGroup(Object,int) with prover !!!!
+test/recommendsE/Test.java:77: verify: The prover cannot establish an assertion (Postcondition: test/recommendsE/Test.java:76:) in method badInGroup
+    public static int badInGroup(Object o, int i) { return i > 0 ? 1 : 0; }
+                                                    ^
+test/recommendsE/Test.java:76: verify: Associated declaration: test/recommendsE/Test.java:77:
+    //@   {| requires i > 0; recommends o != null else NullPointerException; ensures \result == 1; also requires i <= 0; ensures \result == 0; |}
+                             ^
+Completed proof of Test.badInGroup(Object,int) with prover !!!! - with warnings
+Starting proof of Test.badAssignsRec(Object) with prover !!!!
+test/recommendsE/Test.java:83: verify: The prover cannot establish an assertion (Assignable: test/recommendsE/Test.java:81:) in method badAssignsRec: g
+    public static void badAssignsRec(Object o) { g = 1; if (o == null) throw new NullPointerException(); }
+                                                   ^
+test/recommendsE/Test.java:81: verify: Associated declaration: test/recommendsE/Test.java:83:
+    //@   recommends o != null else NullPointerException;
+          ^
+Completed proof of Test.badAssignsRec(Object) with prover !!!! - with warnings
+Starting proof of Test.badAssignsReqElse(Object) with prover !!!!
+test/recommendsE/Test.java:87: verify: The prover cannot establish an assertion (Assignable: test/recommendsE/Test.java:85:) in method badAssignsReqElse: g
+    public static void badAssignsReqElse(Object o) { g = 1; if (o == null) throw new NullPointerException(); }
+                                                       ^
+test/recommendsE/Test.java:85: verify: Associated declaration: test/recommendsE/Test.java:87:
+    //@   requires o != null else NullPointerException;
+          ^
+Completed proof of Test.badAssignsReqElse(Object) with prover !!!! - with warnings
+Starting proof of Test.badAssignsRecBranch(Object) with prover !!!!
+test/recommendsE/Test.java:91: verify: The prover cannot establish an assertion (Assignable: test/recommendsE/Test.java:89:) in method badAssignsRecBranch: g
+    public static void badAssignsRecBranch(Object o) { if (o == null) { g = 1; throw new NullPointerException(); } g = 2; }
+                                                                          ^
+test/recommendsE/Test.java:89: verify: Associated declaration: test/recommendsE/Test.java:91:
+    //@   recommends o != null else NullPointerException;
+          ^
+Completed proof of Test.badAssignsRecBranch(Object) with prover !!!! - with warnings
+Starting proof of Test.Test(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test(Object) with prover !!!! - no warnings
+Starting proof of Test.Test(int) with prover !!!!
+test/recommendsE/Test.java:102: verify: The prover cannot establish an assertion (Postcondition: test/recommendsE/Test.java:100:) in method Test
+    public Test(int i) { f = i; }    // bad: no exception
+           ^
+test/recommendsE/Test.java:100: verify: Associated declaration: test/recommendsE/Test.java:102:
+    //@   recommends i > 0 else IllegalArgumentException;
+          ^
+Completed proof of Test.Test(int) with prover !!!! - with warnings
+Proving methods in Test.P
+Starting proof of Test.P.P() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.P.P() with prover !!!! - no warnings
+Starting proof of Test.P.m(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.P.m(Object) with prover !!!! - no warnings
+Completed proving methods in Test.P
+Proving methods in Test.Q
+Starting proof of Test.Q.Q() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Q.Q() with prover !!!! - no warnings
+Starting proof of Test.Q.m(Object) with prover !!!!
+test/recommendsE/Test.java:112: verify: The prover cannot establish an assertion (Postcondition: test/recommendsE/Test.java:107:) in method m
+        public int m(Object o) { return 1; }      // bad: inherits the obligation to throw
+                                 ^
+test/recommendsE/Test.java:107: verify: Associated declaration: test/recommendsE/Test.java:112:
+        //@   recommends o != null else NullPointerException;
+              ^
+Completed proof of Test.Q.m(Object) with prover !!!! - with warnings
+Completed proving methods in Test.Q
+Proving methods in Test.R
+Starting proof of Test.R.R() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.R.R() with prover !!!! - no warnings
+Starting proof of Test.R.m(Object) with prover !!!!
+test/recommendsE/Test.java:118: verify: The prover cannot establish an assertion (Postcondition: test/recommendsE/Test.java:107:) in method m
+        public int m(Object o) { return 1; }      // bad: contradicts the inherited case
+                                 ^
+test/recommendsE/Test.java:107: verify: Associated declaration: test/recommendsE/Test.java:118:
+        //@   recommends o != null else NullPointerException;
+              ^
+Completed proof of Test.R.m(Object) with prover !!!! - with warnings
+Completed proving methods in Test.R
+Starting proof of Test.wrongInherited(Test.@NonNull Q) with prover !!!!
+test/recommendsE/Test.java:120: verify: The prover cannot establish an assertion (Precondition: test/recommendsE/Test.java:112:) in method wrongInherited
+    static void wrongInherited(/*@ non_null */ Q q) { q.m(null); }
+                                                         ^
+test/recommendsE/Test.java:112: verify: Associated declaration: test/recommendsE/Test.java:120:
+        public int m(Object o) { return 1; }      // bad: inherits the obligation to throw
+                   ^
+test/recommendsE/Test.java:107: verify: Precondition conjunct is false: o != null
+        //@   recommends o != null else NullPointerException;
+                           ^
+Completed proof of Test.wrongInherited(Test.@NonNull Q) with prover !!!! - with warnings
+Starting proof of Test.wrongCtor() with prover !!!!
+test/recommendsE/Test.java:121: verify: The prover cannot establish an assertion (Precondition: test/recommendsE/Test.java:98:) in method wrongCtor
+    static void wrongCtor() { new Test(null); }
+                              ^
+test/recommendsE/Test.java:98: verify: Associated declaration: test/recommendsE/Test.java:121:
+    public Test(Object o) { if (o == null) throw new NullPointerException(); f = 1; }
+           ^
+test/recommendsE/Test.java:96: verify: Precondition conjunct is false: o != null
+    //@   recommends o != null else NullPointerException;
+                       ^
+Completed proof of Test.wrongCtor() with prover !!!! - with warnings
+Starting proof of Test.pureM(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.pureM(Object) with prover !!!! - no warnings
+Starting proof of Test.okSpec(@NonNull Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.okSpec(@NonNull Object) with prover !!!! - no warnings
+Starting proof of Test.wrongSpec(Object) with prover !!!!
+test/recommendsE/Test.java:130: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/recommendsE/Test.java:128:) in method wrongSpec
+    static void wrongSpec(Object o) { /*@ check pureM(o) == 1; */ }
+                                                     ^
+test/recommendsE/Test.java:128: verify: Associated declaration: test/recommendsE/Test.java:130:
+    public static int pureM(Object o) { if (o == null) throw new NullPointerException(); return 1; }
+                      ^
+test/recommendsE/Test.java:125: verify: Precondition conjunct is false: o != null
+    //@   recommends o != null else NullPointerException;
+                       ^
+Completed proof of Test.wrongSpec(Object) with prover !!!! - with warnings
+Starting proof of Test.wrongRecursion(int) with prover !!!!
+test/recommendsE/Test.java:136: verify: The prover cannot establish an assertion (Precondition: test/recommendsE/Test.java:136:) in method wrongRecursion
+    public static void wrongRecursion(int i) { if (i < 0) throw new IllegalArgumentException(); wrongRecursion(i - 1); }
+                                                                                                              ^
+test/recommendsE/Test.java:136: verify: Associated declaration: test/recommendsE/Test.java:136:
+    public static void wrongRecursion(int i) { if (i < 0) throw new IllegalArgumentException(); wrongRecursion(i - 1); }
+                       ^
+test/recommendsE/Test.java:134: verify: Precondition conjunct is false: i >= 0
+    //@   recommends i >= 0 else IllegalArgumentException;
+                       ^
+Completed proof of Test.wrongRecursion(int) with prover !!!! - with warnings
+Starting proof of Test.wrong_callLight() with prover !!!!
+test/recommendsE/Test.java:139: verify: The prover cannot establish an assertion (Precondition: test/recommendsE/Test.java:8:) in method wrong_callLight
+    public static void wrong_callLight() { okLight(null); }
+                                                  ^
+test/recommendsE/Test.java:8: verify: Associated declaration: test/recommendsE/Test.java:139:
+    public static void okLight(Object o) { if (o == null) throw new NullPointerException(); }
+                       ^
+test/recommendsE/Test.java:7: verify: Precondition conjunct is false: o != null
+    //@ recommends o != null else NullPointerException;
+                     ^
+Completed proof of Test.wrong_callLight() with prover !!!! - with warnings
+Starting proof of Test.wrong_callBehavior() with prover !!!!
+test/recommendsE/Test.java:140: verify: The prover cannot establish an assertion (Precondition: test/recommendsE/Test.java:12:) in method wrong_callBehavior
+    public static void wrong_callBehavior() { okBehavior(null); }
+                                                        ^
+test/recommendsE/Test.java:12: verify: Associated declaration: test/recommendsE/Test.java:140:
+    public static void okBehavior(Object o) { if (o == null) throw new NullPointerException(); }
+                       ^
+test/recommendsE/Test.java:10: verify: Precondition conjunct is false: o != null
+    //@   recommends o != null else NullPointerException;
+                       ^
+Completed proof of Test.wrong_callBehavior() with prover !!!! - with warnings
+Starting proof of Test.wrong_callNormal() with prover !!!!
+test/recommendsE/Test.java:141: verify: The prover cannot establish an assertion (Precondition: test/recommendsE/Test.java:16:) in method wrong_callNormal
+    public static void wrong_callNormal() { okNormal(null); }
+                                                    ^
+test/recommendsE/Test.java:16: verify: Associated declaration: test/recommendsE/Test.java:141:
+    public static int okNormal(Object o) { if (o == null) throw new NullPointerException(); return 1; }
+                      ^
+test/recommendsE/Test.java:14: verify: Precondition conjunct is false: o != null
+    //@   recommends o != null else NullPointerException;
+                       ^
+Completed proof of Test.wrong_callNormal() with prover !!!! - with warnings
+Starting proof of Test.wrong_callOld() with prover !!!!
+test/recommendsE/Test.java:142: verify: The prover cannot establish an assertion (Precondition: test/recommendsE/Test.java:28:) in method wrong_callOld
+    public static void wrong_callOld() { okOld(null, 3); }
+                                              ^
+test/recommendsE/Test.java:28: verify: Associated declaration: test/recommendsE/Test.java:142:
+    public static int okOld(Object o, int i) { if (o == null) throw new NullPointerException(); return i + 1; }
+                      ^
+test/recommendsE/Test.java:25: verify: Precondition conjunct is false: o != null
+    //@   recommends o != null else NullPointerException;
+                       ^
+Completed proof of Test.wrong_callOld() with prover !!!! - with warnings
+Starting proof of Test.wrong_callGroup() with prover !!!!
+test/recommendsE/Test.java:143: verify: The prover cannot establish an assertion (Precondition: test/recommendsE/Test.java:36:) in method wrong_callGroup
+    public static void wrong_callGroup() { okGroup(null, 3); }
+                                                  ^
+test/recommendsE/Test.java:36: verify: Associated declaration: test/recommendsE/Test.java:143:
+    public static int okGroup(Object o, int i) { if (o == null) throw new NullPointerException(); return i > 0 ? 1 : 0; }
+                      ^
+test/recommendsE/Test.java:30: verify: Precondition conjunct is false: o != null
+    //@   recommends o != null else NullPointerException;
+                       ^
+test/recommendsE/Test.java:34: verify: Precondition conjunct is false: i <= 0
+    //@     requires i <= 0; ensures \result == 0;
+                       ^
+Completed proof of Test.wrong_callGroup() with prover !!!! - with warnings
+Starting proof of Test.wrong_callSecond(@NonNull Object) with prover !!!!
+test/recommendsE/Test.java:144: verify: The prover cannot establish an assertion (Precondition: test/recommendsE/Test.java:22:) in method wrong_callSecond
+    public static void wrong_callSecond(/*@ non_null */ Object o) { okTwo(o, 10); }
+                                                                         ^
+test/recommendsE/Test.java:22: verify: Associated declaration: test/recommendsE/Test.java:144:
+    public static int okTwo(Object o, int i) { if (o == null) throw new NullPointerException(); if (i >= 10) throw new ArrayIndexOutOfBoundsException(); return i; }
+                      ^
+test/recommendsE/Test.java:20: verify: Precondition conjunct is false: i < 10
+    //@   recommends i < 10 else ArrayIndexOutOfBoundsException;
+                       ^
+Completed proof of Test.wrong_callSecond(@NonNull Object) with prover !!!! - with warnings
+Starting proof of Test.okCalls(@NonNull Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.okCalls(@NonNull Object) with prover !!!! - no warnings
+Completed proving methods in Test
+61 verification failures

@@ -1,0 +1,60 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.length(byte[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.length(byte[]) with prover !!!! - no warnings
+Starting proof of Test.length2(byte[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.length2(byte[]) with prover !!!! - no warnings
+Starting proof of Test.wrong_noException(byte[]) with prover !!!!
+test/recommendsD/Test.java:22: verify: The prover cannot establish an assertion (Postcondition: test/recommendsD/Test.java:19:) in method wrong_noException
+    public static int wrong_noException(byte[] b) { return 0; }
+                                                    ^
+test/recommendsD/Test.java:19: verify: Associated declaration: test/recommendsD/Test.java:22:
+    //@   recommends b != null else NullPointerException;
+          ^
+Completed proof of Test.wrong_noException(byte[]) with prover !!!! - with warnings
+Starting proof of Test.ok() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.ok() with prover !!!! - no warnings
+Starting proof of Test.wrong_call() with prover !!!!
+test/recommendsD/Test.java:29: verify: The prover cannot establish an assertion (Precondition: test/recommendsD/Test.java:9:) in method wrong_call
+    public static void wrong_call() { length(null); }
+                                            ^
+test/recommendsD/Test.java:9: verify: Associated declaration: test/recommendsD/Test.java:29:
+    public static int length(byte[] b) { return b.length; }
+                      ^
+test/recommendsD/Test.java:6: verify: Precondition conjunct is false: b != null
+    //@   recommends b != null else NullPointerException;
+                       ^
+Completed proof of Test.wrong_call() with prover !!!! - with warnings
+Starting proof of Test.wrong_call2() with prover !!!!
+test/recommendsD/Test.java:31: verify: The prover cannot establish an assertion (Precondition: test/recommendsD/Test.java:16:) in method wrong_call2
+    public static void wrong_call2() { length2(null); }
+                                              ^
+test/recommendsD/Test.java:16: verify: Associated declaration: test/recommendsD/Test.java:31:
+    public static int length2(byte[] b) { return b.length; }
+                      ^
+test/recommendsD/Test.java:12: verify: Precondition conjunct is false: b != null
+    //@   recommends b != null else NullPointerException;
+                       ^
+Completed proof of Test.wrong_call2() with prover !!!! - with warnings
+Starting proof of Test.wrong_caught() with prover !!!!
+test/recommendsD/Test.java:35: verify: The prover cannot establish an assertion (Precondition: test/recommendsD/Test.java:9:) in method wrong_caught
+        try { length(null); } catch (NullPointerException e) { }
+                    ^
+test/recommendsD/Test.java:9: verify: Associated declaration: test/recommendsD/Test.java:35:
+    public static int length(byte[] b) { return b.length; }
+                      ^
+test/recommendsD/Test.java:6: verify: Precondition conjunct is false: b != null
+    //@   recommends b != null else NullPointerException;
+                       ^
+Completed proof of Test.wrong_caught() with prover !!!! - with warnings
+Completed proving methods in Test
+11 verification failures
