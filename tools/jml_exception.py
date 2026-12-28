@@ -10,9 +10,10 @@ so SpecsEsc proves them from the specs and SpecsRac validates them against the J
 own test method: one call with non-null reference arguments (checking getMessage, getCause and whether initCause
 is still allowed), then one call per reference argument passed as null. Constructors of an abstract class, and
 protected constructors, are exercised through a nested subclass whose constructor states the checks.
-Each test method M with checks gets a twin wrong_M whose checks are all negated: ESC must report every one of them
-as unprovable (a failed check is not assumed afterwards), and RAC reports each as false at run time. A nested
-subclass Sub gets the twin WrongSub. --wrong (re)derives these twins in an existing, possibly hand-edited, file.
+Each test method M with checks gets twins wrong_M_1, wrong_M_2, ..., each with one of the checks, negated (wrong_M if
+there is just one): ESC must report each as unprovable, and RAC reports each as false at run time. There is one failure
+per method because ESC can report the failures of a method in any order. A nested subclass Sub similarly gets the twins
+WrongSub_1, .... --wrong (re)derives these twins in an existing, possibly hand-edited, file.
 --jml writes the template .jml for an exception class whose public and protected members are only constructors
 that pass their arguments (or null) straight to super(...); each spec follows from the super call. Any other class
 is reported and left unchanged, to be written by hand.
@@ -23,6 +24,8 @@ other methods) are reported and left as a TODO in the output, to be written by h
 import os
 import re
 import sys
+
+import jml_wrong
 
 VALUES = {'String': '"m"', 'Throwable': 'c', 'int': '5', 'long': '5L', 'boolean': 'true', 'char': "'x'", 'float': '1.5f', 'double': '1.5'}
 STD = re.compile(r'^ensures\s+(standardThrowable(?:UnspecifiedMessage)?)\s*\((.*)\)\s*;$')
@@ -210,7 +213,7 @@ def generate(specs, tdir, fq, force):
         print(f'{fq}: exists, skipped')
         return
     os.makedirs(d, exist_ok=True)
-    open(f, 'w').write(add_wrong(src))
+    open(f, 'w').write(add_wrong(src, f))
     open(os.path.join(d, 'expected-compile'), 'w').write('')
     open(os.path.join(d, 'expected-run'), 'w').write('OUT:\nDONE\n\nERR:\n')
     print(f'{fq}: generated' + (''.join('\n    TODO ' + t for t in todo)))
@@ -229,10 +232,10 @@ def negate_checks(text):
     return re.sub(r'//@ check (.*);', lambda m: f'//@ check {negate(m.group(1))};', text)
 
 
-def add_wrong(src):
-    """Adds (or replaces) the wrong_ twins of the test methods and the WrongSub twin of a nested Sub."""
+def add_wrong(src, path):
+    """Adds (or replaces) the wrong_ twins of the test methods and the WrongSub twins of a nested Sub, one check in each."""
     src = re.sub(r'\n    public static void wrong_\w+\(\) \{\n.*?\n    \}\n', '\n', src, flags=re.S)
-    src = re.sub(r'\n    static class WrongSub .*?\n    \}\n', '\n', src, flags=re.S)
+    src = re.sub(r'\n    static class WrongSub(?:_\d+)? .*?\n    \}\n', '\n', src, flags=re.S)
     src = re.sub(r'        wrong_\w+\(\);\n', '', src)
     meths = re.findall(r'(    (?:@SuppressWarnings\("rawtypes"\)\n    )?public static void (\w+)\(\) \{\n.*?\n    \}\n)', src, re.S)
     twins, calls = [], []
@@ -253,7 +256,10 @@ def add_wrong(src):
     src = src.replace('        System.out.println("DONE");', ''.join(calls) + '        System.out.println("DONE");')
     i = src.rindex('}')
     src = src[:i].rstrip('\n') + '\n\n' + '\n'.join(twins) + '}\n'
-    return re.sub(r'\n\n\n+', '\n\n', src)
+    src, problems = jml_wrong.split_twins(re.sub(r'\n\n\n+', '\n\n', src), path)
+    for p in problems:
+        print(p)
+    return src
 
 
 def strip_java_comments(src):
@@ -373,7 +379,7 @@ def main(argv):
         return
     if argv and argv[0] == '--wrong':
         for f in argv[1:]:
-            src = add_wrong(open(f).read())
+            src = add_wrong(open(f).read(), f)
             open(f, 'w').write(src)
         return
     force = '--force' in argv
