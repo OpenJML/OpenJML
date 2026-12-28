@@ -30,6 +30,16 @@ public class TestAtomicInteger {
         wrong_conversions_1();
         wrong_conversions_2();
         wrong_conversions_3();
+        getAndModifyLimits();
+        modifyAndGetLimits();
+        wrong_overflow_1();
+        wrong_overflow_2();
+        wrong_overflow_3();
+        wrong_overflow_4();
+        wrong_overflow_5();
+        wrong_overflow_6();
+        wrong_overflow_7();
+        wrong_overflow_8();
         System.out.println("DONE");
     }
 
@@ -250,5 +260,77 @@ public class TestAtomicInteger {
         long n = a.longValue();
         String s = a.toString();
         //@ check s == null;
+    }
+
+    // The largest and smallest values can be reached (#1359)
+    public static void getAndModifyLimits() {
+        AtomicInteger a = new AtomicInteger(Integer.MAX_VALUE - 1);
+        int r = a.getAndIncrement();
+        //@ check r == Integer.MAX_VALUE - 1 && a.get() == Integer.MAX_VALUE;
+        a.set(Integer.MIN_VALUE + 1);
+        r = a.getAndDecrement();
+        //@ check r == Integer.MIN_VALUE + 1 && a.get() == Integer.MIN_VALUE;
+        a.set(Integer.MAX_VALUE - 1);
+        r = a.getAndAdd(1);
+        //@ check r == Integer.MAX_VALUE - 1 && a.get() == Integer.MAX_VALUE;
+        a.set(Integer.MIN_VALUE + 1);
+        r = a.getAndAdd(-1);
+        //@ check r == Integer.MIN_VALUE + 1 && a.get() == Integer.MIN_VALUE;
+    }
+
+    public static void modifyAndGetLimits() {
+        AtomicInteger a = new AtomicInteger(Integer.MAX_VALUE - 1);
+        int r = a.incrementAndGet();
+        //@ check r == Integer.MAX_VALUE && a.get() == Integer.MAX_VALUE;
+        a.set(Integer.MIN_VALUE + 1);
+        r = a.decrementAndGet();
+        //@ check r == Integer.MIN_VALUE && a.get() == Integer.MIN_VALUE;
+        a.set(Integer.MAX_VALUE - 1);
+        r = a.addAndGet(1);
+        //@ check r == Integer.MAX_VALUE && a.get() == Integer.MAX_VALUE;
+        a.set(Integer.MIN_VALUE + 1);
+        r = a.addAndGet(-1);
+        //@ check r == Integer.MIN_VALUE && a.get() == Integer.MIN_VALUE;
+    }
+
+    // These calls overflow, which their preconditions exclude (#1359)
+    public static void wrong_overflow_1() {
+        AtomicInteger a = new AtomicInteger(Integer.MAX_VALUE);
+        a.getAndIncrement();
+    }
+
+    public static void wrong_overflow_2() {
+        AtomicInteger a = new AtomicInteger(Integer.MIN_VALUE);
+        a.getAndDecrement();
+    }
+
+    public static void wrong_overflow_3() {
+        AtomicInteger a = new AtomicInteger(Integer.MAX_VALUE);
+        a.getAndAdd(1);
+    }
+
+    public static void wrong_overflow_4() {
+        AtomicInteger a = new AtomicInteger(Integer.MIN_VALUE);
+        a.getAndAdd(-1);
+    }
+
+    public static void wrong_overflow_5() {
+        AtomicInteger a = new AtomicInteger(Integer.MAX_VALUE);
+        a.incrementAndGet();
+    }
+
+    public static void wrong_overflow_6() {
+        AtomicInteger a = new AtomicInteger(Integer.MIN_VALUE);
+        a.decrementAndGet();
+    }
+
+    public static void wrong_overflow_7() {
+        AtomicInteger a = new AtomicInteger(Integer.MAX_VALUE);
+        a.addAndGet(1);
+    }
+
+    public static void wrong_overflow_8() {
+        AtomicInteger a = new AtomicInteger(Integer.MIN_VALUE);
+        a.addAndGet(-1);
     }
 }

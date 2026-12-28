@@ -1,0 +1,222 @@
+Proving methods in TestStringBuilderQuery
+Starting proof of TestStringBuilderQuery.charAtBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.charAtBad() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.substringFrom() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.substringFrom() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.substring() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.substring() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.substringBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.substringBad() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.substringBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.substringBadRange() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.subSequence() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.subSequence() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.subSequenceBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.subSequenceBad() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.isEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.isEmpty() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.getChars() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.getChars() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.getCharsBadSource() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.getCharsBadSource() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.getCharsBadDestination() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.getCharsBadDestination() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.getCharsNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.getCharsNull() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.indexOf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.indexOf() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.indexOfAbsent() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.indexOfAbsent() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.indexOfNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.indexOfNull() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.indexOfFrom() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.indexOfFrom() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.indexOfEmptyFrom() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.indexOfEmptyFrom() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.lastIndexOf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.lastIndexOf() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.lastIndexOfNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.lastIndexOfNull() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.lastIndexOfFrom() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.lastIndexOfFrom() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.lastIndexOfNegative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.lastIndexOfNegative() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.compareEqual() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.compareEqual() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.compareLess() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.compareLess() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.compareNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.compareNull() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.codePointAt() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.codePointAt() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.codePointAtPair() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.codePointAtPair() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.codePointAtBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.codePointAtBad() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.codePointBefore() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.codePointBefore() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.codePointBeforePair() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.codePointBeforePair() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.codePointBeforeBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.codePointBeforeBad() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.codePointCount() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.codePointCount() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.codePointCountBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.codePointCountBad() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.offsetByCodePoints() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.offsetByCodePoints() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.offsetByCodePointsBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.offsetByCodePointsBad() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.streams() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.streams() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.sequenceConstructor() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.sequenceConstructor() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.nullStringConstructor() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.nullStringConstructor() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.nullSequenceConstructor() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilderQuery.nullSequenceConstructor() with prover !!!! - no warnings
+Starting proof of TestStringBuilderQuery.wrong_charAtBad() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:320: verify: The prover cannot establish an assertion (Assert) in method wrong_charAtBad
+        //@ check !threw;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_charAtBad() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_substring() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:326: verify: The prover cannot establish an assertion (Assert) in method wrong_substring
+        //@ check s.length() == 2;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_substring() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_substringBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:333: verify: The prover cannot establish an assertion (Assert) in method wrong_substringBadRange
+        //@ check !threw;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_substringBadRange() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_subSequence() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:339: verify: The prover cannot establish an assertion (Assert) in method wrong_subSequence
+        //@ check s.length() == 3;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_subSequence() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_isEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:345: verify: The prover cannot establish an assertion (Assert) in method wrong_isEmpty
+        //@ check b;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_isEmpty() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_getChars() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:352: verify: The prover cannot establish an assertion (Assert) in method wrong_getChars
+        //@ check d[0] == 'x';
+            ^
+Completed proof of TestStringBuilderQuery.wrong_getChars() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_getCharsNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:359: verify: The prover cannot establish an assertion (Assert) in method wrong_getCharsNull
+        //@ check !threw;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_getCharsNull() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_indexOf() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:365: verify: The prover cannot establish an assertion (Assert) in method wrong_indexOf
+        //@ check k == 2;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_indexOf() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_indexOfNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:372: verify: The prover cannot establish an assertion (Assert) in method wrong_indexOfNull
+        //@ check !threw;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_indexOfNull() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_indexOfFrom() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:378: verify: The prover cannot establish an assertion (Assert) in method wrong_indexOfFrom
+        //@ check k == 1;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_indexOfFrom() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_lastIndexOf() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:384: verify: The prover cannot establish an assertion (Assert) in method wrong_lastIndexOf
+        //@ check k == -1;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_lastIndexOf() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_lastIndexOfFrom() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:390: verify: The prover cannot establish an assertion (Assert) in method wrong_lastIndexOfFrom
+        //@ check k == 2;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_lastIndexOfFrom() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_compare() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:397: verify: The prover cannot establish an assertion (Assert) in method wrong_compare
+        //@ check k == 0;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_compare() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_compareNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:405: verify: The prover cannot establish an assertion (Assert) in method wrong_compareNull
+        //@ check !threw;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_compareNull() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_codePointAtPair() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:412: verify: The prover cannot establish an assertion (Assert) in method wrong_codePointAtPair
+        //@ check k == 0xD83D;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_codePointAtPair() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_codePointBefore() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:418: verify: The prover cannot establish an assertion (Assert) in method wrong_codePointBefore
+        //@ check k == 'b';
+            ^
+Completed proof of TestStringBuilderQuery.wrong_codePointBefore() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_codePointCount() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:424: verify: The prover cannot establish an assertion (Assert) in method wrong_codePointCount
+        //@ check k == 4;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_codePointCount() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_offsetByCodePoints() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:430: verify: The prover cannot establish an assertion (Assert) in method wrong_offsetByCodePoints
+        //@ check k == 3;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_offsetByCodePoints() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_constructor() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:435: verify: The prover cannot establish an assertion (Assert) in method wrong_constructor
+        //@ check sb.length() == 0;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_constructor() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_nullStringConstructor() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:441: verify: The prover cannot establish an assertion (Assert) in method wrong_nullStringConstructor
+        //@ check !threw;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_nullStringConstructor() with prover !!!! - with warnings
+Starting proof of TestStringBuilderQuery.wrong_tostring() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:447: verify: The prover cannot establish an assertion (Assert) in method wrong_tostring
+        //@ check s.length() == 2;
+            ^
+Completed proof of TestStringBuilderQuery.wrong_tostring() with prover !!!! - with warnings
+Completed proving methods in TestStringBuilderQuery
+21 verification failures

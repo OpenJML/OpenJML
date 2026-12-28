@@ -11,6 +11,8 @@ public class TestShort {
         wrong_esc_5((short)10, (short)-42);
         wrong_esc_6((short)10, (short)-42);
         wrong_esc_7((short)10, (short)-42);
+        narrowing();
+        wrong_narrowing();
     }
 
     public static void esc(short x, short y) {
@@ -66,5 +68,18 @@ public class TestShort {
 
     public static void wrong_escBits_2() {
         //@ check Short.reverseBytes((short)0x00ff) != -256;
+    }
+
+    // byteValue keeps the low-order 8 bits (#1359)
+    public static void narrowing() {
+        Short a = (short)300;
+        byte b = a.byteValue();
+        //@ check b == 44;
+    }
+
+    public static void wrong_narrowing() {
+        Short a = (short)300;
+        byte b = a.byteValue();
+        //@ check b != 44;
     }
 }

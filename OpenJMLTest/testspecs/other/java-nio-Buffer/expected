@@ -1,0 +1,70 @@
+Proving methods in TestBuffer
+Starting proof of TestBuffer.initial() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.initial() with prover !!!! - no warnings
+Starting proof of TestBuffer.markAndReset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.markAndReset() with prover !!!! - no warnings
+Starting proof of TestBuffer.markKept() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.markKept() with prover !!!! - no warnings
+Starting proof of TestBuffer.limitLowersPosition() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.limitLowersPosition() with prover !!!! - no warnings
+Starting proof of TestBuffer.limitKeepsPosition() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.limitKeepsPosition() with prover !!!! - no warnings
+Starting proof of TestBuffer.clear() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.clear() with prover !!!! - no warnings
+Starting proof of TestBuffer.flip() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.flip() with prover !!!! - no warnings
+Starting proof of TestBuffer.rewind() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.rewind() with prover !!!! - no warnings
+Starting proof of TestBuffer.resetUnmarked() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.resetUnmarked() with prover !!!! - no warnings
+Starting proof of TestBuffer.resetAfterPosition() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.resetAfterPosition() with prover !!!! - no warnings
+Starting proof of TestBuffer.resetAfterLimit() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.resetAfterLimit() with prover !!!! - no warnings
+Starting proof of TestBuffer.resetAfterClear() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.resetAfterClear() with prover !!!! - no warnings
+Starting proof of TestBuffer.resetAfterFlip() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.resetAfterFlip() with prover !!!! - no warnings
+Starting proof of TestBuffer.resetAfterRewind() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBuffer.resetAfterRewind() with prover !!!! - no warnings
+Starting proof of TestBuffer.wrong_positionBelowMark() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_positionBelowMark
+        //@ check false;
+            ^
+Completed proof of TestBuffer.wrong_positionBelowMark() with prover !!!! - with warnings
+Starting proof of TestBuffer.wrong_limitKeepsPosition() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_limitKeepsPosition
+        //@ check b.position() == 5;
+            ^
+Completed proof of TestBuffer.wrong_limitKeepsPosition() with prover !!!! - with warnings
+Starting proof of TestBuffer.wrong_resetUnmarked() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:166: verify: The prover cannot establish an assertion (Assert) in method wrong_resetUnmarked
+        //@ check !threw;
+            ^
+Completed proof of TestBuffer.wrong_resetUnmarked() with prover !!!! - with warnings
+Starting proof of TestBuffer.wrong_resetAfterClear() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:175: verify: The prover cannot establish an assertion (Assert) in method wrong_resetAfterClear
+        //@ check !threw;
+            ^
+Completed proof of TestBuffer.wrong_resetAfterClear() with prover !!!! - with warnings
+Starting proof of TestBuffer.wrong_flip() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-Buffer/TestBuffer.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_flip
+        //@ check b.limit() == 10;
+            ^
+Completed proof of TestBuffer.wrong_flip() with prover !!!! - with warnings
+Completed proving methods in TestBuffer
+5 verification failures

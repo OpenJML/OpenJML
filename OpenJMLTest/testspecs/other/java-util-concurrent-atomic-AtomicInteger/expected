@@ -21,104 +21,198 @@ Starting proof of TestAtomicInteger.conversions() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestAtomicInteger.conversions() with prover !!!! - no warnings
 Starting proof of TestAtomicInteger.wrong_esc_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_1
         //@ check a.get() != 0;
             ^
 Completed proof of TestAtomicInteger.wrong_esc_1() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_esc_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_2
         //@ check b.get() != 7;
             ^
 Completed proof of TestAtomicInteger.wrong_esc_2() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_esc_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:133: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_3
         //@ check a.get() != 3;
             ^
 Completed proof of TestAtomicInteger.wrong_esc_3() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_lazySet() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_lazySet
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_lazySet
         //@ check a.get() != 3;
             ^
 Completed proof of TestAtomicInteger.wrong_lazySet() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_compareAndSet_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_compareAndSet_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_compareAndSet_1
         //@ check !(r && a.get() == 6);
             ^
 Completed proof of TestAtomicInteger.wrong_compareAndSet_1() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_compareAndSet_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_compareAndSet_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_compareAndSet_2
         //@ check !(!r && a.get() == 6);
             ^
 Completed proof of TestAtomicInteger.wrong_compareAndSet_2() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_getAndModify_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:150: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:160: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify_1
         //@ check !(r == 5 && a.get() == 6);
             ^
 Completed proof of TestAtomicInteger.wrong_getAndModify_1() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_getAndModify_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:157: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:167: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify_2
         //@ check !(r == 6 && a.get() == 5);
             ^
 Completed proof of TestAtomicInteger.wrong_getAndModify_2() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_getAndModify_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:175: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify_3
         //@ check !(r == 5 && a.get() == 15);
             ^
 Completed proof of TestAtomicInteger.wrong_getAndModify_3() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_getAndModify_4() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:174: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:184: verify: The prover cannot establish an assertion (Assert) in method wrong_getAndModify_4
         //@ check !(r == 15 && a.get() == 3);
             ^
 Completed proof of TestAtomicInteger.wrong_getAndModify_4() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_modifyAndGet_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:180: verify: The prover cannot establish an assertion (Assert) in method wrong_modifyAndGet_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:190: verify: The prover cannot establish an assertion (Assert) in method wrong_modifyAndGet_1
         //@ check !(r == 6 && a.get() == 6);
             ^
 Completed proof of TestAtomicInteger.wrong_modifyAndGet_1() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_modifyAndGet_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:187: verify: The prover cannot establish an assertion (Assert) in method wrong_modifyAndGet_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:197: verify: The prover cannot establish an assertion (Assert) in method wrong_modifyAndGet_2
         //@ check !(r == 5 && a.get() == 5);
             ^
 Completed proof of TestAtomicInteger.wrong_modifyAndGet_2() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_modifyAndGet_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:195: verify: The prover cannot establish an assertion (Assert) in method wrong_modifyAndGet_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:205: verify: The prover cannot establish an assertion (Assert) in method wrong_modifyAndGet_3
         //@ check !(r == 15 && a.get() == 15);
             ^
 Completed proof of TestAtomicInteger.wrong_modifyAndGet_3() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_update_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:202: verify: The prover cannot establish an assertion (Assert) in method wrong_update_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:212: verify: The prover cannot establish an assertion (Assert) in method wrong_update_1
         //@ check r != old;
             ^
 Completed proof of TestAtomicInteger.wrong_update_1() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_update_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:210: verify: The prover cannot establish an assertion (Assert) in method wrong_update_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:220: verify: The prover cannot establish an assertion (Assert) in method wrong_update_2
         //@ check r != a.get();
             ^
 Completed proof of TestAtomicInteger.wrong_update_2() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_update_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:220: verify: The prover cannot establish an assertion (Assert) in method wrong_update_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:230: verify: The prover cannot establish an assertion (Assert) in method wrong_update_3
         //@ check r != old;
             ^
 Completed proof of TestAtomicInteger.wrong_update_3() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_update_4() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:231: verify: The prover cannot establish an assertion (Assert) in method wrong_update_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:241: verify: The prover cannot establish an assertion (Assert) in method wrong_update_4
         //@ check r != a.get();
             ^
 Completed proof of TestAtomicInteger.wrong_update_4() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_conversions_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:237: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:247: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions_1
         //@ check i != 7;
             ^
 Completed proof of TestAtomicInteger.wrong_conversions_1() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_conversions_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:244: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:254: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions_2
         //@ check n != 7L;
             ^
 Completed proof of TestAtomicInteger.wrong_conversions_2() with prover !!!! - with warnings
 Starting proof of TestAtomicInteger.wrong_conversions_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:252: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:262: verify: The prover cannot establish an assertion (Assert) in method wrong_conversions_3
         //@ check s == null;
             ^
 Completed proof of TestAtomicInteger.wrong_conversions_3() with prover !!!! - with warnings
+Starting proof of TestAtomicInteger.getAndModifyLimits() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicInteger.getAndModifyLimits() with prover !!!! - no warnings
+Starting proof of TestAtomicInteger.modifyAndGetLimits() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicInteger.modifyAndGetLimits() with prover !!!! - no warnings
+Starting proof of TestAtomicInteger.wrong_overflow_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:299: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/atomic/AtomicInteger.jml:64:) in method wrong_overflow_1
+        a.getAndIncrement();
+                         ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:64: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:299:
+  public final int getAndIncrement();
+                   ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:60: verify: Precondition conjunct is false: value < Integer.MAX_VALUE
+  //-RAC@   requires value < Integer.MAX_VALUE;
+                           ^
+Completed proof of TestAtomicInteger.wrong_overflow_1() with prover !!!! - with warnings
+Starting proof of TestAtomicInteger.wrong_overflow_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:304: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/atomic/AtomicInteger.jml:71:) in method wrong_overflow_2
+        a.getAndDecrement();
+                         ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:71: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:304:
+  public final int getAndDecrement();
+                   ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:67: verify: Precondition conjunct is false: value > Integer.MIN_VALUE
+  //-RAC@   requires value > Integer.MIN_VALUE;
+                           ^
+Completed proof of TestAtomicInteger.wrong_overflow_2() with prover !!!! - with warnings
+Starting proof of TestAtomicInteger.wrong_overflow_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:309: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/atomic/AtomicInteger.jml:78:) in method wrong_overflow_3
+        a.getAndAdd(1);
+                   ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:78: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:309:
+  public final int getAndAdd(int delta);
+                   ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:74: verify: Precondition conjunct is false: Integer.MIN_VALUE <= value + delta <= Integer.MAX_VALUE
+  //-RAC@   requires Integer.MIN_VALUE <= value + delta <= Integer.MAX_VALUE;
+                                                        ^
+Completed proof of TestAtomicInteger.wrong_overflow_3() with prover !!!! - with warnings
+Starting proof of TestAtomicInteger.wrong_overflow_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:314: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/atomic/AtomicInteger.jml:78:) in method wrong_overflow_4
+        a.getAndAdd(-1);
+                   ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:78: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:314:
+  public final int getAndAdd(int delta);
+                   ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:74: verify: Precondition conjunct is false: Integer.MIN_VALUE <= value + delta <= Integer.MAX_VALUE
+  //-RAC@   requires Integer.MIN_VALUE <= value + delta <= Integer.MAX_VALUE;
+                                                        ^
+Completed proof of TestAtomicInteger.wrong_overflow_4() with prover !!!! - with warnings
+Starting proof of TestAtomicInteger.wrong_overflow_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:319: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/atomic/AtomicInteger.jml:85:) in method wrong_overflow_5
+        a.incrementAndGet();
+                         ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:85: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:319:
+  public final int incrementAndGet();
+                   ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:81: verify: Precondition conjunct is false: value < Integer.MAX_VALUE
+  //-RAC@   requires value < Integer.MAX_VALUE;
+                           ^
+Completed proof of TestAtomicInteger.wrong_overflow_5() with prover !!!! - with warnings
+Starting proof of TestAtomicInteger.wrong_overflow_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:324: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/atomic/AtomicInteger.jml:92:) in method wrong_overflow_6
+        a.decrementAndGet();
+                         ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:92: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:324:
+  public final int decrementAndGet();
+                   ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:88: verify: Precondition conjunct is false: value > Integer.MIN_VALUE
+  //-RAC@   requires value > Integer.MIN_VALUE;
+                           ^
+Completed proof of TestAtomicInteger.wrong_overflow_6() with prover !!!! - with warnings
+Starting proof of TestAtomicInteger.wrong_overflow_7() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:329: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/atomic/AtomicInteger.jml:99:) in method wrong_overflow_7
+        a.addAndGet(1);
+                   ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:99: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:329:
+  public final int addAndGet(int delta);
+                   ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:95: verify: Precondition conjunct is false: Integer.MIN_VALUE <= value + delta <= Integer.MAX_VALUE
+  //-RAC@   requires Integer.MIN_VALUE <= value + delta <= Integer.MAX_VALUE;
+                                                        ^
+Completed proof of TestAtomicInteger.wrong_overflow_7() with prover !!!! - with warnings
+Starting proof of TestAtomicInteger.wrong_overflow_8() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:334: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/concurrent/atomic/AtomicInteger.jml:99:) in method wrong_overflow_8
+        a.addAndGet(-1);
+                   ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:99: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger/TestAtomicInteger.java:334:
+  public final int addAndGet(int delta);
+                   ^
+$SPECS/java/util/concurrent/atomic/AtomicInteger.jml:95: verify: Precondition conjunct is false: Integer.MIN_VALUE <= value + delta <= Integer.MAX_VALUE
+  //-RAC@   requires Integer.MIN_VALUE <= value + delta <= Integer.MAX_VALUE;
+                                                        ^
+Completed proof of TestAtomicInteger.wrong_overflow_8() with prover !!!! - with warnings
 Completed proving methods in TestAtomicInteger
-20 verification failures
+44 verification failures

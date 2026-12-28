@@ -1,0 +1,70 @@
+OUT:
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:40: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:57: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:74: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:91: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:108: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:125: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:142: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:159: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:176: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:193: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:210: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:234: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:258: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:282: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:306: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:330: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:354: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:378: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:395: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:412: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:429: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:444: verify: JML assertion is false
+        //@ check !(r == null);
+            ^
+END
+
+ERR:

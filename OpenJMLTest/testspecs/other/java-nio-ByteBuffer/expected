@@ -1,0 +1,82 @@
+Proving methods in TestByteBuffer
+Starting proof of TestByteBuffer.allocate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.allocate() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.wrapAll() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.wrapAll() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.wrapRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.wrapRange() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.sliceOfSlice() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.sliceOfSlice() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.duplicate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.duplicate() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.readOnly() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.readOnly() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.getByte() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.getByte() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.putByte() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.putByte() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.getArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.getArray() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.getArrayRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.getArrayRange() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.getOwnArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.getOwnArray() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.putArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.putArray() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.putArrayRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.putArrayRange() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.putOwnArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.putOwnArray() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.putBuffer() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.putBuffer() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.shortValues() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.shortValues() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.intValues() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.intValues() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.longValues() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.longValues() with prover !!!! - no warnings
+Starting proof of TestByteBuffer.wrong_sliceOffset() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:206: verify: The prover cannot establish an assertion (Assert) in method wrong_sliceOffset
+        //@ check k == 1;
+            ^
+Completed proof of TestByteBuffer.wrong_sliceOffset() with prover !!!! - with warnings
+Starting proof of TestByteBuffer.wrong_sliceGetArray() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:215: verify: The prover cannot establish an assertion (Assert) in method wrong_sliceGetArray
+        //@ check false;
+            ^
+Completed proof of TestByteBuffer.wrong_sliceGetArray() with prover !!!! - with warnings
+Starting proof of TestByteBuffer.wrong_putShortMoves() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:221: verify: The prover cannot establish an assertion (Assert) in method wrong_putShortMoves
+        //@ check b.position() == 2;
+            ^
+Completed proof of TestByteBuffer.wrong_putShortMoves() with prover !!!! - with warnings
+Starting proof of TestByteBuffer.wrong_getOwnArray() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:229: verify: The prover cannot establish an assertion (Assert) in method wrong_getOwnArray
+        //@ check a[1] == 2;
+            ^
+Completed proof of TestByteBuffer.wrong_getOwnArray() with prover !!!! - with warnings
+Starting proof of TestByteBuffer.wrong_duplicateShares() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:237: verify: The prover cannot establish an assertion (Assert) in method wrong_duplicateShares
+        //@ check a[0] == 1;
+            ^
+Completed proof of TestByteBuffer.wrong_duplicateShares() with prover !!!! - with warnings
+Completed proving methods in TestByteBuffer
+5 verification failures

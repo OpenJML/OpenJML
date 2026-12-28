@@ -1,0 +1,86 @@
+OUT:
+[200, 3, 2, 3]
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:24: verify: JML assertion is false
+        //@ check n > 3;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:31: verify: JML assertion is false
+        //@ check k > 3;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:49: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:66: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:83: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:100: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:117: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:134: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:151: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:168: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:185: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:202: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:219: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:236: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:252: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:276: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:300: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:324: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:348: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:373: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:390: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:407: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:424: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:441: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:456: verify: JML assertion is false
+        //@ check !(!r);
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:473: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:490: verify: JML assertion is false
+        //@ check thrown;
+            ^
+END
+
+ERR:

@@ -1,0 +1,93 @@
+Proving methods in Streams
+Starting proof of Streams.Streams() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Streams.Streams() with prover !!!! - no warnings
+Starting proof of Streams.wrong_fisRead(java.io.FileInputStream) with prover !!!!
+test/gitbug1349/Streams.java:6: verify: The prover cannot establish an assertion (Assert) in method wrong_fisRead
+  static void wrong_fisRead(FileInputStream in) throws IOException { int n = in.read(new byte[3]); /*@ check n == 5; */ }
+                                                                                                       ^
+Completed proof of Streams.wrong_fisRead(java.io.FileInputStream) with prover !!!! - with warnings
+Starting proof of Streams.wrong_fisRead3(java.io.FileInputStream) with prover !!!!
+test/gitbug1349/Streams.java:7: verify: The prover cannot establish an assertion (Assert) in method wrong_fisRead3
+  static void wrong_fisRead3(FileInputStream in) throws IOException { int n = in.read(new byte[3], 0, 3); /*@ check n == 5; */ }
+                                                                                                              ^
+Completed proof of Streams.wrong_fisRead3(java.io.FileInputStream) with prover !!!! - with warnings
+Starting proof of Streams.wrong_fisReadAll(java.io.FileInputStream) with prover !!!!
+test/gitbug1349/Streams.java:9: verify: The prover cannot establish an assertion (Assert) in method wrong_fisReadAll
+  static void wrong_fisReadAll(FileInputStream in) throws IOException { byte[] b = in.readAllBytes(); /*@ check b.length == 5; */ }
+                                                                                                          ^
+Completed proof of Streams.wrong_fisReadAll(java.io.FileInputStream) with prover !!!! - with warnings
+Starting proof of Streams.close(java.io.InputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Streams.close(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of Streams.wrong_close(java.io.InputStream) with prover !!!!
+test/gitbug1349/Streams.java:14: verify: The prover cannot establish an assertion (Assert) in method wrong_close
+  static void wrong_close(InputStream in) throws IOException { in.close(); /*@ check false; */ }
+                                                                               ^
+Completed proof of Streams.wrong_close(java.io.InputStream) with prover !!!! - with warnings
+Starting proof of Streams.close(java.io.OutputStream) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Streams.close(java.io.OutputStream) with prover !!!! - no warnings
+Starting proof of Streams.wrong_close(java.io.OutputStream) with prover !!!!
+test/gitbug1349/Streams.java:18: verify: The prover cannot establish an assertion (Assert) in method wrong_close
+  static void wrong_close(OutputStream out) throws IOException { out.close(); /*@ check false; */ }
+                                                                                  ^
+Completed proof of Streams.wrong_close(java.io.OutputStream) with prover !!!! - with warnings
+Starting proof of Streams.wrong_fos(String) with prover !!!!
+test/gitbug1349/Streams.java:20: verify: The prover cannot establish an assertion (Assert) in method wrong_fos
+  static void wrong_fos(String s) throws IOException { new FileOutputStream(s); /*@ check false; */ }
+                                                                                    ^
+Completed proof of Streams.wrong_fos(String) with prover !!!! - with warnings
+Starting proof of Streams.wrong_fosAppend(String) with prover !!!!
+test/gitbug1349/Streams.java:21: verify: The prover cannot establish an assertion (Assert) in method wrong_fosAppend
+  static void wrong_fosAppend(String s) throws IOException { new FileOutputStream(s, true); /*@ check false; */ }
+                                                                                                ^
+Completed proof of Streams.wrong_fosAppend(String) with prover !!!! - with warnings
+Starting proof of Streams.wrong_fosFile(java.io.File) with prover !!!!
+test/gitbug1349/Streams.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_fosFile
+  static void wrong_fosFile(File f) throws IOException { new FileOutputStream(f); /*@ check false; */ }
+                                                                                      ^
+Completed proof of Streams.wrong_fosFile(java.io.File) with prover !!!! - with warnings
+Starting proof of Streams.wrong_fosFileAppend(java.io.File) with prover !!!!
+test/gitbug1349/Streams.java:23: verify: The prover cannot establish an assertion (Assert) in method wrong_fosFileAppend
+  static void wrong_fosFileAppend(File f) throws IOException { new FileOutputStream(f, true); /*@ check false; */ }
+                                                                                                  ^
+Completed proof of Streams.wrong_fosFileAppend(java.io.File) with prover !!!! - with warnings
+Starting proof of Streams.wrong_fosFD(java.io.FileDescriptor) with prover !!!!
+test/gitbug1349/Streams.java:24: verify: The prover cannot establish an assertion (Assert) in method wrong_fosFD
+  static void wrong_fosFD(FileDescriptor f) { new FileOutputStream(f); /*@ check false; */ }
+                                                                           ^
+Completed proof of Streams.wrong_fosFD(java.io.FileDescriptor) with prover !!!! - with warnings
+Starting proof of Streams.wrong_fosNotFound(String) with prover !!!!
+test/gitbug1349/Streams.java:25: verify: The prover cannot establish an assertion (Assert) in method wrong_fosNotFound
+  static void wrong_fosNotFound(String s) { try { new FileOutputStream(s); } catch (FileNotFoundException e) { /*@ check false; */ } }
+                                                                                                                   ^
+Completed proof of Streams.wrong_fosNotFound(String) with prover !!!! - with warnings
+Starting proof of Streams.wrong_fosClose(String) with prover !!!!
+test/gitbug1349/Streams.java:26: verify: The prover cannot establish an assertion (Assert) in method wrong_fosClose
+  static void wrong_fosClose(String s) throws IOException { var o = new FileOutputStream(s); o.write(3); o.close(); /*@ check false; */ }
+                                                                                                                        ^
+Completed proof of Streams.wrong_fosClose(String) with prover !!!! - with warnings
+Starting proof of Streams.byte255() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Streams.byte255() with prover !!!! - no warnings
+Starting proof of Streams.wrong_byte255() with prover !!!!
+test/gitbug1349/Streams.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_byte255
+    //@ check b == -1;
+        ^
+Completed proof of Streams.wrong_byte255() with prover !!!! - with warnings
+Starting proof of Streams.reset() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Streams.reset() with prover !!!! - no warnings
+Starting proof of Streams.wrong_reset() with prover !!!!
+test/gitbug1349/Streams.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_reset
+    //@ check n == 2;
+        ^
+Completed proof of Streams.wrong_reset() with prover !!!! - with warnings
+Completed proving methods in Streams
+14 verification failures

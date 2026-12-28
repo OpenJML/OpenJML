@@ -1,0 +1,67 @@
+OUT:
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:320: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:326: verify: JML assertion is false
+        //@ check s.length() == 2;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:333: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:339: verify: JML assertion is false
+        //@ check s.length() == 3;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:345: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:352: verify: JML assertion is false
+        //@ check d[0] == 'x';
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:359: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:365: verify: JML assertion is false
+        //@ check k == 2;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:372: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:378: verify: JML assertion is false
+        //@ check k == 1;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:384: verify: JML assertion is false
+        //@ check k == -1;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:390: verify: JML assertion is false
+        //@ check k == 2;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:397: verify: JML assertion is false
+        //@ check k == 0;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:405: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:412: verify: JML assertion is false
+        //@ check k == 0xD83D;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:418: verify: JML assertion is false
+        //@ check k == 'b';
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:424: verify: JML assertion is false
+        //@ check k == 4;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:430: verify: JML assertion is false
+        //@ check k == 3;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:435: verify: JML assertion is false
+        //@ check sb.length() == 0;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:441: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuilder-query/TestStringBuilderQuery.java:447: verify: JML assertion is false
+        //@ check s.length() == 2;
+            ^
+DONE
+
+ERR:

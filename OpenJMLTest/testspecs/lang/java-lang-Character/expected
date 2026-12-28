@@ -6,84 +6,108 @@ Starting proof of TestCharacter.escFrame(char) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestCharacter.escFrame(char) with prover !!!! - no warnings
 Starting proof of TestCharacter.wrong_esc_1(char,char,int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_1
         //@ check Character.hashCode(c) != c;
             ^
 Completed proof of TestCharacter.wrong_esc_1(char,char,int) with prover !!!! - with warnings
 Starting proof of TestCharacter.wrong_esc_2(char,char,int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_2
         //@ check !(Character.compare(c, d) < 0 <==> c < d);
             ^
 Completed proof of TestCharacter.wrong_esc_2(char,char,int) with prover !!!! - with warnings
 Starting proof of TestCharacter.wrong_esc_3(char,char,int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_3
         //@ check !(Character.isValidCodePoint(0x10FFFF) && !Character.isValidCodePoint(0x110000) && !Character.isValidCodePoint(-1));
             ^
 Completed proof of TestCharacter.wrong_esc_3(char,char,int) with prover !!!! - with warnings
 Starting proof of TestCharacter.wrong_esc_4(char,char,int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_4
         //@ check !Character.isBmpCodePoint(c);
             ^
 Completed proof of TestCharacter.wrong_esc_4(char,char,int) with prover !!!! - with warnings
 Starting proof of TestCharacter.wrong_esc_5(char,char,int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_5
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_5
         //@ check Character.charCount(c) != 1;
             ^
 Completed proof of TestCharacter.wrong_esc_5(char,char,int) with prover !!!! - with warnings
 Starting proof of TestCharacter.wrong_esc_6(char,char,int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_6
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_6
         //@ check !(Character.isSupplementaryCodePoint(0x1F600) && Character.charCount(0x1F600) == 2);
             ^
 Completed proof of TestCharacter.wrong_esc_6(char,char,int) with prover !!!! - with warnings
 Starting proof of TestCharacter.wrong_esc_7(char,char,int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_7
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_7
         //@ check !(Character.isHighSurrogate('\uD83D') && Character.isLowSurrogate('\uDE00'));
             ^
 Completed proof of TestCharacter.wrong_esc_7(char,char,int) with prover !!!! - with warnings
 Starting proof of TestCharacter.wrong_esc_8(char,char,int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_8
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_8
         //@ check !(Character.isSurrogatePair('\uD83D', '\uDE00') && !Character.isSurrogatePair('a', '\uDE00'));
             ^
 Completed proof of TestCharacter.wrong_esc_8(char,char,int) with prover !!!! - with warnings
 Starting proof of TestCharacter.wrong_esc_9(char,char,int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_9
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_9
         //@ check !(Character.toCodePoint('\uD83D', '\uDE00') == 0x1F600);
             ^
 Completed proof of TestCharacter.wrong_esc_9(char,char,int) with prover !!!! - with warnings
 Starting proof of TestCharacter.wrong_esc_10(char,char,int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_10
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:106: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_10
         //@ check !(Character.highSurrogate(0x1F600) == '\uD83D' && Character.lowSurrogate(0x1F600) == '\uDE00');
             ^
 Completed proof of TestCharacter.wrong_esc_10(char,char,int) with prover !!!! - with warnings
 Starting proof of TestCharacter.wrong_esc_11(char,char,int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_11
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_11
         //@ check !(Character.reverseBytes('Ă') == 'ȁ');
             ^
 Completed proof of TestCharacter.wrong_esc_11(char,char,int) with prover !!!! - with warnings
 Starting proof of TestCharacter.wrong_esc_12(char,char,int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_12
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_12
         //@ check !(a.length == 2 && a[0] == '\uD83D' && a[1] == '\uDE00');
             ^
 Completed proof of TestCharacter.wrong_esc_12(char,char,int) with prover !!!! - with warnings
 Starting proof of TestCharacter.wrong_esc_13(char,char,int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_13
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_13
         //@ check !(Character.codePointAt(a, 0) == 0x1F600);
             ^
 Completed proof of TestCharacter.wrong_esc_13(char,char,int) with prover !!!! - with warnings
 Starting proof of TestCharacter.wrong_esc_14(char,char,int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_14
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_14
         //@ check !(Character.codePointBefore(a, 2) == 0x1F600);
             ^
 Completed proof of TestCharacter.wrong_esc_14(char,char,int) with prover !!!! - with warnings
 Starting proof of TestCharacter.wrong_esc_15(char,char,int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_15
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_15
         //@ check !(Character.codePointAt(a, 1) == '\uDE00');
             ^
 Completed proof of TestCharacter.wrong_esc_15(char,char,int) with prover !!!! - with warnings
 Starting proof of TestCharacter.wrong_esc_16(char,char,int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:129: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_16
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_16
         //@ check !(b.length == 1 && b[0] == 'z');
             ^
 Completed proof of TestCharacter.wrong_esc_16(char,char,int) with prover !!!! - with warnings
+Starting proof of TestCharacter.digitFullwidth() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharacter.digitFullwidth() with prover !!!! - no warnings
+Starting proof of TestCharacter.wrong_digitFullwidth() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:143: verify: The prover cannot establish an assertion (Assert) in method wrong_digitFullwidth
+        //@ check Character.digit('\uFF21', 16) != 10;
+            ^
+Completed proof of TestCharacter.wrong_digitFullwidth() with prover !!!! - with warnings
+Starting proof of TestCharacter.digitFullwidthRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharacter.digitFullwidthRange() with prover !!!! - no warnings
+Starting proof of TestCharacter.wrong_digitFullwidthRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_digitFullwidthRange
+        //@ check Character.digit('\uFF47', 16) != -1;
+            ^
+Completed proof of TestCharacter.wrong_digitFullwidthRange() with prover !!!! - with warnings
+Starting proof of TestCharacter.digitAscii() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharacter.digitAscii() with prover !!!! - no warnings
+Starting proof of TestCharacter.wrong_digitAscii() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Character/TestCharacter.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_digitAscii
+        //@ check Character.digit('f', 16) != 15;
+            ^
+Completed proof of TestCharacter.wrong_digitAscii() with prover !!!! - with warnings
 Completed proving methods in TestCharacter
-16 verification failures
+19 verification failures

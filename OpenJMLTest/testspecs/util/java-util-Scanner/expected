@@ -1,0 +1,16 @@
+Proving methods in TestScanner
+Starting proof of TestScanner.nextFloat() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestScanner.nextFloat() with prover !!!! - no warnings
+Starting proof of TestScanner.wrong_nextFloatNoInput() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Scanner/TestScanner.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_nextFloatNoInput
+        //@ check !threw;
+            ^
+Completed proof of TestScanner.wrong_nextFloatNoInput() with prover !!!! - with warnings
+Starting proof of TestScanner.wrong_nextFloatNotANumber() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Scanner/TestScanner.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_nextFloatNotANumber
+        //@ check !threw;
+            ^
+Completed proof of TestScanner.wrong_nextFloatNotANumber() with prover !!!! - with warnings
+Completed proving methods in TestScanner
+2 verification failures
