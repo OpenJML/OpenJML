@@ -1,66 +1,72 @@
 OUT:
-testspecs/other/java-net-URI/TestURI.java:92: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:98: verify: JML assertion is false
         //@ check false;
             ^
-testspecs/other/java-net-URI/TestURI.java:97: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:103: verify: JML assertion is false
         //@ check false;
             ^
-testspecs/other/java-net-URI/TestURI.java:102: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:108: verify: JML assertion is false
         //@ check false;
             ^
-testspecs/other/java-net-URI/TestURI.java:107: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:113: verify: JML assertion is false
         //@ check false;
             ^
-testspecs/other/java-net-URI/TestURI.java:112: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:118: verify: JML assertion is false
         //@ check s != null;
             ^
-testspecs/other/java-net-URI/TestURI.java:117: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:123: verify: JML assertion is false
         //@ check s != null;
             ^
-testspecs/other/java-net-URI/TestURI.java:122: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:128: verify: JML assertion is false
         //@ check s != null;
             ^
-testspecs/other/java-net-URI/TestURI.java:127: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:133: verify: JML assertion is false
         //@ check s != null;
             ^
-testspecs/other/java-net-URI/TestURI.java:132: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:138: verify: JML assertion is false
         //@ check s != null;
             ^
-testspecs/other/java-net-URI/TestURI.java:137: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:143: verify: JML assertion is false
         //@ check s != null;
             ^
-testspecs/other/java-net-URI/TestURI.java:142: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:148: verify: JML assertion is false
         //@ check s != null;
             ^
-testspecs/other/java-net-URI/TestURI.java:147: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:153: verify: JML assertion is false
         //@ check s != null;
             ^
-testspecs/other/java-net-URI/TestURI.java:152: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:158: verify: JML assertion is false
         //@ check s != null;
             ^
-testspecs/other/java-net-URI/TestURI.java:157: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:163: verify: JML assertion is false
         //@ check s != null;
             ^
-testspecs/other/java-net-URI/TestURI.java:162: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:168: verify: JML assertion is false
         //@ check s != null;
             ^
-testspecs/other/java-net-URI/TestURI.java:167: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:173: verify: JML assertion is false
         //@ check s != null;
             ^
-testspecs/other/java-net-URI/TestURI.java:237: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:243: verify: JML assertion is false
         //@ check u.isAbsolute();
             ^
-testspecs/other/java-net-URI/TestURI.java:242: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:248: verify: JML assertion is false
         //@ check u.isOpaque();
             ^
-testspecs/other/java-net-URI/TestURI.java:247: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:253: verify: JML assertion is false
         //@ check u.getPort() != -1;
             ^
-testspecs/other/java-net-URI/TestURI.java:252: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:258: verify: JML assertion is false
         //@ check u.getRawAuthority() != null ==> u.getHost() != null;
             ^
-testspecs/other/java-net-URI/TestURI.java:258: verify: JML assertion is false
+testspecs/other/java-net-URI/TestURI.java:264: verify: JML assertion is false
         //@ check s != null ==> s.equals(u.getRawPath());
+            ^
+testspecs/other/java-net-URI/TestURI.java:311: verify: JML assertion is false
+        //@ check u.getHost() == h;
+            ^
+testspecs/other/java-net-URI/TestURI.java:318: verify: JML assertion is false
+        //@ check !threw;
             ^
 DONE
 

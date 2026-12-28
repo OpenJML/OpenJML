@@ -40,6 +40,12 @@ public class TestURI {
         wrong_getPort();
         wrong_hostOfAuthority();
         wrong_rawIsDecoded();
+        parseServerAuthority_host();
+        parseServerAuthority_noAuthority();
+        parseServerAuthority_changed();
+        parseServerAuthority_throws();
+        wrong_parseServerAuthority_host();
+        wrong_parseServerAuthority_throws();
         System.out.println("DONE");
     }
 
@@ -256,5 +262,59 @@ public class TestURI {
         URI u = URI.create("/a%20b");
         /*@ nullable */ String s = u.getPath();
         //@ check s != null ==> s.equals(u.getRawPath());
+    }
+
+    public static void parseServerAuthority_host() throws Exception {
+        URI u = URI.create("http://h:80/p");
+        if (u.getHost() != null) {
+            /*@ nullable */ String h = u.getHost();
+            int n = u.getPort();
+            URI v = u.parseServerAuthority();
+            //@ check v == u;
+            //@ check u.getHost() == h & u.getPort() == n;
+        }
+    }
+
+    public static void parseServerAuthority_noAuthority() throws Exception {
+        URI u = URI.create("mailto:a");
+        if (u.getRawAuthority() == null) {
+            URI v = u.parseServerAuthority();
+            //@ check v == u;
+            //@ check u.getRawAuthority() == null;
+        }
+    }
+
+    public static void parseServerAuthority_changed() throws Exception {
+        URI u = URI.create("//@").resolve(URI.create("x"));
+        /*@ nullable */ String s = u.getScheme();
+        /*@ nullable */ String f = u.getRawFragment();
+        int[] a = { 7 };
+        URI v = u.parseServerAuthority();
+        //@ check v == u;
+        //@ check u.getRawAuthority() != null ==> u.getHost() != null;
+        //@ check u.getScheme() == s & u.getRawFragment() == f;
+        //@ check a[0] == 7;
+    }
+
+    public static void parseServerAuthority_throws() throws Exception {
+        URI u = URI.create("http://a_b/p");
+        /*@ nullable */ String a = u.getRawAuthority();
+        boolean threw = false;
+        try { u.parseServerAuthority(); } catch (URISyntaxException e) { threw = true; }
+        //@ check threw ==> a != null & u.getHost() == null & u.getRawAuthority() == a;
+    }
+
+    public static void wrong_parseServerAuthority_host() throws Exception {
+        URI u = URI.create("//@").resolve(URI.create("x"));
+        /*@ nullable */ String h = u.getHost();
+        u.parseServerAuthority();
+        //@ check u.getHost() == h;
+    }
+
+    public static void wrong_parseServerAuthority_throws() throws Exception {
+        URI u = URI.create("http://a_b/p");
+        boolean threw = false;
+        try { u.parseServerAuthority(); } catch (URISyntaxException e) { threw = true; }
+        //@ check !threw;
     }
 }
