@@ -27,6 +27,19 @@ public class TestURI {
         wrong_getFragment();
         wrong_getRawPath();
         wrong_getPath();
+        components();
+        relations();
+        decodedAuthority();
+        decodedUserInfo();
+        decodedPath();
+        decodedQuery();
+        decodedFragment();
+        fragmentArgument();
+        wrong_isAbsolute();
+        wrong_isOpaque();
+        wrong_getPort();
+        wrong_hostOfAuthority();
+        wrong_rawIsDecoded();
         System.out.println("DONE");
     }
 
@@ -152,5 +165,96 @@ public class TestURI {
     public static void wrong_getPath() throws Exception {
         /*@ nullable */ String s = URI.create("mailto:a").getPath();
         //@ check s != null;
+    }
+
+    public static void components() throws Exception {
+        URI u = URI.create("http://ui@h:80/p?q#f");
+        //@ check u.getScheme() == u.getScheme() & u.getHost() == u.getHost() & u.getPort() == u.getPort();
+        //@ check u.getRawAuthority() == u.getRawAuthority() & u.getRawUserInfo() == u.getRawUserInfo();
+        //@ check u.getRawPath() == u.getRawPath() & u.getRawQuery() == u.getRawQuery() & u.getRawFragment() == u.getRawFragment();
+        //-RAC@ check u.getScheme() == u._scheme & u.getHost() == u._host & u.getPort() == u._port;
+        //-RAC@ check u.getRawAuthority() == u._rawAuthority & u.getRawUserInfo() == u._rawUserInfo;
+        //-RAC@ check u.getRawPath() == u._rawPath & u.getRawQuery() == u._rawQuery & u.getRawFragment() == u._rawFragment;
+        //@ check u.isAbsolute() == (u.getScheme() != null);
+        //@ check u.isOpaque() == (u.getRawPath() == null);
+        //@ check u.getPort() >= -1;
+    }
+
+    public static void relations() throws Exception {
+        URI u = URI.create("mailto:a");
+        //@ check u.getHost() == null ==> u.getRawUserInfo() == null & u.getPort() == -1;
+        //@ check u.getHost() != null ==> u.getRawAuthority() != null;
+        //@ check u.isOpaque() ==> u.isAbsolute() & u.getRawAuthority() == null & u.getRawQuery() == null;
+    }
+
+    public static void decodedAuthority() throws Exception {
+        URI u = URI.create("http://u%20i@h:80/p%20q?q%20q#f%20f");
+        /*@ nullable */ String s1 = u.getAuthority();
+        /*@ nullable */ String s2 = u.getAuthority();
+        //@ check (s1 == null) == (u.getRawAuthority() == null);
+        //@ check s1 != null ==> s1.equals(s2);
+    }
+
+    public static void decodedUserInfo() throws Exception {
+        URI u = URI.create("http://u%20i@h:80/p%20q?q%20q#f%20f");
+        /*@ nullable */ String s1 = u.getUserInfo();
+        /*@ nullable */ String s2 = u.getUserInfo();
+        //@ check (s1 == null) == (u.getRawUserInfo() == null);
+        //@ check s1 != null ==> s1.equals(s2);
+    }
+
+    public static void decodedPath() throws Exception {
+        URI u = URI.create("http://u%20i@h:80/p%20q?q%20q#f%20f");
+        /*@ nullable */ String s1 = u.getPath();
+        /*@ nullable */ String s2 = u.getPath();
+        //@ check (s1 == null) == (u.getRawPath() == null);
+        //@ check s1 != null ==> s1.equals(s2);
+    }
+
+    public static void decodedQuery() throws Exception {
+        URI u = URI.create("http://u%20i@h:80/p%20q?q%20q#f%20f");
+        /*@ nullable */ String s1 = u.getQuery();
+        /*@ nullable */ String s2 = u.getQuery();
+        //@ check (s1 == null) == (u.getRawQuery() == null);
+        //@ check s1 != null ==> s1.equals(s2);
+    }
+
+    public static void decodedFragment() throws Exception {
+        URI u = URI.create("http://u%20i@h:80/p%20q?q%20q#f%20f");
+        /*@ nullable */ String s1 = u.getFragment();
+        /*@ nullable */ String s2 = u.getFragment();
+        //@ check (s1 == null) == (u.getRawFragment() == null);
+        //@ check s1 != null ==> s1.equals(s2);
+    }
+
+    public static void fragmentArgument() throws Exception {
+        /*@ nullable */ String s = new URI("mailto", "a", "f").getFragment();
+        //@ check s != null;
+    }
+
+    public static void wrong_isAbsolute() throws Exception {
+        URI u = URI.create("a");
+        //@ check u.isAbsolute();
+    }
+
+    public static void wrong_isOpaque() throws Exception {
+        URI u = URI.create("a");
+        //@ check u.isOpaque();
+    }
+
+    public static void wrong_getPort() throws Exception {
+        URI u = URI.create("a");
+        //@ check u.getPort() != -1;
+    }
+
+    public static void wrong_hostOfAuthority() throws Exception {
+        URI u = URI.create("http://a_b:x/p");
+        //@ check u.getRawAuthority() != null ==> u.getHost() != null;
+    }
+
+    public static void wrong_rawIsDecoded() throws Exception {
+        URI u = URI.create("/a%20b");
+        /*@ nullable */ String s = u.getPath();
+        //@ check s != null ==> s.equals(u.getRawPath());
     }
 }

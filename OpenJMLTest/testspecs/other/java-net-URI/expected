@@ -21,84 +21,133 @@ Starting proof of TestURI.guarded() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestURI.guarded() with prover !!!! - no warnings
 Starting proof of TestURI.wrong_ctor3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_ctor3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_ctor3
         //@ check false;
             ^
 Completed proof of TestURI.wrong_ctor3() with prover !!!! - with warnings
 Starting proof of TestURI.wrong_ctor4() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_ctor4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_ctor4
         //@ check false;
             ^
 Completed proof of TestURI.wrong_ctor4() with prover !!!! - with warnings
 Starting proof of TestURI.wrong_ctor5() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_ctor5
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_ctor5
         //@ check false;
             ^
 Completed proof of TestURI.wrong_ctor5() with prover !!!! - with warnings
 Starting proof of TestURI.wrong_ctor7() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_ctor7
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_ctor7
         //@ check false;
             ^
 Completed proof of TestURI.wrong_ctor7() with prover !!!! - with warnings
 Starting proof of TestURI.wrong_getScheme() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_getScheme
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_getScheme
         //@ check s != null;
             ^
 Completed proof of TestURI.wrong_getScheme() with prover !!!! - with warnings
 Starting proof of TestURI.wrong_getRawAuthority() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_getRawAuthority
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_getRawAuthority
         //@ check s != null;
             ^
 Completed proof of TestURI.wrong_getRawAuthority() with prover !!!! - with warnings
 Starting proof of TestURI.wrong_getAuthority() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_getAuthority
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_getAuthority
         //@ check s != null;
             ^
 Completed proof of TestURI.wrong_getAuthority() with prover !!!! - with warnings
 Starting proof of TestURI.wrong_getRawUserInfo() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_getRawUserInfo
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_getRawUserInfo
         //@ check s != null;
             ^
 Completed proof of TestURI.wrong_getRawUserInfo() with prover !!!! - with warnings
 Starting proof of TestURI.wrong_getUserInfo() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_getUserInfo
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_getUserInfo
         //@ check s != null;
             ^
 Completed proof of TestURI.wrong_getUserInfo() with prover !!!! - with warnings
 Starting proof of TestURI.wrong_getHost() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_getHost
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_getHost
         //@ check s != null;
             ^
 Completed proof of TestURI.wrong_getHost() with prover !!!! - with warnings
 Starting proof of TestURI.wrong_getRawQuery() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:129: verify: The prover cannot establish an assertion (Assert) in method wrong_getRawQuery
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:142: verify: The prover cannot establish an assertion (Assert) in method wrong_getRawQuery
         //@ check s != null;
             ^
 Completed proof of TestURI.wrong_getRawQuery() with prover !!!! - with warnings
 Starting proof of TestURI.wrong_getQuery() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:134: verify: The prover cannot establish an assertion (Assert) in method wrong_getQuery
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_getQuery
         //@ check s != null;
             ^
 Completed proof of TestURI.wrong_getQuery() with prover !!!! - with warnings
 Starting proof of TestURI.wrong_getRawFragment() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:139: verify: The prover cannot establish an assertion (Assert) in method wrong_getRawFragment
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_getRawFragment
         //@ check s != null;
             ^
 Completed proof of TestURI.wrong_getRawFragment() with prover !!!! - with warnings
 Starting proof of TestURI.wrong_getFragment() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_getFragment
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:157: verify: The prover cannot establish an assertion (Assert) in method wrong_getFragment
         //@ check s != null;
             ^
 Completed proof of TestURI.wrong_getFragment() with prover !!!! - with warnings
 Starting proof of TestURI.wrong_getRawPath() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_getRawPath
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:162: verify: The prover cannot establish an assertion (Assert) in method wrong_getRawPath
         //@ check s != null;
             ^
 Completed proof of TestURI.wrong_getRawPath() with prover !!!! - with warnings
 Starting proof of TestURI.wrong_getPath() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_getPath
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:167: verify: The prover cannot establish an assertion (Assert) in method wrong_getPath
         //@ check s != null;
             ^
 Completed proof of TestURI.wrong_getPath() with prover !!!! - with warnings
+Starting proof of TestURI.components() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURI.components() with prover !!!! - no warnings
+Starting proof of TestURI.relations() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURI.relations() with prover !!!! - no warnings
+Starting proof of TestURI.decodedAuthority() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURI.decodedAuthority() with prover !!!! - no warnings
+Starting proof of TestURI.decodedUserInfo() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURI.decodedUserInfo() with prover !!!! - no warnings
+Starting proof of TestURI.decodedPath() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURI.decodedPath() with prover !!!! - no warnings
+Starting proof of TestURI.decodedQuery() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURI.decodedQuery() with prover !!!! - no warnings
+Starting proof of TestURI.decodedFragment() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURI.decodedFragment() with prover !!!! - no warnings
+Starting proof of TestURI.fragmentArgument() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURI.fragmentArgument() with prover !!!! - no warnings
+Starting proof of TestURI.wrong_isAbsolute() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:237: verify: The prover cannot establish an assertion (Assert) in method wrong_isAbsolute
+        //@ check u.isAbsolute();
+            ^
+Completed proof of TestURI.wrong_isAbsolute() with prover !!!! - with warnings
+Starting proof of TestURI.wrong_isOpaque() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:242: verify: The prover cannot establish an assertion (Assert) in method wrong_isOpaque
+        //@ check u.isOpaque();
+            ^
+Completed proof of TestURI.wrong_isOpaque() with prover !!!! - with warnings
+Starting proof of TestURI.wrong_getPort() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:247: verify: The prover cannot establish an assertion (Assert) in method wrong_getPort
+        //@ check u.getPort() != -1;
+            ^
+Completed proof of TestURI.wrong_getPort() with prover !!!! - with warnings
+Starting proof of TestURI.wrong_hostOfAuthority() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:252: verify: The prover cannot establish an assertion (Assert) in method wrong_hostOfAuthority
+        //@ check u.getRawAuthority() != null ==> u.getHost() != null;
+            ^
+Completed proof of TestURI.wrong_hostOfAuthority() with prover !!!! - with warnings
+Starting proof of TestURI.wrong_rawIsDecoded() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI/TestURI.java:258: verify: The prover cannot establish an assertion (Assert) in method wrong_rawIsDecoded
+        //@ check s != null ==> s.equals(u.getRawPath());
+            ^
+Completed proof of TestURI.wrong_rawIsDecoded() with prover !!!! - with warnings
 Completed proving methods in TestURI
-16 verification failures
+21 verification failures
