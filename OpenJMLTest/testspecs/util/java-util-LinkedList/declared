@@ -1,8 +1,5 @@
 descendingIterator()
 element()
-offer(E)
-offerFirst(E)
-offerLast(E)
 peek()
 peekFirst()
 peekLast()
