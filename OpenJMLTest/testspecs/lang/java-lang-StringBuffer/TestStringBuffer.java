@@ -209,14 +209,16 @@ public class TestStringBuffer {
         StringBuffer sb = new StringBuffer(); // a surrogate pair keeps its order
         sb.append((char)0xD83D).append((char)0xDE00);
         sb.reverse();
-        //@ check sb.charAt(0) == 0xD83D;
+        char c = sb.charAt(0);
+        //@ check c == 0xD83D;
     }
 
     public static void reversePairLow() {
         StringBuffer sb = new StringBuffer();
         sb.append((char)0xD83D).append((char)0xDE00);
         sb.reverse();
-        //@ check sb.charAt(1) == 0xDE00;
+        char c = sb.charAt(1);
+        //@ check c == 0xDE00;
     }
 
     public static void reverseUnpaired() {

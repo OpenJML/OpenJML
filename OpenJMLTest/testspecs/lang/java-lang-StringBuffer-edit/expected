@@ -1,0 +1,329 @@
+Proving methods in TestStringBufferEdit
+Starting proof of TestStringBufferEdit.setLengthShorter() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.setLengthShorter() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.setLengthLonger() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.setLengthLonger() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.setLengthNegative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.setLengthNegative() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.trimToSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.trimToSize() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.delete() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.delete() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.deleteToEnd() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.deleteToEnd() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.deleteBadStart() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.deleteBadStart() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.deleteBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.deleteBadRange() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.deleteCharAt() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.deleteCharAt() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.deleteCharAtBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.deleteCharAtBad() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.replace() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.replace() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.replaceToEnd() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.replaceToEnd() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.replaceBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.replaceBadRange() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.replaceNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.replaceNull() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.setCharAt() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.setCharAt() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.setCharAtBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.setCharAtBad() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertChar() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertChar() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertCharBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertCharBad() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertString() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertNullString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertNullString() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertStringBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertStringBad() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertArray() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertArrayRest() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertArrayRest() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertNullArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertNullArray() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertArrayBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertArrayBad() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertArrayRangeLength() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertArrayRangeLength() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertArrayRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertArrayRange() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertArrayRangeRest() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertArrayRangeRest() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertArrayBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertArrayBadRange() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertSequence() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertSequence() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertNullSequence() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertNullSequence() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertSelf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertSelf() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertSequenceRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertSequenceRange() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertSequenceBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertSequenceBadRange() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertNullObject() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertNullObject() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertObject() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertObject() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertObjectBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertObjectBad() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertBoolean() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertBoolean() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertInt() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertInt() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertIntBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertIntBad() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertLong() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertLong() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertLongBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertLongBad() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertFloat() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertFloat() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertFloatBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertFloatBad() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertDouble() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertDouble() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.insertDoubleBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.insertDoubleBad() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.appendBoolean() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.appendBoolean() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.appendInt() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.appendInt() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.appendLong() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.appendLong() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.appendFloat() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.appendFloat() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.appendDouble() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.appendDouble() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.appendStringObject() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.appendStringObject() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.appendObject() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.appendObject() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.repeatCodePoint() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.repeatCodePoint() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.repeatPair() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.repeatPair() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.repeatBadZeroTimes() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.repeatBadZeroTimes() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.repeatBadCodePoint() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.repeatBadCodePoint() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.repeatNegative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.repeatNegative() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.repeatSequence() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.repeatSequence() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.repeatSequenceThrice() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.repeatSequenceThrice() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.repeatNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.repeatNull() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.repeatSequenceNegative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferEdit.repeatSequenceNegative() with prover !!!! - no warnings
+Starting proof of TestStringBufferEdit.wrong_setLength() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:499: verify: The prover cannot establish an assertion (Assert) in method wrong_setLength
+        //@ check sb.length() == 3;
+            ^
+Completed proof of TestStringBufferEdit.wrong_setLength() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_setLengthNegative() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:506: verify: The prover cannot establish an assertion (Assert) in method wrong_setLengthNegative
+        //@ check !threw;
+            ^
+Completed proof of TestStringBufferEdit.wrong_setLengthNegative() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_trimToSize() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:512: verify: The prover cannot establish an assertion (Assert) in method wrong_trimToSize
+        //@ check sb.capacity() < 3;
+            ^
+Completed proof of TestStringBufferEdit.wrong_trimToSize() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_delete() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:518: verify: The prover cannot establish an assertion (Assert) in method wrong_delete
+        //@ check sb.length() == 3;
+            ^
+Completed proof of TestStringBufferEdit.wrong_delete() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_deleteBadStart() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:525: verify: The prover cannot establish an assertion (Assert) in method wrong_deleteBadStart
+        //@ check !threw;
+            ^
+Completed proof of TestStringBufferEdit.wrong_deleteBadStart() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_deleteCharAt() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:531: verify: The prover cannot establish an assertion (Assert) in method wrong_deleteCharAt
+        //@ check sb.length() == 3;
+            ^
+Completed proof of TestStringBufferEdit.wrong_deleteCharAt() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_deleteCharAtBad() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:538: verify: The prover cannot establish an assertion (Assert) in method wrong_deleteCharAtBad
+        //@ check !threw;
+            ^
+Completed proof of TestStringBufferEdit.wrong_deleteCharAtBad() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_replace() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:544: verify: The prover cannot establish an assertion (Assert) in method wrong_replace
+        //@ check sb.length() == 3;
+            ^
+Completed proof of TestStringBufferEdit.wrong_replace() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_replaceNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:551: verify: The prover cannot establish an assertion (Assert) in method wrong_replaceNull
+        //@ check !threw;
+            ^
+Completed proof of TestStringBufferEdit.wrong_replaceNull() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_setCharAt() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:557: verify: The prover cannot establish an assertion (Assert) in method wrong_setCharAt
+        //@ check sb.charAt(1) == 'b';
+            ^
+Completed proof of TestStringBufferEdit.wrong_setCharAt() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_setCharAtBad() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:564: verify: The prover cannot establish an assertion (Assert) in method wrong_setCharAtBad
+        //@ check !threw;
+            ^
+Completed proof of TestStringBufferEdit.wrong_setCharAtBad() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_insertChar() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:570: verify: The prover cannot establish an assertion (Assert) in method wrong_insertChar
+        //@ check sb.charAt(1) == 'b';
+            ^
+Completed proof of TestStringBufferEdit.wrong_insertChar() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_insertString() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:576: verify: The prover cannot establish an assertion (Assert) in method wrong_insertString
+        //@ check sb.length() == 3;
+            ^
+Completed proof of TestStringBufferEdit.wrong_insertString() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_insertStringBad() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:583: verify: The prover cannot establish an assertion (Assert) in method wrong_insertStringBad
+        //@ check !threw;
+            ^
+Completed proof of TestStringBufferEdit.wrong_insertStringBad() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_insertArray() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:589: verify: The prover cannot establish an assertion (Assert) in method wrong_insertArray
+        //@ check sb.length() == 4;
+            ^
+Completed proof of TestStringBufferEdit.wrong_insertArray() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_insertArrayRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:595: verify: The prover cannot establish an assertion (Assert) in method wrong_insertArrayRange
+        //@ check sb.length() == 6;
+            ^
+Completed proof of TestStringBufferEdit.wrong_insertArrayRange() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_insertArrayBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:602: verify: The prover cannot establish an assertion (Assert) in method wrong_insertArrayBadRange
+        //@ check !threw;
+            ^
+Completed proof of TestStringBufferEdit.wrong_insertArrayBadRange() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_insertSequence() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:608: verify: The prover cannot establish an assertion (Assert) in method wrong_insertSequence
+        //@ check sb.length() == 4;
+            ^
+Completed proof of TestStringBufferEdit.wrong_insertSequence() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_insertSelfContents() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:614: verify: The prover cannot establish an assertion (Assert) in method wrong_insertSelfContents
+        //@ check sb.charAt(2) == 'b';
+            ^
+Completed proof of TestStringBufferEdit.wrong_insertSelfContents() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_insertSequenceRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:620: verify: The prover cannot establish an assertion (Assert) in method wrong_insertSequenceRange
+        //@ check sb.length() == 7;
+            ^
+Completed proof of TestStringBufferEdit.wrong_insertSequenceRange() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_insertSequenceBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:627: verify: The prover cannot establish an assertion (Assert) in method wrong_insertSequenceBadRange
+        //@ check !threw;
+            ^
+Completed proof of TestStringBufferEdit.wrong_insertSequenceBadRange() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_insertBoolean() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:633: verify: The prover cannot establish an assertion (Assert) in method wrong_insertBoolean
+        //@ check sb.length() == 8;
+            ^
+Completed proof of TestStringBufferEdit.wrong_insertBoolean() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_insertInt() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:639: verify: The prover cannot establish an assertion (Assert) in method wrong_insertInt
+        //@ check sb.length() == 3;
+            ^
+Completed proof of TestStringBufferEdit.wrong_insertInt() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_appendBoolean() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:645: verify: The prover cannot establish an assertion (Assert) in method wrong_appendBoolean
+        //@ check sb.length() == 7;
+            ^
+Completed proof of TestStringBufferEdit.wrong_appendBoolean() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_appendInt() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:651: verify: The prover cannot establish an assertion (Assert) in method wrong_appendInt
+        //@ check sb.length() == 3;
+            ^
+Completed proof of TestStringBufferEdit.wrong_appendInt() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_repeatCodePoint() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:657: verify: The prover cannot establish an assertion (Assert) in method wrong_repeatCodePoint
+        //@ check sb.length() == 4;
+            ^
+Completed proof of TestStringBufferEdit.wrong_repeatCodePoint() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_repeatNegative() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:664: verify: The prover cannot establish an assertion (Assert) in method wrong_repeatNegative
+        //@ check !threw;
+            ^
+Completed proof of TestStringBufferEdit.wrong_repeatNegative() with prover !!!! - with warnings
+Starting proof of TestStringBufferEdit.wrong_repeatSequence() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer-edit/TestStringBufferEdit.java:670: verify: The prover cannot establish an assertion (Assert) in method wrong_repeatSequence
+        //@ check sb.length() == 5;
+            ^
+Completed proof of TestStringBufferEdit.wrong_repeatSequence() with prover !!!! - with warnings
+Completed proving methods in TestStringBufferEdit
+28 verification failures
