@@ -1153,4 +1153,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1350() {
         helpEscSimple();
     }
+
+    // URI constructors do not have contradictory specs; null results of URI, File and Path methods (#1354)
+    @Test
+    public void gitbug1354() {
+        helpEscSimple();
+    }
 }
