@@ -1006,4 +1006,10 @@ public class racfiles extends RacBase {
     public void gitbug1360_rac() {
         helpRac("test/gitbug1360_rac/A.java", "test/gitbug1360_rac", "A");
     }
+
+    // RAC skips statements and clauses that read a model field without a representation, with no compiler abort (#1098)
+    @Test
+    public void gitbug1098() {
+        helpRac("test/gitbug1098/A.java", "test/gitbug1098", "A");
+    }
 }
