@@ -49,6 +49,8 @@ public class TestString {
         newCharset(new byte[]{'a','b','c'});
         newCharsetThrows(new byte[]{'a','b','c'});
         wrong_newCharsetThrows(new byte[]{'a','b','c'});
+        newCharsetAll(new byte[]{'a','b','c'});
+        try { wrong_newCharsetNull(null); } catch (NullPointerException e) { System.out.println("NullPointerException"); }
         System.out.println("END");
     }
 
@@ -273,5 +275,15 @@ public class TestString {
         boolean threw = false;
         try { new String(data, 1, 3, StandardCharsets.US_ASCII); } catch (StringIndexOutOfBoundsException e) { threw = true; }
         //@ check !threw;
+    }
+
+    public static void newCharsetAll(byte[] data) {
+        String s = new String(data, StandardCharsets.US_ASCII);
+        //@ check s.length() <= data.length;
+    }
+
+    // A caller is to be warned about the null argument
+    public static void wrong_newCharsetNull(byte /*@ nullable */ [] data) {
+        new String(data, StandardCharsets.US_ASCII);
     }
 }
