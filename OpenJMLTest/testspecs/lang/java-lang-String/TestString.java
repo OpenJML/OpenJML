@@ -1,6 +1,9 @@
+import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 import java.util.regex.PatternSyntaxException;
 
-/** Tests of String.concat, split, valueOf(char[],int,int) and getBytes(int,int,byte[],int) (#1357); other methods are not yet covered.
+/** Tests of the String methods whose specs were corrected for #1357; other methods are not yet covered.
     Each wrong_ method has one claim that is false in Java. */
 @SuppressWarnings("deprecation")
 public class TestString {
@@ -27,6 +30,25 @@ public class TestString {
         getBytesThrows();
         wrong_getBytesShort();
         wrong_getBytesNegative();
+        getChars();
+        getCharsThrows();
+        wrong_getCharsShort();
+        wrong_getCharsNegative();
+        caseConversion();
+        wrong_upperLength("\u00df");
+        wrong_lowerLength("\u0130");
+        trim(" a ");
+        trim("  ");
+        wrong_trimNotEmpty("  ");
+        startsWith("abc");
+        wrong_startsWithNegative("abc");
+        equalsIgnoreCaseNull("abc");
+        wrong_equalsIgnoreCaseNull("abc");
+        getBytesEncoding("abc");
+        wrong_getBytesEncoding("abc");
+        newCharset(new byte[]{'a','b','c'});
+        newCharsetThrows(new byte[]{'a','b','c'});
+        wrong_newCharsetThrows(new byte[]{'a','b','c'});
         System.out.println("END");
     }
 
@@ -124,9 +146,9 @@ public class TestString {
     }
 
     public static void getBytes() {
-        byte[] b = new byte[3];
-        "abc".getBytes(0, 3, b, 0);
-        //@ check b[1] == 'b';
+        byte[] b = new byte[4];
+        "abc".getBytes(1, 3, b, 2);
+        //@ check b[2] == 'b' && b[3] == 'c';
     }
 
     public static void getBytesThrows() {
@@ -144,6 +166,112 @@ public class TestString {
     public static void wrong_getBytesNegative() {
         boolean threw = false;
         try { "abc".getBytes(0, 3, new byte[3], -1); } catch (StringIndexOutOfBoundsException e) { threw = true; }
+        //@ check !threw;
+    }
+
+    public static void getChars() {
+        char[] c = new char[4];
+        "abc".getChars(1, 3, c, 2);
+        //@ check c[2] == 'b' && c[3] == 'c';
+    }
+
+    public static void getCharsThrows() {
+        boolean threw = false;
+        try { "abc".getChars(1, 4, new char[3], 0); } catch (StringIndexOutOfBoundsException e) { threw = true; }
+        //@ check threw;
+    }
+
+    public static void wrong_getCharsShort() {
+        boolean threw = false;
+        try { "abc".getChars(0, 3, new char[2], 0); } catch (StringIndexOutOfBoundsException e) { threw = true; }
+        //@ check !threw;
+    }
+
+    public static void wrong_getCharsNegative() {
+        boolean threw = false;
+        try { "abc".getChars(0, 3, new char[3], -1); } catch (StringIndexOutOfBoundsException e) { threw = true; }
+        //@ check !threw;
+    }
+
+    public static void caseConversion() {
+        String u = "abc".toUpperCase(Locale.ROOT);
+        //@ check u != null;
+        String l = "ABC".toLowerCase(Locale.ROOT);
+        //@ check l != null;
+    }
+
+    public static void wrong_upperLength(String s) {
+        String u = s.toUpperCase(Locale.ROOT);
+        //@ check u.length() == s.length();
+    }
+
+    public static void wrong_lowerLength(String s) {
+        String l = s.toLowerCase(Locale.ROOT);
+        //@ check l.length() == s.length();
+    }
+
+    public static void trim(String s) {
+        String t = s.trim();
+        //@ check t.length() <= s.length();
+        //@ check t.length() > 0 ==> t.charAt(0) > ' ';
+    }
+
+    public static void wrong_trimNotEmpty(String s) {
+        String t = s.trim();
+        //@ check t.length() > 0;
+    }
+
+    public static void startsWith(String s) {
+        boolean b = s.startsWith("", -1);
+        //@ check !b;
+    }
+
+    public static void wrong_startsWithNegative(String s) {
+        boolean b = s.startsWith("", -1);
+        //@ check b;
+    }
+
+    public static void equalsIgnoreCaseNull(String s) {
+        boolean b = s.equalsIgnoreCase(null);
+        //@ check !b;
+    }
+
+    public static void wrong_equalsIgnoreCaseNull(String s) {
+        boolean b = s.equalsIgnoreCase(null);
+        //@ check b;
+    }
+
+    public static void getBytesEncoding(String s) {
+        try {
+            byte[] b = s.getBytes("UTF-8");
+            //@ check b != null;
+        } catch (UnsupportedEncodingException e) {
+        }
+    }
+
+    public static void wrong_getBytesEncoding(String s) {
+        boolean threw = false;
+        try { s.getBytes("no-such-charset"); } catch (UnsupportedEncodingException e) { threw = true; }
+        //@ check !threw;
+    }
+
+    //@ requires data.length == 3;
+    public static void newCharset(byte[] data) {
+        String s = new String(data, 1, 2, StandardCharsets.US_ASCII);
+        //@ check s.length() <= 2;
+    }
+
+    //@ requires data.length == 3;
+    public static void newCharsetThrows(byte[] data) {
+        boolean threw = false;
+        try { new String(data, 1, 3, StandardCharsets.US_ASCII); } catch (StringIndexOutOfBoundsException e) { threw = true; }
+        //@ check threw;
+    }
+
+    //@ requires data.length == 3;
+    public static void wrong_newCharsetThrows(byte[] data) {
+        boolean threw = false;
+        try { new String(data, 1, 3, StandardCharsets.US_ASCII); } catch (StringIndexOutOfBoundsException e) { threw = true; }
         //@ check !threw;
     }
 }

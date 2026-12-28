@@ -6,12 +6,12 @@ Starting proof of TestString.concatNull(String) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestString.concatNull(String) with prover !!!! - no warnings
 Starting proof of TestString.wrong_concatNull(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_concatNull
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_concatNull
         //@ check !threw;
             ^
 Completed proof of TestString.wrong_concatNull(String) with prover !!!! - with warnings
 Starting proof of TestString.wrong_concatLength(String,String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_concatLength
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_concatLength
         //@ check r.length() == s.length();
             ^
 Completed proof of TestString.wrong_concatLength(String,String) with prover !!!! - with warnings
@@ -22,22 +22,22 @@ Starting proof of TestString.splitLimit(String,String) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestString.splitLimit(String,String) with prover !!!! - no warnings
 Starting proof of TestString.wrong_splitThrows(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_splitThrows
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_splitThrows
         //@ check !threw;
             ^
 Completed proof of TestString.wrong_splitThrows(String) with prover !!!! - with warnings
 Starting proof of TestString.wrong_splitNotEmpty(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_splitNotEmpty
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:106: verify: The prover cannot establish an assertion (Assert) in method wrong_splitNotEmpty
             //@ check r.length >= 1;
                 ^
 Completed proof of TestString.wrong_splitNotEmpty(String) with prover !!!! - with warnings
 Starting proof of TestString.wrong_splitLimitThrows(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_splitLimitThrows
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_splitLimitThrows
         //@ check !threw;
             ^
 Completed proof of TestString.wrong_splitLimitThrows(String) with prover !!!! - with warnings
 Starting proof of TestString.wrong_splitLimitLength(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_splitLimitLength
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_splitLimitLength
             //@ check r.length == 5;
                 ^
 Completed proof of TestString.wrong_splitLimitLength(String) with prover !!!! - with warnings
@@ -48,7 +48,7 @@ Starting proof of TestString.valueOfThrows(char[]) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestString.valueOfThrows(char[]) with prover !!!! - no warnings
 Starting proof of TestString.wrong_valueOfThrows(char[]) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfThrows
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:145: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfThrows
         //@ check !threw;
             ^
 Completed proof of TestString.wrong_valueOfThrows(char[]) with prover !!!! - with warnings
@@ -59,14 +59,86 @@ Starting proof of TestString.getBytesThrows() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestString.getBytesThrows() with prover !!!! - no warnings
 Starting proof of TestString.wrong_getBytesShort() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_getBytesShort
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_getBytesShort
         //@ check !threw;
             ^
 Completed proof of TestString.wrong_getBytesShort() with prover !!!! - with warnings
 Starting proof of TestString.wrong_getBytesNegative() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_getBytesNegative
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:169: verify: The prover cannot establish an assertion (Assert) in method wrong_getBytesNegative
         //@ check !threw;
             ^
 Completed proof of TestString.wrong_getBytesNegative() with prover !!!! - with warnings
+Starting proof of TestString.getChars() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestString.getChars() with prover !!!! - no warnings
+Starting proof of TestString.getCharsThrows() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestString.getCharsThrows() with prover !!!! - no warnings
+Starting proof of TestString.wrong_getCharsShort() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:187: verify: The prover cannot establish an assertion (Assert) in method wrong_getCharsShort
+        //@ check !threw;
+            ^
+Completed proof of TestString.wrong_getCharsShort() with prover !!!! - with warnings
+Starting proof of TestString.wrong_getCharsNegative() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:193: verify: The prover cannot establish an assertion (Assert) in method wrong_getCharsNegative
+        //@ check !threw;
+            ^
+Completed proof of TestString.wrong_getCharsNegative() with prover !!!! - with warnings
+Starting proof of TestString.caseConversion() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestString.caseConversion() with prover !!!! - no warnings
+Starting proof of TestString.wrong_upperLength(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:205: verify: The prover cannot establish an assertion (Assert) in method wrong_upperLength
+        //@ check u.length() == s.length();
+            ^
+Completed proof of TestString.wrong_upperLength(String) with prover !!!! - with warnings
+Starting proof of TestString.wrong_lowerLength(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:210: verify: The prover cannot establish an assertion (Assert) in method wrong_lowerLength
+        //@ check l.length() == s.length();
+            ^
+Completed proof of TestString.wrong_lowerLength(String) with prover !!!! - with warnings
+Starting proof of TestString.trim(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestString.trim(String) with prover !!!! - no warnings
+Starting proof of TestString.wrong_trimNotEmpty(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:221: verify: The prover cannot establish an assertion (Assert) in method wrong_trimNotEmpty
+        //@ check t.length() > 0;
+            ^
+Completed proof of TestString.wrong_trimNotEmpty(String) with prover !!!! - with warnings
+Starting proof of TestString.startsWith(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestString.startsWith(String) with prover !!!! - no warnings
+Starting proof of TestString.wrong_startsWithNegative(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:231: verify: The prover cannot establish an assertion (Assert) in method wrong_startsWithNegative
+        //@ check b;
+            ^
+Completed proof of TestString.wrong_startsWithNegative(String) with prover !!!! - with warnings
+Starting proof of TestString.equalsIgnoreCaseNull(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestString.equalsIgnoreCaseNull(String) with prover !!!! - no warnings
+Starting proof of TestString.wrong_equalsIgnoreCaseNull(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:241: verify: The prover cannot establish an assertion (Assert) in method wrong_equalsIgnoreCaseNull
+        //@ check b;
+            ^
+Completed proof of TestString.wrong_equalsIgnoreCaseNull(String) with prover !!!! - with warnings
+Starting proof of TestString.getBytesEncoding(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestString.getBytesEncoding(String) with prover !!!! - no warnings
+Starting proof of TestString.wrong_getBytesEncoding(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:255: verify: The prover cannot establish an assertion (Assert) in method wrong_getBytesEncoding
+        //@ check !threw;
+            ^
+Completed proof of TestString.wrong_getBytesEncoding(String) with prover !!!! - with warnings
+Starting proof of TestString.newCharset(byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestString.newCharset(byte[]) with prover !!!! - no warnings
+Starting proof of TestString.newCharsetThrows(byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestString.newCharsetThrows(byte[]) with prover !!!! - no warnings
+Starting proof of TestString.wrong_newCharsetThrows(byte[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-String/TestString.java:275: verify: The prover cannot establish an assertion (Assert) in method wrong_newCharsetThrows
+        //@ check !threw;
+            ^
+Completed proof of TestString.wrong_newCharsetThrows(byte[]) with prover !!!! - with warnings
 Completed proving methods in TestString
-9 verification failures
+18 verification failures

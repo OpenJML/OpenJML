@@ -1,29 +1,56 @@
 OUT:
-testspecs/lang/java-lang-String/TestString.java:47: verify: JML assertion is false
+testspecs/lang/java-lang-String/TestString.java:69: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/lang/java-lang-String/TestString.java:52: verify: JML assertion is false
+testspecs/lang/java-lang-String/TestString.java:74: verify: JML assertion is false
         //@ check r.length() == s.length();
             ^
-testspecs/lang/java-lang-String/TestString.java:78: verify: JML assertion is false
+testspecs/lang/java-lang-String/TestString.java:100: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/lang/java-lang-String/TestString.java:84: verify: JML assertion is false
+testspecs/lang/java-lang-String/TestString.java:106: verify: JML assertion is false
             //@ check r.length >= 1;
                 ^
-testspecs/lang/java-lang-String/TestString.java:92: verify: JML assertion is false
+testspecs/lang/java-lang-String/TestString.java:114: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/lang/java-lang-String/TestString.java:98: verify: JML assertion is false
+testspecs/lang/java-lang-String/TestString.java:120: verify: JML assertion is false
             //@ check r.length == 5;
                 ^
-testspecs/lang/java-lang-String/TestString.java:123: verify: JML assertion is false
+testspecs/lang/java-lang-String/TestString.java:145: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/lang/java-lang-String/TestString.java:141: verify: JML assertion is false
+testspecs/lang/java-lang-String/TestString.java:163: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/lang/java-lang-String/TestString.java:147: verify: JML assertion is false
+testspecs/lang/java-lang-String/TestString.java:169: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:187: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:193: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:205: verify: JML assertion is false
+        //@ check u.length() == s.length();
+            ^
+testspecs/lang/java-lang-String/TestString.java:210: verify: JML assertion is false
+        //@ check l.length() == s.length();
+            ^
+testspecs/lang/java-lang-String/TestString.java:221: verify: JML assertion is false
+        //@ check t.length() > 0;
+            ^
+testspecs/lang/java-lang-String/TestString.java:231: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/lang/java-lang-String/TestString.java:241: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/lang/java-lang-String/TestString.java:255: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:275: verify: JML assertion is false
         //@ check !threw;
             ^
 END
