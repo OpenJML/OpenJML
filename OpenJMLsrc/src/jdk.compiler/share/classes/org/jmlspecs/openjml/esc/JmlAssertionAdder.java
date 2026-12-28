@@ -10258,8 +10258,22 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		//System.out.println("   WAS " + ((JmlMethodClauseStoreRef) clause).list);
 		//System.out.println("   NOW " + storerefs);
 		JmlStoreRef lsexpr = (JmlStoreRef)convertAssignableToLocsetExpression(clause, storerefs, (ClassSymbol)tsym, true);
+		// A linked field is havocked along with the field of the same group that holds it, under the same guard (#1352)
+		var linkedTo = new java.util.HashMap<JmlStoreRef, java.util.List<JmlStoreRef>>();
+		var merged = new java.util.HashSet<JmlStoreRef>();
+		if (esc) for (var i: ((JmlMethodInvocation)lsexpr.expression).args) {
+			if (!(i instanceof JmlStoreRef link) || !link.linked) continue;
+			for (var j: ((JmlMethodInvocation)lsexpr.expression).args) {
+				if (j instanceof JmlStoreRef root && !root.linked && root.field == link.field && isLinkedObject(root)) {
+					linkedTo.computeIfAbsent(root, r -> new java.util.ArrayList<>()).add(link);
+					merged.add(link);
+					break;
+				}
+			}
+		}
 		for (var i: ((JmlMethodInvocation)lsexpr.expression).args) {
 		  if (i instanceof JmlStoreRef item) {
+			if (merged.contains(item)) continue;
 			boolean containsEverything = false;
 
 			ListBuffer<JCExpression> newlist = new ListBuffer<JCExpression>();
@@ -10380,6 +10394,25 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// Also the model fields whose data groups contain a havoced field (#1303)
 				if (newlist.size() == 1 && newlist.first() instanceof JCFieldAccess fa && fa.sym instanceof VarSymbol vs) {
 					havocModelFields(fa.selected, vs, newlist);
+				}
+				if (linkedTo.containsKey(item)) {
+					// If a link is null, the root object is havocked twice, which avoids a branch
+					JCExpression root = ((JCFieldAccess)newlist.first()).selected;
+					for (JmlStoreRef link : linkedTo.get(item)) {
+						JCExpression isNull = treeutils.falseLit;
+						JCExpression target = null;
+						for (JmlStoreRef k = link; k != null; k = k.linkedFrom) {
+							JCExpression r = convertJML(k.linkReceiver, calleeEnv);
+							if (target == null) target = r;
+							isNull = treeutils.makeOrSimp(link.pos, treeutils.makeEqNull(link.pos, r), isNull);
+						}
+						JCIdent obj = newTemp(link, link.receiver.type);
+						JCExpression cond = treeutils.makeConditional(link.pos, isNull, root, target);
+						cond.type = link.receiver.type;
+						addAssume(link, Label.IMPLICIT_ASSUME, treeutils.makeEquality(link.pos, obj, cond));
+						newlist.add(treeutils.makeSelect(link.pos, obj, link.field));
+						havocModelFields(obj, link.field, newlist);
+					}
 				}
 				JCStatement havoc = M.at(clause.pos).JmlHavocStatement(newlist.toList());
 				addStat(havoc);
@@ -29637,6 +29670,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 recv.type = s.receiver.type;
                 var linked = M.at(p).JmlStoreRef(false, null, null, recv, null, s.field, s.originalStoreRef);
                 linked.linked = true;
+                linked.linkReceiver = s.linkReceiver;
+                linked.linkedFrom = s.linkedFrom == null ? sr : s.linkedFrom;
                 result.add(linked);
             }
         } finally {
@@ -29694,7 +29729,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										        m.expressions.forEach( e->
 											      { var srs = makeJmlStoreRef(e, e, rootClass, false);
 											        maps.addAll(srs);
-											        for (var sr : srs) if (sr.field == g.sym && isLinkedObject(sr)) { sr.linked = true; maps.addAll(linkedContents(e, sr)); } });
+											        for (var sr : srs) if (sr.field == g.sym && isLinkedObject(sr)) { sr.linked = true; sr.linkReceiver = sr.receiver; maps.addAll(linkedContents(e, sr)); } });
 										    } finally {
 										        currentEnv.currentReceiver = savedReceiver;
 										    }

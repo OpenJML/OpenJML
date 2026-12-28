@@ -2640,6 +2640,10 @@ public class SMTTranslator extends JmlTreeScanner {
                         convertExpr(tree.args.get(2)),
                         mixed ? convertExprAs(tree.args.get(3), classifier.isBV(tree.args.get(0))) : convertExpr(tree.args.get(3))
                         );
+                for (int k = 4; k < tree.args.size(); k += 2) { // more objects in the same havoc
+                    right = F.fcn(F.symbol("store"), right, convertExpr(tree.args.get(k)),
+                            mixed ? convertExprAs(tree.args.get(k+1), classifier.isBV(tree.args.get(0))) : convertExpr(tree.args.get(k+1)));
+                }
                 result = F.fcn(eqSym, convertExpr(tree.args.get(0)),right);
                 return;
             } else if (tree instanceof JmlBBArray2DHavoc havoc) {
@@ -3511,7 +3515,9 @@ public class SMTTranslator extends JmlTreeScanner {
             if (tree instanceof JmlBBFieldAssignment) {
                 // newfield == store(oldfield, o, value)
                 union(key(tree.args.get(0)), key(tree.args.get(1)));
-                if (isJavaIntegral(tree.args.get(3).type)) union(key(tree.args.get(0)), args.get(3));
+                for (int k = 3; k < tree.args.size(); k += 2) {
+                    if (isJavaIntegral(tree.args.get(k).type)) union(key(tree.args.get(0)), args.get(k));
+                }
             } else if (tree instanceof JmlBBArrayAssignment && tree.args.size() == 5) {
                 // newarrs == store(oldarrs, a, store(oldarrs[a], index, value))
                 union(key(tree.args.get(0)), key(tree.args.get(1)));

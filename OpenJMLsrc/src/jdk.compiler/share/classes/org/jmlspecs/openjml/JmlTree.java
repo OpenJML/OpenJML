@@ -3856,6 +3856,10 @@ public class JmlTree {
     	/** True for a field of a linked object put into a group by a maps clause such as 'maps viewed.values \\into values':
     	 * there is no location if the receiver is null (#1352) */
     	public boolean linked = false;
+    	/** For a linked store-ref reached through another link, the store-ref of that link; otherwise null (#1352) */
+    	/*@ nullable */ public JmlStoreRef linkedFrom = null;
+    	/** For a linked store-ref, its receiver if all the links before it are not null (#1352) */
+    	/*@ nullable */ public JCExpression linkReceiver = null;
 
     	@Override
 		public void accept(Visitor v) {
@@ -4528,6 +4532,8 @@ public class JmlTree {
         }
     }
     
+    /** newfield == store(oldfield, selected, rhs). A havoc of the field of several objects has a further pair of
+     * arguments, an object and its value, for each of them (#1352). */
     public static class JmlBBFieldAssignment extends JCMethodInvocation {
         public JmlBBFieldAssignment(JCIdent newfield, JCIdent oldfield, JCExpression selected, JCExpression rhs) {
             super(null,null,null);
