@@ -26,7 +26,7 @@ testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.jav
 testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:72: verify: JML actual argument may not be null: date in java.util.Calendar.setTime(java.util.Date)
             g.setTime(null); // ERROR
                       ^
-$SPECS/java/util/Calendar.jml:223: verify: Associated declaration: testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:72:
+$SPECS/java/util/Calendar.jml:220: verify: Associated declaration: testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:72:
     public final void setTime(Date date);
                       ^
 testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:78: verify: JML assertion is false

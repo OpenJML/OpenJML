@@ -34,10 +34,10 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/Tes
             ^
 Completed proof of TestGregorianCalendarFail.wrong_getTimeFresh() with prover !!!! - with warnings
 Starting proof of TestGregorianCalendarFail.wrong_setTimeNull() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:72: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Calendar.jml:223:) in method wrong_setTimeNull
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:72: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Calendar.jml:220:) in method wrong_setTimeNull
             g.setTime(null); // ERROR
                      ^
-$SPECS/java/util/Calendar.jml:223: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:72:
+$SPECS/java/util/Calendar.jml:220: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:72:
     public final void setTime(Date date);
                       ^
 $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:72: verify: Precondition conjunct is false: date != null
