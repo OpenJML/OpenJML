@@ -1171,4 +1171,22 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1345() {
         helpEscSimple();
     }
+
+    // Removal through an iterator changes the underlying collection (#1352)
+    @Test
+    public void gitbug1352() {
+        helpEscSimple();
+    }
+
+    // Removal through a view (subList, keySet, values, entrySet) changes the underlying collection (#1352)
+    @Test
+    public void gitbug1352_views() {
+        helpEscSimple();
+    }
+
+    // Library specs of Arrays.sort, binarySearch, fill and copyOfRange agree with Java (#1350)
+    @Test
+    public void gitbug1350() {
+        helpEscSimple();
+    }
 }

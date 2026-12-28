@@ -2,27 +2,35 @@ Proving methods in TestProperties
 Starting proof of TestProperties.esc() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestProperties.esc() with prover !!!! - no warnings
-Starting proof of TestProperties.wrong_esc() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Properties/TestProperties.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Starting proof of TestProperties.wrong_esc_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Properties/TestProperties.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_1
         //@ check !(s == (p.get("k") instanceof String ? (String)p.get("k") : "d"));
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Properties/TestProperties.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestProperties.wrong_esc_1() with prover !!!! - with warnings
+Starting proof of TestProperties.wrong_esc_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Properties/TestProperties.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_2
         //@ check !(s == (p.get("n") instanceof String ? (String)p.get("n") : "d"));
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Properties/TestProperties.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestProperties.wrong_esc_2() with prover !!!! - with warnings
+Starting proof of TestProperties.wrong_esc_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Properties/TestProperties.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_3
         //@ check !(s == (p.get("absent") instanceof String ? (String)p.get("absent") : null));
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Properties/TestProperties.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestProperties.wrong_esc_3() with prover !!!! - with warnings
+Starting proof of TestProperties.wrong_esc_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Properties/TestProperties.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_4
         //@ check !(s == (p.get("absent") instanceof String ? (String)p.get("absent") : null));
             ^
-Completed proof of TestProperties.wrong_esc() with prover !!!! - with warnings
-Starting proof of TestProperties.wrong_defaults() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Properties/TestProperties.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_defaults
+Completed proof of TestProperties.wrong_esc_4() with prover !!!! - with warnings
+Starting proof of TestProperties.wrong_defaults_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Properties/TestProperties.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_defaults_1
         //@ check !(s == (q.get("k") instanceof String ? (String)q.get("k") : p.getProperty("k")));
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Properties/TestProperties.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_defaults
+Completed proof of TestProperties.wrong_defaults_1() with prover !!!! - with warnings
+Starting proof of TestProperties.wrong_defaults_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Properties/TestProperties.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_defaults_2
         //@ check !(s == (q.getProperty("k") != null ? q.getProperty("k") : "d"));
             ^
-Completed proof of TestProperties.wrong_defaults() with prover !!!! - with warnings
+Completed proof of TestProperties.wrong_defaults_2() with prover !!!! - with warnings
 Completed proving methods in TestProperties
 6 verification failures

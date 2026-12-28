@@ -13,7 +13,7 @@ FILE src/IteratorChain.java
 src/IteratorChain.java:235: error: strictly_pure methods may not call non-pure methods: lockChain()
         lockChain();
                  ^
-$SPECS/java/util/Iterator.jml:69: error: Associated declaration: src/IteratorChain.java:235:
+$SPECS/java/util/Iterator.jml:72: error: Associated declaration: src/IteratorChain.java:235:
     //@ strictly_pure helper
         ^
 src/IteratorChain.java:236: error: strictly_pure methods may not call non-pure methods: updateCurrentIterator()

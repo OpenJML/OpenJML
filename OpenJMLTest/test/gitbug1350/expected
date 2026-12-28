@@ -1,0 +1,158 @@
+$SPECS/java/lang/Float.jml:383: warning: Cannot use functions with model methods within quantified expressions
+      @    { return Float.valueOf(f1).compareTo(Float.valueOf(f2)); }
+           ^
+$SPECS/java/lang/Float.jml:383: warning: Cannot use functions with model methods within quantified expressions
+      @    { return Float.valueOf(f1).compareTo(Float.valueOf(f2)); }
+           ^
+$SPECS/java/lang/Float.jml:383: warning: Cannot use functions with model methods within quantified expressions
+      @    { return Float.valueOf(f1).compareTo(Float.valueOf(f2)); }
+           ^
+$SPECS/java/lang/Float.jml:383: warning: Cannot use functions with model methods within quantified expressions
+      @    { return Float.valueOf(f1).compareTo(Float.valueOf(f2)); }
+           ^
+$SPECS/java/lang/Float.jml:383: warning: Cannot use functions with model methods within quantified expressions
+      @    { return Float.valueOf(f1).compareTo(Float.valueOf(f2)); }
+           ^
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.wrong_sortValues() with prover !!!!
+test/gitbug1350/TestJava.java:10: verify: The prover cannot establish an assertion (Assert) in method wrong_sortValues
+        //@ check x == 3 && y == 3;
+            ^
+Completed proof of TestJava.wrong_sortValues() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_sortRangeValues() with prover !!!!
+test/gitbug1350/TestJava.java:17: verify: The prover cannot establish an assertion (Assert) in method wrong_sortRangeValues
+        //@ check x == 1;
+            ^
+Completed proof of TestJava.wrong_sortRangeValues() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_sortRange() with prover !!!!
+test/gitbug1350/TestJava.java:23: verify: The prover cannot establish an assertion (Assert) in method wrong_sortRange
+        //@ check !threw;
+            ^
+Completed proof of TestJava.wrong_sortRange() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_binarySearchEmptyRange() with prover !!!!
+test/gitbug1350/TestJava.java:29: verify: The prover cannot establish an assertion (Assert) in method wrong_binarySearchEmptyRange
+        //@ check !threw;
+            ^
+Completed proof of TestJava.wrong_binarySearchEmptyRange() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_fillEmptyRange() with prover !!!!
+test/gitbug1350/TestJava.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_fillEmptyRange
+        //@ check !threw;
+            ^
+Completed proof of TestJava.wrong_fillEmptyRange() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_fillRange() with prover !!!!
+test/gitbug1350/TestJava.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_fillRange
+        //@ check !threw;
+            ^
+Completed proof of TestJava.wrong_fillRange() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_copyOfRangeChar() with prover !!!!
+test/gitbug1350/TestJava.java:45: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Arrays.jml:1765:) in method wrong_copyOfRangeChar
+        Arrays.copyOfRange(new char[2], 3, 4); // Precondition
+                          ^
+$SPECS/java/util/Arrays.jml:1765: verify: Associated declaration: test/gitbug1350/TestJava.java:45:
+    public static char[] copyOfRange(char /*@ nullable @*/ [] original, int from, int to);
+                         ^
+$SPECS/java/util/Arrays.jml:1747: verify: Precondition conjunct is false: from <= original.length
+    //@   requires 0 <= from <= to && from <= original.length;
+                                           ^
+Completed proof of TestJava.wrong_copyOfRangeChar() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_copyOfRangeObject() with prover !!!!
+test/gitbug1350/TestJava.java:49: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Arrays.jml:1787:) in method wrong_copyOfRangeObject
+        Arrays.copyOfRange(new String[]{"a", "b"}, 3, 4); // Precondition
+                          ^
+$SPECS/java/util/Arrays.jml:1787: verify: Associated declaration: test/gitbug1350/TestJava.java:49:
+    public static <T> T[] copyOfRange(T /*@ nullable @*/ [] original, int from, int to);
+                          ^
+$SPECS/java/util/Arrays.jml:1769: verify: Precondition conjunct is false: from <= original.length
+    //@   requires 0 <= from <= to && from <= original.length;
+                                           ^
+Completed proof of TestJava.wrong_copyOfRangeObject() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_fill() with prover !!!!
+test/gitbug1350/TestJava.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_fill
+        //@ check false;
+            ^
+Completed proof of TestJava.wrong_fill() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_sortNaN() with prover !!!!
+test/gitbug1350/TestJava.java:65: verify: The prover cannot establish an assertion (Assert) in method wrong_sortNaN
+        //@ check false;
+            ^
+Completed proof of TestJava.wrong_sortNaN() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_sortNaNFloat() with prover !!!!
+test/gitbug1350/TestJava.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_sortNaNFloat
+        //@ check false;
+            ^
+Completed proof of TestJava.wrong_sortNaNFloat() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_binarySearchZero() with prover !!!!
+test/gitbug1350/TestJava.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_binarySearchZero
+        //@ check false;
+            ^
+Completed proof of TestJava.wrong_binarySearchZero() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_binarySearchZeroFloat() with prover !!!!
+test/gitbug1350/TestJava.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_binarySearchZeroFloat
+        //@ check false;
+            ^
+Completed proof of TestJava.wrong_binarySearchZeroFloat() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_binarySearchNaN() with prover !!!!
+test/gitbug1350/TestJava.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_binarySearchNaN
+        //@ check r < 0;
+            ^
+Completed proof of TestJava.wrong_binarySearchNaN() with prover !!!! - with warnings
+Starting proof of TestJava.sorted() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.sorted() with prover !!!! - no warnings
+Starting proof of TestJava.sortedRange() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.sortedRange() with prover !!!! - no warnings
+Starting proof of TestJava.inRange() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.inRange() with prover !!!! - no warnings
+Starting proof of TestJava.sortStrings() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.sortStrings() with prover !!!! - no warnings
+Starting proof of TestJava.sortStringsRange() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.sortStringsRange() with prover !!!! - no warnings
+Starting proof of TestJava.sortStringsNaturalOrder() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.sortStringsNaturalOrder() with prover !!!! - no warnings
+Starting proof of TestJava.sortStringsRangeNaturalOrder() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.sortStringsRangeNaturalOrder() with prover !!!! - no warnings
+Starting proof of TestJava.wrong_sortStrings() with prover !!!!
+test/gitbug1350/TestJava.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_sortStrings
+        //@ check false;
+            ^
+Completed proof of TestJava.wrong_sortStrings() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_sortNotComparable() with prover !!!!
+test/gitbug1350/TestJava.java:145: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Arrays.jml:415:) in method wrong_sortNotComparable
+        Arrays.sort(a); // Precondition
+                   ^
+$SPECS/java/util/Arrays.jml:415: verify: Associated declaration: test/gitbug1350/TestJava.java:145:
+    public static void sort(Object[] a);
+                       ^
+$SPECS/java/util/Arrays.jml:400: verify: Precondition conjunct is false: (\forall int i; 0 <= i < a.length; a[i] instanceof Comparable)
+      @   requires (\forall int i; 0 <= i < a.length; 
+                   ^
+Completed proof of TestJava.wrong_sortNotComparable() with prover !!!! - with warnings
+Starting proof of TestJava.binarySearchNotFound() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.binarySearchNotFound() with prover !!!! - no warnings
+Starting proof of TestJava.wrong_binarySearchNotFound() with prover !!!!
+test/gitbug1350/TestJava.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_binarySearchNotFound
+        //@ check false;
+            ^
+Completed proof of TestJava.wrong_binarySearchNotFound() with prover !!!! - with warnings
+Completed proving methods in TestJava
+5 warnings
+23 verification failures
