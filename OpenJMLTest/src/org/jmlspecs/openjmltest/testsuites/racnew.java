@@ -4410,4 +4410,53 @@ public class racnew extends RacBase {
                 ,"END"
                 );
     }
+
+    // Method references that are arguments of a method or constructor call (#1402)
+    @Test
+    public void gitbug1402args() {
+        helpRacText("tt.TestJava",
+                """
+                package tt;
+                import java.util.function.*;
+                public class TestJava {
+                  static void b1() { System.out.println("b1"); }
+                  static void b1(int i) { System.out.println("b1 " + i); }
+                  static void run(Runnable r) { r.run(); }
+                  static int apply(IntUnaryOperator f, int i) { return f.applyAsInt(i); }
+                  static <T,R> R map(Function<T,R> f, T t) { return f.apply(t); }
+                  static void all(Runnable... rs) { for (Runnable r: rs) r.run(); }
+                  //@ requires i >= 0;
+                  static int id(int i) { return i; }
+                  int k = 5;
+                  int add(int i) { return i + k; }
+                  TestJava() {}
+                  TestJava(Runnable r) { r.run(); }
+                  public static void main(String... args) {
+                    run(TestJava::b1);
+                    new TestJava(TestJava::b1);
+                    all(TestJava::b1, TestJava::b1);
+                    System.out.println(apply(TestJava::id, 1));
+                    System.out.println(apply(new TestJava()::add, 3));
+                    System.out.println(map(String::length, "abcd"));
+                    System.out.println(map(TestJava::id, 6));
+                    System.out.println(map(int[]::new, 7).length);
+                    System.out.println(apply(TestJava::id, -1));
+                    System.out.println("END");
+                  }
+                }
+                """
+                ,"b1"
+                ,"b1"
+                ,"b1"
+                ,"b1"
+                ,"1"
+                ,"8"
+                ,"4"
+                ,"6"
+                ,"7"
+                ,"/tt/TestJava.java:10: JML precondition is false"
+                ,"-1"
+                ,"END"
+                );
+    }
 }
