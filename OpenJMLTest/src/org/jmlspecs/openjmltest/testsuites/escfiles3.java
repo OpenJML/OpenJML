@@ -1226,6 +1226,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // allow, forbid, ignore, catch and signals_only at calls that violate recommends clauses (#1431)
+    @Test
+    public void gitbug1431() {
+        helpEscSimple();
+    }
+
     // Library specs of String.concat, split, valueOf(char[],int,int) and getBytes agree with Java (#1357)
     @Test
     public void gitbug1357() {
