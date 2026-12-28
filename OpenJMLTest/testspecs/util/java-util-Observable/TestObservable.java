@@ -27,9 +27,13 @@ public class TestObservable {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         observers();
-        wrong_observers();
+        wrong_observers_1();
+        wrong_observers_2();
+        wrong_observers_3();
         changed();
-        wrong_changed();
+        wrong_changed_1();
+        wrong_changed_2();
+        wrong_changed_3();
         nullObserver();
         System.out.println("DONE");
     }
@@ -61,20 +65,38 @@ public class TestObservable {
         }
     }
 
-    public static void wrong_observers() {
+    public static void wrong_observers_1() {
         Subject s = new Subject();
         //@ check s.countObservers() != 0;
+    }
+
+    public static void wrong_observers_2() {
+        Subject s = new Subject();
         s.addObserver(new Watcher());
         //@ check !(s.countObservers() <= 1);
+    }
+
+    public static void wrong_observers_3() {
+        Subject s = new Subject();
+        s.addObserver(new Watcher());
         s.deleteObservers();
         //@ check s.countObservers() != 0;
     }
 
-    public static void wrong_changed() {
+    public static void wrong_changed_1() {
         Subject s = new Subject();
         //@ check s.hasChanged();
+    }
+
+    public static void wrong_changed_2() {
+        Subject s = new Subject();
         s.notifyObservers();
         //@ check s.hasChanged();
+    }
+
+    public static void wrong_changed_3() {
+        Subject s = new Subject();
+        s.notifyObservers();
         s.change();
         //@ check !s.hasChanged();
     }

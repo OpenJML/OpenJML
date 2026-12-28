@@ -48,7 +48,7 @@ def body_end(src, i):
 def methods(src):
     """(start, end, name, text) of each static method, start including its preceding annotations."""
     out = []
-    for m in re.finditer(r'^([ \t]*)(?:/\*@[^*]*\*/\s*)?(?:public |private |protected )?static\s+(?:<[^>]*>\s*)?[\w<>\[\], .?]+?\s+(\w+)\s*\([^)]*\)\s*(?:throws [^{]*)?\{', src, re.M):
+    for m in re.finditer(r'^([ \t]*)(?:/\*@[^*]*\*/\s*)*(?:public |private |protected )?static\s+(?:<[^>]*>\s*)?[\w<>\[\], .?]+?\s+(\w+)\s*\([^)]*\)\s*(?:throws [^{]*)?\{', src, re.M):
         start = m.start()
         # include annotation lines directly above
         while True:
@@ -75,13 +75,20 @@ def strip_twins(src):
     return re.sub(r'^[ \t]*wrong_\w+\(.*\);[ \t]*\n', '', src, flags=re.M)
 
 
+def has_call(expr):
+    """Whether the expression calls a method, other than a constructor or getMessage()"""
+    expr = expr.replace('.getMessage()', '')
+    return bool(re.search(r'\w\s*\(', re.sub(r'\bnew\s+[\w.]+\s*(?:<[^()]*>)?\s*\(', '(', expr)))
+
+
 def drop_unused(lines):
-    """The lines without the declarations of local variables that are not used"""
+    """The lines without the declarations of local variables that are not used and whose initializers call no methods
+    (a call may have side effects)"""
     out = list(lines)
     while True:
         for i, l in enumerate(out):
-            m = re.match(r'\s+(?:/\*@ \w+ \*/ )?[\w.<>\[\]]+ (\w+) = .*;$', l)
-            if m and l.count('{') == 0 and not re.search(r'(?<![\w.])' + m.group(1) + r'\b', '\n'.join(out[:i] + out[i + 1:])):
+            m = re.match(r'\s+(?:/\*@ \w+ \*/ )?[\w.<>\[\]]+ (\w+) = (.*);$', l)
+            if m and l.count('{') == 0 and not has_call(m.group(2)) and not re.search(r'(?<![\w.])' + m.group(1) + r'\b', '\n'.join(out[:i] + out[i + 1:])):
                 del out[i]
                 break
         else:
@@ -155,6 +162,11 @@ def is_failing_check(line):
     return bool(m) and m.group(3).strip() != 'false'
 
 
+def has_check(line):
+    """Whether the line has a check that is not commented out, as in '// FIXME: //@ check p;' """
+    return bool(re.search(r'//(?:[-+]\w+)?@\s*check', line)) and not re.match(r'\s*//(?!(?:[-+]\w+)?@)', line)
+
+
 def split_twins(src, path):
     """Splits each twin that has more than one check"""
     problems, parts = [], []
@@ -171,7 +183,7 @@ def split_twins(src, path):
         for b in blocks:
             if src.count(b) > text.count(b):
                 rest = rest.replace(b, '')
-        if '/*+RAC@' in rest or any(re.search(r'//(?:[-+]\w+)?@\s*check', l) and not CHECK.match(l) for l in rest.split('\n')):
+        if '/*+RAC@' in rest or any(has_check(l) and not CHECK.match(l) for l in rest.split('\n')):
             problems.append(f'{path}: {name} not split: it has a check that is not a one-line check')
             continue
         src = src[:start] + '\n'.join(split_one(rest, name, k) for k in range(1, n + 1)) + src[end:]

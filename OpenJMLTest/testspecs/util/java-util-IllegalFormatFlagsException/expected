@@ -2,22 +2,30 @@ Proving methods in TestIllegalFormatFlagsException
 Starting proof of TestIllegalFormatFlagsException.construct_String() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestIllegalFormatFlagsException.construct_String() with prover !!!! - no warnings
-Starting proof of TestIllegalFormatFlagsException.wrong_construct_String() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsException.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Starting proof of TestIllegalFormatFlagsException.wrong_construct_String_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsException.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_1
         //@ check e0.getFlags() != "f";
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsException.java:31: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == null;
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsException.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestIllegalFormatFlagsException.wrong_construct_String_1() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatFlagsException.wrong_construct_String_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsException.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_2
+        //@ check msg2 == null;
+            ^
+Completed proof of TestIllegalFormatFlagsException.wrong_construct_String_2() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatFlagsException.wrong_construct_String_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsException.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_3
         //@ check e0.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsException.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestIllegalFormatFlagsException.wrong_construct_String_3() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatFlagsException.wrong_construct_String_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsException.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_4
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsException.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestIllegalFormatFlagsException.wrong_construct_String_4() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatFlagsException.wrong_construct_String_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatFlagsException/TestIllegalFormatFlagsException.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_5
         //@ check !thrown;
             ^
-Completed proof of TestIllegalFormatFlagsException.wrong_construct_String() with prover !!!! - with warnings
+Completed proof of TestIllegalFormatFlagsException.wrong_construct_String_5() with prover !!!! - with warnings
 Completed proving methods in TestIllegalFormatFlagsException
 5 verification failures

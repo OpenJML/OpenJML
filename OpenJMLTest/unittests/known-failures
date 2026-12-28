@@ -116,7 +116,6 @@ escfiles2.gitbug812a
 
 SpecsEscUtil.testSpecificationFile[java-util-ArrayList] ## Times out; slower still with the #8 library specs (#1252)
 SpecsEscLang.testSpecificationFile[java-lang-System] ## Times out: badKeys feasibility with the #1380 Map query specs (#1413)
-SpecsEscUtil.testSpecificationFile[java-util-StringTokenizer] ## Times out: feasibility check of emptyString
 SpecsEscUtil.testSpecificationFile[java-util-Vector-escfail] ## Vector client tests ESC does not yet verify: timeouts, weak inherited specs (#1374)
 ## Issue 842 -- specs for 812 and 814
 
@@ -146,4 +145,5 @@ escfp.gitbug1096_LetRealConversion    # times out in the suite (d proves alone i
 escsmtstrings.smtstringsCvc5Array   # character reasoning in constant strings, in cvc5
 escfiles3.gitbug1365   # one Assignable violation at a call to Object.equals reported three times (#1365)
 escfiles3.gitbug1254_inherited   # an inherited spec case's reads of obj.equalityState (obj: Object) misses subclass maps clauses (unsound) (#1254, #1302)
+escfiles3.gitbug1416   # calls miss locations in partially overlapping callee frames (unsound); no expected output file yet (#1416)
 SpecsEscBigdecimal.testSpecificationFile[java-math-BigDecimal] ## wrong_arithmetic proof does not finish (#1274)

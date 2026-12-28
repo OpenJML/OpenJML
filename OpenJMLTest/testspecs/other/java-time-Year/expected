@@ -14,40 +14,50 @@ Completed proof of TestYear.comparison() with prover !!!! - no warnings
 Starting proof of TestYear.limits() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestYear.limits() with prover !!!! - no warnings
-Starting proof of TestYear.wrong_leap() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_leap
+Starting proof of TestYear.wrong_leap_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_leap_1
         //@ check !(Year.isLeap(2024) && !Year.isLeap(2023));
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_leap
-        //@ check !(Year.isLeap(-4) && !Year.isLeap(-1));
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_leap
+Completed proof of TestYear.wrong_leap_1() with prover !!!! - with warnings
+Starting proof of TestYear.wrong_leap_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_leap_2
         //@ check !(!Year.isLeap(1900) && Year.isLeap(2000));
             ^
-Completed proof of TestYear.wrong_leap() with prover !!!! - with warnings
-Starting proof of TestYear.wrong_construct() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+Completed proof of TestYear.wrong_leap_2() with prover !!!! - with warnings
+Starting proof of TestYear.wrong_leap_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_leap_3
+        //@ check !(Year.isLeap(-4) && !Year.isLeap(-1));
+            ^
+Completed proof of TestYear.wrong_leap_3() with prover !!!! - with warnings
+Starting proof of TestYear.wrong_construct_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
         //@ check !(y.getValue() == 2024 && y.isLeap() && y.length() == 366);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+Completed proof of TestYear.wrong_construct_1() with prover !!!! - with warnings
+Starting proof of TestYear.wrong_construct_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
         //@ check !(!z.isLeap() && z.length() == 365);
             ^
-Completed proof of TestYear.wrong_construct() with prover !!!! - with warnings
-Starting proof of TestYear.wrong_arithmetic() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+Completed proof of TestYear.wrong_construct_2() with prover !!!! - with warnings
+Starting proof of TestYear.wrong_arithmetic_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_1
         //@ check z.getValue() != 2024;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic
+Completed proof of TestYear.wrong_arithmetic_1() with prover !!!! - with warnings
+Starting proof of TestYear.wrong_arithmetic_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_arithmetic_2
         //@ check w.getValue() != -1;
             ^
-Completed proof of TestYear.wrong_arithmetic() with prover !!!! - with warnings
-Starting proof of TestYear.wrong_comparison() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+Completed proof of TestYear.wrong_arithmetic_2() with prover !!!! - with warnings
+Starting proof of TestYear.wrong_comparison_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison_1
         //@ check !(a.compareTo(b) == -1 && a.isBefore(b) && b.isAfter(a));
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison
+Completed proof of TestYear.wrong_comparison_1() with prover !!!! - with warnings
+Starting proof of TestYear.wrong_comparison_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Year/TestYear.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_comparison_2
         //@ check !(e && h == 1999);
             ^
-Completed proof of TestYear.wrong_comparison() with prover !!!! - with warnings
+Completed proof of TestYear.wrong_comparison_2() with prover !!!! - with warnings
 Completed proving methods in TestYear
 9 verification failures

@@ -1,0 +1,112 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.everything() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.everything() with prover !!!! - no warnings
+Starting proof of TestJava.everythingAndF() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.everythingAndF() with prover !!!! - no warnings
+Starting proof of TestJava.inAll() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.inAll() with prover !!!! - no warnings
+Starting proof of TestJava.inSecond() with prover !!!!
+test/gitbug1414/TestJava.java:24: verify: The prover cannot establish an assertion (Assignable: test/gitbug1414/TestJava.java:22:) in method inSecond: g
+    public void inSecond() { g = 1; } // ERROR
+                               ^
+test/gitbug1414/TestJava.java:22: verify: Associated declaration: test/gitbug1414/TestJava.java:24:
+    //@ assignable f;
+        ^
+Completed proof of TestJava.inSecond() with prover !!!! - with warnings
+Starting proof of TestJava.inFirst() with prover !!!!
+test/gitbug1414/TestJava.java:29: verify: The prover cannot establish an assertion (Assignable: test/gitbug1414/TestJava.java:27:) in method inFirst: g
+    public void inFirst() { g = 1; } // ERROR
+                              ^
+test/gitbug1414/TestJava.java:27: verify: Associated declaration: test/gitbug1414/TestJava.java:29:
+    //@ assignable f, g;
+        ^
+Completed proof of TestJava.inFirst() with prover !!!! - with warnings
+Starting proof of TestJava.disjoint() with prover !!!!
+test/gitbug1414/TestJava.java:34: verify: The prover cannot establish an assertion (Assignable: test/gitbug1414/TestJava.java:32:) in method disjoint: f
+    public void disjoint() { f = 1; } // ERROR
+                               ^
+test/gitbug1414/TestJava.java:32: verify: Associated declaration: test/gitbug1414/TestJava.java:34:
+    //@ assignable f;
+        ^
+Completed proof of TestJava.disjoint() with prover !!!! - with warnings
+Starting proof of TestJava.local() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.local() with prover !!!! - no warnings
+Starting proof of TestJava.ranges(int[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.ranges(int[]) with prover !!!! - no warnings
+Starting proof of TestJava.rangesBad(int[]) with prover !!!!
+test/gitbug1414/TestJava.java:49: verify: The prover cannot establish an assertion (Assignable: test/gitbug1414/TestJava.java:47:) in method rangesBad: a[2]
+    public void rangesBad(int[] a) { a[2] = 1; } // ERROR
+                                          ^
+test/gitbug1414/TestJava.java:47: verify: Associated declaration: test/gitbug1414/TestJava.java:49:
+    //@ assignable a[0..5];
+        ^
+Completed proof of TestJava.rangesBad(int[]) with prover !!!! - with warnings
+Starting proof of TestJava.readBoth() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.readBoth() with prover !!!! - no warnings
+Starting proof of TestJava.readSecond() with prover !!!!
+test/gitbug1414/TestJava.java:59: verify: The prover cannot establish an assertion (Accessible: test/gitbug1414/TestJava.java:57:) in method readSecond: g
+    public int readSecond() { return g; } // ERROR
+                                     ^
+test/gitbug1414/TestJava.java:57: verify: Associated declaration: test/gitbug1414/TestJava.java:59:
+    //@ accessible f;
+        ^
+Completed proof of TestJava.readSecond() with prover !!!! - with warnings
+Starting proof of TestJava.loopOK() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.loopOK() with prover !!!! - no warnings
+Starting proof of TestJava.loopSecond() with prover !!!!
+test/gitbug1414/TestJava.java:74: verify: The prover cannot establish an assertion (Assignable: test/gitbug1414/TestJava.java:72:) in method loopSecond: g
+        for (int i = 0; i < 3; i++) { g = i; } // ERROR
+                                        ^
+test/gitbug1414/TestJava.java:72: verify: Associated declaration: test/gitbug1414/TestJava.java:74:
+        //@ loop_writes i, f;
+            ^
+Completed proof of TestJava.loopSecond() with prover !!!! - with warnings
+Starting proof of TestJava.loopFirst() with prover !!!!
+test/gitbug1414/TestJava.java:82: verify: The prover cannot establish an assertion (Assignable: test/gitbug1414/TestJava.java:80:) in method loopFirst: g
+        for (int i = 0; i < 3; i++) { g = i; } // ERROR
+                                        ^
+test/gitbug1414/TestJava.java:80: verify: Associated declaration: test/gitbug1414/TestJava.java:82:
+        //@ loop_writes i, f, g;
+            ^
+Completed proof of TestJava.loopFirst() with prover !!!! - with warnings
+Starting proof of TestJava.loopVariable() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.loopVariable() with prover !!!! - no warnings
+Starting proof of TestJava.loopWhile() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.loopWhile() with prover !!!! - no warnings
+Starting proof of TestJava.callee() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callee() with prover !!!! - no warnings
+Starting proof of TestJava.callerFrame() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callerFrame() with prover !!!! - no warnings
+Starting proof of TestJava.callerHavoc() with prover !!!!
+test/gitbug1414/TestJava.java:117: verify: The prover cannot establish an assertion (Assert) in method callerHavoc
+        //@ assert f == 5; // ERROR - f is in both clauses
+            ^
+Completed proof of TestJava.callerHavoc() with prover !!!! - with warnings
+Completed proving methods in TestJava
+15 verification failures
