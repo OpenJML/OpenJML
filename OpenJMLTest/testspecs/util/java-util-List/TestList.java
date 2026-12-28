@@ -8,7 +8,11 @@ public class TestList {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         nulls();
-        wrong_nulls();
+        wrong_nulls_1();
+        wrong_nulls_2();
+        wrong_nulls_3();
+        wrong_nulls_4();
+        wrong_nulls_5();
     }
 
     public static void nulls() {
@@ -24,16 +28,42 @@ public class TestList {
         //@ check a.size() == 0;
     }
 
-    public static void wrong_nulls() {
+    public static void wrong_nulls_1() {
         List<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
         boolean b = a.add(null);
         //@ check !(b);
+    }
+
+    public static void wrong_nulls_2() {
+        List<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
+        boolean b = a.add(null);
         @Nullable Integer old = a.set(0, null);
         //@ check !(old == null);
+    }
+
+    public static void wrong_nulls_3() {
+        List<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
+        boolean b = a.add(null);
+        @Nullable Integer old = a.set(0, null);
         int k = a.lastIndexOf(null);
         //@ check !(k == 0);
+    }
+
+    public static void wrong_nulls_4() {
+        List<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
+        boolean b = a.add(null);
+        @Nullable Integer old = a.set(0, null);
+        int k = a.lastIndexOf(null);
         b = a.remove(null);
         //@ check !(b);
+    }
+
+    public static void wrong_nulls_5() {
+        List<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
+        boolean b = a.add(null);
+        @Nullable Integer old = a.set(0, null);
+        int k = a.lastIndexOf(null);
+        b = a.remove(null);
         //@ check !(a.size() == 0);
     }
 }

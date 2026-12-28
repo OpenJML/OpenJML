@@ -16,7 +16,8 @@ public class TestTimerTask {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         cancel();
-        wrong_cancel();
+        wrong_cancel_1();
+        wrong_cancel_2();
         System.out.println("DONE");
     }
 
@@ -31,14 +32,16 @@ public class TestTimerTask {
         long n = t.scheduledExecutionTime();
     }
 
-    public static void wrong_cancel() {
+    public static void wrong_cancel_1() {
         Task t = new Task();
-        TimerTask tt = t;
-        Runnable r = t;
         boolean b = t.cancel();
         //@ check b;
+    }
+
+    public static void wrong_cancel_2() {
+        Task t = new Task();
+        boolean b = t.cancel();
         boolean c = t.cancel();
         //@ check c;
-        long n = t.scheduledExecutionTime();
     }
 }

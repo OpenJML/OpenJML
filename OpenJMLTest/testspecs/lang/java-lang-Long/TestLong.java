@@ -4,13 +4,40 @@ public class TestLong {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         esc(10L, -42L);
-        wrong_esc(10L, -42L);
+        wrong_esc_1(10L, -42L);
+        wrong_esc_2(10L, -42L);
+        wrong_esc_3(10L, -42L);
+        wrong_esc_4(10L, -42L);
+        wrong_esc_5(10L, -42L);
+        wrong_esc_6(10L, -42L);
+        wrong_esc_7(10L, -42L);
+        wrong_esc_8(10L, -42L);
+        wrong_esc_9(10L, -42L);
         escCounts(0x1234_5678_9abc_def0L);
-        wrong_escCounts(0x1234_5678_9abc_def0L);
+        wrong_escCounts_1(0x1234_5678_9abc_def0L);
+        wrong_escCounts_2(0x1234_5678_9abc_def0L);
+        wrong_escCounts_3(0x1234_5678_9abc_def0L);
+        wrong_escCounts_4(0x1234_5678_9abc_def0L);
+        wrong_escCounts_5(0x1234_5678_9abc_def0L);
+        wrong_escCounts_6(0x1234_5678_9abc_def0L);
+        wrong_escCounts_7(0x1234_5678_9abc_def0L);
+        wrong_escCounts_8(0x1234_5678_9abc_def0L);
+        wrong_escCounts_9(0x1234_5678_9abc_def0L);
+        wrong_escCounts_10(0x1234_5678_9abc_def0L);
+        wrong_escCounts_11(0x1234_5678_9abc_def0L);
+        wrong_escCounts_12(0x1234_5678_9abc_def0L);
         escBits(0x1234_5678_9abc_def0L);
-        wrong_escBits(0x1234_5678_9abc_def0L);
+        wrong_escBits_1(0x1234_5678_9abc_def0L);
+        wrong_escBits_2(0x1234_5678_9abc_def0L);
+        wrong_escBits_3(0x1234_5678_9abc_def0L);
+        wrong_escBits_4(0x1234_5678_9abc_def0L);
+        wrong_escBits_5(0x1234_5678_9abc_def0L);
+        wrong_escBits_6(0x1234_5678_9abc_def0L);
+        wrong_escBits_7(0x1234_5678_9abc_def0L);
+        wrong_escBits_8(0x1234_5678_9abc_def0L);
         compare();
-        wrong_compare();
+        wrong_compare_1();
+        wrong_compare_2();
         System.out.println("DONE");
     }
 
@@ -63,48 +90,144 @@ public class TestLong {
     }
 
     @org.jmlspecs.annotation.CodeJavaMath
-    public static void wrong_esc(long x, long y) {
+    public static void wrong_esc_1(long x, long y) {
         //@ check !(Long.compare(x, y) == (x < y ? -1 : x == y ? 0 : 1));
+    }
+
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void wrong_esc_2(long x, long y) {
         //@ check !(Long.compareUnsigned(-1L, 1L) == 1);
+    }
+
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void wrong_esc_3(long x, long y) {
         //@ check !(Long.compareUnsigned(1L, -1L) == -1);
+    }
+
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void wrong_esc_4(long x, long y) {
         //@ check !(Long.compareUnsigned(x, x) == 0);
+    }
+
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void wrong_esc_5(long x, long y) {
         long s = x + y;
         //@ check !(Long.sum(x, y) == s);
+    }
+
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void wrong_esc_6(long x, long y) {
         //@ check !(Long.max(x, y) == (x > y ? x : y));
+    }
+
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void wrong_esc_7(long x, long y) {
         //@ check !(Long.min(x, y) == (x < y ? x : y));
+    }
+
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void wrong_esc_8(long x, long y) {
         //@ check !(Long.signum(x) == (x > 0 ? 1 : x == 0 ? 0 : -1));
+    }
+
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void wrong_esc_9(long x, long y) {
         //@ check Long.signum(Long.MIN_VALUE) != -1;
     }
 
-    public static void wrong_escCounts(long i) {
+    public static void wrong_escCounts_1(long i) {
         //@ check Long.bitCount(0L) != 0;
+    }
+
+    public static void wrong_escCounts_2(long i) {
         //@ check !(Long.bitCount(-1L) == 64);
+    }
+
+    public static void wrong_escCounts_3(long i) {
         //@ check !(0 <= Long.bitCount(i) <= 64);
+    }
+
+    public static void wrong_escCounts_4(long i) {
         //@ check Long.highestOneBit(0L) != 0L;
+    }
+
+    public static void wrong_escCounts_5(long i) {
         //@ check !(Long.highestOneBit(-5L) == Long.MIN_VALUE);
+    }
+
+    public static void wrong_escCounts_6(long i) {
         //@ check Long.highestOneBit(12L) != 8L;
+    }
+
+    public static void wrong_escCounts_7(long i) {
         //@ check Long.lowestOneBit(12L) != 4L;
+    }
+
+    public static void wrong_escCounts_8(long i) {
         //@ check Long.numberOfLeadingZeros(0L) != 64;
+    }
+
+    public static void wrong_escCounts_9(long i) {
         //@ check Long.numberOfLeadingZeros(1L) != 63;
+    }
+
+    public static void wrong_escCounts_10(long i) {
         //@ check !(Long.numberOfLeadingZeros(-1L) == 0);
+    }
+
+    public static void wrong_escCounts_11(long i) {
         //@ check Long.numberOfTrailingZeros(0L) != 64;
+    }
+
+    public static void wrong_escCounts_12(long i) {
         //@ check Long.numberOfTrailingZeros(8L) != 3;
     }
 
     @org.jmlspecs.annotation.CodeJavaMath
-    public static void wrong_escBits(long i) {
+    public static void wrong_escBits_1(long i) {
         //@ check Long.hashCode(5L) != 5;
+    }
+
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void wrong_escBits_2(long i) {
         //@ check !(Long.hashCode(-1L) == 0);
+    }
+
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void wrong_escBits_3(long i) {
         //@ check !(Long.hashCode(1L << 32) == 1);
+    }
+
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void wrong_escBits_4(long i) {
         //@ check !(Long.rotateLeft(i, 64) == i);
+    }
+
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void wrong_escBits_5(long i) {
         //@ check !(Long.rotateRight(1L, 1) == Long.MIN_VALUE);
+    }
+
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void wrong_escBits_6(long i) {
         //@ check !(Long.rotateRight(Long.rotateLeft(i, 9), 9) == i);
+    }
+
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void wrong_escBits_7(long i) {
         //@ check Long.reverseBytes(0x0102_0304_0506_0708L) != 0x0807_0605_0403_0201L;
+    }
+
+    @org.jmlspecs.annotation.CodeJavaMath
+    public static void wrong_escBits_8(long i) {
         //@ check Long.reverse(1L) != Long.MIN_VALUE;
     }
 
-    public static void wrong_compare() {
+    public static void wrong_compare_1() {
         //@ check !(Long.compare(3L, 5L) == -1 && Long.compare(5L, 5L) == 0 && Long.compare(5L, 3L) == 1);
+    }
+
+    public static void wrong_compare_2() {
         //@ check !(Long.compare(Long.MIN_VALUE, Long.MAX_VALUE) == -1 && Long.compare(-1L, Long.MIN_VALUE) == 1);
     }
 }

@@ -8,7 +8,10 @@ public class TestCollection {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         nulls();
-        wrong_nulls();
+        wrong_nulls_1();
+        wrong_nulls_2();
+        wrong_nulls_3();
+        wrong_nulls_4();
     }
 
     public static void nulls() {
@@ -22,14 +25,32 @@ public class TestCollection {
         //@ check a.size() == 0;
     }
 
-    public static void wrong_nulls() {
+    public static void wrong_nulls_1() {
         Collection<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
         boolean b = a.add(null);
         //@ check !(b);
+    }
+
+    public static void wrong_nulls_2() {
+        Collection<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
+        boolean b = a.add(null);
         b = a.contains(null);
         //@ check !(b);
+    }
+
+    public static void wrong_nulls_3() {
+        Collection<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
+        boolean b = a.add(null);
+        b = a.contains(null);
         b = a.remove(null);
         //@ check !(b);
+    }
+
+    public static void wrong_nulls_4() {
+        Collection<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
+        boolean b = a.add(null);
+        b = a.contains(null);
+        b = a.remove(null);
         //@ check !(a.size() == 0);
     }
 }

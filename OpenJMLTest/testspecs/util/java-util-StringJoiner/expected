@@ -8,33 +8,45 @@ Completed proof of TestStringJoiner.adding() with prover !!!! - no warnings
 Starting proof of TestStringJoiner.nulls() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestStringJoiner.nulls() with prover !!!! - no warnings
-Starting proof of TestStringJoiner.wrong_empty() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringJoiner/TestStringJoiner.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+Starting proof of TestStringJoiner.wrong_empty_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringJoiner/TestStringJoiner.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_1
         //@ check j.length() != 2;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringJoiner/TestStringJoiner.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+Completed proof of TestStringJoiner.wrong_empty_1() with prover !!!! - with warnings
+Starting proof of TestStringJoiner.wrong_empty_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringJoiner/TestStringJoiner.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_2
         //@ check !(s.equals("[]"));
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringJoiner/TestStringJoiner.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+Completed proof of TestStringJoiner.wrong_empty_2() with prover !!!! - with warnings
+Starting proof of TestStringJoiner.wrong_empty_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringJoiner/TestStringJoiner.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_3
         //@ check k != j;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringJoiner/TestStringJoiner.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+Completed proof of TestStringJoiner.wrong_empty_3() with prover !!!! - with warnings
+Starting proof of TestStringJoiner.wrong_empty_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringJoiner/TestStringJoiner.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_4
         //@ check j.length() != 5;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringJoiner/TestStringJoiner.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+Completed proof of TestStringJoiner.wrong_empty_4() with prover !!!! - with warnings
+Starting proof of TestStringJoiner.wrong_empty_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringJoiner/TestStringJoiner.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_5
         //@ check !(t.equals("EMPTY"));
             ^
-Completed proof of TestStringJoiner.wrong_empty() with prover !!!! - with warnings
-Starting proof of TestStringJoiner.wrong_adding() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringJoiner/TestStringJoiner.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_adding
+Completed proof of TestStringJoiner.wrong_empty_5() with prover !!!! - with warnings
+Starting proof of TestStringJoiner.wrong_adding_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringJoiner/TestStringJoiner.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_adding_1
         //@ check k != j;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringJoiner/TestStringJoiner.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_adding
-        //@ check !(j.length() >= 0);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringJoiner/TestStringJoiner.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_adding
+Completed proof of TestStringJoiner.wrong_adding_1() with prover !!!! - with warnings
+Starting proof of TestStringJoiner.wrong_adding_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringJoiner/TestStringJoiner.java:113: verify: The prover cannot establish an assertion (Assert) in method wrong_adding_2
         //@ check m != j;
             ^
-Completed proof of TestStringJoiner.wrong_adding() with prover !!!! - with warnings
+Completed proof of TestStringJoiner.wrong_adding_2() with prover !!!! - with warnings
+Starting proof of TestStringJoiner.wrong_adding_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-StringJoiner/TestStringJoiner.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_adding_3
+        //@ check !(j.length() >= 0);
+            ^
+Completed proof of TestStringJoiner.wrong_adding_3() with prover !!!! - with warnings
 Completed proving methods in TestStringJoiner
 8 verification failures

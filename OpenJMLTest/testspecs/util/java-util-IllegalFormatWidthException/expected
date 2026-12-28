@@ -2,19 +2,25 @@ Proving methods in TestIllegalFormatWidthException
 Starting proof of TestIllegalFormatWidthException.construct_int() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestIllegalFormatWidthException.construct_int() with prover !!!! - no warnings
-Starting proof of TestIllegalFormatWidthException.wrong_construct_int() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatWidthException/TestIllegalFormatWidthException.java:27: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
+Starting proof of TestIllegalFormatWidthException.wrong_construct_int_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatWidthException/TestIllegalFormatWidthException.java:29: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int_1
         //@ check !(e0.getWidth() == -3);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatWidthException/TestIllegalFormatWidthException.java:29: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
+Completed proof of TestIllegalFormatWidthException.wrong_construct_int_1() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatWidthException.wrong_construct_int_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatWidthException/TestIllegalFormatWidthException.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int_2
+        //@ check msg2 == null;
+            ^
+Completed proof of TestIllegalFormatWidthException.wrong_construct_int_2() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatWidthException.wrong_construct_int_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatWidthException/TestIllegalFormatWidthException.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int_3
         //@ check e0.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatWidthException/TestIllegalFormatWidthException.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
-        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 == null;
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatWidthException/TestIllegalFormatWidthException.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
+Completed proof of TestIllegalFormatWidthException.wrong_construct_int_3() with prover !!!! - with warnings
+Starting proof of TestIllegalFormatWidthException.wrong_construct_int_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-IllegalFormatWidthException/TestIllegalFormatWidthException.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int_4
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-Completed proof of TestIllegalFormatWidthException.wrong_construct_int() with prover !!!! - with warnings
+Completed proof of TestIllegalFormatWidthException.wrong_construct_int_4() with prover !!!! - with warnings
 Completed proving methods in TestIllegalFormatWidthException
 4 verification failures
