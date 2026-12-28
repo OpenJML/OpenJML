@@ -43,7 +43,7 @@ public class TestJava {
         }
     }
 
-    //@ requires l != other && other.size() == 1;
+    //@ requires l != other && l.viewed == null && other.size() == 1;
     //@ assignable l.values;
     public static void otherList(List<Integer> l, List<Integer> other) {
         Iterator<Integer> it = l.iterator();
@@ -51,6 +51,17 @@ public class TestJava {
             it.next();
             it.remove();
             //@ check other.size() == 1; // OK: only l changes
+        }
+    }
+
+    //@ requires l != other && other.size() == 1;
+    //@ assignable l.values;
+    public static void otherListView(List<Integer> l, List<Integer> other) {
+        Iterator<Integer> it = l.iterator();
+        if (it.hasNext()) {
+            it.next();
+            it.remove();
+            //@ check other.size() == 1; // ERROR: l may be a view of other
         }
     }
 
