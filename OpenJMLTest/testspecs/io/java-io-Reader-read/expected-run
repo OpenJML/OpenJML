@@ -1,0 +1,13 @@
+OUT:
+testspecs/io/java-io-Reader-read/TestReaderRead.java:57: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/io/java-io-Reader-read/TestReaderRead.java:68: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/io/java-io-Reader-read/TestReaderRead.java:79: verify: JML assertion is false
+        //@ check !threw;
+            ^
+DONE
+
+ERR:

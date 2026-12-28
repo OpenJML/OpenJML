@@ -1,0 +1,175 @@
+Proving methods in TestFileReader
+Starting proof of TestFileReader.open(java.io.File) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileReader.open(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_open(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:17: verify: The prover cannot establish an assertion (Assert) in method wrong_open
+        //-RAC@ check !s.isOpen;
+                ^
+Completed proof of TestFileReader.wrong_open(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_read(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_read(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_read(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_read
+        //@ check !thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_read(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_readArray(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_readArray(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_readArray(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readArray
+        //@ check !thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_readArray(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_readRange(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_readRange(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_readRange(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readRange
+        //@ check !thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_readRange(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_readBuffer(java.io.File,java.nio.CharBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_readBuffer(java.io.File,java.nio.CharBuffer) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_readBuffer(java.io.File,java.nio.CharBuffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readBuffer
+        //@ check !thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_readBuffer(java.io.File,java.nio.CharBuffer) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_skip(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_skip(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_skip(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_skip
+        //@ check !thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_skip(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_ready(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_ready(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_ready(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_ready
+        //@ check !thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_ready(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_mark(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_mark(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_mark(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:136: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_mark
+        //@ check !thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_mark(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_reset(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_reset(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_reset(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_reset
+        //@ check !thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_reset(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_transferTo(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_transferTo(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_transferTo(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:170: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_transferTo
+        //@ check !thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_transferTo(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_readEmptyArray(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_readEmptyArray(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_readEmptyArray_throws(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:186: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readEmptyArray_throws
+        //@ check thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_readEmptyArray_throws(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.wrong_closed_readEmptyArray_works(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readEmptyArray_works
+        //@ check !thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_readEmptyArray_works(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_readEmptyRange(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_readEmptyRange(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_readEmptyRange_throws(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:210: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readEmptyRange_throws
+        //@ check thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_readEmptyRange_throws(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.wrong_closed_readEmptyRange_works(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:218: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readEmptyRange_works
+        //@ check !thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_readEmptyRange_works(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_skip0(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_skip0(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_skip0_throws(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:234: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_skip0_throws
+        //@ check thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_skip0_throws(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.wrong_closed_skip0_works(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:242: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_skip0_works
+        //@ check !thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_skip0_works(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_skipNegative(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_skipNegative(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_skipNegative_throws(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:258: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_skipNegative_throws
+        //@ check thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_skipNegative_throws(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.wrong_closed_skipNegative_works(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:266: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_skipNegative_works
+        //@ check !thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_skipNegative_works(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_readBadRange(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_readBadRange(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_readBadRange(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:283: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readBadRange
+        //@ check !thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_readBadRange(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_close(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_close(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_close(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:300: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_close
+        //@ check thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_close(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_markNegative(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_markNegative(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_markNegative(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:317: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_markNegative
+        //@ check !thrown;
+            ^
+Completed proof of TestFileReader.wrong_closed_markNegative(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_markSupported(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_markSupported(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_markSupported(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:332: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_markSupported
+        //@ check !(!r);
+            ^
+Completed proof of TestFileReader.wrong_closed_markSupported(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFileReader.closed_getEncoding(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileReader.closed_getEncoding(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFileReader.wrong_closed_getEncoding(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FileReader/TestFileReader.java:347: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_getEncoding
+        //@ check !(r == null);
+            ^
+Completed proof of TestFileReader.wrong_closed_getEncoding(java.io.File) with prover !!!! - with warnings
+Completed proving methods in TestFileReader
+23 verification failures

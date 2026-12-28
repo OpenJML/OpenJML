@@ -1,0 +1,59 @@
+OUT:
+65
+testspecs/io/java-io-FileReader/TestFileReader.java:34: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileReader/TestFileReader.java:51: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileReader/TestFileReader.java:68: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileReader/TestFileReader.java:85: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileReader/TestFileReader.java:102: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileReader/TestFileReader.java:119: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileReader/TestFileReader.java:136: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileReader/TestFileReader.java:153: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileReader/TestFileReader.java:170: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileReader/TestFileReader.java:194: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileReader/TestFileReader.java:218: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileReader/TestFileReader.java:234: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FileReader/TestFileReader.java:266: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileReader/TestFileReader.java:283: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileReader/TestFileReader.java:300: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FileReader/TestFileReader.java:317: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileReader/TestFileReader.java:332: verify: JML assertion is false
+        //@ check !(!r);
+            ^
+testspecs/io/java-io-FileReader/TestFileReader.java:347: verify: JML assertion is false
+        //@ check !(r == null);
+            ^
+END
+
+ERR:

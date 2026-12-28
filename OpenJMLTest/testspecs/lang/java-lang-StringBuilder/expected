@@ -1,0 +1,165 @@
+Proving methods in TestStringBuilder
+Starting proof of TestStringBuilder.constructors() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.constructors() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.negativeSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.negativeSize() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendString() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendNullString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendNullString() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendNullStringBuffer() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendNullStringBuffer() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendNullSequence() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendNullSequence() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendNullObject() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendNullObject() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendSelf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendSelf() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendSequenceRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendSequenceRange() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendNullSequenceRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendNullSequenceRange() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendSequenceBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendSequenceBadRange() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendArray() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendNullArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendNullArray() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendArrayRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendArrayRange() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendArrayBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendArrayBadRange() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendNullArrayRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendNullArrayRange() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendChar() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendChar() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendPrimitives() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendPrimitives() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendCodePoint() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendCodePoint() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.appendBadCodePoint() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.appendBadCodePoint() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.ensureCapacity() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.ensureCapacity() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.reverse() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.reverse() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.reverseFirst() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.reverseFirst() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.reverseLast() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.reverseLast() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.reversePairHigh() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.reversePairHigh() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.reversePairLow() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.reversePairLow() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.reverseUnpaired() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.reverseUnpaired() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.edits() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.edits() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.tostring() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBuilder.tostring() with prover !!!! - no warnings
+Starting proof of TestStringBuilder.wrong_append() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder/TestStringBuilder.java:246: verify: The prover cannot establish an assertion (Assert) in method wrong_append
+        //@ check sb.length() == 2;
+            ^
+Completed proof of TestStringBuilder.wrong_append() with prover !!!! - with warnings
+Starting proof of TestStringBuilder.wrong_appendNullString() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder/TestStringBuilder.java:252: verify: The prover cannot establish an assertion (Assert) in method wrong_appendNullString
+        //@ check sb.length() == 2;
+            ^
+Completed proof of TestStringBuilder.wrong_appendNullString() with prover !!!! - with warnings
+Starting proof of TestStringBuilder.wrong_appendSelf() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder/TestStringBuilder.java:258: verify: The prover cannot establish an assertion (Assert) in method wrong_appendSelf
+        //@ check sb.length() == 5;
+            ^
+Completed proof of TestStringBuilder.wrong_appendSelf() with prover !!!! - with warnings
+Starting proof of TestStringBuilder.wrong_appendSequenceRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder/TestStringBuilder.java:264: verify: The prover cannot establish an assertion (Assert) in method wrong_appendSequenceRange
+        //@ check sb.length() == 6;
+            ^
+Completed proof of TestStringBuilder.wrong_appendSequenceRange() with prover !!!! - with warnings
+Starting proof of TestStringBuilder.wrong_appendArray() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder/TestStringBuilder.java:270: verify: The prover cannot establish an assertion (Assert) in method wrong_appendArray
+        //@ check sb.length() == 4;
+            ^
+Completed proof of TestStringBuilder.wrong_appendArray() with prover !!!! - with warnings
+Starting proof of TestStringBuilder.wrong_appendArrayRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder/TestStringBuilder.java:276: verify: The prover cannot establish an assertion (Assert) in method wrong_appendArrayRange
+        //@ check sb.length() == 5;
+            ^
+Completed proof of TestStringBuilder.wrong_appendArrayRange() with prover !!!! - with warnings
+Starting proof of TestStringBuilder.wrong_appendCodePoint() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder/TestStringBuilder.java:282: verify: The prover cannot establish an assertion (Assert) in method wrong_appendCodePoint
+        //@ check sb.length() == 3;
+            ^
+Completed proof of TestStringBuilder.wrong_appendCodePoint() with prover !!!! - with warnings
+Starting proof of TestStringBuilder.wrong_reverse() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder/TestStringBuilder.java:288: verify: The prover cannot establish an assertion (Assert) in method wrong_reverse
+        //@ check sb.charAt(0) == 'a';
+            ^
+Completed proof of TestStringBuilder.wrong_reverse() with prover !!!! - with warnings
+Starting proof of TestStringBuilder.wrong_ensureCapacity() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder/TestStringBuilder.java:294: verify: The prover cannot establish an assertion (Assert) in method wrong_ensureCapacity
+        //@ check sb.capacity() == 18;
+            ^
+Completed proof of TestStringBuilder.wrong_ensureCapacity() with prover !!!! - with warnings
+Starting proof of TestStringBuilder.wrong_appendCapacity() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder/TestStringBuilder.java:300: verify: The prover cannot establish an assertion (Assert) in method wrong_appendCapacity
+        //@ check sb.capacity() == 18;
+            ^
+Completed proof of TestStringBuilder.wrong_appendCapacity() with prover !!!! - with warnings
+Starting proof of TestStringBuilder.wrong_appendSequenceBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder/TestStringBuilder.java:307: verify: The prover cannot establish an assertion (Assert) in method wrong_appendSequenceBadRange
+        //@ check !threw;
+            ^
+Completed proof of TestStringBuilder.wrong_appendSequenceBadRange() with prover !!!! - with warnings
+Starting proof of TestStringBuilder.wrong_appendNullArray() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder/TestStringBuilder.java:314: verify: The prover cannot establish an assertion (Assert) in method wrong_appendNullArray
+        //@ check !threw;
+            ^
+Completed proof of TestStringBuilder.wrong_appendNullArray() with prover !!!! - with warnings
+Starting proof of TestStringBuilder.wrong_appendArrayBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder/TestStringBuilder.java:321: verify: The prover cannot establish an assertion (Assert) in method wrong_appendArrayBadRange
+        //@ check !threw;
+            ^
+Completed proof of TestStringBuilder.wrong_appendArrayBadRange() with prover !!!! - with warnings
+Starting proof of TestStringBuilder.wrong_appendBadCodePoint() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder/TestStringBuilder.java:328: verify: The prover cannot establish an assertion (Assert) in method wrong_appendBadCodePoint
+        //@ check !threw;
+            ^
+Completed proof of TestStringBuilder.wrong_appendBadCodePoint() with prover !!!! - with warnings
+Starting proof of TestStringBuilder.wrong_negativeSize() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuilder/TestStringBuilder.java:334: verify: The prover cannot establish an assertion (Assert) in method wrong_negativeSize
+        //@ check !threw;
+            ^
+Completed proof of TestStringBuilder.wrong_negativeSize() with prover !!!! - with warnings
+Completed proving methods in TestStringBuilder
+15 verification failures

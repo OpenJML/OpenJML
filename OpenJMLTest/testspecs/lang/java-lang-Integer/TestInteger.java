@@ -65,6 +65,12 @@ public class TestInteger {
         compare();
         wrong_compare_1();
         wrong_compare_2();
+        toHexNegative();
+        toOctalNegative();
+        toBinaryNegative();
+        wrong_toHexNegative();
+        wrong_toOctalNegative();
+        wrong_toBinaryNegative();
     }
 
     @org.jmlspecs.annotation.CodeJavaMath
@@ -544,5 +550,36 @@ public class TestInteger {
 
     public static void wrong_compare_2() {
         //@ check !(Long.compare(-1L, Long.MIN_VALUE) == 1 && Long.compare(0L, 0L) == 0);
+    }
+
+    // A negative argument is written as an unsigned number (#1359)
+    public static void toHexNegative() {
+        String s = Integer.toHexString(-1);
+        //-RAC@ check Long.parseLong(s, 16) == 0xffff_ffffL;
+    }
+
+    public static void toOctalNegative() {
+        String s = Integer.toOctalString(-1);
+        //-RAC@ check Long.parseLong(s, 8) == 0xffff_ffffL;
+    }
+
+    public static void toBinaryNegative() {
+        String s = Integer.toBinaryString(-1);
+        //-RAC@ check Long.parseLong(s, 2) == 0xffff_ffffL;
+    }
+
+    public static void wrong_toHexNegative() {
+        String s = Integer.toHexString(-1);
+        //-RAC@ check Long.parseLong(s, 16) == -1;
+    }
+
+    public static void wrong_toOctalNegative() {
+        String s = Integer.toOctalString(-1);
+        //-RAC@ check Long.parseLong(s, 8) == -1;
+    }
+
+    public static void wrong_toBinaryNegative() {
+        String s = Integer.toBinaryString(-1);
+        //-RAC@ check Long.parseLong(s, 2) == -1;
     }
 }
