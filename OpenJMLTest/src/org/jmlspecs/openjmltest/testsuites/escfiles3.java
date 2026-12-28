@@ -1135,4 +1135,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1349closed() {
         helpEscSimple();
     }
+
+    // printf and String.format throw unless String.validFormat(format) (#1349)
+    @Test
+    public void gitbug1349format() {
+        helpEscSimple();
+    }
 }
