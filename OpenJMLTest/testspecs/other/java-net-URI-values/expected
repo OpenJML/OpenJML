@@ -1,0 +1,43 @@
+Proving methods in TestURIValues
+Starting proof of TestURIValues.string() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIValues.string() with prover !!!! - no warnings
+Starting proof of TestURIValues.schemeSpecificPart() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIValues.schemeSpecificPart() with prover !!!! - no warnings
+Starting proof of TestURIValues.create_throws() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIValues.create_throws() with prover !!!! - no warnings
+Starting proof of TestURIValues.equality() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIValues.equality() with prover !!!! - no warnings
+Starting proof of TestURIValues.compareTo_null() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIValues.compareTo_null() with prover !!!! - no warnings
+Starting proof of TestURIValues.wrong_string() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI-values/TestURIValues.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_string
+        //@ check s.equals("b");
+            ^
+Completed proof of TestURIValues.wrong_string() with prover !!!! - with warnings
+Starting proof of TestURIValues.wrong_create_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI-values/TestURIValues.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_create_throws
+        //@ check !threw;
+            ^
+Completed proof of TestURIValues.wrong_create_throws() with prover !!!! - with warnings
+Starting proof of TestURIValues.wrong_equals() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI-values/TestURIValues.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_equals
+        //@ check u.equals(v);
+            ^
+Completed proof of TestURIValues.wrong_equals() with prover !!!! - with warnings
+Starting proof of TestURIValues.wrong_equals_sameComponents() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI-values/TestURIValues.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_equals_sameComponents
+        //@ check u.equals(v) & h != null ==> h.equals(v.getHost());
+            ^
+Completed proof of TestURIValues.wrong_equals_sameComponents() with prover !!!! - with warnings
+Starting proof of TestURIValues.wrong_compareTo() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI-values/TestURIValues.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_compareTo
+        //@ check u.compareTo(v) == 0;
+            ^
+Completed proof of TestURIValues.wrong_compareTo() with prover !!!! - with warnings
+Completed proving methods in TestURIValues
+5 verification failures
