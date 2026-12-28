@@ -10416,6 +10416,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							if (target == null) target = r;
 							isNull = treeutils.makeOrSimp(link.pos, treeutils.makeEqNull(link.pos, r), isNull);
 						}
+						// Without its type, the linked object might be any object, such as a String (gitbug1352_links)
+						addAssume(link, Label.IMPLICIT_ASSUME, treeutils.makeOrSimp(link.pos, isNull,
+								treeutils.makeDynamicTypeInEquality(link, target, link.receiver.type)));
 						JCIdent obj = newTemp(link, link.receiver.type);
 						// (a different field of a null link is a field of no object)
 						JCExpression cond = treeutils.makeConditional(link.pos, isNull, link.field == link.linkGroup ? root : treeutils.nullLit, target);

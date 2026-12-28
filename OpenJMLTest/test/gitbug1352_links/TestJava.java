@@ -83,4 +83,11 @@ public class TestJava {
   static void three(List<Integer> l) { l.subList(0,2).subList(0,2).subList(0,1).clear();
     //@ check l.size() == 2; // ERROR
   }
+
+    // ---- elements: the change does not reach a String, though the set may be a view of a view
+  static void equalElement(Set<String> s, String a, String b) {
+    //@ assume a.equals(b);
+    s.add(a);
+    //@ check s.contains(b); // OK
+  }
 }
