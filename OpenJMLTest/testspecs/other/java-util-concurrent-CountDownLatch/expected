@@ -1,0 +1,19 @@
+Proving methods in TestCountDownLatch
+Starting proof of TestCountDownLatch.count() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCountDownLatch.count() with prover !!!! - no warnings
+Starting proof of TestCountDownLatch.awaitZero() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCountDownLatch.awaitZero() with prover !!!! - no warnings
+Starting proof of TestCountDownLatch.wrong_count() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_count
+        //@ check n == 1;
+            ^
+Completed proof of TestCountDownLatch.wrong_count() with prover !!!! - with warnings
+Starting proof of TestCountDownLatch.wrong_await() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_await
+        //@ check !threw;
+            ^
+Completed proof of TestCountDownLatch.wrong_await() with prover !!!! - with warnings
+Completed proving methods in TestCountDownLatch
+2 verification failures
