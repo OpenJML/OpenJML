@@ -1,0 +1,37 @@
+OUT:
+testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:68: verify: JML assertion is false
+        //@ check r.scale() != 2;
+            ^
+testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:76: verify: JML assertion is false
+        //@ check u.intValue() != 175;
+            ^
+testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:86: verify: JML assertion is false
+        //@ check !(r.scale() == 2 && u.intValue() == 75);
+            ^
+testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:98: verify: JML assertion is false
+        //@ check !(r.scale() == 3 && u.intValue() == 625);
+            ^
+testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:111: verify: JML assertion is false
+        //@ check !(r.signum() == -1 && r.scale() == 1);
+            ^
+testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:125: verify: JML assertion is false
+        //@ check !r2.equals(b);
+            ^
+testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:141: verify: JML assertion is false
+        //@ check !(r.scale() == 2 && u.intValue() == 25);
+            ^
+testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:158: verify: JML assertion is false
+        //@ check r != b;
+            ^
+testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:166: verify: JML assertion is false
+        //@ check !(q.scale() == 0 && u.intValue() == 3);
+            ^
+testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:176: verify: JML assertion is false
+        //@ check !(r.scale() == 0 && u.intValue() == 1);
+            ^
+testspecs/bigdecimal/java-math-BigDecimal-arithmetic/TestBigDecimalArithmetic.java:187: verify: JML assertion is false
+        //@ check x.scale() != 1;
+            ^
+DONE
+
+ERR:

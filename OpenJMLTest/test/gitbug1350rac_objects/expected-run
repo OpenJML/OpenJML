@@ -1,0 +1,18 @@
+OUT:
+[a, b, c]
+[c, b, a]
+[a, b, c]
+[c, b, a]
+[a, b, c]
+The next precondition is false
+test/gitbug1350rac_objects/A.java:23: verify: JML precondition is false
+        isString(1);
+                ^
+test/gitbug1350rac_objects/A.java:6: verify: Associated declaration: test/gitbug1350rac_objects/A.java:23:
+    public static <T> void isString(T t) {
+                           ^
+test/gitbug1350rac_objects/A.java:5: verify: JML precondition is false
+    //@ requires \typeof(t) == \type(String);
+        ^
+
+ERR:

@@ -1159,4 +1159,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1352_views() {
         helpEscSimple();
     }
+
+    // Library specs of Arrays.sort, binarySearch, fill and copyOfRange agree with Java (#1350)
+    @Test
+    public void gitbug1350() {
+        helpEscSimple();
+    }
 }
