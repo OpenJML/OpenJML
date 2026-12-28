@@ -1,0 +1,58 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.range() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.range() with prover !!!! - no warnings
+Starting proof of TestJava.rangeClosed() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.rangeClosed() with prover !!!! - no warnings
+Starting proof of TestJava.copySignNaN() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.copySignNaN() with prover !!!! - no warnings
+Starting proof of TestJava.copySignOfNaN() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.copySignOfNaN() with prover !!!! - no warnings
+Starting proof of TestJava.toStringNull() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.toStringNull() with prover !!!! - no warnings
+Starting proof of TestJava.sortNull() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.sortNull() with prover !!!! - no warnings
+Starting proof of TestJava.frequencyNull() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.frequencyNull() with prover !!!! - no warnings
+Starting proof of TestJava.treeSetNull() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.treeSetNull() with prover !!!! - no warnings
+Starting proof of TestJava.control() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.control() with prover !!!! - no warnings
+Starting proof of TestJava.hashCodeNull() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.hashCodeNull() with prover !!!! - no warnings
+Starting proof of TestJava.deepToStringNull() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.deepToStringNull() with prover !!!! - no warnings
+Starting proof of TestJava.collectionsSortNull() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.collectionsSortNull() with prover !!!! - no warnings
+Starting proof of TestJava.treeMapNull() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.treeMapNull() with prover !!!! - no warnings
+Completed proving methods in TestJava

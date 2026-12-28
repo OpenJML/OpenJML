@@ -40,7 +40,6 @@
 <T>reverseOrder()
 <T>reverseOrder(java.util.Comparator<T>)
 <T>singleton(T)
-<T>sort(java.util.List<T>,java.util.Comparator<? super T>)
 <T>synchronizedCollection(java.util.Collection<T>)
 <T>synchronizedList(java.util.List<T>)
 <T>synchronizedNavigableSet(java.util.NavigableSet<T>)
@@ -56,7 +55,6 @@ EMPTY_LIST
 EMPTY_MAP
 EMPTY_SET
 disjoint(java.util.Collection<?>,java.util.Collection<?>)
-frequency(java.util.Collection<?>,java.lang.Object)
 indexOfSubList(java.util.List<?>,java.util.List<?>)
 lastIndexOfSubList(java.util.List<?>,java.util.List<?>)
 reverse(java.util.List<?>)

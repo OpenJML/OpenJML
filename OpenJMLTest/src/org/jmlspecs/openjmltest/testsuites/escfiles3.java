@@ -1183,4 +1183,28 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1350() {
         helpEscSimple();
     }
+
+    // Library specs' preconditions allow calls that are legal in Java (#1360)
+    @Test
+    public void gitbug1360() {
+        helpEscSimple();
+    }
+
+    // The spec of Math.cbrt covers all values (#1360). z3 takes minutes.
+    @Test
+    public void gitbug1360_cbrt() {
+        helpEscSimple("--prover=cvc5-1.3.2");
+    }
+
+    // The sign of Math.copySign's result for a NaN sign argument is unspecified (#1360)
+    @Test
+    public void gitbug1360_copySign() {
+        helpEscSimple();
+    }
+
+    // The same, in the --fpreal model (#1360)
+    @Test
+    public void gitbug1360_copySignReal() {
+        helpEscFile("test/gitbug1360_copySign", "test/gitbug1360_copySignReal", "--code-math=safe", "--fpreal");
+    }
 }

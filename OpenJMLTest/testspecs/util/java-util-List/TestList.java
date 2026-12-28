@@ -13,6 +13,8 @@ public class TestList {
         wrong_nulls_3();
         wrong_nulls_4();
         wrong_nulls_5();
+        sortNull();
+        wrong_sortNull();
     }
 
     public static void nulls() {
@@ -65,5 +67,19 @@ public class TestList {
         int k = a.lastIndexOf(null);
         b = a.remove(null);
         //@ check !(a.size() == 0);
+    }
+
+    public static void sortNull() {
+        List<String> a = new ArrayList<String>();
+        a.add("b");
+        a.sort(null);
+        //@ check a.size() == 1;
+    }
+
+    public static void wrong_sortNull() {
+        List<String> a = new ArrayList<String>();
+        a.add("b");
+        a.sort(null);
+        //@ check a.size() == 0;
     }
 }

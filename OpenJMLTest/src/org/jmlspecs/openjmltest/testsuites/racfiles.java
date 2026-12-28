@@ -1000,4 +1000,10 @@ public class racfiles extends RacBase {
     public void racOldFalsePrecondition() {
         helpRac("test/racOldFalsePrecondition/TestJava.java", "test/racOldFalsePrecondition", "TestJava");
     }
+
+    // Library specs' preconditions allow calls that are legal in Java (#1360)
+    @Test
+    public void gitbug1360_rac() {
+        helpRac("test/gitbug1360_rac/A.java", "test/gitbug1360_rac", "A");
+    }
 }
