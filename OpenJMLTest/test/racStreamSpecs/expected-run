@@ -1,0 +1,16 @@
+OUT:
+2
+1 2
+0 a z
+true false true
+a
+b
+c
+d
+threw
+[a, b]
+a false true
+1
+END
+
+ERR:

@@ -1006,4 +1006,10 @@ public class racfiles extends RacBase {
     public void racOldFalsePrecondition() {
         helpRac("test/racOldFalsePrecondition/TestJava.java", "test/racOldFalsePrecondition", "TestJava");
     }
+
+    // Stream programs compile and run with no warnings: specs that use model fields are not for RAC
+    @Test
+    public void racStreamSpecs() {
+        helpRac("test/racStreamSpecs/A.java", "test/racStreamSpecs", "A");
+    }
 }
