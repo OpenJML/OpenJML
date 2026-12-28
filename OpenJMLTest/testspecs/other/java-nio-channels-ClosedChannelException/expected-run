@@ -1,11 +1,11 @@
 OUT:
-testspecs/other/java-nio-channels-ClosedChannelException/TestClosedChannelException.java:26: verify: JML assertion is false
-        /*@ nullable */ String msg2 = e0.getMessage(); //@ check msg2 != null;
-                                                           ^
-testspecs/other/java-nio-channels-ClosedChannelException/TestClosedChannelException.java:27: verify: JML assertion is false
+testspecs/other/java-nio-channels-ClosedChannelException/TestClosedChannelException.java:28: verify: JML assertion is false
+        //@ check msg2 != null;
+            ^
+testspecs/other/java-nio-channels-ClosedChannelException/TestClosedChannelException.java:33: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^
-testspecs/other/java-nio-channels-ClosedChannelException/TestClosedChannelException.java:30: verify: JML assertion is false
+testspecs/other/java-nio-channels-ClosedChannelException/TestClosedChannelException.java:41: verify: JML assertion is false
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 DONE

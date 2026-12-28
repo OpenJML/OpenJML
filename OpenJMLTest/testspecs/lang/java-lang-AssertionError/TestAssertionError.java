@@ -11,15 +11,44 @@ public class TestAssertionError {
         construct_double();
         construct_String_Throwable();
         construct_Object();
-        wrong_construct_noargs();
-        wrong_construct_boolean();
-        wrong_construct_char();
-        wrong_construct_int();
-        wrong_construct_long();
-        wrong_construct_float();
-        wrong_construct_double();
-        wrong_construct_String_Throwable();
-        wrong_construct_Object();
+        wrong_construct_noargs_1();
+        wrong_construct_noargs_2();
+        wrong_construct_noargs_3();
+        wrong_construct_boolean_1();
+        wrong_construct_boolean_2();
+        wrong_construct_boolean_3();
+        wrong_construct_char_1();
+        wrong_construct_char_2();
+        wrong_construct_char_3();
+        wrong_construct_int_1();
+        wrong_construct_int_2();
+        wrong_construct_int_3();
+        wrong_construct_long_1();
+        wrong_construct_long_2();
+        wrong_construct_long_3();
+        wrong_construct_float_1();
+        wrong_construct_float_2();
+        wrong_construct_float_3();
+        wrong_construct_double_1();
+        wrong_construct_double_2();
+        wrong_construct_double_3();
+        wrong_construct_String_Throwable_1();
+        wrong_construct_String_Throwable_2();
+        wrong_construct_String_Throwable_3();
+        wrong_construct_String_Throwable_4();
+        wrong_construct_String_Throwable_5();
+        wrong_construct_String_Throwable_6();
+        wrong_construct_String_Throwable_7();
+        wrong_construct_Object_1();
+        wrong_construct_Object_2();
+        wrong_construct_Object_3();
+        wrong_construct_Object_4();
+        wrong_construct_Object_5();
+        wrong_construct_Object_6();
+        wrong_construct_Object_7();
+        wrong_construct_Object_8();
+        wrong_construct_Object_9();
+        wrong_construct_Object_10();
         System.out.println("DONE");
     }
 
@@ -134,114 +163,306 @@ public class TestAssertionError {
         //@ check e3.getCause() == null;
     }
 
-    public static void wrong_construct_noargs() {
+    public static void wrong_construct_noargs_1() {
+        AssertionError e0 = new AssertionError();
+        /*@ nullable */ String msg15 = e0.getMessage();
+        //@ check msg15 != null;
+    }
+
+    public static void wrong_construct_noargs_2() {
+        AssertionError e0 = new AssertionError();
+        //@ check e0.getCause() != null;
+    }
+
+    public static void wrong_construct_noargs_3() {
         Throwable c2 = new RuntimeException();
         AssertionError e0 = new AssertionError();
-        /*@ nullable */ String msg15 = e0.getMessage(); //@ check msg15 != null;
-        //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(!thrown & e0.getCause() == c2);
-        java.lang.Error s = e0;
     }
 
-    public static void wrong_construct_boolean() {
+    public static void wrong_construct_boolean_1() {
+        AssertionError e0 = new AssertionError(true);
+        /*@ nullable */ String msg16 = e0.getMessage();
+        //@ check msg16 == null;
+    }
+
+    public static void wrong_construct_boolean_2() {
+        AssertionError e0 = new AssertionError(true);
+        //@ check e0.getCause() != null;
+    }
+
+    public static void wrong_construct_boolean_3() {
         Throwable c2 = new RuntimeException();
         AssertionError e0 = new AssertionError(true);
-        /*@ nullable */ String msg16 = e0.getMessage(); //@ check msg16 == null;
-        //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(!thrown & e0.getCause() == c2);
     }
 
-    public static void wrong_construct_char() {
+    public static void wrong_construct_char_1() {
+        AssertionError e0 = new AssertionError('x');
+        /*@ nullable */ String msg17 = e0.getMessage();
+        //@ check msg17 == null;
+    }
+
+    public static void wrong_construct_char_2() {
+        AssertionError e0 = new AssertionError('x');
+        //@ check e0.getCause() != null;
+    }
+
+    public static void wrong_construct_char_3() {
         Throwable c2 = new RuntimeException();
         AssertionError e0 = new AssertionError('x');
-        /*@ nullable */ String msg17 = e0.getMessage(); //@ check msg17 == null;
-        //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(!thrown & e0.getCause() == c2);
     }
 
-    public static void wrong_construct_int() {
+    public static void wrong_construct_int_1() {
+        AssertionError e0 = new AssertionError(5);
+        /*@ nullable */ String msg18 = e0.getMessage();
+        //@ check msg18 == null;
+    }
+
+    public static void wrong_construct_int_2() {
+        AssertionError e0 = new AssertionError(5);
+        //@ check e0.getCause() != null;
+    }
+
+    public static void wrong_construct_int_3() {
         Throwable c2 = new RuntimeException();
         AssertionError e0 = new AssertionError(5);
-        /*@ nullable */ String msg18 = e0.getMessage(); //@ check msg18 == null;
-        //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(!thrown & e0.getCause() == c2);
     }
 
-    public static void wrong_construct_long() {
+    public static void wrong_construct_long_1() {
+        AssertionError e0 = new AssertionError(5L);
+        /*@ nullable */ String msg19 = e0.getMessage();
+        //@ check msg19 == null;
+    }
+
+    public static void wrong_construct_long_2() {
+        AssertionError e0 = new AssertionError(5L);
+        //@ check e0.getCause() != null;
+    }
+
+    public static void wrong_construct_long_3() {
         Throwable c2 = new RuntimeException();
         AssertionError e0 = new AssertionError(5L);
-        /*@ nullable */ String msg19 = e0.getMessage(); //@ check msg19 == null;
-        //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(!thrown & e0.getCause() == c2);
     }
 
-    public static void wrong_construct_float() {
+    public static void wrong_construct_float_1() {
+        AssertionError e0 = new AssertionError(1.5f);
+        /*@ nullable */ String msg20 = e0.getMessage();
+        //@ check msg20 == null;
+    }
+
+    public static void wrong_construct_float_2() {
+        AssertionError e0 = new AssertionError(1.5f);
+        //@ check e0.getCause() != null;
+    }
+
+    public static void wrong_construct_float_3() {
         Throwable c2 = new RuntimeException();
         AssertionError e0 = new AssertionError(1.5f);
-        /*@ nullable */ String msg20 = e0.getMessage(); //@ check msg20 == null;
-        //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(!thrown & e0.getCause() == c2);
     }
 
-    public static void wrong_construct_double() {
+    public static void wrong_construct_double_1() {
+        AssertionError e0 = new AssertionError(1.5);
+        /*@ nullable */ String msg21 = e0.getMessage();
+        //@ check msg21 == null;
+    }
+
+    public static void wrong_construct_double_2() {
+        AssertionError e0 = new AssertionError(1.5);
+        //@ check e0.getCause() != null;
+    }
+
+    public static void wrong_construct_double_3() {
         Throwable c2 = new RuntimeException();
         AssertionError e0 = new AssertionError(1.5);
-        /*@ nullable */ String msg21 = e0.getMessage(); //@ check msg21 == null;
-        //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(!thrown & e0.getCause() == c2);
     }
 
-    public static void wrong_construct_String_Throwable() {
+    public static void wrong_construct_String_Throwable_1() {
+        Throwable c = new RuntimeException();
+        AssertionError e0 = new AssertionError("m", c);
+        /*@ nullable */ String msg22 = e0.getMessage();
+        //@ check !msg22.equals("m");
+    }
+
+    public static void wrong_construct_String_Throwable_2() {
+        Throwable c = new RuntimeException();
+        AssertionError e0 = new AssertionError("m", c);
+        //@ check e0.getCause() != c;
+    }
+
+    public static void wrong_construct_String_Throwable_3() {
         Throwable c = new RuntimeException();
         Throwable c2 = new RuntimeException();
         AssertionError e0 = new AssertionError("m", c);
-        /*@ nullable */ String msg22 = e0.getMessage(); //@ check !msg22.equals("m");
-        //@ check e0.getCause() != c;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(thrown & e0.getCause() == c);
+    }
+
+    public static void wrong_construct_String_Throwable_4() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        AssertionError e0 = new AssertionError("m", c);
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         AssertionError e1 = new AssertionError((String) null, c);
-        /*@ nullable */ String msg23 = e1.getMessage(); //@ check msg23 != null;
+        /*@ nullable */ String msg23 = e1.getMessage();
+        //@ check msg23 != null;
+    }
+
+    public static void wrong_construct_String_Throwable_5() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        AssertionError e0 = new AssertionError("m", c);
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        AssertionError e1 = new AssertionError((String) null, c);
         //@ check e1.getCause() != c;
+    }
+
+    public static void wrong_construct_String_Throwable_6() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        AssertionError e0 = new AssertionError("m", c);
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         AssertionError e2 = new AssertionError("m", (Throwable) null);
-        /*@ nullable */ String msg24 = e2.getMessage(); //@ check !msg24.equals("m");
+        /*@ nullable */ String msg24 = e2.getMessage();
+        //@ check !msg24.equals("m");
+    }
+
+    public static void wrong_construct_String_Throwable_7() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        AssertionError e0 = new AssertionError("m", c);
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        AssertionError e2 = new AssertionError("m", (Throwable) null);
         //@ check e2.getCause() != null;
     }
 
-    public static void wrong_construct_Object() {
-        Throwable c = new RuntimeException();
+    public static void wrong_construct_Object_1() {
+        AssertionError e0 = new AssertionError((Object) "m");
+        /*@ nullable */ String msg25 = e0.getMessage();
+        //@ check !msg25.equals("m");
+    }
+
+    public static void wrong_construct_Object_2() {
+        AssertionError e0 = new AssertionError((Object) "m");
+        //@ check e0.getCause() != null;
+    }
+
+    public static void wrong_construct_Object_3() {
         Throwable c2 = new RuntimeException();
         AssertionError e0 = new AssertionError((Object) "m");
-        /*@ nullable */ String msg25 = e0.getMessage(); //@ check !msg25.equals("m");
-        //@ check e0.getCause() != null;
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(!thrown & e0.getCause() == c2);
+    }
+
+    public static void wrong_construct_Object_4() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        AssertionError e0 = new AssertionError((Object) "m");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         AssertionError e1 = new AssertionError((Object) c);
-        /*@ nullable */ String msg26 = e1.getMessage(); //@ check msg26 == null;
+        /*@ nullable */ String msg26 = e1.getMessage();
+        //@ check msg26 == null;
+    }
+
+    public static void wrong_construct_Object_5() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        AssertionError e0 = new AssertionError((Object) "m");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        AssertionError e1 = new AssertionError((Object) c);
         //@ check e1.getCause() != c;
+    }
+
+    public static void wrong_construct_Object_6() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        AssertionError e0 = new AssertionError((Object) "m");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        AssertionError e1 = new AssertionError((Object) c);
         thrown = false;
         try { e1.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(thrown & e1.getCause() == c);
+    }
+
+    public static void wrong_construct_Object_7() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        AssertionError e0 = new AssertionError((Object) "m");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        AssertionError e1 = new AssertionError((Object) c);
+        thrown = false;
+        try { e1.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         AssertionError e2 = new AssertionError(new Object());
-        /*@ nullable */ String msg27 = e2.getMessage(); //@ check msg27 == null;
+        /*@ nullable */ String msg27 = e2.getMessage();
+        //@ check msg27 == null;
+    }
+
+    public static void wrong_construct_Object_8() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        AssertionError e0 = new AssertionError((Object) "m");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        AssertionError e1 = new AssertionError((Object) c);
+        thrown = false;
+        try { e1.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        AssertionError e2 = new AssertionError(new Object());
         //@ check e2.getCause() != null;
+    }
+
+    public static void wrong_construct_Object_9() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        AssertionError e0 = new AssertionError((Object) "m");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        AssertionError e1 = new AssertionError((Object) c);
+        thrown = false;
+        try { e1.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         AssertionError e3 = new AssertionError((Object) null);
-        /*@ nullable */ String msg28 = e3.getMessage(); //@ check msg28 == null;
+        /*@ nullable */ String msg28 = e3.getMessage();
+        //@ check msg28 == null;
+    }
+
+    public static void wrong_construct_Object_10() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        AssertionError e0 = new AssertionError((Object) "m");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        AssertionError e1 = new AssertionError((Object) c);
+        thrown = false;
+        try { e1.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        AssertionError e3 = new AssertionError((Object) null);
         //@ check e3.getCause() != null;
     }
 }

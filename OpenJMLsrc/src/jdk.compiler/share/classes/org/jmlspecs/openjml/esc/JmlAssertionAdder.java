@@ -13603,7 +13603,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						}
 						elseExpression = treeutils.makeBitOrSimp(cs, elseExpression, preId);
 						//System.out.println("PUTPRE " + preId + " " + mpsym.owner + "." + mpsym + " " + cs.hashCode() + " " + cs);
-						calleePreconditions.put(cs, preId);
+						// A case whose precondition is literally false is not translated further: its old declarations may be missing
+						calleePreconditions.put(cs, treeutils.isFalseLit(pre) ? pre : preId);
 						pre = preId;
 						combinedPrecondition = treeutils.makeOrSimp(pre.pos, combinedPrecondition, pre);
 
