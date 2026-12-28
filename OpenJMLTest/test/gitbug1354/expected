@@ -1,0 +1,57 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.uri7() with prover !!!!
+test/gitbug1354/TestJava.java:8: verify: The prover cannot establish an assertion (Assert) in method uri7
+  static void uri7() throws URISyntaxException { new URI("http", "ui", "example.org", 80, "/p", "q", "f"); assert false; }
+                                                                                                           ^
+Completed proof of TestJava.uri7() with prover !!!! - with warnings
+Starting proof of TestJava.uri5() with prover !!!!
+test/gitbug1354/TestJava.java:9: verify: The prover cannot establish an assertion (Assert) in method uri5
+  static void uri5() throws URISyntaxException { new URI("http", "example.org", "/p", "q", "f"); assert false; }
+                                                                                                 ^
+Completed proof of TestJava.uri5() with prover !!!! - with warnings
+Starting proof of TestJava.uri4() with prover !!!!
+test/gitbug1354/TestJava.java:10: verify: The prover cannot establish an assertion (Assert) in method uri4
+  static void uri4() throws URISyntaxException { new URI("http", "example.org", "/p", "f"); assert false; }
+                                                                                            ^
+Completed proof of TestJava.uri4() with prover !!!! - with warnings
+Starting proof of TestJava.uri3() with prover !!!!
+test/gitbug1354/TestJava.java:11: verify: The prover cannot establish an assertion (Assert) in method uri3
+  static void uri3() throws URISyntaxException { new URI("mailto", "a@example.org", "f"); assert false; }
+                                                                                          ^
+Completed proof of TestJava.uri3() with prover !!!! - with warnings
+Starting proof of TestJava.uriGetHost() with prover !!!!
+test/gitbug1354/TestJava.java:13: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method uriGetHost: s
+  static void uriGetHost()    { String s = URI.create("a").getHost();    assert s != null; }
+                                       ^
+Completed proof of TestJava.uriGetHost() with prover !!!! - with warnings
+Starting proof of TestJava.fileGetParent() with prover !!!!
+test/gitbug1354/TestJava.java:14: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method fileGetParent: s
+  static void fileGetParent() { String s = new File("a").getParent();    assert s != null; }
+                                       ^
+Completed proof of TestJava.fileGetParent() with prover !!!! - with warnings
+Starting proof of TestJava.pathGetParent() with prover !!!!
+test/gitbug1354/TestJava.java:15: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method pathGetParent: p
+  static void pathGetParent() { Path p = Paths.get("a").getParent();     assert p != null; }
+                                     ^
+Completed proof of TestJava.pathGetParent() with prover !!!! - with warnings
+Starting proof of TestJava.pathGetRoot() with prover !!!!
+test/gitbug1354/TestJava.java:16: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method pathGetRoot: p
+  static void pathGetRoot()   { Path p = Paths.get("a").getRoot();       assert p != null; }
+                                     ^
+Completed proof of TestJava.pathGetRoot() with prover !!!! - with warnings
+Starting proof of TestJava.pathFileName() with prover !!!!
+test/gitbug1354/TestJava.java:17: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method pathFileName: p
+  static void pathFileName()  { Path p = Paths.get("/").getFileName();   assert p != null; }
+                                     ^
+Completed proof of TestJava.pathFileName() with prover !!!! - with warnings
+Starting proof of TestJava.control() with prover !!!!
+test/gitbug1354/TestJava.java:18: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method control: s
+  static void control()       { String s = new HashMap<String,String>().get("a"); assert s != null; }
+                                       ^
+Completed proof of TestJava.control() with prover !!!! - with warnings
+Completed proving methods in TestJava
+10 verification failures
