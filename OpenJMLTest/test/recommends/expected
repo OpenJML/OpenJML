@@ -293,7 +293,7 @@ Starting proof of Test.m9(Test,Test) with prover !!!!
 
 STARTING PROOF OF Test.m9(Test,Test)
 /*@
-  public behavior
+  public behavior // callee_only 
     requires true; 
     requires !(o != null) | !(i != null); 
     signals_only NullPointerException, NullPointerException; 

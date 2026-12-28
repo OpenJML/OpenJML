@@ -2821,7 +2821,12 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                     continue;
                 }
                 if (first) {
-                    exlist = copy(prefix);
+                    exlist = new ListBuffer<>();
+                    for (var cl: prefix) {
+                        // The 'signals false' implied by normal_behavior is not part of the exceptional case
+                        if (cl instanceof JmlMethodClauseSignals sig && treeutils.isFalseLit(sig.expression)) continue;
+                        exlist.add(cl);
+                    }
                 }
                 RecommendsClause.Node rc = (RecommendsClause.Node)m;
                 JmlMethodClauseExpr substRequires = jmlMaker.at(m.pos).JmlMethodClauseExpr(requiresID,requiresClauseKind,rc.expression);
@@ -2877,6 +2882,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
 
             if (exlist != null) {
                 JmlSpecificationCase scase = jmlMaker.JmlSpecificationCase(mods,false,behaviorClause,null,exlist.toList(),null);
+                scase.callee_only = true; // A caller must satisfy the recommends clauses
                 newlist.append(scase);
                 exlist = null;
                 signalsOnly = null;
