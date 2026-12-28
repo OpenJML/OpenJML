@@ -11,41 +11,53 @@ Completed proof of TestAtomicBoolean.compareAndSet() with prover !!!! - no warni
 Starting proof of TestAtomicBoolean.string() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestAtomicBoolean.string() with prover !!!! - no warnings
-Starting proof of TestAtomicBoolean.wrong_esc() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Starting proof of TestAtomicBoolean.wrong_esc_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_1
         //@ check a.get();
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestAtomicBoolean.wrong_esc_1() with prover !!!! - with warnings
+Starting proof of TestAtomicBoolean.wrong_esc_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_2
         //@ check !b.get();
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Completed proof of TestAtomicBoolean.wrong_esc_2() with prover !!!! - with warnings
+Starting proof of TestAtomicBoolean.wrong_esc_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_3
         //@ check !r;
             ^
-Completed proof of TestAtomicBoolean.wrong_esc() with prover !!!! - with warnings
-Starting proof of TestAtomicBoolean.wrong_setAndGet() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_setAndGet
+Completed proof of TestAtomicBoolean.wrong_esc_3() with prover !!!! - with warnings
+Starting proof of TestAtomicBoolean.wrong_setAndGet_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_setAndGet_1
         //@ check !a.get();
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_setAndGet
+Completed proof of TestAtomicBoolean.wrong_setAndGet_1() with prover !!!! - with warnings
+Starting proof of TestAtomicBoolean.wrong_setAndGet_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_setAndGet_2
         //@ check a.get();
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_setAndGet
+Completed proof of TestAtomicBoolean.wrong_setAndGet_2() with prover !!!! - with warnings
+Starting proof of TestAtomicBoolean.wrong_setAndGet_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_setAndGet_3
         //@ check !(!r && a.get());
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_setAndGet
+Completed proof of TestAtomicBoolean.wrong_setAndGet_3() with prover !!!! - with warnings
+Starting proof of TestAtomicBoolean.wrong_setAndGet_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_setAndGet_4
         //@ check !(r && a.get());
             ^
-Completed proof of TestAtomicBoolean.wrong_setAndGet() with prover !!!! - with warnings
-Starting proof of TestAtomicBoolean.wrong_compareAndSet() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_compareAndSet
+Completed proof of TestAtomicBoolean.wrong_setAndGet_4() with prover !!!! - with warnings
+Starting proof of TestAtomicBoolean.wrong_compareAndSet_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_compareAndSet_1
         //@ check !(r && a.get());
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_compareAndSet
+Completed proof of TestAtomicBoolean.wrong_compareAndSet_1() with prover !!!! - with warnings
+Starting proof of TestAtomicBoolean.wrong_compareAndSet_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_compareAndSet_2
         //@ check !(!r && a.get());
             ^
-Completed proof of TestAtomicBoolean.wrong_compareAndSet() with prover !!!! - with warnings
+Completed proof of TestAtomicBoolean.wrong_compareAndSet_2() with prover !!!! - with warnings
 Starting proof of TestAtomicBoolean.wrong_string() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_string
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicBoolean/TestAtomicBoolean.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_string
         //@ check s == null;
             ^
 Completed proof of TestAtomicBoolean.wrong_string() with prover !!!! - with warnings

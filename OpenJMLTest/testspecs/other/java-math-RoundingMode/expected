@@ -11,38 +11,50 @@ Completed proof of TestRoundingMode.enumMethods() with prover !!!! - no warnings
 Starting proof of TestRoundingMode.badValue() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestRoundingMode.badValue() with prover !!!! - no warnings
-Starting proof of TestRoundingMode.wrong_valueOfInt() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfInt
-        //@ check RoundingMode.valueOf(7) != RoundingMode.UNNECESSARY;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfInt
-        //@ check RoundingMode.valueOf(6) != RoundingMode.HALF_EVEN;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfInt
-        //@ check RoundingMode.valueOf(3) != RoundingMode.FLOOR;
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfInt
+Starting proof of TestRoundingMode.wrong_valueOfInt_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfInt_1
         //@ check RoundingMode.valueOf(0) != RoundingMode.UP;
             ^
-Completed proof of TestRoundingMode.wrong_valueOfInt() with prover !!!! - with warnings
-Starting proof of TestRoundingMode.wrong_legacyConstants() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_legacyConstants
+Completed proof of TestRoundingMode.wrong_valueOfInt_1() with prover !!!! - with warnings
+Starting proof of TestRoundingMode.wrong_valueOfInt_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfInt_2
+        //@ check RoundingMode.valueOf(3) != RoundingMode.FLOOR;
+            ^
+Completed proof of TestRoundingMode.wrong_valueOfInt_2() with prover !!!! - with warnings
+Starting proof of TestRoundingMode.wrong_valueOfInt_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfInt_3
+        //@ check RoundingMode.valueOf(6) != RoundingMode.HALF_EVEN;
+            ^
+Completed proof of TestRoundingMode.wrong_valueOfInt_3() with prover !!!! - with warnings
+Starting proof of TestRoundingMode.wrong_valueOfInt_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfInt_4
+        //@ check RoundingMode.valueOf(7) != RoundingMode.UNNECESSARY;
+            ^
+Completed proof of TestRoundingMode.wrong_valueOfInt_4() with prover !!!! - with warnings
+Starting proof of TestRoundingMode.wrong_legacyConstants_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_legacyConstants_1
         //@ check RoundingMode.valueOf(BigDecimal.ROUND_HALF_UP) != RoundingMode.HALF_UP;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_legacyConstants
+Completed proof of TestRoundingMode.wrong_legacyConstants_1() with prover !!!! - with warnings
+Starting proof of TestRoundingMode.wrong_legacyConstants_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_legacyConstants_2
         //@ check RoundingMode.valueOf(BigDecimal.ROUND_CEILING) != RoundingMode.CEILING;
             ^
-Completed proof of TestRoundingMode.wrong_legacyConstants() with prover !!!! - with warnings
-Starting proof of TestRoundingMode.wrong_enumMethods() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_enumMethods
+Completed proof of TestRoundingMode.wrong_legacyConstants_2() with prover !!!! - with warnings
+Starting proof of TestRoundingMode.wrong_enumMethods_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_enumMethods_1
         //@ check m == RoundingMode.HALF_UP;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_enumMethods
+Completed proof of TestRoundingMode.wrong_enumMethods_1() with prover !!!! - with warnings
+Starting proof of TestRoundingMode.wrong_enumMethods_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_enumMethods_2
         //@ check m.ordinal() != 5;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_enumMethods
+Completed proof of TestRoundingMode.wrong_enumMethods_2() with prover !!!! - with warnings
+Starting proof of TestRoundingMode.wrong_enumMethods_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-math-RoundingMode/TestRoundingMode.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_enumMethods_3
         //@ check !(v.length == 8 && v[5] == m);
             ^
-Completed proof of TestRoundingMode.wrong_enumMethods() with prover !!!! - with warnings
+Completed proof of TestRoundingMode.wrong_enumMethods_3() with prover !!!! - with warnings
 Completed proving methods in TestRoundingMode
 9 verification failures

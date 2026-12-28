@@ -11,26 +11,30 @@ Completed proof of TestRandom.bounded() with prover !!!! - no warnings
 Starting proof of TestRandom.badBound() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestRandom.badBound() with prover !!!! - no warnings
-Starting proof of TestRandom.wrong_sameSeed() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Random/TestRandom.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_sameSeed
+Starting proof of TestRandom.wrong_sameSeed_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Random/TestRandom.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_sameSeed_1
         //@ check x != y;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Random/TestRandom.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_sameSeed
+Completed proof of TestRandom.wrong_sameSeed_1() with prover !!!! - with warnings
+Starting proof of TestRandom.wrong_sameSeed_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Random/TestRandom.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_sameSeed_2
         //@ check p != q;
             ^
-Completed proof of TestRandom.wrong_sameSeed() with prover !!!! - with warnings
+Completed proof of TestRandom.wrong_sameSeed_2() with prover !!!! - with warnings
 Starting proof of TestRandom.wrong_reseed() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Random/TestRandom.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_reseed
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Random/TestRandom.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_reseed
         //@ check x != y;
             ^
 Completed proof of TestRandom.wrong_reseed() with prover !!!! - with warnings
-Starting proof of TestRandom.wrong_bounded() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Random/TestRandom.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_bounded
+Starting proof of TestRandom.wrong_bounded_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Random/TestRandom.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_bounded_1
         //@ check !(0 <= x < 10);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Random/TestRandom.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_bounded
+Completed proof of TestRandom.wrong_bounded_1() with prover !!!! - with warnings
+Starting proof of TestRandom.wrong_bounded_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Random/TestRandom.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_bounded_2
         //@ check !(0 <= d < 1.0);
             ^
-Completed proof of TestRandom.wrong_bounded() with prover !!!! - with warnings
+Completed proof of TestRandom.wrong_bounded_2() with prover !!!! - with warnings
 Completed proving methods in TestRandom
 5 verification failures

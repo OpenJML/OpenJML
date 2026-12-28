@@ -2,28 +2,40 @@ Proving methods in TestByte
 Starting proof of TestByte.esc(byte,byte) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestByte.esc(byte,byte) with prover !!!! - no warnings
-Starting proof of TestByte.wrong_esc(byte,byte) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte/TestByte.java:27: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check !(Byte.compareUnsigned(x, x) == 0);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte/TestByte.java:26: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check !(Byte.compareUnsigned((byte)1, (byte)2) < 0);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte/TestByte.java:25: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check !(Byte.compareUnsigned((byte)-1, (byte)1) > 0);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte/TestByte.java:24: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check !(Byte.compare(x, y) < 0 <==> x < y);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte/TestByte.java:23: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check !(Byte.compare(x, y) == 0 <==> x == y);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte/TestByte.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
-        //@ check !(Byte.compare(x, y) > 0 <==> x > y);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte/TestByte.java:21: verify: The prover cannot establish an assertion (Assert) in method wrong_esc
+Starting proof of TestByte.wrong_esc_1(byte,byte) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte/TestByte.java:27: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_1
         //@ check Byte.hashCode(x) != x;
             ^
-Completed proof of TestByte.wrong_esc(byte,byte) with prover !!!! - with warnings
+Completed proof of TestByte.wrong_esc_1(byte,byte) with prover !!!! - with warnings
+Starting proof of TestByte.wrong_esc_2(byte,byte) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte/TestByte.java:31: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_2
+        //@ check !(Byte.compare(x, y) > 0 <==> x > y);
+            ^
+Completed proof of TestByte.wrong_esc_2(byte,byte) with prover !!!! - with warnings
+Starting proof of TestByte.wrong_esc_3(byte,byte) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte/TestByte.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_3
+        //@ check !(Byte.compare(x, y) == 0 <==> x == y);
+            ^
+Completed proof of TestByte.wrong_esc_3(byte,byte) with prover !!!! - with warnings
+Starting proof of TestByte.wrong_esc_4(byte,byte) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte/TestByte.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_4
+        //@ check !(Byte.compare(x, y) < 0 <==> x < y);
+            ^
+Completed proof of TestByte.wrong_esc_4(byte,byte) with prover !!!! - with warnings
+Starting proof of TestByte.wrong_esc_5(byte,byte) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte/TestByte.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_5
+        //@ check !(Byte.compareUnsigned((byte)-1, (byte)1) > 0);
+            ^
+Completed proof of TestByte.wrong_esc_5(byte,byte) with prover !!!! - with warnings
+Starting proof of TestByte.wrong_esc_6(byte,byte) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte/TestByte.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_6
+        //@ check !(Byte.compareUnsigned((byte)1, (byte)2) < 0);
+            ^
+Completed proof of TestByte.wrong_esc_6(byte,byte) with prover !!!! - with warnings
+Starting proof of TestByte.wrong_esc_7(byte,byte) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte/TestByte.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_esc_7
+        //@ check !(Byte.compareUnsigned(x, x) == 0);
+            ^
+Completed proof of TestByte.wrong_esc_7(byte,byte) with prover !!!! - with warnings
 Completed proving methods in TestByte
 7 verification failures

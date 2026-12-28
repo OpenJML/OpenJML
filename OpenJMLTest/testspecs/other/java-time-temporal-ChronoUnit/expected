@@ -8,32 +8,40 @@ Completed proof of TestChronoUnit.timeBased() with prover !!!! - no warnings
 Starting proof of TestChronoUnit.dateBased() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestChronoUnit.dateBased() with prover !!!! - no warnings
-Starting proof of TestChronoUnit.wrong_constants() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-ChronoUnit/TestChronoUnit.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
-        //@ check !(ChronoUnit.NANOS.ordinal() == 0 && ChronoUnit.FOREVER.ordinal() == 15);
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-ChronoUnit/TestChronoUnit.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_constants
+Starting proof of TestChronoUnit.wrong_constants_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-ChronoUnit/TestChronoUnit.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_1
         //@ check !(ChronoUnit.NANOS != ChronoUnit.SECONDS && ChronoUnit.DAYS != ChronoUnit.FOREVER);
             ^
-Completed proof of TestChronoUnit.wrong_constants() with prover !!!! - with warnings
-Starting proof of TestChronoUnit.wrong_timeBased() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-ChronoUnit/TestChronoUnit.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_timeBased
-        //@ check !(ChronoUnit.HALF_DAYS.isTimeBased() && !ChronoUnit.HALF_DAYS.isDurationEstimated());
+Completed proof of TestChronoUnit.wrong_constants_1() with prover !!!! - with warnings
+Starting proof of TestChronoUnit.wrong_constants_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-ChronoUnit/TestChronoUnit.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_2
+        //@ check !(ChronoUnit.NANOS.ordinal() == 0 && ChronoUnit.FOREVER.ordinal() == 15);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-ChronoUnit/TestChronoUnit.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_timeBased
+Completed proof of TestChronoUnit.wrong_constants_2() with prover !!!! - with warnings
+Starting proof of TestChronoUnit.wrong_timeBased_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-ChronoUnit/TestChronoUnit.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_timeBased_1
         //@ check !(ChronoUnit.NANOS.isTimeBased() && !ChronoUnit.NANOS.isDateBased() && !ChronoUnit.NANOS.isDurationEstimated());
             ^
-Completed proof of TestChronoUnit.wrong_timeBased() with prover !!!! - with warnings
-Starting proof of TestChronoUnit.wrong_dateBased() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-ChronoUnit/TestChronoUnit.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_dateBased
+Completed proof of TestChronoUnit.wrong_timeBased_1() with prover !!!! - with warnings
+Starting proof of TestChronoUnit.wrong_timeBased_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-ChronoUnit/TestChronoUnit.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_timeBased_2
+        //@ check !(ChronoUnit.HALF_DAYS.isTimeBased() && !ChronoUnit.HALF_DAYS.isDurationEstimated());
+            ^
+Completed proof of TestChronoUnit.wrong_timeBased_2() with prover !!!! - with warnings
+Starting proof of TestChronoUnit.wrong_dateBased_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-ChronoUnit/TestChronoUnit.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_dateBased_1
         //@ check !(ChronoUnit.DAYS.isDateBased() && !ChronoUnit.DAYS.isTimeBased() && ChronoUnit.DAYS.isDurationEstimated());
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-ChronoUnit/TestChronoUnit.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_dateBased
-        //@ check !(!ChronoUnit.FOREVER.isDateBased() && !ChronoUnit.FOREVER.isTimeBased() && ChronoUnit.FOREVER.isDurationEstimated());
-            ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-ChronoUnit/TestChronoUnit.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_dateBased
+Completed proof of TestChronoUnit.wrong_dateBased_1() with prover !!!! - with warnings
+Starting proof of TestChronoUnit.wrong_dateBased_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-ChronoUnit/TestChronoUnit.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_dateBased_2
         //@ check !(ChronoUnit.MILLENNIA.isDateBased() && ChronoUnit.ERAS.isDateBased());
             ^
-Completed proof of TestChronoUnit.wrong_dateBased() with prover !!!! - with warnings
+Completed proof of TestChronoUnit.wrong_dateBased_2() with prover !!!! - with warnings
+Starting proof of TestChronoUnit.wrong_dateBased_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-temporal-ChronoUnit/TestChronoUnit.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_dateBased_3
+        //@ check !(!ChronoUnit.FOREVER.isDateBased() && !ChronoUnit.FOREVER.isTimeBased() && ChronoUnit.FOREVER.isDurationEstimated());
+            ^
+Completed proof of TestChronoUnit.wrong_dateBased_3() with prover !!!! - with warnings
 Completed proving methods in TestChronoUnit
 7 verification failures

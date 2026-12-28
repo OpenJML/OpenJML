@@ -7,11 +7,20 @@ public class TestArrayList {
     public static void main(String... args) {
         esc(10);
         nulls1();
-        wrong_nulls1();
+        wrong_nulls1_1();
+        wrong_nulls1_2();
+        wrong_nulls1_3();
+        wrong_nulls1_4();
+        wrong_nulls1_5();
+        wrong_nulls1_6();
         nulls2();
-        wrong_nulls2();
+        wrong_nulls2_1();
+        wrong_nulls2_2();
+        wrong_nulls2_3();
+        wrong_nulls2_4();
         nulls3();
-        wrong_nulls3();
+        wrong_nulls3_1();
+        wrong_nulls3_2();
     }
 
     public static void esc(int i) {
@@ -79,16 +88,44 @@ public class TestArrayList {
         //@ check k == 0;
     }
 
-    public static void wrong_nulls1() {
+    public static void wrong_nulls1_1() {
         ArrayList<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
         boolean b = a.add(null);
         //@ check !(b);
+    }
+
+    public static void wrong_nulls1_2() {
+        ArrayList<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
+        boolean b = a.add(null);
         //@ check !(a.size() == 1);
+    }
+
+    public static void wrong_nulls1_3() {
+        ArrayList<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
+        boolean b = a.add(null);
         //@ check !(a.get(0) == null);
+    }
+
+    public static void wrong_nulls1_4() {
+        ArrayList<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
+        boolean b = a.add(null);
         b = a.contains(null);
         //@ check !(b);
+    }
+
+    public static void wrong_nulls1_5() {
+        ArrayList<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
+        boolean b = a.add(null);
+        b = a.contains(null);
         int k = a.indexOf(null);
         //@ check !(k == 0);
+    }
+
+    public static void wrong_nulls1_6() {
+        ArrayList<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
+        boolean b = a.add(null);
+        b = a.contains(null);
+        int k = a.indexOf(null);
         k = a.lastIndexOf(null);
         //@ check !(k == 0);
     }
@@ -104,14 +141,33 @@ public class TestArrayList {
         //@ check a.get(1) == null;
     }
 
-    public static void wrong_nulls2() {
+    public static void wrong_nulls2_1() {
         ArrayList<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
         a.add(5);
         a.add(0, null);
         //@ check !(a.size() == 2);
+    }
+
+    public static void wrong_nulls2_2() {
+        ArrayList<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
+        a.add(5);
+        a.add(0, null);
         //@ check !(a.get(0) == null);
+    }
+
+    public static void wrong_nulls2_3() {
+        ArrayList<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
+        a.add(5);
+        a.add(0, null);
         @Nullable Integer old = a.set(1, null);
         //@ check !(old == 5);
+    }
+
+    public static void wrong_nulls2_4() {
+        ArrayList<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
+        a.add(5);
+        a.add(0, null);
+        @Nullable Integer old = a.set(1, null);
         //@ check !(a.get(1) == null);
     }
 
@@ -123,11 +179,17 @@ public class TestArrayList {
         //@ check a.size() == 0;
     }
 
-    public static void wrong_nulls3() {
+    public static void wrong_nulls3_1() {
         ArrayList<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
         a.add(null);
         boolean b = a.remove(null);
         //@ check !(b);
+    }
+
+    public static void wrong_nulls3_2() {
+        ArrayList<@Nullable Integer> a = new ArrayList<@Nullable Integer>();
+        a.add(null);
+        boolean b = a.remove(null);
         //@ check !(a.size() == 0);
     }
 }

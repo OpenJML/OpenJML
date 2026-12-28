@@ -72,66 +72,22 @@ TRACE of Paths.lotsOfPaths(int)
 			VALUE: _$CPRE__1	 === true
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	Exception caught
 				 = null
-../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	PossiblyNullDeReference assertion: _JML__tmp`128 != null
-../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	PossiblyNullDeReference assertion: _JML__tmp`156 != null
+../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	PossiblyNullDeReference assertion: _JML__tmp`130 != null
+../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	PossiblyNullDeReference assertion: _JML__tmp`158 != null
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:50: 	j = 3
 			VALUE: 3	 === 3
 			VALUE: j = 3	 === 3
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:52: 	i += k
 			VALUE: k	 === 2
 			VALUE: i += k	 === 4
-../../OpenJMLDemo/src/openjml/demo/Paths.java:52: 	ArithmeticOperationRange assertion: _JML__tmp`186 || (!(0 < _JML__tmp`183 && 0 < _JML__tmp`184) || _JML__tmp`183 <= 2147483647 - _JML__tmp`184)
-			VALUE: !(0 < _JML__tmp`183 && 0 < _JML__tmp`184) || _JML__tmp`183 <= 2147483647 - _JML__tmp`184	 === true
-../../OpenJMLDemo/src/openjml/demo/Paths.java:52: 	ArithmeticOperationRange assertion: _JML__tmp`188 || (!(_JML__tmp`183 < 0 && _JML__tmp`184 < 0) || -2147483648 - _JML__tmp`184 <= _JML__tmp`183)
-			VALUE: !(_JML__tmp`183 < 0 && _JML__tmp`184 < 0) || -2147483648 - _JML__tmp`184 <= _JML__tmp`183	 === true
+../../OpenJMLDemo/src/openjml/demo/Paths.java:52: 	ArithmeticOperationRange assertion: _JML__tmp`188 || (!(0 < _JML__tmp`185 && 0 < _JML__tmp`186) || _JML__tmp`185 <= 2147483647 - _JML__tmp`186)
+			VALUE: !(0 < _JML__tmp`185 && 0 < _JML__tmp`186) || _JML__tmp`185 <= 2147483647 - _JML__tmp`186	 === true
+../../OpenJMLDemo/src/openjml/demo/Paths.java:52: 	ArithmeticOperationRange assertion: _JML__tmp`190 || (!(_JML__tmp`185 < 0 && _JML__tmp`186 < 0) || -2147483648 - _JML__tmp`186 <= _JML__tmp`185)
+			VALUE: !(_JML__tmp`185 < 0 && _JML__tmp`186 < 0) || -2147483648 - _JML__tmp`186 <= _JML__tmp`185	 === true
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:54: 	assert Assert false;
 			VALUE: false	 === false
 			VALUE: false	 === false
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:54: Invalid assertion (Assert)
-
-../../OpenJMLDemo/src/openjml/demo/Paths.java:52: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method lotsOfPaths: underflow in int sum
-			i += k;
-			  ^
-
-TRACE of Paths.lotsOfPaths(int)
-../../OpenJMLDemo/src/openjml/demo/Paths.java:32: 	Specification case: precondition holds
-../../OpenJMLDemo/src/openjml/demo/Paths.java:33: 	int k = 0
-			VALUE: 0	 === 0
-			VALUE: k	 === 0
-../../OpenJMLDemo/src/openjml/demo/Paths.java:33: 	int j = 1
-			VALUE: 1	 === 1
-			VALUE: j	 === 1
-../../OpenJMLDemo/src/openjml/demo/Paths.java:34: 	switch (i) ...
-			VALUE: i	 === (- 1073741825)
-			VALUE: (i)	 === (- 1073741825)
-				Selection = (- 1073741825)
-../../OpenJMLDemo/src/openjml/demo/Paths.java:35: 	k = i
-			VALUE: i	 === (- 1073741825)
-			VALUE: k = i	 === (- 1073741825)
-../../OpenJMLDemo/src/openjml/demo/Paths.java:35: 	break;
-../../OpenJMLDemo/src/openjml/demo/Paths.java:40: 	assert Assert i == k;
-			VALUE: i	 === (- 1073741825)
-			VALUE: k	 === (- 1073741825)
-			VALUE: i == k	 === true
-../../OpenJMLDemo/src/openjml/demo/Paths.java:43: 	throw new Exception();
-			VALUE: new Exception()	 === REF!val!45
-../../OpenJMLDemo/src/openjml/demo/Paths.java:43: 	Precondition assertion for new Exception(): always true
-			VALUE: _$CPRE__1	 === true
-../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	Exception caught
-				 = null
-../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	PossiblyNullDeReference assertion: _JML__tmp`128 != null
-../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	PossiblyNullDeReference assertion: _JML__tmp`156 != null
-../../OpenJMLDemo/src/openjml/demo/Paths.java:50: 	j = 3
-			VALUE: 3	 === 3
-			VALUE: j = 3	 === 3
-../../OpenJMLDemo/src/openjml/demo/Paths.java:52: 	i += k
-			VALUE: k	 === (- 1073741825)
-			VALUE: i += k	 === 0
-../../OpenJMLDemo/src/openjml/demo/Paths.java:52: 	ArithmeticOperationRange assertion: _JML__tmp`186 || (!(0 < _JML__tmp`183 && 0 < _JML__tmp`184) || _JML__tmp`183 <= 2147483647 - _JML__tmp`184)
-			VALUE: !(0 < _JML__tmp`183 && 0 < _JML__tmp`184) || _JML__tmp`183 <= 2147483647 - _JML__tmp`184	 === true
-../../OpenJMLDemo/src/openjml/demo/Paths.java:52: 	ArithmeticOperationRange assertion: _JML__tmp`188 || (!(_JML__tmp`183 < 0 && _JML__tmp`184 < 0) || -2147483648 - _JML__tmp`184 <= _JML__tmp`183)
-			VALUE: !(_JML__tmp`183 < 0 && _JML__tmp`184 < 0) || -2147483648 - _JML__tmp`184 <= _JML__tmp`183	 === false
-../../OpenJMLDemo/src/openjml/demo/Paths.java:52: Invalid assertion (ArithmeticOperationRange)
 
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:52: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method lotsOfPaths: overflow in int sum
 			i += k;
@@ -163,16 +119,60 @@ TRACE of Paths.lotsOfPaths(int)
 			VALUE: _$CPRE__1	 === true
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	Exception caught
 				 = null
-../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	PossiblyNullDeReference assertion: _JML__tmp`128 != null
-../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	PossiblyNullDeReference assertion: _JML__tmp`156 != null
+../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	PossiblyNullDeReference assertion: _JML__tmp`130 != null
+../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	PossiblyNullDeReference assertion: _JML__tmp`158 != null
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:50: 	j = 3
 			VALUE: 3	 === 3
 			VALUE: j = 3	 === 3
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:52: 	i += k
 			VALUE: k	 === 1073741824
 			VALUE: i += k	 === 0
-../../OpenJMLDemo/src/openjml/demo/Paths.java:52: 	ArithmeticOperationRange assertion: _JML__tmp`186 || (!(0 < _JML__tmp`183 && 0 < _JML__tmp`184) || _JML__tmp`183 <= 2147483647 - _JML__tmp`184)
-			VALUE: !(0 < _JML__tmp`183 && 0 < _JML__tmp`184) || _JML__tmp`183 <= 2147483647 - _JML__tmp`184	 === false
+../../OpenJMLDemo/src/openjml/demo/Paths.java:52: 	ArithmeticOperationRange assertion: _JML__tmp`188 || (!(0 < _JML__tmp`185 && 0 < _JML__tmp`186) || _JML__tmp`185 <= 2147483647 - _JML__tmp`186)
+			VALUE: !(0 < _JML__tmp`185 && 0 < _JML__tmp`186) || _JML__tmp`185 <= 2147483647 - _JML__tmp`186	 === false
+../../OpenJMLDemo/src/openjml/demo/Paths.java:52: Invalid assertion (ArithmeticOperationRange)
+
+../../OpenJMLDemo/src/openjml/demo/Paths.java:52: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method lotsOfPaths: underflow in int sum
+			i += k;
+			  ^
+
+TRACE of Paths.lotsOfPaths(int)
+../../OpenJMLDemo/src/openjml/demo/Paths.java:32: 	Specification case: precondition holds
+../../OpenJMLDemo/src/openjml/demo/Paths.java:33: 	int k = 0
+			VALUE: 0	 === 0
+			VALUE: k	 === 0
+../../OpenJMLDemo/src/openjml/demo/Paths.java:33: 	int j = 1
+			VALUE: 1	 === 1
+			VALUE: j	 === 1
+../../OpenJMLDemo/src/openjml/demo/Paths.java:34: 	switch (i) ...
+			VALUE: i	 === (- 1073741825)
+			VALUE: (i)	 === (- 1073741825)
+				Selection = (- 1073741825)
+../../OpenJMLDemo/src/openjml/demo/Paths.java:35: 	k = i
+			VALUE: i	 === (- 1073741825)
+			VALUE: k = i	 === (- 1073741825)
+../../OpenJMLDemo/src/openjml/demo/Paths.java:35: 	break;
+../../OpenJMLDemo/src/openjml/demo/Paths.java:40: 	assert Assert i == k;
+			VALUE: i	 === (- 1073741825)
+			VALUE: k	 === (- 1073741825)
+			VALUE: i == k	 === true
+../../OpenJMLDemo/src/openjml/demo/Paths.java:43: 	throw new Exception();
+			VALUE: new Exception()	 === REF!val!45
+../../OpenJMLDemo/src/openjml/demo/Paths.java:43: 	Precondition assertion for new Exception(): always true
+			VALUE: _$CPRE__1	 === true
+../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	Exception caught
+				 = null
+../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	PossiblyNullDeReference assertion: _JML__tmp`130 != null
+../../OpenJMLDemo/src/openjml/demo/Paths.java:49: 	PossiblyNullDeReference assertion: _JML__tmp`158 != null
+../../OpenJMLDemo/src/openjml/demo/Paths.java:50: 	j = 3
+			VALUE: 3	 === 3
+			VALUE: j = 3	 === 3
+../../OpenJMLDemo/src/openjml/demo/Paths.java:52: 	i += k
+			VALUE: k	 === (- 1073741825)
+			VALUE: i += k	 === 0
+../../OpenJMLDemo/src/openjml/demo/Paths.java:52: 	ArithmeticOperationRange assertion: _JML__tmp`188 || (!(0 < _JML__tmp`185 && 0 < _JML__tmp`186) || _JML__tmp`185 <= 2147483647 - _JML__tmp`186)
+			VALUE: !(0 < _JML__tmp`185 && 0 < _JML__tmp`186) || _JML__tmp`185 <= 2147483647 - _JML__tmp`186	 === true
+../../OpenJMLDemo/src/openjml/demo/Paths.java:52: 	ArithmeticOperationRange assertion: _JML__tmp`190 || (!(_JML__tmp`185 < 0 && _JML__tmp`186 < 0) || -2147483648 - _JML__tmp`186 <= _JML__tmp`185)
+			VALUE: !(_JML__tmp`185 < 0 && _JML__tmp`186 < 0) || -2147483648 - _JML__tmp`186 <= _JML__tmp`185	 === false
 ../../OpenJMLDemo/src/openjml/demo/Paths.java:52: Invalid assertion (ArithmeticOperationRange)
 
 Completed proof of Paths.lotsOfPaths(int) with prover !!!! - with warnings

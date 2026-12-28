@@ -1,35 +1,35 @@
 OUT:
-testspecs/util/java-util-HashSet/TestHashSet.java:57: verify: JML assertion is false
+testspecs/util/java-util-HashSet/TestHashSet.java:66: verify: JML assertion is false
 	//@ check !b1;
 	    ^
-testspecs/util/java-util-HashSet/TestHashSet.java:59: verify: JML assertion is false
+testspecs/util/java-util-HashSet/TestHashSet.java:73: verify: JML assertion is false
 	//@ check i1 != 0;
 	    ^
-testspecs/util/java-util-HashSet/TestHashSet.java:61: verify: JML assertion is false
+testspecs/util/java-util-HashSet/TestHashSet.java:81: verify: JML assertion is false
 	//@ check !b1;
 	    ^
-testspecs/util/java-util-HashSet/TestHashSet.java:62: verify: JML assertion is false
+testspecs/util/java-util-HashSet/TestHashSet.java:89: verify: JML assertion is false
 	//@ check a.size() != 1;
 	    ^
-testspecs/util/java-util-HashSet/TestHashSet.java:63: verify: JML assertion is false
+testspecs/util/java-util-HashSet/TestHashSet.java:97: verify: JML assertion is false
 	//@ check a.isEmpty();
 	    ^
-testspecs/util/java-util-HashSet/TestHashSet.java:84: verify: JML assertion is false
-*/	//@ check !b1;
-  	    ^
-testspecs/util/java-util-HashSet/TestHashSet.java:110: verify: JML assertion is false
+testspecs/util/java-util-HashSet/TestHashSet.java:105: verify: JML assertion is false
+	//@ check !b1;
+	    ^
+testspecs/util/java-util-HashSet/TestHashSet.java:124: verify: JML assertion is false
         //@ check !(b);
             ^
-testspecs/util/java-util-HashSet/TestHashSet.java:111: verify: JML assertion is false
+testspecs/util/java-util-HashSet/TestHashSet.java:130: verify: JML assertion is false
         //@ check !(a.size() == 1);
             ^
-testspecs/util/java-util-HashSet/TestHashSet.java:113: verify: JML assertion is false
+testspecs/util/java-util-HashSet/TestHashSet.java:137: verify: JML assertion is false
         //@ check !(b);
             ^
-testspecs/util/java-util-HashSet/TestHashSet.java:115: verify: JML assertion is false
+testspecs/util/java-util-HashSet/TestHashSet.java:145: verify: JML assertion is false
         //@ check !(b);
             ^
-testspecs/util/java-util-HashSet/TestHashSet.java:116: verify: JML assertion is false
+testspecs/util/java-util-HashSet/TestHashSet.java:153: verify: JML assertion is false
         //@ check !(a.size() == 0);
             ^
 

@@ -1094,6 +1094,24 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Several frame clauses in a specification case or on a loop mean the intersection of their frames
+    @Test
+    public void gitbug1414() {
+        helpEscSimple();
+    }
+
+    // A local variable written in a loop must be in each of the loop frame clauses
+    @Test
+    public void gitbug1414_local() {
+        helpEscSimple();
+    }
+
+    // Partially overlapping frames of a callee: a known failure until #1416 is fixed
+    @Test
+    public void gitbug1416() {
+        helpEscSimple();
+    }
+
     // Bitwise operations with a constant operand have exact Int forms and need no bit-vectors (#1391)
     @Test
     public void gitbug1391() {

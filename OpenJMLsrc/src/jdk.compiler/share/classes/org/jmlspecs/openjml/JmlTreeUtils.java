@@ -2466,8 +2466,13 @@ public class JmlTreeUtils {
         return makeJmlMethodInvocation(pos, LocsetExtensions.unionKind, JmlPrimitiveTypes.locsetTypeKind.getType(context), locsetExprs);
     }
     
-    public JCExpression makeLocsetIntersection(DiagnosticPosition pos, List<JCExpression> locsetExprs) {
-        return makeJmlMethodInvocation(pos, LocsetExtensions.intersectionKind, JmlPrimitiveTypes.locsetTypeKind.getType(context), locsetExprs);
+    /** Makes the store-ref for the locations that are in all of locsetExprs */
+    public JmlStoreRef makeLocsetIntersection(DiagnosticPosition pos, List<JCExpression> locsetExprs) {
+        var locsetType = JmlPrimitiveTypes.locsetTypeKind.getType(context);
+        JCExpression e = makeJmlMethodInvocation(pos, LocsetExtensions.intersectionKind, locsetType, locsetExprs);
+        var r = factory.at(e.pos).JmlStoreRef(false, null, e, null, null, null, null);
+        r.type = locsetType;
+        return r;
     }
     
     public JCExpression makeLocset(JCExpression e) {

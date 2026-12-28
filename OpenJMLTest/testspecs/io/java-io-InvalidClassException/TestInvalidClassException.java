@@ -5,7 +5,18 @@ public class TestInvalidClassException {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         construct_all();
-        wrong_construct_all();
+        wrong_construct_all_1();
+        wrong_construct_all_2();
+        wrong_construct_all_3();
+        wrong_construct_all_4();
+        wrong_construct_all_5();
+        wrong_construct_all_6();
+        wrong_construct_all_7();
+        wrong_construct_all_8();
+        wrong_construct_all_9();
+        wrong_construct_all_10();
+        wrong_construct_all_11();
+        wrong_construct_all_12();
         System.out.println("DONE");
     }
 
@@ -37,31 +48,119 @@ public class TestInvalidClassException {
         ObjectStreamException s = e0;
     }
 
-    public static void wrong_construct_all() {
-        Throwable c = new RuntimeException();
-        Throwable c2 = new RuntimeException();
+    public static void wrong_construct_all_1() {
         InvalidClassException e0 = new InvalidClassException("r");
         //@ check e0.classname != null;
+    }
+
+    public static void wrong_construct_all_2() {
+        InvalidClassException e0 = new InvalidClassException("r");
         //@ check e0.getCause() != null;
+    }
+
+    public static void wrong_construct_all_3() {
+        Throwable c2 = new RuntimeException();
+        InvalidClassException e0 = new InvalidClassException("r");
         boolean thrown = false;
         try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(!thrown & e0.getCause() == c2);
+    }
+
+    public static void wrong_construct_all_4() {
+        Throwable c2 = new RuntimeException();
+        InvalidClassException e0 = new InvalidClassException("r");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         InvalidClassException e1 = new InvalidClassException("C", "r");
         //@ check e1.classname != "C";
+    }
+
+    public static void wrong_construct_all_5() {
+        Throwable c2 = new RuntimeException();
+        InvalidClassException e0 = new InvalidClassException("r");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        InvalidClassException e1 = new InvalidClassException("C", "r");
         //@ check e1.getCause() != null;
+    }
+
+    public static void wrong_construct_all_6() {
+        Throwable c2 = new RuntimeException();
+        InvalidClassException e0 = new InvalidClassException("r");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         InvalidClassException e2 = new InvalidClassException((String) null, (String) null);
         //@ check e2.classname != null;
+    }
+
+    public static void wrong_construct_all_7() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        InvalidClassException e0 = new InvalidClassException("r");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         InvalidClassException e3 = new InvalidClassException("r", c);
         //@ check e3.classname != null;
+    }
+
+    public static void wrong_construct_all_8() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        InvalidClassException e0 = new InvalidClassException("r");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        InvalidClassException e3 = new InvalidClassException("r", c);
         //@ check e3.getCause() != c;
+    }
+
+    public static void wrong_construct_all_9() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        InvalidClassException e0 = new InvalidClassException("r");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        InvalidClassException e3 = new InvalidClassException("r", c);
         thrown = false;
         try { e3.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(thrown & e3.getCause() == c);
+    }
+
+    public static void wrong_construct_all_10() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        InvalidClassException e0 = new InvalidClassException("r");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        InvalidClassException e3 = new InvalidClassException("r", c);
+        thrown = false;
+        try { e3.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         InvalidClassException e4 = new InvalidClassException("C", "r", c);
         //@ check e4.classname != "C";
+    }
+
+    public static void wrong_construct_all_11() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        InvalidClassException e0 = new InvalidClassException("r");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        InvalidClassException e3 = new InvalidClassException("r", c);
+        thrown = false;
+        try { e3.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        InvalidClassException e4 = new InvalidClassException("C", "r", c);
         //@ check e4.getCause() != c;
+    }
+
+    public static void wrong_construct_all_12() {
+        Throwable c = new RuntimeException();
+        Throwable c2 = new RuntimeException();
+        InvalidClassException e0 = new InvalidClassException("r");
+        boolean thrown = false;
+        try { e0.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
+        InvalidClassException e3 = new InvalidClassException("r", c);
+        thrown = false;
+        try { e3.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         InvalidClassException e5 = new InvalidClassException("C", "r", null);
         //@ check e5.getCause() != null;
-        ObjectStreamException s = e0;
     }
 }
