@@ -40,17 +40,24 @@ public class TestPrintStream {
         //-RAC@ check p.outputText.isEmpty();
     }
 
-    public static void wrong_closed() {
+    public static void wrong_closedError() {
         PrintStream p = new PrintStream(new ByteArrayOutputStream());
         p.close();
         p.print("a");
         boolean e = p.checkError();
         //@ check !e;
+    }
+
+    public static void wrong_closedIsOpen() {
+        PrintStream p = new PrintStream(new ByteArrayOutputStream());
+        p.close();
+        p.print("a");
         //-RAC@ check p.isOpen;
     }
 
     public static void main(String... args) {
-        open(); text(); chained(); closed(); wrong_closed();
+        open(); text(); chained(); closed();
+        wrong_closedError(); wrong_closedIsOpen();
         System.out.println("END");
     }
 }

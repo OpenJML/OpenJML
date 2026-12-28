@@ -18,10 +18,15 @@ public class TestFileInputStream {
         return new int[]{ b, n, k, r.length };
     }
 
-    public static void wrong_reads(File f) throws IOException {
+    public static void wrong_read(File f) throws IOException {
         FileInputStream in = new FileInputStream(f.getPath());
         int n = in.read(new byte[3]);
         //@ check n > 3;
+        in.close();
+    }
+
+    public static void wrong_readRange(File f) throws IOException {
+        FileInputStream in = new FileInputStream(f.getPath());
         int k = in.read(new byte[3], 0, 3);
         //@ check k > 3;
         in.close();
@@ -34,7 +39,8 @@ public class TestFileInputStream {
             for (int i = 0; i < 9; i++) out.write(200 + i);
         }
         System.out.println(java.util.Arrays.toString(reads(f)));
-        wrong_reads(f);
+        wrong_read(f);
+        wrong_readRange(f);
         System.out.println("END");
     }
 }

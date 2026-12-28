@@ -24,13 +24,18 @@ public class TestFileOutputStream {
         FileOutputStream out = new FileOutputStream(s);
         //-RAC@ check !out.isOpen;
         out.close();
+    }
+
+    public static void wrong_close(String s) throws IOException {
+        FileOutputStream out = new FileOutputStream(s);
+        out.close();
         //-RAC@ check !out.wasClosed;
     }
 
     public static void main(String... args) throws IOException {
         File f = File.createTempFile("TestFileOutputStream", null);
         f.deleteOnExit();
-        append(f, false); append(f, true); wrong_open(f.getPath());
+        append(f, false); append(f, true); wrong_open(f.getPath()); wrong_close(f.getPath());
         System.out.println("not found " + notFound(new File(f, "x"))); // f is not a directory
         System.out.println("length " + f.length());
         System.out.println("END");

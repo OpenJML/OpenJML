@@ -3,7 +3,7 @@ OUT:
 testspecs/io/java-io-FileInputStream/TestFileInputStream.java:24: verify: JML assertion is false
         //@ check n > 3;
             ^
-testspecs/io/java-io-FileInputStream/TestFileInputStream.java:26: verify: JML assertion is false
+testspecs/io/java-io-FileInputStream/TestFileInputStream.java:31: verify: JML assertion is false
         //@ check k > 3;
             ^
 END
