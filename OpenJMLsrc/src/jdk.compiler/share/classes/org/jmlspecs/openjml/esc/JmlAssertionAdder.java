@@ -6224,7 +6224,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         // This just checks that the frame conditions are well-defined
         pushBlock(initialStatements);
         addStat(comment(methodDecl, "Check that assignable, accessible, captures clauses are well-defined", null));
-        SpecCaseIterable specCases = new SpecCaseIterable(methodDecl.sym, true, true);
+        SpecCaseIterable specCases = new SpecCaseIterable(methodDecl.sym, true, false); // the method itself, not a caller
         //System.out.println("FRAME CONDITIONS " + currentEnv.currentReceiver + " " + currentEnv.stateLabel);
         if (!rac) currentEnv.stateLabel = attr.preLabel;
         for (Info info: specCases) { // The iterator skips spec cases that should not be considered
@@ -16958,7 +16958,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 							// The frame of a case applies whether or not the case may throw: not doSpecificationCase, which, while
 							// a specification is translated, keeps only the cases promising normal termination (#1380)
-							if (!isVisibleSpecificationCase(methodDecl, methodSym, parentMethodSym, specCase, true)) continue; // FIXME - something different for targetENv
+							if (!isVisibleSpecificationCase(methodDecl, methodSym, parentMethodSym, specCase, comparingToCallee)) continue; // FIXME - something different for targetENv
 							if (translatingJML && !attr.isEffectivelyNormal(specCase)) continue;
 							boolean specClauseCheck = specAccessCase != null && kind == accessibleClauseKind && !comparingToCallee;
 							if (specClauseCheck && specCase != specAccessCase) continue;

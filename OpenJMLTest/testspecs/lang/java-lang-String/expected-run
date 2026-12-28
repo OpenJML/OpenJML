@@ -1,0 +1,65 @@
+OUT:
+testspecs/lang/java-lang-String/TestString.java:71: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:76: verify: JML assertion is false
+        //@ check r.length() == s.length();
+            ^
+testspecs/lang/java-lang-String/TestString.java:102: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:108: verify: JML assertion is false
+            //@ check r.length >= 1;
+                ^
+testspecs/lang/java-lang-String/TestString.java:116: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:122: verify: JML assertion is false
+            //@ check r.length == 5;
+                ^
+testspecs/lang/java-lang-String/TestString.java:147: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:165: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:171: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:189: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:195: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:207: verify: JML assertion is false
+        //@ check u.length() == s.length();
+            ^
+testspecs/lang/java-lang-String/TestString.java:212: verify: JML assertion is false
+        //@ check l.length() == s.length();
+            ^
+testspecs/lang/java-lang-String/TestString.java:223: verify: JML assertion is false
+        //@ check t.length() > 0;
+            ^
+testspecs/lang/java-lang-String/TestString.java:233: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/lang/java-lang-String/TestString.java:243: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/lang/java-lang-String/TestString.java:257: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:277: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-String/TestString.java:287: verify: JML precondition is false
+        new String(data, StandardCharsets.US_ASCII);
+        ^
+$SPECS/java/lang/String.jml:215: verify: Associated declaration: testspecs/lang/java-lang-String/TestString.java:287:
+    public /*@ pure @*/ String(byte /*@ nullable */ [] bytes, /*@ nullable */ Charset charset);
+                        ^
+NullPointerException
+END
+
+ERR:

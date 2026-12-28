@@ -1220,6 +1220,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Library specs of String.concat, split, valueOf(char[],int,int) and getBytes agree with Java (#1357)
+    @Test
+    public void gitbug1357() {
+        helpEscSimple();
+    }
+
     // URI constructors do not have contradictory specs; null results of URI, File and Path methods (#1354)
     @Test
     public void gitbug1354() {

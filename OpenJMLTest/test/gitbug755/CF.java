@@ -25,6 +25,7 @@ public  /*@ pure @*/ static String codiceCognome(String cognome) {
             .substring(0,3);
 }
 
+//@ requires String.numsplit(nome, ",") > 0;
 public   /*@ pure @*/ static String codiceNome(String nome) {
 
     String n = nome.split(",")[0];
