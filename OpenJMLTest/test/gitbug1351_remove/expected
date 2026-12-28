@@ -1,0 +1,86 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.poll(java.util.Queue<String>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.poll(java.util.Queue<String>) with prover !!!! - no warnings
+Starting proof of TestJava.remove(java.util.Queue<String>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.remove(java.util.Queue<String>) with prover !!!! - no warnings
+Starting proof of TestJava.pollFirst(java.util.Deque<String>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.pollFirst(java.util.Deque<String>) with prover !!!! - no warnings
+Starting proof of TestJava.removeFirst(java.util.Deque<String>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.removeFirst(java.util.Deque<String>) with prover !!!! - no warnings
+Starting proof of TestJava.pop(java.util.Deque<String>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.pop(java.util.Deque<String>) with prover !!!! - no warnings
+Starting proof of TestJava.pollLast(java.util.Deque<String>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.pollLast(java.util.Deque<String>) with prover !!!! - no warnings
+Starting proof of TestJava.removeLast(java.util.Deque<String>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.removeLast(java.util.Deque<String>) with prover !!!! - no warnings
+Starting proof of TestJava.fifoArrayDeque() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.fifoArrayDeque() with prover !!!! - no warnings
+Starting proof of TestJava.lifoArrayDeque() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.lifoArrayDeque() with prover !!!! - no warnings
+Starting proof of TestJava.fifoLinkedList() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.fifoLinkedList() with prover !!!! - no warnings
+Starting proof of TestJava.lifoLinkedList() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.lifoLinkedList() with prover !!!! - no warnings
+Starting proof of TestJava.pollBad(java.util.Queue<String>) with prover !!!!
+test/gitbug1351_remove/TestJava.java:103: verify: The prover cannot establish an assertion (Assert) in method pollBad
+        assert false; // ERROR
+        ^
+Completed proof of TestJava.pollBad(java.util.Queue<String>) with prover !!!! - with warnings
+Starting proof of TestJava.removeBad(java.util.Queue<String>) with prover !!!!
+test/gitbug1351_remove/TestJava.java:109: verify: The prover cannot establish an assertion (Assert) in method removeBad
+        assert false; // ERROR
+        ^
+Completed proof of TestJava.removeBad(java.util.Queue<String>) with prover !!!! - with warnings
+Starting proof of TestJava.pollFirstBad(java.util.Deque<String>) with prover !!!!
+test/gitbug1351_remove/TestJava.java:115: verify: The prover cannot establish an assertion (Assert) in method pollFirstBad
+        assert false; // ERROR
+        ^
+Completed proof of TestJava.pollFirstBad(java.util.Deque<String>) with prover !!!! - with warnings
+Starting proof of TestJava.removeFirstBad(java.util.Deque<String>) with prover !!!!
+test/gitbug1351_remove/TestJava.java:121: verify: The prover cannot establish an assertion (Assert) in method removeFirstBad
+        assert false; // ERROR
+        ^
+Completed proof of TestJava.removeFirstBad(java.util.Deque<String>) with prover !!!! - with warnings
+Starting proof of TestJava.popBad(java.util.Deque<String>) with prover !!!!
+test/gitbug1351_remove/TestJava.java:127: verify: The prover cannot establish an assertion (Assert) in method popBad
+        assert false; // ERROR
+        ^
+Completed proof of TestJava.popBad(java.util.Deque<String>) with prover !!!! - with warnings
+Starting proof of TestJava.pollLastBad(java.util.Deque<String>) with prover !!!!
+test/gitbug1351_remove/TestJava.java:133: verify: The prover cannot establish an assertion (Assert) in method pollLastBad
+        assert false; // ERROR
+        ^
+Completed proof of TestJava.pollLastBad(java.util.Deque<String>) with prover !!!! - with warnings
+Starting proof of TestJava.removeLastBad(java.util.Deque<String>) with prover !!!!
+test/gitbug1351_remove/TestJava.java:139: verify: The prover cannot establish an assertion (Assert) in method removeLastBad
+        assert false; // ERROR
+        ^
+Completed proof of TestJava.removeLastBad(java.util.Deque<String>) with prover !!!! - with warnings
+Completed proving methods in TestJava
+7 verification failures

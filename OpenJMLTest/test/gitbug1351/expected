@@ -1,0 +1,126 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.pollArray() with prover !!!!
+test/gitbug1351/TestJava.java:8: verify: The prover cannot establish an assertion (Assert) in method pollArray
+    static void pollArray()          { new ArrayDeque<String>().poll();      assert false; } // ERROR
+                                                                             ^
+Completed proof of TestJava.pollArray() with prover !!!! - with warnings
+Starting proof of TestJava.pollFirstArray() with prover !!!!
+test/gitbug1351/TestJava.java:9: verify: The prover cannot establish an assertion (Assert) in method pollFirstArray
+    static void pollFirstArray()     { new ArrayDeque<String>().pollFirst(); assert false; } // ERROR
+                                                                             ^
+Completed proof of TestJava.pollFirstArray() with prover !!!! - with warnings
+Starting proof of TestJava.pollLastArray() with prover !!!!
+test/gitbug1351/TestJava.java:10: verify: The prover cannot establish an assertion (Assert) in method pollLastArray
+    static void pollLastArray()      { new ArrayDeque<String>().pollLast();  assert false; } // ERROR
+                                                                             ^
+Completed proof of TestJava.pollLastArray() with prover !!!! - with warnings
+Starting proof of TestJava.peekArray() with prover !!!!
+test/gitbug1351/TestJava.java:11: verify: The prover cannot establish an assertion (Assert) in method peekArray
+    static void peekArray()          { new ArrayDeque<String>().peek();      assert false; } // ERROR
+                                                                             ^
+Completed proof of TestJava.peekArray() with prover !!!! - with warnings
+Starting proof of TestJava.peekFirstArray() with prover !!!!
+test/gitbug1351/TestJava.java:12: verify: The prover cannot establish an assertion (Assert) in method peekFirstArray
+    static void peekFirstArray()     { new ArrayDeque<String>().peekFirst(); assert false; } // ERROR
+                                                                             ^
+Completed proof of TestJava.peekFirstArray() with prover !!!! - with warnings
+Starting proof of TestJava.peekLastArray() with prover !!!!
+test/gitbug1351/TestJava.java:13: verify: The prover cannot establish an assertion (Assert) in method peekLastArray
+    static void peekLastArray()      { new ArrayDeque<String>().peekLast();  assert false; } // ERROR
+                                                                             ^
+Completed proof of TestJava.peekLastArray() with prover !!!! - with warnings
+Starting proof of TestJava.pollLinked() with prover !!!!
+test/gitbug1351/TestJava.java:15: verify: The prover cannot establish an assertion (Assert) in method pollLinked
+    static void pollLinked()         { new LinkedList<String>().poll();      assert false; } // ERROR
+                                                                             ^
+Completed proof of TestJava.pollLinked() with prover !!!! - with warnings
+Starting proof of TestJava.pollFirstLinked() with prover !!!!
+test/gitbug1351/TestJava.java:16: verify: The prover cannot establish an assertion (Assert) in method pollFirstLinked
+    static void pollFirstLinked()    { new LinkedList<String>().pollFirst(); assert false; } // ERROR
+                                                                             ^
+Completed proof of TestJava.pollFirstLinked() with prover !!!! - with warnings
+Starting proof of TestJava.pollLastLinked() with prover !!!!
+test/gitbug1351/TestJava.java:17: verify: The prover cannot establish an assertion (Assert) in method pollLastLinked
+    static void pollLastLinked()     { new LinkedList<String>().pollLast();  assert false; } // ERROR
+                                                                             ^
+Completed proof of TestJava.pollLastLinked() with prover !!!! - with warnings
+Starting proof of TestJava.peekLinked() with prover !!!!
+test/gitbug1351/TestJava.java:18: verify: The prover cannot establish an assertion (Assert) in method peekLinked
+    static void peekLinked()         { new LinkedList<String>().peek();      assert false; } // ERROR
+                                                                             ^
+Completed proof of TestJava.peekLinked() with prover !!!! - with warnings
+Starting proof of TestJava.peekFirstLinked() with prover !!!!
+test/gitbug1351/TestJava.java:19: verify: The prover cannot establish an assertion (Assert) in method peekFirstLinked
+    static void peekFirstLinked()    { new LinkedList<String>().peekFirst(); assert false; } // ERROR
+                                                                             ^
+Completed proof of TestJava.peekFirstLinked() with prover !!!! - with warnings
+Starting proof of TestJava.peekLastLinked() with prover !!!!
+test/gitbug1351/TestJava.java:20: verify: The prover cannot establish an assertion (Assert) in method peekLastLinked
+    static void peekLastLinked()     { new LinkedList<String>().peekLast();  assert false; } // ERROR
+                                                                             ^
+Completed proof of TestJava.peekLastLinked() with prover !!!! - with warnings
+Starting proof of TestJava.control() with prover !!!!
+test/gitbug1351/TestJava.java:22: verify: The prover cannot establish an assertion (Assert) in method control
+    static void control()            { new ArrayDeque<String>().size();      assert false; } // ERROR
+                                                                             ^
+Completed proof of TestJava.control() with prover !!!! - with warnings
+Starting proof of TestJava.offerArray() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.offerArray() with prover !!!! - no warnings
+Starting proof of TestJava.offerFirstArray() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.offerFirstArray() with prover !!!! - no warnings
+Starting proof of TestJava.offerLastArray() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.offerLastArray() with prover !!!! - no warnings
+Starting proof of TestJava.offerLinked() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.offerLinked() with prover !!!! - no warnings
+Starting proof of TestJava.offerFirstLinked() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.offerFirstLinked() with prover !!!! - no warnings
+Starting proof of TestJava.offerLastLinked() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.offerLastLinked() with prover !!!! - no warnings
+Starting proof of TestJava.offerArrayBad() with prover !!!!
+test/gitbug1351/TestJava.java:36: verify: The prover cannot establish an assertion (Assert) in method offerArrayBad
+    static void offerArrayBad()      { new ArrayDeque<Integer>().offer(1);      assert false; } // ERROR
+                                                                                ^
+Completed proof of TestJava.offerArrayBad() with prover !!!! - with warnings
+Starting proof of TestJava.offerFirstArrayBad() with prover !!!!
+test/gitbug1351/TestJava.java:37: verify: The prover cannot establish an assertion (Assert) in method offerFirstArrayBad
+    static void offerFirstArrayBad() { new ArrayDeque<Integer>().offerFirst(1); assert false; } // ERROR
+                                                                                ^
+Completed proof of TestJava.offerFirstArrayBad() with prover !!!! - with warnings
+Starting proof of TestJava.offerLastArrayBad() with prover !!!!
+test/gitbug1351/TestJava.java:38: verify: The prover cannot establish an assertion (Assert) in method offerLastArrayBad
+    static void offerLastArrayBad()  { new ArrayDeque<Integer>().offerLast(1);  assert false; } // ERROR
+                                                                                ^
+Completed proof of TestJava.offerLastArrayBad() with prover !!!! - with warnings
+Starting proof of TestJava.offerLinkedBad() with prover !!!!
+test/gitbug1351/TestJava.java:40: verify: The prover cannot establish an assertion (Assert) in method offerLinkedBad
+    static void offerLinkedBad()      { new LinkedList<Integer>().offer(1);      assert false; } // ERROR
+                                                                                 ^
+Completed proof of TestJava.offerLinkedBad() with prover !!!! - with warnings
+Starting proof of TestJava.offerFirstLinkedBad() with prover !!!!
+test/gitbug1351/TestJava.java:41: verify: The prover cannot establish an assertion (Assert) in method offerFirstLinkedBad
+    static void offerFirstLinkedBad() { new LinkedList<Integer>().offerFirst(1); assert false; } // ERROR
+                                                                                 ^
+Completed proof of TestJava.offerFirstLinkedBad() with prover !!!! - with warnings
+Starting proof of TestJava.offerLastLinkedBad() with prover !!!!
+test/gitbug1351/TestJava.java:42: verify: The prover cannot establish an assertion (Assert) in method offerLastLinkedBad
+    static void offerLastLinkedBad()  { new LinkedList<Integer>().offerLast(1);  assert false; } // ERROR
+                                                                                 ^
+Completed proof of TestJava.offerLastLinkedBad() with prover !!!! - with warnings
+Completed proving methods in TestJava
+19 verification failures
