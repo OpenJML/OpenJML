@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-net-URI-values/TestURIValues.java:70: verify: JML assertion is false
+        //@ check s.equals("b");
+            ^
+testspecs/other/java-net-URI-values/TestURIValues.java:76: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-net-URI-values/TestURIValues.java:82: verify: JML assertion is false
+        //@ check u.equals(v);
+            ^
+testspecs/other/java-net-URI-values/TestURIValues.java:89: verify: JML assertion is false
+        //@ check u.equals(v) & h != null ==> h.equals(v.getHost());
+            ^
+testspecs/other/java-net-URI-values/TestURIValues.java:95: verify: JML assertion is false
+        //@ check u.compareTo(v) == 0;
+            ^
+DONE
+
+ERR:
