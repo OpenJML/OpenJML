@@ -10880,7 +10880,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 if (fs == null) continue;
                 for (var cl : fs.list) {
                     if (cl instanceof JmlTypeClauseMaps m && m.list.stream().anyMatch(g -> isContainedIn(g.sym, modelField))) {
-                        result.addAll(m.expressions);
+                        for (JCExpression e : m.expressions) if (!isNullLink(rootClass, e)) result.add(e);
                     }
                 }
             }
@@ -29655,6 +29655,23 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             && !jmltypes.isJmlType(sr.receiver.type) && !sr.receiver.type.isPrimitive();
     }
 
+    /** Whether a class invariant of cs, or of a supertype, is 'link == null' for the field link that the maps expression e
+     * starts with, as 'viewed == null' in java.util.ArrayList: then e denotes no location of an object of type cs (#1352) */
+    private boolean isNullLink(ClassSymbol cs, JCExpression e) {
+        if (!(e instanceof JCFieldAccess fa) || !(fa.selected instanceof JCIdent lid) || !(lid.sym instanceof VarSymbol link)
+                || !(link.owner instanceof ClassSymbol) || utils.isJMLStatic(link)) return false;
+        for (Type t : parents(cs.type, false)) {
+            var ts = specs.getAttrSpecs((ClassSymbol)t.tsym);
+            if (ts == null) continue;
+            for (var cl : ts.clauses) {
+                if (cl.clauseType == invariantClause && cl instanceof JmlTypeClauseExpr te && !utils.isJMLStatic(te.modifiers, (ClassSymbol)t.tsym)
+                        && TreeInfo.skipParens(te.expression) instanceof JCBinary b && b.getTag() == JCTree.Tag.EQ
+                        && b.lhs instanceof JCIdent id && id.sym == link && treeutils.isNullLit(b.rhs)) return true;
+            }
+        }
+        return false;
+    }
+
     /** The contents, by way of its own maps clauses, of the group sr.field of the linked object sr.receiver; none
      * if that object is null (#1352) */
     private List<JmlStoreRef> linkedContents(DiagnosticPosition pos, JmlStoreRef sr) {
@@ -29727,7 +29744,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										    if (receiver != null) currentEnv.currentReceiver = receiver;
 										    try {
 										        m.expressions.forEach( e->
-											      { var srs = makeJmlStoreRef(e, e, rootClass, false);
+											      { if (isNullLink(rootClass, e)) return;
+											        var srs = makeJmlStoreRef(e, e, rootClass, false);
 											        maps.addAll(srs);
 											        for (var sr : srs) if (sr.field == g.sym && isLinkedObject(sr)) { sr.linked = true; sr.linkReceiver = sr.receiver; maps.addAll(linkedContents(e, sr)); } });
 										    } finally {
