@@ -1141,4 +1141,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1351_add() {
         helpEscSimple();
     }
+
+    // Specs of the Queue and Deque methods that remove an end element (#1351)
+    @Test
+    public void gitbug1351_remove() {
+        helpEscSimple();
+    }
 }
