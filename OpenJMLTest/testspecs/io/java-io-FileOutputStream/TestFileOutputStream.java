@@ -32,32 +32,195 @@ public class TestFileOutputStream {
         //-RAC@ check !out.wasClosed;
     }
 
-    public static void closed_write(FileOutputStream s) throws IOException {
+    public static void closed_write(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
         s.close();
         boolean thrown = false;
         try { s.write(1); } catch (IOException e) { thrown = true; }
         //@ check thrown;
+        //-RAC@ check !s.isOpen;
     }
 
-    public static void closed_writeArray(FileOutputStream s) throws IOException {
-        s.close();
-        boolean thrown = false;
-        try { s.write(new byte[2]); } catch (IOException e) { thrown = true; }
-        //@ check thrown;
-    }
-
-    public static void closed_writeRange(FileOutputStream s) throws IOException {
-        s.close();
-        boolean thrown = false;
-        try { s.write(new byte[2], 0, 2); } catch (IOException e) { thrown = true; }
-        //@ check thrown;
-    }
-
-    public static void wrong_closed(FileOutputStream s) throws IOException {
+    public static void wrong_closed_write(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
         s.close();
         boolean thrown = false;
         try { s.write(1); } catch (IOException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void closed_writeArray(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.write(new byte[2]); } catch (IOException e) { thrown = true; }
+        //@ check thrown;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_writeArray(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.write(new byte[2]); } catch (IOException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void closed_writeRange(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.write(new byte[2], 0, 2); } catch (IOException e) { thrown = true; }
+        //@ check thrown;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_writeRange(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.write(new byte[2], 0, 2); } catch (IOException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void closed_writeEmptyArray(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.write(new byte[0]); } catch (Exception e) { thrown = true; }
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_writeEmptyArray_throws(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.write(new byte[0]); } catch (Exception e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void wrong_closed_writeEmptyArray_works(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.write(new byte[0]); } catch (Exception e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void closed_writeEmptyRange(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.write(new byte[2], 0, 0); } catch (Exception e) { thrown = true; }
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_writeEmptyRange_throws(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.write(new byte[2], 0, 0); } catch (Exception e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void wrong_closed_writeEmptyRange_works(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.write(new byte[2], 0, 0); } catch (Exception e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void closed_writeBadRange(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.write(new byte[2], 1, 2); } catch (Exception e) { thrown = true; }
+        //@ check thrown;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_writeBadRange(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.write(new byte[2], 1, 2); } catch (Exception e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void closed_flush(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.flush(); } catch (Exception e) { thrown = true; }
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_flush_throws(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.flush(); } catch (Exception e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void wrong_closed_flush_works(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.flush(); } catch (Exception e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void closed_close(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.close(); } catch (Exception e) { thrown = true; }
+        //@ check !thrown;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_close(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.close(); } catch (Exception e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void closed_getFD(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.getFD(); } catch (Exception e) { thrown = true; }
+        //@ check !thrown;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_getFD(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.getFD(); } catch (Exception e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void closed_getChannel(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.getChannel(); } catch (Exception e) { thrown = true; }
+        //@ check !thrown;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_getChannel(File f) throws IOException {
+        FileOutputStream s = new FileOutputStream(f, true);
+        s.close();
+        boolean thrown = false;
+        try { s.getChannel(); } catch (Exception e) { thrown = true; }
+        //@ check thrown;
     }
 
     public static void main(String... args) throws IOException {
@@ -66,10 +229,29 @@ public class TestFileOutputStream {
         append(f, false); append(f, true); wrong_open(f.getPath()); wrong_close(f.getPath());
         System.out.println("not found " + notFound(new File(f, "x"))); // f is not a directory
         System.out.println("length " + f.length());
-        closed_write(new FileOutputStream(f, true));
-        closed_writeArray(new FileOutputStream(f, true));
-        closed_writeRange(new FileOutputStream(f, true));
-        wrong_closed(new FileOutputStream(f, true));
+        closed_write(f);
+        wrong_closed_write(f);
+        closed_writeArray(f);
+        wrong_closed_writeArray(f);
+        closed_writeRange(f);
+        wrong_closed_writeRange(f);
+        closed_writeEmptyArray(f);
+        wrong_closed_writeEmptyArray_throws(f);
+        wrong_closed_writeEmptyArray_works(f);
+        closed_writeEmptyRange(f);
+        wrong_closed_writeEmptyRange_throws(f);
+        wrong_closed_writeEmptyRange_works(f);
+        closed_writeBadRange(f);
+        wrong_closed_writeBadRange(f);
+        closed_flush(f);
+        wrong_closed_flush_throws(f);
+        wrong_closed_flush_works(f);
+        closed_close(f);
+        wrong_closed_close(f);
+        closed_getFD(f);
+        wrong_closed_getFD(f);
+        closed_getChannel(f);
+        wrong_closed_getChannel(f);
         System.out.println("END");
     }
 }

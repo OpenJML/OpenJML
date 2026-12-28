@@ -1,0 +1,222 @@
+Proving methods in TestOutputStreamWriter
+Starting proof of TestOutputStreamWriter.open() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.open() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_openIsOpen() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_openIsOpen
+        //-RAC@ check s.isOpen;
+                ^
+Completed proof of TestOutputStreamWriter.wrong_openIsOpen() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closesUnderlying(java.io.FileOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closesUnderlying(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closesUnderlying(java.io.FileOutputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_closesUnderlying
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closesUnderlying(java.io.FileOutputStream) with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_write() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_write() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_write() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_write
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_write() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_writeArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_writeArray() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_writeArray() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeArray
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_writeArray() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_writeRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_writeRange() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_writeRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeRange
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_writeRange() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_writeString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_writeString() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_writeString() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeString
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_writeString() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_writeStringRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_writeStringRange() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_writeStringRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeStringRange
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_writeStringRange() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_append() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_append() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_append() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:142: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_append
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_append() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_appendNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_appendNull() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_appendNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendNull
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_appendNull() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_appendRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_appendRange() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_appendRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendRange
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_appendRange() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_appendChar() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_appendChar() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_appendChar() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:193: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendChar
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_appendChar() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_flush() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_flush() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_flush() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:210: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_flush
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_flush() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_writeEmptyArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_writeEmptyArray() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_writeEmptyArray_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:226: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyArray_throws
+        //@ check thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_writeEmptyArray_throws() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_writeEmptyArray_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:234: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyArray_works
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_writeEmptyArray_works() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_writeEmptyRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_writeEmptyRange() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_writeEmptyRange_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:250: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyRange_throws
+        //@ check thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_writeEmptyRange_throws() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_writeEmptyRange_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:258: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyRange_works
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_writeEmptyRange_works() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_writeEmptyString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_writeEmptyString() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_writeEmptyString_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:274: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyString_throws
+        //@ check thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_writeEmptyString_throws() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_writeEmptyString_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:282: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyString_works
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_writeEmptyString_works() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_writeEmptyStringRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_writeEmptyStringRange() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_writeEmptyStringRange_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:298: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyStringRange_throws
+        //@ check thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_writeEmptyStringRange_throws() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_writeEmptyStringRange_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:306: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyStringRange_works
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_writeEmptyStringRange_works() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_appendEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_appendEmpty() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_appendEmpty_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:322: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendEmpty_throws
+        //@ check thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_appendEmpty_throws() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_appendEmpty_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:330: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendEmpty_works
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_appendEmpty_works() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_appendEmptyRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_appendEmptyRange() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_appendEmptyRange_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:346: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendEmptyRange_throws
+        //@ check thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_appendEmptyRange_throws() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_appendEmptyRange_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:354: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendEmptyRange_works
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_appendEmptyRange_works() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_writeStringBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_writeStringBadRange() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_writeStringBadRange_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:370: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeStringBadRange_throws
+        //@ check thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_writeStringBadRange_throws() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_writeStringBadRange_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:378: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeStringBadRange_works
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_writeStringBadRange_works() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_writeBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_writeBadRange() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_writeBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:395: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeBadRange
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_writeBadRange() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_appendBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_appendBadRange() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_appendBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:412: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendBadRange
+        //@ check !thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_appendBadRange() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_close() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_close() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_close() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:429: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_close
+        //@ check thrown;
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_close() with prover !!!! - with warnings
+Starting proof of TestOutputStreamWriter.closed_getEncoding() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStreamWriter.closed_getEncoding() with prover !!!! - no warnings
+Starting proof of TestOutputStreamWriter.wrong_closed_getEncoding() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStreamWriter/TestOutputStreamWriter.java:444: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_getEncoding
+        //@ check !(r == null);
+            ^
+Completed proof of TestOutputStreamWriter.wrong_closed_getEncoding() with prover !!!! - with warnings
+Completed proving methods in TestOutputStreamWriter
+30 verification failures

@@ -1,5 +1,0 @@
-toString(java.nio.charset.Charset)
-unspecified toString(int)
-unspecified toString(java.lang.String)
-unspecified writeTo(java.io.OutputStream)
-writeBytes(byte[])

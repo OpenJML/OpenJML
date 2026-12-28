@@ -5,36 +5,222 @@ Completed proof of TestBufferedInputStream.open(java.io.File) with prover !!!! -
 Starting proof of TestBufferedInputStream.badSize() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestBufferedInputStream.badSize() with prover !!!! - no warnings
-Starting proof of TestBufferedInputStream.closed_read() with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of TestBufferedInputStream.closed_read() with prover !!!! - no warnings
-Starting proof of TestBufferedInputStream.closed_readArray() with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of TestBufferedInputStream.closed_readArray() with prover !!!! - no warnings
-Starting proof of TestBufferedInputStream.closed_readAll() with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of TestBufferedInputStream.closed_readAll() with prover !!!! - no warnings
-Starting proof of TestBufferedInputStream.closed_skip() with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of TestBufferedInputStream.closed_skip() with prover !!!! - no warnings
-Starting proof of TestBufferedInputStream.closed_available() with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of TestBufferedInputStream.closed_available() with prover !!!! - no warnings
-Starting proof of TestBufferedInputStream.closed_reset() with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of TestBufferedInputStream.closed_reset() with prover !!!! - no warnings
 Starting proof of TestBufferedInputStream.closesUnderlying(java.io.File) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestBufferedInputStream.closesUnderlying(java.io.File) with prover !!!! - no warnings
-Starting proof of TestBufferedInputStream.wrong_closedRead() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_closedRead
-        //@ check !thrown;
-            ^
-Completed proof of TestBufferedInputStream.wrong_closedRead() with prover !!!! - with warnings
 Starting proof of TestBufferedInputStream.wrong_underlying(java.io.File) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_underlying
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_underlying
         //@ check !thrown;
             ^
 Completed proof of TestBufferedInputStream.wrong_underlying(java.io.File) with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_read() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_read() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_read() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_read
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_read() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_readArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_readArray() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_readArray() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readArray
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_readArray() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_readRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_readRange() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_readRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readRange
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_readRange() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_readAll() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_readAll() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_readAll() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readAll
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_readAll() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_readN() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_readN() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_readN() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readN
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_readN() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_readNRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_readNRange() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_readNRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readNRange
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_readNRange() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_skip() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_skip() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_skip() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_skip
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_skip() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_skip0() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_skip0() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_skip0() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:175: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_skip0
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_skip0() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_skipN() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_skipN() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_skipN() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:192: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_skipN
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_skipN() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_available() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_available() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_available() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:209: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_available
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_available() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_reset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_reset() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_reset() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:226: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_reset
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_reset() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_transferTo() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_transferTo() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_transferTo() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:243: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_transferTo
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_transferTo() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_readEmptyArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_readEmptyArray() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_readEmptyArray_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:259: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readEmptyArray_throws
+        //@ check thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_readEmptyArray_throws() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.wrong_closed_readEmptyArray_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:267: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readEmptyArray_works
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_readEmptyArray_works() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_readEmptyRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_readEmptyRange() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_readEmptyRange_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:283: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readEmptyRange_throws
+        //@ check thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_readEmptyRange_throws() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.wrong_closed_readEmptyRange_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:291: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readEmptyRange_works
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_readEmptyRange_works() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_readN0() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_readN0() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_readN0_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:307: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readN0_throws
+        //@ check thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_readN0_throws() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.wrong_closed_readN0_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:315: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readN0_works
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_readN0_works() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_readNEmptyRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_readNEmptyRange() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_readNEmptyRange_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:331: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readNEmptyRange_throws
+        //@ check thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_readNEmptyRange_throws() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.wrong_closed_readNEmptyRange_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:339: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readNEmptyRange_works
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_readNEmptyRange_works() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_skipN0() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_skipN0() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_skipN0_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:355: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_skipN0_throws
+        //@ check thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_skipN0_throws() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.wrong_closed_skipN0_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:363: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_skipN0_works
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_skipN0_works() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_readBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_readBadRange() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_readBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:380: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readBadRange
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_readBadRange() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_readNNegative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_readNNegative() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_readNNegative() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:397: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readNNegative
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_readNNegative() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_readNBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_readNBadRange() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_readNBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:414: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_readNBadRange
+        //@ check !thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_readNBadRange() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_mark() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_mark() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_mark() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:431: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_mark
+        //@ check thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_mark() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_close() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_close() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_close() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:448: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_close
+        //@ check thrown;
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_close() with prover !!!! - with warnings
+Starting proof of TestBufferedInputStream.closed_markSupported() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBufferedInputStream.closed_markSupported() with prover !!!! - no warnings
+Starting proof of TestBufferedInputStream.wrong_closed_markSupported() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-BufferedInputStream/TestBufferedInputStream.java:463: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_markSupported
+        //@ check !(r);
+            ^
+Completed proof of TestBufferedInputStream.wrong_closed_markSupported() with prover !!!! - with warnings
 Completed proving methods in TestBufferedInputStream
-2 verification failures
+29 verification failures

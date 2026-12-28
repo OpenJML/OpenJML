@@ -1,8 +1,35 @@
 OUT:
 not found true
 length 0
-testspecs/io/java-io-FileOutputStream/TestFileOutputStream.java:60: verify: JML assertion is false
+testspecs/io/java-io-FileOutputStream/TestFileOutputStream.java:49: verify: JML assertion is false
         //@ check !thrown;
+            ^
+testspecs/io/java-io-FileOutputStream/TestFileOutputStream.java:66: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileOutputStream/TestFileOutputStream.java:83: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileOutputStream/TestFileOutputStream.java:99: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FileOutputStream/TestFileOutputStream.java:123: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FileOutputStream/TestFileOutputStream.java:148: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FileOutputStream/TestFileOutputStream.java:164: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FileOutputStream/TestFileOutputStream.java:189: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FileOutputStream/TestFileOutputStream.java:206: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FileOutputStream/TestFileOutputStream.java:223: verify: JML assertion is false
+        //@ check thrown;
             ^
 END
 

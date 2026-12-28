@@ -58,6 +58,42 @@ public class TestByteArrayInputStream {
             wrong_closedRange();
             wrong_closedReadAll();
             wrong_closedAvailable();
+            closed_readRangeValue();
+            wrong_closed_readRangeValue();
+            closed_readEmptyRange();
+            wrong_closed_readEmptyRange();
+            closed_readNRange();
+            wrong_closed_readNRange();
+            closed_readAllValue();
+            wrong_closed_readAllValue();
+            closed_readNNegative();
+            wrong_closed_readNNegative();
+            closed_readNBadRange();
+            wrong_closed_readNBadRange();
+            closed_transferTo();
+            wrong_closed_transferTo_throws();
+            wrong_closed_transferTo_works();
+            closed_readArray();
+            wrong_closed_readArray_throws();
+            wrong_closed_readArray_works();
+            closed_readN();
+            wrong_closed_readN_throws();
+            wrong_closed_readN_works();
+            closed_skipN();
+            wrong_closed_skipN_throws();
+            wrong_closed_skipN_works();
+            closed_skipValue();
+            wrong_closed_skipValue();
+            closed_skip0();
+            wrong_closed_skip0();
+            closed_mark();
+            wrong_closed_mark();
+            closed_reset();
+            wrong_closed_reset();
+            closed_close();
+            wrong_closed_close();
+            closed_markSupported();
+            wrong_closed_markSupported();
         } catch (Exception e) {
             System.out.println("Unexpected Exception: " + e);
         }
@@ -552,5 +588,291 @@ public class TestByteArrayInputStream {
         s.close();
         int n = s.available();
         //@ check n == 0;
+    }
+
+    public static void closed_readRangeValue() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        var r = s.read(new byte[2], 0, 2);
+        //@ check r == 2;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_readRangeValue() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        var r = s.read(new byte[2], 0, 2);
+        //@ check !(r == 2);
+    }
+
+    public static void closed_readEmptyRange() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        var r = s.read(new byte[2], 0, 0);
+        //@ check r == 0;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_readEmptyRange() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        var r = s.read(new byte[2], 0, 0);
+        //@ check !(r == 0);
+    }
+
+    public static void closed_readNRange() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        var r = s.readNBytes(new byte[2], 0, 2);
+        //@ check r == 2;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_readNRange() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        var r = s.readNBytes(new byte[2], 0, 2);
+        //@ check !(r == 2);
+    }
+
+    public static void closed_readAllValue() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        var r = s.readAllBytes();
+        //@ check r.length == 3;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_readAllValue() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        var r = s.readAllBytes();
+        //@ check !(r.length == 3);
+    }
+
+    public static void closed_readNNegative() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.readNBytes(-1); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check thrown;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_readNNegative() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.readNBytes(-1); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void closed_readNBadRange() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.readNBytes(new byte[2], 1, 2); } catch (IndexOutOfBoundsException e) { thrown = true; }
+        //@ check thrown;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_readNBadRange() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.readNBytes(new byte[2], 1, 2); } catch (IndexOutOfBoundsException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void closed_transferTo() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.transferTo(new java.io.ByteArrayOutputStream()); } catch (Exception e) { thrown = true; }
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_transferTo_throws() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.transferTo(new java.io.ByteArrayOutputStream()); } catch (Exception e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void wrong_closed_transferTo_works() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.transferTo(new java.io.ByteArrayOutputStream()); } catch (Exception e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void closed_readArray() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.read(new byte[2]); } catch (Exception e) { thrown = true; }
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_readArray_throws() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.read(new byte[2]); } catch (Exception e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void wrong_closed_readArray_works() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.read(new byte[2]); } catch (Exception e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void closed_readN() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.readNBytes(2); } catch (Exception e) { thrown = true; }
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_readN_throws() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.readNBytes(2); } catch (Exception e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void wrong_closed_readN_works() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.readNBytes(2); } catch (Exception e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void closed_skipN() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.skipNBytes(1); } catch (Exception e) { thrown = true; }
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_skipN_throws() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.skipNBytes(1); } catch (Exception e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void wrong_closed_skipN_works() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.skipNBytes(1); } catch (Exception e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void closed_skipValue() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        var r = s.skip(2);
+        //@ check r == 2;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_skipValue() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        var r = s.skip(2);
+        //@ check !(r == 2);
+    }
+
+    public static void closed_skip0() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        var r = s.skip(0);
+        //@ check r == 0;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_skip0() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        var r = s.skip(0);
+        //@ check !(r == 0);
+    }
+
+    public static void closed_mark() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.mark(5); } catch (Exception e) { thrown = true; }
+        //@ check !thrown;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_mark() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.mark(5); } catch (Exception e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void closed_reset() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.reset(); } catch (Exception e) { thrown = true; }
+        //@ check !thrown;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_reset() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.reset(); } catch (Exception e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void closed_close() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.close(); } catch (Exception e) { thrown = true; }
+        //@ check !thrown;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_close() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        boolean thrown = false;
+        try { s.close(); } catch (Exception e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void closed_markSupported() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        var r = s.markSupported();
+        //@ check r;
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void wrong_closed_markSupported() throws IOException {
+        ByteArrayInputStream s = new ByteArrayInputStream(new byte[]{ 1, 2, 3 });
+        s.close();
+        var r = s.markSupported();
+        //@ check !(r);
     }
 }

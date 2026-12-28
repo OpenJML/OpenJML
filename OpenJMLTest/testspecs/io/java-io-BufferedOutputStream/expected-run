@@ -1,11 +1,30 @@
 OUT:
-write throws false
-flush throws true
-testspecs/io/java-io-BufferedOutputStream/TestBufferedOutputStream.java:55: verify: JML assertion is false
+testspecs/io/java-io-BufferedOutputStream/TestBufferedOutputStream.java:37: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedOutputStream/TestBufferedOutputStream.java:53: verify: JML assertion is false
         //@ check thrown;
             ^
-testspecs/io/java-io-BufferedOutputStream/TestBufferedOutputStream.java:64: verify: JML assertion is false
+testspecs/io/java-io-BufferedOutputStream/TestBufferedOutputStream.java:77: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-BufferedOutputStream/TestBufferedOutputStream.java:101: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-BufferedOutputStream/TestBufferedOutputStream.java:125: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-BufferedOutputStream/TestBufferedOutputStream.java:149: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-BufferedOutputStream/TestBufferedOutputStream.java:181: verify: JML assertion is false
         //@ check !thrown;
+            ^
+testspecs/io/java-io-BufferedOutputStream/TestBufferedOutputStream.java:197: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-BufferedOutputStream/TestBufferedOutputStream.java:222: verify: JML assertion is false
+        //@ check thrown;
             ^
 END
 

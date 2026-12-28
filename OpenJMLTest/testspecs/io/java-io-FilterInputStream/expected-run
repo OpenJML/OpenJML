@@ -1,11 +1,77 @@
 OUT:
 200
-testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:38: verify: JML assertion is false
+1
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:44: verify: JML assertion is false
+        //@ check b == -1;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:61: verify: JML assertion is false
         //@ check !thrown;
             ^
-1
-testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:53: verify: JML assertion is false
-        //@ check b == -1;
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:78: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:95: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:112: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:129: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:146: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:163: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:180: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:197: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:214: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:231: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:248: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:264: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:288: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:312: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:336: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:360: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:385: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:402: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:419: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:436: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:453: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-FilterInputStream/TestFilterInputStream.java:468: verify: JML assertion is false
+        //@ check !(!r);
             ^
 END
 
