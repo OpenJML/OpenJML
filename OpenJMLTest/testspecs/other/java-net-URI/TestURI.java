@@ -46,6 +46,30 @@ public class TestURI {
         parseServerAuthority_throws();
         wrong_parseServerAuthority_host();
         wrong_parseServerAuthority_throws();
+        string();
+        schemeSpecificPart();
+        create_throws();
+        normalize();
+        resolve_given();
+        resolve_fragment();
+        resolve_authority();
+        resolve_absolutePath();
+        resolve_string();
+        relativize();
+        relativize_given();
+        toURL();
+        equality();
+        compareTo_null();
+        wrong_string();
+        wrong_create_throws();
+        wrong_normalize();
+        wrong_resolve();
+        wrong_resolve_path();
+        wrong_relativize();
+        wrong_toURL();
+        wrong_equals();
+        wrong_equals_sameComponents();
+        wrong_compareTo();
         System.out.println("DONE");
     }
 
@@ -316,5 +340,200 @@ public class TestURI {
         boolean threw = false;
         try { u.parseServerAuthority(); } catch (URISyntaxException e) { threw = true; }
         //@ check !threw;
+    }
+
+    public static void string() throws Exception {
+        String s = "http://h/p";
+        URI u = URI.create(s);
+        String t = u.toString();
+        //@ check t.equals(s);
+        URI v = new URI(s);
+        String w = v.toString();
+        //@ check w.equals(s);
+        //@ check u != v;
+        String a = u.toASCIIString();
+        //@ check a != null;
+    }
+
+    public static void schemeSpecificPart() throws Exception {
+        URI u = URI.create("mailto:a%20b");
+        String s1 = u.getSchemeSpecificPart();
+        String s2 = u.getSchemeSpecificPart();
+        //@ check s1.equals(s2);
+        String r1 = u.getRawSchemeSpecificPart();
+        String r2 = u.getRawSchemeSpecificPart();
+        //@ check r1.equals(r2);
+    }
+
+    public static void create_throws() throws Exception {
+        boolean threw = false;
+        try { URI.create(":"); } catch (IllegalArgumentException e) { threw = true; }
+        boolean threw2 = false;
+        try { new URI(":"); } catch (URISyntaxException e) { threw2 = true; }
+        //@ check threw == threw2;
+    }
+
+    public static void normalize() throws Exception {
+        URI u = URI.create("http://h/a/../b?q#f");
+        URI v = u.normalize();
+        //@ check v.getScheme() == u.getScheme() & v.getHost() == u.getHost() & v.getPort() == u.getPort();
+        //@ check v.getRawQuery() == u.getRawQuery() & v.getRawFragment() == u.getRawFragment();
+        //@ check u.isOpaque() ==> v == u;
+    }
+
+    public static void resolve_given() throws Exception {
+        URI u = URI.create("http://h/a");
+        URI v = URI.create("mailto:b");
+        if (v.getScheme() != null) {
+            URI w = u.resolve(v);
+            //@ check w == v;
+        }
+    }
+
+    public static void resolve_fragment() throws Exception {
+        URI u = URI.create("http://h/a");
+        URI v = URI.create("#f");
+        if (!u.isOpaque() && v.getScheme() == null && v.getRawAuthority() == null) {
+            /*@ nullable */ String p = v.getRawPath(); /*@ nullable */ String f = v.getRawFragment();
+            if (p != null && p.length() == 0 && v.getRawQuery() == null && f != null) {
+                URI w = u.resolve(v);
+                //@ check w.getHost() == u.getHost() & w.getRawPath() == u.getRawPath();
+                //@ check w.getRawFragment() != null && w.getRawFragment().equals(f);
+            }
+        }
+    }
+
+    public static void resolve_authority() throws Exception {
+        URI u = URI.create("http://h/a");
+        URI v = URI.create("//g/b?q");
+        if (!u.isOpaque() && v.getScheme() == null && v.getRawAuthority() != null) {
+            URI w = u.resolve(v);
+            //@ check w.getScheme() == u.getScheme() & w.getHost() == v.getHost();
+            //@ check w.getRawPath() == v.getRawPath() & w.getRawQuery() == v.getRawQuery();
+            //@ check w != u & w != v;
+        }
+    }
+
+    public static void resolve_absolutePath() throws Exception {
+        URI u = URI.create("http://h/a");
+        URI v = URI.create("/b?q");
+        /*@ nullable */ String p = v.getRawPath();
+        if (!u.isOpaque() && v.getScheme() == null && v.getRawAuthority() == null && p != null && p.length() > 0 && p.charAt(0) == '/') {
+            URI w = u.resolve(v);
+            //@ check w.getHost() == u.getHost() & w.getRawPath() == p;
+        }
+    }
+
+    public static void resolve_string() throws Exception {
+        URI u = URI.create("mailto:a");
+        URI w = u.resolve("b");
+        String s = w.toString();
+        //@ check u.isOpaque() ==> s.equals("b");
+    }
+
+    public static void relativize() throws Exception {
+        URI u = URI.create("http://h/a");
+        URI v = URI.create("http://h/a/b?q#f");
+        URI w = u.relativize(v);
+        //@ check w.getRawQuery() == v.getRawQuery() & w.getRawFragment() == v.getRawFragment();
+        //@ check w != v ==> w.getScheme() == null & w.getRawAuthority() == null & w.getPort() == -1;
+    }
+
+    public static void relativize_given() throws Exception {
+        URI u = URI.create("/a");
+        URI v = URI.create("http://h/a/b");
+        if (u.getScheme() == null && v.getScheme() != null) {
+            URI w = u.relativize(v);
+            //@ check w == v;
+        }
+    }
+
+    public static void toURL() throws Exception {
+        URI u = URI.create("a");
+        boolean absolute = u.isAbsolute();
+        boolean illegal = false;
+        try { URL url = u.toURL(); } catch (IllegalArgumentException e) { illegal = true; } catch (MalformedURLException e) { }
+        //@ check illegal == !absolute;
+    }
+
+    public static void equality() throws Exception {
+        URI u = URI.create("http://h/p");
+        URI v = URI.create("HTTP://H/p");
+        //@ check u.equals(u) & !u.equals(null) & !u.equals("http://h/p");
+        //@ check u.equals(v) ==> u.hashCode() == v.hashCode() & u.getPort() == v.getPort();
+        //@ check (u.compareTo(v) == 0) == u.equals(v);
+        //@ check u.compareTo(u) == 0;
+    }
+
+    public static void compareTo_null() throws Exception {
+        URI u = URI.create("a");
+        boolean threw = false;
+        try { u.compareTo(null); } catch (NullPointerException e) { threw = true; }
+        //@ check threw;
+    }
+
+    public static void wrong_string() throws Exception {
+        URI u = URI.create("a");
+        String s = u.toString();
+        //@ check s.equals("b");
+    }
+
+    public static void wrong_create_throws() throws Exception {
+        boolean threw = false;
+        try { URI.create(":"); } catch (IllegalArgumentException e) { threw = true; }
+        //@ check !threw;
+    }
+
+    public static void wrong_normalize() throws Exception {
+        URI u = URI.create("http://h/a/../b");
+        URI v = u.normalize();
+        //@ check v.getRawPath() == u.getRawPath();
+    }
+
+    public static void wrong_resolve() throws Exception {
+        URI u = URI.create("http://h/a");
+        URI v = URI.create("b");
+        URI w = u.resolve(v);
+        //@ check w == v;
+    }
+
+    public static void wrong_resolve_path() throws Exception {
+        URI u = URI.create("http://h/a/c");
+        URI v = URI.create("b");
+        URI w = u.resolve(v);
+        //@ check w.getRawPath() == v.getRawPath();
+    }
+
+    public static void wrong_relativize() throws Exception {
+        URI u = URI.create("http://h/a");
+        URI v = URI.create("http://h/a/b");
+        URI w = u.relativize(v);
+        //@ check w == v;
+    }
+
+    public static void wrong_toURL() throws Exception {
+        URI u = URI.create("a");
+        boolean illegal = false;
+        try { URL url = u.toURL(); } catch (IllegalArgumentException e) { illegal = true; } catch (MalformedURLException e) { }
+        //@ check !illegal;
+    }
+
+    public static void wrong_equals() throws Exception {
+        URI u = URI.create("http://h/p");
+        URI v = URI.create("http://h/q");
+        //@ check u.equals(v);
+    }
+
+    public static void wrong_equals_sameComponents() throws Exception {
+        URI u = URI.create("http://h/p");
+        URI v = URI.create("HTTP://H/p");
+        /*@ nullable */ String h = u.getHost();
+        //@ check u.equals(v) & h != null ==> h.equals(v.getHost());
+    }
+
+    public static void wrong_compareTo() throws Exception {
+        URI u = URI.create("a");
+        URI v = URI.create("b");
+        //@ check u.compareTo(v) == 0;
     }
 }
