@@ -1,51 +1,60 @@
 OUT:
-testspecs/lang/java-lang-Character/TestCharacter.java:64: verify: JML assertion is false
+testspecs/lang/java-lang-Character/TestCharacter.java:70: verify: JML assertion is false
         //@ check Character.hashCode(c) != c;
             ^
-testspecs/lang/java-lang-Character/TestCharacter.java:68: verify: JML assertion is false
+testspecs/lang/java-lang-Character/TestCharacter.java:74: verify: JML assertion is false
         //@ check !(Character.compare(c, d) < 0 <==> c < d);
             ^
-testspecs/lang/java-lang-Character/TestCharacter.java:72: verify: JML assertion is false
+testspecs/lang/java-lang-Character/TestCharacter.java:78: verify: JML assertion is false
         //@ check !(Character.isValidCodePoint(0x10FFFF) && !Character.isValidCodePoint(0x110000) && !Character.isValidCodePoint(-1));
             ^
-testspecs/lang/java-lang-Character/TestCharacter.java:76: verify: JML assertion is false
+testspecs/lang/java-lang-Character/TestCharacter.java:82: verify: JML assertion is false
         //@ check !Character.isBmpCodePoint(c);
             ^
-testspecs/lang/java-lang-Character/TestCharacter.java:80: verify: JML assertion is false
+testspecs/lang/java-lang-Character/TestCharacter.java:86: verify: JML assertion is false
         //@ check Character.charCount(c) != 1;
             ^
-testspecs/lang/java-lang-Character/TestCharacter.java:84: verify: JML assertion is false
+testspecs/lang/java-lang-Character/TestCharacter.java:90: verify: JML assertion is false
         //@ check !(Character.isSupplementaryCodePoint(0x1F600) && Character.charCount(0x1F600) == 2);
             ^
-testspecs/lang/java-lang-Character/TestCharacter.java:88: verify: JML assertion is false
+testspecs/lang/java-lang-Character/TestCharacter.java:94: verify: JML assertion is false
         //@ check !(Character.isHighSurrogate('\uD83D') && Character.isLowSurrogate('\uDE00'));
             ^
-testspecs/lang/java-lang-Character/TestCharacter.java:92: verify: JML assertion is false
+testspecs/lang/java-lang-Character/TestCharacter.java:98: verify: JML assertion is false
         //@ check !(Character.isSurrogatePair('\uD83D', '\uDE00') && !Character.isSurrogatePair('a', '\uDE00'));
             ^
-testspecs/lang/java-lang-Character/TestCharacter.java:96: verify: JML assertion is false
+testspecs/lang/java-lang-Character/TestCharacter.java:102: verify: JML assertion is false
         //@ check !(Character.toCodePoint('\uD83D', '\uDE00') == 0x1F600);
             ^
-testspecs/lang/java-lang-Character/TestCharacter.java:100: verify: JML assertion is false
+testspecs/lang/java-lang-Character/TestCharacter.java:106: verify: JML assertion is false
         //@ check !(Character.highSurrogate(0x1F600) == '\uD83D' && Character.lowSurrogate(0x1F600) == '\uDE00');
             ^
-testspecs/lang/java-lang-Character/TestCharacter.java:104: verify: JML assertion is false
+testspecs/lang/java-lang-Character/TestCharacter.java:110: verify: JML assertion is false
         //@ check !(Character.reverseBytes('Ă') == 'ȁ');
             ^
-testspecs/lang/java-lang-Character/TestCharacter.java:109: verify: JML assertion is false
+testspecs/lang/java-lang-Character/TestCharacter.java:115: verify: JML assertion is false
         //@ check !(a.length == 2 && a[0] == '\uD83D' && a[1] == '\uDE00');
             ^
-testspecs/lang/java-lang-Character/TestCharacter.java:114: verify: JML assertion is false
+testspecs/lang/java-lang-Character/TestCharacter.java:120: verify: JML assertion is false
         //@ check !(Character.codePointAt(a, 0) == 0x1F600);
             ^
-testspecs/lang/java-lang-Character/TestCharacter.java:119: verify: JML assertion is false
+testspecs/lang/java-lang-Character/TestCharacter.java:125: verify: JML assertion is false
         //@ check !(Character.codePointBefore(a, 2) == 0x1F600);
             ^
-testspecs/lang/java-lang-Character/TestCharacter.java:124: verify: JML assertion is false
+testspecs/lang/java-lang-Character/TestCharacter.java:130: verify: JML assertion is false
         //@ check !(Character.codePointAt(a, 1) == '\uDE00');
             ^
-testspecs/lang/java-lang-Character/TestCharacter.java:129: verify: JML assertion is false
+testspecs/lang/java-lang-Character/TestCharacter.java:135: verify: JML assertion is false
         //@ check !(b.length == 1 && b[0] == 'z');
+            ^
+testspecs/lang/java-lang-Character/TestCharacter.java:143: verify: JML assertion is false
+        //@ check Character.digit('\uFF21', 16) != 10;
+            ^
+testspecs/lang/java-lang-Character/TestCharacter.java:151: verify: JML assertion is false
+        //@ check Character.digit('\uFF47', 16) != -1;
+            ^
+testspecs/lang/java-lang-Character/TestCharacter.java:159: verify: JML assertion is false
+        //@ check Character.digit('f', 16) != 15;
             ^
 
 ERR:

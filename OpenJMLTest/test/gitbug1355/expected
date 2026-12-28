@@ -1,0 +1,52 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.wrong_positionBelowMark() with prover !!!!
+test/gitbug1355/TestJava.java:9: verify: The prover cannot establish an assertion (Assert) in method wrong_positionBelowMark
+    assert false;
+    ^
+Completed proof of TestJava.wrong_positionBelowMark() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_resetWithoutMark() with prover !!!!
+test/gitbug1355/TestJava.java:14: verify: The prover cannot establish an assertion (Assert) in method wrong_resetWithoutMark
+    assert !threw;
+    ^
+Completed proof of TestJava.wrong_resetWithoutMark() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_indexedGet() with prover !!!!
+test/gitbug1355/TestJava.java:19: verify: The prover cannot establish an assertion (Assert) in method wrong_indexedGet
+    assert !threw;
+    ^
+Completed proof of TestJava.wrong_indexedGet() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_sliceOfSlice() with prover !!!!
+test/gitbug1355/TestJava.java:25: verify: The prover cannot establish an assertion (Assert) in method wrong_sliceOfSlice
+    assert offset == 1;
+    ^
+Completed proof of TestJava.wrong_sliceOfSlice() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_control() with prover !!!!
+test/gitbug1355/TestJava.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_control
+    assert false;
+    ^
+Completed proof of TestJava.wrong_control() with prover !!!! - with warnings
+Starting proof of TestJava.limitBelowPosition() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.limitBelowPosition() with prover !!!! - no warnings
+Starting proof of TestJava.getOwnArray() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.getOwnArray() with prover !!!! - no warnings
+Starting proof of TestJava.putOwnArray() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.putOwnArray() with prover !!!! - no warnings
+Starting proof of TestJava.putDuplicate() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.putDuplicate() with prover !!!! - no warnings
+Starting proof of TestJava.control() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.control() with prover !!!! - no warnings
+Completed proving methods in TestJava
+5 verification failures
