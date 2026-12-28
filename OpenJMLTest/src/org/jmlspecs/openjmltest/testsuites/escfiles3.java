@@ -1214,6 +1214,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Frames, nested views, iterators of views and unrelated collections, with library views and user classes (#1352)
+    @Test
+    public void gitbug1352_links() {
+        helpEscSimple();
+    }
+
     // Library specs of Arrays.sort, binarySearch, fill and copyOfRange agree with Java (#1350)
     @Test
     public void gitbug1350() {
@@ -1277,6 +1283,12 @@ public class escfiles3 extends EscBaseFiles {
     // Library methods whose specs omitted the exceptions they throw (#1358)
     @Test
     public void gitbug1358() {
+        helpEscSimple();
+    }
+
+    // Library specs, mostly of security classes, that omitted exceptions or null results, or were contradictory (#1433)
+    @Test
+    public void gitbug1433() {
         helpEscSimple();
     }
 }

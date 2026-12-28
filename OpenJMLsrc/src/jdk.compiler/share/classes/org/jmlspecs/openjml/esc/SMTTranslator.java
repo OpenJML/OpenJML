@@ -2643,11 +2643,28 @@ public class SMTTranslator extends JmlTreeScanner {
 
         } else if (m == null) {
             if (tree instanceof JmlBBFieldAssignment) {
+                if (tree.args.size() > 6) {
+                    // A havoc of the field for more than two objects: any other object keeps its value.
+                    // Nested stores of the new values say the same, but with three or more z3 often times out
+                    // (gitbug1352_links); with two, it is the quantified form that does (java-io-PrintWriter) (#1352)
+                    IExpr newField = convertExpr(tree.args.get(0));
+                    IExpr oldField = convertExpr(tree.args.get(1));
+                    IExpr.ISymbol o = F.symbol("o");
+                    List<IExpr> cases = new LinkedList<>();
+                    for (int k = 2; k < tree.args.size(); k += 2) cases.add(F.fcn(eqSym, o, convertExpr(tree.args.get(k))));
+                    cases.add(F.fcn(eqSym, F.fcn(selectSym, newField, o), F.fcn(selectSym, oldField, o)));
+                    result = F.forall(List.of(F.declaration(o, refSort)), F.fcn(orSym, cases));
+                    return;
+                }
                 IExpr.IFcnExpr right = F.fcn(F.symbol("store"),
                         convertExpr(tree.args.get(1)),
                         convertExpr(tree.args.get(2)),
                         mixed ? convertExprAs(tree.args.get(3), classifier.isBV(tree.args.get(0))) : convertExpr(tree.args.get(3))
                         );
+                if (tree.args.size() == 6) { // a havoc for two objects
+                    right = F.fcn(F.symbol("store"), right, convertExpr(tree.args.get(4)),
+                            mixed ? convertExprAs(tree.args.get(5), classifier.isBV(tree.args.get(0))) : convertExpr(tree.args.get(5)));
+                }
                 result = F.fcn(eqSym, convertExpr(tree.args.get(0)),right);
                 return;
             } else if (tree instanceof JmlBBArray2DHavoc havoc) {
@@ -3519,7 +3536,9 @@ public class SMTTranslator extends JmlTreeScanner {
             if (tree instanceof JmlBBFieldAssignment) {
                 // newfield == store(oldfield, o, value)
                 union(key(tree.args.get(0)), key(tree.args.get(1)));
-                if (isJavaIntegral(tree.args.get(3).type)) union(key(tree.args.get(0)), args.get(3));
+                for (int k = 3; k < tree.args.size(); k += 2) {
+                    if (isJavaIntegral(tree.args.get(k).type)) union(key(tree.args.get(0)), args.get(k));
+                }
             } else if (tree instanceof JmlBBArrayAssignment && tree.args.size() == 5) {
                 // newarrs == store(oldarrs, a, store(oldarrs[a], index, value))
                 union(key(tree.args.get(0)), key(tree.args.get(1)));

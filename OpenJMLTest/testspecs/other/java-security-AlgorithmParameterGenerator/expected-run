@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:36: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:46: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:58: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:69: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:81: verify: JML assertion is false
+        //@ check !threw;
+            ^
+DONE
+
+ERR:

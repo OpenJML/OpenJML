@@ -1,0 +1,173 @@
+Proving methods in Links
+Starting proof of Links.Links() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Links.Links() with prover !!!! - no warnings
+Proving methods in Links.I
+Completed proving methods in Links.I
+Proving methods in Links.L
+Starting proof of Links.L.add() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Links.L.add() with prover !!!! - no warnings
+Starting proof of Links.L.view() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Links.L.view() with prover !!!! - no warnings
+Completed proving methods in Links.L
+Proving methods in Links.C
+Skipping proof of Links.C.C() (excluded by skipesc)
+Starting proof of Links.C.add() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Links.C.add() with prover !!!! - no warnings
+Starting proof of Links.C.view() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Links.C.view() with prover !!!! - no warnings
+Completed proving methods in Links.C
+Starting proof of Links.toBacking() with prover !!!!
+test/gitbug1352_links/Links.java:28: verify: The prover cannot establish an assertion (Assert) in method toBacking
+    //@ check c.values == o; // ERROR
+        ^
+Completed proof of Links.toBacking() with prover !!!! - with warnings
+Starting proof of Links.unrelated() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Links.unrelated() with prover !!!! - no warnings
+Starting proof of Links.twoLevels() with prover !!!!
+test/gitbug1352_links/Links.java:38: verify: The prover cannot establish an assertion (Assert) in method twoLevels
+    //@ check c.values == o; // ERROR
+        ^
+Completed proof of Links.twoLevels() with prover !!!! - with warnings
+Starting proof of Links.oneOfTwo() with prover !!!!
+test/gitbug1352_links/Links.java:43: verify: The prover cannot establish an assertion (Assert) in method oneOfTwo
+    //@ check v.values == o; // ERROR
+        ^
+Completed proof of Links.oneOfTwo() with prover !!!! - with warnings
+Starting proof of Links.params(Links.L<Integer>,Links.L<Integer>) with prover !!!!
+test/gitbug1352_links/Links.java:49: verify: The prover cannot establish an assertion (Assert) in method params
+    //@ check k.values == o; // ERROR
+        ^
+Completed proof of Links.params(Links.L<Integer>,Links.L<Integer>) with prover !!!! - with warnings
+Starting proof of Links.paramsOK(Links.L<Integer>,Links.L<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Links.paramsOK(Links.L<Integer>,Links.L<Integer>) with prover !!!! - no warnings
+Starting proof of Links.frame(Links.L<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Links.frame(Links.L<Integer>) with prover !!!! - no warnings
+Starting proof of Links.frame2(Links.L<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Links.frame2(Links.L<Integer>) with prover !!!! - no warnings
+Starting proof of Links.frame3(Links.L<Integer>) with prover !!!!
+test/gitbug1352_links/Links.java:62: verify: The prover cannot establish an assertion (Assignable: test/gitbug1352_links/Links.java:61:) in method frame3: values
+  static void frame3(L<Integer> l) { l.add(); } // ERROR
+                                          ^
+test/gitbug1352_links/Links.java:61: verify: Associated declaration: test/gitbug1352_links/Links.java:62:
+  //@ assignable \nothing;
+      ^
+Completed proof of Links.frame3(Links.L<Integer>) with prover !!!! - with warnings
+Completed proving methods in Links
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.clearView() with prover !!!!
+test/gitbug1352_links/TestJava.java:9: verify: The prover cannot establish an assertion (Assert) in method clearView
+    //@ check n == 2; // ERROR
+        ^
+Completed proof of TestJava.clearView() with prover !!!! - with warnings
+Starting proof of TestJava.addView() with prover !!!!
+test/gitbug1352_links/TestJava.java:13: verify: The prover cannot establish an assertion (Assert) in method addView
+    //@ check n == 2; // ERROR
+        ^
+Completed proof of TestJava.addView() with prover !!!! - with warnings
+Starting proof of TestJava.iterView() with prover !!!!
+test/gitbug1352_links/TestJava.java:17: verify: The prover cannot establish an assertion (Assert) in method iterView
+    //@ check n == 2; // ERROR
+        ^
+Completed proof of TestJava.iterView() with prover !!!! - with warnings
+Starting proof of TestJava.nested() with prover !!!!
+test/gitbug1352_links/TestJava.java:21: verify: The prover cannot establish an assertion (Assert) in method nested
+    //@ check n == 2; // ERROR
+        ^
+Completed proof of TestJava.nested() with prover !!!! - with warnings
+Starting proof of TestJava.readOnly() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.readOnly() with prover !!!! - no warnings
+Starting proof of TestJava.unrelated() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.unrelated() with prover !!!! - no warnings
+Starting proof of TestJava.frameOK(java.util.Map<String,Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.frameOK(java.util.Map<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestJava.frameBad(java.util.Map<String,Integer>) with prover !!!!
+test/gitbug1352_links/TestJava.java:37: verify: The prover cannot establish an assertion (Assignable: test/gitbug1352_links/TestJava.java:36:) in method frameBad: values
+  static void frameBad(Map<String,Integer> m) { m.keySet().clear(); } // ERROR
+                                                                ^
+test/gitbug1352_links/TestJava.java:36: verify: Associated declaration: test/gitbug1352_links/TestJava.java:37:
+  //@ assignable \nothing;
+      ^
+Completed proof of TestJava.frameBad(java.util.Map<String,Integer>) with prover !!!! - with warnings
+Starting proof of TestJava.two(java.util.Map<String,Integer>,java.util.Map<String,Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.two(java.util.Map<String,Integer>,java.util.Map<String,Integer>) with prover !!!! - no warnings
+Starting proof of TestJava.newMapAndList() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.newMapAndList() with prover !!!! - no warnings
+Starting proof of TestJava.newMapKeySet() with prover !!!!
+test/gitbug1352_links/TestJava.java:47: verify: The prover cannot establish an assertion (Assert) in method newMapKeySet
+    //@ check n == 1; // ERROR
+        ^
+Completed proof of TestJava.newMapKeySet() with prover !!!! - with warnings
+Starting proof of TestJava.entryIter(java.util.Map<String,Integer>) with prover !!!!
+test/gitbug1352_links/TestJava.java:51: verify: The prover cannot establish an assertion (Assert) in method entryIter
+    //@ check m.size() == 1; // ERROR
+        ^
+Completed proof of TestJava.entryIter(java.util.Map<String,Integer>) with prover !!!! - with warnings
+Starting proof of TestJava.mapAndList(java.util.Map<String,Integer>,java.util.List<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.mapAndList(java.util.Map<String,Integer>,java.util.List<Integer>) with prover !!!! - no warnings
+Starting proof of TestJava.newSet() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.newSet() with prover !!!! - no warnings
+Starting proof of TestJava.hashSetParam(java.util.Map<String,Integer>,java.util.HashSet<String>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.hashSetParam(java.util.Map<String,Integer>,java.util.HashSet<String>) with prover !!!! - no warnings
+Starting proof of TestJava.listParam(java.util.Map<String,Integer>,java.util.List<String>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.listParam(java.util.Map<String,Integer>,java.util.List<String>) with prover !!!! - no warnings
+Starting proof of TestJava.setParam(java.util.Map<String,Integer>,java.util.Set<String>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setParam(java.util.Map<String,Integer>,java.util.Set<String>) with prover !!!! - no warnings
+Starting proof of TestJava.setParamBad(java.util.Map<String,Integer>,java.util.Set<String>) with prover !!!!
+test/gitbug1352_links/TestJava.java:76: verify: The prover cannot establish an assertion (Assert) in method setParamBad
+    //@ check s.size() == 1; // ERROR
+        ^
+Completed proof of TestJava.setParamBad(java.util.Map<String,Integer>,java.util.Set<String>) with prover !!!! - with warnings
+Starting proof of TestJava.viewToView(java.util.Map<String,Integer>) with prover !!!!
+test/gitbug1352_links/TestJava.java:80: verify: The prover cannot establish an assertion (Assert) in method viewToView
+    //@ check v.size() == 1; // ERROR
+        ^
+Completed proof of TestJava.viewToView(java.util.Map<String,Integer>) with prover !!!! - with warnings
+Starting proof of TestJava.three(java.util.List<Integer>) with prover !!!!
+test/gitbug1352_links/TestJava.java:84: verify: The prover cannot establish an assertion (Assert) in method three
+    //@ check l.size() == 2; // ERROR
+        ^
+Completed proof of TestJava.three(java.util.List<Integer>) with prover !!!! - with warnings
+Starting proof of TestJava.equalElement(java.util.Set<String>,String,String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.equalElement(java.util.Set<String>,String,String) with prover !!!! - no warnings
+Completed proving methods in TestJava
+17 verification failures
