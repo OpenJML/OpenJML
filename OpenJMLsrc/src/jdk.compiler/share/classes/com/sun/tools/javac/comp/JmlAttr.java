@@ -2822,11 +2822,8 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                 }
                 if (first) {
                     exlist = new ListBuffer<>();
-                    for (var cl: prefix) {
-                        // The 'signals false' implied by normal_behavior is not part of the exceptional case
-                        if (cl instanceof JmlMethodClauseSignals sig && treeutils.isFalseLit(sig.expression)) continue;
-                        exlist.add(cl);
-                    }
+                    // Only preconditions carry over; not, for example, the 'signals false' implied by normal_behavior
+                    for (var cl: prefix) if (cl.clauseKind == requiresClauseKind || cl.clauseKind == oldClause) exlist.add(cl);
                 }
                 RecommendsClause.Node rc = (RecommendsClause.Node)m;
                 JmlMethodClauseExpr substRequires = jmlMaker.at(m.pos).JmlMethodClauseExpr(requiresID,requiresClauseKind,rc.expression);
@@ -2899,7 +2896,9 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                         utils.warning(WarningCategory.STRICT_JML, Utils.NULL_SOURCE, restt.head,"jml.not.strict","clauses following a clause group");
                     }                    
                 }
-                return deNest(prefix,((JmlMethodClauseGroup)m).cases, restt, parent, decl, msym, mods);
+                // newlist may already have the exceptional cases of preceding recommends and requires-else clauses
+                newlist.appendList(deNest(prefix,((JmlMethodClauseGroup)m).cases, restt, parent, decl, msym, mods));
+                return newlist;
             }
             if (t == ensuresClauseKind) {
                 if (parent.token == exceptionalBehaviorClause || parent.token == exceptionalExampleClause) {

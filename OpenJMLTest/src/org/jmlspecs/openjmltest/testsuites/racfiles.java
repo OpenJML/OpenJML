@@ -584,6 +584,12 @@ public class racfiles extends RacBase {
     }
 
     @Test
+    public void recommendsRac() {
+        // As recommendsE, at runtime
+        helpCompileRun("Test");
+    }
+
+    @Test
     public void gitbug1350rac() {
         // The postconditions of Arrays.sort hold at runtime (#1350)
         helpCompileRun("A");

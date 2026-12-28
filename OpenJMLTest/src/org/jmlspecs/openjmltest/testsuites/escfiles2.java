@@ -354,6 +354,11 @@ public class escfiles2 extends EscBaseFiles {
     public void recommendsD() {
         helpEscSimple();
     }
+
+    @Test
+    public void recommendsE() {
+        helpEscSimple();
+    }
     
     @Test @Ignore // FIXME - its AbstractStringBuilder specs predate JDK 9 (char[] vs byte[])
     public void escRawding2() {
