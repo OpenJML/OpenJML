@@ -1165,4 +1165,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1350() {
         helpEscSimple();
     }
+
+    // Buffer and ByteBuffer: undefined mark, bounds, slices and shared arrays (#1355)
+    @Test
+    public void gitbug1355() {
+        helpEscSimple();
+    }
 }
