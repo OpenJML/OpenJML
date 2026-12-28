@@ -1,0 +1,83 @@
+import java.security.AlgorithmParameterGenerator;
+import java.security.GeneralSecurityException;
+import java.security.NoSuchAlgorithmException;
+import java.security.NoSuchProviderException;
+import java.security.InvalidParameterException;
+import java.security.SecureRandom;
+
+// Tests the AlgorithmParameterGenerator.getInstance and init methods (#1433).
+// Each wrong_ method makes one false claim, which must be reported.
+public class TestAlgorithmParameterGenerator {
+
+    @org.jmlspecs.annotation.SkipEsc
+    public static void main(String... args) throws Exception {
+        instance();
+        wrong_getInstance();
+        wrong_getInstanceProviderName();
+        wrong_getInstanceProvider();
+        wrong_init();
+        wrong_initRandom();
+        System.out.println("DONE");
+    }
+
+    public static void instance() throws GeneralSecurityException {
+        AlgorithmParameterGenerator a = AlgorithmParameterGenerator.getInstance("DH");
+        AlgorithmParameterGenerator b = AlgorithmParameterGenerator.getInstance("DH");
+        //@ check a != null && a != b;
+    }
+
+    public static void wrong_getInstance() {
+        boolean threw = false;
+        try {
+            AlgorithmParameterGenerator.getInstance("NOPE");
+        } catch (NoSuchAlgorithmException e) {
+            threw = true;
+        }
+        //@ check !threw;
+    }
+
+    public static void wrong_getInstanceProviderName() throws GeneralSecurityException {
+        boolean threw = false;
+        try {
+            AlgorithmParameterGenerator.getInstance("DH", "NOPE");
+        } catch (NoSuchProviderException e) {
+            threw = true;
+        }
+        //@ check !threw;
+    }
+
+    public static void wrong_getInstanceProvider() throws GeneralSecurityException {
+        java.security.Provider p = java.security.Security.getProvider("SUN");
+        //@ assume p != null;
+        boolean threw = false;
+        try {
+            AlgorithmParameterGenerator.getInstance("NOPE", p);
+        } catch (NoSuchAlgorithmException e) {
+            threw = true;
+        }
+        //@ check !threw;
+    }
+
+    public static void wrong_init() throws GeneralSecurityException {
+        AlgorithmParameterGenerator g = AlgorithmParameterGenerator.getInstance("DH");
+        boolean threw = false;
+        try {
+            g.init(7);
+        } catch (InvalidParameterException e) {
+            threw = true;
+        }
+        //@ check !threw;
+    }
+
+    public static void wrong_initRandom() throws GeneralSecurityException {
+        AlgorithmParameterGenerator g = AlgorithmParameterGenerator.getInstance("DH");
+        SecureRandom r = new SecureRandom();
+        boolean threw = false;
+        try {
+            g.init(7, r);
+        } catch (InvalidParameterException e) {
+            threw = true;
+        }
+        //@ check !threw;
+    }
+}

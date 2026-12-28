@@ -1,0 +1,13 @@
+OUT:
+testspecs/other/java-security-KeyFactory/TestKeyFactory.java:26: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-KeyFactory/TestKeyFactory.java:32: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-security-KeyFactory/TestKeyFactory.java:45: verify: JML assertion is false
+        //@ check !threw;
+            ^
+DONE
+
+ERR:
