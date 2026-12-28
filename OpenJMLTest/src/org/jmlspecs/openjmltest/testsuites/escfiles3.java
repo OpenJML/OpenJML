@@ -1148,6 +1148,24 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Queue and Deque methods of ArrayDeque and LinkedList: null results on an empty deque, offer (#1351)
+    @Test
+    public void gitbug1351() {
+        helpEscSimple();
+    }
+
+    // Specs of Deque.addFirst, addLast and push (#1351)
+    @Test
+    public void gitbug1351_add() {
+        helpEscSimple();
+    }
+
+    // Specs of the Queue and Deque methods that remove an end element (#1351)
+    @Test
+    public void gitbug1351_remove() {
+        helpEscSimple();
+    }
+
     // Removal through an iterator changes the underlying collection (#1352)
     @Test
     public void gitbug1352() {
