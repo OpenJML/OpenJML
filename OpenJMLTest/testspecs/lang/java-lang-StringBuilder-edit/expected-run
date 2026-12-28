@@ -1,0 +1,88 @@
+OUT:
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:499: verify: JML assertion is false
+        //@ check sb.length() == 3;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:506: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:512: verify: JML assertion is false
+        //@ check sb.capacity() < 3;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:518: verify: JML assertion is false
+        //@ check sb.length() == 3;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:525: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:531: verify: JML assertion is false
+        //@ check sb.length() == 3;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:538: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:544: verify: JML assertion is false
+        //@ check sb.length() == 3;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:551: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:557: verify: JML assertion is false
+        //@ check sb.charAt(1) == 'b';
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:564: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:570: verify: JML assertion is false
+        //@ check sb.charAt(1) == 'b';
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:576: verify: JML assertion is false
+        //@ check sb.length() == 3;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:583: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:589: verify: JML assertion is false
+        //@ check sb.length() == 4;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:595: verify: JML assertion is false
+        //@ check sb.length() == 6;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:602: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:608: verify: JML assertion is false
+        //@ check sb.length() == 4;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:614: verify: JML assertion is false
+        //@ check sb.charAt(2) == 'b';
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:620: verify: JML assertion is false
+        //@ check sb.length() == 7;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:627: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:633: verify: JML assertion is false
+        //@ check sb.length() == 8;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:639: verify: JML assertion is false
+        //@ check sb.length() == 3;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:645: verify: JML assertion is false
+        //@ check sb.length() == 7;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:651: verify: JML assertion is false
+        //@ check sb.length() == 3;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:657: verify: JML assertion is false
+        //@ check sb.length() == 4;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:664: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuilder-edit/TestStringBuilderEdit.java:670: verify: JML assertion is false
+        //@ check sb.length() == 5;
+            ^
+DONE
+
+ERR:

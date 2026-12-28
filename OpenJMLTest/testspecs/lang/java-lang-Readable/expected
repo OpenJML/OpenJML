@@ -1,0 +1,16 @@
+Proving methods in TestReadable
+Starting proof of TestReadable.read(Readable,java.nio.CharBuffer,int[]) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestReadable.read(Readable,java.nio.CharBuffer,int[]) with prover !!!! - no warnings
+Starting proof of TestReadable.wrong_read(Readable,java.nio.CharBuffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Readable/TestReadable.java:17: verify: The prover cannot establish an assertion (Assert) in method wrong_read
+        //@ check n >= 0;
+            ^
+Completed proof of TestReadable.wrong_read(Readable,java.nio.CharBuffer) with prover !!!! - with warnings
+Starting proof of TestReadable.wrong_closed_neverThrows(Readable,java.nio.CharBuffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Readable/TestReadable.java:23: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_neverThrows
+        //@ check !thrown;
+            ^
+Completed proof of TestReadable.wrong_closed_neverThrows(Readable,java.nio.CharBuffer) with prover !!!! - with warnings
+Completed proving methods in TestReadable
+2 verification failures

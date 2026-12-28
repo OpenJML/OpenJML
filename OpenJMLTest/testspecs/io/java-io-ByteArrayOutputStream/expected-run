@@ -1,0 +1,57 @@
+OUT:
+[3, 3]
+[4, 0]
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:35: verify: JML assertion is false
+        //@ check n < 0;
+            ^
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:52: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:69: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:86: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:103: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:120: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:137: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:154: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:171: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:188: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:204: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:228: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:252: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:276: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:301: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:316: verify: JML assertion is false
+        //@ check !(r >= 0);
+            ^
+testspecs/io/java-io-ByteArrayOutputStream/TestByteArrayOutputStream.java:333: verify: JML assertion is false
+        //@ check thrown;
+            ^
+END
+
+ERR:

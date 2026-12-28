@@ -1,0 +1,35 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.wrong_concatNull() with prover !!!!
+test/gitbug1357/TestJava.java:10: verify: The prover cannot establish an assertion (Assert) in method wrong_concatNull
+        //@ check !threw;
+            ^
+Completed proof of TestJava.wrong_concatNull() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_splitBadRegex() with prover !!!!
+test/gitbug1357/TestJava.java:16: verify: The prover cannot establish an assertion (Assert) in method wrong_splitBadRegex
+        //@ check !threw;
+            ^
+Completed proof of TestJava.wrong_splitBadRegex() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_splitLimitBadRegex() with prover !!!!
+test/gitbug1357/TestJava.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_splitLimitBadRegex
+        //@ check !threw;
+            ^
+Completed proof of TestJava.wrong_splitLimitBadRegex() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_splitFirst(String) with prover !!!!
+test/gitbug1357/TestJava.java:27: verify: The prover cannot establish an assertion (PossiblyTooLargeIndex) in method wrong_splitFirst
+        String r = s.split(",")[0];
+                               ^
+Completed proof of TestJava.wrong_splitFirst(String) with prover !!!! - with warnings
+Starting proof of TestJava.valueOfWholeArray() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.valueOfWholeArray() with prover !!!! - no warnings
+Starting proof of TestJava.getBytesExactFit() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.getBytesExactFit() with prover !!!! - no warnings
+Completed proving methods in TestJava
+4 verification failures

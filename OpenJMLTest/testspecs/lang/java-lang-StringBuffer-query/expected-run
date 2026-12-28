@@ -1,0 +1,67 @@
+OUT:
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:320: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:326: verify: JML assertion is false
+        //@ check s.length() == 2;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:333: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:339: verify: JML assertion is false
+        //@ check s.length() == 3;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:345: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:352: verify: JML assertion is false
+        //@ check d[0] == 'x';
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:359: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:365: verify: JML assertion is false
+        //@ check k == 2;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:372: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:378: verify: JML assertion is false
+        //@ check k == 1;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:384: verify: JML assertion is false
+        //@ check k == -1;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:390: verify: JML assertion is false
+        //@ check k == 2;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:397: verify: JML assertion is false
+        //@ check k == 0;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:405: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:412: verify: JML assertion is false
+        //@ check k == 0xD83D;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:418: verify: JML assertion is false
+        //@ check k == 'b';
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:424: verify: JML assertion is false
+        //@ check k == 4;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:430: verify: JML assertion is false
+        //@ check k == 3;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:435: verify: JML assertion is false
+        //@ check sb.length() == 0;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:441: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-StringBuffer-query/TestStringBufferQuery.java:447: verify: JML assertion is false
+        //@ check s.length() == 2;
+            ^
+DONE
+
+ERR:

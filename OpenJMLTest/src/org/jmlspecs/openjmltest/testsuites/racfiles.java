@@ -584,6 +584,12 @@ public class racfiles extends RacBase {
     }
 
     @Test
+    public void recommendsRac() {
+        // As recommendsE, at runtime
+        helpCompileRun("Test");
+    }
+
+    @Test
     public void gitbug1350rac() {
         // The postconditions of Arrays.sort hold at runtime (#1350)
         helpCompileRun("A");
@@ -981,6 +987,12 @@ public class racfiles extends RacBase {
     @Test
     public void gitbug1396() {
         helpRac("test/gitbug1396/A.java", "test/gitbug1396", "A");
+    }
+
+    // Library methods whose precondition cannot be evaluated by RAC, or that throw exceptions on purpose (#1353)
+    @Test
+    public void gitbug1353_rac() {
+        helpRac("test/gitbug1353_rac/TestJava.java", "test/gitbug1353_rac", "TestJava");
     }
 
     // A code case is checked at a call only if the receiver's class does not override the method (#1256, #1263)

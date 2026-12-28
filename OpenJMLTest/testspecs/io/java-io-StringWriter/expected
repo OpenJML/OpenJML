@@ -1,0 +1,208 @@
+Proving methods in TestStringWriter
+Starting proof of TestStringWriter.open() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.open() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_openIsOpen() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_openIsOpen
+        //-RAC@ check s.isOpen;
+                ^
+Completed proof of TestStringWriter.wrong_openIsOpen() with prover !!!! - with warnings
+Starting proof of TestStringWriter.badSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.badSize() with prover !!!! - no warnings
+Starting proof of TestStringWriter.closed_appendResult() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_appendResult() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_appendResult() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendResult
+        //@ check !(r == s);
+            ^
+Completed proof of TestStringWriter.wrong_closed_appendResult() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_write() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_write() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_write() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_write
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_write() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_writeRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_writeRange() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_writeRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeRange
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_writeRange() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_writeString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_writeString() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_writeString() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeString
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_writeString() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_writeStringRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_writeStringRange() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_writeStringRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeStringRange
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_writeStringRange() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_append() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_append() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_append() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_append
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_append() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_appendNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_appendNull() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_appendNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:145: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendNull
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_appendNull() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_appendRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_appendRange() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_appendRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:162: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendRange
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_appendRange() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_appendChar() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_appendChar() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_appendChar() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:179: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendChar
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_appendChar() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_flush() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_flush() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_flush() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:196: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_flush
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_flush() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_writeEmptyRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_writeEmptyRange() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_writeEmptyRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:213: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyRange
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_writeEmptyRange() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_writeEmptyString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_writeEmptyString() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_writeEmptyString() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:230: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyString
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_writeEmptyString() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_writeEmptyStringRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_writeEmptyStringRange() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_writeEmptyStringRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:247: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyStringRange
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_writeEmptyStringRange() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_appendEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_appendEmpty() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_appendEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:264: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendEmpty
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_appendEmpty() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_appendEmptyRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_appendEmptyRange() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_appendEmptyRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:281: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendEmptyRange
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_appendEmptyRange() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_toString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_toString() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_toString() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:298: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_toString
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_toString() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_getBuffer() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_getBuffer() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_getBuffer() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:315: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_getBuffer
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_getBuffer() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_writeArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_writeArray() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_writeArray_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:331: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeArray_throws
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_writeArray_throws() with prover !!!! - with warnings
+Starting proof of TestStringWriter.wrong_closed_writeArray_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:339: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeArray_works
+        //@ check !thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_writeArray_works() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_writeEmptyArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_writeEmptyArray() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_writeEmptyArray_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:355: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyArray_throws
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_writeEmptyArray_throws() with prover !!!! - with warnings
+Starting proof of TestStringWriter.wrong_closed_writeEmptyArray_works() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:363: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyArray_works
+        //@ check !thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_writeEmptyArray_works() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_writeBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_writeBadRange() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_writeBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:380: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeBadRange
+        //@ check !thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_writeBadRange() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_writeStringBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_writeStringBadRange() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_writeStringBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:397: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeStringBadRange
+        //@ check !thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_writeStringBadRange() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_appendBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_appendBadRange() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_appendBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:414: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_appendBadRange
+        //@ check !thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_appendBadRange() with prover !!!! - with warnings
+Starting proof of TestStringWriter.closed_close() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringWriter.closed_close() with prover !!!! - no warnings
+Starting proof of TestStringWriter.wrong_closed_close() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringWriter/TestStringWriter.java:431: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_close
+        //@ check thrown;
+            ^
+Completed proof of TestStringWriter.wrong_closed_close() with prover !!!! - with warnings
+Completed proving methods in TestStringWriter
+26 verification failures

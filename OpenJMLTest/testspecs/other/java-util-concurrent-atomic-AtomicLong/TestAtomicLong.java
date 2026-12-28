@@ -30,6 +30,18 @@ public class TestAtomicLong {
         wrong_conversions_1();
         wrong_conversions_2();
         wrong_conversions_3();
+        getAndModifyLimits();
+        modifyAndGetLimits();
+        wrong_overflow_1();
+        wrong_overflow_2();
+        wrong_overflow_3();
+        wrong_overflow_4();
+        wrong_overflow_5();
+        wrong_overflow_6();
+        wrong_overflow_7();
+        wrong_overflow_8();
+        narrowing();
+        wrong_narrowing();
         System.out.println("DONE");
     }
 
@@ -250,5 +262,90 @@ public class TestAtomicLong {
         long n = a.longValue();
         String s = a.toString();
         //@ check s == null;
+    }
+
+    // The largest and smallest values can be reached (#1359)
+    public static void getAndModifyLimits() {
+        AtomicLong a = new AtomicLong(Long.MAX_VALUE - 1);
+        long r = a.getAndIncrement();
+        //@ check r == Long.MAX_VALUE - 1 && a.get() == Long.MAX_VALUE;
+        a.set(Long.MIN_VALUE + 1);
+        r = a.getAndDecrement();
+        //@ check r == Long.MIN_VALUE + 1 && a.get() == Long.MIN_VALUE;
+        a.set(Long.MAX_VALUE - 1);
+        r = a.getAndAdd(1);
+        //@ check r == Long.MAX_VALUE - 1 && a.get() == Long.MAX_VALUE;
+        a.set(Long.MIN_VALUE + 1);
+        r = a.getAndAdd(-1);
+        //@ check r == Long.MIN_VALUE + 1 && a.get() == Long.MIN_VALUE;
+    }
+
+    public static void modifyAndGetLimits() {
+        AtomicLong a = new AtomicLong(Long.MAX_VALUE - 1);
+        long r = a.incrementAndGet();
+        //@ check r == Long.MAX_VALUE && a.get() == Long.MAX_VALUE;
+        a.set(Long.MIN_VALUE + 1);
+        r = a.decrementAndGet();
+        //@ check r == Long.MIN_VALUE && a.get() == Long.MIN_VALUE;
+        a.set(Long.MAX_VALUE - 1);
+        r = a.addAndGet(1);
+        //@ check r == Long.MAX_VALUE && a.get() == Long.MAX_VALUE;
+        a.set(Long.MIN_VALUE + 1);
+        r = a.addAndGet(-1);
+        //@ check r == Long.MIN_VALUE && a.get() == Long.MIN_VALUE;
+    }
+
+    // These calls overflow, which their preconditions exclude (#1359)
+    public static void wrong_overflow_1() {
+        AtomicLong a = new AtomicLong(Long.MAX_VALUE);
+        a.getAndIncrement();
+    }
+
+    public static void wrong_overflow_2() {
+        AtomicLong a = new AtomicLong(Long.MIN_VALUE);
+        a.getAndDecrement();
+    }
+
+    public static void wrong_overflow_3() {
+        AtomicLong a = new AtomicLong(Long.MAX_VALUE);
+        a.getAndAdd(1);
+    }
+
+    public static void wrong_overflow_4() {
+        AtomicLong a = new AtomicLong(Long.MIN_VALUE);
+        a.getAndAdd(-1);
+    }
+
+    public static void wrong_overflow_5() {
+        AtomicLong a = new AtomicLong(Long.MAX_VALUE);
+        a.incrementAndGet();
+    }
+
+    public static void wrong_overflow_6() {
+        AtomicLong a = new AtomicLong(Long.MIN_VALUE);
+        a.decrementAndGet();
+    }
+
+    public static void wrong_overflow_7() {
+        AtomicLong a = new AtomicLong(Long.MAX_VALUE);
+        a.addAndGet(1);
+    }
+
+    public static void wrong_overflow_8() {
+        AtomicLong a = new AtomicLong(Long.MIN_VALUE);
+        a.addAndGet(-1);
+    }
+
+    // intValue keeps the low-order 32 bits (#1359)
+    public static void narrowing() {
+        AtomicLong a = new AtomicLong((1L << 32) + 7);
+        int i = a.intValue();
+        //@ check i == 7;
+    }
+
+    public static void wrong_narrowing() {
+        AtomicLong a = new AtomicLong((1L << 32) + 7);
+        int i = a.intValue();
+        //@ check i != 7;
     }
 }

@@ -1,0 +1,10 @@
+OUT:
+testspecs/util/java-util-BitSet/TestBitSet.java:53: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/util/java-util-BitSet/TestBitSet.java:59: verify: JML assertion is false
+        //@ check n != 0;
+            ^
+DONE
+
+ERR:
