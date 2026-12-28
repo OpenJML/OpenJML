@@ -1183,4 +1183,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1350() {
         helpEscSimple();
     }
+
+    // Library specs at the limits of int and long: overflow violates a precondition, narrowing truncates (#1359)
+    @Test
+    public void gitbug1359() {
+        helpEscSimple();
+    }
 }
