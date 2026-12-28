@@ -10264,7 +10264,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		if (esc) for (var i: ((JmlMethodInvocation)lsexpr.expression).args) {
 			if (!(i instanceof JmlStoreRef link) || !link.linked) continue;
 			for (var j: ((JmlMethodInvocation)lsexpr.expression).args) {
-				if (j instanceof JmlStoreRef root && !root.linked && root.field == link.field && isLinkedObject(root)) {
+				if (j instanceof JmlStoreRef root && !root.linked && root.field == link.linkGroup && isLinkedObject(root)) {
 					linkedTo.computeIfAbsent(root, r -> new java.util.ArrayList<>()).add(link);
 					merged.add(link);
 					break;
@@ -10407,7 +10407,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							isNull = treeutils.makeOrSimp(link.pos, treeutils.makeEqNull(link.pos, r), isNull);
 						}
 						JCIdent obj = newTemp(link, link.receiver.type);
-						JCExpression cond = treeutils.makeConditional(link.pos, isNull, root, target);
+						// (a different field of a null link is a field of no object)
+						JCExpression cond = treeutils.makeConditional(link.pos, isNull, link.field == link.linkGroup ? root : treeutils.nullLit, target);
 						cond.type = link.receiver.type;
 						addAssume(link, Label.IMPLICIT_ASSUME, treeutils.makeEquality(link.pos, obj, cond));
 						newlist.add(treeutils.makeSelect(link.pos, obj, link.field));
@@ -29688,6 +29689,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 var linked = M.at(p).JmlStoreRef(false, null, null, recv, null, s.field, s.originalStoreRef);
                 linked.linked = true;
                 linked.linkReceiver = s.linkReceiver;
+                linked.linkGroup = sr.linkGroup != null ? sr.linkGroup : sr.field;
                 linked.linkedFrom = s.linkedFrom == null ? sr : s.linkedFrom;
                 result.add(linked);
             }
@@ -29747,7 +29749,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 											      { if (isNullLink(rootClass, e)) return;
 											        var srs = makeJmlStoreRef(e, e, rootClass, false);
 											        maps.addAll(srs);
-											        for (var sr : srs) if (sr.field == g.sym && isLinkedObject(sr)) { sr.linked = true; sr.linkReceiver = sr.receiver; maps.addAll(linkedContents(e, sr)); } });
+											        for (var sr : srs) if (sr.field != null && isLinkedObject(sr)) {
+											            sr.linked = true;
+											            sr.linkReceiver = sr.receiver;
+											            sr.linkGroup = g.sym;
+											            if (sr.field == g.sym) maps.addAll(linkedContents(e, sr));
+											        } });
 										    } finally {
 										        currentEnv.currentReceiver = savedReceiver;
 										    }

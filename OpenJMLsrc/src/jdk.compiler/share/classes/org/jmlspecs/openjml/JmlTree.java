@@ -3856,6 +3856,8 @@ public class JmlTree {
     	/** True for a field of a linked object put into a group by a maps clause such as 'maps viewed.values \\into values':
     	 * there is no location if the receiver is null (#1352) */
     	public boolean linked = false;
+    	/** For a linked store-ref, the group that the maps clause puts it into (#1352) */
+    	/*@ nullable */ public VarSymbol linkGroup = null;
     	/** For a linked store-ref reached through another link, the store-ref of that link; otherwise null (#1352) */
     	/*@ nullable */ public JmlStoreRef linkedFrom = null;
     	/** For a linked store-ref, its receiver if all the links before it are not null (#1352) */
