@@ -1,63 +1,66 @@
 OUT:
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:112: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:124: verify: JML assertion is false
         //@ check a.get() != 0;
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:117: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:129: verify: JML assertion is false
         //@ check b.get() != 7;
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:123: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:135: verify: JML assertion is false
         //@ check a.get() != 3;
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:131: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:143: verify: JML assertion is false
         //@ check a.get() != 3;
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:137: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:149: verify: JML assertion is false
         //@ check !(r && a.get() == 6);
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:144: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:156: verify: JML assertion is false
         //@ check !(!r && a.get() == 6);
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:150: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:162: verify: JML assertion is false
         //@ check !(r == 5 && a.get() == 6);
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:157: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:169: verify: JML assertion is false
         //@ check !(r == 6 && a.get() == 5);
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:165: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:177: verify: JML assertion is false
         //@ check !(r == 5 && a.get() == 15);
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:174: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:186: verify: JML assertion is false
         //@ check !(r == 15 && a.get() == 3);
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:180: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:192: verify: JML assertion is false
         //@ check !(r == 6 && a.get() == 6);
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:187: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:199: verify: JML assertion is false
         //@ check !(r == 5 && a.get() == 5);
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:195: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:207: verify: JML assertion is false
         //@ check !(r == 15 && a.get() == 15);
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:202: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:214: verify: JML assertion is false
         //@ check r != old;
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:210: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:222: verify: JML assertion is false
         //@ check r != a.get();
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:220: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:232: verify: JML assertion is false
         //@ check r != old;
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:231: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:243: verify: JML assertion is false
         //@ check r != a.get();
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:237: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:249: verify: JML assertion is false
         //@ check i != 7;
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:244: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:256: verify: JML assertion is false
         //@ check n != 7L;
             ^
-testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:252: verify: JML assertion is false
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:264: verify: JML assertion is false
         //@ check s == null;
+            ^
+testspecs/other/java-util-concurrent-atomic-AtomicLong/TestAtomicLong.java:349: verify: JML assertion is false
+        //@ check i != 7;
             ^
 DONE
 

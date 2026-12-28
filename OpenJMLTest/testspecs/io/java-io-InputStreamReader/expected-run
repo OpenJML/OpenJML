@@ -1,0 +1,65 @@
+OUT:
+[1, 2]
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:21: verify: JML assertion is false
+        //@ check a < 0;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:45: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:62: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:79: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:96: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:113: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:130: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:147: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:164: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:181: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:198: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:222: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:246: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:262: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:294: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:311: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:328: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:345: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:360: verify: JML assertion is false
+        //@ check !(!r);
+            ^
+testspecs/io/java-io-InputStreamReader/TestInputStreamReader.java:375: verify: JML assertion is false
+        //@ check !(r == null);
+            ^
+END
+
+ERR:

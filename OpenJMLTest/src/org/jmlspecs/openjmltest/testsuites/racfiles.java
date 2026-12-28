@@ -1018,4 +1018,10 @@ public class racfiles extends RacBase {
     public void gitbug1098() {
         helpRac("test/gitbug1098/A.java", "test/gitbug1098", "A");
     }
+
+    // Stream programs compile and run with no warnings: specs that use model fields are not for RAC
+    @Test
+    public void racStreamSpecs() {
+        helpRac("test/racStreamSpecs/A.java", "test/racStreamSpecs", "A");
+    }
 }

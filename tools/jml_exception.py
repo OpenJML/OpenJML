@@ -10,9 +10,10 @@ so SpecsEsc proves them from the specs and SpecsRac validates them against the J
 own test method: one call with non-null reference arguments (checking getMessage, getCause and whether initCause
 is still allowed), then one call per reference argument passed as null. Constructors of an abstract class, and
 protected constructors, are exercised through a nested subclass whose constructor states the checks.
-Each test method M with checks gets a twin wrong_M whose checks are all negated: ESC must report every one of them
-as unprovable (a failed check is not assumed afterwards), and RAC reports each as false at run time. A nested
-subclass Sub gets the twin WrongSub. --wrong (re)derives these twins in an existing, possibly hand-edited, file.
+Each test method M with checks gets twins wrong_M_1, wrong_M_2, ..., each with one of the checks, negated (wrong_M if
+there is just one): ESC must report each as unprovable, and RAC reports each as false at run time. There is one failure
+per method because ESC can report the failures of a method in any order. A nested subclass Sub similarly gets the twins
+WrongSub_1, .... --wrong (re)derives these twins in an existing, possibly hand-edited, file.
 --jml writes the template .jml for an exception class whose public and protected members are only constructors
 that pass their arguments (or null) straight to super(...); each spec follows from the super call. Any other class
 is reported and left unchanged, to be written by hand.
@@ -23,6 +24,9 @@ other methods) are reported and left as a TODO in the output, to be written by h
 import os
 import re
 import sys
+
+sys.dont_write_bytecode = True  # no __pycache__ in tools
+import jml_wrong
 
 VALUES = {'String': '"m"', 'Throwable': 'c', 'int': '5', 'long': '5L', 'boolean': 'true', 'char': "'x'", 'float': '1.5f', 'double': '1.5'}
 STD = re.compile(r'^ensures\s+(standardThrowable(?:UnspecifiedMessage)?)\s*\((.*)\)\s*;$')
@@ -140,6 +144,26 @@ def argsets(params):
     return sets
 
 
+def check_lines(cs, recv, indent, k):
+    """The check statements. A message is compared with equals, through a local variable msg<k>: the specs give its
+    characters but, for an object whose exact class is not known, not which String object it is."""
+    out = []
+    for x in cs:
+        get = recv + '.getMessage()'
+        if get in x:
+            v = f'msg{k}'
+            out.append(f'{indent}/*@ nullable */ String {v} = {get};\n')
+            m = re.fullmatch(re.escape(get) + r' == (.+)', x)
+            if m and m.group(1).startswith('"'):
+                x = f'{v}.equals({m.group(1)})'
+            elif m and m.group(1) != 'null':
+                x = f'({m.group(1)} == null ? {v} == null : {m.group(1)}.equals({v}))'
+            else:
+                x = x.replace(get, v)
+        out.append(f'{indent}//@ check {x};\n')
+    return out
+
+
 def label(params):
     return '_'.join(t for t, n in params) or 'noargs'
 
@@ -161,7 +185,7 @@ def generate(specs, tdir, fq, force):
             ps = ', '.join(('/*@ nullable */ ' if t[0].isupper() else '') + t + ' ' + n for t, n in params)
             cs, _ = checks(spec, [n for t, n in params], params, 'this')
             subctors.append(f'        Sub({ps}) {{\n            super({", ".join(n for t, n in params)});\n'
-                            + ''.join(f'            //@ check {x};\n' for x in cs) + '        }\n')
+                            + ''.join(check_lines(cs, 'this', '            ', 0)) + '        }\n')
             body = []
             for i, a in enumerate(sets):
                 body.append(f'        new Sub({", ".join(a)});\n')
@@ -172,7 +196,7 @@ def generate(specs, tdir, fq, force):
                 v = f'e{i}'
                 cs, causeset = checks(spec, a, params, v)
                 body.append(f'        {cls} {v} = new {cls}({", ".join(a)});\n')
-                body += [f'        //@ check {x};\n' for x in cs]
+                body += check_lines(cs, v, '        ', i)
                 if i == 0:
                     body.append('        boolean thrown = false;\n'
                                 f'        try {{ {v}.initCause(c2); }} catch (IllegalStateException x) {{ thrown = true; }}\n'
@@ -210,7 +234,7 @@ def generate(specs, tdir, fq, force):
         print(f'{fq}: exists, skipped')
         return
     os.makedirs(d, exist_ok=True)
-    open(f, 'w').write(add_wrong(src))
+    open(f, 'w').write(add_wrong(src, f))
     open(os.path.join(d, 'expected-compile'), 'w').write('')
     open(os.path.join(d, 'expected-run'), 'w').write('OUT:\nDONE\n\nERR:\n')
     print(f'{fq}: generated' + (''.join('\n    TODO ' + t for t in todo)))
@@ -229,10 +253,10 @@ def negate_checks(text):
     return re.sub(r'//@ check (.*);', lambda m: f'//@ check {negate(m.group(1))};', text)
 
 
-def add_wrong(src):
-    """Adds (or replaces) the wrong_ twins of the test methods and the WrongSub twin of a nested Sub."""
+def add_wrong(src, path):
+    """Adds (or replaces) the wrong_ twins of the test methods and the WrongSub twins of a nested Sub, one check in each."""
     src = re.sub(r'\n    public static void wrong_\w+\(\) \{\n.*?\n    \}\n', '\n', src, flags=re.S)
-    src = re.sub(r'\n    static class WrongSub .*?\n    \}\n', '\n', src, flags=re.S)
+    src = re.sub(r'\n    static class WrongSub(?:_\d+)? .*?\n    \}\n', '\n', src, flags=re.S)
     src = re.sub(r'        wrong_\w+\(\);\n', '', src)
     meths = re.findall(r'(    (?:@SuppressWarnings\("rawtypes"\)\n    )?public static void (\w+)\(\) \{\n.*?\n    \}\n)', src, re.S)
     twins, calls = [], []
@@ -253,7 +277,10 @@ def add_wrong(src):
     src = src.replace('        System.out.println("DONE");', ''.join(calls) + '        System.out.println("DONE");')
     i = src.rindex('}')
     src = src[:i].rstrip('\n') + '\n\n' + '\n'.join(twins) + '}\n'
-    return re.sub(r'\n\n\n+', '\n\n', src)
+    src, problems = jml_wrong.split_twins(re.sub(r'\n\n\n+', '\n\n', src), path)
+    for p in problems:
+        print(p)
+    return src
 
 
 def strip_java_comments(src):
@@ -373,7 +400,7 @@ def main(argv):
         return
     if argv and argv[0] == '--wrong':
         for f in argv[1:]:
-            src = add_wrong(open(f).read())
+            src = add_wrong(open(f).read(), f)
             open(f, 'w').write(src)
         return
     force = '--force' in argv

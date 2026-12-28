@@ -1,0 +1,11 @@
+OUT:
+2
+testspecs/lang/java-lang-Readable/TestReadable.java:17: verify: JML assertion is false
+        //@ check n >= 0;
+            ^
+testspecs/lang/java-lang-Readable/TestReadable.java:23: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+END
+
+ERR:
