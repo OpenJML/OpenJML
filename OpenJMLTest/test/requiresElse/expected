@@ -219,7 +219,7 @@ STARTING PROOF OF Test.mtest6(int)
     signals_only IllegalArgumentException; 
     accessible \everything; 
 also
-  public behavior
+  public behavior // callee_only 
     requires true; 
     requires i < 10; 
     requires !(i > 0); 

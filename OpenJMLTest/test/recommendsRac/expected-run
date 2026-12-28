@@ -1,0 +1,250 @@
+OUT:
+=== recommends satisfied
+CALL okLight(o)
+  returned
+CALL okBehavior(o)
+  returned
+CALL okNormal(o)
+  returned
+CALL okTwo(o, 1)
+  returned
+CALL okOld(o, 1)
+  returned
+CALL okGroup(o, 1)
+  returned
+CALL new Test(o)
+  returned
+CALL badThrowsAlways(o)
+test/recommendsRac/Test.java:49: verify: JML signals condition is false
+    public static int badThrowsAlways(Object o) { throw new NullPointerException(); }
+                      ^
+test/recommendsRac/Test.java:46: verify: Associated declaration: test/recommendsRac/Test.java:49:
+    //@ public normal_behavior
+               ^
+test/recommendsRac/Test.java:49: verify: JML unexpected exception for the signals_only clause: java.lang.NullPointerException
+    public static int badThrowsAlways(Object o) { throw new NullPointerException(); }
+                      ^
+test/recommendsRac/Test.java:49: verify: Associated declaration: test/recommendsRac/Test.java:49:
+    public static int badThrowsAlways(Object o) { throw new NullPointerException(); }
+                      ^
+test/recommendsRac/Test.java:113: verify: JML signals condition is false
+        call("badThrowsAlways(o)", () -> badThrowsAlways(o));
+                                                        ^
+test/recommendsRac/Test.java:46: verify: Associated declaration: test/recommendsRac/Test.java:113:
+    //@ public normal_behavior
+               ^
+test/recommendsRac/Test.java:113: verify: JML unexpected exception for the signals_only clause: java.lang.NullPointerException
+        call("badThrowsAlways(o)", () -> badThrowsAlways(o));
+                                                        ^
+test/recommendsRac/Test.java:49: verify: Associated declaration: test/recommendsRac/Test.java:113:
+    public static int badThrowsAlways(Object o) { throw new NullPointerException(); }
+                      ^
+  NullPointerException
+CALL badEnsures(o)
+test/recommendsRac/Test.java:58: verify: JML postcondition is false
+    public static int badEnsures(Object o) { if (o == null) throw new NullPointerException(); return 1; }
+                      ^
+test/recommendsRac/Test.java:57: verify: Associated declaration: test/recommendsRac/Test.java:58:
+    //@   ensures \result == 2;
+          ^
+test/recommendsRac/Test.java:114: verify: JML postcondition is false
+        call("badEnsures(o)", () -> badEnsures(o));
+                                              ^
+test/recommendsRac/Test.java:57: verify: Associated declaration: test/recommendsRac/Test.java:114:
+    //@   ensures \result == 2;
+          ^
+  returned
+=== not satisfied: the caller is reported
+CALL okLight(null)
+test/recommendsRac/Test.java:116: verify: JML precondition is false
+        call("okLight(null)", () -> okLight(null));
+                                           ^
+test/recommendsRac/Test.java:8: verify: Associated declaration: test/recommendsRac/Test.java:116:
+    public static void okLight(Object o) { if (o == null) throw new NullPointerException(); }
+                       ^
+  NullPointerException
+CALL okBehavior(null)
+test/recommendsRac/Test.java:117: verify: JML precondition is false
+        call("okBehavior(null)", () -> okBehavior(null));
+                                                 ^
+test/recommendsRac/Test.java:12: verify: Associated declaration: test/recommendsRac/Test.java:117:
+    public static void okBehavior(Object o) { if (o == null) throw new NullPointerException(); }
+                       ^
+  NullPointerException
+CALL okNormal(null)
+test/recommendsRac/Test.java:118: verify: JML precondition is false
+        call("okNormal(null)", () -> okNormal(null));
+                                             ^
+test/recommendsRac/Test.java:16: verify: Associated declaration: test/recommendsRac/Test.java:118:
+    public static int okNormal(Object o) { if (o == null) throw new NullPointerException(); return 1; }
+                      ^
+  NullPointerException
+CALL okTwo(null, 1)
+test/recommendsRac/Test.java:119: verify: JML precondition is false
+        call("okTwo(null, 1)", () -> okTwo(null, 1));
+                                          ^
+test/recommendsRac/Test.java:22: verify: Associated declaration: test/recommendsRac/Test.java:119:
+    public static int okTwo(Object o, int i) { if (o == null) throw new NullPointerException(); if (i >= 10) throw new ArrayIndexOutOfBoundsException(); return i; }
+                      ^
+  NullPointerException
+CALL okTwo(o, 10)
+test/recommendsRac/Test.java:120: verify: JML precondition is false
+        call("okTwo(o, 10)", () -> okTwo(o, 10));
+                                        ^
+test/recommendsRac/Test.java:22: verify: Associated declaration: test/recommendsRac/Test.java:120:
+    public static int okTwo(Object o, int i) { if (o == null) throw new NullPointerException(); if (i >= 10) throw new ArrayIndexOutOfBoundsException(); return i; }
+                      ^
+  ArrayIndexOutOfBoundsException
+CALL okOld(null, 1)
+test/recommendsRac/Test.java:121: verify: JML precondition is false
+        call("okOld(null, 1)", () -> okOld(null, 1));
+                                          ^
+test/recommendsRac/Test.java:28: verify: Associated declaration: test/recommendsRac/Test.java:121:
+    public static int okOld(Object o, int i) { if (o == null) throw new NullPointerException(); return i + 1; }
+                      ^
+  NullPointerException
+CALL okGroup(null, 1)
+test/recommendsRac/Test.java:122: verify: JML precondition is false
+        call("okGroup(null, 1)", () -> okGroup(null, 1));
+                                              ^
+test/recommendsRac/Test.java:36: verify: Associated declaration: test/recommendsRac/Test.java:122:
+    public static int okGroup(Object o, int i) { if (o == null) throw new NullPointerException(); return i > 0 ? 1 : 0; }
+                      ^
+  NullPointerException
+CALL new Test(null)
+test/recommendsRac/Test.java:123: verify: JML precondition is false
+        call("new Test(null)", () -> new Test(null));
+                                     ^
+test/recommendsRac/Test.java:79: verify: Associated declaration: test/recommendsRac/Test.java:123:
+    public Test(Object o) { if (o == null) throw new NullPointerException(); f = 1; }
+           ^
+  NullPointerException
+CALL new P().m(null)
+test/recommendsRac/Test.java:124: verify: JML precondition is false
+        call("new P().m(null)", () -> new P().m(null));
+                                               ^
+test/recommendsRac/Test.java:90: verify: Associated declaration: test/recommendsRac/Test.java:124:
+        public int m(Object o) { if (o == null) throw new NullPointerException(); return 1; }
+                   ^
+  NullPointerException
+=== not satisfied, and the method is wrong: both are reported
+CALL badNoThrow(null)
+test/recommendsRac/Test.java:126: verify: JML precondition is false
+        call("badNoThrow(null)", () -> badNoThrow(null));
+                                                 ^
+test/recommendsRac/Test.java:41: verify: Associated declaration: test/recommendsRac/Test.java:126:
+    public static int badNoThrow(Object o) { return 0; }
+                      ^
+test/recommendsRac/Test.java:41: verify: JML postcondition is false
+    public static int badNoThrow(Object o) { return 0; }
+                      ^
+test/recommendsRac/Test.java:39: verify: Associated declaration: test/recommendsRac/Test.java:41:
+    //@   recommends o != null else NullPointerException;
+          ^
+  returned
+CALL badWrongException(null)
+test/recommendsRac/Test.java:127: verify: JML precondition is false
+        call("badWrongException(null)", () -> badWrongException(null));
+                                                               ^
+test/recommendsRac/Test.java:45: verify: Associated declaration: test/recommendsRac/Test.java:127:
+    public static int badWrongException(Object o) { if (o == null) throw new IllegalArgumentException(); return 0; }
+                      ^
+test/recommendsRac/Test.java:45: verify: JML unexpected exception for the signals_only clause: java.lang.IllegalArgumentException
+    public static int badWrongException(Object o) { if (o == null) throw new IllegalArgumentException(); return 0; }
+                      ^
+test/recommendsRac/Test.java:43: verify: Associated declaration: test/recommendsRac/Test.java:45:
+    //@   recommends o != null else NullPointerException;
+          ^
+test/recommendsRac/Test.java:45: verify: JML signals condition is false
+    public static int badWrongException(Object o) { if (o == null) throw new IllegalArgumentException(); return 0; }
+                      ^
+test/recommendsRac/Test.java:43: verify: Associated declaration: test/recommendsRac/Test.java:45:
+    //@   recommends o != null else NullPointerException;
+          ^
+  IllegalArgumentException
+CALL badMixed(o, 10)
+test/recommendsRac/Test.java:128: verify: JML precondition is false
+        call("badMixed(o, 10)", () -> badMixed(o, 10));
+                                              ^
+test/recommendsRac/Test.java:54: verify: Associated declaration: test/recommendsRac/Test.java:128:
+    public static int badMixed(Object o, int i) { if (o == null || i >= 10) throw new NullPointerException(); return i; }
+                      ^
+test/recommendsRac/Test.java:54: verify: JML signals condition is false
+    public static int badMixed(Object o, int i) { if (o == null || i >= 10) throw new NullPointerException(); return i; }
+                      ^
+test/recommendsRac/Test.java:51: verify: Associated declaration: test/recommendsRac/Test.java:54:
+    //@   recommends o != null else NullPointerException;
+          ^
+  NullPointerException
+CALL badGroupRec(null, 1)
+test/recommendsRac/Test.java:129: verify: JML precondition is false
+        call("badGroupRec(null, 1)", () -> badGroupRec(null, 1));
+                                                      ^
+test/recommendsRac/Test.java:64: verify: Associated declaration: test/recommendsRac/Test.java:129:
+    public static int badGroupRec(Object o, int i) { return i > 0 ? 1 : 0; }
+                      ^
+test/recommendsRac/Test.java:64: verify: JML postcondition is false
+    public static int badGroupRec(Object o, int i) { return i > 0 ? 1 : 0; }
+                      ^
+test/recommendsRac/Test.java:62: verify: Associated declaration: test/recommendsRac/Test.java:64:
+    //@   recommends o != null else NullPointerException;
+          ^
+  returned
+CALL badGroupReqElse(null, 1)
+test/recommendsRac/Test.java:68: verify: JML postcondition is false
+    public static int badGroupReqElse(Object o, int i) { return i > 0 ? 1 : 0; }
+                      ^
+test/recommendsRac/Test.java:66: verify: Associated declaration: test/recommendsRac/Test.java:68:
+    //@   requires o != null else NullPointerException;
+          ^
+test/recommendsRac/Test.java:130: verify: JML postcondition is false
+        call("badGroupReqElse(null, 1)", () -> badGroupReqElse(null, 1));
+                                                              ^
+test/recommendsRac/Test.java:66: verify: Associated declaration: test/recommendsRac/Test.java:130:
+    //@   requires o != null else NullPointerException;
+          ^
+  returned
+CALL badInGroup(null, 1)
+test/recommendsRac/Test.java:131: verify: JML precondition is false
+        call("badInGroup(null, 1)", () -> badInGroup(null, 1));
+                                                    ^
+test/recommendsRac/Test.java:72: verify: Associated declaration: test/recommendsRac/Test.java:131:
+    public static int badInGroup(Object o, int i) { return i > 0 ? 1 : 0; }
+                      ^
+test/recommendsRac/Test.java:72: verify: JML postcondition is false
+    public static int badInGroup(Object o, int i) { return i > 0 ? 1 : 0; }
+                      ^
+test/recommendsRac/Test.java:71: verify: Associated declaration: test/recommendsRac/Test.java:72:
+    //@   {| requires i > 0; recommends o != null else NullPointerException; ensures \result == 1; also requires i <= 0; ensures \result == 0; |}
+                             ^
+  returned
+CALL new Test(0)
+test/recommendsRac/Test.java:132: verify: JML precondition is false
+        call("new Test(0)", () -> new Test(0));
+                                  ^
+test/recommendsRac/Test.java:83: verify: Associated declaration: test/recommendsRac/Test.java:132:
+    public Test(int i) { f = i; }    // bad: no exception
+           ^
+test/recommendsRac/Test.java:83: verify: JML postcondition is false
+    public Test(int i) { f = i; }    // bad: no exception
+           ^
+test/recommendsRac/Test.java:81: verify: Associated declaration: test/recommendsRac/Test.java:83:
+    //@   recommends i > 0 else IllegalArgumentException;
+          ^
+  returned
+CALL new Q().m(null)
+test/recommendsRac/Test.java:133: verify: JML precondition is false
+        call("new Q().m(null)", () -> new Q().m(null));
+                                               ^
+test/recommendsRac/Test.java:93: verify: Associated declaration: test/recommendsRac/Test.java:133:
+        public int m(Object o) { return 1; }      // bad: inherits the obligation to throw
+                   ^
+test/recommendsRac/Test.java:93: verify: JML postcondition is false
+        public int m(Object o) { return 1; }      // bad: inherits the obligation to throw
+                   ^
+test/recommendsRac/Test.java:88: verify: Associated declaration: test/recommendsRac/Test.java:93:
+        //@   recommends o != null else NullPointerException;
+              ^
+  returned
+
+ERR:
