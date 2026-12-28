@@ -1,0 +1,67 @@
+Proving methods in TestByteBufferExceptions
+Starting proof of TestByteBufferExceptions.getEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferExceptions.getEmpty() with prover !!!! - no warnings
+Starting proof of TestByteBufferExceptions.getIndexTooLarge() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferExceptions.getIndexTooLarge() with prover !!!! - no warnings
+Starting proof of TestByteBufferExceptions.getShortIndexTooLarge() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferExceptions.getShortIndexTooLarge() with prover !!!! - no warnings
+Starting proof of TestByteBufferExceptions.getIntIndexTooLarge() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferExceptions.getIntIndexTooLarge() with prover !!!! - no warnings
+Starting proof of TestByteBufferExceptions.getLongIndexNegative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferExceptions.getLongIndexNegative() with prover !!!! - no warnings
+Starting proof of TestByteBufferExceptions.putShortIndexNegative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferExceptions.putShortIndexNegative() with prover !!!! - no warnings
+Starting proof of TestByteBufferExceptions.putIntIndexNegative() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferExceptions.putIntIndexNegative() with prover !!!! - no warnings
+Starting proof of TestByteBufferExceptions.putLongIndexTooLarge() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferExceptions.putLongIndexTooLarge() with prover !!!! - no warnings
+Starting proof of TestByteBufferExceptions.getArrayTooLong() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferExceptions.getArrayTooLong() with prover !!!! - no warnings
+Starting proof of TestByteBufferExceptions.putArrayTooLong() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferExceptions.putArrayTooLong() with prover !!!! - no warnings
+Starting proof of TestByteBufferExceptions.putRangeTooLong() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferExceptions.putRangeTooLong() with prover !!!! - no warnings
+Starting proof of TestByteBufferExceptions.putRangeInvalid() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferExceptions.putRangeInvalid() with prover !!!! - no warnings
+Starting proof of TestByteBufferExceptions.putBufferTooLong() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferExceptions.putBufferTooLong() with prover !!!! - no warnings
+Starting proof of TestByteBufferExceptions.wrong_getEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-exceptions/TestByteBufferExceptions.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_getEmpty
+        //@ check !threw;
+            ^
+Completed proof of TestByteBufferExceptions.wrong_getEmpty() with prover !!!! - with warnings
+Starting proof of TestByteBufferExceptions.wrong_getShortIndex() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-exceptions/TestByteBufferExceptions.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_getShortIndex
+        //@ check !threw;
+            ^
+Completed proof of TestByteBufferExceptions.wrong_getShortIndex() with prover !!!! - with warnings
+Starting proof of TestByteBufferExceptions.wrong_putIntIndex() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-exceptions/TestByteBufferExceptions.java:139: verify: The prover cannot establish an assertion (Assert) in method wrong_putIntIndex
+        //@ check !threw;
+            ^
+Completed proof of TestByteBufferExceptions.wrong_putIntIndex() with prover !!!! - with warnings
+Starting proof of TestByteBufferExceptions.wrong_putRangeTooLong() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-exceptions/TestByteBufferExceptions.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_putRangeTooLong
+        //@ check !threw;
+            ^
+Completed proof of TestByteBufferExceptions.wrong_putRangeTooLong() with prover !!!! - with warnings
+Starting proof of TestByteBufferExceptions.wrong_putRangeInvalid() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-exceptions/TestByteBufferExceptions.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_putRangeInvalid
+        //@ check !threw;
+            ^
+Completed proof of TestByteBufferExceptions.wrong_putRangeInvalid() with prover !!!! - with warnings
+Completed proving methods in TestByteBufferExceptions
+5 verification failures

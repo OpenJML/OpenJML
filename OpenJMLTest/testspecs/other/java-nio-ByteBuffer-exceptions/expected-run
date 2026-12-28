@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-nio-ByteBuffer-exceptions/TestByteBufferExceptions.java:125: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-nio-ByteBuffer-exceptions/TestByteBufferExceptions.java:132: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-nio-ByteBuffer-exceptions/TestByteBufferExceptions.java:139: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-nio-ByteBuffer-exceptions/TestByteBufferExceptions.java:146: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-nio-ByteBuffer-exceptions/TestByteBufferExceptions.java:153: verify: JML assertion is false
+        //@ check !threw;
+            ^
+DONE
+
+ERR:
