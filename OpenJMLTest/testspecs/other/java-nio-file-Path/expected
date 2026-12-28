@@ -1,0 +1,21 @@
+Proving methods in TestPath
+Starting proof of TestPath.guarded() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPath.guarded() with prover !!!! - no warnings
+Starting proof of TestPath.wrong_getParent() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:27: verify: The prover cannot establish an assertion (Assert) in method wrong_getParent
+        //@ check p != null;
+            ^
+Completed proof of TestPath.wrong_getParent() with prover !!!! - with warnings
+Starting proof of TestPath.wrong_getRoot() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_getRoot
+        //@ check p != null;
+            ^
+Completed proof of TestPath.wrong_getRoot() with prover !!!! - with warnings
+Starting proof of TestPath.wrong_getFileName() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Path/TestPath.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_getFileName
+        //@ check p != null;
+            ^
+Completed proof of TestPath.wrong_getFileName() with prover !!!! - with warnings
+Completed proving methods in TestPath
+3 verification failures

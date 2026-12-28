@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-net-URI-operations/TestURIOperations.java:67: verify: JML assertion is false
+        //@ check u.getHost() == h;
+            ^
+testspecs/other/java-net-URI-operations/TestURIOperations.java:74: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-net-URI-operations/TestURIOperations.java:113: verify: JML assertion is false
+        //@ check v.getRawPath() == u.getRawPath();
+            ^
+testspecs/other/java-net-URI-operations/TestURIOperations.java:120: verify: JML assertion is false
+        //@ check w == v;
+            ^
+testspecs/other/java-net-URI-operations/TestURIOperations.java:127: verify: JML assertion is false
+        //@ check !illegal;
+            ^
+DONE
+
+ERR:
