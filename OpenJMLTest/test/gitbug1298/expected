@@ -39,7 +39,10 @@ Starting proof of A.casts(Double) with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of A.casts(Double) with prover !!!! - no warnings
-Skipping proof of A.castsToFloating() (Skipping A.castsToFloating because it matches the exclusion castsToFloating)
+Starting proof of A.castsToFloating() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of A.castsToFloating() with prover !!!! - no warnings
 Starting proof of A.nullArg(@Nullable Integer) with prover !!!!
 test/gitbug1298/A.java:69: verify: The prover cannot establish an assertion (UndefinedNullUnbox) in method nullArg
         //@ ghost \bigint v = z(i); // ERROR: null unbox

@@ -1,0 +1,5 @@
+computeFields()
+computeTime()
+getTimeZone()
+hashCode()
+setTimeZone(java.util.TimeZone)

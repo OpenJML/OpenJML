@@ -1,0 +1,39 @@
+OUT:
+test/racOldFalsePrecondition/TestJava.java:12: verify: JML postcondition is false
+    public static int inc(int k) { return k == 0 ? 0 : k == 5 ? 5 : k + 1; }
+                      ^
+test/racOldFalsePrecondition/TestJava.java:11: verify: Associated declaration: test/racOldFalsePrecondition/TestJava.java:12:
+    //@   ensures \result == t;
+          ^
+test/racOldFalsePrecondition/TestJava.java:33: verify: JML postcondition is false
+        inc(5); // ERROR: postcondition
+           ^
+test/racOldFalsePrecondition/TestJava.java:11: verify: Associated declaration: test/racOldFalsePrecondition/TestJava.java:33:
+    //@   ensures \result == t;
+          ^
+caught
+test/racOldFalsePrecondition/TestJava.java:21: verify: JML signals condition is false
+    public static void exc(int k) { if (k != 0) throw new IllegalArgumentException(); }
+                       ^
+test/racOldFalsePrecondition/TestJava.java:19: verify: Associated declaration: test/racOldFalsePrecondition/TestJava.java:21:
+    //@   signals (IllegalArgumentException e) t == 3;
+          ^
+test/racOldFalsePrecondition/TestJava.java:36: verify: JML signals condition is false
+        try { exc(3); } catch (IllegalArgumentException e) { System.out.println("caught"); } // ERROR: signals clause
+                 ^
+test/racOldFalsePrecondition/TestJava.java:19: verify: Associated declaration: test/racOldFalsePrecondition/TestJava.java:36:
+    //@   signals (IllegalArgumentException e) t == 3;
+          ^
+caught
+test/racOldFalsePrecondition/TestJava.java:38: verify: JML precondition is false
+        nonzero(0); // ERROR: precondition
+               ^
+test/racOldFalsePrecondition/TestJava.java:27: verify: Associated declaration: test/racOldFalsePrecondition/TestJava.java:38:
+    public static int nonzero(int k) { return k + 1; }
+                      ^
+test/racOldFalsePrecondition/TestJava.java:23: verify: JML precondition is false
+    //@ public normal_behavior
+               ^
+DONE
+
+ERR:
