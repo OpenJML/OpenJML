@@ -14474,7 +14474,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (print) Utils.debugOut().println("APPLYHELPER-X " + calleeMethodSym.owner + " " + calleeMethodSym);
 
 			this.freshnessReferenceCount = callLabelReferenceCount;
-			boolean hasModelProgramBlocks = false;
+			JCExpression modelProgramPre = null; // the disjunction of the preconditions of the model program cases, if any (#1424)
 			boolean savedInCalleeSpecs = currentEnv.inCalleeSpecs;
 			currentEnv.inCalleeSpecs = true; // the callee's postconditions follow
 			try {
@@ -14539,8 +14539,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					// postcondition clauses
 					for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault)) {
 						if (print) Utils.debugOut().println("APPLYHELPER-X3");
-						if (cs.block != null)
-							hasModelProgramBlocks = true;
                         if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) continue; 
 //						if (!utils.jmlvisible(mpsym, classDecl.sym, mpsym.owner, cs.modifiers.flags,
 //								methodDecl.mods.flags))
@@ -14558,6 +14556,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						if (treeutils.isFalseLit(pre))
 							continue; // Don't bother with postconditions if corresponding precondition is explicitly
 										// false
+						if (cs.block != null) modelProgramPre = modelProgramPre == null ? copy(pre) : treeutils.makeOrSimp(that.pos, modelProgramPre, copy(pre));
 						if (racCaseUncheckable(cs)) continue;
 						condition = pre; // FIXME - is this right? what about the havoc statement?
 						ListBuffer<JCStatement> ensuresStats = new ListBuffer<JCStatement>();
@@ -14847,12 +14846,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 													// method pure?
 					// declare the exception variable
 					addStat(exceptionDeclCall);
-					if (hasModelProgramBlocks) { // Generalized model program
+					if (modelProgramPre != null) { // Generalized model program: the exception, if any, is that of the inlined block
 						JCIdent eid = treeutils.makeIdent(that.pos, exceptionSym);
 						JCIdent ecid = treeutils.makeIdent(that.pos, exceptionDeclCall.sym);
-						JCExpression pre = treeutils.trueLit; // convertCopy(preExpressions.get(cs));
 						JCStatement stat = treeutils.makeAssignStat(that.pos, ecid, eid);
-						stat = M.at(that.pos).If(pre, stat, null);
+						stat = M.at(that.pos).If(modelProgramPre, stat, null);
 						addStat(stat);
 					}
 

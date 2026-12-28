@@ -1124,6 +1124,18 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Library specs for converting strings to numbers (#1353)
+    @Test
+    public void gitbug1353() {
+        helpEscSimple();
+    }
+
+    // A callee with a model program case and an exceptional case (#1424)
+    @Test
+    public void gitbug1424() {
+        helpEscSimple();
+    }
+
     // Casts of \real and \bigint values to float and double (#1345)
     @Test
     public void gitbug1345() {

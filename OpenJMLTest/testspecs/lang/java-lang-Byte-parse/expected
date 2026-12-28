@@ -1,0 +1,88 @@
+Proving methods in TestByteParse
+Starting proof of TestByteParse.parseGood() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteParse.parseGood() with prover !!!! - no warnings
+Starting proof of TestByteParse.wrong_parseGood() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte-parse/TestByteParse.java:29: verify: The prover cannot establish an assertion (Assert) in method wrong_parseGood
+        //@ check threw;
+            ^
+Completed proof of TestByteParse.wrong_parseGood() with prover !!!! - with warnings
+Starting proof of TestByteParse.parseSign() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteParse.parseSign() with prover !!!! - no warnings
+Starting proof of TestByteParse.wrong_parseSign() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte-parse/TestByteParse.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_parseSign
+        //@ check threw;
+            ^
+Completed proof of TestByteParse.wrong_parseSign() with prover !!!! - with warnings
+Starting proof of TestByteParse.parseBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteParse.parseBad() with prover !!!! - no warnings
+Starting proof of TestByteParse.wrong_parseBad() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte-parse/TestByteParse.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_parseBad
+        //@ check !threw;
+            ^
+Completed proof of TestByteParse.wrong_parseBad() with prover !!!! - with warnings
+Starting proof of TestByteParse.parseEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteParse.parseEmpty() with prover !!!! - no warnings
+Starting proof of TestByteParse.wrong_parseEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte-parse/TestByteParse.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_parseEmpty
+        //@ check !threw;
+            ^
+Completed proof of TestByteParse.wrong_parseEmpty() with prover !!!! - with warnings
+Starting proof of TestByteParse.parseOnlySign() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteParse.parseOnlySign() with prover !!!! - no warnings
+Starting proof of TestByteParse.wrong_parseOnlySign() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte-parse/TestByteParse.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_parseOnlySign
+        //@ check !threw;
+            ^
+Completed proof of TestByteParse.wrong_parseOnlySign() with prover !!!! - with warnings
+Starting proof of TestByteParse.valueOfBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteParse.valueOfBad() with prover !!!! - no warnings
+Starting proof of TestByteParse.wrong_valueOfBad() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte-parse/TestByteParse.java:129: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfBad
+        //@ check !threw;
+            ^
+Completed proof of TestByteParse.wrong_valueOfBad() with prover !!!! - with warnings
+Starting proof of TestByteParse.decodeSharp() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteParse.decodeSharp() with prover !!!! - no warnings
+Starting proof of TestByteParse.wrong_decodeSharp() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte-parse/TestByteParse.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_decodeSharp
+        //@ check threw;
+            ^
+Completed proof of TestByteParse.wrong_decodeSharp() with prover !!!! - with warnings
+Starting proof of TestByteParse.decodeOctalBad() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteParse.decodeOctalBad() with prover !!!! - no warnings
+Starting proof of TestByteParse.wrong_decodeOctalBad() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte-parse/TestByteParse.java:169: verify: The prover cannot establish an assertion (Assert) in method wrong_decodeOctalBad
+        //@ check !threw;
+            ^
+Completed proof of TestByteParse.wrong_decodeOctalBad() with prover !!!! - with warnings
+Starting proof of TestByteParse.decodeLetterO() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteParse.decodeLetterO() with prover !!!! - no warnings
+Starting proof of TestByteParse.wrong_decodeLetterO() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte-parse/TestByteParse.java:189: verify: The prover cannot establish an assertion (Assert) in method wrong_decodeLetterO
+        //@ check !threw;
+            ^
+Completed proof of TestByteParse.wrong_decodeLetterO() with prover !!!! - with warnings
+Starting proof of TestByteParse.toStringParse() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteParse.toStringParse() with prover !!!! - no warnings
+Starting proof of TestByteParse.wrong_toStringParse() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte-parse/TestByteParse.java:199: verify: The prover cannot establish an assertion (Assert) in method wrong_toStringParse
+        //@ check Byte.parseByte(s) != -7;
+            ^
+Completed proof of TestByteParse.wrong_toStringParse() with prover !!!! - with warnings
+Starting proof of TestByteParse.wrong_parseOutOfRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Byte-parse/TestByteParse.java:209: verify: The prover cannot establish an assertion (Assert) in method wrong_parseOutOfRange
+        //@ check !threw;
+            ^
+Completed proof of TestByteParse.wrong_parseOutOfRange() with prover !!!! - with warnings
+Completed proving methods in TestByteParse
+11 verification failures
