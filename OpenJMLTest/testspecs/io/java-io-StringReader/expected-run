@@ -1,0 +1,59 @@
+OUT:
+[97, 2]
+testspecs/io/java-io-StringReader/TestStringReader.java:21: verify: JML assertion is false
+        //@ check a < 0;
+            ^
+testspecs/io/java-io-StringReader/TestStringReader.java:44: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringReader/TestStringReader.java:61: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringReader/TestStringReader.java:78: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringReader/TestStringReader.java:95: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringReader/TestStringReader.java:112: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringReader/TestStringReader.java:129: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringReader/TestStringReader.java:146: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringReader/TestStringReader.java:163: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringReader/TestStringReader.java:180: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringReader/TestStringReader.java:204: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringReader/TestStringReader.java:228: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringReader/TestStringReader.java:252: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringReader/TestStringReader.java:276: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringReader/TestStringReader.java:293: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringReader/TestStringReader.java:310: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-StringReader/TestStringReader.java:327: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-StringReader/TestStringReader.java:342: verify: JML assertion is false
+        //@ check !(r);
+            ^
+END
+
+ERR:

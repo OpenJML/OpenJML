@@ -1142,6 +1142,30 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // java.io specs that left no normal return, or gave a wrong value (#1349)
+    @Test
+    public void gitbug1349() {
+        helpEscSimple();
+    }
+
+    // Output to a closed PrintStream returns normally and sets the error state (#1349)
+    @Test
+    public void gitbug1349closed() {
+        helpEscSimple();
+    }
+
+    // What each java.io stream class does after close() (#1349)
+    @Test
+    public void gitbug1349afterclose() {
+        helpEscSimple();
+    }
+
+    // printf and String.format throw unless String.validFormat(format) (#1349)
+    @Test
+    public void gitbug1349format() {
+        helpEscSimple();
+    }
+
     // Library specs for converting strings to numbers (#1353)
     @Test
     public void gitbug1353() {

@@ -1,0 +1,88 @@
+Proving methods in TestFilterOutputStream
+Starting proof of TestFilterOutputStream.open(java.io.FileOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterOutputStream.open(java.io.FileOutputStream) with prover !!!! - no warnings
+Starting proof of TestFilterOutputStream.closedBytes() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFilterOutputStream.closedBytes() with prover !!!! - no warnings
+Starting proof of TestFilterOutputStream.closed_write(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterOutputStream.closed_write(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFilterOutputStream.wrong_closed_write(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_write
+        //@ check !thrown;
+            ^
+Completed proof of TestFilterOutputStream.wrong_closed_write(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFilterOutputStream.closed_writeArray(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterOutputStream.closed_writeArray(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFilterOutputStream.wrong_closed_writeArray(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeArray
+        //@ check !thrown;
+            ^
+Completed proof of TestFilterOutputStream.wrong_closed_writeArray(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFilterOutputStream.closed_writeRange(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterOutputStream.closed_writeRange(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFilterOutputStream.wrong_closed_writeRange(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeRange
+        //@ check !thrown;
+            ^
+Completed proof of TestFilterOutputStream.wrong_closed_writeRange(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFilterOutputStream.closed_writeEmptyArray(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterOutputStream.closed_writeEmptyArray(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFilterOutputStream.wrong_closed_writeEmptyArray_throws(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyArray_throws
+        //@ check thrown;
+            ^
+Completed proof of TestFilterOutputStream.wrong_closed_writeEmptyArray_throws(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFilterOutputStream.wrong_closed_writeEmptyArray_works(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyArray_works
+        //@ check !thrown;
+            ^
+Completed proof of TestFilterOutputStream.wrong_closed_writeEmptyArray_works(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFilterOutputStream.closed_writeEmptyRange(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterOutputStream.closed_writeEmptyRange(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFilterOutputStream.wrong_closed_writeEmptyRange_throws(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyRange_throws
+        //@ check thrown;
+            ^
+Completed proof of TestFilterOutputStream.wrong_closed_writeEmptyRange_throws(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFilterOutputStream.wrong_closed_writeEmptyRange_works(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeEmptyRange_works
+        //@ check !thrown;
+            ^
+Completed proof of TestFilterOutputStream.wrong_closed_writeEmptyRange_works(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFilterOutputStream.closed_writeBadRange(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterOutputStream.closed_writeBadRange(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFilterOutputStream.wrong_closed_writeBadRange(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:136: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_writeBadRange
+        //@ check !thrown;
+            ^
+Completed proof of TestFilterOutputStream.wrong_closed_writeBadRange(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFilterOutputStream.closed_flush(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterOutputStream.closed_flush(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFilterOutputStream.wrong_closed_flush_throws(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_flush_throws
+        //@ check thrown;
+            ^
+Completed proof of TestFilterOutputStream.wrong_closed_flush_throws(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFilterOutputStream.wrong_closed_flush_works(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:160: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_flush_works
+        //@ check !thrown;
+            ^
+Completed proof of TestFilterOutputStream.wrong_closed_flush_works(java.io.File) with prover !!!! - with warnings
+Starting proof of TestFilterOutputStream.closed_close(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterOutputStream.closed_close(java.io.File) with prover !!!! - no warnings
+Starting proof of TestFilterOutputStream.wrong_closed_close(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterOutputStream/TestFilterOutputStream.java:177: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_close
+        //@ check thrown;
+            ^
+Completed proof of TestFilterOutputStream.wrong_closed_close(java.io.File) with prover !!!! - with warnings
+Completed proving methods in TestFilterOutputStream
+11 verification failures
