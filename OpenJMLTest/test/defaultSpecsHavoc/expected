@@ -1,0 +1,27 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.once(java.nio.channels.SelectableChannel) with prover !!!!
+test/defaultSpecsHavoc/Test.java:13: verify: The prover cannot establish an assertion (Assert) in method once
+        //@ check f == old; // ERROR
+            ^
+Completed proof of Test.once(java.nio.channels.SelectableChannel) with prover !!!! - with warnings
+Starting proof of Test.twice(java.nio.channels.SelectableChannel) with prover !!!!
+test/defaultSpecsHavoc/Test.java:20: verify: The prover cannot establish an assertion (Assert) in method twice
+        //@ check f == old; // ERROR
+            ^
+Completed proof of Test.twice(java.nio.channels.SelectableChannel) with prover !!!! - with warnings
+Starting proof of Test.twiceStatic(java.nio.channels.SelectableChannel) with prover !!!!
+test/defaultSpecsHavoc/Test.java:27: verify: The prover cannot establish an assertion (Assert) in method twiceStatic
+        //@ check s == old; // ERROR
+            ^
+Completed proof of Test.twiceStatic(java.nio.channels.SelectableChannel) with prover !!!! - with warnings
+Starting proof of Test.feasible(java.nio.channels.SelectableChannel) with prover !!!!
+test/defaultSpecsHavoc/Test.java:36: verify: The prover cannot establish an assertion (Assert) in method feasible
+        //@ check false; // ERROR
+            ^
+Completed proof of Test.feasible(java.nio.channels.SelectableChannel) with prover !!!! - with warnings
+Completed proving methods in Test
+4 verification failures
