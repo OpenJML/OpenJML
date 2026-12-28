@@ -5,11 +5,13 @@ public class TestRandom {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         sameSeed();
-        wrong_sameSeed();
+        wrong_sameSeed_1();
+        wrong_sameSeed_2();
         reseed();
         wrong_reseed();
         bounded();
-        wrong_bounded();
+        wrong_bounded_1();
+        wrong_bounded_2();
         badBound();
         System.out.println("DONE");
     }
@@ -50,12 +52,19 @@ public class TestRandom {
         }
     }
 
-    public static void wrong_sameSeed() {
+    public static void wrong_sameSeed_1() {
         Random a = new Random(42);
         Random b = new Random(42);
         int x = a.nextInt();
         int y = b.nextInt();
         //@ check x != y;
+    }
+
+    public static void wrong_sameSeed_2() {
+        Random a = new Random(42);
+        Random b = new Random(42);
+        int x = a.nextInt();
+        int y = b.nextInt();
         boolean p = a.nextBoolean();
         boolean q = b.nextBoolean();
         //@ check p != q;
@@ -69,10 +78,15 @@ public class TestRandom {
         //@ check x != y;
     }
 
-    public static void wrong_bounded() {
+    public static void wrong_bounded_1() {
         Random a = new Random();
         int x = a.nextInt(10);
         //@ check !(0 <= x < 10);
+    }
+
+    public static void wrong_bounded_2() {
+        Random a = new Random();
+        int x = a.nextInt(10);
         double d = a.nextDouble();
         //@ check !(0 <= d < 1.0);
     }

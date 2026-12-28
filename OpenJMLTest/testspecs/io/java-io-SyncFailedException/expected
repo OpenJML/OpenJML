@@ -2,22 +2,30 @@ Proving methods in TestSyncFailedException
 Starting proof of TestSyncFailedException.construct_String() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestSyncFailedException.construct_String() with prover !!!! - no warnings
-Starting proof of TestSyncFailedException.wrong_construct_String() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-SyncFailedException/TestSyncFailedException.java:29: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg3 = e0.getMessage(); //@ check !msg3.equals("m");
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-SyncFailedException/TestSyncFailedException.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Starting proof of TestSyncFailedException.wrong_construct_String_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-SyncFailedException/TestSyncFailedException.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_1
+        //@ check !msg3.equals("m");
+            ^
+Completed proof of TestSyncFailedException.wrong_construct_String_1() with prover !!!! - with warnings
+Starting proof of TestSyncFailedException.wrong_construct_String_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-SyncFailedException/TestSyncFailedException.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_2
         //@ check e0.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-SyncFailedException/TestSyncFailedException.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestSyncFailedException.wrong_construct_String_2() with prover !!!! - with warnings
+Starting proof of TestSyncFailedException.wrong_construct_String_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-SyncFailedException/TestSyncFailedException.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_3
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-SyncFailedException/TestSyncFailedException.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg4 = e1.getMessage(); //@ check msg4 != null;
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-SyncFailedException/TestSyncFailedException.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestSyncFailedException.wrong_construct_String_3() with prover !!!! - with warnings
+Starting proof of TestSyncFailedException.wrong_construct_String_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-SyncFailedException/TestSyncFailedException.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_4
+        //@ check msg4 != null;
+            ^
+Completed proof of TestSyncFailedException.wrong_construct_String_4() with prover !!!! - with warnings
+Starting proof of TestSyncFailedException.wrong_construct_String_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-SyncFailedException/TestSyncFailedException.java:65: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_5
         //@ check e1.getCause() != null;
             ^
-Completed proof of TestSyncFailedException.wrong_construct_String() with prover !!!! - with warnings
+Completed proof of TestSyncFailedException.wrong_construct_String_5() with prover !!!! - with warnings
 Completed proving methods in TestSyncFailedException
 5 verification failures

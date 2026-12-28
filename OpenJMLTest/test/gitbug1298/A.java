@@ -56,8 +56,8 @@ public class A {
         //@ check (\bigint)rr == 2 && (\real)g == 3 && (\bigint)idInt(9) == 9;
     }
 
-    // ESC does not prove values converted from \bigint or \real to floating point (#1345), so this method is
-    // checked only by RAC (config excludes it from ESC)
+    // explicit casts of \bigint and \real to floating point, which ESC could not prove before #1345
+    // (see also gitbug1345)
     public static void castsToFloating() {
         //@ ghost \bigint g = 3;
         //@ ghost \real rr = 2.5;

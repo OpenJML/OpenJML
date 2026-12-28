@@ -1,8 +1,8 @@
 OUT:
-testspecs/util/java-util-Timer/TestTimer.java:62: verify: JML assertion is false
+testspecs/util/java-util-Timer/TestTimer.java:63: verify: JML assertion is false
         //@ check b;
             ^
-testspecs/util/java-util-Timer/TestTimer.java:64: verify: JML assertion is false
+testspecs/util/java-util-Timer/TestTimer.java:70: verify: JML assertion is false
         //@ check c;
             ^
 DONE

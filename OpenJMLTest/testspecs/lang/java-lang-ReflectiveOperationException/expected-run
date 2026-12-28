@@ -1,62 +1,62 @@
 OUT:
-testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:74: verify: JML assertion is false
-        /*@ nullable */ String msg9 = e0.getMessage(); //@ check msg9 != null;
-                                                           ^
-testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:75: verify: JML assertion is false
+testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:90: verify: JML assertion is false
+        //@ check msg9 != null;
+            ^
+testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:95: verify: JML assertion is false
         //@ check e0.getCause() != null;
-            ^
-testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:78: verify: JML assertion is false
-        //@ check !(!thrown & e0.getCause() == c2);
-            ^
-testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:85: verify: JML assertion is false
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
-                                                            ^
-testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:86: verify: JML assertion is false
-        //@ check e0.getCause() != null;
-            ^
-testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:89: verify: JML assertion is false
-        //@ check !(!thrown & e0.getCause() == c2);
-            ^
-testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:91: verify: JML assertion is false
-        /*@ nullable */ String msg11 = e1.getMessage(); //@ check msg11 != null;
-                                                            ^
-testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:92: verify: JML assertion is false
-        //@ check e1.getCause() != null;
-            ^
-testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:99: verify: JML assertion is false
-        /*@ nullable */ String msg12 = e0.getMessage(); //@ check !msg12.equals("m");
-                                                            ^
-testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:100: verify: JML assertion is false
-        //@ check e0.getCause() != c;
             ^
 testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:103: verify: JML assertion is false
-        //@ check !(thrown & e0.getCause() == c);
+        //@ check !(!thrown & e0.getCause() == c2);
             ^
-testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:105: verify: JML assertion is false
-        /*@ nullable */ String msg13 = e1.getMessage(); //@ check msg13 != null;
-                                                            ^
-testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:106: verify: JML assertion is false
-        //@ check e1.getCause() != c;
-            ^
-testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:108: verify: JML assertion is false
-        /*@ nullable */ String msg14 = e2.getMessage(); //@ check !msg14.equals("m");
-                                                            ^
 testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:109: verify: JML assertion is false
-        //@ check e2.getCause() != null;
+        //@ check !msg10.equals("m");
             ^
-testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:116: verify: JML assertion is false
-        /*@ nullable */ String msg15 = e0.getMessage(); //@ check msg15 == null;
-                                                            ^
-testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:117: verify: JML assertion is false
-        //@ check e0.getCause() != c;
-            ^
-testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:120: verify: JML assertion is false
-        //@ check !(thrown & e0.getCause() == c);
+testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:114: verify: JML assertion is false
+        //@ check e0.getCause() != null;
             ^
 testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:122: verify: JML assertion is false
-        /*@ nullable */ String msg16 = e1.getMessage(); //@ check msg16 != null;
-                                                            ^
-testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:123: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:132: verify: JML assertion is false
+        //@ check msg11 != null;
+            ^
+testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:141: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:148: verify: JML assertion is false
+        //@ check !msg12.equals("m");
+            ^
+testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:154: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:163: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:174: verify: JML assertion is false
+        //@ check msg13 != null;
+            ^
+testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:184: verify: JML assertion is false
+        //@ check e1.getCause() != c;
+            ^
+testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:195: verify: JML assertion is false
+        //@ check !msg14.equals("m");
+            ^
+testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:205: verify: JML assertion is false
+        //@ check e2.getCause() != null;
+            ^
+testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:212: verify: JML assertion is false
+        //@ check msg15 == null;
+            ^
+testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:218: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:227: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:238: verify: JML assertion is false
+        //@ check msg16 != null;
+            ^
+testspecs/lang/java-lang-ReflectiveOperationException/TestReflectiveOperationException.java:248: verify: JML assertion is false
         //@ check e1.getCause() != null;
             ^
 DONE

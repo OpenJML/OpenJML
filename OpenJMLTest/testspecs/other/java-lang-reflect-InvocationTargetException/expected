@@ -4,60 +4,88 @@ Starting proof of TestInvocationTargetException.Sub.Sub() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestInvocationTargetException.Sub.Sub() with prover !!!! - no warnings
 Completed proving methods in TestInvocationTargetException.Sub
-Proving methods in TestInvocationTargetException.WrongSub
-Starting proof of TestInvocationTargetException.WrongSub.WrongSub() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:19: verify: The prover cannot establish an assertion (Assert) in method WrongSub
-            /*@ nullable */ String msg2 = this.getMessage(); //@ check msg2 != null;
-                                                                 ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:18: verify: The prover cannot establish an assertion (Assert) in method WrongSub
-            //@ check this.getCause() != null;
-                ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:17: verify: The prover cannot establish an assertion (Assert) in method WrongSub
+Proving methods in TestInvocationTargetException.WrongSub_1
+Starting proof of TestInvocationTargetException.WrongSub_1.WrongSub_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:17: verify: The prover cannot establish an assertion (Assert) in method WrongSub_1
             //@ check this.getTargetException() != null;
                 ^
-Completed proof of TestInvocationTargetException.WrongSub.WrongSub() with prover !!!! - with warnings
-Completed proving methods in TestInvocationTargetException.WrongSub
+Completed proof of TestInvocationTargetException.WrongSub_1.WrongSub_1() with prover !!!! - with warnings
+Completed proving methods in TestInvocationTargetException.WrongSub_1
+Proving methods in TestInvocationTargetException.WrongSub_2
+Starting proof of TestInvocationTargetException.WrongSub_2.WrongSub_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:24: verify: The prover cannot establish an assertion (Assert) in method WrongSub_2
+            //@ check this.getCause() != null;
+                ^
+Completed proof of TestInvocationTargetException.WrongSub_2.WrongSub_2() with prover !!!! - with warnings
+Completed proving methods in TestInvocationTargetException.WrongSub_2
+Proving methods in TestInvocationTargetException.WrongSub_3
+Starting proof of TestInvocationTargetException.WrongSub_3.WrongSub_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:32: verify: The prover cannot establish an assertion (Assert) in method WrongSub_3
+            //@ check msg2 != null;
+                ^
+Completed proof of TestInvocationTargetException.WrongSub_3.WrongSub_3() with prover !!!! - with warnings
+Completed proving methods in TestInvocationTargetException.WrongSub_3
 Starting proof of TestInvocationTargetException.construct_Throwable() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestInvocationTargetException.construct_Throwable() with prover !!!! - no warnings
 Starting proof of TestInvocationTargetException.sub_noargs() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestInvocationTargetException.sub_noargs() with prover !!!! - no warnings
-Starting proof of TestInvocationTargetException.wrong_construct_Throwable() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+Starting proof of TestInvocationTargetException.wrong_construct_Throwable_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_1
         //@ check e0.getTargetException() != t;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:65: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+Completed proof of TestInvocationTargetException.wrong_construct_Throwable_1() with prover !!!! - with warnings
+Starting proof of TestInvocationTargetException.wrong_construct_Throwable_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_2
         //@ check e0.getCause() != t;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        /*@ nullable */ String msg6 = e0.getMessage(); //@ check msg6 != null;
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+Completed proof of TestInvocationTargetException.wrong_construct_Throwable_2() with prover !!!! - with warnings
+Starting proof of TestInvocationTargetException.wrong_construct_Throwable_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_3
+        //@ check msg6 != null;
+            ^
+Completed proof of TestInvocationTargetException.wrong_construct_Throwable_3() with prover !!!! - with warnings
+Starting proof of TestInvocationTargetException.wrong_construct_Throwable_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_4
         //@ check !(thrown & e0.getCause() == t);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+Completed proof of TestInvocationTargetException.wrong_construct_Throwable_4() with prover !!!! - with warnings
+Starting proof of TestInvocationTargetException.wrong_construct_Throwable_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_5
         //@ check e1.getTargetException() != t;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+Completed proof of TestInvocationTargetException.wrong_construct_Throwable_5() with prover !!!! - with warnings
+Starting proof of TestInvocationTargetException.wrong_construct_Throwable_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_6
         //@ check e1.getCause() != t;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        /*@ nullable */ String msg7 = e1.getMessage(); //@ check !msg7.equals("m");
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+Completed proof of TestInvocationTargetException.wrong_construct_Throwable_6() with prover !!!! - with warnings
+Starting proof of TestInvocationTargetException.wrong_construct_Throwable_7() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:143: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_7
+        //@ check !msg7.equals("m");
+            ^
+Completed proof of TestInvocationTargetException.wrong_construct_Throwable_7() with prover !!!! - with warnings
+Starting proof of TestInvocationTargetException.wrong_construct_Throwable_8() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_8
         //@ check e2.getTargetException() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+Completed proof of TestInvocationTargetException.wrong_construct_Throwable_8() with prover !!!! - with warnings
+Starting proof of TestInvocationTargetException.wrong_construct_Throwable_9() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_9
         //@ check e2.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
-        /*@ nullable */ String msg8 = e2.getMessage(); //@ check msg8 != null;
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable
+Completed proof of TestInvocationTargetException.wrong_construct_Throwable_9() with prover !!!! - with warnings
+Starting proof of TestInvocationTargetException.wrong_construct_Throwable_10() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:177: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_10
+        //@ check msg8 != null;
+            ^
+Completed proof of TestInvocationTargetException.wrong_construct_Throwable_10() with prover !!!! - with warnings
+Starting proof of TestInvocationTargetException.wrong_construct_Throwable_11() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-lang-reflect-InvocationTargetException/TestInvocationTargetException.java:188: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_11
         //@ check e3.getTargetException() != null;
             ^
-Completed proof of TestInvocationTargetException.wrong_construct_Throwable() with prover !!!! - with warnings
+Completed proof of TestInvocationTargetException.wrong_construct_Throwable_11() with prover !!!! - with warnings
 Starting proof of TestInvocationTargetException.wrong_sub_noargs() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestInvocationTargetException.wrong_sub_noargs() with prover !!!! - no warnings

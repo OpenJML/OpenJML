@@ -461,13 +461,13 @@ test/escTrace/trace.java:75: 	m = 8
 			VALUE: 8	 === 8
 			VALUE: m = 8	 === 8
 test/escTrace/trace.java:76: 	throw new Exception();
-			VALUE: new Exception()	 === REF!val!73
+			VALUE: new Exception()	 === REF!val!67
 test/escTrace/trace.java:76: 	Precondition assertion for new Exception(): always true
 			VALUE: _$CPRE__13	 === true
 test/escTrace/trace.java:79: 	Exception caught
 				 = null
-test/escTrace/trace.java:79: 	PossiblyNullDeReference assertion: _JML__tmp`463 != null
-test/escTrace/trace.java:79: 	PossiblyNullDeReference assertion: _JML__tmp`487 != null
+test/escTrace/trace.java:79: 	PossiblyNullDeReference assertion: _JML__tmp`465 != null
+test/escTrace/trace.java:79: 	PossiblyNullDeReference assertion: _JML__tmp`489 != null
 test/escTrace/trace.java:80: 	m = 10
 			VALUE: 10	 === 10
 			VALUE: m = 10	 === 10
@@ -476,8 +476,8 @@ test/escTrace/trace.java:82: 	m = 11
 			VALUE: m = 11	 === 11
 test/escTrace/trace.java:84: 	return 0;
 			VALUE: 0	 === 0
-test/escTrace/trace.java:5: 	NullField assertion: _JML__tmp`515
-test/escTrace/trace.java:5: 	NullField assertion: _JML__tmp`516
+test/escTrace/trace.java:5: 	NullField assertion: _JML__tmp`517
+test/escTrace/trace.java:5: 	NullField assertion: _JML__tmp`518
 test/escTrace/trace.java:13: 	ensures \result != 0; 
 			VALUE: \result	 === 0
 			VALUE: 0	 === 0

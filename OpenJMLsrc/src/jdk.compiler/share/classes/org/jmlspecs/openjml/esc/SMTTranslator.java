@@ -268,6 +268,16 @@ public class SMTTranslator extends JmlTreeScanner {
     int fpBitsCount = 0;
     boolean cmodqDeclared = false;
 
+    /** Whether the rounding functions to Float32 (index 0) and Float64 (index 1) are declared in this script (see realToFP) */
+    boolean[] fpRoundDeclared = new boolean[2];
+
+    /** A float or double (type t) term 'value' and a real term 'real': 'real' is the value of 'value' if fromFP, and
+     * otherwise 'value' is 'real' rounded */
+    record GroundFP(TypeTag t, IExpr real, IExpr value, boolean fromFP) {}
+
+    /** Float and double terms with known real values, linked to the rounding functions at the end of convert */
+    List<GroundFP> groundFPs = new LinkedList<>();
+
     /** A Java integer / or % outside any quantifier: name is cdivq or cmodq, args its operands and
      * value its (direct) translation */
     record GroundDivMod(String name, List<IExpr> args, IExpr value) {}
@@ -978,6 +988,8 @@ public class SMTTranslator extends JmlTreeScanner {
         lockOrderDeclared = lockMaxDeclared = false;
         fpBitsDeclared[0] = fpBitsDeclared[1] = false;
         fpBitsCount = 0;
+        fpRoundDeclared[0] = fpRoundDeclared[1] = false;
+        groundFPs.clear();
         groundDivMods.clear();
         recursiveFunctions.clear();
         collectDefinitions(program);
@@ -1324,6 +1336,7 @@ public class SMTTranslator extends JmlTreeScanner {
         }
         addTypeRelationships(loc,smt);
         linkGroundDivMods();
+        linkGroundFPs();
         
         script.commands().addAll(startCommands);
         script.commands().addAll(commands);
@@ -3750,7 +3763,7 @@ public class SMTTranslator extends JmlTreeScanner {
                         // FIXME - error
                     }
                 } else {
-                    result = useFP ? fpToReal(result) : fpr.toReal(result); // float/double to \real or \bigint
+                    result = useFP ? fpToReal(tage, result) : fpr.toReal(result); // float/double to \real or \bigint
                     if (tree.type.tsym == REAL) {
                         // float/double to \real -- OK
                     } else if (tree.type.tsym == BIGINT) {
@@ -3950,19 +3963,74 @@ public class SMTTranslator extends JmlTreeScanner {
         if (!useBV) {
             // Via a bit-vector, which is exact since the value is in the range of its type: solvers do much better
             // with this than with rounding a symbolic real (to_fp of to_real)
-            e = intToBV(bits(from), e);
+            IExpr r = F.fcn(F.symbol("to_real"), e);
+            e = F.fcn(fpId(from == TypeTag.CHAR ? "to_fp_unsigned" : "to_fp", to), rne, intToBV(bits(from), e));
+            groundFPs.add(new GroundFP(to, r, e, false));
+            return e;
         }
         return F.fcn(fpId(from == TypeTag.CHAR ? "to_fp_unsigned" : "to_fp", to), rne, e);
     }
 
-    /** The real r rounded to float or double 'to' */
+    /** The real r rounded to float or double 'to'. z3 times out on to_fp of a symbolic real, so for z3 this is a
+     * declared function, known to be monotonic and to have the right value on the reals of groundFPs (#1345) */
     protected IExpr realToFP(TypeTag to, IExpr r) {
-        return F.fcn(fpId("to_fp", to), F.symbol("RNE"), r);
+        String prover = JmlOption.PROVER.value(context);
+        if (!quantOK || (prover != null && !prover.startsWith("z3"))) return F.fcn(fpId("to_fp", to), F.symbol("RNE"), r);
+        String fcn = fpRoundName(to);
+        int k = to == TypeTag.FLOAT ? 0 : 1;
+        if (!fpRoundDeclared[k]) {
+            fpRoundDeclared[k] = true;
+            startCommands.add(command(smt, "(declare-fun " + fcn + " (Real) " + (k == 0 ? "Float32" : "Float64") + ")"));
+            startCommands.add(command(smt, "(assert (forall ((a Real) (b Real)) (! (=> (<= a b) (fp.leq (" + fcn + " a) (" + fcn + " b))) :pattern ((" + fcn + " a) (" + fcn + " b)))))"));
+        }
+        return F.fcn(F.symbol(fcn), r);
     }
 
-    /** The real value of the float or double e; unspecified (but a real) if e is NaN or infinite */
-    protected IExpr fpToReal(IExpr e) {
-        return F.fcn(F.symbol("fp.to_real"), e);
+    /** The function that rounds a real to float or double (type t) */
+    protected String fpRoundName(TypeTag t) {
+        return t == TypeTag.FLOAT ? "|#realToFloat#|" : "|#realToDouble#|";
+    }
+
+    /** The real value of e, of float or double type t; unspecified (but a real) if e is NaN or infinite */
+    protected IExpr fpToReal(TypeTag t, IExpr e) {
+        IExpr r = F.fcn(F.symbol("fp.to_real"), e);
+        groundFPs.add(new GroundFP(t, r, e, true));
+        return r;
+    }
+
+    /** The SMT Real for the finite value v, exactly */
+    protected IExpr realConstant(double v) {
+        String s = new java.math.BigDecimal(Math.abs(v)).toPlainString();
+        if (!s.contains(".")) s += ".0";
+        return v < 0 ? F.fcn(negSym, F.decimal(s)) : F.decimal(s);
+    }
+
+    /** Asserts the values of the rounding functions used in the script (see realToFP) on the reals of groundFPs, the
+     * float and double constants, and the \real literals. Terms that mention bound variables are skipped. */
+    protected void linkGroundFPs() {
+        for (TypeTag t: new TypeTag[]{TypeTag.FLOAT, TypeTag.DOUBLE}) {
+            if (!fpRoundDeclared[t == TypeTag.FLOAT ? 0 : 1]) continue;
+            IExpr.ISymbol fcn = F.symbol(fpRoundName(t));
+            Set<Double> constants = new java.util.TreeSet<>(fpConstants);
+            constants.addAll(reals.keySet());
+            constants.add(0.0);
+            for (double v: constants) {
+                if (!Double.isFinite(v) || (v == 0 && 1/v < 0)) continue; // the real zero rounds to positive zero
+                commands.add(new C_assert(F.fcn(eqSym, F.fcn(fcn, realConstant(v)), makeFPValue(v, t))));
+            }
+            Set<String> done = new HashSet<>();
+            for (GroundFP g: groundFPs) {
+                if (g.t() != t || mentionsBound(g.real()) || !done.add(g.real().toString())) continue;
+                IExpr e = g.value(), rounded = F.fcn(fcn, g.real());
+                if (g.fromFP()) { // if e is finite; the real zero rounds to positive zero
+                    IExpr notFinite = F.fcn(orSym, F.fcn(F.symbol("fp.isNaN"), e), F.fcn(F.symbol("fp.isInfinite"), e));
+                    IExpr value = F.fcn(iteSym, F.fcn(F.symbol("fp.isZero"), e), makeFPValue(0.0, t), e);
+                    commands.add(new C_assert(F.fcn(orSym, notFinite, F.fcn(eqSym, rounded, value))));
+                } else {
+                    commands.add(new C_assert(F.fcn(eqSym, rounded, e)));
+                }
+            }
+        }
     }
 
     /** The float or double e (of type 'from') converted to the integral type 'to' as Java converts it (JLS 5.1.3):
@@ -3992,13 +4060,16 @@ public class SMTTranslator extends JmlTreeScanner {
             r = F.fcn(iteSym, F.fcn(F.symbol("fp.isNaN"), e), zero,
                     F.fcn(iteSym, F.fcn(F.symbol("fp.isInfinite"), e),
                             F.fcn(iteSym, F.fcn(F.symbol("fp.isPositive"), e), max, min),
-                            realToIntegral(isLong ? TypeTag.LONG : TypeTag.INT, fpToReal(e))));
+                            realToIntegral(isLong ? TypeTag.LONG : TypeTag.INT, fpToReal(from, e))));
             return isLong || to == TypeTag.INT ? r : narrowInt(to, r);
         }
     }
 
     /** Maps (float or double type, bit pattern) to the SMT constant for that value */
     protected Map<String,ISymbol> fpValues = new HashMap<>();
+
+    /** The values of the float and double constants in fpValues */
+    protected Set<Double> fpConstants = new HashSet<>();
 
     /** The SMT constant for the Java value n (e.g. of a literal) converted to float or double 't' */
     protected ISymbol makeFPValue(Number n, TypeTag t) {
@@ -4022,6 +4093,7 @@ public class SMTTranslator extends JmlTreeScanner {
         if (sym == null) {
             sym = F.symbol("|#" + text + "#|");
             fpValues.put(key, sym);
+            fpConstants.add(t == TypeTag.FLOAT ? (double)Float.intBitsToFloat((int)bits) : Double.longBitsToDouble(bits));
             int total = eb + sb;
             String b = String.format("%" + total + "s", Long.toBinaryString(bits)).replace(' ', '0');
             IExpr value = F.fcn(F.symbol("fp"), F.binary(b.substring(0,1)), F.binary(b.substring(1,1+eb)), F.binary(b.substring(1+eb)));

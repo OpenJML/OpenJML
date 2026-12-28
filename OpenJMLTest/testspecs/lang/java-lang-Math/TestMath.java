@@ -3,12 +3,25 @@ public class TestMath {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         exact();
-        wrong_exact();
+        wrong_exact_1();
+        wrong_exact_2();
+        wrong_exact_3();
+        wrong_exact_4();
+        wrong_exact_5();
+        wrong_exact_6();
+        wrong_exact_7();
         exactOverflow();
         floor();
-        wrong_floor();
+        wrong_floor_1();
+        wrong_floor_2();
+        wrong_floor_3();
+        wrong_floor_4();
         floorNegative();
-        wrong_floorNegative();
+        wrong_floorNegative_1();
+        wrong_floorNegative_2();
+        wrong_floorNegative_3();
+        wrong_floorNegative_4();
+        wrong_floorNegative_5();
         System.out.println("DONE");
     }
 
@@ -65,33 +78,67 @@ public class TestMath {
         }
     }
 
-    public static void wrong_exact() {
+    public static void wrong_exact_1() {
         //@ check !(Math.addExact(2, 3) == 5);
+    }
+
+    public static void wrong_exact_2() {
         //@ check !(Math.subtractExact(2L, 3L) == -1);
+    }
+
+    public static void wrong_exact_3() {
         //@ check !(Math.multiplyExact(-4L, 5) == -20);
+    }
+
+    public static void wrong_exact_4() {
         //@ check !(Math.multiplyExact(6, 7) == 42);
+    }
+
+    public static void wrong_exact_5() {
         //@ check !(Math.incrementExact(Integer.MAX_VALUE - 1) == Integer.MAX_VALUE);
+    }
+
+    public static void wrong_exact_6() {
         //@ check !(Math.negateExact(-5L) == 5);
+    }
+
+    public static void wrong_exact_7() {
         //@ check !(Math.toIntExact(-7L) == -7);
     }
 
-    public static void wrong_floor() {
+    public static void wrong_floor_1() {
         //@ check !(Math.floorDiv(7, 2) == 3);
+    }
+
+    public static void wrong_floor_2() {
         //@ check !(Math.floorMod(7, 2) == 1);
+    }
+
+    public static void wrong_floor_3() {
         //@ check !(Math.floorDiv(Long.MIN_VALUE, -1L) == Long.MIN_VALUE);
+    }
+
+    public static void wrong_floor_4() {
         //@ check !(Math.floorMod(10L, 5L) == 0);
     }
 
-    public static void wrong_floorNegative() {
+    public static void wrong_floorNegative_1() {
         //@ check !(Math.floorDiv(-7, 2) == -4);
+    }
+
+    public static void wrong_floorNegative_2() {
         //@ check !(Math.floorMod(-7, 2) == 1);
+    }
+
+    public static void wrong_floorNegative_3() {
         //@ check !(Math.floorDiv(7L, -2) == -4);
+    }
+
+    public static void wrong_floorNegative_4() {
         //@ check !(Math.floorMod(7L, -2) == -1);
+    }
+
+    public static void wrong_floorNegative_5() {
         //@ check !(Math.floorMod(-1_500_000_000L, 1_000_000_000L) == 500_000_000L);
-        try {
-            Math.floorMod(3, 0);
-            //@ unreachable;
-        } catch (ArithmeticException e) {
-        }
     }
 }

@@ -994,4 +994,10 @@ public class racfiles extends RacBase {
     public void gitbug1263_rac() {
         helpRac("test/gitbug1263_rac/TestJava.java", "test/gitbug1263_rac", "TestJava");
     }
+
+    // A specification case whose precondition is literally false at a call is skipped, with its old clauses
+    @Test
+    public void racOldFalsePrecondition() {
+        helpRac("test/racOldFalsePrecondition/TestJava.java", "test/racOldFalsePrecondition", "TestJava");
+    }
 }

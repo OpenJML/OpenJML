@@ -5,25 +5,39 @@ public class TestLocalDate {
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
         constants();
-        wrong_constants();
+        wrong_constants_1();
+        wrong_constants_2();
         construct();
-        wrong_construct();
+        wrong_construct_1();
+        wrong_construct_2();
         dayOfYear();
         wrong_dayOfYear();
         lengths();
-        wrong_lengths();
+        wrong_lengths_1();
+        wrong_lengths_2();
         withers();
-        wrong_withers();
+        wrong_withers_1();
+        wrong_withers_2();
+        wrong_withers_3();
         years();
-        wrong_years();
+        wrong_years_1();
+        wrong_years_2();
         months();
-        wrong_months();
+        wrong_months_1();
+        wrong_months_2();
+        wrong_months_3();
         days();
-        wrong_days();
+        wrong_days_1();
+        wrong_days_2();
+        wrong_days_3();
+        wrong_days_4();
         epochDays(); sameDate(LocalDate.of(2000, 1, 2), LocalDate.of(2000, 1, 2));
-        wrong_epochDays();
+        wrong_epochDays_1();
+        wrong_epochDays_2();
+        wrong_epochDays_3();
         comparison();
-        wrong_comparison();
+        wrong_comparison_1();
+        wrong_comparison_2();
         exceptions();
         System.out.println("DONE");
     }
@@ -131,14 +145,21 @@ public class TestLocalDate {
         }
     }
 
-    public static void wrong_constants() {
+    public static void wrong_constants_1() {
         //@ check !(LocalDate.EPOCH.getYear() == 1970 && LocalDate.EPOCH.getMonthValue() == 1 && LocalDate.EPOCH.toEpochDay() == 0);
+    }
+
+    public static void wrong_constants_2() {
         //@ check LocalDate.MAX.getDayOfMonth() != 31;
     }
 
-    public static void wrong_construct() {
+    public static void wrong_construct_1() {
         LocalDate a = LocalDate.of(2024, 2, 29);
         //@ check !(a.getYear() == 2024 && a.getMonthValue() == 2 && a.getDayOfMonth() == 29);
+    }
+
+    public static void wrong_construct_2() {
+        LocalDate a = LocalDate.of(2024, 2, 29);
         //@ check !(a.getMonth() == Month.FEBRUARY && a.isLeapYear());
     }
 
@@ -147,66 +168,130 @@ public class TestLocalDate {
         //@ check !(b.getMonthValue() == 12 && b.getDayOfYear() == 365);
     }
 
-    public static void wrong_lengths() {
+    public static void wrong_lengths_1() {
         LocalDate a = LocalDate.of(2023, 2, 1);
         //@ check !(a.lengthOfMonth() == 28 && a.lengthOfYear() == 365 && !a.isLeapYear());
+    }
+
+    public static void wrong_lengths_2() {
+        LocalDate a = LocalDate.of(2023, 2, 1);
         LocalDate b = LocalDate.of(2000, 4, 10);
         //@ check !(b.lengthOfMonth() == 30 && b.lengthOfYear() == 366);
     }
 
-    public static void wrong_withers() {
+    public static void wrong_withers_1() {
         LocalDate a = LocalDate.of(2024, 3, 31);
         LocalDate b = a.withMonth(4);
         //@ check !(b.getMonthValue() == 4 && b.getDayOfMonth() == 30);
+    }
+
+    public static void wrong_withers_2() {
+        LocalDate a = LocalDate.of(2024, 3, 31);
+        LocalDate b = a.withMonth(4);
         LocalDate c = LocalDate.of(2024, 2, 29).withYear(2023);
         //@ check !(c.getMonthValue() == 2 && c.getDayOfMonth() == 28);
+    }
+
+    public static void wrong_withers_3() {
+        LocalDate a = LocalDate.of(2024, 3, 31);
+        LocalDate b = a.withMonth(4);
+        LocalDate c = LocalDate.of(2024, 2, 29).withYear(2023);
         LocalDate d = a.withDayOfMonth(1);
         //@ check !(d.getYear() == 2024 && d.getMonthValue() == 3 && d.getDayOfMonth() == 1);
     }
 
-    public static void wrong_years() {
+    public static void wrong_years_1() {
         LocalDate a = LocalDate.of(2024, 2, 29);
         LocalDate b = a.plusYears(4);
         //@ check !(b.getYear() == 2028 && b.getDayOfMonth() == 29);
+    }
+
+    public static void wrong_years_2() {
+        LocalDate a = LocalDate.of(2024, 2, 29);
+        LocalDate b = a.plusYears(4);
         LocalDate c = a.minusYears(1);
         //@ check !(c.getYear() == 2023 && c.getMonthValue() == 2 && c.getDayOfMonth() == 28);
     }
 
-    public static void wrong_months() {
+    public static void wrong_months_1() {
         LocalDate a = LocalDate.of(2024, 1, 31);
         LocalDate b = a.plusMonths(1);
         //@ check !(b.getYear() == 2024 && b.getMonthValue() == 2 && b.getDayOfMonth() == 29);
+    }
+
+    public static void wrong_months_2() {
+        LocalDate a = LocalDate.of(2024, 1, 31);
+        LocalDate b = a.plusMonths(1);
         LocalDate c = a.minusMonths(13);
         //@ check !(c.getYear() == 2022 && c.getMonthValue() == 12 && c.getDayOfMonth() == 31);
+    }
+
+    public static void wrong_months_3() {
+        LocalDate a = LocalDate.of(2024, 1, 31);
+        LocalDate b = a.plusMonths(1);
+        LocalDate c = a.minusMonths(13);
         LocalDate d = a.plusMonths(11);
         //@ check !(d.getYear() == 2024 && d.getMonthValue() == 12);
     }
 
-    public static void wrong_days() {
+    public static void wrong_days_1() {
         LocalDate a = LocalDate.of(2024, 5, 10);
         LocalDate b = a.plusDays(15);
         //@ check !(b.getYear() == 2024 && b.getMonthValue() == 5 && b.getDayOfMonth() == 25);
+    }
+
+    public static void wrong_days_2() {
+        LocalDate a = LocalDate.of(2024, 5, 10);
+        LocalDate b = a.plusDays(15);
         LocalDate c = a.minusDays(9);
         //@ check !(c.getDayOfMonth() == 1 && c.getMonthValue() == 5);
+    }
+
+    public static void wrong_days_3() {
+        LocalDate a = LocalDate.of(2024, 5, 10);
+        LocalDate b = a.plusDays(15);
+        LocalDate c = a.minusDays(9);
         LocalDate d = a.plusDays(30);
         //@ check !(d.toEpochDay() == a.toEpochDay() + 30);
+    }
+
+    public static void wrong_days_4() {
+        LocalDate a = LocalDate.of(2024, 5, 10);
+        LocalDate b = a.plusDays(15);
+        LocalDate c = a.minusDays(9);
+        LocalDate d = a.plusDays(30);
         LocalDate e = a.plusWeeks(2);
         //@ check !(e.toEpochDay() == a.toEpochDay() + 14);
     }
 
-    public static void wrong_epochDays() {
+    public static void wrong_epochDays_1() {
         LocalDate a = LocalDate.ofEpochDay(0);
         //@ check a.toEpochDay() != 0;
+    }
+
+    public static void wrong_epochDays_2() {
+        LocalDate a = LocalDate.ofEpochDay(0);
         LocalDate b = LocalDate.ofEpochDay(4);
         //@ check b.getDayOfWeek() != DayOfWeek.MONDAY;
+    }
+
+    public static void wrong_epochDays_3() {
+        LocalDate a = LocalDate.ofEpochDay(0);
+        LocalDate b = LocalDate.ofEpochDay(4);
         //@ check LocalDate.EPOCH.getDayOfWeek() != DayOfWeek.THURSDAY;
     }
 
-    public static void wrong_comparison() {
+    public static void wrong_comparison_1() {
         LocalDate a = LocalDate.of(2024, 5, 10);
         LocalDate b = LocalDate.of(2024, 6, 1);
         boolean bb = a.compareTo(b) < 0 && a.isBefore(b) && !a.isAfter(b) && !a.isEqual(b);
         //@ check !bb;
+    }
+
+    public static void wrong_comparison_2() {
+        LocalDate a = LocalDate.of(2024, 5, 10);
+        LocalDate b = LocalDate.of(2024, 6, 1);
+        boolean bb = a.compareTo(b) < 0 && a.isBefore(b) && !a.isAfter(b) && !a.isEqual(b);
         bb = a.equals(LocalDate.of(2024, 5, 10)) && !a.equals(b) && !a.equals("2024-05-10");
         //@ check !bb;
     }

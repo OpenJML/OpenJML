@@ -13603,7 +13603,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						}
 						elseExpression = treeutils.makeBitOrSimp(cs, elseExpression, preId);
 						//System.out.println("PUTPRE " + preId + " " + mpsym.owner + "." + mpsym + " " + cs.hashCode() + " " + cs);
-						calleePreconditions.put(cs, preId);
+						// A case whose precondition is literally false is not translated further: its old declarations may be missing
+						calleePreconditions.put(cs, treeutils.isFalseLit(pre) ? pre : preId);
 						pre = preId;
 						combinedPrecondition = treeutils.makeOrSimp(pre.pos, combinedPrecondition, pre);
 
@@ -16831,8 +16832,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     //System.out.println("CHECK LOCAL " + v + " " + loopwrites.nestedLocals + " " + loopwrites + " " + loopwrites.storerefs + " " + loopwrites.asLocset);
                     if (loopwrites.nestedLocals.contains(v)) continue;
                     if (v.owner instanceof Symbol.MethodSymbol) {
-                        if (loopwrites.storerefs.stream().anyMatch(s->(s instanceof JCIdent id && id.sym == v))) continue;
-                        utils.error(lhs, "jml.message", "Local variable is assigned but not present in loop frame clause: " + lhsUnconverted + " not in " + loopwrites);
+                        var frame = loopFrames(loopwrites).stream().filter(fr -> !hasLocal(fr, v)).findFirst().orElse(null);
+                        if (frame == null) continue;
+                        utils.error(lhs, "jml.message", "Local variable is assigned but not present in loop frame clause: " + lhsUnconverted + " not in " + frame);
                     }
                 }
                 pushBlock();
@@ -16959,72 +16961,74 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								// FIXME - this can happen during assignable and accessible checking for a method called in a precondition
 							}
 							precondition = treeutils.makeAndSimp(precondition,  guard, precondition);
-							int depth = statementStack.size();
-                            pushBlock();
-							// Cannot use specCase.writeFrame here because it will not have the correct receiver and parameters substituted
-							// FIXME - but should not do this repeatedly for each storeref being tested
-							JCExpression lsexpr = null;
-							if (targetEnv == callerEnv) lsexpr = kind == assignableClauseKind ? specCase.writeFrame : specCase.readFrame;
-							boolean untranslatable = false;
-							if (lsexpr == null) {
-							    for (var clause : specCase.clauses) {
-							        // FIXME - account for other than just one clause
-							        if (clause.clauseKind == kind) {
-							            try {
-							                lsexpr = convertAssignableToLocsetExpression(clause,
-							                        ((JmlMethodClauseStoreRef) clause).list, (ClassSymbol) methodSym.owner,
-							                        true);
-							            } catch (JmlNotImplementedException e) {
-							                // An untranslatable frame clause stands for \everything, which allows any location (#1316)
-							                discardBlocksTo(depth);
-							                notImplementedFrame(clause, e);
-							                untranslatable = true;
-							            }
-							            break;
-							        }
-							    }
+							// The caller's own frame has all its clauses combined already. Otherwise each clause is checked in turn,
+							// just as each case is: the location must be in all of them (#1414). With no clause, lsexpr stays null.
+							JCExpression combinedFrame = targetEnv != callerEnv ? null
+									: kind == assignableClauseKind ? specCase.writeFrame : specCase.readFrame;
+							var frameClauses = new ArrayList<JmlMethodClause>();
+							if (combinedFrame == null) {
+								for (var clause : specCase.clauses) if (clause.clauseKind == kind) frameClauses.add(clause);
 							}
-							if (untranslatable) continue;
-							try {
-                                //System.out.println("CHECKING " + sr + " WITH " + currentEnv.currentReceiver + " VS " + lsexpr + " IN " + parentMethodSym.owner + ":" + parentMethodSym + " " + kind + " "  + emitAsserts);
-                                addStat(comment("CHECKING " + sr + " WITH " + currentEnv.currentReceiver + " VS " + lsexpr + " IN " + parentMethodSym.owner + ":" + parentMethodSym + " " + kind + " "  + emitAsserts));
-									JCExpression ss = treeutils.makeSubset(sr, sr, lsexpr);
-                                    //System.out.println("SS " + ss + " " + isConverted+ " " + comparingToCallee);
-									JCExpression convertedCondition = simplifySubset(ss, targetEnv, isConverted, !comparingToCallee);
-                                    //System.out.println("  CC " + ss + " :: " + convertedCondition + " " + emitAsserts);
-                                    addStat(comment("  CC " + ss + " :: " + convertedCondition + " " + emitAsserts));
-									if (!emitAsserts) {
-										convertedCondition = treeutils.makeImpliesSimp(pos, precondition, convertedCondition);
-										okCondition = treeutils.makeAndSimp(pos,  convertedCondition, okCondition);
-										popBlock(specCase);
-										//System.out.println("CONVERTED " + convertedCondition);
-										//System.out.println("OKCONDITION " + okCondition);
-									} else {
-										//convertedCondition = conditionedAssertion(convertedCondition, convertedCondition); // FIXME - verify that we need this
-										if (!treeutils.isTrueLit(convertedCondition)) {
-											convertedCondition = makeAssertionOptional(convertedCondition);
-											//System.out.println("Assertion checking [C] if " + lhsUnconverted + " is in " + lsexpr + " : " + kind + " " + convertedCondition);
-											if (emitAsserts) addStat(comment(pos, "Assertion checking [" + kind + " - C] if " + lhsUnconverted + " is in " + lsexpr, specCase.sourcefile));
-                                            //System.out.println("PRIMARY SOURCE " + primarySource);
-                                            //System.out.println("PREVC " + prevc);
-                                            //System.out.println("CURRENT " + log.currentSourceFile());
-											if (emitAsserts) addAssertZ(true, pos, primarySource, kindLabel, convertedCondition, lsexpr, specCase.sourcefile, null, frameTargetDisplay(lhsUnconverted));
-											//System.out.println("SS RES " + sst);
-											var bl = popBlock(specCase);
-											addPreIfSimp(specCase, precondition, bl);
-											//System.out.println("TEST " + precondition + " " + bl);
-                                        } else {
-                                            var bl = popBlock(specCase);
-                                            //System.out.println("BLOCK-D " + precondition + " " + bl);
-                                            // There might be some well-definedness checks, so we still include the block
-                                            addPreIfSimp(specCase, precondition, bl);
-                                            addStat(comment(pos, "Assertion checking [D] if " + lhsUnconverted + " is in " + lsexpr + " <<< always true", specCase.sourcefile));                                            
-                                        }
+							if (frameClauses.isEmpty()) frameClauses.add(null);
+							for (JmlMethodClause clause : frameClauses) {
+								int depth = statementStack.size();
+								pushBlock();
+								// Cannot use specCase.writeFrame here because it will not have the correct receiver and parameters substituted
+								// FIXME - but should not do this repeatedly for each storeref being tested
+								JCExpression lsexpr = combinedFrame;
+								if (clause != null) {
+									try {
+										lsexpr = convertAssignableToLocsetExpression(clause,
+												((JmlMethodClauseStoreRef) clause).list, (ClassSymbol) methodSym.owner,
+												true);
+									} catch (JmlNotImplementedException e) {
+										// An untranslatable frame clause stands for \everything, which allows any location (#1316)
+										discardBlocksTo(depth);
+										notImplementedFrame(clause, e);
+										continue;
 									}
-									//System.out.println("DONE CHECKING " );
-							} catch (Exception e) {
-							    Utils.debugOut().println("UNEXPECTED EXCEPTION");
-							    Utils.conditionalPrintStack(e);
+								}
+								try {
+	                                //System.out.println("CHECKING " + sr + " WITH " + currentEnv.currentReceiver + " VS " + lsexpr + " IN " + parentMethodSym.owner + ":" + parentMethodSym + " " + kind + " "  + emitAsserts);
+	                                addStat(comment("CHECKING " + sr + " WITH " + currentEnv.currentReceiver + " VS " + lsexpr + " IN " + parentMethodSym.owner + ":" + parentMethodSym + " " + kind + " "  + emitAsserts));
+										JCExpression ss = treeutils.makeSubset(sr, sr, lsexpr);
+	                                    //System.out.println("SS " + ss + " " + isConverted+ " " + comparingToCallee);
+										JCExpression convertedCondition = simplifySubset(ss, targetEnv, isConverted, !comparingToCallee);
+	                                    //System.out.println("  CC " + ss + " :: " + convertedCondition + " " + emitAsserts);
+	                                    addStat(comment("  CC " + ss + " :: " + convertedCondition + " " + emitAsserts));
+										if (!emitAsserts) {
+											convertedCondition = treeutils.makeImpliesSimp(pos, precondition, convertedCondition);
+											okCondition = treeutils.makeAndSimp(pos,  convertedCondition, okCondition);
+											popBlock(specCase);
+											//System.out.println("CONVERTED " + convertedCondition);
+											//System.out.println("OKCONDITION " + okCondition);
+										} else {
+											//convertedCondition = conditionedAssertion(convertedCondition, convertedCondition); // FIXME - verify that we need this
+											if (!treeutils.isTrueLit(convertedCondition)) {
+												convertedCondition = makeAssertionOptional(convertedCondition);
+												//System.out.println("Assertion checking [C] if " + lhsUnconverted + " is in " + lsexpr + " : " + kind + " " + convertedCondition);
+												if (emitAsserts) addStat(comment(pos, "Assertion checking [" + kind + " - C] if " + lhsUnconverted + " is in " + lsexpr, specCase.sourcefile));
+	                                            //System.out.println("PRIMARY SOURCE " + primarySource);
+	                                            //System.out.println("PREVC " + prevc);
+	                                            //System.out.println("CURRENT " + log.currentSourceFile());
+												if (emitAsserts) addAssertZ(true, pos, primarySource, kindLabel, convertedCondition, lsexpr, specCase.sourcefile, null, frameTargetDisplay(lhsUnconverted));
+												//System.out.println("SS RES " + sst);
+												var bl = popBlock(specCase);
+												addPreIfSimp(specCase, precondition, bl);
+												//System.out.println("TEST " + precondition + " " + bl);
+	                                        } else {
+	                                            var bl = popBlock(specCase);
+	                                            //System.out.println("BLOCK-D " + precondition + " " + bl);
+	                                            // There might be some well-definedness checks, so we still include the block
+	                                            addPreIfSimp(specCase, precondition, bl);
+	                                            addStat(comment(pos, "Assertion checking [D] if " + lhsUnconverted + " is in " + lsexpr + " <<< always true", specCase.sourcefile));                                            
+	                                        }
+										}
+										//System.out.println("DONE CHECKING " );
+								} catch (Exception e) {
+								    Utils.debugOut().println("UNEXPECTED EXCEPTION");
+								    Utils.conditionalPrintStack(e);
+								}
 							}
 						}
 					} finally {
@@ -22481,10 +22485,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					for (JCExpression stref : loopmod.storerefs) {
 						newlist.add(spec.translated ? copy(stref) : convertLHS2(copy(stref)));
 					}
-					foundLoopMod.storerefs = loopmod.storerefs;
-					foundLoopMod.pos = loopmod.pos;
-					loopSource = loopmod.source();
-					useDefaultModifies = false;
+					if (useDefaultModifies) {
+						foundLoopMod.storerefs = loopmod.storerefs;
+						foundLoopMod.pos = loopmod.pos;
+						loopSource = loopmod.source();
+						useDefaultModifies = false;
+					} else {
+						// The body is checked against the intersection of the clauses; the havoc is of their union (#1414)
+						foundLoopMod.otherFrames = foundLoopMod.otherFrames.append(
+						        M.at(loopmod.pos).JmlStatementLoopModifies(loopmod.clauseType, loopmod.storerefs));
+					}
 				}
 			}
 		}
@@ -22492,7 +22502,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		    // This adds the \count internal variable
 			JCIdent id = treeutils.makeIdent(pos.getPreferredPosition(), indexStack.get(0).name, indexStack.get(0).sym);
 			newlist.add(convertNoSplit(id));
-			foundLoopMod.storerefs = foundLoopMod.storerefs.append(id);
+			for (var frame: loopFrames(foundLoopMod)) frame.storerefs = frame.storerefs.append(id);
 		}
         // synthesize a modifies list - it includes anything detected as assigned in the
         // steps and body and condition and initialization 
@@ -22551,17 +22561,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 for (JCTree t : initlist) {
                     x: if (t instanceof JmlVariableDecl tt) {
                         JCIdent idd = tt.ident;
-                        for (var sr: foundLoopMod.storerefs) {
-                            if (sr instanceof JCIdent idt && idt.sym == idd.sym) {
-                                // The initialization variable is already in the loop frame
-                                break x;
-                            }
-                        }
+                        var framesWithout = loopFrames(foundLoopMod).stream().filter(frame -> !hasLocal(frame, idd.sym)).toList();
+                        if (framesWithout.isEmpty()) break x; // The initialization variable is already in the loop frame
                         for (var target: targets) {
                             if (target instanceof JCIdent idt && idt.sym == idd.sym) {
                                 // The initialization variable is indeed an assignment target in the loop baody
                                 newlist.add(convertNoSplit(idd));
-                                foundLoopMod.storerefs = foundLoopMod.storerefs.append(idd);
+                                for (var frame: framesWithout) frame.storerefs = frame.storerefs.append(idd);
                                 anyAdded = true;
                                 break x;
                             }
@@ -23002,10 +23008,23 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         }
         var o = frameStack.peek();
         if (o instanceof JmlStatementLoopModifies fm) {
-            var ls = convertAssignableToLocsetExpression(fm, fm.storerefs, enclosingClass, true);
-            fm.asLocset = ls;
+            var locsets = new ListBuffer<JCExpression>();
+            for (var frame: loopFrames(fm)) {
+                locsets.add(convertAssignableToLocsetExpression(frame, frame.storerefs, enclosingClass, true));
+            }
+            fm.asLocset = fm.otherFrames.isEmpty() ? locsets.first() : treeutils.makeLocsetIntersection(fm, locsets.toList());
         }
         translatingFrame = false;
+    }
+
+    /** The frames whose intersection is the combined frame of a loop: its own and its otherFrames (#1414) */
+    private List<JmlStatementLoopModifies> loopFrames(JmlStatementLoopModifies loopFrame) {
+        return loopFrame.otherFrames.prepend(loopFrame);
+    }
+
+    /** Whether the local variable v is listed in the loop frame clause */
+    private boolean hasLocal(JmlStatementLoopModifies frame, Symbol v) {
+        return frame.storerefs.stream().anyMatch(s -> s instanceof JCIdent id && id.sym == v);
     }
     
     public void debugLM(String title, List<JmlStatementLoop> loopSpecs) {
@@ -29331,6 +29350,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			for (JCExpression ee : mi.args) {
 				var eee = a.apply(ee);
 				e = treeutils.makeOrSimp(pos.getPreferredPosition(), e, eee);
+			}
+			return e;
+		} else if (srexpr instanceof JmlMethodInvocation mi && mi.kind == LocsetExtensions.intersectionKind) {
+			// In an intersection if in each of its operands (#1414)
+			JCExpression e = treeutils.makeBooleanLiteral(pos, true);
+			for (JCExpression ee : mi.args) {
+				e = treeutils.makeAndSimp(pos.getPreferredPosition(), e, a.apply(ee));
 			}
 			return e;
 		} else if (srexpr instanceof JmlMethodInvocation mi && mi.kind == oldKind) {

@@ -8,41 +8,55 @@ Completed proof of TestArrayIndexOutOfBoundsException.construct_int() with prove
 Starting proof of TestArrayIndexOutOfBoundsException.construct_String() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestArrayIndexOutOfBoundsException.construct_String() with prover !!!! - no warnings
-Starting proof of TestArrayIndexOutOfBoundsException.wrong_construct_noargs() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+Starting proof of TestArrayIndexOutOfBoundsException.wrong_construct_noargs_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_1
+        //@ check msg4 != null;
+            ^
+Completed proof of TestArrayIndexOutOfBoundsException.wrong_construct_noargs_1() with prover !!!! - with warnings
+Starting proof of TestArrayIndexOutOfBoundsException.wrong_construct_noargs_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_2
         //@ check e0.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
-        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 != null;
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs
+Completed proof of TestArrayIndexOutOfBoundsException.wrong_construct_noargs_2() with prover !!!! - with warnings
+Starting proof of TestArrayIndexOutOfBoundsException.wrong_construct_noargs_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_3
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-Completed proof of TestArrayIndexOutOfBoundsException.wrong_construct_noargs() with prover !!!! - with warnings
-Starting proof of TestArrayIndexOutOfBoundsException.wrong_construct_int() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
+Completed proof of TestArrayIndexOutOfBoundsException.wrong_construct_noargs_3() with prover !!!! - with warnings
+Starting proof of TestArrayIndexOutOfBoundsException.wrong_construct_int_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int_1
         //@ check e0.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int
+Completed proof of TestArrayIndexOutOfBoundsException.wrong_construct_int_1() with prover !!!! - with warnings
+Starting proof of TestArrayIndexOutOfBoundsException.wrong_construct_int_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_int_2
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-Completed proof of TestArrayIndexOutOfBoundsException.wrong_construct_int() with prover !!!! - with warnings
-Starting proof of TestArrayIndexOutOfBoundsException.wrong_construct_String() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestArrayIndexOutOfBoundsException.wrong_construct_int_2() with prover !!!! - with warnings
+Starting proof of TestArrayIndexOutOfBoundsException.wrong_construct_String_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_1
+        //@ check !msg5.equals("m");
+            ^
+Completed proof of TestArrayIndexOutOfBoundsException.wrong_construct_String_1() with prover !!!! - with warnings
+Starting proof of TestArrayIndexOutOfBoundsException.wrong_construct_String_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_2
         //@ check e0.getCause() != null;
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg5 = e0.getMessage(); //@ check !msg5.equals("m");
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestArrayIndexOutOfBoundsException.wrong_construct_String_2() with prover !!!! - with warnings
+Starting proof of TestArrayIndexOutOfBoundsException.wrong_construct_String_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_3
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
-        /*@ nullable */ String msg6 = e1.getMessage(); //@ check msg6 != null;
-                                                           ^
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String
+Completed proof of TestArrayIndexOutOfBoundsException.wrong_construct_String_3() with prover !!!! - with warnings
+Starting proof of TestArrayIndexOutOfBoundsException.wrong_construct_String_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_4
+        //@ check msg6 != null;
+            ^
+Completed proof of TestArrayIndexOutOfBoundsException.wrong_construct_String_4() with prover !!!! - with warnings
+Starting proof of TestArrayIndexOutOfBoundsException.wrong_construct_String_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:121: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_5
         //@ check e1.getCause() != null;
             ^
-Completed proof of TestArrayIndexOutOfBoundsException.wrong_construct_String() with prover !!!! - with warnings
+Completed proof of TestArrayIndexOutOfBoundsException.wrong_construct_String_5() with prover !!!! - with warnings
 Completed proving methods in TestArrayIndexOutOfBoundsException
 10 verification failures

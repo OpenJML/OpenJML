@@ -1,62 +1,62 @@
 OUT:
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:76: verify: JML assertion is false
-        /*@ nullable */ String msg9 = e0.getMessage(); //@ check msg9 != null;
-                                                           ^
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:77: verify: JML assertion is false
-        //@ check e0.getCause() != null;
-            ^
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:80: verify: JML assertion is false
-        //@ check !(!thrown & e0.getCause() == c2);
-            ^
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:88: verify: JML assertion is false
-        /*@ nullable */ String msg10 = e0.getMessage(); //@ check !msg10.equals("m");
-                                                            ^
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:89: verify: JML assertion is false
-        //@ check e0.getCause() != c;
-            ^
 testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:92: verify: JML assertion is false
-        //@ check !(thrown & e0.getCause() == c);
-            ^
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:94: verify: JML assertion is false
-        /*@ nullable */ String msg11 = e1.getMessage(); //@ check msg11 != null;
-                                                            ^
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:95: verify: JML assertion is false
-        //@ check e1.getCause() != c;
+        //@ check msg9 != null;
             ^
 testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:97: verify: JML assertion is false
-        /*@ nullable */ String msg12 = e2.getMessage(); //@ check !msg12.equals("m");
-                                                            ^
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:98: verify: JML assertion is false
-        //@ check e2.getCause() != null;
-            ^
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:105: verify: JML assertion is false
-        /*@ nullable */ String msg13 = e0.getMessage(); //@ check msg13 == null;
-                                                            ^
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:106: verify: JML assertion is false
-        //@ check e0.getCause() != c;
-            ^
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:109: verify: JML assertion is false
-        //@ check !(thrown & e0.getCause() == c);
-            ^
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:111: verify: JML assertion is false
-        /*@ nullable */ String msg14 = e1.getMessage(); //@ check msg14 != null;
-                                                            ^
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:112: verify: JML assertion is false
-        //@ check e1.getCause() != null;
-            ^
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:118: verify: JML assertion is false
-        /*@ nullable */ String msg15 = e0.getMessage(); //@ check !msg15.equals("m");
-                                                            ^
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:119: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:122: verify: JML assertion is false
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:105: verify: JML assertion is false
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:124: verify: JML assertion is false
-        /*@ nullable */ String msg16 = e1.getMessage(); //@ check msg16 != null;
-                                                            ^
-testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:125: verify: JML assertion is false
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:112: verify: JML assertion is false
+        //@ check !msg10.equals("m");
+            ^
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:118: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:127: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:138: verify: JML assertion is false
+        //@ check msg11 != null;
+            ^
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:148: verify: JML assertion is false
+        //@ check e1.getCause() != c;
+            ^
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:159: verify: JML assertion is false
+        //@ check !msg12.equals("m");
+            ^
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:169: verify: JML assertion is false
+        //@ check e2.getCause() != null;
+            ^
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:176: verify: JML assertion is false
+        //@ check msg13 == null;
+            ^
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:182: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:191: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:202: verify: JML assertion is false
+        //@ check msg14 != null;
+            ^
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:212: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:218: verify: JML assertion is false
+        //@ check !msg15.equals("m");
+            ^
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:223: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:231: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:241: verify: JML assertion is false
+        //@ check msg16 != null;
+            ^
+testspecs/util/java-util-NoSuchElementException/TestNoSuchElementException.java:250: verify: JML assertion is false
         //@ check e1.getCause() != null;
             ^
 DONE

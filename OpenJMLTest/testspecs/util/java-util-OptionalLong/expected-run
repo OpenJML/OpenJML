@@ -1,50 +1,50 @@
 OUT:
-testspecs/util/java-util-OptionalLong/TestOptionalLong.java:70: verify: JML assertion is false
+testspecs/util/java-util-OptionalLong/TestOptionalLong.java:82: verify: JML assertion is false
         //@ check !o.isPresent();
             ^
-testspecs/util/java-util-OptionalLong/TestOptionalLong.java:71: verify: JML assertion is false
+testspecs/util/java-util-OptionalLong/TestOptionalLong.java:87: verify: JML assertion is false
         //@ check o.isEmpty();
             ^
-testspecs/util/java-util-OptionalLong/TestOptionalLong.java:73: verify: JML assertion is false
+testspecs/util/java-util-OptionalLong/TestOptionalLong.java:93: verify: JML assertion is false
         //@ check v != 42L;
             ^
-testspecs/util/java-util-OptionalLong/TestOptionalLong.java:74: verify: JML assertion is false
+testspecs/util/java-util-OptionalLong/TestOptionalLong.java:99: verify: JML assertion is false
         //@ check o.orElse(7L) != 42L;
             ^
-testspecs/util/java-util-OptionalLong/TestOptionalLong.java:75: verify: JML assertion is false
+testspecs/util/java-util-OptionalLong/TestOptionalLong.java:105: verify: JML assertion is false
         //@ check o.orElseThrow() != 42L;
             ^
-testspecs/util/java-util-OptionalLong/TestOptionalLong.java:80: verify: JML assertion is false
+testspecs/util/java-util-OptionalLong/TestOptionalLong.java:110: verify: JML assertion is false
         //@ check o.isPresent();
             ^
-testspecs/util/java-util-OptionalLong/TestOptionalLong.java:81: verify: JML assertion is false
+testspecs/util/java-util-OptionalLong/TestOptionalLong.java:115: verify: JML assertion is false
         //@ check !o.isEmpty();
             ^
-testspecs/util/java-util-OptionalLong/TestOptionalLong.java:82: verify: JML assertion is false
+testspecs/util/java-util-OptionalLong/TestOptionalLong.java:120: verify: JML assertion is false
         //@ check o.orElse(7L) != 7L;
             ^
-testspecs/util/java-util-OptionalLong/TestOptionalLong.java:84: verify: JML assertion is false
+testspecs/util/java-util-OptionalLong/TestOptionalLong.java:126: verify: JML assertion is false
         //@ check h != 0;
             ^
-testspecs/util/java-util-OptionalLong/TestOptionalLong.java:93: verify: JML assertion is false
+testspecs/util/java-util-OptionalLong/TestOptionalLong.java:135: verify: JML assertion is false
         //@ check !ab;
             ^
-testspecs/util/java-util-OptionalLong/TestOptionalLong.java:95: verify: JML assertion is false
+testspecs/util/java-util-OptionalLong/TestOptionalLong.java:145: verify: JML assertion is false
         //@ check ac;
             ^
-testspecs/util/java-util-OptionalLong/TestOptionalLong.java:97: verify: JML assertion is false
+testspecs/util/java-util-OptionalLong/TestOptionalLong.java:156: verify: JML assertion is false
         //@ check ae;
             ^
-testspecs/util/java-util-OptionalLong/TestOptionalLong.java:99: verify: JML assertion is false
+testspecs/util/java-util-OptionalLong/TestOptionalLong.java:168: verify: JML assertion is false
         //@ check as;
             ^
-testspecs/util/java-util-OptionalLong/TestOptionalLong.java:114: verify: JML assertion is false
+testspecs/util/java-util-OptionalLong/TestOptionalLong.java:183: verify: JML assertion is false
         //@ check h != 42;
             ^
-testspecs/util/java-util-OptionalLong/TestOptionalLong.java:116: verify: JML assertion is false
+testspecs/util/java-util-OptionalLong/TestOptionalLong.java:189: verify: JML assertion is false
         //@ check hh != 1;
             ^
-testspecs/util/java-util-OptionalLong/TestOptionalLong.java:118: verify: JML assertion is false
+testspecs/util/java-util-OptionalLong/TestOptionalLong.java:196: verify: JML assertion is false
         //@ check hn != 0;
             ^
 DONE

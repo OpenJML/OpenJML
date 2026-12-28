@@ -406,6 +406,13 @@ public class escsf3 extends SFBugsBase {
         expectedExit = 6;
         helpEscSimple();
     }
+
+    /** getMessage() and getLocalizedMessage() may have different results (#1392) */
+    @Test
+    public void gitbug1392d() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
     
     @Test
     public void rise4fun() {
