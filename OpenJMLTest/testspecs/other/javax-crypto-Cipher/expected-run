@@ -1,0 +1,49 @@
+OUT:
+testspecs/other/javax-crypto-Cipher/TestCipher.java:56: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-Cipher/TestCipher.java:66: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-Cipher/TestCipher.java:78: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-Cipher/TestCipher.java:184: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-Cipher/TestCipher.java:199: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-Cipher/TestCipher.java:209: verify: JML assertion is false
+        //@ check r != null;
+            ^
+testspecs/other/javax-crypto-Cipher/TestCipher.java:224: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-Cipher/TestCipher.java:240: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-Cipher/TestCipher.java:256: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-Cipher/TestCipher.java:271: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-Cipher/TestCipher.java:286: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-Cipher/TestCipher.java:296: verify: JML assertion is false
+        //@ check r.length == b.length;
+            ^
+testspecs/other/javax-crypto-Cipher/TestCipher.java:312: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-Cipher/TestCipher.java:327: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-Cipher/TestCipher.java:342: verify: JML assertion is false
+        //@ check !threw;
+            ^
+DONE
+
+ERR:

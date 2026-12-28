@@ -1,0 +1,150 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.parameters() with prover !!!!
+test/gitbug1433/TestJava.java:14: verify: The prover cannot establish an assertion (Assert) in method parameters
+    assert !threw;
+    ^
+Completed proof of TestJava.parameters() with prover !!!! - with warnings
+Starting proof of TestJava.generator() with prover !!!!
+test/gitbug1433/TestJava.java:19: verify: The prover cannot establish an assertion (Assert) in method generator
+    assert !threw;
+    ^
+Completed proof of TestJava.generator() with prover !!!! - with warnings
+Starting proof of TestJava.generatorInit(java.security.AlgorithmParameterGenerator) with prover !!!!
+test/gitbug1433/TestJava.java:24: verify: The prover cannot establish an assertion (Assert) in method generatorInit
+    assert !threw;
+    ^
+Completed proof of TestJava.generatorInit(java.security.AlgorithmParameterGenerator) with prover !!!! - with warnings
+Starting proof of TestJava.cipher() with prover !!!!
+test/gitbug1433/TestJava.java:29: verify: The prover cannot establish an assertion (Assert) in method cipher
+    assert !threw;
+    ^
+Completed proof of TestJava.cipher() with prover !!!! - with warnings
+Starting proof of TestJava.cipherProvider() with prover !!!!
+test/gitbug1433/TestJava.java:34: verify: The prover cannot establish an assertion (Assert) in method cipherProvider
+    assert !threw;
+    ^
+Completed proof of TestJava.cipherProvider() with prover !!!! - with warnings
+Starting proof of TestJava.cipherInitParameters(javax.crypto.Cipher,java.security.Key,java.security.spec.AlgorithmParameterSpec) with prover !!!!
+test/gitbug1433/TestJava.java:39: verify: The prover cannot establish an assertion (Assert) in method cipherInitParameters
+    assert !threw;
+    ^
+Completed proof of TestJava.cipherInitParameters(javax.crypto.Cipher,java.security.Key,java.security.spec.AlgorithmParameterSpec) with prover !!!! - with warnings
+Starting proof of TestJava.cipherInitMode(javax.crypto.Cipher,java.security.Key) with prover !!!!
+test/gitbug1433/TestJava.java:44: verify: The prover cannot establish an assertion (Assert) in method cipherInitMode
+    assert !threw;
+    ^
+Completed proof of TestJava.cipherInitMode(javax.crypto.Cipher,java.security.Key) with prover !!!! - with warnings
+Starting proof of TestJava.doFinal(javax.crypto.Cipher,byte[]) with prover !!!!
+test/gitbug1433/TestJava.java:49: verify: The prover cannot establish an assertion (Assert) in method doFinal
+    assert !threw;
+    ^
+Completed proof of TestJava.doFinal(javax.crypto.Cipher,byte[]) with prover !!!! - with warnings
+Starting proof of TestJava.doFinalLength(javax.crypto.Cipher,byte[]) with prover !!!!
+test/gitbug1433/TestJava.java:53: verify: The prover cannot establish an assertion (Assert) in method doFinalLength
+    assert r.length == b.length;
+    ^
+Completed proof of TestJava.doFinalLength(javax.crypto.Cipher,byte[]) with prover !!!! - with warnings
+Starting proof of TestJava.doFinalOutput(javax.crypto.Cipher,byte[],byte[]) with prover !!!!
+test/gitbug1433/TestJava.java:58: verify: The prover cannot establish an assertion (Assert) in method doFinalOutput
+    assert !threw;
+    ^
+Completed proof of TestJava.doFinalOutput(javax.crypto.Cipher,byte[],byte[]) with prover !!!! - with warnings
+Starting proof of TestJava.updateAAD(javax.crypto.Cipher,byte[]) with prover !!!!
+test/gitbug1433/TestJava.java:63: verify: The prover cannot establish an assertion (Assert) in method updateAAD
+    assert !threw;
+    ^
+Completed proof of TestJava.updateAAD(javax.crypto.Cipher,byte[]) with prover !!!! - with warnings
+Starting proof of TestJava.updateEmpty(javax.crypto.Cipher) with prover !!!!
+test/gitbug1433/TestJava.java:69: verify: The prover cannot establish an assertion (Assert) in method updateEmpty
+    assert false;
+    ^
+Completed proof of TestJava.updateEmpty(javax.crypto.Cipher) with prover !!!! - with warnings
+Starting proof of TestJava.updateRange3(javax.crypto.Cipher,byte[]) with prover !!!!
+test/gitbug1433/TestJava.java:74: verify: The prover cannot establish an assertion (Assert) in method updateRange3
+    assert false;
+    ^
+Completed proof of TestJava.updateRange3(javax.crypto.Cipher,byte[]) with prover !!!! - with warnings
+Starting proof of TestJava.updateRange4(javax.crypto.Cipher,byte[],byte[]) with prover !!!!
+test/gitbug1433/TestJava.java:79: verify: The prover cannot establish an assertion (Assert) in method updateRange4
+    assert false;
+    ^
+Completed proof of TestJava.updateRange4(javax.crypto.Cipher,byte[],byte[]) with prover !!!! - with warnings
+Starting proof of TestJava.updateRange5(javax.crypto.Cipher,byte[],byte[]) with prover !!!!
+test/gitbug1433/TestJava.java:84: verify: The prover cannot establish an assertion (Assert) in method updateRange5
+    assert false;
+    ^
+Completed proof of TestJava.updateRange5(javax.crypto.Cipher,byte[],byte[]) with prover !!!! - with warnings
+Starting proof of TestJava.updateRangeInitialized(javax.crypto.Cipher,byte[]) with prover !!!!
+test/gitbug1433/TestJava.java:90: verify: The prover cannot establish an assertion (Assert) in method updateRangeInitialized
+    assert !threw;
+    ^
+Completed proof of TestJava.updateRangeInitialized(javax.crypto.Cipher,byte[]) with prover !!!! - with warnings
+Starting proof of TestJava.validUninitialized(byte[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.validUninitialized(byte[]) with prover !!!! - no warnings
+Starting proof of TestJava.validMode(javax.crypto.Cipher,java.security.Key) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.validMode(javax.crypto.Cipher,java.security.Key) with prover !!!! - no warnings
+Starting proof of TestJava.generatePublic(java.security.KeyFactory,java.security.spec.KeySpec) with prover !!!!
+test/gitbug1433/TestJava.java:106: verify: The prover cannot establish an assertion (Assert) in method generatePublic
+    assert !threw;
+    ^
+Completed proof of TestJava.generatePublic(java.security.KeyFactory,java.security.spec.KeySpec) with prover !!!! - with warnings
+Starting proof of TestJava.keyFactoryDH() with prover !!!!
+test/gitbug1433/TestJava.java:110: verify: The prover cannot establish an assertion (Assert) in method keyFactoryDH
+    assert f instanceof javax.crypto.interfaces.DHPublicKey;
+    ^
+Completed proof of TestJava.keyFactoryDH() with prover !!!! - with warnings
+Starting proof of TestJava.agreementInit(javax.crypto.KeyAgreement,java.security.Key) with prover !!!!
+test/gitbug1433/TestJava.java:115: verify: The prover cannot establish an assertion (Assert) in method agreementInit
+    assert !threw;
+    ^
+Completed proof of TestJava.agreementInit(javax.crypto.KeyAgreement,java.security.Key) with prover !!!! - with warnings
+Starting proof of TestJava.doPhase(javax.crypto.KeyAgreement,java.security.Key) with prover !!!!
+test/gitbug1433/TestJava.java:120: verify: The prover cannot establish an assertion (Assert) in method doPhase
+    assert !threw;
+    ^
+Completed proof of TestJava.doPhase(javax.crypto.KeyAgreement,java.security.Key) with prover !!!! - with warnings
+Starting proof of TestJava.doPhaseNull(javax.crypto.KeyAgreement,java.security.Key) with prover !!!!
+test/gitbug1433/TestJava.java:124: verify: The prover cannot establish an assertion (Assert) in method doPhaseNull
+    assert r != null;
+    ^
+Completed proof of TestJava.doPhaseNull(javax.crypto.KeyAgreement,java.security.Key) with prover !!!! - with warnings
+Starting proof of TestJava.generateSecret(javax.crypto.KeyAgreement) with prover !!!!
+test/gitbug1433/TestJava.java:129: verify: The prover cannot establish an assertion (Assert) in method generateSecret
+    assert !threw;
+    ^
+Completed proof of TestJava.generateSecret(javax.crypto.KeyAgreement) with prover !!!! - with warnings
+Starting proof of TestJava.macProvider() with prover !!!!
+test/gitbug1433/TestJava.java:134: verify: The prover cannot establish an assertion (Assert) in method macProvider
+    assert !threw;
+    ^
+Completed proof of TestJava.macProvider() with prover !!!! - with warnings
+Starting proof of TestJava.macInit(javax.crypto.Mac,java.security.Key) with prover !!!!
+test/gitbug1433/TestJava.java:139: verify: The prover cannot establish an assertion (Assert) in method macInit
+    assert !threw;
+    ^
+Completed proof of TestJava.macInit(javax.crypto.Mac,java.security.Key) with prover !!!! - with warnings
+Starting proof of TestJava.macInitParameters(javax.crypto.Mac,java.security.Key,java.security.spec.AlgorithmParameterSpec) with prover !!!!
+test/gitbug1433/TestJava.java:144: verify: The prover cannot establish an assertion (Assert) in method macInitParameters
+    assert !threw;
+    ^
+Completed proof of TestJava.macInitParameters(javax.crypto.Mac,java.security.Key,java.security.spec.AlgorithmParameterSpec) with prover !!!! - with warnings
+Starting proof of TestJava.await(java.util.concurrent.CountDownLatch) with prover !!!!
+test/gitbug1433/TestJava.java:149: verify: The prover cannot establish an assertion (Assert) in method await
+    assert !threw;
+    ^
+Completed proof of TestJava.await(java.util.concurrent.CountDownLatch) with prover !!!! - with warnings
+Starting proof of TestJava.configureBlocking(java.nio.channels.SocketChannel) with prover !!!!
+test/gitbug1433/TestJava.java:154: verify: The prover cannot establish an assertion (Assert) in method configureBlocking
+    assert !threw;
+    ^
+Completed proof of TestJava.configureBlocking(java.nio.channels.SocketChannel) with prover !!!! - with warnings
+Completed proving methods in TestJava
+27 verification failures

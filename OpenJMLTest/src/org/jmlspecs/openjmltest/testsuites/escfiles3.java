@@ -1255,4 +1255,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1358() {
         helpEscSimple();
     }
+
+    // Library specs, mostly of security classes, that omitted exceptions or null results, or were contradictory (#1433)
+    @Test
+    public void gitbug1433() {
+        helpEscSimple();
+    }
 }

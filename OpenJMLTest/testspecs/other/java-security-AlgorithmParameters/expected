@@ -1,0 +1,21 @@
+Proving methods in TestAlgorithmParameters
+Starting proof of TestAlgorithmParameters.instance() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParameters.instance() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameters.wrong_getInstance() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstance
+        //@ check !threw;
+            ^
+Completed proof of TestAlgorithmParameters.wrong_getInstance() with prover !!!! - with warnings
+Starting proof of TestAlgorithmParameters.wrong_getInstanceProviderName() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceProviderName
+        //@ check !threw;
+            ^
+Completed proof of TestAlgorithmParameters.wrong_getInstanceProviderName() with prover !!!! - with warnings
+Starting proof of TestAlgorithmParameters.wrong_getInstanceProvider() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceProvider
+        //@ check !threw;
+            ^
+Completed proof of TestAlgorithmParameters.wrong_getInstanceProvider() with prover !!!! - with warnings
+Completed proving methods in TestAlgorithmParameters
+3 verification failures
