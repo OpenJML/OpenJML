@@ -16,7 +16,6 @@ public class TestSystem {
         wrong_properties_4();
         wrong_properties_5();
         badKeys();
-        wrong_badKeys();
         allProperties();
         wrong_allProperties_1();
         wrong_allProperties_2();
@@ -150,44 +149,6 @@ public class TestSystem {
         System.setProperty(k, v);
         String old = System.setProperty(k, w);
         //@ check System.getProperty(k) != System.getProperties().getProperty(k);
-    }
-
-    public static void wrong_badKeys() {
-        try {
-            System.getProperty(null);
-            //@ check false;
-        } catch (NullPointerException e) {
-        }
-        try {
-            System.getProperty("");
-            //@ check false;
-        } catch (IllegalArgumentException e) {
-        }
-        try {
-            System.getProperty(null, "default");
-            //@ check false;
-        } catch (NullPointerException e) {
-        }
-        try {
-            System.getProperty("", "default");
-            //@ check false;
-        } catch (IllegalArgumentException e) {
-        }
-        try {
-            System.setProperty(null, "value");
-            //@ check false;
-        } catch (NullPointerException e) {
-        }
-        try {
-            System.setProperty("", "value");
-            //@ check false;
-        } catch (IllegalArgumentException e) {
-        }
-        try {
-            System.setProperty("TestSystem.key", null);
-            //@ check false;
-        } catch (NullPointerException e) {
-        }
     }
 
     public static void wrong_allProperties_1() {

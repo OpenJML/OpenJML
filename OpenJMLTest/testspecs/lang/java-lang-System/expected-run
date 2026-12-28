@@ -1,35 +1,35 @@
 OUT:
-testspecs/lang/java-lang-System/TestSystem.java:101: verify: JML assertion is false
+testspecs/lang/java-lang-System/TestSystem.java:100: verify: JML assertion is false
         //@ check s == null;
             ^
-testspecs/lang/java-lang-System/TestSystem.java:106: verify: JML assertion is false
+testspecs/lang/java-lang-System/TestSystem.java:105: verify: JML assertion is false
         //@ check s != System.lineSeparator();
             ^
-testspecs/lang/java-lang-System/TestSystem.java:111: verify: JML assertion is false
+testspecs/lang/java-lang-System/TestSystem.java:110: verify: JML assertion is false
         //@ check !(System.out != null && System.err != null && System.in != null);
             ^
-testspecs/lang/java-lang-System/TestSystem.java:118: verify: JML assertion is false
+testspecs/lang/java-lang-System/TestSystem.java:117: verify: JML assertion is false
         //@ check System.getProperty(k) != v;
             ^
-testspecs/lang/java-lang-System/TestSystem.java:125: verify: JML assertion is false
+testspecs/lang/java-lang-System/TestSystem.java:124: verify: JML assertion is false
         //@ check !(System.getProperty(k, "default") == v);
             ^
-testspecs/lang/java-lang-System/TestSystem.java:134: verify: JML assertion is false
+testspecs/lang/java-lang-System/TestSystem.java:133: verify: JML assertion is false
         //@ check old != v;
             ^
-testspecs/lang/java-lang-System/TestSystem.java:143: verify: JML assertion is false
+testspecs/lang/java-lang-System/TestSystem.java:142: verify: JML assertion is false
         //@ check System.getProperty(k) != w;
             ^
-testspecs/lang/java-lang-System/TestSystem.java:152: verify: JML assertion is false
+testspecs/lang/java-lang-System/TestSystem.java:151: verify: JML assertion is false
         //@ check System.getProperty(k) != System.getProperties().getProperty(k);
             ^
-testspecs/lang/java-lang-System/TestSystem.java:195: verify: JML assertion is false
+testspecs/lang/java-lang-System/TestSystem.java:156: verify: JML assertion is false
         //@ check !(saved != null && saved == System.getProperties());
             ^
-testspecs/lang/java-lang-System/TestSystem.java:202: verify: JML assertion is false
+testspecs/lang/java-lang-System/TestSystem.java:163: verify: JML assertion is false
         //@ check System.getProperties() != p;
             ^
-testspecs/lang/java-lang-System/TestSystem.java:210: verify: JML assertion is false
+testspecs/lang/java-lang-System/TestSystem.java:171: verify: JML assertion is false
         //@ check System.getProperties() != saved;
             ^
 DONE
