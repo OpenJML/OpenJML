@@ -589,6 +589,12 @@ public class racfiles extends RacBase {
         helpCompileRun("Test");
     }
 
+    // As gitbug1431_lines, at runtime
+    @Test
+    public void gitbug1431_lines_rac() {
+        helpCompileRun("Test");
+    }
+
     @Test
     public void recommendsRac() {
         // As recommendsE, at runtime

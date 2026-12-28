@@ -19707,36 +19707,43 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 *  exceptional path, FORBID requires that it is not thrown, IGNORE assumes that it is not thrown */
 	protected enum ExceptionHandling { ALLOW, FORBID, IGNORE }
 
-	/** The handling of an exception of type exType thrown at p, in the current source file: as given by a line annotation;
+	/** The handling of an exception of type exType thrown at p, in the current source file: as given by the line annotations;
 	 *  otherwise allowed if it is caught or is in an explicit signals_only clause of the method, else forbidden */
 	protected ExceptionHandling exceptionHandling(DiagnosticPosition p, Type exType) {
-		long line = JCDiagnostic.Factory.instance(context).error(null, log.currentSource(), p, "jml.message")
-				.getLineNumber();
-		boolean allow = findExplicitLineAnnotation(LineAnnotationClauses.allowClauseKind, line, exType);
-		boolean forbid = findExplicitLineAnnotation(LineAnnotationClauses.forbidClauseKind, line, exType);
-		boolean ignore = findExplicitLineAnnotation(LineAnnotationClauses.ignoreClauseKind, line, exType);
-		if (allow && forbid || allow && ignore || forbid && ignore) {
-			utils.warning(p, "jml.conflicting.line.annotations");
-		}
-		if (ignore) return ExceptionHandling.IGNORE;
-		if (allow) return ExceptionHandling.ALLOW;
-		if (forbid) return ExceptionHandling.FORBID;
+		ExceptionHandling handling = explicitLineAnnotation(p, exType);
+		if (handling != null) return handling;
 		for (Type t : activeExceptions) {
 			if (types.isSubtype(exType, t)) return ExceptionHandling.ALLOW;
 		}
 		return ExceptionHandling.FORBID;
 	}
 
-	/** Whether the current class has a line annotation of the given kind for exType, or a superclass of it, on the given line */
-	protected boolean findExplicitLineAnnotation(IJmlClauseKind kind, long line, Type exType) {
-		if (classDecl.lineAnnotations == null) return false;
+	/** The handling of exType stated by the line annotations on the line of p in the current class, or null if there is none.
+	 *  Of the annotations that name exType or a superclass of it, those naming the most specific class apply. If these differ,
+	 *  a warning is given and forbid takes precedence over allow, and allow over ignore, so that no error is hidden. */
+	private ExceptionHandling explicitLineAnnotation(DiagnosticPosition p, Type exType) {
+		if (classDecl.lineAnnotations == null) return null;
+		long line = JCDiagnostic.Factory.instance(context).error(null, log.currentSource(), p, "jml.message")
+				.getLineNumber();
+		Type best = null;
+		var kinds = new java.util.HashSet<IJmlClauseKind>(); // the kinds of the annotations that name best
 		for (ExceptionLineAnnotation a : classDecl.lineAnnotations) {
-			if (a.line != line || a.clauseKind() != kind) continue;
+			if (a.line != line) continue;
 			for (JCExpression e : a.exprs()) {
-				if (e.type != null && !e.type.isErroneous() && types.isSubtype(exType, e.type)) return true;
+				if (e.type == null || e.type.isErroneous() || !types.isSubtype(exType, e.type)) continue;
+				// The superclasses of exType are totally ordered, so any two matching types are comparable
+				if (best == null || !types.isSubtype(best, e.type)) {
+					best = e.type;
+					kinds.clear();
+				}
+				if (types.isSameType(best, e.type)) kinds.add(a.clauseKind());
 			}
 		}
-		return false;
+		if (best == null) return null;
+		if (kinds.size() > 1) utils.warning(p, "jml.conflicting.line.annotations");
+		if (kinds.contains(LineAnnotationClauses.forbidClauseKind)) return ExceptionHandling.FORBID;
+		if (kinds.contains(LineAnnotationClauses.allowClauseKind)) return ExceptionHandling.ALLOW;
+		return ExceptionHandling.IGNORE;
 	}
 
 	public void conditionalException(DiagnosticPosition p, JCExpression cond, ClassSymbol csym) {

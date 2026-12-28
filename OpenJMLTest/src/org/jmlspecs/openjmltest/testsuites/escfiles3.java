@@ -1232,6 +1232,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // More than one of allow, forbid, ignore on a line: the most specific exception applies (#1431)
+    @Test
+    public void gitbug1431_lines() {
+        helpEscSimple();
+    }
+
     // Library specs of String.concat, split, valueOf(char[],int,int) and getBytes agree with Java (#1357)
     @Test
     public void gitbug1357() {
