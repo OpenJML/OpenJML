@@ -1,11 +1,30 @@
-// Conversion of strings to short (#1353). ESC only, so main does not call these methods:
-// RAC reports a false precondition for every call of the parse and decode methods,
-// because their preconditions are model methods it cannot execute
+// Conversion of strings to short (#1353)
 @org.jmlspecs.annotation.NullableByDefault
 public class TestShortParse {
 
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
+        parseGood();
+        wrong_parseGood();
+        parseSign();
+        wrong_parseSign();
+        parseBad();
+        wrong_parseBad();
+        parseEmpty();
+        wrong_parseEmpty();
+        parseOnlySign();
+        wrong_parseOnlySign();
+        valueOfBad();
+        wrong_valueOfBad();
+        decodeSharp();
+        wrong_decodeSharp();
+        decodeOctalBad();
+        wrong_decodeOctalBad();
+        decodeLetterO();
+        wrong_decodeLetterO();
+        toStringParse();
+        wrong_toStringParse();
+        wrong_parseOutOfRange();
         System.out.println("DONE");
     }
 

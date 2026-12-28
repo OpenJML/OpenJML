@@ -1,10 +1,12 @@
-// Conversion of strings to long (#1353). ESC only, so main does not call these methods:
-// RAC reports the expected NumberFormatException as unexpected
+// Conversion of strings to long (#1353)
 @org.jmlspecs.annotation.NullableByDefault
 public class TestLongParse {
 
     @org.jmlspecs.annotation.SkipEsc
     public static void main(String... args) {
+        parse();
+        wrong_parse();
+        wrong_parseBad();
         System.out.println("DONE");
     }
 

@@ -1,4 +1,39 @@
 OUT:
+Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Short.parseable
+testspecs/lang/java-lang-Short-parse/TestShortParse.java:48: verify: JML assertion is false
+        //@ check threw;
+            ^
+testspecs/lang/java-lang-Short-parse/TestShortParse.java:68: verify: JML assertion is false
+        //@ check threw;
+            ^
+testspecs/lang/java-lang-Short-parse/TestShortParse.java:88: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-Short-parse/TestShortParse.java:108: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-Short-parse/TestShortParse.java:128: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-Short-parse/TestShortParse.java:148: verify: JML assertion is false
+        //@ check !threw;
+            ^
+Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Short.decodeable
+testspecs/lang/java-lang-Short-parse/TestShortParse.java:168: verify: JML assertion is false
+        //@ check threw;
+            ^
+testspecs/lang/java-lang-Short-parse/TestShortParse.java:188: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-Short-parse/TestShortParse.java:208: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/lang/java-lang-Short-parse/TestShortParse.java:218: verify: JML assertion is false
+        //@ check Short.parseShort(s) != -7;
+            ^
+testspecs/lang/java-lang-Short-parse/TestShortParse.java:228: verify: JML assertion is false
+        //@ check !threw;
+            ^
 DONE
 
 ERR:

@@ -1,0 +1,46 @@
+OUT:
+Byte.parseByte: Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Byte.parseable
+no exception
+Byte.parseByte bad: NumberFormatException
+Byte.decode: Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Byte.decodeable
+no exception
+Short.parseShort: Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Short.parseable
+no exception
+Short.decode bad: Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Short.decodeable
+NumberFormatException
+Integer.parseInt bad: NumberFormatException
+Long.parseLong bad: NumberFormatException
+Double.parseDouble bad: NumberFormatException
+String.charAt: StringIndexOutOfBoundsException
+BitSet.get: IndexOutOfBoundsException
+TreeMap.get: ClassCastException
+TreeSet.contains: ClassCastException
+Queue.element: NoSuchElementException
+Optional.get: NoSuchElementException
+Optional.orElseThrow: NoSuchElementException
+parse: Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Byte.parseable
+no exception
+positive: no exception
+wrong positive: test/gitbug1353_rac/TestJava.java:52: verify: JML precondition is false
+        run("wrong positive", () -> { positive(-1, "12"); });
+                                              ^
+test/gitbug1353_rac/TestJava.java:27: verify: Associated declaration: test/gitbug1353_rac/TestJava.java:52:
+    static void positive(int i, String s) {
+                ^
+test/gitbug1353_rac/TestJava.java:25: verify: JML precondition is false
+    //@ requires i > 0;
+        ^
+no exception
+wrong simple: test/gitbug1353_rac/TestJava.java:53: verify: JML precondition is false
+        run("wrong simple", () -> { simple(-1); });
+                                          ^
+test/gitbug1353_rac/TestJava.java:31: verify: Associated declaration: test/gitbug1353_rac/TestJava.java:53:
+    static void simple(int i) {
+                ^
+test/gitbug1353_rac/TestJava.java:30: verify: JML precondition is false
+    //@ requires i > 0;
+        ^
+no exception
+END
+
+ERR:

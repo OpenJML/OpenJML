@@ -971,6 +971,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1396/A.java", "test/gitbug1396", "A");
     }
 
+    // Library methods whose precondition cannot be evaluated by RAC, or that throw exceptions on purpose (#1353)
+    @Test
+    public void gitbug1353_rac() {
+        helpRac("test/gitbug1353_rac/TestJava.java", "test/gitbug1353_rac", "TestJava");
+    }
+
     // A code case is checked at a call only if the receiver's class does not override the method (#1256, #1263)
     @Test
     public void gitbug1256_rac() {

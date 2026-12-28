@@ -3,7 +3,7 @@ Starting proof of TestShortParse.parseGood() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestShortParse.parseGood() with prover !!!! - no warnings
 Starting proof of TestShortParse.wrong_parseGood() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:29: verify: The prover cannot establish an assertion (Assert) in method wrong_parseGood
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_parseGood
         //@ check threw;
             ^
 Completed proof of TestShortParse.wrong_parseGood() with prover !!!! - with warnings
@@ -11,7 +11,7 @@ Starting proof of TestShortParse.parseSign() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestShortParse.parseSign() with prover !!!! - no warnings
 Starting proof of TestShortParse.wrong_parseSign() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_parseSign
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_parseSign
         //@ check threw;
             ^
 Completed proof of TestShortParse.wrong_parseSign() with prover !!!! - with warnings
@@ -19,7 +19,7 @@ Starting proof of TestShortParse.parseBad() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestShortParse.parseBad() with prover !!!! - no warnings
 Starting proof of TestShortParse.wrong_parseBad() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_parseBad
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_parseBad
         //@ check !threw;
             ^
 Completed proof of TestShortParse.wrong_parseBad() with prover !!!! - with warnings
@@ -27,7 +27,7 @@ Starting proof of TestShortParse.parseEmpty() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestShortParse.parseEmpty() with prover !!!! - no warnings
 Starting proof of TestShortParse.wrong_parseEmpty() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_parseEmpty
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_parseEmpty
         //@ check !threw;
             ^
 Completed proof of TestShortParse.wrong_parseEmpty() with prover !!!! - with warnings
@@ -35,7 +35,7 @@ Starting proof of TestShortParse.parseOnlySign() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestShortParse.parseOnlySign() with prover !!!! - no warnings
 Starting proof of TestShortParse.wrong_parseOnlySign() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_parseOnlySign
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_parseOnlySign
         //@ check !threw;
             ^
 Completed proof of TestShortParse.wrong_parseOnlySign() with prover !!!! - with warnings
@@ -43,7 +43,7 @@ Starting proof of TestShortParse.valueOfBad() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestShortParse.valueOfBad() with prover !!!! - no warnings
 Starting proof of TestShortParse.wrong_valueOfBad() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:129: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfBad
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOfBad
         //@ check !threw;
             ^
 Completed proof of TestShortParse.wrong_valueOfBad() with prover !!!! - with warnings
@@ -51,7 +51,7 @@ Starting proof of TestShortParse.decodeSharp() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestShortParse.decodeSharp() with prover !!!! - no warnings
 Starting proof of TestShortParse.wrong_decodeSharp() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_decodeSharp
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_decodeSharp
         //@ check threw;
             ^
 Completed proof of TestShortParse.wrong_decodeSharp() with prover !!!! - with warnings
@@ -59,7 +59,7 @@ Starting proof of TestShortParse.decodeOctalBad() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestShortParse.decodeOctalBad() with prover !!!! - no warnings
 Starting proof of TestShortParse.wrong_decodeOctalBad() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:169: verify: The prover cannot establish an assertion (Assert) in method wrong_decodeOctalBad
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:188: verify: The prover cannot establish an assertion (Assert) in method wrong_decodeOctalBad
         //@ check !threw;
             ^
 Completed proof of TestShortParse.wrong_decodeOctalBad() with prover !!!! - with warnings
@@ -67,7 +67,7 @@ Starting proof of TestShortParse.decodeLetterO() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestShortParse.decodeLetterO() with prover !!!! - no warnings
 Starting proof of TestShortParse.wrong_decodeLetterO() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:189: verify: The prover cannot establish an assertion (Assert) in method wrong_decodeLetterO
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:208: verify: The prover cannot establish an assertion (Assert) in method wrong_decodeLetterO
         //@ check !threw;
             ^
 Completed proof of TestShortParse.wrong_decodeLetterO() with prover !!!! - with warnings
@@ -75,12 +75,12 @@ Starting proof of TestShortParse.toStringParse() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestShortParse.toStringParse() with prover !!!! - no warnings
 Starting proof of TestShortParse.wrong_toStringParse() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:199: verify: The prover cannot establish an assertion (Assert) in method wrong_toStringParse
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:218: verify: The prover cannot establish an assertion (Assert) in method wrong_toStringParse
         //@ check Short.parseShort(s) != -7;
             ^
 Completed proof of TestShortParse.wrong_toStringParse() with prover !!!! - with warnings
 Starting proof of TestShortParse.wrong_parseOutOfRange() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:209: verify: The prover cannot establish an assertion (Assert) in method wrong_parseOutOfRange
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Short-parse/TestShortParse.java:228: verify: The prover cannot establish an assertion (Assert) in method wrong_parseOutOfRange
         //@ check !threw;
             ^
 Completed proof of TestShortParse.wrong_parseOutOfRange() with prover !!!! - with warnings

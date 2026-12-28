@@ -9,10 +9,10 @@ test/gitbug814b/BinaryTree.java:22: verify: The prover cannot establish an asser
 $SPECS/java/util/TreeSet.jml:46: verify: Associated declaration: test/gitbug814b/BinaryTree.java:22:
   public boolean addAll(java.util.Collection<? extends E> c);
                  ^
-$SPECS/java/util/Collection.jml:223: verify: Precondition conjunct is false: !false ==> (!containsNull ==> !c.containsNull)
+$SPECS/java/util/Collection.jml:224: verify: Precondition conjunct is false: !false ==> (!containsNull ==> !c.containsNull)
       @   requires !\key("RAC") ==> !containsNull ==> !c.containsNull;
                                 ^
-$SPECS/java/util/Collection.jml:232: verify: Precondition conjunct is false: c == null
+$SPECS/java/util/Collection.jml:233: verify: Precondition conjunct is false: c == null
       @  requires c == null;
                     ^
 Completed proof of BinaryTree.Node.ks(BinaryTree.Node) with prover !!!! - with warnings
