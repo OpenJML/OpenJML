@@ -22356,6 +22356,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             boolean receiverStable = receiver == null || isLoopStable(receiver, targets, locals);
             boolean cannotInfer = false;
             JmlSpecificationCase everythingCase = null;
+            boolean everythingIsDefault = false;
             JavaFileObject loopSource = log.currentSourceFile();
             var iter = new SpecCaseIterator(msym, false, true);
             while (iter.hasNext()) {
@@ -22371,9 +22372,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 for (JmlMethodClause clause : callClauses(info.specCase(), isInlinedAtCalls(msym))) {
                     if (clause.clauseKind != assignableClauseKind || !(clause instanceof JmlMethodClauseStoreRef sr)) continue;
                     for (JCExpression item : sr.list) {
-                        if (item instanceof JmlSingleton sing && sing.kind == nothingKind) continue;
-                        if (item instanceof JmlSingleton sing && sing.kind == everythingKind) {
-                            if (everythingCase == null) everythingCase = info.specCase();
+                        // Default specifications (JmlSpecs.defaultSpecs) use JmlStoreRefKeyword (#1318, #1438)
+                        var keyword = item instanceof JmlSingleton sing ? sing.kind : item instanceof JmlStoreRefKeyword k ? k.kind : null;
+                        if (keyword == nothingKind) continue;
+                        if (keyword == everythingKind) {
+                            if (everythingCase == null) {
+                                everythingCase = info.specCase();
+                                everythingIsDefault = item instanceof JmlStoreRefKeyword;
+                            }
                             continue;
                         }
                         var sub = new CalleeFrameSubstituter(receiver, args, params, varargsIndex, call.pos);
@@ -22393,7 +22399,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             try {
                 // a caller with a frame other than \everything already reports the callee at the call
                 if (everythingCase != null && !hasSomeAssignable(methodDecl.sym)) {
-                    reportEverythingCallee(msym, everythingCase, loopSource, call, false);
+                    reportEverythingCallee(msym, everythingCase, loopSource, call, everythingIsDefault);
                 }
                 if (cannotInfer) utils.warning(call, "esc.loop.frame.not.inferred", msym);
             } finally {

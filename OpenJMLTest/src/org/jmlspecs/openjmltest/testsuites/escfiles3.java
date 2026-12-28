@@ -1261,4 +1261,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1433() {
         helpEscSimple();
     }
+
+    // A loop without a loop frame that calls a library method without specs (#1438)
+    @Test
+    public void gitbug1438() {
+        helpEscSimple();
+    }
 }

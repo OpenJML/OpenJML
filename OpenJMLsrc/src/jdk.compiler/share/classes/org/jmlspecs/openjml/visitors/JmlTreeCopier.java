@@ -715,11 +715,9 @@ public class JmlTreeCopier extends TreeCopier<Void> implements JmlTreeVisitor<JC
 
     @Override
     public JCTree visitJmlStoreRefKeyword(JmlStoreRefKeyword that, Void p) {
-//        JmlStoreRefKeyword copy = M.at(that.pos).JmlStoreRefKeyword(
-//                that.kind);
-//        copy.type = that.type;
-//        return copy;
-    	return null;
+        JmlStoreRefKeyword copy = M.at(that.pos).JmlStoreRefKeyword(that.kind);
+        copy.type = that.type;
+        return copy;
     }
 
     @Override
