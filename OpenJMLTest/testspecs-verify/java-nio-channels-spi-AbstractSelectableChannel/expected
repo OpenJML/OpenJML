@@ -1,0 +1,17 @@
+Proving methods in java.nio.channels.spi.AbstractSelectableChannel
+Starting proof of java.nio.channels.spi.AbstractSelectableChannel.AbstractSelectableChannel(java.nio.channels.spi.SelectorProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.channels.spi.AbstractSelectableChannel.AbstractSelectableChannel(java.nio.channels.spi.SelectorProvider) with prover !!!! - no warnings
+Starting proof of java.nio.channels.spi.AbstractSelectableChannel.provider() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.spi.AbstractSelectableChannel.provider() with prover !!!! - no warnings
+Starting proof of java.nio.channels.spi.AbstractSelectableChannel.isRegistered() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.spi.AbstractSelectableChannel.isRegistered() with prover !!!! - no warnings
+Starting proof of java.nio.channels.spi.AbstractSelectableChannel.isBlocking() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.spi.AbstractSelectableChannel.isBlocking() with prover !!!! - no warnings
+Starting proof of java.nio.channels.spi.AbstractSelectableChannel.blockingLock() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.spi.AbstractSelectableChannel.blockingLock() with prover !!!! - no warnings
+Completed proving methods in java.nio.channels.spi.AbstractSelectableChannel

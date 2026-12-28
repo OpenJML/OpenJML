@@ -1,0 +1,5 @@
+Proving methods in javax.crypto.Mac
+Starting proof of javax.crypto.Mac.getAlgorithm() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.crypto.Mac.getAlgorithm() with prover !!!! - no warnings
+Completed proving methods in javax.crypto.Mac

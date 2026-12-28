@@ -3,19 +3,69 @@ Starting proof of TestAlgorithmParameters.instance() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestAlgorithmParameters.instance() with prover !!!! - no warnings
 Starting proof of TestAlgorithmParameters.wrong_getInstance() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstance
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstance
         //@ check !threw;
             ^
 Completed proof of TestAlgorithmParameters.wrong_getInstance() with prover !!!! - with warnings
 Starting proof of TestAlgorithmParameters.wrong_getInstanceProviderName() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceProviderName
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceProviderName
         //@ check !threw;
             ^
 Completed proof of TestAlgorithmParameters.wrong_getInstanceProviderName() with prover !!!! - with warnings
 Starting proof of TestAlgorithmParameters.wrong_getInstanceProvider() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceProvider
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceProvider
         //@ check !threw;
             ^
 Completed proof of TestAlgorithmParameters.wrong_getInstanceProvider() with prover !!!! - with warnings
+Starting proof of TestAlgorithmParameters.getters() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParameters.getters() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameters.wrong_getAlgorithm() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_getAlgorithm
+        //@ check s.equals("NOPE");
+            ^
+Completed proof of TestAlgorithmParameters.wrong_getAlgorithm() with prover !!!! - with warnings
+Starting proof of TestAlgorithmParameters.givenProvider() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParameters.givenProvider() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameters.encoded() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParameters.encoded() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameters.encodedFormat() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParameters.encodedFormat() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameters.parameterSpec() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParameters.parameterSpec() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameters.initTwice() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParameters.initTwice() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameters.initTwiceEncoded() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParameters.initTwiceEncoded() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameters.uninitialized() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParameters.uninitialized() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameters.uninitializedFormat() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParameters.uninitializedFormat() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameters.uninitializedSpec() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParameters.uninitializedSpec() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameters.wrong_init() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:202: verify: The prover cannot establish an assertion (Assert) in method wrong_init
+        //@ check !threw;
+            ^
+Completed proof of TestAlgorithmParameters.wrong_init() with prover !!!! - with warnings
+Starting proof of TestAlgorithmParameters.wrong_initSpec() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:214: verify: The prover cannot establish an assertion (Assert) in method wrong_initSpec
+        //@ check !threw;
+            ^
+Completed proof of TestAlgorithmParameters.wrong_initSpec() with prover !!!! - with warnings
+Starting proof of TestAlgorithmParameters.wrong_parameterSpec() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:228: verify: The prover cannot establish an assertion (Assert) in method wrong_parameterSpec
+        //@ check !threw;
+            ^
+Completed proof of TestAlgorithmParameters.wrong_parameterSpec() with prover !!!! - with warnings
 Completed proving methods in TestAlgorithmParameters
-3 verification failures
+7 verification failures

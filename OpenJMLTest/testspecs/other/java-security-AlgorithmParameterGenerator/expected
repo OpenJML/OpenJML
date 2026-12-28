@@ -3,29 +3,53 @@ Starting proof of TestAlgorithmParameterGenerator.instance() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestAlgorithmParameterGenerator.instance() with prover !!!! - no warnings
 Starting proof of TestAlgorithmParameterGenerator.wrong_getInstance() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstance
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstance
         //@ check !threw;
             ^
 Completed proof of TestAlgorithmParameterGenerator.wrong_getInstance() with prover !!!! - with warnings
 Starting proof of TestAlgorithmParameterGenerator.wrong_getInstanceProviderName() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceProviderName
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceProviderName
         //@ check !threw;
             ^
 Completed proof of TestAlgorithmParameterGenerator.wrong_getInstanceProviderName() with prover !!!! - with warnings
 Starting proof of TestAlgorithmParameterGenerator.wrong_getInstanceProvider() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceProvider
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceProvider
         //@ check !threw;
             ^
 Completed proof of TestAlgorithmParameterGenerator.wrong_getInstanceProvider() with prover !!!! - with warnings
 Starting proof of TestAlgorithmParameterGenerator.wrong_init() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_init
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_init
         //@ check !threw;
             ^
 Completed proof of TestAlgorithmParameterGenerator.wrong_init() with prover !!!! - with warnings
 Starting proof of TestAlgorithmParameterGenerator.wrong_initRandom() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_initRandom
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_initRandom
         //@ check !threw;
             ^
 Completed proof of TestAlgorithmParameterGenerator.wrong_initRandom() with prover !!!! - with warnings
+Starting proof of TestAlgorithmParameterGenerator.getters() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParameterGenerator.getters() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameterGenerator.wrong_getAlgorithm() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_getAlgorithm
+        //@ check s.equals("NOPE");
+            ^
+Completed proof of TestAlgorithmParameterGenerator.wrong_getAlgorithm() with prover !!!! - with warnings
+Starting proof of TestAlgorithmParameterGenerator.givenProvider() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParameterGenerator.givenProvider() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameterGenerator.generate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParameterGenerator.generate() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameterGenerator.wrong_initSpec() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_initSpec
+        //@ check !threw;
+            ^
+Completed proof of TestAlgorithmParameterGenerator.wrong_initSpec() with prover !!!! - with warnings
+Starting proof of TestAlgorithmParameterGenerator.wrong_initSpecRandom() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_initSpecRandom
+        //@ check !threw;
+            ^
+Completed proof of TestAlgorithmParameterGenerator.wrong_initSpecRandom() with prover !!!! - with warnings
 Completed proving methods in TestAlgorithmParameterGenerator
-5 verification failures
+8 verification failures

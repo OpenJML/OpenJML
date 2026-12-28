@@ -1,0 +1,3 @@
+implCloseChannel()
+keyFor(java.nio.channels.Selector)
+register(java.nio.channels.Selector,int,java.lang.Object)
