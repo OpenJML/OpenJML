@@ -288,9 +288,21 @@ public class JmlTreeCopier extends TreeCopier<Void> implements JmlTreeVisitor<JC
     public JCTree visitMemberReference(MemberReferenceTree that, Void p) {
     	var mref = (JCMemberReference)that;
     	var copy = (JCMemberReference)super.visitMemberReference(that,p);
-    	copy.sym = mref.sym;
-    	copy.type = mref.type;
+    	copyAttribution(mref, copy);
     	return copy;
+    }
+
+    /** Copies the results of attribution, all of which LambdaToMethod (RAC) needs (#1402) */
+    public static void copyAttribution(JCMemberReference from, JCMemberReference to) {
+    	to.sym = from.sym;
+    	to.type = from.type;
+    	to.target = from.target;
+    	to.kind = from.kind;
+    	to.varargsElement = from.varargsElement;
+    	to.refPolyKind = from.refPolyKind;
+    	to.ownerAccessible = from.ownerAccessible;
+    	to.referentType = from.referentType;
+    	if (from.getOverloadKind() != null) to.setOverloadKind(from.getOverloadKind());
     }
 
     @Override

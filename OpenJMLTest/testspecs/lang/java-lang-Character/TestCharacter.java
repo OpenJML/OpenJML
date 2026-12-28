@@ -23,6 +23,12 @@ public class TestCharacter {
         wrong_esc_15('a', 'b', 0x1F600);
         wrong_esc_16('a', 'b', 0x1F600);
         new TestCharacter().escFrame('7');
+        digitFullwidth();
+        wrong_digitFullwidth();
+        digitFullwidthRange();
+        wrong_digitFullwidthRange();
+        digitAscii();
+        wrong_digitAscii();
     }
 
     public static void esc(char c, char d, int cp) {
@@ -127,5 +133,29 @@ public class TestCharacter {
     public static void wrong_esc_16(char c, char d, int cp) {
         char[] b = Character.toChars('z');
         //@ check !(b.length == 1 && b[0] == 'z');
+    }
+
+    public static void digitFullwidth() {
+        //@ check Character.digit('\uFF21', 16) == 10;
+    }
+
+    public static void wrong_digitFullwidth() {
+        //@ check Character.digit('\uFF21', 16) != 10;
+    }
+
+    public static void digitFullwidthRange() {
+        //@ check Character.digit('\uFF47', 16) == -1;
+    }
+
+    public static void wrong_digitFullwidthRange() {
+        //@ check Character.digit('\uFF47', 16) != -1;
+    }
+
+    public static void digitAscii() {
+        //@ check Character.digit('f', 16) == 15;
+    }
+
+    public static void wrong_digitAscii() {
+        //@ check Character.digit('f', 16) != 15;
     }
 }
