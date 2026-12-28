@@ -1141,4 +1141,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1349format() {
         helpEscSimple();
     }
+
+    // Casts of \real and \bigint values to float and double (#1345)
+    @Test
+    public void gitbug1345() {
+        helpEscSimple();
+    }
 }

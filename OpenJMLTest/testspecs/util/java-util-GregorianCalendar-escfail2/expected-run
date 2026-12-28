@@ -1,0 +1,34 @@
+OUT:
+testspecs/util/java-util-GregorianCalendar-escfail2/TestGregorianCalendarFail2.java:39: verify: JML assertion is false
+        //@ check n == 100; // ERROR
+            ^
+testspecs/util/java-util-GregorianCalendar-escfail2/TestGregorianCalendarFail2.java:48: verify: JML assertion is false
+            //@ check false; // ERROR
+                ^
+testspecs/util/java-util-GregorianCalendar-escfail2/TestGregorianCalendarFail2.java:59: verify: JML assertion is false
+            //@ check false; // ERROR
+                ^
+testspecs/util/java-util-GregorianCalendar-escfail2/TestGregorianCalendarFail2.java:66: verify: JML assertion is false
+        //@ check g.getTimeInMillis() == 1000000000002L; // ERROR
+            ^
+testspecs/util/java-util-GregorianCalendar-escfail2/TestGregorianCalendarFail2.java:74: verify: JML assertion is false
+        //@ check k == n + 5; // ERROR
+            ^
+testspecs/util/java-util-GregorianCalendar-escfail2/TestGregorianCalendarFail2.java:80: verify: JML assertion is false
+        //@ check g.isLeapYear(1500); // ERROR
+            ^
+testspecs/util/java-util-GregorianCalendar-escfail2/TestGregorianCalendarFail2.java:86: verify: JML assertion is false
+        //@ check h.before(g); // ERROR
+            ^
+testspecs/util/java-util-GregorianCalendar-escfail2/TestGregorianCalendarFail2.java:93: verify: JML assertion is false
+        //@ check g.getTimeInMillis() == 5; // ERROR
+            ^
+testspecs/util/java-util-GregorianCalendar-escfail2/TestGregorianCalendarFail2.java:101: verify: JML assertion is false
+        //@ check h == k; // ERROR
+            ^
+testspecs/util/java-util-GregorianCalendar-escfail2/TestGregorianCalendarFail2.java:107: verify: JML assertion is false
+        //@ check x == null; // ERROR
+            ^
+DONE
+
+ERR:

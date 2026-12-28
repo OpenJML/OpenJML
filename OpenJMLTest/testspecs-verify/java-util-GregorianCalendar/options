@@ -1,0 +1,3 @@
+# The other methods are implemented with sun.util.calendar classes, which have no specifications, or compute the fields
+--method=.*GregorianCalendar\.(equals|getGregorianChange|getCalendarType|isWeekDateSupported)\(.*;.*GregorianCalendar\.roll\(int,boolean\)
+--no-show-skipped

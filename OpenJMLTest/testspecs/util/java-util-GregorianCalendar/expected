@@ -1,0 +1,128 @@
+Proving methods in TestGregorianCalendar
+Starting proof of TestGregorianCalendar.at(long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestGregorianCalendar.at(long) with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.construct() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.constructZone(java.util.TimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.constructZone(java.util.TimeZone) with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.constructDate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.constructDate() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.time() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.time() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.getTimeFresh() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.getTimeFresh() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.getRanges() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.getRanges() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.getStable() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.getStable() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.getBadField() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.getBadField() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.set() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.set() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.setDate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.setDate() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.setBadField() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.setBadField() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.clear() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.clear() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.addHour() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.addHour() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.addMinute() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.addMinute() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.addSecond() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.addSecond() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.addMillisecond() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.addMillisecond() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.addZero() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.addZero() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.addMonth() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.addMonth() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.addDay() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.addDay() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.addBadField() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.addBadField() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.rollZero() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.rollZero() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.roll() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.roll() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.rollUp() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.rollUp() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.rollBadField() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.rollBadField() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.leapYear() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.leapYear() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.gregorianChange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.gregorianChange() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.limits() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.limits() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.limitBadField() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.limitBadField() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.order() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.order() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.compareToNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.compareToNull() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.equalitySelf(java.util.GregorianCalendar) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.equalitySelf(java.util.GregorianCalendar) with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.equalityNull(java.util.GregorianCalendar) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.equalityNull(java.util.GregorianCalendar) with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.equalityType(java.util.GregorianCalendar) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.equalityType(java.util.GregorianCalendar) with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.equality() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.equality() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.cloned() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.cloned() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.clonedEqual(java.util.GregorianCalendar) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.clonedEqual(java.util.GregorianCalendar) with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.clonedHash() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.clonedHash() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.modes() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.modes() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.zone(java.util.TimeZone) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.zone(java.util.TimeZone) with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.weekDate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.weekDate() with prover !!!! - no warnings
+Starting proof of TestGregorianCalendar.conversions() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGregorianCalendar.conversions() with prover !!!! - no warnings
+Completed proving methods in TestGregorianCalendar

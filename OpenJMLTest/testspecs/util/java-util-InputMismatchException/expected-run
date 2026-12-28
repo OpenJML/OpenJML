@@ -1,26 +1,26 @@
 OUT:
-testspecs/util/java-util-InputMismatchException/TestInputMismatchException.java:41: verify: JML assertion is false
-        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 != null;
-                                                           ^
-testspecs/util/java-util-InputMismatchException/TestInputMismatchException.java:42: verify: JML assertion is false
-        //@ check e0.getCause() != null;
-            ^
-testspecs/util/java-util-InputMismatchException/TestInputMismatchException.java:45: verify: JML assertion is false
-        //@ check !(!thrown & e0.getCause() == c2);
+testspecs/util/java-util-InputMismatchException/TestInputMismatchException.java:47: verify: JML assertion is false
+        //@ check msg4 != null;
             ^
 testspecs/util/java-util-InputMismatchException/TestInputMismatchException.java:52: verify: JML assertion is false
-        /*@ nullable */ String msg5 = e0.getMessage(); //@ check !msg5.equals("m");
-                                                           ^
-testspecs/util/java-util-InputMismatchException/TestInputMismatchException.java:53: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^
-testspecs/util/java-util-InputMismatchException/TestInputMismatchException.java:56: verify: JML assertion is false
+testspecs/util/java-util-InputMismatchException/TestInputMismatchException.java:60: verify: JML assertion is false
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-testspecs/util/java-util-InputMismatchException/TestInputMismatchException.java:58: verify: JML assertion is false
-        /*@ nullable */ String msg6 = e1.getMessage(); //@ check msg6 != null;
-                                                           ^
-testspecs/util/java-util-InputMismatchException/TestInputMismatchException.java:59: verify: JML assertion is false
+testspecs/util/java-util-InputMismatchException/TestInputMismatchException.java:66: verify: JML assertion is false
+        //@ check !msg5.equals("m");
+            ^
+testspecs/util/java-util-InputMismatchException/TestInputMismatchException.java:71: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/util/java-util-InputMismatchException/TestInputMismatchException.java:79: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/util/java-util-InputMismatchException/TestInputMismatchException.java:89: verify: JML assertion is false
+        //@ check msg6 != null;
+            ^
+testspecs/util/java-util-InputMismatchException/TestInputMismatchException.java:98: verify: JML assertion is false
         //@ check e1.getCause() != null;
             ^
 DONE

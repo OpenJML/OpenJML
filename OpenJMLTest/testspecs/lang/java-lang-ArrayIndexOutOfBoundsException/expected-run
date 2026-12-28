@@ -1,32 +1,32 @@
 OUT:
-testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:50: verify: JML assertion is false
-        /*@ nullable */ String msg4 = e0.getMessage(); //@ check msg4 != null;
-                                                           ^
-testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:51: verify: JML assertion is false
+testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:57: verify: JML assertion is false
+        //@ check msg4 != null;
+            ^
+testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:62: verify: JML assertion is false
         //@ check e0.getCause() != null;
-            ^
-testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:54: verify: JML assertion is false
-        //@ check !(!thrown & e0.getCause() == c2);
-            ^
-testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:61: verify: JML assertion is false
-        //@ check e0.getCause() != null;
-            ^
-testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:64: verify: JML assertion is false
-        //@ check !(!thrown & e0.getCause() == c2);
             ^
 testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:70: verify: JML assertion is false
-        /*@ nullable */ String msg5 = e0.getMessage(); //@ check !msg5.equals("m");
-                                                           ^
-testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:71: verify: JML assertion is false
-        //@ check e0.getCause() != null;
-            ^
-testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:74: verify: JML assertion is false
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:76: verify: JML assertion is false
-        /*@ nullable */ String msg6 = e1.getMessage(); //@ check msg6 != null;
-                                                           ^
-testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:77: verify: JML assertion is false
+testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:75: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:83: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:89: verify: JML assertion is false
+        //@ check !msg5.equals("m");
+            ^
+testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:94: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:102: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:112: verify: JML assertion is false
+        //@ check msg6 != null;
+            ^
+testspecs/lang/java-lang-ArrayIndexOutOfBoundsException/TestArrayIndexOutOfBoundsException.java:121: verify: JML assertion is false
         //@ check e1.getCause() != null;
             ^
 DONE

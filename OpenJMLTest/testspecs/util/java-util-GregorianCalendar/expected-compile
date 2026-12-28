@@ -1,0 +1,8 @@
+testspecs/util/java-util-GregorianCalendar/TestGregorianCalendar.java:356: warning: A non-spec_pure method is being called where it is not permitted: java.util.GregorianCalendar.equals(java.lang.@org.jmlspecs.annotation.Nullable Object)
+        //+RAC@ check g.equals(h);
+                              ^
+testspecs/util/java-util-GregorianCalendar/TestGregorianCalendar.java:55: Note: Not implemented for runtime assertion checking: ensures clause containing \fresh
+    //@   ensures \fresh(\result);
+                        ^
+1 warning
+Note: Not implemented for runtime assertion checking: 3 constructs in library specifications (--show-not-implemented lists them)

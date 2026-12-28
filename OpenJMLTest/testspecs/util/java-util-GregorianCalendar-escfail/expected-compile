@@ -1,0 +1,3 @@
+testspecs/util/java-util-GregorianCalendar-escfail/TestGregorianCalendarFail.java:28: Note: Not implemented for runtime assertion checking: ensures clause containing \fresh
+    //@   ensures \fresh(\result);
+                        ^
