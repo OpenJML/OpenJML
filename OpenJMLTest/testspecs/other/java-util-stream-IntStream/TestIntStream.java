@@ -1,7 +1,7 @@
 import java.util.stream.IntStream;
 
 /** Tests of IntStream.range and rangeClosed (#1360); other methods are not yet covered.
-    RAC cannot check the model field values (#1098).
+    The claims about the model field values are not for RAC, as in the specs.
     Each wrong_ method has one claim that is false. */
 public class TestIntStream {
 
