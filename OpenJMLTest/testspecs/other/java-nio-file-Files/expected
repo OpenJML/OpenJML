@@ -1,0 +1,21 @@
+Proving methods in TestFiles
+Starting proof of TestFiles.missing() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFiles.missing() with prover !!!! - no warnings
+Starting proof of TestFiles.wrong_readAllBytes() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Files/TestFiles.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_readAllBytes
+        //@ check !threw;
+            ^
+Completed proof of TestFiles.wrong_readAllBytes() with prover !!!! - with warnings
+Starting proof of TestFiles.wrong_setPosixFilePermissions() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Files/TestFiles.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_setPosixFilePermissions
+        //@ check !threw;
+            ^
+Completed proof of TestFiles.wrong_setPosixFilePermissions() with prover !!!! - with warnings
+Starting proof of TestFiles.wrong_deleteIfExists() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Files/TestFiles.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_deleteIfExists
+        //@ check !threw;
+            ^
+Completed proof of TestFiles.wrong_deleteIfExists() with prover !!!! - with warnings
+Completed proving methods in TestFiles
+3 verification failures

@@ -1,0 +1,13 @@
+OUT:
+testspecs/other/java-nio-file-Path/TestPath.java:27: verify: JML assertion is false
+        //@ check p != null;
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:32: verify: JML assertion is false
+        //@ check p != null;
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:37: verify: JML assertion is false
+        //@ check p != null;
+            ^
+DONE
+
+ERR:

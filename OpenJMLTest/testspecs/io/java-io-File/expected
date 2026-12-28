@@ -1,0 +1,19 @@
+Proving methods in TestFile
+Starting proof of TestFile.parents() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.parents() with prover !!!! - no warnings
+Starting proof of TestFile.nonnull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.nonnull() with prover !!!! - no warnings
+Starting proof of TestFile.wrong_getParent() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_getParent
+        //@ check p != null;
+            ^
+Completed proof of TestFile.wrong_getParent() with prover !!!! - with warnings
+Starting proof of TestFile.wrong_getParentFile() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_getParentFile
+        //@ check p != null;
+            ^
+Completed proof of TestFile.wrong_getParentFile() with prover !!!! - with warnings
+Completed proving methods in TestFile
+2 verification failures

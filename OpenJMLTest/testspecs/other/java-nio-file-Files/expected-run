@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-nio-file-Files/TestFiles.java:37: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-nio-file-Files/TestFiles.java:47: verify: JML assertion is false
+        //@ check !threw;
+            ^
+DONE
+
+ERR:

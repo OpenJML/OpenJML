@@ -1,0 +1,62 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.readAllBytes() with prover !!!!
+test/gitbug1358/TestJava.java:12: verify: The prover cannot establish an assertion (Assert) in method readAllBytes
+    assert !threw;
+    ^
+Completed proof of TestJava.readAllBytes() with prover !!!! - with warnings
+Starting proof of TestJava.setPosixFilePermissions() with prover !!!!
+test/gitbug1358/TestJava.java:17: verify: The prover cannot establish an assertion (Assert) in method setPosixFilePermissions
+    assert !threw;
+    ^
+Completed proof of TestJava.setPosixFilePermissions() with prover !!!! - with warnings
+Starting proof of TestJava.messageDigest() with prover !!!!
+test/gitbug1358/TestJava.java:22: verify: The prover cannot establish an assertion (Assert) in method messageDigest
+    assert !threw;
+    ^
+Completed proof of TestJava.messageDigest() with prover !!!! - with warnings
+Starting proof of TestJava.scannerNextFloat() with prover !!!!
+test/gitbug1358/TestJava.java:27: verify: The prover cannot establish an assertion (Assert) in method scannerNextFloat
+    assert !threw;
+    ^
+Completed proof of TestJava.scannerNextFloat() with prover !!!! - with warnings
+Starting proof of TestJava.readerRead() with prover !!!!
+test/gitbug1358/TestJava.java:33: verify: The prover cannot establish an assertion (Assert) in method readerRead
+    assert !threw;
+    ^
+Completed proof of TestJava.readerRead() with prover !!!! - with warnings
+Starting proof of TestJava.hashtableNullKey() with prover !!!!
+test/gitbug1358/TestJava.java:38: verify: The prover cannot establish an assertion (Assert) in method hashtableNullKey
+    assert !threw;
+    ^
+Completed proof of TestJava.hashtableNullKey() with prover !!!! - with warnings
+Starting proof of TestJava.bitSet() with prover !!!!
+test/gitbug1358/TestJava.java:43: verify: The prover cannot establish an assertion (Assert) in method bitSet
+    assert !threw;
+    ^
+Completed proof of TestJava.bitSet() with prover !!!! - with warnings
+Starting proof of TestJava.nextGaussian() with prover !!!!
+test/gitbug1358/TestJava.java:48: verify: The prover cannot establish an assertion (Assert) in method nextGaussian
+    assert !threw;
+    ^
+Completed proof of TestJava.nextGaussian() with prover !!!! - with warnings
+Starting proof of TestJava.nextDoubleEmptyRange() with prover !!!!
+test/gitbug1358/TestJava.java:53: verify: The prover cannot establish an assertion (Assert) in method nextDoubleEmptyRange
+    assert !threw;
+    ^
+Completed proof of TestJava.nextDoubleEmptyRange() with prover !!!! - with warnings
+Starting proof of TestJava.nextDoubleNegative() with prover !!!!
+test/gitbug1358/TestJava.java:57: verify: The prover cannot establish an assertion (Assert) in method nextDoubleNegative
+    assert d >= 0;
+    ^
+Completed proof of TestJava.nextDoubleNegative() with prover !!!! - with warnings
+Starting proof of TestJava.control() with prover !!!!
+test/gitbug1358/TestJava.java:62: verify: The prover cannot establish an assertion (Assert) in method control
+    assert !threw;
+    ^
+Completed proof of TestJava.control() with prover !!!! - with warnings
+Completed proving methods in TestJava
+11 verification failures

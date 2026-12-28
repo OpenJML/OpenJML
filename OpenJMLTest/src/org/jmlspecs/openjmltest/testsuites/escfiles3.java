@@ -1244,6 +1244,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscFile("test/gitbug1360_copySign", "test/gitbug1360_copySignReal", "--code-math=safe", "--fpreal");
     }
 
+    // URI constructors do not have contradictory specs; null results of URI, File and Path methods (#1354)
+    @Test
+    public void gitbug1354() {
+        helpEscSimple();
+    }
+
     // Buffer and ByteBuffer: undefined mark, bounds, slices and shared arrays (#1355)
     @Test
     public void gitbug1355() {
@@ -1259,6 +1265,12 @@ public class escfiles3 extends EscBaseFiles {
     // Library specs at the limits of int and long: overflow violates a precondition, narrowing truncates (#1359)
     @Test
     public void gitbug1359() {
+        helpEscSimple();
+    }
+
+    // Library methods whose specs omitted the exceptions they throw (#1358)
+    @Test
+    public void gitbug1358() {
         helpEscSimple();
     }
 }

@@ -1,6 +1,27 @@
 OUT:
-testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:20: verify: JML assertion is false
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:35: verify: JML assertion is false
         //@ check a == null;
+            ^
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:114: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:125: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:136: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:147: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:158: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:169: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-util-random-RandomGenerator/TestRandomGenerator.java:175: verify: JML assertion is false
+        //@ check d >= 0;
             ^
 DONE
 

@@ -51,7 +51,6 @@ Starting proof of TestStringBuffer.appendChar() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestStringBuffer.appendChar() with prover !!!! - no warnings
 Starting proof of TestStringBuffer.appendPrimitives() with prover !!!!
-Feasibility check - at return statement : OK
 Feasibility check - at implicit return : OK
 Completed proof of TestStringBuffer.appendPrimitives() with prover !!!! - no warnings
 Starting proof of TestStringBuffer.appendCodePoint() with prover !!!!
@@ -88,77 +87,77 @@ Starting proof of TestStringBuffer.tostring() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestStringBuffer.tostring() with prover !!!! - no warnings
 Starting proof of TestStringBuffer.wrong_append() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:246: verify: The prover cannot establish an assertion (Assert) in method wrong_append
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:248: verify: The prover cannot establish an assertion (Assert) in method wrong_append
         //@ check sb.length() == 2;
             ^
 Completed proof of TestStringBuffer.wrong_append() with prover !!!! - with warnings
 Starting proof of TestStringBuffer.wrong_appendNullString() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:252: verify: The prover cannot establish an assertion (Assert) in method wrong_appendNullString
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:254: verify: The prover cannot establish an assertion (Assert) in method wrong_appendNullString
         //@ check sb.length() == 2;
             ^
 Completed proof of TestStringBuffer.wrong_appendNullString() with prover !!!! - with warnings
 Starting proof of TestStringBuffer.wrong_appendSelf() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:258: verify: The prover cannot establish an assertion (Assert) in method wrong_appendSelf
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:260: verify: The prover cannot establish an assertion (Assert) in method wrong_appendSelf
         //@ check sb.length() == 5;
             ^
 Completed proof of TestStringBuffer.wrong_appendSelf() with prover !!!! - with warnings
 Starting proof of TestStringBuffer.wrong_appendSequenceRange() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:264: verify: The prover cannot establish an assertion (Assert) in method wrong_appendSequenceRange
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:266: verify: The prover cannot establish an assertion (Assert) in method wrong_appendSequenceRange
         //@ check sb.length() == 6;
             ^
 Completed proof of TestStringBuffer.wrong_appendSequenceRange() with prover !!!! - with warnings
 Starting proof of TestStringBuffer.wrong_appendArray() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:270: verify: The prover cannot establish an assertion (Assert) in method wrong_appendArray
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:272: verify: The prover cannot establish an assertion (Assert) in method wrong_appendArray
         //@ check sb.length() == 4;
             ^
 Completed proof of TestStringBuffer.wrong_appendArray() with prover !!!! - with warnings
 Starting proof of TestStringBuffer.wrong_appendArrayRange() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:276: verify: The prover cannot establish an assertion (Assert) in method wrong_appendArrayRange
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:278: verify: The prover cannot establish an assertion (Assert) in method wrong_appendArrayRange
         //@ check sb.length() == 5;
             ^
 Completed proof of TestStringBuffer.wrong_appendArrayRange() with prover !!!! - with warnings
 Starting proof of TestStringBuffer.wrong_appendCodePoint() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:282: verify: The prover cannot establish an assertion (Assert) in method wrong_appendCodePoint
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:284: verify: The prover cannot establish an assertion (Assert) in method wrong_appendCodePoint
         //@ check sb.length() == 3;
             ^
 Completed proof of TestStringBuffer.wrong_appendCodePoint() with prover !!!! - with warnings
 Starting proof of TestStringBuffer.wrong_reverse() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:288: verify: The prover cannot establish an assertion (Assert) in method wrong_reverse
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:290: verify: The prover cannot establish an assertion (Assert) in method wrong_reverse
         //@ check sb.charAt(0) == 'a';
             ^
 Completed proof of TestStringBuffer.wrong_reverse() with prover !!!! - with warnings
 Starting proof of TestStringBuffer.wrong_ensureCapacity() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:294: verify: The prover cannot establish an assertion (Assert) in method wrong_ensureCapacity
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:296: verify: The prover cannot establish an assertion (Assert) in method wrong_ensureCapacity
         //@ check sb.capacity() == 18;
             ^
 Completed proof of TestStringBuffer.wrong_ensureCapacity() with prover !!!! - with warnings
 Starting proof of TestStringBuffer.wrong_appendCapacity() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:300: verify: The prover cannot establish an assertion (Assert) in method wrong_appendCapacity
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:302: verify: The prover cannot establish an assertion (Assert) in method wrong_appendCapacity
         //@ check sb.capacity() == 18;
             ^
 Completed proof of TestStringBuffer.wrong_appendCapacity() with prover !!!! - with warnings
 Starting proof of TestStringBuffer.wrong_appendSequenceBadRange() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:307: verify: The prover cannot establish an assertion (Assert) in method wrong_appendSequenceBadRange
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:309: verify: The prover cannot establish an assertion (Assert) in method wrong_appendSequenceBadRange
         //@ check !threw;
             ^
 Completed proof of TestStringBuffer.wrong_appendSequenceBadRange() with prover !!!! - with warnings
 Starting proof of TestStringBuffer.wrong_appendNullArray() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:314: verify: The prover cannot establish an assertion (Assert) in method wrong_appendNullArray
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:316: verify: The prover cannot establish an assertion (Assert) in method wrong_appendNullArray
         //@ check !threw;
             ^
 Completed proof of TestStringBuffer.wrong_appendNullArray() with prover !!!! - with warnings
 Starting proof of TestStringBuffer.wrong_appendArrayBadRange() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:321: verify: The prover cannot establish an assertion (Assert) in method wrong_appendArrayBadRange
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:323: verify: The prover cannot establish an assertion (Assert) in method wrong_appendArrayBadRange
         //@ check !threw;
             ^
 Completed proof of TestStringBuffer.wrong_appendArrayBadRange() with prover !!!! - with warnings
 Starting proof of TestStringBuffer.wrong_appendBadCodePoint() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:328: verify: The prover cannot establish an assertion (Assert) in method wrong_appendBadCodePoint
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:330: verify: The prover cannot establish an assertion (Assert) in method wrong_appendBadCodePoint
         //@ check !threw;
             ^
 Completed proof of TestStringBuffer.wrong_appendBadCodePoint() with prover !!!! - with warnings
 Starting proof of TestStringBuffer.wrong_negativeSize() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:334: verify: The prover cannot establish an assertion (Assert) in method wrong_negativeSize
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StringBuffer/TestStringBuffer.java:336: verify: The prover cannot establish an assertion (Assert) in method wrong_negativeSize
         //@ check !threw;
             ^
 Completed proof of TestStringBuffer.wrong_negativeSize() with prover !!!! - with warnings

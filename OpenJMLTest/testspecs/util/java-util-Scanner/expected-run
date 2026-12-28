@@ -1,0 +1,10 @@
+OUT:
+testspecs/util/java-util-Scanner/TestScanner.java:32: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/util/java-util-Scanner/TestScanner.java:42: verify: JML assertion is false
+        //@ check !threw;
+            ^
+DONE
+
+ERR:

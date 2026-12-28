@@ -1,0 +1,52 @@
+Proving methods in TestURIOperations
+Starting proof of TestURIOperations.parseServerAuthority_host() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIOperations.parseServerAuthority_host() with prover !!!! - no warnings
+Starting proof of TestURIOperations.parseServerAuthority_noAuthority() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIOperations.parseServerAuthority_noAuthority() with prover !!!! - no warnings
+Starting proof of TestURIOperations.parseServerAuthority_changed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIOperations.parseServerAuthority_changed() with prover !!!! - no warnings
+Starting proof of TestURIOperations.parseServerAuthority_throws() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIOperations.parseServerAuthority_throws() with prover !!!! - no warnings
+Starting proof of TestURIOperations.wrong_parseServerAuthority_host() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI-operations/TestURIOperations.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_parseServerAuthority_host
+        //@ check u.getHost() == h;
+            ^
+Completed proof of TestURIOperations.wrong_parseServerAuthority_host() with prover !!!! - with warnings
+Starting proof of TestURIOperations.wrong_parseServerAuthority_throws() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI-operations/TestURIOperations.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_parseServerAuthority_throws
+        //@ check !threw;
+            ^
+Completed proof of TestURIOperations.wrong_parseServerAuthority_throws() with prover !!!! - with warnings
+Starting proof of TestURIOperations.normalize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIOperations.normalize() with prover !!!! - no warnings
+Starting proof of TestURIOperations.relativize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIOperations.relativize() with prover !!!! - no warnings
+Starting proof of TestURIOperations.relativize_given() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIOperations.relativize_given() with prover !!!! - no warnings
+Starting proof of TestURIOperations.toURL() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURIOperations.toURL() with prover !!!! - no warnings
+Starting proof of TestURIOperations.wrong_normalize() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI-operations/TestURIOperations.java:113: verify: The prover cannot establish an assertion (Assert) in method wrong_normalize
+        //@ check v.getRawPath() == u.getRawPath();
+            ^
+Completed proof of TestURIOperations.wrong_normalize() with prover !!!! - with warnings
+Starting proof of TestURIOperations.wrong_relativize() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI-operations/TestURIOperations.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_relativize
+        //@ check w == v;
+            ^
+Completed proof of TestURIOperations.wrong_relativize() with prover !!!! - with warnings
+Starting proof of TestURIOperations.wrong_toURL() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URI-operations/TestURIOperations.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_toURL
+        //@ check !illegal;
+            ^
+Completed proof of TestURIOperations.wrong_toURL() with prover !!!! - with warnings
+Completed proving methods in TestURIOperations
+5 verification failures

@@ -1,5 +1,6 @@
 import java.nio.*;
 
+// The tests of exceptions are in java-nio-ByteBuffer-exceptions
 public class TestByteBuffer {
 
     @org.jmlspecs.annotation.SkipEsc
@@ -22,27 +23,9 @@ public class TestByteBuffer {
         shortValues();
         intValues();
         longValues();
-        getEmpty();
-        getIndexTooLarge();
-        getShortIndexTooLarge();
-        getIntIndexTooLarge();
-        getLongIndexNegative();
-        putShortIndexNegative();
-        putIntIndexNegative();
-        putLongIndexTooLarge();
-        getArrayTooLong();
-        putArrayTooLong();
-        putRangeTooLong();
-        putRangeInvalid();
-        putBufferTooLong();
         wrong_sliceOffset();
         wrong_sliceGetArray();
-        wrong_getEmpty();
-        wrong_getShortIndex();
-        wrong_putIntIndex();
         wrong_putShortMoves();
-        wrong_putRangeTooLong();
-        wrong_putRangeInvalid();
         wrong_getOwnArray();
         wrong_duplicateShares();
         System.out.println("DONE");
@@ -213,97 +196,6 @@ public class TestByteBuffer {
         //@ check y == -2L && b.position() == 8;
     }
 
-    public static void getEmpty() {
-        ByteBuffer b = ByteBuffer.allocate(0);
-        boolean threw = false;
-        try { b.get(); } catch (BufferUnderflowException e) { threw = true; }
-        //@ check threw;
-    }
-
-    public static void getIndexTooLarge() {
-        ByteBuffer b = ByteBuffer.allocate(8);
-        boolean threw = false;
-        try { b.get(8); } catch (IndexOutOfBoundsException e) { threw = true; }
-        //@ check threw;
-    }
-
-    public static void getShortIndexTooLarge() {
-        ByteBuffer b = ByteBuffer.allocate(8);
-        boolean threw = false;
-        try { b.getShort(7); } catch (IndexOutOfBoundsException e) { threw = true; }
-        //@ check threw;
-    }
-
-    public static void getIntIndexTooLarge() {
-        ByteBuffer b = ByteBuffer.allocate(8);
-        boolean threw = false;
-        try { b.getInt(5); } catch (IndexOutOfBoundsException e) { threw = true; }
-        //@ check threw;
-    }
-
-    public static void getLongIndexNegative() {
-        ByteBuffer b = ByteBuffer.allocate(8);
-        boolean threw = false;
-        try { b.getLong(-1); } catch (IndexOutOfBoundsException e) { threw = true; }
-        //@ check threw;
-    }
-
-    public static void putShortIndexNegative() {
-        ByteBuffer b = ByteBuffer.allocate(8);
-        boolean threw = false;
-        try { b.putShort(-1, (short)1); } catch (IndexOutOfBoundsException e) { threw = true; }
-        //@ check threw;
-    }
-
-    public static void putIntIndexNegative() {
-        ByteBuffer b = ByteBuffer.allocate(8);
-        boolean threw = false;
-        try { b.putInt(-1, 1); } catch (IndexOutOfBoundsException e) { threw = true; }
-        //@ check threw;
-    }
-
-    public static void putLongIndexTooLarge() {
-        ByteBuffer b = ByteBuffer.allocate(8);
-        boolean threw = false;
-        try { b.putLong(1, 1L); } catch (IndexOutOfBoundsException e) { threw = true; }
-        //@ check threw;
-    }
-
-    public static void getArrayTooLong() {
-        ByteBuffer b = ByteBuffer.allocate(8);
-        boolean threw = false;
-        try { b.get(new byte[9]); } catch (BufferUnderflowException e) { threw = true; }
-        //@ check threw;
-    }
-
-    public static void putArrayTooLong() {
-        ByteBuffer b = ByteBuffer.allocate(8);
-        boolean threw = false;
-        try { b.put(new byte[9]); } catch (BufferOverflowException e) { threw = true; }
-        //@ check threw;
-    }
-
-    public static void putRangeTooLong() {
-        ByteBuffer b = ByteBuffer.allocate(8);
-        boolean threw = false;
-        try { b.put(new byte[9], 0, 9); } catch (BufferOverflowException e) { threw = true; }
-        //@ check threw;
-    }
-
-    public static void putRangeInvalid() {
-        ByteBuffer b = ByteBuffer.allocate(8);
-        boolean threw = false;
-        try { b.put(new byte[2], 0, 4); } catch (IndexOutOfBoundsException e) { threw = true; }
-        //@ check threw;
-    }
-
-    public static void putBufferTooLong() {
-        ByteBuffer b = ByteBuffer.allocate(8);
-        boolean threw = false;
-        try { b.put(ByteBuffer.allocate(9)); } catch (BufferOverflowException e) { threw = true; }
-        //@ check threw;
-    }
-
     public static void wrong_sliceOffset() {
         byte[] a = new byte[]{1, 2, 3, 4, 5, 6};
         ByteBuffer b = ByteBuffer.wrap(a);
@@ -323,45 +215,10 @@ public class TestByteBuffer {
         //@ check false;
     }
 
-    public static void wrong_getEmpty() {
-        ByteBuffer b = ByteBuffer.allocate(0);
-        boolean threw = false;
-        try { b.get(); } catch (BufferUnderflowException e) { threw = true; }
-        //@ check !threw;
-    }
-
-    public static void wrong_getShortIndex() {
-        ByteBuffer b = ByteBuffer.allocate(8);
-        boolean threw = false;
-        try { b.getShort(7); } catch (IndexOutOfBoundsException e) { threw = true; }
-        //@ check !threw;
-    }
-
-    public static void wrong_putIntIndex() {
-        ByteBuffer b = ByteBuffer.allocate(8);
-        boolean threw = false;
-        try { b.putInt(-1, 1); } catch (IndexOutOfBoundsException e) { threw = true; }
-        //@ check !threw;
-    }
-
     public static void wrong_putShortMoves() {
         ByteBuffer b = ByteBuffer.allocate(8);
         b.putShort(0, (short)1);
         //@ check b.position() == 2;
-    }
-
-    public static void wrong_putRangeTooLong() {
-        ByteBuffer b = ByteBuffer.allocate(8);
-        boolean threw = false;
-        try { b.put(new byte[9], 0, 9); } catch (BufferOverflowException e) { threw = true; }
-        //@ check !threw;
-    }
-
-    public static void wrong_putRangeInvalid() {
-        ByteBuffer b = ByteBuffer.allocate(8);
-        boolean threw = false;
-        try { b.put(new byte[2], 0, 4); } catch (IndexOutOfBoundsException e) { threw = true; }
-        //@ check !threw;
     }
 
     public static void wrong_getOwnArray() {
