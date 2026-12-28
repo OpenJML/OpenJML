@@ -3853,6 +3853,9 @@ public class JmlTree {
     	/** For a noContents model field store-ref, the index or range it came from (e.g. n in elems[n]),
     	 * so that two indexed store-refs of the same model field can be compared (#980); null otherwise. */
     	/*@ nullable */ public JmlRange modelIndex = null;
+    	/** True for a field of a linked object put into a group by a maps clause such as 'maps viewed.values \\into values':
+    	 * there is no location if the receiver is null (#1352) */
+    	public boolean linked = false;
 
     	@Override
 		public void accept(Visitor v) {
