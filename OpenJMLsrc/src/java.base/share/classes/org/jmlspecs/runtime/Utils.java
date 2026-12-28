@@ -143,6 +143,25 @@ public class Utils {
         return new JmlAssertionError(message,label); // locA in RacBase
     }
     
+    /** Reports an exception thrown by evaluating JML after which execution cannot continue, and returns the error for the
+     * caller to throw; if assertion failures are reported as errors, that error is the report */
+    public static Error evaluationError(String message, String label, Throwable cause) {
+        if (useJavaException) {
+            countVerificationErrors();
+            return new java.lang.AssertionError(message, cause);
+        }
+        if (useExceptions) countVerificationErrors();
+        else assertionFailureL(message, label);
+        Error e = createException(message, label);
+        if (e.getCause() == null) e.initCause(cause);
+        return e;
+    }
+
+    /** The text for an exception in the report of an assertion failure */
+    public static String exceptionDescription(Throwable e) {
+        return e.toString();
+    }
+
     static public void convertPrecondition(Precondition ex) {
         throw new Precondition(ex);
     }
@@ -308,7 +327,7 @@ public class Utils {
     }
     
     /** Prints out a message, the exception message, and the exception stack */
-    public static void reportException(String str, RuntimeException e) {
+    public static void reportException(String str, Exception e) {
         System.out.println(str);
         e.printStackTrace(System.out);
     }
