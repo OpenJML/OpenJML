@@ -1,0 +1,22 @@
+OUT:
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:31: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:44: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:59: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:72: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:82: verify: JML assertion is false
+        //@ check r != null;
+            ^
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:93: verify: JML assertion is false
+        //@ check !threw;
+            ^
+DONE
+
+ERR:

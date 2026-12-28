@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:33: verify: JML assertion is false
+        //@ check n == 1;
+            ^
+testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:45: verify: JML assertion is false
+        //@ check !threw;
+            ^
+DONE
+
+ERR:
