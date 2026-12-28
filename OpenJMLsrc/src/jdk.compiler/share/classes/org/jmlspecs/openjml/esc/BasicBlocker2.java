@@ -518,6 +518,9 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
     
     /** Creates a new incarnation of a variable */
     protected JCIdent newIdentIncarnation(VarSymbol vsym, int incarnationPosition) {
+        // encodedName gives an identifier without a position a fixed name, but each incarnation needs its own.
+        // The \everything of the default specs of a method omitted from its class's .jml has no position.
+        if (incarnationPosition == Position.NOPOS) incarnationPosition = 0;
         JCIdent n = factory.at(incarnationPosition).Ident(encodedName(vsym,incarnationPosition)); // bumps and uses 'unique'
         n.type = vsym.type;
         n.sym = vsym;
