@@ -165,5 +165,9 @@ test/gitbug1352_links/TestJava.java:84: verify: The prover cannot establish an a
     //@ check l.size() == 2; // ERROR
         ^
 Completed proof of TestJava.three(java.util.List<Integer>) with prover !!!! - with warnings
+Starting proof of TestJava.equalElement(java.util.Set<String>,String,String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.equalElement(java.util.Set<String>,String,String) with prover !!!! - no warnings
 Completed proving methods in TestJava
 17 verification failures
