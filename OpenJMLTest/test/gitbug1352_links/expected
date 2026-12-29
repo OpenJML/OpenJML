@@ -66,6 +66,11 @@ test/gitbug1352_links/Links.java:61: verify: Associated declaration: test/gitbug
   //@ assignable \nothing;
       ^
 Completed proof of Links.frame3(Links.L<Integer>) with prover !!!! - with warnings
+Starting proof of Links.paramsReverse(Links.L<Integer>,Links.L<Integer>) with prover !!!!
+test/gitbug1352_links/Links.java:67: verify: The prover cannot establish an assertion (Assert) in method paramsReverse
+    //@ check k.values == o; // ERROR: k may be a view of l
+        ^
+Completed proof of Links.paramsReverse(Links.L<Integer>,Links.L<Integer>) with prover !!!! - with warnings
 Completed proving methods in Links
 Proving methods in TestJava
 Starting proof of TestJava.TestJava() with prover !!!!
@@ -170,4 +175,4 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.equalElement(java.util.Set<String>,String,String) with prover !!!! - no warnings
 Completed proving methods in TestJava
-17 verification failures
+18 verification failures
