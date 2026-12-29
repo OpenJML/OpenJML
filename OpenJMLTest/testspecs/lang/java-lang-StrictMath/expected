@@ -1,0 +1,162 @@
+Proving methods in TestStrictMath
+Starting proof of TestStrictMath.sin(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.sin(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.cos(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.cos(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.tan(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.tan(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.asin(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.asin(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.acos(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.acos(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.atan(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.atan(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.toRadians(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.toRadians(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.toDegrees(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.toDegrees(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.exp(double) with prover !!!!
+Completed proof of TestStrictMath.exp(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.log(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.log(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.log10(double) with prover !!!!
+Completed proof of TestStrictMath.log10(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.log1p(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.log1p(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.expm1(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.expm1(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.sinh(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.sinh(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.cosh(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.cosh(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.tanh(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.tanh(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.cbrt(double) with prover !!!!
+Completed proof of TestStrictMath.cbrt(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.hypot(double,double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.hypot(double,double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.atan2(double,double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.atan2(double,double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.powPositiveBase(double,double) with prover !!!!
+Completed proof of TestStrictMath.powPositiveBase(double,double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.powSquare(double) with prover !!!!
+Completed proof of TestStrictMath.powSquare(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.addExact(int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.addExact(int,int) with prover !!!! - no warnings
+Starting proof of TestStrictMath.addExactOverflow(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.addExactOverflow(int) with prover !!!! - no warnings
+Starting proof of TestStrictMath.floorDivMod(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.floorDivMod(int) with prover !!!! - no warnings
+Starting proof of TestStrictMath.signum(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.signum(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.ulp(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.ulp(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.copySign(double) with prover !!!!
+Completed proof of TestStrictMath.copySign(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.copySignOfNaN(double) with prover !!!!
+Completed proof of TestStrictMath.copySignOfNaN(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.next(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.next(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.getExponent(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.getExponent(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.scalb(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMath.scalb(double) with prover !!!! - no warnings
+Starting proof of TestStrictMath.wrong_exp(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath/TestStrictMath.java:338: verify: The prover cannot establish an assertion (Assert) in method wrong_exp
+        //@ check StrictMath.exp(a) > 0;
+            ^
+Completed proof of TestStrictMath.wrong_exp(double) with prover !!!! - with warnings
+Starting proof of TestStrictMath.wrong_cosh(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath/TestStrictMath.java:344: verify: The prover cannot establish an assertion (Assert) in method wrong_cosh
+        //@ check Double.isFinite(StrictMath.cosh(a));
+            ^
+Completed proof of TestStrictMath.wrong_cosh(double) with prover !!!! - with warnings
+Starting proof of TestStrictMath.wrong_log(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath/TestStrictMath.java:350: verify: The prover cannot establish an assertion (Assert) in method wrong_log
+        //@ check StrictMath.log(a) >= 0;
+            ^
+Completed proof of TestStrictMath.wrong_log(double) with prover !!!! - with warnings
+Starting proof of TestStrictMath.wrong_hypot(double,double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath/TestStrictMath.java:356: verify: The prover cannot establish an assertion (Assert) in method wrong_hypot
+        //@ check Double.isFinite(StrictMath.hypot(x, y));
+            ^
+Completed proof of TestStrictMath.wrong_hypot(double,double) with prover !!!! - with warnings
+Starting proof of TestStrictMath.wrong_atan2(double,double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath/TestStrictMath.java:361: verify: The prover cannot establish an assertion (Assert) in method wrong_atan2
+        //@ check StrictMath.atan2(y, x) >= 0;
+            ^
+Completed proof of TestStrictMath.wrong_atan2(double,double) with prover !!!! - with warnings
+Starting proof of TestStrictMath.wrong_powCube(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath/TestStrictMath.java:367: verify: The prover cannot establish an assertion (Assert) in method wrong_powCube
+        //@ check StrictMath.pow(x, 3.0) >= 0;
+            ^
+Completed proof of TestStrictMath.wrong_powCube(double) with prover !!!! - with warnings
+Starting proof of TestStrictMath.wrong_floorMod(int,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath/TestStrictMath.java:373: verify: The prover cannot establish an assertion (Assert) in method wrong_floorMod
+        //@ check StrictMath.floorMod(x, y) >= 0;
+            ^
+Completed proof of TestStrictMath.wrong_floorMod(int,int) with prover !!!! - with warnings
+Starting proof of TestStrictMath.wrong_copySignOfNaN(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath/TestStrictMath.java:378: verify: The prover cannot establish an assertion (Assert) in method wrong_copySignOfNaN
+        //@ check StrictMath.copySign(a, Double.NaN) == a;
+            ^
+Completed proof of TestStrictMath.wrong_copySignOfNaN(double) with prover !!!! - with warnings
+Starting proof of TestStrictMath.wrong_ulp(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath/TestStrictMath.java:383: verify: The prover cannot establish an assertion (Assert) in method wrong_ulp
+        //@ check StrictMath.ulp(a) <= 1.0;
+            ^
+Completed proof of TestStrictMath.wrong_ulp(double) with prover !!!! - with warnings
+Completed proving methods in TestStrictMath
+9 verification failures

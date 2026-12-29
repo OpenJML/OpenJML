@@ -3421,8 +3421,8 @@ public final class Math {
     }
 
     // Constants used in scalb
-    static double twoToTheDoubleScaleUp = powerOfTwoD(512);
-    static double twoToTheDoubleScaleDown = powerOfTwoD(-512);
+    static final double twoToTheDoubleScaleUp = powerOfTwoD(512); // OPENJML -- final, so that no_state methods may read it
+    static final double twoToTheDoubleScaleDown = powerOfTwoD(-512); // OPENJML -- final, so that no_state methods may read it
 
     /**
      * Returns a floating-point power of two in the normal range.
