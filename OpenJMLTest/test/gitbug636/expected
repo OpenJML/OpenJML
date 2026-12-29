@@ -1,10 +1,10 @@
 test/gitbug636/Test.java:4: error: no suitable constructor found for String(String,StandardCharsets)
     //@   requires new String(s, cs) != null;
                    ^
-    constructor String.String(byte[],int) is not applicable
-      (argument mismatch; String cannot be converted to byte[])
-    constructor String.String(byte[],String) is not applicable
-      (argument mismatch; String cannot be converted to byte[])
+    constructor String.String(byte @org.jmlspecs.annotation.Nullable [],int) is not applicable
+      (argument mismatch; String cannot be converted to byte @org.jmlspecs.annotation.Nullable [])
+    constructor String.String(byte @org.jmlspecs.annotation.Nullable [],@org.jmlspecs.annotation.Nullable String) is not applicable
+      (argument mismatch; String cannot be converted to byte @org.jmlspecs.annotation.Nullable [])
     constructor String.String(byte @org.jmlspecs.annotation.Nullable [],@org.jmlspecs.annotation.Nullable Charset) is not applicable
       (argument mismatch; String cannot be converted to byte @org.jmlspecs.annotation.Nullable [])
     constructor String.String(AbstractStringBuilder,Void) is not applicable

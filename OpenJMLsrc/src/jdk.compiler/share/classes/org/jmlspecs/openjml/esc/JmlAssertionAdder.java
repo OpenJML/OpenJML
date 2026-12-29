@@ -1483,7 +1483,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					addStat(comment(methodDecl,
 							"Record component field assignments (implicit)", null));
 					var fa = treeutils.makeSelect(pmethodDecl.pos, currentEnv.currentReceiver, (Name)null);
-					havocHelper(pmethodDecl, List.<JCExpression>of(fa), false);
+					// The component fields are final, so this.* does not include them (#1444)
+					var assigned = new ListBuffer<JCExpression>().append(fa);
+					for (Symbol sym : classDecl.sym.getEnclosedElements()) {
+						if (sym.kind == Kinds.Kind.VAR && (sym.flags() & Flags.RECORD) != 0) {
+							assigned.add(treeutils.makeSelect(pmethodDecl.pos, currentEnv.currentReceiver, sym));
+						}
+					}
+					havocHelper(pmethodDecl, assigned.toList(), false);
 					for (Symbol sym : classDecl.sym.getEnclosedElements()) {
 						if (sym.kind == Kinds.Kind.VAR
 								&& (sym.flags() & Flags.RECORD) != 0) {
@@ -10204,36 +10211,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return false;
 	}
 
-	/** Returns a list of field access expressions that are the contents of 'fa',
-	 * which is presumed to be a datagroup, when viewed from the given class.
-	 * That is all 'in' declarations in 'csym' and its parents that have 'fs' as its target.
-	 */
-	java.util.List<JCFieldAccess> datagroupContents(JCFieldAccess fa, ClassSymbol csym) {
-		java.util.List<JCFieldAccess> list = new LinkedList<>();
-		list.add(fa); // FIXME - I don't think we need this
-		for (Type parent : parents(csym.type, false)) {
-			if (!(parent.tsym instanceof ClassSymbol))
-				continue; // TODO - Review - what to do with type variables
-			TypeSpecs tspecs = JmlSpecs.instance(context).getAttrSpecs((ClassSymbol) parent.tsym);
-			if (tspecs.specDecl == null)
-				continue;
-			for (JCTree tree : tspecs.specDecl.defs) {
-				if (tree instanceof JCVariableDecl) {
-					JCVariableDecl vd = (JCVariableDecl) tree;
-					if (isContainedIn(vd.sym, fa.sym)) {
-						if (list.stream().allMatch(f -> vd.sym != f.sym)) {
-							JCFieldAccess nfa = M.at(fa.pos).Select(fa.selected, vd.sym);
-							nfa.type = vd.type;
-							list.add(nfa);
-						}
-					}
-				}
-			}
-		}
-		return list;
-	}
-
-
 //	public boolean containsRange(JCExpression e) {
 //		var r = false;
 //		if (e instanceof JCFieldAccess fa) {
@@ -10268,23 +10245,34 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 * at its end (#896; then 'that' may be null). Returns whether any havoc was added. */
 	protected boolean havocAssignableClause(JmlMethodClause clause, JCExpression that, JmlSpecificationCase cs,
 			MethodSymbol calleeMethodSym, JCIdent newThisId, TranslationEnv calleeEnv, boolean atCall) {
-		boolean anyHavocs = false;
 		List<JCExpression> storerefs = expandStoreRefWithMaps(
 				((JmlMethodClauseStoreRef) clause).list, 
 				currentEnv.currentReceiver != null ? currentEnv.currentReceiver.type : calleeMethodSym.owner.type);
 		//System.out.println(" EXPANDED LIST " + storerefs);
-		ListBuffer<JCStatement> check4 = null;
 		Symbol tsym = newThisId == null ? calleeMethodSym.owner : newThisId.type.tsym;
 		while (tsym instanceof TypeVariableSymbol tv) tsym = ((Type.TypeVar)tv.type).getUpperBound().tsym;
 		//System.out.println("   WAS " + ((JmlMethodClauseStoreRef) clause).list);
 		//System.out.println("   NOW " + storerefs);
 		JmlStoreRef lsexpr = (JmlStoreRef)convertAssignableToLocsetExpression(clause, storerefs, (ClassSymbol)tsym, true);
+		// At the end of the method's own body the caller guards by the case's precondition
+		return havocLocations(clause, clause.source(), cs, ((JmlMethodInvocation)lsexpr.expression).args, calleeEnv, currentPreLabel,
+				item -> !atCall ? treeutils.trueLit : checkAccess2(clause.clauseKind, that, item, item, false,
+						treeutils.makeBooleanLiteral(item, true), false, calleeEnv, true));
+	}
+
+	/** Havocs each of the given locations (JmlStoreRefs, already expanded), evaluated in env, if the condition that 'guard' gives
+	 * for it holds; preLabel labels the state before the havoc. Used for the frames of calls and, by havocHelper, of loops,
+	 * havoc statements and block specifications (#1444). Returns whether any havoc was added. */
+	protected boolean havocLocations(DiagnosticPosition pos, JavaFileObject source, DiagnosticPosition cs, List<JCExpression> locations,
+			TranslationEnv calleeEnv, Name preLabel, java.util.function.Function<JmlStoreRef,JCExpression> guard) {
+		boolean anyHavocs = false;
+		ListBuffer<JCStatement> check4 = null;
 		// A linked field is havocked along with the field of the same group that holds it, under the same guard (#1352)
 		var linkedTo = new java.util.HashMap<JmlStoreRef, java.util.List<JmlStoreRef>>();
 		var merged = new java.util.HashSet<JmlStoreRef>();
-		if (esc) for (var i: ((JmlMethodInvocation)lsexpr.expression).args) {
+		if (esc) for (var i: locations) {
 			if (!(i instanceof JmlStoreRef link) || !link.linked) continue;
-			for (var j: ((JmlMethodInvocation)lsexpr.expression).args) {
+			for (var j: locations) {
 				if (j instanceof JmlStoreRef root && !root.linked && root.field == link.linkGroup && isLinkedObject(root)) {
 					linkedTo.computeIfAbsent(root, r -> new java.util.ArrayList<>()).add(link);
 					merged.add(link);
@@ -10292,17 +10280,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				}
 			}
 		}
-		for (var i: ((JmlMethodInvocation)lsexpr.expression).args) {
+		for (var i: locations) {
 		  if (i instanceof JmlStoreRef item) {
 			if (merged.contains(item)) continue;
-			if (esc && coveredByRoot(item, ((JmlMethodInvocation)lsexpr.expression).args)) continue;
+			if (esc && coveredByRoot(item, locations)) continue;
 			boolean containsEverything = false;
 
 			ListBuffer<JCExpression> newlist = new ListBuffer<JCExpression>();
 			//System.out.println("HAVOCING " + item);
-			var prex = !atCall ? treeutils.trueLit // the caller guards by the case's precondition
-														: checkAccess2(clause.clauseKind, that, item, item, false,
-															treeutils.makeBooleanLiteral(item, true), false, calleeEnv, true);
+			var prex = guard.apply(item);
 			//prex = convertJML(prex, calleeEnv);
             addStat(comment(item, ".......... Havocing " + item + " " + prex, null));
 			// For a[*].g or s.g: the element collection and the element fields havocked for all objects (#1254)
@@ -10321,7 +10307,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				}
 			} else if (item.field != null) {
 				boolean isStatic = utils.isJMLStatic(item.field);
-				if (!isStatic) {
+				if (!isStatic && item.receiver == null) {
+					// An instance field in a static data group: the field of every object (#1444)
+					check4 = pushBlock();
+					newlist.add(selectField(item.pos, null, item.field));
+				} else if (!isStatic) {
 					JCIdent recXout = newTemp(item, item.receiver.type);
 					check4 = pushBlock();
 					addAssume(item, Label.IMPLICIT_ASSUME, treeutils.makeEquality(item.pos, recXout, convertJML(item.receiver,calleeEnv)));
@@ -10335,7 +10325,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			} else if (item.receiver instanceof JmlStoreRef.ArrayRangeSet aset) {
 				// Elements of a 2-D range a[r2][r1]: havocked as a havoc statement of it is (#1329)
 				if (aset.recv.indexed instanceof JmlStoreRef.ArrayRangeSet) {
-					notImplemented(item, "havoc of " + item.originalStoreRef + "; it is treated as \\everything", clause.source());
+					notImplemented(item, "havoc of " + item.originalStoreRef + "; it is treated as \\everything", source);
 					containsEverything = true;
 					check4 = pushBlock();
 					newlist.add(M.at(item.pos).JmlSingleton(everythingKind));
@@ -10401,6 +10391,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				newlist.add(newloc);
 				//System.out.println("HAVOCRANGE " + newloc + " " + newlist);
 			} else if (item.local != null) {
+				check4 = pushBlock();
 				newlist.add(M.at(item.pos).Ident(item.local));
 			} else if (item.isEverything) {
 				containsEverything = true;
@@ -10441,13 +10432,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					}
 				}
 				var linkers = replaceByLinkers(item, newlist);
-				JCStatement havoc = M.at(clause.pos).JmlHavocStatement(newlist.toList());
+				JCStatement havoc = M.at(pos.getPreferredPosition()).JmlHavocStatement(newlist.toList());
 				addStat(havoc);
 				if (linkers != null) addAssume(item, Label.IMPLICIT_ASSUME, linkers);
 				if (item.range != null && newlist.first() instanceof JCArrayAccess elems) havocArrayLinkers(item, elems.indexed);
 				if (containsEverything) {
 					addNullnessAndTypeConditionsForInheritedFields(classDecl.sym,
-							false, currentEnv.currentReceiver == null);
+							false, currentEnv.currentReceiver == null || utils.isJMLStatic(methodDecl.sym));
 				}
 				// An object that is not an element keeps its fields (#1254)
 				for (VarSymbol f: elemFields) {
@@ -10458,7 +10449,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					var range = treeutils.makeAnd(p, treeutils.makeNotNull(p, o), notElem);
 					var now = treeutils.makeSelect(p, treeutils.makeIdent(p, d.sym), f);
 					var before = treeutils.makeOld(item, treeutils.makeSelect(p, treeutils.makeIdent(p, d.sym), f),
-							labelPropertiesStore.get(currentPreLabel));
+							labelPropertiesStore.get(preLabel));
 					var unchanged = treeutils.makeEquality(p, now, before);
 					var q = M.at(p).JmlQuantifiedExpr(QuantifiedExpressions.qforallKind, List.of(d), range, unchanged)
 							.setType(syms.booleanType);
@@ -10469,7 +10460,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			//System.out.println("HAVOCBLOCK " + prex + " " + bl);
 			if (!bl.stats.isEmpty()) {
 				if (item.linked) prex = treeutils.makeAndSimp(item.pos, treeutils.makeNotNull(item.pos, convertJML(item.receiver, calleeEnv)), prex);
-				JCStatement st = treeutils.isTrueLit(prex) ? bl : M.at(cs.pos + 1).If(prex, bl, null);
+				JCStatement st = treeutils.isTrueLit(prex) ? bl : M.at(cs.getPreferredPosition() + 1).If(prex, bl, null);
 				if (rac)
 					st = wrapRuntimeException(cs, st,
 							"JML undefined precondition while checking postconditions - exception thrown",
@@ -10674,51 +10665,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return (JCFieldAccess) M.at(pos).Select(obj, isAllocSym).setType(syms.booleanType);
 	}
 
-	/**
-	 * Expands any store-ref wildcard items and optionally datagroups, since they
-	 * depend on the base location and visibility
-	 */
-	protected List<JCExpression> expandStoreRefList(List<JCExpression> list, MethodSymbol base,
-			boolean expandDataGroup) {
-		ListBuffer<JCExpression> newlist = new ListBuffer<JCExpression>();
-		for (JCExpression item : list) {
-			if (expandDataGroup) {
-				if (item instanceof JCIdent) {
-					JCIdent id = (JCIdent) item;
-					if (id.sym.owner instanceof Symbol.ClassSymbol) {
-						if (utils.isJMLStatic(id.sym)) {
-							JCExpression sel = M.at(item.pos).Type(id.sym.owner.type);
-							item = M.at(item.pos).Select(sel, id.sym);
-							item.type = id.type;
-						} else {
-							item = M.at(item.pos).Select(currentEnv.currentReceiver, id.sym);
-							item.type = id.type;
-						}
-					}
-				}
-			}
-			if (item instanceof JCFieldAccess && ((JCFieldAccess) item).name == null) {
-				JCFieldAccess fa = (JCFieldAccess) item;
-				java.util.List<VarSymbol> exlist;
-				TypeSymbol csym = fa.selected.type.tsym;
-				exlist = utils.listJmlVisibleFields(csym, (TypeSymbol) base.owner, base.flags() & Flags.AccessFlags,
-						treeutils.isATypeTree(((JCFieldAccess) item).selected), true);
-				for (VarSymbol vsym : exlist) {
-					newlist.add(M.at(item).Select(fa.selected, vsym));
-				}
-			} else if (expandDataGroup && item instanceof JCFieldAccess) {
-				JCFieldAccess fa = (JCFieldAccess) item;
-				// FIXME - what class declaration to use here?
-				java.util.List<JCFieldAccess> clist = datagroupContents(fa, (ClassSymbol) base.owner);
-				newlist.addAll(clist);
-				//System.out.println("EXPANDED " + item + " TO " + clist);
-			} else {
-				newlist.add(item);
-			}
-		}
-		return newlist.toList();
-	}
-	
 	protected List<JCExpression> expandStoreRefWithMaps(List<JCExpression> items, Type base) {
 	    ListBuffer<JCExpression> out = new ListBuffer<>();
 	    for (var item: items) {
@@ -10753,16 +10699,24 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    return out.toList();
 	}
 
-	protected List<JCExpression> expandStoreRefListAll(List<JCExpression> list, MethodSymbol base) {
+	/** The field f of recv, or of every object if recv is null */
+	protected JCFieldAccess selectField(int pos, /*@ nullable */ JCExpression recv, VarSymbol f) {
+		JCFieldAccess fa = M.at(pos).Select(recv, f);
+		fa.type = f.type;
+		return fa;
+	}
+
+	/** Replaces each o.* (or T.*) by the instance (or static) fields of o (or T) that can change (#1444) */
+	protected List<JCExpression> expandWildcards(List<JCExpression> list) {
 		ListBuffer<JCExpression> newlist = new ListBuffer<JCExpression>();
 		for (JCExpression item : list) {
-			if (item instanceof JCFieldAccess && ((JCFieldAccess) item).name == null) {
-				JCFieldAccess fa = (JCFieldAccess) item;
-				// FIXME - use jml visibility (spec_public and spec_protected?)
-				java.util.List<VarSymbol> exlist = utils.listAllFields((TypeSymbol) base.owner,
-						treeutils.isATypeTree(((JCFieldAccess) item).selected));
-				for (VarSymbol vsym : exlist) {
-					newlist.add(M.at(item).Select(fa.selected, vsym));
+			if (item instanceof JCFieldAccess fa && fa.name == null) {
+				boolean forStatic = treeutils.isATypeTree(fa.selected);
+				TypeSymbol c = jmltypes.skipTypeVars(fa.selected.type, false).tsym;
+				for (VarSymbol v : utils.listAllFields(c, forStatic)) {
+					// (listAllFields includes the fields of enclosing classes; those of Object are fields of an interface too)
+					if (v.owner != syms.objectType.tsym && !c.isSubClass(v.owner, types)) continue;
+					if (utils.isJMLStatic(v) == forStatic && (!v.isFinal() || isModel(v))) newlist.add(selectField(item.pos, fa.selected, v));
 				}
 			} else {
 				newlist.add(item);
@@ -16881,7 +16835,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				if (tc.clauseType == inClause) {
 					JmlTypeClauseIn tcin = (JmlTypeClauseIn) tc;
 					for (JmlGroupName g : tcin.list) {
-						JCFieldAccess fa = treeutils.makeSelect(g.pos, recv, g.sym);
+						JCFieldAccess fa = recv == null ? selectField(g.pos, null, g.sym) : treeutils.makeSelect(g.pos, recv, g.sym);
 						if (!isDataGroup(fa.type))
 							havocList.add(fa);
 						havocModelFields(fa.selected, (VarSymbol) fa.sym, havocList);
@@ -16986,6 +16940,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         if (!comparingToCallee && kind == assignableClauseKind && frameTop instanceof JmlStatementLoopModifies loopwrites) {
           try {
             if (itargetEnv == null) targetEnv = currentEnv;
+            if (loopwrites instanceof BlockFrame block) {
+                targetEnv = targetEnv.newEnvCopy();
+                targetEnv.allocCount = block.allocCount;
+            }
             //System.out.println("CA2-LM " + methodDecl.sym + " " + lhsUnconverted + " " + currentEnv.currentReceiver + " " + currentEnv.allocCount + " " + frameTop);
             var srlist = lhs instanceof JmlStoreRef j ? List.<JmlStoreRef>of(j) : makeJmlStoreRef(pos, lhs, (ClassSymbol)methodSym.owner, false);
             var kindLabel = Label.ASSIGNABLE;
@@ -16995,8 +16953,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     //System.out.println("CHECK LOCAL " + v + " " + loopwrites.nestedLocals + " " + loopwrites + " " + loopwrites.storerefs + " " + loopwrites.asLocset);
                     if (loopwrites.nestedLocals.contains(v)) continue;
                     if (v.owner instanceof Symbol.MethodSymbol) {
-                        var frame = loopFrames(loopwrites).stream().filter(fr -> !hasLocal(fr, v)).findFirst().orElse(null);
+                        var frame = loopFrames(loopwrites).stream().filter(fr -> !hasLocal(fr, v)
+                                && !(fr instanceof BlockFrame && fr.storerefs.stream().anyMatch(e -> isEverything(e)))).findFirst().orElse(null);
                         if (frame == null) continue;
+                        if (loopwrites instanceof BlockFrame) {
+                            addAssertZ(true, pos, primarySource, kindLabel, treeutils.makeBooleanLiteral(pos, false), frame, frame.source(), null, frameTargetDisplay(lhsUnconverted));
+                            continue;
+                        }
                         utils.error(lhs, "jml.message", "Local variable is assigned but not present in loop frame clause: " + lhsUnconverted + " not in " + frame);
                     }
                 }
@@ -22472,9 +22435,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     /** The locations written by the calls in a loop that has no loop_writes clause, stated at the loop head (#1293):
      * each callee's assignable items with its receiver and arguments substituted. An item that needs a value that can
      * change in the loop is left out, with a warning unless that value is an object allocated in the loop; the call
-     * is then checked against the loop frame as usual. A callee writing \everything adds nothing and is reported. */
-    protected java.util.List<JCExpression> calleeFrameItems(TargetFinder finder, List<JCExpression> targets,
-            java.util.List<VarSymbol> locals) {
+     * is then checked against the loop frame as usual. A callee writing \everything adds nothing and is reported.
+     * For a block specification (forBlock), null is returned instead if anything would be left out (#1444). */
+    protected /*@ nullable */ java.util.List<JCExpression> calleeFrameItems(TargetFinder finder, List<JCExpression> targets,
+            java.util.List<VarSymbol> locals, boolean forBlock) {
         java.util.List<JCExpression> items = new java.util.ArrayList<>();
         for (JCExpression call : finder.calls) {
             MethodSymbol msym;
@@ -22482,14 +22446,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             List<JCExpression> args;
             boolean fresh;
             if (call instanceof JCNewClass nc) {
-                if (!(nc.constructor instanceof MethodSymbol m)) continue;
+                if (!(nc.constructor instanceof MethodSymbol m)) { if (forBlock) return null; else continue; }
                 msym = m;
                 receiver = null;
                 args = nc.args;
                 fresh = true;
             } else {
                 var app = (JCMethodInvocation)call;
-                if (!(TreeInfo.symbol(app.meth) instanceof MethodSymbol m)) continue;
+                if (!(TreeInfo.symbol(app.meth) instanceof MethodSymbol m)) { if (forBlock) return null; else continue; }
                 msym = m;
                 args = app.args;
                 receiver = app.meth instanceof JCFieldAccess fa && !utils.isJMLStatic(msym) ? fa.selected : null;
@@ -22502,7 +22466,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 }
             }
             if (specs.isPureMethod(msym)) continue;
-            boolean receiverStable = receiver == null || isLoopStable(receiver, targets, locals);
+            boolean receiverStable = receiver == null || (forBlock ? isBlockStable(receiver, targets, locals, false) : isLoopStable(receiver, targets, locals));
             boolean cannotInfer = false;
             JmlSpecificationCase everythingCase = null;
             boolean everythingIsDefault = false;
@@ -22538,12 +22502,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                             if (fresh) continue;
                             ok = false;
                         }
-                        for (JCExpression a : sub.usedArgs) ok &= isLoopStable(a, targets, locals);
+                        for (JCExpression a : sub.usedArgs) ok &= forBlock ? isBlockStable(a, targets, locals, false) : isLoopStable(a, targets, locals);
+                        if (forBlock && sub.usedReceiver && call instanceof JCNewClass) continue; // the new object
+                        if (forBlock) ok &= isBlockStableLocation(newitem, targets, locals);
                         if (ok) items.add(newitem);
                         else cannotInfer = true;
                     }
                 }
             }
+            if (forBlock && (everythingCase != null || cannotInfer)) return null;
             var prev = log.useSource(loopSource);
             try {
                 // a caller with a frame other than \everything already reports the callee at the call
@@ -22715,7 +22682,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             }
             Set<String> seen = new HashSet<>();
             for (JCExpression t : newtargets) seen.add(t.toString());
-            if (esc) for (JCExpression item : calleeFrameItems(finder, targets.toList(), locals)) { // the loop frame is checked only by ESC
+            if (esc) for (JCExpression item : calleeFrameItems(finder, targets.toList(), locals, false)) { // the loop frame is checked only by ESC
                 if (!seen.add(item.toString())) continue;
                 newlist.add(convertNoSplit(item));
                 newtargets.add(item);
@@ -22754,6 +22721,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             utils.note(foundLoopMod, "jml.message", "Inferred clause: " + foundLoopMod);
         }
         foundLoopMod.nestedLocals = locals;
+        if (finder.havocs.isEmpty()) foundLoopMod.directTargets = targets.toList();
         var prev = Log.instance(context).useSource(loopSource);
         for (var expr: newlist.toList()) {
             var converted = convertLHS2(expr); // FIXME - is this needed?
@@ -22774,7 +22742,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     protected void loopHelperHavoc(DiagnosticPosition pos, List<JCExpression> havocList, List<JmlStatementLoop> loopSpecs) {
 
         // FIXME - we are sending to havocHelper the converted expressions, but havocHelper also needs the unconverted expressions to emit to users
+		var kept = invariantsBefore(pos, havocList, frameStack.peek() instanceof JmlStatementLoopModifies frame ? frame.directTargets : null);
 		var havocStatement = havocHelper(pos, havocList, false);
+		assumeKeptInvariants(pos, kept);
 		debugLM("B", loopSpecs);
 //		System.out.println("HAVOC " + havocStatement);
 //        System.out.println("LW " + foundLoopMod);
@@ -22789,14 +22759,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //        addStat(M.at(p).If(e, st, null));
 //		addStat(st);
 		boolean allLocal = true;
-        List<JCExpression> newlistx = expandStoreRefList(havocList, methodDecl.sym, true);
+        List<JCExpression> newlistx = havocStatement.storerefs;
 		{
 			for (JCExpression item : newlistx) {
 				if (item instanceof JCIdent) {
 					addNullnessTypeCondition(item, ((JCIdent) item).sym, false);
 				} else if (item instanceof JCFieldAccess) {
 					JCFieldAccess fa = (JCFieldAccess) item;
-					if (fa.name != null) {
+					if (fa.name != null && fa.selected != null) {
 						JCExpression saved = currentEnv.currentReceiver;
 						currentEnv.currentReceiver = fa.selected;
 						addNullnessTypeCondition(item, fa.sym, false);
@@ -26260,9 +26230,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         havocHelper(that, that.storerefs, true);
     }
     
+    /** Havocs the locations 'locsets' and everything in their data groups, first checking them against the enclosing frame if
+     * checkAccess is true. The result (not itself a statement of the translation) lists the havocked locations. */
     public JmlStatementHavoc havocHelper(DiagnosticPosition pos, List<JCExpression> locsets, boolean checkAccess) {
+        int depth = statementStack.size();
         try {
-            //System.out.println("HAVOC HELPER - A " + locsets);
             var convertedExprs = new ListBuffer<JCExpression>();
             for (var expr: locsets) {
                 var converted = convertLHS2(expr);
@@ -26273,38 +26245,150 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 }
                 // FIXME - what about other things than JCIdent; does being ghost matter
             }
-            var lst = expandStoreRefListAll(convertedExprs.toList(), currentEnv.methodSym);
-            var stat = M.at(pos).JmlHavocStatement(lst);
-
-            JmlLabeledStatement sttt = markUniqueLocation(null);
-            addStat(sttt);
-            addStat(stat);
-            havocLinkers(pos, lst);
-            allocCounter++;
-            changeState(pos, List.<StoreRefGroup>of(convertFrameConditionList(pos, treeutils.trueLit, lst)), sttt.label);
-            for (var sr: lst) {
-                JCExpression pred = typeAssumption(sr);
-                if (pred != null) addAssume(sr, Label.IMPLICIT_ASSUME, pred);
-            }
-            result = stat; // I don't think this matters
-            //System.out.println("HAVOC HELPER - Z " + stat);
-            return stat;
+            return havocConverted(pos, expandWildcards(convertedExprs.toList()));
         } catch (JmlNotImplementedException e) {
+            // Untranslatable locations stand for \everything, as at calls (#1316)
+            discardBlocksTo(depth);
             notImplemented("havoc statement containing ", e);
-        } catch (Exception e) {
-            Utils.debugOut().println("CRASH IN HAVOC HELPER");
-            Utils.conditionalPrintStack(e);
+            return havocConverted(pos, List.<JCExpression>of(M.at(pos.getPreferredPosition()).JmlSingleton(everythingKind)));
         }
-        return null;
     }
-    
+
+    /** Havocs the converted locations 'lst' and everything in their data groups (#1444) */
+    private JmlStatementHavoc havocConverted(DiagnosticPosition pos, List<JCExpression> lst) {
+        JmlLabeledStatement before = markUniqueLocation(null);
+        addStat(before);
+        // Fields of single objects are havocked in one statement; the rest as at calls
+        var fields = new java.util.LinkedHashMap<String,JCExpression>();
+        var others = new ListBuffer<JCExpression>();
+        boolean savedT = translatingJML;
+        translatingJML = true;
+        try {
+            for (JCExpression e: lst) {
+                boolean isField = e instanceof JCFieldAccess fa ? fa.sym instanceof VarSymbol && e.type != locsetType
+                        : e instanceof JCIdent id ? id.sym instanceof VarSymbol && id.sym.owner instanceof ClassSymbol && e.type != locsetType
+                        : e instanceof JCArrayAccess aa && indexedModelField(aa) != null;
+                if (!isField || (e instanceof JCFieldAccess fa && fa.selected == null)) {
+                    fields.putIfAbsent(e.toString(), e);
+                    if (isField) addContainingModelFields(null, (VarSymbol)((JCFieldAccess)e).sym, fields);
+                    continue;
+                }
+                var srs = makeJmlStoreRef(pos, e, classDecl.sym, true);
+                boolean simple = srs.stream().allMatch(sr -> sr.field != null && sr.range == null && !sr.linked && !(sr.receiver instanceof JmlStoreRef.ElementSet));
+                if (!simple) {
+                    others.appendList(List.<JCExpression>from(srs));
+                    continue;
+                }
+                JCExpression root = e instanceof JCFieldAccess fa ? fa.selected : null;
+                for (var sr: srs) {
+                    boolean isStatic = utils.isJMLStatic(sr.field);
+                    JCExpression recv = isStatic ? treeutils.makeType(e.pos, sr.field.owner.type)
+                            : sr.receiver == null ? null : root != null && !treeutils.isATypeTree(root) ? root : sr.receiver;
+                    JCFieldAccess loc = selectField(e.pos, recv, sr.field);
+                    fields.putIfAbsent(loc.toString(), loc);
+                    addContainingModelFields(recv, sr.field, fields);
+                }
+            }
+        } finally {
+            translatingJML = savedT;
+        }
+        var stat = M.at(pos).JmlHavocStatement(List.from(fields.values()));
+        addStat(stat);
+        havocLinkers(pos, stat.storerefs); // (havocLocations does this for the others)
+        var havocked = new ListBuffer<JCExpression>();
+        havocked.appendList(stat.storerefs);
+        if (!others.isEmpty()) {
+            var env = currentEnv.newEnvCopy();
+            env.stateLabel = before.label;
+            havocLocations(pos, log.currentSourceFile(), pos, others.toList(), env, before.label, item -> treeutils.trueLit);
+            for (var o: others) {
+                if (o instanceof JmlStoreRef sr && sr.field != null && !sr.linked && sr.receiver != null && !(sr.receiver instanceof JmlStoreRef.ElementSet)) {
+                    havocked.add(selectField(sr.pos, sr.receiver, sr.field));
+                }
+            }
+        }
+        allocCounter++;
+        boolean unknownObjects = lst.stream().anyMatch(e -> e instanceof JCFieldAccess fa && fa.selected == null);
+        changeState(pos, List.<StoreRefGroup>of(unknownObjects ? new StoreRefGroup(treeutils.trueLit, StoreRefGroup.Kind.EVERYTHING)
+                : convertFrameConditionList(pos, treeutils.trueLit, lst)), before.label);
+        for (var sr: havocked) {
+            if (sr instanceof JCFieldAccess fa && fa.selected == null) continue;
+            JCExpression pred = typeAssumption(sr);
+            if (pred != null) addAssume(sr, Label.IMPLICIT_ASSUME, pred);
+        }
+        result = stat; // I don't think this matters
+        return M.at(pos).JmlHavocStatement(havocked.toList());
+    }
+
+    /** Whether e is o.* or o.g for a model field g */
+    private boolean isGroupOfObject(JCExpression e) {
+        return e instanceof JCFieldAccess fa && fa.selected != null && !treeutils.isATypeTree(fa.selected)
+                && (fa.name == null || fa.sym instanceof VarSymbol v && isModel(v) && !utils.isJMLStatic(v));
+    }
+
+    /** An object whose fields are about to be havocked, and whether its invariants hold before that */
+    private record KeptInvariants(JCExpression object, JCIdent before) {}
+
+    /** The objects o for which the (converted) list has o.* or o.g and whose invariants, if they hold before a loop or block, hold
+     * after it: those with no field that the statements assign directly (directTargets), so that they change only by calls, which
+     * preserve invariants (#1444). None if directTargets is null. */
+    private java.util.List<KeptInvariants> invariantsBefore(DiagnosticPosition pos, List<JCExpression> list, /*@ nullable */ List<JCExpression> directTargets) {
+        var result = new java.util.ArrayList<KeptInvariants>();
+        if (directTargets == null) return result;
+        var seen = new java.util.HashSet<String>();
+        for (JCExpression e: list) {
+            if (!isGroupOfObject(e)) continue;
+            JCExpression o = ((JCFieldAccess)e).selected;
+            if (isThisReceiver(o) || !o.type.isReference() || jmltypes.isJmlType(o.type) || !seen.add(o.toString())) continue;
+            Type t = jmltypes.erasure(jmltypes.skipTypeVars(o.type, false));
+            boolean assigned = directTargets.stream().anyMatch(d -> {
+                JCExpression x = TreeInfo.skipParens(d);
+                if (x instanceof JCArrayAccess) return true; // perhaps an array that the object holds
+                if (!(TreeInfo.symbol(x) instanceof VarSymbol v) || !(v.owner instanceof ClassSymbol c)) return false;
+                Type ct = jmltypes.erasure(c.type);
+                return c.isInterface() || jmltypes.isSubtype(ct, t) || jmltypes.isSubtype(t, ct);
+            });
+            if (assigned) continue;
+            JCExpression inv = getInvariantAll(pos, o.type, o, true);
+            if (inv != null) result.add(new KeptInvariants(o, newTemp(inv)));
+        }
+        return result;
+    }
+
+    private void assumeKeptInvariants(DiagnosticPosition pos, java.util.List<KeptInvariants> kept) {
+        for (var k: kept) {
+            JCExpression inv = getInvariantAll(pos, k.object.type, k.object, true);
+            if (inv != null) addAssume(pos, Label.IMPLICIT_ASSUME, treeutils.makeImplies(pos.getPreferredPosition(), copy(k.before), inv));
+        }
+    }
+
+    /** Adds the model fields whose data groups contain field f of recv (of every object if recv is null) */
+    private void addContainingModelFields(/*@ nullable */ JCExpression recv, VarSymbol f, java.util.Map<String,JCExpression> fields) {
+        var list = new ListBuffer<JCExpression>();
+        havocModelFields(recv, f, list);
+        for (var m: list) fields.putIfAbsent(m.toString(), m);
+    }
+
     /** This is for converting memory location expressions within JML expressions or statements (e.g. havoc statements);
      * that is, all the expressions within the tree are converted except that the form as a l-value is retained;
      * checks for null receivers and out of range indices are inserted, and incorporate 'condition'. */
     public JCExpression convertLHS2(JCExpression e) {
         //if (e.type == null) System.out.println("LHS2 NO TYPE " + e); // Not necessarily a failure, but indicates a bug somewhere -- except for x.*
         //System.out.println("CONVERTLHS2 " + e + " " + e.getClass() + " " + condition);
-        if (e instanceof JCFieldAccess fa) {
+        if (e instanceof JCFieldAccess fa && fa.selected == null) {
+            return e; // the field of every object
+        } else if (e instanceof JCFieldAccess fa && fa.selected instanceof JCArrayAccess sel && elementSetCollection(fa) != null) {
+            // a[*].f: only the array is evaluated (#1444)
+            var elems = M.at(sel.pos).Indexed(newTempIfNeeded(convertJML(sel.indexed)), M.at(sel.pos).JmlRange(null, null).setType(RANGE));
+            elems.setType(sel.type);
+            return M.at(fa.pos).Select(elems, fa.sym).setType(e.type);
+        } else if (e instanceof JCArrayAccess aa && indexedModelField(aa) != null) {
+            // An indexed model field, e.g. elems[n], is not an array access (#1444)
+            JCExpression index = aa.index instanceof JmlRange r
+                    ? M.at(r.pos).JmlRange(newTempIfNeeded(convertJML(r.lo)), newTempIfNeeded(convertJML(r.hi))).setType(RANGE)
+                    : newTempIfNeeded(convertJML(aa.index));
+            return M.at(aa.pos).Indexed(convertLHS2(aa.indexed), index).setType(e.type);
+        } else if (e instanceof JCFieldAccess fa) {
             //System.out.println("CONVERTLHS2-A " + fa + " " + fa.selected + " " + treeutils.isATypeTree(fa.selected));
             if (treeutils.isATypeTree(fa.selected)) {
                 return e;
@@ -26556,14 +26640,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		assumingPostConditions = saved;
 	}
 	
-	/** Keeps track of the innermost statement spec */
-	JmlStatementSpec innerStatementSpec = null;
-
     // OK
     @Override
     public void visitJmlStatementSpec(JmlStatementSpec that) {
-        JmlStatementSpec savedInner = innerStatementSpec;
-        innerStatementSpec = that;
         var savedCurrentOldLabel = currentOldLabel;
         currentOldLabel = that.label;
         try {
@@ -26572,7 +26651,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
             if (rac) {
                 racRefining(that);
-                innerStatementSpec = savedInner;
                 result = null;
                 return;
             }
@@ -26580,7 +26658,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 // Ignore
                 convert(that.statements);
                 result = null;
-                innerStatementSpec = savedInner;
                 return;
             }
 
@@ -26616,18 +26693,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         addAssert(clause, Label.PRECONDITION, convertJML(((JmlMethodClauseExpr)clause).expression));
                     }
                 }
+                havocBlockFrame(that);
                 for (var cs: sspecs.cases) {
-                    for (JmlMethodClause clause : cs.clauses) {
-                        if (clause.clauseKind != assignableClauseKind)
-                            continue;
-                        JmlMethodClauseStoreRef a = (JmlMethodClauseStoreRef) clause;
-                        ListBuffer<JCExpression> newlist = new ListBuffer<>();
-                        for (JCExpression sf : a.list) {
-                            newlist.add(convertAssignable(sf, currentEnv.currentReceiver, true));
-                        }
-                        JmlStatementHavoc hv = M.at(a).JmlHavocStatement(newlist.toList());
-                        addStat(hv);
-                    }
                     // The block either completes normally, satisfying its ensures clauses, or takes one of the
                     // abrupt exits its returns, throws, breaks and continues clauses allow (#867)
                     var exits = blockExitClauses(cs);
@@ -26686,9 +26753,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 ListBuffer<JCStatement> check = pushBlock();
                 JCBlock body;
                 int haltsBefore = refiningHalts++;
+                BlockFrame frame = blockFrame(that);
+                if (frame != null) frameStack.push(frame);
                 try {
                     convert(that.newStatements);
                 } finally {
+                    if (frame != null) frameStack.pop();
                     refiningExits.pop();
                     body = popBlock(that, check);
                 }
@@ -26724,11 +26794,247 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     break;
                 }
             }
-            innerStatementSpec = savedInner;
             result = null;
         } finally {
             currentOldLabel = savedCurrentOldLabel;
         }
+    }
+
+    /** The frame of a refining statement, while its statements are translated: on frameStack, like the frame of a loop. Its
+     * locations are evaluated at the beginning of the block (#1444). */
+    protected static class BlockFrame extends JmlStatementLoopModifies {
+        final int allocCount; // objects allocated later are fresh in the block
+        BlockFrame(JmlMethodClause clause, List<JCExpression> storerefs, int allocCount) {
+            super(clause.pos, clause.clauseKind, storerefs);
+            this.allocCount = allocCount;
+            this.source = clause.source();
+        }
+        private final JavaFileObject source;
+        @Override public JavaFileObject source() { return source; }
+    }
+
+    /** The assignable clauses of refining statement 'that' */
+    private java.util.List<JmlMethodClauseStoreRef> blockFrameClauses(JmlStatementSpec that) {
+        var list = new java.util.ArrayList<JmlMethodClauseStoreRef>();
+        if (!that.statementSpecs.cases.isEmpty()) for (var cl: that.statementSpecs.cases.head.clauses) { // only one case is supported
+            if (cl.clauseKind == assignableClauseKind && cl instanceof JmlMethodClauseStoreRef sr) list.add(sr);
+        }
+        return list;
+    }
+
+    private static boolean isEverything(JCExpression e) {
+        return e instanceof JmlSingleton s && s.kind == everythingKind || e instanceof JmlStoreRefKeyword k && k.kind == everythingKind;
+    }
+
+    private static boolean isOuterLocal(JCExpression e, java.util.List<VarSymbol> locals) {
+        return e instanceof JCIdent id && id.sym instanceof VarSymbol v && v.owner instanceof MethodSymbol && !locals.contains(v);
+    }
+
+    /** The frame against which the statements of 'that' are checked: the intersection of its assignable clauses; null, so that
+     * the enclosing frame applies, if there are none or one cannot be translated */
+    protected /*@ nullable */ BlockFrame blockFrame(JmlStatementSpec that) {
+        var locals = new java.util.ArrayList<VarSymbol>();
+        new TargetFinder(context).find(that.statements, null, locals);
+        BlockFrame frame = null;
+        var locsets = new ListBuffer<JCExpression>();
+        for (var clause: blockFrameClauses(that)) {
+            int depth = statementStack.size();
+            try {
+                var items = new ListBuffer<JCExpression>();
+                for (var e: clause.list) items.add(convertLHS2(copy(e)));
+                var f = new BlockFrame(clause, items.toList(), allocCounter);
+                f.nestedLocals = locals;
+                f.asLocset = convertAssignableToLocsetExpression(f, f.storerefs, enclosingClass, true);
+                locsets.add(f.asLocset);
+                if (frame == null) frame = f;
+                else frame.otherFrames = frame.otherFrames.append(f);
+            } catch (JmlNotImplementedException e) {
+                discardBlocksTo(depth);
+                notImplementedFrame(clause, e);
+            }
+        }
+        if (locsets.size() > 1) frame.asLocset = treeutils.makeLocsetIntersection(frame, locsets.toList());
+        return frame;
+    }
+
+    /** For the summary of refining statement 'that': havocs its frame, after checking it against the enclosing frame. Without an
+     * assignable clause, the frame is the enclosing frame (#1444). */
+    protected void havocBlockFrame(JmlStatementSpec that) {
+        var clauses = blockFrameClauses(that);
+        var locals = new java.util.ArrayList<VarSymbol>();
+        var finder = new TargetFinder(context);
+        List<JCExpression> targets = finder.find(that.statements, null, locals).toList();
+        var items = new ListBuffer<JCExpression>();
+        var enclosing = clauses.isEmpty() ? enclosingFrame() : new java.util.ArrayList<EnclosingFrame>();
+        if (clauses.isEmpty()) {
+            // The enclosing frame does not name everything that the statements may write: for a method, not local variables or
+            // objects allocated since its beginning
+            items.appendList(blockTargets(finder, targets, locals));
+        } else {
+            // The statements are checked against the intersection of the clauses; the havoc is of their union, as for loops (#1414)
+            for (var clause: clauses) for (var e: clause.list) items.add(copy(e));
+        }
+        boolean everything = items.stream().anyMatch(e -> isEverything(e));
+        if (everything) { // which does not include local variables
+            for (var t: targets) if (isOuterLocal(t, locals)) items.add(copy(t));
+        }
+        var groups = new ListBuffer<JCExpression>();
+        for (var e: items) if (isGroupOfObject(e)) groups.add(convertLHS2(e));
+        for (var fr: enclosing) for (var sr: fr.locations) {
+            if (sr.field != null && isModel(sr.field) && !sr.linked && sr.receiver != null && !(sr.receiver instanceof JmlStoreRef.ElementSet)) {
+                groups.add(selectField(sr.pos, sr.receiver, sr.field));
+            }
+        }
+        var kept = invariantsBefore(that, groups.toList(), finder.havocs.isEmpty() ? targets : null);
+        // First, as these locations are stated at the beginning of the block; those of the enclosing frame are already evaluated
+        havocHelper(clauses.isEmpty() ? that : clauses.get(0), items.toList(), !clauses.isEmpty());
+        if (!enclosing.isEmpty()) {
+            JmlLabeledStatement before = markUniqueLocation(null);
+            addStat(before);
+            var changed = new ListBuffer<StoreRefGroup>();
+            for (var fr: enclosing) {
+                var env = fr.env.newEnvCopy();
+                if (env.stateLabel == null) env.stateLabel = before.label;
+                havocLocations(that, log.currentSourceFile(), that, List.<JCExpression>from(fr.locations), env, before.label, item -> copy(fr.guard));
+                var locations = new ListBuffer<StoreRefGroup.Item>();
+                for (var sr: fr.locations) locations.add(frameItem(sr));
+                changed.add(new StoreRefGroup(copy(fr.guard), locations.toList()));
+            }
+            changeState(that, changed.toList(), before.label);
+        }
+        assumeKeptInvariants(that, kept);
+        if (everything) addNullnessAndTypeConditionsForInheritedFields(classDecl.sym, false,
+                currentEnv.currentReceiver == null || utils.isJMLStatic(methodDecl.sym));
+    }
+
+    /** Locations of the innermost enclosing frame, which apply if guard holds; evaluated in env */
+    private record EnclosingFrame(JCExpression guard, java.util.List<JmlStoreRef> locations, TranslationEnv env) {}
+
+    /** The fields and array elements of the innermost enclosing frame: that of a loop or block, or of each specification case of the
+     * method. Local variables are left out: a block can change only those that it assigns (#1444). */
+    private java.util.List<EnclosingFrame> enclosingFrame() {
+        var result = new java.util.ArrayList<EnclosingFrame>();
+        if (frameStack.peek() instanceof JmlStatementLoopModifies frame) {
+            result.add(new EnclosingFrame(treeutils.trueLit, frameLocations(frame.asLocset), currentEnv));
+            return result;
+        }
+        TranslationEnv env = currentEnv.newEnvCopy(); // as in checkAccess2
+        env.currentReceiver = explicitThisId;
+        env.stateLabel = attr.preLabel;
+        env.methodSym = methodDecl.sym;
+        for (MethodSymbol parent : utils.parents(methodDecl.sym, true)) {
+            JmlMethodSpecs denested = parent.params == null ? null : JmlSpecs.instance(context).getDenestedSpecs(parent);
+            if (denested == null) continue;
+            for (JmlSpecificationCase scase : denested.cases) {
+                if (!isVisibleSpecificationCase(methodDecl, methodDecl.sym, parent, scase, false)) continue;
+                JCExpression pre = preconditions.get(scase);
+                if (pre == null) pre = treeutils.trueLit;
+                if (!treeutils.isFalseLit(pre)) result.add(new EnclosingFrame(pre, frameLocations(scase.writeFrame), env));
+            }
+        }
+        if (result.isEmpty()) result.add(new EnclosingFrame(treeutils.trueLit, frameLocations(null), env));
+        return result;
+    }
+
+    /** The fields and array elements in the locset frame, or for an intersection in any of its operands; \everything if frame is null
+     * or cannot be listed */
+    private java.util.List<JmlStoreRef> frameLocations(/*@ nullable */ JCExpression frame) {
+        var result = new java.util.ArrayList<JmlStoreRef>();
+        if (!addFrameLocations(frame, result)) {
+            result.clear();
+            result.add((JmlStoreRef)M.at(methodDecl.pos).JmlStoreRef(true, null, null, null, null, null, null).setType(locsetType));
+        }
+        return result;
+    }
+
+    private boolean addFrameLocations(/*@ nullable */ JCExpression e, java.util.List<JmlStoreRef> result) {
+        if (e instanceof JmlStoreRef sr) {
+            if (sr.isNothing() || sr.local != null) return true;
+            if (sr.expression != null) return addFrameLocations(sr.expression, result);
+            if (sr.isEverything || (sr.field == null && sr.range == null)) return false;
+            result.add(sr);
+            return true;
+        }
+        if (e instanceof JmlMethodInvocation mi && (mi.kind == LocsetExtensions.unionKind || mi.kind == LocsetExtensions.intersectionKind)) {
+            for (var arg: mi.args) if (!addFrameLocations(arg, result)) return false;
+            return true;
+        }
+        return false;
+    }
+
+    /** The locations that the statements of a block may write, stated at the beginning of the block: \everything if one of them
+     * cannot be. Unlike an inferred loop frame, the result is not checked, so nothing may be left out (#1444). */
+    private List<JCExpression> blockTargets(TargetFinder finder, List<JCExpression> targets, java.util.List<VarSymbol> locals) {
+        var items = new ListBuffer<JCExpression>();
+        var everything = List.<JCExpression>of(M.at(Position.NOPOS).JmlSingleton(everythingKind));
+        for (var havoc: finder.havocs) {
+            for (var e: havoc.storerefs) {
+                if (isOuterLocal(e, locals)) items.add(copy(e));
+                else if (!(e instanceof JCIdent id && locals.contains(id.sym))) return everything;
+            }
+        }
+        boolean heapStable = finder.calls.stream().allMatch(c -> c instanceof JCMethodInvocation app
+                && TreeInfo.symbol(app.meth) instanceof MethodSymbol m && specs.isPureMethod(m));
+        for (JCExpression target: targets) {
+            JCExpression t = TreeInfo.skipParens(target);
+            if (t instanceof JCIdent id) {
+                if (!locals.contains(id.sym)) items.add(copy(t));
+            } else if (t instanceof JCFieldAccess fa && fa.sym instanceof VarSymbol v) {
+                if (isFreshLocal(fa.selected, finder, targets)) continue;
+                if (utils.isJMLStatic(v) || isBlockStable(fa.selected, targets, locals, heapStable)) items.add(copy(t));
+                else items.add(selectField(t.pos, null, v)); // some object, not known at the beginning
+            } else if (t instanceof JCArrayAccess aa) {
+                if (isFreshLocal(aa.indexed, finder, targets)) continue;
+                if (!isBlockStable(aa.indexed, targets, locals, heapStable)) return everything;
+                items.add(isBlockStable(aa.index, targets, locals, heapStable) ? copy(t)
+                        : M.at(t.pos).Indexed(copy(aa.indexed), M.at(t.pos).JmlRange(null, null).setType(RANGE)).setType(t.type));
+            } else {
+                return everything;
+            }
+        }
+        var callItems = calleeFrameItems(finder, targets, locals, true);
+        if (callItems == null) return everything;
+        items.appendList(List.from(callItems));
+        return items.toList();
+    }
+
+    /** Whether e is a local that denotes, throughout the block that declares it, an object or array allocated in the block */
+    private static boolean isFreshLocal(JCExpression e, TargetFinder finder, List<JCExpression> targets) {
+        return e instanceof JCIdent id && id.sym instanceof VarSymbol v && finder.freshLocals.contains(v) && !isAssigned(v, targets);
+    }
+
+    /** Whether the store-ref e denotes the same locations throughout a block that may change any field */
+    private boolean isBlockStableLocation(JCExpression e, List<JCExpression> targets, java.util.List<VarSymbol> locals) {
+        if (e instanceof JCIdent) return true;
+        if (e instanceof JCFieldAccess fa) {
+            return treeutils.isATypeTree(fa.selected) || isBlockStable(fa.selected, targets, locals, false);
+        }
+        if (e instanceof JCArrayAccess aa) {
+            boolean indexStable = aa.index == null || (aa.index instanceof JmlRange r
+                    ? (r.lo == null || isBlockStable(r.lo, targets, locals, false)) && (r.hi == null || isBlockStable(r.hi, targets, locals, false))
+                    : isBlockStable(aa.index, targets, locals, false));
+            return indexStable && isBlockStable(aa.indexed, targets, locals, false);
+        }
+        return false;
+    }
+
+    /** Whether one of the targets is variable or field v itself, not an element of its value */
+    private static boolean isAssigned(Symbol v, List<JCExpression> targets) {
+        return targets.stream().anyMatch(t -> !(TreeInfo.skipParens(t) instanceof JCArrayAccess) && TreeInfo.symbol(t) == v);
+    }
+
+    /** Whether e has the same value throughout a block, as far as its syntax tells; if heapStable is false, only if e reads no
+     * field that can change */
+    private boolean isBlockStable(JCExpression e, List<JCExpression> targets, java.util.List<VarSymbol> locals, boolean heapStable) {
+        e = TreeInfo.skipParens(e);
+        if (e instanceof JCLiteral) return true;
+        if (e instanceof JCTypeCast c) return isBlockStable(c.expr, targets, locals, heapStable);
+        if (e instanceof JCIdent id && (id.name == names._this || id.name == names._super)) return true;
+        if (!(e instanceof JCIdent || e instanceof JCFieldAccess)) return false;
+        if (!(TreeInfo.symbol(e) instanceof VarSymbol v)) return TreeInfo.symbol(e) != null;
+        if (locals.contains(v) || isAssigned(v, targets)) return false;
+        if (!heapStable && v.owner instanceof ClassSymbol && !v.isFinal()) return false;
+        return !(e instanceof JCFieldAccess fa) || utils.isJMLStatic(v) || isBlockStable(fa.selected, targets, locals, heapStable);
     }
 
     /** Computes once the declarations of 'that' that its exports clause makes visible after it (declared without
@@ -29199,7 +29505,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			    result = containsElementSet(smaller, targetEnv, isSmallerConverted, es, sr.field, bigger);
 			} else {
 			    // fields
-			    JCExpression e = containsField(smaller, targetEnv, isSmallerConverted, sr.receiver, sr.field, sr.modelIndex, bigger);
+			    JCExpression e = sr.field == null && sr.originalStoreRef instanceof JCFieldAccess wild && wild.name == null
+			            ? containsWildcard(smaller, targetEnv, isSmallerConverted, sr.receiver, wild, bigger)
+			            : containsField(smaller, targetEnv, isSmallerConverted, sr.receiver, sr.field, sr.modelIndex, bigger);
 			    JCExpression ft = null;
 			    if (sr.receiver != null && !treeutils.isTrueLit(e)) { // no freshness test needed if e is true (#271)
 			        // Without a freshness test (comparing with a callee's frame) there is no disjunct: a
@@ -29342,6 +29650,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return result;
     }
 
+    /** The frame item for sr; \everything for one that is not a field or an array range */
+    private StoreRefGroup.Item frameItem(JmlStoreRef sr) {
+        if (!sr.isEverything() && sr.receiver instanceof JmlStoreRef.ElementSet es && sr.field != null) {
+            return StoreRefGroup.Item.elements(es.coll, sr.field);
+        } else if (!sr.isEverything() && sr.field != null && sr.range == null) {
+            return sr.receiver == null ? new StoreRefGroup.Item(sr.field) : new StoreRefGroup.Item(sr.receiver, sr.field);
+        } else if (!sr.isEverything() && sr.field == null && sr.range != null && !(sr.receiver instanceof JmlStoreRef.ArrayRangeSet)) {
+            return new StoreRefGroup.Item(sr.receiver, sr.range);
+        }
+        return new StoreRefGroup.Item(StoreRefGroup.Kind.EVERYTHING);
+    }
+
     /** The groups with, for each instance data group item, the locations that maps clauses put into it, one level
      *  deep, as assignable clauses are expanded (#1254). A mapped location that is not a field or array range
      *  becomes \everything. */
@@ -29360,18 +29680,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 try {
                     for (JCExpression mapped: mappedInto(cs, item.field)) {
                         for (JmlStoreRef sr: makeJmlStoreRef(pos, mapped, cs, false)) {
-                            if (sr.isEverything()) {
-                                items.add(new StoreRefGroup.Item(StoreRefGroup.Kind.EVERYTHING));
-                            } else if (sr.receiver instanceof JmlStoreRef.ElementSet es && sr.field != null) {
-                                items.add(StoreRefGroup.Item.elements(es.coll, sr.field));
-                            } else if (sr.field != null && sr.range == null) {
-                                items.add(sr.receiver == null ? new StoreRefGroup.Item(sr.field)
-                                                              : new StoreRefGroup.Item(sr.receiver, sr.field));
-                            } else if (sr.field == null && sr.range != null && !(sr.receiver instanceof JmlStoreRef.ArrayRangeSet)) {
-                                items.add(new StoreRefGroup.Item(sr.receiver, sr.range));
-                            } else {
-                                items.add(new StoreRefGroup.Item(StoreRefGroup.Kind.EVERYTHING));
-                            }
+                            items.add(frameItem(sr));
                         }
                     }
                 } finally {
@@ -29628,6 +29937,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			// ERROR
 			return treeutils.makeBooleanLiteral(pos, false);
 		}
+	}
+
+	/** Whether each of the fields that wild (o.* or T.*) stands for is in bigger (#1444) */
+	private JCExpression containsWildcard(DiagnosticPosition pos, TranslationEnv targetEnv, boolean isSmallerConverted,
+			/*@ nullable */ JCExpression receiver, JCFieldAccess wild, JCExpression bigger) {
+		var conjuncts = new java.util.LinkedHashMap<String,JCExpression>(); // usually the same comparison of receivers for each field
+		for (JCExpression f : expandWildcards(List.<JCExpression>of(wild))) {
+			JCExpression e = containsField(pos, targetEnv, isSmallerConverted, receiver, (VarSymbol)((JCFieldAccess)f).sym, bigger);
+			conjuncts.putIfAbsent(e.toString(), e);
+		}
+		JCExpression result = treeutils.makeBooleanLiteral(pos, true);
+		for (JCExpression e : conjuncts.values()) result = treeutils.makeAndSimp(pos.getPreferredPosition(), result, e);
+		return result;
 	}
 
 	public JCExpression containsField(DiagnosticPosition pos, TranslationEnv targetEnv, boolean isSmallerConverted,

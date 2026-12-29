@@ -1118,6 +1118,30 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Loops, havoc statements and block specifications havoc the contents of data groups, as calls do
+    @Test
+    public void gitbug1444() {
+        helpEscSimple();
+    }
+
+    // The frame of a block specification: checked, and inferred if there is no assignable clause
+    @Test
+    public void gitbug1444_block() {
+        helpEscSimple();
+    }
+
+    // Final fields in the frames of loops, havoc statements and blocks in constructors
+    @Test
+    public void gitbug1444_ctor() {
+        helpEscSimple();
+    }
+
+    // Containment of o.* in a frame, for calls, loops and havoc statements
+    @Test
+    public void gitbug1444_wild() {
+        helpEscSimple();
+    }
+
     // Partially overlapping frames of a callee: a known failure until #1416 is fixed
     @Test
     public void gitbug1416() {
@@ -1277,6 +1301,18 @@ public class escfiles3 extends EscBaseFiles {
     // More than one of allow, forbid, ignore on a line: the most specific exception applies (#1431)
     @Test
     public void gitbug1431_lines() {
+        helpEscSimple();
+    }
+
+    // Library specs with recommends clauses: calls that may violate them are reported (#1431)
+    @Test
+    public void gitbug1431_reports() {
+        helpEscSimple();
+    }
+
+    // Library specs with recommends clauses: no warnings for ordinary calls that satisfy them (#1431)
+    @Test
+    public void gitbug1431_specs() {
         helpEscSimple();
     }
 
