@@ -14,7 +14,7 @@ testspecs/util/java-util-List/TestList.java:62: verify: JML assertion is false
 testspecs/util/java-util-List/TestList.java:71: verify: JML assertion is false
         //@ check !(a.size() == 0);
             ^
-testspecs/util/java-util-List/TestList.java:32: verify: JML assertion is false
+testspecs/util/java-util-List/TestList.java:85: verify: JML assertion is false
         //@ check a.size() == 0;
             ^
 testspecs/util/java-util-List/TestList.java:97: verify: JML assertion is false

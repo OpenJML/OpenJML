@@ -31,7 +31,7 @@ Starting proof of TestList.sortNull() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestList.sortNull() with prover !!!! - no warnings
 Starting proof of TestList.wrong_sortNull() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List/TestList.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_sortNull
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List/TestList.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_sortNull
         //@ check a.size() == 0;
             ^
 Completed proof of TestList.wrong_sortNull() with prover !!!! - with warnings
