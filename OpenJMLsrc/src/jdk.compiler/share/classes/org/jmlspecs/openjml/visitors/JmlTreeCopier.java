@@ -744,6 +744,9 @@ public class JmlTreeCopier extends TreeCopier<Void> implements JmlTreeVisitor<JC
         //copy.sourcefile = that.sourcefile;
         copy.noContents = that.noContents;
         copy.modelIndex = copy(that.modelIndex, p);
+        copy.condition = copy(that.condition, p);
+        copy.cutOff = that.cutOff;
+        copy.nested = that.nested;
         copy.type = that.type;
         return copy;
     }

@@ -1130,6 +1130,24 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A group of another object that is mapped into a group stands for the fields in it, in havocs, frames and reads clauses
+    @Test
+    public void gitbug1441() {
+        helpEscSimple();
+    }
+
+    // The same for groups that contain themselves by way of maps clauses
+    @Test
+    public void gitbug1441_cycles() {
+        helpEscSimple();
+    }
+
+    // The invariants, after a call, of the objects in a group that the call may change
+    @Test
+    public void gitbug1441_invariants() {
+        helpEscSimple();
+    }
+
     // Partially overlapping frames of a callee: a known failure until #1416 is fixed
     @Test
     public void gitbug1416() {
