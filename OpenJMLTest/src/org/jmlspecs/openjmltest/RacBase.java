@@ -214,6 +214,7 @@ public abstract class RacBase extends JmlTestSuite {
                             expected = expected.replace('\\', '/');
                         }
                         //out.println("EXP: " + expected);
+                        expected = OutputCompare.fillSpecsLines(expected, actual);
                         assertEquals("Output line " + i, expected, actual);
                     }
                     i++;
@@ -235,6 +236,7 @@ public abstract class RacBase extends JmlTestSuite {
                             expected = expected.replace('\\', '/');
                         }
                         //out.println("ERR-EXP: " + expected);
+                        expected = OutputCompare.fillSpecsLines(expected, actual);
                         assertEquals("Output line " + i, expected, actual);
                     }
                     i++;

@@ -9,6 +9,8 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import javax.tools.Diagnostic;
 import javax.tools.DiagnosticCollector;
@@ -217,6 +219,7 @@ public class OutputCompare {
         String exp = null;
         if (list[i] != null) { // FIXME - is this ever null?
             exp = JmlTestSuite.doReplacements(list[i].toString()).replace('\\','/'); // FIXME - get rid of replace
+            exp = fillSpecsLines(exp, act);
         }
         if (print) { System.out.println("COMPARING"); System.out.println(act);; System.out.println(exp); }
         
@@ -337,6 +340,28 @@ public class OutputCompare {
         return true;
     }
     
+    /** The location of a library spec line with '*' as its line number, after $SPECS has been replaced */
+    private static final Pattern ANY_SPECS_LINE =
+        Pattern.compile("(" + Pattern.quote(JmlTestSuite.specsdir.replace('\\','/')) + "/[^\\s:*]+\\.jml:)\\*");
+
+    /** Returns 'expected' with the line numbers written as '*' in library spec locations ($SPECS/.../X.jml:*:)
+     * filled in from 'actual', if the two then agree; otherwise returns 'expected' unchanged, so that messages show the '*'.
+     * The '*' is meant for messages followed by the text of the spec line, which identifies the line (Issue #1453).
+     * Both arguments must already have the environment-dependent replacements made and use forward slashes.
+     */
+    public static String fillSpecsLines(String expected, String actual) {
+        if (expected == null || actual == null || !expected.contains(".jml:*")) return expected;
+        Matcher m = ANY_SPECS_LINE.matcher(expected);
+        StringBuilder regex = new StringBuilder();
+        int end = 0;
+        while (m.find()) {
+            regex.append(Pattern.quote(expected.substring(end, m.end(1)))).append("[0-9]+");
+            end = m.end();
+        }
+        regex.append(Pattern.quote(expected.substring(end)));
+        return actual.matches(regex.toString()) ? actual : expected;
+    }
+
     public boolean ignoreNotes = true;
 
     /** Compares the contents of two files, line by line, returning null if the same; returning a String of
@@ -363,6 +388,7 @@ public class OutputCompare {
                         sact = sact.replace("\r\n", "\n");
                         sact = sact.replace('\\','/');
                     }
+                    sexp = fillSpecsLines(sexp, sact);
                     if (sexp == null && sact == null) return diff.isEmpty() ? null : diff;
                     if (sexp != null && sact == null) {
                         diff += ("Less actual output than expected: " + sexp + JmlTestSuite.eol);
@@ -478,7 +504,7 @@ public class OutputCompare {
                 String sact = lines[line-1];
                 if (sexp.equals(sact)) {
                     // OK
-                } else if (sexp.replace('\\','/').equals(sact.replace('\\','/'))) {
+                } else if (fillSpecsLines(sexp.replace('\\','/'), sact.replace('\\','/')).equals(sact.replace('\\','/'))) {
                     // OK
                 } else {
                     int k = sexp.indexOf('(');

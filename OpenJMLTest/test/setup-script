@@ -9,8 +9,23 @@ export REPO=`(cd ../../.. ; pwd)`   ## This checkout (usually named OpenJML)
 export ROOT=`(cd ../../../.. ; pwd)` ## The folder containing it, Specs, Solvers, etc.
 export SPECS=`(cd $ROOT/Specs/specs; pwd)`
 
-## Prints the named expected-output file with $ROOT/OpenJML (this checkout), $ROOT and $SPECS replaced
-expected_output() { sed -e "s%\$ROOT/OpenJML/%$REPO/%g" -e "s%\$ROOT%$ROOT%g" -e "s%\$SPECS%$SPECS%g" "$1"; }
+## Prints the named expected-output file with $ROOT/OpenJML (this checkout), $ROOT and $SPECS replaced,
+## and '*' as a line number in $SPECS/.../X.jml:*: filled in from the same line of the file 'actual'
+## (as OutputCompare.fillSpecsLines does)
+expected_output() {
+    sed -e "s%\$ROOT/OpenJML/%$REPO/%g" -e "s%\$ROOT%$ROOT%g" -e "s%\$SPECS%$SPECS%g" "$1" | fill_specs_lines
+}
+fill_specs_lines() {
+    awk -v specs="$SPECS/" -v actual=<(if [ -n "$EXE" ]; then winnorm < actual; else cat actual; fi 2>/dev/null) '
+        BEGIN { while ((getline line < actual) > 0) act[++n] = line }
+        { while ((i = index($0, ".jml:*")) > 0) {
+              head = substr($0, 1, i+4)
+              tail = substr(act[NR], i+5)
+              if (!index(head, specs) || head != substr(act[NR], 1, i+4) || !match(tail, /^[0-9]+/)) break
+              $0 = head substr(tail, 1, RLENGTH) substr($0, i+6)
+          }
+          print }'
+}
 
 ## The built JDK's bin folder; EXE is the suffix of its executables ('.exe' for a Windows JDK)
 JDKBIN=$(echo "$BIN"/build/*/jdk/bin)

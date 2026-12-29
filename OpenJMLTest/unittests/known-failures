@@ -118,7 +118,7 @@ SpecsEscUtil.testSpecificationFile[java-util-ArrayList] ## Times out; slower sti
 SpecsEscLang.testSpecificationFile[java-lang-System] ## Times out: badKeys feasibility with the #1380 Map query specs (#1413)
 SpecsEscUtil.testSpecificationFile[java-util-Vector-escfail] ## Vector client tests ESC does not yet verify: timeouts, weak inherited specs (#1374)
 SpecsEscUtil.testSpecificationFile[java-util-StringTokenizer] ## feasibility check of emptyString times out for some solver seeds, among them the default (#1431)
-SpecsEscUtil.testSpecificationFile[java-util-GregorianCalendar] ## feasibility check of clear times out for some solver seeds, among them the default (#1431)
+SpecsEscUtil.testSpecificationFile[java-util-GregorianCalendar] ## feasibility check of clear times out for some solver seeds, among them the default (#1431); with the names of #1207, that of equalityNull at seed 0 (#1251)
 ## Issue 842 -- specs for 812 and 814
 
 escwebexamples.HeapSort
@@ -148,6 +148,6 @@ escsmtstrings.smtstringsCvc5Array   # character reasoning in constant strings, i
 escfiles3.gitbug1365   # one Assignable violation at a call to Object.equals reported three times (#1365)
 escfiles3.gitbug1254_inherited   # an inherited spec case's reads of obj.equalityState (obj: Object) misses subclass maps clauses (unsound) (#1254, #1302)
 escfiles3.gitbug1416   # calls miss locations in partially overlapping callee frames (unsound); no expected output file yet (#1416)
-escfiles2.gitbug880                   # solver luck: getFormat times out depending on source positions in String.jml (#1207)
-SpecsVerify.testVerify[java-lang-Long]   # solver luck: numberOfTrailingZeros times out depending on source positions in String.jml (#1207, #1251)
+escfiles2.gitbug880                   # feasibility check in getFormat times out, at every solver seed tried (0-5) (#1251)
+SpecsEscLang.testSpecificationFile[java-lang-StringBuilder]   # solver luck: feasibility check in reversePairHigh times out at seed 0, passes at 1-3 (#1251)
 SpecsEscIo.testSpecificationFile[java-io-PrintWriter]   # feasibility check of open() times out: quantified formulas about outputText (#1448)
