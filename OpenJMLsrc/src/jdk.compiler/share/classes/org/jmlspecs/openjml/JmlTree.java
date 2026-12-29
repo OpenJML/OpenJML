@@ -3722,6 +3722,8 @@ public class JmlTree {
         public List<JCTree.JCExpression> storerefs;
         public java.util.List<Symbol.VarSymbol> nestedLocals; /** Derived value */
         public JCExpression asLocset; /** Derived value */
+        /** Derived value: what the loop body and header assign directly, not by calls; null if not known (#1444) */
+        public /*@ nullable */ List<JCExpression> directTargets = null;
         /** Derived value: for a loop's combined frame, the frames of its other clauses; the frame is the
          * intersection of storerefs and these (#1414) */
         public List<JmlStatementLoopModifies> otherFrames = List.nil();
