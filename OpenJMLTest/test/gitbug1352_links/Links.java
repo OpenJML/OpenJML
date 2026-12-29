@@ -48,7 +48,7 @@ public class Links {
     l.add();
     //@ check k.values == o; // ERROR
   }
-  //@ requires l != k && l.viewed == null;
+  //@ requires l != k && l.viewed == null && k.viewed == null;
   static void paramsOK(L<Integer> l, L<Integer> k) {
     //@ ghost \seq<Integer> o = k.values;
     l.add();
@@ -60,4 +60,10 @@ public class Links {
   static void frame2(L<Integer> l) { l.add(); } // OK
   //@ assignable \nothing;
   static void frame3(L<Integer> l) { l.add(); } // ERROR
+  //@ requires l != k && l.viewed == null;
+  static void paramsReverse(L<Integer> l, L<Integer> k) {
+    //@ ghost \seq<Integer> o = k.values;
+    l.add();
+    //@ check k.values == o; // ERROR: k may be a view of l
+  }
 }

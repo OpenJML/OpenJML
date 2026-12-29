@@ -43,7 +43,7 @@ public class TestJava {
         }
     }
 
-    //@ requires l != other && l.viewed == null && other.size() == 1;
+    //@ requires l != other && l.viewed == null && l.viewedArray == null && other.viewed == null && other.size() == 1;
     //@ assignable l.values;
     public static void otherList(List<Integer> l, List<Integer> other) {
         Iterator<Integer> it = l.iterator();

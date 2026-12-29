@@ -29099,7 +29099,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	private int mappedDepth = 0;
 
-	/** That the locations which maps clauses put into the group sr.field of the object sr.receiver are new or in bigger (#1352) */
+	/** That the locations which maps clauses put into the group sr.field of the object sr.receiver are new or in bigger. Only the clauses
+	 * 'maps k.f' and 'maps k[*]' for a final field k are considered: a call that changes sr.field may give another k a new value, of which
+	 * nothing is known, and then every second change of a new object would be reported, as of a HashMap and its keySetView. So a change
+	 * by way of a k that is not final is missed (#1352) */
 	private JCExpression mappedAllowed(JCExpression pos, JmlStoreRef sr, JCExpression bigger, TranslationEnv targetEnv) {
 		JCExpression ok = treeutils.makeBooleanLiteral(pos, true);
 		Type rt = sr.receiver.type;
@@ -29110,6 +29113,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		mappedDepth++;
 		try {
 			for (JCExpression mapped : mappedInto(cs, sr.field)) {
+				VarSymbol k = linkOf(mapped);
+				if (k == null || !k.isFinal()) continue;
 				for (JmlStoreRef m : makeJmlStoreRef(pos, mapped, cs, false)) {
 					// Only the locations of another object or array; an element set or a 2-D range is not checked
 					if (m.receiver == null || m.receiver == sr.receiver || m.receiver instanceof JmlStoreRef.ElementSet
@@ -29726,8 +29731,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     /** Whether a class invariant of cs, or of a supertype, is 'link == null' for the field link that the maps expression e
      * starts with, as 'viewed == null' in java.util.ArrayList: then e denotes no location of an object of type cs (#1352) */
     private boolean isNullLink(ClassSymbol cs, JCExpression e) {
+        VarSymbol link = linkOf(e);
+        return link != null && isNullLink(cs, link);
+    }
+
+    /** The field k of a maps expression k.f or k[*], or null (#1352) */
+    private /*@ nullable */ VarSymbol linkOf(JCExpression e) {
         JCExpression start = e instanceof JCFieldAccess fa ? fa.selected : e instanceof JCArrayAccess aa ? aa.indexed : null;
-        return start instanceof JCIdent lid && lid.sym instanceof VarSymbol link && isNullLink(cs, link);
+        return start instanceof JCIdent id && id.sym instanceof VarSymbol k ? k : null;
     }
 
     private boolean isNullLink(ClassSymbol cs, VarSymbol link) {
@@ -29745,10 +29756,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     }
 
     /** The fields k declared in cs or its supertypes with a clause 'maps k.f \\into f', such as viewed for
-     * 'maps viewed.values \\into values': the value of o.f may depend on that of o.k.f (#1352) */
+     * 'maps viewed.values \\into values': the value of o.f may depend on that of o.k.f. None if f is a \\string, such as the
+     * outputText of a PrintWriter and its writer: z3 does not finish when a quantified formula (unchangedFor) says which
+     * strings are unchanged. So a change of such an f by way of a linked object is missed (#1352) */
     private java.util.List<VarSymbol> selfLinks(/*@ nullable */ ClassSymbol cs, /*@ nullable */ VarSymbol f) {
         var result = new java.util.ArrayList<VarSymbol>();
-        if (cs == null || f == null || !isModel(f) || isDataGroup(f.type) || utils.isJMLStatic(f)) return result;
+        if (cs == null || f == null || !isModel(f) || isDataGroup(f.type) || f.type == STRING || utils.isJMLStatic(f)) return result;
         for (Type t : parents(cs.type, false)) {
             for (Symbol s : t.tsym.getEnclosedElements()) {
                 JmlSpecs.FieldSpecs fs = s instanceof VarSymbol vs ? specs.getAttrSpecs(vs) : null;
