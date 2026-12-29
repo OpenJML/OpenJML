@@ -21789,8 +21789,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			n.typeSpecs = null; // that.typeSpecs; // not copied - FIXME? here and elsewhere
 			if (savedClassDefs != null && n.sym.owner instanceof ClassSymbol) {
 				savedClassDefs.add(n);
-			} else if (currentStatements != null) {
-				addStat(n);
+			} else if (rac && savedCurrentStatements != null && !n.sym.isAnonymous()) {
+				addStat(savedCurrentStatements, n); // a local class; an anonymous one is part of its 'new' expression
 			}
 			result = n;
 			classBiMap.put(that, n);
