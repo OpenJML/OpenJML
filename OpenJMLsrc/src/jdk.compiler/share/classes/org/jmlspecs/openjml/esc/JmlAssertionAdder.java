@@ -1003,6 +1003,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			methodEnv.allHeaps.clear();
 			methodEnv.jumpHeaps.clear();
 			heapMethods.clear();
+			calleeNumbers.clear();
 			axiomsAdded.clear();
 		}
 		JCIdent savedExplicitThisId = this.explicitThisId;
@@ -5992,7 +5993,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                         // in the same scope, so we have to rename them for rac. For esc, they get different
                                         // names when creating the SSA translation. cf. also convertSymbol in visitIdent.
                                         Name name = names.fromString(
-                                                decl.name.toString() + "__OLD_" + decl.pos + "_" + nextUnique());
+                                                decl.name.toString() + "__OLD_" + nextUnique());
                                         newdecl = treeutils.makeDupDecl(decl, methodDecl.sym, name, clause.pos);
                                         mapSymbols.put(decl.sym, newdecl.sym);
                                     } else {
@@ -13073,7 +13074,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					if (t instanceof Type.TypeVar)
 						t = paramActuals_.get(t.toString()).type;
 					JCVariableDecl decl = treeutils.makeVarDef(t,
-							names.fromString(Strings.newObjectVarString + that.pos + "_" + nextUnique()), null,
+							names.fromString(Strings.newObjectVarString + nextUnique()), null,
 							that.pos);
 					addStat(decl);
 					resultSym = decl.sym;
@@ -13513,7 +13514,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										    // in the same scope, so we have to rename them for rac. For esc, they get different
 										    // names when creating the SSA translation. cf. also convertSymbol in visitIdent.
 	                                        Name name = names.fromString(
-	                                                decl.name.toString() + "__OLD_" + decl.pos + "_" + nextUnique());
+	                                                decl.name.toString() + "__OLD_" + nextUnique());
 										    newdecl = treeutils.makeDupDecl(decl, methodDecl.sym, name, clause.pos);
 	                                        if (print) Utils.debugOut().println("MAPPING " + decl.name + " " + newdecl.name + " " + decl.sym + " " + newdecl.sym);
 	                                        mapSymbols.put(decl.sym, newdecl.sym);
@@ -13855,7 +13856,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (splitExpressions) { //if (!translatingJML) {
 			    addStat(comment("Label for call: " + that));
 				JCBlock bl = M.at(that).Block(0L, com.sun.tools.javac.util.List.<JCStatement>nil());
-				String label = "_JMLCALL_" + that.pos + "_" + nextUnique();
+				String label = "_JMLCALL_" + nextUnique();
 				calllabel = names.fromString(label);
 				JmlLabeledStatement stat = M.at(that).JmlLabeledStatement(calllabel, null, bl);
 				addStat(stat);
@@ -14257,7 +14258,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     pushArithMode(calleeMethodSym, true);
 					JmlMethodDecl mdecl = specs.getAttrSpecs(calleeMethodSym).cases.decl;
 					int p = (mdecl != null) ? mdecl.pos : 0;
-					Name newMethodName = newNameForCallee(p, calleeMethodSym, heap);
+					Name newMethodName = newNameForCallee(calleeMethodSym, heap);
 					ListBuffer<JCExpression> newargs = new ListBuffer<JCExpression>();
 					if (!utils.isJMLStatic(calleeMethodSym)) newargs.add(newThisExpr);
 					newargs.addAll(trArgs);
@@ -16045,7 +16046,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			// work for translatigJML if there is a quantifier expression
 			checkNewArrayElements(that, elems);
 			JCVariableDecl decl = treeutils.makeVarDef(that.type,
-					names.fromString(Strings.newArrayVarString + that.pos + "_" + nextUnique()), null, that.pos);
+					names.fromString(Strings.newArrayVarString + nextUnique()), null, that.pos);
 			addStat(decl);
 			JCIdent id = treeutils.makeIdent(that.pos, decl.sym);
 
@@ -21776,8 +21777,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			n.typeSpecs = null; // that.typeSpecs; // not copied - FIXME? here and elsewhere
 			if (savedClassDefs != null && n.sym.owner instanceof ClassSymbol) {
 				savedClassDefs.add(n);
-			} else if (currentStatements != null) {
-				addStat(n);
+			} else if (rac && savedCurrentStatements != null && !n.sym.isAnonymous()) {
+				addStat(savedCurrentStatements, n); // a local class; an anonymous one is part of its 'new' expression
 			}
 			result = n;
 			classBiMap.put(that, n);
@@ -22438,7 +22439,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    // FIXME - move making this declaration to JmlAttr
 		int p = pos.getPreferredPosition();
 		if (p < 0) p = 0;
-		Name indexName = names.fromString(Strings.countVarPrefix + p + "_" + nextUnique());
+		Name indexName = names.fromString(Strings.countVarPrefix + nextUnique());
 		JCVariableDecl indexDecl = treeutils.makeVarDef(syms.intType, indexName, methodDecl.sym, treeutils.zero);
 		indexDecl.sym.pos = pos.getPreferredPosition();
 		indexDecl.pos = pos.getPreferredPosition();
@@ -22950,7 +22951,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	protected void loopHelperMakeBody(JCStatement body) {
 		addTraceableComment(body, null, "Begin loop body");
 		JCBlock bodyBlock = M.at(body).Block(0, null);
-		Name label = names.fromString("loopBody_" + body.pos + "_" + nextUnique());
+		Name label = names.fromString("loopBody_" + nextUnique());
 		JCLabeledStatement lab = M.at(body).JmlLabeledStatement(label, null, bodyBlock);
 		continueStack.push(lab);
 		loopBodyLabels.put(body, lab);
@@ -24732,7 +24733,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				names.fromString("invariant_for"),
 				new Type.MethodType(List.of(syms.objectType), syms.booleanType, List.nil(), syms.methodClass), c));
 		int p = pos.getPreferredPosition();
-		String name = "_JML_invariant_for_" + utils.qualifiedName(csym).replace('.', '_') + (limited ? "_lim" : "") + "_H" + currentPredicateHeap();
+		String name = "_JML_invariant_for_" + SMTTranslator.className(csym).replace('.', '_') + (limited ? "_lim" : "") + "_H" + currentPredicateHeap();
 		JCIdent id = M.at(p).Ident(names.fromString(name));
 		id.sym = msym;
 		id.type = msym.type;
@@ -28834,7 +28835,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            || (clause instanceof JmlMethodClauseExpr ce && ce.expression instanceof JmlQuantifiedExpr);
 	}
 
-	protected Name newNameForCallee(int pos, MethodSymbol msym, boolean useheap) {
+	/** The number of each method that has an SMT function, which distinguishes overloads (#1207) */
+	private final Map<MethodSymbol, Integer> calleeNumbers = new HashMap<>();
+
+	/** The name of the SMT function for a method in the current heap (only used in ESC) */
+	protected Name newNameForCallee(MethodSymbol msym, boolean useheap) {
+		int number = calleeNumbers.computeIfAbsent(msym, m -> calleeNumbers.size() + 1);
 		int heap = currentEnv.stateLabel != null ? labelPropertiesStore.get(currentEnv.stateLabel).heap.heapID : currentHeap.heapID;
 //		if (msym.getTypeParameters().size() != 0) {
 //		    System.out.println("NEWNAME " + utils.qualifiedName(msym).replace('.', '_') + " " + msym.asType());
@@ -28844,7 +28850,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //		}
 		String typeArguments = Utils.join("_", msym.getTypeParameters()); // FIXME - need type arguments, not parameters
 		return names
-				.fromString(utils.qualifiedName(msym).replace('.', '_') + "$" + typeArguments + (!useheap ? "_" : "_H" + heap + "_") + pos);
+				.fromString(SMTTranslator.className(msym.owner).replace('.', '_') + "_" + msym.name.toString().replace('_', '~')
+						+ "$" + typeArguments + (!useheap ? "" : "_H" + heap) + "~M" + number);
 	}
 
 	/**
@@ -29442,7 +29449,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
        // Create the symbol for the new method
 		//System.out.println("NEWPARAMTYPES " + newParamTypes);
-		Name newMethodNameWithHeap = newNameForCallee(calleeDeclPos, msym, 
+		Name newMethodNameWithHeap = newNameForCallee(msym, 
 				(useNamesForHeap && !isFunction && !msym.owner.toString().startsWith("org.jmlspecs.lang.")));
 		JCModifiers newmods;
 		if (inClassDecl()) {

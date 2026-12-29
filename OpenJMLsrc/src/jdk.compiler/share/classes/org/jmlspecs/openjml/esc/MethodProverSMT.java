@@ -1121,7 +1121,7 @@ public class MethodProverSMT {
                 // The value of the block id is true, so we don't pursue it
                 continue;
             }
-            terminationPos = checkTerminationPosition(id,terminationPos);
+            terminationPos = checkTerminationPosition(block.id,terminationPos);
             //showTrace = true;
             // FIXME - would like to have a range, not just a single position point,
             // for the terminationPos
@@ -1456,7 +1456,7 @@ public class MethodProverSMT {
     private final static String prefix_lblneg = Strings.labelVarString + MiscExpressions.lblnegKind.keyword().substring(1) + "_";
     private final static String prefix_lbl = Strings.labelVarString + MiscExpressions.lblanyKind.keyword().substring(1) + "_";
 
-    public int checkTerminationPosition(String id, int terminationPos) {
+    public int checkTerminationPosition(JCIdent blockId, int terminationPos) {
         // The BasicBlocker2 implementation creates special RETURN and 
         // THROWS blocks that just hold those statements. Thus we can 
         // identify terminating statements. This is relevant in the situations
@@ -1466,14 +1466,8 @@ public class MethodProverSMT {
         // a return or throws statement might be overrdden by a subsequent
         // return or throws statement in a later finally block.
         
-        // The extraction of the terminationPos from the block id depends
-        // on the format of the block id as generated in BasicBlocker2
-        int k = id.indexOf(BasicBlockerParent.RETURN);
-        if (k < 0) k = id.indexOf(BasicBlockerParent.THROW);
-        if (k > 0) {
-            int kk = BasicBlockerParent.blockPrefix.length();
-            terminationPos = Integer.parseInt(id.substring(kk,k));
-        }
+        String id = blockId.name.toString();
+        if (id.contains(BasicBlockerParent.RETURN) || id.contains(BasicBlockerParent.THROW)) terminationPos = blockId.pos;
         return terminationPos;
     }
     
@@ -1507,7 +1501,7 @@ public class MethodProverSMT {
             // The value of the block id is true, so we don't pursue it
             return null;
         }
-        terminationPos = checkTerminationPosition(id,terminationPos);
+        terminationPos = checkTerminationPosition(block.id,terminationPos);
         pathCondition = JmlTreeUtils.instance(context).makeOr(Position.NOPOS,pathCondition,block.id);
         Utils.debugOut().println("Block " + id + " is " + value + " # " + pathCondition);
         

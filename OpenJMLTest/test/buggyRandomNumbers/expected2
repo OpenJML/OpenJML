@@ -1,0 +1,23 @@
+Proving methods in buggyRandomNumber
+Starting proof of buggyRandomNumber.buggyRandomNumber() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of buggyRandomNumber.buggyRandomNumber() with prover !!!! - no warnings
+Starting proof of buggyRandomNumber.Generate(int,int) with prover !!!!
+test/buggyRandomNumbers/buggyRandomNumber.java:25: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method Generate: overflow in int sum
+      for (counter = 1; counter <= repeat; counter++) {
+                                                  ^
+test/buggyRandomNumbers/buggyRandomNumber.java:20: verify: The prover cannot establish an assertion (LoopInvariant) in method Generate
+      //@ maintaining randomNumbers.size() == counter-1;
+          ^
+Completed proof of buggyRandomNumber.Generate(int,int) with prover !!!! - with warnings
+Starting proof of buggyRandomNumber.GenerateBad(int,int) with prover !!!!
+test/buggyRandomNumbers/buggyRandomNumber.java:48: verify: The prover cannot establish an assertion (LoopInvariant) in method GenerateBad
+      //@ maintaining randomNumbers.size() == counter-1;
+          ^
+test/buggyRandomNumbers/buggyRandomNumber.java:53: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method GenerateBad: overflow in int sum
+      for (counter = 1; counter <= repeat; counter++) {
+                                                  ^
+Completed proof of buggyRandomNumber.GenerateBad(int,int) with prover !!!! - with warnings
+Completed proving methods in buggyRandomNumber
+4 verification failures

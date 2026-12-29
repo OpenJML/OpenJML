@@ -1382,6 +1382,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Different classes, members and variables whose names could become the same SMT name (#1207)
+    @Test
+    public void gitbug1207() {
+        helpEscSimple();
+    }
+
     // Cipher.update may return null if there is no output (#1436)
     @Test
     public void gitbug1436() {

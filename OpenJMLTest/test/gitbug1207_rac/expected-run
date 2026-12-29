@@ -1,0 +1,77 @@
+OUT:
+test/gitbug1207/Test.java:56: verify: JML assertion is false
+        //@ assert p.q.C.c == p_q.C.c;
+            ^
+test/gitbug1207/Test.java:60: verify: JML assertion is false
+        //@ assert p.q.C.s == p_q.C.s;
+            ^
+test/gitbug1207/Test.java:64: verify: JML assertion is false
+        //@ assert p.q.C.m() == p_q.C.m();
+            ^
+test/gitbug1207/Test.java:68: verify: JML assertion is false
+        //@ assert a.f == b.f;
+            ^
+test/gitbug1207/Test.java:72: verify: JML assertion is false
+        //@ assert o instanceof p.q.C ==> o instanceof p_q.C;
+            ^
+test/gitbug1207/Test.java:77: verify: JML assertion is false
+        //@ assert p.q.C.c == r.C.c;
+            ^
+test/gitbug1207/Test.java:81: verify: JML assertion is false
+        //@ assert p.q.C.m() == r.C.m();
+            ^
+test/gitbug1207/Test.java:85: verify: JML assertion is false
+        //@ assert o instanceof p.q.C ==> o instanceof r.C;
+            ^
+test/gitbug1207/Test.java:90: verify: JML assertion is false
+        //@ assert p.q_C.D.c == p.q.C_D.c;
+            ^
+test/gitbug1207/Test.java:94: verify: JML assertion is false
+        //@ assert p.q_C.D.m() == p.q.C_D.m();
+            ^
+test/gitbug1207/Test.java:98: verify: JML assertion is false
+        //@ assert o instanceof p.q_C.D ==> o instanceof p.q.C_D;
+            ^
+test/gitbug1207/Test.java:103: verify: JML assertion is false
+        //@ assert Out.In.c == Out_In.c;
+            ^
+test/gitbug1207/Test.java:107: verify: JML assertion is false
+        //@ assert Out.In.m() == Out_In.m();
+            ^
+test/gitbug1207/Test.java:111: verify: JML assertion is false
+        //@ assert o instanceof Out.In ==> o instanceof Out_In;
+            ^
+test/gitbug1207/Test.java:116: verify: JML assertion is false
+        //@ assert A.b_c == A_b.c;
+            ^
+test/gitbug1207/Test.java:120: verify: JML assertion is false
+        //@ assert A.b_s == A_b.s;
+            ^
+test/gitbug1207/Test.java:124: verify: JML assertion is false
+        //@ assert A.b_m() == A_b.m();
+            ^
+test/gitbug1207/Test.java:129: verify: JML assertion is false
+        //@ assert aVeryLongNameThatHasMoreThanFortyCharacters_Aa == aVeryLongNameThatHasMoreThanFortyCharacters_BB;
+            ^
+test/gitbug1207/Test.java:134: verify: JML assertion is false
+        //@ assert over(s) == over(b);
+            ^
+test/gitbug1207/Test.java:146: verify: JML assertion is false
+            //@ assert !(o instanceof L);
+                ^
+test/gitbug1207/Test.java:159: verify: JML assertion is false
+        //@ assert r == 1;
+            ^
+test/gitbug1207/Test.java:170: verify: JML assertion is false
+        //@ assert arrays_x[0] == arrays_y;
+            ^
+test/gitbug1207/Test.java:183: verify: JML assertion is false
+        //@ assert Caf\u00e9.c == Caf\u00e9.m() ==> o instanceof Caf\u00e9;
+            ^
+test/gitbug1207/Test.java:192: verify: JML assertion is false
+                //@ assert _JML__tmp0 == _JML__tmp1;
+                    ^
+31
+END
+
+ERR:

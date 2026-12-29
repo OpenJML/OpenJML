@@ -1,0 +1,308 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Proving methods in Test.Out
+Starting proof of Test.Out.Out() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Out.Out() with prover !!!! - no warnings
+Proving methods in Test.Out.In
+Starting proof of Test.Out.In.In() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Out.In.In() with prover !!!! - no warnings
+Starting proof of Test.Out.In.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Out.In.m() with prover !!!! - no warnings
+Starting proof of Test.Out.In.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Out.In.<clinit>() with prover !!!! - no warnings
+Completed proving methods in Test.Out.In
+Completed proving methods in Test.Out
+Proving methods in Test.Out_In
+Starting proof of Test.Out_In.Out_In() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Out_In.Out_In() with prover !!!! - no warnings
+Starting proof of Test.Out_In.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Out_In.m() with prover !!!! - no warnings
+Starting proof of Test.Out_In.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Out_In.<clinit>() with prover !!!! - no warnings
+Completed proving methods in Test.Out_In
+Proving methods in Test.A
+Starting proof of Test.A.A() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.A.A() with prover !!!! - no warnings
+Starting proof of Test.A.b_m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.A.b_m() with prover !!!! - no warnings
+Starting proof of Test.A.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.A.<clinit>() with prover !!!! - no warnings
+Completed proving methods in Test.A
+Proving methods in Test.A_b
+Starting proof of Test.A_b.A_b() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.A_b.A_b() with prover !!!! - no warnings
+Starting proof of Test.A_b.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.A_b.m() with prover !!!! - no warnings
+Starting proof of Test.A_b.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.A_b.<clinit>() with prover !!!! - no warnings
+Completed proving methods in Test.A_b
+Starting proof of Test.over(short) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.over(short) with prover !!!! - no warnings
+Starting proof of Test.over(byte) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.over(byte) with prover !!!! - no warnings
+Starting proof of Test.packageFinal() with prover !!!!
+test/gitbug1207/Test.java:56: verify: The prover cannot establish an assertion (Assert) in method packageFinal
+        //@ assert p.q.C.c == p_q.C.c;
+            ^
+Completed proof of Test.packageFinal() with prover !!!! - with warnings
+Starting proof of Test.packageStatic() with prover !!!!
+test/gitbug1207/Test.java:60: verify: The prover cannot establish an assertion (Assert) in method packageStatic
+        //@ assert p.q.C.s == p_q.C.s;
+            ^
+Completed proof of Test.packageStatic() with prover !!!! - with warnings
+Starting proof of Test.packageMethod() with prover !!!!
+test/gitbug1207/Test.java:64: verify: The prover cannot establish an assertion (Assert) in method packageMethod
+        //@ assert p.q.C.m() == p_q.C.m();
+            ^
+Completed proof of Test.packageMethod() with prover !!!! - with warnings
+Starting proof of Test.packageField(p.q.C,p_q.C) with prover !!!!
+test/gitbug1207/Test.java:68: verify: The prover cannot establish an assertion (Assert) in method packageField
+        //@ assert a.f == b.f;
+            ^
+Completed proof of Test.packageField(p.q.C,p_q.C) with prover !!!! - with warnings
+Starting proof of Test.packageType(Object) with prover !!!!
+test/gitbug1207/Test.java:72: verify: The prover cannot establish an assertion (Assert) in method packageType
+        //@ assert o instanceof p.q.C ==> o instanceof p_q.C;
+            ^
+Completed proof of Test.packageType(Object) with prover !!!! - with warnings
+Starting proof of Test.simpleName() with prover !!!!
+test/gitbug1207/Test.java:77: verify: The prover cannot establish an assertion (Assert) in method simpleName
+        //@ assert p.q.C.c == r.C.c;
+            ^
+Completed proof of Test.simpleName() with prover !!!! - with warnings
+Starting proof of Test.simpleNameMethod() with prover !!!!
+test/gitbug1207/Test.java:81: verify: The prover cannot establish an assertion (Assert) in method simpleNameMethod
+        //@ assert p.q.C.m() == r.C.m();
+            ^
+Completed proof of Test.simpleNameMethod() with prover !!!! - with warnings
+Starting proof of Test.simpleNameType(Object) with prover !!!!
+test/gitbug1207/Test.java:85: verify: The prover cannot establish an assertion (Assert) in method simpleNameType
+        //@ assert o instanceof p.q.C ==> o instanceof r.C;
+            ^
+Completed proof of Test.simpleNameType(Object) with prover !!!! - with warnings
+Starting proof of Test.classFinal() with prover !!!!
+test/gitbug1207/Test.java:90: verify: The prover cannot establish an assertion (Assert) in method classFinal
+        //@ assert p.q_C.D.c == p.q.C_D.c;
+            ^
+Completed proof of Test.classFinal() with prover !!!! - with warnings
+Starting proof of Test.classMethod() with prover !!!!
+test/gitbug1207/Test.java:94: verify: The prover cannot establish an assertion (Assert) in method classMethod
+        //@ assert p.q_C.D.m() == p.q.C_D.m();
+            ^
+Completed proof of Test.classMethod() with prover !!!! - with warnings
+Starting proof of Test.classType(Object) with prover !!!!
+test/gitbug1207/Test.java:98: verify: The prover cannot establish an assertion (Assert) in method classType
+        //@ assert o instanceof p.q_C.D ==> o instanceof p.q.C_D;
+            ^
+Completed proof of Test.classType(Object) with prover !!!! - with warnings
+Starting proof of Test.nestedFinal() with prover !!!!
+test/gitbug1207/Test.java:103: verify: The prover cannot establish an assertion (Assert) in method nestedFinal
+        //@ assert Out.In.c == Out_In.c;
+            ^
+Completed proof of Test.nestedFinal() with prover !!!! - with warnings
+Starting proof of Test.nestedMethod() with prover !!!!
+test/gitbug1207/Test.java:107: verify: The prover cannot establish an assertion (Assert) in method nestedMethod
+        //@ assert Out.In.m() == Out_In.m();
+            ^
+Completed proof of Test.nestedMethod() with prover !!!! - with warnings
+Starting proof of Test.nestedType(Object) with prover !!!!
+test/gitbug1207/Test.java:111: verify: The prover cannot establish an assertion (Assert) in method nestedType
+        //@ assert o instanceof Out.In ==> o instanceof Out_In;
+            ^
+Completed proof of Test.nestedType(Object) with prover !!!! - with warnings
+Starting proof of Test.memberFinal() with prover !!!!
+test/gitbug1207/Test.java:116: verify: The prover cannot establish an assertion (Assert) in method memberFinal
+        //@ assert A.b_c == A_b.c;
+            ^
+Completed proof of Test.memberFinal() with prover !!!! - with warnings
+Starting proof of Test.memberStatic() with prover !!!!
+test/gitbug1207/Test.java:120: verify: The prover cannot establish an assertion (Assert) in method memberStatic
+        //@ assert A.b_s == A_b.s;
+            ^
+Completed proof of Test.memberStatic() with prover !!!! - with warnings
+Starting proof of Test.memberMethod() with prover !!!!
+test/gitbug1207/Test.java:124: verify: The prover cannot establish an assertion (Assert) in method memberMethod
+        //@ assert A.b_m() == A_b.m();
+            ^
+Completed proof of Test.memberMethod() with prover !!!! - with warnings
+Starting proof of Test.longNames() with prover !!!!
+test/gitbug1207/Test.java:129: verify: The prover cannot establish an assertion (Assert) in method longNames
+        //@ assert aVeryLongNameThatHasMoreThanFortyCharacters_Aa == aVeryLongNameThatHasMoreThanFortyCharacters_BB;
+            ^
+Completed proof of Test.longNames() with prover !!!! - with warnings
+Starting proof of Test.overloads(short,byte) with prover !!!!
+test/gitbug1207/Test.java:134: verify: The prover cannot establish an assertion (Assert) in method overloads
+        //@ assert over(s) == over(b);
+            ^
+Completed proof of Test.overloads(short,byte) with prover !!!! - with warnings
+Proving methods in L
+Starting proof of L.L() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of L.L() with prover !!!! - no warnings
+Completed proving methods in L
+Proving methods in L
+Starting proof of L.L() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of L.L() with prover !!!! - no warnings
+Completed proving methods in L
+Starting proof of Test.localClass(int) with prover !!!!
+test/gitbug1207/Test.java:146: verify: The prover cannot establish an assertion (Assert) in method localClass
+            //@ assert !(o instanceof L);
+                ^
+Completed proof of Test.localClass(int) with prover !!!! - with warnings
+Starting proof of Test.finalLocals(int) with prover !!!!
+test/gitbug1207/Test.java:159: verify: The prover cannot establish an assertion (Assert) in method finalLocals
+        //@ assert r == 1;
+            ^
+Completed proof of Test.finalLocals(int) with prover !!!! - with warnings
+Starting proof of Test.generatedNames(int[],int,int) with prover !!!!
+test/gitbug1207/Test.java:170: verify: The prover cannot establish an assertion (Assert) in method generatedNames
+        //@ assert arrays_x[0] == arrays_y;
+            ^
+Completed proof of Test.generatedNames(int[],int,int) with prover !!!! - with warnings
+Proving methods in Test.Café
+Starting proof of Test.Café.Café() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Café.Café() with prover !!!! - no warnings
+Starting proof of Test.Café.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Café.m() with prover !!!! - no warnings
+Starting proof of Test.Café.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Café.<clinit>() with prover !!!! - no warnings
+Completed proving methods in Test.Café
+Starting proof of Test.notAscii(Object) with prover !!!!
+test/gitbug1207/Test.java:183: verify: The prover cannot establish an assertion (Assert) in method notAscii
+        //@ assert Caf\u00e9.c == Caf\u00e9.m() ==> o instanceof Caf\u00e9;
+            ^
+Completed proof of Test.notAscii(Object) with prover !!!! - with warnings
+Proving methods in K
+Starting proof of K.K() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of K.K() with prover !!!! - no warnings
+Starting proof of K.m() with prover !!!!
+test/gitbug1207/Test.java:192: verify: The prover cannot establish an assertion (Assert) in method m
+                //@ assert _JML__tmp0 == _JML__tmp1;
+                    ^
+Completed proof of K.m() with prover !!!! - with warnings
+Completed proving methods in K
+Starting proof of Test.captured() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.captured() with prover !!!! - no warnings
+Skipping proof of Test.main(String...) (excluded by skipesc)
+Starting proof of Test.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.<clinit>() with prover !!!! - no warnings
+Completed proving methods in Test
+Proving methods in p.q.C
+Starting proof of p.q.C.C() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of p.q.C.C() with prover !!!! - no warnings
+Starting proof of p.q.C.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of p.q.C.m() with prover !!!! - no warnings
+Starting proof of p.q.C.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of p.q.C.<clinit>() with prover !!!! - no warnings
+Completed proving methods in p.q.C
+Proving methods in p_q.C
+Starting proof of p_q.C.C() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of p_q.C.C() with prover !!!! - no warnings
+Starting proof of p_q.C.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of p_q.C.m() with prover !!!! - no warnings
+Starting proof of p_q.C.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of p_q.C.<clinit>() with prover !!!! - no warnings
+Completed proving methods in p_q.C
+Proving methods in p.q.C_D
+Starting proof of p.q.C_D.C_D() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of p.q.C_D.C_D() with prover !!!! - no warnings
+Starting proof of p.q.C_D.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of p.q.C_D.m() with prover !!!! - no warnings
+Starting proof of p.q.C_D.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of p.q.C_D.<clinit>() with prover !!!! - no warnings
+Completed proving methods in p.q.C_D
+Proving methods in p.q_C.D
+Starting proof of p.q_C.D.D() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of p.q_C.D.D() with prover !!!! - no warnings
+Starting proof of p.q_C.D.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of p.q_C.D.m() with prover !!!! - no warnings
+Starting proof of p.q_C.D.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of p.q_C.D.<clinit>() with prover !!!! - no warnings
+Completed proving methods in p.q_C.D
+Proving methods in r.C
+Starting proof of r.C.C() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of r.C.C() with prover !!!! - no warnings
+Starting proof of r.C.m() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of r.C.m() with prover !!!! - no warnings
+Starting proof of r.C.<clinit>() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of r.C.<clinit>() with prover !!!! - no warnings
+Completed proving methods in r.C
+24 verification failures
