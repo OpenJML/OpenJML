@@ -134,18 +134,18 @@ Feasibility check - at implicit return : OK
 Completed proof of TestMath.gcdValue() with prover !!!! - no warnings
 Starting proof of TestMath.wrong_gcd_1() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:327: verify: The prover cannot establish an assertion (Assert) in method wrong_gcd_1
-        //-RAC@ check Math.gcd(12, 18) == 1;
-                ^
+        //@ check Math.gcd(12, 18) == 1;
+            ^
 Completed proof of TestMath.wrong_gcd_1() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_gcd_2() with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:331: verify: The prover cannot establish an assertion (Assert) in method wrong_gcd_2
-        //-RAC@ check Math.gcd(12, 18) == 12;
-                ^
+        //@ check Math.gcd(12, 18) == 12;
+            ^
 Completed proof of TestMath.wrong_gcd_2() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_gcd_3(int,int) with prover !!!!
 $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:337: verify: The prover cannot establish an assertion (Assert) in method wrong_gcd_3
-        //-RAC@ check Math.gcd(a, b) < a;
-                ^
+        //@ check Math.gcd(a, b) < a;
+            ^
 Completed proof of TestMath.wrong_gcd_3(int,int) with prover !!!! - with warnings
 Starting proof of TestMath.exactOther() with prover !!!!
 Feasibility check - at implicit return : OK

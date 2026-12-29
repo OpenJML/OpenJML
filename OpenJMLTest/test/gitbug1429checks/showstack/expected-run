@@ -1,0 +1,334 @@
+OUT:
+-- check
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:13: verify: JML Division by zero
+        //@ check 1/zero == 1;
+                   ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.check(C.java:13)
+	at C.t(C.java:96)
+	at C.main(C.java:105)
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:14: verify: JML expression is undefined because of a negative array index
+        //@ check a[-1] == 0;
+                   ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.check(C.java:14)
+	at C.t(C.java:96)
+	at C.main(C.java:105)
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:15: verify: JML expression is undefined because of an array index that is too large
+        //@ check a[2] == 0;
+                   ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.check(C.java:15)
+	at C.t(C.java:96)
+	at C.main(C.java:105)
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:16: verify: JML A null object is dereferenced within a JML expression
+        //@ check none[0] == 0;
+                      ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.check(C.java:16)
+	at C.t(C.java:96)
+	at C.main(C.java:105)
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:17: verify: JML A cast is invalid - from java.lang.Object to java.lang.Integer
+        //@ check ((Integer)text) == 0;
+                   ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.check(C.java:17)
+	at C.t(C.java:96)
+	at C.main(C.java:105)
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:18: verify: JML expression is undefined because of a negative array size
+        //@ check (new int[zero-1]).length == 0;
+                               ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.check(C.java:18)
+	at C.t(C.java:96)
+	at C.main(C.java:105)
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:19: verify: JML actual argument has an illegal value
+        //@ check \elemtype(\type(int)) == \type(int);
+                           ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.check(C.java:19)
+	at C.t(C.java:96)
+	at C.main(C.java:105)
+after
+completed
+-- old
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:23: verify: JML expression is undefined because of a negative array index
+        //@ check \old(a[-1]) == 0;
+                        ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.old(C.java:23)
+	at C.t(C.java:96)
+	at C.main(C.java:106)
+after
+completed
+-- guarded
+after
+completed
+-- loop
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:32: verify: JML expression is undefined because of a negative array index
+        //@ loop_invariant a[-1] == 0;
+                            ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.loop(C.java:32)
+	at C.t(C.java:96)
+	at C.main(C.java:108)
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:32: verify: JML expression is undefined because of a negative array index
+        //@ loop_invariant a[-1] == 0;
+                            ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.loop(C.java:32)
+	at C.t(C.java:96)
+	at C.main(C.java:108)
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:33: verify: JML expression is undefined because of a negative array index
+        //@ decreases a[-1] - k;
+                       ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.loop(C.java:33)
+	at C.t(C.java:96)
+	at C.main(C.java:108)
+body
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:32: verify: JML expression is undefined because of a negative array index
+        //@ loop_invariant a[-1] == 0;
+                            ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.loop(C.java:32)
+	at C.t(C.java:96)
+	at C.main(C.java:108)
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:33: verify: JML expression is undefined because of a negative array index
+        //@ decreases a[-1] - k;
+                       ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.loop(C.java:33)
+	at C.t(C.java:96)
+	at C.main(C.java:108)
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:32: verify: JML expression is undefined because of a negative array index
+        //@ loop_invariant a[-1] == 0;
+                            ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.loop(C.java:32)
+	at C.t(C.java:96)
+	at C.main(C.java:108)
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:33: verify: JML expression is undefined because of a negative array index
+        //@ decreases a[-1] - k;
+                       ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.loop(C.java:33)
+	at C.t(C.java:96)
+	at C.main(C.java:108)
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:32: verify: JML expression is undefined because of a negative array index
+        //@ loop_invariant a[-1] == 0;
+                            ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.loop(C.java:32)
+	at C.t(C.java:96)
+	at C.main(C.java:108)
+completed
+-- ghost
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:37: verify: JML expression is undefined because of a negative array index
+        //@ ghost int g = a[-1];
+                           ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.ghost(C.java:37)
+	at C.t(C.java:96)
+	at C.main(C.java:109)
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:37: verify: JML expression is undefined because of a negative array index
+        //@ ghost int g = a[-1];
+                           ^
+-- set
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:42: verify: JML expression is undefined because of a negative array index
+        //@ set g = a[-1];
+                     ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.set(C.java:42)
+	at C.t(C.java:96)
+	at C.main(C.java:110)
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:42: verify: JML expression is undefined because of a negative array index
+        //@ set g = a[-1];
+                     ^
+-- ensures
+body
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:46: verify: JML expression is undefined because of a negative array index
+    //@ ensures a[-1] == 0;
+                 ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.ensures(C.java:46)
+	at C.t(C.java:96)
+	at C.main(C.java:111)
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:48: verify: JML postcondition is false
+    static void ensures(int[] a) {
+                ^
+test/gitbug1429checks/C.java:47: verify: Associated declaration: test/gitbug1429checks/C.java:48:
+    //@ ensures a[0] == 1;
+        ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at C.ensures(C.java:48)
+	at C.t(C.java:96)
+	at C.main(C.java:111)
+completed
+-- requires
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:52: verify: JML expression is undefined because of a negative array index
+    //@ requires a[-1] == 0;
+                  ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.requires(C.java:52)
+	at C.t(C.java:96)
+	at C.main(C.java:112)
+body
+completed
+-- signals
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:57: verify: JML expression is undefined because of a negative array index
+    //@ signals (RuntimeException e) a[-1] == 0;
+                                      ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.signals(C.java:57)
+	at C.t(C.java:96)
+	at C.main(C.java:113)
+threw java.lang.RuntimeException: thrown by the program
+-- invariant
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:63: verify: JML Division by zero
+        //@ invariant 1/n == 1;
+                       ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C$Inv.JML$INV$$2061(C.java:63)
+	at C.invariant(C.java:63)
+	at C.t(C.java:96)
+	at C.main(C.java:114)
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:63: verify: JML Division by zero
+        //@ invariant 1/n == 1;
+                       ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C$Inv.JML$INV$$2061(C.java:63)
+	at C$Inv.m(C.java:63)
+	at C.invariant(C.java:68)
+	at C.t(C.java:96)
+	at C.main(C.java:114)
+body
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:63: verify: JML Division by zero
+        //@ invariant 1/n == 1;
+                       ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C$Inv.JML$INV$$2061(C.java:63)
+	at C$Inv.m(C.java:63)
+	at C.invariant(C.java:68)
+	at C.t(C.java:96)
+	at C.main(C.java:114)
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:63: verify: JML Division by zero
+        //@ invariant 1/n == 1;
+                       ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C$Inv.JML$INV$$2061(C.java:63)
+	at C.invariant(C.java:63)
+	at C.t(C.java:96)
+	at C.main(C.java:114)
+completed
+-- constraint
+body
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:72: verify: JML Division by zero
+        //@ constraint 1/n == \old(n);
+                        ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C$Con.m(C.java:72)
+	at C.constraint(C.java:76)
+	at C.t(C.java:96)
+	at C.main(C.java:115)
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:72: verify: JML Division by zero
+        //@ constraint 1/n == \old(n);
+                        ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C.constraint(C.java:72)
+	at C.t(C.java:96)
+	at C.main(C.java:115)
+completed
+-- initially
+body
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:80: verify: JML Division by zero
+        //@ initially 1/n == 1;
+                       ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C$Ini.JML$INIT$$2520(C.java:80)
+	at C$Ini.<init>(C.java:80)
+	at C.initially(C.java:84)
+	at C.t(C.java:96)
+	at C.main(C.java:116)
+org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:80: verify: JML Division by zero
+        //@ initially 1/n == 1;
+                       ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at java.base/org.jmlspecs.runtime.Utils.undefinedFailure(Utils.java:166)
+	at C$Ini.JML$INIT$$2520(C.java:80)
+	at C.initially(C.java:80)
+	at C.t(C.java:96)
+	at C.main(C.java:116)
+completed
+-- call
+org.jmlspecs.runtime.JmlAssertionError$Precondition: test/gitbug1429checks/C.java:8: verify: JML precondition is false
+    //@ requires i >= 0;
+        ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:127)
+	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
+	at C.pre(C.java:8)
+	at C.call(C.java:87)
+	at C.t(C.java:96)
+	at C.main(C.java:117)
+after
+completed
+
+ERR:

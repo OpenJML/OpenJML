@@ -5,7 +5,7 @@ public class U {
         Object o = "abc";
         //@ ghost Object g = null;
         try { //@ set g = (Integer)o;
-        } catch (ClassCastException e) { System.out.println("caught set"); }
+        } catch (Error e) { System.out.println("caught set"); }
         System.out.println("END");
     }
 }

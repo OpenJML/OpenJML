@@ -1,8 +1,22 @@
 OUT:
-caught check
+test/gitbug1368_nojavachecks/U.java:7: verify: JML expression is undefined because its evaluation threw an exception
+        try { //@ check ((Integer)o) > 0;
+                  ^
+    java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
+test/gitbug1368_nojavachecks/U.java:9: verify: JML expression is undefined because its evaluation threw an exception
+        try { //@ ghost Integer i = (Integer)o;
+                                ^
+    java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
 caught ghost
+test/gitbug1368_nojavachecks/U.java:12: verify: JML expression is undefined because its evaluation threw an exception
+        try { //@ set g = (Integer)o;
+                  ^
+    java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
 caught set
+test/gitbug1368_nojavachecks/U.java:14: verify: JML expression is undefined because its evaluation threw an exception
+        //@ check ((Integer)o) > 0;
+            ^
+    java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
+END
 
 ERR:
-Exception in thread "main" java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
-	at U.main(U.java:13)

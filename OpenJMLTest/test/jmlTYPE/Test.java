@@ -45,32 +45,32 @@ public class Test {
     public static void errors1() {
         try {
             //@ ghost var c = \typearg1(\type(Integer)); // ERROR in RAC, undefined in ESC
-        } catch (Exception e) {
-            //-ESC@ set System.out.println("ERRORS1 " + e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println("ERRORS1 " + e.getCause());
         }
     }
     
     public static void errors2() {
         try {
             //@ ghost var c = \typearg(\type(Integer), 2); // ERROR in RAC, undefined in ESC
-        } catch (Exception e) {
-            //-ESC@ set System.out.println("ERRORS2 " + e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println("ERRORS2 " + e.getCause());
         }
     }
     
     public static void errors3() {
         try {
             //@ ghost var c = \typearg(\type(List<Integer>), 2); // ERROR in RAC, undefined in ESC
-        } catch (Exception e) {
-            //-ESC@ set System.out.println("ERRORS3 " + e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println("ERRORS3 " + e.getCause());
         }
     }
     
     public static void errors4() {
         try {
             //@ ghost var c = \elemtype(\type(Integer)); // ERROR
-        } catch (Exception e) {
-            //-ESC@ set System.out.println("ERRORS4 " + e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println("ERRORS4 " + e.getCause());
         }
     }
     
@@ -166,8 +166,8 @@ public class Test {
         try {
             /*@ nullable */ Class<?> c = null;
             //@ ghost \TYPE tt = \TYPE.of(c); // ERROR -- c is null
-        } catch (Exception e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     
@@ -176,8 +176,8 @@ public class Test {
         try {
             //@ ghost \TYPE nullable [] a = null;
             //@ ghost \TYPE tt = \TYPE.of(List.class, a); // ERROR -- a is null
-        } catch (Exception e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     

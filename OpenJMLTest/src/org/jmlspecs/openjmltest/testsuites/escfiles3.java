@@ -460,6 +460,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A model method that calls methods whose specs allow a RuntimeException is reported (#1390)
+    @Test
+    public void gitbug942_throws() {
+        helpEscSimple();
+    }
+
     @Test
     public void prelabel() {
         helpEscSimple();
@@ -699,6 +705,12 @@ public class escfiles3 extends EscBaseFiles {
     // A caller may use a code spec case only when the receiver's dynamic type is exactly the declaring class (#1256)
     @Test
     public void gitbug1256() {
+        helpEscSimple();
+    }
+
+    // Model methods never throw, whatever kind of spec case they have (#1390)
+    @Test
+    public void gitbug1390() {
         helpEscSimple();
     }
 
@@ -1106,6 +1118,30 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Loops, havoc statements and block specifications havoc the contents of data groups, as calls do
+    @Test
+    public void gitbug1444() {
+        helpEscSimple();
+    }
+
+    // The frame of a block specification: checked, and inferred if there is no assignable clause
+    @Test
+    public void gitbug1444_block() {
+        helpEscSimple();
+    }
+
+    // Final fields in the frames of loops, havoc statements and blocks in constructors
+    @Test
+    public void gitbug1444_ctor() {
+        helpEscSimple();
+    }
+
+    // Containment of o.* in a frame, for calls, loops and havoc statements
+    @Test
+    public void gitbug1444_wild() {
+        helpEscSimple();
+    }
+
     // Partially overlapping frames of a callee: a known failure until #1416 is fixed
     @Test
     public void gitbug1416() {
@@ -1220,6 +1256,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Existing subLists, longer chains of views, Arrays.asList and its array, and a new object linked to an old array (#1352)
+    @Test
+    public void gitbug1352_gaps() {
+        helpEscSimple();
+    }
+
     // Library specs of Arrays.sort, binarySearch, fill and copyOfRange agree with Java (#1350)
     @Test
     public void gitbug1350() {
@@ -1259,6 +1301,18 @@ public class escfiles3 extends EscBaseFiles {
     // More than one of allow, forbid, ignore on a line: the most specific exception applies (#1431)
     @Test
     public void gitbug1431_lines() {
+        helpEscSimple();
+    }
+
+    // Library specs with recommends clauses: calls that may violate them are reported (#1431)
+    @Test
+    public void gitbug1431_reports() {
+        helpEscSimple();
+    }
+
+    // Library specs with recommends clauses: no warnings for ordinary calls that satisfy them (#1431)
+    @Test
+    public void gitbug1431_specs() {
         helpEscSimple();
     }
 

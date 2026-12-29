@@ -62,7 +62,8 @@ import org.jmlspecs.openjml.ext.Modifiers;
  *
  * The file 'declared' in the class's folder (SpecsFolders.folder) lists the members known to be undeclared or
  * unspecified, one per line (sorted; nested members prefixed by their class's path, nested classes by 'class ');
- * an absent file means the .jml must be complete. On a mismatch the actual list is written to 'declared-actual'.
+ * an absent file means the .jml must be complete. On a mismatch the differences are reported
+ * (see describeDifferences) and the whole actual list is written to 'actual-declared'.
  * The expected compiler output, if any, is in 'expected-check'; a mismatch is written to 'actual-check'.
  */
 
@@ -110,7 +111,7 @@ public class SpecsBase extends TCBase {
         if (ts.exists()) {
             for (var p : ts.listFiles(File::isDirectory)) {
                 for (var c : p.listFiles(File::isDirectory)) {
-                    new File(c, "declared-actual").delete();
+                    new File(c, "actual-declared").delete();
                     new File(c, "actual-check").delete();
                 }
             }
@@ -199,10 +200,11 @@ public class SpecsBase extends TCBase {
                 }
             }
             // After compile errors the specs may not be loaded, and loading them would need the closed compiler (#1142)
+            if (anyErrors) this.out.println("Declarations and specifications of the members of " + className + " not checked, because of the compile errors");
             String declError = anyErrors ? null : checkDeclarations(className);
             if (foundError != null && declError != null) foundError += "; " + declError;
             else if (foundError == null) foundError = declError;
-            assertTrue("Found errors checking specs for " + foundError, foundError == null);
+            assertTrue("Found errors checking specs of " + className + ": " + foundError, foundError == null);
         } catch (Exception e) {
             e.printStackTrace(this.out);
             fail("Failed to test " + className + ": " + e);
@@ -229,17 +231,42 @@ public class SpecsBase extends TCBase {
         missing.sort(null);
 
         Path known = Path.of(SpecsFolders.folder(className), "declared");
-        Path actual = Path.of(SpecsFolders.folder(className), "declared-actual");
+        Path actual = Path.of(SpecsFolders.folder(className), "actual-declared");
         var expected = new ArrayList<String>();
         if (java.nio.file.Files.exists(known)) {
             for (String line: java.nio.file.Files.readAllLines(known)) if (!line.isBlank()) expected.add(line.trim());
         }
         expected.sort(null);
-        if (expected.equals(missing)) return null;
+        String differences = describeDifferences(expected, missing);
+        if (differences == null) return null;
         java.nio.file.Files.createDirectories(actual.getParent());
         java.nio.file.Files.write(actual, missing);
-        this.out.println("Undeclared or unspecified members of " + className + " differ from " + known + ": " + missing);
-        return "undeclared or unspecified members differ from " + known;
+        String message = "the .jml of " + className + " does not agree with " + known + " (full new list in " + actual + ")" + differences;
+        this.out.println(message);
+        return message;
+    }
+
+    /** Describes how the members found missing differ from the known ones listed in 'declared', in up to three groups,
+     * one member per line; returns null if there is no difference. A member that has gained a declaration but
+     * no specification is both newly unspecified and an obsolete entry. */
+    static String describeDifferences(java.util.List<String> known, java.util.List<String> missing) {
+        final String unspecified = "unspecified ";
+        var added = new ArrayList<String>(missing);
+        for (String s: known) added.remove(s); // one at a time, so that repeated lines count
+        var obsolete = new ArrayList<String>(known);
+        for (String s: missing) obsolete.remove(s);
+        var sb = new StringBuilder();
+        describeGroup(sb, "not declared in the .jml", added.stream().filter(s -> !s.startsWith(unspecified)).toList());
+        describeGroup(sb, "declared in the .jml without a specification",
+                added.stream().filter(s -> s.startsWith(unspecified)).map(s -> s.substring(unspecified.length())).toList());
+        describeGroup(sb, "obsolete entries in 'declared', to be removed", obsolete);
+        return sb.isEmpty() ? null : sb.toString();
+    }
+
+    private static void describeGroup(StringBuilder sb, String title, java.util.List<String> members) {
+        if (members.isEmpty()) return;
+        sb.append("\n  ").append(title).append(":");
+        for (String m: members) sb.append("\n    ").append(m);
     }
 
     /** Adds to 'missing' the public and protected members of csym that its .jml does not declare, or declares
@@ -323,6 +350,7 @@ public class SpecsBase extends TCBase {
        // donttest.add("org.junit.Assert"); // (FIXME) Turn this off because the test does not find the junit library 
         donttest.add("java.lang.AbstractStringBuilder"); // FIXME - not public
         donttest.add("java.lang.StringCoding"); // not public; cf. SpecsCompileError
+        donttest.add("java.lang.FdLibm"); // not public; checked by SpecsVerify of StrictMath
         donttest.add("java.lang.StringLatin1"); // not public
         donttest.add("java.lang.StringUTF16"); // not public
         donttest.add("java.lang.CharacterData"); // not public

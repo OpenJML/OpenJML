@@ -1520,6 +1520,101 @@ public class modifiers extends TCBase {
                 );
     }
 
+    // A model method may not throw, so nothing in its specification may say that it does (#1390)
+    @Test public void gitbug1390() {
+        helpTCText("A.java",
+                """
+                public class A {
+                  //@ public exceptional_behavior
+                  //@   requires i == 0;
+                  //@ model public pure static int exc(int i);
+                  //@ signals (Exception) false;
+                  //@ model public pure static int sig(int i);
+                  //@ signals_only \\nothing;
+                  //@ model public pure static int sigonly(int i);
+                  //@ requires i > 0 else IllegalArgumentException;
+                  //@ model public pure static int reqElse(int i);
+                  //@ recommends i > 0 else IllegalArgumentException;
+                  //@ model public pure static int recElse(int i);
+                  //@ model public pure static int thr(int i) throws Exception;
+                  //@ public behavior
+                  //@   requires i > 0;
+                  //@   {| signals (RuntimeException) true; also ensures true; |}
+                  //@ model public pure static int nested(int i);
+                  //@ requires i > 0;
+                  //@ implies_that
+                  //@   signals_only RuntimeException;
+                  //@ model public pure static int implies(int i);
+                  //@ signals_only RuntimeException;
+                  //@ model public A(int i);
+                  /*@ model public static class M {
+                        signals_only RuntimeException;
+                        public pure int m(int i);
+                      } */
+                }
+                """
+                ,"/A.java:2: error: The exceptional_behavior specification case is not allowed here, since model methods and methods of JML primitive types never throw exceptions: A.exc(int)",14
+                ,"/A.java:5: error: The signals clause is not allowed here, since model methods and methods of JML primitive types never throw exceptions: A.sig(int)",7
+                ,"/A.java:7: error: The signals_only clause is not allowed here, since model methods and methods of JML primitive types never throw exceptions: A.sigonly(int)",7
+                ,"/A.java:9: error: The requires clause with an else exception is not allowed here, since model methods and methods of JML primitive types never throw exceptions: A.reqElse(int)",27
+                ,"/A.java:11: error: The recommends clause with an else exception is not allowed here, since model methods and methods of JML primitive types never throw exceptions: A.recElse(int)",29
+                ,"/A.java:13: error: The throws clause is not allowed here, since model methods and methods of JML primitive types never throw exceptions: A.thr(int)",54
+                ,"/A.java:16: error: The signals clause is not allowed here, since model methods and methods of JML primitive types never throw exceptions: A.nested(int)",12
+                ,"/A.java:20: error: The signals_only clause is not allowed here, since model methods and methods of JML primitive types never throw exceptions: A.implies(int)",9
+                ,"/A.java:22: error: The signals_only clause is not allowed here, since model methods and methods of JML primitive types never throw exceptions: A.A(int)",7
+                ,"/A.java:25: error: The signals_only clause is not allowed here, since model methods and methods of JML primitive types never throw exceptions: A.M.m(int)",9
+                );
+    }
+
+    // Allowed: specifications of model methods that say nothing about exceptions, and any clauses on Java methods (#1390)
+    @Test public void gitbug1390_ok() {
+        helpTCText("A.java",
+                """
+                public class A {
+                  //@ requires i > 0;
+                  //@ ensures \\result > 0;
+                  //@ model public pure static int light(int i);
+                  //@ public behavior
+                  //@   requires i > 0;
+                  //@ also public normal_behavior
+                  //@   requires i < 0;
+                  //@ model public pure static int heavy(int i);
+                  //@ requires i > 0 else IllegalArgumentException;
+                  //@ signals_only Exception;
+                  /*@ pure */ public static int java(int i) throws Exception { return i; }
+                  //@ public exceptional_behavior
+                  //@   requires i == 0;
+                  //@   signals (RuntimeException) true;
+                  //@ pure
+                  public static int java2(int i) { return 10/i; }
+                }
+                """
+                );
+    }
+
+    // The same for the .jml file of a binary class (#1390)
+    @Test public void gitbug1390_binary() {
+        addMockFile("$A/java/util/function/LongPredicate.jml",
+                """
+                package java.util.function;
+                public interface LongPredicate {
+                  //@ signals (Exception) false;
+                  //@ model pure public static int mm();
+                  //@ public behavior
+                  //@   signals (Exception) false;
+                  default LongPredicate negate();
+                }
+                """);
+        helpTCText("A.java",
+                """
+                public class A {
+                  void m(java.util.function.LongPredicate p) { p.negate(); }
+                }
+                """
+                ,"/$A/java/util/function/LongPredicate.jml:3: error: The signals clause is not allowed here, since model methods and methods of JML primitive types never throw exceptions: java.util.function.LongPredicate.mm()",7
+                );
+    }
+
     @Test public void testSpec7() {
     	expectedExit = 0;
         helpTCText("A.java",

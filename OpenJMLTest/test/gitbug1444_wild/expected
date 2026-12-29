@@ -1,0 +1,65 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.C
+Starting proof of TestJava.C.C() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.C.C() with prover !!!! - no warnings
+Starting proof of TestJava.C.next() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.C.next() with prover !!!! - no warnings
+Completed proving methods in TestJava.C
+Starting proof of TestJava.call(TestJava.@NonNull C) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.call(TestJava.@NonNull C) with prover !!!! - no warnings
+Starting proof of TestJava.callOther(TestJava.@NonNull C,TestJava.@NonNull C) with prover !!!!
+test/gitbug1444_wild/TestJava.java:20: verify: The prover cannot establish an assertion (Assignable: test/gitbug1444_wild/TestJava.java:18:) in method callOther: this.*
+    t.next(); // ERROR
+          ^
+test/gitbug1444_wild/TestJava.java:18: verify: Associated declaration: test/gitbug1444_wild/TestJava.java:20:
+  //@ assignable s.*;
+      ^
+Completed proof of TestJava.callOther(TestJava.@NonNull C,TestJava.@NonNull C) with prover !!!! - with warnings
+Starting proof of TestJava.callPart(TestJava.@NonNull C) with prover !!!!
+test/gitbug1444_wild/TestJava.java:25: verify: The prover cannot establish an assertion (Assignable: test/gitbug1444_wild/TestJava.java:23:) in method callPart: this.*
+    t.next(); // ERROR
+          ^
+test/gitbug1444_wild/TestJava.java:23: verify: Associated declaration: test/gitbug1444_wild/TestJava.java:25:
+  //@ assignable t.c;
+      ^
+Completed proof of TestJava.callPart(TestJava.@NonNull C) with prover !!!! - with warnings
+Starting proof of TestJava.havoc(TestJava.@NonNull C) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.havoc(TestJava.@NonNull C) with prover !!!! - no warnings
+Starting proof of TestJava.havocPart(TestJava.@NonNull C) with prover !!!!
+test/gitbug1444_wild/TestJava.java:35: verify: The prover cannot establish an assertion (Assignable: test/gitbug1444_wild/TestJava.java:33:) in method havocPart: t.*
+    //@ havoc t.*; // ERROR
+               ^
+test/gitbug1444_wild/TestJava.java:33: verify: Associated declaration: test/gitbug1444_wild/TestJava.java:35:
+  //@ assignable t.c;
+      ^
+Completed proof of TestJava.havocPart(TestJava.@NonNull C) with prover !!!! - with warnings
+Starting proof of TestJava.loop(TestJava.@NonNull C) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.loop(TestJava.@NonNull C) with prover !!!! - no warnings
+Starting proof of TestJava.loopPart(TestJava.@NonNull C) with prover !!!!
+test/gitbug1444_wild/TestJava.java:51: verify: The prover cannot establish an assertion (Assignable: test/gitbug1444_wild/TestJava.java:49:) in method loopPart: this.*
+    for (int i = 0; i < 2; i++) { t.next(); } // ERROR
+                                        ^
+test/gitbug1444_wild/TestJava.java:49: verify: Associated declaration: test/gitbug1444_wild/TestJava.java:51:
+    //@ loop_modifies t.c;
+        ^
+Completed proof of TestJava.loopPart(TestJava.@NonNull C) with prover !!!! - with warnings
+Starting proof of TestJava.enclosing(TestJava.@NonNull C) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.enclosing(TestJava.@NonNull C) with prover !!!! - no warnings
+Completed proving methods in TestJava
+8 verification failures

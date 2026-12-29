@@ -2718,7 +2718,7 @@ public class SMTTranslator extends JmlTreeScanner {
                 if (tree.args.length() <= 3) {
                     // havoc of single-dimensional array
                     // havocs #1[#2]
-                    // [0] = store([1],[2], select([0],[2]))
+                    // [0] = store([1],[2], [2] == null ? select([1],[2]) : select([0],[2]))
                     
                     IExpr arg0 = convertExpr(tree.args.get(0));
                     IExpr arg2 = convertExpr(tree.args.get(2));
@@ -2727,11 +2727,11 @@ public class SMTTranslator extends JmlTreeScanner {
                             arg2
                             );
 
-                    IExpr.IFcnExpr newarray = F.fcn(F.symbol("store"),
-                            convertExpr(tree.args.get(1)),
-                            arg2,
-                            sel
-                            );
+                    // A null array has no elements to change. Without saying so, z3 is very slow if the array is known to be null, as
+                    // the viewedArray of most lists is (gitbug1352_gaps) (#1352)
+                    IExpr old = convertExpr(tree.args.get(1));
+                    IExpr elems = F.fcn(F.symbol("ite"), F.fcn(eqSym, arg2, nullSym), F.fcn(selectSym, old, arg2), sel);
+                    IExpr.IFcnExpr newarray = F.fcn(F.symbol("store"), old, arg2, elems);
                     result = F.fcn(eqSym, arg0,newarray);
                     
                 } else if (tree.args.size() == 4) {

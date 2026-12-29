@@ -1,16 +1,16 @@
-$SPECS/java/lang/Float.jml:383: warning: Cannot use functions with model methods within quantified expressions
+$SPECS/java/lang/Float.jml:373: warning: Cannot use functions with model methods within quantified expressions
       @    { return Float.valueOf(f1).compareTo(Float.valueOf(f2)); }
            ^
-$SPECS/java/lang/Float.jml:383: warning: Cannot use functions with model methods within quantified expressions
+$SPECS/java/lang/Float.jml:373: warning: Cannot use functions with model methods within quantified expressions
       @    { return Float.valueOf(f1).compareTo(Float.valueOf(f2)); }
            ^
-$SPECS/java/lang/Float.jml:383: warning: Cannot use functions with model methods within quantified expressions
+$SPECS/java/lang/Float.jml:373: warning: Cannot use functions with model methods within quantified expressions
       @    { return Float.valueOf(f1).compareTo(Float.valueOf(f2)); }
            ^
-$SPECS/java/lang/Float.jml:383: warning: Cannot use functions with model methods within quantified expressions
+$SPECS/java/lang/Float.jml:373: warning: Cannot use functions with model methods within quantified expressions
       @    { return Float.valueOf(f1).compareTo(Float.valueOf(f2)); }
            ^
-$SPECS/java/lang/Float.jml:383: warning: Cannot use functions with model methods within quantified expressions
+$SPECS/java/lang/Float.jml:373: warning: Cannot use functions with model methods within quantified expressions
       @    { return Float.valueOf(f1).compareTo(Float.valueOf(f2)); }
            ^
 Proving methods in TestJava
@@ -49,26 +49,26 @@ test/gitbug1350/TestJava.java:41: verify: The prover cannot establish an asserti
             ^
 Completed proof of TestJava.wrong_fillRange() with prover !!!! - with warnings
 Starting proof of TestJava.wrong_copyOfRangeChar() with prover !!!!
-test/gitbug1350/TestJava.java:45: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Arrays.jml:1765:) in method wrong_copyOfRangeChar
+test/gitbug1350/TestJava.java:45: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Arrays.jml:1415:) in method wrong_copyOfRangeChar
         Arrays.copyOfRange(new char[2], 3, 4); // Precondition
                           ^
-$SPECS/java/util/Arrays.jml:1765: verify: Associated declaration: test/gitbug1350/TestJava.java:45:
+$SPECS/java/util/Arrays.jml:1415: verify: Associated declaration: test/gitbug1350/TestJava.java:45:
     public static char[] copyOfRange(char /*@ nullable @*/ [] original, int from, int to);
                          ^
-$SPECS/java/util/Arrays.jml:1747: verify: Precondition conjunct is false: from <= original.length
-    //@   requires 0 <= from <= to && from <= original.length;
-                                           ^
+$SPECS/java/util/Arrays.jml:1400: verify: Precondition conjunct is false: original == null || 0 <= from && from <= original.length
+    //@   recommends original == null || 0 <= from && from <= original.length else ArrayIndexOutOfBoundsException;
+                                      ^
 Completed proof of TestJava.wrong_copyOfRangeChar() with prover !!!! - with warnings
 Starting proof of TestJava.wrong_copyOfRangeObject() with prover !!!!
-test/gitbug1350/TestJava.java:49: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Arrays.jml:1787:) in method wrong_copyOfRangeObject
+test/gitbug1350/TestJava.java:49: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Arrays.jml:1434:) in method wrong_copyOfRangeObject
         Arrays.copyOfRange(new String[]{"a", "b"}, 3, 4); // Precondition
                           ^
-$SPECS/java/util/Arrays.jml:1787: verify: Associated declaration: test/gitbug1350/TestJava.java:49:
+$SPECS/java/util/Arrays.jml:1434: verify: Associated declaration: test/gitbug1350/TestJava.java:49:
     public static <T> T[] copyOfRange(T /*@ nullable @*/ [] original, int from, int to);
                           ^
-$SPECS/java/util/Arrays.jml:1769: verify: Precondition conjunct is false: from <= original.length
-    //@   requires 0 <= from <= to && from <= original.length;
-                                           ^
+$SPECS/java/util/Arrays.jml:1419: verify: Precondition conjunct is false: original == null || 0 <= from && from <= original.length
+    //@   recommends original == null || 0 <= from && from <= original.length else ArrayIndexOutOfBoundsException;
+                                      ^
 Completed proof of TestJava.wrong_copyOfRangeObject() with prover !!!! - with warnings
 Starting proof of TestJava.wrong_fill() with prover !!!!
 test/gitbug1350/TestJava.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_fill
@@ -134,13 +134,13 @@ test/gitbug1350/TestJava.java:140: verify: The prover cannot establish an assert
             ^
 Completed proof of TestJava.wrong_sortStrings() with prover !!!! - with warnings
 Starting proof of TestJava.wrong_sortNotComparable() with prover !!!!
-test/gitbug1350/TestJava.java:145: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Arrays.jml:415:) in method wrong_sortNotComparable
+test/gitbug1350/TestJava.java:145: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Arrays.jml:301:) in method wrong_sortNotComparable
         Arrays.sort(a); // Precondition
                    ^
-$SPECS/java/util/Arrays.jml:415: verify: Associated declaration: test/gitbug1350/TestJava.java:145:
+$SPECS/java/util/Arrays.jml:301: verify: Associated declaration: test/gitbug1350/TestJava.java:145:
     public static void sort(Object[] a);
                        ^
-$SPECS/java/util/Arrays.jml:400: verify: Precondition conjunct is false: (\forall int i; 0 <= i < a.length; a[i] instanceof Comparable)
+$SPECS/java/util/Arrays.jml:286: verify: Precondition conjunct is false: (\forall int i; 0 <= i < a.length; a[i] instanceof Comparable)
       @   requires (\forall int i; 0 <= i < a.length; 
                    ^
 Completed proof of TestJava.wrong_sortNotComparable() with prover !!!! - with warnings

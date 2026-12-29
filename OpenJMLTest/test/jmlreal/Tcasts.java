@@ -54,9 +54,9 @@ public class Tcasts {
       //@ ghost \real z = (\real)50;
       /*@ show (z+Long.MAX_VALUE).longValue(); */
   }
-  public static void m10() {
-      //@ ghost \real z = (\real)Double.POSITIVE_INFINITY;
-      //@ ghost \real y = (\real)Double.NaN;
+  public static void m10() { try {
+      /*@ ghost \real z = (\real)Double.POSITIVE_INFINITY; */ } catch (Error e) {} try {
+      /*@ ghost \real y = (\real)Double.NaN; */ } catch (Error e) {}
   }
   public static void m11() {
       //@ ghost \real r1 = (Integer)10;

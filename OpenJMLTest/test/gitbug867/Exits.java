@@ -10,7 +10,7 @@ public class Exits {
         while (k < a.length) {
             //@ refining
             //@   returns 0 <= \result < a.length && a[\result] == x;
-            //@   breaks a[k] < 0;
+            //@   breaks k == \old(k) && a[k] < 0;
             //@   continues k == \old(k) + 1;
             //@   ensures false;
             {

@@ -3,12 +3,13 @@ package org.jmlspecs.openjmltest;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 /** The layout of OpenJMLTest/testspecs: testspecs/[group]/[class folder]/, where the class folder is the
  * fully-qualified class name with '.' replaced by '-'. Each group folder has its own ESC suite, SpecsEsc[Group]
  * (testspecs/lang -> SpecsEscLang); class folders may be moved freely among the groups. A class folder may hold the
- * class's client test program (Test*.java, used by the SpecsEsc* suites and SpecsRac) and SpecsBase's files
- * ('declared', 'expected-check'). Paths are relative to OpenJMLTest, the tests' working directory. */
+ * class's client test program (Test*.java, used by the SpecsEsc* suites and SpecsRac), SpecsBase's files
+ * ('declared', 'expected-check') and SpecsVerify's ('expected-verify', 'options-verify', 'skip-verify'). Paths are relative to OpenJMLTest, the tests' working directory. */
 public class SpecsFolders {
 
     public static final String testdir = "testspecs";
@@ -46,11 +47,17 @@ public class SpecsFolders {
     /** The names of the class folders holding a client test program in the given group, or in all groups if
      * 'group' is null, sorted, each as a 1-element test parameter */
     public static List<String[]> testFolders(String group) {
+        return foldersWith(nm -> nm.startsWith("Test") && nm.endsWith(".java"), group);
+    }
+
+    /** The names of the class folders holding a file whose name satisfies 'fileName', in the given group, or in all
+     * groups if 'group' is null, sorted, each as a 1-element test parameter */
+    public static List<String[]> foldersWith(Predicate<String> fileName, String group) {
         var data = new ArrayList<String[]>();
         for (File g: groups()) {
             if (group != null && !g.getName().equals(group)) continue;
             for (File c: g.listFiles(File::isDirectory)) {
-                String[] tests = c.list((d, nm) -> nm.startsWith("Test") && nm.endsWith(".java"));
+                String[] tests = c.list((d, nm) -> fileName.test(nm));
                 if (tests != null && tests.length > 0) data.add(new String[]{ c.getName() });
             }
         }

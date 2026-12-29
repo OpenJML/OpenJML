@@ -53,7 +53,7 @@ public class racnew extends RacBase {
                 }
                 """
                 ,"verify: JML diverges assertion is false"
-                ,"verify: Associated declaration: $SPECS/java/lang/System.jml:425:"
+                ,"verify: Associated declaration: $SPECS/java/lang/System.jml:405:"
                 );
     }
 
@@ -1226,7 +1226,6 @@ public class racnew extends RacBase {
     }
     
     @Test public void testNonnullelement() {
-        expectedRACExit = 1;
         helpRacText("tt.TestJava",
                 """
                 package tt;
@@ -1256,8 +1255,7 @@ public class racnew extends RacBase {
                 ,"/tt/TestJava.java:17: JML assertion is false"
                 ,"/tt/TestJava.java:11: JML assertion is false"
                 ,"/tt/TestJava.java:13: JML Division by zero"
-                ,"Exception in thread \"main\" java.lang.ArithmeticException: / by zero"
-                ,"\tat tt.TestJava.main(TestJava.java:13)"
+                ,"END"
                 );
     }
     
@@ -1559,28 +1557,12 @@ public class racnew extends RacBase {
                     }
                 }
                 """
-                ,"/tt/TestJava.java:6: JML Division by zero"
-                ,"JML undefined precondition - exception thrown" // FIXME - this should have a line number
-                ,"java.lang.ArithmeticException: / by zero"
-                ,"\tat tt.TestJava.main(TestJava.java:6)"
-                ,"/tt/TestJava.java:4: JML precondition is false"
-                ,"/tt/TestJava.java:8: Associated declaration: /tt/TestJava.java:4:"
-                ,"/tt/TestJava.java:6: JML Division by zero"
-                ,"Runtime exception while evaluating preconditions - preconditions are undefined in JML"
-                ,"java.lang.ArithmeticException: / by zero"
-                ,"\tat tt.TestJava.m(TestJava.java:6)"
-                ,"\tat tt.TestJava.main(TestJava.java:4)"
+                ,"/tt/TestJava.java:6: JML Division by zero" // at the call
+                ,"/tt/TestJava.java:6: JML Division by zero" // in the method
                 ,"VALUE 0"
                 ,"VALUE 1"
                 ,"/tt/TestJava.java:7: JML Division by zero"
-                ,"Runtime exception while evaluating postconditions - postconditions are undefined in JML"
-                ,"java.lang.ArithmeticException: / by zero"
-                ,"\tat tt.TestJava.m(TestJava.java:7)"
-                ,"\tat tt.TestJava.main(TestJava.java:4)"
                 ,"/tt/TestJava.java:7: JML Division by zero"
-                ,"JML undefined postcondition - exception thrown"
-                ,"java.lang.ArithmeticException: / by zero"
-                ,"\tat tt.TestJava.main(TestJava.java:7)"
                 ,"VALUE 2"
                 ,"/tt/TestJava.java:8: JML postcondition is false"
                 ,"/tt/TestJava.java:7: Associated declaration: /tt/TestJava.java:8:"
@@ -1588,7 +1570,6 @@ public class racnew extends RacBase {
                 ,"/tt/TestJava.java:7: Associated declaration: /tt/TestJava.java:4:"
                 ,"END"
                 );
-        // FIXME - would like to make the stack traces above more helpful
     }
     
     // tests that requires clauses in the same spec case are evaluated in order as if connected by &&
@@ -2592,14 +2573,16 @@ public class racnew extends RacBase {
                 public class A {
                     public static void main(String[] argv) {
                         //@ ghost int n = (\\max int i; 0<=i && i<=5 && (i%2)==0; i+1);
-                        //@ ghost int nn = (\\max int i; 0<i && i<0; i+1);
-                        //@ set System.out.println("A " + n + " " + nn);
+                        //@ set System.out.println("A " + n);
+                        try { //@ ghost int nn = (\\max int i; 0<i && i<0; i+1);
+                        } catch (Error e) { System.out.println("UNDEFINED"); }
                         System.out.println("END");
                     }
                 }
                 """
-                ,"/tt/A.java:5: JML there is no value satisfying the range of the \\max expression" // the empty range
-                ,"A 5 -2147483648"
+                ,"A 5"
+                ,"/tt/A.java:6: JML there is no value satisfying the range of the \\max expression" // the empty range
+                ,"UNDEFINED"
                 ,"END"
         );
     }
@@ -2822,14 +2805,16 @@ public class racnew extends RacBase {
                 public class A {
                     public static void main(String[] argv) {
                         //@ ghost int n = (\\min int i; 0<=i && i<=5 && (i%2)==1; i+1);
-                        //@ ghost int nn = (\\min int i; 0<i && i<0; i+1);
-                        //@ set System.out.println("A " + n + " " + nn);
+                        //@ set System.out.println("A " + n);
+                        try { //@ ghost int nn = (\\min int i; 0<i && i<0; i+1);
+                        } catch (Error e) { System.out.println("UNDEFINED"); }
                         System.out.println("END");
                     }
                 }
                 """
-                ,"/tt/A.java:5: JML there is no value satisfying the range of the \\min expression" // the empty range
-                ,"A 2 2147483647"
+                ,"A 2"
+                ,"/tt/A.java:6: JML there is no value satisfying the range of the \\min expression" // the empty range
+                ,"UNDEFINED"
                 ,"END"
         );
     }
@@ -2842,14 +2827,16 @@ public class racnew extends RacBase {
                 public class A {
                     public static void main(String[] argv) {
                         //@ ghost long n = (\\max int i; 0<=i && i<=5 && (i%2)==0; (long)i+1);
-                        //@ ghost long nn = (\\max int i; 0<i && i<0; i+1);
-                        //@ set System.out.println("A " + n + " " + nn);
+                        //@ set System.out.println("A " + n);
+                        try { //@ ghost long nn = (\\max int i; 0<i && i<0; i+1);
+                        } catch (Error e) { System.out.println("UNDEFINED"); }
                         System.out.println("END");
                     }
                 }
                 """
-                ,"/tt/A.java:5: JML there is no value satisfying the range of the \\max expression" // the empty range
-                ,"A 5 -2147483648"
+                ,"A 5"
+                ,"/tt/A.java:6: JML there is no value satisfying the range of the \\max expression" // the empty range
+                ,"UNDEFINED"
                 ,"END"
         );
     }
@@ -2862,14 +2849,16 @@ public class racnew extends RacBase {
                 public class A {
                     public static void main(String[] argv) {
                         //@ ghost long n = (\\min int i; 0<=i && i<=5 && (i%2)==1; (long)i+1);
-                        //@ ghost long nn = (\\min int i; 0<i && i<0; i+1);
-                        //@ set System.out.println("A " + n + " " + nn);
+                        //@ set System.out.println("A " + n);
+                        try { //@ ghost long nn = (\\min int i; 0<i && i<0; i+1);
+                        } catch (Error e) { System.out.println("UNDEFINED"); }
                         System.out.println("END");
                     }
                 }
                 """
-                ,"/tt/A.java:5: JML there is no value satisfying the range of the \\min expression" // the empty range
-                ,"A 2 2147483647"
+                ,"A 2"
+                ,"/tt/A.java:6: JML there is no value satisfying the range of the \\min expression" // the empty range
+                ,"UNDEFINED"
                 ,"END"
         );
     }
@@ -2882,14 +2871,16 @@ public class racnew extends RacBase {
                 public class A {
                     public static void main(String[] argv) {
                         //@ ghost double n = (\\max int i; 0<=i && i<=5 && (i%2)==0; (double)i+1);
-                        //@ ghost double nn = (\\max int i; 0<i && i<0; i+1);
-                        //@ set System.out.println("A " + n + " " + nn);
+                        //@ set System.out.println("A " + n);
+                        try { //@ ghost double nn = (\\max int i; 0<i && i<0; i+1);
+                        } catch (Error e) { System.out.println("UNDEFINED"); }
                         System.out.println("END");
                     }
                 }
                 """
-                ,"/tt/A.java:5: JML there is no value satisfying the range of the \\max expression" // the empty range
-                ,"A 5.0 -2.147483648E9"
+                ,"A 5.0"
+                ,"/tt/A.java:6: JML there is no value satisfying the range of the \\max expression" // the empty range
+                ,"UNDEFINED"
                 ,"END"
         );
     }
@@ -2902,14 +2893,16 @@ public class racnew extends RacBase {
                 public class A {
                     public static void main(String[] argv) {
                         //@ ghost double n = (\\min int i; 0<=i && i<=5 && (i%2)==1; (double)i+1);
-                        //@ ghost double nn = (\\min int i; 0<i && i<0; (double)i+1);
-                        //@ set System.out.println("A " + n + " " + nn);
+                        //@ set System.out.println("A " + n);
+                        try { //@ ghost double nn = (\\min int i; 0<i && i<0; (double)i+1);
+                        } catch (Error e) { System.out.println("UNDEFINED"); }
                         System.out.println("END");
                     }
                 }
                 """
-                ,"/tt/A.java:5: JML there is no value satisfying the range of the \\min expression" // the empty range
-                ,"A 2.0 1.7976931348623157E308"
+                ,"A 2.0"
+                ,"/tt/A.java:6: JML there is no value satisfying the range of the \\min expression" // the empty range
+                ,"UNDEFINED"
                 ,"END"
         );
     }
@@ -3086,7 +3079,9 @@ public class racnew extends RacBase {
                 ,"/tt/A.java:8: verify: JML A null object is dereferenced"
                 ,"java.lang.NullPointerException: Cannot read field \"b\" because \"tt.A.a\" is null"
                 ,"/tt/A.java:11: verify: JML A null object is dereferenced within a JML expression"
-                ,"Exception in thread \"main\" java.lang.NullPointerException: Cannot read field \"b\" because \"tt.A.a\" is null"
+                ,"Exception in thread \"main\" org.jmlspecs.runtime.JmlAssertionError: /tt/A.java:11: verify: JML A null object is dereferenced within a JML expression"
+                ,"\tat java.base/org.jmlspecs.runtime.Utils.createException"+locA
+                ,"\tat java.base/org.jmlspecs.runtime.Utils.evaluationError"+locE
                 ,"\tat tt.A.main(A.java:11)"
                 );
     }
@@ -3112,7 +3107,9 @@ public class racnew extends RacBase {
                 """
                 ,"java.lang.NullPointerException: Cannot read field \"b\" because \"tt.A.a\" is null"
                 ,"/tt/A.java:11: verify: JML A null object is dereferenced within a JML expression"
-                ,"Exception in thread \"main\" java.lang.NullPointerException: Cannot read field \"b\" because \"tt.A.a\" is null"
+                ,"Exception in thread \"main\" org.jmlspecs.runtime.JmlAssertionError: /tt/A.java:11: verify: JML A null object is dereferenced within a JML expression"
+                ,"\tat java.base/org.jmlspecs.runtime.Utils.createException"+locA
+                ,"\tat java.base/org.jmlspecs.runtime.Utils.evaluationError"+locE
                 ,"\tat tt.A.main(A.java:11)"
                 );
     }
@@ -4167,7 +4164,6 @@ public class racnew extends RacBase {
     @Test
     public void testIsArrayN() {
         expectedExit = 0;
-        expectedRACExit = 1;
         helpRacText("tt.TestJava",
                 """
                 package tt;
@@ -4180,8 +4176,6 @@ public class racnew extends RacBase {
                 }
                 """
                 ,"/tt/TestJava.java:6: verify: JML actual argument may not be null"
-                ,"Exception in thread \"main\" java.lang.NullPointerException: Cannot invoke \"java.lang.Class.isArray()\" because \"<local4>\" is null"
-                ,"\tat tt.TestJava.main(TestJava.java:6)"
                 );
         
     }
@@ -4233,17 +4227,11 @@ public class racnew extends RacBase {
                 }
                 """
                 ,"/tt/TestJava.java:8: verify: JML actual argument may not be null"
-                ,"java.lang.NullPointerException: Cannot invoke \"Object.getClass()\" because \"<local7>\" is null"
                 ,"/tt/TestJava.java:13: verify: JML actual argument may not be null"
-                ,"java.lang.NullPointerException: Cannot invoke \"Object.getClass()\" because \"null\" is null"
                 ,"/tt/TestJava.java:19: verify: JML actual argument has an illegal value"
-                ,"java.lang.IllegalArgumentException: Calling \\elemtype on a value that is not an (or does not have) array type: java.lang.Integer"
                 ,"/tt/TestJava.java:25: verify: JML actual argument has an illegal value"
-                ,"java.lang.IllegalArgumentException: Calling \\elemtype on a value that is not an (or does not have) array type: int"
                 ,"/tt/TestJava.java:30: verify: JML actual argument has an illegal value"
-                ,"java.lang.IllegalArgumentException: Calling \\elemtype on a value that is not an (or does not have) array type: java.lang.Integer"
                 ,"/tt/TestJava.java:35: verify: JML actual argument has an illegal value"
-                ,"java.lang.IllegalArgumentException: Calling \\elemtype on a value that is not an (or does not have) array type: int"
                 );
     }
 
@@ -4350,17 +4338,8 @@ public class racnew extends RacBase {
                   public static void m(int k) { }
                 }
                 """
-                ,"/tt/TestJava.java:7: JML expression is undefined because of a negative array size"
-                ,"JML undefined precondition - exception thrown"
-                ,"java.lang.NegativeArraySizeException: -1"
-                ,"\tat tt.TestJava.main(TestJava.java:7)"
-                ,"/tt/TestJava.java:4: JML precondition is false"
-                ,"/tt/TestJava.java:8: Associated declaration: /tt/TestJava.java:4:"
-                ,"/tt/TestJava.java:7: JML expression is undefined because of a negative array size"
-                ,"Runtime exception while evaluating preconditions - preconditions are undefined in JML"
-                ,"java.lang.NegativeArraySizeException: -1"
-                ,"\tat tt.TestJava.m(TestJava.java:7)"
-                ,"\tat tt.TestJava.main(TestJava.java:4)"
+                ,"/tt/TestJava.java:7: JML expression is undefined because of a negative array size" // at the call
+                ,"/tt/TestJava.java:7: JML expression is undefined because of a negative array size" // in the method
                 ,"END"
                 );
     }

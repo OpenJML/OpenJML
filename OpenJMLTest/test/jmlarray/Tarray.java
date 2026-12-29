@@ -6,8 +6,8 @@ public class Tarray {
         //@ ghost var s = \array.<Object>of(a);
         try {
             //@ ghost var o = s.get(-1);
-        } catch (ArrayIndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors2() {
@@ -16,8 +16,8 @@ public class Tarray {
         //@ ghost var s = \array.<Object>of(a);
         try {
             //@ ghost var o = s.get(5);
-        } catch (ArrayIndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors3() {
@@ -26,8 +26,8 @@ public class Tarray {
         //@ ghost var s = \array.<Object>of(a);
         try {
             //@ ghost var o = s.put(-1, oo);
-        } catch (ArrayIndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors4() {
@@ -36,8 +36,8 @@ public class Tarray {
         //@ ghost var s = \array.<Object>of(a);
         try {
             //@ ghost var o = s.put(5, oo);
-        } catch (ArrayIndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors5() {

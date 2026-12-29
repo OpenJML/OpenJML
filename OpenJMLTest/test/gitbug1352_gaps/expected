@@ -1,0 +1,233 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.badSetSub() with prover !!!!
+test/gitbug1352_gaps/TestJava.java:9: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:188:) in method badSetSub
+    //@ check s.get(0) == 1;
+                   ^
+$SPECS/java/util/List.jml:188: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:9:
+    /*@ spec_pure @*/ E get(int index);
+                        ^
+$SPECS/java/util/List.jml:184: verify: Precondition conjunct is false: 0 <= index < size()
+    //@   recommends 0 <= index < size() else IndexOutOfBoundsException;
+                                ^
+test/gitbug1352_gaps/TestJava.java:9: verify: The prover cannot establish an assertion (Assert) in method badSetSub
+    //@ check s.get(0) == 1;
+        ^
+Completed proof of TestJava.badSetSub() with prover !!!! - with warnings
+Starting proof of TestJava.badSiblings() with prover !!!!
+test/gitbug1352_gaps/TestJava.java:12: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:188:) in method badSiblings
+    //@ check t.get(0) == 1;
+                   ^
+$SPECS/java/util/List.jml:188: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:12:
+    /*@ spec_pure @*/ E get(int index);
+                        ^
+$SPECS/java/util/List.jml:184: verify: Precondition conjunct is false: 0 <= index < size()
+    //@   recommends 0 <= index < size() else IndexOutOfBoundsException;
+                                ^
+test/gitbug1352_gaps/TestJava.java:12: verify: The prover cannot establish an assertion (Assert) in method badSiblings
+    //@ check t.get(0) == 1;
+        ^
+Completed proof of TestJava.badSiblings() with prover !!!! - with warnings
+Starting proof of TestJava.badChain3() with prover !!!!
+test/gitbug1352_gaps/TestJava.java:15: verify: The prover cannot establish an assertion (Assert) in method badChain3
+    //@ check l.size() == 3;
+        ^
+Completed proof of TestJava.badChain3() with prover !!!! - with warnings
+Starting proof of TestJava.badChain4() with prover !!!!
+test/gitbug1352_gaps/TestJava.java:18: verify: The prover cannot establish an assertion (Assert) in method badChain4
+    //@ check l.size() == 3;
+        ^
+Completed proof of TestJava.badChain4() with prover !!!! - with warnings
+Starting proof of TestJava.badListParams(java.util.List<Integer>,java.util.List<Integer>) with prover !!!!
+test/gitbug1352_gaps/TestJava.java:22: verify: The prover cannot establish an assertion (Assert) in method badListParams
+    //@ check p.size() == 1;
+        ^
+Completed proof of TestJava.badListParams(java.util.List<Integer>,java.util.List<Integer>) with prover !!!! - with warnings
+Starting proof of TestJava.okFreshList(java.util.List<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okFreshList(java.util.List<Integer>) with prover !!!! - no warnings
+Starting proof of TestJava.okFreshListLinked(java.util.List<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okFreshListLinked(java.util.List<Integer>) with prover !!!! - no warnings
+Starting proof of TestJava.okArrayLists(java.util.ArrayList<Integer>,java.util.ArrayList<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okArrayLists(java.util.ArrayList<Integer>,java.util.ArrayList<Integer>) with prover !!!! - no warnings
+Starting proof of TestJava.okArrayListParam(java.util.ArrayList<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okArrayListParam(java.util.ArrayList<Integer>) with prover !!!! - no warnings
+Starting proof of TestJava.okListParams(java.util.List<Integer>,java.util.List<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okListParams(java.util.List<Integer>,java.util.List<Integer>) with prover !!!! - no warnings
+Starting proof of TestJava.okField() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okField() with prover !!!! - no warnings
+Starting proof of TestJava.okLoop(java.util.List<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okLoop(java.util.List<Integer>) with prover !!!! - no warnings
+Starting proof of TestJava.okSameFrame(java.util.List<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okSameFrame(java.util.List<Integer>) with prover !!!! - no warnings
+Starting proof of TestJava.okViewFrame(java.util.List<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okViewFrame(java.util.List<Integer>) with prover !!!! - no warnings
+Starting proof of TestJava.badSet() with prover !!!!
+test/gitbug1352_gaps/TestJava.java:65: verify: The prover cannot establish an assertion (Assert) in method badSet
+    //@ check a[0] == 1;
+        ^
+Completed proof of TestJava.badSet() with prover !!!! - with warnings
+Starting proof of TestJava.badWrite() with prover !!!!
+test/gitbug1352_gaps/TestJava.java:68: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:188:) in method badWrite
+    //@ check l.get(0) == 1;
+                   ^
+$SPECS/java/util/List.jml:188: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:68:
+    /*@ spec_pure @*/ E get(int index);
+                        ^
+$SPECS/java/util/List.jml:184: verify: Precondition conjunct is false: 0 <= index < size()
+    //@   recommends 0 <= index < size() else IndexOutOfBoundsException;
+                                ^
+test/gitbug1352_gaps/TestJava.java:68: verify: The prover cannot establish an assertion (Assert) in method badWrite
+    //@ check l.get(0) == 1;
+        ^
+Completed proof of TestJava.badWrite() with prover !!!! - with warnings
+Starting proof of TestJava.badSub() with prover !!!!
+test/gitbug1352_gaps/TestJava.java:71: verify: The prover cannot establish an assertion (Assert) in method badSub
+    //@ check a[0] == 1;
+        ^
+Completed proof of TestJava.badSub() with prover !!!! - with warnings
+Starting proof of TestJava.badSubWrite() with prover !!!!
+test/gitbug1352_gaps/TestJava.java:74: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:188:) in method badSubWrite
+    //@ check l.get(0) == 1;
+                   ^
+$SPECS/java/util/List.jml:188: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:74:
+    /*@ spec_pure @*/ E get(int index);
+                        ^
+$SPECS/java/util/List.jml:184: verify: Precondition conjunct is false: 0 <= index < size()
+    //@   recommends 0 <= index < size() else IndexOutOfBoundsException;
+                                ^
+test/gitbug1352_gaps/TestJava.java:74: verify: The prover cannot establish an assertion (Assert) in method badSubWrite
+    //@ check l.get(0) == 1;
+        ^
+Completed proof of TestJava.badSubWrite() with prover !!!! - with warnings
+Starting proof of TestJava.badTwo() with prover !!!!
+test/gitbug1352_gaps/TestJava.java:77: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:188:) in method badTwo
+    //@ check k.get(0) == 1;
+                   ^
+$SPECS/java/util/List.jml:188: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:77:
+    /*@ spec_pure @*/ E get(int index);
+                        ^
+$SPECS/java/util/List.jml:184: verify: Precondition conjunct is false: 0 <= index < size()
+    //@   recommends 0 <= index < size() else IndexOutOfBoundsException;
+                                ^
+test/gitbug1352_gaps/TestJava.java:77: verify: The prover cannot establish an assertion (Assert) in method badTwo
+    //@ check k.get(0) == 1;
+        ^
+Completed proof of TestJava.badTwo() with prover !!!! - with warnings
+Starting proof of TestJava.badFill() with prover !!!!
+test/gitbug1352_gaps/TestJava.java:80: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:188:) in method badFill
+    //@ check l.get(0) == 1;
+                   ^
+$SPECS/java/util/List.jml:188: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:80:
+    /*@ spec_pure @*/ E get(int index);
+                        ^
+$SPECS/java/util/List.jml:184: verify: Precondition conjunct is false: 0 <= index < size()
+    //@   recommends 0 <= index < size() else IndexOutOfBoundsException;
+                                ^
+test/gitbug1352_gaps/TestJava.java:80: verify: The prover cannot establish an assertion (Assert) in method badFill
+    //@ check l.get(0) == 1;
+        ^
+Completed proof of TestJava.badFill() with prover !!!! - with warnings
+Starting proof of TestJava.badLoop() with prover !!!!
+test/gitbug1352_gaps/TestJava.java:87: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:188:) in method badLoop
+    //@ check l.get(0) == 1;
+                   ^
+$SPECS/java/util/List.jml:188: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:87:
+    /*@ spec_pure @*/ E get(int index);
+                        ^
+$SPECS/java/util/List.jml:184: verify: Precondition conjunct is false: 0 <= index < size()
+    //@   recommends 0 <= index < size() else IndexOutOfBoundsException;
+                                ^
+test/gitbug1352_gaps/TestJava.java:87: verify: The prover cannot establish an assertion (Assert) in method badLoop
+    //@ check l.get(0) == 1;
+        ^
+Completed proof of TestJava.badLoop() with prover !!!! - with warnings
+Starting proof of TestJava.badLoopSub() with prover !!!!
+test/gitbug1352_gaps/TestJava.java:94: verify: The prover cannot establish an assertion (Assert) in method badLoopSub
+    //@ check s.size() == 1;
+        ^
+Completed proof of TestJava.badLoopSub() with prover !!!! - with warnings
+Starting proof of TestJava.okAsList() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okAsList() with prover !!!! - no warnings
+Starting proof of TestJava.okFreshArray(java.util.List<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okFreshArray(java.util.List<Integer>) with prover !!!! - no warnings
+Starting proof of TestJava.okAdd(java.util.List<String>,String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okAdd(java.util.List<String>,String[]) with prover !!!! - no warnings
+Starting proof of TestJava.okArrayList(java.util.ArrayList<String>,String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okArrayList(java.util.ArrayList<String>,String[]) with prover !!!! - no warnings
+Starting proof of TestJava.okCopy(java.util.List<String>,String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okCopy(java.util.List<String>,String[]) with prover !!!! - no warnings
+Starting proof of TestJava.okFrame(String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okFrame(String[]) with prover !!!! - no warnings
+Starting proof of TestJava.badFrame(String[]) with prover !!!!
+test/gitbug1352_gaps/TestJava.java:123: verify: The prover cannot establish an assertion (Assignable: test/gitbug1352_gaps/TestJava.java:122:) in method badFrame: objectState
+  static void badFrame(String[] a) { Arrays.asList(a).set(0, "q"); }
+                                                         ^
+test/gitbug1352_gaps/TestJava.java:122: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:123:
+  //@ assignable \nothing;
+      ^
+Completed proof of TestJava.badFrame(String[]) with prover !!!! - with warnings
+Proving methods in TestJava.W
+Starting proof of TestJava.W.W(int[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.W.W(int[]) with prover !!!! - no warnings
+Starting proof of TestJava.W.put() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.W.put() with prover !!!! - no warnings
+Completed proving methods in TestJava.W
+Starting proof of TestJava.badWrapper(int[]) with prover !!!!
+test/gitbug1352_gaps/TestJava.java:139: verify: The prover cannot establish an assertion (Assignable: test/gitbug1352_gaps/TestJava.java:138:) in method badWrapper: g
+  static void badWrapper(int[] a) { W w = new W(a); w.put(); }
+                                                         ^
+test/gitbug1352_gaps/TestJava.java:138: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:139:
+  //@ assignable \nothing;
+      ^
+Completed proof of TestJava.badWrapper(int[]) with prover !!!! - with warnings
+Starting proof of TestJava.okWrapper(int[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okWrapper(int[]) with prover !!!! - no warnings
+Starting proof of TestJava.okNewMap() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okNewMap() with prover !!!! - no warnings
+Starting proof of TestJava.okWrapperTwice(int[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okWrapperTwice(int[]) with prover !!!! - no warnings
+Completed proving methods in TestJava
+38 verification failures

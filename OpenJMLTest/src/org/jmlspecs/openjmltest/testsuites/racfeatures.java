@@ -63,7 +63,6 @@ public class racfeatures extends RacBase {
 
     @Test
     public void IllegalArgument() {
-        expectedRACExit = 1;
         helpFeature();
     }
 
