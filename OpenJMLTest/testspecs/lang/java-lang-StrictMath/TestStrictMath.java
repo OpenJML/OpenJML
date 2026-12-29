@@ -2,7 +2,7 @@
 // The specifications do not define the results themselves. The same tests as in java-lang-Math-numeric,
 // and tests of methods that call those of Math.
 // Feasibility checks are off where they time out or report returns of inlined model methods as infeasible (#1443).
-// main does not call expm1 with a large argument: RAC takes -1.0 in its specification as a \real, not comparable to infinity.
+// main does not call expm1 with a large argument: RAC takes -1.0 in its specification as a \real, not comparable to infinity (#1450).
 public class TestStrictMath {
 
     @org.jmlspecs.annotation.SkipEsc
