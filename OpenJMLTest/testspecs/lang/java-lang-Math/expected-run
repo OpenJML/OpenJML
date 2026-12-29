@@ -53,6 +53,12 @@ testspecs/lang/java-lang-Math/TestMath.java:246: verify: JML assertion is false
 testspecs/lang/java-lang-Math/TestMath.java:251: verify: JML assertion is false
         //@ check !Double.isNaN(d);
             ^
+Skipping a specification clause because it contains an uncompiled model method: 'int java.lang.Math.gcd
+Skipping a specification clause because it contains an uncompiled model method: 'long java.lang.Math.gcd
+Skipping a specification clause because it contains an uncompiled model method: 'org.jmlspecs.lang.internal.bigint java.lang.Math.gcd
+Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Math.divides
+Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Math.divides
+Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Math.divides
 testspecs/lang/java-lang-Math/TestMath.java:600: verify: JML assertion is false
         //@ check Math.abs(a) >= 0;
             ^

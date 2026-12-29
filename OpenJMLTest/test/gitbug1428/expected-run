@@ -1,0 +1,23 @@
+OUT:
+Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Byte.parseable
+-- constructor 1
+-- this 3
+-- super 5
+test/gitbug1428/Test.java:38: verify: JML precondition is false
+        System.out.println("-- violated " + new Test(0, "12").n);
+                                            ^
+test/gitbug1428/Test.java:16: verify: Associated declaration: test/gitbug1428/Test.java:38:
+    Test(int k, String s) { n = k; }
+    ^
+test/gitbug1428/Test.java:14: verify: JML precondition is false
+    //@ requires k > 0;
+        ^
+-- violated 0
+-- method
+body
+-- statements
+Skipping a specification clause because it contains an uncompiled model method: 'int java.lang.Math.gcd
+body
+END
+
+ERR:

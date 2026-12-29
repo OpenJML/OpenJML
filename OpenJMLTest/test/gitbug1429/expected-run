@@ -1,0 +1,308 @@
+OUT:
+-- check
+test/gitbug1429/A.java:17: verify: JML expression is undefined because its evaluation threw an exception
+        //@ check m(i) == i;
+            ^
+    java.lang.IllegalArgumentException
+completed
+-- assert
+test/gitbug1429/A.java:20: verify: JML expression is undefined because its evaluation threw an exception
+        //@ assert 1/(i+1) == 1;
+            ^
+    java.lang.ArithmeticException: / by zero
+completed
+-- assume
+test/gitbug1429/A.java:23: verify: JML expression is undefined because its evaluation threw an exception
+        //@ assume m(i) == i;
+            ^
+    java.lang.IllegalArgumentException
+completed
+-- unreachable
+completed
+-- show
+test/gitbug1429/A.java:31: verify: JML expression is undefined because its evaluation threw an exception
+        //@ show m(i);
+                  ^
+    java.lang.IllegalArgumentException
+completed
+-- print
+test/gitbug1429/A.java:34: verify: JML expression is undefined because its evaluation threw an exception
+        //@ print m(i);
+            ^
+    java.lang.IllegalArgumentException
+completed
+-- loop_invariant
+test/gitbug1429/A.java:37: verify: JML expression is undefined because its evaluation threw an exception
+        //@ loop_invariant m(i) == i;
+            ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:37: verify: JML expression is undefined because its evaluation threw an exception
+        //@ loop_invariant m(i) == i;
+            ^
+    java.lang.IllegalArgumentException
+body
+test/gitbug1429/A.java:37: verify: JML expression is undefined because its evaluation threw an exception
+        //@ loop_invariant m(i) == i;
+            ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:37: verify: JML expression is undefined because its evaluation threw an exception
+        //@ loop_invariant m(i) == i;
+            ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:37: verify: JML expression is undefined because its evaluation threw an exception
+        //@ loop_invariant m(i) == i;
+            ^
+    java.lang.IllegalArgumentException
+completed
+-- decreases
+test/gitbug1429/A.java:41: verify: JML expression is undefined because its evaluation threw an exception
+        //@ decreases m(i) - k;
+            ^
+    java.lang.IllegalArgumentException
+body
+test/gitbug1429/A.java:41: verify: JML expression is undefined because its evaluation threw an exception
+        //@ decreases m(i) - k;
+            ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:41: verify: JML expression is undefined because its evaluation threw an exception
+        //@ decreases m(i) - k;
+            ^
+    java.lang.IllegalArgumentException
+completed
+-- foreach
+test/gitbug1429/A.java:45: verify: JML expression is undefined because its evaluation threw an exception
+        //@ loop_invariant m(i) == i;
+            ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:45: verify: JML expression is undefined because its evaluation threw an exception
+        //@ loop_invariant m(i) == i;
+            ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:46: verify: JML expression is undefined because its evaluation threw an exception
+        //@ decreases m(i) - \count;
+            ^
+    java.lang.IllegalArgumentException
+body
+test/gitbug1429/A.java:45: verify: JML expression is undefined because its evaluation threw an exception
+        //@ loop_invariant m(i) == i;
+            ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:46: verify: JML expression is undefined because its evaluation threw an exception
+        //@ decreases m(i) - \count;
+            ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:45: verify: JML expression is undefined because its evaluation threw an exception
+        //@ loop_invariant m(i) == i;
+            ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:46: verify: JML expression is undefined because its evaluation threw an exception
+        //@ decreases m(i) - \count;
+            ^
+    java.lang.IllegalArgumentException
+body
+test/gitbug1429/A.java:45: verify: JML expression is undefined because its evaluation threw an exception
+        //@ loop_invariant m(i) == i;
+            ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:46: verify: JML expression is undefined because its evaluation threw an exception
+        //@ decreases m(i) - \count;
+            ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:45: verify: JML expression is undefined because its evaluation threw an exception
+        //@ loop_invariant m(i) == i;
+            ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:46: verify: JML expression is undefined because its evaluation threw an exception
+        //@ decreases m(i) - \count;
+            ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:45: verify: JML expression is undefined because its evaluation threw an exception
+        //@ loop_invariant m(i) == i;
+            ^
+    java.lang.IllegalArgumentException
+completed
+-- ghost
+test/gitbug1429/A.java:50: verify: JML expression is undefined because its evaluation threw an exception
+        //@ ghost int g = m(i);
+                      ^
+    java.lang.IllegalArgumentException
+threw org.jmlspecs.runtime.JmlAssertionError from java.lang.IllegalArgumentException
+-- final ghost
+test/gitbug1429/A.java:54: verify: JML expression is undefined because its evaluation threw an exception
+        //@ ghost final int g = m(i);
+                            ^
+    java.lang.IllegalArgumentException
+threw org.jmlspecs.runtime.JmlAssertionError from java.lang.IllegalArgumentException
+-- set
+test/gitbug1429/A.java:59: verify: JML expression is undefined because its evaluation threw an exception
+        //@ set g = m(i);
+            ^
+    java.lang.IllegalArgumentException
+threw org.jmlspecs.runtime.JmlAssertionError from java.lang.IllegalArgumentException
+-- old
+test/gitbug1429/A.java:63: verify: JML expression is undefined because its evaluation threw an exception
+        //@ check \old(m(i)) == i;
+            ^
+    java.lang.IllegalArgumentException
+after
+completed
+-- set old
+before
+test/gitbug1429/A.java:69: verify: JML expression is undefined because its evaluation threw an exception
+        //@ set g = \old(m(i));
+            ^
+    java.lang.IllegalArgumentException
+threw org.jmlspecs.runtime.JmlAssertionError from java.lang.IllegalArgumentException
+-- ensures old
+body
+test/gitbug1429/A.java:73: verify: JML expression is undefined because its evaluation threw an exception
+    static void inEnsuresOld(int i) {
+                ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:72: verify: Associated declaration: test/gitbug1429/A.java:73:
+    //@ ensures \old(m(i)) == i;
+        ^
+completed
+-- guarded old
+body
+completed
+-- old index
+test/gitbug1429/A.java:81: verify: JML expression is undefined because its evaluation threw an exception
+        //@ check \old(a[m(i)]) == 0;
+            ^
+    java.lang.IllegalArgumentException
+after
+completed
+-- old array
+test/gitbug1429/A.java:85: verify: JML expression is undefined because its evaluation threw an exception
+        //@ check \old(a[5]) == 0;
+            ^
+    java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 2
+after
+completed
+-- quantified old
+body
+test/gitbug1429/A.java:90: verify: JML expression is undefined because its evaluation threw an exception
+    static void inQuantifiedOld(int[] a, int i) {
+                ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:89: verify: Associated declaration: test/gitbug1429/A.java:90:
+    //@ ensures (\forall int k; 0 <= k < a.length; a[k] == \old(a[k + \old(m(i))]));
+        ^
+test/gitbug1429/A.java:209: verify: JML expression is undefined because its evaluation threw an exception
+        t("quantified old", i -> inQuantifiedOld(a, i));
+                                                ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:89: verify: Associated declaration: test/gitbug1429/A.java:209:
+    //@ ensures (\forall int k; 0 <= k < a.length; a[k] == \old(a[k + \old(m(i))]));
+        ^
+completed
+-- set declaration
+test/gitbug1429/A.java:96: verify: JML expression is undefined because its evaluation threw an exception
+        //@ set int h = m(i);
+                    ^
+    java.lang.IllegalArgumentException
+threw org.jmlspecs.runtime.JmlAssertionError from java.lang.IllegalArgumentException
+-- assignable
+body
+completed
+-- refining
+test/gitbug1429/A.java:105: verify: JML expression is undefined because its evaluation threw an exception
+        //@   requires m(i) == i;
+              ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:106: verify: JML expression is undefined because its evaluation threw an exception
+        //@   ensures m(i) == i;
+              ^
+    java.lang.IllegalArgumentException
+after
+completed
+-- checked exception
+test/gitbug1429/A.java:111: verify: JML unexpected exception for the signals_only clause: java.io.IOException
+    static int checked(int i) throws java.io.IOException {
+               ^
+test/gitbug1429/A.java:111: verify: Associated declaration: test/gitbug1429/A.java:111:
+    static int checked(int i) throws java.io.IOException {
+               ^
+test/gitbug1429/A.java:122: verify: JML expression is undefined because its evaluation threw an exception
+            inChecked(i);
+                     ^
+    java.io.IOException: negative
+test/gitbug1429/A.java:115: verify: Associated declaration: test/gitbug1429/A.java:122:
+    //@ requires checked(i) == i;
+                            ^
+test/gitbug1429/A.java:111: verify: JML unexpected exception for the signals_only clause: java.io.IOException
+    static int checked(int i) throws java.io.IOException {
+               ^
+test/gitbug1429/A.java:111: verify: Associated declaration: test/gitbug1429/A.java:111:
+    static int checked(int i) throws java.io.IOException {
+               ^
+test/gitbug1429/A.java:115: verify: JML expression is undefined because its evaluation threw an exception
+    //@ requires checked(i) == i;
+                            ^
+    java.io.IOException: negative
+test/gitbug1429/A.java:111: verify: JML unexpected exception for the signals_only clause: java.io.IOException
+    static int checked(int i) throws java.io.IOException {
+               ^
+test/gitbug1429/A.java:111: verify: Associated declaration: test/gitbug1429/A.java:111:
+    static int checked(int i) throws java.io.IOException {
+               ^
+test/gitbug1429/A.java:117: verify: JML expression is undefined because its evaluation threw an exception
+        //@ check checked(i) == i;
+            ^
+    java.io.IOException: negative
+body
+completed
+-- constructor
+test/gitbug1429/A.java:214: verify: JML expression is undefined because its evaluation threw an exception
+        t("constructor", i -> new C(i));
+                              ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:132: verify: Associated declaration: test/gitbug1429/A.java:214:
+        //@ requires m(i) == i;
+                          ^
+test/gitbug1429/A.java:132: verify: JML expression is undefined because its evaluation threw an exception
+        //@ requires m(i) == i;
+                          ^
+    java.lang.IllegalArgumentException
+C
+completed
+-- constructor signals
+test/gitbug1429/A.java:215: verify: JML expression is undefined because its evaluation threw an exception
+        t("constructor signals", i -> new D(i));
+                                      ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:128: verify: Associated declaration: test/gitbug1429/A.java:215:
+        //@ signals (RuntimeException e) m(i) == i;
+            ^
+threw java.lang.IllegalStateException
+-- ghost field
+test/gitbug1429/A.java:137: verify: JML expression is undefined because its evaluation threw an exception
+        //@ ghost int g = m(-1);
+                      ^
+    java.lang.IllegalArgumentException
+threw org.jmlspecs.runtime.JmlAssertionError from java.lang.IllegalArgumentException
+-- static ghost field
+test/gitbug1429/A.java:140: verify: JML expression is undefined because its evaluation threw an exception
+        //@ ghost static int g = m(-1);
+                             ^
+    java.lang.IllegalArgumentException
+threw org.jmlspecs.runtime.JmlAssertionError from java.lang.IllegalArgumentException
+-- handler
+test/gitbug1429/A.java:146: verify: JML expression is undefined because its evaluation threw an exception
+            //@ check m(i) == i;
+                ^
+    java.lang.IllegalArgumentException
+rest of the try block
+test/gitbug1429/A.java:148: verify: JML expression is undefined because its evaluation threw an exception
+            //@ set m(i);
+                ^
+    java.lang.IllegalArgumentException
+threw org.jmlspecs.runtime.JmlAssertionError from java.lang.IllegalArgumentException
+-- java
+handler
+threw java.lang.IllegalArgumentException
+-- ok
+completed
+
+ERR:

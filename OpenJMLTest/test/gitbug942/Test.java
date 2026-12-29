@@ -10,6 +10,7 @@ public static boolean Equals(int a, int b) {
 //@ requires x != Integer.MIN_VALUE;
 //@ assigns \nothing;
 //@ ensures \result >= 0;
+//@ signals_only \nothing;
     public static int abs(int x) {
         if (x < 0) {
             return -x;
@@ -18,9 +19,10 @@ public static boolean Equals(int a, int b) {
         }
     }
 
-  //@ requires x != Integer.MIN_VALUE;
-  //@ assigns \nothing;
-  //@ ensures \result >= 0;
+  //@ public normal_behavior
+  //@   requires x != Integer.MIN_VALUE;
+  //@   assigns \nothing;
+  //@   ensures \result >= 0;
       public static int abs2(int x) {
           if (x < 0) {
               return -x;

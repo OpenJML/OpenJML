@@ -1,0 +1,15 @@
+OUT:
+0 1
+1
+test/gitbug1429loops/LoopFrames.java:45: verify: JML loop invariant is false at end of loop body
+        //@ loop_invariant i <= 1;
+            ^
+test/gitbug1429loops/LoopFrames.java:45: verify: JML assumed loop invariant is false at beginning of loop body
+        //@ loop_invariant i <= 1;
+            ^
+test/gitbug1429loops/LoopFrames.java:45: verify: JML loop invariant is false after exiting loop
+        //@ loop_invariant i <= 1;
+            ^
+completed
+
+ERR:

@@ -1,12 +1,36 @@
 OUT:
-java.lang.StringIndexOutOfBoundsException: index -1 is not in 0 .. 3 in call of get
-java.lang.StringIndexOutOfBoundsException: index 4 is not in 0 .. 3 in call of get
-java.lang.StringIndexOutOfBoundsException: Index 0 out of bounds for length 0
-java.lang.StringIndexOutOfBoundsException: Range [1, 0) out of bounds for length 0
-java.lang.StringIndexOutOfBoundsException: Range [0, -1) out of bounds for length 4
-java.lang.StringIndexOutOfBoundsException: Range [0, 5) out of bounds for length 4
-java.lang.StringIndexOutOfBoundsException: Range [-1, 4) out of bounds for length 4
-java.lang.StringIndexOutOfBoundsException: Range [5, 4) out of bounds for length 4
+test/jmlstring/TString.java:7: verify: JML expression is undefined because its evaluation threw an exception
+        //@ check s.get(-1) == 'A';
+            ^
+    java.lang.StringIndexOutOfBoundsException: index -1 is not in 0 .. 3 in call of get
+test/jmlstring/TString.java:16: verify: JML expression is undefined because its evaluation threw an exception
+        //@ check s.get(4) == 'A';
+            ^
+    java.lang.StringIndexOutOfBoundsException: index 4 is not in 0 .. 3 in call of get
+test/jmlstring/TString.java:77: verify: JML expression is undefined because its evaluation threw an exception
+            //@ check \string.empty().head() == ' ';
+                ^
+    java.lang.StringIndexOutOfBoundsException: Index 0 out of bounds for length 0
+test/jmlstring/TString.java:82: verify: JML expression is undefined because its evaluation threw an exception
+            //@ check \string.empty().tail().isEmpty();
+                ^
+    java.lang.StringIndexOutOfBoundsException: Range [1, 0) out of bounds for length 0
+test/jmlstring/TString.java:87: verify: JML expression is undefined because its evaluation threw an exception
+            //@ check s.head(-1).isEmpty();
+                ^
+    java.lang.StringIndexOutOfBoundsException: Range [0, -1) out of bounds for length 4
+test/jmlstring/TString.java:92: verify: JML expression is undefined because its evaluation threw an exception
+            //@ check s.head(5).isEmpty();
+                ^
+    java.lang.StringIndexOutOfBoundsException: Range [0, 5) out of bounds for length 4
+test/jmlstring/TString.java:97: verify: JML expression is undefined because its evaluation threw an exception
+            //@ check s.tail(-1).isEmpty();
+                ^
+    java.lang.StringIndexOutOfBoundsException: Range [-1, 4) out of bounds for length 4
+test/jmlstring/TString.java:102: verify: JML expression is undefined because its evaluation threw an exception
+            //@ check s.tail(5).isEmpty();
+                ^
+    java.lang.StringIndexOutOfBoundsException: Range [5, 4) out of bounds for length 4
 END
 
 ERR:

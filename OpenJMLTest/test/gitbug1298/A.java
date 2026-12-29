@@ -126,14 +126,14 @@ public class A {
         boxed(5, 2.5, BigInteger.TEN, 7, 'a', 0.5, false);
         casts(-2.7);
         castsToFloating();
-        nullArg(null);
-        nonFinite(Double.NaN);
-        nonFiniteCast(Double.POSITIVE_INFINITY);
+        try { nullArg(null); } catch (Error e) {}
+        try { nonFinite(Double.NaN); } catch (Error e) {}
+        try { nonFiniteCast(Double.POSITIVE_INFINITY); } catch (Error e) {}
         nonFiniteArg(Double.NEGATIVE_INFINITY);
         shifts(1, 1);
         bigNumbers(BigInteger.TEN, BigDecimal.valueOf(25, 1), 7, true);
         bigNumbers(BigInteger.TEN, BigDecimal.valueOf(25, 1), 7, false);
-        nullBigNumber(null);
+        try { nullBigNumber(null); } catch (Error e) {}
         objectCast(BigInteger.ONE); // RAC does not report a bad cast in JML (it throws, as on dev-21)
     }
 }

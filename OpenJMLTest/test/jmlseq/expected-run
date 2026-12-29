@@ -1,20 +1,84 @@
 OUT:
+test/jmlseq/TSeq.java:8: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.get(-1);
+                          ^
+    java.lang.IndexOutOfBoundsException: \seq.get: -1 vs. 5
 java.lang.IndexOutOfBoundsException: \seq.get: -1 vs. 5
+test/jmlseq/TSeq.java:18: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.get(5);
+                          ^
+    java.lang.IndexOutOfBoundsException: \seq.get: 5 vs. 5
 java.lang.IndexOutOfBoundsException: \seq.get: 5 vs. 5
+test/jmlseq/TSeq.java:28: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.put(-1, oo);
+                          ^
+    java.lang.IndexOutOfBoundsException: \seq.put: -1 vs. 5
 java.lang.IndexOutOfBoundsException: \seq.put: -1 vs. 5
+test/jmlseq/TSeq.java:38: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.put(5, oo);
+                          ^
+    java.lang.IndexOutOfBoundsException: \seq.put: 5 vs. 5
 java.lang.IndexOutOfBoundsException: \seq.put: 5 vs. 5
+test/jmlseq/TSeq.java:48: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.remove(-1);
+                          ^
+    java.lang.IndexOutOfBoundsException: \seq.remove: -1 vs. 5
 java.lang.IndexOutOfBoundsException: \seq.remove: -1 vs. 5
+test/jmlseq/TSeq.java:58: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.remove(5);
+                          ^
+    java.lang.IndexOutOfBoundsException: \seq.remove: 5 vs. 5
 java.lang.IndexOutOfBoundsException: \seq.remove: 5 vs. 5
 OK
+test/jmlseq/TSeq.java:80: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.insert(-1, oo);
+                          ^
+    java.lang.IndexOutOfBoundsException: \seq.put: -1 vs. 5
 java.lang.IndexOutOfBoundsException: \seq.put: -1 vs. 5
+test/jmlseq/TSeq.java:90: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.insert(6, oo);
+                          ^
+    java.lang.IndexOutOfBoundsException: \seq.put: 6 vs. 5
 java.lang.IndexOutOfBoundsException: \seq.put: 6 vs. 5
+test/jmlseq/TSeq.java:100: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var t = \seq.<Object>empty().head();
+                          ^
+    java.lang.IndexOutOfBoundsException: \seq.head: sequence is empty
 java.lang.IndexOutOfBoundsException: \seq.head: sequence is empty
+test/jmlseq/TSeq.java:110: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.head(-1);
+                          ^
+    java.lang.IndexOutOfBoundsException: \seq.subseq: 0 -1 vs. 5
 java.lang.IndexOutOfBoundsException: \seq.subseq: 0 -1 vs. 5
+test/jmlseq/TSeq.java:120: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.head(s.length()+1);
+                          ^
+    java.lang.IndexOutOfBoundsException: \seq.subseq: 0 6 vs. 5
 java.lang.IndexOutOfBoundsException: \seq.subseq: 0 6 vs. 5
+test/jmlseq/TSeq.java:130: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.tail(-1);
+                          ^
+    java.lang.IndexOutOfBoundsException: \seq.subseq: -1 5 vs. 5
 java.lang.IndexOutOfBoundsException: \seq.subseq: -1 5 vs. 5
+test/jmlseq/TSeq.java:140: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.tail(s.length()+1);
+                          ^
+    java.lang.IndexOutOfBoundsException: \seq.subseq: 6 5 vs. 5
 java.lang.IndexOutOfBoundsException: \seq.subseq: 6 5 vs. 5
+test/jmlseq/TSeq.java:150: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.subseq(-1,s.length());
+                          ^
+    java.lang.IndexOutOfBoundsException: \seq.subseq: -1 5 vs. 5
 java.lang.IndexOutOfBoundsException: \seq.subseq: -1 5 vs. 5
+test/jmlseq/TSeq.java:160: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.subseq(0,s.length()+1);
+                          ^
+    java.lang.IndexOutOfBoundsException: \seq.subseq: 0 6 vs. 5
 java.lang.IndexOutOfBoundsException: \seq.subseq: 0 6 vs. 5
+test/jmlseq/TSeq.java:170: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.subseq(1,0);
+                          ^
+    java.lang.IndexOutOfBoundsException: \seq.subseq: 1 0 vs. 5
 java.lang.IndexOutOfBoundsException: \seq.subseq: 1 0 vs. 5
 test/jmlseq/TSeq.java:181: verify: JML assertion is false
             //@ assert s.equals(o);

@@ -15,13 +15,25 @@ LABEL JMLSHOW_12 = java.lang.Integer[]
 LABEL JMLSHOW_13 = int
 LABEL JMLSHOW_14 = java.util.List<java.lang.Integer>
 LABEL JMLSHOW_15 = java.util.List<java.lang.Integer>[][]
+test/jmlTYPE/Test.java:47: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var c = \typearg1(\type(Integer)); // ERROR in RAC, undefined in ESC
+                          ^
+    java.lang.IllegalArgumentException: \TYPE value in call of typearg1 has no type arguments
 ERRORS1 java.lang.IllegalArgumentException: \TYPE value in call of typearg1 has no type arguments
+test/jmlTYPE/Test.java:55: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var c = \typearg(\type(Integer), 2); // ERROR in RAC, undefined in ESC
+                          ^
+    java.lang.IllegalArgumentException: \TYPE value in call of typearg has an out of range argument: 0 < 2 <= 0
 ERRORS2 java.lang.IllegalArgumentException: \TYPE value in call of typearg has an out of range argument: 0 < 2 <= 0
+test/jmlTYPE/Test.java:63: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var c = \typearg(\type(List<Integer>), 2); // ERROR in RAC, undefined in ESC
+                          ^
+    java.lang.IllegalArgumentException: \TYPE value in call of typearg has an out of range argument: 0 < 2 <= 1
 ERRORS3 java.lang.IllegalArgumentException: \TYPE value in call of typearg has an out of range argument: 0 < 2 <= 1
 test/jmlTYPE/Test.java:71: verify: JML actual argument has an illegal value
             //@ ghost var c = \elemtype(\type(Integer)); // ERROR
                                        ^
-ERRORS4 java.lang.IllegalArgumentException: Calling \elemtype on a value that is not an (or does not have) array type: java.lang.Integer
+ERRORS4 null
 test/jmlTYPE/Test.java:79: verify: JML assertion is false
             //@ check \type(Integer).equals(null); // ERROR
                 ^
@@ -30,7 +42,15 @@ test/jmlTYPE/Test.java:87: verify: JML assertion is false
                 ^
 LABEL JMLSHOW_16 = java.util.List<java.lang.Boolean>[]
 LABEL JMLSHOW_17 = java.util.List<java.lang.Boolean>
+test/jmlTYPE/Test.java:168: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost \TYPE tt = \TYPE.of(c); // ERROR -- c is null
+                            ^
+    java.lang.NullPointerException: base may not be null in \TYPE.of
 java.lang.NullPointerException: base may not be null in \TYPE.of
+test/jmlTYPE/Test.java:178: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost \TYPE tt = \TYPE.of(List.class, a); // ERROR -- a is null
+                            ^
+    java.lang.NullPointerException: argument list may not be null in \TYPE.of
 java.lang.NullPointerException: argument list may not be null in \TYPE.of
 
 ERR:

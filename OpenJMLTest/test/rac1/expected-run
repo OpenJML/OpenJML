@@ -7,6 +7,9 @@ test/rac1/Bug1.java:14: verify: JML actual argument has an illegal value
                                         ^
 
 ERR:
-Exception in thread "main" java.lang.IllegalArgumentException: Calling \elemtype on a value that is not an (or does not have) array type: int
-	at java.base/org.jmlspecs.lang.internal.TYPE.getComponentType(TYPE.java:179)
+Exception in thread "main" org.jmlspecs.runtime.JmlAssertionError: test/rac1/Bug1.java:14: verify: JML actual argument has an illegal value
+        //@ set  t = (\lbl TY3 \elemtype(\typeof(k)));
+                                        ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.evaluationError(Utils.java:269)
 	at Bug1.main(Bug1.java:14)

@@ -6,8 +6,8 @@ public class TSeq {
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.get(-1);
-        } catch (IndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors2() {
@@ -16,8 +16,8 @@ public class TSeq {
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.get(5);
-        } catch (IndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors3() {
@@ -26,8 +26,8 @@ public class TSeq {
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.put(-1, oo);
-        } catch (IndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors4() {
@@ -36,8 +36,8 @@ public class TSeq {
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.put(5, oo);
-        } catch (IndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors5() {
@@ -46,8 +46,8 @@ public class TSeq {
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.remove(-1);
-        } catch (IndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors6() {
@@ -56,8 +56,8 @@ public class TSeq {
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.remove(5);
-        } catch (IndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors7() {
@@ -68,8 +68,8 @@ public class TSeq {
             //@ ghost var o = s.insert(0, oo);
             //@ ghost var z = s.insert(5, oo);
             //-ESC@ set System.out.println("OK");
-        } catch (IndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors8() {
@@ -78,8 +78,8 @@ public class TSeq {
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.insert(-1, oo);
-        } catch (IndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors9() {
@@ -88,8 +88,8 @@ public class TSeq {
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.insert(6, oo);
-        } catch (IndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors10() {
@@ -98,8 +98,8 @@ public class TSeq {
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var t = \seq.<Object>empty().head();
-        } catch (IndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors11() {
@@ -108,8 +108,8 @@ public class TSeq {
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.head(-1);
-        } catch (IndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors12() {
@@ -118,8 +118,8 @@ public class TSeq {
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.head(s.length()+1);
-        } catch (IndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors13() {
@@ -128,8 +128,8 @@ public class TSeq {
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.tail(-1);
-        } catch (IndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors14() {
@@ -138,8 +138,8 @@ public class TSeq {
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.tail(s.length()+1);
-        } catch (IndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors15() {
@@ -148,8 +148,8 @@ public class TSeq {
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.subseq(-1,s.length());
-        } catch (IndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors16() {
@@ -158,8 +158,8 @@ public class TSeq {
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.subseq(0,s.length()+1);
-        } catch (IndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors17() {
@@ -168,8 +168,8 @@ public class TSeq {
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.subseq(1,0);
-        } catch (IndexOutOfBoundsException e) {
-            //-ESC@ set System.out.println(e);
+        } catch (Error e) {
+            //-ESC@ set System.out.println(e.getCause());
         }
     }
     public static void errors18() {
