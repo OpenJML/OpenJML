@@ -1106,6 +1106,30 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Loops, havoc statements and block specifications havoc the contents of data groups, as calls do
+    @Test
+    public void gitbug1444() {
+        helpEscSimple();
+    }
+
+    // The frame of a block specification: checked, and inferred if there is no assignable clause
+    @Test
+    public void gitbug1444_block() {
+        helpEscSimple();
+    }
+
+    // Final fields in the frames of loops, havoc statements and blocks in constructors
+    @Test
+    public void gitbug1444_ctor() {
+        helpEscSimple();
+    }
+
+    // Containment of o.* in a frame, for calls, loops and havoc statements
+    @Test
+    public void gitbug1444_wild() {
+        helpEscSimple();
+    }
+
     // Partially overlapping frames of a callee: a known failure until #1416 is fixed
     @Test
     public void gitbug1416() {

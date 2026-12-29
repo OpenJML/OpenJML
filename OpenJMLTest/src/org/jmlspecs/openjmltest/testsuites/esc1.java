@@ -432,6 +432,35 @@ public class esc1 extends EscBase {
                     Iterator<Entry<String,String>> it = a.iterator();
                     Entry<String,String> k;
                     //@ ghost List<Entry<String,String>> v = values; // Line 10
+                    //@ loop_invariant values == v && values.containsNull;
+                    //@ loop_assigns it.*, k, values.*;
+                    for (; it.hasNext(); values.add(k) ) {
+                        k = it.next();  // k might be null -- default is nullable
+                        //@ assert k != null ==> \\typeof(k) <:= \\type(Entry<String,String>);
+                    }
+                  }
+                  public TestJava() {}
+                }
+                """
+        );
+    }
+
+    // values.* includes the ghost field containsNull, which is unknown in the loop unless an invariant states it (#1444)
+    @Test
+    public void testForEach2a2_noInvariant() {
+        addOptions("--esc-max-warnings=1");
+        helpEsc("tt.TestJava", 
+                """
+                package tt; import java.util.*; import java.util.Map.Entry;
+                public class TestJava {
+                  //@ public behavior  ensures true;
+                  public void m2() {
+                    List<Entry<String,String>> values = new LinkedList<Entry<String,String>>();
+                    //@ assume values != null; set values.containsNull = true;
+                    Set<Entry<String,String>> a = new HashSet<Entry<String,String>>();
+                    Iterator<Entry<String,String>> it = a.iterator();
+                    Entry<String,String> k;
+                    //@ ghost List<Entry<String,String>> v = values; // Line 10
                     //@ loop_invariant values == v;
                     //@ loop_assigns it.*, k, values.*;
                     for (; it.hasNext(); values.add(k) ) {
@@ -442,6 +471,10 @@ public class esc1 extends EscBase {
                   public TestJava() {}
                 }
                 """
+                ,"/tt/TestJava.java:13: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/List.jml:128:) in method m2",36
+                ,"$SPECS/java/util/List.jml:128: verify: Associated declaration: /tt/TestJava.java:13:",13
+                ,"$SPECS/java/util/Collection.jml:154: verify: Precondition conjunct is false: containsNull | o != null",33
+                ,"$SPECS/java/util/List.jml:117: verify: Precondition conjunct is false: containsNull | o != null",33
         );
     }
 
