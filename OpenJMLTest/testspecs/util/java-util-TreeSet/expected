@@ -1,0 +1,11 @@
+Proving methods in TestTreeSet
+Starting proof of TestTreeSet.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestTreeSet.empty() with prover !!!! - no warnings
+Starting proof of TestTreeSet.wrong_null() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-TreeSet/TestTreeSet.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_null
+        //@ check s == null;
+            ^
+Completed proof of TestTreeSet.wrong_null() with prover !!!! - with warnings
+Completed proving methods in TestTreeSet
+1 verification failure

@@ -1,0 +1,40 @@
+Proving methods in TestAlgorithmParametersSpi
+Proving methods in TestAlgorithmParametersSpi.Impl
+Starting proof of TestAlgorithmParametersSpi.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParametersSpi.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParametersSpi.Impl.engineInit(java.security.spec.AlgorithmParameterSpec) with prover !!!!
+Completed proof of TestAlgorithmParametersSpi.Impl.engineInit(java.security.spec.AlgorithmParameterSpec) with prover !!!! - no warnings
+Starting proof of TestAlgorithmParametersSpi.Impl.engineInit(byte[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParametersSpi.Impl.engineInit(byte[]) with prover !!!! - no warnings
+Starting proof of TestAlgorithmParametersSpi.Impl.engineInit(byte[],@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParametersSpi.Impl.engineInit(byte[],@Nullable String) with prover !!!! - no warnings
+Starting proof of TestAlgorithmParametersSpi.Impl.<T>engineGetParameterSpec(Class<T>) with prover !!!!
+Completed proof of TestAlgorithmParametersSpi.Impl.<T>engineGetParameterSpec(Class<T>) with prover !!!! - no warnings
+Starting proof of TestAlgorithmParametersSpi.Impl.engineGetEncoded() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAlgorithmParametersSpi.Impl.engineGetEncoded() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParametersSpi.Impl.engineGetEncoded(@Nullable String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAlgorithmParametersSpi.Impl.engineGetEncoded(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestAlgorithmParametersSpi.Impl.engineToString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestAlgorithmParametersSpi.Impl.engineToString() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParametersSpi.Impl.encoded() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParametersSpi.Impl.encoded() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParametersSpi.Impl.wrong_initFormat() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParametersSpi/TestAlgorithmParametersSpi.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_initFormat
+            //@ check !threw;
+                ^
+Completed proof of TestAlgorithmParametersSpi.Impl.wrong_initFormat() with prover !!!! - with warnings
+Starting proof of TestAlgorithmParametersSpi.Impl.wrong_parameterSpec() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParametersSpi/TestAlgorithmParametersSpi.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_parameterSpec
+            //@ check !threw;
+                ^
+Completed proof of TestAlgorithmParametersSpi.Impl.wrong_parameterSpec() with prover !!!! - with warnings
+Completed proving methods in TestAlgorithmParametersSpi.Impl
+Completed proving methods in TestAlgorithmParametersSpi
+2 verification failures

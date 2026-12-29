@@ -13,6 +13,9 @@ public class TestKeyFactory {
         wrong_getInstance();
         wrong_getInstanceDH();
         wrong_generatePublic();
+        algorithm();
+        provider();
+        wrong_algorithm();
         System.out.println("DONE");
     }
 
@@ -43,5 +46,24 @@ public class TestKeyFactory {
             threw = true;
         }
         //@ check !threw;
+    }
+
+    public static void algorithm() throws GeneralSecurityException {
+        KeyFactory a = KeyFactory.getInstance("RSA");
+        String s = a.getAlgorithm();
+        //@ check s.equals("RSA");
+    }
+
+    public static void provider() throws GeneralSecurityException {
+        KeyFactory a = KeyFactory.getInstance("RSA");
+        Object p = a.getProvider();
+        Object q = a.getProvider();
+        //@ check p == q;
+    }
+
+    public static void wrong_algorithm() throws GeneralSecurityException {
+        KeyFactory a = KeyFactory.getInstance("RSA");
+        String s = a.getAlgorithm();
+        //@ check s.equals("NOPE");
     }
 }

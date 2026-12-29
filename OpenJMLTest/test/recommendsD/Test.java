@@ -30,8 +30,8 @@ public class Test {
 
     public static void wrong_call2() { length2(null); }
 
-    // The caller is warned even if it catches the exception
-    public static void wrong_caught() {
+    // The caller is not warned if it catches the exception (#1431)
+    public static void caught() {
         try { length(null); } catch (NullPointerException e) { }
     }
 }

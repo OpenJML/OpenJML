@@ -10,4 +10,28 @@ $ROOT/Specs/specs/java/nio/channels/Channel.jml:17: warning: JML ignoring statem
 $ROOT/Specs/specs/java/nio/channels/spi/AbstractInterruptibleChannel.jml:19: warning: JML ignoring statement because model field does not have a representation: java.nio.channels.Channel._isOpen
     //@   ensures !_isOpen;
                    ^
-4 warnings
+$ROOT/Specs/specs/java/nio/channels/Channel.jml:17: warning: JML ignoring statement because model field does not have a representation: java.nio.channels.Channel._isOpen
+    //@   ensures !_isOpen;
+                   ^
+$ROOT/Specs/specs/java/nio/channels/spi/AbstractInterruptibleChannel.jml:19: warning: JML ignoring statement because model field does not have a representation: java.nio.channels.Channel._isOpen
+    //@   ensures !_isOpen;
+                   ^
+$ROOT/Specs/specs/java/nio/channels/Channel.jml:17: warning: JML ignoring statement because model field does not have a representation: java.nio.channels.Channel._isOpen
+    //@   ensures !_isOpen;
+                   ^
+$ROOT/Specs/specs/java/nio/channels/spi/AbstractInterruptibleChannel.jml:19: warning: JML ignoring statement because model field does not have a representation: java.nio.channels.Channel._isOpen
+    //@   ensures !_isOpen;
+                   ^
+$ROOT/Specs/specs/java/nio/channels/Channel.jml:17: warning: JML ignoring statement because model field does not have a representation: java.nio.channels.Channel._isOpen
+    //@   ensures !_isOpen;
+                   ^
+$ROOT/Specs/specs/java/nio/channels/spi/AbstractInterruptibleChannel.jml:19: warning: JML ignoring statement because model field does not have a representation: java.nio.channels.Channel._isOpen
+    //@   ensures !_isOpen;
+                   ^
+$ROOT/Specs/specs/java/nio/channels/Channel.jml:17: warning: JML ignoring statement because model field does not have a representation: java.nio.channels.Channel._isOpen
+    //@   ensures !_isOpen;
+                   ^
+$ROOT/Specs/specs/java/nio/channels/spi/AbstractInterruptibleChannel.jml:19: warning: JML ignoring statement because model field does not have a representation: java.nio.channels.Channel._isOpen
+    //@   ensures !_isOpen;
+                   ^
+12 warnings

@@ -583,6 +583,18 @@ public class racfiles extends RacBase {
         helpCompileRun("L");
     }
 
+    // As gitbug1431, at runtime
+    @Test
+    public void gitbug1431_rac() {
+        helpCompileRun("Test");
+    }
+
+    // As gitbug1431_lines, at runtime
+    @Test
+    public void gitbug1431_lines_rac() {
+        helpCompileRun("Test");
+    }
+
     @Test
     public void recommendsRac() {
         // As recommendsE, at runtime
@@ -1079,5 +1091,23 @@ public class racfiles extends RacBase {
     /** Sets how the program reports assertion failures (property org.jmlspecs.openjml.rac) */
     private void setRacMode(String mode) {
         rac = new String[]{jdk, "-ea", "-esa", "-Dorg.jmlspecs.openjml.rac=" + mode, "-classpath", setupOutdir(), null};
+    }
+
+    // Library specs' preconditions allow calls that are legal in Java (#1360)
+    @Test
+    public void gitbug1360_rac() {
+        helpRac("test/gitbug1360_rac/A.java", "test/gitbug1360_rac", "A");
+    }
+
+    // RAC skips statements and clauses that read a model field without a representation, with no compiler abort (#1098)
+    @Test
+    public void gitbug1098() {
+        helpRac("test/gitbug1098/A.java", "test/gitbug1098", "A");
+    }
+
+    // Stream programs compile and run with no warnings: specs that use model fields are not for RAC
+    @Test
+    public void racStreamSpecs() {
+        helpRac("test/racStreamSpecs/A.java", "test/racStreamSpecs", "A");
     }
 }

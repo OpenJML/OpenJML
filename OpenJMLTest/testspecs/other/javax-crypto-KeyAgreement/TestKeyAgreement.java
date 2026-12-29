@@ -18,6 +18,8 @@ public class TestKeyAgreement {
         wrong_doPhase();
         wrong_doPhaseNull();
         wrong_generateSecret();
+        algorithm();
+        wrong_algorithm();
         System.out.println("DONE");
     }
 
@@ -91,5 +93,17 @@ public class TestKeyAgreement {
             threw = true;
         }
         //@ check !threw;
+    }
+
+    public static void algorithm() throws GeneralSecurityException {
+        KeyAgreement a = KeyAgreement.getInstance("ECDH");
+        String s = a.getAlgorithm();
+        //@ check s.equals("ECDH");
+    }
+
+    public static void wrong_algorithm() throws GeneralSecurityException {
+        KeyAgreement a = KeyAgreement.getInstance("ECDH");
+        String s = a.getAlgorithm();
+        //@ check s.equals("NOPE");
     }
 }

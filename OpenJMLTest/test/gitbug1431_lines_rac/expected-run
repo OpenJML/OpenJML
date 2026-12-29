@@ -1,0 +1,22 @@
+OUT:
+allowSpecific
+thrown
+forbidSpecific: error
+test/gitbug1431_lines_rac/Test.java:13: verify: JML precondition is false
+        rec(i); //@ forbid IndexOutOfBoundsException; allow RuntimeException;
+           ^
+test/gitbug1431_lines_rac/Test.java:7: verify: Associated declaration: test/gitbug1431_lines_rac/Test.java:13:
+    public static void rec(int i) { if (i < 0) throw new IndexOutOfBoundsException(); }
+                       ^
+thrown
+conflict: error
+test/gitbug1431_lines_rac/Test.java:16: verify: JML precondition is false
+        rec(i); //@ allow IndexOutOfBoundsException; forbid IndexOutOfBoundsException;
+           ^
+test/gitbug1431_lines_rac/Test.java:7: verify: Associated declaration: test/gitbug1431_lines_rac/Test.java:16:
+    public static void rec(int i) { if (i < 0) throw new IndexOutOfBoundsException(); }
+                       ^
+thrown
+END
+
+ERR:

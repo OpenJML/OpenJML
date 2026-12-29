@@ -1,0 +1,3 @@
+--method=.*Mac\.getAlgorithm\(.*
+--no-show-skipped
+--timeout=120

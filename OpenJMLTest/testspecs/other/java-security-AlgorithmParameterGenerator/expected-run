@@ -1,17 +1,26 @@
 OUT:
-testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:36: verify: JML assertion is false
+testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:42: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:46: verify: JML assertion is false
+testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:52: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:58: verify: JML assertion is false
+testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:64: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:69: verify: JML assertion is false
+testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:75: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:81: verify: JML assertion is false
+testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:87: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:103: verify: JML assertion is false
+        //@ check s.equals("NOPE");
+            ^
+testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:131: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-AlgorithmParameterGenerator/TestAlgorithmParameterGenerator.java:144: verify: JML assertion is false
         //@ check !threw;
             ^
 DONE

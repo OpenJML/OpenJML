@@ -1,0 +1,3 @@
+--method=.*AbstractSelectableChannel\.(AbstractSelectableChannel|provider|isBlocking|blockingLock|isRegistered)\(.*
+--no-show-skipped
+--timeout=120

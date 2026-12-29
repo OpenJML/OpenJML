@@ -1,0 +1,23 @@
+OUT:
+Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Float.isPositiveZero
+testspecs/lang/java-lang-Math-floating/TestMathFloating.java:193: verify: JML assertion is false
+        //@ check Math.abs(a) >= 0;
+            ^
+testspecs/lang/java-lang-Math-floating/TestMathFloating.java:198: verify: JML assertion is false
+        //@ check Math.abs(a) == a;
+            ^
+testspecs/lang/java-lang-Math-floating/TestMathFloating.java:204: verify: JML assertion is false
+        //@ check Math.max(a, b) >= a;
+            ^
+testspecs/lang/java-lang-Math-floating/TestMathFloating.java:209: verify: JML assertion is false
+        //@ check Math.signum(a) != 0;
+            ^
+testspecs/lang/java-lang-Math-floating/TestMathFloating.java:215: verify: JML assertion is false
+        //@ check Math.floor(a) < a;
+            ^
+testspecs/lang/java-lang-Math-floating/TestMathFloating.java:220: verify: JML assertion is false
+        //@ check Math.sin(a) >= 0;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,3 @@
+--method=.*AbstractQueuedSynchronizer\.(AbstractQueuedSynchronizer|getState|setState)\(.*
+--no-show-skipped
+--timeout=120
