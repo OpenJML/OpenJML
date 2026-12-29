@@ -1,5 +1,6 @@
 // Tests that the sign and the range of the results of the numerical methods of java.lang.StrictMath can be proved.
-// The specifications do not define the results themselves. The same tests as in java-lang-Math-numeric.
+// The specifications do not define the results themselves. The same tests as in java-lang-Math-numeric,
+// and tests of methods that call those of Math.
 // Feasibility checks are off where they time out or report returns of inlined model methods as infeasible (#1443).
 // main does not call expm1 with a large argument: RAC takes -1.0 in its specification as a \real, not comparable to infinity.
 public class TestStrictMath {
@@ -82,6 +83,27 @@ public class TestStrictMath {
         wrong_hypot(1.0E308, 1.7E308);
         wrong_atan2(-1.0, 1.0);
         wrong_powCube(-2.0);
+        addExact(3, -4);
+        addExactOverflow(3);
+        floorDivMod(-7);
+        floorDivMod(8);
+        signum(2.5);
+        signum(-2.5);
+        signum(0.0);
+        ulp(2.5);
+        ulp(0.0);
+        copySign(2.5);
+        copySign(-2.5);
+        copySignOfNaN(2.5);
+        copySignOfNaN(-2.5);
+        next(2.5);
+        next(0.0);
+        getExponent(2.5);
+        getExponent(0.0);
+        scalb(2.5);
+        wrong_floorMod(7, -3);
+        wrong_copySignOfNaN(-2.5);
+        wrong_ulp(1.0E300);
         System.out.println("DONE");
     }
 
@@ -242,6 +264,74 @@ public class TestStrictMath {
         //@ check StrictMath.pow(x, 2.0) >= 0;
     }
 
+    //@ requires Integer.MIN_VALUE <= x + y <= Integer.MAX_VALUE;
+    public static void addExact(int x, int y) {
+        int r = StrictMath.addExact(x, y);
+        //@ check r - y == x;
+    }
+
+    //@ requires x > 0;
+    public static void addExactOverflow(int x) {
+        try {
+            StrictMath.addExact(Integer.MAX_VALUE, x);
+            //@ unreachable;
+        } catch (ArithmeticException e) {
+        }
+    }
+
+    public static void floorDivMod(int x) {
+        int q = StrictMath.floorDiv(x, 3);
+        int m = StrictMath.floorMod(x, 3);
+        //@ check 0 <= m < 3;
+        //@ check 3 * q + m == x;
+        //@ check StrictMath.floorDiv(-7, 3) == -3;
+    }
+
+    //@ requires Double.isFinite(a);
+    public static void signum(double a) {
+        double r = StrictMath.signum(a);
+        //@ check a > 0 ==> r == 1.0;
+        //@ check a < 0 ==> r == -1.0;
+        //@ check a == 0 ==> r == 0.0;
+    }
+
+    //@ requires Double.isFinite(a);
+    public static void ulp(double a) {
+        //@ check StrictMath.ulp(a) > 0;
+    }
+
+    //@ requires Double.isFinite(a);
+    @org.jmlspecs.annotation.Options("--check-feasibility=none")
+    public static void copySign(double a) {
+        //@ check StrictMath.copySign(a, -1.0) <= 0;
+        //@ check StrictMath.copySign(a, 1.0) >= 0;
+    }
+
+    // StrictMath takes a NaN sign as positive; for Math the sign is not specified
+    //@ requires Double.isFinite(a);
+    @org.jmlspecs.annotation.Options("--check-feasibility=none")
+    public static void copySignOfNaN(double a) {
+        //@ check StrictMath.copySign(a, Double.NaN) >= 0;
+    }
+
+    //@ requires Double.isFinite(a);
+    public static void next(double a) {
+        //@ check StrictMath.nextUp(a) > a;
+        //@ check StrictMath.nextAfter(a, Double.NEGATIVE_INFINITY) < a;
+    }
+
+    //@ requires Double.isFinite(a);
+    public static void getExponent(double a) {
+        int r = StrictMath.getExponent(a);
+        //@ check Double.MIN_EXPONENT - 1 <= r <= Double.MAX_EXPONENT;
+    }
+
+    //@ requires Double.isFinite(a);
+    public static void scalb(double a) {
+        double r = StrictMath.scalb(a, 2);
+        //@ check a > 0 ==> r >= 0;
+    }
+
     // Not so if the result underflows to 0
     //@ requires Double.isFinite(a);
     public static void wrong_exp(double a) {
@@ -275,5 +365,21 @@ public class TestStrictMath {
     //@ requires Double.isFinite(x);
     public static void wrong_powCube(double x) {
         //@ check StrictMath.pow(x, 3.0) >= 0;
+    }
+
+    // Not so for a negative divisor
+    //@ requires y != 0;
+    public static void wrong_floorMod(int x, int y) {
+        //@ check StrictMath.floorMod(x, y) >= 0;
+    }
+
+    //@ requires Double.isFinite(a);
+    public static void wrong_copySignOfNaN(double a) {
+        //@ check StrictMath.copySign(a, Double.NaN) == a;
+    }
+
+    //@ requires Double.isFinite(a);
+    public static void wrong_ulp(double a) {
+        //@ check StrictMath.ulp(a) <= 1.0;
     }
 }

@@ -1,0 +1,205 @@
+Proving methods in java.lang.StrictMath
+Starting proof of java.lang.StrictMath.sin(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.sin(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.cos(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.cos(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.tan(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.tan(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.asin(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.asin(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.acos(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.acos(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.atan(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.atan(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.toRadians(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.toRadians(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.toDegrees(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.toDegrees(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.exp(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.exp(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.log(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.log(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.ceil(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.ceil(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.floor(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.floor(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.rint(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.rint(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.atan2(double,double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.atan2(double,double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.pow(double,double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.pow(double,double) with prover !!!! - no warnings
+Proving methods in java.lang.StrictMath.RandomNumberGeneratorHolder
+Completed proving methods in java.lang.StrictMath.RandomNumberGeneratorHolder
+Starting proof of java.lang.StrictMath.addExact(int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.addExact(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.addExact(long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.addExact(long,long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.subtractExact(int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.subtractExact(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.subtractExact(long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.subtractExact(long,long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.multiplyExact(int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.multiplyExact(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.multiplyExact(long,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.multiplyExact(long,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.multiplyExact(long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.multiplyExact(long,long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.incrementExact(int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.incrementExact(int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.incrementExact(long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.incrementExact(long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.decrementExact(int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.decrementExact(int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.decrementExact(long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.decrementExact(long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.negateExact(int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.negateExact(int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.negateExact(long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.negateExact(long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.toIntExact(long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.toIntExact(long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.floorDiv(int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.floorDiv(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.floorDiv(long,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.floorDiv(long,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.floorDiv(long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.floorDiv(long,long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.floorMod(int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.floorMod(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.floorMod(long,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.floorMod(long,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.floorMod(long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.floorMod(long,long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.abs(int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.abs(int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.abs(long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.abs(long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.abs(float) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.abs(float) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.abs(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.abs(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.max(int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.max(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.max(long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.max(long,long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.max(float,float) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.max(float,float) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.max(double,double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.max(double,double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.min(int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.min(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.min(long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.min(long,long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.min(float,float) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.min(float,float) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.min(double,double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.min(double,double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.ulp(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.ulp(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.ulp(float) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.ulp(float) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.signum(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.signum(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.signum(float) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.signum(float) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.sinh(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.sinh(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.cosh(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.cosh(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.tanh(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.tanh(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.hypot(double,double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.hypot(double,double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.expm1(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.expm1(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.log1p(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.log1p(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.copySign(double,double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.copySign(double,double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.copySign(float,float) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.copySign(float,float) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.getExponent(float) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.getExponent(float) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.getExponent(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.getExponent(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.nextAfter(double,double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.nextAfter(double,double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.nextAfter(float,double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.nextAfter(float,double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.nextUp(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.nextUp(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.nextUp(float) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.nextUp(float) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.scalb(double,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.scalb(double,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.scalb(float,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.scalb(float,int) with prover !!!! - no warnings
+Completed proving methods in java.lang.StrictMath
