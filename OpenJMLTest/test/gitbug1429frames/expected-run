@@ -34,6 +34,9 @@ completed
 -- inferred
 body
 completed
+-- block
+body
+completed
 -- not null
 body
 completed

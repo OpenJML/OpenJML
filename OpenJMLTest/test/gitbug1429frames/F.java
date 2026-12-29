@@ -48,6 +48,13 @@ public class F {
         System.out.println("body");
     }
 
+    static void block(int /*@ nullable */ [] a) {
+        //@ refining
+        //@   reads a[0 .. a.length-1], a[*];
+        //@   writes a[a[0]+1], a[*];
+        { System.out.println("body"); }
+    }
+
     interface R { void r(); }
 
     static void t(String name, R r) {
@@ -72,6 +79,7 @@ public class F {
         t("while", () -> whileLoop(null));
         t("for", () -> forLoop(null));
         t("inferred", () -> inferred(null));
+        t("block", () -> block(null));
         t("not null", () -> length(new byte[2]));
     }
 }
