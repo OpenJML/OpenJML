@@ -1,0 +1,3 @@
+--method=.*AlgorithmParameterGenerator\.(AlgorithmParameterGenerator|getAlgorithm|getProvider|generateParameters)\(.*
+--no-show-skipped
+--timeout=120

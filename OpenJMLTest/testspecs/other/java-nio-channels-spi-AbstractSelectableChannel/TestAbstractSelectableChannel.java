@@ -11,6 +11,10 @@ public class TestAbstractSelectableChannel {
     public static void main(String... args) throws Exception {
         result();
         wrong_configureBlocking();
+        mode();
+        getters();
+        wrong_mode();
+        wrong_isRegistered();
         System.out.println("DONE");
     }
 
@@ -31,5 +35,42 @@ public class TestAbstractSelectableChannel {
             threw = true;
         }
         //@ check !threw;
+    }
+
+    public static void mode() throws IOException {
+        AbstractSelectableChannel c = SocketChannel.open();
+        c.configureBlocking(false);
+        boolean b = c.isBlocking();
+        //@ check !b;
+        c.configureBlocking(true);
+        b = c.isBlocking();
+        //@ check b;
+        c.close();
+    }
+
+    public static void getters() throws IOException {
+        AbstractSelectableChannel c = SocketChannel.open();
+        Object p = c.provider();
+        Object q = c.provider();
+        //@ check p != null && p == q;
+        Object k = c.blockingLock();
+        Object l = c.blockingLock();
+        //@ check k != null && k == l;
+        c.close();
+    }
+
+    public static void wrong_mode() throws IOException {
+        AbstractSelectableChannel c = SocketChannel.open();
+        c.configureBlocking(false);
+        boolean b = c.isBlocking();
+        //@ check b;
+        c.close();
+    }
+
+    public static void wrong_isRegistered() throws IOException {
+        AbstractSelectableChannel c = SocketChannel.open();
+        boolean b = c.isRegistered();
+        //@ check b;
+        c.close();
     }
 }

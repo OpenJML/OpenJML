@@ -138,6 +138,7 @@ public class JmlTree {
         JmlRange JmlRange(JCExpression lo, JCExpression hi);
         JmlSetComprehension JmlSetComprehension(JCTree.JCExpression type, JCTree.JCVariableDecl v, JCTree.JCExpression predicate);
         JmlSingleton JmlSingleton(IJmlClauseKind jt);
+        JmlStoreRefKeyword JmlStoreRefKeyword(IJmlClauseKind kind);
         JmlSpecificationCase JmlSpecificationCase(JCModifiers mods, boolean code, IJmlClauseKind t, IJmlClauseKind also, List<JmlMethodClause> clauses, JCBlock block);
         JmlSpecificationCase JmlSpecificationCase(JmlSpecificationCase sc, List<JmlMethodClause> clauses);
         JmlStatement JmlStatement(IJmlClauseKind t, JCTree.JCStatement e);
@@ -557,6 +558,12 @@ public class JmlTree {
         @Override
         public JmlSingleton JmlSingleton(IJmlClauseKind jt) {
             return new JmlSingleton(posForNewNode(),jt);
+        }
+        
+        /** Creates a store-ref keyword (\nothing or \everything), used in default specifications */
+        @Override
+        public JmlStoreRefKeyword JmlStoreRefKeyword(IJmlClauseKind kind) {
+            return new JmlStoreRefKeyword(posForNewNode(),kind);
         }
         
         /** Creates a JML import statement (possibly a model import) */

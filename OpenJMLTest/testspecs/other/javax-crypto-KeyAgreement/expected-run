@@ -1,21 +1,24 @@
 OUT:
-testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:31: verify: JML assertion is false
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:33: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:44: verify: JML assertion is false
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:46: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:59: verify: JML assertion is false
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:61: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:72: verify: JML assertion is false
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:74: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:82: verify: JML assertion is false
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:84: verify: JML assertion is false
         //@ check r != null;
             ^
-testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:93: verify: JML assertion is false
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:95: verify: JML assertion is false
         //@ check !threw;
+            ^
+testspecs/other/javax-crypto-KeyAgreement/TestKeyAgreement.java:107: verify: JML assertion is false
+        //@ check s.equals("NOPE");
             ^
 DONE
 

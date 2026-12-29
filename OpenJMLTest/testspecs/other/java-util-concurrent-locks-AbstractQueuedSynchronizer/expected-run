@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-util-concurrent-locks-AbstractQueuedSynchronizer/TestAbstractQueuedSynchronizer.java:36: verify: JML assertion is false
+            //@ check i == 6;
+                ^
+testspecs/other/java-util-concurrent-locks-AbstractQueuedSynchronizer/TestAbstractQueuedSynchronizer.java:43: verify: JML assertion is false
+            //@ check i == 5;
+                ^
+DONE
+
+ERR:

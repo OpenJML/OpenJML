@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-security-AlgorithmParameterGeneratorSpi/TestAlgorithmParameterGeneratorSpi.java:48: verify: JML assertion is false
+            //@ check !threw;
+                ^
+DONE
+
+ERR:
