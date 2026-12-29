@@ -9,7 +9,7 @@ every group folder has its suite.
 
 The SpecsBase suite tests each specification .jml file. In the class folder (created, in group 'other', only when needed):
 -- 'expected-check' holds the expected output, which is presumed to be empty if there is no such file; a mismatch is written to 'actual-check'
--- 'declared' lists the members known to be undeclared or unspecified in the .jml; a mismatch is written to 'declared-actual'
+-- 'declared' lists the members known to be undeclared or unspecified in the .jml; the differences are reported and the full new list is written to 'actual-declared'
 
 The SpecsEsc* suites and SpecsRac (which runs all groups) use the client test program in the class folder: one .java file whose name begins with 'Test'.
 Class folders without one are not run by these suites.
