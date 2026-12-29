@@ -22612,6 +22612,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	// FIXME - needs checking that we are getting all of needed variables
 	protected List<JCExpression> loopHelperModifies(List<JmlStatementLoop> loopSpecs, DiagnosticPosition pos,
 			JCVariableDecl indexDecl, List<? extends JCTree> initlist, List<? extends JCTree> steps, JCTree... trees) {
+		if (rac) return List.<JCExpression>nil(); // RAC neither havocs nor checks frames, so it does not evaluate them (#1429)
 		ListBuffer<JCExpression> newlist = new ListBuffer<JCExpression>();
 		boolean useDefaultModifies = true;
 		JavaFileObject loopSource = log.currentSourceFile(); // the loop's own file, if there is no loop_modifies clause (#1006)
@@ -23140,6 +23141,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     private boolean translatingFrame = false;
     
     private void convertLoopModifies(List<JmlStatementLoop> loopSpecs) {
+        if (rac) return; // as in loopHelperModifies
         translatingFrame = true;
         if (loopSpecs != null) for (var stat: loopSpecs) {
             if (stat instanceof JmlStatementLoopModifies statm) {
