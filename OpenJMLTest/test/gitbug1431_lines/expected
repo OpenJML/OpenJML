@@ -1,0 +1,169 @@
+test/gitbug1431_lines/Test.java:74: warning: Conflicting allow, forbid or ignore annotations on this line for the same exception
+        rec(i); //@ allow IndexOutOfBoundsException; forbid IndexOutOfBoundsException;
+           ^
+test/gitbug1431_lines/Test.java:77: warning: Conflicting allow, forbid or ignore annotations on this line for the same exception
+        rec(i); /*@ forbid IndexOutOfBoundsException; */ //@ ignore IndexOutOfBoundsException;
+           ^
+test/gitbug1431_lines/Test.java:81: warning: Conflicting allow, forbid or ignore annotations on this line for the same exception
+        rec(i); //@ ignore IndexOutOfBoundsException; allow IndexOutOfBoundsException;
+           ^
+test/gitbug1431_lines/Test.java:84: warning: Conflicting allow, forbid or ignore annotations on this line for the same exception
+        rec(i); //@ allow RuntimeException; forbid RuntimeException;
+           ^
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.rec(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.rec(int) with prover !!!! - no warnings
+Starting proof of Test.two(Object,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.two(Object,int) with prover !!!! - no warnings
+Starting proof of Test.allowSpecific(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.allowSpecific(int) with prover !!!! - no warnings
+Starting proof of Test.allowSpecificOtherOrder(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.allowSpecificOtherOrder(int) with prover !!!! - no warnings
+Starting proof of Test.allowSpecificForbidAll(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.allowSpecificForbidAll(int) with prover !!!! - no warnings
+Starting proof of Test.wrong_forbidSpecific(int) with prover !!!!
+test/gitbug1431_lines/Test.java:32: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431_lines/Test.java:10:) in method wrong_forbidSpecific
+        rec(i); //@ forbid IndexOutOfBoundsException; allow RuntimeException;
+           ^
+test/gitbug1431_lines/Test.java:10: verify: Associated declaration: test/gitbug1431_lines/Test.java:32:
+    public static void rec(int i) { if (i < 0) throw new IndexOutOfBoundsException(); }
+                       ^
+test/gitbug1431_lines/Test.java:8: verify: Precondition conjunct is false: i >= 0
+    //@   recommends i >= 0 else IndexOutOfBoundsException;
+                       ^
+Completed proof of Test.wrong_forbidSpecific(int) with prover !!!! - with warnings
+Starting proof of Test.wrong_forbidSpecificAllowAll(int) with prover !!!!
+test/gitbug1431_lines/Test.java:35: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431_lines/Test.java:10:) in method wrong_forbidSpecificAllowAll
+        rec(i); //@ allow; forbid IndexOutOfBoundsException;
+           ^
+test/gitbug1431_lines/Test.java:10: verify: Associated declaration: test/gitbug1431_lines/Test.java:35:
+    public static void rec(int i) { if (i < 0) throw new IndexOutOfBoundsException(); }
+                       ^
+test/gitbug1431_lines/Test.java:8: verify: Precondition conjunct is false: i >= 0
+    //@   recommends i >= 0 else IndexOutOfBoundsException;
+                       ^
+Completed proof of Test.wrong_forbidSpecificAllowAll(int) with prover !!!! - with warnings
+Starting proof of Test.ignoreSpecific(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.ignoreSpecific(int) with prover !!!! - no warnings
+Starting proof of Test.wrong_middle(int) with prover !!!!
+test/gitbug1431_lines/Test.java:42: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431_lines/Test.java:10:) in method wrong_middle
+        rec(i); //@ allow Exception; forbid RuntimeException; ignore Throwable;
+           ^
+test/gitbug1431_lines/Test.java:10: verify: Associated declaration: test/gitbug1431_lines/Test.java:42:
+    public static void rec(int i) { if (i < 0) throw new IndexOutOfBoundsException(); }
+                       ^
+test/gitbug1431_lines/Test.java:8: verify: Precondition conjunct is false: i >= 0
+    //@   recommends i >= 0 else IndexOutOfBoundsException;
+                       ^
+Completed proof of Test.wrong_middle(int) with prover !!!! - with warnings
+Starting proof of Test.allowSpecificArray(int[],int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.allowSpecificArray(int[],int) with prover !!!! - no warnings
+Starting proof of Test.wrong_forbidSpecificArray(int[],int) with prover !!!!
+test/gitbug1431_lines/Test.java:49: verify: The prover cannot establish an assertion (PossiblyTooLargeIndex) in method wrong_forbidSpecificArray
+        if (a != null) { int k = a[i]; } //@ allow RuntimeException; forbid IndexOutOfBoundsException;
+                                  ^
+Completed proof of Test.wrong_forbidSpecificArray(int[],int) with prover !!!! - with warnings
+Starting proof of Test.wrong_forbidSuperclassCaught(int) with prover !!!!
+test/gitbug1431_lines/Test.java:53: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431_lines/Test.java:10:) in method wrong_forbidSuperclassCaught
+            rec(i); //@ forbid RuntimeException;
+               ^
+test/gitbug1431_lines/Test.java:10: verify: Associated declaration: test/gitbug1431_lines/Test.java:53:
+    public static void rec(int i) { if (i < 0) throw new IndexOutOfBoundsException(); }
+                       ^
+test/gitbug1431_lines/Test.java:8: verify: Precondition conjunct is false: i >= 0
+    //@   recommends i >= 0 else IndexOutOfBoundsException;
+                       ^
+Completed proof of Test.wrong_forbidSuperclassCaught(int) with prover !!!! - with warnings
+Starting proof of Test.allowBoth(Object,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.allowBoth(Object,int) with prover !!!! - no warnings
+Starting proof of Test.wrong_allowOne(Object,int) with prover !!!!
+test/gitbug1431_lines/Test.java:62: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431_lines/Test.java:16:) in method wrong_allowOne
+        two(o, i); //@ allow NullPointerException; forbid IllegalArgumentException;
+           ^
+test/gitbug1431_lines/Test.java:16: verify: Associated declaration: test/gitbug1431_lines/Test.java:62:
+    public static void two(Object o, int i) {
+                       ^
+test/gitbug1431_lines/Test.java:14: verify: Precondition conjunct is false: i >= 0
+    //@   recommends i >= 0 else IllegalArgumentException;
+                       ^
+Completed proof of Test.wrong_allowOne(Object,int) with prover !!!! - with warnings
+Starting proof of Test.allowOne(Object,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.allowOne(Object,int) with prover !!!! - no warnings
+Starting proof of Test.allowOneForbidRest(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.allowOneForbidRest(Object) with prover !!!! - no warnings
+Starting proof of Test.wrong_conflictAllowForbid(int) with prover !!!!
+test/gitbug1431_lines/Test.java:74: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431_lines/Test.java:10:) in method wrong_conflictAllowForbid
+        rec(i); //@ allow IndexOutOfBoundsException; forbid IndexOutOfBoundsException;
+           ^
+test/gitbug1431_lines/Test.java:10: verify: Associated declaration: test/gitbug1431_lines/Test.java:74:
+    public static void rec(int i) { if (i < 0) throw new IndexOutOfBoundsException(); }
+                       ^
+test/gitbug1431_lines/Test.java:8: verify: Precondition conjunct is false: i >= 0
+    //@   recommends i >= 0 else IndexOutOfBoundsException;
+                       ^
+Completed proof of Test.wrong_conflictAllowForbid(int) with prover !!!! - with warnings
+Starting proof of Test.wrong_conflictForbidIgnore(int) with prover !!!!
+test/gitbug1431_lines/Test.java:77: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431_lines/Test.java:10:) in method wrong_conflictForbidIgnore
+        rec(i); /*@ forbid IndexOutOfBoundsException; */ //@ ignore IndexOutOfBoundsException;
+           ^
+test/gitbug1431_lines/Test.java:10: verify: Associated declaration: test/gitbug1431_lines/Test.java:77:
+    public static void rec(int i) { if (i < 0) throw new IndexOutOfBoundsException(); }
+                       ^
+test/gitbug1431_lines/Test.java:8: verify: Precondition conjunct is false: i >= 0
+    //@   recommends i >= 0 else IndexOutOfBoundsException;
+                       ^
+Completed proof of Test.wrong_conflictForbidIgnore(int) with prover !!!! - with warnings
+Starting proof of Test.wrong_conflictAllowIgnore(int) with prover !!!!
+test/gitbug1431_lines/Test.java:81: verify: The prover cannot establish an assertion (ExceptionalPostcondition: test/gitbug1431_lines/Test.java:79:) in method wrong_conflictAllowIgnore
+        rec(i); //@ ignore IndexOutOfBoundsException; allow IndexOutOfBoundsException;
+           ^
+test/gitbug1431_lines/Test.java:79: verify: Associated declaration: test/gitbug1431_lines/Test.java:81:
+    //@ normal_behavior
+        ^
+Completed proof of Test.wrong_conflictAllowIgnore(int) with prover !!!! - with warnings
+Starting proof of Test.wrong_conflictSuperclass(int) with prover !!!!
+test/gitbug1431_lines/Test.java:84: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431_lines/Test.java:10:) in method wrong_conflictSuperclass
+        rec(i); //@ allow RuntimeException; forbid RuntimeException;
+           ^
+test/gitbug1431_lines/Test.java:10: verify: Associated declaration: test/gitbug1431_lines/Test.java:84:
+    public static void rec(int i) { if (i < 0) throw new IndexOutOfBoundsException(); }
+                       ^
+test/gitbug1431_lines/Test.java:8: verify: Precondition conjunct is false: i >= 0
+    //@   recommends i >= 0 else IndexOutOfBoundsException;
+                       ^
+Completed proof of Test.wrong_conflictSuperclass(int) with prover !!!! - with warnings
+Starting proof of Test.sameTwice(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.sameTwice(int) with prover !!!! - no warnings
+Starting proof of Test.conflictOverridden(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.conflictOverridden(int) with prover !!!! - no warnings
+Completed proving methods in Test
+4 warnings
+27 verification failures

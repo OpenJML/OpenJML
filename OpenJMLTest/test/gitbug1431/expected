@@ -1,0 +1,279 @@
+test/gitbug1431/Test.java:69: warning: [jml-lint] There is no point to a specification case having more visibility than its method
+    //@ public normal_behavior
+        ^
+test/gitbug1431/Test.java:151: warning: [jml-lint] There is no point to a specification case having more visibility than its method
+    //@ public exceptional_behavior
+        ^
+test/gitbug1431/Test.java:154: warning: [jml-lint] There is no point to a specification case having more visibility than its method
+    //@ also public normal_behavior
+             ^
+Proving methods in Test
+Starting proof of Test.rec(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.rec(Object) with prover !!!! - no warnings
+Starting proof of Test.get(int[],int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.get(int[],int) with prover !!!! - no warnings
+Starting proof of Test.two(Object,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.two(Object,int) with prover !!!! - no warnings
+Starting proof of Test.checked(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.checked(int) with prover !!!! - no warnings
+Starting proof of Test.Test(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test(int) with prover !!!! - no warnings
+Starting proof of Test.wrong_plain(Object) with prover !!!!
+test/gitbug1431/Test.java:44: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431/Test.java:12:) in method wrong_plain
+    static void wrong_plain(Object o) { rec(o); }
+                                           ^
+test/gitbug1431/Test.java:12: verify: Associated declaration: test/gitbug1431/Test.java:44:
+    public static void rec(Object o) { if (o == null) throw new NullPointerException(); g = 1; }
+                       ^
+test/gitbug1431/Test.java:9: verify: Precondition conjunct is false: o != null
+    //@   recommends o != null else NullPointerException;
+                       ^
+Completed proof of Test.wrong_plain(Object) with prover !!!! - with warnings
+Starting proof of Test.wrong_fieldPlain(Test) with prover !!!!
+test/gitbug1431/Test.java:45: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method wrong_fieldPlain
+    static void wrong_fieldPlain(Test o) { int k = o.f; }
+                                                    ^
+Completed proof of Test.wrong_fieldPlain(Test) with prover !!!! - with warnings
+Starting proof of Test.allow(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.allow(Object) with prover !!!! - no warnings
+Starting proof of Test.allowSuperclass(int[],int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.allowSuperclass(int[],int) with prover !!!! - no warnings
+Starting proof of Test.allowSuperclassArray(int[],int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.allowSuperclassArray(int[],int) with prover !!!! - no warnings
+Starting proof of Test.allowAll(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.allowAll(Object) with prover !!!! - no warnings
+Starting proof of Test.wrong_allowOther(Object) with prover !!!!
+test/gitbug1431/Test.java:61: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431/Test.java:12:) in method wrong_allowOther
+        rec(o); //@ allow ArithmeticException;
+           ^
+test/gitbug1431/Test.java:12: verify: Associated declaration: test/gitbug1431/Test.java:61:
+    public static void rec(Object o) { if (o == null) throw new NullPointerException(); g = 1; }
+                       ^
+test/gitbug1431/Test.java:9: verify: Precondition conjunct is false: o != null
+    //@   recommends o != null else NullPointerException;
+                       ^
+Completed proof of Test.wrong_allowOther(Object) with prover !!!! - with warnings
+Starting proof of Test.wrong_allowSubclass(int) with prover !!!!
+test/gitbug1431/Test.java:64: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431/Test.java:26:) in method wrong_allowSubclass
+        two("", i); //@ allow NumberFormatException;
+           ^
+test/gitbug1431/Test.java:26: verify: Associated declaration: test/gitbug1431/Test.java:64:
+    public static int two(Object o, int i) {
+                      ^
+test/gitbug1431/Test.java:23: verify: Precondition conjunct is false: i >= 0
+    //@   recommends i >= 0 else IllegalArgumentException;
+                       ^
+Completed proof of Test.wrong_allowSubclass(int) with prover !!!! - with warnings
+Starting proof of Test.wrong_allowRequires(int[]) with prover !!!!
+test/gitbug1431/Test.java:67: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431/Test.java:19:) in method wrong_allowRequires
+        get(a, 0); //@ allow;
+           ^
+test/gitbug1431/Test.java:19: verify: Associated declaration: test/gitbug1431/Test.java:67:
+    public static int get(int[] a, int i) { if (i < 0 || i >= a.length) throw new ArrayIndexOutOfBoundsException(); return a[i]; }
+                      ^
+test/gitbug1431/Test.java:15: verify: Precondition conjunct is false: a != null
+    //@   requires a != null;
+                     ^
+test/gitbug1431/Test.java:16: verify: Precondition conjunct is false: 0 <= i < a.length
+    //@   recommends 0 <= i < a.length else ArrayIndexOutOfBoundsException;
+                            ^
+Completed proof of Test.wrong_allowRequires(int[]) with prover !!!! - with warnings
+Starting proof of Test.wrong_allowNormal(Object) with prover !!!!
+test/gitbug1431/Test.java:71: verify: The prover cannot establish an assertion (ExceptionalPostcondition: test/gitbug1431/Test.java:69:) in method wrong_allowNormal
+        rec(o); //@ allow NullPointerException;
+           ^
+test/gitbug1431/Test.java:69: verify: Associated declaration: test/gitbug1431/Test.java:71:
+    //@ public normal_behavior
+               ^
+Completed proof of Test.wrong_allowNormal(Object) with prover !!!! - with warnings
+Starting proof of Test.allowAfter(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.allowAfter(Object) with prover !!!! - no warnings
+Starting proof of Test.allowNew(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.allowNew(int) with prover !!!! - no warnings
+Starting proof of Test.wrong_new(int) with prover !!!!
+test/gitbug1431/Test.java:81: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431/Test.java:41:) in method wrong_new
+        return new Test(i);
+               ^
+test/gitbug1431/Test.java:41: verify: Associated declaration: test/gitbug1431/Test.java:81:
+    public Test(int i) { if (i <= 0) throw new IllegalArgumentException(); f = i; }
+           ^
+test/gitbug1431/Test.java:38: verify: Precondition conjunct is false: i > 0
+    //@   recommends i > 0 else IllegalArgumentException;
+                       ^
+Completed proof of Test.wrong_new(int) with prover !!!! - with warnings
+Starting proof of Test.wrong_forbid(Object) with prover !!!!
+test/gitbug1431/Test.java:87: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431/Test.java:12:) in method wrong_forbid
+            rec(o); //@ forbid NullPointerException;
+               ^
+test/gitbug1431/Test.java:12: verify: Associated declaration: test/gitbug1431/Test.java:87:
+    public static void rec(Object o) { if (o == null) throw new NullPointerException(); g = 1; }
+                       ^
+test/gitbug1431/Test.java:9: verify: Precondition conjunct is false: o != null
+    //@   recommends o != null else NullPointerException;
+                       ^
+Completed proof of Test.wrong_forbid(Object) with prover !!!! - with warnings
+Starting proof of Test.ignore(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.ignore(Object) with prover !!!! - no warnings
+Starting proof of Test.wrong_ignoreAfter(Object) with prover !!!!
+test/gitbug1431/Test.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_ignoreAfter
+        //@ check g == 2;
+            ^
+Completed proof of Test.wrong_ignoreAfter(Object) with prover !!!! - with warnings
+Starting proof of Test.caught(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.caught(Object) with prover !!!! - no warnings
+Starting proof of Test.caughtSuperclass(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.caughtSuperclass(Object) with prover !!!! - no warnings
+Starting proof of Test.caughtUnion(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.caughtUnion(Object) with prover !!!! - no warnings
+Starting proof of Test.wrong_caughtOther(Object) with prover !!!!
+test/gitbug1431/Test.java:113: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431/Test.java:12:) in method wrong_caughtOther
+        try { rec(o); } catch (ArithmeticException e) { }
+                 ^
+test/gitbug1431/Test.java:12: verify: Associated declaration: test/gitbug1431/Test.java:113:
+    public static void rec(Object o) { if (o == null) throw new NullPointerException(); g = 1; }
+                       ^
+test/gitbug1431/Test.java:9: verify: Precondition conjunct is false: o != null
+    //@   recommends o != null else NullPointerException;
+                       ^
+Completed proof of Test.wrong_caughtOther(Object) with prover !!!! - with warnings
+Starting proof of Test.wrong_inCatchBlock(Object) with prover !!!!
+test/gitbug1431/Test.java:116: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431/Test.java:12:) in method wrong_inCatchBlock
+        try { g = 0; } catch (NullPointerException e) { } finally { rec(o); }
+                                                                       ^
+test/gitbug1431/Test.java:12: verify: Associated declaration: test/gitbug1431/Test.java:116:
+    public static void rec(Object o) { if (o == null) throw new NullPointerException(); g = 1; }
+                       ^
+test/gitbug1431/Test.java:9: verify: Precondition conjunct is false: o != null
+    //@   recommends o != null else NullPointerException;
+                       ^
+Completed proof of Test.wrong_inCatchBlock(Object) with prover !!!! - with warnings
+Starting proof of Test.caughtChecked(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.caughtChecked(int) with prover !!!! - no warnings
+Starting proof of Test.catchState(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.catchState(Object) with prover !!!! - no warnings
+Starting proof of Test.wrong_catchState(Object) with prover !!!!
+test/gitbug1431/Test.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_catchState
+            //@ check o != null;
+                ^
+Completed proof of Test.wrong_catchState(Object) with prover !!!! - with warnings
+Starting proof of Test.wrong_catchReached(Object) with prover !!!!
+test/gitbug1431/Test.java:144: verify: The prover cannot establish an assertion (Unreachable) in method wrong_catchReached
+            //@ unreachable;
+                ^
+Completed proof of Test.wrong_catchReached(Object) with prover !!!! - with warnings
+Starting proof of Test.declared(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.declared(Object) with prover !!!! - no warnings
+Starting proof of Test.declaredCases(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.declaredCases(Object) with prover !!!! - no warnings
+Starting proof of Test.wrong_declaredOther(Object) with prover !!!!
+test/gitbug1431/Test.java:158: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431/Test.java:12:) in method wrong_declaredOther
+    static void wrong_declaredOther(Object o) { rec(o); }
+                                                   ^
+test/gitbug1431/Test.java:12: verify: Associated declaration: test/gitbug1431/Test.java:158:
+    public static void rec(Object o) { if (o == null) throw new NullPointerException(); g = 1; }
+                       ^
+test/gitbug1431/Test.java:9: verify: Precondition conjunct is false: o != null
+    //@   recommends o != null else NullPointerException;
+                       ^
+Completed proof of Test.wrong_declaredOther(Object) with prover !!!! - with warnings
+Starting proof of Test.delegate(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.delegate(Object) with prover !!!! - no warnings
+Starting proof of Test.wrong_delegate(Object) with prover !!!!
+test/gitbug1431/Test.java:169: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431/Test.java:12:) in method wrong_delegate
+    public static void wrong_delegate(Object o) { rec(o); }
+                                                     ^
+test/gitbug1431/Test.java:12: verify: Associated declaration: test/gitbug1431/Test.java:169:
+    public static void rec(Object o) { if (o == null) throw new NullPointerException(); g = 1; }
+                       ^
+test/gitbug1431/Test.java:9: verify: Precondition conjunct is false: o != null
+    //@   recommends o != null else NullPointerException;
+                       ^
+Completed proof of Test.wrong_delegate(Object) with prover !!!! - with warnings
+Starting proof of Test.twoCaught(Object,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.twoCaught(Object,int) with prover !!!! - no warnings
+Starting proof of Test.wrong_twoOneCaught(Object,int) with prover !!!!
+test/gitbug1431/Test.java:183: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431/Test.java:26:) in method wrong_twoOneCaught
+        try { two(o, i); } catch (NullPointerException e) { }
+                 ^
+test/gitbug1431/Test.java:26: verify: Associated declaration: test/gitbug1431/Test.java:183:
+    public static int two(Object o, int i) {
+                      ^
+test/gitbug1431/Test.java:23: verify: Precondition conjunct is false: i >= 0
+    //@   recommends i >= 0 else IllegalArgumentException;
+                       ^
+Completed proof of Test.wrong_twoOneCaught(Object,int) with prover !!!! - with warnings
+Starting proof of Test.twoOneCaught(Object,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.twoOneCaught(Object,int) with prover !!!! - no warnings
+Starting proof of Test.twoOneIgnored(Object,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.twoOneIgnored(Object,int) with prover !!!! - no warnings
+Starting proof of Test.wrong_twoOneIgnored(Object,int) with prover !!!!
+test/gitbug1431/Test.java:198: verify: The prover cannot establish an assertion (Precondition: test/gitbug1431/Test.java:26:) in method wrong_twoOneIgnored
+        two(o, i); //@ ignore IllegalArgumentException;
+           ^
+test/gitbug1431/Test.java:26: verify: Associated declaration: test/gitbug1431/Test.java:198:
+    public static int two(Object o, int i) {
+                      ^
+test/gitbug1431/Test.java:22: verify: Precondition conjunct is false: o != null
+    //@   recommends o != null else NullPointerException;
+                       ^
+Completed proof of Test.wrong_twoOneIgnored(Object,int) with prover !!!! - with warnings
+Starting proof of Test.wrong_inSpec(int[],int) with prover !!!!
+test/gitbug1431/Test.java:204: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: test/gitbug1431/Test.java:19:) in method wrong_inSpec
+        //@ check get(a, i) == a[i]; //@ allow;
+                     ^
+test/gitbug1431/Test.java:19: verify: Associated declaration: test/gitbug1431/Test.java:204:
+    public static int get(int[] a, int i) { if (i < 0 || i >= a.length) throw new ArrayIndexOutOfBoundsException(); return a[i]; }
+                      ^
+test/gitbug1431/Test.java:16: verify: Precondition conjunct is false: 0 <= i < a.length
+    //@   recommends 0 <= i < a.length else ArrayIndexOutOfBoundsException;
+                            ^
+Completed proof of Test.wrong_inSpec(int[],int) with prover !!!! - with warnings
+Completed proving methods in Test
+3 warnings
+46 verification failures

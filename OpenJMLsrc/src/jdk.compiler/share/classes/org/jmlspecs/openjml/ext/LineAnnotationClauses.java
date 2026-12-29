@@ -61,9 +61,14 @@ public class LineAnnotationClauses extends JmlExtension {
                 Token t = scanner.advance();
                 if (t.kind == TokenKind.SEMI || scanner.isEndJml()) {
                     // Empty list
-                	// For allow, forbid, ignore, this means RuntimeException
-                	JCExpression qid = M.Ident(Names.instance(context).fromString("RuntimeException"));
-                	qid.pos = tokenPos;
+                	// For allow, forbid, ignore, this means java.lang.Throwable
+                	Names names = Names.instance(context);
+                	JCExpression qid = null;
+                	for (String s : new String[]{"java", "lang", "Throwable"}) {
+                		Name n = names.fromString(s);
+                		qid = qid == null ? M.Ident(n) : M.Select(qid, n);
+                		qid.pos = tokenPos;
+                	}
                 	exprs.add(qid);
                 } else {
                     while (scanner.jml() && t.kind != TokenKind.SEMI && !scanner.isEndJml()) {

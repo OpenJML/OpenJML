@@ -1,0 +1,7 @@
+OUT:
+testspecs/util/java-util-TreeSet/TestTreeSet.java:22: verify: JML assertion is false
+        //@ check s == null;
+            ^
+END
+
+ERR:

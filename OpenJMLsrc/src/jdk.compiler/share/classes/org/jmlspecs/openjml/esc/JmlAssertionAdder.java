@@ -7033,6 +7033,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								} catch (JmlNotImplementedException e) {
 									notImplemented(clause.keyword + " clause containing ", e, clause.source());
 									result = null;
+								} catch (NoModelMethod e) {
+									throw e; // The clause is skipped, below (#1098)
 								} catch (Throwable t) {
 									utils.unexpectedException(t, "addPostConditions");
 								} finally {
@@ -9964,7 +9966,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		// breakName == null ==> return in the method being converted: convertexpr,
 		// assign to resultExpr, keep return statement
 		addTraceableComment(that);
-		JCExpression retValue = convertExpr(that.getExpression());
+		JCExpression retValue;
+		try {
+			retValue = convertExpr(that.getExpression());
+		} catch (NoModelMethod e) {
+			// RAC skips an invariant or initially clause that reads a model field without a representation:
+			// the method generated for the clause returns true (#1098)
+			String name = methodDecl.name.toString();
+			if (translatingLambda || !(Strings.isInvariantMethodName(name) || Strings.isInitiallyMethodName(name))) throw e;
+			retValue = treeutils.trueLit;
+		}
 		int p = that.pos;
 		if (retValue != null) {
 			// The method symbol's return type carries the specs' nullity annotations; the result's type does not
@@ -11718,10 +11729,87 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return new CodeCases(own, dropped, onlyCode);
 	}
 
-	/** The spec cases of m that a call of callee uses, with the call's default spec case, if it has one, added to callee's own */
+	/** The spec cases that a call uses for recommends clauses. Each exceptional case generated from recommends clauses is
+	 *  mapped to the cases used at the call: at most one that describes the exceptions the call allows, and one, in
+	 *  'ignored', for each exception it ignores, whose precondition is assumed to be false (#1431). A violated precondition
+	 *  is explained by the conjuncts of the user's clauses, not by those of the 'generated' ones. */
+	protected record RecommendsCases(DiagnosticPosition call, JavaFileObject callSource,
+			Map<JmlSpecificationCase, List<JmlSpecificationCase>> cases, Set<JmlSpecificationCase> ignored,
+			Set<JmlMethodClause> generated) {}
+
+	/** The spec cases of m that a call of callee uses: the call's default spec case, if it has one, is added to callee's own,
+	 *  and the exceptional cases of recommends clauses are replaced by the ones that apply at the call */
 	protected List<JmlSpecificationCase> callerCases(JmlMethodSpecs mspecs, MethodSymbol m, MethodSymbol callee,
-			/*@ nullable */ JmlSpecificationCase defaultCase) {
-		return defaultCase == null || m != callee ? mspecs.cases : mspecs.cases.append(defaultCase);
+			/*@ nullable */ JmlSpecificationCase defaultCase, /*@ nullable */ RecommendsCases recommendsCases) {
+		var list = mspecs.cases;
+		if (recommendsCases != null && list.stream().anyMatch(cs -> cs.recommends != null)) {
+			var newlist = new ListBuffer<JmlSpecificationCase>();
+			for (var cs : list) {
+				if (cs.recommends == null) {
+					newlist.add(cs);
+				} else {
+					var cases = recommendsCases.cases.get(cs);
+					if (cases == null) recommendsCases.cases.put(cs, cases = makeRecommendsCases(cs, recommendsCases));
+					newlist.appendList(cases);
+				}
+			}
+			list = newlist.toList();
+		}
+		return defaultCase == null || m != callee ? list : list.append(defaultCase);
+	}
+
+	/** The cases that a call uses in place of cs, the exceptional case of some recommends clauses */
+	private List<JmlSpecificationCase> makeRecommendsCases(JmlSpecificationCase cs, RecommendsCases recommendsCases) {
+		var cases = new ListBuffer<JmlSpecificationCase>();
+		var required = new ListBuffer<JmlMethodClause>(); // the predicates of the forbidden exceptions
+		boolean anyAllowed = false;
+		for (JmlMethodClause clause : cs.recommends) {
+			var rc = (JmlMethodClauseExpr) clause;
+			JavaFileObject prev = log.useSource(recommendsCases.callSource);
+			ExceptionHandling handling;
+			try {
+				handling = exceptionHandling(recommendsCases.call, rc.exception.type);
+			} finally {
+				log.useSource(prev);
+			}
+			if (handling == ExceptionHandling.ALLOW || (rac && handling == ExceptionHandling.IGNORE)) {
+				anyAllowed = true;
+			} else if (handling == ExceptionHandling.FORBID) {
+				required.add(makeRequires(cs, rc, rc.expression, recommendsCases));
+			} else {
+				// The preconditions preceding the recommends clauses, and the negation of the predicate
+				var clauses = new ListBuffer<JmlMethodClause>();
+				for (var c : cs.clauses) {
+					if (c.clauseKind == SignalsOnlyClauseExtension.signalsOnlyClauseKind) break;
+					clauses.add(c);
+				}
+				// The last of them is the negated conjunction of all the predicates
+				var list = List.from(clauses.toList().subList(0, clauses.size() - 1)).append(makeRequires(cs, rc, treeutils.makeNot(rc, rc.expression), recommendsCases));
+				var ignoredCase = M.at(cs).JmlSpecificationCase(cs, list);
+				recommendsCases.ignored.add(ignoredCase);
+				cases.add(ignoredCase);
+			}
+		}
+		if (anyAllowed) {
+			// The exceptional case, restricted to calls that satisfy the predicates of the forbidden exceptions
+			var clauses = new ListBuffer<JmlMethodClause>();
+			for (var c : cs.clauses) {
+				if (c.clauseKind == SignalsOnlyClauseExtension.signalsOnlyClauseKind) {
+					recommendsCases.generated.add(clauses.last()); // the negated conjunction of the predicates
+					clauses.appendList(required.toList());
+				}
+				clauses.add(c);
+			}
+			cases.add(M.at(cs).JmlSpecificationCase(cs, clauses.toList()));
+		}
+		return cases.toList();
+	}
+
+	private JmlMethodClauseExpr makeRequires(JmlSpecificationCase cs, JmlMethodClause pos, JCExpression predicate, RecommendsCases recommendsCases) {
+		var clause = M.at(pos).JmlMethodClauseExpr(requiresID, requiresClauseKind, predicate);
+		clause.sourcefile = cs.sourcefile;
+		recommendsCases.generated.add(clause);
+		return clause;
 	}
 
 	/** Whether calls of m are replaced by its body; RAC makes the actual call instead (#1211) */
@@ -12276,6 +12364,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 
     Map<JmlSpecificationCase, JCExpression> calleePreconditions;
+    /** The cases used for the recommends clauses of the current callee, as keyed in calleePreconditions (#1431) */
+    /*@ nullable */ RecommendsCases calleeRecommendsCases;
     // FIXME - not yet used: intended to hold each callee spec case's write frame with receiver and parameters
     // substituted, so checkAccess need not recompute it per store-ref (#1122)
     Map<JmlSpecificationCase, JCExpression> calleeWriteFrames;
@@ -12374,6 +12464,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				: treeutils.makeVarDef(syms.exceptionType, exceptionNameCall,
 						methodDecl == null ? classDecl.sym : methodDecl.sym, that.pos);
 
+		// Line annotations, catch clauses and signals_only clauses do not apply to calls in JML
+		RecommendsCases recommendsCases = translatingJML ? null
+				: new RecommendsCases(that, callSource, new HashMap<>(), new HashSet<>(), new HashSet<>());
+
 		// A map to hold the preconditions for the callee, indexed by specification case
 		// Since we might have a recursive call, we need to distinguish these from the
 		// caller preconditions
@@ -12381,7 +12475,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         Map<JmlSpecificationCase, JCExpression> calleeWriteFrames = new HashMap<>();
         Map<JmlSpecificationCase, JCExpression> savedPreexpressions = this.calleePreconditions;
         Map<JmlSpecificationCase, JCExpression> savedCalleeWriteFrames = this.calleeWriteFrames;
+        RecommendsCases savedRecommendsCases = this.calleeRecommendsCases;
         this.calleePreconditions = calleePreconditions;
+        this.calleeRecommendsCases = recommendsCases;
         this.calleeWriteFrames = calleeWriteFrames;
 
 		JCExpression convertedReceiver = null;
@@ -13367,7 +13463,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					Map<Object, JCExpression> clauseIds = new HashMap<>();
 					JCExpression savedElseExpression = elseExpression;
 					elseExpression = treeutils.falseLit;
-					for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault)) {
+					for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault, recommendsCases)) {
 					    if (cs.callee_only) continue; 
                         if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) {
                         	if (translatingJML && esc && isVisibleSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) anyThrowingSpecCases = true;
@@ -13376,8 +13472,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						addStat(comment(cs, "Spec Case: " + cs, cs.sourcefile));
 						if (cs.block != null)
 							hasAModelProgram = true;
-						numCases++;
-						if (cs.token != normalBehaviorClause)
+						boolean isIgnored = recommendsCases != null && recommendsCases.ignored.contains(cs);
+						if (!isIgnored) numCases++;
+						if (cs.token != normalBehaviorClause && !isIgnored)
 							allCasesNormal = false;
 						if (cs.token == normalBehaviorClause)
 							someCasesNormal = true;
@@ -13561,7 +13658,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 											nextPreExpr = newTemp(ex, ex.type); // Arguments give position and type, no
 																				// initial value
 											cpreindex3 = preconditionDetailLocal3;
-											JCExpression labeledPrecondition = insertLabelsOnConjunctions(ex,
+											JCExpression labeledPrecondition = recommendsCases != null && recommendsCases.generated.contains(clause) ? ex
+													: insertLabelsOnConjunctions(ex,
 													"_$CPRE__" + preconditionDetailLocal + "_" + preconditionDetail2);
 											preconditionDetailLocal3 = cpreindex3;
 											check = pushBlock();
@@ -13653,6 +13751,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									"JML undefined precondition - exception thrown", null,
 									() -> unknown == null ? List.<JCStatement>nil()
 										: List.<JCStatement>of(treeutils.makeAssignStat(unknown.pos, copy(unknown), treeutils.trueLit))));
+						}
+						if (isIgnored) {
+							// The caller ignores the exception: assume that the case does not apply (#1431)
+							if (!noModel) addAssume(that, Label.PRECONDITION, treeutils.makeNotSimp(that.pos, copy(preId)));
+							calleePreconditions.put(cs, treeutils.falseLit); // not used further
+							continue;
 						}
 						elseExpression = treeutils.makeBitOrSimp(cs, elseExpression, preId);
 						//System.out.println("PUTPRE " + preId + " " + mpsym.owner + "." + mpsym + " " + cs.hashCode() + " " + cs);
@@ -13830,7 +13934,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         continue; // FIXME - not sure about this - should get a default?
 
                     currentEnv.arithmeticMode = Arithmetic.Math.instance(context).defaultArithmeticMode(parentSym, true);
-                    for (JmlSpecificationCase cs : callerCases(calleeSpecs, parentSym, calleeMethodSym, codeDefault)) {
+                    for (JmlSpecificationCase cs : callerCases(calleeSpecs, parentSym, calleeMethodSym, codeDefault, recommendsCases)) {
                         //System.out.println("   SPECCASE " + cs);
                         if (!doSpecificationCase(methodDecl, calleeMethodSym, parentSym, cs, true)) continue;
                         //if (translatingJML && cs.token == exceptionalBehaviorClause) continue;
@@ -13960,7 +14064,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						//System.out.println("PARAMACTUALS-A " + mpsym + " " + paramActuals);
                         currentEnv.arithmeticMode = calleeEnv.arithmeticMode = Arithmetic.Math.instance(context).defaultArithmeticMode(mpsym, true);
 
-						for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault)) {
+						for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault, recommendsCases)) {
 						    if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) continue;
 							//if (!utils.jmlvisible(mpsym, classDecl.sym, mpsym.owner, cs.modifiers.flags, methodDecl.mods.flags)) continue;
 							//if (translatingJML && cs.token == exceptionalBehaviorClause) continue;
@@ -14285,7 +14389,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					boolean isPure = isPure(mpsym);
 					// FIXME - we should set condition
 					calleeEnv.arithmeticMode = Arithmetic.Math.instance(context).defaultArithmeticMode(mpsym, true);
-					for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault)) {
+					for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault, recommendsCases)) {
 						if (print)
 							Utils.debugOut().println("APPLYHELPER-V2 " + mpsym + " " + cs);
 						if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) continue;
@@ -14593,7 +14697,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					// FIXME - we should set condition
 					// Be sure to do assignable (havoc) clauses, then invariants, and then
 					// postcondition clauses
-					for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault)) {
+					for (JmlSpecificationCase cs : callerCases(calleeSpecs, mpsym, calleeMethodSym, codeDefault, recommendsCases)) {
 						if (print) Utils.debugOut().println("APPLYHELPER-X3");
                         if (!doSpecificationCase(methodDecl, calleeMethodSym, mpsym, cs, true)) continue; 
 //						if (!utils.jmlvisible(mpsym, classDecl.sym, mpsym.owner, cs.modifiers.flags,
@@ -14982,6 +15086,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             nestedCallSource = savedNestedCallSource;
 			applyNesting--;
 			this.calleePreconditions = savedPreexpressions;
+			this.calleeRecommendsCases = savedRecommendsCases;
             this.calleeWriteFrames = savedCalleeWriteFrames;
             currentOldLabel = savedCurrentOldLabel;
             currentPreLabel = savedCurrentPreLabel;
@@ -16992,7 +17097,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					JCExpression savedElse = elseExpression; // restored below: this may run while requires clauses are translated (#896)
 					elseExpression = treeutils.falseLit;
 					try {
-						for (JmlSpecificationCase specCase : denestedSpecs.cases) {
+						// An exception allowed by a recommends clause leaves the state unchanged, as an exceptional_behavior case does (#1431)
+						var specCases = !comparingToCallee ? denestedSpecs.cases
+								: callerCases(denestedSpecs, parentMethodSym, methodSym, null, calleeRecommendsCases);
+						for (JmlSpecificationCase specCase : specCases) {
+							// The precondition of a case for an ignored exception is assumed to be false; the case has no frame
+							if (comparingToCallee && calleeRecommendsCases != null && calleeRecommendsCases.ignored.contains(specCase)) continue;
 
 							// The frame of a case applies whether or not the case may throw: not doSpecificationCase, which, while
 							// a specification is translated, keeps only the cases promising normal termination (#1380)
@@ -19603,37 +19713,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				cond = conditionedAssertion(p, cond);
 				addAssert(p, jmlLabel, cond, args);
 			} else {
-				long line = JCDiagnostic.Factory.instance(context).error(null, log.currentSource(), p, "jml.message")
-						.getLineNumber();
-				boolean allow = findExplicitLineAnnotation(classDecl.lineAnnotations,
-						LineAnnotationClauses.allowClauseKind, line, exception);
-				boolean forbid = findExplicitLineAnnotation(classDecl.lineAnnotations,
-						LineAnnotationClauses.forbidClauseKind, line, exception);
-				boolean ignore = findExplicitLineAnnotation(classDecl.lineAnnotations,
-						LineAnnotationClauses.ignoreClauseKind, line, exception);
-				boolean useException = false;
-				if (allow && forbid || allow && ignore || forbid && ignore) {
-					utils.warning(p, "jml.message",
-							"It is not permitted to have more than one of allow, forbid, ignore for one line");
-				}
-				if (allow) {
-					useException = true;
-				} else if (forbid) {
-					useException = false;
-				}
-				if (!allow && !forbid && !ignore) {
-					Type ex = csym.type;
-					for (Type t : activeExceptions) {
-						if (types.isSubtype(ex, t)) {
-							useException = true;
-							break;
-						}
-					}
-				}
-				if (ignore) {
+				var handling = exceptionHandling(p, csym.type);
+				if (handling == ExceptionHandling.IGNORE) {
 					if (!rac)
 						addAssume(p, javaLabel, cond);
-				} else if (useException) {
+				} else if (handling == ExceptionHandling.ALLOW) {
 					if (!rac)
 						conditionalException(p, cond, csym); // For rac, Java throws the exception
 				} else {
@@ -19643,27 +19727,47 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 	}
 
-	public boolean findExplicitLineAnnotation(java.util.List<ExceptionLineAnnotation> list, IJmlClauseKind kind,
-			long line, String exType) {
-		if (list == null)
-			return false;
-		for (ExceptionLineAnnotation a : list) {
-			if (a.line == line && a.clauseKind() == kind) {
-				for (JCExpression e : a.exprs()) {
-					if (e.type != null) {
-						if (e.type.toString().equals(exType))
-							return true; // FIXME - should compare by subtyping
-						if (e.type == syms.runtimeExceptionType)
-							return true; // FIXME - only true if exType is a subtype
-					} else {
-						// Backstop for bad exceptions
-						if (e.toString().equals(exType))
-							return true;
-					}
+	/** What the Java code being translated does with an exception that an operation or call may throw: ALLOW follows the
+	 *  exceptional path, FORBID requires that it is not thrown, IGNORE assumes that it is not thrown */
+	protected enum ExceptionHandling { ALLOW, FORBID, IGNORE }
+
+	/** The handling of an exception of type exType thrown at p, in the current source file: as given by the line annotations;
+	 *  otherwise allowed if it is caught or is in an explicit signals_only clause of the method, else forbidden */
+	protected ExceptionHandling exceptionHandling(DiagnosticPosition p, Type exType) {
+		ExceptionHandling handling = explicitLineAnnotation(p, exType);
+		if (handling != null) return handling;
+		for (Type t : activeExceptions) {
+			if (types.isSubtype(exType, t)) return ExceptionHandling.ALLOW;
+		}
+		return ExceptionHandling.FORBID;
+	}
+
+	/** The handling of exType stated by the line annotations on the line of p in the current class, or null if there is none.
+	 *  Of the annotations that name exType or a superclass of it, those naming the most specific class apply. If these differ,
+	 *  a warning is given and forbid takes precedence over allow, and allow over ignore, so that no error is hidden. */
+	private ExceptionHandling explicitLineAnnotation(DiagnosticPosition p, Type exType) {
+		if (classDecl.lineAnnotations == null) return null;
+		long line = JCDiagnostic.Factory.instance(context).error(null, log.currentSource(), p, "jml.message")
+				.getLineNumber();
+		Type best = null;
+		var kinds = new java.util.HashSet<IJmlClauseKind>(); // the kinds of the annotations that name best
+		for (ExceptionLineAnnotation a : classDecl.lineAnnotations) {
+			if (a.line != line) continue;
+			for (JCExpression e : a.exprs()) {
+				if (e.type == null || e.type.isErroneous() || !types.isSubtype(exType, e.type)) continue;
+				// The superclasses of exType are totally ordered, so any two matching types are comparable
+				if (best == null || !types.isSubtype(best, e.type)) {
+					best = e.type;
+					kinds.clear();
 				}
+				if (types.isSameType(best, e.type)) kinds.add(a.clauseKind());
 			}
 		}
-		return false;
+		if (best == null) return null;
+		if (kinds.size() > 1) utils.warning(p, "jml.conflicting.line.annotations");
+		if (kinds.contains(LineAnnotationClauses.forbidClauseKind)) return ExceptionHandling.FORBID;
+		if (kinds.contains(LineAnnotationClauses.allowClauseKind)) return ExceptionHandling.ALLOW;
+		return ExceptionHandling.IGNORE;
 	}
 
 	public void conditionalException(DiagnosticPosition p, JCExpression cond, ClassSymbol csym) {
@@ -25941,7 +26045,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		        var blcheck = pushBlock();
 		        addStat(comment("Print statement: " + that));
 		        ListBuffer<JCExpression> exprs = new ListBuffer<>();
-		        for (var e: that.expressions) exprs.add(convertJML(e));
+		        try {
+		            for (var e: that.expressions) exprs.add(convertJML(e));
+		        } catch (NoModelMethod e) {
+		            popBlock(that, blcheck); // Skip the statement; a warning has been given (#1098)
+		            return;
+		        }
                 JCFieldAccess m = findUtilsMethod(that, "println");
                 JCExpression dim = treeutils.makeIntLiteral(that, that.expressions.length());
                 var eltype = treeutils.makeType(that, syms.objectType);
@@ -26092,6 +26201,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				error(that, "Unknown token type in JmlAssertionAdder.visitJmlStatementExpr: " + that.keyword);
 
 			}
+		} catch (NoModelMethod e) {
+			// Skip the statement; a warning has been given (#1098)
 		} catch (JmlNotImplementedException e) {
 			notImplemented(that.clauseType.keyword() + " statement containing ", e);
 		} catch (Exception e) {
@@ -26750,6 +26861,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         addAssert(j, Label.ABRUPT_POSTCONDITION, pred, cl != null ? cl : rx.spec, cl != null ? cl.source() : log.currentSourceFile());
     }
 
+    /** Runs 'check', which translates a clause and adds its check, unless the clause reads a model field without
+     * a representation: RAC then skips the clause, a warning having been given (#1098) */
+    protected void unlessNoModel(Runnable check) {
+        try {
+            check.run();
+        } catch (NoModelMethod e) {
+            // skip
+        }
+    }
+
     /** RAC of refining statement 'that' (#1279), using only its first spec case:
      * <pre>
      *   assert requires;
@@ -26774,7 +26895,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         for (JCVariableDecl decl : that.decls) addStat(decl);
         if (cs != null) {
             for (JmlMethodClause clause : cs.clauses) {
-                if (clause.clauseKind == requiresClauseKind) addAssert(clause, Label.PRECONDITION, convertJML(((JmlMethodClauseExpr)clause).expression));
+                if (clause.clauseKind == requiresClauseKind) unlessNoModel(() ->
+                    addAssert(clause, Label.PRECONDITION, convertJML(((JmlMethodClauseExpr)clause).expression)));
             }
         }
         JCVariableDecl exitDecl = treeutils.makeVarDef(syms.intType, names.fromString("_JML__refiningExit_" + that.pos),
@@ -26801,7 +26923,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     addAssert(p, Label.POSTCONDITION, treeutils.falseLit, cs, cs.source());
                 }
                 for (JmlMethodClause clause : cs.clauses) {
-                    if (clause.clauseKind == MethodExprClauseExtensions.ensuresClauseKind) addAssert(clause, Label.POSTCONDITION, convertJML(((JmlMethodClauseExpr)clause).expression));
+                    if (clause.clauseKind == MethodExprClauseExtensions.ensuresClauseKind) unlessNoModel(() ->
+                        addAssert(clause, Label.POSTCONDITION, convertJML(((JmlMethodClauseExpr)clause).expression)));
                 }
             }
             JCBreak br = M.at(that).Break(out.label);
@@ -26820,7 +26943,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 ListBuffer<JCStatement> check2 = pushBlock();
                 JCBlock b;
                 try {
-                    assertRefiningExit(rx, j);
+                    unlessNoModel(() -> assertRefiningExit(rx, j));
                     if (jump instanceof JCReturn r) {
                         finishReturn(r, r.expr == null || resultSym == null ? null : treeutils.makeIdent(r.pos, resultSym));
                     } else if (jump instanceof JCBreak k) {
@@ -26861,8 +26984,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 } else {
                     // as in the summary, only an exception of the clause's type may leave the block
                     if (cl.vardef != null) addAssert(that, Label.SIGNALS, treeutils.makeInstanceOf(that.pos, copy(exceptionId), cl.vardef.type), cl, cl.source());
-                    withSignalsVar(cl, copy(exceptionId), () ->
-                        addAssert(that, Label.SIGNALS, convertJML(cl.expression), cl, cl.source()));
+                    withSignalsVar(cl, copy(exceptionId), () -> unlessNoModel(() ->
+                        addAssert(that, Label.SIGNALS, convertJML(cl.expression), cl, cl.source())));
                 }
             } finally {
                 JCBlock b = popBlock(that, check2);

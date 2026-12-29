@@ -211,15 +211,12 @@ test/recommendsE/Test.java:125: verify: Precondition conjunct is false: o != nul
                        ^
 Completed proof of Test.wrongSpec(Object) with prover !!!! - with warnings
 Starting proof of Test.wrongRecursion(int) with prover !!!!
-test/recommendsE/Test.java:136: verify: The prover cannot establish an assertion (Precondition: test/recommendsE/Test.java:136:) in method wrongRecursion
+test/recommendsE/Test.java:136: verify: The prover cannot establish an assertion (ExceptionalPostcondition: test/recommendsE/Test.java:133:) in method wrongRecursion
     public static void wrongRecursion(int i) { if (i < 0) throw new IllegalArgumentException(); wrongRecursion(i - 1); }
                                                                                                               ^
-test/recommendsE/Test.java:136: verify: Associated declaration: test/recommendsE/Test.java:136:
-    public static void wrongRecursion(int i) { if (i < 0) throw new IllegalArgumentException(); wrongRecursion(i - 1); }
-                       ^
-test/recommendsE/Test.java:134: verify: Precondition conjunct is false: i >= 0
-    //@   recommends i >= 0 else IllegalArgumentException;
-                       ^
+test/recommendsE/Test.java:133: verify: Associated declaration: test/recommendsE/Test.java:136:
+    //@ public normal_behavior
+               ^
 Completed proof of Test.wrongRecursion(int) with prover !!!! - with warnings
 Starting proof of Test.wrong_callLight() with prover !!!!
 test/recommendsE/Test.java:139: verify: The prover cannot establish an assertion (Precondition: test/recommendsE/Test.java:8:) in method wrong_callLight
@@ -295,4 +292,4 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Test.okCalls(@NonNull Object) with prover !!!! - no warnings
 Completed proving methods in Test
-61 verification failures
+60 verification failures

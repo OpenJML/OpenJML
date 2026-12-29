@@ -1,0 +1,53 @@
+OUT:
+test/gitbug1098/A.java:9: verify: JML postcondition is false
+    public void ensures_() { }
+                ^
+test/gitbug1098/A.java:8: verify: Associated declaration: test/gitbug1098/A.java:9:
+    //@ ensures n == 1; // false
+        ^
+test/gitbug1098/A.java:50: verify: JML postcondition is false
+        a.ensures_();
+                  ^
+test/gitbug1098/A.java:8: verify: Associated declaration: test/gitbug1098/A.java:50:
+    //@ ensures n == 1; // false
+        ^
+lambda
+test/gitbug1098/A.java:24: verify: JML assertion is false
+        //@ check n == 2; // false
+            ^
+test/gitbug1098/A.java:30: verify: JML precondition is false
+        //@   requires n == 3; // false
+              ^
+refined
+test/gitbug1098/A.java:32: verify: JML postcondition is false
+        //@   ensures n == 4; // false
+              ^
+7
+threw
+test/gitbug1098/A.java:68: verify: JML initially clause is false at exit from constructor
+class B implements I {
+^
+test/gitbug1098/A.java:74: verify: Associated declaration: test/gitbug1098/A.java:68:
+    //@ public initially k == 1; // false
+               ^
+test/gitbug1098/A.java:56: verify: JML initially clause is false at exit from constructor
+        new B().m();
+        ^
+test/gitbug1098/A.java:74: verify: Associated declaration: test/gitbug1098/A.java:56:
+    //@ public initially k == 1; // false
+               ^
+test/gitbug1098/A.java:77: verify: JML invariant is false on leaving method B.m()
+    public void m() { k = 5; }
+                ^
+test/gitbug1098/A.java:71: verify: Associated declaration: test/gitbug1098/A.java:77:
+    //@ public invariant k == 0; // false after m()
+               ^
+test/gitbug1098/A.java:56: verify: JML assumed invariant is false on leaving method B.m(), returning to A.main(java.lang.String...)
+        new B().m();
+                 ^
+test/gitbug1098/A.java:71: verify: Associated declaration: test/gitbug1098/A.java:56:
+    //@ public invariant k == 0; // false after m()
+               ^
+END
+
+ERR:
