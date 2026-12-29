@@ -1,0 +1,22 @@
+Proving methods in java.util.concurrent.CountDownLatch
+Proving methods in java.util.concurrent.CountDownLatch.Sync
+Starting proof of java.util.concurrent.CountDownLatch.Sync.Sync(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.concurrent.CountDownLatch.Sync.Sync(int) with prover !!!! - no warnings
+Starting proof of java.util.concurrent.CountDownLatch.Sync.getCount() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.concurrent.CountDownLatch.Sync.getCount() with prover !!!! - no warnings
+Starting proof of java.util.concurrent.CountDownLatch.Sync.tryAcquireShared(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.concurrent.CountDownLatch.Sync.tryAcquireShared(int) with prover !!!! - no warnings
+Completed proving methods in java.util.concurrent.CountDownLatch.Sync
+Starting proof of java.util.concurrent.CountDownLatch.CountDownLatch(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.concurrent.CountDownLatch.CountDownLatch(int) with prover !!!! - no warnings
+Starting proof of java.util.concurrent.CountDownLatch.getCount() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.concurrent.CountDownLatch.getCount() with prover !!!! - no warnings
+Starting proof of java.util.concurrent.CountDownLatch.toString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.concurrent.CountDownLatch.toString() with prover !!!! - no warnings
+Completed proving methods in java.util.concurrent.CountDownLatch

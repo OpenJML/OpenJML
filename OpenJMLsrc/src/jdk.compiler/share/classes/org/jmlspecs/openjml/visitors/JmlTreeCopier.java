@@ -600,6 +600,7 @@ public class JmlTreeCopier extends TreeCopier<Void> implements JmlTreeVisitor<JC
         copy.pos = that.pos;
         copy.alsoPos = that.alsoPos;
         copy.callee_only = that.callee_only;
+        copy.recommends = copy(that.recommends,p);
         copy.block = copy(that.block,p);
         copy.sourcefile = that.sourcefile;
         copy.type = that.type;
@@ -715,11 +716,9 @@ public class JmlTreeCopier extends TreeCopier<Void> implements JmlTreeVisitor<JC
 
     @Override
     public JCTree visitJmlStoreRefKeyword(JmlStoreRefKeyword that, Void p) {
-//        JmlStoreRefKeyword copy = M.at(that.pos).JmlStoreRefKeyword(
-//                that.kind);
-//        copy.type = that.type;
-//        return copy;
-    	return null;
+        JmlStoreRefKeyword copy = M.at(that.pos).JmlStoreRefKeyword(that.kind);
+        copy.type = that.type;
+        return copy;
     }
 
     @Override

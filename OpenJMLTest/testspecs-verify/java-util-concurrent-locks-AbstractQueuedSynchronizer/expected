@@ -1,0 +1,21 @@
+Proving methods in java.util.concurrent.locks.AbstractQueuedSynchronizer
+Starting proof of java.util.concurrent.locks.AbstractQueuedSynchronizer.AbstractQueuedSynchronizer() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.concurrent.locks.AbstractQueuedSynchronizer.AbstractQueuedSynchronizer() with prover !!!! - no warnings
+Proving methods in java.util.concurrent.locks.AbstractQueuedSynchronizer.Node
+Completed proving methods in java.util.concurrent.locks.AbstractQueuedSynchronizer.Node
+Proving methods in java.util.concurrent.locks.AbstractQueuedSynchronizer.ExclusiveNode
+Completed proving methods in java.util.concurrent.locks.AbstractQueuedSynchronizer.ExclusiveNode
+Proving methods in java.util.concurrent.locks.AbstractQueuedSynchronizer.SharedNode
+Completed proving methods in java.util.concurrent.locks.AbstractQueuedSynchronizer.SharedNode
+Proving methods in java.util.concurrent.locks.AbstractQueuedSynchronizer.ConditionNode
+Completed proving methods in java.util.concurrent.locks.AbstractQueuedSynchronizer.ConditionNode
+Starting proof of java.util.concurrent.locks.AbstractQueuedSynchronizer.getState() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.concurrent.locks.AbstractQueuedSynchronizer.getState() with prover !!!! - no warnings
+Starting proof of java.util.concurrent.locks.AbstractQueuedSynchronizer.setState(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.concurrent.locks.AbstractQueuedSynchronizer.setState(int) with prover !!!! - no warnings
+Proving methods in java.util.concurrent.locks.AbstractQueuedSynchronizer.ConditionObject
+Completed proving methods in java.util.concurrent.locks.AbstractQueuedSynchronizer.ConditionObject
+Completed proving methods in java.util.concurrent.locks.AbstractQueuedSynchronizer

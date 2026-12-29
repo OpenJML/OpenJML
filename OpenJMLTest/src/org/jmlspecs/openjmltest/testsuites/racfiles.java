@@ -583,6 +583,18 @@ public class racfiles extends RacBase {
         helpCompileRun("L");
     }
 
+    // As gitbug1431, at runtime
+    @Test
+    public void gitbug1431_rac() {
+        helpCompileRun("Test");
+    }
+
+    // As gitbug1431_lines, at runtime
+    @Test
+    public void gitbug1431_lines_rac() {
+        helpCompileRun("Test");
+    }
+
     @Test
     public void recommendsRac() {
         // As recommendsE, at runtime
@@ -1011,5 +1023,29 @@ public class racfiles extends RacBase {
     @Test
     public void racOldFalsePrecondition() {
         helpRac("test/racOldFalsePrecondition/TestJava.java", "test/racOldFalsePrecondition", "TestJava");
+    }
+
+    // Library specs' preconditions allow calls that are legal in Java (#1360)
+    @Test
+    public void gitbug1360_rac() {
+        helpRac("test/gitbug1360_rac/A.java", "test/gitbug1360_rac", "A");
+    }
+
+    // RAC skips statements and clauses that read a model field without a representation, with no compiler abort (#1098)
+    @Test
+    public void gitbug1098() {
+        helpRac("test/gitbug1098/A.java", "test/gitbug1098", "A");
+    }
+
+    // Stream programs compile and run with no warnings: specs that use model fields are not for RAC
+    @Test
+    public void racStreamSpecs() {
+        helpRac("test/racStreamSpecs/A.java", "test/racStreamSpecs", "A");
+    }
+
+    // A call of a method whose assignable or accessible clause computes with a.length or a qualified field (#1437)
+    @Test
+    public void gitbug1437() {
+        helpRac("test/gitbug1437/Test.java", "test/gitbug1437", "Test");
     }
 }

@@ -1,0 +1,19 @@
+Proving methods in TestAbstractOwnableSynchronizer
+Proving methods in TestAbstractOwnableSynchronizer.Sync
+Starting proof of TestAbstractOwnableSynchronizer.Sync.Sync() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractOwnableSynchronizer.Sync.Sync() with prover !!!! - no warnings
+Starting proof of TestAbstractOwnableSynchronizer.Sync.initial() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractOwnableSynchronizer.Sync.initial() with prover !!!! - no warnings
+Starting proof of TestAbstractOwnableSynchronizer.Sync.set(Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractOwnableSynchronizer.Sync.set(Thread) with prover !!!! - no warnings
+Starting proof of TestAbstractOwnableSynchronizer.Sync.wrong_set(Thread) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-locks-AbstractOwnableSynchronizer/TestAbstractOwnableSynchronizer.java:29: verify: The prover cannot establish an assertion (Assert) in method wrong_set
+            //@ check u == null;
+                ^
+Completed proof of TestAbstractOwnableSynchronizer.Sync.wrong_set(Thread) with prover !!!! - with warnings
+Completed proving methods in TestAbstractOwnableSynchronizer.Sync
+Completed proving methods in TestAbstractOwnableSynchronizer
+1 verification failure

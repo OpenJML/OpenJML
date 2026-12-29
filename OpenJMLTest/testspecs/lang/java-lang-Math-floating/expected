@@ -1,0 +1,73 @@
+Proving methods in TestMathFloating
+Starting proof of TestMathFloating.absValues() with prover !!!!
+Completed proof of TestMathFloating.absValues() with prover !!!! - no warnings
+Starting proof of TestMathFloating.absZeroSign() with prover !!!!
+Completed proof of TestMathFloating.absZeroSign() with prover !!!! - no warnings
+Starting proof of TestMathFloating.maxMinValues() with prover !!!!
+Completed proof of TestMathFloating.maxMinValues() with prover !!!! - no warnings
+Starting proof of TestMathFloating.signumValues() with prover !!!!
+Completed proof of TestMathFloating.signumValues() with prover !!!! - no warnings
+Starting proof of TestMathFloating.floorValues() with prover !!!!
+Completed proof of TestMathFloating.floorValues() with prover !!!! - no warnings
+Starting proof of TestMathFloating.ceilValues() with prover !!!!
+Completed proof of TestMathFloating.ceilValues() with prover !!!! - no warnings
+Starting proof of TestMathFloating.rintValues() with prover !!!!
+Completed proof of TestMathFloating.rintValues() with prover !!!! - no warnings
+Starting proof of TestMathFloating.sqrtValues() with prover !!!!
+Completed proof of TestMathFloating.sqrtValues() with prover !!!! - no warnings
+Starting proof of TestMathFloating.trigValues() with prover !!!!
+Completed proof of TestMathFloating.trigValues() with prover !!!! - no warnings
+Starting proof of TestMathFloating.expLogValues() with prover !!!!
+Completed proof of TestMathFloating.expLogValues() with prover !!!! - no warnings
+Starting proof of TestMathFloating.absDouble(double) with prover !!!!
+Completed proof of TestMathFloating.absDouble(double) with prover !!!! - no warnings
+Starting proof of TestMathFloating.signumDouble(double) with prover !!!!
+Completed proof of TestMathFloating.signumDouble(double) with prover !!!! - no warnings
+Starting proof of TestMathFloating.maxMinDouble(double,double) with prover !!!!
+Completed proof of TestMathFloating.maxMinDouble(double,double) with prover !!!! - no warnings
+Starting proof of TestMathFloating.absFloat(float) with prover !!!!
+Completed proof of TestMathFloating.absFloat(float) with prover !!!! - no warnings
+Starting proof of TestMathFloating.signumFloat(float) with prover !!!!
+Completed proof of TestMathFloating.signumFloat(float) with prover !!!! - no warnings
+Starting proof of TestMathFloating.maxMinFloat(float,float) with prover !!!!
+Completed proof of TestMathFloating.maxMinFloat(float,float) with prover !!!! - no warnings
+Starting proof of TestMathFloating.floorBound(double) with prover !!!!
+Completed proof of TestMathFloating.floorBound(double) with prover !!!! - no warnings
+Starting proof of TestMathFloating.ceilBound(double) with prover !!!!
+Completed proof of TestMathFloating.ceilBound(double) with prover !!!! - no warnings
+Starting proof of TestMathFloating.sinCosRange(double) with prover !!!!
+Completed proof of TestMathFloating.sinCosRange(double) with prover !!!! - no warnings
+Starting proof of TestMathFloating.nanArgument(double) with prover !!!!
+Completed proof of TestMathFloating.nanArgument(double) with prover !!!! - no warnings
+Starting proof of TestMathFloating.wrong_absNaN(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-floating/TestMathFloating.java:193: verify: The prover cannot establish an assertion (Assert) in method wrong_absNaN
+        //@ check Math.abs(a) >= 0;
+            ^
+Completed proof of TestMathFloating.wrong_absNaN(double) with prover !!!! - with warnings
+Starting proof of TestMathFloating.wrong_absFloat(float) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-floating/TestMathFloating.java:198: verify: The prover cannot establish an assertion (Assert) in method wrong_absFloat
+        //@ check Math.abs(a) == a;
+            ^
+Completed proof of TestMathFloating.wrong_absFloat(float) with prover !!!! - with warnings
+Starting proof of TestMathFloating.wrong_maxNaN(double,double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-floating/TestMathFloating.java:204: verify: The prover cannot establish an assertion (Assert) in method wrong_maxNaN
+        //@ check Math.max(a, b) >= a;
+            ^
+Completed proof of TestMathFloating.wrong_maxNaN(double,double) with prover !!!! - with warnings
+Starting proof of TestMathFloating.wrong_signumZero(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-floating/TestMathFloating.java:209: verify: The prover cannot establish an assertion (Assert) in method wrong_signumZero
+        //@ check Math.signum(a) != 0;
+            ^
+Completed proof of TestMathFloating.wrong_signumZero(double) with prover !!!! - with warnings
+Starting proof of TestMathFloating.wrong_floorStrict(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-floating/TestMathFloating.java:215: verify: The prover cannot establish an assertion (Assert) in method wrong_floorStrict
+        //@ check Math.floor(a) < a;
+            ^
+Completed proof of TestMathFloating.wrong_floorStrict(double) with prover !!!! - with warnings
+Starting proof of TestMathFloating.wrong_sinRange(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-floating/TestMathFloating.java:220: verify: The prover cannot establish an assertion (Assert) in method wrong_sinRange
+        //@ check Math.sin(a) >= 0;
+            ^
+Completed proof of TestMathFloating.wrong_sinRange(double) with prover !!!! - with warnings
+Completed proving methods in TestMathFloating
+6 verification failures

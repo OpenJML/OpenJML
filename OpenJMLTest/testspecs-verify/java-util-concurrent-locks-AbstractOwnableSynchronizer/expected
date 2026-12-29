@@ -1,0 +1,11 @@
+Proving methods in java.util.concurrent.locks.AbstractOwnableSynchronizer
+Starting proof of java.util.concurrent.locks.AbstractOwnableSynchronizer.AbstractOwnableSynchronizer() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.concurrent.locks.AbstractOwnableSynchronizer.AbstractOwnableSynchronizer() with prover !!!! - no warnings
+Starting proof of java.util.concurrent.locks.AbstractOwnableSynchronizer.setExclusiveOwnerThread(@Nullable Thread) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.concurrent.locks.AbstractOwnableSynchronizer.setExclusiveOwnerThread(@Nullable Thread) with prover !!!! - no warnings
+Starting proof of java.util.concurrent.locks.AbstractOwnableSynchronizer.getExclusiveOwnerThread() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.util.concurrent.locks.AbstractOwnableSynchronizer.getExclusiveOwnerThread() with prover !!!! - no warnings
+Completed proving methods in java.util.concurrent.locks.AbstractOwnableSynchronizer

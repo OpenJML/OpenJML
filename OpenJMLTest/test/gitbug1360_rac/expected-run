@@ -1,0 +1,13 @@
+OUT:
+0 0
+2 3
+2.0 NaN
+-2.0 true true
+null null null
+0 0
+[a, b]
+[a, b, c] 1 0
+0 0
+{a=b}
+
+ERR:

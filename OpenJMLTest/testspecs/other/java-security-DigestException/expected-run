@@ -1,0 +1,64 @@
+OUT:
+testspecs/other/java-security-DigestException/TestDigestException.java:100: verify: JML assertion is false
+        //@ check msg0 != null;
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:105: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:113: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:119: verify: JML assertion is false
+        //@ check !(msg0.equals("m"));
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:124: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:132: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:142: verify: JML assertion is false
+        //@ check msg1 != null;
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:151: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:158: verify: JML assertion is false
+        //@ check !(msg0.equals("m"));
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:164: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:173: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:184: verify: JML assertion is false
+        //@ check msg1 != null;
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:194: verify: JML assertion is false
+        //@ check e1.getCause() != c;
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:205: verify: JML assertion is false
+        //@ check !(msg2.equals("m"));
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:215: verify: JML assertion is false
+        //@ check e2.getCause() != null;
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:222: verify: JML assertion is false
+        //@ check msg0 == null;
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:228: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:237: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:248: verify: JML assertion is false
+        //@ check msg1 != null;
+            ^
+testspecs/other/java-security-DigestException/TestDigestException.java:258: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+DONE
+
+ERR:
