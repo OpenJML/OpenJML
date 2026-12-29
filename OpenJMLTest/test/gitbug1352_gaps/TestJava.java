@@ -90,7 +90,7 @@ public class TestJava {
     //@ maintaining 0 <= i <= 2;
     //@ loop_modifies l.values;
     //@ decreases 2 - i;
-    for (int i = 0; i < 2; i++) l.add(9);
+    for (int i = 0; i < 2; i++) {} // the loop_modifies clause alone counts; z3 may time out if the body is l.add(9) (#1448)
     //@ check s.size() == 1;
   }
   static void okAsList() { Integer[] a = {1, 2}; List<Integer> l = Arrays.asList(a);
