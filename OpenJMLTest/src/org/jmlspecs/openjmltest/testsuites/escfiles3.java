@@ -460,6 +460,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A model method that calls methods whose specs allow a RuntimeException is reported (#1390)
+    @Test
+    public void gitbug942_throws() {
+        helpEscSimple();
+    }
+
     @Test
     public void prelabel() {
         helpEscSimple();
