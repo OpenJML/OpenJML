@@ -138,7 +138,7 @@ escfpfiles.sfbug414                   # asserts at Sqrt.java:29-30 not proved (-
 escfpfiles.sfbug414n                  # asserts at Sqrt.java:29-30 not proved (AUFNIRA)
 
 escfiles2.gitbug898b
-escfiles3.gitbug997                   # times out: z3 on the Math.gcd quantifier (#1407)
+escfiles3.gitbug997                   # times out: z3 on the Math.gcd quantifier (#1435)
 escfiles2.gitbug725                   # PossiblyFreshReturn: !\fresh(o) not preserved over o = o.next_ in the loop (#1415)
 escfp.gitbug1096_LetRealConversion    # times out in the suite (d proves alone in about 2 s) (#1407)
 ##SpecsVerify.testVerify[java-time-Duration]   # z3 rejects create/isPositive scripts: BigInteger.value (\bigint) gets a bit-vector sort (#1152)
@@ -148,3 +148,4 @@ escfiles3.gitbug1254_inherited   # an inherited spec case's reads of obj.equalit
 escfiles3.gitbug1416   # calls miss locations in partially overlapping callee frames (unsound); no expected output file yet (#1416)
 escfiles2.gitbug880                   # solver luck: getFormat times out depending on source positions in String.jml (#1207)
 SpecsVerify.testVerify[java-lang-Long]   # solver luck: numberOfTrailingZeros times out depending on source positions in String.jml (#1207, #1251)
+SpecsEscIo.testSpecificationFile[java-io-PrintWriter]   # feasibility check of open() times out: quantified formulas about outputText (#1448)

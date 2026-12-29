@@ -1244,6 +1244,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Existing subLists, longer chains of views, Arrays.asList and its array, and a new object linked to an old array (#1352)
+    @Test
+    public void gitbug1352_gaps() {
+        helpEscSimple();
+    }
+
     // Library specs of Arrays.sort, binarySearch, fill and copyOfRange agree with Java (#1350)
     @Test
     public void gitbug1350() {
@@ -1349,6 +1355,12 @@ public class escfiles3 extends EscBaseFiles {
     // Two calls of library methods with default specs (assignable \everything) each give fields new values
     @Test
     public void defaultSpecsHavoc() {
+        helpEscSimple();
+    }
+
+    // Cipher.update may return null if there is no output (#1436)
+    @Test
+    public void gitbug1436() {
         helpEscSimple();
     }
 }

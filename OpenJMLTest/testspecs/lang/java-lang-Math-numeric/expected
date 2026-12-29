@@ -1,0 +1,116 @@
+Proving methods in TestMathNumeric
+Starting proof of TestMathNumeric.sin(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestMathNumeric.sin(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.cos(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathNumeric.cos(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.tan(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestMathNumeric.tan(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.asin(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestMathNumeric.asin(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.acos(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathNumeric.acos(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.atan(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestMathNumeric.atan(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.toRadians(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathNumeric.toRadians(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.toDegrees(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathNumeric.toDegrees(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.exp(double) with prover !!!!
+Completed proof of TestMathNumeric.exp(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.log(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathNumeric.log(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.log10(double) with prover !!!!
+Completed proof of TestMathNumeric.log10(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.log1p(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathNumeric.log1p(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.expm1(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathNumeric.expm1(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.sinh(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathNumeric.sinh(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.cosh(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathNumeric.cosh(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.tanh(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestMathNumeric.tanh(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.cbrt(double) with prover !!!!
+Completed proof of TestMathNumeric.cbrt(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.hypot(double,double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestMathNumeric.hypot(double,double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.atan2(double,double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestMathNumeric.atan2(double,double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.powPositiveBase(double,double) with prover !!!!
+Completed proof of TestMathNumeric.powPositiveBase(double,double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.powSquare(double) with prover !!!!
+Completed proof of TestMathNumeric.powSquare(double) with prover !!!! - no warnings
+Starting proof of TestMathNumeric.wrong_exp(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-numeric/TestMathNumeric.java:248: verify: The prover cannot establish an assertion (Assert) in method wrong_exp
+        //@ check Math.exp(a) > 0;
+            ^
+Completed proof of TestMathNumeric.wrong_exp(double) with prover !!!! - with warnings
+Starting proof of TestMathNumeric.wrong_cosh(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-numeric/TestMathNumeric.java:254: verify: The prover cannot establish an assertion (Assert) in method wrong_cosh
+        //@ check Double.isFinite(Math.cosh(a));
+            ^
+Completed proof of TestMathNumeric.wrong_cosh(double) with prover !!!! - with warnings
+Starting proof of TestMathNumeric.wrong_log(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-numeric/TestMathNumeric.java:260: verify: The prover cannot establish an assertion (Assert) in method wrong_log
+        //@ check Math.log(a) >= 0;
+            ^
+Completed proof of TestMathNumeric.wrong_log(double) with prover !!!! - with warnings
+Starting proof of TestMathNumeric.wrong_hypot(double,double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-numeric/TestMathNumeric.java:266: verify: The prover cannot establish an assertion (Assert) in method wrong_hypot
+        //@ check Double.isFinite(Math.hypot(x, y));
+            ^
+Completed proof of TestMathNumeric.wrong_hypot(double,double) with prover !!!! - with warnings
+Starting proof of TestMathNumeric.wrong_atan2(double,double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-numeric/TestMathNumeric.java:271: verify: The prover cannot establish an assertion (Assert) in method wrong_atan2
+        //@ check Math.atan2(y, x) >= 0;
+            ^
+Completed proof of TestMathNumeric.wrong_atan2(double,double) with prover !!!! - with warnings
+Starting proof of TestMathNumeric.wrong_powCube(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-numeric/TestMathNumeric.java:277: verify: The prover cannot establish an assertion (Assert) in method wrong_powCube
+        //@ check Math.pow(x, 3.0) >= 0;
+            ^
+Completed proof of TestMathNumeric.wrong_powCube(double) with prover !!!! - with warnings
+Completed proving methods in TestMathNumeric
+6 verification failures
