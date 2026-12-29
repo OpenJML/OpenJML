@@ -1262,6 +1262,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Library specs with recommends clauses: calls that may violate them are reported (#1431)
+    @Test
+    public void gitbug1431_reports() {
+        helpEscSimple();
+    }
+
     // Library specs with recommends clauses: no warnings for ordinary calls that satisfy them (#1431)
     @Test
     public void gitbug1431_specs() {
