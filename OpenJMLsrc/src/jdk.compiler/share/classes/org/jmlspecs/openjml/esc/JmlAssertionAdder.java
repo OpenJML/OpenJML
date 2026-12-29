@@ -3404,9 +3404,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 
 	/**
-	 * Creates a try statement that wraps the given block and catches any
-	 * Exception; the catch block prints the given message; esc just returns
-	 * the given block
+	 * RAC: puts the evaluation of a specification clause in a try statement (racTrySkippable), which prints the
+	 * given message and the exception and then executes catchStats; esc just returns the given statement
 	 */
 	public JCStatement wrapRuntimeException(DiagnosticPosition pos, JCStatement statement, String message,
 			/* @nullable */ JCBlock catchStats) {
@@ -3417,24 +3416,21 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	public JCStatement wrapRuntimeException(DiagnosticPosition pos, JCStatement statement, String message,
 			/* @nullable */ JCBlock catchStats, java.util.function.Supplier<List<JCStatement>> whenMissing) {
 		if (!rac) return statement;
-		// methodDecl can be null if we are translating class specs or initalizer blocks (check this -- temp method?)
-		// FIXME - why is superSymbol used here?
-		var ownerSym = methodDecl != null ? methodDecl.sym : classDecl.superSymbol;
 		JCBlock block = statement instanceof JCBlock ? (JCBlock) statement
 				: M.at(statement).Block(0L, List.<JCStatement>of(statement));
 		if (isOnlyComment(block))
 			return statement;
-		int p = pos.getPreferredPosition();
-		Name n = names.fromString(Strings.runtimeException); // FIXME - this does not need to be repeated every time
-		JCVariableDecl vd = treeutils.makeVarDef(syms.exceptionType, n, ownerSym, p);
-		JCIdent ex = treeutils.makeIdent(p, vd.sym);
-		JCExpression str = treeutils.makeStringLiteral(p, message);
-		JCStatement st = methodCallUtilsStatement(pos, "reportException", str, ex);
-		JCBlock bl = M.at(pos).Block(0,
-				st != null ? (catchStats != null ? List.<JCStatement>of(st, catchStats) : List.<JCStatement>of(st))
-						: (catchStats != null ? List.<JCStatement>of(catchStats) : List.<JCStatement>nil()));
-		JCCatch catcher = M.at(pos).Catch(vd, bl);
-		return M.at(pos).Try(block, missingModelCatchers(pos, ownerSym, whenMissing).prepend(catcher), null);
+		return racTrySkippable(pos, block, message, ex -> {
+			List<JCStatement> report = List.of(methodCallUtilsStatement(pos, "reportException",
+					treeutils.makeStringLiteral(pos.getPreferredPosition(), message), ex));
+			return catchStats == null ? report : report.append(catchStats);
+		}, whenMissing);
+	}
+
+	/** RAC: a statement evaluating the checks of some of the clauses of methodDecl, as in wrapRuntimeException; null if none */
+	private /* @nullable */ JCStatement racWrapClauses(ListBuffer<JCStatement> stats, String message) {
+		if (stats.isEmpty()) return null;
+		return wrapRuntimeException(methodDecl, M.at(methodDecl.pos).Block(0L, stats.toList()), message, null);
 	}
 
 	/** RAC: translates a JML statement or clause by running body, and puts the resulting statements in a try statement,
@@ -3465,65 +3461,62 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** RAC: the try statement described at racGuarded, for a translated block */
 	protected JCTry racGuard(DiagnosticPosition pos, JCBlock block, boolean stop) {
 		int p = pos.getPreferredPosition();
-		Symbol owner = methodDecl != null ? methodDecl.sym : classDecl.sym;
-		JCVariableDecl ex = treeutils.makeVarDef(syms.exceptionType, names.fromString(Strings.runtimeException), owner, p);
-		JCExpression description = treeutils.makeUtilsMethodCall(p, "exceptionDescription", treeutils.makeIdent(p, ex.sym));
-		ListBuffer<JCStatement> check = pushBlock();
-		if (stop) {
-			JCExpression msg = treeutils.makeUtilsMethodCall(p, "concat",
-					treeutils.makeStringLiteral(p, racMessage(pos, "rac." + Label.UNDEFINED_EXCEPTION)),
-					treeutils.makeUtilsMethodCall(p, "concat", treeutils.makeStringLiteral(p, JmlTree.eol + "    "), description));
-			currentStatements.add(M.at(p).Throw(treeutils.makeUtilsMethodCall(p, "evaluationError", msg,
-					treeutils.makeStringLiteral(p, Label.UNDEFINED_EXCEPTION.info()), treeutils.makeIdent(p, ex.sym))));
-		} else {
-			racFailureDetail = treeutils.makeUtilsMethodCall(p, "concat",
-					treeutils.makeStringLiteral(p, JmlTree.eol + "    "), description);
+		String message = racMessage(pos, "rac." + Label.UNDEFINED_EXCEPTION);
+		if (stop) return racTryNotSkippable(pos, block, message);
+		return racTrySkippable(pos, block, message, ex -> {
+			ListBuffer<JCStatement> check = pushBlock();
+			racFailureDetail = treeutils.makeUtilsMethodCall(p, "exceptionDescription", ex);
 			addAssert(pos, Label.UNDEFINED_EXCEPTION, treeutils.falseLit);
-		}
-		JCCatch catcher = M.at(p).Catch(ex, popBlock(pos, check));
-		List<JCCatch> catchers = stop ? List.of(catcher)
-				: missingModelCatchers(pos, owner, () -> List.<JCStatement>nil()).prepend(catcher);
-		return M.at(p).Try(block, catchers, null);
+			return popBlock(pos, check).stats;
+		}, () -> List.<JCStatement>nil());
 	}
 
-	/** Handlers for a library model method or model or ghost field that a specification uses but that has no executable
-	 * code (RAC): the missing member is reported (once) and then the statements of whenMissing are executed.
-	 */
-	protected List<JCCatch> missingModelCatchers(DiagnosticPosition pos, Symbol ownerSym,
+	/** RAC: a try statement for JML that the program can continue without: assertions, clauses, loop specifications.
+	 *  If evaluating block throws a Throwable, the statements given by report (for the variable holding it) are executed,
+	 *  or those of whenMissing if a library model member has no executable code. Utils.isUndefined decides which, and
+	 *  throws an Error instead if execution must not continue. */
+	protected JCTry racTrySkippable(DiagnosticPosition pos, JCBlock block, String message,
+			java.util.function.Function<JCExpression, List<JCStatement>> report,
 			java.util.function.Supplier<List<JCStatement>> whenMissing) {
 		int p = pos.getPreferredPosition();
-		JCVariableDecl vd;
-		// FIXME - this report needs a position of clause and name of method
-		boolean quiet = utils.jmlverbose == 0;
-		JCCatch catcher1;
-		vd = treeutils.makeVarDef(utils.createClassSymbol("java.lang.NoSuchMethodError").type,
-				names.fromString("noSuchMethodError"), ownerSym, p);
-		if (quiet) {
-			catcher1 = M.at(pos).Catch(vd, M.Block(0L, whenMissing.get()));
-		} else {
-			JCExpression id = treeutils.makeIdent(pos.getPreferredPosition(), vd.sym);
-			JCExpression location = treeutils.makeStringLiteral(pos.getPreferredPosition(),
-					utils.locationString(pos, log.currentSourceFile()));
-			location = treeutils.makeNullLiteral(pos.getPreferredPosition()); // FIXME - really need to propagate the
-																				// location of the call
-			JCMethodInvocation m = treeutils.makeUtilsMethodCall(pos.getPreferredPosition(), "reportNoSuchMethod", id,
-					location);
-			catcher1 = M.at(pos).Catch(vd, M.Block(0L, whenMissing.get().prepend(M.Exec(m))));
+		return racTry(pos, block, ex -> {
+			// FIXME - the report of a missing member needs the position of the clause and the name of the method
+			JCExpression location = utils.jmlverbose == 0 ? treeutils.makeNullLiteral(p)
+					: treeutils.makeStringLiteral(p, utils.locationString(pos, log.currentSourceFile()));
+			JCExpression undefined = treeutils.makeUtilsMethodCall(p, "isUndefined", treeutils.makeIdent(p, ex.sym),
+					treeutils.makeStringLiteral(p, message),
+					treeutils.makeStringLiteral(p, Label.UNDEFINED_EXCEPTION.info()),
+					treeutils.makeBooleanLiteral(p, utils.jmlverbose != 0), location);
+			List<JCStatement> missing = whenMissing.get();
+			return M.at(p).If(undefined, M.at(p).Block(0L, report.apply(treeutils.makeIdent(p, ex.sym))),
+					missing.isEmpty() ? null : M.at(p).Block(0L, missing));
+		});
+	}
+
+	/** RAC: a try statement for ghost code (set statements and ghost initializers), whose failure would leave wrong ghost
+	 *  values: if evaluating block throws a Throwable, it is reported and an Error is thrown. */
+	protected JCTry racTryNotSkippable(DiagnosticPosition pos, JCBlock block, String message) {
+		int p = pos.getPreferredPosition();
+		return racTry(pos, block, ex -> M.at(p).Throw(treeutils.makeUtilsMethodCall(p, "evaluationError",
+				treeutils.makeIdent(p, ex.sym), treeutils.makeStringLiteral(p, message),
+				treeutils.makeStringLiteral(p, Label.UNDEFINED_EXCEPTION.info()))));
+	}
+
+	/** RAC: 'try block catch (Throwable ex) { handler }', the common form of the handlers around the evaluation of JML */
+	private JCTry racTry(DiagnosticPosition pos, JCBlock block, java.util.function.Function<JCVariableDecl, JCStatement> handler) {
+		int p = pos.getPreferredPosition();
+		// methodDecl is null when translating class specifications or initializers
+		Symbol owner = methodDecl != null ? methodDecl.sym : classDecl.sym;
+		JCVariableDecl ex = treeutils.makeVarDef(syms.throwableType, names.fromString(Strings.runtimeException), owner, p);
+		JCBlock bl = M.at(p).Block(0L, List.of(handler.apply(ex)));
+		List<JCCatch> catchers = List.of(M.at(p).Catch(ex, bl));
+		if (JmlOption.RAC_COMPILE_TO_JAVA_ASSERT.isSet(context)) {
+			// Failures are reported by Java assert statements in the generated code, which Utils cannot tell from others
+			JCVariableDecl failure = treeutils.makeVarDef(syms.assertionErrorType, names.fromString("_JML__failure"), owner, p);
+			catchers = catchers.prepend(M.at(p).Catch(failure,
+					M.at(p).Block(0L, List.of(M.at(p).Throw(treeutils.makeIdent(p, failure.sym))))));
 		}
-		JCCatch catcher2;
-		vd = treeutils.makeVarDef(utils.createClassSymbol("java.lang.NoSuchFieldError").type,
-				names.fromString("noSuchFieldError"), ownerSym, p);
-		if (quiet) {
-			catcher2 = M.at(pos).Catch(vd, M.Block(0L, whenMissing.get()));
-		} else {
-			JCExpression id = treeutils.makeIdent(pos.getPreferredPosition(), vd.sym);
-			JCExpression location = treeutils.makeStringLiteral(pos.getPreferredPosition(),
-					utils.locationString(pos, log.currentSourceFile()));
-			JCMethodInvocation m = treeutils.makeUtilsMethodCall(pos.getPreferredPosition(), "reportNoSuchField", id,
-					location);
-			catcher2 = M.at(pos).Catch(vd, M.Block(0L, whenMissing.get().prepend(M.Exec(m))));
-		}
-		return List.<JCCatch>of(catcher1, catcher2);
+		return M.at(p).Try(block, catchers, null);
 	}
 
 	/**
@@ -6203,29 +6196,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 
 			if (rac) {
-				// If rac, we wrap all the precondition evaluation in a try block so we catch
-				// any
-				// undefined operations
-				Name n;
-				JCVariableDecl vd;
-				JCIdent ex;
-				{
-					n = names.fromString("preEx");
-					vd = treeutils.makeVarDef(syms.exceptionType, n, methodDecl.sym, methodDecl.pos);
-					ex = treeutils.makeIdent(methodDecl.pos, vd.sym);
-					JCExpression str = treeutils.makeStringLiteral(methodDecl.pos,
-							"Runtime exception while evaluating preconditions - preconditions are undefined in JML");
-					JCStatement st = methodCallUtilsStatement(methodDecl, "reportException", str, ex);
-					JCBlock bl = M.at(methodDecl.pos).Block(0, List.<JCStatement>of(st));
-					JCCatch catcher = M.at(methodDecl.pos).Catch(vd, bl);
-					bl = M.at(methodDecl.pos).Block(0, preStats.toList());
-					// If a model member has no executable code, the preconditions are unknown: neither they nor the
-					// postconditions of the cases not yet evaluated are checked
-					st = M.at(methodDecl.pos).Try(bl,
-							missingModelCatchers(methodDecl, methodDecl.sym, () -> List.<JCStatement>nil()).prepend(catcher), null);
-					preStats = new ListBuffer<JCStatement>();
-					preStats.add(st);
-				}
+				// All the precondition evaluation is in a try statement, to catch any undefined operations.
+				// If a model member has no executable code, the preconditions are unknown: neither they nor the
+				// postconditions of the cases not yet evaluated are checked
+				JCStatement st = racWrapClauses(preStats,
+						"Runtime exception while evaluating preconditions - preconditions are undefined in JML");
+				preStats = new ListBuffer<JCStatement>();
+				if (st != null) preStats.add(st);
 			}
 			
 			initialStats.appendList(preStats);
@@ -7272,125 +7249,24 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		methodPos = methodDecl;
 
 		if (rac) {
-			Name n;
-			JCVariableDecl vd;
-			JCIdent ex;
+			JCStatement st = racWrapClauses(ensuresStats,
+					"Runtime exception while evaluating postconditions - postconditions are undefined in JML");
+			ensuresStats = new ListBuffer<JCStatement>();
+			if (st != null) ensuresStats.add(st);
 
-			{
-				n = names.fromString("postEx");
-				vd = treeutils.makeVarDef(syms.exceptionType, n, methodDecl.sym, methodDecl.pos);
-				ex = treeutils.makeIdent(methodDecl.pos, vd.sym);
-				JCExpression str = treeutils.makeStringLiteral(methodDecl.pos,
-						"Runtime exception while evaluating postconditions - postconditions are undefined in JML");
-				JCStatement st = methodCallUtilsStatement(methodDecl, "reportException", str, ex);
-				JCBlock bl = M.at(methodDecl.pos).Block(0, List.<JCStatement>of(st));
-				JCCatch catcher = M.at(methodDecl.pos).Catch(vd, bl);
-				bl = M.at(methodDecl.pos).Block(0, ensuresStats.toList());
-				ensuresStats = new ListBuffer<JCStatement>();
-				boolean quiet = utils.jmlverbose == 0;
-				DiagnosticPosition pos = methodDecl;
-				JCCatch catcher1;
-				vd = treeutils.makeVarDef(utils.createClassSymbol("java.lang.NoSuchMethodError").type,
-						names.fromString("noSuchMethodError"), methodDecl.sym, pos.getPreferredPosition());
-				if (quiet) {
-					catcher1 = M.at(pos).Catch(vd, M.Block(0L, List.<JCStatement>nil()));
-				} else {
-					JCExpression id = treeutils.makeIdent(pos.getPreferredPosition(), vd.sym);
-					JCExpression location = treeutils.makeStringLiteral(pos.getPreferredPosition(),
-							utils.locationString(pos, log.currentSourceFile()));
-					location = treeutils.makeNullLiteral(pos.getPreferredPosition()); // FIXME - really need to
-																						// propagate the location of the
-																						// call
-					JCMethodInvocation m = treeutils.makeUtilsMethodCall(pos.getPreferredPosition(),
-							"reportNoSuchMethod", id, location);
-					catcher1 = M.at(pos).Catch(vd,
-							M.Block(0L, List.<JCStatement>of(M.Exec(m))));
-				}
-				JCCatch catcher2;
-				vd = treeutils.makeVarDef(utils.createClassSymbol("java.lang.NoSuchFieldError").type,
-						names.fromString("noSuchFieldError"), methodDecl.sym, pos.getPreferredPosition());
-				if (quiet) {
-					catcher2 = M.at(pos).Catch(vd, M.Block(0L, List.<JCStatement>nil()));
-				} else {
-					JCExpression id = treeutils.makeIdent(pos.getPreferredPosition(), vd.sym);
-					JCExpression location = treeutils.makeStringLiteral(pos.getPreferredPosition(),
-							utils.locationString(pos, log.currentSourceFile()));
-					JCMethodInvocation m = treeutils.makeUtilsMethodCall(pos.getPreferredPosition(),
-							"reportNoSuchField", id, location);
-					catcher2 = M.at(pos).Catch(vd, M.Block(0L, List.<JCStatement>of(M.Exec(m))));
-				}
-				if (!bl.stats.isEmpty()) {
-					if (isOnlyComment(bl)) {
-						ensuresStats.add(bl);
-					} else {
-						st = M.at(methodDecl.pos).Try(bl, List.<JCCatch>of(catcher, catcher1, catcher2), null);
-						ensuresStats.add(st);
-					}
-				}
-			}
-
-			{
-
-				n = names.fromString("sigEx");
-				vd = treeutils.makeVarDef(syms.exceptionType, n, methodDecl.sym, methodDecl.pos);
-				ex = treeutils.makeIdent(methodDecl.pos, vd.sym);
-				JCExpression str = treeutils.makeStringLiteral(methodDecl.pos,
-						"Runtime exception while evaluating exceptional postconditions - signals clauses are undefined in JML");
-				JCStatement st = methodCallUtilsStatement(methodDecl, "reportException", str, ex);
-				JCBlock bl = M.at(methodDecl.pos).Block(0, List.<JCStatement>of(st));
-				JCCatch catcher = M.at(methodDecl.pos).Catch(vd, bl);
-				bl = M.at(methodDecl.pos).Block(0, exsuresStats.toList());
-				if (!bl.stats.isEmpty() && !isOnlyComment(bl)) {
-					// RAC's signal that a model method has no implementation is not an exception of the program:
-					// skip the exceptional postconditions, notably the default signals_only \nothing (#1380)
-					JCExpression noModel = treeutils.makeUtilsMethodCall(methodDecl.pos, "isNoModelMethodImplementation",
-							treeutils.makeIdent(methodDecl.pos, exceptionSym));
-					bl = M.at(methodDecl.pos).Block(0, List.<JCStatement>of(
-							M.at(methodDecl.pos).If(treeutils.makeNot(methodDecl.pos, noModel), bl, null)));
-				}
+			JCBlock bl = M.at(methodDecl.pos).Block(0, exsuresStats.toList());
+			if (!bl.stats.isEmpty() && !isOnlyComment(bl)) {
+				// RAC's signal that a model method has no implementation is not an exception of the program:
+				// skip the exceptional postconditions, notably the default signals_only \nothing (#1380)
+				JCExpression noModel = treeutils.makeUtilsMethodCall(methodDecl.pos, "isNoModelMethodImplementation",
+						treeutils.makeIdent(methodDecl.pos, exceptionSym));
 				exsuresStats = new ListBuffer<JCStatement>();
-				boolean quiet = utils.jmlverbose == 0;
-				DiagnosticPosition pos = methodDecl;
-				JCCatch catcher1;
-				vd = treeutils.makeVarDef(utils.createClassSymbol("java.lang.NoSuchMethodError").type,
-						names.fromString("noSuchMethodError"), methodDecl.sym, pos.getPreferredPosition());
-				if (quiet) {
-					catcher1 = M.at(pos).Catch(vd, M.Block(0L, List.<JCStatement>nil()));
-				} else {
-					JCExpression id = treeutils.makeIdent(pos.getPreferredPosition(), vd.sym);
-					JCExpression location = treeutils.makeStringLiteral(pos.getPreferredPosition(),
-							utils.locationString(pos, log.currentSourceFile()));
-					location = treeutils.makeNullLiteral(pos.getPreferredPosition()); // FIXME - really need to
-																						// propagate the location of the
-																						// call
-					JCMethodInvocation m = treeutils.makeUtilsMethodCall(pos.getPreferredPosition(),
-							"reportNoSuchMethod", id, location);
-					catcher1 = M.at(pos).Catch(vd, M.Block(0L, List.<JCStatement>of(M.Exec(m))));
-				}
-				JCCatch catcher2;
-				vd = treeutils.makeVarDef(utils.createClassSymbol("java.lang.NoSuchFieldError").type,
-						names.fromString("noSuchFieldError"), methodDecl.sym, pos.getPreferredPosition());
-				if (quiet) {
-					catcher2 = M.at(pos).Catch(vd, M.Block(0L, List.<JCStatement>nil()));
-				} else {
-					JCExpression id = treeutils.makeIdent(pos.getPreferredPosition(), vd.sym);
-					JCExpression location = treeutils.makeStringLiteral(pos.getPreferredPosition(),
-							utils.locationString(pos, log.currentSourceFile()));
-					JCMethodInvocation m = treeutils.makeUtilsMethodCall(pos.getPreferredPosition(),
-							"reportNoSuchField", id, location);
-					catcher2 = M.at(pos).Catch(vd, M.Block(0L, List.<JCStatement>of(M.Exec(m))));
-				}
-				if (!bl.stats.isEmpty()) {
-					if (isOnlyComment(bl)) {
-						exsuresStats.add(bl);
-					} else {
-						st = M.at(methodDecl.pos).Try(bl, List.<JCCatch>of(catcher, catcher1, catcher2), null);
-						exsuresStats.add(st);
-					}
-				}
-
+				exsuresStats.add(M.at(methodDecl.pos).If(treeutils.makeNot(methodDecl.pos, noModel), bl, null));
 			}
-
+			st = racWrapClauses(exsuresStats,
+					"Runtime exception while evaluating exceptional postconditions - signals clauses are undefined in JML");
+			exsuresStats = new ListBuffer<JCStatement>();
+			if (st != null) exsuresStats.add(st);
 		}
 
 		if (ensuresStats.isEmpty() && exsuresStats.isEmpty()) {
@@ -24840,15 +24716,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		if (body.isEmpty()) return result;
 		JCVariableDecl saved = treeutils.makeVarDef(syms.throwableType, names.fromString("_JML___oldex_" + nextUnique()),
 				methodDecl.sym, treeutils.makeNullLiteral(p));
-		ListBuffer<JCCatch> catchers = new ListBuffer<>();
-		for (Type t: List.of(syms.exceptionType, utils.createClassSymbol("java.lang.NoSuchMethodError").type,
-				utils.createClassSymbol("java.lang.NoSuchFieldError").type)) {
-			JCVariableDecl ex = treeutils.makeVarDef(t, names.fromString("_JML__old_ex"), methodDecl.sym, p);
-			JCStatement save = treeutils.makeAssignStat(p, treeutils.makeIdent(p, saved.sym), treeutils.makeIdent(p, ex.sym));
-			catchers.add(M.at(p).Catch(ex, M.at(p).Block(0L, List.of(save))));
-		}
 		currentStatements.add(saved);
-		currentStatements.add(M.at(p).Try(M.at(p).Block(0L, body.toList()), catchers.toList(), null));
+		currentStatements.add(racTry(arg, M.at(p).Block(0L, body.toList()), ex -> treeutils.makeAssignStat(p,
+				treeutils.makeIdent(p, saved.sym), treeutils.makeUtilsMethodCall(p, "deferred", treeutils.makeIdent(p, ex.sym)))));
 		racOldExceptions.add(saved);
 		return result;
 	}

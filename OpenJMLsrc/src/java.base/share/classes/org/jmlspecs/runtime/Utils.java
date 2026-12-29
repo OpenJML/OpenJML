@@ -123,7 +123,7 @@ public class Utils {
                 @SuppressWarnings("unchecked")
                 Constructor<? extends Error> cc = ((Class<? extends Error>)c).getConstructor(String.class,String.class);
                 if (cc != null) {
-                    Error e = cc.newInstance(message,label);
+                    Error e = cc.newInstance(message,label); userErrors.add(c);
                     e.fillInStackTrace(); // locD in RacBase
                     return e;
                 }
@@ -143,23 +143,64 @@ public class Utils {
         return new JmlAssertionError(message,label); // locA in RacBase
     }
     
-    /** Reports an exception thrown by evaluating JML after which execution cannot continue, and returns the error for the
-     * caller to throw; if assertion failures are reported as errors, that error is the report */
-    public static Error evaluationError(String message, String label, Throwable cause) {
+    // Handling of a Throwable thrown by evaluating JML (#1429). The code generated for RAC catches it and calls one of
+    // isUndefined, evaluationError and deferred, which hold the policy.
+
+    /** For JML that the program can continue without. Returns true if the caller is to report t; false if t says that a
+     * library model member has no executable code, which is reported here if reportMissing. Does not return if execution
+     * must not continue: if t is itself the report of an assertion failure, or an error of the virtual machine
+     * (continuing after a stack overflow at each level of a recursive specification might take exponential time). */
+    public static boolean isUndefined(Throwable t, String message, String label, boolean reportMissing, @Nullable String location) {
+        if (isAssertionFailure(t)) throw (Error)t;
+        if (t instanceof VirtualMachineError) throw evaluationError(t, message, label);
+        if (t instanceof NoSuchMethodError e) {
+            if (reportMissing) reportNoSuchMethod(e, null); // FIXME - the location of the call
+            return false;
+        }
+        if (t instanceof NoSuchFieldError e) {
+            if (reportMissing) reportNoSuchField(e, location);
+            return false;
+        }
+        return true;
+    }
+
+    /** For ghost code, after which execution cannot continue: reports t and returns the error for the caller to throw. If
+     * assertion failures are reported as errors, that error is the report. */
+    public static Error evaluationError(Throwable t, String message, String label) {
+        if (isAssertionFailure(t)) return (Error)t;
+        message = message + exceptionDescription(t);
         if (useJavaException) {
             countVerificationErrors();
-            return new java.lang.AssertionError(message, cause);
+            return new java.lang.AssertionError(message, t);
         }
         if (useExceptions) countVerificationErrors();
         else assertionFailureL(message, label);
         Error e = createException(message, label);
-        if (e.getCause() == null) e.initCause(cause);
+        if (e.getCause() == null) e.initCause(t);
         return e;
     }
 
+    /** For an \old expression, evaluated at its label: returns t, to be thrown where the value is used, unless t is itself
+     * the report of an assertion failure */
+    public static Throwable deferred(Throwable t) {
+        if (isAssertionFailure(t)) throw (Error)t;
+        return t;
+    }
+
+    /** The user-defined classes (org.openjml.exception.<label>) of which createException has made instances */
+    private static final java.util.Set<Class<?>> userErrors = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** True if t was thrown to report an assertion failure. If assertion failures are reported as java.lang.AssertionError,
+     * the failure of a Java assert statement cannot be told from one. */
+    private static boolean isAssertionFailure(Throwable t) {
+        return t instanceof JmlAssertionError
+            || (t instanceof java.lang.AssertionError && (useJavaException || useJavaAssert))
+            || userErrors.contains(t.getClass());
+    }
+
     /** The text for an exception in the report of an assertion failure */
-    public static String exceptionDescription(Throwable e) {
-        return e.toString();
+    public static String exceptionDescription(Throwable t) {
+        return System.lineSeparator() + "    " + t;
     }
 
     static public void convertPrecondition(Precondition ex) {
@@ -327,7 +368,7 @@ public class Utils {
     }
     
     /** Prints out a message, the exception message, and the exception stack */
-    public static void reportException(String str, Exception e) {
+    public static void reportException(String str, Throwable e) {
         System.out.println(str);
         e.printStackTrace(System.out);
     }
