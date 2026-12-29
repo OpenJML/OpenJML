@@ -1,0 +1,120 @@
+test/gitbug1440_places/Test.java:16: warning: [jml-lint] There is no point to a specification case having more visibility than its method
+    //@ public normal_behavior
+        ^
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.before(@Nullable Test) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.before(@Nullable Test) with prover !!!! - no warnings
+Proving methods in Test.Inner
+Starting proof of Test.Inner.Inner() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Inner.Inner() with prover !!!! - no warnings
+Starting proof of Test.Inner.inner(@Nullable Test) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Inner.inner(@Nullable Test) with prover !!!! - no warnings
+Completed proving methods in Test.Inner
+Proving methods in Test.Mine
+Starting proof of Test.Mine.Mine() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Mine.Mine() with prover !!!! - no warnings
+Completed proving methods in Test.Mine
+Proving methods in Test.Names
+Starting proof of Test.Names.Names() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Names.Names() with prover !!!! - no warnings
+Proving methods in Test.Names.Hidden
+Starting proof of Test.Names.Hidden.Hidden() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Names.Hidden.Hidden() with prover !!!! - no warnings
+Completed proving methods in Test.Names.Hidden
+Starting proof of Test.Names.callee(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Names.callee(int) with prover !!!! - no warnings
+Starting proof of Test.Names.forbidden(int) with prover !!!!
+test/gitbug1440_places/Test.java:21: verify: The prover cannot establish an assertion (ForbiddenException: test/gitbug1440_places/Test.java:19:) in method forbidden: Test.Names.callee(int)
+      callee(i); //@ forbid Hidden; // error
+            ^
+test/gitbug1440_places/Test.java:19: verify: Associated declaration: test/gitbug1440_places/Test.java:21:
+    static void callee(int i) { if (i < 0) throw new Hidden(); }
+                ^
+Completed proof of Test.Names.forbidden(int) with prover !!!! - with warnings
+Completed proving methods in Test.Names
+Proving methods in Local
+Starting proof of Local.Local() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Local.Local() with prover !!!! - no warnings
+Starting proof of Local.m(@Nullable Test) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Local.m(@Nullable Test) with prover !!!! - no warnings
+Completed proving methods in Local
+Starting proof of Test.local(@Nullable Test) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.local(@Nullable Test) with prover !!!! - no warnings
+Starting proof of Test.not(@Nullable Test) with prover !!!!
+test/gitbug1440_places/Test.java:33: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method not
+    int k = o.f; // error
+             ^
+Completed proof of Test.not(@Nullable Test) with prover !!!! - with warnings
+Starting proof of Test.after(@Nullable Test) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.after(@Nullable Test) with prover !!!! - no warnings
+Completed proving methods in Test
+Proving methods in I
+Starting proof of I.inInterface(@Nullable Test) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of I.inInterface(@Nullable Test) with prover !!!! - no warnings
+Completed proving methods in I
+Proving methods in En
+Starting proof of En.En() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of En.En() with prover !!!! - no warnings
+Starting proof of En.inEnum(@Nullable Test) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of En.inEnum(@Nullable Test) with prover !!!! - no warnings
+Completed proving methods in En
+Proving methods in R
+Starting proof of R.inRecord(@Nullable Test) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.inRecord(@Nullable Test) with prover !!!! - no warnings
+Completed proving methods in R
+Proving methods in An
+Starting proof of An.An() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of An.An() with prover !!!! - no warnings
+Starting proof of An.beforeAnon(@Nullable Test) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of An.beforeAnon(@Nullable Test) with prover !!!! - no warnings
+Proving methods in An.1
+Starting proof of An.1.m(@Nullable Test) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of An.1.m(@Nullable Test) with prover !!!! - no warnings
+Completed proving methods in An.1
+Starting proof of An.anon(@Nullable Test) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of An.anon(@Nullable Test) with prover !!!! - no warnings
+Completed proving methods in An
+1 warning
+3 verification failures
