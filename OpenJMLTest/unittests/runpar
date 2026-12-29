@@ -69,7 +69,7 @@ fi
 ## With several jobs, start the longest-running suites first, so that they do not finish last
 ## (the list can be set with LONGSUITES="suite1 suite2 ...")
 if [ $numjobs -gt 1 ]; then
-    long=${LONGSUITES-"SpecsEscOther SpecsEscUtil SpecsEscLang SpecsEscIo SpecsVerify SpecsEscBigdecimal"}
+    long=${LONGSUITES-"SpecsEscIo SpecsEscUtil SpecsEscLang SpecsEscOther SpecsVerify SpecsEscBigdecimal escfp"}
     testlist=$(echo $testlist)
     first=""
     rest=""
@@ -78,7 +78,37 @@ if [ $numjobs -gt 1 ]; then
     testlist="$first$rest"
 fi
 
-for d in $testlist; do rm -f log-${d%.java}; done
+## With several jobs, run the longest suites in parts, each in its own JVM with its own log (log-<suite>-<k>of<n>),
+## because the tests of a suite run one after another. PARTS="suite1=n1 suite2=n2 ..." sets the number of parts
+## (PARTS= for none); a suite in it must select its tests with SpecsFolders.part. The names of tests do not change.
+## The number of parts is such that each takes 5-20 minutes. Not with coverage, whose files are named by suite.
+if [ $numjobs -gt 1 ] && [ -z "${COV++}${COV_BY_TEST++}" ]; then
+    parts=${PARTS-"SpecsEscIo=5 SpecsEscUtil=5 SpecsEscLang=4 SpecsEscOther=4 SpecsVerify=3"}
+    list=""
+    for d in $testlist; do
+        n=1
+        for p in $parts; do if [ "${p%=*}" == "${d%.java}" ]; then n=${p#*=}; fi; done
+        if [ $n -gt 1 ]; then
+            for k in $(seq 1 $n); do list="$list ${d%.java}:$k/$n"; done
+        else
+            list="$list $d"
+        fi
+    done
+    testlist=$list
+fi
+
+## The log file of an element of testlist, <suite> or <suite>:<k>/<n>
+logname() { local nm=${1%.java}; nm=${nm/:/-}; echo log-${nm/\//of}; }
+## Runs an element of testlist
+runsuite() {
+    case $1 in
+        *:*) TESTPART=${1#*:} ./run-summary $(logname $1) ${1%:*} ;;
+        *) ./run-summary $(logname $1) ${1%.java} ;;
+    esac
+}
+
+## Remove the old logs of these suites, whole or in parts: retry looks at all logs
+for d in $testlist; do nm=${d%:*}; nm=${nm%.java}; rm -f log-$nm log-$nm-[0-9]*of[0-9]*; done
 
 RUNERR=0
 ## Set when a testsuite produced no summary (run-summary exits 2); retry cannot see such a suite
@@ -88,19 +118,15 @@ if [ $numjobs -eq 0 ]; then
     echo Running $(echo $testlist | wc -w) testsuites sequentially
     sync
     for d in $testlist; do
-        nm=${d%.java}
-        #echo Starting $nm
-        ./run-summary log-$nm $nm
+        runsuite $d
         note $?
     done
 else
-    echo Running $(echo $testlist | wc -w) testsuites with $numjobs concurrent jobs
+    echo Running $(echo $testlist | wc -w) testsuites and parts of testsuites with $numjobs concurrent jobs
     sync
     pids=()
     for d in $testlist; do
-        nm=${d%.java}
-        #echo Starting $nm
-        ./run-summary log-$nm $nm &
+        runsuite $d &
         pids+=($!)
         sleep 1
         wt
@@ -155,7 +181,7 @@ else
     fi
 fi
 ## Count of tests not run (@Ignore, or a failed JUnit assumption); the log-* files list them with reasons
-NIGNORED=$(for d in $testlist; do grep -h '^IGNORED: ' log-${d%.java} 2>/dev/null; done | sort -u | wc -l | tr -d ' ')
+NIGNORED=$(for d in $testlist; do grep -h '^IGNORED: ' $(logname $d) 2>/dev/null; done | sort -u | wc -l | tr -d ' ')
 if [ "$NIGNORED" -ne 0 ]; then echo "Ignored tests: $NIGNORED (listed in the log-* files as IGNORED:)"; fi
 if [ $GAVEUP -ne 0 ]; then echo "Some testsuites produced no results (see 'Giving up' above)"; fi
 echo END `date`

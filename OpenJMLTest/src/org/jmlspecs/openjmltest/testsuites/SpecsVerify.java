@@ -45,7 +45,7 @@ public class SpecsVerify extends EscBaseFiles {
 
     @Parameters
     static public Collection<String[]> datax() {
-        return SpecsFolders.foldersWith("expected-verify"::equals, null);
+        return SpecsFolders.part(SpecsFolders.foldersWith("expected-verify"::equals, null), "expected-verify");
     }
 
     /** The folder for the class under test, named as the class with '.' replaced by '-' */

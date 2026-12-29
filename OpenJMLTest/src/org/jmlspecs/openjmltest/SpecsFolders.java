@@ -1,7 +1,13 @@
 package org.jmlspecs.openjmltest;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -63,6 +69,50 @@ public class SpecsFolders {
         }
         data.sort((t1, t2) -> t1[0].compareTo(t2[0]));
         return data;
+    }
+
+    /** The environment variable with which unittests/runpar runs a long suite in parts, in several JVMs at once */
+    public static final String partVariable = "TESTPART";
+
+    /** The tests that this JVM is to run: part k of n if the environment has TESTPART=k/n (1 <= k <= n), else all.
+     * 'expected' is the name of the tests' golden file */
+    public static List<String[]> part(List<String[]> tests, String expected) {
+        String part = System.getenv(partVariable);
+        return part == null || part.isEmpty() ? tests : part(tests, expected, part);
+    }
+
+    /** Part k of n, for part "k/n". The parts are balanced by the number of proofs in the tests' golden files, which
+     * is the best available estimate of their run times: each test, in order of decreasing size, goes to the part
+     * that is smallest so far. */
+    public static List<String[]> part(List<String[]> tests, String expected, String part) {
+        if (!part.matches("[1-9][0-9]*/[1-9][0-9]*")) throw new IllegalArgumentException("Bad " + partVariable + ": " + part);
+        String[] kn = part.split("/");
+        int k = Integer.parseInt(kn[0]), n = Integer.parseInt(kn[1]);
+        if (k > n) throw new IllegalArgumentException("Bad " + partVariable + ": " + part);
+        var sizes = new HashMap<String, Integer>();
+        for (String[] t: tests) sizes.put(t[0], 1 + numberOfProofs(Path.of(path(t[0]), expected)));
+        var sorted = new ArrayList<>(tests);
+        sorted.sort(Comparator.<String[]>comparingInt(t -> -sizes.get(t[0])).thenComparing(t -> t[0]));
+        int[] total = new int[n];
+        var result = new ArrayList<String[]>();
+        for (String[] t: sorted) {
+            int smallest = 0;
+            for (int i = 1; i < n; i++) if (total[i] < total[smallest]) smallest = i;
+            total[smallest] += sizes.get(t[0]);
+            if (smallest == k - 1) result.add(t);
+        }
+        result.sort((t1, t2) -> t1[0].compareTo(t2[0]));
+        return result;
+    }
+
+    /** The number of proofs reported in a golden file; 0 if there is no such file */
+    private static int numberOfProofs(Path golden) {
+        if (!Files.exists(golden)) return 0;
+        try (var lines = Files.lines(golden)) {
+            return (int)lines.filter(line -> line.startsWith("Completed proof ")).count();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     /** The name of the ESC suite of a group: SpecsEsc followed by the group name, capitalized */
