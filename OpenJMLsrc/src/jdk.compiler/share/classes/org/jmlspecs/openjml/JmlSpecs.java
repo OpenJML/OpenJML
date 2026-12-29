@@ -1330,7 +1330,7 @@ public class JmlSpecs {
         list.add(JmlTreeUtils.instance(context).makeType(pos, Symtab.instance(context).runtimeExceptionType));
         // A method that may be used in specifications must terminate normally there (JML RM), so its default is
         // signals_only \nothing; ESC checks its body against that (#1380)
-        if (sym != null && !sym.isConstructor() && isSpecOKMethod(sym)) list.clear();
+        if (sym != null && defaultsToNoException(sym)) list.clear();
         JmlMethodClauseSignalsOnly cl = M.at(pos).JmlMethodClauseSignalsOnly(signalsOnlyID, signalsOnlyClauseKind, list.toList());
         cl.defaultClause = true;
         com.sun.tools.javac.util.List<JmlMethodClause> clauses;
@@ -2121,6 +2121,25 @@ public class JmlSpecs {
     public boolean isNoStateMethod(MethodSymbol symbol) {
         var t = determinePurity(symbol);
         return t != null && t.jmlclausekind == NO_STATE;
+    }
+
+    /** True if msym is a model method or constructor (including any in a model class) or belongs to a JML primitive
+     *  type. Such methods never throw, and their specifications may not say anything about exceptions (#1390). */
+    public boolean neverThrows(MethodSymbol msym) {
+        if (msym.owner.packge().toString().equals("org.jmlspecs.lang.internal")) return true;
+        var ms = getLoadedSpecs(msym);
+        if (ms != null && utils.hasModifier(ms.mods, Modifiers.MODEL)) return true;
+        for (Symbol s = msym.owner; s instanceof ClassSymbol c; s = s.owner) {
+            var ts = getLoadedSpecs(c);
+            if (ts != null && utils.hasModifier(ts.modifiers, Modifiers.MODEL)) return true;
+        }
+        return false;
+    }
+
+    /** True if the default for a spec case of msym that says nothing about exceptions is signals_only \nothing:
+     *  msym never throws (#1390) or is a method that may be used in specifications (#1380) */
+    public boolean defaultsToNoException(MethodSymbol msym) {
+        return neverThrows(msym) || (!msym.isConstructor() && isSpecOKMethod(msym));
     }
 
     public boolean isSpecOKMethod(MethodSymbol msym) {
