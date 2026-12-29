@@ -1387,4 +1387,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1436() {
         helpEscSimple();
     }
+
+    // Object's model methods called on a receiver whose static type is an interface (#1378)
+    @Test
+    public void gitbug1378() {
+        helpEscSimple();
+    }
 }
