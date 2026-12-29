@@ -1042,4 +1042,10 @@ public class racfiles extends RacBase {
     public void racStreamSpecs() {
         helpRac("test/racStreamSpecs/A.java", "test/racStreamSpecs", "A");
     }
+
+    // A call of a method whose assignable or accessible clause computes with a.length or a qualified field (#1437)
+    @Test
+    public void gitbug1437() {
+        helpRac("test/gitbug1437/Test.java", "test/gitbug1437", "Test");
+    }
 }

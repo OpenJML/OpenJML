@@ -20343,7 +20343,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //	            addStat(M.at(that).JmlHavocStatement(List.<JCExpression>of(fa)));
 //	        }
 			eee = fa;
-			if (currentEnv.stateLabel != null && !translatingLHS) {
+			// RAC evaluates a callee's frame just before the call, so it needs no \old, which it cannot execute (#1437)
+			if (currentEnv.stateLabel != null && !translatingLHS && !rac) {
 				eee = makeOld(that.pos, eee, currentEnv.stateLabel); // FIXME - will make overly nested \old expressions
 			}
 //			System.out.println("EEE-A " + eee);
