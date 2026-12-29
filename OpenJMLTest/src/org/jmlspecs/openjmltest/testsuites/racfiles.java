@@ -1129,6 +1129,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1437/Test.java", "test/gitbug1437", "Test");
     }
 
+    // Library model methods, which have no executable code, in preconditions of constructors and in statements (#1428)
+    @Test
+    public void gitbug1428() {
+        helpRac("test/gitbug1428/Test.java", "test/gitbug1428", "Test");
+    }
+
     // loop_writes clauses, which RAC does not evaluate, on each kind of loop (#1429)
     @Test
     public void gitbug1429loops() {
