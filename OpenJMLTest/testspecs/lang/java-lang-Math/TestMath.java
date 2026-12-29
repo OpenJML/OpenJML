@@ -22,6 +22,12 @@ public class TestMath {
         wrong_floorNegative_3();
         wrong_floorNegative_4();
         wrong_floorNegative_5();
+        copySign(-2.0, Double.NaN);
+        copySign(Double.NaN, 1.0);
+        copySignFloat(-2.0f, Float.NaN);
+        copySignFloat(Float.NaN, 1.0f);
+        wrong_copySignNaN();
+        wrong_copySignOfNaN();
         System.out.println("DONE");
     }
 
@@ -140,5 +146,28 @@ public class TestMath {
 
     public static void wrong_floorNegative_5() {
         //@ check !(Math.floorMod(-1_500_000_000L, 1_000_000_000L) == 500_000_000L);
+    }
+
+    // Non-constant arguments, so that every case of the spec is feasible
+    public static void copySign(double m, double s) {
+        double d = Math.copySign(m, s);
+        //@ check Double.isNaN(m) ==> Double.isNaN(d);
+        //@ check !Double.isNaN(m) && Double.isNaN(s) ==> d == m || d == -m;
+    }
+
+    public static void copySignFloat(float m, float s) {
+        float f = Math.copySign(m, s);
+        //@ check Float.isNaN(m) ==> Float.isNaN(f);
+        //@ check !Float.isNaN(m) && Float.isNaN(s) ==> f == m || f == -m;
+    }
+
+    public static void wrong_copySignNaN() {
+        double d = Math.copySign(-2.0, Double.NaN);
+        //@ check d == 3.0;
+    }
+
+    public static void wrong_copySignOfNaN() {
+        double d = Math.copySign(Double.NaN, 1.0);
+        //@ check !Double.isNaN(d);
     }
 }

@@ -1,0 +1,67 @@
+OUT:
+testspecs/util/java-util-Arrays/TestArrays.java:54: verify: JML assertion is false
+        //@ check h != 0;
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:59: verify: JML assertion is false
+        //@ check !s.equals("null");
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:71: verify: JML assertion is false
+        //@ check h != 0;
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:76: verify: JML assertion is false
+        //@ check !s.equals("null");
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:88: verify: JML assertion is false
+        //@ check h != 0;
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:93: verify: JML assertion is false
+        //@ check !s.equals("null");
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:105: verify: JML assertion is false
+        //@ check h != 0;
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:110: verify: JML assertion is false
+        //@ check !s.equals("null");
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:122: verify: JML assertion is false
+        //@ check h != 0;
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:127: verify: JML assertion is false
+        //@ check !s.equals("null");
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:139: verify: JML assertion is false
+        //@ check h != 0;
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:144: verify: JML assertion is false
+        //@ check !s.equals("null");
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:156: verify: JML assertion is false
+        //@ check h != 0;
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:161: verify: JML assertion is false
+        //@ check !s.equals("null");
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:173: verify: JML assertion is false
+        //@ check h != 0;
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:178: verify: JML assertion is false
+        //@ check !s.equals("null");
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:190: verify: JML assertion is false
+        //@ check h != 0;
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:195: verify: JML assertion is false
+        //@ check !s.equals("null");
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:207: verify: JML assertion is false
+        //@ check h != 0;
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:212: verify: JML assertion is false
+        //@ check !s.equals("null");
+            ^
+testspecs/util/java-util-Arrays/TestArrays.java:222: verify: JML assertion is false
+        //@ check s.equals("null");
+            ^
+END
+
+ERR:

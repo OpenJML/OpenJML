@@ -146,8 +146,8 @@ public class FpRealModel {
         add("(define-fun |#fpFloor#| " + a + " " + F + " (ite (|#fpIsVal#| a) (|#fpOf#| (|#fpFloorR#| (" + VALUE + " a)) (|#fpIsNeg#| a)) a))");
         add("(define-fun |#fpCeil#| " + a + " " + F + " (ite (|#fpIsVal#| a) (|#fpOf#| (- (|#fpFloorR#| (- (" + VALUE + " a)))) (|#fpIsNeg#| a)) a))");
         add("(define-fun |#fpRint#| " + a + " " + F + " (ite (|#fpIsVal#| a) (|#fpOf#| (|#fpRintR#| (" + VALUE + " a)) (|#fpIsNeg#| a)) a))");
-        // a with the sign of b; a NaN sign argument counts as positive, as in StrictMath
-        add("(define-fun |#fpCopySign#| " + ab + " " + F + " (ite (|#fpIsNeg#| b) (|#fpNeg#| (|#fpAbs#| a)) (|#fpAbs#| a)))");
+        // a with a negative sign if neg, else a positive one
+        add("(define-fun |#fpCopySign#| ((a " + F + ") (neg Bool)) " + F + " (ite neg (|#fpNeg#| (|#fpAbs#| a)) (|#fpAbs#| a)))");
         // NaN if either is; -0.0 is less than +0.0
         add("(define-fun |#fpMin#| " + ab + " " + F + " (ite (|#fpIsNaN#| a) a (ite (|#fpIsNaN#| b) b (ite (|#fpLt#| a b) a (ite (|#fpLt#| b a) b (ite (|#fpIsNeg#| a) a b))))))");
         add("(define-fun |#fpMax#| " + ab + " " + F + " (ite (|#fpIsNaN#| a) a (ite (|#fpIsNaN#| b) b (ite (|#fpLt#| a b) b (ite (|#fpLt#| b a) a (ite (|#fpIsNeg#| a) b a))))))");
@@ -322,7 +322,13 @@ public class FpRealModel {
             switch (name) {
                 case "min": return app("|#fpMin#|", a, b);
                 case "max": return app("|#fpMax#|", a, b);
-                case "copySign": return math ? app("|#fpCopySign#|", a, b) : null;
+                case "copySign": {
+                    if (!math) return null;
+                    // Math leaves the sign for a NaN sign argument open; for StrictMath it is positive
+                    IExpr neg = app("|#fpIsNeg#|", b);
+                    if (!owner.equals("java.lang.StrictMath")) neg = tr.F.fcn(tr.iteSym, app("|#fpIsNaN#|", b), tr.nanSign(), neg);
+                    return app("|#fpCopySign#|", a, neg);
+                }
                 case "identical": return math ? null : tr.F.fcn(tr.eqSym, a, b);
                 case "sum": return math ? null : app("|#fpAdd#|", a, b);
                 case "compare": {
