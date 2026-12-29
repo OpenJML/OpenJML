@@ -506,10 +506,10 @@ public class esc1 extends EscBase {
                   public TestJava() {}
                 }
                 """
-                ,"/tt/TestJava.java:13: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/List.jml:128:) in method m2",36
-                ,"$SPECS/java/util/List.jml:128: verify: Associated declaration: /tt/TestJava.java:13:",13
-                ,"$SPECS/java/util/Collection.jml:154: verify: Precondition conjunct is false: containsNull | o != null",33
-                ,"$SPECS/java/util/List.jml:117: verify: Precondition conjunct is false: containsNull | o != null",33
+                ,"/tt/TestJava.java:13: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/List.jml:123:) in method m2",36
+                ,"$SPECS/java/util/List.jml:123: verify: Associated declaration: /tt/TestJava.java:13:",13
+                ,"$SPECS/java/util/Collection.jml:150: verify: Precondition conjunct is false: containsNull | o != null",33
+                ,"$SPECS/java/util/List.jml:112: verify: Precondition conjunct is false: containsNull | o != null",33
         );
     }
 
