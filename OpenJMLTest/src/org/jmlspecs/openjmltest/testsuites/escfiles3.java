@@ -1327,4 +1327,10 @@ public class escfiles3 extends EscBaseFiles {
     public void defaultSpecsHavoc() {
         helpEscSimple();
     }
+
+    // Different classes, members and variables whose names could become the same SMT name (#1207)
+    @Test
+    public void gitbug1207() {
+        helpEscSimple();
+    }
 }

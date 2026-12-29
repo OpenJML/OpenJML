@@ -305,24 +305,18 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
      */
     abstract public T newBlock(JCIdent id);
     
-    /** Creates a block name - note that this format is presumed when 
-     * proof failures are being traced and understood.
-     * @param pos the character position of the statement for which the block is being generated
+    /** Creates a unique block name; the block's position is in its id, not its name (#1207)
      * @param kind a suffix to indicate the reason for block
      * @return a composite name for a block
      */
-    // The format of the block name is relied upon in JmlEsc.reportInvalidAssertion
-    protected String blockName(int pos, String kind) {
-        // The block count is appended to be sure that the id is unique. Blocks
-        // can originate from the same DiagnosticPosition and so the pos and key
-        // are not always enough to distinguish them. So the pos and the key
-        // are not entirely necessary, but they do serve some documentation 
-        // function.
-        return blockNamePrefix(pos,kind) + "_" + (++blockCount);
+    // The number comes first, so that no field name (class_field) can be the same
+    protected String blockName(String kind) {
+        return blockPrefix + (++blockCount) + kind;
     }
     
-    protected String blockNamePrefix(int pos, String kind) {
-        return blockPrefix + pos + kind;
+    /** The key in blockLookup of the latest block of the given kind for the statement at the given position */
+    protected String blockKey(int pos, String kind) {
+        return pos + kind;
     }
     
     
@@ -550,10 +544,6 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
             f.preceders().remove(previousBlock);
             f.preceders().add(nb);
         }
-        String name = id.name.toString();
-        blockLookup.put(name,nb);
-        name = name.substring(0,name.lastIndexOf("_"));
-        blockLookup.put(name, nb);
         return nb;
     }
     
@@ -564,13 +554,11 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
      * @return the new block
      */
     protected /*@non_null*/ T newBlock(/*@non_null*/ String key, int pos) {
-        String name = blockName(pos,key);
+        String name = blockName(key);
         JCIdent id = treeutils.makeIdent(pos,name,syms.booleanType);
         T bb = newBlock(id);
         bb.unique = blockCount;
-        blockLookup.put(name,bb);
-        name = name.substring(0,name.lastIndexOf("_"));
-        blockLookup.put(name, bb);
+        blockLookup.put(blockKey(pos,key), bb);
         return bb;
     }
     
@@ -584,14 +572,12 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
      * @return the new block
      */
     protected /*@non_null*/ T newBlock(/*@non_null*/ String key, int pos, /*@non_null*/ T previousBlock) {
-        String name = blockName(pos,key);
+        String name = blockName(key);
         // See the comment in the newBlock(...) method above
         JCIdent id = treeutils.makeIdent(pos,name,syms.booleanType);
         T bb = newBlock(id,previousBlock);
         bb.unique = blockCount;
-        blockLookup.put(name, bb);
-        name = name.substring(0,name.lastIndexOf("_"));
-        blockLookup.put(name, bb);
+        blockLookup.put(blockKey(pos,key), bb);
         return bb;
     }
     
@@ -1258,14 +1244,14 @@ abstract public class BasicBlockerParent<T extends BlockParent<T>, P extends Bas
         	utils.error(that,"jml.internal","Empty loop stack for continue statement"); //$NON-NLS-1$ //$NON-NLS-2$
         } else if (that.label == null) {
             JCTree t = loopStack.get(0);
-            String blockName = blockNamePrefix(t.pos,LOOPCONTINUE);
+            String blockName = blockKey(t.pos,LOOPCONTINUE);
             T b = blockLookup.get(blockName);
             if (b == null) utils.error(that,"jml.internal","No continue block found to match this continue statement");  //$NON-NLS-1$//$NON-NLS-2$
             else jumpTo(that,b);
         } else {
             Name label2 = names.fromString("_$"+that.label.toString());
             JCTree t = continueMap.get(label2);
-            String blockName = blockNamePrefix(t.pos,LOOPCONTINUE);
+            String blockName = blockKey(t.pos,LOOPCONTINUE);
             T b = blockLookup.get(blockName);
             if (b == null) utils.error(that,"jml.internal","No continue block found to match this continue statement, with label ", that.label); //$NON-NLS-1$ //$NON-NLS-2$
             else jumpTo(that,b);

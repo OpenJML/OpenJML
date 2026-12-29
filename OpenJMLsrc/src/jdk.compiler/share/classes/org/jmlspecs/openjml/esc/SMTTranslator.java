@@ -1457,6 +1457,22 @@ public class SMTTranslator extends JmlTreeScanner {
         return command(smt,command);
     }
     
+    /** The name of a class within SMT names: '_' is replaced by '~', which is not legal in a Java identifier, so that
+     * joining it with other names by '_' (or replacing '.' by '_') cannot give two declarations the same name (#1207).
+     * Local and anonymous classes have no qualified name, so their flat name is used. */
+    public static String className(Symbol sym) {
+        if (!(sym instanceof Symbol.ClassSymbol c)) return sym.toString();
+        String s = (c.isDirectlyOrIndirectlyLocal() || c.fullname.isEmpty() ? c.flatname : c.fullname).toString().replace('_', '~');
+        if (s.equals("arrays")) return "arrays~"; // arrays_ begins the names of the array heaps
+        // Type names are used without | |, and then may only have ASCII characters
+        if (s.chars().allMatch(ch -> ch < 128)) return s;
+        StringBuilder sb = new StringBuilder();
+        for (char ch: s.toCharArray()) {
+            if (ch < 128) sb.append(ch); else sb.append('@').append(Integer.toHexString(ch)).append('@');
+        }
+        return sb.toString();
+    }
+
     /** The String that is the encoding of a given Type */
     // Note: Various SMT solvers do not yet handle special characters 
     // properly - some do not like the vertical bar quotes and some don't like
@@ -1465,11 +1481,7 @@ public class SMTTranslator extends JmlTreeScanner {
         if (t.getTag() == TypeTag.ARRAY){
             return typeString(((ArrayType)t).elemtype) + "_A_";
         }
-        String r = t.tsym.toString();
-        if (t.tsym.isAnonymous()) {
-            //System.out.println("ANON " + r + t.tsym.isAnonymous() + t.tsym.flatName());
-            r = "ANON_" + t.tsym.flatName();
-        }
+        String r = className(t.tsym);
         //System.out.println("TYPESTRING " + t + " " + t.tsym + " " + t.tsym.name + " " + r);
         return r.replace('.', '_');
     }
@@ -1593,7 +1605,7 @@ public class SMTTranslator extends JmlTreeScanner {
     /** The name under which a type is recorded in javaTypeSymbols */
     // A type variable is keyed apart from a class of the same name (e.g. class E vs. E of Collection<E>)
     static String typeKey(Type t) {
-        return t.getTag() == TypeTag.TYPEVAR ? "JMLTV_" + t.tsym : t.tsym.toString();
+        return t.getTag() == TypeTag.TYPEVAR ? "JMLTV_" + t.tsym : className(t.tsym);
     }
 
     /** Records a type as defined. */
@@ -1631,7 +1643,7 @@ public class SMTTranslator extends JmlTreeScanner {
                         javaParameterizedTypes.put(t.toString(),jmlTypeSymbol(t));  // FIXME - only when fully a constant and fully parameterized?
                     }
                 } else {
-                    if (javaTypeSymbols.add(t.tsym.toString())) {
+                    if (javaTypeSymbols.add(typeKey(t))) {
                         javaTypes.add(t);
                     }
                     // This is an unparameterized use of a should-be-parameterized class symbol
@@ -3299,7 +3311,7 @@ public class SMTTranslator extends JmlTreeScanner {
 
     /** The SMT name of a field read o.f, as visitSelect declares it */
     protected String fieldEncName(JCFieldAccess tree) {
-        String ostr = tree.sym.owner.toString();
+        String ostr = className(tree.sym.owner);
         String nstr = tree.name.toString();
         if (!nstr.startsWith(ostr)) nstr = ostr + "_" + nstr;
         return makeBarEnclosedString(nstr);
@@ -4559,13 +4571,13 @@ public class SMTTranslator extends JmlTreeScanner {
                 // Non-length selection
                 String encName;
                 if (Utils.instance(context).isJMLStatic(field) || true) {
-                    String ostr = tree.sym.owner.toString();
+                    String ostr = className(tree.sym.owner);
                     String nstr = tree.name.toString();
                     // FIXME: SHould not have to do this check -- means that naming is inconsistent in JmlAssertionAdder or BasicBlocker2
                     if (!nstr.startsWith(ostr)) nstr = ostr + "_" + nstr;
                     encName = makeBarEnclosedString(nstr);
                 } else {
-                    encName = makeBarEnclosedString(tree.sym.owner.toString() + "_" + tree.name.toString());
+                    encName = makeBarEnclosedString(className(tree.sym.owner) + "_" + tree.name.toString());
                 }
                 IExpr.ISymbol name = F.symbol(encName);
                 if (useStrings && field.name.toString().equals("empty") && isStringClass(field.owner)) {
@@ -4759,29 +4771,39 @@ public class SMTTranslator extends JmlTreeScanner {
         return makeBarEnclosedString(s);
     }
     protected static String makeBarEnclosedString(String s) {
-        if (s.startsWith("arrays")) return s;
+        if (s.startsWith("arrays") && s.indexOf('~') < 0) return s; // with a ~ it is a program's variable
         if (s.charAt(0) == '|') return s;
         s = s.replace('|','#').replace('\n', ' ').replace("\r","").replace("\\","#");
         if (s.length() > 40) {
-            s = s.substring(0, 40) + s.hashCode();
+            s = s.substring(0, 40) + "~" + digest(s); // not hashCode: different names can have the same one (#1207)
         }
         s = "|" + s + "|";
         return s;
     }
     
+    /** A string of hexadecimal digits that differs, in practice, for different strings */
+    private static String digest(String s) {
+        try {
+            byte[] d = java.security.MessageDigest.getInstance("SHA-256").digest(s.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            return java.util.HexFormat.of().formatHex(d, 0, 8);
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new AssertionError(e); // Every Java platform is required to have SHA-256
+        }
+    }
+
     protected String makePQBarEnclosedString(JCIdent id) {
         String nm;
         if (id.sym == null || id.sym.owner == null || !(id.sym.owner instanceof Symbol.ClassSymbol)) {
             // This is the case for generated names or local names
             nm = makeBarEnclosedString(id.name.toString());
         } else if (Utils.instance(context).isJMLStatic(id.sym)) {
-            String ostr = id.sym.owner.toString();
+            String ostr = className(id.sym.owner);
             String nstr = id.name.toString();
             // FIXME: SHould not have to do this check -- means that naming is inconsistent in JmlAssertionAdder or BasicBlocker2
             if (!nstr.startsWith(ostr)) nstr = ostr + "_" + nstr;
             nm = makeBarEnclosedString(nstr);
         } else {
-            nm = makeBarEnclosedString(id.sym.owner.toString() + "_" + id.name.toString());
+            nm = makeBarEnclosedString(className(id.sym.owner) + "_" + id.name.toString());
         }
         return nm;
     }
