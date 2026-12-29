@@ -14,8 +14,9 @@ Usage: jml_review.py [options] [<fully.qualified.Class>...]
 Exit status: 1 if any ERROR finding is not accepted, else 0.
 
 Paths are found from this script's location in an OpenJML checkout: the Specs repository is ../Specs/specs (beside
-OpenJML), client tests are OpenJMLTest/testspecs/<pkg-Class>/, SpecsVerify entries OpenJMLTest/testspecs-verify/
-<pkg-Class>/, and the built OpenJML JDK is under OpenJMLsrc/build/. Facts about the specs come from
+OpenJML), client tests and SpecsVerify entries (expected-verify, options-verify) are in
+OpenJMLTest/testspecs/<group>/<pkg-Class>/, and the built OpenJML JDK is under OpenJMLsrc/build/.
+Facts about the specs come from
 tools/jml_review/JmlMembers.java, run on the built JDK, which loads each class with its .jml (as SpecsBase does)
 and attributes each client test with --check (so calls inside JML checks count).
 
@@ -24,7 +25,7 @@ Deprecated classes are skipped (listed in the summary). Classes outside the JDK 
 Findings have a level:
   ERROR   a definite gap
   REVIEW  a judgment call: either fix it or accept it with a reason
-  NOTE    a known gap already recorded elsewhere (a testspecs 'declared' or SpecsVerify 'unspecified' file), shown for completeness
+  NOTE    a known gap already recorded elsewhere (a testspecs 'declared' file), shown for completeness
 A finding is accepted by a line in OpenJMLTest/testspecs-review/<fully.qualified.Class>:
     <check id> <subject>    # reason
 where <check id> and <subject> are as printed (the subject '*' accepts every finding of that check for the class).
@@ -36,8 +37,7 @@ included; methods that override a supertype method inherit its specs):
               command-line default)
   D1  ERROR   every member of the JDK class is declared in the .jml (NOTE if listed in its testspecs 'declared' file)
   S1  ERROR   every declared method or constructor that overrides nothing has a specification case
-              (REVIEW if it has only JML modifiers such as pure; NOTE if listed in 'declared' or in the SpecsVerify
-              'unspecified' file)
+              (REVIEW if it has only JML modifiers such as pure; NOTE if listed in 'declared')
   T1  ERROR   the class has a client test, testspecs/<group>/<pkg-Class>/Test*.java
   T2  ERROR   the client test calls every specified method and constructor declared in the .jml (in Java code
               or in JML, matched by declaring class and erased signature)
@@ -47,9 +47,9 @@ included; methods that override a supertype method inherit its specs):
   T4  REVIEW  under nullable_by_default, the client test passes null to some call (when the class has methods or
               constructors with reference parameters)
   V1  ERROR   the class (not an interface without default or static methods) has a SpecsVerify entry,
-              testspecs-verify/<pkg-Class>/
-  V2  REVIEW  each method excluded in the SpecsVerify options (other than serialization methods) and each entry of
-              its 'unspecified' file, listed so that each exclusion is justified (by an issue) in testspecs-review
+              testspecs/<group>/<pkg-Class>/expected-verify
+  V2  REVIEW  each method excluded in the SpecsVerify options (other than serialization methods),
+              listed so that each exclusion is justified (by an issue) in testspecs-review
   P1  REVIEW  a reference parameter whose null behavior is not stated: under nullable_by_default, the parameter is
               neither marked nullable/non_null nor, in the spec, compared with null, named in \\nonnullelements,
               stored by identity (x == p) or passed to standardThrowable*
@@ -93,7 +93,6 @@ TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
 SPECS = os.path.realpath(os.path.join(ROOT, '..', 'Specs', 'specs'))
 TESTSPECS = os.path.join(ROOT, 'OpenJMLTest', 'testspecs')
-VERIFY = os.path.join(ROOT, 'OpenJMLTest', 'testspecs-verify')
 REVIEWOK = os.path.join(ROOT, 'OpenJMLTest', 'testspecs-review')
 SRC = os.path.join(ROOT, 'OpenJMLsrc')
 HELPER = os.path.join(TOOLS, 'jml_review', 'JmlMembers.java')
@@ -176,8 +175,6 @@ def review(info, calls_by_file):
     members = [m for m in info['members'] if m['access'] in ('public', 'protected') and not m['jmlOnly']
                and not m['deprecated']]
     declared_file = [l.strip() for l in read_lines(os.path.join(specs_folder(fq), 'declared')) if l.strip()]
-    vdir = os.path.join(VERIFY, dashed(fq))
-    unspecified = [l.strip() for l in read_lines(os.path.join(vdir, 'unspecified')) if l.strip()]
     nullable = info['nullDefault'] == 'nullable'
 
     # N1
@@ -192,7 +189,7 @@ def review(info, calls_by_file):
             f.append(('NOTE' if known else 'ERROR', 'D1', name, 'not declared in the .jml'
                       + (' (listed in declared)' if known else '')))
         elif m['kind'] in ('method', 'constructor') and not m['overrides'] and not m.get('hasCases'):
-            known = ('unspecified ' + name) in declared_file or name in unspecified
+            known = ('unspecified ' + name) in declared_file
             only_mods = bool(m.get('mods'))
             level = 'NOTE' if known else 'REVIEW' if only_mods else 'ERROR'
             f.append((level, 'S1', name, 'no specification case' + (' (only modifiers)' if only_mods else '')
@@ -233,18 +230,16 @@ def review(info, calls_by_file):
     # V1, V2
     has_code = not info['interface'] or any(m['kind'] == 'method' and not m.get('abstract', False) and m['static']
                                              for m in members)
-    if not os.path.isdir(vdir):
+    if not os.path.exists(os.path.join(specs_folder(fq), 'expected-verify')):
         if has_code:
-            f.append(('ERROR', 'V1', '-', 'no SpecsVerify entry testspecs-verify/' + dashed(fq)))
+            f.append(('ERROR', 'V1', '-', 'no SpecsVerify entry (expected-verify in testspecs/<group>/' + dashed(fq) + ')'))
     else:
-        for line in read_lines(os.path.join(vdir, 'options')):
+        for line in read_lines(os.path.join(specs_folder(fq), 'options-verify')):
             m = re.match(r'--exclude=(.*)', line.strip())
             if m:
                 for x in re.split(r'[,;]', m.group(1)):
                     if x and x not in SERIALIZATION:
                         f.append(('REVIEW', 'V2', x, 'excluded from SpecsVerify'))
-        for u in unspecified:
-            f.append(('REVIEW', 'V2', u, 'listed as unspecified for SpecsVerify'))
 
     # P1, R1, R2
     for m in members:

@@ -1,9 +1,11 @@
 package org.jmlspecs.openjmltest.testsuites;
 
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.io.File;
 
+import org.jmlspecs.openjmltest.EscBaseFiles;
 import org.jmlspecs.openjmltest.JmlTestSuite;
 import org.jmlspecs.openjmltest.SpecsEscBase;
 import org.jmlspecs.openjmltest.SpecsFolders;
@@ -20,6 +22,34 @@ public class SpecsGroups extends JmlTestSuite {
             Class<?> c = null;
             try { c = Class.forName(suite); } catch (ClassNotFoundException e) { /* reported below */ }
             assertTrue("testspecs/" + g.getName() + " has no ESC suite " + suite, c != null && SpecsEscBase.class.isAssignableFrom(c));
+        }
+    }
+
+    /** SpecsVerify runs the class folders that have an 'expected-verify' file, so a folder with any other *-verify file
+     * must have one too */
+    @Test
+    public void verifyFoldersHaveExpected() {
+        for (String[] c: SpecsFolders.foldersWith(nm -> nm.endsWith("-verify") && !nm.startsWith("actual"), null)) {
+            String path = SpecsFolders.path(c[0]);
+            assertTrue(path + " has a *-verify file but no expected-verify, so SpecsVerify does not run it",
+                    new File(path, "expected-verify").isFile());
+        }
+    }
+
+    /** The suites that share a class folder do not take each other's expected files as their own */
+    @Test
+    public void expectedFilesAreSeparate() {
+        for (String f: new String[]{ "expected", "expected2", "expected.cvc5" }) {
+            assertTrue(f, EscBaseFiles.isExpectedFile(f, ""));
+            assertFalse(f, EscBaseFiles.isExpectedFile(f, "-verify"));
+        }
+        for (String f: new String[]{ "expected-verify", "expected-verify2", "expected-verify.cvc5" }) {
+            assertFalse(f, EscBaseFiles.isExpectedFile(f, ""));
+            assertTrue(f, EscBaseFiles.isExpectedFile(f, "-verify"));
+        }
+        for (String f: new String[]{ "expected-compile", "expected-run", "expected-check" }) {
+            assertFalse(f, EscBaseFiles.isExpectedFile(f, ""));
+            assertFalse(f, EscBaseFiles.isExpectedFile(f, "-verify"));
         }
     }
 

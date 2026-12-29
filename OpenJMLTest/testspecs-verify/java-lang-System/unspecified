@@ -1,2 +1,0 @@
-getSecurityManager()
-setSecurityManager(java.lang.SecurityManager)

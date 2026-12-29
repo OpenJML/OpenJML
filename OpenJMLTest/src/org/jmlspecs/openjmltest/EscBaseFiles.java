@@ -142,8 +142,23 @@ public abstract class EscBaseFiles extends EscBase {
      * Default options are setup in 'collectArgs'.  The options in 'opts' are appended to them. 
      * **/
     public void escOnFiles(String sourceDirname, String outDir, String ... opts) {
+        escOnFilesWithSuffix("", sourceDirname, outDir, opts);
+    }
+
+    /** Whether a file name is that of an expected output with the given suffix: 'expected<suffix>', perhaps followed by
+     * more text (e.g. the number of an alternate, or a solver tag). With an empty suffix, the files of the other kinds
+     * of test that may share the folder are excluded (RAC, SpecsBase and SpecsVerify). */
+    public static boolean isExpectedFile(String name, String suffix) {
+        if (!name.startsWith("expected" + suffix)) return false;
+        return !suffix.isEmpty() || !(name.endsWith("-compile") || name.endsWith("-run")
+                || name.startsWith("expected-check") || name.startsWith("expected-verify"));
+    }
+
+    /** The same as escOnFiles, but with output file 'actual<suffix>' and expected files 'expected<suffix>*',
+     * so that a folder can hold the results of more than one kind of ESC test */
+    public void escOnFilesWithSuffix(String suffix, String sourceDirname, String outDir, String ... opts) {
         boolean print = false;
-        String actCompile = outDir + "/actual";
+        String actCompile = outDir + "/actual" + suffix;
         new File(actCompile).delete();
         try (PrintWriter pw = new PrintWriter(actCompile)) {
             java.util.List<String> args = collectArgs(sourceDirname, outDir, opts);
@@ -159,7 +174,7 @@ public abstract class EscBaseFiles extends EscBase {
             // solver (e.g. a proof an old version cannot find) and a trailing '.lenient' output that differs only because
             // the solver accepts behavior beyond the standard; both are matched the same way.
             String prover = solver != null ? solver : org.jmlspecs.openjml.JmlOption.PROVER.defaultValue().toString();
-            var files = new File(outDir).list((f,s)->s.startsWith("expected") && !s.endsWith("-compile") && !s.endsWith(("-run"))
+            var files = new File(outDir).list((f,s)->isExpectedFile(s, suffix)
                                                     && (s.indexOf('.') < 0
                                                         || solverTagMatches(prover, s.substring(s.indexOf('.')+1).replaceFirst("\\.(bad|lenient)$", ""))));
             assertTrue("There are no expected output files in " + outDir, 0 != files.length);
