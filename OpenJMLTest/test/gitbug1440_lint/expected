@@ -1,0 +1,55 @@
+test/gitbug1440_lint/Test.java:42: warning: [jml-lint] This allow annotation has no effect: no operation or call on this line might throw an exception
+        //@ allow NullPointerException; // warning: applies to this line only
+            ^
+test/gitbug1440_lint/Test.java:46: warning: [jml-lint] This allow annotation has no effect: no operation or call on this line might throw an exception
+        list //@ allow IndexOutOfBoundsException; // warning: the call is on the next line
+                 ^
+test/gitbug1440_lint/Test.java:50: warning: [jml-lint] This forbid annotation has no effect: no operation or call on this line might throw an exception
+        int k = 0; //@ forbid NullPointerException; // warning
+                       ^
+test/gitbug1440_lint/Test.java:51: warning: [jml-lint] This ignore annotation has no effect: no operation or call on this line might throw an exception
+        k = i + 1; //@ ignore; // warning
+                       ^
+test/gitbug1440_lint/Test.java:52: warning: [jml-lint] This ignore annotation has no effect: no operation or call on this line might throw an exception
+        k = s; //@ ignore; // warning
+                   ^
+test/gitbug1440_lint/Test.java:53: warning: [jml-lint] This ignore annotation has no effect: no operation or call on this line might throw an exception
+        k = Test.s; //@ ignore; // warning
+                        ^
+test/gitbug1440_lint/Test.java:54: warning: [jml-lint] This ignore annotation has no effect: no operation or call on this line might throw an exception
+        k = this.f; //@ ignore; // warning
+                        ^
+test/gitbug1440_lint/Test.java:55: warning: [jml-lint] This ignore annotation has no effect: no operation or call on this line might throw an exception
+        k = f; //@ ignore; // warning
+                   ^
+test/gitbug1440_lint/Test.java:56: warning: [jml-lint] This allow annotation has no effect: no operation or call on this line might throw an exception
+        double d = 1.0; //@ allow; // warning
+                            ^
+test/gitbug1440_lint/Test.java:57: warning: [jml-lint] This allow annotation has no effect: no operation or call on this line might throw an exception
+        d = (double)k; //@ allow; // warning
+                           ^
+test/gitbug1440_lint/Test.java:58: warning: [jml-lint] This allow annotation has no effect: no operation or call on this line might throw an exception
+        Object x = (Object)this; //@ allow; // warning
+                                     ^
+test/gitbug1440_lint/Test.java:59: warning: [jml-lint] This allow annotation has no effect: no operation or call on this line might throw an exception
+        if (i > 0) k++; //@ allow; forbid NullPointerException; // two warnings
+                            ^
+test/gitbug1440_lint/Test.java:59: warning: [jml-lint] This forbid annotation has no effect: no operation or call on this line might throw an exception
+        if (i > 0) k++; //@ allow; forbid NullPointerException; // two warnings
+                                   ^
+test/gitbug1440_lint/Test.java:61: warning: [jml-lint] This allow annotation has no effect: no operation or call on this line might throw an exception
+            int g = 0; //@ allow; // warning
+                           ^
+test/gitbug1440_lint/Test.java:65: warning: [jml-lint] This forbid annotation has no effect: no operation or call on this line might throw an exception
+        if (i > 0) throw new RuntimeException(); //@ forbid RuntimeException; // warning
+                                                     ^
+test/gitbug1440_lint/Test.java:74: warning: [jml-lint] This allow annotation has no effect: no operation or call on this line might throw an exception
+    static int c = 1; //@ allow; // warning
+                          ^
+test/gitbug1440_lint/Test.java:70: warning: [jml-lint] This allow annotation has no effect: no operation or call on this line might throw an exception
+    int c = 1; //@ allow; // warning
+                   ^
+test/gitbug1440_lint/Test.java:77: warning: [jml-lint] This allow annotation has no effect: no operation or call on this line might throw an exception
+    static int c = 1; //@ allow; // warning
+                          ^
+18 warnings

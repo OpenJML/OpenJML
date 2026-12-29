@@ -1,0 +1,220 @@
+test/gitbug1440/Test.java:97: warning: Conflicting allow, forbid or ignore annotations on this line for the same exception
+        reqElse(i); //@ allow IllegalArgumentException; forbid IllegalArgumentException; // error, and a warning
+               ^
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.reqElse(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.reqElse(int) with prover !!!! - no warnings
+Starting proof of Test.exceptional(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.exceptional(int) with prover !!!! - no warnings
+Starting proof of Test.mayThrow() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.mayThrow() with prover !!!! - no warnings
+Starting proof of Test.normal() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.normal() with prover !!!! - no warnings
+Starting proof of Test.rec(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.rec(int) with prover !!!! - no warnings
+Starting proof of Test.forbidReqElse(int) with prover !!!!
+test/gitbug1440/Test.java:37: verify: The prover cannot establish an assertion (ForbiddenException: test/gitbug1440/Test.java:10:) in method forbidReqElse: Test.reqElse(int)
+        reqElse(i); //@ forbid IllegalArgumentException; // error
+               ^
+test/gitbug1440/Test.java:10: verify: Associated declaration: test/gitbug1440/Test.java:37:
+    public static void reqElse(int i) { if (i < 0) throw new IllegalArgumentException(); }
+                       ^
+Completed proof of Test.forbidReqElse(int) with prover !!!! - with warnings
+Starting proof of Test.forbidReqElseOK(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.forbidReqElseOK(int) with prover !!!! - no warnings
+Starting proof of Test.forbidExceptional(int) with prover !!!!
+test/gitbug1440/Test.java:44: verify: The prover cannot establish an assertion (ForbiddenException: test/gitbug1440/Test.java:18:) in method forbidExceptional: Test.exceptional(int)
+        exceptional(i); //@ forbid IllegalArgumentException; // error
+                   ^
+test/gitbug1440/Test.java:18: verify: Associated declaration: test/gitbug1440/Test.java:44:
+    public static void exceptional(int i) { if (i < 0) throw new IllegalArgumentException(); }
+                       ^
+Completed proof of Test.forbidExceptional(int) with prover !!!! - with warnings
+Starting proof of Test.forbidMayThrow() with prover !!!!
+test/gitbug1440/Test.java:47: verify: The prover cannot establish an assertion (ForbiddenException: test/gitbug1440/Test.java:23:) in method forbidMayThrow: Test.mayThrow()
+        mayThrow(); //@ forbid IOException; // error
+                ^
+test/gitbug1440/Test.java:23: verify: Associated declaration: test/gitbug1440/Test.java:47:
+    public static void mayThrow() throws IOException { }
+                       ^
+Completed proof of Test.forbidMayThrow() with prover !!!! - with warnings
+Starting proof of Test.forbidNormal() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.forbidNormal() with prover !!!! - no warnings
+Starting proof of Test.forbidAll(int) with prover !!!!
+test/gitbug1440/Test.java:53: verify: The prover cannot establish an assertion (ForbiddenException: test/gitbug1440/Test.java:10:) in method forbidAll: Test.reqElse(int)
+        reqElse(i); //@ forbid; // error
+               ^
+test/gitbug1440/Test.java:10: verify: Associated declaration: test/gitbug1440/Test.java:53:
+    public static void reqElse(int i) { if (i < 0) throw new IllegalArgumentException(); }
+                       ^
+Completed proof of Test.forbidAll(int) with prover !!!! - with warnings
+Starting proof of Test.forbidSuper(int) with prover !!!!
+test/gitbug1440/Test.java:56: verify: The prover cannot establish an assertion (ForbiddenException: test/gitbug1440/Test.java:10:) in method forbidSuper: Test.reqElse(int)
+        reqElse(i); //@ forbid RuntimeException; // error
+               ^
+test/gitbug1440/Test.java:10: verify: Associated declaration: test/gitbug1440/Test.java:56:
+    public static void reqElse(int i) { if (i < 0) throw new IllegalArgumentException(); }
+                       ^
+Completed proof of Test.forbidSuper(int) with prover !!!! - with warnings
+Starting proof of Test.forbidNoSpec() with prover !!!!
+test/gitbug1440/Test.java:60: verify: The prover cannot establish an assertion (ForbiddenException: test/gitbug1440/Test.java:62:) in method forbidNoSpec: Test.noSpec()
+        noSpec(); //@ forbid; // error
+              ^
+test/gitbug1440/Test.java:62: verify: Associated declaration: test/gitbug1440/Test.java:60:
+    static void noSpec() { }
+                ^
+Completed proof of Test.forbidNoSpec() with prover !!!! - with warnings
+Starting proof of Test.noSpec() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.noSpec() with prover !!!! - no warnings
+Starting proof of Test.forbidOther(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.forbidOther(int) with prover !!!! - no warnings
+Starting proof of Test.forbidCaught(int) with prover !!!!
+test/gitbug1440/Test.java:69: verify: The prover cannot establish an assertion (ForbiddenException: test/gitbug1440/Test.java:10:) in method forbidCaught: Test.reqElse(int)
+            reqElse(i); //@ forbid IllegalArgumentException; // error
+                   ^
+test/gitbug1440/Test.java:10: verify: Associated declaration: test/gitbug1440/Test.java:69:
+    public static void reqElse(int i) { if (i < 0) throw new IllegalArgumentException(); }
+                       ^
+Completed proof of Test.forbidCaught(int) with prover !!!! - with warnings
+Starting proof of Test.forbidDeclared(int) with prover !!!!
+test/gitbug1440/Test.java:74: verify: The prover cannot establish an assertion (ForbiddenException: test/gitbug1440/Test.java:10:) in method forbidDeclared: Test.reqElse(int)
+        reqElse(i); //@ forbid IllegalArgumentException; // error
+               ^
+test/gitbug1440/Test.java:10: verify: Associated declaration: test/gitbug1440/Test.java:74:
+    public static void reqElse(int i) { if (i < 0) throw new IllegalArgumentException(); }
+                       ^
+Completed proof of Test.forbidDeclared(int) with prover !!!! - with warnings
+Starting proof of Test.forbidRec(int) with prover !!!!
+test/gitbug1440/Test.java:77: verify: The prover cannot establish an assertion (Precondition: test/gitbug1440/Test.java:32:) in method forbidRec
+        rec(i); //@ forbid IllegalArgumentException; // error: just the precondition
+           ^
+test/gitbug1440/Test.java:32: verify: Associated declaration: test/gitbug1440/Test.java:77:
+    public static void rec(int i) { if (i < 0) throw new IllegalArgumentException(); }
+                       ^
+test/gitbug1440/Test.java:30: verify: Precondition conjunct is false: i >= 0
+    //@   recommends i >= 0 else IllegalArgumentException;
+                       ^
+Completed proof of Test.forbidRec(int) with prover !!!! - with warnings
+Starting proof of Test.forbidNew(int) with prover !!!!
+test/gitbug1440/Test.java:80: verify: The prover cannot establish an assertion (ForbiddenException: test/gitbug1440/Test.java:86:) in method forbidNew: Test.Made.Made(int)
+        new Made(i); //@ forbid IllegalArgumentException; // error
+        ^
+test/gitbug1440/Test.java:86: verify: Associated declaration: test/gitbug1440/Test.java:80:
+        public Made(int i) { if (i < 0) throw new IllegalArgumentException(); }
+               ^
+Completed proof of Test.forbidNew(int) with prover !!!! - with warnings
+Proving methods in Test.Made
+Starting proof of Test.Made.Made(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Made.Made(int) with prover !!!! - no warnings
+Completed proving methods in Test.Made
+Starting proof of Test.allowSpecific(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.allowSpecific(int) with prover !!!! - no warnings
+Starting proof of Test.forbidSpecific(int) with prover !!!!
+test/gitbug1440/Test.java:94: verify: The prover cannot establish an assertion (ForbiddenException: test/gitbug1440/Test.java:10:) in method forbidSpecific: Test.reqElse(int)
+        reqElse(i); //@ forbid IllegalArgumentException; allow RuntimeException; // error
+               ^
+test/gitbug1440/Test.java:10: verify: Associated declaration: test/gitbug1440/Test.java:94:
+    public static void reqElse(int i) { if (i < 0) throw new IllegalArgumentException(); }
+                       ^
+Completed proof of Test.forbidSpecific(int) with prover !!!! - with warnings
+Starting proof of Test.conflict(int) with prover !!!!
+test/gitbug1440/Test.java:97: verify: The prover cannot establish an assertion (ForbiddenException: test/gitbug1440/Test.java:10:) in method conflict: Test.reqElse(int)
+        reqElse(i); //@ allow IllegalArgumentException; forbid IllegalArgumentException; // error, and a warning
+               ^
+test/gitbug1440/Test.java:10: verify: Associated declaration: test/gitbug1440/Test.java:97:
+    public static void reqElse(int i) { if (i < 0) throw new IllegalArgumentException(); }
+                       ^
+Completed proof of Test.conflict(int) with prover !!!! - with warnings
+Starting proof of Test.ignoreReqElse(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.ignoreReqElse(int) with prover !!!! - no warnings
+Starting proof of Test.ignoreMayThrow() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.ignoreMayThrow() with prover !!!! - no warnings
+Starting proof of Test.ignoreOther(int) with prover !!!!
+test/gitbug1440/Test.java:113: verify: The prover cannot establish an assertion (ExceptionalPostcondition: test/gitbug1440/Test.java:111:) in method ignoreOther
+        reqElse(i); //@ ignore NullPointerException;
+               ^
+test/gitbug1440/Test.java:111: verify: Associated declaration: test/gitbug1440/Test.java:113:
+    //@ normal_behavior
+        ^
+Completed proof of Test.ignoreOther(int) with prover !!!! - with warnings
+Starting proof of Test.allowReqElse(int) with prover !!!!
+test/gitbug1440/Test.java:117: verify: The prover cannot establish an assertion (ExceptionalPostcondition: test/gitbug1440/Test.java:115:) in method allowReqElse
+        reqElse(i); //@ allow IllegalArgumentException;
+               ^
+test/gitbug1440/Test.java:115: verify: Associated declaration: test/gitbug1440/Test.java:117:
+    //@ normal_behavior
+        ^
+Completed proof of Test.allowReqElse(int) with prover !!!! - with warnings
+Starting proof of Test.allowNoSpec(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.allowNoSpec(int) with prover !!!! - no warnings
+Starting proof of Test.none(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.none(int) with prover !!!! - no warnings
+Starting proof of Test.caught(int) with prover !!!!
+test/gitbug1440/Test.java:134: verify: The prover cannot establish an assertion (Assert) in method caught
+            //@ assert false; // error: reachable
+                ^
+Completed proof of Test.caught(int) with prover !!!! - with warnings
+Starting proof of Test.castPlain(Object) with prover !!!!
+test/gitbug1440/Test.java:142: verify: The prover cannot establish an assertion (PossiblyBadCast) in method castPlain: a Object cannot be proved to be a Test
+        return (Test)o; // error
+               ^
+Completed proof of Test.castPlain(Object) with prover !!!! - with warnings
+Starting proof of Test.castAllow(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.castAllow(Object) with prover !!!! - no warnings
+Starting proof of Test.castIgnore(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.castIgnore(Object) with prover !!!! - no warnings
+Starting proof of Test.castCaught(Object) with prover !!!!
+test/gitbug1440/Test.java:157: verify: The prover cannot establish an assertion (Assert) in method castCaught
+            //@ assert false; // error: reachable
+                ^
+Completed proof of Test.castCaught(Object) with prover !!!! - with warnings
+Starting proof of Test.castDeclared(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.castDeclared(Object) with prover !!!! - no warnings
+Starting proof of Test.castForbidden(Object) with prover !!!!
+test/gitbug1440/Test.java:167: verify: The prover cannot establish an assertion (PossiblyBadCast) in method castForbidden: a Object cannot be proved to be a Test
+            return (Test)o; //@ forbid ClassCastException; // error
+                   ^
+Completed proof of Test.castForbidden(Object) with prover !!!! - with warnings
+Completed proving methods in Test
+1 warning
+33 verification failures

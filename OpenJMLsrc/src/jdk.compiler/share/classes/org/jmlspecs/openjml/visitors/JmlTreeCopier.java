@@ -960,7 +960,6 @@ public class JmlTreeCopier extends TreeCopier<Void> implements JmlTreeVisitor<JC
         copy.thisSymbol = that.thisSymbol;
         copy.sym = that.sym;
         copy.type = that.type;
-        copy.lineAnnotations = that.lineAnnotations;
         return copy;
     }
 

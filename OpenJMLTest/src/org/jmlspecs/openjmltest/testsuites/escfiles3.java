@@ -1280,6 +1280,24 @@ public class escfiles3 extends EscBaseFiles {
         helpEscFile("test/gitbug1360_copySign", "test/gitbug1360_copySignReal", "--code-math=safe", "--fpreal");
     }
 
+    // allow, forbid, ignore on calls whose specs have no recommends clauses, and on casts (#1440)
+    @Test
+    public void gitbug1440() {
+        helpEscSimple();
+    }
+
+    // Line annotations in interfaces, enums, records, nested, local and anonymous classes (#1440)
+    @Test
+    public void gitbug1440_places() {
+        helpEscSimple();
+    }
+
+    // Warnings for line annotations that can have no effect (#1440)
+    @Test
+    public void gitbug1440_lint() {
+        helpEscSimple("--check");
+    }
+
     // allow, forbid, ignore, catch and signals_only at calls that violate recommends clauses (#1431)
     @Test
     public void gitbug1431() {
