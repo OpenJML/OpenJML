@@ -7033,6 +7033,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								} catch (JmlNotImplementedException e) {
 									notImplemented(clause.keyword + " clause containing ", e, clause.source());
 									result = null;
+								} catch (NoModelMethod e) {
+									throw e; // The clause is skipped, below (#1098)
 								} catch (Throwable t) {
 									utils.unexpectedException(t, "addPostConditions");
 								} finally {
@@ -9964,7 +9966,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		// breakName == null ==> return in the method being converted: convertexpr,
 		// assign to resultExpr, keep return statement
 		addTraceableComment(that);
-		JCExpression retValue = convertExpr(that.getExpression());
+		JCExpression retValue;
+		try {
+			retValue = convertExpr(that.getExpression());
+		} catch (NoModelMethod e) {
+			// RAC skips an invariant or initially clause that reads a model field without a representation:
+			// the method generated for the clause returns true (#1098)
+			String name = methodDecl.name.toString();
+			if (translatingLambda || !(Strings.isInvariantMethodName(name) || Strings.isInitiallyMethodName(name))) throw e;
+			retValue = treeutils.trueLit;
+		}
 		int p = that.pos;
 		if (retValue != null) {
 			// The method symbol's return type carries the specs' nullity annotations; the result's type does not
@@ -26028,7 +26039,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		        var blcheck = pushBlock();
 		        addStat(comment("Print statement: " + that));
 		        ListBuffer<JCExpression> exprs = new ListBuffer<>();
-		        for (var e: that.expressions) exprs.add(convertJML(e));
+		        try {
+		            for (var e: that.expressions) exprs.add(convertJML(e));
+		        } catch (NoModelMethod e) {
+		            popBlock(that, blcheck); // Skip the statement; a warning has been given (#1098)
+		            return;
+		        }
                 JCFieldAccess m = findUtilsMethod(that, "println");
                 JCExpression dim = treeutils.makeIntLiteral(that, that.expressions.length());
                 var eltype = treeutils.makeType(that, syms.objectType);
@@ -26179,6 +26195,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				error(that, "Unknown token type in JmlAssertionAdder.visitJmlStatementExpr: " + that.keyword);
 
 			}
+		} catch (NoModelMethod e) {
+			// Skip the statement; a warning has been given (#1098)
 		} catch (JmlNotImplementedException e) {
 			notImplemented(that.clauseType.keyword() + " statement containing ", e);
 		} catch (Exception e) {
@@ -26837,6 +26855,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         addAssert(j, Label.ABRUPT_POSTCONDITION, pred, cl != null ? cl : rx.spec, cl != null ? cl.source() : log.currentSourceFile());
     }
 
+    /** Runs 'check', which translates a clause and adds its check, unless the clause reads a model field without
+     * a representation: RAC then skips the clause, a warning having been given (#1098) */
+    protected void unlessNoModel(Runnable check) {
+        try {
+            check.run();
+        } catch (NoModelMethod e) {
+            // skip
+        }
+    }
+
     /** RAC of refining statement 'that' (#1279), using only its first spec case:
      * <pre>
      *   assert requires;
@@ -26861,7 +26889,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         for (JCVariableDecl decl : that.decls) addStat(decl);
         if (cs != null) {
             for (JmlMethodClause clause : cs.clauses) {
-                if (clause.clauseKind == requiresClauseKind) addAssert(clause, Label.PRECONDITION, convertJML(((JmlMethodClauseExpr)clause).expression));
+                if (clause.clauseKind == requiresClauseKind) unlessNoModel(() ->
+                    addAssert(clause, Label.PRECONDITION, convertJML(((JmlMethodClauseExpr)clause).expression)));
             }
         }
         JCVariableDecl exitDecl = treeutils.makeVarDef(syms.intType, names.fromString("_JML__refiningExit_" + that.pos),
@@ -26888,7 +26917,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     addAssert(p, Label.POSTCONDITION, treeutils.falseLit, cs, cs.source());
                 }
                 for (JmlMethodClause clause : cs.clauses) {
-                    if (clause.clauseKind == MethodExprClauseExtensions.ensuresClauseKind) addAssert(clause, Label.POSTCONDITION, convertJML(((JmlMethodClauseExpr)clause).expression));
+                    if (clause.clauseKind == MethodExprClauseExtensions.ensuresClauseKind) unlessNoModel(() ->
+                        addAssert(clause, Label.POSTCONDITION, convertJML(((JmlMethodClauseExpr)clause).expression)));
                 }
             }
             JCBreak br = M.at(that).Break(out.label);
@@ -26907,7 +26937,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 ListBuffer<JCStatement> check2 = pushBlock();
                 JCBlock b;
                 try {
-                    assertRefiningExit(rx, j);
+                    unlessNoModel(() -> assertRefiningExit(rx, j));
                     if (jump instanceof JCReturn r) {
                         finishReturn(r, r.expr == null || resultSym == null ? null : treeutils.makeIdent(r.pos, resultSym));
                     } else if (jump instanceof JCBreak k) {
@@ -26948,8 +26978,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 } else {
                     // as in the summary, only an exception of the clause's type may leave the block
                     if (cl.vardef != null) addAssert(that, Label.SIGNALS, treeutils.makeInstanceOf(that.pos, copy(exceptionId), cl.vardef.type), cl, cl.source());
-                    withSignalsVar(cl, copy(exceptionId), () ->
-                        addAssert(that, Label.SIGNALS, convertJML(cl.expression), cl, cl.source()));
+                    withSignalsVar(cl, copy(exceptionId), () -> unlessNoModel(() ->
+                        addAssert(that, Label.SIGNALS, convertJML(cl.expression), cl, cl.source())));
                 }
             } finally {
                 JCBlock b = popBlock(that, check2);

@@ -1,0 +1,141 @@
+Proving methods in TestArrays
+Starting proof of TestArrays.null_int() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrays.null_int() with prover !!!! - no warnings
+Starting proof of TestArrays.wrong_hashCode_int() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_hashCode_int
+        //@ check h != 0;
+            ^
+Completed proof of TestArrays.wrong_hashCode_int() with prover !!!! - with warnings
+Starting proof of TestArrays.wrong_toString_int() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_toString_int
+        //@ check !s.equals("null");
+            ^
+Completed proof of TestArrays.wrong_toString_int() with prover !!!! - with warnings
+Starting proof of TestArrays.null_long() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrays.null_long() with prover !!!! - no warnings
+Starting proof of TestArrays.wrong_hashCode_long() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_hashCode_long
+        //@ check h != 0;
+            ^
+Completed proof of TestArrays.wrong_hashCode_long() with prover !!!! - with warnings
+Starting proof of TestArrays.wrong_toString_long() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_toString_long
+        //@ check !s.equals("null");
+            ^
+Completed proof of TestArrays.wrong_toString_long() with prover !!!! - with warnings
+Starting proof of TestArrays.null_short() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrays.null_short() with prover !!!! - no warnings
+Starting proof of TestArrays.wrong_hashCode_short() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_hashCode_short
+        //@ check h != 0;
+            ^
+Completed proof of TestArrays.wrong_hashCode_short() with prover !!!! - with warnings
+Starting proof of TestArrays.wrong_toString_short() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_toString_short
+        //@ check !s.equals("null");
+            ^
+Completed proof of TestArrays.wrong_toString_short() with prover !!!! - with warnings
+Starting proof of TestArrays.null_char() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrays.null_char() with prover !!!! - no warnings
+Starting proof of TestArrays.wrong_hashCode_char() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_hashCode_char
+        //@ check h != 0;
+            ^
+Completed proof of TestArrays.wrong_hashCode_char() with prover !!!! - with warnings
+Starting proof of TestArrays.wrong_toString_char() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_toString_char
+        //@ check !s.equals("null");
+            ^
+Completed proof of TestArrays.wrong_toString_char() with prover !!!! - with warnings
+Starting proof of TestArrays.null_byte() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrays.null_byte() with prover !!!! - no warnings
+Starting proof of TestArrays.wrong_hashCode_byte() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_hashCode_byte
+        //@ check h != 0;
+            ^
+Completed proof of TestArrays.wrong_hashCode_byte() with prover !!!! - with warnings
+Starting proof of TestArrays.wrong_toString_byte() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_toString_byte
+        //@ check !s.equals("null");
+            ^
+Completed proof of TestArrays.wrong_toString_byte() with prover !!!! - with warnings
+Starting proof of TestArrays.null_boolean() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrays.null_boolean() with prover !!!! - no warnings
+Starting proof of TestArrays.wrong_hashCode_boolean() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:139: verify: The prover cannot establish an assertion (Assert) in method wrong_hashCode_boolean
+        //@ check h != 0;
+            ^
+Completed proof of TestArrays.wrong_hashCode_boolean() with prover !!!! - with warnings
+Starting proof of TestArrays.wrong_toString_boolean() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_toString_boolean
+        //@ check !s.equals("null");
+            ^
+Completed proof of TestArrays.wrong_toString_boolean() with prover !!!! - with warnings
+Starting proof of TestArrays.null_float() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrays.null_float() with prover !!!! - no warnings
+Starting proof of TestArrays.wrong_hashCode_float() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:156: verify: The prover cannot establish an assertion (Assert) in method wrong_hashCode_float
+        //@ check h != 0;
+            ^
+Completed proof of TestArrays.wrong_hashCode_float() with prover !!!! - with warnings
+Starting proof of TestArrays.wrong_toString_float() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:161: verify: The prover cannot establish an assertion (Assert) in method wrong_toString_float
+        //@ check !s.equals("null");
+            ^
+Completed proof of TestArrays.wrong_toString_float() with prover !!!! - with warnings
+Starting proof of TestArrays.null_double() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrays.null_double() with prover !!!! - no warnings
+Starting proof of TestArrays.wrong_hashCode_double() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:173: verify: The prover cannot establish an assertion (Assert) in method wrong_hashCode_double
+        //@ check h != 0;
+            ^
+Completed proof of TestArrays.wrong_hashCode_double() with prover !!!! - with warnings
+Starting proof of TestArrays.wrong_toString_double() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:178: verify: The prover cannot establish an assertion (Assert) in method wrong_toString_double
+        //@ check !s.equals("null");
+            ^
+Completed proof of TestArrays.wrong_toString_double() with prover !!!! - with warnings
+Starting proof of TestArrays.null_Object() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrays.null_Object() with prover !!!! - no warnings
+Starting proof of TestArrays.wrong_hashCode_Object() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:190: verify: The prover cannot establish an assertion (Assert) in method wrong_hashCode_Object
+        //@ check h != 0;
+            ^
+Completed proof of TestArrays.wrong_hashCode_Object() with prover !!!! - with warnings
+Starting proof of TestArrays.wrong_toString_Object() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:195: verify: The prover cannot establish an assertion (Assert) in method wrong_toString_Object
+        //@ check !s.equals("null");
+            ^
+Completed proof of TestArrays.wrong_toString_Object() with prover !!!! - with warnings
+Starting proof of TestArrays.deepNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrays.deepNull() with prover !!!! - no warnings
+Starting proof of TestArrays.wrong_deepHashCode() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:207: verify: The prover cannot establish an assertion (Assert) in method wrong_deepHashCode
+        //@ check h != 0;
+            ^
+Completed proof of TestArrays.wrong_deepHashCode() with prover !!!! - with warnings
+Starting proof of TestArrays.wrong_deepToString() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:212: verify: The prover cannot establish an assertion (Assert) in method wrong_deepToString
+        //@ check !s.equals("null");
+            ^
+Completed proof of TestArrays.wrong_deepToString() with prover !!!! - with warnings
+Starting proof of TestArrays.notNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrays.notNull() with prover !!!! - no warnings
+Starting proof of TestArrays.wrong_notNull() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Arrays/TestArrays.java:222: verify: The prover cannot establish an assertion (Assert) in method wrong_notNull
+        //@ check s.equals("null");
+            ^
+Completed proof of TestArrays.wrong_notNull() with prover !!!! - with warnings
+Completed proving methods in TestArrays
+21 verification failures

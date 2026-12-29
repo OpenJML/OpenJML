@@ -1,0 +1,38 @@
+Proving methods in TestIntStream
+Starting proof of TestIntStream.rangeEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStream.rangeEmpty() with prover !!!! - no warnings
+Starting proof of TestIntStream.wrong_rangeEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-stream-IntStream/TestIntStream.java:29: verify: The prover cannot establish an assertion (Assert) in method wrong_rangeEmpty
+        //-RAC@ check s.values.length != 0;
+                ^
+Completed proof of TestIntStream.wrong_rangeEmpty() with prover !!!! - with warnings
+Starting proof of TestIntStream.rangeClosedEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStream.rangeClosedEmpty() with prover !!!! - no warnings
+Starting proof of TestIntStream.wrong_rangeClosedEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-stream-IntStream/TestIntStream.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_rangeClosedEmpty
+        //-RAC@ check s.values.length != 0;
+                ^
+Completed proof of TestIntStream.wrong_rangeClosedEmpty() with prover !!!! - with warnings
+Starting proof of TestIntStream.range() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStream.range() with prover !!!! - no warnings
+Starting proof of TestIntStream.wrong_range() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-stream-IntStream/TestIntStream.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_range
+        //-RAC@ check s.values.length == 3;
+                ^
+Completed proof of TestIntStream.wrong_range() with prover !!!! - with warnings
+Starting proof of TestIntStream.rangeClosed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStream.rangeClosed() with prover !!!! - no warnings
+Starting proof of TestIntStream.wrong_rangeClosed() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-stream-IntStream/TestIntStream.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_rangeClosed
+        //-RAC@ check s.values.length == 2;
+                ^
+Completed proof of TestIntStream.wrong_rangeClosed() with prover !!!! - with warnings
+Starting proof of TestIntStream.rangeSame() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntStream.rangeSame() with prover !!!! - no warnings
+Completed proving methods in TestIntStream
+4 verification failures
