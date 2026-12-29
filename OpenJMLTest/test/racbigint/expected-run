@@ -7,14 +7,22 @@ LABEL XX = 1234567890123456789012345678900
 test/racbigint/bigint.java:35: verify: JML Division by zero
             //@ set bb = bb / zero;
                             ^
+test/racbigint/bigint.java:35: verify: JML expression is undefined because its evaluation threw an exception
+            //@ set bb = bb / zero;
+                ^
+    java.lang.ArithmeticException: / by zero
 java.lang.ArithmeticException: / by zero
-	at java.base/org.jmlspecs.lang.internal.bigint.divide(bigint.java:79)
+	at java.base/org.jmlspecs.lang.internal.bigint.divide(bigint.java:83)
 	at bigint.main(bigint.java:35)
 test/racbigint/bigint.java:40: verify: JML Division by zero
             //@ set prod = prod % 0;
                                 ^
+test/racbigint/bigint.java:40: verify: JML expression is undefined because its evaluation threw an exception
+            //@ set prod = prod % 0;
+                ^
+    java.lang.ArithmeticException: mod by zero
 java.lang.ArithmeticException: mod by zero
-	at java.base/org.jmlspecs.lang.internal.bigint.mod(bigint.java:84)
+	at java.base/org.jmlspecs.lang.internal.bigint.mod(bigint.java:88)
 	at bigint.main(bigint.java:40)
 LABEL BBB = -417
 true

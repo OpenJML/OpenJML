@@ -615,15 +615,13 @@ public class racfiles extends RacBase {
 
     @Test
     public void gitbug1368() {
-        // A bad cast in JML: UndefinedBadCast is reported, then the ClassCastException propagates (#1368)
-        expectedRACExit = 1;
+        // A bad cast in JML: UndefinedBadCast is reported (#1368), then the ClassCastException (#1429)
         helpCompileRun("U", "--rac-java-checks");
     }
 
     @Test
     public void gitbug1368_nojavachecks() {
-        // Without --rac-java-checks only the ClassCastException is thrown (#1368)
-        expectedRACExit = 1;
+        // Without --rac-java-checks only the ClassCastException is reported (#1368, #1429)
         helpCompileRun("U", "--no-rac-java-checks");
     }
 
@@ -1017,5 +1015,28 @@ public class racfiles extends RacBase {
     @Test
     public void gitbug1429() {
         helpRac("test/gitbug1429/A.java", "test/gitbug1429", "A");
+    }
+
+    // As gitbug1429, for Errors
+    @Test
+    public void gitbug1429errors() {
+        helpRac("test/gitbug1429errors/B.java", "test/gitbug1429errors", "B");
+    }
+
+    @Test
+    public void gitbug1429errors_exception() {
+        setRacMode("exception");
+        helpRac("test/gitbug1429errors/B.java", "test/gitbug1429errors/exception", "B");
+    }
+
+    @Test
+    public void gitbug1429errors_assertionerror() {
+        setRacMode("assertionerror");
+        helpRac("test/gitbug1429errors/B.java", "test/gitbug1429errors/assertionerror", "B");
+    }
+
+    /** Sets how the program reports assertion failures (property org.jmlspecs.openjml.rac) */
+    private void setRacMode(String mode) {
+        rac = new String[]{jdk, "-ea", "-Dorg.jmlspecs.openjml.rac=" + mode, "-classpath", setupOutdir(), null};
     }
 }

@@ -3,6 +3,10 @@ PRINTING Z 200 50 7 null 99 false true
 test/racprinting/PR.java:14: verify: JML A null object is dereferenced within a JML expression
     //@ print "NULL?", p, p.ff;
                            ^
+test/racprinting/PR.java:14: verify: JML expression is undefined because its evaluation threw an exception
+    //@ print "NULL?", p, p.ff;
+        ^
+    java.lang.NullPointerException: Cannot read field "ff" because "<local10>" is null
 DONE
 
 ERR:

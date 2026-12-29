@@ -33,13 +33,13 @@ public class bigint {
         //@ ghost \bigint xx = (\lbl XX x*10);
         try {
             //@ set bb = bb / zero;
-        } catch (Exception e) {
-            e.printStackTrace(System.out);
+        } catch (Error e) {
+            e.getCause().printStackTrace(System.out);
         }
         try {
             //@ set prod = prod % 0;
-        } catch (Exception e) {
-            e.printStackTrace(System.out);
+        } catch (Error e) {
+            e.getCause().printStackTrace(System.out);
         }
         //@ set i += 1;
         //@ set ++i;

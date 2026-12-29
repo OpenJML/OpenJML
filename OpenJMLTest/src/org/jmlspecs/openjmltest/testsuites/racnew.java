@@ -1226,7 +1226,6 @@ public class racnew extends RacBase {
     }
     
     @Test public void testNonnullelement() {
-        expectedRACExit = 1;
         helpRacText("tt.TestJava",
                 """
                 package tt;
@@ -1256,8 +1255,9 @@ public class racnew extends RacBase {
                 ,"/tt/TestJava.java:17: JML assertion is false"
                 ,"/tt/TestJava.java:11: JML assertion is false"
                 ,"/tt/TestJava.java:13: JML Division by zero"
-                ,"Exception in thread \"main\" java.lang.ArithmeticException: / by zero"
-                ,"\tat tt.TestJava.main(TestJava.java:13)"
+                ,"/tt/TestJava.java:13: JML expression is undefined because its evaluation threw an exception"
+                ,"    java.lang.ArithmeticException: / by zero"
+                ,"END"
                 );
     }
     
@@ -3086,8 +3086,15 @@ public class racnew extends RacBase {
                 ,"/tt/A.java:8: verify: JML A null object is dereferenced"
                 ,"java.lang.NullPointerException: Cannot read field \"b\" because \"tt.A.a\" is null"
                 ,"/tt/A.java:11: verify: JML A null object is dereferenced within a JML expression"
-                ,"Exception in thread \"main\" java.lang.NullPointerException: Cannot read field \"b\" because \"tt.A.a\" is null"
+                ,"/tt/A.java:11: verify: JML expression is undefined because its evaluation threw an exception"
+                ,"    java.lang.NullPointerException: Cannot read field \"b\" because \"tt.A.a\" is null"
+                ,"Exception in thread \"main\" org.jmlspecs.runtime.JmlAssertionError: /tt/A.java:11: verify: JML expression is undefined because its evaluation threw an exception"
+                ,"    java.lang.NullPointerException: Cannot read field \"b\" because \"tt.A.a\" is null"
+                ,"\tat java.base/org.jmlspecs.runtime.Utils.createException"+locA
+                ,"\tat java.base/org.jmlspecs.runtime.Utils.evaluationError"+locE
                 ,"\tat tt.A.main(A.java:11)"
+                ,"Caused by: java.lang.NullPointerException: Cannot read field \"b\" because \"tt.A.a\" is null"
+                ,"\t... 1 more"
                 );
     }
 
@@ -3112,8 +3119,15 @@ public class racnew extends RacBase {
                 """
                 ,"java.lang.NullPointerException: Cannot read field \"b\" because \"tt.A.a\" is null"
                 ,"/tt/A.java:11: verify: JML A null object is dereferenced within a JML expression"
-                ,"Exception in thread \"main\" java.lang.NullPointerException: Cannot read field \"b\" because \"tt.A.a\" is null"
+                ,"/tt/A.java:11: verify: JML expression is undefined because its evaluation threw an exception"
+                ,"    java.lang.NullPointerException: Cannot read field \"b\" because \"tt.A.a\" is null"
+                ,"Exception in thread \"main\" org.jmlspecs.runtime.JmlAssertionError: /tt/A.java:11: verify: JML expression is undefined because its evaluation threw an exception"
+                ,"    java.lang.NullPointerException: Cannot read field \"b\" because \"tt.A.a\" is null"
+                ,"\tat java.base/org.jmlspecs.runtime.Utils.createException"+locA
+                ,"\tat java.base/org.jmlspecs.runtime.Utils.evaluationError"+locE
                 ,"\tat tt.A.main(A.java:11)"
+                ,"Caused by: java.lang.NullPointerException: Cannot read field \"b\" because \"tt.A.a\" is null"
+                ,"\t... 1 more"
                 );
     }
 
@@ -4167,7 +4181,6 @@ public class racnew extends RacBase {
     @Test
     public void testIsArrayN() {
         expectedExit = 0;
-        expectedRACExit = 1;
         helpRacText("tt.TestJava",
                 """
                 package tt;
@@ -4180,8 +4193,8 @@ public class racnew extends RacBase {
                 }
                 """
                 ,"/tt/TestJava.java:6: verify: JML actual argument may not be null"
-                ,"Exception in thread \"main\" java.lang.NullPointerException: Cannot invoke \"java.lang.Class.isArray()\" because \"<local4>\" is null"
-                ,"\tat tt.TestJava.main(TestJava.java:6)"
+                ,"/tt/TestJava.java:6: verify: JML expression is undefined because its evaluation threw an exception"
+                ,"    java.lang.NullPointerException: Cannot invoke \"java.lang.Class.isArray()\" because \"<local4>\" is null"
                 );
         
     }
@@ -4233,17 +4246,23 @@ public class racnew extends RacBase {
                 }
                 """
                 ,"/tt/TestJava.java:8: verify: JML actual argument may not be null"
-                ,"java.lang.NullPointerException: Cannot invoke \"Object.getClass()\" because \"<local7>\" is null"
+                ,"/tt/TestJava.java:8: verify: JML expression is undefined because its evaluation threw an exception"
+                ,"    java.lang.NullPointerException: Cannot invoke \"Object.getClass()\" because \"<local7>\" is null"
                 ,"/tt/TestJava.java:13: verify: JML actual argument may not be null"
-                ,"java.lang.NullPointerException: Cannot invoke \"Object.getClass()\" because \"null\" is null"
+                ,"/tt/TestJava.java:13: verify: JML expression is undefined because its evaluation threw an exception"
+                ,"    java.lang.NullPointerException: Cannot invoke \"Object.getClass()\" because \"null\" is null"
                 ,"/tt/TestJava.java:19: verify: JML actual argument has an illegal value"
-                ,"java.lang.IllegalArgumentException: Calling \\elemtype on a value that is not an (or does not have) array type: java.lang.Integer"
+                ,"/tt/TestJava.java:19: verify: JML expression is undefined because its evaluation threw an exception"
+                ,"    java.lang.IllegalArgumentException: Calling \\elemtype on a value that is not an (or does not have) array type: java.lang.Integer"
                 ,"/tt/TestJava.java:25: verify: JML actual argument has an illegal value"
-                ,"java.lang.IllegalArgumentException: Calling \\elemtype on a value that is not an (or does not have) array type: int"
+                ,"/tt/TestJava.java:25: verify: JML expression is undefined because its evaluation threw an exception"
+                ,"    java.lang.IllegalArgumentException: Calling \\elemtype on a value that is not an (or does not have) array type: int"
                 ,"/tt/TestJava.java:30: verify: JML actual argument has an illegal value"
-                ,"java.lang.IllegalArgumentException: Calling \\elemtype on a value that is not an (or does not have) array type: java.lang.Integer"
+                ,"/tt/TestJava.java:30: verify: JML expression is undefined because its evaluation threw an exception"
+                ,"    java.lang.IllegalArgumentException: Calling \\elemtype on a value that is not an (or does not have) array type: java.lang.Integer"
                 ,"/tt/TestJava.java:35: verify: JML actual argument has an illegal value"
-                ,"java.lang.IllegalArgumentException: Calling \\elemtype on a value that is not an (or does not have) array type: int"
+                ,"/tt/TestJava.java:35: verify: JML expression is undefined because its evaluation threw an exception"
+                ,"    java.lang.IllegalArgumentException: Calling \\elemtype on a value that is not an (or does not have) array type: int"
                 );
     }
 
