@@ -702,6 +702,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Model methods never throw, whatever kind of spec case they have (#1390)
+    @Test
+    public void gitbug1390() {
+        helpEscSimple();
+    }
+
     // A code case is not used for a call that might run an override (#1243)
     @Test
     public void gitbug1243() {
