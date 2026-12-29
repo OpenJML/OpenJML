@@ -3,7 +3,7 @@ public class Demo {
 @org.jmlspecs.annotation.Options("--z3=mbqi") public static void main(String... args) {
   //@ ghost boolean b = \choosex int k; 0 < k < 10; k == 0;
   //@ assert !b; // OK
-  m0(); m(); mm();
+  m0(); m(); try { mm(); } catch (Error e) {}
   //@ print "END";
 }
 

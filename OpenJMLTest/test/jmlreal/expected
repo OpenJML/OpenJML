@@ -89,7 +89,7 @@ $SPECS/org/jmlspecs/lang/internal/real.jml:25: verify: Precondition conjunct is 
 Completed proof of Tcasts.m9() with prover !!!! - with warnings
 Starting proof of Tcasts.m10() with prover !!!!
 test/jmlreal/Tcasts.java:58: verify: The prover cannot establish an assertion (UndefinedNonFinite) in method m10
-      //@ ghost \real z = (\real)Double.POSITIVE_INFINITY;
+      /*@ ghost \real z = (\real)Double.POSITIVE_INFINITY; */ } catch (Error e) {} try {
                           ^
 Completed proof of Tcasts.m10() with prover !!!! - with warnings
 Starting proof of Tcasts.m11() with prover !!!!

@@ -33,11 +33,7 @@ ERRORS3 java.lang.IllegalArgumentException: \TYPE value in call of typearg has a
 test/jmlTYPE/Test.java:71: verify: JML actual argument has an illegal value
             //@ ghost var c = \elemtype(\type(Integer)); // ERROR
                                        ^
-test/jmlTYPE/Test.java:71: verify: JML expression is undefined because its evaluation threw an exception
-            //@ ghost var c = \elemtype(\type(Integer)); // ERROR
-                          ^
-    java.lang.IllegalArgumentException: Calling \elemtype on a value that is not an (or does not have) array type: java.lang.Integer
-ERRORS4 java.lang.IllegalArgumentException: Calling \elemtype on a value that is not an (or does not have) array type: java.lang.Integer
+ERRORS4 null
 test/jmlTYPE/Test.java:79: verify: JML assertion is false
             //@ check \type(Integer).equals(null); // ERROR
                 ^

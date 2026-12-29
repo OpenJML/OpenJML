@@ -155,12 +155,13 @@ test/gitbug1429/A.java:69: verify: JML expression is undefined because its evalu
 threw org.jmlspecs.runtime.JmlAssertionError from java.lang.IllegalArgumentException
 -- ensures old
 body
-Runtime exception while evaluating postconditions - postconditions are undefined in JML
-java.lang.IllegalArgumentException
-	at A.m(A.java:12)
-	at A.inEnsuresOld(A.java:72)
-	at A.t(A.java:181)
-	at A.main(A.java:205)
+test/gitbug1429/A.java:73: verify: JML expression is undefined because its evaluation threw an exception
+    static void inEnsuresOld(int i) {
+                ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:72: verify: Associated declaration: test/gitbug1429/A.java:73:
+    //@ ensures \old(m(i)) == i;
+        ^
 completed
 -- guarded old
 body
@@ -181,19 +182,20 @@ after
 completed
 -- quantified old
 body
-Runtime exception while evaluating postconditions - postconditions are undefined in JML
-java.lang.IllegalArgumentException
-	at A.m(A.java:12)
-	at A.inQuantifiedOld(A.java:89)
-	at A.lambda$main$4(A.java:209)
-	at A.t(A.java:181)
-	at A.main(A.java:209)
-JML undefined postcondition - exception thrown
-java.lang.IllegalArgumentException
-	at A.m(A.java:12)
-	at A.lambda$main$4(A.java:89)
-	at A.t(A.java:181)
-	at A.main(A.java:209)
+test/gitbug1429/A.java:90: verify: JML expression is undefined because its evaluation threw an exception
+    static void inQuantifiedOld(int[] a, int i) {
+                ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:89: verify: Associated declaration: test/gitbug1429/A.java:90:
+    //@ ensures (\forall int k; 0 <= k < a.length; a[k] == \old(a[k + \old(m(i))]));
+        ^
+test/gitbug1429/A.java:209: verify: JML expression is undefined because its evaluation threw an exception
+        t("quantified old", i -> inQuantifiedOld(a, i));
+                                                ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:89: verify: Associated declaration: test/gitbug1429/A.java:209:
+    //@ ensures (\forall int k; 0 <= k < a.length; a[k] == \old(a[k + \old(m(i))]));
+        ^
 completed
 -- set declaration
 test/gitbug1429/A.java:96: verify: JML expression is undefined because its evaluation threw an exception
@@ -230,31 +232,23 @@ test/gitbug1429/A.java:111: verify: JML unexpected exception for the signals_onl
 test/gitbug1429/A.java:111: verify: Associated declaration: test/gitbug1429/A.java:111:
     static int checked(int i) throws java.io.IOException {
                ^
-JML undefined precondition - exception thrown
-java.io.IOException: negative
-	at A.checked(A.java:112)
-	at A.callChecked(A.java:115)
-	at A.t(A.java:181)
-	at A.main(A.java:213)
-test/gitbug1429/A.java:122: verify: JML precondition is false
+test/gitbug1429/A.java:122: verify: JML expression is undefined because its evaluation threw an exception
             inChecked(i);
                      ^
-test/gitbug1429/A.java:116: verify: Associated declaration: test/gitbug1429/A.java:122:
-    static void inChecked(int i) throws java.io.IOException {
-                ^
+    java.io.IOException: negative
+test/gitbug1429/A.java:115: verify: Associated declaration: test/gitbug1429/A.java:122:
+    //@ requires checked(i) == i;
+                            ^
 test/gitbug1429/A.java:111: verify: JML unexpected exception for the signals_only clause: java.io.IOException
     static int checked(int i) throws java.io.IOException {
                ^
 test/gitbug1429/A.java:111: verify: Associated declaration: test/gitbug1429/A.java:111:
     static int checked(int i) throws java.io.IOException {
                ^
-Runtime exception while evaluating preconditions - preconditions are undefined in JML
-java.io.IOException: negative
-	at A.checked(A.java:112)
-	at A.inChecked(A.java:115)
-	at A.callChecked(A.java:122)
-	at A.t(A.java:181)
-	at A.main(A.java:213)
+test/gitbug1429/A.java:115: verify: JML expression is undefined because its evaluation threw an exception
+    //@ requires checked(i) == i;
+                            ^
+    java.io.IOException: negative
 test/gitbug1429/A.java:111: verify: JML unexpected exception for the signals_only clause: java.io.IOException
     static int checked(int i) throws java.io.IOException {
                ^
@@ -268,34 +262,27 @@ test/gitbug1429/A.java:117: verify: JML expression is undefined because its eval
 body
 completed
 -- constructor
-JML undefined precondition - exception thrown
-java.lang.IllegalArgumentException
-	at A.m(A.java:12)
-	at A.lambda$main$7(A.java:132)
-	at A.t(A.java:181)
-	at A.main(A.java:214)
-test/gitbug1429/A.java:214: verify: JML precondition is false
+test/gitbug1429/A.java:214: verify: JML expression is undefined because its evaluation threw an exception
         t("constructor", i -> new C(i));
                               ^
-test/gitbug1429/A.java:134: verify: Associated declaration: test/gitbug1429/A.java:214:
-        C(int i) { System.out.println("C"); }
-        ^
-Runtime exception while evaluating preconditions - preconditions are undefined in JML
-java.lang.IllegalArgumentException
-	at A.m(A.java:12)
-	at A$C.<init>(A.java:132)
-	at A.lambda$main$7(A.java:214)
-	at A.t(A.java:181)
-	at A.main(A.java:214)
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:132: verify: Associated declaration: test/gitbug1429/A.java:214:
+        //@ requires m(i) == i;
+                          ^
+test/gitbug1429/A.java:132: verify: JML expression is undefined because its evaluation threw an exception
+        //@ requires m(i) == i;
+                          ^
+    java.lang.IllegalArgumentException
 C
 completed
 -- constructor signals
-JML undefined exceptional postcondition - exception thrown
-java.lang.IllegalArgumentException
-	at A.m(A.java:12)
-	at A.lambda$main$8(A.java:128)
-	at A.t(A.java:181)
-	at A.main(A.java:215)
+test/gitbug1429/A.java:215: verify: JML expression is undefined because its evaluation threw an exception
+        t("constructor signals", i -> new D(i));
+                                      ^
+    java.lang.IllegalArgumentException
+test/gitbug1429/A.java:128: verify: Associated declaration: test/gitbug1429/A.java:215:
+        //@ signals (RuntimeException e) m(i) == i;
+            ^
 threw java.lang.IllegalStateException
 -- ghost field
 test/gitbug1429/A.java:137: verify: JML expression is undefined because its evaluation threw an exception

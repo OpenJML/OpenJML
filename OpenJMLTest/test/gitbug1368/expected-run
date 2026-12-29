@@ -2,33 +2,17 @@ OUT:
 test/gitbug1368/U.java:7: verify: JML A cast is invalid - from java.lang.Object to java.lang.Integer
         try { //@ check ((Integer)o) > 0;
                          ^
-test/gitbug1368/U.java:7: verify: JML expression is undefined because its evaluation threw an exception
-        try { //@ check ((Integer)o) > 0;
-                  ^
-    java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
 test/gitbug1368/U.java:9: verify: JML A cast is invalid - from java.lang.Object to java.lang.Integer
         try { //@ ghost Integer i = (Integer)o;
                                     ^
-test/gitbug1368/U.java:9: verify: JML expression is undefined because its evaluation threw an exception
-        try { //@ ghost Integer i = (Integer)o;
-                                ^
-    java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
 caught ghost
 test/gitbug1368/U.java:12: verify: JML A cast is invalid - from java.lang.Object to java.lang.Integer
         try { //@ set g = (Integer)o;
                           ^
-test/gitbug1368/U.java:12: verify: JML expression is undefined because its evaluation threw an exception
-        try { //@ set g = (Integer)o;
-                  ^
-    java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
 caught set
 test/gitbug1368/U.java:14: verify: JML A cast is invalid - from java.lang.Object to java.lang.Integer
         //@ check ((Integer)o) > 0;
                    ^
-test/gitbug1368/U.java:14: verify: JML expression is undefined because its evaluation threw an exception
-        //@ check ((Integer)o) > 0;
-            ^
-    java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
 END
 
 ERR:

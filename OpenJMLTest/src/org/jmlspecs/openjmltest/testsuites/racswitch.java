@@ -432,7 +432,7 @@ public class racswitch extends RacBase {
                 }
                 """
                 ,"/tt/A.java:7: verify: JML An object is unexpectedly null"
-                ,"Exception in thread \"main\" java.lang.NullPointerException: Cannot invoke \"String.hashCode()\" because \"<local7>\" is null"
+                ,"Exception in thread \"main\" java.lang.NullPointerException: Cannot invoke \"String.hashCode()\" because \"<local6>\" is null"
                 ,"\tat tt.A.main(A.java:7)"
                 );
     }

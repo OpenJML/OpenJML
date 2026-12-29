@@ -17,7 +17,7 @@ public class BitRotator {
         int n = rotateLeftBits();
         //@ show n;
         //@ check n == 0;
-        usr(-100);
+        try { usr(-100); } catch (Error e) {}
         usr(100);
     }
 }

@@ -20,14 +20,10 @@ threw java.lang.AssertionError: test/gitbug1429errors/B.java:41: verify: JML exp
             ^
     java.lang.IllegalAccessError: i
 -- contract
-Runtime exception while evaluating preconditions - preconditions are undefined in JML
-java.lang.IllegalAccessError: i
-	at B.javaError(B.java:6)
-	at B.inContract(B.java:44)
-	at B.t(B.java:89)
-	at B.main(B.java:102)
-body
-completed
+threw java.lang.AssertionError: test/gitbug1429errors/B.java:44: verify: JML expression is undefined because its evaluation threw an exception
+    //@ requires javaError(i);
+                          ^
+    java.lang.IllegalAccessError: i
 -- overflow in check
 threw java.lang.AssertionError: test/gitbug1429errors/B.java:50: verify: JML expression is undefined because its evaluation threw an exception
         //@ check overflow(i);
@@ -40,7 +36,9 @@ threw java.lang.AssertionError: test/gitbug1429errors/B.java:54: verify: JML exp
     java.lang.StackOverflowError from java.lang.StackOverflowError
 -- overflow in ensures
 body
-threw java.lang.AssertionError: Runtime exception while evaluating postconditions - postconditions are undefined in JML
+threw java.lang.AssertionError: test/gitbug1429errors/B.java:58: verify: JML expression is undefined because its evaluation threw an exception
+    static void overflowInEnsures(int i) {
+                ^
     java.lang.StackOverflowError from java.lang.StackOverflowError
 -- nested in check
 threw java.lang.AssertionError: test/gitbug1429errors/B.java:14: verify: JML precondition is false

@@ -5,10 +5,6 @@ test/gitbug1382/U.java:6: verify: JML null initialization of non_null variable g
 test/gitbug1382/U.java:7: verify: JML A cast is invalid - from java.lang.Object to java.lang.Integer
         try { //@ set g = (Integer)o;
                           ^
-test/gitbug1382/U.java:7: verify: JML expression is undefined because its evaluation threw an exception
-        try { //@ set g = (Integer)o;
-                  ^
-    java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
 caught set
 END
 

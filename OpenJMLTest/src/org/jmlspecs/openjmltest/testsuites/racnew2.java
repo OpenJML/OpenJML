@@ -595,8 +595,6 @@ public class racnew2 extends RacBase {
                 }
                 """
                 ,"/tt/TestJava.java:10: JML A cast is invalid - from java.lang.Object to java.lang.Integer"
-                ,"/tt/TestJava.java:10: JML expression is undefined because its evaluation threw an exception"
-                ,"    java.lang.ClassCastException: class java.lang.Boolean cannot be cast to class java.lang.Integer (java.lang.Boolean and java.lang.Integer are in module java.base of loader 'bootstrap')"
                 ,"END"
         );
     }
@@ -840,8 +838,6 @@ public class racnew2 extends RacBase {
             """
             ,"/tt/TestJava.java:5: JML assertion is false"
             ,"/tt/TestJava.java:6: JML A null object is dereferenced within a JML expression"
-            ,"/tt/TestJava.java:6: JML expression is undefined because its evaluation threw an exception"
-            ,"    java.lang.NullPointerException: Cannot read the array length because \"tt.TestJava.b\" is null"
             ,"END"
         );
     }

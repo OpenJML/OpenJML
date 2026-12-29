@@ -1035,8 +1035,49 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1429errors/B.java", "test/gitbug1429errors/assertionerror", "B");
     }
 
+    @Test
+    public void gitbug1429errors_javaassert() {
+        setRacMode("javaassert");
+        helpRac("test/gitbug1429errors/B.java", "test/gitbug1429errors/javaassert", "B");
+    }
+
+    // Failed well-definedness checks are treated as exceptions from evaluating JML are
+    @Test
+    public void gitbug1429checks() {
+        helpRac("test/gitbug1429checks/C.java", "test/gitbug1429checks", "C", "--rac-java-checks");
+    }
+
+    @Test
+    public void gitbug1429checks_showstack() {
+        setRacMode("showstack");
+        helpRac("test/gitbug1429checks/C.java", "test/gitbug1429checks/showstack", "C", "--rac-java-checks");
+    }
+
+    @Test
+    public void gitbug1429checks_exception() {
+        setRacMode("exception");
+        helpRac("test/gitbug1429checks/C.java", "test/gitbug1429checks/exception", "C", "--rac-java-checks");
+    }
+
+    @Test
+    public void gitbug1429checks_assertionerror() {
+        setRacMode("assertionerror");
+        helpRac("test/gitbug1429checks/C.java", "test/gitbug1429checks/assertionerror", "C", "--rac-java-checks");
+    }
+
+    @Test
+    public void gitbug1429checks_javaassert() {
+        setRacMode("javaassert");
+        helpRac("test/gitbug1429checks/C.java", "test/gitbug1429checks/javaassert", "C", "--rac-java-checks");
+    }
+
+    @Test
+    public void gitbug1429checks_compiled() {
+        helpRac("test/gitbug1429checks/C.java", "test/gitbug1429checks/compiled", "C", "--rac-java-checks", "--rac-compile-to-java-assert");
+    }
+
     /** Sets how the program reports assertion failures (property org.jmlspecs.openjml.rac) */
     private void setRacMode(String mode) {
-        rac = new String[]{jdk, "-ea", "-Dorg.jmlspecs.openjml.rac=" + mode, "-classpath", setupOutdir(), null};
+        rac = new String[]{jdk, "-ea", "-esa", "-Dorg.jmlspecs.openjml.rac=" + mode, "-classpath", setupOutdir(), null};
     }
 }

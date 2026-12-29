@@ -24,10 +24,10 @@ LABEL JMLSHOW_8 = 0
 LABEL JMLSHOW_9 = 2147483647
 LABEL JMLSHOW_10 = 9223372036854775807
 test/jmlreal/Tcasts.java:58: verify: JML a NaN or infinite value has no \real or \bigint value
-      //@ ghost \real z = (\real)Double.POSITIVE_INFINITY;
+      /*@ ghost \real z = (\real)Double.POSITIVE_INFINITY; */ } catch (Error e) {} try {
                           ^
 test/jmlreal/Tcasts.java:59: verify: JML a NaN or infinite value has no \real or \bigint value
-      //@ ghost \real y = (\real)Double.NaN;
+      /*@ ghost \real y = (\real)Double.NaN; */ } catch (Error e) {}
                           ^
 test/jmlreal/Tcasts.java:155: verify: JML argument to numeric cast is out of range of the target type
       //@ check (byte)(z+Byte.MAX_VALUE) == -79;

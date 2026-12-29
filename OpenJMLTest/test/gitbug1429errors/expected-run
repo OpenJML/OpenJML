@@ -34,12 +34,10 @@ test/gitbug1429errors/B.java:41: verify: JML expression is undefined because its
 after
 completed
 -- contract
-Runtime exception while evaluating preconditions - preconditions are undefined in JML
-java.lang.IllegalAccessError: i
-	at B.javaError(B.java:6)
-	at B.inContract(B.java:44)
-	at B.t(B.java:89)
-	at B.main(B.java:102)
+test/gitbug1429errors/B.java:44: verify: JML expression is undefined because its evaluation threw an exception
+    //@ requires javaError(i);
+                          ^
+    java.lang.IllegalAccessError: i
 body
 completed
 -- overflow in check
@@ -62,9 +60,13 @@ threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429errors/B.java:54: v
     java.lang.StackOverflowError from java.lang.StackOverflowError
 -- overflow in ensures
 body
-Runtime exception while evaluating postconditions - postconditions are undefined in JML
+test/gitbug1429errors/B.java:58: verify: JML expression is undefined because its evaluation threw an exception
+    static void overflowInEnsures(int i) {
+                ^
     java.lang.StackOverflowError
-threw org.jmlspecs.runtime.JmlAssertionError: Runtime exception while evaluating postconditions - postconditions are undefined in JML
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429errors/B.java:58: verify: JML expression is undefined because its evaluation threw an exception
+    static void overflowInEnsures(int i) {
+                ^
     java.lang.StackOverflowError from java.lang.StackOverflowError
 -- nested in check
 test/gitbug1429errors/B.java:14: verify: JML precondition is false

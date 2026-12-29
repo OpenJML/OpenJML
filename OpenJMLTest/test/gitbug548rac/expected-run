@@ -17,13 +17,7 @@ test/gitbug548rac/Test.java:48: verify: JML precondition is false
 test/gitbug548rac/Test.java:8: verify: JML assertion is false
         //@ assert t.get3(30) == 2;   // ERROR
             ^
-test/gitbug548rac/Test.java:12: verify: JML expression is undefined because its evaluation threw an exception
-        //@ assert t.get(1) == 1;
-            ^
-    org.jmlspecs.runtime.Utils$NoModelMethodImplementationException: No model method implementation found for get
-test/gitbug548rac/Test.java:18: verify: JML expression is undefined because its evaluation threw an exception
-        //@ assert t.cget(1) == 1;  // Exception
-            ^
-    org.jmlspecs.runtime.Utils$NoModelMethodImplementationException: No model method implementation found for cget
+Skipping a specification clause: No model method implementation found for get (test/gitbug548rac/Test.java:12:)
+Skipping a specification clause: No model method implementation found for cget (test/gitbug548rac/Test.java:18:)
 
 ERR:

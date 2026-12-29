@@ -34,12 +34,12 @@ public class bigint {
         try {
             //@ set bb = bb / zero;
         } catch (Error e) {
-            e.getCause().printStackTrace(System.out);
+            System.out.println("caught " + e.getClass().getSimpleName());
         }
         try {
             //@ set prod = prod % 0;
         } catch (Error e) {
-            e.getCause().printStackTrace(System.out);
+            System.out.println("caught " + e.getClass().getSimpleName());
         }
         //@ set i += 1;
         //@ set ++i;
