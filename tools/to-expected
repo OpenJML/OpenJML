@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Turns the actual output of a test into expected output (cf. JmlTestSuite.doReplacements, OutputCompare.fillSpecsLines).
+
+Usage: to-expected <actual> [<expected>]
+  Writes <expected>, or standard output if it is omitted. <expected> may be the same file as <actual>, and
+  <actual> may be an existing expected file, whose line numbers must agree with the current library specs.
+
+- The paths of the library specs, of this checkout and of its parent folder become $SPECS, $ROOT/OpenJML and $ROOT.
+- The line number of a location in the library specs becomes '*', if the output also has a message at that location
+  followed by the text of the line, so that edits elsewhere in the spec file do not change the expected output.
+  Other line numbers stay as they are.
+
+The library specs are found in $OPENJML_SPECS, by default ../Specs/specs beside this checkout.
+"""
+import os
+import re
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+ROOT = os.path.dirname(REPO)
+SPECS = os.path.realpath(os.environ.get('OPENJML_SPECS') or os.path.join(ROOT, 'Specs', 'specs'))
+
+LOCATION = re.compile(r'\$SPECS/([^\s:*]+\.jml):([0-9]+)')
+
+
+def spec_line(cache, path, number):
+    """The text of the given line of a library spec file, or None if there is no such line"""
+    if path not in cache:
+        try:
+            with open(os.path.join(SPECS, path), encoding='utf-8', errors='surrogateescape') as f:
+                cache[path] = f.read().split('\n')
+        except FileNotFoundError:
+            cache[path] = []
+    lines = cache[path]
+    return lines[number - 1].rstrip() if 0 < number <= len(lines) else None
+
+
+def convert(text):
+    for path, name in ((SPECS, '$SPECS'), (REPO, '$ROOT/OpenJML'), (ROOT, '$ROOT')):
+        text = re.sub(re.escape(path) + r'(?![\w.-])', lambda m: name, text)
+    lines = text.split('\n')
+    cache = {}
+    printed = set()  # the locations whose text is in the output
+    for line, following in zip(lines, lines[1:]):
+        m = LOCATION.match(line)
+        if m and following.strip() and following.rstrip() == spec_line(cache, m[1], int(m[2])):
+            printed.add(m.groups())
+    return LOCATION.sub(lambda m: '$SPECS/' + m[1] + ':*' if m.groups() in printed else m[0], text)
+
+
+def main():
+    if len(sys.argv) not in (2, 3) or sys.argv[1].startswith('-'):
+        sys.exit(__doc__)
+    with open(sys.argv[1], encoding='utf-8', errors='surrogateescape', newline='') as f:
+        text = convert(f.read())
+    out = sys.argv[2] if len(sys.argv) == 3 else sys.stdout.fileno()
+    with open(out, 'w', encoding='utf-8', errors='surrogateescape', newline='') as f:
+        f.write(text)
+
+
+main()

@@ -7,6 +7,9 @@ src - the JUnit tests
 test - the folder containing the source files and expected results for unittests, used by the files in src
 testspecs - material for testing the library specifications
 releaseTests - material for smoke-testing a release
+    Expected output files write the paths of the library specs, the checkout and its parent folder as $SPECS,
+    $ROOT/OpenJML and $ROOT. In $SPECS/.../X.jml:*: the '*' matches any line number; use it only if the output also
+    has the text of that line, which identifies it. tools/to-expected converts actual output to this form.
 apitests - old (FIXME - obsolete?) tests of the api
 
 libs - libraries used in the unittests
