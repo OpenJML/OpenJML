@@ -1,0 +1,52 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.removeAbsent(java.util.List<String>,String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.removeAbsent(java.util.List<String>,String) with prover !!!! - no warnings
+Starting proof of Test.wrong_removeAbsent(java.util.List<String>,String) with prover !!!!
+test/gitbug1439/Test.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_removeAbsent
+        //@ check b;
+            ^
+Completed proof of Test.wrong_removeAbsent(java.util.List<String>,String) with prover !!!! - with warnings
+Starting proof of Test.removeAbsentArrayList(java.util.ArrayList<String>,String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.removeAbsentArrayList(java.util.ArrayList<String>,String) with prover !!!! - no warnings
+Starting proof of Test.wrong_removeAbsentArrayList(java.util.ArrayList<String>,String) with prover !!!!
+test/gitbug1439/Test.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_removeAbsentArrayList
+        //@ check false;
+            ^
+Completed proof of Test.wrong_removeAbsentArrayList(java.util.ArrayList<String>,String) with prover !!!! - with warnings
+Starting proof of Test.removeThrowsNothing(java.util.List<String>,String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.removeThrowsNothing(java.util.List<String>,String) with prover !!!! - no warnings
+Starting proof of Test.bindNull(java.nio.channels.ServerSocketChannel) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.bindNull(java.nio.channels.ServerSocketChannel) with prover !!!! - no warnings
+Starting proof of Test.wrong_bindNull(java.nio.channels.ServerSocketChannel) with prover !!!!
+test/gitbug1439/Test.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_bindNull
+        //@ check false;
+            ^
+Completed proof of Test.wrong_bindNull(java.nio.channels.ServerSocketChannel) with prover !!!! - with warnings
+Starting proof of Test.wrong_bindNullBacklog(java.nio.channels.ServerSocketChannel) with prover !!!!
+test/gitbug1439/Test.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_bindNullBacklog
+        //@ check false;
+            ^
+Completed proof of Test.wrong_bindNullBacklog(java.nio.channels.ServerSocketChannel) with prover !!!! - with warnings
+Starting proof of Test.bindNullNetworkChannel(java.nio.channels.NetworkChannel) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.bindNullNetworkChannel(java.nio.channels.NetworkChannel) with prover !!!! - no warnings
+Starting proof of Test.wrong_bindFails(java.nio.channels.ServerSocketChannel,java.net.SocketAddress) with prover !!!!
+test/gitbug1439/Test.java:61: verify: The prover cannot establish an assertion (Unreachable) in method wrong_bindFails
+            //@ unreachable;
+                ^
+Completed proof of Test.wrong_bindFails(java.nio.channels.ServerSocketChannel,java.net.SocketAddress) with prover !!!! - with warnings
+Completed proving methods in Test
+5 verification failures

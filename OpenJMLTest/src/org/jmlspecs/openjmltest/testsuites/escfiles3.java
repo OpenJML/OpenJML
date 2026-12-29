@@ -1268,6 +1268,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Library specs of List.remove(Object) and ServerSocketChannel.bind agree with Java (#1439)
+    @Test
+    public void gitbug1439() {
+        helpEscSimple();
+    }
+
     // Library specs of String.concat, split, valueOf(char[],int,int) and getBytes agree with Java (#1357)
     @Test
     public void gitbug1357() {
