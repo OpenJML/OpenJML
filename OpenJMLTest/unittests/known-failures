@@ -146,5 +146,6 @@ escsmtstrings.smtstringsCvc5Array   # character reasoning in constant strings, i
 escfiles3.gitbug1365   # one Assignable violation at a call to Object.equals reported three times (#1365)
 escfiles3.gitbug1254_inherited   # an inherited spec case's reads of obj.equalityState (obj: Object) misses subclass maps clauses (unsound) (#1254, #1302)
 escfiles3.gitbug1416   # calls miss locations in partially overlapping callee frames (unsound); no expected output file yet (#1416)
-escfiles2.gitbug880                   # solver luck: getFormat times out depending on source positions in String.jml (#1207)
-SpecsVerify.testVerify[java-lang-Long]   # solver luck: numberOfTrailingZeros times out depending on source positions in String.jml (#1207, #1251)
+escfiles2.gitbug880                   # feasibility check in getFormat times out, at every solver seed tried (0-5) (#1251)
+SpecsEscLang.testSpecificationFile[java-lang-StringBuilder]   # solver luck: feasibility check in reversePairHigh times out at seed 0, passes at 1-3 (#1251)
+SpecsEscUtil.testSpecificationFile[java-util-GregorianCalendar]   # solver luck: feasibility check in equalityNull times out at seed 0, passes at 1-3 (#1251)
