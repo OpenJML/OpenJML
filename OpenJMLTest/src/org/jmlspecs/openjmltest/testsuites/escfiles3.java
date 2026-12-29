@@ -1333,4 +1333,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1207() {
         helpEscSimple();
     }
+
+    // Cipher.update may return null if there is no output (#1436)
+    @Test
+    public void gitbug1436() {
+        helpEscSimple();
+    }
 }
