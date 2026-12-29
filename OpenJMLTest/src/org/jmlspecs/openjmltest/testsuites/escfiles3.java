@@ -460,6 +460,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A model method that calls methods whose specs allow a RuntimeException is reported (#1390)
+    @Test
+    public void gitbug942_throws() {
+        helpEscSimple();
+    }
+
     @Test
     public void prelabel() {
         helpEscSimple();
@@ -699,6 +705,12 @@ public class escfiles3 extends EscBaseFiles {
     // A caller may use a code spec case only when the receiver's dynamic type is exactly the declaring class (#1256)
     @Test
     public void gitbug1256() {
+        helpEscSimple();
+    }
+
+    // Model methods never throw, whatever kind of spec case they have (#1390)
+    @Test
+    public void gitbug1390() {
         helpEscSimple();
     }
 

@@ -1,0 +1,57 @@
+OUT:
+-- check
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:13: verify: JML Division by zero
+        //@ check 1/zero == 1;
+                   ^
+-- old
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:23: verify: JML expression is undefined because of a negative array index
+        //@ check \old(a[-1]) == 0;
+                        ^
+-- guarded
+after
+completed
+-- loop
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:32: verify: JML expression is undefined because of a negative array index
+        //@ loop_invariant a[-1] == 0;
+                            ^
+-- ghost
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:37: verify: JML expression is undefined because of a negative array index
+        //@ ghost int g = a[-1];
+                           ^
+-- set
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:42: verify: JML expression is undefined because of a negative array index
+        //@ set g = a[-1];
+                     ^
+-- ensures
+body
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:46: verify: JML expression is undefined because of a negative array index
+    //@ ensures a[-1] == 0;
+                 ^
+-- requires
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:52: verify: JML expression is undefined because of a negative array index
+    //@ requires a[-1] == 0;
+                  ^
+-- signals
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:57: verify: JML expression is undefined because of a negative array index
+    //@ signals (RuntimeException e) a[-1] == 0;
+                                      ^
+-- invariant
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:63: verify: JML Division by zero
+        //@ invariant 1/n == 1;
+                       ^
+-- constraint
+body
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:72: verify: JML Division by zero
+        //@ constraint 1/n == \old(n);
+                        ^
+-- initially
+body
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429checks/C.java:80: verify: JML Division by zero
+        //@ initially 1/n == 1;
+                       ^
+-- call
+threw org.jmlspecs.runtime.JmlAssertionError$Precondition: test/gitbug1429checks/C.java:8: verify: JML precondition is false
+    //@ requires i >= 0;
+        ^
+
+ERR:

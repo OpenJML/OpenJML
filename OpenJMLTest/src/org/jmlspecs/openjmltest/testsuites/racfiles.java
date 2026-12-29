@@ -633,15 +633,13 @@ public class racfiles extends RacBase {
 
     @Test
     public void gitbug1368() {
-        // A bad cast in JML: UndefinedBadCast is reported, then the ClassCastException propagates (#1368)
-        expectedRACExit = 1;
+        // A bad cast in JML: UndefinedBadCast is reported (#1368), then the ClassCastException (#1429)
         helpCompileRun("U", "--rac-java-checks");
     }
 
     @Test
     public void gitbug1368_nojavachecks() {
-        // Without --rac-java-checks only the ClassCastException is thrown (#1368)
-        expectedRACExit = 1;
+        // Without --rac-java-checks only the ClassCastException is reported (#1368, #1429)
         helpCompileRun("U", "--no-rac-java-checks");
     }
 
@@ -1031,6 +1029,88 @@ public class racfiles extends RacBase {
         helpRac("test/racOldFalsePrecondition/TestJava.java", "test/racOldFalsePrecondition", "TestJava");
     }
 
+    // An exception thrown while evaluating JML is reported and does not reach the program (#1429)
+    @Test
+    public void gitbug1429() {
+        helpRac("test/gitbug1429/A.java", "test/gitbug1429", "A");
+    }
+
+    // As gitbug1429, for Errors
+    @Test
+    public void gitbug1429errors() {
+        helpRac("test/gitbug1429errors/B.java", "test/gitbug1429errors", "B");
+    }
+
+    @Test
+    public void gitbug1429errors_exception() {
+        setRacMode("exception");
+        helpRac("test/gitbug1429errors/B.java", "test/gitbug1429errors/exception", "B");
+    }
+
+    @Test
+    public void gitbug1429errors_assertionerror() {
+        setRacMode("assertionerror");
+        helpRac("test/gitbug1429errors/B.java", "test/gitbug1429errors/assertionerror", "B");
+    }
+
+    @Test
+    public void gitbug1429errors_javaassert() {
+        setRacMode("javaassert");
+        helpRac("test/gitbug1429errors/B.java", "test/gitbug1429errors/javaassert", "B");
+    }
+
+    // RAC does not evaluate frames: assignable and loop_writes clauses with undefined expressions
+    @Test
+    public void gitbug1429frames() {
+        helpRac("test/gitbug1429frames/F.java", "test/gitbug1429frames", "F");
+    }
+
+    // As gitbug1429frames, with well-definedness checks, which crashed the compiler (#1445)
+    @Test
+    public void gitbug1445() {
+        helpRac("test/gitbug1429frames/F.java", "test/gitbug1429frames/checks", "F", "--rac-java-checks");
+    }
+
+    // Failed well-definedness checks are treated as exceptions from evaluating JML are
+    @Test
+    public void gitbug1429checks() {
+        helpRac("test/gitbug1429checks/C.java", "test/gitbug1429checks", "C", "--rac-java-checks");
+    }
+
+    @Test
+    public void gitbug1429checks_showstack() {
+        setRacMode("showstack");
+        helpRac("test/gitbug1429checks/C.java", "test/gitbug1429checks/showstack", "C", "--rac-java-checks");
+    }
+
+    @Test
+    public void gitbug1429checks_exception() {
+        setRacMode("exception");
+        helpRac("test/gitbug1429checks/C.java", "test/gitbug1429checks/exception", "C", "--rac-java-checks");
+    }
+
+    @Test
+    public void gitbug1429checks_assertionerror() {
+        setRacMode("assertionerror");
+        helpRac("test/gitbug1429checks/C.java", "test/gitbug1429checks/assertionerror", "C", "--rac-java-checks");
+    }
+
+    @Test
+    public void gitbug1429checks_javaassert() {
+        setRacMode("javaassert");
+        helpRac("test/gitbug1429checks/C.java", "test/gitbug1429checks/javaassert", "C", "--rac-java-checks");
+    }
+
+    @Test
+    public void gitbug1429checks_compiled() {
+        helpRac("test/gitbug1429checks/C.java", "test/gitbug1429checks/compiled", "C", "--rac-java-checks", "--rac-compile-to-java-assert");
+    }
+
+    /** Sets how the program reports assertion failures (property org.jmlspecs.openjml.rac) */
+    private void setRacMode(String mode) {
+        rac = new String[]{jdk, "-ea", "-esa", "-Dorg.jmlspecs.openjml.rac=" + mode, "-classpath", setupOutdir(), null};
+    }
+
     // Library specs' preconditions allow calls that are legal in Java (#1360)
     @Test
     public void gitbug1360_rac() {
@@ -1053,5 +1133,17 @@ public class racfiles extends RacBase {
     @Test
     public void gitbug1437() {
         helpRac("test/gitbug1437/Test.java", "test/gitbug1437", "Test");
+    }
+
+    // Library model methods, which have no executable code, in preconditions of constructors and in statements (#1428)
+    @Test
+    public void gitbug1428() {
+        helpRac("test/gitbug1428/Test.java", "test/gitbug1428", "Test");
+    }
+
+    // loop_writes clauses, which RAC does not evaluate, on each kind of loop (#1429)
+    @Test
+    public void gitbug1429loops() {
+        helpRac("test/gitbug1429loops/LoopFrames.java", "test/gitbug1429loops", "LoopFrames");
     }
 }

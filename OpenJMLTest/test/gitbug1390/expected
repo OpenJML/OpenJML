@@ -1,0 +1,104 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.noSpec(int) with prover !!!!
+test/gitbug1390/TestJava.java:3: verify: The prover cannot establish an assertion (ExceptionList: test/gitbug1390/TestJava.java:3:) in method noSpec
+    //@ model public static int noSpec(int i) { if (i == 0) throw new RuntimeException(); return i; } // ERROR
+                                                            ^
+test/gitbug1390/TestJava.java:3: verify: Associated declaration: test/gitbug1390/TestJava.java:3:
+    //@ model public static int noSpec(int i) { if (i == 0) throw new RuntimeException(); return i; } // ERROR
+                                ^
+Completed proof of TestJava.noSpec(int) with prover !!!! - with warnings
+Starting proof of TestJava.light(int) with prover !!!!
+test/gitbug1390/TestJava.java:6: verify: The prover cannot establish an assertion (ExceptionList: test/gitbug1390/TestJava.java:6:) in method light
+    //@ model public static int light(int i) { if (i == 0) throw new RuntimeException(); return i; } // ERROR
+                                                           ^
+test/gitbug1390/TestJava.java:6: verify: Associated declaration: test/gitbug1390/TestJava.java:6:
+    //@ model public static int light(int i) { if (i == 0) throw new RuntimeException(); return i; } // ERROR
+                                ^
+Completed proof of TestJava.light(int) with prover !!!! - with warnings
+Starting proof of TestJava.lightRef(int) with prover !!!!
+test/gitbug1390/TestJava.java:9: verify: The prover cannot establish an assertion (ExceptionList: test/gitbug1390/TestJava.java:9:) in method lightRef
+    //@ model public pure static Integer lightRef(int i) { if (i == 0) throw new RuntimeException(); return i; } // ERROR
+                                                                       ^
+test/gitbug1390/TestJava.java:9: verify: Associated declaration: test/gitbug1390/TestJava.java:9:
+    //@ model public pure static Integer lightRef(int i) { if (i == 0) throw new RuntimeException(); return i; } // ERROR
+                                         ^
+Completed proof of TestJava.lightRef(int) with prover !!!! - with warnings
+Starting proof of TestJava.heavy(int) with prover !!!!
+test/gitbug1390/TestJava.java:13: verify: The prover cannot establish an assertion (ExceptionList: test/gitbug1390/TestJava.java:13:) in method heavy
+    //@ model public pure static Integer heavy(int i) { if (i == 0) throw new RuntimeException(); return i; } // ERROR
+                                                                    ^
+test/gitbug1390/TestJava.java:13: verify: Associated declaration: test/gitbug1390/TestJava.java:13:
+    //@ model public pure static Integer heavy(int i) { if (i == 0) throw new RuntimeException(); return i; } // ERROR
+                                         ^
+Completed proof of TestJava.heavy(int) with prover !!!! - with warnings
+Starting proof of TestJava.normal(int) with prover !!!!
+test/gitbug1390/TestJava.java:17: verify: The prover cannot establish an assertion (ExceptionalPostcondition: test/gitbug1390/TestJava.java:15:) in method normal
+    //@ model public static int normal(int i) { if (i == 0) throw new RuntimeException(); return i; } // ERROR
+                                                            ^
+test/gitbug1390/TestJava.java:15: verify: Associated declaration: test/gitbug1390/TestJava.java:17:
+    //@ public normal_behavior
+               ^
+Completed proof of TestJava.normal(int) with prover !!!! - with warnings
+Starting proof of TestJava.ok(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.ok(int) with prover !!!! - no warnings
+Starting proof of TestJava.okError(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.okError(int) with prover !!!! - no warnings
+Proving methods in TestJava.I
+Starting proof of TestJava.I.m(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.I.m(int) with prover !!!! - no warnings
+Completed proving methods in TestJava.I
+Proving methods in TestJava.M
+Starting proof of TestJava.M.M() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.M.M() with prover !!!! - no warnings
+Starting proof of TestJava.M.M(int) with prover !!!!
+test/gitbug1390/TestJava.java:36: verify: The prover cannot establish an assertion (ExceptionList: test/gitbug1390/TestJava.java:36:) in method M
+          public M(int i) { if (i == 0) throw new RuntimeException(); } // ERROR
+                                        ^
+test/gitbug1390/TestJava.java:36: verify: Associated declaration: test/gitbug1390/TestJava.java:36:
+          public M(int i) { if (i == 0) throw new RuntimeException(); } // ERROR
+                 ^
+Completed proof of TestJava.M.M(int) with prover !!!! - with warnings
+Starting proof of TestJava.M.s(int) with prover !!!!
+test/gitbug1390/TestJava.java:39: verify: The prover cannot establish an assertion (ExceptionList: test/gitbug1390/TestJava.java:39:) in method s
+          public static int s(int i) { if (i == 0) throw new RuntimeException(); return i; } // ERROR
+                                                   ^
+test/gitbug1390/TestJava.java:39: verify: Associated declaration: test/gitbug1390/TestJava.java:39:
+          public static int s(int i) { if (i == 0) throw new RuntimeException(); return i; } // ERROR
+                            ^
+Completed proof of TestJava.M.s(int) with prover !!!! - with warnings
+Starting proof of TestJava.M.m(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.M.m(int) with prover !!!! - no warnings
+Completed proving methods in TestJava.M
+Proving methods in TestJava.N
+Starting proof of TestJava.N.N() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.N.N() with prover !!!! - no warnings
+Starting proof of TestJava.N.m(int) with prover !!!!
+test/gitbug1390/TestJava.java:49: verify: The prover cannot establish an assertion (ExceptionList: test/gitbug1390/TestJava.java:49:) in method m
+          public int m(int i) { if (i == 0) throw new IllegalArgumentException(); return i; } // ERROR: this case does not
+                                            ^
+test/gitbug1390/TestJava.java:49: verify: Associated declaration: test/gitbug1390/TestJava.java:49:
+          public int m(int i) { if (i == 0) throw new IllegalArgumentException(); return i; } // ERROR: this case does not
+                     ^
+Completed proof of TestJava.N.m(int) with prover !!!! - with warnings
+Completed proving methods in TestJava.N
+Starting proof of TestJava.java(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.java(int) with prover !!!! - no warnings
+Completed proving methods in TestJava
+16 verification failures

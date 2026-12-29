@@ -1767,6 +1767,36 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         }
     }
     
+    /** Reports anything about exceptions in the declaration and specification of a method that never throws (#1390) */
+    protected void checkNoExceptions(JmlMethodDecl specDecl, MethodSymbol msym, /*@ nullable */ JmlMethodSpecs mspecs) {
+        String name = msym.owner + "." + msym;
+        if (specDecl.thrown != null && !specDecl.thrown.isEmpty()) {
+            utils.error(specDecl.sourcefile, specDecl.thrown.head, "jml.model.method.exception", "throws clause", name);
+        }
+        if (mspecs == null) return;
+        for (var cases: java.util.List.of(mspecs.cases, mspecs.impliesThatCases, mspecs.forExampleCases)) {
+            for (var c: cases) checkNoExceptions(c, name);
+        }
+    }
+
+    private void checkNoExceptions(JmlSpecificationCase scase, String name) {
+        if (scase.token == exceptionalBehaviorClause || scase.token == exceptionalExampleClause) {
+            utils.error(scase.source(), scase, "jml.model.method.exception", scase.token.keyword() + " specification case", name);
+            return; // one error is enough for the case
+        }
+        if (scase.clauses == null) return; // a model program
+        for (var cl: scase.clauses) {
+            if (cl instanceof JmlMethodClauseGroup g) {
+                for (var c: g.cases) checkNoExceptions(c, name);
+            } else if (cl.clauseKind == signalsClauseKind || cl.clauseKind == signalsOnlyClauseKind) {
+                if (cl instanceof JmlMethodClauseSignalsOnly so && so.defaultClause) continue;
+                utils.error(scase.source(), cl, "jml.model.method.exception", cl.keyword + " clause", name);
+            } else if (cl instanceof JmlMethodClauseExpr e && e.exception != null) {
+                utils.error(scase.source(), e.exception, "jml.model.method.exception", cl.keyword + " clause with an else exception", name);
+            }
+        }
+    }
+
     public void annotationsToModifiers(JCModifiers mods) {
         mods.annotations = annotationsToModifiers((JmlModifiers)mods, mods.annotations);
     }
@@ -1842,6 +1872,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         	JCAnnotation a;
             
         	checkModelGhost(specDecl, msym);
+        	if (specDecl != null && specs.neverThrows(msym)) checkNoExceptions(specDecl, msym, mspecs.cases);
 
             boolean synthetic = mods != null && (mods.flags & Flags.SYNTHETIC) != 0;
             boolean abst = mods != null && (mods.flags & Flags.ABSTRACT) != 0;
@@ -2608,8 +2639,8 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             ListBuffer<JCExpression> thrown = new ListBuffer<>();
             for (Type t: msym.getThrownTypes()) thrown.add(treeutils.makeType(at.pos, t));
             thrown.add(treeutils.makeType(at.pos, syms.runtimeExceptionType));
-            // As in JmlSpecs.defaultSpecs: a method usable in specifications defaults to signals_only \nothing (#1380)
-            if (!msym.isConstructor() && specs.isSpecOKMethod(msym)) thrown.clear();
+            // As in JmlSpecs.defaultSpecs
+            if (specs.defaultsToNoException(msym)) thrown.clear();
             JmlMethodClauseSignalsOnly sig = maker.JmlMethodClauseSignalsOnly(signalsOnlyID,
                     SignalsOnlyClauseExtension.signalsOnlyClauseKind, thrown.toList());
             sig.defaultClause = true;
@@ -2739,6 +2770,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
      * declared exceptions, or nothing if the case has 'signals false'. A method that may be used in specifications
      * (cf. JmlSpecs.isSpecOKMethod) must terminate normally there (JML RM), so its default is \nothing unless the
      * case says something about exceptions (an exceptional_behavior case, a signals clause, recommends-else) (#1380).
+     * The default is also \nothing for a method that never throws, such as a model method (#1390).
      */
     // FIXME - remove parent
     protected void addDefaultSignalsOnly(ListBuffer<JmlMethodClause> prefix, JmlSpecificationCase parent, JmlMethodDecl decl, MethodSymbol msym) {
@@ -2759,10 +2791,10 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         if (!anySOClause) {
             DiagnosticPosition p = decl != null ? decl.pos() : null;
             ListBuffer<JCExpression> list = new ListBuffer<JCExpression>();
-            boolean usableInSpecs = !anySignalsClause && !anyRecommendsClause
+            boolean noException = !anySignalsClause && !anyRecommendsClause
                     && parent.token != exceptionalBehaviorClause && parent.token != exceptionalExampleClause
-                    && isUsableInSpecs(msym);
-            if ((!signalsIsFalse || anyRecommendsClause) && !usableInSpecs) {
+                    && msym != null && specs.defaultsToNoException(msym);
+            if ((!signalsIsFalse || anyRecommendsClause) && !noException) {
                 if (decl != null && decl.thrown != null && !decl.thrown.isEmpty()) p = decl.thrown.get(0).pos();
                 if (decl != null && decl.thrown != null) list.addAll(decl.thrown);
                 list.add(jmlMaker.at(p).Type(syms.runtimeExceptionType));
@@ -2772,11 +2804,6 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             cl.defaultClause = true;
             prefix.add(cl);
         }
-    }
-
-    /** True if msym is a method (not a constructor) that may be called in specifications */
-    protected boolean isUsableInSpecs(/*@ nullable */ MethodSymbol msym) {
-        return msym != null && !msym.isConstructor() && specs.isSpecOKMethod(msym);
     }
 
     /** Makes a copy of the list of clauses. 
@@ -10095,13 +10122,11 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     
     /** Whether the spec case promises normal termination wherever it applies: a normal_behavior case, or one
      * with an explicit signals_only \nothing or a signals false for every exception. Only such cases describe a
-     * method called in a specification (in ESC): a call there must not throw (#1380). A model method, and a
-     * method of a built-in JML type, is a logical function: its cases other than exceptional_behavior describe
-     * it even without a spec. */
+     * method called in a specification (in ESC): a call there must not throw (#1380). All cases of a method that
+     * never throws, such as a model method, do so (#1390). */
     public boolean promisesNormalTermination(MethodSymbol msym, JmlSpecificationCase scase) {
         if (scase.token == exceptionalBehaviorClause) return false;
-        if (msym != null && (utils.isModel(msym)
-                || msym.owner.packge().toString().equals("org.jmlspecs.lang.internal"))) return true;
+        if (msym != null && specs.neverThrows(msym)) return true;
         if (scase.token == normalBehaviorClause) return true;
         for (var clause: scase.clauses) {
             if (clause instanceof JmlMethodClauseSignalsOnly sco) {
