@@ -9,7 +9,7 @@ every group folder has its suite.
 
 The SpecsBase suite tests each specification .jml file. In the class folder (created, in group 'other', only when needed):
 -- 'expected-check' holds the expected output, which is presumed to be empty if there is no such file; a mismatch is written to 'actual-check'
--- 'declared' lists the members known to be undeclared or unspecified in the .jml; a mismatch is written to 'declared-actual'
+-- 'declared' lists the members known to be undeclared or unspecified in the .jml; the differences are reported and the full new list is written to 'actual-declared'
 
 The SpecsEsc* suites and SpecsRac (which runs all groups) use the client test program in the class folder: one .java file whose name begins with 'Test'.
 Class folders without one are not run by these suites.
@@ -19,3 +19,9 @@ In the SpecsEsc* suites, openjml --esc is run on this .java file and the output 
 In the SpecsRac test suite, openjml --rac is run on this .java file and the output put in 'actual-compile', which is expected to match 'expected-compile'
   If the --rac compilation is successful, the compiled program is executed (using openjml-java) and the output put in 'actual-run', 
   which is expected to match 'expected-run'.
+
+The SpecsVerify suite proves the JDK's own implementation of the class (its java.base source in OpenJMLsrc) against its .jml, for each class folder that has
+an 'expected-verify' file; no client test program is needed.
+-- 'expected-verify' holds the expected output of openjml --esc; the actual output is put in 'actual-verify'
+-- 'options-verify' (optional) holds extra options, one per line; lines starting with '#' are comments
+-- 'skip-verify' (optional) holds the reason that the class is not verified yet; its test is reported as skipped
