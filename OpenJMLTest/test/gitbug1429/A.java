@@ -96,7 +96,7 @@ public class A {
         //@ set int h = m(i);
         System.out.println("NOT REACHED");
     }
-    //@ assignable a[1/(i+1)];
+    //@ assignable a[1/(i+1)]; // not evaluated by RAC
     static void inAssignable(int[] a, int i) {
         System.out.println("body");
     }

@@ -1,92 +1,37 @@
 OUT:
 -- length
-test/gitbug1429frames/F.java:3: verify: JML expression is undefined because its evaluation threw an exception
-    //@ assignable a[0 .. a.length-1];
-        ^
-    java.lang.NullPointerException: Cannot read the array length because "<local3>" is null
-test/gitbug1429frames/F.java:3: verify: JML expression is undefined because its evaluation threw an exception
-    //@ assignable a[0 .. a.length-1];
-        ^
-    java.lang.NullPointerException: Cannot read the array length because "<parameter1>" is null
 body
 completed
 -- element
-test/gitbug1429frames/F.java:6: verify: JML expression is undefined because its evaluation threw an exception
-    //@ assignable a[0 .. a[0]+1];
-        ^
-    java.lang.NullPointerException: Cannot load from byte/boolean array because "<local3>" is null
-test/gitbug1429frames/F.java:6: verify: JML expression is undefined because its evaluation threw an exception
-    //@ assignable a[0 .. a[0]+1];
-        ^
-    java.lang.NullPointerException: Cannot load from byte/boolean array because "<parameter1>" is null
 body
 completed
 -- index
-test/gitbug1429frames/F.java:9: verify: JML expression is undefined because its evaluation threw an exception
-    //@ assignable a[a.length-1];
-        ^
-    java.lang.NullPointerException: Cannot read the array length because "<local3>" is null
-test/gitbug1429frames/F.java:9: verify: JML expression is undefined because its evaluation threw an exception
-    //@ assignable a[a.length-1];
-        ^
-    java.lang.NullPointerException: Cannot read the array length because "<parameter1>" is null
 body
 completed
 -- caller
-test/gitbug1429frames/F.java:3: verify: JML expression is undefined because its evaluation threw an exception
-    //@ assignable a[0 .. a.length-1];
-        ^
-    java.lang.NullPointerException: Cannot read the array length because "<local5>" is null
-test/gitbug1429frames/F.java:3: verify: JML expression is undefined because its evaluation threw an exception
-    //@ assignable a[0 .. a.length-1];
-        ^
-    java.lang.NullPointerException: Cannot read the array length because "<parameter1>" is null
 body
 completed
 -- framed
-test/gitbug1429frames/F.java:3: verify: JML expression is undefined because its evaluation threw an exception
-    //@ assignable a[0 .. a.length-1];
-        ^
-    java.lang.NullPointerException: Cannot read the array length because "<local5>" is null
-test/gitbug1429frames/F.java:3: verify: JML expression is undefined because its evaluation threw an exception
-    //@ assignable a[0 .. a.length-1];
-        ^
-    java.lang.NullPointerException: Cannot read the array length because "<parameter1>" is null
 body
-test/gitbug1429frames/F.java:6: verify: JML expression is undefined because its evaluation threw an exception
-    //@ assignable a[0 .. a[0]+1];
-        ^
-    java.lang.NullPointerException: Cannot load from byte/boolean array because "<local7>" is null
-test/gitbug1429frames/F.java:6: verify: JML expression is undefined because its evaluation threw an exception
-    //@ assignable a[0 .. a[0]+1];
-        ^
-    java.lang.NullPointerException: Cannot load from byte/boolean array because "<parameter1>" is null
 body
-test/gitbug1429frames/F.java:9: verify: JML expression is undefined because its evaluation threw an exception
-    //@ assignable a[a.length-1];
-        ^
-    java.lang.NullPointerException: Cannot read the array length because "<local9>" is null
-test/gitbug1429frames/F.java:9: verify: JML expression is undefined because its evaluation threw an exception
-    //@ assignable a[a.length-1];
-        ^
-    java.lang.NullPointerException: Cannot read the array length because "<parameter1>" is null
 body
 completed
 -- division
-test/gitbug1429frames/F.java:12: verify: JML expression is undefined because its evaluation threw an exception
-    //@ assignable a[1/i];
-        ^
-    java.lang.ArithmeticException: / by zero
-test/gitbug1429frames/F.java:12: verify: JML expression is undefined because its evaluation threw an exception
-    //@ assignable a[1/i];
-        ^
-    java.lang.ArithmeticException: / by zero
 body
 completed
 -- guarded
 body
 completed
 -- bigint
+body
+completed
+-- while
+body
+completed
+-- for
+body
+completed
+-- inferred
 body
 completed
 -- not null
