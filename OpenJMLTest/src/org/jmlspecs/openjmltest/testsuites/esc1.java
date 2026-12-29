@@ -360,10 +360,12 @@ public class esc1 extends EscBase {
                   public TestJava() {}
                 }
                 """
-                ,"/tt/TestJava.java:19: verify: The prover cannot establish an assertion (ExceptionalPostcondition: /tt/TestJava.java:12:) in method m2bad", 16
-                ,"/tt/TestJava.java:12: verify: Associated declaration: /tt/TestJava.java:19:", 14
-                ,"/tt/TestJava.java:26: verify: The prover cannot establish an assertion (ExceptionalPostcondition: /tt/TestJava.java:22:) in method m3bad", 12
-                ,"/tt/TestJava.java:22: verify: Associated declaration: /tt/TestJava.java:26:", 14
+                ,"/tt/TestJava.java:19: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Iterator.jml:87:) in method m2bad", 16
+                ,"$SPECS/java/util/Iterator.jml:87: verify: Associated declaration: /tt/TestJava.java:19:", 7
+                ,"$SPECS/java/util/Iterator.jml:82: verify: Precondition conjunct is false: moreElements", 24
+                ,"/tt/TestJava.java:26: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Iterator.jml:87:) in method m3bad", 12
+                ,"$SPECS/java/util/Iterator.jml:87: verify: Associated declaration: /tt/TestJava.java:26:", 7
+                ,"$SPECS/java/util/Iterator.jml:82: verify: Precondition conjunct is false: moreElements", 24
                 );
     }
 

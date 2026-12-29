@@ -1262,6 +1262,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Library specs with recommends clauses: no warnings for ordinary calls that satisfy them (#1431)
+    @Test
+    public void gitbug1431_specs() {
+        helpEscSimple();
+    }
+
     // The frame of a call after an exception that a recommends clause describes
     @Test
     public void gitbug1431_frame() {
