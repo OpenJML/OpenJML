@@ -116,7 +116,7 @@ public class TargetFinder extends JmlTreeScanner {
     /** Method calls and object creations in the walked trees, outside lambda and class bodies (#1293) */
     public List<JCExpression> calls = new ArrayList<>();
 
-    /** Locals declared in the walked trees whose initializer is an object creation */
+    /** Locals declared in the walked trees whose initializer is an object or array creation */
     public Set<Symbol.VarSymbol> freshLocals = new HashSet<>();
 
     private int nestedBodies = 0;
@@ -152,6 +152,14 @@ public class TargetFinder extends JmlTreeScanner {
     public void visitVarDef(JCVariableDecl that) {
         nestedLocals.add(that.sym);
         scan(that.init);
-        if (that.init instanceof JCNewClass) freshLocals.add(that.sym);
+        if (that.init instanceof JCNewClass || that.init instanceof JCTree.JCNewArray) freshLocals.add(that.sym);
+    }
+
+    /** The havoc statements in the walked trees (#1444) */
+    public List<JmlStatementHavoc> havocs = new ArrayList<>();
+
+    @Override
+    public void visitJmlStatementHavoc(JmlStatementHavoc that) {
+        havocs.add(that);
     }
 }
