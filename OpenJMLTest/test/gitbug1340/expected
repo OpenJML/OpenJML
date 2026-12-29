@@ -21,10 +21,10 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of A.nonnullGet(java.util.List<Integer>) with prover !!!! - no warnings
 Starting proof of A.nonnullAdd() with prover !!!!
-test/gitbug1340/A.java:36: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/ArrayList.jml:146:) in method nonnullAdd
+test/gitbug1340/A.java:36: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/ArrayList.jml:135:) in method nonnullAdd
         list.add(null); // ERROR - Integer elements are non-null
                 ^
-$SPECS/java/util/ArrayList.jml:146: verify: Associated declaration: test/gitbug1340/A.java:36:
+$SPECS/java/util/ArrayList.jml:135: verify: Associated declaration: test/gitbug1340/A.java:36:
     public boolean add(E o);
                    ^
 test/gitbug1340/A.java:36: verify: Precondition conjunct is false: o != null
@@ -35,18 +35,15 @@ test/gitbug1340/A.java:36: verify: Precondition conjunct is false: o != null
                  ^
 Completed proof of A.nonnullAdd() with prover !!!! - with warnings
 Starting proof of A.nonnullSet() with prover !!!!
-test/gitbug1340/A.java:42: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/ArrayList.jml:143:) in method nonnullSet
+test/gitbug1340/A.java:42: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/ArrayList.jml:132:) in method nonnullSet
         list.set(0, null); // ERROR - Integer elements are non-null
                 ^
-$SPECS/java/util/ArrayList.jml:143: verify: Associated declaration: test/gitbug1340/A.java:42:
+$SPECS/java/util/ArrayList.jml:132: verify: Associated declaration: test/gitbug1340/A.java:42:
     public E set(int index, E element);
              ^
 test/gitbug1340/A.java:42: verify: Precondition conjunct is false: element != null
         list.set(0, null); // ERROR - Integer elements are non-null
                     ^
-$SPECS/java/util/List.jml:196: verify: Precondition conjunct is false: !containsNull ==> element != null
-      @ requires !containsNull ==> element != null;
-                               ^
 Completed proof of A.nonnullSet() with prover !!!! - with warnings
 Starting proof of A.queries() with prover !!!!
 Feasibility check - end of preconditions : OK
@@ -57,10 +54,10 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of A.typeVariable(E) with prover !!!! - no warnings
 Starting proof of A.typeVariableNull() with prover !!!!
-test/gitbug1340/A.java:60: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/ArrayList.jml:146:) in method typeVariableNull
+test/gitbug1340/A.java:60: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/ArrayList.jml:135:) in method typeVariableNull
         list.add(null); // ERROR - E is non-null by default
                 ^
-$SPECS/java/util/ArrayList.jml:146: verify: Associated declaration: test/gitbug1340/A.java:60:
+$SPECS/java/util/ArrayList.jml:135: verify: Associated declaration: test/gitbug1340/A.java:60:
     public boolean add(E o);
                    ^
 test/gitbug1340/A.java:60: verify: Precondition conjunct is false: o != null
@@ -75,4 +72,4 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of A.addAll(E[]) with prover !!!! - no warnings
 Completed proving methods in A
-13 verification failures
+12 verification failures
