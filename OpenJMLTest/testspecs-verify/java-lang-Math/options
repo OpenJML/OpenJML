@@ -1,0 +1,8 @@
+# Not verified (2026-12-28, z3 5.1.0):
+# - the solver times out: addExact, subtractExact, multiplyExact(long,long), floorDiv(int,int), floorDiv(long,long), round, sqrt, cbrt, log10
+# - not proved: ceil, floor (a \forall over doubles), nextUp, ulp, scalb (bit manipulation, loops), random (a holder class without specs)
+# - proved, but the feasibility checks time out or report infeasible returns (#1443): pow, IEEEremainder, signum
+# - no specifications yet: the methods listed in 'unspecified'
+--method=.*Math\.((sin|cos|tan|asin|acos|atan|atan2|toRadians|toDegrees|exp|log|sinh|cosh|tanh|hypot|expm1|log1p|rint|abs|max|min|copySign|getExponent|nextAfter|incrementExact|decrementExact|negateExact|toIntExact|floorMod)\(|multiplyExact\((int|long),int|floorDiv\(long,int).*
+--no-show-skipped
+--timeout=300

@@ -1,0 +1,249 @@
+Proving methods in java.lang.Math
+Starting proof of java.lang.Math.sin(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.sin(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.cos(double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.cos(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.tan(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.tan(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.asin(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.asin(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.acos(double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.acos(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.atan(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.atan(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.toRadians(double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.toRadians(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.toDegrees(double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.toDegrees(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.exp(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.exp(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.log(double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.log(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.rint(double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.rint(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.atan2(double,double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.atan2(double,double) with prover !!!! - no warnings
+Proving methods in java.lang.Math.RandomNumberGeneratorHolder
+Completed proving methods in java.lang.Math.RandomNumberGeneratorHolder
+Starting proof of java.lang.Math.multiplyExact(int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.multiplyExact(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.multiplyExact(long,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.multiplyExact(long,int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.incrementExact(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.incrementExact(int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.incrementExact(long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.incrementExact(long) with prover !!!! - no warnings
+Starting proof of java.lang.Math.decrementExact(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.decrementExact(int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.decrementExact(long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.decrementExact(long) with prover !!!! - no warnings
+Starting proof of java.lang.Math.negateExact(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.negateExact(int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.negateExact(long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.negateExact(long) with prover !!!! - no warnings
+Starting proof of java.lang.Math.toIntExact(long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.toIntExact(long) with prover !!!! - no warnings
+Starting proof of java.lang.Math.floorDiv(long,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.floorDiv(long,int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.floorMod(int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.floorMod(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.floorMod(long,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.floorMod(long,int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.floorMod(long,long) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.floorMod(long,long) with prover !!!! - no warnings
+Starting proof of java.lang.Math.abs(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.abs(int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.abs(long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.abs(long) with prover !!!! - no warnings
+Starting proof of java.lang.Math.abs(float) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.abs(float) with prover !!!! - no warnings
+Starting proof of java.lang.Math.abs(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.abs(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.max(int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.max(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.max(long,long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.max(long,long) with prover !!!! - no warnings
+Starting proof of java.lang.Math.max(float,float) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.max(float,float) with prover !!!! - no warnings
+Starting proof of java.lang.Math.max(double,double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.max(double,double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.min(int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.min(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.min(long,long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.min(long,long) with prover !!!! - no warnings
+Starting proof of java.lang.Math.min(float,float) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.min(float,float) with prover !!!! - no warnings
+Starting proof of java.lang.Math.min(double,double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.min(double,double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.sinh(double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.sinh(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.cosh(double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.cosh(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.tanh(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.tanh(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.hypot(double,double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.hypot(double,double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.expm1(double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.expm1(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.log1p(double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.log1p(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.copySign(double,double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.copySign(double,double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.copySign(float,float) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.copySign(float,float) with prover !!!! - no warnings
+Starting proof of java.lang.Math.getExponent(float) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.getExponent(float) with prover !!!! - no warnings
+Starting proof of java.lang.Math.getExponent(double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.getExponent(double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.nextAfter(double,double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.nextAfter(double,double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.nextAfter(float,double) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.lang.Math.nextAfter(float,double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.sin(\real) with prover !!!!
+Completed proof of java.lang.Math.sin(\real) with prover !!!! - no warnings
+Starting proof of java.lang.Math.abs(\bigint) with prover !!!!
+Completed proof of java.lang.Math.abs(\bigint) with prover !!!! - no warnings
+Starting proof of java.lang.Math.abs(\real) with prover !!!!
+Completed proof of java.lang.Math.abs(\real) with prover !!!! - no warnings
+Starting proof of java.lang.Math.max(\bigint,\bigint) with prover !!!!
+Completed proof of java.lang.Math.max(\bigint,\bigint) with prover !!!! - no warnings
+Starting proof of java.lang.Math.max(\real,\real) with prover !!!!
+Completed proof of java.lang.Math.max(\real,\real) with prover !!!! - no warnings
+Starting proof of java.lang.Math.min(\bigint,\bigint) with prover !!!!
+Completed proof of java.lang.Math.min(\bigint,\bigint) with prover !!!! - no warnings
+Starting proof of java.lang.Math.min(\real,\real) with prover !!!!
+Completed proof of java.lang.Math.min(\real,\real) with prover !!!! - no warnings
+Completed proving methods in java.lang.Math

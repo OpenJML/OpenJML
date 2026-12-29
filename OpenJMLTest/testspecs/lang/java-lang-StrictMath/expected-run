@@ -1,0 +1,23 @@
+OUT:
+Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.StrictMath.close
+testspecs/lang/java-lang-StrictMath/TestStrictMath.java:248: verify: JML assertion is false
+        //@ check StrictMath.exp(a) > 0;
+            ^
+testspecs/lang/java-lang-StrictMath/TestStrictMath.java:254: verify: JML assertion is false
+        //@ check Double.isFinite(StrictMath.cosh(a));
+            ^
+testspecs/lang/java-lang-StrictMath/TestStrictMath.java:260: verify: JML assertion is false
+        //@ check StrictMath.log(a) >= 0;
+            ^
+testspecs/lang/java-lang-StrictMath/TestStrictMath.java:266: verify: JML assertion is false
+        //@ check Double.isFinite(StrictMath.hypot(x, y));
+            ^
+testspecs/lang/java-lang-StrictMath/TestStrictMath.java:271: verify: JML assertion is false
+        //@ check StrictMath.atan2(y, x) >= 0;
+            ^
+testspecs/lang/java-lang-StrictMath/TestStrictMath.java:277: verify: JML assertion is false
+        //@ check StrictMath.pow(x, 3.0) >= 0;
+            ^
+DONE
+
+ERR:
