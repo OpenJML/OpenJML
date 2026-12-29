@@ -20,8 +20,9 @@ public static void m() {
 }
 
 //@ pure
-public static void mm() {
-  //@ ghost boolean b2 = \choosex int k; 0 < k < 0; k == 0; // not well-defined
+public static void mm() { try {
+  /*@ ghost boolean b2 = \choosex int k; 0 < k < 0; k == 0; // not well-defined
+  */ } catch (Error e) {}
 }
 
 }

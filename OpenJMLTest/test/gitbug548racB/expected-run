@@ -1,8 +1,7 @@
 OUT:
-org.jmlspecs.runtime.Utils$NoModelMethodImplementationException: No model method implementation found for get
-org.jmlspecs.runtime.Utils$NoModelMethodImplementationException: No model method implementation found for get
-	at java.base/org.jmlspecs.runtime.Utils.noModelMethodImplementation(Utils.java:727)
-	at IFace.get(Test.java:23)
-	at Test.main(Test.java:7)
+test/gitbug548racB/Test.java:7: verify: JML expression is undefined because its evaluation threw an exception
+        //@ assert t.get(1) == 1;
+            ^
+    org.jmlspecs.runtime.Utils$NoModelMethodImplementationException: No model method implementation found for get
 
 ERR:

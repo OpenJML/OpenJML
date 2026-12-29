@@ -23,6 +23,6 @@ public class Test {
   }
 
   public static void main(String... args) {
-      m1(); m2(); m3(); m4();
+      try { m1(); } catch (Error e) {} m2(); try { m3(); } catch (Error e) {} try { m4(); } catch (Error e) {}
   }
 }

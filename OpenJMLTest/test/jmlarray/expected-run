@@ -1,8 +1,24 @@
 OUT:
 START
+test/jmlarray/Tarray.java:8: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.get(-1);
+                          ^
+    java.lang.ArrayIndexOutOfBoundsException: get: -1 for length 5
 java.lang.ArrayIndexOutOfBoundsException: get: -1 for length 5
+test/jmlarray/Tarray.java:18: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.get(5);
+                          ^
+    java.lang.ArrayIndexOutOfBoundsException: get: 5 for length 5
 java.lang.ArrayIndexOutOfBoundsException: get: 5 for length 5
+test/jmlarray/Tarray.java:28: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.put(-1, oo);
+                          ^
+    java.lang.ArrayIndexOutOfBoundsException: put: -1 for length 5
 java.lang.ArrayIndexOutOfBoundsException: put: -1 for length 5
+test/jmlarray/Tarray.java:38: verify: JML expression is undefined because its evaluation threw an exception
+            //@ ghost var o = s.put(5, oo);
+                          ^
+    java.lang.ArrayIndexOutOfBoundsException: put: 5 for length 5
 java.lang.ArrayIndexOutOfBoundsException: put: 5 for length 5
 test/jmlarray/Tarray.java:48: verify: JML assertion is false
             //@ assert s.equals(o);

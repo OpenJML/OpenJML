@@ -1,0 +1,59 @@
+OUT:
+-- check
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429errors/B.java:27: verify: JML expression is undefined because its evaluation threw an exception
+        //@ check javaError(i);
+            ^
+    java.lang.IllegalAccessError: i
+-- initialization
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429errors/B.java:20: verify: JML static initialization threw an exception
+        static int f = 1/(B.zero);
+                   ^
+-- set
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429errors/B.java:36: verify: JML expression is undefined because its evaluation threw an exception
+        //@ set b = javaError(i);
+            ^
+    java.lang.IllegalAccessError: i from java.lang.IllegalAccessError
+-- old
+before
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429errors/B.java:41: verify: JML expression is undefined because its evaluation threw an exception
+        //@ check \old(javaError(i));
+            ^
+    java.lang.IllegalAccessError: i
+-- contract
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429errors/B.java:44: verify: JML expression is undefined because its evaluation threw an exception
+    //@ requires javaError(i);
+                          ^
+    java.lang.IllegalAccessError: i
+-- overflow in check
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429errors/B.java:50: verify: JML expression is undefined because its evaluation threw an exception
+        //@ check overflow(i);
+            ^
+    java.lang.StackOverflowError from java.lang.StackOverflowError
+-- overflow in set
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429errors/B.java:54: verify: JML expression is undefined because its evaluation threw an exception
+        //@ set overflow(i);
+            ^
+    java.lang.StackOverflowError from java.lang.StackOverflowError
+-- overflow in ensures
+body
+threw org.jmlspecs.runtime.JmlAssertionError: test/gitbug1429errors/B.java:58: verify: JML expression is undefined because its evaluation threw an exception
+    static void overflowInEnsures(int i) {
+                ^
+    java.lang.StackOverflowError from java.lang.StackOverflowError
+-- nested in check
+threw org.jmlspecs.runtime.JmlAssertionError$Precondition: test/gitbug1429errors/B.java:14: verify: JML precondition is false
+    //@ requires i >= 0;
+        ^
+-- nested in set
+threw org.jmlspecs.runtime.JmlAssertionError$Precondition: test/gitbug1429errors/B.java:14: verify: JML precondition is false
+    //@ requires i >= 0;
+        ^
+-- nested in old
+threw org.jmlspecs.runtime.JmlAssertionError$Precondition: test/gitbug1429errors/B.java:14: verify: JML precondition is false
+    //@ requires i >= 0;
+        ^
+-- java
+handler
+threw java.lang.IllegalAccessError: i
+
+ERR:
