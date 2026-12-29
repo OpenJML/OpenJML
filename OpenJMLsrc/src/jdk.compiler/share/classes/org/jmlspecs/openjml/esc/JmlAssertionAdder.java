@@ -11015,12 +11015,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 } else if (!(aa.index instanceof JmlRange rr)) {
                     var ind = convertJML(aa.index);
                     r = M.at(aa.index).JmlRange(ind,ind);
-                    JCExpression ee = treeutils.makeArrayRangeCheckLo(ind);
+                    JCExpression ee = racBigintComparison(treeutils.makeArrayRangeCheckLo(ind));
                     ee = treeutils.makeImpliesSimp(ee, guard, ee);
                     addJavaCheck(ind, ee, 
                             Label.POSSIBLY_NEGATIVEINDEX, Label.UNDEFINED_NEGATIVEINDEX,
                             "java.lang.ArrayIndexOutOfBoundsException");
-                    ee = treeutils.makeArrayRangeCheckHi(ind,arr);
+                    ee = racBigintComparison(treeutils.makeArrayRangeCheckHi(ind,arr));
                     ee = treeutils.makeImpliesSimp(ee, guard, ee);
                     addJavaCheck(ind, ee, 
                             Label.POSSIBLY_TOOLARGEINDEX, Label.UNDEFINED_TOOLARGEINDEX,
@@ -11033,12 +11033,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                             rr.hi != null ? convertJML(rr.hi)
                                                     : convertJML(treeutils.makeLengthM1(e.pos(), arr), guard, false));
                     //System.out.println("CONVERTED RANGE " + aa.indexed + " " + arr + " " + r.lo + " " + r.hi);
-                    JCExpression ee = treeutils.makeArrayRangeCheckLo(r.lo);
+                    JCExpression ee = racBigintComparison(treeutils.makeArrayRangeCheckLo(r.lo));
                     ee = treeutils.makeImpliesSimp(ee, guard, ee);
                     addJavaCheck(r.lo, ee, 
                             Label.POSSIBLY_NEGATIVEINDEX, Label.UNDEFINED_NEGATIVEINDEX,
                             "java.lang.ArrayIndexOutOfBoundsException");
-                    ee = treeutils.makeArrayRangeCheckHi(r.hi,arr);
+                    ee = racBigintComparison(treeutils.makeArrayRangeCheckHi(r.hi,arr));
                     ee = treeutils.makeImpliesSimp(ee, guard, ee);
                     addJavaCheck(r.hi, ee, 
                             Label.POSSIBLY_TOOLARGEINDEX, Label.UNDEFINED_TOOLARGEINDEX,
@@ -17913,7 +17913,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 
 	public JCExpression wrapForOld(int pos, JCExpression arg) {
-		if (currentEnv.stateLabel == null) return arg;
+		if (currentEnv.stateLabel == null || rac) return arg; // as in conditionedAssertion
 		if (arg instanceof JCLiteral) return arg;
 		return makeOld(pos, arg, currentEnv.stateLabel);
 	}
@@ -18792,6 +18792,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					treeutils.makeZeroEquivalentLit(rhs, rhs.type));
 		}
 		return nonzero;
+	}
+
+	/** For RAC, a comparison with a \bigint operand (e.g. the default lower bound of a range) as a method call on bigint;
+	 *  a Java operator on the bigint object is invalid code (#1445). Otherwise returns its argument. */
+	private JCExpression racBigintComparison(JCExpression e) {
+		if (!rac || !(e instanceof JCBinary b)) return e;
+		if (b.lhs.type.tsym != BIGINT.tsym && b.rhs.type.tsym != BIGINT.tsym) return e;
+		return makeBin(b, b.getTag(), b.operator, addConversion(b.lhs, BIGINT, b.lhs, false, false),
+				addConversion(b.rhs, BIGINT, b.rhs, false, false), BIGINT);
 	}
 
 	public JCExpression makeBin(JCTree that, JCTree.Tag tag, OperatorSymbol opSym, JCExpression lhs, JCExpression rhs,
@@ -20079,7 +20088,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		int p = pos.getPreferredPosition();
 		if (expr instanceof JCLiteral) {
 		} // no need to wrap in an old
-		else if (currentEnv.stateLabel != null) {
+		else if (currentEnv.stateLabel != null && !rac) { // RAC cannot execute \old; cf. visitSelect (#1437, #1445)
 			expr = makeOld(p, expr, currentEnv.stateLabel);
 		}
 		if (condition != null) expr = treeutils.makeImpliesSimp(pos, condition, expr);
