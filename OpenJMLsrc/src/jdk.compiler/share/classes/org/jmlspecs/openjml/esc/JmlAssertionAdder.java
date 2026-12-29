@@ -10427,7 +10427,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				addStat(havoc);
 				if (containsEverything) {
 					addNullnessAndTypeConditionsForInheritedFields(classDecl.sym,
-							false, currentEnv.currentReceiver == null);
+							false, currentEnv.currentReceiver == null || utils.isJMLStatic(methodDecl.sym));
 				}
 				// An object that is not an element keeps its fields (#1254)
 				for (VarSymbol f: elemFields) {
@@ -26843,15 +26843,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     }
 
     /** For the summary of refining statement 'that': havocs its frame, after checking it against the enclosing frame. Without an
-     * assignable clause, the frame is what the statements may write; they are themselves checked against the enclosing frame (#1444). */
+     * assignable clause, the frame is the enclosing frame (#1444). */
     protected void havocBlockFrame(JmlStatementSpec that) {
         var clauses = blockFrameClauses(that);
         var locals = new java.util.ArrayList<VarSymbol>();
         var finder = new TargetFinder(context);
         List<JCExpression> targets = finder.find(that.statements, null, locals).toList();
         var items = new ListBuffer<JCExpression>();
+        var enclosing = clauses.isEmpty() ? enclosingFrame() : new java.util.ArrayList<EnclosingFrame>();
         if (clauses.isEmpty()) {
-            items.appendList(inferBlockFrame(finder, targets, locals));
+            // The enclosing frame does not name everything that the statements may write: for a method, not local variables or
+            // objects allocated since its beginning
+            items.appendList(blockTargets(finder, targets, locals));
         } else {
             // The statements are checked against the intersection of the clauses; the havoc is of their union, as for loops (#1414)
             for (var clause: clauses) for (var e: clause.list) items.add(copy(e));
@@ -26860,18 +26863,93 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         if (everything) { // which does not include local variables
             for (var t: targets) if (isOuterLocal(t, locals)) items.add(copy(t));
         }
-        var converted = new ListBuffer<JCExpression>();
-        if (finder.havocs.isEmpty()) for (var e: items) if (isGroupOfObject(e)) converted.add(convertLHS2(e));
-        var kept = invariantsBefore(that, converted.toList(), targets);
+        var groups = new ListBuffer<JCExpression>();
+        for (var e: items) if (isGroupOfObject(e)) groups.add(convertLHS2(e));
+        for (var fr: enclosing) for (var sr: fr.locations) {
+            if (sr.field != null && isModel(sr.field) && !sr.linked && sr.receiver != null && !(sr.receiver instanceof JmlStoreRef.ElementSet)) {
+                groups.add(selectField(sr.pos, sr.receiver, sr.field));
+            }
+        }
+        var kept = invariantsBefore(that, groups.toList(), finder.havocs.isEmpty() ? targets : null);
+        // First, as these locations are stated at the beginning of the block; those of the enclosing frame are already evaluated
         havocHelper(clauses.isEmpty() ? that : clauses.get(0), items.toList(), !clauses.isEmpty());
+        if (!enclosing.isEmpty()) {
+            JmlLabeledStatement before = markUniqueLocation(null);
+            addStat(before);
+            var changed = new ListBuffer<StoreRefGroup>();
+            for (var fr: enclosing) {
+                var env = fr.env.newEnvCopy();
+                if (env.stateLabel == null) env.stateLabel = before.label;
+                havocLocations(that, log.currentSourceFile(), that, List.<JCExpression>from(fr.locations), env, before.label, item -> copy(fr.guard));
+                var locations = new ListBuffer<StoreRefGroup.Item>();
+                for (var sr: fr.locations) locations.add(frameItem(sr));
+                changed.add(new StoreRefGroup(copy(fr.guard), locations.toList()));
+            }
+            changeState(that, changed.toList(), before.label);
+        }
         assumeKeptInvariants(that, kept);
         if (everything) addNullnessAndTypeConditionsForInheritedFields(classDecl.sym, false,
                 currentEnv.currentReceiver == null || utils.isJMLStatic(methodDecl.sym));
     }
 
+    /** Locations of the innermost enclosing frame, which apply if guard holds; evaluated in env */
+    private record EnclosingFrame(JCExpression guard, java.util.List<JmlStoreRef> locations, TranslationEnv env) {}
+
+    /** The fields and array elements of the innermost enclosing frame: that of a loop or block, or of each specification case of the
+     * method. Local variables are left out: a block can change only those that it assigns (#1444). */
+    private java.util.List<EnclosingFrame> enclosingFrame() {
+        var result = new java.util.ArrayList<EnclosingFrame>();
+        if (frameStack.peek() instanceof JmlStatementLoopModifies frame) {
+            result.add(new EnclosingFrame(treeutils.trueLit, frameLocations(frame.asLocset), currentEnv));
+            return result;
+        }
+        TranslationEnv env = currentEnv.newEnvCopy(); // as in checkAccess2
+        env.currentReceiver = explicitThisId;
+        env.stateLabel = attr.preLabel;
+        env.methodSym = methodDecl.sym;
+        for (MethodSymbol parent : utils.parents(methodDecl.sym, true)) {
+            JmlMethodSpecs denested = parent.params == null ? null : JmlSpecs.instance(context).getDenestedSpecs(parent);
+            if (denested == null) continue;
+            for (JmlSpecificationCase scase : denested.cases) {
+                if (!isVisibleSpecificationCase(methodDecl, methodDecl.sym, parent, scase, false)) continue;
+                JCExpression pre = preconditions.get(scase);
+                if (pre == null) pre = treeutils.trueLit;
+                if (!treeutils.isFalseLit(pre)) result.add(new EnclosingFrame(pre, frameLocations(scase.writeFrame), env));
+            }
+        }
+        if (result.isEmpty()) result.add(new EnclosingFrame(treeutils.trueLit, frameLocations(null), env));
+        return result;
+    }
+
+    /** The fields and array elements in the locset frame, or for an intersection in any of its operands; \everything if frame is null
+     * or cannot be listed */
+    private java.util.List<JmlStoreRef> frameLocations(/*@ nullable */ JCExpression frame) {
+        var result = new java.util.ArrayList<JmlStoreRef>();
+        if (!addFrameLocations(frame, result)) {
+            result.clear();
+            result.add((JmlStoreRef)M.at(methodDecl.pos).JmlStoreRef(true, null, null, null, null, null, null).setType(locsetType));
+        }
+        return result;
+    }
+
+    private boolean addFrameLocations(/*@ nullable */ JCExpression e, java.util.List<JmlStoreRef> result) {
+        if (e instanceof JmlStoreRef sr) {
+            if (sr.isNothing() || sr.local != null) return true;
+            if (sr.expression != null) return addFrameLocations(sr.expression, result);
+            if (sr.isEverything || (sr.field == null && sr.range == null)) return false;
+            result.add(sr);
+            return true;
+        }
+        if (e instanceof JmlMethodInvocation mi && (mi.kind == LocsetExtensions.unionKind || mi.kind == LocsetExtensions.intersectionKind)) {
+            for (var arg: mi.args) if (!addFrameLocations(arg, result)) return false;
+            return true;
+        }
+        return false;
+    }
+
     /** The locations that the statements of a block may write, stated at the beginning of the block: \everything if one of them
      * cannot be. Unlike an inferred loop frame, the result is not checked, so nothing may be left out (#1444). */
-    private List<JCExpression> inferBlockFrame(TargetFinder finder, List<JCExpression> targets, java.util.List<VarSymbol> locals) {
+    private List<JCExpression> blockTargets(TargetFinder finder, List<JCExpression> targets, java.util.List<VarSymbol> locals) {
         var items = new ListBuffer<JCExpression>();
         var everything = List.<JCExpression>of(M.at(Position.NOPOS).JmlSingleton(everythingKind));
         for (var havoc: finder.havocs) {
@@ -29522,6 +29600,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return result;
     }
 
+    /** The frame item for sr; \everything for one that is not a field or an array range */
+    private StoreRefGroup.Item frameItem(JmlStoreRef sr) {
+        if (!sr.isEverything() && sr.receiver instanceof JmlStoreRef.ElementSet es && sr.field != null) {
+            return StoreRefGroup.Item.elements(es.coll, sr.field);
+        } else if (!sr.isEverything() && sr.field != null && sr.range == null) {
+            return sr.receiver == null ? new StoreRefGroup.Item(sr.field) : new StoreRefGroup.Item(sr.receiver, sr.field);
+        } else if (!sr.isEverything() && sr.field == null && sr.range != null && !(sr.receiver instanceof JmlStoreRef.ArrayRangeSet)) {
+            return new StoreRefGroup.Item(sr.receiver, sr.range);
+        }
+        return new StoreRefGroup.Item(StoreRefGroup.Kind.EVERYTHING);
+    }
+
     /** The groups with, for each instance data group item, the locations that maps clauses put into it, one level
      *  deep, as assignable clauses are expanded (#1254). A mapped location that is not a field or array range
      *  becomes \everything. */
@@ -29540,18 +29630,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 try {
                     for (JCExpression mapped: mappedInto(cs, item.field)) {
                         for (JmlStoreRef sr: makeJmlStoreRef(pos, mapped, cs, false)) {
-                            if (sr.isEverything()) {
-                                items.add(new StoreRefGroup.Item(StoreRefGroup.Kind.EVERYTHING));
-                            } else if (sr.receiver instanceof JmlStoreRef.ElementSet es && sr.field != null) {
-                                items.add(StoreRefGroup.Item.elements(es.coll, sr.field));
-                            } else if (sr.field != null && sr.range == null) {
-                                items.add(sr.receiver == null ? new StoreRefGroup.Item(sr.field)
-                                                              : new StoreRefGroup.Item(sr.receiver, sr.field));
-                            } else if (sr.field == null && sr.range != null && !(sr.receiver instanceof JmlStoreRef.ArrayRangeSet)) {
-                                items.add(new StoreRefGroup.Item(sr.receiver, sr.range));
-                            } else {
-                                items.add(new StoreRefGroup.Item(StoreRefGroup.Kind.EVERYTHING));
-                            }
+                            items.add(frameItem(sr));
                         }
                     }
                 } finally {

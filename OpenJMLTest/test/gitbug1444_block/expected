@@ -199,9 +199,9 @@ test/gitbug1444_block/TestJava.java:115: verify: Associated declaration: test/gi
 Result of split B is Not verified
 Composite result Not verified
 Completed proof of TestJava.loopInBlock() with prover !!!! - with warnings
-Starting proof of TestJava.inferField() with prover !!!!
+Starting proof of TestJava.defaultMethod() with prover !!!!
 Proof attempt for split A
-test/gitbug1444_block/TestJava.java:133: verify: The prover cannot establish an assertion (Assert) in method inferField
+test/gitbug1444_block/TestJava.java:135: verify: The prover cannot establish an assertion (Assert) in method defaultMethod
     //@ check x == 0; // ERROR
         ^
 Result of split A is Not verified
@@ -210,10 +210,63 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at end of refining statement block : OK
 Result of split B is Verified
 Composite result Not verified
-Completed proof of TestJava.inferField() with prover !!!! - with warnings
-Starting proof of TestJava.inferLocal() with prover !!!!
+Completed proof of TestJava.defaultMethod() with prover !!!! - with warnings
+Starting proof of TestJava.defaultEverything() with prover !!!!
 Proof attempt for split A
-test/gitbug1444_block/TestJava.java:142: verify: The prover cannot establish an assertion (Assert) in method inferLocal
+test/gitbug1444_block/TestJava.java:143: verify: The prover cannot establish an assertion (Assert) in method defaultEverything
+    //@ check y == 0; // ERROR
+        ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.defaultEverything() with prover !!!! - with warnings
+Starting proof of TestJava.defaultCases(boolean) with prover !!!!
+Proof attempt for split A
+test/gitbug1444_block/TestJava.java:161: verify: The prover cannot establish an assertion (Assert) in method defaultCases
+    //@ check b ==> x == \old(x); // ERROR
+        ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.defaultCases(boolean) with prover !!!! - with warnings
+Starting proof of TestJava.defaultInLoop() with prover !!!!
+Proof attempt for split A
+test/gitbug1444_block/TestJava.java:175: verify: The prover cannot establish an assertion (Assert) in method defaultInLoop
+      //@ check x == 0; // ERROR
+          ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.defaultInLoop() with prover !!!! - with warnings
+Starting proof of TestJava.defaultInBlock() with prover !!!!
+Proof attempt for split A
+Feasibility check - end of preconditions : OK
+Feasibility check - at statement spec (after using summary) : OK
+Feasibility check - at program exit : OK
+Result of split A is Verified
+Proof attempt for split BA
+test/gitbug1444_block/TestJava.java:190: verify: The prover cannot establish an assertion (Assert) in method defaultInBlock
+      //@ check x == 0; // ERROR
+          ^
+Result of split BA is Not verified
+Proof attempt for split BB
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split BB is Verified
+Composite result Not verified
+Completed proof of TestJava.defaultInBlock() with prover !!!! - with warnings
+Starting proof of TestJava.defaultLocal() with prover !!!!
+Proof attempt for split A
+test/gitbug1444_block/TestJava.java:202: verify: The prover cannot establish an assertion (Assert) in method defaultLocal
     //@ check k == 0; // ERROR
         ^
 Result of split A is Not verified
@@ -222,50 +275,10 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at end of refining statement block : OK
 Result of split B is Verified
 Composite result Not verified
-Completed proof of TestJava.inferLocal() with prover !!!! - with warnings
-Starting proof of TestJava.inferCall() with prover !!!!
+Completed proof of TestJava.defaultLocal() with prover !!!! - with warnings
+Starting proof of TestJava.defaultFresh() with prover !!!!
 Proof attempt for split A
-test/gitbug1444_block/TestJava.java:151: verify: The prover cannot establish an assertion (Assert) in method inferCall
-    //@ check x == 0; // ERROR
-        ^
-Result of split A is Not verified
-Proof attempt for split B
-Feasibility check - end of preconditions : OK
-Feasibility check - at end of refining statement block : OK
-Result of split B is Verified
-Composite result Not verified
-Completed proof of TestJava.inferCall() with prover !!!! - with warnings
-Starting proof of TestJava.inferArray(int @NonNull [],int @NonNull []) with prover !!!!
-Proof attempt for split A
-test/gitbug1444_block/TestJava.java:161: verify: The prover cannot establish an assertion (Assert) in method inferArray
-    //@ check a[0] == 0; // ERROR
-        ^
-Result of split A is Not verified
-Proof attempt for split B
-Feasibility check - end of preconditions : OK
-Feasibility check - at end of refining statement block : OK
-Result of split B is Verified
-Composite result Not verified
-Completed proof of TestJava.inferArray(int @NonNull [],int @NonNull []) with prover !!!! - with warnings
-Starting proof of TestJava.inferMoved(TestJava.@NonNull Node) with prover !!!!
-Proof attempt for split A
-test/gitbug1444_block/TestJava.java:173: verify: The prover cannot establish an assertion (Assert) in method inferMoved
-    //@ check nn.v == 0; // ERROR
-        ^
-Result of split A is Not verified
-Proof attempt for split B
-Feasibility check - end of preconditions : OK
-Feasibility check - at end of refining statement block : OK
-Result of split B is Verified
-Composite result Not verified
-Completed proof of TestJava.inferMoved(TestJava.@NonNull Node) with prover !!!! - with warnings
-Starting proof of TestJava.writeLink() with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of TestJava.writeLink() with prover !!!! - no warnings
-Starting proof of TestJava.inferCallMoved(TestJava.@NonNull Node) with prover !!!!
-Proof attempt for split A
-test/gitbug1444_block/TestJava.java:188: verify: The prover cannot establish an assertion (Assert) in method inferCallMoved
+test/gitbug1444_block/TestJava.java:212: verify: The prover cannot establish an assertion (Assert) in method defaultFresh
     //@ check n.v == 0; // ERROR
         ^
 Result of split A is Not verified
@@ -274,8 +287,60 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at end of refining statement block : OK
 Result of split B is Verified
 Composite result Not verified
-Completed proof of TestJava.inferCallMoved(TestJava.@NonNull Node) with prover !!!! - with warnings
-Starting proof of TestJava.inferLocalArray() with prover !!!!
+Completed proof of TestJava.defaultFresh() with prover !!!! - with warnings
+Starting proof of TestJava.defaultCall() with prover !!!!
+Proof attempt for split A
+test/gitbug1444_block/TestJava.java:223: verify: The prover cannot establish an assertion (Assert) in method defaultCall
+    //@ check x == 0; // ERROR
+        ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.defaultCall() with prover !!!! - with warnings
+Starting proof of TestJava.defaultArray(int @NonNull []) with prover !!!!
+Proof attempt for split A
+test/gitbug1444_block/TestJava.java:234: verify: The prover cannot establish an assertion (Assert) in method defaultArray
+    //@ check a[0] == 0; // ERROR
+        ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.defaultArray(int @NonNull []) with prover !!!! - with warnings
+Starting proof of TestJava.defaultPreState(TestJava.@NonNull Node) with prover !!!!
+Proof attempt for split A
+test/gitbug1444_block/TestJava.java:249: verify: The prover cannot establish an assertion (Assert) in method defaultPreState
+    //@ check n.v == 0; // ERROR
+        ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.defaultPreState(TestJava.@NonNull Node) with prover !!!! - with warnings
+Starting proof of TestJava.writeLink() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.writeLink() with prover !!!! - no warnings
+Starting proof of TestJava.defaultCallMoved(TestJava.@NonNull Node) with prover !!!!
+Proof attempt for split A
+test/gitbug1444_block/TestJava.java:265: verify: The prover cannot establish an assertion (Assert) in method defaultCallMoved
+    //@ check n.v == 0; // ERROR
+        ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.defaultCallMoved(TestJava.@NonNull Node) with prover !!!! - with warnings
+Starting proof of TestJava.defaultLocalArray() with prover !!!!
 Proof attempt for split A
 Feasibility check - end of preconditions : OK
 Feasibility check - at statement spec (after using summary) : OK
@@ -286,8 +351,8 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at end of refining statement block : OK
 Result of split B is Verified
 Composite result Verified
-Completed proof of TestJava.inferLocalArray() with prover !!!! - no warnings
-Starting proof of TestJava.inferInFrame(int @NonNull []) with prover !!!!
+Completed proof of TestJava.defaultLocalArray() with prover !!!! - no warnings
+Starting proof of TestJava.defaultInFrame(int @NonNull []) with prover !!!!
 Proof attempt for split A
 Feasibility check - end of preconditions : OK
 Feasibility check - at statement spec (after using summary) : OK
@@ -298,26 +363,26 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at end of refining statement block : OK
 Result of split B is Verified
 Composite result Verified
-Completed proof of TestJava.inferInFrame(int @NonNull []) with prover !!!! - no warnings
-Starting proof of TestJava.inferOutside() with prover !!!!
+Completed proof of TestJava.defaultInFrame(int @NonNull []) with prover !!!! - no warnings
+Starting proof of TestJava.defaultOutside() with prover !!!!
 Proof attempt for split A
 Feasibility check - end of preconditions : OK
 Feasibility check - at statement spec (after using summary) : OK
 Feasibility check - at program exit : OK
 Result of split A is Verified
 Proof attempt for split B
-test/gitbug1444_block/TestJava.java:214: verify: The prover cannot establish an assertion (Assignable: test/gitbug1444_block/TestJava.java:210:) in method inferOutside: y
+test/gitbug1444_block/TestJava.java:292: verify: The prover cannot establish an assertion (Assignable: test/gitbug1444_block/TestJava.java:288:) in method defaultOutside: y
     { y = 5; } // ERROR y
         ^
-test/gitbug1444_block/TestJava.java:210: verify: Associated declaration: test/gitbug1444_block/TestJava.java:214:
+test/gitbug1444_block/TestJava.java:288: verify: Associated declaration: test/gitbug1444_block/TestJava.java:292:
   //@ assignable x;
       ^
 Result of split B is Not verified
 Composite result Not verified
-Completed proof of TestJava.inferOutside() with prover !!!! - with warnings
+Completed proof of TestJava.defaultOutside() with prover !!!! - with warnings
 Starting proof of TestJava.everything() with prover !!!!
 Proof attempt for split A
-test/gitbug1444_block/TestJava.java:223: verify: The prover cannot establish an assertion (Assert) in method everything
+test/gitbug1444_block/TestJava.java:301: verify: The prover cannot establish an assertion (Assert) in method everything
     //@ check k == 0; // ERROR
         ^
 Result of split A is Not verified
@@ -354,14 +419,14 @@ Result of split B is Verified
 Composite result Verified
 Completed proof of TestJava.keptBlock(TestJava.@NonNull Counter) with prover !!!! - no warnings
 Starting proof of TestJava.brokenLoop(TestJava.@NonNull Counter) with prover !!!!
-test/gitbug1444_block/TestJava.java:257: verify: The prover cannot establish an assertion (Assert) in method brokenLoop
+test/gitbug1444_block/TestJava.java:335: verify: The prover cannot establish an assertion (Assert) in method brokenLoop
     //@ check t.c >= 0; // ERROR
         ^
 Completed proof of TestJava.brokenLoop(TestJava.@NonNull Counter) with prover !!!! - with warnings
 Starting proof of TestJava.brokenBefore(TestJava.@NonNull Counter) with prover !!!!
-test/gitbug1444_block/TestJava.java:267: verify: The prover cannot establish an assertion (Assert) in method brokenBefore
+test/gitbug1444_block/TestJava.java:345: verify: The prover cannot establish an assertion (Assert) in method brokenBefore
     //@ check t.c >= 0; // ERROR
         ^
 Completed proof of TestJava.brokenBefore(TestJava.@NonNull Counter) with prover !!!! - with warnings
 Completed proving methods in TestJava
-31 verification failures
+36 verification failures

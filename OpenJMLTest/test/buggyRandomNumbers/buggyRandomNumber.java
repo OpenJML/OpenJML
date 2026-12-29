@@ -7,7 +7,7 @@ public class buggyRandomNumber{
 
     //@ public normal_behavior
    //@ requires range > 0;
-   //@ requires 0 <= repeat && repeat < Integer.MAX_VALUE;
+   //@ requires repeat >= 0;
    //@ ensures (\forall int k; 0 <= k && k < \result.size() ; \result.get(k) >= 0 && \result.get(k) < range);
    //@ ensures repeat == \result.size();
    public ArrayList<Integer> Generate(int range, int repeat){
@@ -35,7 +35,7 @@ public class buggyRandomNumber{
    
    //@ public normal_behavior
    //@ requires range > 0;
-   //@ requires 0 <= repeat && repeat < Integer.MAX_VALUE;
+   //@ requires repeat >= 0;
    //@ ensures (\forall int k; 0 <= k && k < \result.size() ; \result.get(k) >= 0 && \result.get(k) < range);
    //@ ensures repeat == \result.size();
    public ArrayList<Integer> GenerateBad(int range, int repeat){
