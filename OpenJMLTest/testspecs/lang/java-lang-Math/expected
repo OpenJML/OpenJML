@@ -12,82 +12,82 @@ Starting proof of TestMath.floorNegative() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestMath.floorNegative() with prover !!!! - no warnings
 Starting proof of TestMath.wrong_exact_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_1
         //@ check !(Math.addExact(2, 3) == 5);
             ^
 Completed proof of TestMath.wrong_exact_1() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_exact_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_2
         //@ check !(Math.subtractExact(2L, 3L) == -1);
             ^
 Completed proof of TestMath.wrong_exact_2() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_exact_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_3
         //@ check !(Math.multiplyExact(-4L, 5) == -20);
             ^
 Completed proof of TestMath.wrong_exact_3() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_exact_4() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_4
         //@ check !(Math.multiplyExact(6, 7) == 42);
             ^
 Completed proof of TestMath.wrong_exact_4() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_exact_5() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_5
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_5
         //@ check !(Math.incrementExact(Integer.MAX_VALUE - 1) == Integer.MAX_VALUE);
             ^
 Completed proof of TestMath.wrong_exact_5() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_exact_6() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_6
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_6
         //@ check !(Math.negateExact(-5L) == 5);
             ^
 Completed proof of TestMath.wrong_exact_6() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_exact_7() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_7
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_exact_7
         //@ check !(Math.toIntExact(-7L) == -7);
             ^
 Completed proof of TestMath.wrong_exact_7() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_floor_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_floor_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_floor_1
         //@ check !(Math.floorDiv(7, 2) == 3);
             ^
 Completed proof of TestMath.wrong_floor_1() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_floor_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_floor_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_floor_2
         //@ check !(Math.floorMod(7, 2) == 1);
             ^
 Completed proof of TestMath.wrong_floor_2() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_floor_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_floor_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_floor_3
         //@ check !(Math.floorDiv(Long.MIN_VALUE, -1L) == Long.MIN_VALUE);
             ^
 Completed proof of TestMath.wrong_floor_3() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_floor_4() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_floor_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:139: verify: The prover cannot establish an assertion (Assert) in method wrong_floor_4
         //@ check !(Math.floorMod(10L, 5L) == 0);
             ^
 Completed proof of TestMath.wrong_floor_4() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_floorNegative_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_floorNegative_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:143: verify: The prover cannot establish an assertion (Assert) in method wrong_floorNegative_1
         //@ check !(Math.floorDiv(-7, 2) == -4);
             ^
 Completed proof of TestMath.wrong_floorNegative_1() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_floorNegative_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:136: verify: The prover cannot establish an assertion (Assert) in method wrong_floorNegative_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_floorNegative_2
         //@ check !(Math.floorMod(-7, 2) == 1);
             ^
 Completed proof of TestMath.wrong_floorNegative_2() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_floorNegative_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_floorNegative_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_floorNegative_3
         //@ check !(Math.floorDiv(7L, -2) == -4);
             ^
 Completed proof of TestMath.wrong_floorNegative_3() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_floorNegative_4() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_floorNegative_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_floorNegative_4
         //@ check !(Math.floorMod(7L, -2) == -1);
             ^
 Completed proof of TestMath.wrong_floorNegative_4() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_floorNegative_5() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_floorNegative_5
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_floorNegative_5
         //@ check !(Math.floorMod(-1_500_000_000L, 1_000_000_000L) == 500_000_000L);
             ^
 Completed proof of TestMath.wrong_floorNegative_5() with prover !!!! - with warnings
@@ -106,14 +106,46 @@ Feasibility check - at return statement : OK
 Feasibility check - at implicit return : OK
 Completed proof of TestMath.copySignFloat(float,float) with prover !!!! - no warnings
 Starting proof of TestMath.wrong_copySignNaN() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:166: verify: The prover cannot establish an assertion (Assert) in method wrong_copySignNaN
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:177: verify: The prover cannot establish an assertion (Assert) in method wrong_copySignNaN
         //@ check d == 3.0;
             ^
 Completed proof of TestMath.wrong_copySignNaN() with prover !!!! - with warnings
 Starting proof of TestMath.wrong_copySignOfNaN() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:171: verify: The prover cannot establish an assertion (Assert) in method wrong_copySignOfNaN
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_copySignOfNaN
         //@ check !Double.isNaN(d);
             ^
 Completed proof of TestMath.wrong_copySignOfNaN() with prover !!!! - with warnings
+Starting proof of TestMath.gcd(int,int) with prover !!!!
+Completed proof of TestMath.gcd(int,int) with prover !!!! - no warnings
+Starting proof of TestMath.gcdNegative(int,int) with prover !!!!
+Completed proof of TestMath.gcdNegative(int,int) with prover !!!! - no warnings
+Starting proof of TestMath.gcdLong(long,long) with prover !!!!
+Completed proof of TestMath.gcdLong(long,long) with prover !!!! - no warnings
+Starting proof of TestMath.gcdBigint(int,int) with prover !!!!
+Completed proof of TestMath.gcdBigint(int,int) with prover !!!! - no warnings
+Starting proof of TestMath.gcdGreatest(int,int,int) with prover !!!!
+Completed proof of TestMath.gcdGreatest(int,int,int) with prover !!!! - no warnings
+Starting proof of TestMath.gcdGreatestLong(long,long,long) with prover !!!!
+Completed proof of TestMath.gcdGreatestLong(long,long,long) with prover !!!! - no warnings
+Starting proof of TestMath.gcdGreatestBigint(int,int,int) with prover !!!!
+Completed proof of TestMath.gcdGreatestBigint(int,int,int) with prover !!!! - no warnings
+Starting proof of TestMath.gcdValue() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMath.gcdValue() with prover !!!! - no warnings
+Starting proof of TestMath.wrong_gcd_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:258: verify: The prover cannot establish an assertion (Assert) in method wrong_gcd_1
+        //-RAC@ check Math.gcd(12, 18) == 1;
+                ^
+Completed proof of TestMath.wrong_gcd_1() with prover !!!! - with warnings
+Starting proof of TestMath.wrong_gcd_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:262: verify: The prover cannot establish an assertion (Assert) in method wrong_gcd_2
+        //-RAC@ check Math.gcd(12, 18) == 12;
+                ^
+Completed proof of TestMath.wrong_gcd_2() with prover !!!! - with warnings
+Starting proof of TestMath.wrong_gcd_3(int,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math/TestMath.java:268: verify: The prover cannot establish an assertion (Assert) in method wrong_gcd_3
+        //-RAC@ check Math.gcd(a, b) < a;
+                ^
+Completed proof of TestMath.wrong_gcd_3(int,int) with prover !!!! - with warnings
 Completed proving methods in TestMath
-18 verification failures
+21 verification failures

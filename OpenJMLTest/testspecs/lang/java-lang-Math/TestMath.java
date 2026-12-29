@@ -28,6 +28,17 @@ public class TestMath {
         copySignFloat(Float.NaN, 1.0f);
         wrong_copySignNaN();
         wrong_copySignOfNaN();
+        gcd(12, 18);
+        gcdNegative(-12, 18);
+        gcdLong(12L, 18L);
+        gcdBigint(12, 18);
+        gcdGreatest(12, 18, 3);
+        gcdGreatestLong(12L, 18L, 3L);
+        gcdGreatestBigint(12, 18, 3);
+        gcdValue();
+        wrong_gcd_1();
+        wrong_gcd_2();
+        wrong_gcd_3(12, 18);
         System.out.println("DONE");
     }
 
@@ -169,5 +180,91 @@ public class TestMath {
     public static void wrong_copySignOfNaN() {
         double d = Math.copySign(Double.NaN, 1.0);
         //@ check !Double.isNaN(d);
+    }
+
+    // gcd and divides are model methods without bodies, so RAC cannot execute them (#1428).
+    // Feasibility checks are off where the arguments are not constants: the prover then has to find a model of
+    // gcd's nonlinear specification, which may time out, depending on its seed (#1407). gcdValue has the check.
+    //@ requires a > 0 && b > 0;
+    @org.jmlspecs.annotation.Options("--check-feasibility=none")
+    public static void gcd(int a, int b) {
+        //-RAC@ check a % Math.gcd(a, b) == 0;
+        //-RAC@ check b % Math.gcd(a, b) == 0;
+        //-RAC@ check 0 < Math.gcd(a, b) <= a;
+        //-RAC@ check Math.gcd(a, b) <= b;
+    }
+
+    //@ requires Integer.MIN_VALUE < a < 0 && b > 0;
+    @org.jmlspecs.annotation.Options("--check-feasibility=none")
+    public static void gcdNegative(int a, int b) {
+        //-RAC@ check a % Math.gcd(a, b) == 0;
+        //-RAC@ check b % Math.gcd(a, b) == 0;
+        //-RAC@ check 0 < Math.gcd(a, b) <= -a;
+        //-RAC@ check Math.gcd(a, b) <= b;
+    }
+
+    //@ requires a > 0 && b > 0;
+    @org.jmlspecs.annotation.Options("--check-feasibility=none")
+    public static void gcdLong(long a, long b) {
+        //-RAC@ check a % Math.gcd(a, b) == 0;
+        //-RAC@ check b % Math.gcd(a, b) == 0;
+        //-RAC@ check 0 < Math.gcd(a, b) <= a;
+        //-RAC@ check Math.gcd(a, b) <= b;
+    }
+
+    //@ requires a > 0 && b > 0;
+    @org.jmlspecs.annotation.Options("--check-feasibility=none")
+    public static void gcdBigint(int a, int b) {
+        //-RAC@ check a % Math.gcd((\bigint)a, (\bigint)b) == 0;
+        //-RAC@ check b % Math.gcd((\bigint)a, (\bigint)b) == 0;
+        //-RAC@ check 0 < Math.gcd((\bigint)a, (\bigint)b) <= a;
+        //-RAC@ check Math.gcd((\bigint)a, (\bigint)b) <= b;
+    }
+
+    // The result is the greatest common divisor, not just a common divisor. The prover uses that part of gcd's
+    // specification only for divisors c that are the subject of a divides term.
+    //@ requires a > 0 && b > 0 && c > 0;
+    //@ requires a % c == 0 && b % c == 0;
+    @org.jmlspecs.annotation.Options("--check-feasibility=none")
+    public static void gcdGreatest(int a, int b, int c) {
+        //-RAC@ assert Math.divides(c, a) && Math.divides(c, b);
+        //-RAC@ check c <= Math.gcd(a, b);
+    }
+
+    //@ requires a > 0 && b > 0 && c > 0;
+    //@ requires a % c == 0 && b % c == 0;
+    @org.jmlspecs.annotation.Options("--check-feasibility=none")
+    public static void gcdGreatestLong(long a, long b, long c) {
+        //-RAC@ assert Math.divides(c, a) && Math.divides(c, b);
+        //-RAC@ check c <= Math.gcd(a, b);
+    }
+
+    //@ requires a > 0 && b > 0 && c > 0;
+    //@ requires a % c == 0 && b % c == 0;
+    @org.jmlspecs.annotation.Options("--check-feasibility=none")
+    public static void gcdGreatestBigint(int a, int b, int c) {
+        //-RAC@ assert Math.divides((\bigint)c, (\bigint)a) && Math.divides((\bigint)c, (\bigint)b);
+        //-RAC@ check c <= Math.gcd((\bigint)a, (\bigint)b);
+    }
+
+    public static void gcdValue() {
+        //-RAC@ assert Math.divides(6, 12) && Math.divides(6, 18);
+        //-RAC@ check Math.gcd(12, 18) == 6;
+    }
+
+    // 1 is a common divisor, but not the greatest
+    public static void wrong_gcd_1() {
+        //-RAC@ assert Math.divides(6, 12) && Math.divides(6, 18);
+        //-RAC@ check Math.gcd(12, 18) == 1;
+    }
+
+    public static void wrong_gcd_2() {
+        //-RAC@ check Math.gcd(12, 18) == 12;
+    }
+
+    // Not so if a divides b
+    //@ requires a > 0 && b > 0;
+    public static void wrong_gcd_3(int a, int b) {
+        //-RAC@ check Math.gcd(a, b) < a;
     }
 }
