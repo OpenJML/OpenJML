@@ -1,0 +1,80 @@
+OUT:
+-- length
+test/gitbug1429frames/F.java:3: verify: JML A null object is dereferenced within a JML expression
+    //@ assignable a[0 .. a.length-1];
+                           ^
+test/gitbug1429frames/F.java:3: verify: JML A null object is dereferenced within a JML expression
+    //@ assignable a[0 .. a.length-1];
+                           ^
+body
+completed
+-- element
+test/gitbug1429frames/F.java:6: verify: JML A null object is dereferenced within a JML expression
+    //@ assignable a[0 .. a[0]+1];
+                           ^
+test/gitbug1429frames/F.java:6: verify: JML A null object is dereferenced within a JML expression
+    //@ assignable a[0 .. a[0]+1];
+                           ^
+body
+completed
+-- index
+test/gitbug1429frames/F.java:9: verify: JML A null object is dereferenced within a JML expression
+    //@ assignable a[a.length-1];
+                      ^
+test/gitbug1429frames/F.java:9: verify: JML A null object is dereferenced within a JML expression
+    //@ assignable a[a.length-1];
+                      ^
+body
+completed
+-- caller
+test/gitbug1429frames/F.java:3: verify: JML A null object is dereferenced within a JML expression
+    //@ assignable a[0 .. a.length-1];
+                           ^
+test/gitbug1429frames/F.java:3: verify: JML A null object is dereferenced within a JML expression
+    //@ assignable a[0 .. a.length-1];
+                           ^
+body
+completed
+-- framed
+test/gitbug1429frames/F.java:3: verify: JML A null object is dereferenced within a JML expression
+    //@ assignable a[0 .. a.length-1];
+                           ^
+test/gitbug1429frames/F.java:3: verify: JML A null object is dereferenced within a JML expression
+    //@ assignable a[0 .. a.length-1];
+                           ^
+body
+test/gitbug1429frames/F.java:6: verify: JML A null object is dereferenced within a JML expression
+    //@ assignable a[0 .. a[0]+1];
+                           ^
+test/gitbug1429frames/F.java:6: verify: JML A null object is dereferenced within a JML expression
+    //@ assignable a[0 .. a[0]+1];
+                           ^
+body
+test/gitbug1429frames/F.java:9: verify: JML A null object is dereferenced within a JML expression
+    //@ assignable a[a.length-1];
+                      ^
+test/gitbug1429frames/F.java:9: verify: JML A null object is dereferenced within a JML expression
+    //@ assignable a[a.length-1];
+                      ^
+body
+completed
+-- division
+test/gitbug1429frames/F.java:12: verify: JML Division by zero
+    //@ assignable a[1/i];
+                      ^
+test/gitbug1429frames/F.java:12: verify: JML Division by zero
+    //@ assignable a[1/i];
+                      ^
+body
+completed
+-- guarded
+body
+completed
+-- bigint
+body
+completed
+-- not null
+body
+completed
+
+ERR:

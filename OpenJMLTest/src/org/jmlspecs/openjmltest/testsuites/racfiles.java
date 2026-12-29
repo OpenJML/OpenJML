@@ -1053,6 +1053,18 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1429errors/B.java", "test/gitbug1429errors/javaassert", "B");
     }
 
+    // As gitbug1429, for the frame of a callee at a call
+    @Test
+    public void gitbug1429frames() {
+        helpRac("test/gitbug1429frames/F.java", "test/gitbug1429frames", "F");
+    }
+
+    // Well-definedness checks in the frame of a callee do not crash the compiler (#1445)
+    @Test
+    public void gitbug1445() {
+        helpRac("test/gitbug1429frames/F.java", "test/gitbug1429frames/checks", "F", "--rac-java-checks");
+    }
+
     // Failed well-definedness checks are treated as exceptions from evaluating JML are
     @Test
     public void gitbug1429checks() {
