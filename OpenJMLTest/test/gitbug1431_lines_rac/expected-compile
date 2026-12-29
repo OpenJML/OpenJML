@@ -1,0 +1,4 @@
+test/gitbug1431_lines_rac/Test.java:16: warning: Conflicting allow, forbid or ignore annotations on this line for the same exception
+        rec(i); //@ allow IndexOutOfBoundsException; forbid IndexOutOfBoundsException;
+           ^
+1 warning

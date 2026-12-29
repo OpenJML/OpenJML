@@ -1,0 +1,31 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.forLoop(java.util.concurrent.locks.StampedLock) with prover !!!!
+test/gitbug1438/Test.java:7: verify: The prover cannot establish an assertion (Assignable: test/gitbug1438/Test.java:7:) in method forLoop: \everything
+    for (int i = 0; i < 3; i++) { lock.asWriteLock(); }
+                                                  ^
+test/gitbug1438/Test.java:7: verify: Associated declaration: test/gitbug1438/Test.java:7:
+    for (int i = 0; i < 3; i++) { lock.asWriteLock(); }
+    ^
+Completed proof of Test.forLoop(java.util.concurrent.locks.StampedLock) with prover !!!! - with warnings
+Starting proof of Test.whileLoop(java.util.concurrent.locks.StampedLock) with prover !!!!
+test/gitbug1438/Test.java:10: verify: The prover cannot establish an assertion (Assignable: test/gitbug1438/Test.java:10:) in method whileLoop: \everything
+    while (true) { lock.asWriteLock(); }
+                                   ^
+test/gitbug1438/Test.java:10: verify: Associated declaration: test/gitbug1438/Test.java:10:
+    while (true) { lock.asWriteLock(); }
+    ^
+Completed proof of Test.whileLoop(java.util.concurrent.locks.StampedLock) with prover !!!! - with warnings
+Starting proof of Test.enhancedLoop(java.util.concurrent.locks.StampedLock,int[]) with prover !!!!
+test/gitbug1438/Test.java:13: verify: The prover cannot establish an assertion (Assignable: test/gitbug1438/Test.java:13:) in method enhancedLoop: \everything
+    for (int k: a) { lock.asWriteLock(); }
+                                     ^
+test/gitbug1438/Test.java:13: verify: Associated declaration: test/gitbug1438/Test.java:13:
+    for (int k: a) { lock.asWriteLock(); }
+    ^
+Completed proof of Test.enhancedLoop(java.util.concurrent.locks.StampedLock,int[]) with prover !!!! - with warnings
+Completed proving methods in Test
+6 verification failures

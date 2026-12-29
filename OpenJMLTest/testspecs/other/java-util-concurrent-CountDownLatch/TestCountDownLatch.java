@@ -10,6 +10,12 @@ public class TestCountDownLatch {
         awaitZero();
         wrong_count();
         wrong_await();
+        negative();
+        countToZero();
+        timedAwait();
+        string();
+        wrong_timedAwait();
+        wrong_timedAwaitInterrupted();
         System.out.println("DONE");
     }
 
@@ -39,6 +45,61 @@ public class TestCountDownLatch {
         boolean threw = false;
         try {
             c.await();
+        } catch (InterruptedException e) {
+            threw = true;
+        }
+        //@ check !threw;
+    }
+
+    public static void negative() {
+        boolean threw = false;
+        try {
+            new CountDownLatch(-1);
+        } catch (IllegalArgumentException e) {
+            threw = true;
+        }
+        //@ check threw;
+    }
+
+    public static void countToZero() throws InterruptedException {
+        CountDownLatch c = new CountDownLatch(2);
+        c.countDown();
+        c.countDown();
+        c.countDown();
+        long n = c.getCount();
+        //@ check n == 0;
+        c.await();
+    }
+
+    public static void timedAwait() throws InterruptedException {
+        CountDownLatch c = new CountDownLatch(2);
+        c.countDown();
+        c.countDown();
+        boolean b = c.await(1L, java.util.concurrent.TimeUnit.SECONDS);
+        if (b) {
+            long n = c.getCount();
+            //@ check n == 0;
+        }
+    }
+
+    public static void string() {
+        CountDownLatch c = new CountDownLatch(1);
+        String s = c.toString();
+        //@ check s != null;
+    }
+
+    public static void wrong_timedAwait() throws InterruptedException {
+        CountDownLatch c = new CountDownLatch(2);
+        boolean b = c.await(1L, java.util.concurrent.TimeUnit.MILLISECONDS);
+        //@ check b;
+    }
+
+    public static void wrong_timedAwaitInterrupted() {
+        CountDownLatch c = new CountDownLatch(2);
+        Thread.currentThread().interrupt();
+        boolean threw = false;
+        try {
+            c.await(1L, java.util.concurrent.TimeUnit.MILLISECONDS);
         } catch (InterruptedException e) {
             threw = true;
         }

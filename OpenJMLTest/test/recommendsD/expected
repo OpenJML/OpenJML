@@ -45,16 +45,9 @@ test/recommendsD/Test.java:12: verify: Precondition conjunct is false: b != null
     //@   recommends b != null else NullPointerException;
                        ^
 Completed proof of Test.wrong_call2() with prover !!!! - with warnings
-Starting proof of Test.wrong_caught() with prover !!!!
-test/recommendsD/Test.java:35: verify: The prover cannot establish an assertion (Precondition: test/recommendsD/Test.java:9:) in method wrong_caught
-        try { length(null); } catch (NullPointerException e) { }
-                    ^
-test/recommendsD/Test.java:9: verify: Associated declaration: test/recommendsD/Test.java:35:
-    public static int length(byte[] b) { return b.length; }
-                      ^
-test/recommendsD/Test.java:6: verify: Precondition conjunct is false: b != null
-    //@   recommends b != null else NullPointerException;
-                       ^
-Completed proof of Test.wrong_caught() with prover !!!! - with warnings
+Starting proof of Test.caught() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.caught() with prover !!!! - no warnings
 Completed proving methods in Test
-11 verification failures
+8 verification failures

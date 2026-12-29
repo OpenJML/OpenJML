@@ -1,0 +1,3 @@
+--method=.*CountDownLatch.*(CountDownLatch|Sync|getCount|toString|tryAcquireShared)\(.*
+--no-show-skipped
+--timeout=120

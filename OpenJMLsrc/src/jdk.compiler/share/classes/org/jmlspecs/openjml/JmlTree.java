@@ -138,6 +138,7 @@ public class JmlTree {
         JmlRange JmlRange(JCExpression lo, JCExpression hi);
         JmlSetComprehension JmlSetComprehension(JCTree.JCExpression type, JCTree.JCVariableDecl v, JCTree.JCExpression predicate);
         JmlSingleton JmlSingleton(IJmlClauseKind jt);
+        JmlStoreRefKeyword JmlStoreRefKeyword(IJmlClauseKind kind);
         JmlSpecificationCase JmlSpecificationCase(JCModifiers mods, boolean code, IJmlClauseKind t, IJmlClauseKind also, List<JmlMethodClause> clauses, JCBlock block);
         JmlSpecificationCase JmlSpecificationCase(JmlSpecificationCase sc, List<JmlMethodClause> clauses);
         JmlStatement JmlStatement(IJmlClauseKind t, JCTree.JCStatement e);
@@ -557,6 +558,12 @@ public class JmlTree {
         @Override
         public JmlSingleton JmlSingleton(IJmlClauseKind jt) {
             return new JmlSingleton(posForNewNode(),jt);
+        }
+        
+        /** Creates a store-ref keyword (\nothing or \everything), used in default specifications */
+        @Override
+        public JmlStoreRefKeyword JmlStoreRefKeyword(IJmlClauseKind kind) {
+            return new JmlStoreRefKeyword(posForNewNode(),kind);
         }
         
         /** Creates a JML import statement (possibly a model import) */
@@ -3273,6 +3280,8 @@ public class JmlTree {
         public IJmlClauseKind also;
         public boolean code;
         public boolean callee_only;
+        /** For the exceptional case generated from recommends clauses: those clauses; otherwise null (#1431) */
+        public /*@ nullable */ List<JmlMethodClause> recommends = null;
         public List<JmlMethodClause> clauses; // A behavior spec case has clauses but no block of statements
         public JCBlock block;  // A model program has a block (of statements) but no clauses
         public JavaFileObject sourcefile;
@@ -3853,6 +3862,15 @@ public class JmlTree {
     	/** For a noContents model field store-ref, the index or range it came from (e.g. n in elems[n]),
     	 * so that two indexed store-refs of the same model field can be compared (#980); null otherwise. */
     	/*@ nullable */ public JmlRange modelIndex = null;
+    	/** True for a field of a linked object put into a group by a maps clause such as 'maps viewed.values \\into values':
+    	 * there is no location if the receiver is null (#1352) */
+    	public boolean linked = false;
+    	/** For a linked store-ref, the group that the maps clause puts it into (#1352) */
+    	/*@ nullable */ public VarSymbol linkGroup = null;
+    	/** For a linked store-ref reached through another link, the store-ref of that link; otherwise null (#1352) */
+    	/*@ nullable */ public JmlStoreRef linkedFrom = null;
+    	/** For a linked store-ref, its receiver if all the links before it are not null (#1352) */
+    	/*@ nullable */ public JCExpression linkReceiver = null;
 
     	@Override
 		public void accept(Visitor v) {
@@ -4525,6 +4543,8 @@ public class JmlTree {
         }
     }
     
+    /** newfield == store(oldfield, selected, rhs). A havoc of the field of several objects has a further pair of
+     * arguments, an object and its value, for each of them (#1352). */
     public static class JmlBBFieldAssignment extends JCMethodInvocation {
         public JmlBBFieldAssignment(JCIdent newfield, JCIdent oldfield, JCExpression selected, JCExpression rhs) {
             super(null,null,null);

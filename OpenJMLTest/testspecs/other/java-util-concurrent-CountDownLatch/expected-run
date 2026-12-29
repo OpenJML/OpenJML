@@ -1,8 +1,14 @@
 OUT:
-testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:33: verify: JML assertion is false
+testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:39: verify: JML assertion is false
         //@ check n == 1;
             ^
-testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:45: verify: JML assertion is false
+testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:51: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:94: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-util-concurrent-CountDownLatch/TestCountDownLatch.java:106: verify: JML assertion is false
         //@ check !threw;
             ^
 DONE

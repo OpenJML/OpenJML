@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-util-concurrent-locks-AbstractOwnableSynchronizer/TestAbstractOwnableSynchronizer.java:29: verify: JML assertion is false
+            //@ check u == null;
+                ^
+DONE
+
+ERR:

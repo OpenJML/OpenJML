@@ -1,11 +1,23 @@
 OUT:
-testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:32: verify: JML assertion is false
+testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:47: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:42: verify: JML assertion is false
+testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:57: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:54: verify: JML assertion is false
+testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:69: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:85: verify: JML assertion is false
+        //@ check s.equals("NOPE");
+            ^
+testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:202: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:214: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:228: verify: JML assertion is false
         //@ check !threw;
             ^
 DONE

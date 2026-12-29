@@ -8,6 +8,7 @@ package org.jmlspecs.openjml.esc;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
@@ -518,6 +519,9 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
     
     /** Creates a new incarnation of a variable */
     protected JCIdent newIdentIncarnation(VarSymbol vsym, int incarnationPosition) {
+        // encodedName gives an identifier without a position a fixed name, but each incarnation needs its own.
+        // The \everything of the default specs of a method omitted from its class's .jml has no position.
+        if (incarnationPosition == Position.NOPOS) incarnationPosition = 0;
         JCIdent n = factory.at(incarnationPosition).Ident(encodedName(vsym,incarnationPosition)); // bumps and uses 'unique'
         n.type = vsym.type;
         n.sym = vsym;
@@ -1230,7 +1234,8 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
     
     
     // FIXME - review and document
-    protected void havoc(JCExpression storeref, VarMap rootmap) {
+    /** others: for a field of an object, other objects whose same field is also havocked; or null */
+    protected void havoc(JCExpression storeref, VarMap rootmap, /*@ nullable */ com.sun.tools.javac.util.List<JCExpression> others) {
         //System.out.println("HAVOC " + storeref + " " + storeref.getClass());
         VarMap savedMap = currentMap;
         currentMap = rootmap;
@@ -1253,6 +1258,7 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
                 } else {
                     int sp = fa.pos;
                     scan(fa.selected);
+                    if (others != null) for (var o : others) scan(o);
                     currentMap = savedMap;
                     JCIdent oldfield = newIdentUse((VarSymbol)fa.sym,sp);
                     if (isDefined.add(oldfield.name)) {
@@ -1269,6 +1275,12 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
                         acc.pos = sp;
                         acc.type = fa.type;
                         JmlBBFieldAssignment expr = new JmlBBFieldAssignment(newfield,oldfield,fa.selected,acc);
+                        if (others != null) for (var o : others) {
+                            JmlBBFieldAccess oacc = new JmlBBFieldAccess(newfield, o);
+                            oacc.pos = sp;
+                            oacc.type = fa.type;
+                            expr.args = expr.args.append(o).append(oacc);
+                        }
                         expr.pos = sp;
                         expr.type = fa.type;
                         addAssume(sp,Label.HAVOC,expr,currentBlock.statements);
@@ -1880,9 +1892,29 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
     @Override
     public void visitJmlStatementHavoc(JmlStatementHavoc that) { 
         VarMap rootmap = currentMap.copy();
+        // The same field of several objects is havocked in one step: each new incarnation of a field makes solvers
+        // instantiate the axioms about it again, which can be the difference between an answer and a timeout (#1352)
+        var receivers = new LinkedHashMap<VarSymbol, ListBuffer<JCExpression>>();
         for (JCExpression item : that.storerefs) {
-            havoc(item, rootmap);
+            if (isInstanceField(item)) {
+                var fa = (JCFieldAccess)item;
+                receivers.computeIfAbsent((VarSymbol)fa.sym, s -> new ListBuffer<>()).add(fa.selected);
+            }
         }
+        for (JCExpression item : that.storerefs) {
+            if (!isInstanceField(item)) {
+                havoc(item, rootmap, null);
+            } else {
+                var recs = receivers.remove(((JCFieldAccess)item).sym);
+                if (recs != null) havoc(item, rootmap, recs.toList().tail);
+            }
+        }
+    }
+
+    /** Whether item is a field of a particular object */
+    private boolean isInstanceField(JCExpression item) {
+        return item instanceof JCFieldAccess fa && fa.name != null && fa.selected != null
+                && fa.sym instanceof VarSymbol && !utils.isJMLStatic(fa.sym);
     }
     
     
