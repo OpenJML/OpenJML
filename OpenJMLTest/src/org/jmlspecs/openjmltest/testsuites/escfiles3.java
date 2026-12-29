@@ -1106,6 +1106,30 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Loops, havoc statements and block specifications havoc the contents of data groups, as calls do
+    @Test
+    public void gitbug1444() {
+        helpEscSimple();
+    }
+
+    // The frame of a block specification: checked, and inferred if there is no assignable clause
+    @Test
+    public void gitbug1444_block() {
+        helpEscSimple();
+    }
+
+    // Final fields in the frames of loops, havoc statements and blocks in constructors
+    @Test
+    public void gitbug1444_ctor() {
+        helpEscSimple();
+    }
+
+    // Containment of o.* in a frame, for calls, loops and havoc statements
+    @Test
+    public void gitbug1444_wild() {
+        helpEscSimple();
+    }
+
     // Partially overlapping frames of a callee: a known failure until #1416 is fixed
     @Test
     public void gitbug1416() {
@@ -1217,6 +1241,12 @@ public class escfiles3 extends EscBaseFiles {
     // Frames, nested views, iterators of views and unrelated collections, with library views and user classes (#1352)
     @Test
     public void gitbug1352_links() {
+        helpEscSimple();
+    }
+
+    // Existing subLists, longer chains of views, Arrays.asList and its array, and a new object linked to an old array (#1352)
+    @Test
+    public void gitbug1352_gaps() {
         helpEscSimple();
     }
 
@@ -1337,6 +1367,12 @@ public class escfiles3 extends EscBaseFiles {
     // Two calls of library methods with default specs (assignable \everything) each give fields new values
     @Test
     public void defaultSpecsHavoc() {
+        helpEscSimple();
+    }
+
+    // Cipher.update may return null if there is no output (#1436)
+    @Test
+    public void gitbug1436() {
         helpEscSimple();
     }
 }

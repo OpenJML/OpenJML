@@ -1,0 +1,230 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.N
+Starting proof of TestJava.N.N() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.N.N() with prover !!!! - no warnings
+Completed proving methods in TestJava.N
+Proving methods in TestJava.O
+Starting proof of TestJava.O.O() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.O.O() with prover !!!! - no warnings
+Completed proving methods in TestJava.O
+Starting proof of TestJava.getX() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.getX() with prover !!!! - no warnings
+Starting proof of TestJava.callee() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callee() with prover !!!! - no warnings
+Starting proof of TestJava.loopGroup() with prover !!!!
+test/gitbug1444/TestJava.java:39: verify: The prover cannot establish an assertion (Assert) in method loopGroup
+    //@ check x == 0; // ERROR
+        ^
+Completed proof of TestJava.loopGroup() with prover !!!! - with warnings
+Starting proof of TestJava.havocGroup() with prover !!!!
+test/gitbug1444/TestJava.java:46: verify: The prover cannot establish an assertion (Assert) in method havocGroup
+    //@ check x == 0; // ERROR
+        ^
+Completed proof of TestJava.havocGroup() with prover !!!! - with warnings
+Starting proof of TestJava.blockGroup() with prover !!!!
+Proof attempt for split A
+test/gitbug1444/TestJava.java:56: verify: The prover cannot establish an assertion (Assert) in method blockGroup
+    //@ check x == 0; // ERROR
+        ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.blockGroup() with prover !!!! - with warnings
+Starting proof of TestJava.loopNested() with prover !!!!
+test/gitbug1444/TestJava.java:66: verify: The prover cannot establish an assertion (Assert) in method loopNested
+    //@ check z == 0; // ERROR
+        ^
+Completed proof of TestJava.loopNested() with prover !!!! - with warnings
+Starting proof of TestJava.havocNested() with prover !!!!
+test/gitbug1444/TestJava.java:73: verify: The prover cannot establish an assertion (Assert) in method havocNested
+    //@ check z == 0; // ERROR
+        ^
+Completed proof of TestJava.havocNested() with prover !!!! - with warnings
+Starting proof of TestJava.blockNested() with prover !!!!
+Proof attempt for split A
+test/gitbug1444/TestJava.java:83: verify: The prover cannot establish an assertion (Assert) in method blockNested
+    //@ check z == 0; // ERROR
+        ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.blockNested() with prover !!!! - with warnings
+Starting proof of TestJava.loopStatic() with prover !!!!
+test/gitbug1444/TestJava.java:93: verify: The prover cannot establish an assertion (Assert) in method loopStatic
+    //@ check sx == 0; // ERROR
+        ^
+Completed proof of TestJava.loopStatic() with prover !!!! - with warnings
+Starting proof of TestJava.havocStatic() with prover !!!!
+test/gitbug1444/TestJava.java:100: verify: The prover cannot establish an assertion (Assert) in method havocStatic
+    //@ check sx == 0; // ERROR
+        ^
+Completed proof of TestJava.havocStatic() with prover !!!! - with warnings
+Starting proof of TestJava.blockStatic() with prover !!!!
+Proof attempt for split A
+test/gitbug1444/TestJava.java:110: verify: The prover cannot establish an assertion (Assert) in method blockStatic
+    //@ check sx == 0; // ERROR
+        ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.blockStatic() with prover !!!! - with warnings
+Starting proof of TestJava.loopOther(TestJava.@NonNull O) with prover !!!!
+test/gitbug1444/TestJava.java:120: verify: The prover cannot establish an assertion (Assert) in method loopOther
+    //@ check o.v == 0; // ERROR
+        ^
+Completed proof of TestJava.loopOther(TestJava.@NonNull O) with prover !!!! - with warnings
+Starting proof of TestJava.havocOther(TestJava.@NonNull O) with prover !!!!
+test/gitbug1444/TestJava.java:127: verify: The prover cannot establish an assertion (Assert) in method havocOther
+    //@ check o.v == 0; // ERROR
+        ^
+Completed proof of TestJava.havocOther(TestJava.@NonNull O) with prover !!!! - with warnings
+Starting proof of TestJava.blockOther(TestJava.@NonNull O) with prover !!!!
+Proof attempt for split A
+test/gitbug1444/TestJava.java:137: verify: The prover cannot establish an assertion (Assert) in method blockOther
+    //@ check o.v == 0; // ERROR
+        ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.blockOther(TestJava.@NonNull O) with prover !!!! - with warnings
+Starting proof of TestJava.loopOtherWild(TestJava.@NonNull O) with prover !!!!
+test/gitbug1444/TestJava.java:147: verify: The prover cannot establish an assertion (Assert) in method loopOtherWild
+    //@ check o.v == 0; // ERROR
+        ^
+Completed proof of TestJava.loopOtherWild(TestJava.@NonNull O) with prover !!!! - with warnings
+Starting proof of TestJava.havocOtherWild(TestJava.@NonNull O) with prover !!!!
+test/gitbug1444/TestJava.java:154: verify: The prover cannot establish an assertion (Assert) in method havocOtherWild
+    //@ check o.v == 0; // ERROR
+        ^
+Completed proof of TestJava.havocOtherWild(TestJava.@NonNull O) with prover !!!! - with warnings
+Starting proof of TestJava.blockOtherWild(TestJava.@NonNull O) with prover !!!!
+Proof attempt for split A
+test/gitbug1444/TestJava.java:164: verify: The prover cannot establish an assertion (Assert) in method blockOtherWild
+    //@ check o.v == 0; // ERROR
+        ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.blockOtherWild(TestJava.@NonNull O) with prover !!!! - with warnings
+Starting proof of TestJava.loopMapsArray() with prover !!!!
+test/gitbug1444/TestJava.java:175: verify: The prover cannot establish an assertion (Assert) in method loopMapsArray
+    //@ check a[0] == 0; // ERROR
+        ^
+Completed proof of TestJava.loopMapsArray() with prover !!!! - with warnings
+Starting proof of TestJava.havocMapsArray() with prover !!!!
+test/gitbug1444/TestJava.java:183: verify: The prover cannot establish an assertion (Assert) in method havocMapsArray
+    //@ check a[0] == 0; // ERROR
+        ^
+Completed proof of TestJava.havocMapsArray() with prover !!!! - with warnings
+Starting proof of TestJava.blockMapsArray() with prover !!!!
+Proof attempt for split A
+test/gitbug1444/TestJava.java:194: verify: The prover cannot establish an assertion (Assert) in method blockMapsArray
+    //@ check a[0] == 0; // ERROR
+        ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.blockMapsArray() with prover !!!! - with warnings
+Starting proof of TestJava.loopMapsField() with prover !!!!
+test/gitbug1444/TestJava.java:204: verify: The prover cannot establish an assertion (Assert) in method loopMapsField
+    //@ check n.v == 0; // ERROR
+        ^
+Completed proof of TestJava.loopMapsField() with prover !!!! - with warnings
+Starting proof of TestJava.havocMapsField() with prover !!!!
+test/gitbug1444/TestJava.java:211: verify: The prover cannot establish an assertion (Assert) in method havocMapsField
+    //@ check n.v == 0; // ERROR
+        ^
+Completed proof of TestJava.havocMapsField() with prover !!!! - with warnings
+Starting proof of TestJava.blockMapsField() with prover !!!!
+Proof attempt for split A
+test/gitbug1444/TestJava.java:221: verify: The prover cannot establish an assertion (Assert) in method blockMapsField
+    //@ check n.v == 0; // ERROR
+        ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.blockMapsField() with prover !!!! - with warnings
+Starting proof of TestJava.loopModelOf() with prover !!!!
+test/gitbug1444/TestJava.java:231: verify: The prover cannot establish an assertion (Assert) in method loopModelOf
+    //@ check m == k; // ERROR
+        ^
+Completed proof of TestJava.loopModelOf() with prover !!!! - with warnings
+Starting proof of TestJava.havocModelOf() with prover !!!!
+test/gitbug1444/TestJava.java:238: verify: The prover cannot establish an assertion (Assert) in method havocModelOf
+    //@ check m == k; // ERROR
+        ^
+Completed proof of TestJava.havocModelOf() with prover !!!! - with warnings
+Starting proof of TestJava.blockModelOf() with prover !!!!
+Proof attempt for split A
+test/gitbug1444/TestJava.java:248: verify: The prover cannot establish an assertion (Assert) in method blockModelOf
+    //@ check m == k; // ERROR
+        ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.blockModelOf() with prover !!!! - with warnings
+Starting proof of TestJava.loopMethod() with prover !!!!
+test/gitbug1444/TestJava.java:258: verify: The prover cannot establish an assertion (Assert) in method loopMethod
+    //@ check getX() == k; // ERROR
+        ^
+Completed proof of TestJava.loopMethod() with prover !!!! - with warnings
+Starting proof of TestJava.havocMethod() with prover !!!!
+test/gitbug1444/TestJava.java:265: verify: The prover cannot establish an assertion (Assert) in method havocMethod
+    //@ check getX() == k; // ERROR
+        ^
+Completed proof of TestJava.havocMethod() with prover !!!! - with warnings
+Starting proof of TestJava.blockMethod() with prover !!!!
+Proof attempt for split A
+test/gitbug1444/TestJava.java:275: verify: The prover cannot establish an assertion (Assert) in method blockMethod
+    //@ check getX() == k; // ERROR
+        ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.blockMethod() with prover !!!! - with warnings
+Starting proof of TestJava.inferredLoop() with prover !!!!
+test/gitbug1444/TestJava.java:285: verify: The prover cannot establish an assertion (Assert) in method inferredLoop
+    //@ check x == 0; // ERROR
+        ^
+Completed proof of TestJava.inferredLoop() with prover !!!! - with warnings
+Completed proving methods in TestJava
+28 verification failures

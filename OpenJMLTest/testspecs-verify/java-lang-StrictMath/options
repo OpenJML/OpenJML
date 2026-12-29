@@ -1,0 +1,10 @@
+# The numerical methods are proved from the specifications of FdLibm (FdLibm.jml), whose own code is not verified.
+# Feasibility is checked at the exit only: the returns of inlined model methods are reported as infeasible (#1443)
+# Not run (2026-12-28, z3 5.1.0):
+# - not proved: floorOrCeil, which ceil and floor use (needs the exact value of getExponent in its specification)
+# - proved, but slow (up to 100 secs) or the feasibility check times out: sqrt, cbrt, log10, IEEEremainder, round
+# - no specifications yet: the methods listed in 'unspecified'
+--check-feasibility=exit
+--method=.*StrictMath\.((sin|cos|tan|asin|acos|atan|atan2|toRadians|toDegrees|exp|log|pow|sinh|cosh|tanh|hypot|expm1|log1p|ceil|floor|rint|abs|max|min|ulp|signum|copySign|getExponent|nextAfter|nextUp|scalb|(add|subtract|increment|decrement|negate|multiply|toInt)Exact|floorDiv|floorMod)\().*
+--no-show-skipped
+--timeout=300

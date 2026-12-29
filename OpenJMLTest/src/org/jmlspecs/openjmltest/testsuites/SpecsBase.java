@@ -323,6 +323,7 @@ public class SpecsBase extends TCBase {
        // donttest.add("org.junit.Assert"); // (FIXME) Turn this off because the test does not find the junit library 
         donttest.add("java.lang.AbstractStringBuilder"); // FIXME - not public
         donttest.add("java.lang.StringCoding"); // not public; cf. SpecsCompileError
+        donttest.add("java.lang.FdLibm"); // not public; checked by SpecsVerify of StrictMath
         donttest.add("java.lang.StringLatin1"); // not public
         donttest.add("java.lang.StringUTF16"); // not public
         donttest.add("java.lang.CharacterData"); // not public
