@@ -29756,12 +29756,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     }
 
     /** The fields k declared in cs or its supertypes with a clause 'maps k.f \\into f', such as viewed for
-     * 'maps viewed.values \\into values': the value of o.f may depend on that of o.k.f. None if f is a \\string, such as the
-     * outputText of a PrintWriter and its writer: z3 does not finish when a quantified formula (unchangedFor) says which
-     * strings are unchanged. So a change of such an f by way of a linked object is missed (#1352) */
+     * 'maps viewed.values \\into values': the value of o.f may depend on that of o.k.f (#1352) */
     private java.util.List<VarSymbol> selfLinks(/*@ nullable */ ClassSymbol cs, /*@ nullable */ VarSymbol f) {
         var result = new java.util.ArrayList<VarSymbol>();
-        if (cs == null || f == null || !isModel(f) || isDataGroup(f.type) || f.type == STRING || utils.isJMLStatic(f)) return result;
+        if (cs == null || f == null || !isModel(f) || isDataGroup(f.type) || utils.isJMLStatic(f)) return result;
         for (Type t : parents(cs.type, false)) {
             for (Symbol s : t.tsym.getEnclosedElements()) {
                 JmlSpecs.FieldSpecs fs = s instanceof VarSymbol vs ? specs.getAttrSpecs(vs) : null;

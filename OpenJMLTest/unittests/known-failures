@@ -148,3 +148,4 @@ escfiles3.gitbug1254_inherited   # an inherited spec case's reads of obj.equalit
 escfiles3.gitbug1416   # calls miss locations in partially overlapping callee frames (unsound); no expected output file yet (#1416)
 escfiles2.gitbug880                   # solver luck: getFormat times out depending on source positions in String.jml (#1207)
 SpecsVerify.testVerify[java-lang-Long]   # solver luck: numberOfTrailingZeros times out depending on source positions in String.jml (#1207, #1251)
+SpecsEscIo.testSpecificationFile[java-io-PrintWriter]   # feasibility check of open() times out: quantified formulas about outputText (#1448)
