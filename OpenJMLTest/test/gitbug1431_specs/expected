@@ -1,0 +1,85 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.list() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.list() with prover !!!! - no warnings
+Starting proof of Test.listSize(java.util.List<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.listSize(java.util.List<Integer>) with prover !!!! - no warnings
+Starting proof of Test.subList() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.subList() with prover !!!! - no warnings
+Starting proof of Test.collection(java.util.Collection<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.collection(java.util.Collection<Integer>) with prover !!!! - no warnings
+Starting proof of Test.hasNext(java.util.Set<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.hasNext(java.util.Set<Integer>) with prover !!!! - no warnings
+Starting proof of Test.setSize(java.util.Set<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.setSize(java.util.Set<Integer>) with prover !!!! - no warnings
+Starting proof of Test.keys(java.util.Map<String,Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.keys(java.util.Map<String,Integer>) with prover !!!! - no warnings
+Starting proof of Test.values(java.util.Map<String,Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.values(java.util.Map<String,Integer>) with prover !!!! - no warnings
+Starting proof of Test.empty(java.util.Set<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.empty(java.util.Set<Integer>) with prover !!!! - no warnings
+Starting proof of Test.wrong_empty() with prover !!!!
+test/gitbug1431_specs/Test.java:22: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Iterator.jml:87:) in method wrong_empty
+  static void wrong_empty() { Iterator<Integer> it = new ArrayList<Integer>().iterator(); it.next(); } // ERROR
+                                                                                                 ^
+$SPECS/java/util/Iterator.jml:87: verify: Associated declaration: test/gitbug1431_specs/Test.java:22:
+    E next();
+      ^
+$SPECS/java/util/Iterator.jml:82: verify: Precondition conjunct is false: moreElements
+      @     recommends moreElements else NoSuchElementException;
+                       ^
+Completed proof of Test.wrong_empty() with prover !!!! - with warnings
+Starting proof of Test.wrong_unknown(java.util.List<Integer>) with prover !!!!
+test/gitbug1431_specs/Test.java:23: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Iterator.jml:87:) in method wrong_unknown
+  static void wrong_unknown(List<Integer> l) { l.iterator().next(); } // ERROR
+                                                                ^
+$SPECS/java/util/Iterator.jml:87: verify: Associated declaration: test/gitbug1431_specs/Test.java:23:
+    E next();
+      ^
+$SPECS/java/util/Iterator.jml:82: verify: Precondition conjunct is false: moreElements
+      @     recommends moreElements else NoSuchElementException;
+                       ^
+Completed proof of Test.wrong_unknown(java.util.List<Integer>) with prover !!!! - with warnings
+Starting proof of Test.wrong_feasible(java.util.List<Integer>) with prover !!!!
+test/gitbug1431_specs/Test.java:27: verify: The prover cannot establish an assertion (Assert) in method wrong_feasible
+      //@ check false; // ERROR
+          ^
+Completed proof of Test.wrong_feasible(java.util.List<Integer>) with prover !!!! - with warnings
+Starting proof of Test.property() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.property() with prover !!!! - no warnings
+Starting proof of Test.wrong_property() with prover !!!!
+test/gitbug1431_specs/Test.java:40: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/lang/System.jml:396:) in method wrong_property
+      System.setProperty("k", null); // ERROR
+                        ^
+$SPECS/java/lang/System.jml:396: verify: Associated declaration: test/gitbug1431_specs/Test.java:40:
+    public static /*@nullable*/ String setProperty(/*@nullable*/ String key, /*@nullable*/ String value) throws RuntimeException;
+                                       ^
+$SPECS/java/lang/System.jml:389: verify: Precondition conjunct is false: key == null || key.isEmpty() || value != null
+    //@    recommends key == null || key.isEmpty() || value != null else NullPointerException;
+                                                   ^
+Completed proof of Test.wrong_property() with prover !!!! - with warnings
+Completed proving methods in Test
+10 verification failures

@@ -353,17 +353,52 @@ public class esc1 extends EscBase {
                     Set<Integer> a = new HashSet<Integer>(); //@ assume a != null;
                     Iterator<Integer> it = a.iterator(); //@ assume it != null;
                     //@ loop_assigns it.*;
-                    for (; it.hasNext();  ) { // ERROR - should fail frame checks -- problem is with allocation check
+                    for (; it.hasNext();  ) {
                         it.next();
                     }
                   }
                   public TestJava() {}
                 }
                 """
-                ,"/tt/TestJava.java:19: verify: The prover cannot establish an assertion (ExceptionalPostcondition: /tt/TestJava.java:12:) in method m2bad", 16
-                ,"/tt/TestJava.java:12: verify: Associated declaration: /tt/TestJava.java:19:", 14
-                ,"/tt/TestJava.java:26: verify: The prover cannot establish an assertion (ExceptionalPostcondition: /tt/TestJava.java:22:) in method m3bad", 12
-                ,"/tt/TestJava.java:22: verify: Associated declaration: /tt/TestJava.java:26:", 14
+                ,"/tt/TestJava.java:19: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Iterator.jml:87:) in method m2bad", 16
+                ,"$SPECS/java/util/Iterator.jml:87: verify: Associated declaration: /tt/TestJava.java:19:", 7
+                ,"$SPECS/java/util/Iterator.jml:82: verify: Precondition conjunct is false: moreElements", 24
+                ,"/tt/TestJava.java:26: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Iterator.jml:87:) in method m3bad", 12
+                ,"$SPECS/java/util/Iterator.jml:87: verify: Associated declaration: /tt/TestJava.java:26:", 7
+                ,"$SPECS/java/util/Iterator.jml:82: verify: Precondition conjunct is false: moreElements", 24
+                );
+    }
+
+    // The bad calls of testForEach2, with the exception allowed: it violates the caller's normal_behavior (#1431)
+    @Test
+    public void testForEach2allow() {
+        helpEsc("tt.TestJava",
+                """
+                package tt; import java.util.*;
+                public class TestJava {
+                  //@ public normal_behavior  ensures true;
+                  public void m2bad() {
+                    Set<Integer> a = new HashSet<Integer>(); //@ assume a != null;
+                    Iterator<Integer> it = a.iterator();
+                    //@ loop_assigns it.objectState, it.remove_called_since, it.moreElements;
+                    for (; it.hasNext();  ) {
+                        it.next(); // OK
+                        it.next(); //@ allow NoSuchElementException; // ERROR - exception
+                    }
+                  }
+                  //@ public normal_behavior  ensures true;
+                  public void m3bad() {
+                    Set<Integer> a = new HashSet<Integer>(); //@ assume a != null;
+                    Iterator<Integer> it = a.iterator(); //@ assume it != null;
+                    it.next(); //@ allow NoSuchElementException; // ERROR - exception
+                  }
+                  public TestJava() {}
+                }
+                """
+                ,"/tt/TestJava.java:10: verify: The prover cannot establish an assertion (ExceptionalPostcondition: /tt/TestJava.java:3:) in method m2bad", 16
+                ,"/tt/TestJava.java:3: verify: Associated declaration: /tt/TestJava.java:10:", 14
+                ,"/tt/TestJava.java:17: verify: The prover cannot establish an assertion (ExceptionalPostcondition: /tt/TestJava.java:13:) in method m3bad", 12
+                ,"/tt/TestJava.java:13: verify: Associated declaration: /tt/TestJava.java:17:", 14
                 );
     }
 
@@ -471,10 +506,10 @@ public class esc1 extends EscBase {
                   public TestJava() {}
                 }
                 """
-                ,"/tt/TestJava.java:13: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/List.jml:128:) in method m2",36
-                ,"$SPECS/java/util/List.jml:128: verify: Associated declaration: /tt/TestJava.java:13:",13
-                ,"$SPECS/java/util/Collection.jml:154: verify: Precondition conjunct is false: containsNull | o != null",33
-                ,"$SPECS/java/util/List.jml:117: verify: Precondition conjunct is false: containsNull | o != null",33
+                ,"/tt/TestJava.java:13: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/List.jml:123:) in method m2",36
+                ,"$SPECS/java/util/List.jml:123: verify: Associated declaration: /tt/TestJava.java:13:",13
+                ,"$SPECS/java/util/Collection.jml:150: verify: Precondition conjunct is false: containsNull | o != null",33
+                ,"$SPECS/java/util/List.jml:112: verify: Precondition conjunct is false: containsNull | o != null",33
         );
     }
 

@@ -14,11 +14,11 @@ public class M {
         //@ assert map.get(null) == null || map.get(null) != null; // reported
     }
     public void afterPutNullValue(Map<String,Integer> map, String k) {
-        map.put(k, null);
+        map.put(k, null); //@ allow NullPointerException;
         //@ assert map.containsValue(null);
     }
     public void afterPutNullKey(Map<String,Integer> map, Integer v) {
-        map.put(null, v);
+        map.put(null, v); //@ allow NullPointerException;
         //@ assert map.containsKey(null) && map.get(null) == v;
     }
     public void noQueryThrow(Map<String,Integer> map) {
@@ -48,5 +48,8 @@ public class M {
     }
     public void enumMapQueries(EnumMap<E,Integer> map) {
         //@ assert !map.containsKey(null) && map.get(null) == null;
+    }
+    public void putNullNotAllowed(Map<String,Integer> map, String k) {
+        map.put(k, null); // reported: the map may not permit null values
     }
 }

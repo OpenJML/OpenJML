@@ -9,12 +9,9 @@ test/gitbug814b/BinaryTree.java:22: verify: The prover cannot establish an asser
 $SPECS/java/util/TreeSet.jml:57: verify: Associated declaration: test/gitbug814b/BinaryTree.java:22:
   public boolean addAll(java.util.Collection<? extends E> c);
                  ^
-$SPECS/java/util/Collection.jml:225: verify: Precondition conjunct is false: !false ==> (!containsNull ==> !c.containsNull)
+$SPECS/java/util/Collection.jml:219: verify: Precondition conjunct is false: !false ==> (!containsNull ==> !c.containsNull)
       @   requires !\key("RAC") ==> !containsNull ==> !c.containsNull;
                                 ^
-$SPECS/java/util/Collection.jml:234: verify: Precondition conjunct is false: c == null
-      @  requires c == null;
-                    ^
 Completed proof of BinaryTree.Node.ks(BinaryTree.Node) with prover !!!! - with warnings
 Completed proving methods in BinaryTree.Node
 Skipping proof of BinaryTree.keySet() (Skipping BinaryTree.keySet because it does not match ks)
@@ -34,4 +31,4 @@ Skipping proof of BinaryTree.between(int,int) (Skipping BinaryTree.between becau
 Skipping proof of BinaryTree.btwT(BinaryTree.Node,int,int) (Skipping BinaryTree.btwT because it does not match ks)
 Skipping proof of BinaryTree.btw(BinaryTree.Node,int,int) (Skipping BinaryTree.btw because it does not match ks)
 Completed proving methods in BinaryTree
-4 verification failures
+3 verification failures

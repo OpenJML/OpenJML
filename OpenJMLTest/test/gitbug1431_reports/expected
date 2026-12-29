@@ -1,0 +1,107 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Starting proof of Test.queue(java.util.PriorityQueue<Object>) with prover !!!!
+test/gitbug1431_reports/Test.java:9: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Queue.jml:33:) in method queue
+  static void queue(PriorityQueue<Object> q) { q.add(null); }
+                                                    ^
+$SPECS/java/util/Queue.jml:33: verify: Associated declaration: test/gitbug1431_reports/Test.java:9:
+      @   recommends e != null | containsNull else NullPointerException;
+          ^
+test/gitbug1431_reports/Test.java:9: verify: Precondition conjunct is false: o != null
+  static void queue(PriorityQueue<Object> q) { q.add(null); }
+                                                     ^
+$SPECS/java/util/Queue.jml:33: verify: Precondition conjunct is false: e != null | containsNull
+      @   recommends e != null | containsNull else NullPointerException;
+                               ^
+Completed proof of Test.queue(java.util.PriorityQueue<Object>) with prover !!!! - with warnings
+Starting proof of Test.mapKey(java.util.Map<String,Integer>,Integer) with prover !!!!
+test/gitbug1431_reports/Test.java:10: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Map.jml:203:) in method mapKey
+  static void mapKey(Map<String,Integer> m, Integer v) { m.put(null, v); }
+                                                              ^
+$SPECS/java/util/Map.jml:203: verify: Associated declaration: test/gitbug1431_reports/Test.java:10:
+    /*@ nullable */V put(/*@ nullable */ K key, /*@ nullable */ V value);
+                     ^
+$SPECS/java/util/Map.jml:171: verify: Precondition conjunct is false: (key != null || nullKeysPermitted)
+      @    recommends (key != null || nullKeysPermitted) && (value != null || nullValuesPermitted) else NullPointerException;
+                      ^
+$SPECS/java/util/Map.jml:183: verify: Precondition conjunct is false: nullKeysPermitted
+      @    requires key == null && nullKeysPermitted;
+                                   ^
+Completed proof of Test.mapKey(java.util.Map<String,Integer>,Integer) with prover !!!! - with warnings
+Starting proof of Test.mapQuery(java.util.Map<String,Integer>) with prover !!!!
+test/gitbug1431_reports/Test.java:11: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Map.jml:158:) in method mapQuery
+  static void mapQuery(Map<String,Integer> m) { boolean b = m.containsValue(null); }
+                                                                           ^
+$SPECS/java/util/Map.jml:158: verify: Associated declaration: test/gitbug1431_reports/Test.java:11:
+    /*@ spec_pure @*/ boolean containsValue(/*@ nullable */ Object value);
+                              ^
+$SPECS/java/util/Map.jml:150: verify: Precondition conjunct is false: !(value == null && !nullValuesPermitted && nullQueryThrows)
+      @    recommends !(value == null && !nullValuesPermitted && nullQueryThrows) else NullPointerException;
+                      ^
+Completed proof of Test.mapQuery(java.util.Map<String,Integer>) with prover !!!! - with warnings
+Starting proof of Test.mapRemove(java.util.Map<String,Integer>) with prover !!!!
+test/gitbug1431_reports/Test.java:12: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Map.jml:237:) in method mapRemove
+  static void mapRemove(Map<String,Integer> m) { m.remove(null); }
+                                                         ^
+$SPECS/java/util/Map.jml:237: verify: Associated declaration: test/gitbug1431_reports/Test.java:12:
+    V remove(/*@ nullable */ Object key);
+      ^
+$SPECS/java/util/Map.jml:208: verify: Precondition conjunct is false: (key != null || nullKeysPermitted || !nullQueryThrows)
+      @    recommends (key != null || nullKeysPermitted || !nullQueryThrows) else NullPointerException;
+                      ^
+$SPECS/java/util/Map.jml:218: verify: Precondition conjunct is false: !(!nullKeysPermitted && nullQueryThrows)
+      @    requires key == null && !(!nullKeysPermitted && nullQueryThrows);
+                                   ^
+Completed proof of Test.mapRemove(java.util.Map<String,Integer>) with prover !!!! - with warnings
+Starting proof of Test.list(java.util.List<Integer>) with prover !!!!
+test/gitbug1431_reports/Test.java:13: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/List.jml:188:) in method list
+  static void list(List<Integer> l) { /*@ nullable */ Integer i = l.get(0); }
+                                                                       ^
+$SPECS/java/util/List.jml:188: verify: Associated declaration: test/gitbug1431_reports/Test.java:13:
+    /*@ spec_pure @*/ E get(int index);
+                        ^
+$SPECS/java/util/List.jml:184: verify: Precondition conjunct is false: 0 <= index < size()
+    //@   recommends 0 <= index < size() else IndexOutOfBoundsException;
+                                ^
+Completed proof of Test.list(java.util.List<Integer>) with prover !!!! - with warnings
+Starting proof of Test.<T>generic(java.util.List<T>) with prover !!!!
+test/gitbug1431_reports/Test.java:14: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/List.jml:188:) in method <T>generic
+  static <T> void generic(List<T> l) { /*@ nullable */ Integer i = (Integer)l.get(0); } // and a possible bad cast
+                                                                                 ^
+$SPECS/java/util/List.jml:188: verify: Associated declaration: test/gitbug1431_reports/Test.java:14:
+    /*@ spec_pure @*/ E get(int index);
+                        ^
+$SPECS/java/util/List.jml:184: verify: Precondition conjunct is false: 0 <= index < size()
+    //@   recommends 0 <= index < size() else IndexOutOfBoundsException;
+                                ^
+test/gitbug1431_reports/Test.java:14: verify: The prover cannot establish an assertion (PossiblyBadCast) in method <T>generic: a T cannot be proved to be a Integer
+  static <T> void generic(List<T> l) { /*@ nullable */ Integer i = (Integer)l.get(0); } // and a possible bad cast
+                                                                   ^
+Completed proof of Test.<T>generic(java.util.List<T>) with prover !!!! - with warnings
+Starting proof of Test.cipher(javax.crypto.Cipher,byte[]) with prover !!!!
+test/gitbug1431_reports/Test.java:15: verify: The prover cannot establish an assertion (Precondition: $SPECS/javax/crypto/Cipher.jml:245:) in method cipher
+  static void cipher(Cipher c, byte[] b) throws GeneralSecurityException { byte[] r = c.doFinal(b); }
+                                                                                               ^
+$SPECS/javax/crypto/Cipher.jml:245: verify: Associated declaration: test/gitbug1431_reports/Test.java:15:
+    public final byte[] doFinal(byte[] input) throws javax.crypto.IllegalBlockSizeException, javax.crypto.BadPaddingException;
+                        ^
+$SPECS/javax/crypto/Cipher.jml:240: verify: Precondition conjunct is false: isInitialized
+    //-RAC@   recommends isInitialized else IllegalStateException;
+                         ^
+Completed proof of Test.cipher(javax.crypto.Cipher,byte[]) with prover !!!! - with warnings
+Starting proof of Test.otherCatch(javax.crypto.Cipher,byte[]) with prover !!!!
+test/gitbug1431_reports/Test.java:16: verify: The prover cannot establish an assertion (Precondition: $SPECS/javax/crypto/Cipher.jml:245:) in method otherCatch
+  static void otherCatch(Cipher c, byte[] b) { try { c.doFinal(b); } catch (GeneralSecurityException e) {} }
+                                                              ^
+$SPECS/javax/crypto/Cipher.jml:245: verify: Associated declaration: test/gitbug1431_reports/Test.java:16:
+    public final byte[] doFinal(byte[] input) throws javax.crypto.IllegalBlockSizeException, javax.crypto.BadPaddingException;
+                        ^
+$SPECS/javax/crypto/Cipher.jml:240: verify: Precondition conjunct is false: isInitialized
+    //-RAC@   recommends isInitialized else IllegalStateException;
+                         ^
+Completed proof of Test.otherCatch(javax.crypto.Cipher,byte[]) with prover !!!! - with warnings
+Completed proving methods in Test
+28 verification failures

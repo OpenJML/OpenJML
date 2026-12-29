@@ -2,16 +2,16 @@ import java.util.*;
 // #1093: Map.jml specs of null values, frames of put/remove, the null key in clear/isEmpty
 public class M {
     public void putNullVal(Map<String,Integer> map, String k) {
-        map.put(k, null);
+        map.put(k, null); //@ allow NullPointerException;
         //@ assert map.containsKey(k);
         //@ assert map.get(k) == null;
         //@ assert map.containsValue(null);
     }
     public void cvNullArg(Map<String,Integer> map) {
-        boolean b = map.containsValue(null);
+        boolean b = map.containsValue(null); //@ allow NullPointerException;
     }
     public void putNullKeyNullVal(Map<String,Integer> map) {
-        map.put(null, null);
+        map.put(null, null); //@ allow NullPointerException;
         //@ assert map.containsKey(null);
         //@ assert map.containsValue(null);
     }
@@ -24,12 +24,12 @@ public class M {
     }
     public void frameNullKey(Map<String,Integer> map, String k, Integer v, Integer w) {
         map.put(k, v);
-        map.put(null, w);
+        map.put(null, w); //@ allow NullPointerException;
         //@ assert map.get(k) == v;
         //@ assert map.get(null) == w;
     }
     public void frameNonNullKeyKeepsNullKey(Map<String,Integer> map, String k, Integer v, Integer w) {
-        map.put(null, w);
+        map.put(null, w); //@ allow NullPointerException;
         map.put(k, v);
         //@ assert map.get(null) == w;
     }
@@ -45,7 +45,7 @@ public class M {
     }
     public void removeNullKey(Map<String,Integer> map, String k, Integer v) {
         map.put(k, v);
-        map.remove(null);
+        map.remove(null); //@ allow NullPointerException;
         //@ assert !map.containsKey(null);
         //@ assert map.get(k) == v;
     }
@@ -59,7 +59,7 @@ public class M {
         map.clear();
         //@ assert map.isEmpty() && map.size() == 0;
         //@ assert !map.containsKey(null);
-        map.put(null, v);
+        map.put(null, v); //@ allow NullPointerException;
         //@ assert map.size() == 1 && !map.isEmpty();
         map.put(k, v);
         //@ assert map.size() == 2;
@@ -74,7 +74,7 @@ public class M {
     }
     public void hashMapCopy(Map<String,Integer> m, String k, Integer v) {
         m.put(k, v);
-        m.put(null, v);
+        m.put(null, v); //@ allow NullPointerException;
         HashMap<String,Integer> map = new HashMap<>(m);
         //@ assert map.get(k) == v;
         //@ assert map.get(null) == v;
@@ -88,7 +88,7 @@ public class M {
         //@ assert !map.containsKey(null);
     }
     public void abstractMapNulls(AbstractMap<String,Integer> map, String k) {
-        map.put(k, null);
+        map.put(k, null); //@ allow NullPointerException;
         //@ assert map.get(k) == null;
         //@ assert map.containsKey(k) && map.containsValue(null);
         map.remove(k);
@@ -100,13 +100,13 @@ public class M {
         //@ assert false;
     }
     public void bad2(Map<String,Integer> map, Integer v) {
-        map.put(null, null);
+        map.put(null, null); //@ allow NullPointerException;
         map.remove(null);
         //@ assert false;
     }
     public void bad3(Map<String,Integer> map, String k) {
         map.clear();
-        map.put(k, null);
+        map.put(k, null); //@ allow NullPointerException;
         map.remove(k);
         //@ assert false;
     }

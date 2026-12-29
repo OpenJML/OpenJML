@@ -6,7 +6,7 @@ public class T {
         //@ assert map.containsValue(v);
     }
     public void putNullKey(Map<String,Integer> map, Integer v) {
-        map.put(null, v);
+        map.put(null, v); //@ allow NullPointerException;
         //@ assert map.containsValue(v);
     }
     public void hashMap(String k, Integer v) {

@@ -1128,4 +1128,10 @@ public class racfiles extends RacBase {
     public void gitbug1437() {
         helpRac("test/gitbug1437/Test.java", "test/gitbug1437", "Test");
     }
+
+    // loop_writes clauses, which RAC does not evaluate, on each kind of loop (#1429)
+    @Test
+    public void gitbug1429loops() {
+        helpRac("test/gitbug1429loops/LoopFrames.java", "test/gitbug1429loops", "LoopFrames");
+    }
 }

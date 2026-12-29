@@ -3,7 +3,7 @@ import java.util.PriorityQueue;
 
 public class Mismatched {
     void mismatched(PriorityQueue<Object> q) { // Using Queue instead of PriorityQueue works
-        q.add(null);
+        q.add(null); //@ allow NullPointerException;
     }
 }
 
