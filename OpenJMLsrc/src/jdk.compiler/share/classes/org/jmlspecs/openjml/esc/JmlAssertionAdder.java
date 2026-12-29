@@ -6353,12 +6353,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 
     public void handleFrameConditions(JmlMethodDecl methodDecl, ListBuffer<JCStatement> initialStatements) {
-        // This just checks that the frame conditions are well-defined
+        // This just checks that the frame conditions are well-defined.
+        // RAC does not check frames, so it does not evaluate them either (#1429)
+        if (rac) return;
         pushBlock(initialStatements);
         addStat(comment(methodDecl, "Check that assignable, accessible, captures clauses are well-defined", null));
         SpecCaseIterable specCases = new SpecCaseIterable(methodDecl.sym, true, false); // the method itself, not a caller
         //System.out.println("FRAME CONDITIONS " + currentEnv.currentReceiver + " " + currentEnv.stateLabel);
-        if (!rac) currentEnv.stateLabel = attr.preLabel;
+        currentEnv.stateLabel = attr.preLabel;
         for (Info info: specCases) { // The iterator skips spec cases that should not be considered
             var parentMethodSym = info.parentMethodSymbol;
             var scase = info.specCase();
@@ -6399,7 +6401,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             } finally {
                 currentEnv = currentEnv.popEnv();
                 JCBlock b = popBlock(scase);
-                if (rac && !isOnlyComment(b)) b = M.at(scase).Block(0L, List.of(racGuard(scase, b, false)));
                 if (anyClauses)
                     addPreIfSimp(scase, preid, b);
                 int n = writeList.size();
@@ -6414,7 +6415,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             }
         }
         condition = null;
-        if (!rac) currentEnv.stateLabel = null;
+        currentEnv.stateLabel = null;
         popBlock();
     }
 
@@ -11015,12 +11016,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 } else if (!(aa.index instanceof JmlRange rr)) {
                     var ind = convertJML(aa.index);
                     r = M.at(aa.index).JmlRange(ind,ind);
-                    JCExpression ee = racBigintComparison(treeutils.makeArrayRangeCheckLo(ind));
+                    JCExpression ee = treeutils.makeArrayRangeCheckLo(ind);
                     ee = treeutils.makeImpliesSimp(ee, guard, ee);
                     addJavaCheck(ind, ee, 
                             Label.POSSIBLY_NEGATIVEINDEX, Label.UNDEFINED_NEGATIVEINDEX,
                             "java.lang.ArrayIndexOutOfBoundsException");
-                    ee = racBigintComparison(treeutils.makeArrayRangeCheckHi(ind,arr));
+                    ee = treeutils.makeArrayRangeCheckHi(ind,arr);
                     ee = treeutils.makeImpliesSimp(ee, guard, ee);
                     addJavaCheck(ind, ee, 
                             Label.POSSIBLY_TOOLARGEINDEX, Label.UNDEFINED_TOOLARGEINDEX,
@@ -11033,12 +11034,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                             rr.hi != null ? convertJML(rr.hi)
                                                     : convertJML(treeutils.makeLengthM1(e.pos(), arr), guard, false));
                     //System.out.println("CONVERTED RANGE " + aa.indexed + " " + arr + " " + r.lo + " " + r.hi);
-                    JCExpression ee = racBigintComparison(treeutils.makeArrayRangeCheckLo(r.lo));
+                    JCExpression ee = treeutils.makeArrayRangeCheckLo(r.lo);
                     ee = treeutils.makeImpliesSimp(ee, guard, ee);
                     addJavaCheck(r.lo, ee, 
                             Label.POSSIBLY_NEGATIVEINDEX, Label.UNDEFINED_NEGATIVEINDEX,
                             "java.lang.ArrayIndexOutOfBoundsException");
-                    ee = racBigintComparison(treeutils.makeArrayRangeCheckHi(r.hi,arr));
+                    ee = treeutils.makeArrayRangeCheckHi(r.hi,arr);
                     ee = treeutils.makeImpliesSimp(ee, guard, ee);
                     addJavaCheck(r.hi, ee, 
                             Label.POSSIBLY_TOOLARGEINDEX, Label.UNDEFINED_TOOLARGEINDEX,
@@ -13933,7 +13934,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             calleeEnv.inCalleeSpecs = true;
             currentEnv = currentEnv.pushEnvCopy(calleeEnv);
 			try {
-                for (Pair<MethodSymbol, Type> pair : overridden) {
+                // RAC does not check frames, so it does not evaluate them (#1429)
+                if (!rac) for (Pair<MethodSymbol, Type> pair : overridden) {
                     MethodSymbol parentSym = pair.first;
                     Type classType = pair.second;
                     
@@ -14025,7 +14027,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                             }
                         } finally {
                             var bl = popBlock(cs, check8);
-                            if (rac && !racNeedsNoGuard(bl)) bl = M.at(cs).Block(0L, List.of(racGuard(cs, bl, false)));
                             addIfSimp(cs, pre, bl);
                             log.useSource(prev);
                         }
@@ -18794,15 +18795,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return nonzero;
 	}
 
-	/** For RAC, a comparison with a \bigint operand (e.g. the default lower bound of a range) as a method call on bigint;
-	 *  a Java operator on the bigint object is invalid code (#1445). Otherwise returns its argument. */
-	private JCExpression racBigintComparison(JCExpression e) {
-		if (!rac || !(e instanceof JCBinary b)) return e;
-		if (b.lhs.type.tsym != BIGINT.tsym && b.rhs.type.tsym != BIGINT.tsym) return e;
-		return makeBin(b, b.getTag(), b.operator, addConversion(b.lhs, BIGINT, b.lhs, false, false),
-				addConversion(b.rhs, BIGINT, b.rhs, false, false), BIGINT);
-	}
-
 	public JCExpression makeBin(JCTree that, JCTree.Tag tag, OperatorSymbol opSym, JCExpression lhs, JCExpression rhs,
 			Type maxJmlType) {
 		if (rac && types.isJmlType(maxJmlType)) {
@@ -22672,6 +22664,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	// FIXME - needs checking that we are getting all of needed variables
 	protected List<JCExpression> loopHelperModifies(List<JmlStatementLoop> loopSpecs, DiagnosticPosition pos,
 			JCVariableDecl indexDecl, List<? extends JCTree> initlist, List<? extends JCTree> steps, JCTree... trees) {
+		if (rac) return List.<JCExpression>nil(); // RAC neither havocs nor checks frames, so it does not evaluate them (#1429)
 		ListBuffer<JCExpression> newlist = new ListBuffer<JCExpression>();
 		boolean useDefaultModifies = true;
 		JavaFileObject loopSource = log.currentSourceFile(); // the loop's own file, if there is no loop_modifies clause (#1006)
@@ -23232,6 +23225,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     private boolean translatingFrame = false;
     
     private void convertLoopModifies(List<JmlStatementLoop> loopSpecs) {
+        if (rac) return; // as in loopHelperModifies
         translatingFrame = true;
         if (loopSpecs != null) for (var stat: loopSpecs) {
             if (stat instanceof JmlStatementLoopModifies statm) {
