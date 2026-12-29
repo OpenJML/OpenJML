@@ -154,7 +154,7 @@ public class Label {
     /** Used for assertions that static initialization does not throw an exception */
     /*@ non_null*/ public final static Label INITIALIZER_EXCEPTION = new Label("ExceptionInInitializer");
 
-    /** Used by RAC to report that evaluating a JML statement or ghost initializer threw an exception */
+    /** Used by RAC to report that evaluating a JML statement, clause or ghost initializer threw an exception */
     /*@ non_null*/ public final static Label UNDEFINED_EXCEPTION = new Label("UndefinedException");
     
     /** Used for assume or assert statements generated from non-null tests of actual arguments of methods or JML functions */

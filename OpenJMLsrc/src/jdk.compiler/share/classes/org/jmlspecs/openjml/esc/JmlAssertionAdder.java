@@ -2667,6 +2667,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return msg;
 	}
 
+	/** The line of a RAC report at codepos that gives the associated declaration, with a leading eol */
+	protected String racAssociated(DiagnosticPosition codepos, DiagnosticPosition associatedPos, /* @nullable */ JavaFileObject associatedSource) {
+		var ds = new DiagnosticSource(associatedSource != null ? associatedSource : log.currentSourceFile(), log);
+		if (ds.getFile() == null) ds = DiagnosticSource.NO_SOURCE; // FIXME - Just in case; should not happen
+		int showSource = methodEnv.showRacSource;
+		JCDiagnostic diag = JCDiagnostic.Factory.instance(context).create(JCDiagnostic.DiagnosticType.WARNING,
+				showSource == 2 ? ds : DiagnosticSource.NO_SOURCE, associatedPos, "jml.associated.decl.cf",
+				utils.locationString(codepos.getPreferredPosition()));
+		String loc = (showSource != 1) ? "" : (utils.locationString(associatedPos, ds.getFile()) + " ");
+		return JmlTree.eol + loc + diag.toString().replace("warning: ", "verify: ").trim();
+	}
+
 	/** For RAC: a String expression giving a NullFormal report line (with a leading eol) for the first of 'args'
 	 *  that is null, or "" if none is; descriptions.get(i) names the formal of args.get(i) (#1066) */
 	protected /*@ nullable */ JCExpression nullFormalDetail(java.util.List<JCExpression> args, java.util.List<String> descriptions) {
@@ -2802,7 +2814,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				args = new Object[0];
 			}
 			String msg = racMessage(codepos, "rac." + label, args);
-			JCDiagnostic diag;
 			JCExpression emsg;
 			if (racarg != null) {
 				int k = msg.indexOf(JmlTree.eol);
@@ -2826,35 +2837,34 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				emsg = treeutils.makeUtilsMethodCall(emsg.pos, "concat", emsg, racDetail);
 			}
 			if (associatedPos != null) {
-				var ds = new DiagnosticSource(associatedSource != null ? associatedSource : log.currentSourceFile(),
-						log);
-				if (ds.getFile() == null) ds = DiagnosticSource.NO_SOURCE; // FIXME - Just in case; should not happen
-				int showSource = methodEnv.showRacSource;
-				diag = JCDiagnostic.Factory.instance(context).create(JCDiagnostic.DiagnosticType.WARNING,
-				    showSource == 2 ? ds : DiagnosticSource.NO_SOURCE, associatedPos,
-						"jml.associated.decl.cf",
-						utils.locationString(codepos.getPreferredPosition()));
-				String loc = (showSource != 1) ? "" : (utils.locationString(associatedPos, ds.getFile()) + " ");
-				String msg2 = JmlTree.eol + loc + diag.toString().replace("warning: ", "verify: ").trim(); 
-				emsg = treeutils.makeUtilsMethodCall(emsg.pos, "concat", emsg,
-						treeutils.makeStringLiteral(translatedExpr.pos, msg2));
+				String msg2 = racAssociated(codepos, associatedPos, associatedSource);
+				emsg = racarg == null && racDetail == null ? treeutils.makeStringLiteral(translatedExpr.pos, msg + msg2)
+						: treeutils.makeUtilsMethodCall(emsg.pos, "concat", emsg, treeutils.makeStringLiteral(translatedExpr.pos, msg2));
 			}
 			JCStatement stt;
+			boolean undefined = translatingJML && racUndefinedLabels.contains(label);
 			if (JmlOption.RAC_COMPILE_TO_JAVA_ASSERT.isSet(context)) {
-				stt = M.at(codepos).Assert(translatedExpr, emsg);
+				stt = M.at(codepos).Assert(undefined ? treeutils.makeIdent(translatedExpr.pos, assertDecl.sym) : translatedExpr, emsg);
+				if (undefined) {
+					addStat(assertDecl);
+					currentStatements.add(stt);
+					stt = racLeave(codepos, List.nil(), "undefined", copy(emsg), label);
+					currentStatements.add(M.at(codepos).If(treeutils.makeNot(codepos.getPreferredPosition(),
+							treeutils.makeIdent(translatedExpr.pos, assertDecl.sym)), stt, null));
+					return null;
+				}
 			} else {
 				if (info != null) {
 					emsg = info;
 				}
 				stt = assertFailure(emsg, codepos, label);
-				if (!isFalse) {
-				    var id = treeutils.makeIdent(translatedExpr.pos, assertDecl.sym);
-				    var notid = treeutils.makeNot(codepos == null ? Position.NOPOS : codepos.getPreferredPosition(), id);
-					stt = M.at(codepos).If(notid, stt, null); // FIXME - make condition a temp?
+				if (undefined) stt = racLeave(codepos, List.of(stt), "undefinedFailure", emsg, label);
+				if (!isFalse || undefined) {
+					// Not using assertDecl keeps the code small (#1429)
+					stt = M.at(codepos).If(treeutils.makeNot(codepos == null ? Position.NOPOS : codepos.getPreferredPosition(), translatedExpr), stt, null);
 				}
 			}
 			addStat(comment(translatedExpr, label + " assertion: " + translatedExpr.toString(), associatedSource));
-			currentStatements.add(assertDecl);
 			currentStatements.add(stt);
 			return null;
 		}
@@ -3403,34 +3413,33 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return true;
 	}
 
-	/**
-	 * RAC: puts the evaluation of a specification clause in a try statement (racTrySkippable), which prints the
-	 * given message and the exception and then executes catchStats; esc just returns the given statement
-	 */
-	public JCStatement wrapRuntimeException(DiagnosticPosition pos, JCStatement statement, String message,
-			/* @nullable */ JCBlock catchStats) {
-		return wrapRuntimeException(pos, statement, message, catchStats, () -> List.<JCStatement>nil());
+	/** RAC: puts the evaluation of a specification clause in a try statement (racTrySkippable); esc just returns the
+	 *  statement. If the evaluation throws an exception, that is reported at pos (in the current source file), with the
+	 *  position of the clause as associated declaration, if given. */
+	public JCStatement racClause(DiagnosticPosition pos, JCStatement statement, /* @nullable */ DiagnosticPosition clause,
+			/* @nullable */ JavaFileObject clauseSource) {
+		return racClause(pos, statement, clause, clauseSource, () -> List.<JCStatement>nil());
 	}
 
-	/** As above; whenMissing gives statements to execute if a library model member has no executable code */
-	public JCStatement wrapRuntimeException(DiagnosticPosition pos, JCStatement statement, String message,
-			/* @nullable */ JCBlock catchStats, java.util.function.Supplier<List<JCStatement>> whenMissing) {
+	/** As above; whenUnknown gives statements to execute if the evaluation does not complete, for any reason */
+	public JCStatement racClause(DiagnosticPosition pos, JCStatement statement, /* @nullable */ DiagnosticPosition clause,
+			/* @nullable */ JavaFileObject clauseSource, java.util.function.Supplier<List<JCStatement>> whenUnknown) {
 		if (!rac) return statement;
 		JCBlock block = statement instanceof JCBlock ? (JCBlock) statement
 				: M.at(statement).Block(0L, List.<JCStatement>of(statement));
-		if (isOnlyComment(block))
-			return statement;
-		return racTrySkippable(pos, block, message, ex -> {
-			List<JCStatement> report = List.of(methodCallUtilsStatement(pos, "reportException",
-					treeutils.makeStringLiteral(pos.getPreferredPosition(), message), ex));
-			return catchStats == null ? report : report.append(catchStats);
-		}, whenMissing);
+		if (racNeedsNoGuard(block)) return statement;
+		return racTrySkippable(pos, block, clause, clauseSource, whenUnknown);
 	}
 
-	/** RAC: a statement evaluating the checks of some of the clauses of methodDecl, as in wrapRuntimeException; null if none */
-	private /* @nullable */ JCStatement racWrapClauses(ListBuffer<JCStatement> stats, String message) {
+	/** RAC: a statement evaluating the checks of some of the clauses of methodDecl, as in racClause; null if none */
+	private /* @nullable */ JCStatement racWrapClauses(ListBuffer<JCStatement> stats) {
 		if (stats.isEmpty()) return null;
-		return wrapRuntimeException(methodDecl, M.at(methodDecl.pos).Block(0L, stats.toList()), message, null);
+		JavaFileObject prev = log.useSource(methodDecl.sourcefile != null ? methodDecl.sourcefile : log.currentSourceFile());
+		try {
+			return racClause(methodDecl, M.at(methodDecl.pos).Block(0L, stats.toList()), null, null);
+		} finally {
+			log.useSource(prev);
+		}
 	}
 
 	/** RAC: translates a JML statement or clause by running body, and puts the resulting statements in a try statement,
@@ -3460,55 +3469,148 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	/** RAC: the try statement described at racGuarded, for a translated block */
 	protected JCTry racGuard(DiagnosticPosition pos, JCBlock block, boolean stop) {
+		return stop ? racTryNotSkippable(pos, block) : racTrySkippable(pos, block, null, null, () -> List.<JCStatement>nil());
+	}
+
+	/** The labels of well-definedness checks. In RAC, when one fails within JML, the evaluation of the JML statement or clause
+	 *  ends, just as when it throws an exception. Those not named Undefined... are also used for Java code. */
+	private static final java.util.Set<Label> racUndefinedLabels = java.util.Set.of(Label.UNDEFINED_PRECONDITION,
+			Label.UNDEFINED_LEMMA, Label.UNDEFINED_NULL_DEREFERENCE, Label.UNDEFINED_NULL_UNBOX, Label.UNDEFINED_NULL_LOCK_ORDER,
+			Label.UNDEFINED_NEGATIVESIZE, Label.UNDEFINED_NEGATIVEINDEX, Label.UNDEFINED_TOOLARGEINDEX, Label.UNDEFINED_DIV0,
+			Label.UNDEFINED_NONFINITE, Label.UNDEFINED_USR, Label.UNDEFINED_BADCAST,
+			Label.CHOOSE, Label.CHOOSEX, Label.MAX, Label.MIN,
+			Label.NULL_ARGUMENT, Label.ILLEGAL_ARGUMENT, Label.POSSIBLY_NULL_VALUE);
+
+	/** RAC: blocks to replace by a statement that leaves the evaluation of JML. That is known to be possible only when a
+	 *  try statement is put around the block (racTry), which then does so; without one, what the statement throws would
+	 *  reach the program. */
+	private final java.util.Map<JCBlock, JCStatement> racLeaving = new java.util.IdentityHashMap<>();
+
+	/** RAC: a block of the given statements, to be replaced, if it is within a racTry, by leaving the evaluation of JML:
+	 *  throwing the result of the given method of Utils */
+	private JCBlock racLeave(DiagnosticPosition pos, List<JCStatement> stats, String method, JCExpression message, Label label) {
 		int p = pos.getPreferredPosition();
-		String message = racMessage(pos, "rac." + Label.UNDEFINED_EXCEPTION);
-		if (stop) return racTryNotSkippable(pos, block, message);
-		return racTrySkippable(pos, block, message, ex -> {
-			ListBuffer<JCStatement> check = pushBlock();
-			racFailureDetail = treeutils.makeUtilsMethodCall(p, "exceptionDescription", ex);
-			addAssert(pos, Label.UNDEFINED_EXCEPTION, treeutils.falseLit);
-			return popBlock(pos, check).stats;
-		}, () -> List.<JCStatement>nil());
+		JCBlock bl = M.at(p).Block(0L, stats);
+		racLeaving.put(bl, M.at(p).Throw(treeutils.makeUtilsMethodCall(p, method, copy(message),
+				treeutils.makeStringLiteral(p, label.info()))));
+		return bl;
 	}
 
 	/** RAC: a try statement for JML that the program can continue without: assertions, clauses, loop specifications.
-	 *  If evaluating block throws a Throwable, the statements given by report (for the variable holding it) are executed,
-	 *  or those of whenMissing if a library model member has no executable code. Utils.isUndefined decides which, and
-	 *  throws an Error instead if execution must not continue. */
-	protected JCTry racTrySkippable(DiagnosticPosition pos, JCBlock block, String message,
-			java.util.function.Function<JCExpression, List<JCStatement>> report,
-			java.util.function.Supplier<List<JCStatement>> whenMissing) {
+	 *  If evaluating block throws a Throwable, it is reported at pos and the statements of whenUnknown are executed.
+	 *  Within the evaluation of other JML, that is then undefined too. There are many of these, so the code generated for
+	 *  the handler is kept small (the size of a method is limited): Utils decides what to do. */
+	protected JCTry racTrySkippable(DiagnosticPosition pos, JCBlock block, /* @nullable */ DiagnosticPosition associatedPos,
+			/* @nullable */ JavaFileObject associatedSource, java.util.function.Supplier<List<JCStatement>> whenUnknown) {
 		int p = pos.getPreferredPosition();
+		String message = racMessage(pos, "rac." + Label.UNDEFINED_EXCEPTION);
+		JCExpression associated = associatedPos == null ? treeutils.makeNullLiteral(p)
+				: treeutils.makeStringLiteral(p, racAssociated(pos, associatedPos, associatedSource));
+		// If not quiet, a missing member is reported
+		// FIXME - the report of a missing member needs the position of the clause and the name of the method
+		String quiet = utils.jmlverbose == 0 ? "Quiet" : "";
+		JCTry result = racTry(pos, block, ex -> {
+			ListBuffer<JCStatement> stats = new ListBuffer<>();
+			if (JmlOption.RAC_COMPILE_TO_JAVA_ASSERT.isSet(context)) { // the report
+				JCExpression undefined = treeutils.makeUtilsMethodCall(p, "isUndefined" + quiet, treeutils.makeIdent(p, ex.sym),
+						treeutils.makeStringLiteral(p, message));
+				JCExpression text = treeutils.makeUtilsMethodCall(p, "undefinedMessage", treeutils.makeIdent(p, ex.sym),
+						treeutils.makeStringLiteral(p, message), associated);
+				stats.add(M.at(p).If(undefined, M.at(p).Assert(treeutils.makeBooleanLiteral(p, false), text), null));
+				if (racNested) stats.add(M.at(p).Throw(treeutils.makeUtilsMethodCall(p, "undefinedPart", treeutils.makeIdent(p, ex.sym))));
+			} else if (racNested) {
+				stats.add(M.at(p).Throw(treeutils.makeUtilsMethodCall(p, "leaveUndefined" + quiet, treeutils.makeIdent(p, ex.sym),
+						treeutils.makeStringLiteral(p, message), associated)));
+			} else {
+				stats.add(treeutils.makeUtilsMethodStat(p, "skipUndefined" + quiet, treeutils.makeIdent(p, ex.sym),
+						treeutils.makeStringLiteral(p, message), associated));
+			}
+			if (racNested) return stats.toList();
+			stats.addAll(whenUnknown.get());
+			if (translatingJML) {
+				JCBlock leave = M.at(p).Block(0L, List.nil());
+				racLeaving.put(leave, treeutils.makeUtilsMethodStat(p, "endUndefined", treeutils.makeIdent(p, ex.sym)));
+				stats.add(leave);
+			}
+			return stats.toList();
+		});
+		if (!racNested && !translatingJML) racGuards.add(result);
+		return result;
+	}
+
+	/** RAC: the try statements made by racTrySkippable that complete normally or throw what is to reach the program */
+	private final java.util.Set<JCStatement> racGuards = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+
+	/** RAC: true if a try statement around the statement would do nothing: outside of other such try statements it evaluates
+	 *  only constants, variables and null comparisons */
+	private boolean racNeedsNoGuard(/* @nullable */ JCStatement st) {
+		if (st == null || racGuards.contains(st)) return true;
+		if (st instanceof JmlStatementExpr e) return e.clauseType == commentClause;
+		if (st instanceof JCBlock b) {
+			if (racLeaving.containsKey(b)) return false;
+			for (JCStatement s: b.stats) if (!racNeedsNoGuard(s)) return false;
+			return true;
+		}
+		if (st instanceof JCIf i) return racIsSimple(i.cond) && racNeedsNoGuard(i.thenpart) && racNeedsNoGuard(i.elsepart);
+		if (st instanceof JCVariableDecl d) return d.init == null || racIsSimple(d.init, d.type);
+		return st instanceof JCExpressionStatement e && e.expr instanceof JCAssign a && a.lhs instanceof JCIdent && racIsSimple(a.rhs, a.lhs.type);
+	}
+
+	/** True if assigning e to a variable of the given type cannot throw an exception */
+	private boolean racIsSimple(JCExpression e, Type type) {
+		return racIsSimple(e) && (!type.isPrimitive() || e.type.isPrimitive());
+	}
+
+	private boolean racIsSimple(JCExpression e) {
+		if (e instanceof JCParens p) return racIsSimple(p.expr);
+		if (e instanceof JCLiteral || e instanceof JCIdent) return true;
+		return e instanceof JCBinary b && (b.hasTag(JCTree.Tag.EQ) || b.hasTag(JCTree.Tag.NE))
+				&& (treeutils.isNullLit(b.lhs) && racIsSimple(b.rhs) || treeutils.isNullLit(b.rhs) && racIsSimple(b.lhs));
+	}
+
+	/** RAC: true if the try statement being made is for a part of a larger evaluation, within another try statement, that
+	 *  is to end if this part does not complete, for any reason */
+	private boolean racNested = false;
+
+	/** RAC: a try statement for ghost code (set statements and ghost initializers), whose failure would leave wrong ghost
+	 *  values: if evaluating block throws a Throwable, it is reported, if it has not been, and an Error is thrown. */
+	protected JCTry racTryNotSkippable(DiagnosticPosition pos, JCBlock block) {
+		int p = pos.getPreferredPosition();
+		String message = racMessage(pos, "rac." + Label.UNDEFINED_EXCEPTION);
 		return racTry(pos, block, ex -> {
-			// FIXME - the report of a missing member needs the position of the clause and the name of the method
-			JCExpression location = utils.jmlverbose == 0 ? treeutils.makeNullLiteral(p)
-					: treeutils.makeStringLiteral(p, utils.locationString(pos, log.currentSourceFile()));
-			JCExpression undefined = treeutils.makeUtilsMethodCall(p, "isUndefined", treeutils.makeIdent(p, ex.sym),
-					treeutils.makeStringLiteral(p, message),
-					treeutils.makeStringLiteral(p, Label.UNDEFINED_EXCEPTION.info()),
-					treeutils.makeBooleanLiteral(p, utils.jmlverbose != 0), location);
-			List<JCStatement> missing = whenMissing.get();
-			return M.at(p).If(undefined, M.at(p).Block(0L, report.apply(treeutils.makeIdent(p, ex.sym))),
-					missing.isEmpty() ? null : M.at(p).Block(0L, missing));
+			ListBuffer<JCStatement> stats = new ListBuffer<>();
+			boolean javaAssert = JmlOption.RAC_COMPILE_TO_JAVA_ASSERT.isSet(context);
+			if (javaAssert) { // the report
+				stats.add(M.at(p).Assert(treeutils.makeBooleanLiteral(p, false), treeutils.makeUtilsMethodCall(p, "undefinedMessage",
+						treeutils.makeIdent(p, ex.sym), treeutils.makeStringLiteral(p, message), treeutils.makeNullLiteral(p))));
+			}
+			stats.add(M.at(p).Throw(treeutils.makeUtilsMethodCall(p, "evaluationError",
+					treeutils.makeIdent(p, ex.sym), treeutils.makeStringLiteral(p, message), treeutils.makeBooleanLiteral(p, !javaAssert))));
+			return stats.toList();
 		});
 	}
 
-	/** RAC: a try statement for ghost code (set statements and ghost initializers), whose failure would leave wrong ghost
-	 *  values: if evaluating block throws a Throwable, it is reported and an Error is thrown. */
-	protected JCTry racTryNotSkippable(DiagnosticPosition pos, JCBlock block, String message) {
-		int p = pos.getPreferredPosition();
-		return racTry(pos, block, ex -> M.at(p).Throw(treeutils.makeUtilsMethodCall(p, "evaluationError",
-				treeutils.makeIdent(p, ex.sym), treeutils.makeStringLiteral(p, message),
-				treeutils.makeStringLiteral(p, Label.UNDEFINED_EXCEPTION.info()))));
+	/** RAC: puts the statements of racLeaving in the blocks within the given one */
+	private void racCompleteLeaving(JCBlock block) {
+		if (racLeaving.isEmpty()) return;
+		new JmlTreeScanner() {
+			@Override
+			public void visitBlock(JCBlock that) {
+				super.visitBlock(that);
+				JCStatement leave = racLeaving.remove(that);
+				if (leave != null) that.stats = List.of(leave);
+			}
+		}.scan(block);
 	}
 
 	/** RAC: 'try block catch (Throwable ex) { handler }', the common form of the handlers around the evaluation of JML */
-	private JCTry racTry(DiagnosticPosition pos, JCBlock block, java.util.function.Function<JCVariableDecl, JCStatement> handler) {
+	private JCTry racTry(DiagnosticPosition pos, JCBlock block, java.util.function.Function<JCVariableDecl, List<JCStatement>> handler) {
 		int p = pos.getPreferredPosition();
+		racCompleteLeaving(block);
 		// methodDecl is null when translating class specifications or initializers
 		Symbol owner = methodDecl != null ? methodDecl.sym : classDecl.sym;
 		JCVariableDecl ex = treeutils.makeVarDef(syms.throwableType, names.fromString(Strings.runtimeException), owner, p);
-		JCBlock bl = M.at(p).Block(0L, List.of(handler.apply(ex)));
+		JCBlock bl = M.at(p).Block(0L, handler.apply(ex));
 		List<JCCatch> catchers = List.of(M.at(p).Catch(ex, bl));
 		if (JmlOption.RAC_COMPILE_TO_JAVA_ASSERT.isSet(context)) {
 			// Failures are reported by Java assert statements in the generated code, which Utils cannot tell from others
@@ -3932,6 +4034,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								}
 								if (doit) {
 									// JavaFileObject prevSource = log.useSource(clause.source());
+									ListBuffer<JCStatement> chinv = rac ? pushBlock() : null;
 									try {
 									    var cl = (JmlTypeClauseExpr)clause;
 									    if ((cl.racmethod == null || csym != basecsym) && racSkipInvariant(pos, cl)) continue;
@@ -3955,6 +4058,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 												clause.source());
 									} finally {
 										// log.useSource(prevSource);
+										if (rac) addStat(racClause(pos, popBlock(clause, chinv), cpos, clause.sourcefile));
 									}
 								}
 							}
@@ -4421,7 +4525,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										else
 											addAssert(pos, Label.CONSTRAINT, e, cpos, clause.sourcefile);
 									} finally {
-										addStat(popBlock(clause, ch));
+										addStat(racClause(pos, popBlock(clause, ch), cpos, clause.sourcefile));
 									}
 								}
 							} else if (clause.clauseType == initiallyClause) {
@@ -4438,7 +4542,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                         else
                                             addAssert(pos, Label.INITIALLY, e, cpos, clause.sourcefile);
 									} finally {
-										addStat(popBlock(cpos, ch));
+										addStat(racClause(pos, popBlock(cpos, ch), cpos, clause.sourcefile));
 									}
 								}
 							}
@@ -5974,6 +6078,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										nextPreExpr = treeutils.makeIdent(ex.pos, d.sym);
 										addStat(treeutils.makeAssignStat(ex.pos, nextPreExpr, convertedEx));
 										thenbl = popBlock(ex, check2);
+										if (!racNeedsNoGuard(thenbl)) {
+											// The other preconditions are then unknown too: leaves the evaluation of them all
+											racNested = true;
+											thenbl = M.at(ex).Block(0L, List.of(racClause(ex, thenbl, null, null)));
+											racNested = false;
+										}
 										elsebl = null;
 										check2 = null;
 //                                    pushBlock();
@@ -6199,8 +6309,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// All the precondition evaluation is in a try statement, to catch any undefined operations.
 				// If a model member has no executable code, the preconditions are unknown: neither they nor the
 				// postconditions of the cases not yet evaluated are checked
-				JCStatement st = racWrapClauses(preStats,
-						"Runtime exception while evaluating preconditions - preconditions are undefined in JML");
+				JCStatement st = racWrapClauses(preStats);
 				preStats = new ListBuffer<JCStatement>();
 				if (st != null) preStats.add(st);
 			}
@@ -7060,6 +7169,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									utils.unexpectedException(t, "addPostConditions");
 								} finally {
 									JCBlock bl = popBlock(clause, ch);
+									if (rac && !racNeedsNoGuard(bl)) bl = M.at(clause).Block(0L, List.of(racClause(methodDecl, bl, clause, clause.sourcefile)));
 									addPreIfSimp(clause, preident, bl);
 								}
 							}
@@ -7111,6 +7221,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									addAssert(methodDecl, Label.SIGNALS, ex, clause, clause.sourcefile);
 								} finally {
 									JCBlock block = popBlock(clause, ch);
+									if (rac) block = M.at(clause).Block(0L, List.of(racClause(methodDecl, block, clause, clause.sourcefile)));
 									if (test != null) {
 									    var t = newTempIfNeeded(test);
 										addStat(M.at(clause.pos).If(t, block, null));
@@ -7249,8 +7360,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		methodPos = methodDecl;
 
 		if (rac) {
-			JCStatement st = racWrapClauses(ensuresStats,
-					"Runtime exception while evaluating postconditions - postconditions are undefined in JML");
+			JCStatement st = racWrapClauses(ensuresStats);
 			ensuresStats = new ListBuffer<JCStatement>();
 			if (st != null) ensuresStats.add(st);
 
@@ -7263,8 +7373,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				exsuresStats = new ListBuffer<JCStatement>();
 				exsuresStats.add(M.at(methodDecl.pos).If(treeutils.makeNot(methodDecl.pos, noModel), bl, null));
 			}
-			st = racWrapClauses(exsuresStats,
-					"Runtime exception while evaluating exceptional postconditions - signals clauses are undefined in JML");
+			st = racWrapClauses(exsuresStats);
 			exsuresStats = new ListBuffer<JCStatement>();
 			if (st != null) exsuresStats.add(st);
 		}
@@ -10378,9 +10487,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				if (item.linked) prex = treeutils.makeAndSimp(item.pos, treeutils.makeNotNull(item.pos, convertJML(item.receiver, calleeEnv)), prex);
 				JCStatement st = treeutils.isTrueLit(prex) ? bl : M.at(cs.pos + 1).If(prex, bl, null);
 				if (rac)
-					st = wrapRuntimeException(cs, st,
-							"JML undefined precondition while checking postconditions - exception thrown",
-							null); // FIXME - this needs to be checked
+					st = racClause(that, st, cs, cs.sourcefile); // FIXME - this needs to be checked
 				addStat(st);
 				anyHavocs = true;
 			}
@@ -10390,7 +10497,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //                                            });
 //                                            JCBlock bl = popBlock(cs,check4);
 //                                            JCStatement st = M.at(cs.pos+1).If(pre,bl,M.Block(0L,elses.toList()));
-//                                            currentStatements.add( wrapRuntimeException(cs, st, "JML undefined precondition while checking postconditions - exception thrown", null));
 //                                            ListBuffer<JCStatement> checkbl = pushBlock();
 //                                            JCStatement havoc = M.at(clause.pos).JmlHavocStatement(newlist.toList());
 //                                            addStat(havoc);
@@ -13571,10 +13677,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								currentStatements = save;
 							}
 							JCIdent unknown = preUnknown;
-							addStat(wrapRuntimeException(pre, popBlock(pre),
-									"JML undefined precondition - exception thrown", null,
+							JCBlock preBlock = popBlock(pre);
+							var prevSource = log.useSource(callSource);
+							addStat(racClause(that, preBlock, pre, cs.sourcefile,
 									() -> unknown == null ? List.<JCStatement>nil()
 										: List.<JCStatement>of(treeutils.makeAssignStat(unknown.pos, copy(unknown), treeutils.trueLit))));
+							log.useSource(prevSource);
 						}
 						elseExpression = treeutils.makeBitOrSimp(cs, elseExpression, preId);
 						//System.out.println("PUTPRE " + preId + " " + mpsym.owner + "." + mpsym + " " + cs.hashCode() + " " + cs);
@@ -13671,7 +13779,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					// A case whose precondition cannot be evaluated might permit the call, so nothing is reported (cf. #1396)
 					if (preUnknown != null && !isOnlyComment(bl))
 						bl = M.at(that).Block(0L, List.<JCStatement>of(M.at(that).If(treeutils.makeNot(that.pos, preUnknown), bl, null)));
-					addStat(wrapRuntimeException(that, bl, "JML undefined precondition - exception thrown", null));
+					addStat(racClause(that, bl, null, null));
 				}
 			} catch (Exception e) {
 				utils.unexpectedException(e, "TEST-A");
@@ -13809,7 +13917,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                             }
                         } finally {
                             var bl = popBlock(cs, check8);
-                            if (rac && !isOnlyComment(bl)) bl = M.at(cs).Block(0L, List.of(racGuard(cs, bl, false)));
+                            if (rac && !racNeedsNoGuard(bl)) bl = M.at(cs).Block(0L, List.of(racGuard(cs, bl, false)));
                             addIfSimp(cs, pre, bl);
                             log.useSource(prev);
                         }
@@ -14437,18 +14545,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			JCBlock invariantBlockReturn = popBlock(methodDecl, check5a);
 			// FIXME - why are these put in different statement lists?
 			if (esc) {
-                currentStatements.add(wrapRuntimeException(that, invariantBlock,
-                        "JML undefined invariant while checking postconditions - exception thrown", null));
-                currentStatements.add(wrapRuntimeException(that, invariantBlockReturn,
-                        "JML undefined invariant while checking return value invariants - exception thrown", null));
+                currentStatements.add(racClause(that, invariantBlock, null, null));
+                currentStatements.add(racClause(that, invariantBlockReturn, null, null));
 			}
 			if (rac) {
-                ensuresStatsOuter.add(wrapRuntimeException(that, invariantBlock,
-                        "JML undefined invariant while checking postconditions - exception thrown", null));
-                exsuresStatsOuter.add(wrapRuntimeException(that, invariantBlock,
-                        "JML undefined invariant while checking postconditions - exception thrown", null));
-                ensuresStatsOuter.add(wrapRuntimeException(that, invariantBlockReturn,
-                        "JML undefined invariant while checking return value invariants - exception thrown", null));
+                ensuresStatsOuter.add(racClause(that, invariantBlock, null, null));
+                exsuresStatsOuter.add(racClause(that, invariantBlock, null, null));
+                ensuresStatsOuter.add(racClause(that, invariantBlockReturn, null, null));
 			}
 			if (print) Utils.debugOut().println("APPLYHELPER-X " + calleeMethodSym.owner + " " + calleeMethodSym);
 
@@ -14582,9 +14685,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 											conditionAssociatedClause = null;
 										}
 										JCBlock bl = popBlock(that, check7);
-										addStat(wrapRuntimeException(clause, bl, // wrapRuntimeException is a no-op
-																					// except for rac
-												"JML undefined postcondition - exception thrown", null));
+										addStat(racClause(that, bl, clause, clauseSource));
 									} catch (JmlNotImplementedException e) {
 										popBlock(that, check7);
 										notImplemented(clause.keyword + " clause containing ", e, clause.source());
@@ -14652,9 +14753,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										JCBlock bl = popBlock(that, check8);
 										JCStatement st = M.at(clause).If(newTempIfNeeded(ex), bl, null);
 
-										addStat(wrapRuntimeException(clause,
-												M.at(clause).Block(0, List.<JCStatement>of(st)),
-												"JML undefined exceptional postcondition - exception thrown", null));
+										addStat(racClause(that, M.at(clause).Block(0, List.<JCStatement>of(st)), clause, clauseSource));
 									} catch (NoModelMethod e) {
 										// Skip the clause; the missing representation has already been reported (#1387)
 										popBlock(that, check8);
@@ -14727,9 +14826,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							JCStatement st = (numCases == 1 && !rac) || treeutils.isTrueLit(pre) ? ensuresBlock
 									: M.at(cs.pos + 1).If(pre, ensuresBlock, null);
 							JCBlock bl = M.at(cs.pos + 1).Block(0, List.<JCStatement>of(st));
-							ensuresStatsOuter.add(wrapRuntimeException(cs, bl,
-									"JML undefined precondition while checking postconditions - exception thrown",
-									null));
+							ensuresStatsOuter.add(racClause(that, bl, cs, cs.sourcefile));
 						}
 						if (!exsuresStats.isEmpty()) {
 							JCBlock exsuresBlock = M.at(cs.pos + 1).Block(0, exsuresStats.toList());
@@ -14742,9 +14839,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									? exsuresBlock
 									: M.at(cs.pos + 1).If(pre, exsuresBlock, null);
 							JCBlock bl = M.at(cs.pos + 1).Block(0, List.<JCStatement>of(st));
-							exsuresStatsOuter.add(wrapRuntimeException(cs, bl,
-									"JML undefined precondition while checking exceptional postconditions - exception thrown",
-									null));
+							exsuresStatsOuter.add(racClause(that, bl, cs, cs.sourcefile));
 						}
 						if (print) Utils.debugOut().println("APPLYHELPER-X6");
 					}
@@ -23482,6 +23577,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// m.body = M.at(that).Block(0L, List.<JCStatement>of(tr));
 				// }
 
+				// The generated methods for invariants, initially clauses and model fields are called only within the evaluation of JML
+				if (rac && m.body != null && (that.mods.flags & Flags.SYNTHETIC) != 0 && Utils.isJML(that.mods)) racCompleteLeaving(m.body);
 				result = m;
 				t.addTranslation(originalSplit, m);
 			}
@@ -24717,8 +24814,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JCVariableDecl saved = treeutils.makeVarDef(syms.throwableType, names.fromString("_JML___oldex_" + nextUnique()),
 				methodDecl.sym, treeutils.makeNullLiteral(p));
 		currentStatements.add(saved);
-		currentStatements.add(racTry(arg, M.at(p).Block(0L, body.toList()), ex -> treeutils.makeAssignStat(p,
-				treeutils.makeIdent(p, saved.sym), treeutils.makeUtilsMethodCall(p, "deferred", treeutils.makeIdent(p, ex.sym)))));
+		currentStatements.add(racTry(arg, M.at(p).Block(0L, body.toList()), ex -> List.of(treeutils.makeAssignStat(p,
+				treeutils.makeIdent(p, saved.sym), treeutils.makeUtilsMethodCall(p, "deferred", treeutils.makeIdent(p, ex.sym))))));
 		racOldExceptions.add(saved);
 		return result;
 	}

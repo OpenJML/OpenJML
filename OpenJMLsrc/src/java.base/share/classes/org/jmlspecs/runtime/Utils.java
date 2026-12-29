@@ -32,7 +32,7 @@ public class Utils {
     public static final String RUNTIME = "org.jmlspecs.runtime";
     public static final String ASSERTION_FAILURE = "assertionFailureL"; // Must match the method name
     public static final String ASSERTION_FAILURE_EX = "assertionFailureE"; // Must match the method name
-    public static final String REPORT_EXCEPTION = "reportException"; // must match method name
+    // (The line numbers of assertionFailureL and createException are in RacBase)
     public static final String racpropertyname = "org.jmlspecs.openjml.rac";
     public static final String racpropertyvalue = System.getProperty(racpropertyname);
 
@@ -143,40 +143,130 @@ public class Utils {
         return new JmlAssertionError(message,label); // locA in RacBase
     }
     
-    // Handling of a Throwable thrown by evaluating JML (#1429). The code generated for RAC catches it and calls one of
-    // isUndefined, evaluationError and deferred, which hold the policy.
+    // Handling of JML that is not well-defined (#1429): a well-definedness check fails or the evaluation throws a Throwable.
+    // Either is reported once, as any assertion failure, and ends the evaluation. The code generated for RAC catches
+    // the Throwable and calls the methods here, which hold the policy. (It finds them by name only: no overloading.)
 
-    /** For JML that the program can continue without. Returns true if the caller is to report t; false if t says that a
-     * library model member has no executable code, which is reported here if reportMissing. Does not return if execution
-     * must not continue: if t is itself the report of an assertion failure, or an error of the virtual machine
-     * (continuing after a stack overflow at each level of a recursive specification might take exponential time). */
-    public static boolean isUndefined(Throwable t, String message, String label, boolean reportMissing, @Nullable String location) {
-        if (isAssertionFailure(t)) throw (Error)t;
-        if (t instanceof VirtualMachineError) throw evaluationError(t, message, label);
-        if (t instanceof NoSuchMethodError e) {
-            if (reportMissing) reportNoSuchMethod(e, null); // FIXME - the location of the call
-            return false;
+    /** Thrown to end the evaluation of JML that is not well-defined, when that has been reported and assertion failures are
+     * not reported by throwing errors; it is always caught by the code generated for the JML statement or clause */
+    private static class Undefined extends Error {
+        private static final long serialVersionUID = 1L;
+        final String label;
+        Undefined(String message, String label, /*@ nullable */ Throwable cause) {
+            super(message, cause, false, false);
+            this.label = label;
         }
-        if (t instanceof NoSuchFieldError e) {
-            if (reportMissing) reportNoSuchField(e, location);
-            return false;
-        }
-        return true;
     }
 
-    /** For ghost code, after which execution cannot continue: reports t and returns the error for the caller to throw. If
-     * assertion failures are reported as errors, that error is the report. */
-    public static Error evaluationError(Throwable t, String message, String label) {
-        if (isAssertionFailure(t)) return (Error)t;
+    /** Must match Label.UNDEFINED_EXCEPTION */
+    private static final String UNDEFINED_EXCEPTION = "UndefinedException";
+
+    /** Reports a failed well-definedness check and returns what to throw to end the evaluation */
+    public static Error undefinedFailure(String message, String label) {
+        assertionFailureL(message, label);
+        return undefined(message, label);
+    }
+
+    /** Returns what to throw to end the evaluation after a failed well-definedness check has been reported */
+    public static Error undefined(String message, String label) {
+        return new Undefined(message, label, null);
+    }
+
+    /** Returns what to throw to end an evaluation after t has ended a part of it and has been reported */
+    public static Error undefinedPart(Throwable t) {
+        return t instanceof Undefined u ? u : new Undefined(t.toString(), UNDEFINED_EXCEPTION, t);
+    }
+
+    private static boolean isMissing(Throwable t) {
+        return t instanceof NoSuchMethodError || t instanceof NoSuchFieldError || isNoModelMethodImplementation(t);
+    }
+
+    /** The report for t; associated is a further line for it, or null */
+    public static String undefinedMessage(Throwable t, String message, @Nullable String associated) {
         message = message + exceptionDescription(t);
-        if (useJavaException) {
+        return associated == null ? message : message + associated;
+    }
+
+    /** For JML that the program can continue without: reports t, unless that has been done. Does not return if execution
+     * must not continue (cf. isUndefined). If t says that a library model member has no executable code, that is
+     * reported, but not as a failure; the methods named ...Quiet do not report it. */
+    public static void skipUndefined(Throwable t, String message, @Nullable String associated) {
+        if (isUndefined(t, message)) assertionFailureL(undefinedMessage(t, message, associated), UNDEFINED_EXCEPTION);
+    }
+
+    public static void skipUndefinedQuiet(Throwable t, String message, @Nullable String associated) {
+        if (isUndefinedQuiet(t, message)) assertionFailureL(undefinedMessage(t, message, associated), UNDEFINED_EXCEPTION);
+    }
+
+    /** For a part of an evaluation that cannot continue without it: as skipUndefined, and returns what to throw to end the
+     * whole evaluation */
+    public static Error leaveUndefined(Throwable t, String message, @Nullable String associated) {
+        skipUndefined(t, message, associated);
+        return undefinedPart(t);
+    }
+
+    public static Error leaveUndefinedQuiet(Throwable t, String message, @Nullable String associated) {
+        skipUndefinedQuiet(t, message, associated);
+        return undefinedPart(t);
+    }
+
+    /** Within the evaluation of other JML: ends that too, after t has been handled, unless t only says that a library
+     * model member has no executable code */
+    public static void endUndefined(Throwable t) {
+        if (!isMissing(t)) throw undefinedPart(t);
+    }
+
+    /** Returns true if t is to be reported; false if that has been done, or if t says that a library model member has no
+     * executable code, which is reported here. Does not return if execution must not continue: if t
+     * is itself the report of an assertion failure, or an error of the virtual machine (continuing after a stack overflow
+     * at each level of a recursive specification might take exponential time). */
+    public static boolean isUndefined(Throwable t, String message) {
+        if (isUndefinedQuiet(t, message)) return true;
+        if (t instanceof Undefined) return false;
+        int k = message.indexOf(" verify: "); // after the location, if that is shown
+        String location = k < 0 ? null : message.substring(0, k);
+        if (t instanceof NoSuchFieldError e) reportNoSuchField(e, location);
+        else if (t instanceof NoSuchMethodError e) reportNoSuchMethod(e, null); // FIXME - the location of the call
+        else reportMissing(t, location, "Skipping a specification clause: ");
+        return false;
+    }
+
+    public static boolean isUndefinedQuiet(Throwable t, String message) {
+        if (t instanceof Undefined) return false;
+        if (isAssertionFailure(t)) throw (Error)t;
+        if (t instanceof VirtualMachineError) throw evaluationError(t, message, true);
+        return !isMissing(t);
+    }
+
+    /** For ghost code, after which execution cannot continue: reports t, if report is true and it has not been reported, and
+     * returns the error for the caller to throw. If assertion failures are reported as errors, that error is the report. */
+    public static Error evaluationError(Throwable t, String message, boolean report) {
+        if (isAssertionFailure(t)) return (Error)t;
+        String label = UNDEFINED_EXCEPTION;
+        Throwable cause = t;
+        if (t instanceof Undefined u) {
+            message = u.getMessage();
+            label = u.label;
+            cause = u.getCause();
+            report = false;
+        } else {
+            message = undefinedMessage(t, message, null);
+        }
+        if (report && useJavaException) {
             countVerificationErrors();
             return new java.lang.AssertionError(message, t);
         }
-        if (useExceptions) countVerificationErrors();
-        else assertionFailureL(message, label);
+        if (report) {
+            if (useExceptions) countVerificationErrors();
+            else try {
+                assertionFailureL(message, label);
+            } catch (java.lang.AssertionError e) { // useJavaAssert
+                if (e.getCause() == null) e.initCause(t);
+                return e;
+            }
+        }
         Error e = createException(message, label);
-        if (e.getCause() == null) e.initCause(t);
+        if (e.getCause() == null && cause != null) e.initCause(cause);
         return e;
     }
 
@@ -355,7 +445,7 @@ public class Utils {
     }
 
     /** Reports a clause skipped for a missing member, once per member and location; the stack only with showstack */
-    private static void reportMissing(Error t, @Nullable String location, String prefix) {
+    private static void reportMissing(Throwable t, @Nullable String location, String prefix) {
         String full = t.getMessage();
         if (!reportedMissing.add(full + "|" + location)) return;
         String msg = full;
@@ -367,12 +457,6 @@ public class Utils {
         report(msg);
     }
     
-    /** Prints out a message, the exception message, and the exception stack */
-    public static void reportException(String str, Throwable e) {
-        System.out.println(str);
-        e.printStackTrace(System.out);
-    }
-
     /** Reports a byte value under the given key
      * @param key the identifier for the value
      * @param v the value to report
