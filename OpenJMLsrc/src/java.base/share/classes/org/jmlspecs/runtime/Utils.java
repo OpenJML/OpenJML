@@ -177,8 +177,10 @@ public class Utils {
         return t instanceof Undefined u ? u : new Undefined(t.toString(), UNDEFINED_EXCEPTION, t);
     }
 
+    /** True if t says that a JML member is not in the class file, since the class was compiled without OpenJML. (A model
+     * method without an implementation is not one of these: calling it is undefined.) */
     private static boolean isMissing(Throwable t) {
-        return t instanceof NoSuchMethodError || t instanceof NoSuchFieldError || isNoModelMethodImplementation(t);
+        return t instanceof NoSuchMethodError || t instanceof NoSuchFieldError;
     }
 
     /** The report for t; associated is a further line for it, or null */
@@ -227,7 +229,6 @@ public class Utils {
         String location = k < 0 ? null : message.substring(0, k);
         if (t instanceof NoSuchFieldError e) reportNoSuchField(e, location);
         else if (t instanceof NoSuchMethodError e) reportNoSuchMethod(e, null); // FIXME - the location of the call
-        else reportMissing(t, location, "Skipping a specification clause: ");
         return false;
     }
 
