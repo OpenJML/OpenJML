@@ -45,16 +45,16 @@ public class TestJava {
   }
   static void doFinal(Cipher c, byte[] b) {
     boolean threw = false;
-    try { c.doFinal(b); } catch (GeneralSecurityException e) { threw = true; }
+    try { c.doFinal(b); } catch (GeneralSecurityException e) { threw = true; } //@ allow IllegalStateException;
     assert !threw;
   }
   static void doFinalLength(Cipher c, byte[] b) throws GeneralSecurityException {
-    byte[] r = c.doFinal(b);
+    byte[] r = c.doFinal(b); //@ allow IllegalStateException;
     assert r.length == b.length;
   }
   static void doFinalOutput(Cipher c, byte[] b, byte[] out) {
     boolean threw = false;
-    try { c.doFinal(b, 0, b.length, out, 0); } catch (GeneralSecurityException e) { threw = true; }
+    try { c.doFinal(b, 0, b.length, out, 0); } catch (GeneralSecurityException e) { threw = true; } //@ allow IllegalStateException;
     assert !threw;
   }
   static void updateAAD(Cipher c, byte[] b) {

@@ -56,7 +56,7 @@ testspecs/lang/java-lang-String/TestString.java:277: verify: JML assertion is fa
 testspecs/lang/java-lang-String/TestString.java:287: verify: JML precondition is false
         new String(data, StandardCharsets.US_ASCII);
         ^
-$SPECS/java/lang/String.jml:215: verify: Associated declaration: testspecs/lang/java-lang-String/TestString.java:287:
+$SPECS/java/lang/String.jml:159: verify: Associated declaration: testspecs/lang/java-lang-String/TestString.java:287:
     public /*@ pure @*/ String(byte /*@ nullable */ [] bytes, /*@ nullable */ Charset charset);
                         ^
 NullPointerException

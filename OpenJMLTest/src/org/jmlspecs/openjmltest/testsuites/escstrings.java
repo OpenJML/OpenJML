@@ -230,9 +230,9 @@ public class escstrings extends EscBase {
                   public TestJava() { t = new TestJava(); }
                 }
                 """
-                ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/lang/String.jml:274:) in method m",27
-                ,"$SPECS/java/lang/String.jml:274: verify: Associated declaration: /tt/TestJava.java:8:",46
-                ,optional(seq("$SPECS/java/lang/CharSequence.jml:67: verify: Precondition conjunct is false: 0 <= index < chars.length",34))
+                ,"/tt/TestJava.java:8: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/lang/String.jml:205:) in method m",27
+                ,"$SPECS/java/lang/String.jml:205: verify: Associated declaration: /tt/TestJava.java:8:",46
+                ,optional(seq("$SPECS/java/lang/CharSequence.jml:67: verify: Precondition conjunct is false: 0 <= index < chars.length",36))
                 );
     }
 
@@ -276,9 +276,9 @@ public class escstrings extends EscBase {
                 """
                 ,anyorder(
                         seq("/tt/TestJava.java:6: verify: The prover cannot establish an assertion (Assert) in method m",12)
-                        ,seq("/tt/TestJava.java:6: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/lang/String.jml:274:) in method m",43
-                             ,"$SPECS/java/lang/String.jml:274: verify: Associated declaration: /tt/TestJava.java:6:",46
-                             ,optional("$SPECS/java/lang/CharSequence.jml:67: verify: Precondition conjunct is false: 0 <= index < chars.length",34)
+                        ,seq("/tt/TestJava.java:6: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/lang/String.jml:205:) in method m",43
+                             ,"$SPECS/java/lang/String.jml:205: verify: Associated declaration: /tt/TestJava.java:6:",46
+                             ,optional("$SPECS/java/lang/CharSequence.jml:67: verify: Precondition conjunct is false: 0 <= index < chars.length",36)
                                  // FIXME - why does the above sometime occur and sometimes not
                                 )
                         )

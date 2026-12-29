@@ -461,7 +461,7 @@ test/escTrace/trace.java:75: 	m = 8
 			VALUE: 8	 === 8
 			VALUE: m = 8	 === 8
 test/escTrace/trace.java:76: 	throw new Exception();
-			VALUE: new Exception()	 === REF!val!69
+			VALUE: new Exception()	 === REF!val!67
 test/escTrace/trace.java:76: 	Precondition assertion for new Exception(): always true
 			VALUE: _$CPRE__13	 === true
 test/escTrace/trace.java:79: 	Exception caught
