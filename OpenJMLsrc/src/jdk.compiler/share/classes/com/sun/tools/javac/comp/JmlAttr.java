@@ -2793,9 +2793,19 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         newlist.appendList(deNestHelper(pr, combined, parent==null?cse:parent, decl, msym, mods));
     }
     
+    /** The exceptional case for a block of recommends clauses in parent, with the given clauses. A caller must satisfy the
+     *  recommends clauses, except where it allows their exceptions (cf. JmlAssertionAdder.callerCases). */
+    protected JmlSpecificationCase recommendsCase(JmlSpecificationCase parent, List<JmlMethodClause> clauses, List<JmlMethodClause> recommends) {
+        JmlSpecificationCase scase = jmlMaker.JmlSpecificationCase(parent.modifiers,parent.code,behaviorClause,null,clauses,null);
+        scase.callee_only = true;
+        scase.recommends = recommends;
+        return scase;
+    }
+
     public ListBuffer<JmlSpecificationCase> deNestHelper(ListBuffer<JmlMethodClause> prefix, List<JmlMethodClause> clauses, JmlSpecificationCase parent, JmlMethodDecl decl, MethodSymbol msym, JCModifiers mods) {
         ListBuffer<JmlSpecificationCase> newlist = new ListBuffer<JmlSpecificationCase>();
         ListBuffer<JmlMethodClause> exlist = null;
+        ListBuffer<JmlMethodClause> recommends = new ListBuffer<>();
         JmlMethodClauseSignalsOnly signalsOnly = null;
         JmlMethodClauseExpr excRequires = null;
         JmlMethodClauseSignals signalsClause = null;
@@ -2821,9 +2831,12 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                     continue;
                 }
                 if (first) {
-                    exlist = copy(prefix);
+                    exlist = new ListBuffer<>();
+                    // Only preconditions carry over; not, for example, the 'signals false' implied by normal_behavior
+                    for (var cl: prefix) if (cl.clauseKind == requiresClauseKind || cl.clauseKind == oldClause) exlist.add(cl);
                 }
                 RecommendsClause.Node rc = (RecommendsClause.Node)m;
+                recommends.add(rc);
                 JmlMethodClauseExpr substRequires = jmlMaker.at(m.pos).JmlMethodClauseExpr(requiresID,requiresClauseKind,rc.expression);
                 prefix.append(substRequires);
                 JmlMethodClauseExpr nn = jmlMaker.at(m.pos).JmlMethodClauseExpr(requiresID,requiresClauseKind,
@@ -2876,8 +2889,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
            }
 
             if (exlist != null) {
-                JmlSpecificationCase scase = jmlMaker.JmlSpecificationCase(mods,false,behaviorClause,null,exlist.toList(),null);
-                newlist.append(scase);
+                newlist.append(recommendsCase(parent, exlist.toList(), recommends.toList()));
                 exlist = null;
                 signalsOnly = null;
                 signalsClause = null;
@@ -2893,7 +2905,9 @@ public class JmlAttr extends Attr implements IJmlVisitor {
                         utils.warning(WarningCategory.STRICT_JML, Utils.NULL_SOURCE, restt.head,"jml.not.strict","clauses following a clause group");
                     }                    
                 }
-                return deNest(prefix,((JmlMethodClauseGroup)m).cases, restt, parent, decl, msym, mods);
+                // newlist may already have the exceptional cases of preceding recommends and requires-else clauses
+                newlist.appendList(deNest(prefix,((JmlMethodClauseGroup)m).cases, restt, parent, decl, msym, mods));
+                return newlist;
             }
             if (t == ensuresClauseKind) {
                 if (parent.token == exceptionalBehaviorClause || parent.token == exceptionalExampleClause) {
@@ -2976,9 +2990,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             prefix.append(m);
         }
         if (exlist != null) {
-            JmlSpecificationCase scase = jmlMaker.JmlSpecificationCase(decl.mods,false,behaviorClause,null,exlist.toList(),null);
-            scase.callee_only = true;
-            newlist.append(scase);
+            newlist.append(recommendsCase(parent, exlist.toList(), recommends.toList()));
             exlist = null;
             signalsOnly = null;
         	//System.out.println("EXLIST NOT NULL " + scase);

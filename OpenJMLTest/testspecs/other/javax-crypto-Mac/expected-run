@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/javax-crypto-Mac/TestMac.java:38: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-Mac/TestMac.java:48: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-Mac/TestMac.java:60: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-Mac/TestMac.java:73: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/javax-crypto-Mac/TestMac.java:88: verify: JML assertion is false
+        //@ check !threw;
+            ^
+DONE
+
+ERR:

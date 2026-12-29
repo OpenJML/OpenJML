@@ -1214,9 +1214,63 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Frames, nested views, iterators of views and unrelated collections, with library views and user classes (#1352)
+    @Test
+    public void gitbug1352_links() {
+        helpEscSimple();
+    }
+
     // Library specs of Arrays.sort, binarySearch, fill and copyOfRange agree with Java (#1350)
     @Test
     public void gitbug1350() {
+        helpEscSimple();
+    }
+
+    // Library specs' preconditions allow calls that are legal in Java (#1360)
+    @Test
+    public void gitbug1360() {
+        helpEscSimple();
+    }
+
+    // The spec of Math.cbrt covers all values (#1360). z3 takes minutes.
+    @Test
+    public void gitbug1360_cbrt() {
+        helpEscSimple("--prover=cvc5-1.3.2");
+    }
+
+    // The sign of Math.copySign's result for a NaN sign argument is unspecified (#1360)
+    @Test
+    public void gitbug1360_copySign() {
+        helpEscSimple();
+    }
+
+    // The same, in the --fpreal model (#1360)
+    @Test
+    public void gitbug1360_copySignReal() {
+        helpEscFile("test/gitbug1360_copySign", "test/gitbug1360_copySignReal", "--code-math=safe", "--fpreal");
+    }
+
+    // allow, forbid, ignore, catch and signals_only at calls that violate recommends clauses (#1431)
+    @Test
+    public void gitbug1431() {
+        helpEscSimple();
+    }
+
+    // More than one of allow, forbid, ignore on a line: the most specific exception applies (#1431)
+    @Test
+    public void gitbug1431_lines() {
+        helpEscSimple();
+    }
+
+    // The frame of a call after an exception that a recommends clause describes
+    @Test
+    public void gitbug1431_frame() {
+        helpEscSimple();
+    }
+
+    // Library specs of String.concat, split, valueOf(char[],int,int) and getBytes agree with Java (#1357)
+    @Test
+    public void gitbug1357() {
         helpEscSimple();
     }
 
@@ -1247,6 +1301,12 @@ public class escfiles3 extends EscBaseFiles {
     // Library methods whose specs omitted the exceptions they throw (#1358)
     @Test
     public void gitbug1358() {
+        helpEscSimple();
+    }
+
+    // Library specs, mostly of security classes, that omitted exceptions or null results, or were contradictory (#1433)
+    @Test
+    public void gitbug1433() {
         helpEscSimple();
     }
 }

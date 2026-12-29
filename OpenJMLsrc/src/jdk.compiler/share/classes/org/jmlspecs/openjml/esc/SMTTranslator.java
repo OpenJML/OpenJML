@@ -266,6 +266,12 @@ public class SMTTranslator extends JmlTreeScanner {
     boolean[] fpBitsDeclared = new boolean[2];
     /** The number of occurrences of the bit-pattern functions in this script (see fpBits) */
     int fpBitsCount = 0;
+
+    /** Whether nanSign's function has been declared */
+    boolean nanSignDeclared = false;
+
+    /** The number of uses of nanSign's function */
+    int nanSignCount = 0;
     boolean cmodqDeclared = false;
 
     /** Whether the rounding functions to Float32 (index 0) and Float64 (index 1) are declared in this script (see realToFP) */
@@ -988,6 +994,8 @@ public class SMTTranslator extends JmlTreeScanner {
         lockOrderDeclared = lockMaxDeclared = false;
         fpBitsDeclared[0] = fpBitsDeclared[1] = false;
         fpBitsCount = 0;
+        nanSignDeclared = false;
+        nanSignCount = 0;
         fpRoundDeclared[0] = fpRoundDeclared[1] = false;
         groundFPs.clear();
         groundDivMods.clear();
@@ -2635,11 +2643,28 @@ public class SMTTranslator extends JmlTreeScanner {
 
         } else if (m == null) {
             if (tree instanceof JmlBBFieldAssignment) {
+                if (tree.args.size() > 6) {
+                    // A havoc of the field for more than two objects: any other object keeps its value.
+                    // Nested stores of the new values say the same, but with three or more z3 often times out
+                    // (gitbug1352_links); with two, it is the quantified form that does (java-io-PrintWriter) (#1352)
+                    IExpr newField = convertExpr(tree.args.get(0));
+                    IExpr oldField = convertExpr(tree.args.get(1));
+                    IExpr.ISymbol o = F.symbol("o");
+                    List<IExpr> cases = new LinkedList<>();
+                    for (int k = 2; k < tree.args.size(); k += 2) cases.add(F.fcn(eqSym, o, convertExpr(tree.args.get(k))));
+                    cases.add(F.fcn(eqSym, F.fcn(selectSym, newField, o), F.fcn(selectSym, oldField, o)));
+                    result = F.forall(List.of(F.declaration(o, refSort)), F.fcn(orSym, cases));
+                    return;
+                }
                 IExpr.IFcnExpr right = F.fcn(F.symbol("store"),
                         convertExpr(tree.args.get(1)),
                         convertExpr(tree.args.get(2)),
                         mixed ? convertExprAs(tree.args.get(3), classifier.isBV(tree.args.get(0))) : convertExpr(tree.args.get(3))
                         );
+                if (tree.args.size() == 6) { // a havoc for two objects
+                    right = F.fcn(F.symbol("store"), right, convertExpr(tree.args.get(4)),
+                            mixed ? convertExprAs(tree.args.get(5), classifier.isBV(tree.args.get(0))) : convertExpr(tree.args.get(5)));
+                }
                 result = F.fcn(eqSym, convertExpr(tree.args.get(0)),right);
                 return;
             } else if (tree instanceof JmlBBArray2DHavoc havoc) {
@@ -3511,7 +3536,9 @@ public class SMTTranslator extends JmlTreeScanner {
             if (tree instanceof JmlBBFieldAssignment) {
                 // newfield == store(oldfield, o, value)
                 union(key(tree.args.get(0)), key(tree.args.get(1)));
-                if (isJavaIntegral(tree.args.get(3).type)) union(key(tree.args.get(0)), args.get(3));
+                for (int k = 3; k < tree.args.size(); k += 2) {
+                    if (isJavaIntegral(tree.args.get(k).type)) union(key(tree.args.get(0)), args.get(k));
+                }
             } else if (tree instanceof JmlBBArrayAssignment && tree.args.size() == 5) {
                 // newarrs == store(oldarrs, a, store(oldarrs[a], index, value))
                 union(key(tree.args.get(0)), key(tree.args.get(1)));
@@ -4159,7 +4186,7 @@ public class SMTTranslator extends JmlTreeScanner {
         String owner = msym.owner.getQualifiedName().toString();
         if (owner.equals("java.lang.Math") || owner.equals("java.lang.StrictMath")) {
             for (var p: ms.params()) if (!isFloating(p.type.getTag())) return null;
-            return fpMath(msym.name.toString(), args);
+            return fpMath(msym.name.toString(), args, owner.equals("java.lang.StrictMath"));
         }
         if (!owner.equals("java.lang.Double") && !owner.equals("java.lang.Float")) return null;
         if (args.size() == 1) {
@@ -4185,7 +4212,7 @@ public class SMTTranslator extends JmlTreeScanner {
             switch (msym.name.toString()) {
                 case "identical": return F.fcn(eqSym, a, b);
                 case "sum": return F.fcn(F.symbol("fp.add"), F.symbol("RNE"), a, b);
-                case "min": case "max": return fpMath(msym.name.toString(), args);
+                case "min": case "max": return fpMath(msym.name.toString(), args, false);
                 case "compare": {
                     // Java's total order: -0.0 below +0.0, NaN equal to itself and above everything else
                     IExpr lt = integralConstant(TypeTag.INT, -1), eq = integralConstant(TypeTag.INT, 0), gt = integralConstant(TypeTag.INT, 1);
@@ -4303,8 +4330,9 @@ public class SMTTranslator extends JmlTreeScanner {
     }
 
     /** The translation of the java.lang.Math method 'name' on float or double arguments, for those methods whose
-     * Java definition is an IEEE operation (correctly rounded, so the same as the theory's); or null */
-    protected /*@ nullable */ IExpr fpMath(String name, List<IExpr> args) {
+     * Java definition is an IEEE operation (correctly rounded, so the same as the theory's); or null. 'strict' says
+     * that the method is StrictMath's, which matters only for copySign. */
+    protected /*@ nullable */ IExpr fpMath(String name, List<IExpr> args, boolean strict) {
         IExpr a = args.get(0);
         switch (args.size()) {
             case 1:
@@ -4319,8 +4347,10 @@ public class SMTTranslator extends JmlTreeScanner {
             case 2: {
                 IExpr b = args.get(1);
                 switch (name) {
-                    case "copySign": // a NaN sign argument counts as positive, as in StrictMath
-                        return F.fcn(iteSym, F.fcn(F.symbol("fp.isNegative"), b),
+                    case "copySign": // fp.isNegative is false for NaN
+                        IExpr neg = F.fcn(F.symbol("fp.isNegative"), b);
+                        if (!strict) neg = F.fcn(iteSym, F.fcn(F.symbol("fp.isNaN"), b), nanSign(), neg);
+                        return F.fcn(iteSym, neg,
                                 F.fcn(F.symbol("fp.neg"), F.fcn(F.symbol("fp.abs"), a)), F.fcn(F.symbol("fp.abs"), a));
                     case "min": case "max": {
                         // NaN if either is NaN; -0.0 is less than +0.0 (the theory leaves fp.min/fp.max of zeros of
@@ -4341,6 +4371,18 @@ public class SMTTranslator extends JmlTreeScanner {
             default:
                 return null;
         }
+    }
+
+    /** Whether Math.copySign takes a NaN sign argument as negative: Java leaves that open, except that
+     * StrictMath.copySign takes every NaN as positive (#1360). The solver's one NaN stands for many in Java, so each
+     * occurrence of copySign has its own unspecified value, as in fpBits. (Two calls with equal magnitudes and NaN
+     * signs still have equal results, because each is also equated to copySign's logical function.) */
+    protected IExpr nanSign() {
+        if (!nanSignDeclared) {
+            nanSignDeclared = true;
+            startCommands.add(command(smt, "(declare-fun |#nanSign#| (Int) Bool)"));
+        }
+        return F.fcn(F.symbol("|#nanSign#|"), F.numeral(nanSignCount++));
     }
 
     /** The value x narrowed to the integral type 'to', as Java's narrowing conversion does: x modulo 2^n,

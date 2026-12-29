@@ -1,0 +1,105 @@
+Proving methods in TestCipher
+Starting proof of TestCipher.instance() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipher.instance() with prover !!!! - no warnings
+Starting proof of TestCipher.wrong_getInstance() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher/TestCipher.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstance
+        //@ check !threw;
+            ^
+Completed proof of TestCipher.wrong_getInstance() with prover !!!! - with warnings
+Starting proof of TestCipher.wrong_getInstanceProviderName() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher/TestCipher.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceProviderName
+        //@ check !threw;
+            ^
+Completed proof of TestCipher.wrong_getInstanceProviderName() with prover !!!! - with warnings
+Starting proof of TestCipher.wrong_getInstanceProvider() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher/TestCipher.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_getInstanceProvider
+        //@ check !threw;
+            ^
+Completed proof of TestCipher.wrong_getInstanceProvider() with prover !!!! - with warnings
+Starting proof of TestCipher.uninitialized() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipher.uninitialized() with prover !!!! - no warnings
+Starting proof of TestCipher.uninitializedRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipher.uninitializedRange() with prover !!!! - no warnings
+Starting proof of TestCipher.uninitializedDoFinal() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipher.uninitializedDoFinal() with prover !!!! - no warnings
+Starting proof of TestCipher.uninitializedAAD() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipher.uninitializedAAD() with prover !!!! - no warnings
+Starting proof of TestCipher.badMode() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipher.badMode() with prover !!!! - no warnings
+Starting proof of TestCipher.updateEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipher.updateEmpty() with prover !!!! - no warnings
+Starting proof of TestCipher.updateOutput() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipher.updateOutput() with prover !!!! - no warnings
+Starting proof of TestCipher.doFinalFresh() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCipher.doFinalFresh() with prover !!!! - no warnings
+Starting proof of TestCipher.wrong_badMode() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher/TestCipher.java:184: verify: The prover cannot establish an assertion (Assert) in method wrong_badMode
+        //@ check !threw;
+            ^
+Completed proof of TestCipher.wrong_badMode() with prover !!!! - with warnings
+Starting proof of TestCipher.wrong_initParameters() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher/TestCipher.java:199: verify: The prover cannot establish an assertion (Assert) in method wrong_initParameters
+        //@ check !threw;
+            ^
+Completed proof of TestCipher.wrong_initParameters() with prover !!!! - with warnings
+Starting proof of TestCipher.wrong_updateEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher/TestCipher.java:209: verify: The prover cannot establish an assertion (Assert) in method wrong_updateEmpty
+        //@ check r != null;
+            ^
+Completed proof of TestCipher.wrong_updateEmpty() with prover !!!! - with warnings
+Starting proof of TestCipher.wrong_updateRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher/TestCipher.java:224: verify: The prover cannot establish an assertion (Assert) in method wrong_updateRange
+        //@ check !threw;
+            ^
+Completed proof of TestCipher.wrong_updateRange() with prover !!!! - with warnings
+Starting proof of TestCipher.wrong_updateRangeOutput() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher/TestCipher.java:240: verify: The prover cannot establish an assertion (Assert) in method wrong_updateRangeOutput
+        //@ check !threw;
+            ^
+Completed proof of TestCipher.wrong_updateRangeOutput() with prover !!!! - with warnings
+Starting proof of TestCipher.wrong_updateShortOutput() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher/TestCipher.java:256: verify: The prover cannot establish an assertion (Assert) in method wrong_updateShortOutput
+        //@ check !threw;
+            ^
+Completed proof of TestCipher.wrong_updateShortOutput() with prover !!!! - with warnings
+Starting proof of TestCipher.wrong_updateWrapMode() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher/TestCipher.java:271: verify: The prover cannot establish an assertion (Assert) in method wrong_updateWrapMode
+        //@ check !threw;
+            ^
+Completed proof of TestCipher.wrong_updateWrapMode() with prover !!!! - with warnings
+Starting proof of TestCipher.wrong_doFinal() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher/TestCipher.java:286: verify: The prover cannot establish an assertion (Assert) in method wrong_doFinal
+        //@ check !threw;
+            ^
+Completed proof of TestCipher.wrong_doFinal() with prover !!!! - with warnings
+Starting proof of TestCipher.wrong_doFinalLength() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher/TestCipher.java:296: verify: The prover cannot establish an assertion (Assert) in method wrong_doFinalLength
+        //@ check r.length == b.length;
+            ^
+Completed proof of TestCipher.wrong_doFinalLength() with prover !!!! - with warnings
+Starting proof of TestCipher.wrong_doFinalOutput() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher/TestCipher.java:312: verify: The prover cannot establish an assertion (Assert) in method wrong_doFinalOutput
+        //@ check !threw;
+            ^
+Completed proof of TestCipher.wrong_doFinalOutput() with prover !!!! - with warnings
+Starting proof of TestCipher.wrong_updateAAD() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher/TestCipher.java:327: verify: The prover cannot establish an assertion (Assert) in method wrong_updateAAD
+        //@ check !threw;
+            ^
+Completed proof of TestCipher.wrong_updateAAD() with prover !!!! - with warnings
+Starting proof of TestCipher.wrong_updateAADRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/javax-crypto-Cipher/TestCipher.java:342: verify: The prover cannot establish an assertion (Assert) in method wrong_updateAADRange
+        //@ check !threw;
+            ^
+Completed proof of TestCipher.wrong_updateAADRange() with prover !!!! - with warnings
+Completed proving methods in TestCipher
+15 verification failures

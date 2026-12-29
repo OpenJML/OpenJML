@@ -1,0 +1,41 @@
+OUT:
+=== not reported
+CALL allow
+  NullPointerException
+CALL allowSuperclass
+  NullPointerException
+CALL ignore
+  NullPointerException
+CALL caught
+  caught
+  returned
+CALL declared
+  NullPointerException
+=== reported
+CALL wrong_plain
+test/gitbug1431_rac/Test.java:29: verify: JML precondition is false
+    static void wrong_plain() { two(null, 1); }
+                                   ^
+test/gitbug1431_rac/Test.java:8: verify: Associated declaration: test/gitbug1431_rac/Test.java:29:
+    public static int two(Object o, int i) {
+                      ^
+  NullPointerException
+CALL wrong_forbid
+test/gitbug1431_rac/Test.java:32: verify: JML precondition is false
+            two(null, 1); //@ forbid NullPointerException;
+               ^
+test/gitbug1431_rac/Test.java:8: verify: Associated declaration: test/gitbug1431_rac/Test.java:32:
+    public static int two(Object o, int i) {
+                      ^
+  caught
+  returned
+CALL wrong_caughtOther
+test/gitbug1431_rac/Test.java:36: verify: JML precondition is false
+        try { two(o(), -1); } catch (NullPointerException e) { }
+                 ^
+test/gitbug1431_rac/Test.java:8: verify: Associated declaration: test/gitbug1431_rac/Test.java:36:
+    public static int two(Object o, int i) {
+                      ^
+  IllegalArgumentException
+
+ERR:

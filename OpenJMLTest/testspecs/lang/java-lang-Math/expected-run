@@ -1,51 +1,57 @@
 OUT:
-testspecs/lang/java-lang-Math/TestMath.java:93: verify: JML assertion is false
+testspecs/lang/java-lang-Math/TestMath.java:99: verify: JML assertion is false
         //@ check !(Math.addExact(2, 3) == 5);
             ^
-testspecs/lang/java-lang-Math/TestMath.java:97: verify: JML assertion is false
+testspecs/lang/java-lang-Math/TestMath.java:103: verify: JML assertion is false
         //@ check !(Math.subtractExact(2L, 3L) == -1);
             ^
-testspecs/lang/java-lang-Math/TestMath.java:101: verify: JML assertion is false
+testspecs/lang/java-lang-Math/TestMath.java:107: verify: JML assertion is false
         //@ check !(Math.multiplyExact(-4L, 5) == -20);
             ^
-testspecs/lang/java-lang-Math/TestMath.java:105: verify: JML assertion is false
+testspecs/lang/java-lang-Math/TestMath.java:111: verify: JML assertion is false
         //@ check !(Math.multiplyExact(6, 7) == 42);
             ^
-testspecs/lang/java-lang-Math/TestMath.java:109: verify: JML assertion is false
+testspecs/lang/java-lang-Math/TestMath.java:115: verify: JML assertion is false
         //@ check !(Math.incrementExact(Integer.MAX_VALUE - 1) == Integer.MAX_VALUE);
             ^
-testspecs/lang/java-lang-Math/TestMath.java:113: verify: JML assertion is false
+testspecs/lang/java-lang-Math/TestMath.java:119: verify: JML assertion is false
         //@ check !(Math.negateExact(-5L) == 5);
             ^
-testspecs/lang/java-lang-Math/TestMath.java:117: verify: JML assertion is false
+testspecs/lang/java-lang-Math/TestMath.java:123: verify: JML assertion is false
         //@ check !(Math.toIntExact(-7L) == -7);
             ^
-testspecs/lang/java-lang-Math/TestMath.java:121: verify: JML assertion is false
+testspecs/lang/java-lang-Math/TestMath.java:127: verify: JML assertion is false
         //@ check !(Math.floorDiv(7, 2) == 3);
             ^
-testspecs/lang/java-lang-Math/TestMath.java:125: verify: JML assertion is false
+testspecs/lang/java-lang-Math/TestMath.java:131: verify: JML assertion is false
         //@ check !(Math.floorMod(7, 2) == 1);
             ^
-testspecs/lang/java-lang-Math/TestMath.java:129: verify: JML assertion is false
+testspecs/lang/java-lang-Math/TestMath.java:135: verify: JML assertion is false
         //@ check !(Math.floorDiv(Long.MIN_VALUE, -1L) == Long.MIN_VALUE);
             ^
-testspecs/lang/java-lang-Math/TestMath.java:133: verify: JML assertion is false
+testspecs/lang/java-lang-Math/TestMath.java:139: verify: JML assertion is false
         //@ check !(Math.floorMod(10L, 5L) == 0);
             ^
-testspecs/lang/java-lang-Math/TestMath.java:137: verify: JML assertion is false
+testspecs/lang/java-lang-Math/TestMath.java:143: verify: JML assertion is false
         //@ check !(Math.floorDiv(-7, 2) == -4);
             ^
-testspecs/lang/java-lang-Math/TestMath.java:141: verify: JML assertion is false
+testspecs/lang/java-lang-Math/TestMath.java:147: verify: JML assertion is false
         //@ check !(Math.floorMod(-7, 2) == 1);
             ^
-testspecs/lang/java-lang-Math/TestMath.java:145: verify: JML assertion is false
+testspecs/lang/java-lang-Math/TestMath.java:151: verify: JML assertion is false
         //@ check !(Math.floorDiv(7L, -2) == -4);
             ^
-testspecs/lang/java-lang-Math/TestMath.java:149: verify: JML assertion is false
+testspecs/lang/java-lang-Math/TestMath.java:155: verify: JML assertion is false
         //@ check !(Math.floorMod(7L, -2) == -1);
             ^
-testspecs/lang/java-lang-Math/TestMath.java:153: verify: JML assertion is false
+testspecs/lang/java-lang-Math/TestMath.java:159: verify: JML assertion is false
         //@ check !(Math.floorMod(-1_500_000_000L, 1_000_000_000L) == 500_000_000L);
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:177: verify: JML assertion is false
+        //@ check d == 3.0;
+            ^
+testspecs/lang/java-lang-Math/TestMath.java:182: verify: JML assertion is false
+        //@ check !Double.isNaN(d);
             ^
 DONE
 

@@ -1,0 +1,13 @@
+OUT:
+testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:32: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:42: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-security-AlgorithmParameters/TestAlgorithmParameters.java:54: verify: JML assertion is false
+        //@ check !threw;
+            ^
+DONE
+
+ERR:
