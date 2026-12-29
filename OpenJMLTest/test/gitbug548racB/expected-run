@@ -1,4 +1,7 @@
 OUT:
-Skipping a specification clause: No model method implementation found for get (test/gitbug548racB/Test.java:7:)
+test/gitbug548racB/Test.java:7: verify: JML expression is undefined because its evaluation threw an exception
+        //@ assert t.get(1) == 1;
+            ^
+    org.jmlspecs.runtime.Utils$NoModelMethodImplementationException: No model method implementation found for get
 
 ERR:

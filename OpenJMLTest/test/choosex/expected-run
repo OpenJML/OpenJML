@@ -1,6 +1,6 @@
 OUT:
 test/choosex/Demo.java:24: verify: JML there is no value satisfying the \choosex predicate
-  //@ ghost boolean b2 = \choosex int k; 0 < k < 0; k == 0; // not well-defined
+  /*@ ghost boolean b2 = \choosex int k; 0 < k < 0; k == 0; // not well-defined
                          ^
 END
 

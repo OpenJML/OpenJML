@@ -18,7 +18,7 @@ test/choosex/Demo.java:19: verify: The prover cannot establish an assertion (Ass
 Completed proof of Demo.m() with prover !!!! - with warnings
 Starting proof of Demo.mm() with prover !!!!
 test/choosex/Demo.java:24: verify: The prover cannot establish an assertion (ChoosexNotDefined) in method mm
-  //@ ghost boolean b2 = \choosex int k; 0 < k < 0; k == 0; // not well-defined
+  /*@ ghost boolean b2 = \choosex int k; 0 < k < 0; k == 0; // not well-defined
                          ^
 Completed proof of Demo.mm() with prover !!!! - with warnings
 Completed proving methods in Demo

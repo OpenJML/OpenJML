@@ -11,5 +11,5 @@ Exception in thread "main" org.jmlspecs.runtime.JmlAssertionError: test/rac1/Bug
         //@ set  t = (\lbl TY3 \elemtype(\typeof(k)));
                                         ^
 	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
-	at java.base/org.jmlspecs.runtime.Utils.evaluationError(Utils.java:268)
+	at java.base/org.jmlspecs.runtime.Utils.evaluationError(Utils.java:269)
 	at Bug1.main(Bug1.java:14)

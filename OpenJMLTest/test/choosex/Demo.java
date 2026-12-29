@@ -3,7 +3,7 @@ public class Demo {
 @org.jmlspecs.annotation.Options("--z3=mbqi") public static void main(String... args) {
   //@ ghost boolean b = \choosex int k; 0 < k < 10; k == 0;
   //@ assert !b; // OK
-  m0(); m(); try { mm(); } catch (Error e) {}
+  m0(); m(); mm();
   //@ print "END";
 }
 
@@ -20,8 +20,9 @@ public static void m() {
 }
 
 //@ pure
-public static void mm() {
-  //@ ghost boolean b2 = \choosex int k; 0 < k < 0; k == 0; // not well-defined
+public static void mm() { try {
+  /*@ ghost boolean b2 = \choosex int k; 0 < k < 0; k == 0; // not well-defined
+  */ } catch (Error e) {}
 }
 
 }
