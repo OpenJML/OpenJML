@@ -1,0 +1,3 @@
+--method=.*KeyAgreement\.getAlgorithm\(.*
+--no-show-skipped
+--timeout=120

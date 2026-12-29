@@ -1,0 +1,3 @@
+--method=.*KeyFactory\.(KeyFactory\(java\.security|getAlgorithm|getProvider).*
+--no-show-skipped
+--timeout=120

@@ -1,0 +1,11 @@
+Proving methods in java.security.KeyFactory
+Starting proof of java.security.KeyFactory.KeyFactory(java.security.KeyFactorySpi,java.security.Provider,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.KeyFactory.KeyFactory(java.security.KeyFactorySpi,java.security.Provider,String) with prover !!!! - no warnings
+Starting proof of java.security.KeyFactory.getProvider() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.security.KeyFactory.getProvider() with prover !!!! - no warnings
+Starting proof of java.security.KeyFactory.getAlgorithm() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.security.KeyFactory.getAlgorithm() with prover !!!! - no warnings
+Completed proving methods in java.security.KeyFactory

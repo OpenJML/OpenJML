@@ -1309,4 +1309,16 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1433() {
         helpEscSimple();
     }
+
+    // A loop without a loop frame that calls a library method without specs (#1438)
+    @Test
+    public void gitbug1438() {
+        helpEscSimple();
+    }
+
+    // Two calls of library methods with default specs (assignable \everything) each give fields new values
+    @Test
+    public void defaultSpecsHavoc() {
+        helpEscSimple();
+    }
 }

@@ -1,0 +1,21 @@
+Proving methods in TestAlgorithmParameterGeneratorSpi
+Proving methods in TestAlgorithmParameterGeneratorSpi.Impl
+Starting proof of TestAlgorithmParameterGeneratorSpi.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParameterGeneratorSpi.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameterGeneratorSpi.Impl.engineInit(int,java.security.SecureRandom) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParameterGeneratorSpi.Impl.engineInit(int,java.security.SecureRandom) with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameterGeneratorSpi.Impl.engineInit(java.security.spec.AlgorithmParameterSpec,java.security.SecureRandom) with prover !!!!
+Completed proof of TestAlgorithmParameterGeneratorSpi.Impl.engineInit(java.security.spec.AlgorithmParameterSpec,java.security.SecureRandom) with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameterGeneratorSpi.Impl.generate(java.security.SecureRandom) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAlgorithmParameterGeneratorSpi.Impl.generate(java.security.SecureRandom) with prover !!!! - no warnings
+Starting proof of TestAlgorithmParameterGeneratorSpi.Impl.wrong_initSpec(java.security.spec.AlgorithmParameterSpec,java.security.SecureRandom) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-security-AlgorithmParameterGeneratorSpi/TestAlgorithmParameterGeneratorSpi.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_initSpec
+            //@ check !threw;
+                ^
+Completed proof of TestAlgorithmParameterGeneratorSpi.Impl.wrong_initSpec(java.security.spec.AlgorithmParameterSpec,java.security.SecureRandom) with prover !!!! - with warnings
+Completed proving methods in TestAlgorithmParameterGeneratorSpi.Impl
+Completed proving methods in TestAlgorithmParameterGeneratorSpi
+1 verification failure
