@@ -10493,8 +10493,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (!bl.stats.isEmpty()) {
 				if (item.linked) prex = treeutils.makeAndSimp(item.pos, treeutils.makeNotNull(item.pos, convertJML(item.receiver, calleeEnv)), prex);
 				JCStatement st = treeutils.isTrueLit(prex) ? bl : M.at(cs.getPreferredPosition() + 1).If(prex, bl, null);
-				if (rac)
-					st = racClause(that, st, cs, cs.sourcefile); // FIXME - this needs to be checked
 				addStat(st);
 				anyHavocs = true;
 			}
