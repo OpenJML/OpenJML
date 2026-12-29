@@ -1483,7 +1483,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					addStat(comment(methodDecl,
 							"Record component field assignments (implicit)", null));
 					var fa = treeutils.makeSelect(pmethodDecl.pos, currentEnv.currentReceiver, (Name)null);
-					havocHelper(pmethodDecl, List.<JCExpression>of(fa), false);
+					// The component fields are final, so this.* does not include them (#1444)
+					var assigned = new ListBuffer<JCExpression>().append(fa);
+					for (Symbol sym : classDecl.sym.getEnclosedElements()) {
+						if (sym.kind == Kinds.Kind.VAR && (sym.flags() & Flags.RECORD) != 0) {
+							assigned.add(treeutils.makeSelect(pmethodDecl.pos, currentEnv.currentReceiver, sym));
+						}
+					}
+					havocHelper(pmethodDecl, assigned.toList(), false);
 					for (Symbol sym : classDecl.sym.getEnclosedElements()) {
 						if (sym.kind == Kinds.Kind.VAR
 								&& (sym.flags() & Flags.RECORD) != 0) {

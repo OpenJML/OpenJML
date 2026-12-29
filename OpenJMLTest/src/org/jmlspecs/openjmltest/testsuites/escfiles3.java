@@ -1118,6 +1118,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Final fields in the frames of loops, havoc statements and blocks in constructors
+    @Test
+    public void gitbug1444_ctor() {
+        helpEscSimple();
+    }
+
     // Containment of o.* in a frame, for calls, loops and havoc statements
     @Test
     public void gitbug1444_wild() {
