@@ -1250,6 +1250,24 @@ public class escfiles3 extends EscBaseFiles {
         helpEscFile("test/gitbug1360_copySign", "test/gitbug1360_copySignReal", "--code-math=safe", "--fpreal");
     }
 
+    // allow, forbid, ignore, catch and signals_only at calls that violate recommends clauses (#1431)
+    @Test
+    public void gitbug1431() {
+        helpEscSimple();
+    }
+
+    // More than one of allow, forbid, ignore on a line: the most specific exception applies (#1431)
+    @Test
+    public void gitbug1431_lines() {
+        helpEscSimple();
+    }
+
+    // The frame of a call after an exception that a recommends clause describes
+    @Test
+    public void gitbug1431_frame() {
+        helpEscSimple();
+    }
+
     // Library specs of String.concat, split, valueOf(char[],int,int) and getBytes agree with Java (#1357)
     @Test
     public void gitbug1357() {

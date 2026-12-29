@@ -3273,6 +3273,8 @@ public class JmlTree {
         public IJmlClauseKind also;
         public boolean code;
         public boolean callee_only;
+        /** For the exceptional case generated from recommends clauses: those clauses; otherwise null (#1431) */
+        public /*@ nullable */ List<JmlMethodClause> recommends = null;
         public List<JmlMethodClause> clauses; // A behavior spec case has clauses but no block of statements
         public JCBlock block;  // A model program has a block (of statements) but no clauses
         public JavaFileObject sourcefile;
