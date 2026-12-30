@@ -67,6 +67,24 @@ Completed proof of java.lang.StrictMath.multiplyExact(long,int) with prover !!!!
 Starting proof of java.lang.StrictMath.multiplyExact(long,long) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.StrictMath.multiplyExact(long,long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.divideExact(int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.divideExact(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.divideExact(long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.divideExact(long,long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.floorDivExact(int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.floorDivExact(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.floorDivExact(long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.floorDivExact(long,long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.ceilDivExact(int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.ceilDivExact(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.ceilDivExact(long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.ceilDivExact(long,long) with prover !!!! - no warnings
 Starting proof of java.lang.StrictMath.incrementExact(int) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.StrictMath.incrementExact(int) with prover !!!! - no warnings
@@ -88,6 +106,15 @@ Completed proof of java.lang.StrictMath.negateExact(long) with prover !!!! - no 
 Starting proof of java.lang.StrictMath.toIntExact(long) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.StrictMath.toIntExact(long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.multiplyFull(int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.multiplyFull(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.multiplyHigh(long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.multiplyHigh(long,long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.unsignedMultiplyHigh(long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.unsignedMultiplyHigh(long,long) with prover !!!! - no warnings
 Starting proof of java.lang.StrictMath.floorDiv(int,int) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.StrictMath.floorDiv(int,int) with prover !!!! - no warnings
@@ -106,12 +133,36 @@ Completed proof of java.lang.StrictMath.floorMod(long,int) with prover !!!! - no
 Starting proof of java.lang.StrictMath.floorMod(long,long) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.StrictMath.floorMod(long,long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.ceilDiv(int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.ceilDiv(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.ceilDiv(long,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.ceilDiv(long,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.ceilDiv(long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.ceilDiv(long,long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.ceilMod(int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.ceilMod(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.ceilMod(long,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.ceilMod(long,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.ceilMod(long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.ceilMod(long,long) with prover !!!! - no warnings
 Starting proof of java.lang.StrictMath.abs(int) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.StrictMath.abs(int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.absExact(int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.absExact(int) with prover !!!! - no warnings
 Starting proof of java.lang.StrictMath.abs(long) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.StrictMath.abs(long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.absExact(long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.absExact(long) with prover !!!! - no warnings
 Starting proof of java.lang.StrictMath.abs(float) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.StrictMath.abs(float) with prover !!!! - no warnings
@@ -142,6 +193,21 @@ Completed proof of java.lang.StrictMath.min(float,float) with prover !!!! - no w
 Starting proof of java.lang.StrictMath.min(double,double) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.StrictMath.min(double,double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.clamp(long,int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.clamp(long,int,int) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.clamp(long,long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.clamp(long,long,long) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.clamp(double,double,double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.clamp(double,double,double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.clamp(float,float,float) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.clamp(float,float,float) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.fma(float,float,float) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.fma(float,float,float) with prover !!!! - no warnings
 Starting proof of java.lang.StrictMath.ulp(double) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.StrictMath.ulp(double) with prover !!!! - no warnings
@@ -196,6 +262,12 @@ Completed proof of java.lang.StrictMath.nextUp(double) with prover !!!! - no war
 Starting proof of java.lang.StrictMath.nextUp(float) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.StrictMath.nextUp(float) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.nextDown(double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.nextDown(double) with prover !!!! - no warnings
+Starting proof of java.lang.StrictMath.nextDown(float) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.StrictMath.nextDown(float) with prover !!!! - no warnings
 Starting proof of java.lang.StrictMath.scalb(double,int) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.StrictMath.scalb(double,int) with prover !!!! - no warnings

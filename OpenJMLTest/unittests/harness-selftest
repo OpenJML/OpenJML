@@ -118,6 +118,17 @@ rm "$D/runs"
 got=$(cat "$D/runs")
 if [ "$got" != "log-suiteA suiteA all" ]; then fail "runpar: a sequential run used parts: $got"; fi
 
+## 6. The shares SHARD=1/n ... n/n of runpar together run every suite and part once, and the parts of a suite are
+##    in different shares; a wrong SHARD is an error
+D2="$T/shards"; mkdir "$D2"; cp "$R/runpar" "$D/run-summary" "$D/retry" "$D2/"
+for k in 1 2; do
+    ( cd "$D2"; unset COV COV_BY_TEST; SHARD=$k/2 PARTS="suiteA=2" JOBS=2 ./runpar suiteA suiteB suiteC > out$k 2>&1 )
+    if [ $(grep -c suiteA "$D2/runs") -ne $k ]; then fail "runpar: SHARD does not spread the parts of a suite"; fi
+done
+got=$(sort "$D2/runs" | tr '\n' ',')
+if [ "$got" != "log-suiteA-1of2 suiteA 1/2,log-suiteA-2of2 suiteA 2/2,log-suiteB suiteB all,log-suiteC suiteC all," ]; then fail "runpar: wrong shares: $got"; fi
+if ( cd "$D2"; SHARD=3/2 ./runpar suiteA > out3 2>&1 ); then fail "runpar: accepted SHARD=3/2"; fi
+
 rm -rf "$T"
 if [ $ERR -eq 0 ]; then echo "harness-selftest: OK"; fi
 exit $ERR

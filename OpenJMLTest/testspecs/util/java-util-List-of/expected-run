@@ -1,0 +1,29 @@
+OUT:
+testspecs/util/java-util-List-of/TestListOf.java:110: verify: JML assertion is false
+        //@ check a.size() == 1;
+            ^
+testspecs/util/java-util-List-of/TestListOf.java:115: verify: JML assertion is false
+        //@ check a.get(0) == 2;
+            ^
+testspecs/util/java-util-List-of/TestListOf.java:120: verify: JML assertion is false
+        //@ check a.get(1) == 1;
+            ^
+testspecs/util/java-util-List-of/TestListOf.java:125: verify: JML assertion is false
+        //@ check a.size() == 2;
+            ^
+testspecs/util/java-util-List-of/TestListOf.java:131: verify: JML assertion is false
+        //@ check a.get(0) == s[1];
+            ^
+testspecs/util/java-util-List-of/TestListOf.java:135: verify: JML precondition is false
+        List.of("a", s);
+               ^
+$SPECS/java/util/List.jml:*: verify: Associated declaration: testspecs/util/java-util-List-of/TestListOf.java:135:
+    public static <E> List<E> of(/*@ nullable */ E e1, /*@ nullable */ E e2);
+                              ^
+CAUGHT NullPointerException
+testspecs/util/java-util-List-of/TestListOf.java:142: verify: JML assertion is false
+        //@ check c.isEmpty();
+            ^
+DONE
+
+ERR:

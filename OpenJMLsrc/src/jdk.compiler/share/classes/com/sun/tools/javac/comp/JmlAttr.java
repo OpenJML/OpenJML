@@ -7889,15 +7889,6 @@ public class JmlAttr extends Attr implements IJmlVisitor {
 //            chk.checkType(tree.expr.pos(), elemtype, tree.var.sym.type);
 //            loopEnv.tree = tree; // before, we were not in loop!
 
-            boolean isArray = tree.expr.type.getTag() == TypeTag.ARRAY;
-            if (isArray) {
-                Type varType = tree.var.type;
-                Type elemType = ((Type.ArrayType)tree.expr.type).getComponentType();
-                if (isNonNullWithDefault(varType) && !isNonNullWithDefault(elemType)) {
-                    utils.warning(tree.var, "jml.message", tree.var.name + " is non_null but the type of " + tree.expr + " allows null array elements");
-                }
-            }
-        
         } finally {
             popLabelEnv(names.fromString(Strings.loopbodyLabelBuiltin));
             popLabelEnv(names.fromString(Strings.loopinitLabelBuiltin));
@@ -7905,10 +7896,6 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             loopStack.remove(0);
             foreachLoopStack.remove(0);
         }
-    }
-
-    public boolean isNonNullWithDefault(Type type) {
-        return specs.isNonNull(type, ((JCClassDecl)enclosingClassEnv.tree).sym);
     }
 
 

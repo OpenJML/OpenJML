@@ -1,0 +1,133 @@
+Proving methods in TestMathInteger
+Starting proof of TestMathInteger.ceilDiv() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.ceilDiv() with prover !!!! - no warnings
+Starting proof of TestMathInteger.ceilMod() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.ceilMod() with prover !!!! - no warnings
+Starting proof of TestMathInteger.exactQuotients() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.exactQuotients() with prover !!!! - no warnings
+Starting proof of TestMathInteger.absExact() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.absExact() with prover !!!! - no warnings
+Starting proof of TestMathInteger.clamp() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.clamp() with prover !!!! - no warnings
+Starting proof of TestMathInteger.products() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.products() with prover !!!! - no warnings
+Starting proof of TestMathInteger.ceilDivInt(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.ceilDivInt(int) with prover !!!! - no warnings
+Starting proof of TestMathInteger.ceilDivLong(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.ceilDivLong(long) with prover !!!! - no warnings
+Starting proof of TestMathInteger.ceilModInt(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.ceilModInt(int) with prover !!!! - no warnings
+Starting proof of TestMathInteger.ceilModLongInt(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.ceilModLongInt(long) with prover !!!! - no warnings
+Starting proof of TestMathInteger.ceilModLong(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.ceilModLong(long) with prover !!!! - no warnings
+Starting proof of TestMathInteger.divideExactInt(int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.divideExactInt(int,int) with prover !!!! - no warnings
+Starting proof of TestMathInteger.divideExactLong(long,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.divideExactLong(long,long) with prover !!!! - no warnings
+Starting proof of TestMathInteger.floorDivExactInt(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.floorDivExactInt(int) with prover !!!! - no warnings
+Starting proof of TestMathInteger.floorDivExactLong(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.floorDivExactLong(long) with prover !!!! - no warnings
+Starting proof of TestMathInteger.ceilDivExactInt(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.ceilDivExactInt(int) with prover !!!! - no warnings
+Starting proof of TestMathInteger.ceilDivExactLong(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.ceilDivExactLong(long) with prover !!!! - no warnings
+Starting proof of TestMathInteger.absExactInt(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.absExactInt(int) with prover !!!! - no warnings
+Starting proof of TestMathInteger.absExactLong(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.absExactLong(long) with prover !!!! - no warnings
+Starting proof of TestMathInteger.clampInt(long,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.clampInt(long,int,int) with prover !!!! - no warnings
+Starting proof of TestMathInteger.clampLong(long,long,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.clampLong(long,long,long) with prover !!!! - no warnings
+Starting proof of TestMathInteger.clampReversed(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.clampReversed(long) with prover !!!! - no warnings
+Starting proof of TestMathInteger.multiplyFull(int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.multiplyFull(int,int) with prover !!!! - no warnings
+Starting proof of TestMathInteger.multiplyHighSmall(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.multiplyHighSmall(long) with prover !!!! - no warnings
+Starting proof of TestMathInteger.zeroDivisors(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathInteger.zeroDivisors(int) with prover !!!! - no warnings
+Starting proof of TestMathInteger.wrong_ceilDiv(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-integer/TestMathInteger.java:273: verify: The prover cannot establish an assertion (Assert) in method wrong_ceilDiv
+        //@ check q == x / -4;
+            ^
+Completed proof of TestMathInteger.wrong_ceilDiv(int) with prover !!!! - with warnings
+Starting proof of TestMathInteger.wrong_ceilDivLimit() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-integer/TestMathInteger.java:277: verify: The prover cannot establish an assertion (Assert) in method wrong_ceilDivLimit
+        //@ check Math.ceilDiv(Integer.MIN_VALUE, -1) > 0;
+            ^
+Completed proof of TestMathInteger.wrong_ceilDivLimit() with prover !!!! - with warnings
+Starting proof of TestMathInteger.wrong_ceilMod(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-integer/TestMathInteger.java:282: verify: The prover cannot establish an assertion (Assert) in method wrong_ceilMod
+        //@ check r >= 0;
+            ^
+Completed proof of TestMathInteger.wrong_ceilMod(int) with prover !!!! - with warnings
+Starting proof of TestMathInteger.wrong_divideExact(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-integer/TestMathInteger.java:286: verify: The prover cannot establish an assertion (Assert) in method wrong_divideExact
+        //@ check Math.divideExact(x, 2) * 2 == x;
+            ^
+Completed proof of TestMathInteger.wrong_divideExact(int) with prover !!!! - with warnings
+Starting proof of TestMathInteger.wrong_floorDivExact(long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-integer/TestMathInteger.java:290: verify: The prover cannot establish an assertion (Assert) in method wrong_floorDivExact
+        //@ check Math.floorDivExact(x, 4L) == x / 4;
+            ^
+Completed proof of TestMathInteger.wrong_floorDivExact(long) with prover !!!! - with warnings
+Starting proof of TestMathInteger.wrong_ceilDivExact(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-integer/TestMathInteger.java:294: verify: The prover cannot establish an assertion (Assert) in method wrong_ceilDivExact
+        //@ check Math.ceilDivExact(x, 4) == x / 4;
+            ^
+Completed proof of TestMathInteger.wrong_ceilDivExact(int) with prover !!!! - with warnings
+Starting proof of TestMathInteger.wrong_absExact(long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-integer/TestMathInteger.java:299: verify: The prover cannot establish an assertion (Assert) in method wrong_absExact
+        //@ check Math.absExact(a) == -a;
+            ^
+Completed proof of TestMathInteger.wrong_absExact(long) with prover !!!! - with warnings
+Starting proof of TestMathInteger.wrong_clamp(long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-integer/TestMathInteger.java:303: verify: The prover cannot establish an assertion (Assert) in method wrong_clamp
+        //@ check Math.clamp(v, 1L, 3L) == v;
+            ^
+Completed proof of TestMathInteger.wrong_clamp(long) with prover !!!! - with warnings
+Starting proof of TestMathInteger.wrong_multiplyFull(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-integer/TestMathInteger.java:308: verify: The prover cannot establish an assertion (Assert) in method wrong_multiplyFull
+        //@ check r <= Integer.MAX_VALUE && r > x;
+            ^
+Completed proof of TestMathInteger.wrong_multiplyFull(int) with prover !!!! - with warnings
+Starting proof of TestMathInteger.wrong_multiplyHigh() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-integer/TestMathInteger.java:312: verify: The prover cannot establish an assertion (Assert) in method wrong_multiplyHigh
+        //@ check Math.multiplyHigh(-1L, 1L) == 0;
+            ^
+Completed proof of TestMathInteger.wrong_multiplyHigh() with prover !!!! - with warnings
+Starting proof of TestMathInteger.wrong_unsignedMultiplyHigh() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-integer/TestMathInteger.java:316: verify: The prover cannot establish an assertion (Assert) in method wrong_unsignedMultiplyHigh
+        //@ check Math.unsignedMultiplyHigh(-1L, -1L) == 0;
+            ^
+Completed proof of TestMathInteger.wrong_unsignedMultiplyHigh() with prover !!!! - with warnings
+Completed proving methods in TestMathInteger
+11 verification failures

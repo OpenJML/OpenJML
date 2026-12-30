@@ -1,0 +1,97 @@
+Proving methods in TestLinkedListDeque
+Starting proof of TestLinkedListDeque.stack() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListDeque.stack() with prover !!!! - no warnings
+Starting proof of TestLinkedListDeque.queue() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListDeque.queue() with prover !!!! - no warnings
+Starting proof of TestLinkedListDeque.ends() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListDeque.ends() with prover !!!! - no warnings
+Starting proof of TestLinkedListDeque.pollFirst() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListDeque.pollFirst() with prover !!!! - no warnings
+Starting proof of TestLinkedListDeque.pollLast() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListDeque.pollLast() with prover !!!! - no warnings
+Starting proof of TestLinkedListDeque.emptyNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListDeque.emptyNull() with prover !!!! - no warnings
+Starting proof of TestLinkedListDeque.emptyExceptions() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListDeque.emptyExceptions() with prover !!!! - no warnings
+Starting proof of TestLinkedListDeque.emptyExceptions2() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListDeque.emptyExceptions2() with prover !!!! - no warnings
+Starting proof of TestLinkedListDeque.symbolic(java.util.LinkedList<Integer>,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListDeque.symbolic(java.util.LinkedList<Integer>,Integer) with prover !!!! - no warnings
+Starting proof of TestLinkedListDeque.removeFirstOccurrence(Integer,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListDeque.removeFirstOccurrence(Integer,Integer) with prover !!!! - no warnings
+Starting proof of TestLinkedListDeque.removeLastOccurrence(Integer,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListDeque.removeLastOccurrence(Integer,Integer) with prover !!!! - no warnings
+Starting proof of TestLinkedListDeque.removeAbsent(Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListDeque.removeAbsent(Integer) with prover !!!! - no warnings
+Starting proof of TestLinkedListDeque.clear() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListDeque.clear() with prover !!!! - no warnings
+Starting proof of TestLinkedListDeque.wrong_pushOrder() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList-deque/TestLinkedListDeque.java:217: verify: The prover cannot establish an assertion (Assert) in method wrong_pushOrder
+        //@ check r == 1;
+            ^
+Completed proof of TestLinkedListDeque.wrong_pushOrder() with prover !!!! - with warnings
+Starting proof of TestLinkedListDeque.wrong_queueOrder() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList-deque/TestLinkedListDeque.java:225: verify: The prover cannot establish an assertion (Assert) in method wrong_queueOrder
+        //@ check r == 2;
+            ^
+Completed proof of TestLinkedListDeque.wrong_queueOrder() with prover !!!! - with warnings
+Starting proof of TestLinkedListDeque.wrong_pollLast() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList-deque/TestLinkedListDeque.java:233: verify: The prover cannot establish an assertion (Assert) in method wrong_pollLast
+        //@ check r == 1;
+            ^
+Completed proof of TestLinkedListDeque.wrong_pollLast() with prover !!!! - with warnings
+Starting proof of TestLinkedListDeque.wrong_peekRemoves() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList-deque/TestLinkedListDeque.java:241: verify: The prover cannot establish an assertion (Assert) in method wrong_peekRemoves
+        //@ check a.size() == 1;
+            ^
+Completed proof of TestLinkedListDeque.wrong_peekRemoves() with prover !!!! - with warnings
+Starting proof of TestLinkedListDeque.wrong_pollEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList-deque/TestLinkedListDeque.java:247: verify: The prover cannot establish an assertion (Assert) in method wrong_pollEmpty
+        //@ check r != null;
+            ^
+Completed proof of TestLinkedListDeque.wrong_pollEmpty() with prover !!!! - with warnings
+Starting proof of TestLinkedListDeque.wrong_popEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList-deque/TestLinkedListDeque.java:252: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/LinkedList.jml:*:) in method wrong_popEmpty
+        a.pop();
+             ^
+$SPECS/java/util/LinkedList.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList-deque/TestLinkedListDeque.java:252:
+    public /*@ nullable @*/ E pop();
+                              ^
+$SPECS/java/util/Deque.jml:*: verify: Precondition conjunct is false: !isEmpty()
+      @   recommends !isEmpty() else NoSuchElementException;
+                     ^
+Completed proof of TestLinkedListDeque.wrong_popEmpty() with prover !!!! - with warnings
+Starting proof of TestLinkedListDeque.wrong_elementEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList-deque/TestLinkedListDeque.java:257: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/LinkedList.jml:*:) in method wrong_elementEmpty
+        a.element();
+                 ^
+$SPECS/java/util/LinkedList.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList-deque/TestLinkedListDeque.java:257:
+    public /*@ spec_pure nullable @*/ E element();
+                                        ^
+$SPECS/java/util/Queue.jml:*: verify: Precondition conjunct is false: !isEmpty()
+      @   recommends !isEmpty() else NoSuchElementException;
+                     ^
+Completed proof of TestLinkedListDeque.wrong_elementEmpty() with prover !!!! - with warnings
+Starting proof of TestLinkedListDeque.wrong_removeOccurrence(Integer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList-deque/TestLinkedListDeque.java:264: verify: The prover cannot establish an assertion (Assert) in method wrong_removeOccurrence
+        //@ check !b;
+            ^
+Completed proof of TestLinkedListDeque.wrong_removeOccurrence(Integer) with prover !!!! - with warnings
+Starting proof of TestLinkedListDeque.nullElement() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListDeque.nullElement() with prover !!!! - no warnings
+Completed proving methods in TestLinkedListDeque
+12 verification failures

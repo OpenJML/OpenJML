@@ -52,6 +52,12 @@ Completed proof of java.lang.Math.multiplyExact(int,int) with prover !!!! - no w
 Starting proof of java.lang.Math.multiplyExact(long,int) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.Math.multiplyExact(long,int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.divideExact(int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.Math.divideExact(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.divideExact(long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.Math.divideExact(long,long) with prover !!!! - no warnings
 Starting proof of java.lang.Math.incrementExact(int) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.Math.incrementExact(int) with prover !!!! - no warnings
@@ -73,6 +79,9 @@ Completed proof of java.lang.Math.negateExact(long) with prover !!!! - no warnin
 Starting proof of java.lang.Math.toIntExact(long) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.Math.toIntExact(long) with prover !!!! - no warnings
+Starting proof of java.lang.Math.multiplyFull(int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.Math.multiplyFull(int,int) with prover !!!! - no warnings
 Starting proof of java.lang.Math.floorDiv(long,int) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.Math.floorDiv(long,int) with prover !!!! - no warnings
@@ -85,12 +94,30 @@ Completed proof of java.lang.Math.floorMod(long,int) with prover !!!! - no warni
 Starting proof of java.lang.Math.floorMod(long,long) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.Math.floorMod(long,long) with prover !!!! - no warnings
+Starting proof of java.lang.Math.ceilDiv(long,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.Math.ceilDiv(long,int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.ceilMod(int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.Math.ceilMod(int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.ceilMod(long,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.Math.ceilMod(long,int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.ceilMod(long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.Math.ceilMod(long,long) with prover !!!! - no warnings
 Starting proof of java.lang.Math.abs(int) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.Math.abs(int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.absExact(int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.Math.absExact(int) with prover !!!! - no warnings
 Starting proof of java.lang.Math.abs(long) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.Math.abs(long) with prover !!!! - no warnings
+Starting proof of java.lang.Math.absExact(long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.Math.absExact(long) with prover !!!! - no warnings
 Starting proof of java.lang.Math.abs(float) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.Math.abs(float) with prover !!!! - no warnings
@@ -121,6 +148,18 @@ Completed proof of java.lang.Math.min(float,float) with prover !!!! - no warning
 Starting proof of java.lang.Math.min(double,double) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.Math.min(double,double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.clamp(long,int,int) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.Math.clamp(long,int,int) with prover !!!! - no warnings
+Starting proof of java.lang.Math.clamp(long,long,long) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.Math.clamp(long,long,long) with prover !!!! - no warnings
+Starting proof of java.lang.Math.clamp(double,double,double) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.Math.clamp(double,double,double) with prover !!!! - no warnings
+Starting proof of java.lang.Math.clamp(float,float,float) with prover !!!!
+Feasibility check - at program exit : OK
+Completed proof of java.lang.Math.clamp(float,float,float) with prover !!!! - no warnings
 Starting proof of java.lang.Math.signum(double) with prover !!!!
 Feasibility check - at program exit : OK
 Completed proof of java.lang.Math.signum(double) with prover !!!! - no warnings

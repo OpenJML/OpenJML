@@ -1158,4 +1158,22 @@ public class racfiles extends RacBase {
     public void gitbug1454() {
         helpRac("test/gitbug1454/TestJava.java", "test/gitbug1454", "TestJava");
     }
+
+    // For-each loops check each element read into a non-null variable (#1379)
+    @Test
+    public void gitbug1379_rac() {
+        helpRac("test/gitbug1379_rac/Test.java", "test/gitbug1379_rac", "Test");
+    }
+
+    // For-each loops over Iterables whose own type arguments are not those of Iterable (#1379)
+    @Test
+    public void gitbug1379_types() {
+        helpRac("test/gitbug1379_types/Test.java", "test/gitbug1379_types", "Test");
+    }
+
+    // Arrays converted to a type with non-null elements are checked for null elements (#1379)
+    @Test
+    public void gitbug1379_elements() {
+        helpRac("test/gitbug1379_elements/Test.java", "test/gitbug1379_elements", "Test");
+    }
 }

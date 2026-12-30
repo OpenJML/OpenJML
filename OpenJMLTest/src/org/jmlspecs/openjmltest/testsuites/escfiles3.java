@@ -1142,6 +1142,24 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A group of another object that is mapped into a group stands for the fields in it, in havocs, frames and reads clauses
+    @Test
+    public void gitbug1441() {
+        helpEscSimple();
+    }
+
+    // The same for groups that contain themselves by way of maps clauses
+    @Test
+    public void gitbug1441_cycles() {
+        helpEscSimple();
+    }
+
+    // The invariants, after a call, of the objects in a group that the call may change
+    @Test
+    public void gitbug1441_invariants() {
+        helpEscSimple();
+    }
+
     // Partially overlapping frames of a callee: a known failure until #1416 is fixed
     @Test
     public void gitbug1416() {
@@ -1434,5 +1452,47 @@ public class escfiles3 extends EscBaseFiles {
     @Test
     public void gitbug1455() {
         helpEscSimple();
+    }
+
+    // Set.of throws IllegalArgumentException for duplicate elements
+    @Test
+    public void gitbug1460() {
+        helpEscSimple();
+    }
+
+    // For-each loops check each element read into a non-null variable (#1379)
+    @Test
+    public void gitbug1379() {
+        helpEscSimple();
+    }
+
+    // A narrowed constant is boxed as the target type, e.g. Short s = 42 (#1377)
+    @Test
+    public void gitbug1377() {
+        helpEscSimple();
+    }
+
+    @Test
+    public void gitbug1377bv() {
+        // As gitbug1377, with the bit-vector encoding, in which the constant and the boxed value must have the same width
+        helpEscSimple("--esc-bv=true");
+    }
+
+    // A Math or StrictMath method without parameters in a specification
+    @Test
+    public void gitbug1461() {
+        helpEscSimple("--specs-path=test/gitbug1461/specs:../../Specs/specs");
+    }
+
+    // The result of ArrayList.clone and LinkedList.clone satisfies the invariants of its class
+    @Test
+    public void gitbug1462() {
+        helpEscSimple();
+    }
+
+    // As gitbug1462, for Vector.clone
+    @Test
+    public void gitbug1462v() {
+        helpEscSimple("--check-feasibility=none");
     }
 }

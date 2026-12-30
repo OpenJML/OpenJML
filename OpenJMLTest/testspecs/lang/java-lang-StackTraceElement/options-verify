@@ -1,0 +1,3 @@
+# Not run: the private constructor, which leaves the names null (only the VM calls it)
+--method=.*StackTraceElement\.(StackTraceElement\(.*int\)|get[A-Z][A-Za-z]*(Name|Version|Number)\(|isNativeMethod).*
+--no-show-skipped

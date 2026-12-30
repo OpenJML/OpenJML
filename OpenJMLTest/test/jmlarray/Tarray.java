@@ -2,7 +2,7 @@ public class Tarray {
 
     public static void errors1() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \array.<Object>of(a);
         try {
             //@ ghost var o = s.get(-1);
@@ -12,7 +12,7 @@ public class Tarray {
     }
     public static void errors2() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \array.<Object>of(a);
         try {
             //@ ghost var o = s.get(5);
@@ -22,7 +22,7 @@ public class Tarray {
     }
     public static void errors3() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \array.<Object>of(a);
         try {
             //@ ghost var o = s.put(-1, oo);
@@ -32,7 +32,7 @@ public class Tarray {
     }
     public static void errors4() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \array.<Object>of(a);
         try {
             //@ ghost var o = s.put(5, oo);
@@ -41,7 +41,7 @@ public class Tarray {
         }
     }
     public static void errors5() {
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \array.<Object>of(a);
         try {
             Object o = new Object();
@@ -74,7 +74,7 @@ public class Tarray {
     
     //@ spec_pure
     public static void test4() { // of, length
-        Object[] o = new Object[4];
+        /*@ nullable */ Object[] o = new Object[4];
         //@ ghost \array<Object> s = \array.of(o);
         //@ check s.length == 4;
         //@ set s = \array.of();

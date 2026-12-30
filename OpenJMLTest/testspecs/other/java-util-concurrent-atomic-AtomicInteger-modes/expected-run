@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-util-concurrent-atomic-AtomicInteger-modes/TestAtomicIntegerModes.java:115: verify: JML assertion is false
+        //@ check r == 6;
+            ^
+testspecs/other/java-util-concurrent-atomic-AtomicInteger-modes/TestAtomicIntegerModes.java:121: verify: JML assertion is false
+        //@ check a.get() == 5;
+            ^
+testspecs/other/java-util-concurrent-atomic-AtomicInteger-modes/TestAtomicIntegerModes.java:127: verify: JML assertion is false
+        //@ check r == 6; // the result is the old value
+            ^
+testspecs/other/java-util-concurrent-atomic-AtomicInteger-modes/TestAtomicIntegerModes.java:133: verify: JML assertion is false
+        //@ check a.get() == 6;
+            ^
+testspecs/other/java-util-concurrent-atomic-AtomicInteger-modes/TestAtomicIntegerModes.java:139: verify: JML assertion is false
+        //@ check a.get() == 5;
+            ^
+DONE
+
+ERR:

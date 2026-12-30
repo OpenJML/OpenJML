@@ -1,0 +1,15 @@
+OUT:
+Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Float.isPositiveZero
+Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Float.isNegativeZero
+testspecs/lang/java-lang-Float-float16/TestFloat16.java:48: verify: JML assertion is false
+        //@ check Float.float16ToFloat((short)31744) == Float.MAX_VALUE;
+            ^
+testspecs/lang/java-lang-Float-float16/TestFloat16.java:52: verify: JML assertion is false
+        //@ check Float.floatToFloat16(70000.0f) == Short.MAX_VALUE;
+            ^
+testspecs/lang/java-lang-Float-float16/TestFloat16.java:57: verify: JML assertion is false
+        //@ check Float.floatToFloat16(f) >= 0;
+            ^
+DONE
+
+ERR:

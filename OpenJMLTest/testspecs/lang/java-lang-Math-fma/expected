@@ -1,0 +1,96 @@
+Proving methods in TestMathFma
+Starting proof of TestMathFma.tau() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathFma.tau() with prover !!!! - no warnings
+Starting proof of TestMathFma.clampConstants() with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestMathFma.clampConstants() with prover !!!! - no warnings
+Starting proof of TestMathFma.clampDouble(double,double,double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathFma.clampDouble(double,double,double) with prover !!!! - no warnings
+Starting proof of TestMathFma.clampFloat(float,float,float) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestMathFma.clampFloat(float,float,float) with prover !!!! - no warnings
+Starting proof of TestMathFma.clampBadLimits(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathFma.clampBadLimits(double) with prover !!!! - no warnings
+Starting proof of TestMathFma.clampBadLimitsFloat(float) with prover !!!!
+Completed proof of TestMathFma.clampBadLimitsFloat(float) with prover !!!! - no warnings
+Starting proof of TestMathFma.clampZeros(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathFma.clampZeros(double) with prover !!!! - no warnings
+Starting proof of TestMathFma.nextDownDouble(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathFma.nextDownDouble(double) with prover !!!! - no warnings
+Starting proof of TestMathFma.nextDownFloat(float) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathFma.nextDownFloat(float) with prover !!!! - no warnings
+Starting proof of TestMathFma.nextDownSpecial() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathFma.nextDownSpecial() with prover !!!! - no warnings
+Starting proof of TestMathFma.fmaNaN(double,double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathFma.fmaNaN(double,double) with prover !!!! - no warnings
+Starting proof of TestMathFma.fmaNaNFloat(float,float) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathFma.fmaNaNFloat(float,float) with prover !!!! - no warnings
+Starting proof of TestMathFma.fmaInfinite() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathFma.fmaInfinite() with prover !!!! - no warnings
+Starting proof of TestMathFma.fmaFinite(double,double,double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathFma.fmaFinite(double,double,double) with prover !!!! - no warnings
+Starting proof of TestMathFma.fmaFiniteFloat(float,float,float) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathFma.fmaFiniteFloat(float,float,float) with prover !!!! - no warnings
+Starting proof of TestMathFma.fmaProduct(double,double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathFma.fmaProduct(double,double) with prover !!!! - no warnings
+Starting proof of TestMathFma.fmaZero(double,double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMathFma.fmaZero(double,double) with prover !!!! - no warnings
+Starting proof of TestMathFma.wrong_clamp(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-fma/TestMathFma.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_clamp
+        //@ check r == v;
+            ^
+Completed proof of TestMathFma.wrong_clamp(double) with prover !!!! - with warnings
+Starting proof of TestMathFma.wrong_clampNaN(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-fma/TestMathFma.java:199: verify: The prover cannot establish an assertion (Assert) in method wrong_clampNaN
+        //@ check 1.0 <= r <= 3.0;
+            ^
+Completed proof of TestMathFma.wrong_clampNaN(double) with prover !!!! - with warnings
+Starting proof of TestMathFma.wrong_clampLimits(float) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-fma/TestMathFma.java:204: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/lang/Math.jml:*:) in method wrong_clampLimits
+        Math.clamp(5.0f, 3.0f, max);
+                  ^
+$SPECS/java/lang/Math.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-fma/TestMathFma.java:204:
+    public static /*@ spec_pure @*/ float clamp(float value, float min, float max);
+                                          ^
+$SPECS/java/lang/Math.jml:*: verify: Precondition conjunct is false: Float.compare(min, max) <= 0
+      @   recommends Float.compare(min, max) <= 0 else IllegalArgumentException; // so not min = 0.0, max = -0.0
+                                             ^
+Completed proof of TestMathFma.wrong_clampLimits(float) with prover !!!! - with warnings
+Starting proof of TestMathFma.wrong_nextDown(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-fma/TestMathFma.java:209: verify: The prover cannot establish an assertion (Assert) in method wrong_nextDown
+        //@ check r < d;
+            ^
+Completed proof of TestMathFma.wrong_nextDown(double) with prover !!!! - with warnings
+Starting proof of TestMathFma.wrong_nextDownFloat(float) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-fma/TestMathFma.java:215: verify: The prover cannot establish an assertion (Assert) in method wrong_nextDownFloat
+        //@ check r >= f;
+            ^
+Completed proof of TestMathFma.wrong_nextDownFloat(float) with prover !!!! - with warnings
+Starting proof of TestMathFma.wrong_fma(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-fma/TestMathFma.java:222: verify: The prover cannot establish an assertion (Assert) in method wrong_fma
+        //@ check Double.isFinite(r);
+            ^
+Completed proof of TestMathFma.wrong_fma(double) with prover !!!! - with warnings
+Starting proof of TestMathFma.wrong_fmaInfinite() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Math-fma/TestMathFma.java:227: verify: The prover cannot establish an assertion (Assert) in method wrong_fmaInfinite
+        //@ check r == Double.POSITIVE_INFINITY;
+            ^
+Completed proof of TestMathFma.wrong_fmaInfinite() with prover !!!! - with warnings
+Completed proving methods in TestMathFma
+9 verification failures

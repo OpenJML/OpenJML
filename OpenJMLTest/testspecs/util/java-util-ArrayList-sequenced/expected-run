@@ -1,0 +1,24 @@
+OUT:
+testspecs/util/java-util-ArrayList-sequenced/TestArrayListSequenced.java:106: verify: JML assertion is false
+        //@ check f == 2;
+            ^
+testspecs/util/java-util-ArrayList-sequenced/TestArrayListSequenced.java:114: verify: JML assertion is false
+        //@ check l == 1;
+            ^
+CAUGHT NoSuchElementException
+CAUGHT NoSuchElementException
+testspecs/util/java-util-ArrayList-sequenced/TestArrayListSequenced.java:132: verify: JML assertion is false
+        //@ check a.get(0) == 1;
+            ^
+testspecs/util/java-util-ArrayList-sequenced/TestArrayListSequenced.java:140: verify: JML assertion is false
+        //@ check a.size() == 2;
+            ^
+testspecs/util/java-util-ArrayList-sequenced/TestArrayListSequenced.java:148: verify: JML assertion is false
+        //@ check a.get(0) == 1;
+            ^
+testspecs/util/java-util-ArrayList-sequenced/TestArrayListSequenced.java:156: verify: JML assertion is false
+        //@ check a.get(0) == 2;
+            ^
+DONE
+
+ERR:
