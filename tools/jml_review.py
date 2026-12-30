@@ -141,6 +141,12 @@ def specs_folder(fq):
     return os.path.join(TESTSPECS, 'other', dashed(fq))
 
 
+def client_tests(fq):
+    """The client tests of the class: the one in its folder and those in <dashed class>-<part>, for split tests"""
+    d = specs_folder(fq)
+    return sorted(glob.glob(os.path.join(d, 'Test*.java')) + glob.glob(os.path.join(d + '-[a-z]*', 'Test*.java')))
+
+
 def read_lines(path):
     return open(path).read().splitlines() if os.path.exists(path) else []
 
@@ -196,18 +202,17 @@ def review(info, calls_by_file):
                       + (' (listed as unspecified)' if known else '')))
 
     # T1 - T4
-    tests = glob.glob(os.path.join(specs_folder(fq), 'Test*.java'))
+    tests = client_tests(fq)
     if not tests:
         f.append(('ERROR', 'T1', '-', 'no client test in ' + os.path.relpath(specs_folder(fq), os.path.dirname(TESTSPECS))))
     else:
-        test = tests[0]
-        calls = calls_by_file.get(test, set())
+        calls = set().union(*(calls_by_file.get(t, set()) for t in tests))
         for m in members:
             if m['kind'] in ('method', 'constructor') and m['declared'] and (m.get('hasCases') or m.get('mods')):
                 if m['owner'] + '#' + m['erased'] not in calls:
                     f.append(('ERROR', 'T2', m['name'], 'not called by the client test'))
-        src = open(test).read()
-        meths = jml_wrong.methods(src)
+        src = '\n'.join(open(t).read() for t in tests)
+        meths = [m for t in tests for m in jml_wrong.methods(open(t).read())]
         names = {n for _, _, n, _ in meths}
         for _, _, n, t in meths:
             if n == 'main' or n.startswith('wrong_'):
@@ -321,7 +326,7 @@ def main(argv):
     if not classes and '--inventory' not in opts:
         sys.exit(__doc__)
     infos = [json.loads(l) for l in helper(['--members'] + classes)] if classes else []
-    tests = [t for i in infos for t in glob.glob(os.path.join(specs_folder(i['class']), 'Test*.java'))
+    tests = [t for i in infos for t in client_tests(i['class'])
              if not i.get('error') and not i.get('skip') and not i['deprecated']]
     calls_by_file = {}
     for l in helper(['--calls'] + tests) if tests else []:
