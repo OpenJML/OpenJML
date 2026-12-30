@@ -1,0 +1,67 @@
+Proving methods in TestFilterReader
+Proving methods in TestFilterReader.Sub
+Starting proof of TestFilterReader.Sub.Sub(java.io.Reader) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterReader.Sub.Sub(java.io.Reader) with prover !!!! - no warnings
+Completed proving methods in TestFilterReader.Sub
+Starting proof of TestFilterReader.open() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterReader.open() with prover !!!! - no warnings
+Starting proof of TestFilterReader.mark() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterReader.mark() with prover !!!! - no warnings
+Starting proof of TestFilterReader.close() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFilterReader.close() with prover !!!! - no warnings
+Starting proof of TestFilterReader.wrong_open_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterReader/TestFilterReader.java:65: verify: The prover cannot establish an assertion (Assert) in method wrong_open_1
+        //-RAC@ check !r.isOpen;
+                ^
+Completed proof of TestFilterReader.wrong_open_1() with prover !!!! - with warnings
+Starting proof of TestFilterReader.wrong_open_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterReader/TestFilterReader.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_open_2
+        //@ check !(-1 <= a <= 65535);
+            ^
+Completed proof of TestFilterReader.wrong_open_2() with prover !!!! - with warnings
+Starting proof of TestFilterReader.wrong_open_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterReader/TestFilterReader.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_open_3
+        //@ check !(-1 <= n <= 2);
+            ^
+Completed proof of TestFilterReader.wrong_open_3() with prover !!!! - with warnings
+Starting proof of TestFilterReader.wrong_open_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterReader/TestFilterReader.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_open_4
+        //@ check !(0 <= k <= 1);
+            ^
+Completed proof of TestFilterReader.wrong_open_4() with prover !!!! - with warnings
+Starting proof of TestFilterReader.wrong_open_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterReader/TestFilterReader.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_open_5
+        //-RAC@ check !r.isOpen;
+                ^
+Completed proof of TestFilterReader.wrong_open_5() with prover !!!! - with warnings
+Starting proof of TestFilterReader.wrong_mark_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterReader/TestFilterReader.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_mark_1
+        //@ check !s;
+            ^
+Completed proof of TestFilterReader.wrong_mark_1() with prover !!!! - with warnings
+Starting proof of TestFilterReader.wrong_mark_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterReader/TestFilterReader.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_mark_2
+        //-RAC@ check !r.isOpen;
+                ^
+Completed proof of TestFilterReader.wrong_mark_2() with prover !!!! - with warnings
+Starting proof of TestFilterReader.wrong_close_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterReader/TestFilterReader.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_close_1
+        //-RAC@ check r.isOpen;
+                ^
+Completed proof of TestFilterReader.wrong_close_1() with prover !!!! - with warnings
+Starting proof of TestFilterReader.wrong_close_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterReader/TestFilterReader.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_close_2
+        //-RAC@ check u.isOpen;
+                ^
+Completed proof of TestFilterReader.wrong_close_2() with prover !!!! - with warnings
+Starting proof of TestFilterReader.wrong_close_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-FilterReader/TestFilterReader.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_close_3
+        //@ check !thrown;
+            ^
+Completed proof of TestFilterReader.wrong_close_3() with prover !!!! - with warnings
+Completed proving methods in TestFilterReader
+10 verification failures

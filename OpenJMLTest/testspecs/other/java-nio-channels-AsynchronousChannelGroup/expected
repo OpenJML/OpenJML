@@ -1,0 +1,24 @@
+Proving methods in TestAsynchronousChannelGroup
+Starting proof of TestAsynchronousChannelGroup.badSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousChannelGroup.badSize() with prover !!!! - no warnings
+Starting proof of TestAsynchronousChannelGroup.shutdown(java.nio.channels.AsynchronousChannelGroup) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousChannelGroup.shutdown(java.nio.channels.AsynchronousChannelGroup) with prover !!!! - no warnings
+Starting proof of TestAsynchronousChannelGroup.wrong_badSize() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousChannelGroup/TestAsynchronousChannelGroup.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_badSize
+        //@ check !thrown;
+            ^
+Completed proof of TestAsynchronousChannelGroup.wrong_badSize() with prover !!!! - with warnings
+Starting proof of TestAsynchronousChannelGroup.wrong_shutdown_1(java.nio.channels.AsynchronousChannelGroup) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousChannelGroup/TestAsynchronousChannelGroup.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_shutdown_1
+        //@ check b;
+            ^
+Completed proof of TestAsynchronousChannelGroup.wrong_shutdown_1(java.nio.channels.AsynchronousChannelGroup) with prover !!!! - with warnings
+Starting proof of TestAsynchronousChannelGroup.wrong_shutdown_2(java.nio.channels.AsynchronousChannelGroup) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousChannelGroup/TestAsynchronousChannelGroup.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_shutdown_2
+        //@ check !b;
+            ^
+Completed proof of TestAsynchronousChannelGroup.wrong_shutdown_2(java.nio.channels.AsynchronousChannelGroup) with prover !!!! - with warnings
+Completed proving methods in TestAsynchronousChannelGroup
+3 verification failures

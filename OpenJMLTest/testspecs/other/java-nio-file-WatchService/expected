@@ -1,0 +1,11 @@
+Proving methods in TestWatchService
+Starting proof of TestWatchService.use(java.nio.file.WatchService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWatchService.use(java.nio.file.WatchService) with prover !!!! - no warnings
+Starting proof of TestWatchService.wrong_use(java.nio.file.WatchService) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-WatchService/TestWatchService.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_use
+        //@ check w == null;
+            ^
+Completed proof of TestWatchService.wrong_use(java.nio.file.WatchService) with prover !!!! - with warnings
+Completed proving methods in TestWatchService
+1 verification failure

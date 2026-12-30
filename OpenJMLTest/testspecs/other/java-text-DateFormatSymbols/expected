@@ -1,0 +1,45 @@
+Proving methods in TestDateFormatSymbols
+Starting proof of TestDateFormatSymbols.names(java.text.DateFormatSymbols) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDateFormatSymbols.names(java.text.DateFormatSymbols) with prover !!!! - no warnings
+Starting proof of TestDateFormatSymbols.pattern(java.text.DateFormatSymbols,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDateFormatSymbols.pattern(java.text.DateFormatSymbols,String) with prover !!!! - no warnings
+Starting proof of TestDateFormatSymbols.badZone(java.text.DateFormatSymbols) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDateFormatSymbols.badZone(java.text.DateFormatSymbols) with prover !!!! - no warnings
+Starting proof of TestDateFormatSymbols.equality(java.text.DateFormatSymbols) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDateFormatSymbols.equality(java.text.DateFormatSymbols) with prover !!!! - no warnings
+Starting proof of TestDateFormatSymbols.wrong_names(java.text.DateFormatSymbols) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_names
+        //@ check a == b;
+            ^
+Completed proof of TestDateFormatSymbols.wrong_names(java.text.DateFormatSymbols) with prover !!!! - with warnings
+Starting proof of TestDateFormatSymbols.wrong_pattern(java.text.DateFormatSymbols,String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:65: verify: The prover cannot establish an assertion (Assert) in method wrong_pattern
+        //@ check d.getLocalPatternChars() != s;
+            ^
+Completed proof of TestDateFormatSymbols.wrong_pattern(java.text.DateFormatSymbols,String) with prover !!!! - with warnings
+Starting proof of TestDateFormatSymbols.wrong_badZone(java.text.DateFormatSymbols) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_badZone
+        //@ check !thrown;
+            ^
+Completed proof of TestDateFormatSymbols.wrong_badZone(java.text.DateFormatSymbols) with prover !!!! - with warnings
+Starting proof of TestDateFormatSymbols.wrong_equality_1(java.text.DateFormatSymbols) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
+        //@ check !b;
+            ^
+Completed proof of TestDateFormatSymbols.wrong_equality_1(java.text.DateFormatSymbols) with prover !!!! - with warnings
+Starting proof of TestDateFormatSymbols.wrong_equality_2(java.text.DateFormatSymbols) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
+        //@ check c;
+            ^
+Completed proof of TestDateFormatSymbols.wrong_equality_2(java.text.DateFormatSymbols) with prover !!!! - with warnings
+Starting proof of TestDateFormatSymbols.wrong_equality_3(java.text.DateFormatSymbols) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
+        //@ check k == d;
+            ^
+Completed proof of TestDateFormatSymbols.wrong_equality_3(java.text.DateFormatSymbols) with prover !!!! - with warnings
+Completed proving methods in TestDateFormatSymbols
+6 verification failures

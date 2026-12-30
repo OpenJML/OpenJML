@@ -1,0 +1,76 @@
+OUT:
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:113: verify: JML assertion is false
+        //@ check d.getLocale() != l;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:118: verify: JML assertion is false
+        //@ check e == f;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:124: verify: JML assertion is false
+        //@ check a == null;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:129: verify: JML assertion is false
+        //@ check d.getZeroDigit() != c;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:135: verify: JML assertion is false
+        //@ check d.getGroupingSeparator() != c;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:142: verify: JML assertion is false
+        //@ check d.getDecimalSeparator() != c;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:150: verify: JML assertion is false
+        //@ check d.getPerMill() != c;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:159: verify: JML assertion is false
+        //@ check d.getPercent() != c;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:169: verify: JML assertion is false
+        //@ check d.getDigit() != c;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:180: verify: JML assertion is false
+        //@ check d.getPatternSeparator() != c;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:192: verify: JML assertion is false
+        //@ check d.getMinusSign() != c;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:205: verify: JML assertion is false
+        //@ check d.getMonetaryDecimalSeparator() != c;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:219: verify: JML assertion is false
+        //@ check d.getMonetaryGroupingSeparator() != c;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:225: verify: JML assertion is false
+        //@ check !(d.getPercent() == 'p');
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:231: verify: JML assertion is false
+        //@ check !(d.getDigit() == 'd');
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:236: verify: JML assertion is false
+        //@ check d.getInfinity() != s;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:242: verify: JML assertion is false
+        //@ check d.getNaN() != s;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:249: verify: JML assertion is false
+        //@ check d.getExponentSeparator() != s;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:256: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:265: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:276: verify: JML assertion is false
+        //@ check !(d.getPercent() == 'p');
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:281: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:287: verify: JML assertion is false
+        //@ check c;
+            ^
+testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:294: verify: JML assertion is false
+        //@ check k == d;
+            ^
+DONE
+
+ERR:

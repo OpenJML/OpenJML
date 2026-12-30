@@ -1,0 +1,13 @@
+OUT:
+testspecs/other/java-net-StandardSocketOptions/TestStandardSocketOptions.java:25: verify: JML assertion is false
+        //@ check !(s.equals("SO_KEEPALIVE"));
+            ^
+testspecs/other/java-net-StandardSocketOptions/TestStandardSocketOptions.java:31: verify: JML assertion is false
+        //@ check !(t.equals("TCP_NODELAY"));
+            ^
+testspecs/other/java-net-StandardSocketOptions/TestStandardSocketOptions.java:38: verify: JML assertion is false
+        //@ check !(u.equals("IP_MULTICAST_IF"));
+            ^
+DONE
+
+ERR:

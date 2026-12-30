@@ -1,0 +1,80 @@
+Proving methods in TestURLConnection
+Starting proof of TestURLConnection.timeouts(java.net.URLConnection) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLConnection.timeouts(java.net.URLConnection) with prover !!!! - no warnings
+Starting proof of TestURLConnection.badTimeout(java.net.URLConnection) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLConnection.badTimeout(java.net.URLConnection) with prover !!!! - no warnings
+Starting proof of TestURLConnection.options(java.net.URLConnection) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLConnection.options(java.net.URLConnection) with prover !!!! - no warnings
+Starting proof of TestURLConnection.properties(java.net.URLConnection) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLConnection.properties(java.net.URLConnection) with prover !!!! - no warnings
+Starting proof of TestURLConnection.defaults(java.net.URLConnection) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLConnection.defaults(java.net.URLConnection) with prover !!!! - no warnings
+Starting proof of TestURLConnection.wrong_timeouts_1(java.net.URLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLConnection/TestURLConnection.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_timeouts_1
+        //@ check c.getConnectTimeout() != 5;
+            ^
+Completed proof of TestURLConnection.wrong_timeouts_1(java.net.URLConnection) with prover !!!! - with warnings
+Starting proof of TestURLConnection.wrong_timeouts_2(java.net.URLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLConnection/TestURLConnection.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_timeouts_2
+        //@ check c.getReadTimeout() != 7;
+            ^
+Completed proof of TestURLConnection.wrong_timeouts_2(java.net.URLConnection) with prover !!!! - with warnings
+Starting proof of TestURLConnection.wrong_badTimeout(java.net.URLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLConnection/TestURLConnection.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_badTimeout
+        //@ check !thrown;
+            ^
+Completed proof of TestURLConnection.wrong_badTimeout(java.net.URLConnection) with prover !!!! - with warnings
+Starting proof of TestURLConnection.wrong_options_1(java.net.URLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLConnection/TestURLConnection.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_options_1
+        //@ check !c.getDoOutput();
+            ^
+Completed proof of TestURLConnection.wrong_options_1(java.net.URLConnection) with prover !!!! - with warnings
+Starting proof of TestURLConnection.wrong_options_2(java.net.URLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLConnection/TestURLConnection.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_options_2
+        //@ check c.getDoInput();
+            ^
+Completed proof of TestURLConnection.wrong_options_2(java.net.URLConnection) with prover !!!! - with warnings
+Starting proof of TestURLConnection.wrong_options_3(java.net.URLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLConnection/TestURLConnection.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_options_3
+        //@ check c.getUseCaches();
+            ^
+Completed proof of TestURLConnection.wrong_options_3(java.net.URLConnection) with prover !!!! - with warnings
+Starting proof of TestURLConnection.wrong_options_4(java.net.URLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLConnection/TestURLConnection.java:129: verify: The prover cannot establish an assertion (Assert) in method wrong_options_4
+        //@ check c.getIfModifiedSince() != 9;
+            ^
+Completed proof of TestURLConnection.wrong_options_4(java.net.URLConnection) with prover !!!! - with warnings
+Starting proof of TestURLConnection.wrong_options_5(java.net.URLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLConnection/TestURLConnection.java:139: verify: The prover cannot establish an assertion (Assert) in method wrong_options_5
+        //@ check !c.getAllowUserInteraction();
+            ^
+Completed proof of TestURLConnection.wrong_options_5(java.net.URLConnection) with prover !!!! - with warnings
+Starting proof of TestURLConnection.wrong_options_6(java.net.URLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLConnection/TestURLConnection.java:150: verify: The prover cannot establish an assertion (Assert) in method wrong_options_6
+        //@ check u != c.getURL();
+            ^
+Completed proof of TestURLConnection.wrong_options_6(java.net.URLConnection) with prover !!!! - with warnings
+Starting proof of TestURLConnection.wrong_properties(java.net.URLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLConnection/TestURLConnection.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_properties
+        //@ check m == null;
+            ^
+Completed proof of TestURLConnection.wrong_properties(java.net.URLConnection) with prover !!!! - with warnings
+Starting proof of TestURLConnection.wrong_defaults_1(java.net.URLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLConnection/TestURLConnection.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_defaults_1
+        //@ check URLConnection.getDefaultAllowUserInteraction() == b;
+            ^
+Completed proof of TestURLConnection.wrong_defaults_1(java.net.URLConnection) with prover !!!! - with warnings
+Starting proof of TestURLConnection.wrong_defaults_2(java.net.URLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLConnection/TestURLConnection.java:172: verify: The prover cannot establish an assertion (Assert) in method wrong_defaults_2
+        //@ check c.getDefaultUseCaches();
+            ^
+Completed proof of TestURLConnection.wrong_defaults_2(java.net.URLConnection) with prover !!!! - with warnings
+Completed proving methods in TestURLConnection
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLConnection/TestURLConnection.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+12 verification failures

@@ -1,0 +1,29 @@
+Proving methods in TestURLEncoder
+Starting proof of TestURLEncoder.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLEncoder.empty() with prover !!!! - no warnings
+Starting proof of TestURLEncoder.text(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLEncoder.text(String) with prover !!!! - no warnings
+Starting proof of TestURLEncoder.wrong_empty_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLEncoder/TestURLEncoder.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_1
+        //@ check s.length() != 0;
+            ^
+Completed proof of TestURLEncoder.wrong_empty_1() with prover !!!! - with warnings
+Starting proof of TestURLEncoder.wrong_empty_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLEncoder/TestURLEncoder.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_2
+        //@ check t.length() != 0;
+            ^
+Completed proof of TestURLEncoder.wrong_empty_2() with prover !!!! - with warnings
+Starting proof of TestURLEncoder.wrong_text_1(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLEncoder/TestURLEncoder.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_text_1
+        //@ check s == null;
+            ^
+Completed proof of TestURLEncoder.wrong_text_1(String) with prover !!!! - with warnings
+Starting proof of TestURLEncoder.wrong_text_2(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLEncoder/TestURLEncoder.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_text_2
+        //@ check t == null;
+            ^
+Completed proof of TestURLEncoder.wrong_text_2(String) with prover !!!! - with warnings
+Completed proving methods in TestURLEncoder
+4 verification failures

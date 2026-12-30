@@ -1,0 +1,57 @@
+Proving methods in TestNotDirectoryException
+Starting proof of TestNotDirectoryException.file() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNotDirectoryException.file() with prover !!!! - no warnings
+Starting proof of TestNotDirectoryException.fileNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNotDirectoryException.fileNull() with prover !!!! - no warnings
+Starting proof of TestNotDirectoryException.superclass() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNotDirectoryException.superclass() with prover !!!! - no warnings
+Starting proof of TestNotDirectoryException.wrong_file_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_file_1
+        //@ check e.getFile() != "f";
+            ^
+Completed proof of TestNotDirectoryException.wrong_file_1() with prover !!!! - with warnings
+Starting proof of TestNotDirectoryException.wrong_file_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_file_2
+        //@ check e.getOtherFile() != null;
+            ^
+Completed proof of TestNotDirectoryException.wrong_file_2() with prover !!!! - with warnings
+Starting proof of TestNotDirectoryException.wrong_file_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_file_3
+        //@ check e.getReason() != null;
+            ^
+Completed proof of TestNotDirectoryException.wrong_file_3() with prover !!!! - with warnings
+Starting proof of TestNotDirectoryException.wrong_file_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_file_4
+        //@ check e.getCause() != null;
+            ^
+Completed proof of TestNotDirectoryException.wrong_file_4() with prover !!!! - with warnings
+Starting proof of TestNotDirectoryException.wrong_file_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_file_5
+        //@ check !(msg.equals("f"));
+            ^
+Completed proof of TestNotDirectoryException.wrong_file_5() with prover !!!! - with warnings
+Starting proof of TestNotDirectoryException.wrong_file_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_file_6
+        //@ check thrown;
+            ^
+Completed proof of TestNotDirectoryException.wrong_file_6() with prover !!!! - with warnings
+Starting proof of TestNotDirectoryException.wrong_fileNull_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_fileNull_1
+        //@ check e.getFile() != null;
+            ^
+Completed proof of TestNotDirectoryException.wrong_fileNull_1() with prover !!!! - with warnings
+Starting proof of TestNotDirectoryException.wrong_fileNull_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_fileNull_2
+        //@ check msg != null;
+            ^
+Completed proof of TestNotDirectoryException.wrong_fileNull_2() with prover !!!! - with warnings
+Starting proof of TestNotDirectoryException.wrong_superclass() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-NotDirectoryException/TestNotDirectoryException.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_superclass
+        //@ check e.getFile() != "f";
+            ^
+Completed proof of TestNotDirectoryException.wrong_superclass() with prover !!!! - with warnings
+Completed proving methods in TestNotDirectoryException
+9 verification failures

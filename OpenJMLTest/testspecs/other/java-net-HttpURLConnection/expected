@@ -1,0 +1,42 @@
+Proving methods in TestHttpURLConnection
+Starting proof of TestHttpURLConnection.redirects(java.net.HttpURLConnection) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpURLConnection.redirects(java.net.HttpURLConnection) with prover !!!! - no warnings
+Starting proof of TestHttpURLConnection.method(java.net.HttpURLConnection,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpURLConnection.method(java.net.HttpURLConnection,String) with prover !!!! - no warnings
+Starting proof of TestHttpURLConnection.streaming(java.net.HttpURLConnection) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpURLConnection.streaming(java.net.HttpURLConnection) with prover !!!! - no warnings
+Starting proof of TestHttpURLConnection.chunked(java.net.HttpURLConnection) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpURLConnection.chunked(java.net.HttpURLConnection) with prover !!!! - no warnings
+Starting proof of TestHttpURLConnection.wrong_redirects_1(java.net.HttpURLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_redirects_1
+        //@ check c.getInstanceFollowRedirects();
+            ^
+Completed proof of TestHttpURLConnection.wrong_redirects_1(java.net.HttpURLConnection) with prover !!!! - with warnings
+Starting proof of TestHttpURLConnection.wrong_redirects_2(java.net.HttpURLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_redirects_2
+        //@ check HttpURLConnection.getFollowRedirects() == b;
+            ^
+Completed proof of TestHttpURLConnection.wrong_redirects_2(java.net.HttpURLConnection) with prover !!!! - with warnings
+Starting proof of TestHttpURLConnection.wrong_method(java.net.HttpURLConnection,String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_method
+        //@ check c.getRequestMethod() != m;
+            ^
+Completed proof of TestHttpURLConnection.wrong_method(java.net.HttpURLConnection,String) with prover !!!! - with warnings
+Starting proof of TestHttpURLConnection.wrong_streaming(java.net.HttpURLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_streaming
+        //@ check !thrown;
+            ^
+Completed proof of TestHttpURLConnection.wrong_streaming(java.net.HttpURLConnection) with prover !!!! - with warnings
+Starting proof of TestHttpURLConnection.wrong_chunked(java.net.HttpURLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_chunked
+        //@ check !thrown;
+            ^
+Completed proof of TestHttpURLConnection.wrong_chunked(java.net.HttpURLConnection) with prover !!!! - with warnings
+Completed proving methods in TestHttpURLConnection
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+5 verification failures

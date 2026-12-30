@@ -1,0 +1,29 @@
+Proving methods in TestCollationElementIterator
+Starting proof of TestCollationElementIterator.parts() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollationElementIterator.parts() with prover !!!! - no warnings
+Starting proof of TestCollationElementIterator.iterate(java.text.CollationElementIterator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollationElementIterator.iterate(java.text.CollationElementIterator) with prover !!!! - no warnings
+Starting proof of TestCollationElementIterator.wrong_parts_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_parts_1
+        //@ check p != 2;
+            ^
+Completed proof of TestCollationElementIterator.wrong_parts_1() with prover !!!! - with warnings
+Starting proof of TestCollationElementIterator.wrong_parts_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_parts_2
+        //@ check s != 3;
+            ^
+Completed proof of TestCollationElementIterator.wrong_parts_2() with prover !!!! - with warnings
+Starting proof of TestCollationElementIterator.wrong_parts_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_parts_3
+        //@ check t != 4;
+            ^
+Completed proof of TestCollationElementIterator.wrong_parts_3() with prover !!!! - with warnings
+Starting proof of TestCollationElementIterator.wrong_iterate(java.text.CollationElementIterator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_iterate
+        //@ check !(k >= 0);
+            ^
+Completed proof of TestCollationElementIterator.wrong_iterate(java.text.CollationElementIterator) with prover !!!! - with warnings
+Completed proving methods in TestCollationElementIterator
+4 verification failures

@@ -1,0 +1,25 @@
+OUT:
+testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:44: verify: JML assertion is false
+        //@ check s != f.getSeparator();
+            ^
+testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:50: verify: JML assertion is false
+        //@ check o != f.isOpen();
+            ^
+testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:57: verify: JML assertion is false
+        //@ check p != f.provider();
+            ^
+testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:67: verify: JML assertion is false
+        //@ check !(d != null & i != null & v != null);
+            ^
+testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:72: verify: JML assertion is false
+        //@ check p == null;
+            ^
+testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:78: verify: JML assertion is false
+        //@ check m == null;
+            ^
+testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:85: verify: JML assertion is false
+        //@ check w == null;
+            ^
+DONE
+
+ERR:

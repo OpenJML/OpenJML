@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:23: verify: JML assertion is false
+        //@ check a == null;
+            ^
+testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:29: verify: JML assertion is false
+        //@ check !(\nonnullelements(a));
+            ^
+DONE
+
+ERR:

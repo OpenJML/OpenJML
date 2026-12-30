@@ -1,0 +1,40 @@
+OUT:
+testspecs/other/java-text-AttributedCharacterIterator/TestAttributedCharacterIterator.java:59: verify: JML assertion is false
+        //@ check !(i.getBeginIndex() <= s);
+            ^
+testspecs/other/java-text-AttributedCharacterIterator/TestAttributedCharacterIterator.java:64: verify: JML assertion is false
+        //@ check !(s <= i.getIndex());
+            ^
+testspecs/other/java-text-AttributedCharacterIterator/TestAttributedCharacterIterator.java:69: verify: JML assertion is false
+        //@ check !(i.getIndex() <= e);
+            ^
+testspecs/other/java-text-AttributedCharacterIterator/TestAttributedCharacterIterator.java:74: verify: JML assertion is false
+        //@ check !(e <= i.getEndIndex());
+            ^
+testspecs/other/java-text-AttributedCharacterIterator/TestAttributedCharacterIterator.java:79: verify: JML assertion is false
+        //@ check !(s <= e);
+            ^
+testspecs/other/java-text-AttributedCharacterIterator/TestAttributedCharacterIterator.java:86: verify: JML assertion is false
+        //@ check !(t <= f);
+            ^
+testspecs/other/java-text-AttributedCharacterIterator/TestAttributedCharacterIterator.java:95: verify: JML assertion is false
+        //@ check m == null;
+            ^
+testspecs/other/java-text-AttributedCharacterIterator/TestAttributedCharacterIterator.java:100: verify: JML assertion is false
+        //@ check a == AttributedCharacterIterator.Attribute.READING;
+            ^
+testspecs/other/java-text-AttributedCharacterIterator/TestAttributedCharacterIterator.java:106: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-text-AttributedCharacterIterator/TestAttributedCharacterIterator.java:113: verify: JML assertion is false
+        //@ check c;
+            ^
+testspecs/other/java-text-AttributedCharacterIterator/TestAttributedCharacterIterator.java:121: verify: JML assertion is false
+        //@ check d;
+            ^
+testspecs/other/java-text-AttributedCharacterIterator/TestAttributedCharacterIterator.java:130: verify: JML assertion is false
+        //@ check s == null;
+            ^
+DONE
+
+ERR:

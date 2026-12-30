@@ -1,0 +1,16 @@
+Proving methods in TestAsynchronousChannelProvider
+Starting proof of TestAsynchronousChannelProvider.open(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousChannelProvider.open(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!! - no warnings
+Starting proof of TestAsynchronousChannelProvider.wrong_open_1(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AsynchronousChannelProvider/TestAsynchronousChannelProvider.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_open_1
+        //@ check !c.isOpen();
+            ^
+Completed proof of TestAsynchronousChannelProvider.wrong_open_1(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!! - with warnings
+Starting proof of TestAsynchronousChannelProvider.wrong_open_2(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AsynchronousChannelProvider/TestAsynchronousChannelProvider.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_open_2
+        //@ check c.isOpen();
+            ^
+Completed proof of TestAsynchronousChannelProvider.wrong_open_2(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!! - with warnings
+Completed proving methods in TestAsynchronousChannelProvider
+2 verification failures

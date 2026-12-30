@@ -1,0 +1,11 @@
+Proving methods in TestDosFileAttributeView
+Starting proof of TestDosFileAttributeView.view(java.nio.file.attribute.DosFileAttributeView) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDosFileAttributeView.view(java.nio.file.attribute.DosFileAttributeView) with prover !!!! - no warnings
+Starting proof of TestDosFileAttributeView.wrong_view(java.nio.file.attribute.DosFileAttributeView) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-DosFileAttributeView/TestDosFileAttributeView.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_view
+        //@ check !(s.equals("dos"));
+            ^
+Completed proof of TestDosFileAttributeView.wrong_view(java.nio.file.attribute.DosFileAttributeView) with prover !!!! - with warnings
+Completed proving methods in TestDosFileAttributeView
+1 verification failure

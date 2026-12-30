@@ -1,0 +1,25 @@
+OUT:
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:48: verify: JML assertion is false
+        //@ check !(!b & o & k);
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:55: verify: JML assertion is false
+        //@ check !(v == SelectionKey.OP_READ + SelectionKey.OP_WRITE + SelectionKey.OP_CONNECT);
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:64: verify: JML assertion is false
+        //@ check o;
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:69: verify: JML assertion is false
+        //@ check s != c;
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:75: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:80: verify: JML assertion is false
+        //@ check !(k.channel() == c & k.selector() == s);
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:86: verify: JML assertion is false
+        //@ check a != "a";
+            ^
+DONE
+
+ERR:

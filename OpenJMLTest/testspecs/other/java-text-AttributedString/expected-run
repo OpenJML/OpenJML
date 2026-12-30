@@ -1,0 +1,34 @@
+OUT:
+testspecs/other/java-text-AttributedString/TestAttributedString.java:71: verify: JML assertion is false
+        //@ check i.getBeginIndex() != 0;
+            ^
+testspecs/other/java-text-AttributedString/TestAttributedString.java:78: verify: JML assertion is false
+        //@ check i.getEndIndex() != 3;
+            ^
+testspecs/other/java-text-AttributedString/TestAttributedString.java:85: verify: JML assertion is false
+        //@ check i.getIndex() != 0;
+            ^
+testspecs/other/java-text-AttributedString/TestAttributedString.java:93: verify: JML assertion is false
+        //@ check i.getIndex() != 1;
+            ^
+testspecs/other/java-text-AttributedString/TestAttributedString.java:101: verify: JML assertion is false
+        //@ check i.getEndIndex() != 2;
+            ^
+testspecs/other/java-text-AttributedString/TestAttributedString.java:110: verify: JML assertion is false
+        //@ check i.getEndIndex() != 3;
+            ^
+testspecs/other/java-text-AttributedString/TestAttributedString.java:121: verify: JML assertion is false
+        //@ check j.getEndIndex() != 2;
+            ^
+testspecs/other/java-text-AttributedString/TestAttributedString.java:128: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-text-AttributedString/TestAttributedString.java:136: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-text-AttributedString/TestAttributedString.java:146: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

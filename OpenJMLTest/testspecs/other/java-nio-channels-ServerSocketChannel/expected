@@ -1,0 +1,24 @@
+Proving methods in TestServerSocketChannel
+Starting proof of TestServerSocketChannel.open() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServerSocketChannel.open() with prover !!!! - no warnings
+Starting proof of TestServerSocketChannel.accept(java.nio.channels.ServerSocketChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServerSocketChannel.accept(java.nio.channels.ServerSocketChannel) with prover !!!! - no warnings
+Starting proof of TestServerSocketChannel.wrong_open_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-ServerSocketChannel/TestServerSocketChannel.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_open_1
+        //@ check !(o & b);
+            ^
+Completed proof of TestServerSocketChannel.wrong_open_1() with prover !!!! - with warnings
+Starting proof of TestServerSocketChannel.wrong_open_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-ServerSocketChannel/TestServerSocketChannel.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_open_2
+        //@ check v != SelectionKey.OP_ACCEPT;
+            ^
+Completed proof of TestServerSocketChannel.wrong_open_2() with prover !!!! - with warnings
+Starting proof of TestServerSocketChannel.wrong_open_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-ServerSocketChannel/TestServerSocketChannel.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_open_3
+        //@ check o;
+            ^
+Completed proof of TestServerSocketChannel.wrong_open_3() with prover !!!! - with warnings
+Completed proving methods in TestServerSocketChannel
+3 verification failures

@@ -1,0 +1,57 @@
+Proving methods in TestFileSystemLoopException
+Starting proof of TestFileSystemLoopException.file() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystemLoopException.file() with prover !!!! - no warnings
+Starting proof of TestFileSystemLoopException.fileNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystemLoopException.fileNull() with prover !!!! - no warnings
+Starting proof of TestFileSystemLoopException.superclass() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystemLoopException.superclass() with prover !!!! - no warnings
+Starting proof of TestFileSystemLoopException.wrong_file_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemLoopException/TestFileSystemLoopException.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_file_1
+        //@ check e.getFile() != "f";
+            ^
+Completed proof of TestFileSystemLoopException.wrong_file_1() with prover !!!! - with warnings
+Starting proof of TestFileSystemLoopException.wrong_file_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemLoopException/TestFileSystemLoopException.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_file_2
+        //@ check e.getOtherFile() != null;
+            ^
+Completed proof of TestFileSystemLoopException.wrong_file_2() with prover !!!! - with warnings
+Starting proof of TestFileSystemLoopException.wrong_file_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemLoopException/TestFileSystemLoopException.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_file_3
+        //@ check e.getReason() != null;
+            ^
+Completed proof of TestFileSystemLoopException.wrong_file_3() with prover !!!! - with warnings
+Starting proof of TestFileSystemLoopException.wrong_file_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemLoopException/TestFileSystemLoopException.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_file_4
+        //@ check e.getCause() != null;
+            ^
+Completed proof of TestFileSystemLoopException.wrong_file_4() with prover !!!! - with warnings
+Starting proof of TestFileSystemLoopException.wrong_file_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemLoopException/TestFileSystemLoopException.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_file_5
+        //@ check !(msg.equals("f"));
+            ^
+Completed proof of TestFileSystemLoopException.wrong_file_5() with prover !!!! - with warnings
+Starting proof of TestFileSystemLoopException.wrong_file_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemLoopException/TestFileSystemLoopException.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_file_6
+        //@ check thrown;
+            ^
+Completed proof of TestFileSystemLoopException.wrong_file_6() with prover !!!! - with warnings
+Starting proof of TestFileSystemLoopException.wrong_fileNull_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemLoopException/TestFileSystemLoopException.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_fileNull_1
+        //@ check e.getFile() != null;
+            ^
+Completed proof of TestFileSystemLoopException.wrong_fileNull_1() with prover !!!! - with warnings
+Starting proof of TestFileSystemLoopException.wrong_fileNull_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemLoopException/TestFileSystemLoopException.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_fileNull_2
+        //@ check msg != null;
+            ^
+Completed proof of TestFileSystemLoopException.wrong_fileNull_2() with prover !!!! - with warnings
+Starting proof of TestFileSystemLoopException.wrong_superclass() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystemLoopException/TestFileSystemLoopException.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_superclass
+        //@ check e.getFile() != "f";
+            ^
+Completed proof of TestFileSystemLoopException.wrong_superclass() with prover !!!! - with warnings
+Completed proving methods in TestFileSystemLoopException
+9 verification failures

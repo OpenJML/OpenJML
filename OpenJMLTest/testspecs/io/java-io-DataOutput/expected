@@ -1,0 +1,19 @@
+Proving methods in TestDataOutput
+Starting proof of TestDataOutput.write() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataOutput.write() with prover !!!! - no warnings
+Starting proof of TestDataOutput.badRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataOutput.badRange() with prover !!!! - no warnings
+Starting proof of TestDataOutput.wrong_write() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutput/TestDataOutput.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_write
+        //@ check d == null;
+            ^
+Completed proof of TestDataOutput.wrong_write() with prover !!!! - with warnings
+Starting proof of TestDataOutput.wrong_badRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutput/TestDataOutput.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_badRange
+        //@ check !thrown;
+            ^
+Completed proof of TestDataOutput.wrong_badRange() with prover !!!! - with warnings
+Completed proving methods in TestDataOutput
+2 verification failures

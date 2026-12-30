@@ -1,0 +1,79 @@
+OUT:
+testspecs/other/java-net-Socket/TestSocket.java:135: verify: JML assertion is false
+        //@ check s.isBound();
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:140: verify: JML assertion is false
+        //@ check s.isConnected();
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:145: verify: JML assertion is false
+        //@ check s.isClosed();
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:150: verify: JML assertion is false
+        //@ check s.isInputShutdown();
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:155: verify: JML assertion is false
+        //@ check s.isOutputShutdown();
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:161: verify: JML assertion is false
+        //@ check a != null;
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:168: verify: JML assertion is false
+        //@ check p != 0;
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:175: verify: JML assertion is false
+        //@ check q != -1;
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:183: verify: JML assertion is false
+        //@ check r != null;
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:192: verify: JML assertion is false
+        //@ check !s.isClosed();
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:197: verify: JML assertion is false
+        //@ check !s.isBound();
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:203: verify: JML assertion is false
+        //@ check !(-1 <= q);
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:210: verify: JML assertion is false
+        //@ check r == null;
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:217: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:226: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:232: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:238: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:244: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:250: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:256: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:266: verify: JML assertion is false
+        //@ check !(n >= -1);
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:278: verify: JML assertion is false
+        //@ check !(n >= 0);
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:293: verify: JML assertion is false
+        //@ check t != s;
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:308: verify: JML assertion is false
+        //@ check s.isClosed();
+            ^
+testspecs/other/java-net-Socket/TestSocket.java:324: verify: JML assertion is false
+        //@ check x == null;
+            ^
+DONE
+
+ERR:

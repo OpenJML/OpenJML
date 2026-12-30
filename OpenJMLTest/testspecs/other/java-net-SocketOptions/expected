@@ -1,0 +1,11 @@
+Proving methods in TestSocketOptions
+Starting proof of TestSocketOptions.values() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketOptions.values() with prover !!!! - no warnings
+Starting proof of TestSocketOptions.wrong_values() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketOptions/TestSocketOptions.java:19: verify: The prover cannot establish an assertion (Assert) in method wrong_values
+        //@ check !(t == 0x1006 & l == 128);
+            ^
+Completed proof of TestSocketOptions.wrong_values() with prover !!!! - with warnings
+Completed proving methods in TestSocketOptions
+1 verification failure

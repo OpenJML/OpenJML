@@ -1,0 +1,140 @@
+Proving methods in TestPushbackReader
+Starting proof of TestPushbackReader.unread(char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackReader.unread(char) with prover !!!! - no warnings
+Starting proof of TestPushbackReader.unreadTwo() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackReader.unreadTwo() with prover !!!! - no warnings
+Starting proof of TestPushbackReader.full() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackReader.full() with prover !!!! - no warnings
+Starting proof of TestPushbackReader.unreadArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackReader.unreadArray() with prover !!!! - no warnings
+Starting proof of TestPushbackReader.unreadArrayFull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackReader.unreadArrayFull() with prover !!!! - no warnings
+Starting proof of TestPushbackReader.skip() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackReader.skip() with prover !!!! - no warnings
+Starting proof of TestPushbackReader.badSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackReader.badSize() with prover !!!! - no warnings
+Starting proof of TestPushbackReader.mark() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackReader.mark() with prover !!!! - no warnings
+Starting proof of TestPushbackReader.closed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPushbackReader.closed() with prover !!!! - no warnings
+Starting proof of TestPushbackReader.wrong_unread_1(char) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_unread_1
+        //@ check !y;
+            ^
+Completed proof of TestPushbackReader.wrong_unread_1(char) with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_unread_2(char) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:145: verify: The prover cannot establish an assertion (Assert) in method wrong_unread_2
+        //@ check d != c;
+            ^
+Completed proof of TestPushbackReader.wrong_unread_2(char) with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_unread_3(char) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_unread_3
+        //@ check !(-1 <= e <= 65535);
+            ^
+Completed proof of TestPushbackReader.wrong_unread_3(char) with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_unreadTwo_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:162: verify: The prover cannot establish an assertion (Assert) in method wrong_unreadTwo_1
+        //@ check !(a == 'y');
+            ^
+Completed proof of TestPushbackReader.wrong_unreadTwo_1() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_unreadTwo_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:170: verify: The prover cannot establish an assertion (Assert) in method wrong_unreadTwo_2
+        //@ check !(b == 'x');
+            ^
+Completed proof of TestPushbackReader.wrong_unreadTwo_2() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_full() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:178: verify: The prover cannot establish an assertion (Assert) in method wrong_full
+        //@ check !thrown;
+            ^
+Completed proof of TestPushbackReader.wrong_full() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_unreadArray_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:187: verify: The prover cannot establish an assertion (Assert) in method wrong_unreadArray_1
+        //@ check n != 3;
+            ^
+Completed proof of TestPushbackReader.wrong_unreadArray_1() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_unreadArray_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:196: verify: The prover cannot establish an assertion (Assert) in method wrong_unreadArray_2
+        //@ check !(buf[0] == 'w');
+            ^
+Completed proof of TestPushbackReader.wrong_unreadArray_2() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_unreadArray_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:205: verify: The prover cannot establish an assertion (Assert) in method wrong_unreadArray_3
+        //@ check !(buf[2] == 'y');
+            ^
+Completed proof of TestPushbackReader.wrong_unreadArray_3() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_unreadArrayFull_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:212: verify: The prover cannot establish an assertion (Assert) in method wrong_unreadArrayFull_1
+        //@ check !thrown;
+            ^
+Completed proof of TestPushbackReader.wrong_unreadArrayFull_1() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_unreadArrayFull_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:221: verify: The prover cannot establish an assertion (Assert) in method wrong_unreadArrayFull_2
+        //@ check !thrown;
+            ^
+Completed proof of TestPushbackReader.wrong_unreadArrayFull_2() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_skip_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:228: verify: The prover cannot establish an assertion (Assert) in method wrong_skip_1
+        //@ check n != 2;
+            ^
+Completed proof of TestPushbackReader.wrong_skip_1() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_skip_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:236: verify: The prover cannot establish an assertion (Assert) in method wrong_skip_2
+        //@ check !(c == 'z');
+            ^
+Completed proof of TestPushbackReader.wrong_skip_2() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_skip_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:246: verify: The prover cannot establish an assertion (Assert) in method wrong_skip_3
+        //@ check !thrown;
+            ^
+Completed proof of TestPushbackReader.wrong_skip_3() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_badSize() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:252: verify: The prover cannot establish an assertion (Assert) in method wrong_badSize
+        //@ check !thrown;
+            ^
+Completed proof of TestPushbackReader.wrong_badSize() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_mark_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:258: verify: The prover cannot establish an assertion (Assert) in method wrong_mark_1
+        //@ check s;
+            ^
+Completed proof of TestPushbackReader.wrong_mark_1() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_mark_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:266: verify: The prover cannot establish an assertion (Assert) in method wrong_mark_2
+        //@ check !thrown;
+            ^
+Completed proof of TestPushbackReader.wrong_mark_2() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_mark_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:276: verify: The prover cannot establish an assertion (Assert) in method wrong_mark_3
+        //@ check !thrown;
+            ^
+Completed proof of TestPushbackReader.wrong_mark_3() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_closed_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:281: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_1
+        //-RAC@ check !r.isOpen;
+                ^
+Completed proof of TestPushbackReader.wrong_closed_1() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_closed_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:287: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_2
+        //-RAC@ check r.isOpen;
+                ^
+Completed proof of TestPushbackReader.wrong_closed_2() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_closed_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:295: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_3
+        //@ check !thrown;
+            ^
+Completed proof of TestPushbackReader.wrong_closed_3() with prover !!!! - with warnings
+Starting proof of TestPushbackReader.wrong_closed_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PushbackReader/TestPushbackReader.java:305: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_4
+        //@ check !thrown;
+            ^
+Completed proof of TestPushbackReader.wrong_closed_4() with prover !!!! - with warnings
+Completed proving methods in TestPushbackReader
+22 verification failures

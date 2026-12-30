@@ -1,8 +1,14 @@
 OUT:
-testspecs/other/java-nio-file-Files/TestFiles.java:37: verify: JML assertion is false
+testspecs/other/java-nio-file-Files/TestFiles.java:83: verify: JML assertion is false
+        //@ check n < 0;
+            ^
+testspecs/other/java-nio-file-Files/TestFiles.java:109: verify: JML assertion is false
+        //@ check q != t;
+            ^
+testspecs/other/java-nio-file-Files/TestFiles.java:44: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/java-nio-file-Files/TestFiles.java:47: verify: JML assertion is false
+testspecs/other/java-nio-file-Files/TestFiles.java:54: verify: JML assertion is false
         //@ check !threw;
             ^
 DONE

@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-text-SimpleDateFormat/TestSimpleDateFormat.java:52: verify: JML assertion is false
+        //@ check a == b;
+            ^
+testspecs/other/java-text-SimpleDateFormat/TestSimpleDateFormat.java:61: verify: JML assertion is false
+        //@ check !(b & !c & k != f);
+            ^
+DONE
+
+ERR:

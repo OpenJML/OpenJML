@@ -1,0 +1,22 @@
+OUT:
+testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:54: verify: JML assertion is false
+        //@ check a == b;
+            ^
+testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:65: verify: JML assertion is false
+        //@ check d.getLocalPatternChars() != s;
+            ^
+testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:72: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:77: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:83: verify: JML assertion is false
+        //@ check c;
+            ^
+testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:90: verify: JML assertion is false
+        //@ check k == d;
+            ^
+DONE
+
+ERR:

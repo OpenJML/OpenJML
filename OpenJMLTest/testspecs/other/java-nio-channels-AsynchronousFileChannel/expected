@@ -1,0 +1,37 @@
+Proving methods in TestAsynchronousFileChannel
+Starting proof of TestAsynchronousFileChannel.size(java.nio.channels.AsynchronousFileChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousFileChannel.size(java.nio.channels.AsynchronousFileChannel) with prover !!!! - no warnings
+Starting proof of TestAsynchronousFileChannel.lock(java.nio.channels.AsynchronousFileChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousFileChannel.lock(java.nio.channels.AsynchronousFileChannel) with prover !!!! - no warnings
+Starting proof of TestAsynchronousFileChannel.badPosition(java.nio.channels.AsynchronousFileChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousFileChannel.badPosition(java.nio.channels.AsynchronousFileChannel) with prover !!!! - no warnings
+Starting proof of TestAsynchronousFileChannel.wrong_size_1(java.nio.channels.AsynchronousFileChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_size_1
+        //@ check !(n >= 0);
+            ^
+Completed proof of TestAsynchronousFileChannel.wrong_size_1(java.nio.channels.AsynchronousFileChannel) with prover !!!! - with warnings
+Starting proof of TestAsynchronousFileChannel.wrong_size_2(java.nio.channels.AsynchronousFileChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_size_2
+        //@ check d != c;
+            ^
+Completed proof of TestAsynchronousFileChannel.wrong_size_2(java.nio.channels.AsynchronousFileChannel) with prover !!!! - with warnings
+Starting proof of TestAsynchronousFileChannel.wrong_lock_1(java.nio.channels.AsynchronousFileChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_lock_1
+            //@ check p != 2;
+                ^
+Completed proof of TestAsynchronousFileChannel.wrong_lock_1(java.nio.channels.AsynchronousFileChannel) with prover !!!! - with warnings
+Starting proof of TestAsynchronousFileChannel.wrong_lock_2(java.nio.channels.AsynchronousFileChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_lock_2
+            //@ check !(v & !s);
+                ^
+Completed proof of TestAsynchronousFileChannel.wrong_lock_2(java.nio.channels.AsynchronousFileChannel) with prover !!!! - with warnings
+Starting proof of TestAsynchronousFileChannel.wrong_badPosition(java.nio.channels.AsynchronousFileChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_badPosition
+        //@ check !thrown;
+            ^
+Completed proof of TestAsynchronousFileChannel.wrong_badPosition(java.nio.channels.AsynchronousFileChannel) with prover !!!! - with warnings
+Completed proving methods in TestAsynchronousFileChannel
+5 verification failures

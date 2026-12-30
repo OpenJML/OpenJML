@@ -1,0 +1,16 @@
+OUT:
+testspecs/other/java-nio-channels-FileLock/TestFileLock.java:42: verify: JML assertion is false
+        //@ check !(p >= 0 & n >= 0);
+            ^
+testspecs/other/java-nio-channels-FileLock/TestFileLock.java:49: verify: JML assertion is false
+        //@ check !(!a & b);
+            ^
+testspecs/other/java-nio-channels-FileLock/TestFileLock.java:56: verify: JML assertion is false
+        //@ check !(c & !d);
+            ^
+testspecs/other/java-nio-channels-FileLock/TestFileLock.java:64: verify: JML assertion is false
+        //@ check v;
+            ^
+DONE
+
+ERR:

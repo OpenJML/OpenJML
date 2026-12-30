@@ -1,0 +1,44 @@
+Proving methods in TestFileSystem
+Starting proof of TestFileSystem.query(java.nio.file.FileSystem) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystem.query(java.nio.file.FileSystem) with prover !!!! - no warnings
+Starting proof of TestFileSystem.make(java.nio.file.FileSystem) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystem.make(java.nio.file.FileSystem) with prover !!!! - no warnings
+Starting proof of TestFileSystem.wrong_query_1(java.nio.file.FileSystem) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+        //@ check s != f.getSeparator();
+            ^
+Completed proof of TestFileSystem.wrong_query_1(java.nio.file.FileSystem) with prover !!!! - with warnings
+Starting proof of TestFileSystem.wrong_query_2(java.nio.file.FileSystem) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+        //@ check o != f.isOpen();
+            ^
+Completed proof of TestFileSystem.wrong_query_2(java.nio.file.FileSystem) with prover !!!! - with warnings
+Starting proof of TestFileSystem.wrong_query_3(java.nio.file.FileSystem) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_query_3
+        //@ check p != f.provider();
+            ^
+Completed proof of TestFileSystem.wrong_query_3(java.nio.file.FileSystem) with prover !!!! - with warnings
+Starting proof of TestFileSystem.wrong_query_4(java.nio.file.FileSystem) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_query_4
+        //@ check !(d != null & i != null & v != null);
+            ^
+Completed proof of TestFileSystem.wrong_query_4(java.nio.file.FileSystem) with prover !!!! - with warnings
+Starting proof of TestFileSystem.wrong_make_1(java.nio.file.FileSystem) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_make_1
+        //@ check p == null;
+            ^
+Completed proof of TestFileSystem.wrong_make_1(java.nio.file.FileSystem) with prover !!!! - with warnings
+Starting proof of TestFileSystem.wrong_make_2(java.nio.file.FileSystem) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_make_2
+        //@ check m == null;
+            ^
+Completed proof of TestFileSystem.wrong_make_2(java.nio.file.FileSystem) with prover !!!! - with warnings
+Starting proof of TestFileSystem.wrong_make_3(java.nio.file.FileSystem) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_make_3
+        //@ check w == null;
+            ^
+Completed proof of TestFileSystem.wrong_make_3(java.nio.file.FileSystem) with prover !!!! - with warnings
+Completed proving methods in TestFileSystem
+7 verification failures

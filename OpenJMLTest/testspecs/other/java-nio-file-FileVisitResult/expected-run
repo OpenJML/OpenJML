@@ -1,0 +1,25 @@
+OUT:
+testspecs/other/java-nio-file-FileVisitResult/TestFileVisitResult.java:40: verify: JML assertion is false
+        //@ check v.length != 4;
+            ^
+testspecs/other/java-nio-file-FileVisitResult/TestFileVisitResult.java:45: verify: JML assertion is false
+        //@ check v[0] != FileVisitResult.CONTINUE;
+            ^
+testspecs/other/java-nio-file-FileVisitResult/TestFileVisitResult.java:50: verify: JML assertion is false
+        //@ check v[3] != FileVisitResult.SKIP_SIBLINGS;
+            ^
+testspecs/other/java-nio-file-FileVisitResult/TestFileVisitResult.java:55: verify: JML assertion is false
+        //@ check FileVisitResult.CONTINUE == FileVisitResult.SKIP_SIBLINGS;
+            ^
+testspecs/other/java-nio-file-FileVisitResult/TestFileVisitResult.java:59: verify: JML assertion is false
+        //@ check FileVisitResult.CONTINUE.ordinal() != 0;
+            ^
+testspecs/other/java-nio-file-FileVisitResult/TestFileVisitResult.java:63: verify: JML assertion is false
+        //@ check FileVisitResult.SKIP_SIBLINGS.ordinal() != 3;
+            ^
+testspecs/other/java-nio-file-FileVisitResult/TestFileVisitResult.java:68: verify: JML assertion is false
+        //@ check e == null;
+            ^
+DONE
+
+ERR:

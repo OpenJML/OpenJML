@@ -1,0 +1,115 @@
+OUT:
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:150: verify: JML assertion is false
+        //@ check c.getName() != "n";
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:155: verify: JML assertion is false
+        //@ check c.getValue() != "v";
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:160: verify: JML assertion is false
+        //@ check c.getComment() != null;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:165: verify: JML assertion is false
+        //@ check c.getCommentURL() != null;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:170: verify: JML assertion is false
+        //@ check c.getDomain() != null;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:175: verify: JML assertion is false
+        //@ check c.getPath() != null;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:180: verify: JML assertion is false
+        //@ check c.getPortlist() != null;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:185: verify: JML assertion is false
+        //@ check c.getDiscard();
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:190: verify: JML assertion is false
+        //@ check c.getSecure();
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:195: verify: JML assertion is false
+        //@ check c.isHttpOnly();
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:200: verify: JML assertion is false
+        //@ check c.getMaxAge() != -1;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:205: verify: JML assertion is false
+        //@ check c.getVersion() != 1;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:210: verify: JML assertion is false
+        //@ check c.getComment() != s;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:216: verify: JML assertion is false
+        //@ check c.getCommentURL() != s;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:223: verify: JML assertion is false
+        //@ check c.getPath() != s;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:231: verify: JML assertion is false
+        //@ check c.getPortlist() != s;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:240: verify: JML assertion is false
+        //@ check c.getValue() != s;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:250: verify: JML assertion is false
+        //@ check c.getDiscard() != b;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:261: verify: JML assertion is false
+        //@ check c.getSecure() != b;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:273: verify: JML assertion is false
+        //@ check c.isHttpOnly() != b;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:286: verify: JML assertion is false
+        //@ check c.getMaxAge() != n;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:300: verify: JML assertion is false
+        //@ check c.getVersion() != 0;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:305: verify: JML assertion is false
+        //@ check c.getDomain() == null;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:311: verify: JML assertion is false
+        //@ check c.getDomain() != null;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:316: verify: JML assertion is false
+        //@ check c.getValue() != null;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:322: verify: JML assertion is false
+        //@ check c.getPath() != null;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:328: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:336: verify: JML assertion is false
+        //@ check d;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:342: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:347: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:353: verify: JML assertion is false
+        //@ check c;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:358: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:364: verify: JML assertion is false
+        //@ check !d;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:371: verify: JML assertion is false
+        //@ check k == c;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:378: verify: JML assertion is false
+        //@ check !(k instanceof HttpCookie);
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:386: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-net-HttpCookie/TestHttpCookie.java:391: verify: JML assertion is false
+        //@ check l == null;
+            ^
+DONE
+
+ERR:

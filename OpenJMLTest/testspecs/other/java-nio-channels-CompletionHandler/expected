@@ -1,0 +1,27 @@
+Proving methods in TestCompletionHandler
+Proving methods in TestCompletionHandler.Count
+Starting proof of TestCompletionHandler.Count.Count() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletionHandler.Count.Count() with prover !!!! - no warnings
+Starting proof of TestCompletionHandler.Count.completed(@Nullable Integer,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletionHandler.Count.completed(@Nullable Integer,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestCompletionHandler.Count.failed(Throwable,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletionHandler.Count.failed(Throwable,@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestCompletionHandler.Count
+Starting proof of TestCompletionHandler.handle() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletionHandler.handle() with prover !!!! - no warnings
+Starting proof of TestCompletionHandler.wrong_handle_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-CompletionHandler/TestCompletionHandler.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_handle_1
+        //@ check c.n != 1;
+            ^
+Completed proof of TestCompletionHandler.wrong_handle_1() with prover !!!! - with warnings
+Starting proof of TestCompletionHandler.wrong_handle_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-CompletionHandler/TestCompletionHandler.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_handle_2
+        //@ check c.n != 2;
+            ^
+Completed proof of TestCompletionHandler.wrong_handle_2() with prover !!!! - with warnings
+Completed proving methods in TestCompletionHandler
+2 verification failures

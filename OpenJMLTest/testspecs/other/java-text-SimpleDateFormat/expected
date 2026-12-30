@@ -1,0 +1,25 @@
+Proving methods in TestSimpleDateFormat
+Starting proof of TestSimpleDateFormat.construct(java.util.Date) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleDateFormat.construct(java.util.Date) with prover !!!! - no warnings
+Starting proof of TestSimpleDateFormat.patterns(java.text.SimpleDateFormat,java.util.Calendar) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleDateFormat.patterns(java.text.SimpleDateFormat,java.util.Calendar) with prover !!!! - no warnings
+Starting proof of TestSimpleDateFormat.symbols(java.text.SimpleDateFormat) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleDateFormat.symbols(java.text.SimpleDateFormat) with prover !!!! - no warnings
+Starting proof of TestSimpleDateFormat.equality(java.text.SimpleDateFormat) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleDateFormat.equality(java.text.SimpleDateFormat) with prover !!!! - no warnings
+Starting proof of TestSimpleDateFormat.wrong_symbols(java.text.SimpleDateFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-SimpleDateFormat/TestSimpleDateFormat.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_symbols
+        //@ check a == b;
+            ^
+Completed proof of TestSimpleDateFormat.wrong_symbols(java.text.SimpleDateFormat) with prover !!!! - with warnings
+Starting proof of TestSimpleDateFormat.wrong_equality(java.text.SimpleDateFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-SimpleDateFormat/TestSimpleDateFormat.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+        //@ check !(b & !c & k != f);
+            ^
+Completed proof of TestSimpleDateFormat.wrong_equality(java.text.SimpleDateFormat) with prover !!!! - with warnings
+Completed proving methods in TestSimpleDateFormat
+2 verification failures

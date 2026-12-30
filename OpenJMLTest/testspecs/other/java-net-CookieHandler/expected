@@ -1,0 +1,24 @@
+Proving methods in TestCookieHandler
+Starting proof of TestCookieHandler.setDefault(java.net.CookieHandler) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCookieHandler.setDefault(java.net.CookieHandler) with prover !!!! - no warnings
+Starting proof of TestCookieHandler.use(java.net.CookieHandler,java.net.URI) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCookieHandler.use(java.net.CookieHandler,java.net.URI) with prover !!!! - no warnings
+Starting proof of TestCookieHandler.wrong_setDefault_1(java.net.CookieHandler) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CookieHandler/TestCookieHandler.java:31: verify: The prover cannot establish an assertion (Assert) in method wrong_setDefault_1
+        //@ check CookieHandler.getDefault() != h;
+            ^
+Completed proof of TestCookieHandler.wrong_setDefault_1(java.net.CookieHandler) with prover !!!! - with warnings
+Starting proof of TestCookieHandler.wrong_setDefault_2(java.net.CookieHandler) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CookieHandler/TestCookieHandler.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_setDefault_2
+        //@ check CookieHandler.getDefault() != null;
+            ^
+Completed proof of TestCookieHandler.wrong_setDefault_2(java.net.CookieHandler) with prover !!!! - with warnings
+Starting proof of TestCookieHandler.wrong_use(java.net.CookieHandler,java.net.URI) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CookieHandler/TestCookieHandler.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_use
+        //@ check r == null;
+            ^
+Completed proof of TestCookieHandler.wrong_use(java.net.CookieHandler,java.net.URI) with prover !!!! - with warnings
+Completed proving methods in TestCookieHandler
+3 verification failures

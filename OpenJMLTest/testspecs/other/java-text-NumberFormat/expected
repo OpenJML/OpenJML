@@ -1,0 +1,148 @@
+Proving methods in TestNumberFormat
+Starting proof of TestNumberFormat.maximumInteger(java.text.NumberFormat,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNumberFormat.maximumInteger(java.text.NumberFormat,int) with prover !!!! - no warnings
+Starting proof of TestNumberFormat.minimumInteger(java.text.NumberFormat) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNumberFormat.minimumInteger(java.text.NumberFormat) with prover !!!! - no warnings
+Starting proof of TestNumberFormat.maximumFraction(java.text.NumberFormat) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNumberFormat.maximumFraction(java.text.NumberFormat) with prover !!!! - no warnings
+Starting proof of TestNumberFormat.minimumFraction(java.text.NumberFormat) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNumberFormat.minimumFraction(java.text.NumberFormat) with prover !!!! - no warnings
+Starting proof of TestNumberFormat.flags(java.text.NumberFormat,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNumberFormat.flags(java.text.NumberFormat,boolean) with prover !!!! - no warnings
+Starting proof of TestNumberFormat.format(java.text.NumberFormat) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNumberFormat.format(java.text.NumberFormat) with prover !!!! - no warnings
+Starting proof of TestNumberFormat.parse(java.text.NumberFormat) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNumberFormat.parse(java.text.NumberFormat) with prover !!!! - no warnings
+Starting proof of TestNumberFormat.instances() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNumberFormat.instances() with prover !!!! - no warnings
+Starting proof of TestNumberFormat.equality(java.text.NumberFormat) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNumberFormat.equality(java.text.NumberFormat) with prover !!!! - no warnings
+Starting proof of TestNumberFormat.modes(java.text.NumberFormat) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNumberFormat.modes(java.text.NumberFormat) with prover !!!! - no warnings
+Starting proof of TestNumberFormat.wrong_maximumInteger_1(java.text.NumberFormat,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_maximumInteger_1
+        //@ check !(f.getMaximumIntegerDigits() == (n < 0 ? 0 : n));
+            ^
+Completed proof of TestNumberFormat.wrong_maximumInteger_1(java.text.NumberFormat,int) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_maximumInteger_2(java.text.NumberFormat,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_maximumInteger_2
+        //@ check !(f.getMinimumIntegerDigits() <= f.getMaximumIntegerDigits());
+            ^
+Completed proof of TestNumberFormat.wrong_maximumInteger_2(java.text.NumberFormat,int) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_maximumInteger_3(java.text.NumberFormat,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:143: verify: The prover cannot establish an assertion (Assert) in method wrong_maximumInteger_3
+        //@ check f.getMinimumFractionDigits() != 2;
+            ^
+Completed proof of TestNumberFormat.wrong_maximumInteger_3(java.text.NumberFormat,int) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_minimumInteger_1(java.text.NumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_minimumInteger_1
+        //@ check f.getMinimumIntegerDigits() != 8;
+            ^
+Completed proof of TestNumberFormat.wrong_minimumInteger_1(java.text.NumberFormat) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_minimumInteger_2(java.text.NumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_minimumInteger_2
+        //@ check f.getMaximumIntegerDigits() != 8;
+            ^
+Completed proof of TestNumberFormat.wrong_minimumInteger_2(java.text.NumberFormat) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_maximumFraction_1(java.text.NumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:161: verify: The prover cannot establish an assertion (Assert) in method wrong_maximumFraction_1
+        //@ check f.getMaximumFractionDigits() != 4;
+            ^
+Completed proof of TestNumberFormat.wrong_maximumFraction_1(java.text.NumberFormat) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_maximumFraction_2(java.text.NumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:167: verify: The prover cannot establish an assertion (Assert) in method wrong_maximumFraction_2
+        //@ check f.getMinimumFractionDigits() != 1;
+            ^
+Completed proof of TestNumberFormat.wrong_maximumFraction_2(java.text.NumberFormat) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_minimumFraction_1(java.text.NumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:173: verify: The prover cannot establish an assertion (Assert) in method wrong_minimumFraction_1
+        //@ check f.getMaximumFractionDigits() != 6;
+            ^
+Completed proof of TestNumberFormat.wrong_minimumFraction_1(java.text.NumberFormat) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_minimumFraction_2(java.text.NumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:179: verify: The prover cannot establish an assertion (Assert) in method wrong_minimumFraction_2
+        //@ check f.getMinimumFractionDigits() != 6;
+            ^
+Completed proof of TestNumberFormat.wrong_minimumFraction_2(java.text.NumberFormat) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_flags_1(java.text.NumberFormat,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:184: verify: The prover cannot establish an assertion (Assert) in method wrong_flags_1
+        //@ check f.isGroupingUsed() != b;
+            ^
+Completed proof of TestNumberFormat.wrong_flags_1(java.text.NumberFormat,boolean) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_flags_2(java.text.NumberFormat,boolean) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:190: verify: The prover cannot establish an assertion (Assert) in method wrong_flags_2
+        //@ check !(f.isParseIntegerOnly() == !b);
+            ^
+Completed proof of TestNumberFormat.wrong_flags_2(java.text.NumberFormat,boolean) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_format_1(java.text.NumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:195: verify: The prover cannot establish an assertion (Assert) in method wrong_format_1
+        //@ check s == null;
+            ^
+Completed proof of TestNumberFormat.wrong_format_1(java.text.NumberFormat) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_format_2(java.text.NumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_format_2
+        //@ check t == null;
+            ^
+Completed proof of TestNumberFormat.wrong_format_2(java.text.NumberFormat) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_format_3(java.text.NumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:209: verify: The prover cannot establish an assertion (Assert) in method wrong_format_3
+        //@ check c != b;
+            ^
+Completed proof of TestNumberFormat.wrong_format_3(java.text.NumberFormat) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_format_4(java.text.NumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:218: verify: The prover cannot establish an assertion (Assert) in method wrong_format_4
+        //@ check c != b;
+            ^
+Completed proof of TestNumberFormat.wrong_format_4(java.text.NumberFormat) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_format_5(java.text.NumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:228: verify: The prover cannot establish an assertion (Assert) in method wrong_format_5
+        //@ check c != b;
+            ^
+Completed proof of TestNumberFormat.wrong_format_5(java.text.NumberFormat) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_parse(java.text.NumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:233: verify: The prover cannot establish an assertion (Assert) in method wrong_parse
+        //@ check n == null;
+            ^
+Completed proof of TestNumberFormat.wrong_parse(java.text.NumberFormat) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_instances_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:239: verify: The prover cannot establish an assertion (Assert) in method wrong_instances_1
+        //@ check f == g;
+            ^
+Completed proof of TestNumberFormat.wrong_instances_1() with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_instances_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:250: verify: The prover cannot establish an assertion (Assert) in method wrong_instances_2
+        //@ check f == g;
+            ^
+Completed proof of TestNumberFormat.wrong_instances_2() with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_instances_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:262: verify: The prover cannot establish an assertion (Assert) in method wrong_instances_3
+        //@ check a == null;
+            ^
+Completed proof of TestNumberFormat.wrong_instances_3() with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_equality_1(java.text.NumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:267: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
+        //@ check !b;
+            ^
+Completed proof of TestNumberFormat.wrong_equality_1(java.text.NumberFormat) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_equality_2(java.text.NumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:273: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
+        //@ check c;
+            ^
+Completed proof of TestNumberFormat.wrong_equality_2(java.text.NumberFormat) with prover !!!! - with warnings
+Starting proof of TestNumberFormat.wrong_modes(java.text.NumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-NumberFormat/TestNumberFormat.java:279: verify: The prover cannot establish an assertion (Assert) in method wrong_modes
+        //@ check r == null;
+            ^
+Completed proof of TestNumberFormat.wrong_modes(java.text.NumberFormat) with prover !!!! - with warnings
+Completed proving methods in TestNumberFormat
+23 verification failures

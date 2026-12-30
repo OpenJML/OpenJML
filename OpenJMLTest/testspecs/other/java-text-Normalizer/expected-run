@@ -1,0 +1,13 @@
+OUT:
+testspecs/other/java-text-Normalizer/TestNormalizer.java:29: verify: JML assertion is false
+        //@ check s.length() != 0;
+            ^
+testspecs/other/java-text-Normalizer/TestNormalizer.java:35: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-text-Normalizer/TestNormalizer.java:40: verify: JML assertion is false
+        //@ check s == null;
+            ^
+DONE
+
+ERR:

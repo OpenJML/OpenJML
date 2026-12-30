@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-net-JarURLConnection/TestJarURLConnection.java:35: verify: JML assertion is false
+            //@ check e != null;
+                ^
+testspecs/other/java-net-JarURLConnection/TestJarURLConnection.java:46: verify: JML assertion is false
+        //@ check u != v;
+            ^
+DONE
+
+ERR:

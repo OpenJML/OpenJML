@@ -1,0 +1,32 @@
+Proving methods in TestPipedInputStream
+Starting proof of TestPipedInputStream.connect(java.io.PipedOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPipedInputStream.connect(java.io.PipedOutputStream) with prover !!!! - no warnings
+Starting proof of TestPipedInputStream.connectLater(java.io.PipedInputStream,java.io.PipedOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPipedInputStream.connectLater(java.io.PipedInputStream,java.io.PipedOutputStream) with prover !!!! - no warnings
+Starting proof of TestPipedInputStream.badSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPipedInputStream.badSize() with prover !!!! - no warnings
+Starting proof of TestPipedInputStream.wrong_connect_1(java.io.PipedOutputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedInputStream/TestPipedInputStream.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_1
+        //-RAC@ check !a.isOpen;
+                ^
+Completed proof of TestPipedInputStream.wrong_connect_1(java.io.PipedOutputStream) with prover !!!! - with warnings
+Starting proof of TestPipedInputStream.wrong_connect_2(java.io.PipedOutputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedInputStream/TestPipedInputStream.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_2
+        //-RAC@ check a.isOpen;
+                ^
+Completed proof of TestPipedInputStream.wrong_connect_2(java.io.PipedOutputStream) with prover !!!! - with warnings
+Starting proof of TestPipedInputStream.wrong_connectLater(java.io.PipedInputStream,java.io.PipedOutputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedInputStream/TestPipedInputStream.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_connectLater
+        //-RAC@ check !a.isOpen;
+                ^
+Completed proof of TestPipedInputStream.wrong_connectLater(java.io.PipedInputStream,java.io.PipedOutputStream) with prover !!!! - with warnings
+Starting proof of TestPipedInputStream.wrong_badSize() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedInputStream/TestPipedInputStream.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_badSize
+        //@ check !thrown;
+            ^
+Completed proof of TestPipedInputStream.wrong_badSize() with prover !!!! - with warnings
+Completed proving methods in TestPipedInputStream
+4 verification failures

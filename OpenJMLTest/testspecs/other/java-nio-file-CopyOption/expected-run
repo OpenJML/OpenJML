@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-file-CopyOption/TestCopyOption.java:19: verify: JML assertion is false
+        //@ check o != StandardCopyOption.ATOMIC_MOVE;
+            ^
+DONE
+
+ERR:

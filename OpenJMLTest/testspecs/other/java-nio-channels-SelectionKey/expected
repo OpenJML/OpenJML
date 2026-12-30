@@ -1,0 +1,57 @@
+Proving methods in TestSelectionKey
+Starting proof of TestSelectionKey.attachment(java.nio.channels.SelectionKey,Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSelectionKey.attachment(java.nio.channels.SelectionKey,Object) with prover !!!! - no warnings
+Starting proof of TestSelectionKey.interest(java.nio.channels.SelectionKey) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestSelectionKey.interest(java.nio.channels.SelectionKey) with prover !!!! - no warnings
+Starting proof of TestSelectionKey.ready(java.nio.channels.SelectionKey) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestSelectionKey.ready(java.nio.channels.SelectionKey) with prover !!!! - no warnings
+Starting proof of TestSelectionKey.cancel(java.nio.channels.SelectionKey) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSelectionKey.cancel(java.nio.channels.SelectionKey) with prover !!!! - no warnings
+Starting proof of TestSelectionKey.wrong_attachment_1(java.nio.channels.SelectionKey,Object) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_attachment_1
+        //@ check p != o;
+            ^
+Completed proof of TestSelectionKey.wrong_attachment_1(java.nio.channels.SelectionKey,Object) with prover !!!! - with warnings
+Starting proof of TestSelectionKey.wrong_attachment_2(java.nio.channels.SelectionKey,Object) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_attachment_2
+        //@ check r != null;
+            ^
+Completed proof of TestSelectionKey.wrong_attachment_2(java.nio.channels.SelectionKey,Object) with prover !!!! - with warnings
+Starting proof of TestSelectionKey.wrong_interest_1(java.nio.channels.SelectionKey) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_interest_1
+        //@ check n != 0;
+            ^
+Completed proof of TestSelectionKey.wrong_interest_1(java.nio.channels.SelectionKey) with prover !!!! - with warnings
+Starting proof of TestSelectionKey.wrong_interest_2(java.nio.channels.SelectionKey) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_interest_2
+        //@ check n != 0;
+            ^
+Completed proof of TestSelectionKey.wrong_interest_2(java.nio.channels.SelectionKey) with prover !!!! - with warnings
+Starting proof of TestSelectionKey.wrong_ready_1(java.nio.channels.SelectionKey) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_ready_1
+        //@ check !(n == 0 ==> !r & !w);
+            ^
+Completed proof of TestSelectionKey.wrong_ready_1(java.nio.channels.SelectionKey) with prover !!!! - with warnings
+Starting proof of TestSelectionKey.wrong_ready_2(java.nio.channels.SelectionKey) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_ready_2
+        //@ check !(n == SelectionKey.OP_READ + SelectionKey.OP_WRITE ==> r & w);
+            ^
+Completed proof of TestSelectionKey.wrong_ready_2(java.nio.channels.SelectionKey) with prover !!!! - with warnings
+Starting proof of TestSelectionKey.wrong_cancel_1(java.nio.channels.SelectionKey) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_cancel_1
+        //@ check b;
+            ^
+Completed proof of TestSelectionKey.wrong_cancel_1(java.nio.channels.SelectionKey) with prover !!!! - with warnings
+Starting proof of TestSelectionKey.wrong_cancel_2(java.nio.channels.SelectionKey) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_cancel_2
+        //@ check !thrown;
+            ^
+Completed proof of TestSelectionKey.wrong_cancel_2(java.nio.channels.SelectionKey) with prover !!!! - with warnings
+Completed proving methods in TestSelectionKey
+8 verification failures

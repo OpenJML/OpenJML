@@ -1,0 +1,34 @@
+Proving methods in TestCompactNumberFormat
+Starting proof of TestCompactNumberFormat.settings(java.text.CompactNumberFormat) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompactNumberFormat.settings(java.text.CompactNumberFormat) with prover !!!! - no warnings
+Starting proof of TestCompactNumberFormat.badSize(java.text.CompactNumberFormat) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompactNumberFormat.badSize(java.text.CompactNumberFormat) with prover !!!! - no warnings
+Starting proof of TestCompactNumberFormat.wrong_settings_1(java.text.CompactNumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_settings_1
+        //@ check n != 3;
+            ^
+Completed proof of TestCompactNumberFormat.wrong_settings_1(java.text.CompactNumberFormat) with prover !!!! - with warnings
+Starting proof of TestCompactNumberFormat.wrong_settings_2(java.text.CompactNumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_settings_2
+        //@ check !b;
+            ^
+Completed proof of TestCompactNumberFormat.wrong_settings_2(java.text.CompactNumberFormat) with prover !!!! - with warnings
+Starting proof of TestCompactNumberFormat.wrong_settings_3(java.text.CompactNumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:65: verify: The prover cannot establish an assertion (Assert) in method wrong_settings_3
+        //@ check m != RoundingMode.UP;
+            ^
+Completed proof of TestCompactNumberFormat.wrong_settings_3(java.text.CompactNumberFormat) with prover !!!! - with warnings
+Starting proof of TestCompactNumberFormat.wrong_settings_4(java.text.CompactNumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_settings_4
+        //@ check !b;
+            ^
+Completed proof of TestCompactNumberFormat.wrong_settings_4(java.text.CompactNumberFormat) with prover !!!! - with warnings
+Starting proof of TestCompactNumberFormat.wrong_badSize(java.text.CompactNumberFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_badSize
+        //@ check !thrown;
+            ^
+Completed proof of TestCompactNumberFormat.wrong_badSize(java.text.CompactNumberFormat) with prover !!!! - with warnings
+Completed proving methods in TestCompactNumberFormat
+5 verification failures

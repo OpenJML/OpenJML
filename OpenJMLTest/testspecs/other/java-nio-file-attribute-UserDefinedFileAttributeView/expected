@@ -1,0 +1,21 @@
+Proving methods in TestUserDefinedFileAttributeView
+Starting proof of TestUserDefinedFileAttributeView.view(java.nio.file.attribute.UserDefinedFileAttributeView) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUserDefinedFileAttributeView.view(java.nio.file.attribute.UserDefinedFileAttributeView) with prover !!!! - no warnings
+Starting proof of TestUserDefinedFileAttributeView.wrong_view_1(java.nio.file.attribute.UserDefinedFileAttributeView) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-UserDefinedFileAttributeView/TestUserDefinedFileAttributeView.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_view_1
+        //@ check !(n == 2 & b.position() == 2);
+            ^
+Completed proof of TestUserDefinedFileAttributeView.wrong_view_1(java.nio.file.attribute.UserDefinedFileAttributeView) with prover !!!! - with warnings
+Starting proof of TestUserDefinedFileAttributeView.wrong_view_2(java.nio.file.attribute.UserDefinedFileAttributeView) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-UserDefinedFileAttributeView/TestUserDefinedFileAttributeView.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_view_2
+        //@ check !(k >= 0);
+            ^
+Completed proof of TestUserDefinedFileAttributeView.wrong_view_2(java.nio.file.attribute.UserDefinedFileAttributeView) with prover !!!! - with warnings
+Starting proof of TestUserDefinedFileAttributeView.wrong_view_3(java.nio.file.attribute.UserDefinedFileAttributeView) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-UserDefinedFileAttributeView/TestUserDefinedFileAttributeView.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_view_3
+        //@ check c.position() != m;
+            ^
+Completed proof of TestUserDefinedFileAttributeView.wrong_view_3(java.nio.file.attribute.UserDefinedFileAttributeView) with prover !!!! - with warnings
+Completed proving methods in TestUserDefinedFileAttributeView
+3 verification failures

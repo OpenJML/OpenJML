@@ -1,0 +1,24 @@
+Proving methods in TestProxySelector
+Starting proof of TestProxySelector.setDefault(java.net.ProxySelector) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProxySelector.setDefault(java.net.ProxySelector) with prover !!!! - no warnings
+Starting proof of TestProxySelector.select(java.net.ProxySelector,java.net.URI) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProxySelector.select(java.net.ProxySelector,java.net.URI) with prover !!!! - no warnings
+Starting proof of TestProxySelector.wrong_setDefault_1(java.net.ProxySelector) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ProxySelector/TestProxySelector.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_setDefault_1
+        //@ check q != p;
+            ^
+Completed proof of TestProxySelector.wrong_setDefault_1(java.net.ProxySelector) with prover !!!! - with warnings
+Starting proof of TestProxySelector.wrong_setDefault_2(java.net.ProxySelector) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ProxySelector/TestProxySelector.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_setDefault_2
+        //@ check q != null;
+            ^
+Completed proof of TestProxySelector.wrong_setDefault_2(java.net.ProxySelector) with prover !!!! - with warnings
+Starting proof of TestProxySelector.wrong_select(java.net.ProxySelector,java.net.URI) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ProxySelector/TestProxySelector.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_select
+        //@ check b;
+            ^
+Completed proof of TestProxySelector.wrong_select(java.net.ProxySelector,java.net.URI) with prover !!!! - with warnings
+Completed proving methods in TestProxySelector
+3 verification failures

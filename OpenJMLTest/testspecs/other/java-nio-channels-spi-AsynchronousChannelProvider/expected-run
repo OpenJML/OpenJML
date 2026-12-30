@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-nio-channels-spi-AsynchronousChannelProvider/TestAsynchronousChannelProvider.java:22: verify: JML assertion is false
+        //@ check !c.isOpen();
+            ^
+testspecs/other/java-nio-channels-spi-AsynchronousChannelProvider/TestAsynchronousChannelProvider.java:28: verify: JML assertion is false
+        //@ check c.isOpen();
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,192 @@
+Proving methods in TestCharArrayWriter
+Starting proof of TestCharArrayWriter.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayWriter.empty() with prover !!!! - no warnings
+Starting proof of TestCharArrayWriter.write() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayWriter.write() with prover !!!! - no warnings
+Starting proof of TestCharArrayWriter.writeSymbolic(char,char) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayWriter.writeSymbolic(char,char) with prover !!!! - no warnings
+Starting proof of TestCharArrayWriter.writeArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayWriter.writeArray() with prover !!!! - no warnings
+Starting proof of TestCharArrayWriter.writeString() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayWriter.writeString() with prover !!!! - no warnings
+Starting proof of TestCharArrayWriter.badRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayWriter.badRange() with prover !!!! - no warnings
+Starting proof of TestCharArrayWriter.badSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayWriter.badSize() with prover !!!! - no warnings
+Starting proof of TestCharArrayWriter.append() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayWriter.append() with prover !!!! - no warnings
+Starting proof of TestCharArrayWriter.appendBadRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayWriter.appendBadRange() with prover !!!! - no warnings
+Starting proof of TestCharArrayWriter.string() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayWriter.string() with prover !!!! - no warnings
+Starting proof of TestCharArrayWriter.reset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayWriter.reset() with prover !!!! - no warnings
+Starting proof of TestCharArrayWriter.writeTo() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayWriter.writeTo() with prover !!!! - no warnings
+Starting proof of TestCharArrayWriter.closed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharArrayWriter.closed() with prover !!!! - no warnings
+Starting proof of TestCharArrayWriter.wrong_empty_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:171: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_1
+        //@ check w.size() != 0;
+            ^
+Completed proof of TestCharArrayWriter.wrong_empty_1() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_empty_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:177: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_2
+        //@ check a.length != 0;
+            ^
+Completed proof of TestCharArrayWriter.wrong_empty_2() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_write_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:184: verify: The prover cannot establish an assertion (Assert) in method wrong_write_1
+        //@ check w.size() != 2;
+            ^
+Completed proof of TestCharArrayWriter.wrong_write_1() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_write_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:192: verify: The prover cannot establish an assertion (Assert) in method wrong_write_2
+        //@ check a.length != 2;
+            ^
+Completed proof of TestCharArrayWriter.wrong_write_2() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_write_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:200: verify: The prover cannot establish an assertion (Assert) in method wrong_write_3
+        //@ check !(a[0] == 'a');
+            ^
+Completed proof of TestCharArrayWriter.wrong_write_3() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_write_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:208: verify: The prover cannot establish an assertion (Assert) in method wrong_write_4
+        //@ check !(a[1] == 'b');
+            ^
+Completed proof of TestCharArrayWriter.wrong_write_4() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_write_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:217: verify: The prover cannot establish an assertion (Assert) in method wrong_write_5
+        //@ check a == b;
+            ^
+Completed proof of TestCharArrayWriter.wrong_write_5() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_writeSymbolic(char,char) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:224: verify: The prover cannot establish an assertion (Assert) in method wrong_writeSymbolic
+        //@ check !(a[0] == c && a[1] == d);
+            ^
+Completed proof of TestCharArrayWriter.wrong_writeSymbolic(char,char) with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_writeArray_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:230: verify: The prover cannot establish an assertion (Assert) in method wrong_writeArray_1
+        //@ check w.size() != 2;
+            ^
+Completed proof of TestCharArrayWriter.wrong_writeArray_1() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_writeArray_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:237: verify: The prover cannot establish an assertion (Assert) in method wrong_writeArray_2
+        //@ check !(a[0] == 'b');
+            ^
+Completed proof of TestCharArrayWriter.wrong_writeArray_2() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_writeArray_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:244: verify: The prover cannot establish an assertion (Assert) in method wrong_writeArray_3
+        //@ check !(a[1] == 'c');
+            ^
+Completed proof of TestCharArrayWriter.wrong_writeArray_3() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_writeString_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:250: verify: The prover cannot establish an assertion (Assert) in method wrong_writeString_1
+        //@ check w.size() != 2;
+            ^
+Completed proof of TestCharArrayWriter.wrong_writeString_1() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_writeString_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:257: verify: The prover cannot establish an assertion (Assert) in method wrong_writeString_2
+        //@ check !(a[0] == 'b');
+            ^
+Completed proof of TestCharArrayWriter.wrong_writeString_2() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_writeString_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:264: verify: The prover cannot establish an assertion (Assert) in method wrong_writeString_3
+        //@ check !(a[1] == 'c');
+            ^
+Completed proof of TestCharArrayWriter.wrong_writeString_3() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_badRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:271: verify: The prover cannot establish an assertion (Assert) in method wrong_badRange
+        //@ check !thrown;
+            ^
+Completed proof of TestCharArrayWriter.wrong_badRange() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_badSize() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:277: verify: The prover cannot establish an assertion (Assert) in method wrong_badSize
+        //@ check !thrown;
+            ^
+Completed proof of TestCharArrayWriter.wrong_badSize() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_append_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:283: verify: The prover cannot establish an assertion (Assert) in method wrong_append_1
+        //@ check r != w;
+            ^
+Completed proof of TestCharArrayWriter.wrong_append_1() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_append_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:289: verify: The prover cannot establish an assertion (Assert) in method wrong_append_2
+        //@ check w.size() != 3;
+            ^
+Completed proof of TestCharArrayWriter.wrong_append_2() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_append_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:296: verify: The prover cannot establish an assertion (Assert) in method wrong_append_3
+        //@ check w.size() != 7;
+            ^
+Completed proof of TestCharArrayWriter.wrong_append_3() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_append_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:304: verify: The prover cannot establish an assertion (Assert) in method wrong_append_4
+        //@ check w.size() != 9;
+            ^
+Completed proof of TestCharArrayWriter.wrong_append_4() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_append_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:313: verify: The prover cannot establish an assertion (Assert) in method wrong_append_5
+        //@ check w.size() != 11;
+            ^
+Completed proof of TestCharArrayWriter.wrong_append_5() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_appendBadRange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:320: verify: The prover cannot establish an assertion (Assert) in method wrong_appendBadRange
+        //@ check !thrown;
+            ^
+Completed proof of TestCharArrayWriter.wrong_appendBadRange() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_string_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:328: verify: The prover cannot establish an assertion (Assert) in method wrong_string_1
+        //@ check s.length() != 2;
+            ^
+Completed proof of TestCharArrayWriter.wrong_string_1() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_string_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:336: verify: The prover cannot establish an assertion (Assert) in method wrong_string_2
+        //@ check !(s.charAt(0) == 'a');
+            ^
+Completed proof of TestCharArrayWriter.wrong_string_2() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_reset_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:343: verify: The prover cannot establish an assertion (Assert) in method wrong_reset_1
+        //@ check w.size() != 0;
+            ^
+Completed proof of TestCharArrayWriter.wrong_reset_1() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_reset_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:352: verify: The prover cannot establish an assertion (Assert) in method wrong_reset_2
+        //@ check !(a[0] == 'b');
+            ^
+Completed proof of TestCharArrayWriter.wrong_reset_2() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_writeTo() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:360: verify: The prover cannot establish an assertion (Assert) in method wrong_writeTo
+        //@ check w.size() != 1;
+            ^
+Completed proof of TestCharArrayWriter.wrong_writeTo() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_closed_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:367: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_1
+        //-RAC@ check !w.isOpen;
+                ^
+Completed proof of TestCharArrayWriter.wrong_closed_1() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_closed_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:375: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_2
+        //-RAC@ check w.isOpen;
+                ^
+Completed proof of TestCharArrayWriter.wrong_closed_2() with prover !!!! - with warnings
+Starting proof of TestCharArrayWriter.wrong_closed_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-CharArrayWriter/TestCharArrayWriter.java:384: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_3
+        //@ check w.size() != 2;
+            ^
+Completed proof of TestCharArrayWriter.wrong_closed_3() with prover !!!! - with warnings
+Completed proving methods in TestCharArrayWriter
+30 verification failures

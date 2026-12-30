@@ -1,0 +1,184 @@
+Proving methods in TestIntBuffer
+Starting proof of TestIntBuffer.allocate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntBuffer.allocate() with prover !!!! - no warnings
+Starting proof of TestIntBuffer.badAllocate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntBuffer.badAllocate() with prover !!!! - no warnings
+Starting proof of TestIntBuffer.wrap() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntBuffer.wrap() with prover !!!! - no warnings
+Starting proof of TestIntBuffer.views() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntBuffer.views() with prover !!!! - no warnings
+Starting proof of TestIntBuffer.readOnly() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntBuffer.readOnly() with prover !!!! - no warnings
+Starting proof of TestIntBuffer.getPut() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntBuffer.getPut() with prover !!!! - no warnings
+Starting proof of TestIntBuffer.ends() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntBuffer.ends() with prover !!!! - no warnings
+Starting proof of TestIntBuffer.getArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntBuffer.getArray() with prover !!!! - no warnings
+Starting proof of TestIntBuffer.putArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntBuffer.putArray() with prover !!!! - no warnings
+Starting proof of TestIntBuffer.putBuffer() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntBuffer.putBuffer() with prover !!!! - no warnings
+Starting proof of TestIntBuffer.compact() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntBuffer.compact() with prover !!!! - no warnings
+Starting proof of TestIntBuffer.compare() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIntBuffer.compare() with prover !!!! - no warnings
+Starting proof of TestIntBuffer.wrong_allocate_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:174: verify: The prover cannot establish an assertion (Assert) in method wrong_allocate_1
+        //@ check !(b.position() == 0 & b.limit() == 4 & b.capacity() == 4);
+            ^
+Completed proof of TestIntBuffer.wrong_allocate_1() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_allocate_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:179: verify: The prover cannot establish an assertion (Assert) in method wrong_allocate_2
+        //@ check !(b.hasArray() & !b.isReadOnly() & !b.isDirect());
+            ^
+Completed proof of TestIntBuffer.wrong_allocate_2() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_badAllocate() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:185: verify: The prover cannot establish an assertion (Assert) in method wrong_badAllocate
+        //@ check !thrown;
+            ^
+Completed proof of TestIntBuffer.wrong_badAllocate() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_wrap_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:191: verify: The prover cannot establish an assertion (Assert) in method wrong_wrap_1
+        //@ check !(b.position() == 2 & b.limit() == 5 & b.capacity() == 6);
+            ^
+Completed proof of TestIntBuffer.wrong_wrap_1() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_wrap_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:198: verify: The prover cannot establish an assertion (Assert) in method wrong_wrap_2
+        //@ check h != a;
+            ^
+Completed proof of TestIntBuffer.wrong_wrap_2() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_views_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:206: verify: The prover cannot establish an assertion (Assert) in method wrong_views_1
+        //@ check !(s.position() == 0 & s.capacity() == 4);
+            ^
+Completed proof of TestIntBuffer.wrong_views_1() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_views_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:214: verify: The prover cannot establish an assertion (Assert) in method wrong_views_2
+        //@ check !(d.position() == 2 & d.capacity() == 6);
+            ^
+Completed proof of TestIntBuffer.wrong_views_2() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_views_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:222: verify: The prover cannot establish an assertion (Assert) in method wrong_views_3
+        //@ check !(t.position() == 0 & t.capacity() == 3);
+            ^
+Completed proof of TestIntBuffer.wrong_views_3() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_views_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:231: verify: The prover cannot establish an assertion (Assert) in method wrong_views_4
+        //@ check !(x == 3 & y == 3);
+            ^
+Completed proof of TestIntBuffer.wrong_views_4() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_readOnly_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:236: verify: The prover cannot establish an assertion (Assert) in method wrong_readOnly_1
+        //@ check !(b.isReadOnly() & !b.hasArray());
+            ^
+Completed proof of TestIntBuffer.wrong_readOnly_1() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_readOnly_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:243: verify: The prover cannot establish an assertion (Assert) in method wrong_readOnly_2
+        //@ check !thrown;
+            ^
+Completed proof of TestIntBuffer.wrong_readOnly_2() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_getPut_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:249: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_1
+        //@ check b.position() != 1;
+            ^
+Completed proof of TestIntBuffer.wrong_getPut_1() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_getPut_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:256: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_2
+        //@ check !(x == 5 & y == 6);
+            ^
+Completed proof of TestIntBuffer.wrong_getPut_2() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_getPut_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:264: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_3
+        //@ check !(b.position() == 0 & b.limit() == 1);
+            ^
+Completed proof of TestIntBuffer.wrong_getPut_3() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_getPut_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:273: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_4
+        //@ check z != 5;
+            ^
+Completed proof of TestIntBuffer.wrong_getPut_4() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_ends_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:281: verify: The prover cannot establish an assertion (Assert) in method wrong_ends_1
+        //@ check !thrown;
+            ^
+Completed proof of TestIntBuffer.wrong_ends_1() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_ends_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:291: verify: The prover cannot establish an assertion (Assert) in method wrong_ends_2
+        //@ check !thrown;
+            ^
+Completed proof of TestIntBuffer.wrong_ends_2() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_ends_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:303: verify: The prover cannot establish an assertion (Assert) in method wrong_ends_3
+        //@ check !thrown;
+            ^
+Completed proof of TestIntBuffer.wrong_ends_3() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_getArray_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:312: verify: The prover cannot establish an assertion (Assert) in method wrong_getArray_1
+        //@ check !(d[1] == 2 & d[2] == 3 & b.position() == 3);
+            ^
+Completed proof of TestIntBuffer.wrong_getArray_1() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_getArray_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:322: verify: The prover cannot establish an assertion (Assert) in method wrong_getArray_2
+        //@ check !(d[0] == 5 & d[1] == 2 & b.position() == 3);
+            ^
+Completed proof of TestIntBuffer.wrong_getArray_2() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_getArray_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:333: verify: The prover cannot establish an assertion (Assert) in method wrong_getArray_3
+        //@ check !(d[2] == 6 & b.position() == 6);
+            ^
+Completed proof of TestIntBuffer.wrong_getArray_3() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_putArray_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:341: verify: The prover cannot establish an assertion (Assert) in method wrong_putArray_1
+        //@ check !(x == 4 & b.position() == 3);
+            ^
+Completed proof of TestIntBuffer.wrong_putArray_1() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_putArray_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:351: verify: The prover cannot establish an assertion (Assert) in method wrong_putArray_2
+        //@ check !(x == 2 & b.position() == 3);
+            ^
+Completed proof of TestIntBuffer.wrong_putArray_2() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_putBuffer_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:360: verify: The prover cannot establish an assertion (Assert) in method wrong_putBuffer_1
+        //@ check !(x == 6 & b.position() == 2 & c.position() == 6);
+            ^
+Completed proof of TestIntBuffer.wrong_putBuffer_1() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_putBuffer_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:371: verify: The prover cannot establish an assertion (Assert) in method wrong_putBuffer_2
+        //@ check !(x == 3 & b.position() == 2);
+            ^
+Completed proof of TestIntBuffer.wrong_putBuffer_2() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_compact_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:379: verify: The prover cannot establish an assertion (Assert) in method wrong_compact_1
+        //@ check !(b.position() == 2 & b.limit() == 6);
+            ^
+Completed proof of TestIntBuffer.wrong_compact_1() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_compact_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:387: verify: The prover cannot establish an assertion (Assert) in method wrong_compact_2
+        //@ check !(a[0] == 5 & a[1] == 6);
+            ^
+Completed proof of TestIntBuffer.wrong_compact_2() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_compare_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:393: verify: The prover cannot establish an assertion (Assert) in method wrong_compare_1
+        //@ check !(e & !f);
+            ^
+Completed proof of TestIntBuffer.wrong_compare_1() with prover !!!! - with warnings
+Starting proof of TestIntBuffer.wrong_compare_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:400: verify: The prover cannot establish an assertion (Assert) in method wrong_compare_2
+        //@ check !(-1 <= m <= 3);
+            ^
+Completed proof of TestIntBuffer.wrong_compare_2() with prover !!!! - with warnings
+Completed proving methods in TestIntBuffer
+29 verification failures

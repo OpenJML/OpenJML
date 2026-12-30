@@ -1,17 +1,26 @@
 OUT:
-testspecs/io/java-io-File/TestFile.java:39: verify: JML assertion is false
+testspecs/io/java-io-File/TestFile.java:146: verify: JML assertion is false
+        //@ check n > 0;
+            ^
+testspecs/io/java-io-File/TestFile.java:151: verify: JML assertion is false
+        //@ check a != null;
+            ^
+testspecs/io/java-io-File/TestFile.java:156: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/io/java-io-File/TestFile.java:50: verify: JML assertion is false
         //@ check p != null;
             ^
-testspecs/io/java-io-File/TestFile.java:44: verify: JML assertion is false
+testspecs/io/java-io-File/TestFile.java:55: verify: JML assertion is false
         //@ check p != null;
             ^
-testspecs/io/java-io-File/TestFile.java:56: verify: JML assertion is false
+testspecs/io/java-io-File/TestFile.java:67: verify: JML assertion is false
         //@ check i == 0;
             ^
-testspecs/io/java-io-File/TestFile.java:60: verify: JML precondition is false
+testspecs/io/java-io-File/TestFile.java:71: verify: JML precondition is false
         int i = f.compareTo(null);
                            ^
-$SPECS/java/io/File.jml:*: verify: Associated declaration: testspecs/io/java-io-File/TestFile.java:60:
+$SPECS/java/io/File.jml:*: verify: Associated declaration: testspecs/io/java-io-File/TestFile.java:71:
     public int compareTo(/*@ nullable*/ File pathname);
                ^
 NullPointerException

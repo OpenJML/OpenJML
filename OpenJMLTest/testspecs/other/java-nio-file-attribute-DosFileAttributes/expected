@@ -1,0 +1,70 @@
+Proving methods in TestDosFileAttributes
+Proving methods in TestDosFileAttributes.Attrs
+Starting proof of TestDosFileAttributes.Attrs.Attrs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDosFileAttributes.Attrs.Attrs() with prover !!!! - no warnings
+Starting proof of TestDosFileAttributes.Attrs.isReadOnly() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDosFileAttributes.Attrs.isReadOnly() with prover !!!! - no warnings
+Starting proof of TestDosFileAttributes.Attrs.isHidden() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDosFileAttributes.Attrs.isHidden() with prover !!!! - no warnings
+Starting proof of TestDosFileAttributes.Attrs.isArchive() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDosFileAttributes.Attrs.isArchive() with prover !!!! - no warnings
+Starting proof of TestDosFileAttributes.Attrs.isSystem() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDosFileAttributes.Attrs.isSystem() with prover !!!! - no warnings
+Starting proof of TestDosFileAttributes.Attrs.isRegularFile() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDosFileAttributes.Attrs.isRegularFile() with prover !!!! - no warnings
+Starting proof of TestDosFileAttributes.Attrs.isDirectory() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDosFileAttributes.Attrs.isDirectory() with prover !!!! - no warnings
+Starting proof of TestDosFileAttributes.Attrs.isSymbolicLink() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDosFileAttributes.Attrs.isSymbolicLink() with prover !!!! - no warnings
+Starting proof of TestDosFileAttributes.Attrs.isOther() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDosFileAttributes.Attrs.isOther() with prover !!!! - no warnings
+Starting proof of TestDosFileAttributes.Attrs.size() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDosFileAttributes.Attrs.size() with prover !!!! - no warnings
+Starting proof of TestDosFileAttributes.Attrs.lastModifiedTime() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDosFileAttributes.Attrs.lastModifiedTime() with prover !!!! - no warnings
+Starting proof of TestDosFileAttributes.Attrs.lastAccessTime() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDosFileAttributes.Attrs.lastAccessTime() with prover !!!! - no warnings
+Starting proof of TestDosFileAttributes.Attrs.creationTime() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDosFileAttributes.Attrs.creationTime() with prover !!!! - no warnings
+Starting proof of TestDosFileAttributes.Attrs.fileKey() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestDosFileAttributes.Attrs.fileKey() with prover !!!! - no warnings
+Completed proving methods in TestDosFileAttributes.Attrs
+Starting proof of TestDosFileAttributes.query(java.nio.file.attribute.DosFileAttributes) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDosFileAttributes.query(java.nio.file.attribute.DosFileAttributes) with prover !!!! - no warnings
+Starting proof of TestDosFileAttributes.wrong_query_1(java.nio.file.attribute.DosFileAttributes) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-DosFileAttributes/TestDosFileAttributes.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+        //@ check r != f.isReadOnly();
+            ^
+Completed proof of TestDosFileAttributes.wrong_query_1(java.nio.file.attribute.DosFileAttributes) with prover !!!! - with warnings
+Starting proof of TestDosFileAttributes.wrong_query_2(java.nio.file.attribute.DosFileAttributes) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-DosFileAttributes/TestDosFileAttributes.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+        //@ check h != f.isHidden();
+            ^
+Completed proof of TestDosFileAttributes.wrong_query_2(java.nio.file.attribute.DosFileAttributes) with prover !!!! - with warnings
+Starting proof of TestDosFileAttributes.wrong_query_3(java.nio.file.attribute.DosFileAttributes) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-DosFileAttributes/TestDosFileAttributes.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_query_3
+        //@ check a != f.isArchive();
+            ^
+Completed proof of TestDosFileAttributes.wrong_query_3(java.nio.file.attribute.DosFileAttributes) with prover !!!! - with warnings
+Starting proof of TestDosFileAttributes.wrong_query_4(java.nio.file.attribute.DosFileAttributes) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-DosFileAttributes/TestDosFileAttributes.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_query_4
+        //@ check s != f.isSystem();
+            ^
+Completed proof of TestDosFileAttributes.wrong_query_4(java.nio.file.attribute.DosFileAttributes) with prover !!!! - with warnings
+Completed proving methods in TestDosFileAttributes
+4 verification failures

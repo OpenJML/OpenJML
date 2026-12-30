@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-text-Format/TestFormat.java:42: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-text-Format/TestFormat.java:49: verify: JML assertion is false
+        //@ check c != b;
+            ^
+testspecs/other/java-text-Format/TestFormat.java:57: verify: JML assertion is false
+        //@ check i == null;
+            ^
+testspecs/other/java-text-Format/TestFormat.java:64: verify: JML assertion is false
+        //@ check c == f;
+            ^
+testspecs/other/java-text-Format/TestFormat.java:69: verify: JML assertion is false
+        //@ check x == null;
+            ^
+DONE
+
+ERR:

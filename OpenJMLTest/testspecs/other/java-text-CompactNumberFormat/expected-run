@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:47: verify: JML assertion is false
+        //@ check n != 3;
+            ^
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:55: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:65: verify: JML assertion is false
+        //@ check m != RoundingMode.UP;
+            ^
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:77: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:83: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

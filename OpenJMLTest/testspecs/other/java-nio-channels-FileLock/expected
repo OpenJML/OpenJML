@@ -1,0 +1,30 @@
+Proving methods in TestFileLock
+Starting proof of TestFileLock.overlap(java.nio.channels.FileLock) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestFileLock.overlap(java.nio.channels.FileLock) with prover !!!! - no warnings
+Starting proof of TestFileLock.release(java.nio.channels.FileLock) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileLock.release(java.nio.channels.FileLock) with prover !!!! - no warnings
+Starting proof of TestFileLock.wrong_overlap_1(java.nio.channels.FileLock) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileLock/TestFileLock.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_overlap_1
+        //@ check !(p >= 0 & n >= 0);
+            ^
+Completed proof of TestFileLock.wrong_overlap_1(java.nio.channels.FileLock) with prover !!!! - with warnings
+Starting proof of TestFileLock.wrong_overlap_2(java.nio.channels.FileLock) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileLock/TestFileLock.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_overlap_2
+        //@ check !(!a & b);
+            ^
+Completed proof of TestFileLock.wrong_overlap_2(java.nio.channels.FileLock) with prover !!!! - with warnings
+Starting proof of TestFileLock.wrong_overlap_3(java.nio.channels.FileLock) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileLock/TestFileLock.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_overlap_3
+        //@ check !(c & !d);
+            ^
+Completed proof of TestFileLock.wrong_overlap_3(java.nio.channels.FileLock) with prover !!!! - with warnings
+Starting proof of TestFileLock.wrong_release(java.nio.channels.FileLock) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileLock/TestFileLock.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_release
+        //@ check v;
+            ^
+Completed proof of TestFileLock.wrong_release(java.nio.channels.FileLock) with prover !!!! - with warnings
+Completed proving methods in TestFileLock
+4 verification failures

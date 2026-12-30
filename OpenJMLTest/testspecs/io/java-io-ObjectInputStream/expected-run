@@ -1,0 +1,10 @@
+OUT:
+testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:41: verify: JML assertion is false
+        //@ check !(0 <= b <= 255);
+            ^
+testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:48: verify: JML assertion is false
+        //@ check f != null;
+            ^
+DONE
+
+ERR:

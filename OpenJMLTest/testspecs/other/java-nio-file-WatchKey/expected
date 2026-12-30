@@ -1,0 +1,26 @@
+Proving methods in TestWatchKey
+Starting proof of TestWatchKey.use(java.nio.file.WatchKey) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWatchKey.use(java.nio.file.WatchKey) with prover !!!! - no warnings
+Starting proof of TestWatchKey.wrong_use_1(java.nio.file.WatchKey) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-WatchKey/TestWatchKey.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_use_1
+        //@ check w != k.watchable();
+            ^
+Completed proof of TestWatchKey.wrong_use_1(java.nio.file.WatchKey) with prover !!!! - with warnings
+Starting proof of TestWatchKey.wrong_use_2(java.nio.file.WatchKey) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-WatchKey/TestWatchKey.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_use_2
+        //@ check l == null;
+            ^
+Completed proof of TestWatchKey.wrong_use_2(java.nio.file.WatchKey) with prover !!!! - with warnings
+Starting proof of TestWatchKey.wrong_use_3(java.nio.file.WatchKey) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-WatchKey/TestWatchKey.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_use_3
+        //@ check b != k.isValid();
+            ^
+Completed proof of TestWatchKey.wrong_use_3(java.nio.file.WatchKey) with prover !!!! - with warnings
+Starting proof of TestWatchKey.wrong_use_4(java.nio.file.WatchKey) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-WatchKey/TestWatchKey.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_use_4
+        //@ check k.isValid();
+            ^
+Completed proof of TestWatchKey.wrong_use_4(java.nio.file.WatchKey) with prover !!!! - with warnings
+Completed proving methods in TestWatchKey
+4 verification failures

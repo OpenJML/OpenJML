@@ -1,0 +1,16 @@
+Proving methods in TestIDN
+Starting proof of TestIDN.convert(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIDN.convert(String) with prover !!!! - no warnings
+Starting proof of TestIDN.wrong_convert_1(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-IDN/TestIDN.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_convert_1
+        //@ check !(t != null & u != null);
+            ^
+Completed proof of TestIDN.wrong_convert_1(String) with prover !!!! - with warnings
+Starting proof of TestIDN.wrong_convert_2(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-IDN/TestIDN.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_convert_2
+        //@ check t == null;
+            ^
+Completed proof of TestIDN.wrong_convert_2(String) with prover !!!! - with warnings
+Completed proving methods in TestIDN
+2 verification failures

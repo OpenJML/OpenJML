@@ -1,0 +1,16 @@
+Proving methods in TestUserPrincipalLookupService
+Starting proof of TestUserPrincipalLookupService.lookup(java.nio.file.attribute.UserPrincipalLookupService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUserPrincipalLookupService.lookup(java.nio.file.attribute.UserPrincipalLookupService) with prover !!!! - no warnings
+Starting proof of TestUserPrincipalLookupService.wrong_lookup_1(java.nio.file.attribute.UserPrincipalLookupService) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-UserPrincipalLookupService/TestUserPrincipalLookupService.java:26: verify: The prover cannot establish an assertion (Assert) in method wrong_lookup_1
+            //@ check u == null;
+                ^
+Completed proof of TestUserPrincipalLookupService.wrong_lookup_1(java.nio.file.attribute.UserPrincipalLookupService) with prover !!!! - with warnings
+Starting proof of TestUserPrincipalLookupService.wrong_lookup_2(java.nio.file.attribute.UserPrincipalLookupService) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-UserPrincipalLookupService/TestUserPrincipalLookupService.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_lookup_2
+            //@ check g == null;
+                ^
+Completed proof of TestUserPrincipalLookupService.wrong_lookup_2(java.nio.file.attribute.UserPrincipalLookupService) with prover !!!! - with warnings
+Completed proving methods in TestUserPrincipalLookupService
+2 verification failures

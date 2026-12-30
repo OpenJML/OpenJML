@@ -1,0 +1,36 @@
+Proving methods in TestInterfaceAddress
+Starting proof of TestInterfaceAddress.query(java.net.InterfaceAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInterfaceAddress.query(java.net.InterfaceAddress) with prover !!!! - no warnings
+Starting proof of TestInterfaceAddress.wrong_query_1(java.net.InterfaceAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InterfaceAddress/TestInterfaceAddress.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+        //@ check i != a.getAddress();
+            ^
+Completed proof of TestInterfaceAddress.wrong_query_1(java.net.InterfaceAddress) with prover !!!! - with warnings
+Starting proof of TestInterfaceAddress.wrong_query_2(java.net.InterfaceAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InterfaceAddress/TestInterfaceAddress.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+        //@ check b != a.getBroadcast();
+            ^
+Completed proof of TestInterfaceAddress.wrong_query_2(java.net.InterfaceAddress) with prover !!!! - with warnings
+Starting proof of TestInterfaceAddress.wrong_query_3(java.net.InterfaceAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InterfaceAddress/TestInterfaceAddress.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_query_3
+        //@ check n != a.getNetworkPrefixLength();
+            ^
+Completed proof of TestInterfaceAddress.wrong_query_3(java.net.InterfaceAddress) with prover !!!! - with warnings
+Starting proof of TestInterfaceAddress.wrong_query_4(java.net.InterfaceAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InterfaceAddress/TestInterfaceAddress.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_query_4
+        //@ check e;
+            ^
+Completed proof of TestInterfaceAddress.wrong_query_4(java.net.InterfaceAddress) with prover !!!! - with warnings
+Starting proof of TestInterfaceAddress.wrong_query_5(java.net.InterfaceAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InterfaceAddress/TestInterfaceAddress.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_query_5
+        //@ check !f;
+            ^
+Completed proof of TestInterfaceAddress.wrong_query_5(java.net.InterfaceAddress) with prover !!!! - with warnings
+Starting proof of TestInterfaceAddress.wrong_query_6(java.net.InterfaceAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InterfaceAddress/TestInterfaceAddress.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_query_6
+        //@ check s == null;
+            ^
+Completed proof of TestInterfaceAddress.wrong_query_6(java.net.InterfaceAddress) with prover !!!! - with warnings
+Completed proving methods in TestInterfaceAddress
+6 verification failures

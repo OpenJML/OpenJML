@@ -1,0 +1,48 @@
+Proving methods in TestBidi
+Starting proof of TestBidi.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBidi.construct() with prover !!!! - no warnings
+Starting proof of TestBidi.direction(java.text.Bidi) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBidi.direction(java.text.Bidi) with prover !!!! - no warnings
+Starting proof of TestBidi.badRange(char[]) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestBidi.badRange(char[]) with prover !!!! - no warnings
+Starting proof of TestBidi.wrong_construct_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+        //@ check n != 3;
+            ^
+Completed proof of TestBidi.wrong_construct_1() with prover !!!! - with warnings
+Starting proof of TestBidi.wrong_construct_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+        //@ check n != 2;
+            ^
+Completed proof of TestBidi.wrong_construct_2() with prover !!!! - with warnings
+Starting proof of TestBidi.wrong_direction_1(java.text.Bidi) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_direction_1
+        //@ check !(!(l & r));
+            ^
+Completed proof of TestBidi.wrong_direction_1(java.text.Bidi) with prover !!!! - with warnings
+Starting proof of TestBidi.wrong_direction_2(java.text.Bidi) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_direction_2
+        //@ check !(!(m & l));
+            ^
+Completed proof of TestBidi.wrong_direction_2(java.text.Bidi) with prover !!!! - with warnings
+Starting proof of TestBidi.wrong_direction_3(java.text.Bidi) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_direction_3
+        //@ check i != k;
+            ^
+Completed proof of TestBidi.wrong_direction_3(java.text.Bidi) with prover !!!! - with warnings
+Starting proof of TestBidi.wrong_direction_4(java.text.Bidi) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_direction_4
+            //@ check !(s >= 0);
+                ^
+Completed proof of TestBidi.wrong_direction_4(java.text.Bidi) with prover !!!! - with warnings
+Starting proof of TestBidi.wrong_badRange(char[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_badRange
+        //@ check !thrown;
+            ^
+Completed proof of TestBidi.wrong_badRange(char[]) with prover !!!! - with warnings
+Completed proving methods in TestBidi
+7 verification failures

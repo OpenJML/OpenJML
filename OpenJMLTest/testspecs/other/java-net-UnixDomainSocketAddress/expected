@@ -1,0 +1,31 @@
+Proving methods in TestUnixDomainSocketAddress
+Starting proof of TestUnixDomainSocketAddress.path(java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnixDomainSocketAddress.path(java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestUnixDomainSocketAddress.wrong_path_1(java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-UnixDomainSocketAddress/TestUnixDomainSocketAddress.java:31: verify: The prover cannot establish an assertion (Assert) in method wrong_path_1
+        //@ check a.getPath() != p;
+            ^
+Completed proof of TestUnixDomainSocketAddress.wrong_path_1(java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestUnixDomainSocketAddress.wrong_path_2(java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-UnixDomainSocketAddress/TestUnixDomainSocketAddress.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_path_2
+        //@ check !b;
+            ^
+Completed proof of TestUnixDomainSocketAddress.wrong_path_2(java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestUnixDomainSocketAddress.wrong_path_3(java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-UnixDomainSocketAddress/TestUnixDomainSocketAddress.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_path_3
+        //@ check c;
+            ^
+Completed proof of TestUnixDomainSocketAddress.wrong_path_3(java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestUnixDomainSocketAddress.wrong_path_4(java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-UnixDomainSocketAddress/TestUnixDomainSocketAddress.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_path_4
+        //@ check d == a;
+            ^
+Completed proof of TestUnixDomainSocketAddress.wrong_path_4(java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestUnixDomainSocketAddress.wrong_path_5(java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-UnixDomainSocketAddress/TestUnixDomainSocketAddress.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_path_5
+        //@ check s == null;
+            ^
+Completed proof of TestUnixDomainSocketAddress.wrong_path_5(java.nio.file.Path) with prover !!!! - with warnings
+Completed proving methods in TestUnixDomainSocketAddress
+5 verification failures

@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-net-URLStreamHandlerFactory/TestURLStreamHandlerFactory.java:26: verify: JML assertion is false
+        //@ check h != null;
+            ^
+DONE
+
+ERR:

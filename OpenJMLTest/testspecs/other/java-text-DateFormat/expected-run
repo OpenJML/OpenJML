@@ -1,0 +1,28 @@
+OUT:
+testspecs/other/java-text-DateFormat/TestDateFormat.java:96: verify: JML assertion is false
+        //@ check f.isLenient();
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:101: verify: JML assertion is false
+        //@ check f == g;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:107: verify: JML assertion is false
+        //@ check f == g;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:114: verify: JML assertion is false
+        //@ check l == null;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:120: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:126: verify: JML assertion is false
+        //@ check !(b & !c & k != f);
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:132: verify: JML assertion is false
+        //@ check n != DateFormat.Field.ERA.getCalendarField();
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:138: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

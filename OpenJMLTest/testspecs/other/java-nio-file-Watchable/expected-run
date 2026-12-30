@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-file-Watchable/TestWatchable.java:19: verify: JML assertion is false
+        //@ check k == null;
+            ^
+DONE
+
+ERR:

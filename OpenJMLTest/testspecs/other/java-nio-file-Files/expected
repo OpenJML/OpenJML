@@ -3,19 +3,41 @@ Starting proof of TestFiles.missing() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestFiles.missing() with prover !!!! - no warnings
 Starting proof of TestFiles.wrong_readAllBytes() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Files/TestFiles.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_readAllBytes
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Files/TestFiles.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_readAllBytes
         //@ check !threw;
             ^
 Completed proof of TestFiles.wrong_readAllBytes() with prover !!!! - with warnings
 Starting proof of TestFiles.wrong_setPosixFilePermissions() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Files/TestFiles.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_setPosixFilePermissions
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Files/TestFiles.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_setPosixFilePermissions
         //@ check !threw;
             ^
 Completed proof of TestFiles.wrong_setPosixFilePermissions() with prover !!!! - with warnings
 Starting proof of TestFiles.wrong_deleteIfExists() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Files/TestFiles.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_deleteIfExists
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Files/TestFiles.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_deleteIfExists
         //@ check !threw;
             ^
 Completed proof of TestFiles.wrong_deleteIfExists() with prover !!!! - with warnings
+Starting proof of TestFiles.fileContent(java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFiles.fileContent(java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestFiles.wrong_fileContent(java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Files/TestFiles.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_fileContent
+        //@ check n < 0;
+            ^
+Completed proof of TestFiles.wrong_fileContent(java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestFiles.streams(java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFiles.streams(java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestFiles.copies(java.nio.file.Path,java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFiles.copies(java.nio.file.Path,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestFiles.wrong_copies(java.nio.file.Path,java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Files/TestFiles.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_copies
+        //@ check q != t;
+            ^
+Completed proof of TestFiles.wrong_copies(java.nio.file.Path,java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestFiles.badDepth(java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFiles.badDepth(java.nio.file.Path) with prover !!!! - no warnings
 Completed proving methods in TestFiles
-3 verification failures
+5 verification failures

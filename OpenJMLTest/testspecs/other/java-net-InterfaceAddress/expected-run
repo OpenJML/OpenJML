@@ -1,0 +1,22 @@
+OUT:
+testspecs/other/java-net-InterfaceAddress/TestInterfaceAddress.java:34: verify: JML assertion is false
+        //@ check i != a.getAddress();
+            ^
+testspecs/other/java-net-InterfaceAddress/TestInterfaceAddress.java:40: verify: JML assertion is false
+        //@ check b != a.getBroadcast();
+            ^
+testspecs/other/java-net-InterfaceAddress/TestInterfaceAddress.java:47: verify: JML assertion is false
+        //@ check n != a.getNetworkPrefixLength();
+            ^
+testspecs/other/java-net-InterfaceAddress/TestInterfaceAddress.java:55: verify: JML assertion is false
+        //@ check e;
+            ^
+testspecs/other/java-net-InterfaceAddress/TestInterfaceAddress.java:64: verify: JML assertion is false
+        //@ check !f;
+            ^
+testspecs/other/java-net-InterfaceAddress/TestInterfaceAddress.java:74: verify: JML assertion is false
+        //@ check s == null;
+            ^
+DONE
+
+ERR:

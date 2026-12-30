@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-channels-NetworkChannel/TestNetworkChannel.java:19: verify: JML assertion is false
+        //@ check d != c;
+            ^
+DONE
+
+ERR:

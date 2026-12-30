@@ -1,0 +1,16 @@
+OUT:
+testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:28: verify: JML assertion is false
+        //@ check !c.isOpen();
+            ^
+testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:34: verify: JML assertion is false
+        //@ check !s.isOpen();
+            ^
+testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:41: verify: JML assertion is false
+        //@ check s.isOpen();
+            ^
+testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:49: verify: JML assertion is false
+        //@ check c.isOpen();
+            ^
+DONE
+
+ERR:

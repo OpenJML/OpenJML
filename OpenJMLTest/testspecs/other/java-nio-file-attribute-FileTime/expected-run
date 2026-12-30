@@ -1,0 +1,37 @@
+OUT:
+testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:63: verify: JML assertion is false
+        //@ check t.toMillis() != n;
+            ^
+testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:69: verify: JML assertion is false
+        //@ check u.toMillis() != n;
+            ^
+testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:75: verify: JML assertion is false
+        //@ check u == t;
+            ^
+testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:82: verify: JML assertion is false
+        //@ check m != n;
+            ^
+testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:88: verify: JML assertion is false
+        //@ check !(c < 0);
+            ^
+testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:95: verify: JML assertion is false
+        //@ check !(d > 0);
+            ^
+testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:100: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:106: verify: JML assertion is false
+        //@ check c;
+            ^
+testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:113: verify: JML assertion is false
+        //@ check d;
+            ^
+testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:119: verify: JML assertion is false
+        //@ check u == t;
+            ^
+testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:126: verify: JML assertion is false
+        //@ check s == null;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-nio-channels-Selector/TestSelector.java:43: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-nio-channels-Selector/TestSelector.java:51: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-nio-channels-Selector/TestSelector.java:56: verify: JML assertion is false
+        //@ check !(n >= 0);
+            ^
+testspecs/other/java-nio-channels-Selector/TestSelector.java:62: verify: JML assertion is false
+        //@ check t != s;
+            ^
+testspecs/other/java-nio-channels-Selector/TestSelector.java:68: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,52 @@
+Proving methods in TestInet6Address
+Starting proof of TestInet6Address.scope() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInet6Address.scope() with prover !!!! - no warnings
+Starting proof of TestInet6Address.badLength() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInet6Address.badLength() with prover !!!! - no warnings
+Starting proof of TestInet6Address.kinds() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInet6Address.kinds() with prover !!!! - no warnings
+Starting proof of TestInet6Address.wrong_scope() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet6Address/TestInet6Address.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_scope
+        //@ check n != 5;
+            ^
+Completed proof of TestInet6Address.wrong_scope() with prover !!!! - with warnings
+Starting proof of TestInet6Address.wrong_badLength_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet6Address/TestInet6Address.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_badLength_1
+        //@ check !thrown;
+            ^
+Completed proof of TestInet6Address.wrong_badLength_1() with prover !!!! - with warnings
+Starting proof of TestInet6Address.wrong_badLength_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet6Address/TestInet6Address.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_badLength_2
+        //@ check !thrown;
+            ^
+Completed proof of TestInet6Address.wrong_badLength_2() with prover !!!! - with warnings
+Starting proof of TestInet6Address.wrong_kinds_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet6Address/TestInet6Address.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_kinds_1
+        //@ check !l;
+            ^
+Completed proof of TestInet6Address.wrong_kinds_1() with prover !!!! - with warnings
+Starting proof of TestInet6Address.wrong_kinds_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet6Address/TestInet6Address.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_kinds_2
+        //@ check s;
+            ^
+Completed proof of TestInet6Address.wrong_kinds_2() with prover !!!! - with warnings
+Starting proof of TestInet6Address.wrong_kinds_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet6Address/TestInet6Address.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_kinds_3
+        //@ check m;
+            ^
+Completed proof of TestInet6Address.wrong_kinds_3() with prover !!!! - with warnings
+Starting proof of TestInet6Address.wrong_kinds_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet6Address/TestInet6Address.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_kinds_4
+        //@ check c;
+            ^
+Completed proof of TestInet6Address.wrong_kinds_4() with prover !!!! - with warnings
+Starting proof of TestInet6Address.wrong_kinds_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet6Address/TestInet6Address.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_kinds_5
+        //@ check y;
+            ^
+Completed proof of TestInet6Address.wrong_kinds_5() with prover !!!! - with warnings
+Completed proving methods in TestInet6Address
+8 verification failures

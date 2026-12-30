@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:46: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:53: verify: JML assertion is false
+        //@ check !(v == SelectionKey.OP_READ + SelectionKey.OP_WRITE);
+            ^
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:59: verify: JML assertion is false
+        //@ check !(d == c & b);
+            ^
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:67: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:73: verify: JML assertion is false
+        //@ check !(a == null ==> b.position() == 0);
+            ^
+DONE
+
+ERR:

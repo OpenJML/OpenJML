@@ -1,0 +1,25 @@
+Proving methods in TestPosixFilePermissions
+Starting proof of TestPosixFilePermissions.string(java.util.Set<java.nio.file.attribute.PosixFilePermission>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPosixFilePermissions.string(java.util.Set<java.nio.file.attribute.PosixFilePermission>) with prover !!!! - no warnings
+Starting proof of TestPosixFilePermissions.parse() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPosixFilePermissions.parse() with prover !!!! - no warnings
+Starting proof of TestPosixFilePermissions.badLength() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPosixFilePermissions.badLength() with prover !!!! - no warnings
+Starting proof of TestPosixFilePermissions.attribute(java.util.Set<java.nio.file.attribute.PosixFilePermission>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPosixFilePermissions.attribute(java.util.Set<java.nio.file.attribute.PosixFilePermission>) with prover !!!! - no warnings
+Starting proof of TestPosixFilePermissions.wrong_string(java.util.Set<java.nio.file.attribute.PosixFilePermission>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-PosixFilePermissions/TestPosixFilePermissions.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_string
+        //@ check s.length() != 9;
+            ^
+Completed proof of TestPosixFilePermissions.wrong_string(java.util.Set<java.nio.file.attribute.PosixFilePermission>) with prover !!!! - with warnings
+Starting proof of TestPosixFilePermissions.wrong_badLength() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-PosixFilePermissions/TestPosixFilePermissions.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_badLength
+        //@ check !thrown;
+            ^
+Completed proof of TestPosixFilePermissions.wrong_badLength() with prover !!!! - with warnings
+Completed proving methods in TestPosixFilePermissions
+2 verification failures

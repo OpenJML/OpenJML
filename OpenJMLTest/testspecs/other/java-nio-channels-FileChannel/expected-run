@@ -1,0 +1,37 @@
+OUT:
+testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:76: verify: JML assertion is false
+        //@ check !(d == c & p == 5);
+            ^
+testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:84: verify: JML assertion is false
+        //@ check p != 5;
+            ^
+testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:90: verify: JML assertion is false
+        //@ check !(n == -1 ==> b.position() == 0);
+            ^
+testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:96: verify: JML assertion is false
+        //@ check !(n >= 0 ==> b.position() == n);
+            ^
+testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:102: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:107: verify: JML assertion is false
+        //@ check !(m.capacity() == 10 & m.position() == 0);
+            ^
+testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:112: verify: JML assertion is false
+        //@ check m.isReadOnly();
+            ^
+testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:119: verify: JML assertion is false
+        //@ check !(f == m & m.position() == 1);
+            ^
+testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:124: verify: JML assertion is false
+        //@ check !(l.isValid() & l.position() == 3 & l.size() == 4);
+            ^
+testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:130: verify: JML assertion is false
+        //@ check l.isValid();
+            ^
+testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:137: verify: JML assertion is false
+        //@ check !(k != null ==> k.isValid() & k.position() == 0);
+            ^
+DONE
+
+ERR:

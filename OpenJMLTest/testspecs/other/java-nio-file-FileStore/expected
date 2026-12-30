@@ -1,0 +1,36 @@
+Proving methods in TestFileStore
+Starting proof of TestFileStore.query(java.nio.file.FileStore) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileStore.query(java.nio.file.FileStore) with prover !!!! - no warnings
+Starting proof of TestFileStore.wrong_query_1(java.nio.file.FileStore) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileStore/TestFileStore.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+        //@ check !(n != null & t != null);
+            ^
+Completed proof of TestFileStore.wrong_query_1(java.nio.file.FileStore) with prover !!!! - with warnings
+Starting proof of TestFileStore.wrong_query_2(java.nio.file.FileStore) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileStore/TestFileStore.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+        //@ check !(a >= 0);
+            ^
+Completed proof of TestFileStore.wrong_query_2(java.nio.file.FileStore) with prover !!!! - with warnings
+Starting proof of TestFileStore.wrong_query_3(java.nio.file.FileStore) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileStore/TestFileStore.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_query_3
+        //@ check !(u >= 0);
+            ^
+Completed proof of TestFileStore.wrong_query_3(java.nio.file.FileStore) with prover !!!! - with warnings
+Starting proof of TestFileStore.wrong_query_4(java.nio.file.FileStore) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileStore/TestFileStore.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_query_4
+        //@ check !(v >= 0);
+            ^
+Completed proof of TestFileStore.wrong_query_4(java.nio.file.FileStore) with prover !!!! - with warnings
+Starting proof of TestFileStore.wrong_query_5(java.nio.file.FileStore) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileStore/TestFileStore.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_query_5
+        //@ check !(b > 0);
+            ^
+Completed proof of TestFileStore.wrong_query_5(java.nio.file.FileStore) with prover !!!! - with warnings
+Starting proof of TestFileStore.wrong_query_6(java.nio.file.FileStore) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileStore/TestFileStore.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_query_6
+        //@ check o == null;
+            ^
+Completed proof of TestFileStore.wrong_query_6(java.nio.file.FileStore) with prover !!!! - with warnings
+Completed proving methods in TestFileStore
+6 verification failures

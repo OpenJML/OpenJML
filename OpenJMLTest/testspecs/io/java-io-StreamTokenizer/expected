@@ -1,0 +1,60 @@
+Proving methods in TestStreamTokenizer
+Starting proof of TestStreamTokenizer.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStreamTokenizer.construct() with prover !!!! - no warnings
+Starting proof of TestStreamTokenizer.next(java.io.StreamTokenizer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStreamTokenizer.next(java.io.StreamTokenizer) with prover !!!! - no warnings
+Starting proof of TestStreamTokenizer.pushBack(java.io.StreamTokenizer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStreamTokenizer.pushBack(java.io.StreamTokenizer) with prover !!!! - no warnings
+Starting proof of TestStreamTokenizer.syntax(java.io.StreamTokenizer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStreamTokenizer.syntax(java.io.StreamTokenizer) with prover !!!! - no warnings
+Starting proof of TestStreamTokenizer.wrong_construct_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+        //@ check t.lineno() != 1;
+            ^
+Completed proof of TestStreamTokenizer.wrong_construct_1() with prover !!!! - with warnings
+Starting proof of TestStreamTokenizer.wrong_construct_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+        //@ check t.sval != null;
+            ^
+Completed proof of TestStreamTokenizer.wrong_construct_2() with prover !!!! - with warnings
+Starting proof of TestStreamTokenizer.wrong_construct_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
+        //@ check t.ttype != -4;
+            ^
+Completed proof of TestStreamTokenizer.wrong_construct_3() with prover !!!! - with warnings
+Starting proof of TestStreamTokenizer.wrong_next_1(java.io.StreamTokenizer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_next_1
+        //@ check k != t.ttype;
+            ^
+Completed proof of TestStreamTokenizer.wrong_next_1(java.io.StreamTokenizer) with prover !!!! - with warnings
+Starting proof of TestStreamTokenizer.wrong_next_2(java.io.StreamTokenizer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_next_2
+            //@ check t.sval == null;
+                ^
+Completed proof of TestStreamTokenizer.wrong_next_2(java.io.StreamTokenizer) with prover !!!! - with warnings
+Starting proof of TestStreamTokenizer.wrong_pushBack_1(java.io.StreamTokenizer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_pushBack_1
+        //@ check m != k;
+            ^
+Completed proof of TestStreamTokenizer.wrong_pushBack_1(java.io.StreamTokenizer) with prover !!!! - with warnings
+Starting proof of TestStreamTokenizer.wrong_pushBack_2(java.io.StreamTokenizer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_pushBack_2
+        //@ check t.sval != s;
+            ^
+Completed proof of TestStreamTokenizer.wrong_pushBack_2(java.io.StreamTokenizer) with prover !!!! - with warnings
+Starting proof of TestStreamTokenizer.wrong_syntax_1(java.io.StreamTokenizer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_syntax_1
+        //@ check t.lineno() != n;
+            ^
+Completed proof of TestStreamTokenizer.wrong_syntax_1(java.io.StreamTokenizer) with prover !!!! - with warnings
+Starting proof of TestStreamTokenizer.wrong_syntax_2(java.io.StreamTokenizer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:143: verify: The prover cannot establish an assertion (Assert) in method wrong_syntax_2
+        //@ check s == null;
+            ^
+Completed proof of TestStreamTokenizer.wrong_syntax_2(java.io.StreamTokenizer) with prover !!!! - with warnings
+Completed proving methods in TestStreamTokenizer
+9 verification failures

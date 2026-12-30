@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-net-ResponseCache/TestResponseCache.java:39: verify: JML assertion is false
+        //@ check d != c;
+            ^
+testspecs/other/java-net-ResponseCache/TestResponseCache.java:48: verify: JML assertion is false
+        //@ check d != null;
+            ^
+DONE
+
+ERR:

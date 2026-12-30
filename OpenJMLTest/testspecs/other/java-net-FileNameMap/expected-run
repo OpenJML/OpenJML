@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-net-FileNameMap/TestFileNameMap.java:19: verify: JML assertion is false
+        //@ check m == null;
+            ^
+DONE
+
+ERR:

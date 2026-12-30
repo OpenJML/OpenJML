@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-nio-charset-CharsetEncoder/TestCharsetEncoder.java:63: verify: JML assertion is false
+        //@ check f != e;
+            ^
+testspecs/other/java-nio-charset-CharsetEncoder/TestCharsetEncoder.java:69: verify: JML assertion is false
+        //@ check !(a == CodingErrorAction.IGNORE & b == CodingErrorAction.REPLACE);
+            ^
+testspecs/other/java-nio-charset-CharsetEncoder/TestCharsetEncoder.java:77: verify: JML assertion is false
+        //@ check a != CodingErrorAction.IGNORE;
+            ^
+testspecs/other/java-nio-charset-CharsetEncoder/TestCharsetEncoder.java:84: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-charset-CharsetEncoder/TestCharsetEncoder.java:90: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,183 @@
+Proving methods in TestDatagramPacket
+Starting proof of TestDatagramPacket.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramPacket.construct() with prover !!!! - no warnings
+Starting proof of TestDatagramPacket.constructOffset(int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramPacket.constructOffset(int,int) with prover !!!! - no warnings
+Starting proof of TestDatagramPacket.constructAddress(java.net.InetAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramPacket.constructAddress(java.net.InetAddress) with prover !!!! - no warnings
+Starting proof of TestDatagramPacket.constructSocketAddress(java.net.InetAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramPacket.constructSocketAddress(java.net.InetAddress) with prover !!!! - no warnings
+Starting proof of TestDatagramPacket.setters(java.net.InetAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramPacket.setters(java.net.InetAddress) with prover !!!! - no warnings
+Starting proof of TestDatagramPacket.socketAddress(java.net.InetAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramPacket.socketAddress(java.net.InetAddress) with prover !!!! - no warnings
+Starting proof of TestDatagramPacket.badLength() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramPacket.badLength() with prover !!!! - no warnings
+Starting proof of TestDatagramPacket.badPort() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramPacket.badPort() with prover !!!! - no warnings
+Starting proof of TestDatagramPacket.badSetLength() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramPacket.badSetLength() with prover !!!! - no warnings
+Starting proof of TestDatagramPacket.nullSocketAddress() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramPacket.nullSocketAddress() with prover !!!! - no warnings
+Starting proof of TestDatagramPacket.wrong_construct_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+        //@ check p.getData() != b;
+            ^
+Completed proof of TestDatagramPacket.wrong_construct_1() with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_construct_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:150: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+        //@ check p.getOffset() != 0;
+            ^
+Completed proof of TestDatagramPacket.wrong_construct_2() with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_construct_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:156: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
+        //@ check p.getLength() != 5;
+            ^
+Completed proof of TestDatagramPacket.wrong_construct_3() with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_construct_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:162: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_4
+        //@ check p.getAddress() != null;
+            ^
+Completed proof of TestDatagramPacket.wrong_construct_4() with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_constructOffset_1(int,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:169: verify: The prover cannot establish an assertion (Assert) in method wrong_constructOffset_1
+        //@ check p.getData() != b;
+            ^
+Completed proof of TestDatagramPacket.wrong_constructOffset_1(int,int) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_constructOffset_2(int,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_constructOffset_2
+        //@ check p.getOffset() != off;
+            ^
+Completed proof of TestDatagramPacket.wrong_constructOffset_2(int,int) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_constructOffset_3(int,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:183: verify: The prover cannot establish an assertion (Assert) in method wrong_constructOffset_3
+        //@ check p.getLength() != len;
+            ^
+Completed proof of TestDatagramPacket.wrong_constructOffset_3(int,int) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_constructAddress_1(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:188: verify: The prover cannot establish an assertion (Assert) in method wrong_constructAddress_1
+        //@ check p.getAddress() != a;
+            ^
+Completed proof of TestDatagramPacket.wrong_constructAddress_1(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_constructAddress_2(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:193: verify: The prover cannot establish an assertion (Assert) in method wrong_constructAddress_2
+        //@ check p.getPort() != 80;
+            ^
+Completed proof of TestDatagramPacket.wrong_constructAddress_2(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_constructAddress_3(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:198: verify: The prover cannot establish an assertion (Assert) in method wrong_constructAddress_3
+        //@ check q.getAddress() != a;
+            ^
+Completed proof of TestDatagramPacket.wrong_constructAddress_3(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_constructAddress_4(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:203: verify: The prover cannot establish an assertion (Assert) in method wrong_constructAddress_4
+        //@ check q.getOffset() != 1;
+            ^
+Completed proof of TestDatagramPacket.wrong_constructAddress_4(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_constructSocketAddress_1(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:208: verify: The prover cannot establish an assertion (Assert) in method wrong_constructSocketAddress_1
+        //@ check p.getAddress() != a;
+            ^
+Completed proof of TestDatagramPacket.wrong_constructSocketAddress_1(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_constructSocketAddress_2(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:213: verify: The prover cannot establish an assertion (Assert) in method wrong_constructSocketAddress_2
+        //@ check p.getPort() != 80;
+            ^
+Completed proof of TestDatagramPacket.wrong_constructSocketAddress_2(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_constructSocketAddress_3(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:218: verify: The prover cannot establish an assertion (Assert) in method wrong_constructSocketAddress_3
+        //@ check q.getAddress() != a;
+            ^
+Completed proof of TestDatagramPacket.wrong_constructSocketAddress_3(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_setters_1(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:225: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_1
+        //@ check p.getData() != c;
+            ^
+Completed proof of TestDatagramPacket.wrong_setters_1(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_setters_2(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:232: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_2
+        //@ check p.getOffset() != 3;
+            ^
+Completed proof of TestDatagramPacket.wrong_setters_2(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_setters_3(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:239: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_3
+        //@ check p.getLength() != 4;
+            ^
+Completed proof of TestDatagramPacket.wrong_setters_3(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_setters_4(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:247: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_4
+        //@ check p.getLength() != 17;
+            ^
+Completed proof of TestDatagramPacket.wrong_setters_4(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_setters_5(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:256: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_5
+        //@ check p.getPort() != 81;
+            ^
+Completed proof of TestDatagramPacket.wrong_setters_5(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_setters_6(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:266: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_6
+        //@ check p.getAddress() != a;
+            ^
+Completed proof of TestDatagramPacket.wrong_setters_6(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_setters_7(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:277: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_7
+        //@ check p.getAddress() != null;
+            ^
+Completed proof of TestDatagramPacket.wrong_setters_7(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_setters_8(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:289: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_8
+        //@ check p.getOffset() != 0;
+            ^
+Completed proof of TestDatagramPacket.wrong_setters_8(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_setters_9(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:301: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_9
+        //@ check p.getLength() != 20;
+            ^
+Completed proof of TestDatagramPacket.wrong_setters_9(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_socketAddress_1(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:307: verify: The prover cannot establish an assertion (Assert) in method wrong_socketAddress_1
+        //@ check p.getAddress() != a;
+            ^
+Completed proof of TestDatagramPacket.wrong_socketAddress_1(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_socketAddress_2(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:314: verify: The prover cannot establish an assertion (Assert) in method wrong_socketAddress_2
+        //@ check s.getPort() != 80;
+            ^
+Completed proof of TestDatagramPacket.wrong_socketAddress_2(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_socketAddress_3(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:321: verify: The prover cannot establish an assertion (Assert) in method wrong_socketAddress_3
+        //@ check s.getAddress() != a;
+            ^
+Completed proof of TestDatagramPacket.wrong_socketAddress_3(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_badLength() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:327: verify: The prover cannot establish an assertion (Assert) in method wrong_badLength
+        //@ check !thrown;
+            ^
+Completed proof of TestDatagramPacket.wrong_badLength() with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_badPort() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:334: verify: The prover cannot establish an assertion (Assert) in method wrong_badPort
+        //@ check !thrown;
+            ^
+Completed proof of TestDatagramPacket.wrong_badPort() with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_badSetLength() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:341: verify: The prover cannot establish an assertion (Assert) in method wrong_badSetLength
+        //@ check !thrown;
+            ^
+Completed proof of TestDatagramPacket.wrong_badSetLength() with prover !!!! - with warnings
+Starting proof of TestDatagramPacket.wrong_nullSocketAddress() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:348: verify: The prover cannot establish an assertion (Assert) in method wrong_nullSocketAddress
+        //@ check !thrown;
+            ^
+Completed proof of TestDatagramPacket.wrong_nullSocketAddress() with prover !!!! - with warnings
+Completed proving methods in TestDatagramPacket
+30 verification failures

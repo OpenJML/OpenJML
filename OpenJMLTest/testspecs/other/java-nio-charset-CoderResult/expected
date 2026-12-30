@@ -1,0 +1,146 @@
+Proving methods in TestCoderResult
+Starting proof of TestCoderResult.underflow() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCoderResult.underflow() with prover !!!! - no warnings
+Starting proof of TestCoderResult.overflow() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCoderResult.overflow() with prover !!!! - no warnings
+Starting proof of TestCoderResult.malformed(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCoderResult.malformed(int) with prover !!!! - no warnings
+Starting proof of TestCoderResult.unmappable(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCoderResult.unmappable(int) with prover !!!! - no warnings
+Starting proof of TestCoderResult.noLength() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCoderResult.noLength() with prover !!!! - no warnings
+Starting proof of TestCoderResult.badLength() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCoderResult.badLength() with prover !!!! - no warnings
+Starting proof of TestCoderResult.badLength2() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCoderResult.badLength2() with prover !!!! - no warnings
+Starting proof of TestCoderResult.throwMalformed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCoderResult.throwMalformed() with prover !!!! - no warnings
+Starting proof of TestCoderResult.throwUnmappable() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCoderResult.throwUnmappable() with prover !!!! - no warnings
+Starting proof of TestCoderResult.throwUnderflow() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCoderResult.throwUnderflow() with prover !!!! - no warnings
+Starting proof of TestCoderResult.throwOverflow() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCoderResult.throwOverflow() with prover !!!! - no warnings
+Starting proof of TestCoderResult.wrong_underflow_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:121: verify: The prover cannot establish an assertion (Assert) in method wrong_underflow_1
+        //@ check !r.isUnderflow();
+            ^
+Completed proof of TestCoderResult.wrong_underflow_1() with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_underflow_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:126: verify: The prover cannot establish an assertion (Assert) in method wrong_underflow_2
+        //@ check r.isOverflow();
+            ^
+Completed proof of TestCoderResult.wrong_underflow_2() with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_underflow_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_underflow_3
+        //@ check r.isError();
+            ^
+Completed proof of TestCoderResult.wrong_underflow_3() with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_overflow_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:136: verify: The prover cannot establish an assertion (Assert) in method wrong_overflow_1
+        //@ check !r.isOverflow();
+            ^
+Completed proof of TestCoderResult.wrong_overflow_1() with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_overflow_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_overflow_2
+        //@ check r.isUnderflow();
+            ^
+Completed proof of TestCoderResult.wrong_overflow_2() with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_overflow_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_overflow_3
+        //@ check r.isError();
+            ^
+Completed proof of TestCoderResult.wrong_overflow_3() with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_malformed_1(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_malformed_1
+        //@ check !r.isMalformed();
+            ^
+Completed proof of TestCoderResult.wrong_malformed_1(int) with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_malformed_2(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_malformed_2
+        //@ check r.isUnmappable();
+            ^
+Completed proof of TestCoderResult.wrong_malformed_2(int) with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_malformed_3(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:164: verify: The prover cannot establish an assertion (Assert) in method wrong_malformed_3
+        //@ check !r.isError();
+            ^
+Completed proof of TestCoderResult.wrong_malformed_3(int) with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_malformed_4(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:170: verify: The prover cannot establish an assertion (Assert) in method wrong_malformed_4
+        //@ check r.length() != n;
+            ^
+Completed proof of TestCoderResult.wrong_malformed_4(int) with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_malformed_5(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:177: verify: The prover cannot establish an assertion (Assert) in method wrong_malformed_5
+        //@ check s == null;
+            ^
+Completed proof of TestCoderResult.wrong_malformed_5(int) with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_unmappable_1(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:183: verify: The prover cannot establish an assertion (Assert) in method wrong_unmappable_1
+        //@ check !r.isUnmappable();
+            ^
+Completed proof of TestCoderResult.wrong_unmappable_1(int) with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_unmappable_2(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:189: verify: The prover cannot establish an assertion (Assert) in method wrong_unmappable_2
+        //@ check r.isMalformed();
+            ^
+Completed proof of TestCoderResult.wrong_unmappable_2(int) with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_unmappable_3(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:195: verify: The prover cannot establish an assertion (Assert) in method wrong_unmappable_3
+        //@ check !r.isError();
+            ^
+Completed proof of TestCoderResult.wrong_unmappable_3(int) with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_unmappable_4(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_unmappable_4
+        //@ check r.length() != n;
+            ^
+Completed proof of TestCoderResult.wrong_unmappable_4(int) with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_noLength() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:207: verify: The prover cannot establish an assertion (Assert) in method wrong_noLength
+        //@ check !thrown;
+            ^
+Completed proof of TestCoderResult.wrong_noLength() with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_badLength() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:213: verify: The prover cannot establish an assertion (Assert) in method wrong_badLength
+        //@ check !thrown;
+            ^
+Completed proof of TestCoderResult.wrong_badLength() with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_badLength2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:219: verify: The prover cannot establish an assertion (Assert) in method wrong_badLength2
+        //@ check !thrown;
+            ^
+Completed proof of TestCoderResult.wrong_badLength2() with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_throwMalformed() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:225: verify: The prover cannot establish an assertion (Assert) in method wrong_throwMalformed
+        //@ check n != 3;
+            ^
+Completed proof of TestCoderResult.wrong_throwMalformed() with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_throwUnmappable() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:231: verify: The prover cannot establish an assertion (Assert) in method wrong_throwUnmappable
+        //@ check n != 4;
+            ^
+Completed proof of TestCoderResult.wrong_throwUnmappable() with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_throwUnderflow() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:237: verify: The prover cannot establish an assertion (Assert) in method wrong_throwUnderflow
+        //@ check !thrown;
+            ^
+Completed proof of TestCoderResult.wrong_throwUnderflow() with prover !!!! - with warnings
+Starting proof of TestCoderResult.wrong_throwOverflow() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:243: verify: The prover cannot establish an assertion (Assert) in method wrong_throwOverflow
+        //@ check !thrown;
+            ^
+Completed proof of TestCoderResult.wrong_throwOverflow() with prover !!!! - with warnings
+Completed proving methods in TestCoderResult
+22 verification failures

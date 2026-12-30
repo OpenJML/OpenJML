@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-file-attribute-FileStoreAttributeView/TestFileStoreAttributeView.java:24: verify: JML assertion is false
+        //@ check !(s.length() > 0);
+            ^
+DONE
+
+ERR:

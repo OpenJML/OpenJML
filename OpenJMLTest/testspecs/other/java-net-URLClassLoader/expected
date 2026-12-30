@@ -1,0 +1,18 @@
+Proving methods in TestURLClassLoader
+Starting proof of TestURLClassLoader.make(java.net.URL) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLClassLoader.make(java.net.URL) with prover !!!! - no warnings
+Starting proof of TestURLClassLoader.wrong_make_1(java.net.URL) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:23: verify: The prover cannot establish an assertion (Assert) in method wrong_make_1
+        //@ check a == null;
+            ^
+Completed proof of TestURLClassLoader.wrong_make_1(java.net.URL) with prover !!!! - with warnings
+Starting proof of TestURLClassLoader.wrong_make_2(java.net.URL) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java:29: verify: The prover cannot establish an assertion (Assert) in method wrong_make_2
+        //@ check !(\nonnullelements(a));
+            ^
+Completed proof of TestURLClassLoader.wrong_make_2(java.net.URL) with prover !!!! - with warnings
+Completed proving methods in TestURLClassLoader
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLClassLoader/TestURLClassLoader.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+2 verification failures

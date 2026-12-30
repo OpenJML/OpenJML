@@ -1,0 +1,13 @@
+OUT:
+testspecs/other/java-net-CookieManager/TestCookieManager.java:33: verify: JML assertion is false
+        //@ check t != s;
+            ^
+testspecs/other/java-net-CookieManager/TestCookieManager.java:41: verify: JML assertion is false
+        //@ check t != s;
+            ^
+testspecs/other/java-net-CookieManager/TestCookieManager.java:46: verify: JML assertion is false
+        //@ check h == null;
+            ^
+DONE
+
+ERR:

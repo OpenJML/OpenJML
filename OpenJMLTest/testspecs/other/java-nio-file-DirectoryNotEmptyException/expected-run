@@ -1,0 +1,31 @@
+OUT:
+testspecs/other/java-nio-file-DirectoryNotEmptyException/TestDirectoryNotEmptyException.java:49: verify: JML assertion is false
+        //@ check e.getFile() != "f";
+            ^
+testspecs/other/java-nio-file-DirectoryNotEmptyException/TestDirectoryNotEmptyException.java:54: verify: JML assertion is false
+        //@ check e.getOtherFile() != null;
+            ^
+testspecs/other/java-nio-file-DirectoryNotEmptyException/TestDirectoryNotEmptyException.java:59: verify: JML assertion is false
+        //@ check e.getReason() != null;
+            ^
+testspecs/other/java-nio-file-DirectoryNotEmptyException/TestDirectoryNotEmptyException.java:64: verify: JML assertion is false
+        //@ check e.getCause() != null;
+            ^
+testspecs/other/java-nio-file-DirectoryNotEmptyException/TestDirectoryNotEmptyException.java:70: verify: JML assertion is false
+        //@ check !(msg.equals("f"));
+            ^
+testspecs/other/java-nio-file-DirectoryNotEmptyException/TestDirectoryNotEmptyException.java:77: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/other/java-nio-file-DirectoryNotEmptyException/TestDirectoryNotEmptyException.java:82: verify: JML assertion is false
+        //@ check e.getFile() != null;
+            ^
+testspecs/other/java-nio-file-DirectoryNotEmptyException/TestDirectoryNotEmptyException.java:88: verify: JML assertion is false
+        //@ check msg != null;
+            ^
+testspecs/other/java-nio-file-DirectoryNotEmptyException/TestDirectoryNotEmptyException.java:93: verify: JML assertion is false
+        //@ check e.getFile() != "f";
+            ^
+DONE
+
+ERR:

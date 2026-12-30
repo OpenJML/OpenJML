@@ -1,0 +1,47 @@
+Proving methods in TestAccessMode
+Starting proof of TestAccessMode.constants() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAccessMode.constants() with prover !!!! - no warnings
+Starting proof of TestAccessMode.ordinals() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAccessMode.ordinals() with prover !!!! - no warnings
+Starting proof of TestAccessMode.valueOf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAccessMode.valueOf() with prover !!!! - no warnings
+Starting proof of TestAccessMode.wrong_constants_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-AccessMode/TestAccessMode.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_1
+        //@ check v.length != 3;
+            ^
+Completed proof of TestAccessMode.wrong_constants_1() with prover !!!! - with warnings
+Starting proof of TestAccessMode.wrong_constants_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-AccessMode/TestAccessMode.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_2
+        //@ check v[0] != AccessMode.READ;
+            ^
+Completed proof of TestAccessMode.wrong_constants_2() with prover !!!! - with warnings
+Starting proof of TestAccessMode.wrong_constants_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-AccessMode/TestAccessMode.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_3
+        //@ check v[2] != AccessMode.EXECUTE;
+            ^
+Completed proof of TestAccessMode.wrong_constants_3() with prover !!!! - with warnings
+Starting proof of TestAccessMode.wrong_constants_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-AccessMode/TestAccessMode.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_4
+        //@ check AccessMode.READ == AccessMode.EXECUTE;
+            ^
+Completed proof of TestAccessMode.wrong_constants_4() with prover !!!! - with warnings
+Starting proof of TestAccessMode.wrong_ordinals_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-AccessMode/TestAccessMode.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_ordinals_1
+        //@ check AccessMode.READ.ordinal() != 0;
+            ^
+Completed proof of TestAccessMode.wrong_ordinals_1() with prover !!!! - with warnings
+Starting proof of TestAccessMode.wrong_ordinals_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-AccessMode/TestAccessMode.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_ordinals_2
+        //@ check AccessMode.EXECUTE.ordinal() != 2;
+            ^
+Completed proof of TestAccessMode.wrong_ordinals_2() with prover !!!! - with warnings
+Starting proof of TestAccessMode.wrong_valueOf() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-AccessMode/TestAccessMode.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOf
+        //@ check e == null;
+            ^
+Completed proof of TestAccessMode.wrong_valueOf() with prover !!!! - with warnings
+Completed proving methods in TestAccessMode
+7 verification failures

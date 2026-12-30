@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:52: verify: JML assertion is false
+        //@ check c.getInstanceFollowRedirects();
+            ^
+testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:59: verify: JML assertion is false
+        //@ check HttpURLConnection.getFollowRedirects() == b;
+            ^
+testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:64: verify: JML assertion is false
+        //@ check c.getRequestMethod() != m;
+            ^
+testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:74: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:82: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,10 @@
+OUT:
+testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:22: verify: JML assertion is false
+        //@ check g != f;
+            ^
+testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:28: verify: JML assertion is false
+        //@ check h != null;
+            ^
+DONE
+
+ERR:

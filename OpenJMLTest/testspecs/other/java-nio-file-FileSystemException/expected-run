@@ -1,0 +1,61 @@
+OUT:
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:84: verify: JML assertion is false
+        //@ check e.getFile() != "f";
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:89: verify: JML assertion is false
+        //@ check e.getOtherFile() != null;
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:94: verify: JML assertion is false
+        //@ check e.getReason() != null;
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:99: verify: JML assertion is false
+        //@ check e.getCause() != null;
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:105: verify: JML assertion is false
+        //@ check !(msg.equals("f"));
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:112: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:117: verify: JML assertion is false
+        //@ check e.getFile() != null;
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:123: verify: JML assertion is false
+        //@ check msg != null;
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:128: verify: JML assertion is false
+        //@ check e.getFile() != "f";
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:133: verify: JML assertion is false
+        //@ check e.getOtherFile() != "g";
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:138: verify: JML assertion is false
+        //@ check e.getReason() != "r";
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:143: verify: JML assertion is false
+        //@ check e.getCause() != null;
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:149: verify: JML assertion is false
+        //@ check msg == null;
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:156: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:161: verify: JML assertion is false
+        //@ check e.getFile() != null;
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:166: verify: JML assertion is false
+        //@ check e.getOtherFile() != null;
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:171: verify: JML assertion is false
+        //@ check e.getReason() != null;
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:177: verify: JML assertion is false
+        //@ check msg != null;
+            ^
+testspecs/other/java-nio-file-FileSystemException/TestFileSystemException.java:183: verify: JML assertion is false
+        //@ check !(msg.equals("r"));
+            ^
+DONE
+
+ERR:

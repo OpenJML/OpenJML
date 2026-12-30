@@ -1,0 +1,29 @@
+Proving methods in TestURLDecoder
+Starting proof of TestURLDecoder.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLDecoder.empty() with prover !!!! - no warnings
+Starting proof of TestURLDecoder.text(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLDecoder.text(String) with prover !!!! - no warnings
+Starting proof of TestURLDecoder.wrong_empty_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLDecoder/TestURLDecoder.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_1
+        //@ check s.length() != 0;
+            ^
+Completed proof of TestURLDecoder.wrong_empty_1() with prover !!!! - with warnings
+Starting proof of TestURLDecoder.wrong_empty_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLDecoder/TestURLDecoder.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_2
+        //@ check t.length() != 0;
+            ^
+Completed proof of TestURLDecoder.wrong_empty_2() with prover !!!! - with warnings
+Starting proof of TestURLDecoder.wrong_text_1(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLDecoder/TestURLDecoder.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_text_1
+        //@ check s == null;
+            ^
+Completed proof of TestURLDecoder.wrong_text_1(String) with prover !!!! - with warnings
+Starting proof of TestURLDecoder.wrong_text_2(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLDecoder/TestURLDecoder.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_text_2
+        //@ check t == null;
+            ^
+Completed proof of TestURLDecoder.wrong_text_2(String) with prover !!!! - with warnings
+Completed proving methods in TestURLDecoder
+4 verification failures

@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-nio-file-attribute-UserPrincipalLookupService/TestUserPrincipalLookupService.java:26: verify: JML assertion is false
+            //@ check u == null;
+                ^
+testspecs/other/java-nio-file-attribute-UserPrincipalLookupService/TestUserPrincipalLookupService.java:35: verify: JML assertion is false
+            //@ check g == null;
+                ^
+DONE
+
+ERR:

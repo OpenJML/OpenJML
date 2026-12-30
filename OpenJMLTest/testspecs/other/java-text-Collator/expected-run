@@ -1,0 +1,31 @@
+OUT:
+testspecs/other/java-text-Collator/TestCollator.java:64: verify: JML assertion is false
+        //@ check c.getStrength() != 0;
+            ^
+testspecs/other/java-text-Collator/TestCollator.java:70: verify: JML assertion is false
+        //@ check c.getDecomposition() != 2;
+            ^
+testspecs/other/java-text-Collator/TestCollator.java:76: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-text-Collator/TestCollator.java:82: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-text-Collator/TestCollator.java:90: verify: JML assertion is false
+        //@ check k.getSourceString() != s;
+            ^
+testspecs/other/java-text-Collator/TestCollator.java:95: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-text-Collator/TestCollator.java:101: verify: JML assertion is false
+        //@ check d;
+            ^
+testspecs/other/java-text-Collator/TestCollator.java:108: verify: JML assertion is false
+        //@ check e == c;
+            ^
+testspecs/other/java-text-Collator/TestCollator.java:115: verify: JML assertion is false
+        //@ check e.getStrength() != c.getStrength();
+            ^
+DONE
+
+ERR:

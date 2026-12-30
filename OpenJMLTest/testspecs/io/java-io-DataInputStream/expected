@@ -1,0 +1,175 @@
+Proving methods in TestDataInputStream
+Starting proof of TestDataInputStream.bytes() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataInputStream.bytes() with prover !!!! - no warnings
+Starting proof of TestDataInputStream.shorts() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataInputStream.shorts() with prover !!!! - no warnings
+Starting proof of TestDataInputStream.ints() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataInputStream.ints() with prover !!!! - no warnings
+Starting proof of TestDataInputStream.longs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataInputStream.longs() with prover !!!! - no warnings
+Starting proof of TestDataInputStream.floats() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataInputStream.floats() with prover !!!! - no warnings
+Starting proof of TestDataInputStream.eof() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataInputStream.eof() with prover !!!! - no warnings
+Starting proof of TestDataInputStream.full() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataInputStream.full() with prover !!!! - no warnings
+Starting proof of TestDataInputStream.fullRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataInputStream.fullRange() with prover !!!! - no warnings
+Starting proof of TestDataInputStream.fullEof() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataInputStream.fullEof() with prover !!!! - no warnings
+Starting proof of TestDataInputStream.fullRangeEof() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataInputStream.fullRangeEof() with prover !!!! - no warnings
+Starting proof of TestDataInputStream.skipBytes() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataInputStream.skipBytes() with prover !!!! - no warnings
+Starting proof of TestDataInputStream.read() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataInputStream.read() with prover !!!! - no warnings
+Starting proof of TestDataInputStream.text() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataInputStream.text() with prover !!!! - no warnings
+Starting proof of TestDataInputStream.utfEof() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataInputStream.utfEof() with prover !!!! - no warnings
+Starting proof of TestDataInputStream.wrong_bytes_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:166: verify: The prover cannot establish an assertion (Assert) in method wrong_bytes_1
+        //-RAC@ check !d.isOpen;
+                ^
+Completed proof of TestDataInputStream.wrong_bytes_1() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_bytes_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:172: verify: The prover cannot establish an assertion (Assert) in method wrong_bytes_2
+        //@ check a != -1;
+            ^
+Completed proof of TestDataInputStream.wrong_bytes_2() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_bytes_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:179: verify: The prover cannot establish an assertion (Assert) in method wrong_bytes_3
+        //@ check b != 255;
+            ^
+Completed proof of TestDataInputStream.wrong_bytes_3() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_bytes_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:187: verify: The prover cannot establish an assertion (Assert) in method wrong_bytes_4
+        //@ check !c;
+            ^
+Completed proof of TestDataInputStream.wrong_bytes_4() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_bytes_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:196: verify: The prover cannot establish an assertion (Assert) in method wrong_bytes_5
+        //@ check e;
+            ^
+Completed proof of TestDataInputStream.wrong_bytes_5() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_shorts_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:202: verify: The prover cannot establish an assertion (Assert) in method wrong_shorts_1
+        //@ check a != -254;
+            ^
+Completed proof of TestDataInputStream.wrong_shorts_1() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_shorts_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:209: verify: The prover cannot establish an assertion (Assert) in method wrong_shorts_2
+        //@ check b != 65282;
+            ^
+Completed proof of TestDataInputStream.wrong_shorts_2() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_shorts_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:217: verify: The prover cannot establish an assertion (Assert) in method wrong_shorts_3
+        //@ check !(c == 'a');
+            ^
+Completed proof of TestDataInputStream.wrong_shorts_3() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_ints_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:223: verify: The prover cannot establish an assertion (Assert) in method wrong_ints_1
+        //@ check a != 66051;
+            ^
+Completed proof of TestDataInputStream.wrong_ints_1() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_ints_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:230: verify: The prover cannot establish an assertion (Assert) in method wrong_ints_2
+        //@ check b != -1;
+            ^
+Completed proof of TestDataInputStream.wrong_ints_2() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_longs() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:236: verify: The prover cannot establish an assertion (Assert) in method wrong_longs
+        //@ check a != 4294967298L;
+            ^
+Completed proof of TestDataInputStream.wrong_longs() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_floats() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:245: verify: The prover cannot establish an assertion (Assert) in method wrong_floats
+        //@ check !thrown;
+            ^
+Completed proof of TestDataInputStream.wrong_floats() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_eof() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:252: verify: The prover cannot establish an assertion (Assert) in method wrong_eof
+        //@ check !thrown;
+            ^
+Completed proof of TestDataInputStream.wrong_eof() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_full_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:259: verify: The prover cannot establish an assertion (Assert) in method wrong_full_1
+        //@ check b[0] != 1;
+            ^
+Completed proof of TestDataInputStream.wrong_full_1() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_full_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:266: verify: The prover cannot establish an assertion (Assert) in method wrong_full_2
+        //@ check b[1] != 2;
+            ^
+Completed proof of TestDataInputStream.wrong_full_2() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_fullRange_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:273: verify: The prover cannot establish an assertion (Assert) in method wrong_fullRange_1
+        //@ check c[0] != 0;
+            ^
+Completed proof of TestDataInputStream.wrong_fullRange_1() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_fullRange_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:280: verify: The prover cannot establish an assertion (Assert) in method wrong_fullRange_2
+        //@ check c[2] != 2;
+            ^
+Completed proof of TestDataInputStream.wrong_fullRange_2() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_fullEof() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:287: verify: The prover cannot establish an assertion (Assert) in method wrong_fullEof
+        //@ check !thrown;
+            ^
+Completed proof of TestDataInputStream.wrong_fullEof() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_fullRangeEof() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:294: verify: The prover cannot establish an assertion (Assert) in method wrong_fullRangeEof
+        //@ check !thrown;
+            ^
+Completed proof of TestDataInputStream.wrong_fullRangeEof() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_skipBytes_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:300: verify: The prover cannot establish an assertion (Assert) in method wrong_skipBytes_1
+        //@ check !(0 <= n <= 2);
+            ^
+Completed proof of TestDataInputStream.wrong_skipBytes_1() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_skipBytes_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:307: verify: The prover cannot establish an assertion (Assert) in method wrong_skipBytes_2
+        //@ check m != 0;
+            ^
+Completed proof of TestDataInputStream.wrong_skipBytes_2() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_read_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:313: verify: The prover cannot establish an assertion (Assert) in method wrong_read_1
+        //@ check !(-1 <= n <= 2);
+            ^
+Completed proof of TestDataInputStream.wrong_read_1() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_read_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:320: verify: The prover cannot establish an assertion (Assert) in method wrong_read_2
+        //@ check !(-1 <= m <= 1);
+            ^
+Completed proof of TestDataInputStream.wrong_read_2() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_text_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:326: verify: The prover cannot establish an assertion (Assert) in method wrong_text_1
+        //@ check !(s.length() <= 2);
+            ^
+Completed proof of TestDataInputStream.wrong_text_1() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_text_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:333: verify: The prover cannot establish an assertion (Assert) in method wrong_text_2
+        //@ check t == null;
+            ^
+Completed proof of TestDataInputStream.wrong_text_2() with prover !!!! - with warnings
+Starting proof of TestDataInputStream.wrong_utfEof() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataInputStream/TestDataInputStream.java:340: verify: The prover cannot establish an assertion (Assert) in method wrong_utfEof
+        //@ check !thrown;
+            ^
+Completed proof of TestDataInputStream.wrong_utfEof() with prover !!!! - with warnings
+Completed proving methods in TestDataInputStream
+26 verification failures

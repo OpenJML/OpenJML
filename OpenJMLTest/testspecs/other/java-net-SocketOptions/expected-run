@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-net-SocketOptions/TestSocketOptions.java:19: verify: JML assertion is false
+        //@ check !(t == 0x1006 & l == 128);
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,21 @@
+Proving methods in TestAsynchronousServerSocketChannel
+Starting proof of TestAsynchronousServerSocketChannel.open() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousServerSocketChannel.open() with prover !!!! - no warnings
+Starting proof of TestAsynchronousServerSocketChannel.wrong_open_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousServerSocketChannel/TestAsynchronousServerSocketChannel.java:25: verify: The prover cannot establish an assertion (Assert) in method wrong_open_1
+        //@ check !c.isOpen();
+            ^
+Completed proof of TestAsynchronousServerSocketChannel.wrong_open_1() with prover !!!! - with warnings
+Starting proof of TestAsynchronousServerSocketChannel.wrong_open_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousServerSocketChannel/TestAsynchronousServerSocketChannel.java:31: verify: The prover cannot establish an assertion (Assert) in method wrong_open_2
+        //@ check d != c;
+            ^
+Completed proof of TestAsynchronousServerSocketChannel.wrong_open_2() with prover !!!! - with warnings
+Starting proof of TestAsynchronousServerSocketChannel.wrong_open_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousServerSocketChannel/TestAsynchronousServerSocketChannel.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_open_3
+        //@ check c.isOpen();
+            ^
+Completed proof of TestAsynchronousServerSocketChannel.wrong_open_3() with prover !!!! - with warnings
+Completed proving methods in TestAsynchronousServerSocketChannel
+3 verification failures

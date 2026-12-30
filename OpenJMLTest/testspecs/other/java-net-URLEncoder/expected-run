@@ -1,0 +1,16 @@
+OUT:
+testspecs/other/java-net-URLEncoder/TestURLEncoder.java:32: verify: JML assertion is false
+        //@ check s.length() != 0;
+            ^
+testspecs/other/java-net-URLEncoder/TestURLEncoder.java:38: verify: JML assertion is false
+        //@ check t.length() != 0;
+            ^
+testspecs/other/java-net-URLEncoder/TestURLEncoder.java:43: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-net-URLEncoder/TestURLEncoder.java:49: verify: JML assertion is false
+        //@ check t == null;
+            ^
+DONE
+
+ERR:

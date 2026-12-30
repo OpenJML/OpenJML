@@ -1,0 +1,43 @@
+OUT:
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:78: verify: JML assertion is false
+        //@ check m.getLocale() != l;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:84: verify: JML assertion is false
+        //@ check m.getLocale() != null;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:89: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:97: verify: JML assertion is false
+        //@ check c != b;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:103: verify: JML assertion is false
+        //@ check f == null;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:113: verify: JML assertion is false
+        //@ check m.getLocale() != l;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:124: verify: JML assertion is false
+        //@ check m.getLocale() != l;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:136: verify: JML assertion is false
+        //@ check p == null;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:141: verify: JML assertion is false
+        //@ check a == null;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:147: verify: JML assertion is false
+        //@ check b.length != 0;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:152: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:158: verify: JML assertion is false
+        //@ check c;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:165: verify: JML assertion is false
+        //@ check k == m;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-file-attribute-PosixFileAttributeView/TestPosixFileAttributeView.java:24: verify: JML assertion is false
+        //@ check !(s.equals("posix"));
+            ^
+DONE
+
+ERR:

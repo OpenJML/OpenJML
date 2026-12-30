@@ -1,0 +1,139 @@
+Proving methods in TestDoubleBuffer
+Starting proof of TestDoubleBuffer.allocate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBuffer.allocate() with prover !!!! - no warnings
+Starting proof of TestDoubleBuffer.badAllocate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBuffer.badAllocate() with prover !!!! - no warnings
+Starting proof of TestDoubleBuffer.wrap() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBuffer.wrap() with prover !!!! - no warnings
+Starting proof of TestDoubleBuffer.views() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBuffer.views() with prover !!!! - no warnings
+Starting proof of TestDoubleBuffer.readOnly() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBuffer.readOnly() with prover !!!! - no warnings
+Starting proof of TestDoubleBuffer.getPut() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBuffer.getPut() with prover !!!! - no warnings
+Starting proof of TestDoubleBuffer.ends() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBuffer.ends() with prover !!!! - no warnings
+Starting proof of TestDoubleBuffer.getArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBuffer.getArray() with prover !!!! - no warnings
+Starting proof of TestDoubleBuffer.putArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBuffer.putArray() with prover !!!! - no warnings
+Starting proof of TestDoubleBuffer.putBuffer() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBuffer.putBuffer() with prover !!!! - no warnings
+Starting proof of TestDoubleBuffer.compact() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBuffer.compact() with prover !!!! - no warnings
+Starting proof of TestDoubleBuffer.compare() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBuffer.compare() with prover !!!! - no warnings
+Starting proof of TestDoubleBuffer.wrong_allocate_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_allocate_1
+        //@ check !(b.position() == 0 & b.limit() == 4 & b.capacity() == 4);
+            ^
+Completed proof of TestDoubleBuffer.wrong_allocate_1() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_allocate_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:170: verify: The prover cannot establish an assertion (Assert) in method wrong_allocate_2
+        //@ check !(b.hasArray() & !b.isReadOnly() & !b.isDirect());
+            ^
+Completed proof of TestDoubleBuffer.wrong_allocate_2() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_badAllocate() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_badAllocate
+        //@ check !thrown;
+            ^
+Completed proof of TestDoubleBuffer.wrong_badAllocate() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_wrap_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_wrap_1
+        //@ check !(b.position() == 2 & b.limit() == 5 & b.capacity() == 6);
+            ^
+Completed proof of TestDoubleBuffer.wrong_wrap_1() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_wrap_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:189: verify: The prover cannot establish an assertion (Assert) in method wrong_wrap_2
+        //@ check h != a;
+            ^
+Completed proof of TestDoubleBuffer.wrong_wrap_2() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_views_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:197: verify: The prover cannot establish an assertion (Assert) in method wrong_views_1
+        //@ check !(s.position() == 0 & s.capacity() == 4);
+            ^
+Completed proof of TestDoubleBuffer.wrong_views_1() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_views_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:205: verify: The prover cannot establish an assertion (Assert) in method wrong_views_2
+        //@ check !(d.position() == 2 & d.capacity() == 6);
+            ^
+Completed proof of TestDoubleBuffer.wrong_views_2() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_views_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:213: verify: The prover cannot establish an assertion (Assert) in method wrong_views_3
+        //@ check !(t.position() == 0 & t.capacity() == 3);
+            ^
+Completed proof of TestDoubleBuffer.wrong_views_3() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_views_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:222: verify: The prover cannot establish an assertion (Assert) in method wrong_views_4
+        //@ check !(x == 3.5 & y == 3.5);
+            ^
+Completed proof of TestDoubleBuffer.wrong_views_4() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_readOnly_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:227: verify: The prover cannot establish an assertion (Assert) in method wrong_readOnly_1
+        //@ check !(b.isReadOnly() & !b.hasArray());
+            ^
+Completed proof of TestDoubleBuffer.wrong_readOnly_1() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_readOnly_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:234: verify: The prover cannot establish an assertion (Assert) in method wrong_readOnly_2
+        //@ check !thrown;
+            ^
+Completed proof of TestDoubleBuffer.wrong_readOnly_2() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_getPut_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:240: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_1
+        //@ check b.position() != 1;
+            ^
+Completed proof of TestDoubleBuffer.wrong_getPut_1() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_getPut_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:247: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_2
+        //@ check !(x == 5.5 & y == 6.5);
+            ^
+Completed proof of TestDoubleBuffer.wrong_getPut_2() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_getPut_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:255: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_3
+        //@ check !(b.position() == 0 & b.limit() == 1);
+            ^
+Completed proof of TestDoubleBuffer.wrong_getPut_3() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_getPut_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:264: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_4
+        //@ check z != 5.5;
+            ^
+Completed proof of TestDoubleBuffer.wrong_getPut_4() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_ends_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:272: verify: The prover cannot establish an assertion (Assert) in method wrong_ends_1
+        //@ check !thrown;
+            ^
+Completed proof of TestDoubleBuffer.wrong_ends_1() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_ends_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:282: verify: The prover cannot establish an assertion (Assert) in method wrong_ends_2
+        //@ check !thrown;
+            ^
+Completed proof of TestDoubleBuffer.wrong_ends_2() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_ends_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:294: verify: The prover cannot establish an assertion (Assert) in method wrong_ends_3
+        //@ check !thrown;
+            ^
+Completed proof of TestDoubleBuffer.wrong_ends_3() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_compare_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:300: verify: The prover cannot establish an assertion (Assert) in method wrong_compare_1
+        //@ check !(e & !f);
+            ^
+Completed proof of TestDoubleBuffer.wrong_compare_1() with prover !!!! - with warnings
+Starting proof of TestDoubleBuffer.wrong_compare_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:307: verify: The prover cannot establish an assertion (Assert) in method wrong_compare_2
+        //@ check !(-1 <= m <= 3);
+            ^
+Completed proof of TestDoubleBuffer.wrong_compare_2() with prover !!!! - with warnings
+Completed proving methods in TestDoubleBuffer
+20 verification failures

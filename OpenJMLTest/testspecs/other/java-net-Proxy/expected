@@ -1,0 +1,78 @@
+Proving methods in TestProxy
+Starting proof of TestProxy.direct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProxy.direct() with prover !!!! - no warnings
+Starting proof of TestProxy.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProxy.construct() with prover !!!! - no warnings
+Starting proof of TestProxy.directAddress() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProxy.directAddress() with prover !!!! - no warnings
+Starting proof of TestProxy.nullAddress() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProxy.nullAddress() with prover !!!! - no warnings
+Starting proof of TestProxy.equality() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProxy.equality() with prover !!!! - no warnings
+Starting proof of TestProxy.wrong_direct_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Proxy/TestProxy.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_direct_1
+        //@ check Proxy.NO_PROXY.type() != Proxy.Type.DIRECT;
+            ^
+Completed proof of TestProxy.wrong_direct_1() with prover !!!! - with warnings
+Starting proof of TestProxy.wrong_direct_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Proxy/TestProxy.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_direct_2
+        //@ check Proxy.NO_PROXY.address() != null;
+            ^
+Completed proof of TestProxy.wrong_direct_2() with prover !!!! - with warnings
+Starting proof of TestProxy.wrong_construct_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Proxy/TestProxy.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+        //@ check p.type() != Proxy.Type.HTTP;
+            ^
+Completed proof of TestProxy.wrong_construct_1() with prover !!!! - with warnings
+Starting proof of TestProxy.wrong_construct_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Proxy/TestProxy.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+        //@ check p.address() != a;
+            ^
+Completed proof of TestProxy.wrong_construct_2() with prover !!!! - with warnings
+Starting proof of TestProxy.wrong_construct_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Proxy/TestProxy.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
+        //@ check s == null;
+            ^
+Completed proof of TestProxy.wrong_construct_3() with prover !!!! - with warnings
+Starting proof of TestProxy.wrong_directAddress() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Proxy/TestProxy.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_directAddress
+        //@ check !thrown;
+            ^
+Completed proof of TestProxy.wrong_directAddress() with prover !!!! - with warnings
+Starting proof of TestProxy.wrong_nullAddress() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Proxy/TestProxy.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_nullAddress
+        //@ check !thrown;
+            ^
+Completed proof of TestProxy.wrong_nullAddress() with prover !!!! - with warnings
+Starting proof of TestProxy.wrong_equality_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Proxy/TestProxy.java:113: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
+        //@ check !b;
+            ^
+Completed proof of TestProxy.wrong_equality_1() with prover !!!! - with warnings
+Starting proof of TestProxy.wrong_equality_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Proxy/TestProxy.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
+        //@ check c;
+            ^
+Completed proof of TestProxy.wrong_equality_2() with prover !!!! - with warnings
+Starting proof of TestProxy.wrong_equality_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Proxy/TestProxy.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
+        //@ check d;
+            ^
+Completed proof of TestProxy.wrong_equality_3() with prover !!!! - with warnings
+Starting proof of TestProxy.wrong_equality_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Proxy/TestProxy.java:143: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_4
+        //@ check e;
+            ^
+Completed proof of TestProxy.wrong_equality_4() with prover !!!! - with warnings
+Starting proof of TestProxy.wrong_equality_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Proxy/TestProxy.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_5
+        //@ check h != k;
+            ^
+Completed proof of TestProxy.wrong_equality_5() with prover !!!! - with warnings
+Completed proving methods in TestProxy
+12 verification failures

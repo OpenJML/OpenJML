@@ -1,0 +1,11 @@
+Proving methods in TestProtocolFamily
+Starting proof of TestProtocolFamily.name(java.net.ProtocolFamily) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestProtocolFamily.name(java.net.ProtocolFamily) with prover !!!! - no warnings
+Starting proof of TestProtocolFamily.wrong_name(java.net.ProtocolFamily) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ProtocolFamily/TestProtocolFamily.java:19: verify: The prover cannot establish an assertion (Assert) in method wrong_name
+        //@ check s == null;
+            ^
+Completed proof of TestProtocolFamily.wrong_name(java.net.ProtocolFamily) with prover !!!! - with warnings
+Completed proving methods in TestProtocolFamily
+1 verification failure

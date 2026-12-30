@@ -1,0 +1,25 @@
+OUT:
+testspecs/other/java-text-Bidi/TestBidi.java:51: verify: JML assertion is false
+        //@ check n != 3;
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:59: verify: JML assertion is false
+        //@ check n != 2;
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:64: verify: JML assertion is false
+        //@ check !(!(l & r));
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:69: verify: JML assertion is false
+        //@ check !(!(m & l));
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:75: verify: JML assertion is false
+        //@ check i != k;
+            ^
+testspecs/other/java-text-Bidi/TestBidi.java:83: verify: JML assertion is false
+            //@ check !(s >= 0);
+                ^
+testspecs/other/java-text-Bidi/TestBidi.java:91: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

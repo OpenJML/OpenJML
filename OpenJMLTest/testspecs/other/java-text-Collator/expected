@@ -1,0 +1,63 @@
+Proving methods in TestCollator
+Starting proof of TestCollator.strength(java.text.Collator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollator.strength(java.text.Collator) with prover !!!! - no warnings
+Starting proof of TestCollator.badStrength(java.text.Collator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollator.badStrength(java.text.Collator) with prover !!!! - no warnings
+Starting proof of TestCollator.badDecomposition(java.text.Collator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollator.badDecomposition(java.text.Collator) with prover !!!! - no warnings
+Starting proof of TestCollator.compare(java.text.Collator,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollator.compare(java.text.Collator,String) with prover !!!! - no warnings
+Starting proof of TestCollator.equality(java.text.Collator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCollator.equality(java.text.Collator) with prover !!!! - no warnings
+Starting proof of TestCollator.wrong_strength_1(java.text.Collator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Collator/TestCollator.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_strength_1
+        //@ check c.getStrength() != 0;
+            ^
+Completed proof of TestCollator.wrong_strength_1(java.text.Collator) with prover !!!! - with warnings
+Starting proof of TestCollator.wrong_strength_2(java.text.Collator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Collator/TestCollator.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_strength_2
+        //@ check c.getDecomposition() != 2;
+            ^
+Completed proof of TestCollator.wrong_strength_2(java.text.Collator) with prover !!!! - with warnings
+Starting proof of TestCollator.wrong_badStrength(java.text.Collator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Collator/TestCollator.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_badStrength
+        //@ check !thrown;
+            ^
+Completed proof of TestCollator.wrong_badStrength(java.text.Collator) with prover !!!! - with warnings
+Starting proof of TestCollator.wrong_badDecomposition(java.text.Collator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Collator/TestCollator.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_badDecomposition
+        //@ check !thrown;
+            ^
+Completed proof of TestCollator.wrong_badDecomposition(java.text.Collator) with prover !!!! - with warnings
+Starting proof of TestCollator.wrong_compare(java.text.Collator,String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Collator/TestCollator.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_compare
+        //@ check k.getSourceString() != s;
+            ^
+Completed proof of TestCollator.wrong_compare(java.text.Collator,String) with prover !!!! - with warnings
+Starting proof of TestCollator.wrong_equality_1(java.text.Collator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Collator/TestCollator.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
+        //@ check !b;
+            ^
+Completed proof of TestCollator.wrong_equality_1(java.text.Collator) with prover !!!! - with warnings
+Starting proof of TestCollator.wrong_equality_2(java.text.Collator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Collator/TestCollator.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
+        //@ check d;
+            ^
+Completed proof of TestCollator.wrong_equality_2(java.text.Collator) with prover !!!! - with warnings
+Starting proof of TestCollator.wrong_equality_3(java.text.Collator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Collator/TestCollator.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
+        //@ check e == c;
+            ^
+Completed proof of TestCollator.wrong_equality_3(java.text.Collator) with prover !!!! - with warnings
+Starting proof of TestCollator.wrong_equality_4(java.text.Collator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Collator/TestCollator.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_4
+        //@ check e.getStrength() != c.getStrength();
+            ^
+Completed proof of TestCollator.wrong_equality_4(java.text.Collator) with prover !!!! - with warnings
+Completed proving methods in TestCollator
+9 verification failures

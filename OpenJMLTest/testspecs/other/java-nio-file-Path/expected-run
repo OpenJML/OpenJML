@@ -1,11 +1,20 @@
 OUT:
-testspecs/other/java-nio-file-Path/TestPath.java:27: verify: JML assertion is false
+testspecs/other/java-nio-file-Path/TestPath.java:97: verify: JML assertion is false
+        //@ check n < 0;
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:102: verify: JML assertion is false
+        //@ check !a.isAbsolute();
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:108: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:35: verify: JML assertion is false
         //@ check p != null;
             ^
-testspecs/other/java-nio-file-Path/TestPath.java:32: verify: JML assertion is false
+testspecs/other/java-nio-file-Path/TestPath.java:40: verify: JML assertion is false
         //@ check p != null;
             ^
-testspecs/other/java-nio-file-Path/TestPath.java:37: verify: JML assertion is false
+testspecs/other/java-nio-file-Path/TestPath.java:45: verify: JML assertion is false
         //@ check p != null;
             ^
 DONE

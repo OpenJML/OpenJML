@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:25: verify: JML assertion is false
+        //@ check !(d == c & !b);
+            ^
+testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:33: verify: JML assertion is false
+        //@ check !b;
+            ^
+DONE
+
+ERR:

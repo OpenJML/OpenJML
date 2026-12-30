@@ -1,0 +1,64 @@
+OUT:
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:165: verify: JML assertion is false
+        //@ check !(b.position() == 0 & b.limit() == 4 & b.capacity() == 4);
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:170: verify: JML assertion is false
+        //@ check !(b.hasArray() & !b.isReadOnly() & !b.isDirect());
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:176: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:182: verify: JML assertion is false
+        //@ check !(b.position() == 2 & b.limit() == 5 & b.capacity() == 6);
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:189: verify: JML assertion is false
+        //@ check h != a;
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:197: verify: JML assertion is false
+        //@ check !(s.position() == 0 & s.capacity() == 4);
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:205: verify: JML assertion is false
+        //@ check !(d.position() == 2 & d.capacity() == 6);
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:213: verify: JML assertion is false
+        //@ check !(t.position() == 0 & t.capacity() == 3);
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:222: verify: JML assertion is false
+        //@ check !(x == 3L & y == 3L);
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:227: verify: JML assertion is false
+        //@ check !(b.isReadOnly() & !b.hasArray());
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:234: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:240: verify: JML assertion is false
+        //@ check b.position() != 1;
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:247: verify: JML assertion is false
+        //@ check !(x == 5L & y == 6L);
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:255: verify: JML assertion is false
+        //@ check !(b.position() == 0 & b.limit() == 1);
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:264: verify: JML assertion is false
+        //@ check z != 5L;
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:272: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:282: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:294: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:300: verify: JML assertion is false
+        //@ check !(e & !f);
+            ^
+testspecs/other/java-nio-LongBuffer/TestLongBuffer.java:307: verify: JML assertion is false
+        //@ check !(-1 <= m <= 3);
+            ^
+DONE
+
+ERR:

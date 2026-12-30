@@ -1,0 +1,24 @@
+Proving methods in TestCookieManager
+Starting proof of TestCookieManager.store(java.net.CookieStore) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCookieManager.store(java.net.CookieStore) with prover !!!! - no warnings
+Starting proof of TestCookieManager.get(java.net.CookieManager,java.net.URI) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCookieManager.get(java.net.CookieManager,java.net.URI) with prover !!!! - no warnings
+Starting proof of TestCookieManager.wrong_store_1(java.net.CookieStore) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CookieManager/TestCookieManager.java:33: verify: The prover cannot establish an assertion (Assert) in method wrong_store_1
+        //@ check t != s;
+            ^
+Completed proof of TestCookieManager.wrong_store_1(java.net.CookieStore) with prover !!!! - with warnings
+Starting proof of TestCookieManager.wrong_store_2(java.net.CookieStore) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CookieManager/TestCookieManager.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_store_2
+        //@ check t != s;
+            ^
+Completed proof of TestCookieManager.wrong_store_2(java.net.CookieStore) with prover !!!! - with warnings
+Starting proof of TestCookieManager.wrong_get(java.net.CookieManager,java.net.URI) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CookieManager/TestCookieManager.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_get
+        //@ check h == null;
+            ^
+Completed proof of TestCookieManager.wrong_get(java.net.CookieManager,java.net.URI) with prover !!!! - with warnings
+Completed proving methods in TestCookieManager
+3 verification failures

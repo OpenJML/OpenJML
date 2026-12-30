@@ -1,0 +1,16 @@
+OUT:
+testspecs/other/java-nio-file-WatchEvent/TestWatchEvent.java:36: verify: JML assertion is false
+        //@ check !(n >= 1);
+            ^
+testspecs/other/java-nio-file-WatchEvent/TestWatchEvent.java:42: verify: JML assertion is false
+        //@ check k != e.kind();
+            ^
+testspecs/other/java-nio-file-WatchEvent/TestWatchEvent.java:49: verify: JML assertion is false
+        //@ check s != k.name();
+            ^
+testspecs/other/java-nio-file-WatchEvent/TestWatchEvent.java:57: verify: JML assertion is false
+        //@ check p != e.context();
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-nio-file-DirectoryIteratorException/TestDirectoryIteratorException.java:46: verify: JML assertion is false
+        //@ check e.getCause() != c;
+            ^
+testspecs/other/java-nio-file-DirectoryIteratorException/TestDirectoryIteratorException.java:53: verify: JML assertion is false
+        //@ check msg == null;
+            ^
+testspecs/other/java-nio-file-DirectoryIteratorException/TestDirectoryIteratorException.java:61: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-file-DirectoryIteratorException/TestDirectoryIteratorException.java:67: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-file-DirectoryIteratorException/TestDirectoryIteratorException.java:74: verify: JML assertion is false
+        //@ check caught != c;
+            ^
+DONE
+
+ERR:

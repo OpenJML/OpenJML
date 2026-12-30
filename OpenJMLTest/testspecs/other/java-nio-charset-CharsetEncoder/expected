@@ -1,0 +1,43 @@
+Proving methods in TestCharsetEncoder
+Starting proof of TestCharsetEncoder.actions(java.nio.charset.CharsetEncoder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharsetEncoder.actions(java.nio.charset.CharsetEncoder) with prover !!!! - no warnings
+Starting proof of TestCharsetEncoder.steps(java.nio.charset.CharsetEncoder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharsetEncoder.steps(java.nio.charset.CharsetEncoder) with prover !!!! - no warnings
+Starting proof of TestCharsetEncoder.badFlush(java.nio.charset.CharsetEncoder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharsetEncoder.badFlush(java.nio.charset.CharsetEncoder) with prover !!!! - no warnings
+Starting proof of TestCharsetEncoder.whole(java.nio.charset.CharsetEncoder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharsetEncoder.whole(java.nio.charset.CharsetEncoder) with prover !!!! - no warnings
+Starting proof of TestCharsetEncoder.badReplacement(java.nio.charset.CharsetEncoder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharsetEncoder.badReplacement(java.nio.charset.CharsetEncoder) with prover !!!! - no warnings
+Starting proof of TestCharsetEncoder.wrong_actions_1(java.nio.charset.CharsetEncoder) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetEncoder/TestCharsetEncoder.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_actions_1
+        //@ check f != e;
+            ^
+Completed proof of TestCharsetEncoder.wrong_actions_1(java.nio.charset.CharsetEncoder) with prover !!!! - with warnings
+Starting proof of TestCharsetEncoder.wrong_actions_2(java.nio.charset.CharsetEncoder) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetEncoder/TestCharsetEncoder.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_actions_2
+        //@ check !(a == CodingErrorAction.IGNORE & b == CodingErrorAction.REPLACE);
+            ^
+Completed proof of TestCharsetEncoder.wrong_actions_2(java.nio.charset.CharsetEncoder) with prover !!!! - with warnings
+Starting proof of TestCharsetEncoder.wrong_actions_3(java.nio.charset.CharsetEncoder) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetEncoder/TestCharsetEncoder.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_actions_3
+        //@ check a != CodingErrorAction.IGNORE;
+            ^
+Completed proof of TestCharsetEncoder.wrong_actions_3(java.nio.charset.CharsetEncoder) with prover !!!! - with warnings
+Starting proof of TestCharsetEncoder.wrong_badFlush(java.nio.charset.CharsetEncoder) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetEncoder/TestCharsetEncoder.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_badFlush
+        //@ check !thrown;
+            ^
+Completed proof of TestCharsetEncoder.wrong_badFlush(java.nio.charset.CharsetEncoder) with prover !!!! - with warnings
+Starting proof of TestCharsetEncoder.wrong_badReplacement(java.nio.charset.CharsetEncoder) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetEncoder/TestCharsetEncoder.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_badReplacement
+        //@ check !thrown;
+            ^
+Completed proof of TestCharsetEncoder.wrong_badReplacement(java.nio.charset.CharsetEncoder) with prover !!!! - with warnings
+Completed proving methods in TestCharsetEncoder
+5 verification failures

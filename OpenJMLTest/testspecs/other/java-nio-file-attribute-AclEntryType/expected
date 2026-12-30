@@ -1,0 +1,47 @@
+Proving methods in TestAclEntryType
+Starting proof of TestAclEntryType.constants() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAclEntryType.constants() with prover !!!! - no warnings
+Starting proof of TestAclEntryType.ordinals() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAclEntryType.ordinals() with prover !!!! - no warnings
+Starting proof of TestAclEntryType.valueOf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAclEntryType.valueOf() with prover !!!! - no warnings
+Starting proof of TestAclEntryType.wrong_constants_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntryType/TestAclEntryType.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_1
+        //@ check v.length != 4;
+            ^
+Completed proof of TestAclEntryType.wrong_constants_1() with prover !!!! - with warnings
+Starting proof of TestAclEntryType.wrong_constants_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntryType/TestAclEntryType.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_2
+        //@ check v[0] != AclEntryType.ALLOW;
+            ^
+Completed proof of TestAclEntryType.wrong_constants_2() with prover !!!! - with warnings
+Starting proof of TestAclEntryType.wrong_constants_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntryType/TestAclEntryType.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_3
+        //@ check v[3] != AclEntryType.ALARM;
+            ^
+Completed proof of TestAclEntryType.wrong_constants_3() with prover !!!! - with warnings
+Starting proof of TestAclEntryType.wrong_constants_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntryType/TestAclEntryType.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_4
+        //@ check AclEntryType.ALLOW == AclEntryType.ALARM;
+            ^
+Completed proof of TestAclEntryType.wrong_constants_4() with prover !!!! - with warnings
+Starting proof of TestAclEntryType.wrong_ordinals_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntryType/TestAclEntryType.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_ordinals_1
+        //@ check AclEntryType.ALLOW.ordinal() != 0;
+            ^
+Completed proof of TestAclEntryType.wrong_ordinals_1() with prover !!!! - with warnings
+Starting proof of TestAclEntryType.wrong_ordinals_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntryType/TestAclEntryType.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_ordinals_2
+        //@ check AclEntryType.ALARM.ordinal() != 3;
+            ^
+Completed proof of TestAclEntryType.wrong_ordinals_2() with prover !!!! - with warnings
+Starting proof of TestAclEntryType.wrong_valueOf() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntryType/TestAclEntryType.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOf
+        //@ check e == null;
+            ^
+Completed proof of TestAclEntryType.wrong_valueOf() with prover !!!! - with warnings
+Completed proving methods in TestAclEntryType
+7 verification failures

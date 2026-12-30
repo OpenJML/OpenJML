@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-net-Authenticator/TestAuthenticator.java:41: verify: JML assertion is false
+        //@ check b != a;
+            ^
+testspecs/other/java-net-Authenticator/TestAuthenticator.java:50: verify: JML assertion is false
+        //@ check b != null;
+            ^
+DONE
+
+ERR:

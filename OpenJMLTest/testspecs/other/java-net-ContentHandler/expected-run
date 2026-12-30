@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-net-ContentHandler/TestContentHandler.java:26: verify: JML assertion is false
+        //@ check !(o instanceof String);
+            ^
+DONE
+
+ERR:

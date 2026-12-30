@@ -1,0 +1,16 @@
+Proving methods in TestObjectInputFilter
+Starting proof of TestObjectInputFilter.merge(java.io.ObjectInputFilter) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputFilter.merge(java.io.ObjectInputFilter) with prover !!!! - no warnings
+Starting proof of TestObjectInputFilter.wrong_merge_1(java.io.ObjectInputFilter) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_merge_1
+        //@ check g != f;
+            ^
+Completed proof of TestObjectInputFilter.wrong_merge_1(java.io.ObjectInputFilter) with prover !!!! - with warnings
+Starting proof of TestObjectInputFilter.wrong_merge_2(java.io.ObjectInputFilter) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_merge_2
+        //@ check h != null;
+            ^
+Completed proof of TestObjectInputFilter.wrong_merge_2(java.io.ObjectInputFilter) with prover !!!! - with warnings
+Completed proving methods in TestObjectInputFilter
+2 verification failures

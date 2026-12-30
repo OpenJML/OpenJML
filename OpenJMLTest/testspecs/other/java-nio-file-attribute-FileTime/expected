@@ -1,0 +1,70 @@
+Proving methods in TestFileTime
+Starting proof of TestFileTime.millis(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileTime.millis(long) with prover !!!! - no warnings
+Starting proof of TestFileTime.order() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileTime.order() with prover !!!! - no warnings
+Starting proof of TestFileTime.equality(java.nio.file.attribute.FileTime) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileTime.equality(java.nio.file.attribute.FileTime) with prover !!!! - no warnings
+Starting proof of TestFileTime.others(java.nio.file.attribute.FileTime) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileTime.others(java.nio.file.attribute.FileTime) with prover !!!! - no warnings
+Starting proof of TestFileTime.wrong_millis_1(long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_millis_1
+        //@ check t.toMillis() != n;
+            ^
+Completed proof of TestFileTime.wrong_millis_1(long) with prover !!!! - with warnings
+Starting proof of TestFileTime.wrong_millis_2(long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_millis_2
+        //@ check u.toMillis() != n;
+            ^
+Completed proof of TestFileTime.wrong_millis_2(long) with prover !!!! - with warnings
+Starting proof of TestFileTime.wrong_millis_3(long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_millis_3
+        //@ check u == t;
+            ^
+Completed proof of TestFileTime.wrong_millis_3(long) with prover !!!! - with warnings
+Starting proof of TestFileTime.wrong_millis_4(long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_millis_4
+        //@ check m != n;
+            ^
+Completed proof of TestFileTime.wrong_millis_4(long) with prover !!!! - with warnings
+Starting proof of TestFileTime.wrong_order_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_order_1
+        //@ check !(c < 0);
+            ^
+Completed proof of TestFileTime.wrong_order_1() with prover !!!! - with warnings
+Starting proof of TestFileTime.wrong_order_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_order_2
+        //@ check !(d > 0);
+            ^
+Completed proof of TestFileTime.wrong_order_2() with prover !!!! - with warnings
+Starting proof of TestFileTime.wrong_equality_1(java.nio.file.attribute.FileTime) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
+        //@ check !b;
+            ^
+Completed proof of TestFileTime.wrong_equality_1(java.nio.file.attribute.FileTime) with prover !!!! - with warnings
+Starting proof of TestFileTime.wrong_equality_2(java.nio.file.attribute.FileTime) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:106: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
+        //@ check c;
+            ^
+Completed proof of TestFileTime.wrong_equality_2(java.nio.file.attribute.FileTime) with prover !!!! - with warnings
+Starting proof of TestFileTime.wrong_equality_3(java.nio.file.attribute.FileTime) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:113: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
+        //@ check d;
+            ^
+Completed proof of TestFileTime.wrong_equality_3(java.nio.file.attribute.FileTime) with prover !!!! - with warnings
+Starting proof of TestFileTime.wrong_others_1(java.nio.file.attribute.FileTime) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_others_1
+        //@ check u == t;
+            ^
+Completed proof of TestFileTime.wrong_others_1(java.nio.file.attribute.FileTime) with prover !!!! - with warnings
+Starting proof of TestFileTime.wrong_others_2(java.nio.file.attribute.FileTime) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-FileTime/TestFileTime.java:126: verify: The prover cannot establish an assertion (Assert) in method wrong_others_2
+        //@ check s == null;
+            ^
+Completed proof of TestFileTime.wrong_others_2(java.nio.file.attribute.FileTime) with prover !!!! - with warnings
+Completed proving methods in TestFileTime
+11 verification failures

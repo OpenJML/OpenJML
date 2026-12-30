@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:43: verify: JML assertion is false
+        //@ check s != Collator.TERTIARY;
+            ^
+testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:49: verify: JML assertion is false
+        //@ check d != Collator.CANONICAL_DECOMPOSITION;
+            ^
+testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:57: verify: JML assertion is false
+        //@ check t != "a";
+            ^
+testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:66: verify: JML assertion is false
+        //@ check r != c.getRules();
+            ^
+testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:71: verify: JML assertion is false
+        //@ check !(b & !d);
+            ^
+DONE
+
+ERR:

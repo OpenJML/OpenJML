@@ -1,0 +1,75 @@
+Proving methods in TestInet4Address
+Starting proof of TestInet4Address.make(byte,byte,byte,byte) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestInet4Address.make(byte,byte,byte,byte) with prover !!!! - no warnings
+Starting proof of TestInet4Address.loopback() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInet4Address.loopback() with prover !!!! - no warnings
+Starting proof of TestInet4Address.kinds(java.net.Inet4Address,java.net.Inet4Address) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInet4Address.kinds(java.net.Inet4Address,java.net.Inet4Address) with prover !!!! - no warnings
+Starting proof of TestInet4Address.equality(java.net.Inet4Address) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInet4Address.equality(java.net.Inet4Address) with prover !!!! - no warnings
+Starting proof of TestInet4Address.wrong_loopback_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet4Address/TestInet4Address.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_loopback_1
+        //@ check !(a instanceof Inet4Address);
+            ^
+Completed proof of TestInet4Address.wrong_loopback_1() with prover !!!! - with warnings
+Starting proof of TestInet4Address.wrong_loopback_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet4Address/TestInet4Address.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_loopback_2
+            //@ check !b;
+                ^
+Completed proof of TestInet4Address.wrong_loopback_2() with prover !!!! - with warnings
+Starting proof of TestInet4Address.wrong_loopback_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet4Address/TestInet4Address.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_loopback_3
+            //@ check c;
+                ^
+Completed proof of TestInet4Address.wrong_loopback_3() with prover !!!! - with warnings
+Starting proof of TestInet4Address.wrong_loopback_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet4Address/TestInet4Address.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_loopback_4
+            //@ check d;
+                ^
+Completed proof of TestInet4Address.wrong_loopback_4() with prover !!!! - with warnings
+Starting proof of TestInet4Address.wrong_loopback_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet4Address/TestInet4Address.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_loopback_5
+            //@ check e;
+                ^
+Completed proof of TestInet4Address.wrong_loopback_5() with prover !!!! - with warnings
+Starting proof of TestInet4Address.wrong_loopback_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet4Address/TestInet4Address.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_loopback_6
+            //@ check !(s.length() > 0);
+                ^
+Completed proof of TestInet4Address.wrong_loopback_6() with prover !!!! - with warnings
+Starting proof of TestInet4Address.wrong_kinds_1(java.net.Inet4Address,java.net.Inet4Address) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet4Address/TestInet4Address.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_kinds_1
+        //@ check s.length != 4;
+            ^
+Completed proof of TestInet4Address.wrong_kinds_1(java.net.Inet4Address,java.net.Inet4Address) with prover !!!! - with warnings
+Starting proof of TestInet4Address.wrong_kinds_2(java.net.Inet4Address,java.net.Inet4Address) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet4Address/TestInet4Address.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_kinds_2
+        //@ check !b;
+            ^
+Completed proof of TestInet4Address.wrong_kinds_2(java.net.Inet4Address,java.net.Inet4Address) with prover !!!! - with warnings
+Starting proof of TestInet4Address.wrong_kinds_3(java.net.Inet4Address,java.net.Inet4Address) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet4Address/TestInet4Address.java:136: verify: The prover cannot establish an assertion (Assert) in method wrong_kinds_3
+        //@ check !c;
+            ^
+Completed proof of TestInet4Address.wrong_kinds_3(java.net.Inet4Address,java.net.Inet4Address) with prover !!!! - with warnings
+Starting proof of TestInet4Address.wrong_kinds_4(java.net.Inet4Address,java.net.Inet4Address) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet4Address/TestInet4Address.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_kinds_4
+        //@ check d;
+            ^
+Completed proof of TestInet4Address.wrong_kinds_4(java.net.Inet4Address,java.net.Inet4Address) with prover !!!! - with warnings
+Starting proof of TestInet4Address.wrong_equality_1(java.net.Inet4Address) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet4Address/TestInet4Address.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
+        //@ check !b;
+            ^
+Completed proof of TestInet4Address.wrong_equality_1(java.net.Inet4Address) with prover !!!! - with warnings
+Starting proof of TestInet4Address.wrong_equality_2(java.net.Inet4Address) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-Inet4Address/TestInet4Address.java:157: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
+        //@ check c;
+            ^
+Completed proof of TestInet4Address.wrong_equality_2(java.net.Inet4Address) with prover !!!! - with warnings
+Completed proving methods in TestInet4Address
+12 verification failures

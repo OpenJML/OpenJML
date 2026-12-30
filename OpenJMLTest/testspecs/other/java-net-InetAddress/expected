@@ -1,0 +1,122 @@
+Proving methods in TestInetAddress
+Starting proof of TestInetAddress.bytes(byte) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddress.bytes(byte) with prover !!!! - no warnings
+Starting proof of TestInetAddress.badBytes() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddress.badBytes() with prover !!!! - no warnings
+Starting proof of TestInetAddress.badNamedBytes() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddress.badNamedBytes() with prover !!!! - no warnings
+Starting proof of TestInetAddress.named() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddress.named() with prover !!!! - no warnings
+Starting proof of TestInetAddress.loopback() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddress.loopback() with prover !!!! - no warnings
+Starting proof of TestInetAddress.equality() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddress.equality() with prover !!!! - no warnings
+Starting proof of TestInetAddress.categories(java.net.InetAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddress.categories(java.net.InetAddress) with prover !!!! - no warnings
+Starting proof of TestInetAddress.badTimeout(java.net.InetAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetAddress.badTimeout(java.net.InetAddress) with prover !!!! - no warnings
+Starting proof of TestInetAddress.wrong_bytes_1(byte) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_bytes_1
+        //@ check b.length != 4;
+            ^
+Completed proof of TestInetAddress.wrong_bytes_1(byte) with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_bytes_2(byte) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_bytes_2
+        //@ check b[0] != 10;
+            ^
+Completed proof of TestInetAddress.wrong_bytes_2(byte) with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_bytes_3(byte) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_bytes_3
+        //@ check b[3] != x;
+            ^
+Completed proof of TestInetAddress.wrong_bytes_3(byte) with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_bytes_4(byte) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_bytes_4
+        //@ check b == c;
+            ^
+Completed proof of TestInetAddress.wrong_bytes_4(byte) with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_badBytes() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:136: verify: The prover cannot establish an assertion (Assert) in method wrong_badBytes
+        //@ check !thrown;
+            ^
+Completed proof of TestInetAddress.wrong_badBytes() with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_badNamedBytes() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:142: verify: The prover cannot establish an assertion (Assert) in method wrong_badNamedBytes
+        //@ check !thrown;
+            ^
+Completed proof of TestInetAddress.wrong_badNamedBytes() with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_named_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_named_1
+        //@ check b[2] != 1;
+            ^
+Completed proof of TestInetAddress.wrong_named_1() with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_named_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_named_2
+        //@ check s == null;
+            ^
+Completed proof of TestInetAddress.wrong_named_2() with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_named_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_named_3
+        //@ check !(t.length() > 0);
+            ^
+Completed proof of TestInetAddress.wrong_named_3() with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_loopback_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:169: verify: The prover cannot establish an assertion (Assert) in method wrong_loopback_1
+        //@ check !(b.length == 4 || b.length == 16);
+            ^
+Completed proof of TestInetAddress.wrong_loopback_1() with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_loopback_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_loopback_2
+        //@ check n == null;
+            ^
+Completed proof of TestInetAddress.wrong_loopback_2() with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_loopback_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:184: verify: The prover cannot establish an assertion (Assert) in method wrong_loopback_3
+        //@ check !(all.length > 0);
+            ^
+Completed proof of TestInetAddress.wrong_loopback_3() with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_equality_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:190: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
+        //@ check b;
+            ^
+Completed proof of TestInetAddress.wrong_equality_1() with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_equality_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:197: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
+        //@ check c;
+            ^
+Completed proof of TestInetAddress.wrong_equality_2() with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_equality_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:205: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
+        //@ check !d;
+            ^
+Completed proof of TestInetAddress.wrong_equality_3() with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_categories_1(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:210: verify: The prover cannot establish an assertion (Assert) in method wrong_categories_1
+        //@ check b != a.isLoopbackAddress();
+            ^
+Completed proof of TestInetAddress.wrong_categories_1(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_categories_2(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:218: verify: The prover cannot establish an assertion (Assert) in method wrong_categories_2
+        //@ check s == null;
+            ^
+Completed proof of TestInetAddress.wrong_categories_2(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_badTimeout_1(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:224: verify: The prover cannot establish an assertion (Assert) in method wrong_badTimeout_1
+        //@ check !thrown;
+            ^
+Completed proof of TestInetAddress.wrong_badTimeout_1(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestInetAddress.wrong_badTimeout_2(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetAddress/TestInetAddress.java:232: verify: The prover cannot establish an assertion (Assert) in method wrong_badTimeout_2
+        //@ check !thrown;
+            ^
+Completed proof of TestInetAddress.wrong_badTimeout_2(java.net.InetAddress) with prover !!!! - with warnings
+Completed proving methods in TestInetAddress
+19 verification failures

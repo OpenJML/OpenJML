@@ -1,0 +1,16 @@
+OUT:
+testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:34: verify: JML assertion is false
+        //@ check p != 2;
+            ^
+testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:39: verify: JML assertion is false
+        //@ check s != 3;
+            ^
+testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:44: verify: JML assertion is false
+        //@ check t != 4;
+            ^
+testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:50: verify: JML assertion is false
+        //@ check !(k >= 0);
+            ^
+DONE
+
+ERR:

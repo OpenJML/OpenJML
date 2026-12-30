@@ -1,0 +1,16 @@
+OUT:
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:34: verify: JML assertion is false
+        //@ check !c.isOpen();
+            ^
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:40: verify: JML assertion is false
+        //@ check d != c;
+            ^
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:47: verify: JML assertion is false
+        //@ check c.isOpen();
+            ^
+testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:54: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

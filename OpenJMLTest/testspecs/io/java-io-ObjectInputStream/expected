@@ -1,0 +1,19 @@
+Proving methods in TestObjectInputStream
+Starting proof of TestObjectInputStream.read(java.io.ObjectInputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.read(java.io.ObjectInputStream) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.filter(java.io.ObjectInputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.filter(java.io.ObjectInputStream) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.wrong_read(java.io.ObjectInputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_read
+        //@ check !(0 <= b <= 255);
+            ^
+Completed proof of TestObjectInputStream.wrong_read(java.io.ObjectInputStream) with prover !!!! - with warnings
+Starting proof of TestObjectInputStream.wrong_filter(java.io.ObjectInputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_filter
+        //@ check f != null;
+            ^
+Completed proof of TestObjectInputStream.wrong_filter(java.io.ObjectInputStream) with prover !!!! - with warnings
+Completed proving methods in TestObjectInputStream
+2 verification failures

@@ -1,0 +1,26 @@
+Proving methods in TestSelectorProvider
+Starting proof of TestSelectorProvider.open(java.nio.channels.spi.SelectorProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSelectorProvider.open(java.nio.channels.spi.SelectorProvider) with prover !!!! - no warnings
+Starting proof of TestSelectorProvider.wrong_open_1(java.nio.channels.spi.SelectorProvider) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_open_1
+        //@ check !c.isOpen();
+            ^
+Completed proof of TestSelectorProvider.wrong_open_1(java.nio.channels.spi.SelectorProvider) with prover !!!! - with warnings
+Starting proof of TestSelectorProvider.wrong_open_2(java.nio.channels.spi.SelectorProvider) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_open_2
+        //@ check !s.isOpen();
+            ^
+Completed proof of TestSelectorProvider.wrong_open_2(java.nio.channels.spi.SelectorProvider) with prover !!!! - with warnings
+Starting proof of TestSelectorProvider.wrong_open_3(java.nio.channels.spi.SelectorProvider) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_open_3
+        //@ check s.isOpen();
+            ^
+Completed proof of TestSelectorProvider.wrong_open_3(java.nio.channels.spi.SelectorProvider) with prover !!!! - with warnings
+Starting proof of TestSelectorProvider.wrong_open_4(java.nio.channels.spi.SelectorProvider) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_open_4
+        //@ check c.isOpen();
+            ^
+Completed proof of TestSelectorProvider.wrong_open_4(java.nio.channels.spi.SelectorProvider) with prover !!!! - with warnings
+Completed proving methods in TestSelectorProvider
+4 verification failures
