@@ -13504,9 +13504,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						}
 						JCExpression pre = copy(translatingJML ? savedCondition : treeutils.trueLit);
 						JCExpression prex = treeutils.trueLit;
+						// The guard is conjoined after nnRequires, whose translation is shared by the spec cases (#1487)
+						JCExpression guard = null;
 						if (guardCodeCases && (cs.code || cs == codeDefault)) {
-							prex = codeCaseGuard(that, calleeMethodSym, newThisExpr);
-							if (cs == codeDefault) prex = treeutils.makeNotSimp(that.pos, prex);
+							guard = codeCaseGuard(that, calleeMethodSym, newThisExpr);
+							if (cs == codeDefault) guard = treeutils.makeNotSimp(that.pos, guard);
 						}
 						boolean noModel = false;
 						JavaFileObject prev = log.useSource(cs.source());
@@ -13521,6 +13523,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							    clauses = clauses.prepend(nnRequires);
 							}
 							for (JmlMethodClause clause : clauses) {
+                              if (guard != null && clause != nnRequires) {
+                                  prex = treeutils.makeAndSimp(that.pos, prex, guard);
+                                  guard = null;
+                              }
                               JavaFileObject prevClauseSource = clause == nnRequires ? log.useSource(clause.source()) : null;
                               try {
                                 if (skipRemainder) continue;
@@ -13717,6 +13723,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                 if (clause == nnRequires) log.useSource(prevClauseSource);
                               }
 							}
+							if (guard != null) prex = treeutils.makeAndSimp(that.pos, prex, guard);
 							pre = prex;
 							if (diverges != null) {
 								diverges = treeutils.makeAnd(diverges.pos, pre, treeutils.makeNot(diverges, diverges));

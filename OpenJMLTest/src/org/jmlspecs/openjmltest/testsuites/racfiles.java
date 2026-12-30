@@ -1023,6 +1023,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1256_rac/TestJava.java", "test/gitbug1256_rac", "TestJava");
     }
 
+    // The guard of a code case is independent of the other cases, also with a non-null parameter (#1487)
+    @Test
+    public void gitbug1487_rac() {
+        helpRac("test/gitbug1487_rac/TestJava.java", "test/gitbug1487_rac", "TestJava");
+    }
+
     // Object.hashCode's case for an exact Object is not checked for an overriding class (#1263)
     @Test
     public void gitbug1263_rac() {
