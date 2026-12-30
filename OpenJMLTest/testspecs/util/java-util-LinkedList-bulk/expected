@@ -1,0 +1,59 @@
+Proving methods in TestLinkedListBulk
+Starting proof of TestLinkedListBulk.addAllSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListBulk.addAllSize() with prover !!!! - no warnings
+Starting proof of TestLinkedListBulk.addAllKept() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListBulk.addAllKept() with prover !!!! - no warnings
+Starting proof of TestLinkedListBulk.addAllAdded() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListBulk.addAllAdded() with prover !!!! - no warnings
+Starting proof of TestLinkedListBulk.addAllEmpty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListBulk.addAllEmpty() with prover !!!! - no warnings
+Starting proof of TestLinkedListBulk.addAllAtSize() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListBulk.addAllAtSize() with prover !!!! - no warnings
+Starting proof of TestLinkedListBulk.addAllAtBefore() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListBulk.addAllAtBefore() with prover !!!! - no warnings
+Starting proof of TestLinkedListBulk.addAllAtInserted() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListBulk.addAllAtInserted() with prover !!!! - no warnings
+Starting proof of TestLinkedListBulk.addAllAtAfter() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListBulk.addAllAtAfter() with prover !!!! - no warnings
+Starting proof of TestLinkedListBulk.removeIf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkedListBulk.removeIf() with prover !!!! - no warnings
+Starting proof of TestLinkedListBulk.wrong_addAll() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList-bulk/TestLinkedListBulk.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_addAll
+        //@ check a.size() == 1;
+            ^
+Completed proof of TestLinkedListBulk.wrong_addAll() with prover !!!! - with warnings
+Starting proof of TestLinkedListBulk.wrong_addAllOrder() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList-bulk/TestLinkedListBulk.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_addAllOrder
+        //@ check a.get(0) == 1;
+            ^
+Completed proof of TestLinkedListBulk.wrong_addAllOrder() with prover !!!! - with warnings
+Starting proof of TestLinkedListBulk.wrong_removeIf() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList-bulk/TestLinkedListBulk.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_removeIf
+        //@ check a.size() == 2;
+            ^
+Completed proof of TestLinkedListBulk.wrong_removeIf() with prover !!!! - with warnings
+Starting proof of TestLinkedListBulk.wrong_index() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList-bulk/TestLinkedListBulk.java:139: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/LinkedList.jml:*:) in method wrong_index
+        a.addAll(2, b);
+                ^
+$SPECS/java/util/LinkedList.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-LinkedList-bulk/TestLinkedListBulk.java:139:
+    public boolean addAll(int index, /*@ nullable */ Collection<? extends E> c);
+                   ^
+$SPECS/java/util/List.jml:*: verify: Precondition conjunct is false: 0 <= index <= values.length
+      @   recommends 0 <= index <= values.length else IndexOutOfBoundsException;
+                                ^
+$SPECS/java/util/LinkedList.jml:*: verify: Precondition conjunct is false: 0 <= index <= values.length
+      @   requires 0 <= index <= values.length && c != null;
+                              ^
+Completed proof of TestLinkedListBulk.wrong_index() with prover !!!! - with warnings
+Completed proving methods in TestLinkedListBulk
+7 verification failures

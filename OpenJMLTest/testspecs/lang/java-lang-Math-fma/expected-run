@@ -1,0 +1,29 @@
+OUT:
+testspecs/lang/java-lang-Math-fma/TestMathFma.java:194: verify: JML assertion is false
+        //@ check r == v;
+            ^
+testspecs/lang/java-lang-Math-fma/TestMathFma.java:199: verify: JML assertion is false
+        //@ check 1.0 <= r <= 3.0;
+            ^
+testspecs/lang/java-lang-Math-fma/TestMathFma.java:204: verify: JML precondition is false
+        Math.clamp(5.0f, 3.0f, max);
+                  ^
+$SPECS/java/lang/Math.jml:*: verify: Associated declaration: testspecs/lang/java-lang-Math-fma/TestMathFma.java:204:
+    public static /*@ spec_pure @*/ float clamp(float value, float min, float max);
+                                          ^
+CAUGHT
+testspecs/lang/java-lang-Math-fma/TestMathFma.java:209: verify: JML assertion is false
+        //@ check r < d;
+            ^
+testspecs/lang/java-lang-Math-fma/TestMathFma.java:215: verify: JML assertion is false
+        //@ check r >= f;
+            ^
+testspecs/lang/java-lang-Math-fma/TestMathFma.java:222: verify: JML assertion is false
+        //@ check Double.isFinite(r);
+            ^
+testspecs/lang/java-lang-Math-fma/TestMathFma.java:227: verify: JML assertion is false
+        //@ check r == Double.POSITIVE_INFINITY;
+            ^
+DONE
+
+ERR:

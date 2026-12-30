@@ -1,0 +1,71 @@
+Proving methods in TestListOf
+Starting proof of TestListOf.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListOf.empty() with prover !!!! - no warnings
+Starting proof of TestListOf.small() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListOf.small() with prover !!!! - no warnings
+Starting proof of TestListOf.medium() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListOf.medium() with prover !!!! - no warnings
+Starting proof of TestListOf.large() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListOf.large() with prover !!!! - no warnings
+Starting proof of TestListOf.array(String[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListOf.array(String[]) with prover !!!! - no warnings
+Starting proof of TestListOf.symbolic(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListOf.symbolic(String,String) with prover !!!! - no warnings
+Starting proof of TestListOf.copy() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListOf.copy() with prover !!!! - no warnings
+Starting proof of TestListOf.nullElement(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListOf.nullElement(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestListOf.containsNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListOf.containsNull() with prover !!!! - no warnings
+Starting proof of TestListOf.wrong_empty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List-of/TestListOf.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_empty
+        //@ check a.size() == 1;
+            ^
+Completed proof of TestListOf.wrong_empty() with prover !!!! - with warnings
+Starting proof of TestListOf.wrong_of1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List-of/TestListOf.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_of1
+        //@ check a.get(0) == 2;
+            ^
+Completed proof of TestListOf.wrong_of1() with prover !!!! - with warnings
+Starting proof of TestListOf.wrong_of2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List-of/TestListOf.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_of2
+        //@ check a.get(1) == 1;
+            ^
+Completed proof of TestListOf.wrong_of2() with prover !!!! - with warnings
+Starting proof of TestListOf.wrong_of3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List-of/TestListOf.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_of3
+        //@ check a.size() == 2;
+            ^
+Completed proof of TestListOf.wrong_of3() with prover !!!! - with warnings
+Starting proof of TestListOf.wrong_array(String[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List-of/TestListOf.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_array
+        //@ check a.get(0) == s[1];
+            ^
+Completed proof of TestListOf.wrong_array(String[]) with prover !!!! - with warnings
+Starting proof of TestListOf.wrong_null(@Nullable String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List-of/TestListOf.java:135: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/List.jml:*:) in method wrong_null
+        List.of("a", s);
+               ^
+$SPECS/java/util/List.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List-of/TestListOf.java:135:
+    public static <E> List<E> of(/*@ nullable */ E e1, /*@ nullable */ E e2);
+                              ^
+$SPECS/java/util/List.jml:*: verify: Precondition conjunct is false: e2 != null
+    //@   recommends e1 != null && e2 != null else NullPointerException;
+                                      ^
+Completed proof of TestListOf.wrong_null(@Nullable String) with prover !!!! - with warnings
+Starting proof of TestListOf.wrong_copy() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List-of/TestListOf.java:142: verify: The prover cannot establish an assertion (Assert) in method wrong_copy
+        //@ check c.isEmpty();
+            ^
+Completed proof of TestListOf.wrong_copy() with prover !!!! - with warnings
+Completed proving methods in TestListOf
+9 verification failures

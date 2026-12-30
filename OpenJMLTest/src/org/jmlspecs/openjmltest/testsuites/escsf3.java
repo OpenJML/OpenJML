@@ -144,7 +144,7 @@ public class escsf3 extends SFBugsBase {
         helpEscSimple();
     }
     
-    // The crash in speculative attribution reported here (#671) is fixed; escfiles3.gitbug671a is its
+    // The crash in speculative attribution reported here (#671) is fixed; escfiles5.gitbug671a is its
     // minimal reproduction. This test, ESC of commons-collections' ListOrderedSet, is ignored: it now
     // fails only on specification problems of that unannotated library (purity conflicts with the
     // java.util specs, and type errors involving those specs), which are not the subject of #671.

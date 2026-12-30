@@ -1,0 +1,55 @@
+OUT:
+test/gitbug1379_elements/Test.java:18: verify: JML array has a null element where non-null elements are required
+    static String[] field = new String[1]; // NullElement
+                            ^
+test/gitbug1379_elements/Test.java:19: verify: JML array has a null element where non-null elements are required
+    static String[] field2 = {"a", null}; // NullElement
+                                   ^
+test/gitbug1379_elements/Test.java:26: verify: JML array has a null element where non-null elements are required
+        String[] a = new String[1]; // NullElement
+                     ^
+instance field
+test/gitbug1379_elements/Test.java:20: verify: JML array has a null element where non-null elements are required
+    String[] field3 = new String[1]; // NullElement
+                      ^
+no reports
+b12
+initialization
+test/gitbug1379_elements/Test.java:46: verify: JML array has a null element where non-null elements are required
+        String[] b = make(null); // NullElement
+                         ^
+assignment
+test/gitbug1379_elements/Test.java:48: verify: JML array has a null element where non-null elements are required
+        a = make(null); // NullElement
+          ^
+argument
+test/gitbug1379_elements/Test.java:50: verify: JML array has a null element where non-null elements are required
+        take(make(null)); // NullElement
+                 ^
+result
+test/gitbug1379_elements/Test.java:15: verify: JML array has a null element where non-null elements are required
+        return a; // NullElement for {"a", null}
+        ^
+new array
+test/gitbug1379_elements/Test.java:54: verify: JML array has a null element where non-null elements are required
+        a = new String[2]; // NullElement
+          ^
+array initializer
+test/gitbug1379_elements/Test.java:57: verify: JML array has a null element where non-null elements are required
+        a = new String[]{"a", x}; // NullElement
+                              ^
+two dimensions
+test/gitbug1379_elements/Test.java:59: verify: JML array has a null element where non-null elements are required
+        aa = new String[2][1]; // NullElement
+           ^
+two dimensions, partial
+test/gitbug1379_elements/Test.java:61: verify: JML array has a null element where non-null elements are required
+        aa = new String[2][]; // NullElement
+           ^
+rows of an initializer
+test/gitbug1379_elements/Test.java:63: verify: JML array has a null element where non-null elements are required
+        aa = new String[][]{make("b"), make(null)}; // NullElement
+                                           ^
+END 12
+
+ERR:

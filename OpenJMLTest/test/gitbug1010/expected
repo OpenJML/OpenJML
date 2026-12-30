@@ -16,8 +16,8 @@ test/gitbug1010/FirstTest.java:12: verify: The prover cannot establish an assert
         return ""+a;
         ^
 $SPECS/java/lang/Object.jml:202: verify: Associated declaration: test/gitbug1010/FirstTest.java:12:
-    @     ensures toStringModeled ==> \result.chars == modelString; // Overrides: represent modelString, or toStringModeled = false
-          ^
+    //-RAC@   ensures toStringModeled ==> \result.chars == modelString; // Overrides: represent modelString, or toStringModeled = false
+              ^
 Completed proof of FirstTest.toString() with prover !!!! - with warnings
 Starting proof of FirstTest.main(String[]) with prover !!!!
 test/gitbug1010/FirstTest.java:17: verify: The prover cannot establish an assertion (Precondition: test/gitbug1010/FirstTest.java:7:) in method main
