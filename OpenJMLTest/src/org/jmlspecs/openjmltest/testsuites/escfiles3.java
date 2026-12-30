@@ -1061,6 +1061,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A pure method's value changes with a field of the enclosing class that is read or written by its simple name (#1376)
+    @Test
+    public void gitbug1376_reads() {
+        helpEscSimple();
+    }
+
     // After new Sub(s), where Sub's constructor calls s.super(), s is the enclosing instance of the superclass (#1456)
     @Test
     public void gitbug1456() {
