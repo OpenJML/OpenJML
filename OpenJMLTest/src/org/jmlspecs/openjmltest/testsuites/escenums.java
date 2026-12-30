@@ -303,4 +303,99 @@ public class escenums extends EscBase {
                 """
                 );
         }
+
+    // An enum with constant bodies is implicitly sealed: its values belong only to it or to the classes
+    // of those bodies, so not to an interface that none of these implements (#1264)
+    @Test
+    public void gitbug1264_sealed() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                interface I {}
+                interface J {}
+                enum Some { AA { }, BB }
+                enum All { AA { }, BB { } }
+                enum WithJ implements J { AA { }, BB }
+                public class TestJava {
+                    public void some(Some e) {
+                       Object o = e;
+                       //@ assert !(o instanceof I);
+                       //@ assert false; // axioms are consistent
+                    }
+                    public void all(All e) {
+                       Object o = e;
+                       //@ assert !(o instanceof I);
+                       //@ assert false; // axioms are consistent
+                    }
+                    public void withJ(WithJ e) {
+                       Object o = e;
+                       //@ assert !(o instanceof I);
+                       //@ assert o instanceof J;
+                       //@ assert false; // axioms are consistent
+                    }
+                }
+                """
+                ,"/tt/TestJava.java:11: verify: The prover cannot establish an assertion (Assert) in method some",12
+                ,"/tt/TestJava.java:16: verify: The prover cannot establish an assertion (Assert) in method all",12
+                ,"/tt/TestJava.java:22: verify: The prover cannot establish an assertion (Assert) in method withJ",12
+                );
+    }
+
+    // The dynamic type of a constant is the class of its body, or the enum if it has none (#1264)
+    @Test
+    public void gitbug1264_constantTypes() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                enum Some { AA { }, BB, CC }
+                enum All { AA { }, BB { } }
+                public class TestJava {
+                    public void constants() {
+                       //@ assert \\typeof(Some.AA) != \\type(Some);
+                       //@ assert \\typeof(Some.BB) == \\type(Some);
+                       //@ assert \\typeof(Some.BB) == \\typeof(Some.CC);
+                       //@ assert Some.AA.getClass() != Some.BB.getClass();
+                       //@ assert false; // axioms are consistent
+                    }
+                    public void all(All a, All b) {
+                       //@ assert \\typeof(a) != \\type(All);
+                       //@ assert a != b ==> \\typeof(a) != \\typeof(b);
+                       //@ assert false; // axioms are consistent
+                    }
+                    public void some(Some a) {
+                       //@ assert \\typeof(a) == \\type(Some); // not for AA
+                    }
+                }
+                """
+                ,"/tt/TestJava.java:10: verify: The prover cannot establish an assertion (Assert) in method constants",12
+                ,"/tt/TestJava.java:15: verify: The prover cannot establish an assertion (Assert) in method all",12
+                ,"/tt/TestJava.java:18: verify: The prover cannot establish an assertion (Assert) in method some",12
+                );
+    }
+
+    // The same facts within the enum itself, and for an enum permitted by a sealed interface (#1264)
+    @Test
+    public void gitbug1264_within() {
+        helpEsc("tt.TestJava",
+                """
+                package tt;
+                sealed interface S permits E, R {}
+                record R(int x) implements S {}
+                enum E implements S { AA { }, BB { };
+                    void m() {
+                       //@ assert \\typeof(this) != \\type(E);
+                       //@ assert false; // axioms are consistent
+                    }
+                }
+                public class TestJava {
+                    public void m(S s) {
+                       //@ assert s instanceof R || s == E.AA || s == E.BB;
+                       //@ assert false; // axioms are consistent
+                    }
+                }
+                """
+                ,"/tt/TestJava.java:7: verify: The prover cannot establish an assertion (Assert) in method m",12
+                ,"/tt/TestJava.java:13: verify: The prover cannot establish an assertion (Assert) in method m",12
+                );
+    }
 }

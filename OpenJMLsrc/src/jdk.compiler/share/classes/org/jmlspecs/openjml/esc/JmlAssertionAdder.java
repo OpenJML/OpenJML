@@ -5152,7 +5152,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							Utils.debugOut().println("    PARENTS " + tt);
 					}
 					try {
-						JCExpression ee3 = treeutils.makeDynamicTypeInEquality(pos, copy(id), t);
+						JCExpression ee3 = treeutils.makeDynamicTypeInEquality(pos, copy(id), instantiatedParent(sym.type, t));
 						e3 = e3 == null ? ee3 : treeutils.makeAnd(ee3.pos, e3, ee3);
 					} catch (AssertionError e) {
 						Utils.debugOut().println("NULL PARENT " + sym + " " + sym.type.tsym.type);
@@ -5252,7 +5252,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			} else {
 				e3 = null;
 				for (Type t : parents(sym.type.tsym.type, false)) { // OK - no enclsoing types
-					JCExpression ee3 = treeutils.makeNonNullDynamicTypeInEquality(pos, copy(id), t);
+					JCExpression ee3 = treeutils.makeNonNullDynamicTypeInEquality(pos, copy(id), instantiatedParent(sym.type, t));
 					e3 = e3 == null ? ee3 : treeutils.makeAnd(ee3.pos, e3, ee3);
 				}
 				if (!nnull) {
@@ -5355,6 +5355,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 *  constants are distinct and not null; the k-th declared constant has java.lang.Enum's ordinal k and
 	 *  name equal to its own name (Enum's fields, not fields an enum declares itself, #1127); the
 	 *  constants are the enum's only instances; and the model field _JMLvalues holds them in order.
+	 *  If the enum's source is known, also the dynamic type of each constant (#1264); a class file does not record it.
 	 *  Not in the enum's own constructors and static initializer, where they do not yet hold. */
 	protected void addEnumAxioms(DiagnosticPosition pos, ClassSymbol csym) {
 		if (!csym.isEnum() || methodDecl == null) return;
@@ -5392,6 +5393,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JCExpression all = M.at(p).JmlQuantifiedExpr(qforallKind, List.<JCVariableDecl>of(x), null, body);
 		all.type = syms.booleanType;
 		axioms.add(all);
+		// The dynamic type of a constant is the class of its body, or the enum if it has none (#1264)
+		// (for a binary enum the declaration is that of a .jml, which does not say which constants have bodies)
+		var enumEnv = Enter.instance(context).getEnv(csym);
+		if (enumEnv != null && enumEnv.tree instanceof JmlClassDecl enumDecl
+				&& enumDecl.sourcefile != null && enumDecl.sourcefile.getKind() == JavaFileObject.Kind.SOURCE) {
+			for (JCTree t : enumDecl.defs) {
+				if (t instanceof JCVariableDecl vd && (vd.mods.flags & Flags.ENUM) != 0 && vd.init instanceof JCNewClass nc) {
+					if (nc.def != null && nc.def.sym == null) continue; // not attributed
+					Type ctype = nc.def == null ? csym.type : nc.def.sym.type;
+					axioms.add(treeutils.makeDynamicTypeEquality(pos, constant(p, csym, vd.sym), ctype));
+				}
+			}
+		}
 		// The model field _JMLvalues holds the constants in order (see JmlSpecs.addEnumValuesField)
 		if (csym.members().findFirst(names.fromString(Strings.enumValuesField)) instanceof VarSymbol vals) {
 			JCExpression v = treeutils.makeSelect(p, treeutils.makeType(p, csym.type), vals);
@@ -21967,6 +21981,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		ListBuffer<JCStatement> savedCurrentStatements = this.currentStatements;
 		Symbol savedAllocSym = this.allocSym;
 		Symbol savedIsAllocSym = this.isAllocSym;
+		// Initializers of this class set these; an enclosing method still needs its own (#1459)
+		VarSymbol savedExceptionSym = this.exceptionSym;
+		VarSymbol savedTerminationSym = this.terminationSym;
 		this.currentEnv = this.currentEnv.pushEnvCopy();
 //		JCExpression savedThisExpr = this.currentEnv.currentReceiver;
 //		IArithmeticMode savedMode = this.currentEnv.arithmeticMode;
@@ -22128,6 +22145,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			this.textClass = savedTextClass;
 			this.allocSym = savedAllocSym;
 			this.isAllocSym = savedIsAllocSym;
+			this.exceptionSym = savedExceptionSym;
+			this.terminationSym = savedTerminationSym;
 			this.currentEnv = this.currentEnv.popEnv();
 			this.enclosingExpr = null;
 			JmlOptions.instance(context).popOptions();
@@ -28633,6 +28652,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //		}
 //	}
 
+    /** The supertype of type (or type itself) that has the class of parent, a result of parents(type.tsym.type, false),
+     *  with the type arguments that type gives it instead of type variables of its declaration (#1494) */
+    protected Type instantiatedParent(Type type, Type parent) {
+        if (!(type instanceof Type.ClassType) || !parent.isParameterized()) return parent;
+        Type t = types.asSuper(type, parent.tsym);
+        return t == null ? parent : t;
+    }
+
 	/**
 	 * Returns a list of super classes and interfaces, as types; the order is that
 	 * Object comes first, then interfaces, and then classes, with super classes/interfaces 
@@ -28937,12 +28964,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return false;
 	}
 
+	/** The methods whose specs apply to a call of m on a receiver of type classType, each with its class, instantiated
+	 *  as classType instantiates it, so that type variables in the specs have their actual values (#1494) */
 	public java.util.List<Pair<MethodSymbol, Type>> parents(MethodSymbol m, Type classType) {
 		java.util.List<Pair<MethodSymbol, Type>> methods = new LinkedList<Pair<MethodSymbol, Type>>();
 		if (utils.isJMLStatic(m)) {
 			methods.add(pair(m, m.owner.type));
 		} else if (m.isConstructor()) {
-			methods.add(pair(m, m.owner.type));
+			methods.add(pair(m, instantiatedParent(classType, m.owner.type)));
 		} else {
 			// System.out.println(" CHECKING " + classType.tsym + " " +
 			// classType.tsym.getClass() + " " + classType.getClass());
@@ -28958,7 +28987,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							&& (mem == m || m.overrides(mem, csym, Types.instance(context), true)
 									|| ((MethodSymbol) mem).overrides(m, (TypeSymbol) m.owner, Types.instance(context),
 											true))) {
-						methods.add(pair((MethodSymbol) mem, csym.type));
+						methods.add(pair((MethodSymbol) mem, instantiatedParent(classType, csym.type)));
 					}
 				}
 			}

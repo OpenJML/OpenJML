@@ -1662,12 +1662,13 @@ public class SMTTranslator extends JmlTreeScanner {
 //        }
     }
     
-    /** The erased permitted direct subtypes of t, if t is an explicitly sealed class or interface (not an enum)
-     * whose permitted subtypes can all be loaded; otherwise null (#1259). */
+    /** The erased permitted direct subtypes of t, if t is a sealed class or interface whose permitted subtypes
+     * can all be loaded; otherwise null (#1259). An enum with constant bodies is implicitly sealed, permitting
+     * the classes of those bodies (#1264); the list is empty if the enum is not attributed. */
     protected List<Type> permittedTypes(Type t) {
         if (!(t.tsym instanceof Symbol.ClassSymbol cs) || t.getTag() != TypeTag.CLASS) return null;
         try {
-            if ((cs.flags() & (Flags.SEALED | Flags.ENUM)) != Flags.SEALED || cs.permitted.isEmpty()) return null;
+            if ((cs.flags() & Flags.SEALED) == 0 || cs.permitted.isEmpty()) return null;
             List<Type> list = new ArrayList<>();
             for (Symbol p: cs.permitted) {
                 p.complete();

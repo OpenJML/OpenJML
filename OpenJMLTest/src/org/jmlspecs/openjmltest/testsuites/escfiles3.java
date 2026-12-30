@@ -455,6 +455,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--specs-path", "test/gitbug1266_binary/specs");
     }
 
+    // The implicit sealing of an enum with constant bodies, for enums known only from their class files (#1264)
+    @Test
+    public void gitbug1264_binary() {
+        helpEscSimple("--specs-path", "test/gitbug1264_binary/specs");
+    }
+
     // 'abstract' on an enum declaration in a .jml is an error (#1266)
     @Test
     public void gitbug1266_abstractSpec() {
@@ -1162,5 +1168,11 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1462v() {
         // TODO: enable the feasibility checks (remove the option) when they no longer time out after Vector.add (cf. #1374)
         helpEscSimple("--check-feasibility=none");
+    }
+
+    // Two calls that return a final generic class with different type arguments are not contradictory (#1494)
+    @Test
+    public void gitbug1494() {
+        helpEscSimple();
     }
 }

@@ -1,0 +1,31 @@
+OUT:
+no violation so far
+test/gitbug1459_specs/TestJava.java:5: verify: JML postcondition is false
+    public static int wrong_normal(int i) {
+                      ^
+test/gitbug1459_specs/TestJava.java:4: verify: Associated declaration: test/gitbug1459_specs/TestJava.java:5:
+    //@   ensures \result == 1; // violated by wrong_normal(2)
+          ^
+test/gitbug1459_specs/TestJava.java:28: verify: JML postcondition is false
+        wrong_normal(2);
+                    ^
+test/gitbug1459_specs/TestJava.java:4: verify: Associated declaration: test/gitbug1459_specs/TestJava.java:28:
+    //@   ensures \result == 1; // violated by wrong_normal(2)
+          ^
+test/gitbug1459_specs/TestJava.java:13: verify: JML signals condition is false
+    public static void wrong_exceptional() {
+                       ^
+test/gitbug1459_specs/TestJava.java:11: verify: Associated declaration: test/gitbug1459_specs/TestJava.java:13:
+    //@   signals (IllegalStateException e) false; // violated
+          ^
+test/gitbug1459_specs/TestJava.java:30: verify: JML signals condition is false
+            wrong_exceptional();
+                             ^
+test/gitbug1459_specs/TestJava.java:11: verify: Associated declaration: test/gitbug1459_specs/TestJava.java:30:
+    //@   signals (IllegalStateException e) false; // violated
+          ^
+caught body
+caught initializer
+END
+
+ERR:

@@ -1,0 +1,24 @@
+Proving methods in U
+Starting proof of U.U() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of U.U() with prover !!!! - no warnings
+Proving methods in U.I
+Completed proving methods in U.I
+Starting proof of U.all(EB) with prover !!!!
+test/gitbug1264_binary/U.java:13: verify: The prover cannot establish an assertion (Assert) in method all
+        //@ assert false; // fails: the axioms are consistent
+            ^
+Completed proof of U.all(EB) with prover !!!! - with warnings
+Starting proof of U.some(ES) with prover !!!!
+test/gitbug1264_binary/U.java:19: verify: The prover cannot establish an assertion (Assert) in method some
+        //@ assert \typeof(e) == \type(ES); // fails: not for AA
+            ^
+Completed proof of U.some(ES) with prover !!!! - with warnings
+Starting proof of U.constant() with prover !!!!
+test/gitbug1264_binary/U.java:23: verify: The prover cannot establish an assertion (Assert) in method constant
+        //@ assert \typeof(ES.AA) == \type(ES); // fails: AA has a body
+            ^
+Completed proof of U.constant() with prover !!!! - with warnings
+Completed proving methods in U
+3 verification failures
