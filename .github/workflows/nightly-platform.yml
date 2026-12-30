@@ -1,0 +1,276 @@
+name: Nightly test of OpenJML on one platform
+
+## Called by nightly.yml, once for each platform: builds OpenJML, then runs all the tests on that build.
+## The build job uploads the built JDK as an artifact, and the test jobs (othertests, unittests1/2/3) download it instead of rebuilding.
+
+## Windows: OpenJML is a Windows build used from WSL. The test jobs run their run: steps under wsl-bash on
+## Windows (bash elsewhere), so those steps must not use Windows environment variables such as GITHUB_WORKSPACE or
+## FOLDER, which do not reach WSL; they use paths relative to the workspace.
+
+on:
+  workflow_call:
+    inputs:
+      os:
+        description: 'GitHub runner'
+        type: string
+        required: true
+      label:
+        description: 'Artifact name suffix, unique to the platform'
+        type: string
+        required: true
+      specs-branch:
+        description: 'Specs branch, if not the same-named branch'
+        type: string
+        default: ''
+
+env:
+  ## Branch to build from (both in OpenJML and Specs). (JMLAnnotation, Solvers, openjml.github.io are fixed to be 'master')
+  ## The github branch that was pushed
+  BRANCH: ${{ github.ref_name }}
+  ## Name of folder containing openjml code within OpenJML repo.
+  FOLDER: OpenJMLsrc
+
+jobs:
+
+  ## This job builds OpenJML and uploads the built JDK as an artifact
+  build:
+    runs-on: ${{ inputs.os }}
+
+    steps:
+    - name: Checkout actions
+      uses: actions/checkout@v6
+      with:
+        sparse-checkout: ./.github
+        path: ACTIONS
+    - name: OS setup
+      uses: ./ACTIONS/.github/actions/os-setup/
+    - name: Checkout OpenJML
+      uses: ./ACTIONS/.github/actions/openjml-checkout/
+      with:
+        branch: ${{ github.ref_name }}
+        specs-branch: ${{ inputs.specs-branch }}
+        os-label: ${{ inputs.label }}
+    - name: Build OpenJML and upload artifact
+      uses: ./ACTIONS/.github/actions/openjml-build/
+      with:
+        upload: 'true'
+        os-label: ${{ inputs.label }}
+
+  ## This job downloads the pre-built artifact and runs various non-unit tests
+  othertests:
+    ## To revert to self-contained jobs (no artifact sharing): remove 'needs: build',
+    ## comment out the Download step below, and uncomment the Build step below.
+    needs: build
+    runs-on: ${{ inputs.os }}
+    ## On Windows, run: steps use bash in WSL (see the note at the top)
+    defaults:
+      run:
+        shell: ${{ inputs.label == 'windows' && 'wsl-bash {0}' || 'bash' }}
+
+    steps:
+    - name: Checkout actions
+      uses: actions/checkout@v6
+      with:
+        sparse-checkout: ./.github
+        path: ACTIONS
+
+    - name: OS setup
+      uses: ./ACTIONS/.github/actions/os-setup/
+
+    - name: Checkout OpenJML
+      uses: ./ACTIONS/.github/actions/openjml-checkout/
+      with:
+        branch: ${{ github.ref_name }}
+        specs-branch: ${{ inputs.specs-branch }}
+        os-label: ${{ inputs.label }}
+
+    #- name: Build OpenJML  ## uncomment (and remove Download step) to revert to self-contained
+    #  uses: ./ACTIONS/.github/actions/openjml-build/
+    - name: Download build artifact
+      uses: ./ACTIONS/.github/actions/openjml-download/
+      with:
+        os-label: ${{ inputs.label }}
+
+    ## Failed groups are listed in a workspace file, not GITHUB_ENV, which does not reach WSL (see the note at the top)
+    - name: Variable
+      run: |
+        rm -f othertests-failures
+
+    - name: Run userguide tests
+      run: |
+        cd OpenJML/OpenJMLTest
+        git clone https://git:${{ secrets.OVERLEAF_TOKEN }}@git.overleaf.com/620c2512d552cc226f5f4c94
+        cd 620c2512d552cc226f5f4c94
+        chmod +x test-userguide-examples
+        ./test-userguide-examples || echo "userguide tests failed." >> ../../../othertests-failures
+
+    - name: Run release tests
+      run: |
+        PATH="$PWD/OpenJML/OpenJMLsrc:$PATH" make -C OpenJML/OpenJMLTest release-tests || echo "release tests failed." >> othertests-failures
+
+    - name: Run tutorial tests
+      run: |
+        PATH="$PWD/OpenJML/OpenJMLsrc:$PATH" make -C OpenJML/OpenJMLTest tutorial-tests-git || echo "tutorial tests failed." >> othertests-failures
+
+    - name: Run json tests
+      run: |
+        PATH="$PWD/OpenJML/OpenJMLsrc:$PATH" make -C OpenJML/OpenJMLTest json-tests || echo "json tests failed." >> othertests-failures
+
+    - name: Run LSP server tests
+      run: |
+        make -C OpenJML/OpenJMLlsp all || echo "LSP server tests failed." >> othertests-failures
+
+    - name: Report
+      run: |
+        if [ ! -s othertests-failures ] ; then echo All tests OK; exit 0; else cat othertests-failures; exit 1; fi
+
+    ## Reports the failed tests in this job's log and uploads the test logs, whether or not the tests passed
+    - name: Report test failures and upload test logs
+      if: always()
+      uses: ./ACTIONS/.github/actions/openjml-test-report/
+      with:
+        job-name: othertests
+        os-label: ${{ inputs.label }}
+        
+
+  ## These jobs download the pre-built artifact and run subsets of the unit tests in parallel
+  unittests1:
+    ## To revert to self-contained jobs (no artifact sharing): remove 'needs: build',
+    ## comment out the Download step below, and uncomment the Build step below.
+    needs: build
+    runs-on: ${{ inputs.os }}
+    ## On Windows, run: steps use bash in WSL (see the note at the top)
+    defaults:
+      run:
+        shell: ${{ inputs.label == 'windows' && 'wsl-bash {0}' || 'bash' }}
+
+    steps:
+    - name: Checkout actions
+      uses: actions/checkout@v6
+      with:
+        sparse-checkout: ./.github
+        path: ACTIONS
+    - name: OS setup
+      uses: ./ACTIONS/.github/actions/os-setup/
+    - name: Checkout OpenJML
+      uses: ./ACTIONS/.github/actions/openjml-checkout/
+      with:
+        branch: ${{ github.ref_name }}
+        specs-branch: ${{ inputs.specs-branch }}
+        os-label: ${{ inputs.label }}
+    #- name: Build OpenJML  ## uncomment (and remove Download step) to revert to self-contained
+    #  uses: ./ACTIONS/.github/actions/openjml-build/
+    - name: Download build artifact
+      uses: ./ACTIONS/.github/actions/openjml-download/
+      with:
+        os-label: ${{ inputs.label }}
+
+    - name: Run unit tests
+      run: |
+        cd OpenJML/OpenJMLTest
+        ## One test JVM per core: more jobs than cores slow proofs into solver timeouts
+        export JOBS=$(getconf _NPROCESSORS_ONLN)
+        echo "JOBS=$JOBS; memory: $( (free -h 2>/dev/null || sysctl -n hw.memsize) | head -2 | tr '\n' ' ')"
+        PATH="$(cd ../OpenJMLsrc && pwd):$PATH" START=1 LINES=40 make unittests-par
+
+    ## Reports the failed tests in this job's log and uploads the test logs, whether or not the tests passed
+    - name: Report test failures and upload test logs
+      if: always()
+      uses: ./ACTIONS/.github/actions/openjml-test-report/
+      with:
+        job-name: unittests1
+        os-label: ${{ inputs.label }}
+
+  unittests2:
+    ## To revert to self-contained jobs (no artifact sharing): remove 'needs: build',
+    ## comment out the Download step below, and uncomment the Build step below.
+    needs: build
+    runs-on: ${{ inputs.os }}
+    ## On Windows, run: steps use bash in WSL (see the note at the top)
+    defaults:
+      run:
+        shell: ${{ inputs.label == 'windows' && 'wsl-bash {0}' || 'bash' }}
+
+    steps:
+    - name: Checkout actions
+      uses: actions/checkout@v6
+      with:
+        sparse-checkout: ./.github
+        path: ACTIONS
+    - name: OS setup
+      uses: ./ACTIONS/.github/actions/os-setup/
+    - name: Checkout OpenJML
+      uses: ./ACTIONS/.github/actions/openjml-checkout/
+      with:
+        branch: ${{ github.ref_name }}
+        specs-branch: ${{ inputs.specs-branch }}
+        os-label: ${{ inputs.label }}
+    #- name: Build OpenJML  ## uncomment (and remove Download step) to revert to self-contained
+    #  uses: ./ACTIONS/.github/actions/openjml-build/
+    - name: Download build artifact
+      uses: ./ACTIONS/.github/actions/openjml-download/
+      with:
+        os-label: ${{ inputs.label }}
+
+    - name: Run unit tests
+      run: |
+        cd OpenJML/OpenJMLTest
+        ## One test JVM per core: more jobs than cores slow proofs into solver timeouts
+        export JOBS=$(getconf _NPROCESSORS_ONLN)
+        echo "JOBS=$JOBS; memory: $( (free -h 2>/dev/null || sysctl -n hw.memsize) | head -2 | tr '\n' ' ')"
+        PATH="$(cd ../OpenJMLsrc && pwd):$PATH" START=41 LINES=30 make unittests-par
+
+    ## Reports the failed tests in this job's log and uploads the test logs, whether or not the tests passed
+    - name: Report test failures and upload test logs
+      if: always()
+      uses: ./ACTIONS/.github/actions/openjml-test-report/
+      with:
+        job-name: unittests2
+        os-label: ${{ inputs.label }}
+
+  unittests3:
+    ## To revert to self-contained jobs (no artifact sharing): remove 'needs: build',
+    ## comment out the Download step below, and uncomment the Build step below.
+    needs: build
+    runs-on: ${{ inputs.os }}
+    ## On Windows, run: steps use bash in WSL (see the note at the top)
+    defaults:
+      run:
+        shell: ${{ inputs.label == 'windows' && 'wsl-bash {0}' || 'bash' }}
+
+    steps:
+    - name: Checkout actions
+      uses: actions/checkout@v6
+      with:
+        sparse-checkout: ./.github
+        path: ACTIONS
+    - name: OS setup
+      uses: ./ACTIONS/.github/actions/os-setup/
+    - name: Checkout OpenJML
+      uses: ./ACTIONS/.github/actions/openjml-checkout/
+      with:
+        branch: ${{ github.ref_name }}
+        specs-branch: ${{ inputs.specs-branch }}
+        os-label: ${{ inputs.label }}
+    #- name: Build OpenJML  ## uncomment (and remove Download step) to revert to self-contained
+    #  uses: ./ACTIONS/.github/actions/openjml-build/
+    - name: Download build artifact
+      uses: ./ACTIONS/.github/actions/openjml-download/
+      with:
+        os-label: ${{ inputs.label }}
+
+    - name: Run unit tests
+      run: |
+        cd OpenJML/OpenJMLTest
+        ## One test JVM per core: more jobs than cores slow proofs into solver timeouts
+        export JOBS=$(getconf _NPROCESSORS_ONLN)
+        echo "JOBS=$JOBS; memory: $( (free -h 2>/dev/null || sysctl -n hw.memsize) | head -2 | tr '\n' ' ')"
+        PATH="$(cd ../OpenJMLsrc && pwd):$PATH" START=71 LINES=60 make unittests-par
+
+    ## Reports the failed tests in this job's log and uploads the test logs, whether or not the tests passed
+    - name: Report test failures and upload test logs
+      if: always()
+      uses: ./ACTIONS/.github/actions/openjml-test-report/
+      with:
+        job-name: unittests3
+        os-label: ${{ inputs.label }}
