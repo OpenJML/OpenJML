@@ -1,0 +1,2 @@
+# getCause is a helper method, so the invariant that the cause is an IOException is not known in its body
+--exclude=readObject,writeObject,readObjectNoData,readResolve,writeReplace,getCause

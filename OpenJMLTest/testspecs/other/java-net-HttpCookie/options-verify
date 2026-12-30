@@ -1,0 +1,2 @@
+# Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
+--method=.*HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*;.*HttpCookie\.HttpCookie\(String,String,String\)

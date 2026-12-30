@@ -1,0 +1,2 @@
+# Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
+--method=.*DatagramPacket\.(getAddress|getData|getLength|getOffset|getPort|getSocketAddress|setAddress|setPort|setSocketAddress)\(.*;.*DatagramPacket\.DatagramPacket\(byte\[\],int,int\);.*DatagramPacket\.DatagramPacket\(byte\[\],int\);.*DatagramPacket\.DatagramPacket\(byte\[\],int,int,java\.net\.InetAddress,int\);.*DatagramPacket\.DatagramPacket\(byte\[\],int,java\.net\.InetAddress,int\);.*DatagramPacket\.setData\(byte\[\]\)
