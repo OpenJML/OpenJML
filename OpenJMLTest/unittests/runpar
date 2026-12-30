@@ -70,7 +70,7 @@ fi
 ## With several jobs, start the longest-running suites first, so that they do not finish last
 ## (the list can be set with LONGSUITES="suite1 suite2 ...")
 if [ $numjobs -gt 1 ]; then
-    long=${LONGSUITES-"SpecsEscIo SpecsEscUtil SpecsEscLang SpecsEscOther SpecsVerify SpecsEscBigdecimal escfp"}
+    long=${LONGSUITES-"SpecsEscIo SpecsEscUtil SpecsEscLang SpecsEscOther SpecsVerify escfiles2 escfiles3 escfiles4 escfiles5 escfileslist3 SpecsEscBigdecimal escsf3 escfp"}
     testlist=$(echo $testlist)
     first=""
     rest=""

@@ -83,13 +83,13 @@ escsf1.gitbug481c                    # #1120
 #escArithmeticModes2.testModJavaB
 escfiles.customPrimitiveTypes	# <<<<< test of user-defined custom JML primitive type
 escfiles.datatype		#       test of not yet implemented recursive data types (cf. Java records also)
-escfiles3.sfbug420X
-escfiles3.sfbug420e                   # overflow warning in push reported instead of PossiblyTooLargeIndex
-escfiles3.sfbug420eOK
+escfiles5.sfbug420X
+escfiles5.sfbug420e                   # overflow warning in push reported instead of PossiblyTooLargeIndex
+escfiles5.sfbug420eOK
 escfiles.valuestrings           # string specs; golden deleted 2026-10-21 (stale format, see git history for intended outcomes): needs a new one
 escfiles.bag                     # warning order nondeterministic under --esc-max-warnings=1; test source is the original submission
-escfiles2.gitbug450b		#	ArrayList contains: through Object, Integer's isEqualTo is not used (#1143)
-escfiles2.gitbug763		#	times out in the test runner (2026-10-21 full run); not yet investigated
+escfiles4.gitbug450b		#	ArrayList contains: through Object, Integer's isEqualTo is not used (#1143)
+escfiles4.gitbug763		#	times out in the test runner (2026-10-21 full run); not yet investigated
 escfileslist1.test[dynamicFrames]
 escfileslist2.test[gitbug489]   # try with resources and exceptions in finally block
 escfileslist2.test[escchoose]   # variable output: with --z3=mbqi, T.m's \choose well-definedness is sometimes not proved (z3 MBQI)
@@ -112,7 +112,7 @@ esclambdas.testIdentity2
 # escnew3.testCast1               # m7 reports a verification error sometimes and sometimes does not
 
 
-escfiles2.gitbug812a
+escfiles4.gitbug812a
 
 SpecsEscUtil.testSpecificationFile[java-util-ArrayList] ## Times out; slower still with the #8 library specs (#1252)
 SpecsEscLang.testSpecificationFile[java-lang-System] ## Times out: badKeys feasibility with the #1380 Map query specs (#1413)
@@ -127,21 +127,21 @@ escsf3.gitbug712                      # String literal ("Alice") problem
 escsf3.gitbug718x4                    # flaky: proving countDown(50) == 0 unrolls 50 recursive calls; z3 sometimes gives up
 
 escfiles.enums                        # Controdictory preconditions ? <<<<<<<<<<<<<<<<<<<<<<
-escfiles2.gitbug726                   # OLList problem
+escfiles4.gitbug726                   # OLList problem
 escfiles2.gitbug903                   # proof problem <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-escfiles3.gitbug814                   # proof problem <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+escfiles5.gitbug814                   # proof problem <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 escfileslist3.test[gitbug944]         # bad translation for \seq<\bigint>
 
 escfiles2.gitbug890                   # z3-5.1.0 lost proof in model_test; MBQI does not recover it
-escfiles3.gitbug963a                  # no expected output file yet (partial fix for #963)
-escfiles3.buggyCalculatorBV           # times out (bit-vector arithmetic)
-escfiles3.gitbug971a                  # Associated declaration reported at ScreenPoint.java:7, expected :6
+escfiles5.gitbug963a                  # no expected output file yet (partial fix for #963)
+escfiles5.buggyCalculatorBV           # times out (bit-vector arithmetic)
+escfiles5.gitbug971a                  # Associated declaration reported at ScreenPoint.java:7, expected :6
 escfpfiles.sfbug414                   # asserts at Sqrt.java:29-30 not proved (--fpreal)
 escfpfiles.sfbug414n                  # asserts at Sqrt.java:29-30 not proved (AUFNIRA)
 
 escfiles2.gitbug898b
-escfiles3.gitbug997                   # times out: z3 on the Math.gcd quantifier (#1435)
-escfiles2.gitbug725                   # PossiblyFreshReturn: !\fresh(o) not preserved over o = o.next_ in the loop (#1415)
+escfiles5.gitbug997                   # times out: z3 on the Math.gcd quantifier (#1435)
+escfiles4.gitbug725                   # PossiblyFreshReturn: !\fresh(o) not preserved over o = o.next_ in the loop (#1415)
 escfp.gitbug1096_LetRealConversion    # times out in the suite (d proves alone in about 2 s) (#1407)
 ##SpecsVerify.testVerify[java-time-Duration]   # z3 rejects create/isPositive scripts: BigInteger.value (\bigint) gets a bit-vector sort (#1152)
 escsmtstrings.smtstringsCvc5Array   # character reasoning in constant strings, in cvc5
@@ -153,3 +153,5 @@ SpecsEscLang.testSpecificationFile[java-lang-StringBuilder]   # solver luck: fea
 SpecsEscLang.testSpecificationFile[java-lang-StringBuilder-edit]   # solver luck: feasibility check in repeatBadCodePoint times out at seed 0, passes at 1-3 (#1251)
 SpecsEscOther.testSpecificationFile[java-math-BigInteger]   # false extra Precondition warning in wrong_modular_3 at every seed tried (0-5), since the names of #1207 (#1251)
 SpecsEscIo.testSpecificationFile[java-io-PrintWriter]   # feasibility check of open() times out: quantified formulas about outputText (#1448)
+SpecsEscLang.testSpecificationFile[java-lang-StringBuilder-edit]   # solver luck: feasibility check in repeatBadCodePoint times out at seed 0, passes at 1-3 (#1251)
+SpecsEscOther.testSpecificationFile[java-math-BigInteger]   # extra Precondition warning for modInverse in wrong_modular_3, at every solver seed tried (0-5)
