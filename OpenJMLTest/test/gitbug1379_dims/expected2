@@ -1,0 +1,795 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.d1_nonnull_full(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d1_nonnull_full(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d1_nonnull_empty(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d1_nonnull_empty(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d1_nonnull_none(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:15: verify: The prover cannot establish an assertion (NullElement) in method d1_nonnull_none
+    static void d1_nonnull_none(@Nullable String n, String[] r, @Nullable String[] nr) { String[] a = {null}; }
+                                                                                                       ^
+Completed proof of TestJava.d1_nonnull_none(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d1_nonnull_mix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:16: verify: The prover cannot establish an assertion (NullElement) in method d1_nonnull_mix
+    static void d1_nonnull_mix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] a = {"a", n}; }
+                                                                                                           ^
+Completed proof of TestJava.d1_nonnull_mix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d1_s_full(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d1_s_full(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d1_s_empty(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d1_s_empty(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d1_s_none(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d1_s_none(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d1_s_mix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d1_s_mix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_nonnull_full(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_nonnull_full(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_nonnull_empty(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_nonnull_empty(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_nonnull_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:27: verify: The prover cannot establish an assertion (NullElement) in method d2_nonnull_stringNone
+    static void d2_nonnull_stringNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] a = {{n}}; }
+                                                                                                                 ^
+Completed proof of TestJava.d2_nonnull_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d2_nonnull_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:28: verify: The prover cannot establish an assertion (NullElement) in method d2_nonnull_stringMix
+    static void d2_nonnull_stringMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] a = {{"a"}, {"b", n}}; }
+                                                                                                                            ^
+Completed proof of TestJava.d2_nonnull_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d2_nonnull_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:29: verify: The prover cannot establish an assertion (NullElement) in method d2_nonnull_rowNone
+    static void d2_nonnull_rowNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] a = {null}; }
+                                                                                                             ^
+Completed proof of TestJava.d2_nonnull_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d2_nonnull_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:30: verify: The prover cannot establish an assertion (NullElement) in method d2_nonnull_rowMix
+    static void d2_nonnull_rowMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] a = {{"a"}, null}; }
+                                                                                                                   ^
+Completed proof of TestJava.d2_nonnull_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d2_nonnull_bothMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:31: verify: The prover cannot establish an assertion (NullElement) in method d2_nonnull_bothMix
+    static void d2_nonnull_bothMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] a = {{"a", n}, null}; }
+                                                                                                                       ^
+test/gitbug1379_dims/TestJava.java:31: verify: The prover cannot establish an assertion (NullElement) in method d2_nonnull_bothMix
+    static void d2_nonnull_bothMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] a = {{"a", n}, null}; }
+                                                                                                                   ^
+Completed proof of TestJava.d2_nonnull_bothMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d2_nonnull_unfilled(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:32: verify: The prover cannot establish an assertion (NullElement) in method d2_nonnull_unfilled
+    static void d2_nonnull_unfilled(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] a = {{"a"}, new String[2]}; }
+                                                                                                                     ^
+Completed proof of TestJava.d2_nonnull_unfilled(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d2_nonnull_rowVar(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_nonnull_rowVar(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_nonnull_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:34: verify: The prover cannot establish an assertion (NullElement) in method d2_nonnull_rowVarNull
+    static void d2_nonnull_rowVarNull(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] a = {r, nr}; }
+                                                                                                                   ^
+Completed proof of TestJava.d2_nonnull_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d2_s_full(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_s_full(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_s_empty(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_s_empty(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_s_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_s_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_s_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_s_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_s_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:41: verify: The prover cannot establish an assertion (NullElement) in method d2_s_rowNone
+    static void d2_s_rowNone(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] a = {null}; }
+                                                                                                                       ^
+Completed proof of TestJava.d2_s_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d2_s_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:42: verify: The prover cannot establish an assertion (NullElement) in method d2_s_rowMix
+    static void d2_s_rowMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] a = {{"a"}, null}; }
+                                                                                                                             ^
+Completed proof of TestJava.d2_s_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d2_s_bothMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:43: verify: The prover cannot establish an assertion (NullElement) in method d2_s_bothMix
+    static void d2_s_bothMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] a = {{"a", n}, null}; }
+                                                                                                                                 ^
+Completed proof of TestJava.d2_s_bothMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d2_s_unfilled(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_s_unfilled(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_s_rowVar(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_s_rowVar(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_s_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_s_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_r_full(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_r_full(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_r_empty(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_r_empty(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_r_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:51: verify: The prover cannot establish an assertion (NullElement) in method d2_r_stringNone
+    static void d2_r_stringNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] a = {{n}}; }
+                                                                                                                           ^
+Completed proof of TestJava.d2_r_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d2_r_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:52: verify: The prover cannot establish an assertion (NullElement) in method d2_r_stringMix
+    static void d2_r_stringMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] a = {{"a"}, {"b", n}}; }
+                                                                                                                                      ^
+Completed proof of TestJava.d2_r_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d2_r_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_r_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_r_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_r_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_r_bothMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:55: verify: The prover cannot establish an assertion (NullElement) in method d2_r_bothMix
+    static void d2_r_bothMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] a = {{"a", n}, null}; }
+                                                                                                                             ^
+Completed proof of TestJava.d2_r_bothMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d2_r_unfilled(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:56: verify: The prover cannot establish an assertion (NullElement) in method d2_r_unfilled
+    static void d2_r_unfilled(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] a = {{"a"}, new String[2]}; }
+                                                                                                                               ^
+Completed proof of TestJava.d2_r_unfilled(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d2_r_rowVar(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_r_rowVar(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_r_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:58: verify: The prover cannot establish an assertion (NullElement) in method d2_r_rowVarNull
+    static void d2_r_rowVarNull(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] a = {r, nr}; }
+                                                                                                                             ^
+Completed proof of TestJava.d2_r_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d2_rs_full(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_rs_full(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_rs_empty(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_rs_empty(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_rs_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_rs_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_rs_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_rs_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_rs_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_rs_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_rs_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_rs_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_rs_bothMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_rs_bothMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_rs_unfilled(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_rs_unfilled(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_rs_rowVar(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_rs_rowVar(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d2_rs_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d2_rs_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_nonnull_full(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_nonnull_full(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_nonnull_empty(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_nonnull_empty(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_nonnull_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:75: verify: The prover cannot establish an assertion (NullElement) in method d3_nonnull_stringNone
+    static void d3_nonnull_stringNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{n}}}; }
+                                                                                                                     ^
+Completed proof of TestJava.d3_nonnull_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_nonnull_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:76: verify: The prover cannot establish an assertion (NullElement) in method d3_nonnull_stringMix
+    static void d3_nonnull_stringMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a"}, {"b", n}}, {{"c"}}}; }
+                                                                                                                                ^
+Completed proof of TestJava.d3_nonnull_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_nonnull_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:77: verify: The prover cannot establish an assertion (NullElement) in method d3_nonnull_rowNone
+    static void d3_nonnull_rowNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{null}}; }
+                                                                                                                 ^
+Completed proof of TestJava.d3_nonnull_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_nonnull_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:78: verify: The prover cannot establish an assertion (NullElement) in method d3_nonnull_rowMix
+    static void d3_nonnull_rowMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a"}, null}, {{"b"}}}; }
+                                                                                                                       ^
+Completed proof of TestJava.d3_nonnull_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_nonnull_planeNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:79: verify: The prover cannot establish an assertion (NullElement) in method d3_nonnull_planeNone
+    static void d3_nonnull_planeNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {null}; }
+                                                                                                                  ^
+Completed proof of TestJava.d3_nonnull_planeNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_nonnull_planeMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:80: verify: The prover cannot establish an assertion (NullElement) in method d3_nonnull_planeMix
+    static void d3_nonnull_planeMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a"}}, null}; }
+                                                                                                                          ^
+Completed proof of TestJava.d3_nonnull_planeMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_nonnull_allMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:81: verify: The prover cannot establish an assertion (NullElement) in method d3_nonnull_allMix
+    static void d3_nonnull_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                 ^
+test/gitbug1379_dims/TestJava.java:81: verify: The prover cannot establish an assertion (NullElement) in method d3_nonnull_allMix
+    static void d3_nonnull_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a", n}, null}, null}; }
+                                                                                                                      ^
+test/gitbug1379_dims/TestJava.java:81: verify: The prover cannot establish an assertion (NullElement) in method d3_nonnull_allMix
+    static void d3_nonnull_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a", n}, null}, null}; }
+                                                                                                                          ^
+Completed proof of TestJava.d3_nonnull_allMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_nonnull_unfilledRow(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:82: verify: The prover cannot establish an assertion (NullElement) in method d3_nonnull_unfilledRow
+    static void d3_nonnull_unfilledRow(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a"}, new String[2]}}; }
+                                                                                                                            ^
+Completed proof of TestJava.d3_nonnull_unfilledRow(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_nonnull_unfilledPlane(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:83: verify: The prover cannot establish an assertion (NullElement) in method d3_nonnull_unfilledPlane
+    static void d3_nonnull_unfilledPlane(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a"}}, new String[2][2]}; }
+                                                                                                                               ^
+Completed proof of TestJava.d3_nonnull_unfilledPlane(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_nonnull_missingRows(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:84: verify: The prover cannot establish an assertion (NullElement) in method d3_nonnull_missingRows
+    static void d3_nonnull_missingRows(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a"}}, new String[2][]}; }
+                                                                                                                             ^
+Completed proof of TestJava.d3_nonnull_missingRows(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_nonnull_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:85: verify: The prover cannot establish an assertion (NullElement) in method d3_nonnull_rowVarNull
+    static void d3_nonnull_rowVarNull(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{r}, {nr}}; }
+                                                                                                                         ^
+Completed proof of TestJava.d3_nonnull_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_s_full(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_s_full(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_s_empty(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_s_empty(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_s_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_s_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_s_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_s_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_s_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:92: verify: The prover cannot establish an assertion (NullElement) in method d3_s_rowNone
+    static void d3_s_rowNone(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] [] a = {{null}}; }
+                                                                                                                           ^
+Completed proof of TestJava.d3_s_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_s_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:93: verify: The prover cannot establish an assertion (NullElement) in method d3_s_rowMix
+    static void d3_s_rowMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] [] a = {{{"a"}, null}, {{"b"}}}; }
+                                                                                                                                 ^
+Completed proof of TestJava.d3_s_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_s_planeNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:94: verify: The prover cannot establish an assertion (NullElement) in method d3_s_planeNone
+    static void d3_s_planeNone(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] [] a = {null}; }
+                                                                                                                            ^
+Completed proof of TestJava.d3_s_planeNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_s_planeMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:95: verify: The prover cannot establish an assertion (NullElement) in method d3_s_planeMix
+    static void d3_s_planeMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] [] a = {{{"a"}}, null}; }
+                                                                                                                                    ^
+Completed proof of TestJava.d3_s_planeMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_s_allMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:96: verify: The prover cannot establish an assertion (NullElement) in method d3_s_allMix
+    static void d3_s_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                           ^
+test/gitbug1379_dims/TestJava.java:96: verify: The prover cannot establish an assertion (NullElement) in method d3_s_allMix
+    static void d3_s_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                    ^
+Completed proof of TestJava.d3_s_allMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_s_unfilledRow(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_s_unfilledRow(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_s_unfilledPlane(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_s_unfilledPlane(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_s_missingRows(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:99: verify: The prover cannot establish an assertion (NullElement) in method d3_s_missingRows
+    static void d3_s_missingRows(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] [] a = {{{"a"}}, new String[2][]}; }
+                                                                                                                                       ^
+Completed proof of TestJava.d3_s_missingRows(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_s_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_s_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_r_full(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_r_full(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_r_empty(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_r_empty(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_r_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:105: verify: The prover cannot establish an assertion (NullElement) in method d3_r_stringNone
+    static void d3_r_stringNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {{{n}}}; }
+                                                                                                                               ^
+Completed proof of TestJava.d3_r_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_r_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:106: verify: The prover cannot establish an assertion (NullElement) in method d3_r_stringMix
+    static void d3_r_stringMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {{{"a"}, {"b", n}}, {{"c"}}}; }
+                                                                                                                                          ^
+Completed proof of TestJava.d3_r_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_r_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_r_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_r_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_r_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_r_planeNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:109: verify: The prover cannot establish an assertion (NullElement) in method d3_r_planeNone
+    static void d3_r_planeNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {null}; }
+                                                                                                                            ^
+Completed proof of TestJava.d3_r_planeNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_r_planeMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:110: verify: The prover cannot establish an assertion (NullElement) in method d3_r_planeMix
+    static void d3_r_planeMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {{{"a"}}, null}; }
+                                                                                                                                    ^
+Completed proof of TestJava.d3_r_planeMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_r_allMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:111: verify: The prover cannot establish an assertion (NullElement) in method d3_r_allMix
+    static void d3_r_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                           ^
+test/gitbug1379_dims/TestJava.java:111: verify: The prover cannot establish an assertion (NullElement) in method d3_r_allMix
+    static void d3_r_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                ^
+Completed proof of TestJava.d3_r_allMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_r_unfilledRow(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:112: verify: The prover cannot establish an assertion (NullElement) in method d3_r_unfilledRow
+    static void d3_r_unfilledRow(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {{{"a"}, new String[2]}}; }
+                                                                                                                                      ^
+Completed proof of TestJava.d3_r_unfilledRow(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_r_unfilledPlane(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:113: verify: The prover cannot establish an assertion (NullElement) in method d3_r_unfilledPlane
+    static void d3_r_unfilledPlane(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {{{"a"}}, new String[2][2]}; }
+                                                                                                                                         ^
+Completed proof of TestJava.d3_r_unfilledPlane(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_r_missingRows(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_r_missingRows(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_r_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:115: verify: The prover cannot establish an assertion (NullElement) in method d3_r_rowVarNull
+    static void d3_r_rowVarNull(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {{r}, {nr}}; }
+                                                                                                                                   ^
+Completed proof of TestJava.d3_r_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_rs_full(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_rs_full(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_rs_empty(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_rs_empty(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_rs_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_rs_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_rs_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_rs_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_rs_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_rs_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_rs_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_rs_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_rs_planeNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:124: verify: The prover cannot establish an assertion (NullElement) in method d3_rs_planeNone
+    static void d3_rs_planeNone(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] /*@ nullable */ [] a = {null}; }
+                                                                                                                                             ^
+Completed proof of TestJava.d3_rs_planeNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_rs_planeMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:125: verify: The prover cannot establish an assertion (NullElement) in method d3_rs_planeMix
+    static void d3_rs_planeMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] /*@ nullable */ [] a = {{{"a"}}, null}; }
+                                                                                                                                                     ^
+Completed proof of TestJava.d3_rs_planeMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_rs_allMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:126: verify: The prover cannot establish an assertion (NullElement) in method d3_rs_allMix
+    static void d3_rs_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] /*@ nullable */ [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                                            ^
+Completed proof of TestJava.d3_rs_allMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_rs_unfilledRow(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_rs_unfilledRow(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_rs_unfilledPlane(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_rs_unfilledPlane(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_rs_missingRows(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_rs_missingRows(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_rs_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_rs_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_p_full(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_p_full(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_p_empty(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_p_empty(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_p_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:135: verify: The prover cannot establish an assertion (NullElement) in method d3_p_stringNone
+    static void d3_p_stringNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{{n}}}; }
+                                                                                                                               ^
+Completed proof of TestJava.d3_p_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_p_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:136: verify: The prover cannot establish an assertion (NullElement) in method d3_p_stringMix
+    static void d3_p_stringMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{{"a"}, {"b", n}}, {{"c"}}}; }
+                                                                                                                                          ^
+Completed proof of TestJava.d3_p_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_p_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:137: verify: The prover cannot establish an assertion (NullElement) in method d3_p_rowNone
+    static void d3_p_rowNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{null}}; }
+                                                                                                                           ^
+Completed proof of TestJava.d3_p_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_p_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:138: verify: The prover cannot establish an assertion (NullElement) in method d3_p_rowMix
+    static void d3_p_rowMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{{"a"}, null}, {{"b"}}}; }
+                                                                                                                                 ^
+Completed proof of TestJava.d3_p_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_p_planeNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_p_planeNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_p_planeMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_p_planeMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_p_allMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:141: verify: The prover cannot establish an assertion (NullElement) in method d3_p_allMix
+    static void d3_p_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                    ^
+test/gitbug1379_dims/TestJava.java:141: verify: The prover cannot establish an assertion (NullElement) in method d3_p_allMix
+    static void d3_p_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                ^
+Completed proof of TestJava.d3_p_allMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_p_unfilledRow(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:142: verify: The prover cannot establish an assertion (NullElement) in method d3_p_unfilledRow
+    static void d3_p_unfilledRow(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{{"a"}, new String[2]}}; }
+                                                                                                                                      ^
+Completed proof of TestJava.d3_p_unfilledRow(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_p_unfilledPlane(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:143: verify: The prover cannot establish an assertion (NullElement) in method d3_p_unfilledPlane
+    static void d3_p_unfilledPlane(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{{"a"}}, new String[2][2]}; }
+                                                                                                                                         ^
+Completed proof of TestJava.d3_p_unfilledPlane(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_p_missingRows(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:144: verify: The prover cannot establish an assertion (NullElement) in method d3_p_missingRows
+    static void d3_p_missingRows(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{{"a"}}, new String[2][]}; }
+                                                                                                                                       ^
+Completed proof of TestJava.d3_p_missingRows(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_p_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:145: verify: The prover cannot establish an assertion (NullElement) in method d3_p_rowVarNull
+    static void d3_p_rowVarNull(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{r}, {nr}}; }
+                                                                                                                                   ^
+Completed proof of TestJava.d3_p_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_ps_full(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_ps_full(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_ps_empty(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_ps_empty(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_ps_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_ps_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_ps_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_ps_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_ps_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:152: verify: The prover cannot establish an assertion (NullElement) in method d3_ps_rowNone
+    static void d3_ps_rowNone(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] /*@ nullable */ [] [] a = {{null}}; }
+                                                                                                                                            ^
+Completed proof of TestJava.d3_ps_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_ps_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:153: verify: The prover cannot establish an assertion (NullElement) in method d3_ps_rowMix
+    static void d3_ps_rowMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] /*@ nullable */ [] [] a = {{{"a"}, null}, {{"b"}}}; }
+                                                                                                                                                  ^
+Completed proof of TestJava.d3_ps_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_ps_planeNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_ps_planeNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_ps_planeMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_ps_planeMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_ps_allMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:156: verify: The prover cannot establish an assertion (NullElement) in method d3_ps_allMix
+    static void d3_ps_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] /*@ nullable */ [] [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                                     ^
+Completed proof of TestJava.d3_ps_allMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_ps_unfilledRow(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_ps_unfilledRow(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_ps_unfilledPlane(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_ps_unfilledPlane(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_ps_missingRows(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:159: verify: The prover cannot establish an assertion (NullElement) in method d3_ps_missingRows
+    static void d3_ps_missingRows(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] /*@ nullable */ [] [] a = {{{"a"}}, new String[2][]}; }
+                                                                                                                                                        ^
+Completed proof of TestJava.d3_ps_missingRows(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_ps_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_ps_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_pr_full(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_pr_full(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_pr_empty(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_pr_empty(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_pr_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:165: verify: The prover cannot establish an assertion (NullElement) in method d3_pr_stringNone
+    static void d3_pr_stringNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] /*@ nullable */ [] a = {{{n}}}; }
+                                                                                                                                                ^
+Completed proof of TestJava.d3_pr_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_pr_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:166: verify: The prover cannot establish an assertion (NullElement) in method d3_pr_stringMix
+    static void d3_pr_stringMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] /*@ nullable */ [] a = {{{"a"}, {"b", n}}, {{"c"}}}; }
+                                                                                                                                                           ^
+Completed proof of TestJava.d3_pr_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_pr_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_pr_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_pr_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_pr_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_pr_planeNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_pr_planeNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_pr_planeMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_pr_planeMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_pr_allMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:171: verify: The prover cannot establish an assertion (NullElement) in method d3_pr_allMix
+    static void d3_pr_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] /*@ nullable */ [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                                 ^
+Completed proof of TestJava.d3_pr_allMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_pr_unfilledRow(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:172: verify: The prover cannot establish an assertion (NullElement) in method d3_pr_unfilledRow
+    static void d3_pr_unfilledRow(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] /*@ nullable */ [] a = {{{"a"}, new String[2]}}; }
+                                                                                                                                                       ^
+Completed proof of TestJava.d3_pr_unfilledRow(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_pr_unfilledPlane(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:173: verify: The prover cannot establish an assertion (NullElement) in method d3_pr_unfilledPlane
+    static void d3_pr_unfilledPlane(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] /*@ nullable */ [] a = {{{"a"}}, new String[2][2]}; }
+                                                                                                                                                          ^
+Completed proof of TestJava.d3_pr_unfilledPlane(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_pr_missingRows(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_pr_missingRows(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_pr_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:175: verify: The prover cannot establish an assertion (NullElement) in method d3_pr_rowVarNull
+    static void d3_pr_rowVarNull(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] /*@ nullable */ [] a = {{r}, {nr}}; }
+                                                                                                                                                    ^
+Completed proof of TestJava.d3_pr_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.d3_prs_full(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_prs_full(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_prs_empty(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_prs_empty(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_prs_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_prs_stringNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_prs_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_prs_stringMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_prs_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_prs_rowNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_prs_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_prs_rowMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_prs_planeNone(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_prs_planeNone(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_prs_planeMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_prs_planeMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_prs_allMix(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_prs_allMix(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_prs_unfilledRow(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_prs_unfilledRow(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_prs_unfilledPlane(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_prs_unfilledPlane(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_prs_missingRows(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_prs_missingRows(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.d3_prs_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.d3_prs_rowVarNull(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.var1(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:193: verify: The prover cannot establish an assertion (NullElement) in method var1
+    static void var1(@Nullable String n, String[] r, @Nullable String[] nr) { String /*@ nullable */ [] a = {"a", n}; }
+                                                                                                                  ^
+Completed proof of TestJava.var1(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.var1null(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.var1null(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.var2(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:195: verify: The prover cannot establish an assertion (NullElement) in method var2
+    static void var2(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String /*@ nullable */ [][] a = {{n}, null}; }
+                                                                                                                                    ^
+Completed proof of TestJava.var2(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.new1(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:198: verify: The prover cannot establish an assertion (NullElement) in method new1
+    static void new1(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] a = new String[]{"a", n}; }
+                                                                                                                             ^
+Completed proof of TestJava.new1(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.new1n(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.new1n(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.new1c(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:200: verify: The prover cannot establish an assertion (NullElement) in method new1c
+    static void new1c(@Nullable String n, String[] r, @Nullable String[] nr) { String[] a = new @Nullable String[]{"a", n}; }
+                                                                                            ^
+Completed proof of TestJava.new1c(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.new2(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:201: verify: The prover cannot establish an assertion (NullElement) in method new2
+    static void new2(@Nullable String n, String[] r, @Nullable String[] nr) { String[][] a = new String[][]{{"a", n}, null}; }
+                                                                                                                      ^
+test/gitbug1379_dims/TestJava.java:201: verify: The prover cannot establish an assertion (NullElement) in method new2
+    static void new2(@Nullable String n, String[] r, @Nullable String[] nr) { String[][] a = new String[][]{{"a", n}, null}; }
+                                                                                                                  ^
+Completed proof of TestJava.new2(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.new2s(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:202: verify: The prover cannot establish an assertion (NullElement) in method new2s
+    static void new2s(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[][] a = new @Nullable String[][]{{"a", n}, null}; }
+                                                                                                                                                 ^
+Completed proof of TestJava.new2s(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.new2r(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:203: verify: The prover cannot establish an assertion (NullElement) in method new2r
+    static void new2r(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] a = new String[] @Nullable []{{"a", n}, null}; }
+                                                                                                                                               ^
+Completed proof of TestJava.new2r(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.new2c(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:204: verify: The prover cannot establish an assertion (NullElement) in method new2c
+    static void new2c(@Nullable String n, String[] r, @Nullable String[] nr) { String[][] a = new String[] @Nullable []{{"a"}, null}; }
+                                                                                              ^
+Completed proof of TestJava.new2c(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.new3(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:205: verify: The prover cannot establish an assertion (NullElement) in method new3
+    static void new3(@Nullable String n, String[] r, @Nullable String[] nr) { String[][][] a = new String[][][]{{{"a", n}, null}, null}; }
+                                                                                                                                  ^
+test/gitbug1379_dims/TestJava.java:205: verify: The prover cannot establish an assertion (NullElement) in method new3
+    static void new3(@Nullable String n, String[] r, @Nullable String[] nr) { String[][][] a = new String[][][]{{{"a", n}, null}, null}; }
+                                                                                                                       ^
+test/gitbug1379_dims/TestJava.java:205: verify: The prover cannot establish an assertion (NullElement) in method new3
+    static void new3(@Nullable String n, String[] r, @Nullable String[] nr) { String[][][] a = new String[][][]{{{"a", n}, null}, null}; }
+                                                                                                                           ^
+Completed proof of TestJava.new3(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.int1(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.int1(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.int2(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:209: verify: The prover cannot establish an assertion (NullElement) in method int2
+    static void int2(@Nullable String n, String[] r, @Nullable String[] nr) { int[][] a = {{1}, null}; }
+                                                                                                ^
+Completed proof of TestJava.int2(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.int2n(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.int2n(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.int2d(@Nullable String,String[],@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.int2d(@Nullable String,String[],@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.int3(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:212: verify: The prover cannot establish an assertion (NullElement) in method int3
+    static void int3(@Nullable String n, String[] r, @Nullable String[] nr) { int[][][] a = {{{1}, null}, null}; }
+                                                                                                          ^
+test/gitbug1379_dims/TestJava.java:212: verify: The prover cannot establish an assertion (NullElement) in method int3
+    static void int3(@Nullable String n, String[] r, @Nullable String[] nr) { int[][][] a = {{{1}, null}, null}; }
+                                                                                                   ^
+Completed proof of TestJava.int3(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.int3m(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:213: verify: The prover cannot establish an assertion (NullElement) in method int3m
+    static void int3m(@Nullable String n, String[] r, @Nullable String[] nr) { int[][][] a = {{{1}}, new int[2][]}; }
+                                                                                                     ^
+Completed proof of TestJava.int3m(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.int3n(@Nullable String,String[],@Nullable String[]) with prover !!!!
+test/gitbug1379_dims/TestJava.java:214: verify: The prover cannot establish an assertion (NullElement) in method int3n
+    static void int3n(@Nullable String n, String[] r, @Nullable String[] nr) { int[] /*@ nullable */ [][] a = {{{1}, null}, null}; }
+                                                                                                                     ^
+Completed proof of TestJava.int3n(@Nullable String,String[],@Nullable String[]) with prover !!!! - with warnings
+Skipping proof of TestJava.main(String...) (excluded by skipesc)
+Completed proving methods in TestJava
+87 verification failures
