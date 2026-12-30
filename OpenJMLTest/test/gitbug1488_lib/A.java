@@ -1,7 +1,7 @@
 import java.security.spec.X509EncodedKeySpec;
 
-// Model fields declared only in library specs: there is no code for them. That is reported for JML written here,
-// but not for the clauses of the library specs themselves (e.g. those of the constructor and getEncoded)
+// Model fields declared only in library specs: there is no code for them. That is reported for JML written here and
+// for the clauses of the library specs themselves (e.g. those of the constructor and getEncoded)
 public class A {
     public X509EncodedKeySpec key = new X509EncodedKeySpec(new byte[]{1,2});
     //@ public invariant key._bytes.length == 3;
@@ -24,6 +24,7 @@ public class A {
         for (int i = 0; i < 1; i++) {}
         Integer five = 5;
         //@ check five.theInteger == 9;
+        //@ check java.security.MessageDigest.SHA256_SIZE == 10; // false: the value of a constant is known
         try {
             ghost(five);
         } catch (Error e) {

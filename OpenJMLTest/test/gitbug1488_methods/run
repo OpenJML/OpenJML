@@ -7,7 +7,7 @@ LOCAL=$(dirname "$BASH_SOURCE[0]" )
 ## Model methods of classes compiled separately from the class that uses them (#1488; the fields are in gitbug1488)
 compile() { local d=out/$1; shift; mkdir -p $d; openjml -d $d "$@"; echo "$d exit $?"; }
 ## (without the stack traces, which contain line numbers of the runtime library)
-runs() { openjml-java -cp out/$1:out/$2 B > out/log 2>&1; local e=$?; grep -vE '^\s+(at |\.\.\. )' out/log; echo "run exit $e"; }
+runs() { openjml-java $3 -cp out/$1:out/$2 B > out/log 2>&1; local e=$?; grep -vE '^\s+(at |\.\.\. )' out/log; echo "run exit $e"; }
 
 rm -rf out actual; mkdir out
 (
@@ -21,6 +21,8 @@ echo "## With RAC"
 runs B both
 echo "## Without RAC"
 runs B plain
+echo "## Without RAC, failures reported by exceptions: only the set statement throws one"
+runs B plain -Dorg.jmlspecs.openjml.rac=exception
 echo "## Without RAC, B with skip"
 runs Bskip plain
 echo "## A with RAC, D without: abs is abstract"

@@ -23,13 +23,22 @@ use/U.java:18: verify: JML assertion is false
 END
 run exit 0
 ## Without RAC
-Skipping a specification clause because it contains an uncompiled model field: 'int C.mi (use/U.java:15:)
-Skipping a specification clause because it contains an uncompiled model field: 'int I.mi (use/U.java:16:)
-Skipping a specification clause because it contains an uncompiled model field: 'int I.mi (use/U.java:8:)
+use/U.java:15: verify: JML model field or method has no implementation; the clause is skipped: C.mi (not compiled with RAC)
+        //@ check c.mi == 11;
+            ^
+    (see the option --rac-missing-model-rep)
+use/U.java:16: verify: JML model field or method has no implementation; the specification case is skipped: I.mi (not compiled with RAC)
+        viaInterface(c);
+                    ^
+use/U.java:8: verify: Associated declaration: use/U.java:16:
+    //@ requires i.mi == 10;
+                      ^
 use/U.java:17: verify: JML assertion is false
         //@ check q.pf == 12;
             ^
-Skipping a specification clause because it contains an uncompiled model field: 'int P.pf (use/U.java:18:)
+use/U.java:18: verify: JML model field or method has no implementation; the clause is skipped: P.pf (not compiled with RAC)
+        //@ check p.pf == 13;
+            ^
 END
 run exit 0
 ## I with RAC, C and P without
@@ -37,18 +46,17 @@ use/U.java:15: verify: JML model field or method has no implementation; the clau
         //@ check c.mi == 11;
             ^
     (see the option --rac-missing-model-rep)
-use/U.java:16: verify: JML model field or method has no implementation; the clause is skipped: I.mi
+use/U.java:16: verify: JML model field or method has no implementation; the specification case is skipped: I.mi
         viaInterface(c);
                     ^
 use/U.java:8: verify: Associated declaration: use/U.java:16:
     //@ requires i.mi == 10;
                       ^
-use/U.java:8: verify: JML model field or method has no implementation; the clause is skipped: I.mi
-    //@ requires i.mi == 10;
-                      ^
 use/U.java:17: verify: JML assertion is false
         //@ check q.pf == 12;
             ^
-Skipping a specification clause because it contains an uncompiled model field: 'int P.pf (use/U.java:18:)
+use/U.java:18: verify: JML model field or method has no implementation; the clause is skipped: P.pf (not compiled with RAC)
+        //@ check p.pf == 13;
+            ^
 END
 run exit 0

@@ -38,7 +38,7 @@ echo "## Both with RAC, separately"
 runs B withrac rac
 echo "## Compiled with an A without RAC, run with one with RAC"
 runs B withplain rac
-echo "## Both with RAC, A with skip: norep is not reported"
+echo "## Both with RAC, A with skip: the option for B counts"
 runs B withrac racskip
 echo "## A without RAC"
 runs B withplain plain
@@ -46,7 +46,7 @@ echo "## A without RAC, B with skip: nothing is reported"
 runs B skip plain
 echo "## A without RAC, B with zero: as with fail"
 runs B zero plain
-echo "## B with skip, but A with RAC: the option for A counts"
+echo "## B with skip, A with RAC: norep is not reported"
 runs B skip rac
 
 echo "## set statement: A with RAC"

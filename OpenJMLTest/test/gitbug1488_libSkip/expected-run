@@ -1,9 +1,11 @@
 OUT:
 m 2
-test/gitbug1488_lib/A.java:36: verify: JML expression is undefined because its evaluation threw an exception
+test/gitbug1488_lib/A.java:27: verify: JML assertion is false
+        //@ check java.security.MessageDigest.SHA256_SIZE == 10; // false: the value of a constant is known
+            ^
+test/gitbug1488_lib/A.java:37: verify: JML model field or method has no implementation: java.lang.Integer.theInteger (not compiled with RAC)
         //@ ghost int z = five.theInteger;
                       ^
-    java.lang.NoSuchMethodError: 'int java.lang.Integer.`model$theInteger()'
 Caught class org.jmlspecs.runtime.JmlAssertionError
 
 ERR:

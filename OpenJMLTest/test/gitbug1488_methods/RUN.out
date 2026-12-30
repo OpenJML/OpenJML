@@ -15,28 +15,47 @@ use/B.java:7: verify: JML assertion is false
 END
 run exit 0
 ## Without RAC
-Skipping a specification clause because it contains an uncompiled model method: 'int A.mm
-Skipping a specification clause because it contains an uncompiled model method: 'int A.nobody
-Skipping a specification clause because it contains an uncompiled model method: 'int A.abs
-use/B.java:8: verify: JML expression is undefined because its evaluation threw an exception
+use/B.java:5: verify: JML model field or method has no implementation; the clause is skipped: A.mm (not compiled with RAC)
+        //@ check x.mm() == 10;
+            ^
+    (see the option --rac-missing-model-rep)
+use/B.java:6: verify: JML model field or method has no implementation; the clause is skipped: A.nobody (not compiled with RAC)
+        //@ check x.nobody() == 11;
+            ^
+use/B.java:7: verify: JML model field or method has no implementation; the clause is skipped: A.abs (not compiled with RAC)
+        //@ check x.abs() == 12;
+            ^
+use/B.java:8: verify: JML model field or method has no implementation: A.mm (not compiled with RAC)
         //@ set g = x.mm();
             ^
-    java.lang.NoSuchMethodError: 'int A.mm()'
-Exception in thread "main" org.jmlspecs.runtime.JmlAssertionError: use/B.java:8: verify: JML expression is undefined because its evaluation threw an exception
+Exception in thread "main" org.jmlspecs.runtime.JmlAssertionError: use/B.java:8: verify: JML model field or method has no implementation: A.mm (not compiled with RAC)
         //@ set g = x.mm();
             ^
-    java.lang.NoSuchMethodError: 'int A.mm()'
+Caused by: java.lang.NoSuchMethodError: 'int A.mm()'
+run exit 1
+## Without RAC, failures reported by exceptions: only the set statement throws one
+use/B.java:5: verify: JML model field or method has no implementation; the clause is skipped: A.mm (not compiled with RAC)
+        //@ check x.mm() == 10;
+            ^
+    (see the option --rac-missing-model-rep)
+use/B.java:6: verify: JML model field or method has no implementation; the clause is skipped: A.nobody (not compiled with RAC)
+        //@ check x.nobody() == 11;
+            ^
+use/B.java:7: verify: JML model field or method has no implementation; the clause is skipped: A.abs (not compiled with RAC)
+        //@ check x.abs() == 12;
+            ^
+Exception in thread "main" org.jmlspecs.runtime.JmlAssertionError: use/B.java:8: verify: JML model field or method has no implementation: A.mm (not compiled with RAC)
+        //@ set g = x.mm();
+            ^
 Caused by: java.lang.NoSuchMethodError: 'int A.mm()'
 run exit 1
 ## Without RAC, B with skip
-use/B.java:8: verify: JML expression is undefined because its evaluation threw an exception
+use/B.java:8: verify: JML model field or method has no implementation: A.mm (not compiled with RAC)
         //@ set g = x.mm();
             ^
-    java.lang.NoSuchMethodError: 'int A.mm()'
-Exception in thread "main" org.jmlspecs.runtime.JmlAssertionError: use/B.java:8: verify: JML expression is undefined because its evaluation threw an exception
+Exception in thread "main" org.jmlspecs.runtime.JmlAssertionError: use/B.java:8: verify: JML model field or method has no implementation: A.mm (not compiled with RAC)
         //@ set g = x.mm();
             ^
-    java.lang.NoSuchMethodError: 'int A.mm()'
 Caused by: java.lang.NoSuchMethodError: 'int A.mm()'
 run exit 1
 ## A with RAC, D without: abs is abstract
@@ -47,6 +66,8 @@ use/B.java:6: verify: JML model field or method has no implementation; the claus
         //@ check x.nobody() == 11;
             ^
     (see the option --rac-missing-model-rep)
-Skipping a specification clause because it contains an uncompiled model method: 'abstract int abs
+use/B.java:7: verify: JML model field or method has no implementation; the clause is skipped: A.abs (not compiled with RAC)
+        //@ check x.abs() == 12;
+            ^
 END
 run exit 0

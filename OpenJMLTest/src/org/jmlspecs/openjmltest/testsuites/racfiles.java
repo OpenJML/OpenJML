@@ -1152,7 +1152,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1098_dispatch", "test/gitbug1098_dispatchFail", "A"); // the default
     }
 
-    // Model fields declared only in library specs: reported for the user's clauses, not for those of the library specs
+    @Test
+    public void gitbug1488_case() {
+        helpRac("test/gitbug1488_case", "test/gitbug1488_case", "A");
+    }
+
+    // Model fields declared only in library specs: reported for the user's clauses and for those of the library specs
     @Test
     public void gitbug1488_lib() {
         helpRac("test/gitbug1488_lib", "test/gitbug1488_lib", "A");
