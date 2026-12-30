@@ -7065,7 +7065,6 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             else  c = s.enclClass();
             if (c != null) addTodo(c); // FIXME - why this?
         }
-        if (tree.sym != null && tree.sym.toString().contains("bbbb")) Utils.debugOut().println("CHECKVIZ " + tree + " " + tree.sym + " " + jmlenv.jmlVisibility);
         if (tree.sym != null) checkVisibility(tree, jmlenv.jmlVisibility, tree.sym, tree.selected);
 
         // For selections that are fields with an enclosing class, we check whether it is readable
