@@ -1,0 +1,189 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Color
+Starting proof of TestJava.Color.Color() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Color.Color() with prover !!!! - no warnings
+Completed proving methods in TestJava.Color
+Proving methods in TestJava.P
+Completed proving methods in TestJava.P
+Proving methods in TestJava.D
+Completed proving methods in TestJava.D
+Proving methods in TestJava.S
+Completed proving methods in TestJava.S
+Proving methods in TestJava.E
+Completed proving methods in TestJava.E
+Proving methods in TestJava.N
+Completed proving methods in TestJava.N
+Proving methods in TestJava.G
+Completed proving methods in TestJava.G
+Proving methods in TestJava.Names
+Completed proving methods in TestJava.Names
+Proving methods in TestJava.Empty
+Completed proving methods in TestJava.Empty
+Proving methods in TestJava.Def
+Starting proof of TestJava.Def.Def(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Def.Def(int) with prover !!!! - no warnings
+Starting proof of TestJava.Def.isEqualTo(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.Def.isEqualTo(@Nullable Object) with prover !!!! - no warnings
+Starting proof of TestJava.Def.equals(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Def.equals(@Nullable Object) with prover !!!! - no warnings
+Skipping proof of TestJava.Def.hashCode() (excluded by skipesc)
+Completed proving methods in TestJava.Def
+Proving methods in TestJava.RDef
+Completed proving methods in TestJava.RDef
+Proving methods in TestJava.Undef
+Starting proof of TestJava.Undef.Undef() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Undef.Undef() with prover !!!! - no warnings
+Starting proof of TestJava.Undef.equals(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Undef.equals(@Nullable Object) with prover !!!! - no warnings
+Skipping proof of TestJava.Undef.hashCode() (excluded by skipesc)
+Completed proving methods in TestJava.Undef
+Proving methods in TestJava.RUndef
+Completed proving methods in TestJava.RUndef
+Proving methods in TestJava.NoEquals
+Starting proof of TestJava.NoEquals.NoEquals(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.NoEquals.NoEquals(int) with prover !!!! - no warnings
+Starting proof of TestJava.NoEquals.isEqualTo(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.NoEquals.isEqualTo(@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in TestJava.NoEquals
+Proving methods in TestJava.RNoEquals
+Completed proving methods in TestJava.RNoEquals
+Proving methods in TestJava.Own
+Starting proof of TestJava.Own.equals(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Own.equals(@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in TestJava.Own
+Proving methods in TestJava.ROwn
+Completed proving methods in TestJava.ROwn
+Proving methods in TestJava.OwnModel
+Starting proof of TestJava.OwnModel.isEqualTo(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.OwnModel.isEqualTo(@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in TestJava.OwnModel
+Proving methods in TestJava.Node
+Completed proving methods in TestJava.Node
+Starting proof of TestJava.primitives() with prover !!!!
+test/gitbug1253/TestJava.java:89: verify: The prover cannot establish an assertion (Assert) in method primitives
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.primitives() with prover !!!! - with warnings
+Starting proof of TestJava.primitivesModel(TestJava.P,TestJava.P) with prover !!!!
+test/gitbug1253/TestJava.java:100: verify: The prover cannot establish an assertion (Assert) in method primitivesModel
+        //@ check false; // ERROR
+            ^
+test/gitbug1253/TestJava.java:99: verify: The prover cannot establish an assertion (Assert) in method primitivesModel
+        //@ check b; // ERROR
+            ^
+Completed proof of TestJava.primitivesModel(TestJava.P,TestJava.P) with prover !!!! - with warnings
+Starting proof of TestJava.floating(double,float) with prover !!!!
+test/gitbug1253/TestJava.java:113: verify: The prover cannot establish an assertion (Assert) in method floating
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.floating(double,float) with prover !!!! - with warnings
+Starting proof of TestJava.floatingValue(double) with prover !!!!
+test/gitbug1253/TestJava.java:124: verify: The prover cannot establish an assertion (Assert) in method floatingValue
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.floatingValue(double) with prover !!!! - with warnings
+Starting proof of TestJava.references(String) with prover !!!!
+test/gitbug1253/TestJava.java:136: verify: The prover cannot establish an assertion (Assert) in method references
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.references(String) with prover !!!! - with warnings
+Starting proof of TestJava.identity(int[]) with prover !!!!
+test/gitbug1253/TestJava.java:147: verify: The prover cannot establish an assertion (Assert) in method identity
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.identity(int[]) with prover !!!! - with warnings
+Starting proof of TestJava.nested(String) with prover !!!!
+test/gitbug1253/TestJava.java:157: verify: The prover cannot establish an assertion (Assert) in method nested
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.nested(String) with prover !!!! - with warnings
+Starting proof of TestJava.names(TestJava.Names,TestJava.Names) with prover !!!!
+test/gitbug1253/TestJava.java:165: verify: The prover cannot establish an assertion (Assert) in method names
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.names(TestJava.Names,TestJava.Names) with prover !!!! - with warnings
+Starting proof of TestJava.empty(TestJava.Empty,TestJava.Empty) with prover !!!!
+test/gitbug1253/TestJava.java:171: verify: The prover cannot establish an assertion (Assert) in method empty
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.empty(TestJava.Empty,TestJava.Empty) with prover !!!! - with warnings
+Starting proof of TestJava.mutableReceiver(TestJava.RDef,TestJava.RDef) with prover !!!!
+test/gitbug1253/TestJava.java:181: verify: The prover cannot establish an assertion (Assert) in method mutableReceiver
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.mutableReceiver(TestJava.RDef,TestJava.RDef) with prover !!!! - with warnings
+Starting proof of TestJava.mutableArgument(TestJava.RDef,TestJava.RDef) with prover !!!!
+test/gitbug1253/TestJava.java:191: verify: The prover cannot establish an assertion (Assert) in method mutableArgument
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.mutableArgument(TestJava.RDef,TestJava.RDef) with prover !!!! - with warnings
+Starting proof of TestJava.mutableModel(TestJava.RDef,TestJava.RDef) with prover !!!!
+test/gitbug1253/TestJava.java:196: verify: The prover cannot establish an assertion (Assert) in method mutableModel
+        //@ check r.d.k == s.d.k ==> r.isEqualTo(s); // ERROR
+            ^
+Completed proof of TestJava.mutableModel(TestJava.RDef,TestJava.RDef) with prover !!!! - with warnings
+Starting proof of TestJava.undefined(TestJava.RUndef,TestJava.RUndef) with prover !!!!
+test/gitbug1253/TestJava.java:204: verify: The prover cannot establish an assertion (Assert) in method undefined
+        //@ check b == c; // ERROR
+            ^
+Completed proof of TestJava.undefined(TestJava.RUndef,TestJava.RUndef) with prover !!!! - with warnings
+Starting proof of TestJava.undefinedSame(TestJava.Undef) with prover !!!!
+test/gitbug1253/TestJava.java:213: verify: The prover cannot establish an assertion (Assert) in method undefinedSame
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.undefinedSame(TestJava.Undef) with prover !!!! - with warnings
+Starting proof of TestJava.<T>generic(T,T) with prover !!!!
+test/gitbug1253/TestJava.java:222: verify: The prover cannot establish an assertion (Assert) in method <T>generic
+        //@ check b; // ERROR
+            ^
+test/gitbug1253/TestJava.java:223: verify: The prover cannot establish an assertion (Assert) in method <T>generic
+        //@ check !b; // ERROR
+            ^
+Completed proof of TestJava.<T>generic(T,T) with prover !!!! - with warnings
+Starting proof of TestJava.noEquals() with prover !!!!
+test/gitbug1253/TestJava.java:228: verify: The prover cannot establish an assertion (Assert) in method noEquals
+        //@ check b; // ERROR: false at run time
+            ^
+Completed proof of TestJava.noEquals() with prover !!!! - with warnings
+Starting proof of TestJava.ownEquals(TestJava.Own,TestJava.Own) with prover !!!!
+test/gitbug1253/TestJava.java:234: verify: The prover cannot establish an assertion (Assert) in method ownEquals
+        //@ check b; // ERROR: false at run time
+            ^
+Completed proof of TestJava.ownEquals(TestJava.Own,TestJava.Own) with prover !!!! - with warnings
+Starting proof of TestJava.ownModel() with prover !!!!
+test/gitbug1253/TestJava.java:242: verify: The prover cannot establish an assertion (Assert) in method ownModel
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.ownModel() with prover !!!! - with warnings
+Starting proof of TestJava.recursive(TestJava.Node) with prover !!!!
+test/gitbug1253/TestJava.java:250: verify: The prover cannot establish an assertion (Assert) in method recursive
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.recursive(TestJava.Node) with prover !!!! - with warnings
+Starting proof of TestJava.frame(TestJava.P,TestJava.P) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.frame(TestJava.P,TestJava.P) with prover !!!! - no warnings
+Completed proving methods in TestJava
+21 verification failures

@@ -1057,6 +1057,11 @@ public class JmlSpecs {
     // TODO - document
     public MethodSpecs defaultSpecs(/*@ nullable */ JmlMethodDecl decl, MethodSymbol sym, int pos) {
         // decl can be null in the case of Enum.values(), and others
+        MethodSpecs recordSpecs = RecordSpecs.instance(context).equalitySpecs(sym); // (#1253)
+        if (recordSpecs != null) {
+            putSpecs(sym, recordSpecs);
+            return recordSpecs;
+        }
         JmlTree.Maker M = JmlTree.Maker.fixedPosInstance(context);
         Symtab syms = Symtab.instance(context);
         JmlTreeUtils treeutils = JmlTreeUtils.instance(context);
@@ -1142,7 +1147,8 @@ public class JmlSpecs {
                     // of the parameter. This appears to work OK for JmlAssertionAdder
                     var rhs = M.at(pos).Ident(param);
                     var fi = treeutils.makeIdent(pos, field);
-                    var eq = treeutils.makeEqObject(pos, fi, rhs);
+                    // For float and double the identity, not ==, which is false for NaN (#1253)
+                    var eq = field.type.isPrimitive() ? treeutils.makeEquality(pos, fi, rhs) : treeutils.makeEqObject(pos, fi, rhs);
                     JmlMethodClause ens = M.at(pos).JmlMethodClauseExpr(ensuresID, ensuresClauseKind, eq);
                     clauses.add(ens);
                 }
@@ -1155,6 +1161,7 @@ public class JmlSpecs {
             } else if (sym.name.toString().equals("toString")) {
             } else if (sym.name.toString().equals("hashCode")) {
             } else if (sym.name.toString().equals("equals")) {
+                // For ESC, see RecordSpecs
             } else if (sym.params.length() == 0) {
                 Symbol field = sym.owner.members().findFirst(sym.name, s->!(s instanceof MethodSymbol));
                 if (field != null) {
@@ -1172,7 +1179,7 @@ public class JmlSpecs {
                         var idd = M.at(pos).Ident(nm);
                         idd.sym = field;
                         idd.type = field.type;
-                        var eq = treeutils.makeEqObject(pos, res, idd);
+                        var eq = field.type.isPrimitive() ? treeutils.makeEquality(pos, res, idd) : treeutils.makeEqObject(pos, res, idd); // As above
                         JmlMethodClause reads = M.at(pos).JmlMethodClauseStoreRef(readsID, accessibleClauseKind, 
                                 com.sun.tools.javac.util.List.<JCExpression>of(idd));
                         clauses.add(reads);

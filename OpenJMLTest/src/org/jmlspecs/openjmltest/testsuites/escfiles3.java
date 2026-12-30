@@ -1441,4 +1441,10 @@ public class escfiles3 extends EscBaseFiles {
         // As gitbug1377, with the bit-vector encoding, in which the constant and the boxed value must have the same width
         helpEscSimple("--esc-bv=true");
     }
+
+    // The implicit equals of a record, and isEqualTo if its components are immutable, compare the components (#1253)
+    @Test
+    public void gitbug1253() {
+        helpEscSimple();
+    }
 }
