@@ -1,0 +1,99 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Sub
+Starting proof of TestJava.Sub.Sub(T) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Sub.Sub(T) with prover !!!! - no warnings
+Starting proof of TestJava.Sub.Sub(int,T) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Sub.Sub(int,T) with prover !!!! - no warnings
+Starting proof of TestJava.Sub.Sub(T,T[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Sub.Sub(T,T[]) with prover !!!! - no warnings
+Starting proof of TestJava.Sub.Sub(T,T,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Sub.Sub(T,T,int) with prover !!!! - no warnings
+Completed proving methods in TestJava.Sub
+Proving methods in TestJava.Sub2
+Starting proof of TestJava.Sub2.Sub2(T,T) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Sub2.Sub2(T,T) with prover !!!! - no warnings
+Completed proving methods in TestJava.Sub2
+Starting proof of TestJava.create(T) with prover !!!!
+test/gitbug1456/TestJava.java:25: verify: The prover cannot establish an assertion (Assert) in method create
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.create(T) with prover !!!! - with warnings
+Starting proof of TestJava.viaThis(T) with prover !!!!
+test/gitbug1456/TestJava.java:31: verify: The prover cannot establish an assertion (Assert) in method viaThis
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.viaThis(T) with prover !!!! - with warnings
+Starting proof of TestJava.twoLevels(T,T) with prover !!!!
+test/gitbug1456/TestJava.java:40: verify: The prover cannot establish an assertion (Assert) in method twoLevels
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.twoLevels(T,T) with prover !!!! - with warnings
+Starting proof of TestJava.topLevel(T) with prover !!!!
+test/gitbug1456/TestJava.java:46: verify: The prover cannot establish an assertion (Assert) in method topLevel
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.topLevel(T) with prover !!!! - with warnings
+Starting proof of TestJava.asInner(T) with prover !!!!
+test/gitbug1456/TestJava.java:52: verify: The prover cannot establish an assertion (Assert) in method asInner
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.asInner(T) with prover !!!! - with warnings
+Starting proof of TestJava.sameOuter(T,T) with prover !!!!
+test/gitbug1456/TestJava.java:61: verify: The prover cannot establish an assertion (Assert) in method sameOuter
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.sameOuter(T,T) with prover !!!! - with warnings
+Starting proof of TestJava.notFormal(T,T[]) with prover !!!!
+test/gitbug1456/TestJava.java:67: verify: The prover cannot establish an assertion (Assert) in method notFormal
+        //@ check s.v == 1; // ERROR
+            ^
+Completed proof of TestJava.notFormal(T,T[]) with prover !!!! - with warnings
+Starting proof of TestJava.assigned(T,T) with prover !!!!
+test/gitbug1456/TestJava.java:73: verify: The prover cannot establish an assertion (Assert) in method assigned
+        //@ check s.v == 1; // ERROR
+            ^
+Completed proof of TestJava.assigned(T,T) with prover !!!! - with warnings
+Completed proving methods in TestJava
+Proving methods in T
+Starting proof of T.T() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of T.T() with prover !!!! - no warnings
+Proving methods in T.Inner
+Starting proof of T.Inner.Inner() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of T.Inner.Inner() with prover !!!! - no warnings
+Starting proof of T.Inner.set() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of T.Inner.set() with prover !!!! - no warnings
+Completed proving methods in T.Inner
+Proving methods in T.InnerSub
+Starting proof of T.InnerSub.InnerSub(T) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of T.InnerSub.InnerSub(T) with prover !!!! - no warnings
+Completed proving methods in T.InnerSub
+Completed proving methods in T
+Proving methods in Top
+Starting proof of Top.Top(T) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Top.Top(T) with prover !!!! - no warnings
+Completed proving methods in Top
+8 verification failures

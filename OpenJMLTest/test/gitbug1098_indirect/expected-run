@@ -1,0 +1,64 @@
+OUT:
+test/gitbug1098_indirect/A.java:16: verify: JML postcondition is false
+    public void modelMethod() { }
+                ^
+test/gitbug1098_indirect/A.java:15: verify: Associated declaration: test/gitbug1098_indirect/A.java:16:
+    //@ ensures n == 3; // false
+        ^
+test/gitbug1098_indirect/A.java:49: verify: JML postcondition is false
+        a.modelMethod();
+                     ^
+test/gitbug1098_indirect/A.java:15: verify: Associated declaration: test/gitbug1098_indirect/A.java:49:
+    //@ ensures n == 3; // false
+        ^
+test/gitbug1098_indirect/A.java:23: verify: JML postcondition is false
+    public void represents_() { }
+                ^
+test/gitbug1098_indirect/A.java:22: verify: Associated declaration: test/gitbug1098_indirect/A.java:23:
+    //@ ensures n == 4; // false
+        ^
+test/gitbug1098_indirect/A.java:50: verify: JML postcondition is false
+        a.represents_();
+                     ^
+test/gitbug1098_indirect/A.java:22: verify: Associated declaration: test/gitbug1098_indirect/A.java:50:
+    //@ ensures n == 4; // false
+        ^
+test/gitbug1098_indirect/A.java:33: verify: JML postcondition is false
+    public void static_() { }
+                ^
+test/gitbug1098_indirect/A.java:32: verify: Associated declaration: test/gitbug1098_indirect/A.java:33:
+    //@ ensures n == 6; // false
+        ^
+test/gitbug1098_indirect/A.java:52: verify: JML postcondition is false
+        a.static_();
+                 ^
+test/gitbug1098_indirect/A.java:32: verify: Associated declaration: test/gitbug1098_indirect/A.java:52:
+    //@ ensures n == 6; // false
+        ^
+test/gitbug1098_indirect/A.java:37: verify: JML postcondition is false
+    public static void staticMethod(int k) { }
+                       ^
+test/gitbug1098_indirect/A.java:36: verify: Associated declaration: test/gitbug1098_indirect/A.java:37:
+    //@ ensures k > 0; // false
+        ^
+test/gitbug1098_indirect/A.java:53: verify: JML postcondition is false
+        staticMethod(0);
+                    ^
+test/gitbug1098_indirect/A.java:36: verify: Associated declaration: test/gitbug1098_indirect/A.java:53:
+    //@ ensures k > 0; // false
+        ^
+test/gitbug1098_indirect/A.java:44: verify: JML postcondition is false
+    public static void staticRepresented() { }
+                       ^
+test/gitbug1098_indirect/A.java:43: verify: Associated declaration: test/gitbug1098_indirect/A.java:44:
+    //@ ensures srep == 8; // false
+        ^
+test/gitbug1098_indirect/A.java:54: verify: JML postcondition is false
+        staticRepresented();
+                         ^
+test/gitbug1098_indirect/A.java:43: verify: Associated declaration: test/gitbug1098_indirect/A.java:54:
+    //@ ensures srep == 8; // false
+        ^
+END
+
+ERR:

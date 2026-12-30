@@ -1,0 +1,36 @@
+OUT:
+test/gitbug1098_dispatch/A.java:21: verify: JML assertion is false
+        //@ check i.size == 4; // false for Good, skipped for Bad
+            ^
+test/gitbug1098_dispatch/A.java:12: verify: JML postcondition is false
+    public int size() { return n + 1; } // false postcondition
+               ^
+test/gitbug1098_dispatch/A.java:5: verify: Associated declaration: test/gitbug1098_dispatch/A.java:12:
+    //@ ensures \result == size;
+        ^
+test/gitbug1098_dispatch/A.java:22: verify: JML postcondition is false
+        System.out.println(i.size());
+                                 ^
+test/gitbug1098_dispatch/A.java:5: verify: Associated declaration: test/gitbug1098_dispatch/A.java:22:
+    //@ ensures \result == size;
+        ^
+4
+test/gitbug1098_dispatch/A.java:21: verify: JML assertion is false
+        //@ check i.size == 4; // false for Good, skipped for Bad
+            ^
+test/gitbug1098_dispatch/A.java:16: verify: JML postcondition is false
+    public int size() { return 5; }
+               ^
+test/gitbug1098_dispatch/A.java:5: verify: Associated declaration: test/gitbug1098_dispatch/A.java:16:
+    //@ ensures \result == size;
+        ^
+test/gitbug1098_dispatch/A.java:22: verify: JML postcondition is false
+        System.out.println(i.size());
+                                 ^
+test/gitbug1098_dispatch/A.java:5: verify: Associated declaration: test/gitbug1098_dispatch/A.java:22:
+    //@ ensures \result == size;
+        ^
+5
+END
+
+ERR:

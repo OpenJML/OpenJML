@@ -1,8 +1,1 @@
-$ROOT/Specs/specs/java/security/spec/X509EncodedKeySpec.jml:9: warning: JML ignoring statement because model field does not have a representation: java.security.spec.EncodedKeySpec._bytes
-    //@   ensures _bytes.length == bytes.length;
-                  ^
-$ROOT/Specs/specs/java/security/spec/X509EncodedKeySpec.jml:10: warning: JML ignoring statement because model field does not have a representation: java.security.spec.EncodedKeySpec._bytes
-    //@   ensures java.util.Arrays.equalArrays(_bytes,bytes);
-                                               ^
-2 warnings
 Note: Not implemented for runtime assertion checking: 1 construct in library specifications (--show-not-implemented lists it)

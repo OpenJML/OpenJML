@@ -186,6 +186,7 @@ import com.sun.tools.javac.util.Log.WriterKind;
 // multiple output nodes - e.g. statements are transformed into a series of
 // statements.
 
+@SuppressWarnings("try") // the TextScope of inTextOf is not referenced in the try statement it governs
 public class JmlAssertionAdder extends JmlTreeScanner {
 
     /** This value is set by the environment variable OJ, as in OJ="assert=n" and has the effect that a stack dump is printed
@@ -1238,6 +1239,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								callingThis = true;
 							else if (id.name.equals(names._super))
 								callingSuper = true;
+						} else if (mi.meth instanceof JCFieldAccess fa && fa.name == names._super) {
+							callingSuper = true; // outer.super(...) (#1376, #1454)
 						}
 					}
 				}
@@ -2455,9 +2458,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** RAC: ghost locals whose initializer could not be translated; JML that uses them is skipped too (#1151) */
 	protected Set<Symbol> racUninitializedGhosts = new HashSet<>();
 
-	/** RAC: ghost locals whose initializer reads a model field without a representation, mapped to that field (#1195) */
-	protected Map<Symbol,String> racNoRepGhosts = new HashMap<>();
-
 	/** RAC: true in an adder that only probes a ghost field's initializer; it reports nothing (#1203) */
 	protected boolean racProbe = false;
 
@@ -2475,28 +2475,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	/** RAC: records whether the initializer of v, if a field, translates (#1203) */
 	protected void racSetFieldInitTranslates(VarSymbol v, boolean ok) {
-		racSetFieldInitTranslates(v, ok, null);
-	}
-
-	/** RAC: as above, also recording the model field without a representation that the initializer reads (#1195) */
-	protected void racSetFieldInitTranslates(VarSymbol v, boolean ok, String missingRep) {
 		if (v.owner instanceof ClassSymbol) {
 			var fs = specs.get(v);
-			if (fs != null) {
-				fs.racInitTranslates = ok;
-				fs.racInitMissingRep = missingRep;
-			}
+			if (fs != null) fs.racInitTranslates = ok;
 		}
 	}
 
 	/** RAC: the exception for a use of ghost sym, which racUntranslatedGhost says is untranslated (#1195) */
 	protected JmlNotImplementedException racUntranslatedGhostUse(DiagnosticPosition pos, Symbol sym) {
-		String rep = racNoRepGhosts.get(sym);
-		if (rep == null && sym.owner instanceof ClassSymbol) {
-			var fs = specs.get((VarSymbol)sym);
-			if (fs != null) rep = fs.racInitMissingRep;
-		}
-		if (rep != null) return new JmlNotImplementedException.NoRep(pos, sym.name.toString(), rep);
 		return new JmlNotImplementedException(pos, "ghost variable " + sym.name + ", whose initializer is not implemented");
 	}
 
@@ -2537,15 +2523,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 
 	public void notImplemented(String location, JmlNotImplementedException source, JavaFileObject file) {
-		if (source instanceof JmlNotImplementedException.NoRep nr) {
-			// Reported like the model field itself, per --rac-missing-model-field-rep (#1195)
-			if (racProbe || !"skip".equals(JmlOption.RAC_MISSING_MODEL_FIELD_REP.value(context))) return;
-			if (!racMessages.add(source.pos.getPreferredPosition() + "norep" + nr.ghost)) return;
-			JavaFileObject prev = file == null ? null : log.useSource(file);
-			utils.warning(source.pos, "jml.no.model.method.ghost.ignore", nr.ghost, nr.modelField);
-			if (file != null) log.useSource(prev);
-			return;
-		}
 		reportNotImplemented(source.pos, location + source.getMessage(), file, false);
 	}
 
@@ -3905,7 +3882,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			ListBuffer<JCStatement> staticStats = stats;
 
 			{
-				for (Type ctype : parents) {
+				for (Type ctype : parents) try (var text = inTextOf(ctype.tsym)) {
 					if (!(ctype.tsym instanceof ClassSymbol))
 						continue;
 					if (isDataGroup(ctype))
@@ -4142,17 +4119,183 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return expr;
 	}
 
-	/** The class whose instance a simple name for field v denotes in code of class c: c if c has v (perhaps
-	 * inherited), else the innermost enclosing class that does, through inner classes only; c if there is none (#1314) */
-	protected ClassSymbol enclosingClassWithMember(ClassSymbol c, VarSymbol v) {
-		ClassSymbol k = c;
-		while (!k.isSubClass(v.owner, types)) {
-			Symbol owner = k.owner;
-			while (owner instanceof MethodSymbol) owner = owner.owner;
-			if (!k.hasOuterInstance() || !(owner instanceof ClassSymbol outer)) return c;
-			k = outer;
+	/** The class in whose text the specification being translated is written, if it is inherited or a callee's; null
+	 * for the text of the receiver's own class. A name of an enclosing class is resolved outward from this class: a subclass
+	 * of an inner class may be declared in another outer class (#1376) */
+	protected /*@ nullable */ ClassSymbol textClass = null;
+
+	protected interface TextScope extends AutoCloseable {
+		@Override void close();
+	}
+
+	/** Until the result is closed, specifications are translated as text of the given class (#1376) */
+	protected TextScope inTextOf(Symbol c) {
+		ClassSymbol saved = textClass;
+		textClass = c instanceof ClassSymbol cs ? cs : null;
+		return () -> { textClass = saved; };
+	}
+
+	/** textClass, if it is a supertype of c or of the receiver's class, else c */
+	protected ClassSymbol textClassFor(ClassSymbol c) {
+		if (textClass == null || c.isSubClass(textClass, types)) return textClass == null ? c : textClass;
+		JCExpression recv = currentEnv.currentReceiver;
+		return recv != null && recv.type != null && recv.type.tsym instanceof ClassSymbol r && r.isSubClass(textClass, types) ? textClass : c;
+	}
+
+	/** The class that directly encloses c, if c has an enclosing instance; else null */
+	protected /*@ nullable */ ClassSymbol outerInstanceClass(ClassSymbol c) {
+		Symbol owner = c.owner;
+		while (owner instanceof MethodSymbol) owner = owner.owner;
+		return c.hasOuterInstance() && owner instanceof ClassSymbol outer ? outer : null;
+	}
+
+	/** The class whose instance a simple name for a member of memberOwner denotes in code of class c: c if c has the member
+	 * (perhaps inherited), else the innermost enclosing class that does, through inner classes only; c if there is none (#1314) */
+	protected ClassSymbol enclosingClassWithMember(ClassSymbol c, Symbol memberOwner) {
+		ClassSymbol start = textClassFor(c);
+		for (ClassSymbol k = start; k != null; k = outerInstanceClass(k)) {
+			if (k.isSubClass(memberOwner, types)) return k == start ? c : k;
 		}
-		return k;
+		return c;
+	}
+
+	/** The instance of 'target', a class that encloses c or is c, for the object e seen as an instance of its class or
+	 * superclass c; null if there is none, or RAC cannot express it (#1376, #1454) */
+	protected /*@ nullable */ JCExpression enclosingInstance(int pos, JCExpression e, ClassSymbol c, ClassSymbol target) {
+		while (e != null && c != target) {
+			e = directlyEnclosingInstance(pos, e, c);
+			c = outerInstanceClass(c);
+		}
+		return e;
+	}
+
+	/** The directly enclosing instance of the object e with respect to c, which is its class or a superclass. The two
+	 * differ in general, but if the subclass calls super(...) without a qualifier, that of c is the subclass's enclosing
+	 * instance, or one farther out (JLS 8.8.7.1) (#1376). In RAC, null if Java cannot express it: it can only for 'this' (#1454) */
+	protected /*@ nullable */ JCExpression directlyEnclosingInstance(int pos, JCExpression e, ClassSymbol c) {
+		ClassSymbol outer = outerInstanceClass(c);
+		if (outer == null) return null;
+		Type et = jmltypes.skipTypeVars(e.type, false);
+		ClassSymbol sub = et.tsym instanceof ClassSymbol r && r != c && r.isSubClass(c, types) ? r : null;
+		while (sub != null && types.supertype(sub.type).tsym != c) {
+			sub = types.supertype(sub.type).tsym instanceof ClassSymbol k ? k : null;
+		}
+		if (sub != null && !mayQualifySuper(sub)) {
+			JCExpression implicit = implicitOuter(pos, e, sub, c, false);
+			if (implicit != null) return implicit;
+		}
+		if (rac) return et.tsym == c && isThisInOwnCode(e) ? makeQualifiedThis(pos, outer) : null;
+		return treeutils.makeSelect(pos, copy(e), makeEnclosingSymbol(c, e));
+	}
+
+	/** The enclosing instance that an unqualified super(...) or new in class k gives to an object of the inner class c,
+	 * for the object e of class k; for new, k itself is considered (JLS 8.8.7.1, 15.9.2). Null if there is none (#1376) */
+	protected /*@ nullable */ JCExpression implicitOuter(int pos, JCExpression e, ClassSymbol k, ClassSymbol c, boolean isNew) {
+		ClassSymbol outer = outerInstanceClass(c);
+		if (outer == null) return null;
+		boolean local = !(c.owner instanceof ClassSymbol);
+		for (ClassSymbol t = isNew ? k : outerInstanceClass(k); t != null; t = outerInstanceClass(t)) {
+			if (t == outer || (!local && t.isSubClass(outer, types))) return enclosingInstance(pos, e, k, t);
+		}
+		return null;
+	}
+
+	/** True if e is 'this', in the code of its class, or X.this */
+	protected boolean isThisInOwnCode(JCExpression e) {
+		return e instanceof JCIdent id ? id.name == names._this && classDecl != null && e.type.tsym == classDecl.sym
+				: e instanceof JCFieldAccess fa && fa.name == names._this && treeutils.isATypeTree(fa.selected);
+	}
+
+	/** ESC: for a new object e of class c, created by constructor ctor with the given (translated) arguments, assumes what is known
+	 * of the enclosing instances of its superclasses: super(...) without a qualifier gives that of c or one farther out (#1376);
+	 * for outer.super(...) it is known if outer is a formal of the constructor (#1456) */
+	protected void assumeInheritedOuters(DiagnosticPosition pos, JCExpression e, ClassSymbol c, MethodSymbol ctor, List<JCExpression> args) {
+		int p = pos.getPreferredPosition();
+		JCMethodDecl decl = constructorDecl(c, ctor);
+		Map<Name, JCExpression> actuals = actualsByName(decl, args, a -> a);
+		while (types.supertype(c.type).tsym instanceof ClassSymbol sup && sup != syms.objectType.tsym) {
+			JCMethodInvocation call = decl == null ? null : TreeInfo.firstConstructorCall(decl);
+			boolean known = call != null || !mayQualifySuper(c);
+			Name name = call == null ? null : TreeInfo.name(call.meth);
+			var knownActuals = actuals;
+			JCMethodDecl next = call != null && TreeInfo.symbol(call.meth) instanceof MethodSymbol m
+					? constructorDecl(name == names._this ? c : sup, m) : null;
+			Map<Name, JCExpression> nextActuals = actualsByName(next, call == null ? List.nil() : call.args, a -> formalPassed(a, call, knownActuals));
+			if (name != names._this) {
+				if (known && outerInstanceClass(sup) != null) {
+					JCExpression outer = call != null && call.meth instanceof JCFieldAccess fa ? formalPassed(fa.selected, call, actuals)
+							: implicitOuter(p, e, c, sup, false);
+					if (outer != null) {
+						JCExpression field = treeutils.makeSelect(p, copy(e), makeEnclosingSymbol(sup, e));
+						addAssume(pos, Label.IMPLICIT_ASSUME, treeutils.makeEqObject(p, field, copy(outer)));
+					}
+				}
+				c = sup;
+			} else if (next == null) {
+				return;
+			}
+			decl = next;
+			actuals = nextActuals;
+		}
+	}
+
+	/** The source of constructor ctor of class c, or null if it is not available */
+	protected /*@ nullable */ JCMethodDecl constructorDecl(ClassSymbol c, MethodSymbol ctor) {
+		var env = JmlEnter.instance(context).getEnv(c);
+		if (env == null || !(env.tree instanceof JCClassDecl decl)) return null;
+		for (JCTree t : decl.defs) {
+			if (t instanceof JCMethodDecl m && m.sym == ctor && m.body != null) return m;
+		}
+		return null;
+	}
+
+	/** The values of the arguments args, by the names of the formals of decl; those for which 'value' gives null (not known) are omitted */
+	protected Map<Name, JCExpression> actualsByName(/*@ nullable */ JCMethodDecl decl, List<JCExpression> args,
+			java.util.function.Function<JCExpression, JCExpression> value) {
+		Map<Name, JCExpression> map = new HashMap<>();
+		if (decl == null || decl.params.size() != args.size()) return map;
+		var iter = args.iterator();
+		for (JCVariableDecl d : decl.params) {
+			JCExpression a = value.apply(iter.next());
+			if (a != null) map.put(d.name, a);
+		}
+		return map;
+	}
+
+	/** The value in actuals of e, a part of the constructor call, if e is a formal that the call does not assign; else null */
+	protected /*@ nullable */ JCExpression formalPassed(JCExpression e, JCMethodInvocation call, Map<Name, JCExpression> actuals) {
+		if (!(TreeInfo.skipParens(e) instanceof JCIdent id)) return null;
+		boolean[] assigned = { false };
+		new JmlTreeScanner() {
+			void check(JCExpression lhs) {
+				assigned[0] |= TreeInfo.skipParens(lhs) instanceof JCIdent v && v.name == id.name;
+			}
+			@Override public void visitAssign(JCAssign t) { check(t.lhs); super.visitAssign(t); }
+		}.scan(call);
+		return assigned[0] ? null : actuals.get(id.name);
+	}
+
+	/** Whether a constructor of c might call super(...) with a qualifier; true if c's source is not available (#1376) */
+	protected boolean mayQualifySuper(ClassSymbol c) {
+		var env = JmlEnter.instance(context).getEnv(c);
+		if (env == null || !(env.tree instanceof JCClassDecl decl)) return true;
+		for (JCTree t : decl.defs) {
+			if (t instanceof JCMethodDecl m && TreeInfo.isConstructor(m) && m.body != null) {
+				JCMethodInvocation call = TreeInfo.firstConstructorCall(m);
+				if (call != null && call.meth instanceof JCFieldAccess fa && fa.name == names._super) return true;
+			}
+		}
+		return false;
+	}
+
+	/** The translated receiver of the instance member sym named by its simple name: the current receiver or, in ESC, one of its
+	 * enclosing instances if the member belongs to an enclosing class (#1376) */
+	protected JCExpression memberReceiver(int pos, Symbol sym) {
+		JCExpression recv = currentEnv.currentReceiver;
+		if (!esc || !(recv.type.tsym instanceof ClassSymbol c)) return recv;
+		ClassSymbol k = enclosingClassWithMember(c, sym.owner);
+		JCExpression e = k == c ? recv : enclosingInstance(pos, recv, textClassFor(c), k);
+		return e != null ? e : recv;
 	}
 
 	/** The untranslated receiver of a field of fieldClass named by its simple name in code of class c: 'this', or
@@ -4178,27 +4321,24 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JCExpression recv = currentEnv.currentReceiver;
 		if (root instanceof JCIdent id && id.sym instanceof VarSymbol v && v.owner instanceof ClassSymbol && !v.isStatic()
 				&& recv != null && recv.type != null && recv.type.tsym instanceof ClassSymbol c) {
-			ClassSymbol fc = enclosingClassWithMember(c, v);
+			ClassSymbol fc = enclosingClassWithMember(c, v.owner);
 			if (fc != c && !fc.name.isEmpty()) return fc.name + ".this." + e;
 		}
 		return e;
 	}
 
-	/** The receiver, in RAC code, of a (non-static) field of class fieldOwner referenced by its simple name: the
-	 * current receiver, or, when that is 'this' of an inner class and the field belongs to an enclosing class
-	 * (as Java allows), the enclosing instance Outer.this (#1012)
+	/** The receiver, in RAC code, of a (non-static) member of class memberOwner referenced by its simple name: the
+	 * current receiver or, if the member belongs to an enclosing class, the enclosing instance X.this (#1012). In a
+	 * specification that may be one that Java cannot express: then it is not implemented (#1454)
 	 */
-	protected JCExpression racFieldReceiver(int pos, ClassSymbol fieldOwner) {
+	protected JCExpression racMemberReceiver(DiagnosticPosition pos, ClassSymbol memberOwner) {
 		JCExpression receiver = currentEnv.currentReceiver;
-		if (!(receiver instanceof JCIdent id && id.name == names._this && receiver.type != null
-				&& receiver.type.tsym instanceof ClassSymbol c)) return receiver;
-		while (!c.isSubClass(fieldOwner, types)) {
-			Symbol owner = c.owner;
-			while (owner instanceof MethodSymbol) owner = owner.owner;
-			if (!c.hasOuterInstance() || !(owner instanceof ClassSymbol outer)) return receiver;
-			c = outer;
-		}
-		return c == receiver.type.tsym ? receiver : makeQualifiedThis(pos, c);
+		if (receiver == null || receiver.type == null || !(receiver.type.tsym instanceof ClassSymbol c)) return receiver;
+		ClassSymbol k = enclosingClassWithMember(c, memberOwner);
+		if (k == c) return receiver;
+		JCExpression e = enclosingInstance(pos.getPreferredPosition(), receiver, textClassFor(c), k);
+		if (e == null && translatingJML) throw new JmlNotImplementedException(pos, "an enclosing instance that Java cannot name here");
+		return e != null ? e : receiver;
 	}
 
 	/** Makes Outer.this, the enclosing instance of class outer, for RAC code within an inner class of outer
@@ -4305,7 +4445,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			DiagnosticPosition d, TypeSymbol tsym, JCExpression currentThis) {
 		JCExpression saved = currentEnv.currentReceiver;
 		currentEnv.currentReceiver = currentThis;
-		for (ClassSymbol csym : utils.parents(tsym, false)) {
+		for (ClassSymbol csym : utils.parents(tsym, false)) try (var text = inTextOf(csym)) {
 			// if (esc) addNullnessAndTypeConditionsForFields(csym,false);
 			// The following call adds in the nullness and type conditions of all fields
 			addInvariants(assume, d, staticOnly, fieldInvariants, helper, csym, currentThis);
@@ -4318,7 +4458,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		currentEnv.currentReceiver = currentThis;
 		boolean staticOnly = utils.isJMLStatic(d.sym);
 		pushBlock();
-		for (ClassSymbol csym : utils.parents(d.type.tsym, false)) {
+		for (ClassSymbol csym : utils.parents(d.type.tsym, false)) try (var text = inTextOf(csym)) {
 			// if (esc) addNullnessAndTypeConditionsForFields(csym,false);
 			// The following call adds in the nullness and type conditions of all fields
 			addInvariants(assume, d, staticOnly, false, false, csym, currentThis);
@@ -4479,7 +4619,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 			currentEnv.currentReceiver = receiver;
 
-			for (ClassSymbol csym : parents) {
+			for (ClassSymbol csym : parents) try (var text = inTextOf(csym)) {
 				ListBuffer<JCStatement> check = pushBlock();
 				ListBuffer<JCStatement> instanceStats = currentStatements;
 				boolean pv = checkAccessEnabled;
@@ -4600,7 +4740,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		try {
 			currentStatements = stats;
 			currentEnv.currentReceiver = receiver;
-			for (ClassSymbol csym : parents) {
+			for (ClassSymbol csym : parents) try (var text = inTextOf(csym)) {
 				if (!addAxioms(currentHeap.heapID, csym))
 					continue;
 				if (esc || infer) addEnumAxioms(pos, csym);
@@ -4653,10 +4793,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return null;
 	}
 
-	/** RAC: whether sym is a model field of the current class whose uses are skipped because it has no
-	 *  representation (cf. --rac-missing-model-field-rep); then its implicit checks are skipped too (#1387) */
+	/** RAC: whether sym is a model field of the current class that has no representation; then its implicit checks are
+	 *  skipped (#1387), unless --rac-missing-model-rep gives it a value */
 	protected boolean racUnrepresentedModelField(Symbol sym) {
-		if (!isModel(sym) || !JmlOption.RAC_MISSING_MODEL_FIELD_REP.value(context).startsWith("skip")) return false;
+		if (!isModel(sym)) return false;
+		if ("zero".equals(JmlOption.RAC_MISSING_MODEL_REP.value(context))
+				&& JmlMemberEnter.instance(context).hasZeroEquivalent(sym.type, specs.isNonNull(sym))) return false;
 		JmlMethodDecl md = racModelFieldMethod(classDecl.type, sym);
 		return md == null || (md.mods.flags & Utils.JMLADDED) != 0;
 	}
@@ -4705,28 +4847,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					JCMethodInvocation app = treeutils.makeMethodInvocation(that, translatedSelector, md.sym);
 					result = eresult = app;
 					treeutils.copyEndPosition(eresult, that);
-					if ((md.mods.flags & Utils.JMLADDED) == 0) return; // model field has a real rep
+					return; // the generated method for the object's dynamic type decides what happens (#1098)
 				}
-				// The current model method has no representation
-				
-				//result = eresult = treeutils.makeSelect(that.pos, translatedSelector, varsym);
-				//Env<AttrContext> env = JmlEnter.instance(context).getEnv(clsym);
-				// We don't warn if the problem is that we just have a binary class and
-				// consequently no implementations of model fields
-				// FIXME - need some tests for these options - not sure the binary ones have any
-				// effect here???
-				// FIXME - get failures when this test is corrected
-				{
-					String opt = JmlOption.RAC_MISSING_MODEL_FIELD_REP.value(context);
-					String qname = varsym.owner.getQualifiedName().toString() + "." + varsym.toString();
-                    if ("skip".equals(opt)) {
-                        utils.warning(that.pos, "jml.no.model.method.ignore", qname);
-                        throw new NoModelMethod("No represents clause for model field " + varsym, qname);
-                    } else if ("skip-quiet".equals(opt)) {
-                        throw new NoModelMethod("No represents clause for model field " + varsym, qname);
-					}
+				// There is no generated method, e.g. for a field that is declared only in the specs of a binary class
+				// or in library specs. The user cannot supply one, so the clause is skipped with no report, also for 'fail'.
+				if (!"zero".equals(JmlOption.RAC_MISSING_MODEL_REP.value(context))) {
+					throw new NoModelMethod("No generated method for model field " + varsym.owner.getQualifiedName() + "." + varsym);
 				}
-				return;
+				return; // reported by the caller as not implemented
 			}
 			if (esc) {
 				if (translatedSelector == null && varsym.owner instanceof ClassSymbol && utils.isJMLStatic(varsym)) {
@@ -4761,7 +4889,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									// } else {
 									JCExpression prev = currentEnv.currentReceiver;
 									currentEnv.currentReceiver = translatedSelector;
-									try {
+									try (var text = inTextOf(ty)) {
 										// JCIdent id = newTemp(convertExpr(rep.expression)); // New variable is
 										// initialized - no assume statement needed
 //                                        JCExpression e = treeutils.makeEquality(rep.pos,id,convertExpr(rep.expression));
@@ -5923,7 +6051,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			boolean[] nnAll = new boolean[methodDecl.params.size()];
 			java.util.Arrays.fill(nnAll, true);
 			// Iterate over all methods that methodDecl overrides, collecting specs
-			for (MethodSymbol parentMethodSym : utils.parents(methodDecl.sym,true)) {
+			for (MethodSymbol parentMethodSym : utils.parents(methodDecl.sym,true)) try (var text = inTextOf(parentMethodSym.owner)) {
 			    if (parentMethodSym == methodDecl.sym) start_of_local_cases = prelist.size();
 				if (parentMethodSym.params == null) continue; // FIXME - we should do something better? or does this mean binary with no specs?
 				JmlMethodSpecs denestedSpecs = JmlSpecs.instance(context).getDenestedSpecs(parentMethodSym);
@@ -6369,7 +6497,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         SpecCaseIterable specCases = new SpecCaseIterable(methodDecl.sym, true, false); // the method itself, not a caller
         //System.out.println("FRAME CONDITIONS " + currentEnv.currentReceiver + " " + currentEnv.stateLabel);
         currentEnv.stateLabel = attr.preLabel;
-        for (Info info: specCases) { // The iterator skips spec cases that should not be considered
+        for (Info info: specCases) try (var text = inTextOf(info.parentMethodSymbol.owner)) { // The iterator skips spec cases that should not be considered
             var parentMethodSym = info.parentMethodSymbol;
             var scase = info.specCase();
             var precondition = preconditions.get(scase);
@@ -7103,7 +7231,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 		// Iterate over all methods that methodDecl overrides, collecting specs
 		boolean sawSomeSpecs = false;
-		for (MethodSymbol parentMethodSym : utils.parents(methodDecl.sym,true)) {
+		for (MethodSymbol parentMethodSym : utils.parents(methodDecl.sym,true)) try (var text = inTextOf(parentMethodSym.owner)) {
 			if (parentMethodSym.params == null) continue; // FIXME - we should do something better? or does this mean binary with no specs?
 			JmlMethodSpecs denestedSpecs = JmlSpecs.instance(context).getDenestedSpecs(parentMethodSym);
 			ensuresStats.add(comment(methodDecl, "Asserting postconditions for " + utils.qualifiedMethodSig(parentMethodSym), null));
@@ -7310,10 +7438,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 						}
 					} catch (NoModelMethod e) {
-						JavaFileObject orig = log.useSource(clause.source());
-						warning(clause, "jml.skipping.no.model", ""); // FIXME - can we tell which field is not
-																		// implemented?
-						log.useSource(orig);
 						// continue - ignore any clause containing a model field that is not represented
 					} catch (JmlNotImplementedException e) {
 						notImplemented(clause.clauseKind.keyword() + " clause containing ", e, clause.source());
@@ -7381,7 +7505,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (!bl.stats.isEmpty() && !isOnlyComment(bl)) {
 				// RAC's signal that a model method has no implementation is not an exception of the program:
 				// skip the exceptional postconditions, notably the default signals_only \nothing (#1380)
-				JCExpression noModel = treeutils.makeUtilsMethodCall(methodDecl.pos, "isNoModelMethodImplementation",
+				JCExpression noModel = treeutils.makeUtilsMethodCall(methodDecl.pos, "isEndOfEvaluation",
 						treeutils.makeIdent(methodDecl.pos, exceptionSym));
 				exsuresStats = new ListBuffer<JCStatement>();
 				exsuresStats.add(M.at(methodDecl.pos).If(treeutils.makeNot(methodDecl.pos, noModel), bl, null));
@@ -10532,7 +10656,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		var groups = new ListBuffer<StoreRefGroup>();
 		JmlLabeledStatement sttt = markUniqueLocation(null);
 		addStat(sttt);
-		for (MethodSymbol parentMethodSym : utils.parents(methodDecl.sym, true)) {
+		for (MethodSymbol parentMethodSym : utils.parents(methodDecl.sym, true)) try (var text = inTextOf(parentMethodSym.owner)) {
 			JmlMethodSpecs denestedSpecs = JmlSpecs.instance(context).getDenestedSpecs(parentMethodSym);
 			if (denestedSpecs == null) continue;
 			for (JmlSpecificationCase scase : denestedSpecs.cases) {
@@ -10708,7 +10832,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         item = M.at(item.pos).Select(sel, id.sym);
                         item.type = id.type;
                     } else {
-                        item = M.at(item.pos).Select(currentEnv.currentReceiver, id.sym);
+                        // The receiver is an enclosing instance if the field belongs to an enclosing class (#1376)
+                        JCExpression recv = memberReceiver(item.pos, id.sym);
+                        item = M.at(item.pos).Select(recv == currentEnv.currentReceiver ? recv : newTempIfNeeded(recv), id.sym);
                         item.type = id.type;
                     }
                 }
@@ -10936,7 +11062,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         sr = M.at(e.pos).JmlStoreRef(false, null, null, null, null, v, e);
                     } else {
                         // A non-static field
-                        mfClass = enclosingClassWithMember(baseClassSym, v);
+                        mfClass = enclosingClassWithMember(baseClassSym, v.owner);
                         sr = M.at(e.pos).JmlStoreRef(false, null, null, convertJML(fieldReceiverTree(pos, baseClassSym, mfClass)), null, v, e);
                     }
                     if (expand) list.addAll(collectModelFieldContents(sr, mfClass, sr.receiver, v, mode)); // Does not include itself
@@ -11135,7 +11261,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         sr = M.at(e.pos).JmlStoreRef(false, null, null, null, null, v, e);
                     } else {
                         // A non-static field
-                        mfClass = enclosingClassWithMember(baseClassSym, v);
+                        mfClass = enclosingClassWithMember(baseClassSym, v.owner);
                         sr = M.at(e.pos).JmlStoreRef(false, null, null, fieldReceiverTree(pos, baseClassSym, mfClass), null, v, e);
                     }
                     //if (!expand) list.add(M.at(sr).JmlStoreRef(false,null,null,sr.receiver,null,v,null));
@@ -11411,6 +11537,33 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 	}
 
+	/** ESC: assumes the enclosing instance that the given call of a superclass constructor sets, if that may differ from the one
+	 * of the class itself. Returns the call without the qualifier, if it has one: outer.super(...) (#1376) */
+	protected JCMethodInvocation superConstructorCall(JCMethodInvocation that, MethodSymbol ctor) {
+		JCExpression recv = currentEnv.currentReceiver;
+		if (!(ctor.owner instanceof ClassSymbol sup) || !(recv.type.tsym instanceof ClassSymbol c)) return that;
+		JCExpression encl = null;
+		JCMethodInvocation call = that;
+		if (that.meth instanceof JCFieldAccess fa) {
+			encl = newTemp(convertExpr(fa.selected));
+			checkNDR(fa, null, encl);
+			JCIdent id = M.at(fa.pos).Ident(fa.name);
+			id.sym = fa.sym;
+			id.type = fa.type;
+			call = M.at(that.pos).Apply(that.typeargs, id, that.args);
+			call.varargsElement = that.varargsElement;
+			call.type = that.type;
+			treeutils.copyEndPosition(call, that);
+		} else if (outerInstanceClass(sup) != null && mayQualifySuper(c)) {
+			encl = implicitOuter(that.pos, recv, c, sup, false);
+		}
+		if (encl != null && outerInstanceClass(sup) != null) {
+			JCExpression field = treeutils.makeSelect(that.pos, copy(recv), makeEnclosingSymbol(sup, recv));
+			addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeEqObject(that.pos, field, encl));
+		}
+		return call;
+	}
+
 	// FIXME - needs work
 	protected void visitApply1(JCMethodInvocation that) {
 		if (rac && that.args.size() == 1 && that.meth instanceof JCFieldAccess fa && isLockset(fa.selected)
@@ -11450,6 +11603,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	        // have to be sure that the constructor was properly specified as pure and normal_behavior.
 	        return;
 	    }
+	    if (esc && TreeInfo.name(that.meth) == names._super && methsym.isConstructor()) that = superConstructorCall(that, methsym);
 
         var savedTypevarMapping = typevarMapping;
         typevarMapping = new java.util.LinkedHashMap<>();
@@ -11626,7 +11780,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             pushArithMode(topEnclosingMethod, true);
             try {
                 boolean anySpecCases = false;
-                for (MethodSymbol parentMethodSym : utils.parents(topEnclosingMethod,true)) {
+                for (MethodSymbol parentMethodSym : utils.parents(topEnclosingMethod,true)) try (var text = inTextOf(parentMethodSym.owner)) {
                     JmlMethodSpecs denestedSpecs = JmlSpecs.instance(context).getDenestedSpecs(parentMethodSym);
                     if (!denestedSpecs.cases.isEmpty()) {
                         anySpecCases = true;
@@ -12501,6 +12655,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			JCIdent newThisId = null; // The translated receiver
 			JCExpression newThisExpr = null; // The translated receiver
 			List<JCExpression> untrArgs; // The untranslated arguments
+			boolean qualifiedAnonymous = false; // p.new A() {...}: trArgs begins with p, a formal of the anonymous class's constructor only
 			List<JCExpression> trArgs; // The untranslated arguments
 			List<JCExpression> typeargs;
 			// The un/translated type arguments
@@ -12708,7 +12863,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 if (!typeargs.isEmpty()) addStat(comment("Converting type arguments"));
 				typeargs = convert(typeargs);
                 addStat(comment("Converting arguments for " + that));
-				trArgs = convertArgs(that, untrArgs, calleeMethodSym.type.asMethodType().argtypes);
+				// The constructor of an anonymous class has the qualifier of the 'new' as its first parameter, for outer.super(...).
+				// The qualifier is not the enclosing instance of the anonymous class itself. (RAC leaves this to javac's Lower.) (#1455)
+				qualifiedAnonymous = esc && newclass.def != null && convertedReceiver != null;
+				List<Type> ctorArgTypes = calleeMethodSym.type.asMethodType().argtypes;
+				if (qualifiedAnonymous) convertedReceiver = newTempIfNeeded(convertedReceiver);
+				trArgs = convertArgs(that, untrArgs, qualifiedAnonymous ? ctorArgTypes.tail : ctorArgTypes);
+				if (qualifiedAnonymous) {
+					trArgs = trArgs.prepend(convertedReceiver);
+					convertedReceiver = null;
+				}
 
 				JCNewClass expr = M.at(that).NewClass(convertedReceiver, typeargs, convert(newclass.clazz), trArgs,
 						convert(newclass.def)); // This call will recursively translate the methods in the body of the
@@ -12837,7 +13001,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 if (print) Utils.debugOut().println("   MAPPING " + info.decl.params + " -> " + trArgs);
                 // presuming all parameter symbols across all methods are unique
 			    // map params of info.parentMethodSymbol to trArgs
-			    var iter = trArgs.iterator();
+			    var iter = (qualifiedAnonymous && info.parentMethodSymbol != calleeMethodSym ? trArgs.tail : trArgs).iterator();
 			    if (info.decl != null) {
 			        for (JCVariableDecl vd: info.decl.params) {
 			            if (!iter.hasNext()) {
@@ -12869,12 +13033,20 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 			// The spec cases used below come from 'overridden', which includes overrides in the receiver's
 			// dynamic type that SpecCaseIterator does not visit; map their formals too (#1245)
-			for (var pair: overridden) {
-			    var ds = specs.getDenestedSpecs(pair.first);
+			// For an anonymous class they are those of the superclass constructor that it calls (#1455)
+			var specified = new ArrayList<MethodSymbol>();
+			for (var pair: overridden) specified.add(pair.first);
+			if (that instanceof JmlNewClass jnc && jnc.def != null) {
+				MethodSymbol m = findParentConstructor(jnc);
+				if (m != null) specified.add(m);
+			}
+			for (var msym: specified) {
+			    var ds = specs.getDenestedSpecs(msym);
 			    java.util.List<VarSymbol> formals = ds != null && ds.decl != null
-			            ? ds.decl.params.stream().map(d -> d.sym).toList() : pair.first.params;
-			    if (formals == null || formals.size() != trArgs.size()) continue;
-			    var iter = trArgs.iterator();
+			            ? ds.decl.params.stream().map(d -> d.sym).toList() : msym.params;
+			    var actuals = qualifiedAnonymous && msym != calleeMethodSym ? trArgs.tail : trArgs;
+			    if (formals == null || formals.size() != actuals.size()) continue;
+			    var iter = actuals.iterator();
 			    for (VarSymbol v: formals) pmap.putIfAbsent(v, iter.next());
 			}
             if (print) Utils.debugOut().println("ALL PA " + paramActuals_);
@@ -13112,9 +13284,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					addNullnessAllocationTypeCondition(that, resultSym, false, false, false, null);
 					{
 						JCExpression cr = convertedReceiver;
-						if (cr == null && !calleeMethodSym.owner.isStatic()
-								&& !(calleeMethodSym.owner.owner instanceof MethodSymbol)) {
-							cr = savedThisExpr;
+						if (cr == null && savedThisExpr != null && savedThisExpr.type.tsym instanceof ClassSymbol k) {
+							cr = implicitOuter(that.pos, savedThisExpr, textClassFor(k), (ClassSymbol) calleeMethodSym.owner, true);
 						}
 						if (cr != null) {
 							VarSymbol vsym = makeEnclosingSymbol((ClassSymbol) calleeMethodSym.owner, cr);
@@ -13124,6 +13295,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								addAssume(that.pos(), Label.IMPLICIT_ASSUME, bin);
 							}
 						}
+						assumeInheritedOuters(that, resultExpr, (ClassSymbol) calleeMethodSym.owner, calleeMethodSym, trArgs);
 					}
 				}
 				if (print)
@@ -13334,7 +13506,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// calleeMethodSym);
 				// overridden.iterator().forEachRemaining(p->System.out.print(" [" + p.first + "
 				// # " + p.second + "]")); System.out.println();
-				for (Pair<MethodSymbol, Type> pair : overridden) {
+				for (Pair<MethodSymbol, Type> pair : overridden) try (var text = inTextOf(pair.first.owner)) {
 					MethodSymbol mpsym = pair.first;
 					Type classType = pair.second;
 					if (mpsym.isConstructor() && mpsym.owner.isAnonymous() && mpsym == calleeMethodSym
@@ -13342,6 +13514,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						MethodSymbol m = findParentConstructor((JmlNewClass) that);
 						if (m != null) {
 							mpsym = m;
+							textClass = (ClassSymbol) m.owner;
 							classType = m.owner.type;
 						}
 					}
@@ -13755,7 +13928,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									// well)
 							preId.pos = pre.pos;
 							addStat(treeutils.makeAssignStat(pre.pos, copy(preId), pre));
-							if (preUnknown == null && !treeutils.isTrueLit(pre)) {
+							// The block may also evaluate old clauses (#1098)
+							if (preUnknown == null && !(treeutils.isTrueLit(pre) && racNeedsNoGuard(M.at(pre).Block(0L, currentStatements.toList())))) {
 								ListBuffer<JCStatement> save = currentStatements;
 								currentStatements = outerDeclarations;
 								preUnknown = newTemp(treeutils.falseLit);
@@ -13764,7 +13938,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							JCIdent unknown = preUnknown;
 							JCBlock preBlock = popBlock(pre);
 							var prevSource = log.useSource(callSource);
-							addStat(racClause(that, preBlock, pre, cs.sourcefile,
+							DiagnosticPosition prePos = pre;
+							if (pre.pos <= 0) { // No position, as there is no explicit requires clause: the block evaluates old clauses
+								for (JmlMethodClause cl : cs.clauses) {
+									if (cl.clauseKind == MethodDeclClauseExtension.oldClause) { prePos = cl; break; }
+								}
+							}
+							addStat(racClause(that, preBlock, prePos, cs.sourcefile,
 									() -> unknown == null ? List.<JCStatement>nil()
 										: List.<JCStatement>of(treeutils.makeAssignStat(unknown.pos, copy(unknown), treeutils.trueLit))));
 							log.useSource(prevSource);
@@ -13923,7 +14103,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             currentEnv = currentEnv.pushEnvCopy(calleeEnv);
 			try {
                 // RAC does not check frames, so it does not evaluate them (#1429)
-                if (!rac) for (Pair<MethodSymbol, Type> pair : overridden) {
+                if (!rac) for (Pair<MethodSymbol, Type> pair : overridden) try (var text = inTextOf(pair.first.owner)) {
                     MethodSymbol parentSym = pair.first;
                     Type classType = pair.second;
                     
@@ -13936,6 +14116,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         MethodSymbol m = findParentConstructor((JmlNewClass) that);
                         if (m != null) {
                             parentSym = m;
+                            textClass = (ClassSymbol) m.owner;
                             classType = m.owner.type;
                         }
                     }
@@ -14043,7 +14224,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							null));
 				} else if (!rac) {
 		            var sourceloc = log.currentSourceFile();
-					for (Pair<MethodSymbol, Type> pair : overridden) {
+					for (Pair<MethodSymbol, Type> pair : overridden) try (var text = inTextOf(pair.first.owner)) {
 						MethodSymbol mpsym = pair.first;
 						Type classType = pair.second;
 //					for (var info: new SpecCaseIterable(calleeMethodSym)) {
@@ -14059,6 +14240,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							MethodSymbol m = findParentConstructor((JmlNewClass) that);
 							if (m != null) {
 								mpsym = m;
+								textClass = (ClassSymbol) m.owner;
 								classType = m.owner.type;
 							}
 						}
@@ -14392,7 +14574,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						null));
 //                ListBuffer<JCStatement> havocs = new ListBuffer<>();
 				currentEnv = currentEnv.pushEnvCopy();
-				for (Pair<MethodSymbol, Type> pair : overridden) {
+				for (Pair<MethodSymbol, Type> pair : overridden) try (var text = inTextOf(pair.first.owner)) {
 					MethodSymbol mpsym = pair.first;
 					if (print)
 						Utils.debugOut().println("APPLYHELPER-V1 " + calleeMethodSym + " " + mpsym);
@@ -14679,7 +14861,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// Now we iterate over all specification cases in all parent
 				// methods again, this time putting in the post-condition checks
 
-				for (Pair<MethodSymbol, Type> pair : overridden) {
+				for (Pair<MethodSymbol, Type> pair : overridden) try (var text = inTextOf(pair.first.owner)) {
 					MethodSymbol mpsym = pair.first;
 					Type classType = pair.second;
                     if (print) Utils.debugOut().println("APPLYHELPER-X2 " + classType + " " + mpsym);
@@ -15365,7 +15547,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	        // Per spec case (#896): the value is unchanged if the case's precondition holds and nothing in its
 	        // reads set was written. Its requires read only that set, so the precondition is the same in both states.
 	        SpecCaseIterable specCases = new SpecCaseIterable(calleeMethodSym, false, true);
-	        for (var info: specCases) {
+	        for (var info: specCases) try (var text = inTextOf(info.parentMethodSymbol.owner)) {
 	            var scase = info.specCase();
 	            var caseReads = readsByCase.get(scase);
 	            if (caseReads == null) continue; // reads \everything
@@ -15796,7 +15978,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JCIdent localResult = null;
 		JCExpression savedResultExpr = resultExpr;
 		try {
-			for (Pair<MethodSymbol, Type> pair : overridden) {
+			for (Pair<MethodSymbol, Type> pair : overridden) try (var text = inTextOf(pair.first.owner)) {
 				MethodSymbol mpsym = pair.first;
                 pushArithMode(mpsym, true);
 				try {
@@ -16891,7 +17073,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						if (clause.clauseType == rw) {
 							JCExpression ee = ((JmlTypeClauseConditional) clause).expression;
 							JCExpression saved = currentEnv.currentReceiver;
-							try {
+							try (var text = inTextOf(sym.owner)) {
 								currentEnv.currentReceiver = th;
 								ee = convertJML(ee);
 							} finally {
@@ -17155,7 +17337,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			for (var sr: srlist) {
 				// A final field is not part of the heap: reading it needs no reads entry (#896)
 				if (kind == accessibleClauseKind && sr.range == null && sr.field != null && isFinal(sr.field)) continue;
-				for (MethodSymbol parentMethodSym : utils.parents(methodSym,true)) {
+				for (MethodSymbol parentMethodSym : utils.parents(methodSym,true)) try (var text = inTextOf(parentMethodSym.owner)) {
 					//System.out.println("CA2-B " + parentMethodSym);
 					if (parentMethodSym.params == null) continue; // FIXME - we should do something better? or does this mean binary with no
 					// specs?
@@ -20414,9 +20596,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //			System.out.println("VISITSEL " + that + " " + s + " " + s.owner + " " + (s.owner instanceof ClassSymbol) + " " + treeutils.isATypeTree(selected));
 			// Tested on the source tree: in an old state the translated X is \old(X) (#1315)
 			if (treeutils.isATypeTree(that.selected) && (s.name == names._this || s.name == names._super)) {
-				// X.this or X.super (#1129). RAC leaves both to javac, which calls X.super.m() without dynamic dispatch
+				// X.this or X.super (#1129). RAC leaves both to javac, which calls X.super.m() without dynamic dispatch,
+				// but in a specification X.this may be an enclosing instance of another class or object (#1454)
 				if (rac) {
-					result = eresult = that;
+					boolean ofSpec = translatingJML && s.name == names._this && currentEnv.currentReceiver != null;
+					result = eresult = ofSpec ? qualifiedThis(that) : that;
 					return;
 				}
 	            if (print) Utils.debugOut().println("VISITSELECT-R " + that + " " + trexpr);
@@ -20544,13 +20728,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			super(msg);
 		}
 
-		/** The qualified name of the model field without a representation (#1195) */
-		public String modelField;
-
-		public NoModelMethod(String msg, String modelField) {
-			super(msg);
-			this.modelField = modelField;
-		}
 	}
 
 	// FIXME - check use of condition everywhere
@@ -20619,34 +20796,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		if (sym != null && sym.owner instanceof ClassSymbol) {
 			if (currentEnv.currentReceiver != null && sym instanceof VarSymbol && sym.owner != currentEnv.currentReceiver.type.tsym
 					&& (currentEnv.currentReceiver.type.tsym instanceof ClassSymbol)) {
-				ClassSymbol base = (ClassSymbol) currentEnv.currentReceiver.type.tsym;
-				ClassSymbol fieldOwner = (ClassSymbol) sym.owner;
-				JCExpression baseExpr = currentEnv.currentReceiver;
-				while (true) {
-					if (base.isSubClass(fieldOwner, types)) { // true if the same class or directly or indirectly the
-																// subclass
-						if (utils.isJMLStatic(sym))
-							newfa = treeutils.makeSelect(that.pos, treeutils.makeType(that.pos, fieldOwner.type), sym);
-						else
-							newfa = treeutils.makeSelect(that.pos, baseExpr, sym);
-						break;
-					}
-					VarSymbol enclFieldSym = enclosingClassFieldSymbols.get(base);
-					if (enclFieldSym == null)
-						break;
-					Symbol bsym = base.owner;
-					if (!(bsym instanceof ClassSymbol))
-						break;
-					base = (ClassSymbol) bsym;
-					baseExpr = treeutils.makeSelect(that.pos, baseExpr, enclFieldSym); // FIXME - does not work for more
-																						// than one level
-				}
-				if (newfa == null) {
-					if (utils.isJMLStatic(sym))
-						newfa = treeutils.makeSelect(that.pos, treeutils.makeType(that.pos, sym.owner.type), sym);
-					else
-						newfa = treeutils.makeSelect(that.pos, currentEnv.currentReceiver, sym);
-				}
+				if (!utils.isJMLStatic(sym)) newfa = treeutils.makeSelect(that.pos, memberReceiver(that.pos, sym), sym);
+				else newfa = treeutils.makeSelect(that.pos, treeutils.makeType(that.pos, sym.owner.type), sym);
 			} else {
 				if (utils.isJMLStatic(sym)) {
 					newfa = treeutils.makeSelect(that.pos, treeutils.makeType(that.pos, sym.owner.type), sym);
@@ -20860,7 +21011,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				result = eresult = copy(that);
 
 			} else if (rac && utils.isModel(sym) && sym instanceof VarSymbol && !convertingAssignable) {
-			    JCExpression recv = currentEnv.currentReceiver != null ? copy(currentEnv.currentReceiver) : copy(that);
+			    JCExpression recv = utils.isJMLStatic(sym) ? treeutils.makeType(that.pos, sym.owner.type)
+			            : currentEnv.currentReceiver != null ? copy(currentEnv.currentReceiver) : copy(that);
                 JCFieldAccess fcn = M.at(that.pos).Select(recv, names.fromString(Strings.modelFieldMethodPrefix + that.name.toString()));
                 var mm = JmlMemberEnter.instance(context).modelMethods.get(sym);
                 if (mm != null) {
@@ -20869,8 +21021,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     result = eresult = M.at(that.pos).Apply(null, fcn, List.<JCExpression>nil());
                     eresult.type = that.type;
                 } else {
-                    utils.error(that, "jml.internal", "Unexpectedly found no generated model method for field " + sym.owner + "." + sym);
-                    eresult = treeutils.makeZeroEquivalentLit(that, that.type); // FIXME - write a warning? or a skip exception?
+                    throw new JmlNotImplementedException(that, "method being rac-ed that contains an uncompiled model field: " + that);
                 }
 			    
 			} else if (sym instanceof Symbol.TypeSymbol) {
@@ -20905,42 +21056,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// being constructed
 				if (esc && currentEnv.currentReceiver != null && sym.owner != currentEnv.currentReceiver.type.tsym
 						&& currentEnv.currentReceiver.type.tsym instanceof ClassSymbol) {
-					ClassSymbol base = (ClassSymbol) currentEnv.currentReceiver.type.tsym;
-					ClassSymbol fieldOwner = (ClassSymbol) sym.owner;
-					JCExpression baseExpr = currentEnv.currentReceiver;
-					while (true) {
-						if (base.isSubClass(fieldOwner, types)) { // true if the same class or directly or indirectly
-																	// the subclass
-							if (utils.isJMLStatic(sym))
-								newfa = treeutils.makeSelect(that.pos, treeutils.makeType(that.pos, fieldOwner.type),
-										sym);
-							else
-								newfa = treeutils.makeSelect(that.pos, baseExpr, sym);
-							break;
-						}
-						VarSymbol enclFieldSym = enclosingClassFieldSymbols.get(base);
-						if (enclFieldSym == null)
-							break;
-						Symbol bsym = base.owner;
-						if (!(bsym instanceof ClassSymbol))
-							break;
-						base = (ClassSymbol) bsym;
-						baseExpr = treeutils.makeSelect(that.pos, baseExpr, enclFieldSym); // FIXME - does not work for
-																							// more than one level
-					}
-					if (newfa == null) {
-						// FIXME - already tested for static
-						if (utils.isJMLStatic(sym))
-							newfa = treeutils.makeSelect(that.pos, treeutils.makeType(that.pos, sym.owner.type), sym);
-						else
-							newfa = treeutils.makeSelect(that.pos, currentEnv.currentReceiver, sym);
-					}
+					newfa = treeutils.makeSelect(that.pos, memberReceiver(that.pos, sym), sym);
 				} else {
 					// FIXME - already tested for static
 					if (utils.isJMLStatic(sym))
 						newfa = treeutils.makeSelect(that.pos, treeutils.makeType(that.pos, sym.owner.type), sym);
 					else if (rac)
-						newfa = treeutils.makeSelect(that.pos, racFieldReceiver(that.pos, (ClassSymbol) sym.owner), sym);
+						newfa = treeutils.makeSelect(that.pos, racMemberReceiver(that, (ClassSymbol) sym.owner), sym);
 					else
 						newfa = treeutils.makeSelect(that.pos, currentEnv.currentReceiver, sym);
 				}
@@ -21746,18 +21868,22 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 	}
 
-	/** ESC: the object that X.this denotes, for the X of 'that' (X.this or X.super): the receiver if its class is X or a
+	/** The object that X.this denotes, for the X of 'that' (X.this or X.super): the receiver if its class is X or a
 	 * subtype (or X is one of its interfaces), else the first enclosing instance outward whose class is (#1129) */
 	protected JCExpression qualifiedThis(JCFieldAccess that) {
 		JCExpression e = copy(currentEnv.currentReceiver);
 		Symbol x = that.selected.type.tsym;
-		TypeSymbol c = e.type.tsym;
-		while (!c.isSubClass(x, types)) {
-			VarSymbol encl = makeEnclosingSymbol(c instanceof ClassSymbol cs ? cs : classDecl.sym, e);
-			if (encl == null) throw new JmlNotImplementedException(that, that + " where " + c + " has no enclosing instance");
-			e = treeutils.makeSelect(that.pos, e, encl);
-			addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeNotNull(that.pos, e));
-			c = encl.type.tsym;
+		if (!(e.type.tsym instanceof ClassSymbol r)) return e;
+		ClassSymbol c = textClassFor(r);
+		// X is a class that lexically encloses c, unless this is I.super, or the text's class is not known
+		boolean lexical = false;
+		for (ClassSymbol k = c; k != null; k = outerInstanceClass(k)) lexical |= k == x;
+		while (lexical ? c != x : !c.isSubClass(x, types)) {
+			e = directlyEnclosingInstance(that.pos, e, c);
+			if (e == null) throw new JmlNotImplementedException(that, rac ? "an enclosing instance that Java cannot name here"
+					: that + " where " + c + " has no enclosing instance");
+			if (esc) addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeNotNull(that.pos, e));
+			c = outerInstanceClass(c);
 		}
 		return e;
 	}
@@ -21774,10 +21900,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			// FIXME - this modeling of the enclosing this is not complete and likely not
 			// right.
 			// FIXME - enclosingThisExpr does not work as an initializer
-			String s = "this$encl";
+			// Named for the class: the fields for two inner classes of one class have the same owner (#1456)
+			String s = "this$encl$" + sym.flatName().toString().replace('.', '_');
 			Type enclType = owner.type;
 			Name nm = names.fromString(s);
-			JCVariableDecl decl = treeutils.makeVarDef(enclType, nm, owner, enclosingThisExpr.pos);
+			// The enclosing instance never changes, so a havoc of \everything keeps it, as it does final fields (#1456)
+			JCVariableDecl decl = treeutils.makeVarDef(enclType, nm, owner, Flags.FINAL, enclosingThisExpr.pos);
 			if (currentStatements != null)
 				addStat(decl);
 			else
@@ -21797,6 +21925,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 		JmlMethodDecl savedMethodDecl = this.methodDecl;
 		JmlClassDecl savedClassDecl = this.classDecl;
+		ClassSymbol savedTextClass = this.textClass;
+		this.textClass = null;
 		ListBuffer<JCTree> savedClassDefs = this.classDefs;
 		ListBuffer<JCStatement> savedCurrentStatements = this.currentStatements;
 		Symbol savedAllocSym = this.allocSym;
@@ -21959,6 +22089,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			this.methodDecl = savedMethodDecl;
 			this.classDefs = savedClassDefs;
 			this.currentStatements = savedCurrentStatements;
+			this.textClass = savedTextClass;
 			this.allocSym = savedAllocSym;
 			this.isAllocSym = savedIsAllocSym;
 			this.currentEnv = this.currentEnv.popEnv();
@@ -25045,7 +25176,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					continue;
 				}
 				JavaFileObject prevSource = log.useSource(clause.sourcefile);
-				try {
+				try (var text = inTextOf(t.tsym)) {
 					JCExpression e = convertJML(cl.expression);
 					result = result == null ? e : treeutils.makeAnd(pos, result, e);
 				} finally {
@@ -26707,7 +26838,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 // or its enclosing instance if the field belongs to an enclosing class (#1314)
                 JCExpression recv = currentEnv.currentReceiver;
                 if (recv != null && recv.type != null && recv.type.tsym instanceof ClassSymbol c && id.sym instanceof VarSymbol v) {
-                    ClassSymbol fc = enclosingClassWithMember(c, v);
+                    ClassSymbol fc = enclosingClassWithMember(c, v.owner);
                     if (fc != c) recv = convertJML(makeQualifiedThis(id.pos, fc));
                 }
                 return M.at(id.pos).Select(recv, id.sym).setType(e.type);
@@ -28179,13 +28310,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     if (rac && statementStack.get(0) != null) racUninitializedGhosts.add(that.sym);
                     if (rac) racSetFieldInitTranslates(that.sym, false);
                 } catch (NoModelMethod e) {
-                    // The model field without a representation has already been reported, per --rac-missing-model-field-rep (#1195)
                     init = null;
-                    if (rac && statementStack.get(0) != null) {
-                        racUninitializedGhosts.add(that.sym);
-                        if (e.modelField != null) racNoRepGhosts.put(that.sym, e.modelField);
-                    }
-                    if (rac) racSetFieldInitTranslates(that.sym, false, e.modelField);
+                    if (rac && statementStack.get(0) != null) racUninitializedGhosts.add(that.sym);
+                    if (rac) racSetFieldInitTranslates(that.sym, false);
 				} catch (PropagatedException e) {
 					throw e;
 				} catch (Exception e) {
@@ -29335,7 +29462,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 			// Now go through each spec case for each overridden method and construct axioms
 			// for each ensures clause; none for a method the SMT translation defines natively (#1248)
-			for (Pair<MethodSymbol, Type> pair : SMTTranslator.isNativeFpMethod(msym) ? java.util.List.<Pair<MethodSymbol, Type>>of() : overridden) {
+			for (Pair<MethodSymbol, Type> pair : SMTTranslator.isNativeFpMethod(msym) ? java.util.List.<Pair<MethodSymbol, Type>>of() : overridden) try (var text = inTextOf(pair.first.owner)) {
 				MethodSymbol mpsym = pair.first;
 				Type classType = pair.second;
 				typevarMapping = typemapping(classType, mpsym, null, null);

@@ -1,5 +1,5 @@
-// #1098: v and count have no represents clause, so RAC skips each statement and clause that reads them, with a
-// warning. The other checks and the program's own statements are kept: each method's false claim about n is reported.
+// #1098: v and count have no represents clause, so RAC skips each statement and clause that reads them, at run
+// time. The other checks and the program's own statements are kept: each method's false claim about n is reported.
 public class A implements I {
     //@ public model static int count;
     public int n = 0;

@@ -1018,6 +1018,30 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A call of an inner-class method havocs a field of the enclosing class on the callee's enclosing instance (#1376)
+    @Test
+    public void gitbug1376() {
+        helpEscSimple();
+    }
+
+    // The specifications a class inherits from an inner class are about the enclosing instance of the latter (#1376)
+    @Test
+    public void gitbug1376_subclass() {
+        helpEscSimple();
+    }
+
+    // After new Sub(s), where Sub's constructor calls s.super(), s is the enclosing instance of the superclass (#1456)
+    @Test
+    public void gitbug1456() {
+        helpEscSimple();
+    }
+
+    // An anonymous class created with a qualifier: p.new A() {...} (#1455)
+    @Test
+    public void gitbug1455() {
+        helpEscSimple();
+    }
+
     // Object's model methods called on a receiver whose static type is an interface (#1378)
     @Test
     public void gitbug1378() {

@@ -13,7 +13,6 @@ assertionFailureE(java.lang.String,java.lang.String)
 assertionFailureL(java.lang.String,java.lang.String)
 callClassInvariant(java.lang.Object,java.lang.String)
 callStaticClassInvariant(java.lang.String)
-class NoModelMethodImplementationException
 class Value
 class ValueBool
 class ValueByte
@@ -41,14 +40,14 @@ getClassName(java.lang.Object)
 hasNext(java.util.Iterator<?>)
 intRangeCheck(java.lang.String,int,int,int)
 invariantMethodString
-isNoModelMethodImplementation(java.lang.Throwable)
+isEndOfEvaluation(java.lang.Throwable)
 isRACCompiled(java.lang.Class<?>)
 isUndefined(java.lang.Throwable,java.lang.String)
 isUndefinedQuiet(java.lang.Throwable,java.lang.String)
 leaveUndefined(java.lang.Throwable,java.lang.String,java.lang.String)
 leaveUndefinedQuiet(java.lang.Throwable,java.lang.String,java.lang.String)
 makeTYPE0(java.lang.Class<?>)
-noModelMethodImplementation(java.lang.String)
+noImplementation(java.lang.String,boolean)
 noNullElements(java.lang.Object,int)
 nonnullElementCheck(java.lang.Object[])
 numVerificationErrors

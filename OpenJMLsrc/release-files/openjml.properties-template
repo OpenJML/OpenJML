@@ -24,7 +24,7 @@
 # org.openjml.option.rac-check-assumptions=true
 # org.openjml.option.rac-compile-to-java-assert=false
 # org.openjml.option.rac-java-checks=false
-# org.openjml.option.rac-missing-model-field-rep=skip
+# org.openjml.option.rac-missing-model-rep=fail
 # org.openjml.option.rac-precondition-entry=false
 # org.openjml.option.rac-show-source=line
 # org.openjml.option.require-white-space=false

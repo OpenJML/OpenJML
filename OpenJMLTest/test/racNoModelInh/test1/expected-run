@@ -1,7 +1,15 @@
 OUT:
-Y: 11
-X: 43
-P: 99
-END
+test/racNoModelInh/NoModelTest.java:18: verify: JML model field or method has no implementation: Parent.z
+        //@ set System.out.println("Z: " + t.z); // No rep
+            ^
+    (see the option --rac-missing-model-rep)
 
 ERR:
+Exception in thread "main" org.jmlspecs.runtime.JmlAssertionError: test/racNoModelInh/NoModelTest.java:18: verify: JML model field or method has no implementation: Parent.z
+        //@ set System.out.println("Z: " + t.z); // No rep
+            ^
+    (see the option --rac-missing-model-rep)
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.evaluationError(Utils.java:276)
+	at NoModelTest.main(NoModelTest.java:18)
+Caused by: org.jmlspecs.runtime.Utils$NoImplementation: JML model field or method has no implementation: Parent.z
