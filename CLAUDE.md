@@ -79,7 +79,7 @@ OpenJML/
       testsuites/         # Individual test classes (one per feature area)
     test/                 # Input Java files and expected outputs for file-based tests
     unittests/            # Scripts for running tests
-      runpar              # Run all test suites in parallel (default 8 jobs)
+      runpar              # Run all test suites in parallel (default 10 jobs)
       runseq              # Run sequentially (JOBS=0 runpar)
       runtests            # Run specific named test suite(s)
     libs/                 # JUnit jars
@@ -153,12 +153,12 @@ The `setup-exports` file sets `OPENJML_EXPORTS`, the `--add-exports` flags neede
 The working directory for all test execution should be `OpenJMLTest/`.
 
 ```bash
-# Run all test suites in parallel (8 concurrent jobs by default)
+# Run all test suites in parallel (10 concurrent jobs by default; the longest suites run in parts)
 cd OpenJMLTest/unittests
 ./runpar
 
-# Run with a different number of parallel jobs
-JOBS=8 ./runpar
+# Run with a different number of parallel jobs (use 6 if another runpar is running on the machine)
+JOBS=6 ./runpar
 
 # Run a single named test suite
 ./runtests escJML

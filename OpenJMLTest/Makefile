@@ -135,7 +135,7 @@ release-tests: prep .FORCE
 unittests-seq: prep .FORCE
 	@ $(TEST)/unittests/runseq
 			
-# Runs the unit tests with some parallelism (default 8 parallel jobs).
+# Runs the unit tests with some parallelism (default 10 parallel jobs).
 # Set the number of jobs like this: JOBS=n make unittests-par
 unittests-par: prep .FORCE
 	@ ${TEST}/unittests/runpar
