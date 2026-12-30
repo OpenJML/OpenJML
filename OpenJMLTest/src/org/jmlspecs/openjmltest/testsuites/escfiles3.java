@@ -1142,6 +1142,24 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A group of another object that is mapped into a group stands for the fields in it, in havocs, frames and reads clauses
+    @Test
+    public void gitbug1441() {
+        helpEscSimple();
+    }
+
+    // The same for groups that contain themselves by way of maps clauses
+    @Test
+    public void gitbug1441_cycles() {
+        helpEscSimple();
+    }
+
+    // The invariants, after a call, of the objects in a group that the call may change
+    @Test
+    public void gitbug1441_invariants() {
+        helpEscSimple();
+    }
+
     // Partially overlapping frames of a callee: a known failure until #1416 is fixed
     @Test
     public void gitbug1416() {
@@ -1421,6 +1439,24 @@ public class escfiles3 extends EscBaseFiles {
     // The general spec case of Object.toString is behavior, so a call may throw (#1457)
     @Test
     public void gitbug1457() {
+        helpEscSimple();
+    }
+
+    // A narrowed constant is boxed as the target type, e.g. Short s = 42 (#1377)
+    @Test
+    public void gitbug1377() {
+        helpEscSimple();
+    }
+
+    @Test
+    public void gitbug1377bv() {
+        // As gitbug1377, with the bit-vector encoding, in which the constant and the boxed value must have the same width
+        helpEscSimple("--esc-bv=true");
+    }
+
+    // The general spec case of Throwable.toString is normal_behavior (#1457)
+    @Test
+    public void gitbug1457_throwable() {
         helpEscSimple();
     }
 }
