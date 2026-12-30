@@ -5,6 +5,5 @@ LOCAL=$(dirname "$BASH_SOURCE[0]" )
 
 ## -Xlint:serial reported ghost and model fields of JML types, which are not serialized
 rm -rf actual
-openjml --check -Xlint:serial S.java >& actual
-echo "exit $?" >> actual
+expect_exit 0 openjml --check -Xlint:serial S.java >& actual
 expected_output expected | diff actual - && rm -rf actual

@@ -6,6 +6,13 @@ cd $(dirname "${BASH_SOURCE[0]}")
 ## With COV set, each input file is a test with its own coverage data, cov/json-<dir>-<name>.exec
 
 ERR=0
+
+## Used just after running openjml on $j: checks that its exit code is $1
+check_exit() {
+    local e=$?
+    [ $e = "$1" ] || { echo "$j: exit $e (expected $1)"; R=FAIL; ERR=1; }
+}
+
 DIRS=$@
 if [ ${#DIRS} == 0 ] ; then DIRS=* ; fi
 
@@ -17,9 +24,11 @@ for d in $DIRS ; do
       R=PASS
       if [ "$d" == "error" ]; then
         openjml -jmltesting --command=parse --show=json $j > /dev/null
+        check_exit 1
       else
         ## -jmltesting reads the JSON back and reports a tree that differs from the parsed one
         out=$(openjml -jmltesting --command=parse --show=json $j)
+        check_exit 0
         [ -n "$out" ] && echo "$out"
         if echo "$out" | grep -q "Input and output ASTs differ"; then echo "$j: JSON read back differs"; R=FAIL; ERR=1; fi
       fi

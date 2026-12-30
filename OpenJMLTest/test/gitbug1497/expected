@@ -5,4 +5,3 @@ A.java:8: warning: [rawtypes] found raw type: List
   where E is a type-variable:
     E extends Object declared in interface List
 1 warning
-exit 0

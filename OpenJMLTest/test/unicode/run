@@ -6,13 +6,12 @@
 LOCAL=$(dirname "$BASH_SOURCE[0]" )
 . "$LOCAL/../setup-script"
 
-(\
-echo ASCII ;\
-openjml -encoding ascii *.java ;\
-echo UTF-8 ;\
-openjml -encoding UTF-8 *.java ;\
-echo DEFAULT ;\
-openjml *.java ;\
-echo DONE ;\
+( echo ASCII
+  expect_exit 1 openjml -encoding ascii *.java
+  echo UTF-8
+  expect_exit 0 openjml -encoding UTF-8 *.java
+  echo DEFAULT
+  expect_exit 0 openjml *.java
+  echo DONE
 ) | tee actual | diff - expected
 

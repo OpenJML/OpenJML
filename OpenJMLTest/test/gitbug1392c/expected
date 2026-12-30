@@ -11,4 +11,3 @@ $SPECS/java/lang/Enum.jml:4: warning: [serial] serializable class Enum has no de
 public abstract class Enum<E  extends Enum<E>> implements Comparable<E>, java.io.Serializable {
                 ^
 4 warnings
-exit 0
