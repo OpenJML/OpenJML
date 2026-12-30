@@ -1,0 +1,20 @@
+OUT:
+testspecs/other/java-time-Duration-scale/TestDurationScale.java:86: verify: JML assertion is false
+        //@ check d.getSeconds() == 6;
+            ^
+testspecs/other/java-time-Duration-scale/TestDurationScale.java:91: verify: JML assertion is false
+        //@ check d.getNano() == 999999997;
+            ^
+testspecs/other/java-time-Duration-scale/TestDurationScale.java:96: verify: JML assertion is false
+        //@ check n == -3;
+            ^
+testspecs/other/java-time-Duration-scale/TestDurationScale.java:100: verify: JML precondition is false
+        Duration.ofSeconds(1).dividedBy(0);
+                                       ^
+$SPECS/java/time/Duration.jml:*: verify: Associated declaration: testspecs/other/java-time-Duration-scale/TestDurationScale.java:100:
+    public Duration dividedBy(long divisor);
+                    ^
+CAUGHT ArithmeticException
+DONE
+
+ERR:

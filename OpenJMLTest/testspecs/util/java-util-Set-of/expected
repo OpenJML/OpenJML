@@ -1,0 +1,74 @@
+Proving methods in TestSetOf
+Proving methods in TestSetOf.Color
+Starting proof of TestSetOf.Color.Color() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSetOf.Color.Color() with prover !!!! - no warnings
+Completed proving methods in TestSetOf.Color
+Starting proof of TestSetOf.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSetOf.empty() with prover !!!! - no warnings
+Starting proof of TestSetOf.one() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSetOf.one() with prover !!!! - no warnings
+Starting proof of TestSetOf.twoStrings() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSetOf.twoStrings() with prover !!!! - no warnings
+Starting proof of TestSetOf.twoIntegers() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSetOf.twoIntegers() with prover !!!! - no warnings
+Starting proof of TestSetOf.twoEnums() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSetOf.twoEnums() with prover !!!! - no warnings
+Starting proof of TestSetOf.threeStrings() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSetOf.threeStrings() with prover !!!! - no warnings
+Starting proof of TestSetOf.symbolic(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSetOf.symbolic(String,String) with prover !!!! - no warnings
+Starting proof of TestSetOf.duplicate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSetOf.duplicate() with prover !!!! - no warnings
+Starting proof of TestSetOf.duplicateArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSetOf.duplicateArray() with prover !!!! - no warnings
+Starting proof of TestSetOf.array() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSetOf.array() with prover !!!! - no warnings
+Starting proof of TestSetOf.nullQuery() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSetOf.nullQuery() with prover !!!! - no warnings
+Starting proof of TestSetOf.copy() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSetOf.copy() with prover !!!! - no warnings
+Starting proof of TestSetOf.nullAfterDuplicate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSetOf.nullAfterDuplicate() with prover !!!! - no warnings
+Starting proof of TestSetOf.nullBeforeDuplicate() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSetOf.nullBeforeDuplicate() with prover !!!! - no warnings
+Starting proof of TestSetOf.wrong_duplicate() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Set-of/TestSetOf.java:148: verify: The prover cannot establish an assertion (ExceptionalPostcondition: $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Set-of/TestSetOf.java:145:) in method wrong_duplicate
+        Set<String> s = Set.of("a", "a");
+                              ^
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Set-of/TestSetOf.java:145: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Set-of/TestSetOf.java:148:
+    //@ public normal_behavior
+               ^
+Completed proof of TestSetOf.wrong_duplicate() with prover !!!! - with warnings
+Starting proof of TestSetOf.wrong_null() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Set-of/TestSetOf.java:152: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Set.jml:*:) in method wrong_null
+        Set<String> s = Set.of("a", null);
+                              ^
+$SPECS/java/util/Set.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Set-of/TestSetOf.java:152:
+    public static <E> Set<E> of(/*@ nullable */ E e1, /*@ nullable */ E e2);
+                             ^
+$SPECS/java/util/Set.jml:*: verify: Precondition conjunct is false: e2 != null
+    //-RAC@   recommends e1 != null && e2 != null else NullPointerException;
+                                          ^
+Completed proof of TestSetOf.wrong_null() with prover !!!! - with warnings
+Starting proof of TestSetOf.wrong_size() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-Set-of/TestSetOf.java:157: verify: The prover cannot establish an assertion (Assert) in method wrong_size
+        //@ check s.size() == 1;
+            ^
+Completed proof of TestSetOf.wrong_size() with prover !!!! - with warnings
+Completed proving methods in TestSetOf
+6 verification failures

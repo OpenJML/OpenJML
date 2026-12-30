@@ -1,0 +1,133 @@
+Proving methods in TestStrictMathInteger
+Starting proof of TestStrictMathInteger.ceilDiv() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.ceilDiv() with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.ceilMod() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.ceilMod() with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.exactQuotients() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.exactQuotients() with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.absExact() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.absExact() with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.clamp() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.clamp() with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.products() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.products() with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.ceilDivInt(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.ceilDivInt(int) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.ceilDivLong(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.ceilDivLong(long) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.ceilModInt(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.ceilModInt(int) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.ceilModLongInt(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.ceilModLongInt(long) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.ceilModLong(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.ceilModLong(long) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.divideExactInt(int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.divideExactInt(int,int) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.divideExactLong(long,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.divideExactLong(long,long) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.floorDivExactInt(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.floorDivExactInt(int) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.floorDivExactLong(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.floorDivExactLong(long) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.ceilDivExactInt(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.ceilDivExactInt(int) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.ceilDivExactLong(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.ceilDivExactLong(long) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.absExactInt(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.absExactInt(int) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.absExactLong(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.absExactLong(long) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.clampInt(long,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.clampInt(long,int,int) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.clampLong(long,long,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.clampLong(long,long,long) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.clampReversed(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.clampReversed(long) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.multiplyFull(int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.multiplyFull(int,int) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.multiplyHighSmall(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.multiplyHighSmall(long) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.zeroDivisors(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathInteger.zeroDivisors(int) with prover !!!! - no warnings
+Starting proof of TestStrictMathInteger.wrong_ceilDiv(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:273: verify: The prover cannot establish an assertion (Assert) in method wrong_ceilDiv
+        //@ check q == x / -4;
+            ^
+Completed proof of TestStrictMathInteger.wrong_ceilDiv(int) with prover !!!! - with warnings
+Starting proof of TestStrictMathInteger.wrong_ceilDivLimit() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:277: verify: The prover cannot establish an assertion (Assert) in method wrong_ceilDivLimit
+        //@ check StrictMath.ceilDiv(Integer.MIN_VALUE, -1) > 0;
+            ^
+Completed proof of TestStrictMathInteger.wrong_ceilDivLimit() with prover !!!! - with warnings
+Starting proof of TestStrictMathInteger.wrong_ceilMod(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:282: verify: The prover cannot establish an assertion (Assert) in method wrong_ceilMod
+        //@ check r >= 0;
+            ^
+Completed proof of TestStrictMathInteger.wrong_ceilMod(int) with prover !!!! - with warnings
+Starting proof of TestStrictMathInteger.wrong_divideExact(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:286: verify: The prover cannot establish an assertion (Assert) in method wrong_divideExact
+        //@ check StrictMath.divideExact(x, 2) * 2 == x;
+            ^
+Completed proof of TestStrictMathInteger.wrong_divideExact(int) with prover !!!! - with warnings
+Starting proof of TestStrictMathInteger.wrong_floorDivExact(long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:290: verify: The prover cannot establish an assertion (Assert) in method wrong_floorDivExact
+        //@ check StrictMath.floorDivExact(x, 4L) == x / 4;
+            ^
+Completed proof of TestStrictMathInteger.wrong_floorDivExact(long) with prover !!!! - with warnings
+Starting proof of TestStrictMathInteger.wrong_ceilDivExact(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:294: verify: The prover cannot establish an assertion (Assert) in method wrong_ceilDivExact
+        //@ check StrictMath.ceilDivExact(x, 4) == x / 4;
+            ^
+Completed proof of TestStrictMathInteger.wrong_ceilDivExact(int) with prover !!!! - with warnings
+Starting proof of TestStrictMathInteger.wrong_absExact(long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:299: verify: The prover cannot establish an assertion (Assert) in method wrong_absExact
+        //@ check StrictMath.absExact(a) == -a;
+            ^
+Completed proof of TestStrictMathInteger.wrong_absExact(long) with prover !!!! - with warnings
+Starting proof of TestStrictMathInteger.wrong_clamp(long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:303: verify: The prover cannot establish an assertion (Assert) in method wrong_clamp
+        //@ check StrictMath.clamp(v, 1L, 3L) == v;
+            ^
+Completed proof of TestStrictMathInteger.wrong_clamp(long) with prover !!!! - with warnings
+Starting proof of TestStrictMathInteger.wrong_multiplyFull(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:308: verify: The prover cannot establish an assertion (Assert) in method wrong_multiplyFull
+        //@ check r <= Integer.MAX_VALUE && r > x;
+            ^
+Completed proof of TestStrictMathInteger.wrong_multiplyFull(int) with prover !!!! - with warnings
+Starting proof of TestStrictMathInteger.wrong_multiplyHigh() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:312: verify: The prover cannot establish an assertion (Assert) in method wrong_multiplyHigh
+        //@ check StrictMath.multiplyHigh(-1L, 1L) == 0;
+            ^
+Completed proof of TestStrictMathInteger.wrong_multiplyHigh() with prover !!!! - with warnings
+Starting proof of TestStrictMathInteger.wrong_unsignedMultiplyHigh() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:316: verify: The prover cannot establish an assertion (Assert) in method wrong_unsignedMultiplyHigh
+        //@ check StrictMath.unsignedMultiplyHigh(-1L, -1L) == 0;
+            ^
+Completed proof of TestStrictMathInteger.wrong_unsignedMultiplyHigh() with prover !!!! - with warnings
+Completed proving methods in TestStrictMathInteger
+11 verification failures

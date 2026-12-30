@@ -1,0 +1,25 @@
+OUT:
+testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:222: verify: JML assertion is false
+        //@ check r == 1;
+            ^
+testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:230: verify: JML assertion is false
+        //@ check r == 2;
+            ^
+testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:238: verify: JML assertion is false
+        //@ check r == 1;
+            ^
+testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:246: verify: JML assertion is false
+        //@ check a.size() == 1;
+            ^
+testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:252: verify: JML assertion is false
+        //@ check r != null;
+            ^
+CAUGHT NoSuchElementException
+CAUGHT NoSuchElementException
+testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:269: verify: JML assertion is false
+        //@ check !b;
+            ^
+CAUGHT NullPointerException
+DONE
+
+ERR:

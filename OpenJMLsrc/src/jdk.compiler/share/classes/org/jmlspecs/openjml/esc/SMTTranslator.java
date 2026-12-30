@@ -4345,6 +4345,7 @@ public class SMTTranslator extends JmlTreeScanner {
      * Java definition is an IEEE operation (correctly rounded, so the same as the theory's); or null. 'strict' says
      * that the method is StrictMath's, which matters only for copySign. */
     protected /*@ nullable */ IExpr fpMath(String name, List<IExpr> args, boolean strict) {
+        if (args.isEmpty()) return null; // e.g. random()
         IExpr a = args.get(0);
         switch (args.size()) {
             case 1:

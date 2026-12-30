@@ -1,0 +1,58 @@
+Proving methods in TestAtomicLongModes
+Starting proof of TestAtomicLongModes.getSetPlain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongModes.getSetPlain() with prover !!!! - no warnings
+Starting proof of TestAtomicLongModes.getSetOpaque() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongModes.getSetOpaque() with prover !!!! - no warnings
+Starting proof of TestAtomicLongModes.getSetAcquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongModes.getSetAcquire() with prover !!!! - no warnings
+Starting proof of TestAtomicLongModes.exchange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongModes.exchange() with prover !!!! - no warnings
+Starting proof of TestAtomicLongModes.exchangeAcquireRelease() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongModes.exchangeAcquireRelease() with prover !!!! - no warnings
+Starting proof of TestAtomicLongModes.exchangeSymbolic(long,long,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongModes.exchangeSymbolic(long,long,long) with prover !!!! - no warnings
+Starting proof of TestAtomicLongModes.weakPlain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongModes.weakPlain() with prover !!!! - no warnings
+Starting proof of TestAtomicLongModes.weakVolatile() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongModes.weakVolatile() with prover !!!! - no warnings
+Starting proof of TestAtomicLongModes.weakAcquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongModes.weakAcquire() with prover !!!! - no warnings
+Starting proof of TestAtomicLongModes.weakRelease() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicLongModes.weakRelease() with prover !!!! - no warnings
+Starting proof of TestAtomicLongModes.wrong_getPlain() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong-modes/TestAtomicLongModes.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_getPlain
+        //@ check r == 6L;
+            ^
+Completed proof of TestAtomicLongModes.wrong_getPlain() with prover !!!! - with warnings
+Starting proof of TestAtomicLongModes.wrong_setRelease() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong-modes/TestAtomicLongModes.java:121: verify: The prover cannot establish an assertion (Assert) in method wrong_setRelease
+        //@ check a.get() == 5L;
+            ^
+Completed proof of TestAtomicLongModes.wrong_setRelease() with prover !!!! - with warnings
+Starting proof of TestAtomicLongModes.wrong_exchange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong-modes/TestAtomicLongModes.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_exchange
+        //@ check r == 6L; // the result is the old value
+            ^
+Completed proof of TestAtomicLongModes.wrong_exchange() with prover !!!! - with warnings
+Starting proof of TestAtomicLongModes.wrong_exchangeFails() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong-modes/TestAtomicLongModes.java:133: verify: The prover cannot establish an assertion (Assert) in method wrong_exchangeFails
+        //@ check a.get() == 6L;
+            ^
+Completed proof of TestAtomicLongModes.wrong_exchangeFails() with prover !!!! - with warnings
+Starting proof of TestAtomicLongModes.wrong_weak() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicLong-modes/TestAtomicLongModes.java:139: verify: The prover cannot establish an assertion (Assert) in method wrong_weak
+        //@ check a.get() == 5L;
+            ^
+Completed proof of TestAtomicLongModes.wrong_weak() with prover !!!! - with warnings
+Completed proving methods in TestAtomicLongModes
+5 verification failures
