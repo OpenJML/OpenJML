@@ -1,0 +1,7 @@
+test/gitbug1098_indirect/A.java:4: warning: JML model field does not have a representation: count
+    //@ public model int count; //@ in derived;
+                         ^
+test/gitbug1098_indirect/A.java:29: warning: JML model field does not have a representation: scount
+    //@ public model static int scount;
+                                ^
+2 warnings

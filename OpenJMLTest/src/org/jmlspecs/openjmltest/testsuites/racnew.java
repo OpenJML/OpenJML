@@ -2112,7 +2112,7 @@ public class racnew extends RacBase {
                 """
                 ,"/tt/PA.java:16: warning: JML model field does not have a representation: i",20
                 ,"A 6"
-                ,"B 0"
+                // The first print of b.i is skipped: PB has no representation
                 ,"B 6"
                 ,"END"
                 );
@@ -2246,7 +2246,6 @@ public class racnew extends RacBase {
                 }
                 """
                 ,"/tt/A.java:3: warning: JML model field does not have a representation: i", 24
-                ,"/tt/A.java:5: warning: JML ignoring statement because model field does not have a representation: tt.A.i",39
                 ,"END"
         );
     }

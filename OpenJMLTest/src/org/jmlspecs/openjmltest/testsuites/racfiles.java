@@ -138,7 +138,7 @@ public class racfiles extends RacBase {
 
     @Test
     public void racNoModel2() {
-        expectedExit = 1;
+        expectedRACExit = 1;
         helpRac("test/racNoModel","test/racNoModel/test2","NoModelTest","--rac-missing-model-field-rep=fail");
     }
 
@@ -176,7 +176,7 @@ public class racfiles extends RacBase {
 
     @Test
     public void racNoModelInh2() {
-        expectedExit = 1;
+        expectedRACExit = 1;
         helpRac("test/racNoModelInh","test/racNoModelInh/test2","NoModelTest","--rac-missing-model-field-rep=fail");
     }
 
@@ -420,7 +420,6 @@ public class racfiles extends RacBase {
 
     @Test
     public void gitbug584b() {
-        expectedExit = 1;
         helpRac("test/gitbug584", "test/gitbug584b", "AClass", "--rac-missing-model-field-rep=fail");
     }
 
@@ -1142,13 +1141,36 @@ public class racfiles extends RacBase {
 
     @Test
     public void gitbug1098_inheritedFail() {
-        expectedExit = 1;
+        expectedRACExit = 1;
         helpRac("test/gitbug1098_inherited", "test/gitbug1098_inheritedFail", "A", "--rac-missing-model-field-rep=fail");
     }
 
     @Test
     public void gitbug1098_represented() {
         helpRac("test/gitbug1098_represented", "test/gitbug1098_represented", "A", "--rac-missing-model-field-rep=fail");
+    }
+
+    @Test
+    public void gitbug1098_indirect() {
+        helpRac("test/gitbug1098_indirect", "test/gitbug1098_indirect", "A");
+    }
+
+    // Whether a clause is skipped depends on the object, not on the static type of the receiver
+    @Test
+    public void gitbug1098_dispatch() {
+        helpRac("test/gitbug1098_dispatch", "test/gitbug1098_dispatch", "A");
+    }
+
+    @Test
+    public void gitbug1098_dispatchZero() {
+        helpRac("test/gitbug1098_dispatch", "test/gitbug1098_dispatchZero", "A", "--rac-missing-model-field-rep=zero-quiet");
+    }
+
+    // The program ends when the field is read
+    @Test
+    public void gitbug1098_dispatchFail() {
+        expectedRACExit = 1;
+        helpRac("test/gitbug1098_dispatch", "test/gitbug1098_dispatchFail", "A", "--rac-missing-model-field-rep=fail-quiet");
     }
 
     // Stream programs compile and run with no warnings: specs that use model fields are not for RAC

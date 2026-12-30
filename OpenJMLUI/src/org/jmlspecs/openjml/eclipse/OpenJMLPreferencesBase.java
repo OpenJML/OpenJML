@@ -425,9 +425,12 @@ abstract class OpenJMLPreferencesBase extends PreferencePage
         addEditor(new ComboFieldEditor(OpenJMLOptions.racMissingModelFieldRepKey,
                 "Action when model field has no rep clause (--rac-missing-model-field-rep):",
                 new String[][] {
-                    { "skip",  "skip"  },
-                    { "warn",  "warn"  },
-                    { "error", "error" } },
+                    { "skip",       "skip"       },
+                    { "skip-quiet", "skip-quiet" },
+                    { "zero",       "zero"       },
+                    { "zero-quiet", "zero-quiet" },
+                    { "fail",       "fail"       },
+                    { "fail-quiet", "fail-quiet" } },
                 parent));
 
         finalizeTab(parent);

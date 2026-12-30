@@ -1,0 +1,24 @@
+OUT:
+test/gitbug1098_dispatch/A.java:21: verify: JML assertion is false
+        //@ check i.size == 4; // false for Good, skipped for Bad
+            ^
+test/gitbug1098_dispatch/A.java:12: verify: JML postcondition is false
+    public int size() { return n + 1; } // false postcondition
+               ^
+test/gitbug1098_dispatch/A.java:5: verify: Associated declaration: test/gitbug1098_dispatch/A.java:12:
+    //@ ensures \result == size;
+        ^
+test/gitbug1098_dispatch/A.java:22: verify: JML postcondition is false
+        System.out.println(i.size());
+                                 ^
+test/gitbug1098_dispatch/A.java:5: verify: Associated declaration: test/gitbug1098_dispatch/A.java:22:
+    //@ ensures \result == size;
+        ^
+4
+
+ERR:
+Exception in thread "main" org.jmlspecs.runtime.JmlAssertionError: JML model field does not have a representation: I.size
+	at java.base/org.jmlspecs.runtime.Utils.noRepresentationFail(Utils.java:894)
+	at I.`model$size(A.java:3)
+	at A.test(A.java:21)
+	at A.main(A.java:27)

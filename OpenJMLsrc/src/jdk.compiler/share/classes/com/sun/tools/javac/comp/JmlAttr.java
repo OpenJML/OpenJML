@@ -625,13 +625,14 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     }
     
     /** RAC: reports the model fields that concrete class c, or a function object of functional interface c, inherits
-     *  from interfaces and abstract classes without any represents clause for them (#1098) */
+     *  from interfaces and abstract classes, or that are declared abstract, without any represents clause for them (#1098) */
     protected void checkInheritedModelFields(DiagnosticPosition pos, ClassSymbol c) {
         if (!utils.rac) return;
         var memberEnter = JmlMemberEnter.instance(context);
         var parents = utils.parents(c, false);
         var missing = new java.util.TreeSet<String>();
         for (ClassSymbol p: parents) {
+            if (p == c && !c.isInterface()) continue; // c declares its own field abstract, to be represented in a derived class
             for (VarSymbol field: memberEnter.inheritedModelFields.getOrDefault(p, java.util.List.of())) {
                 if (parents.stream().noneMatch(q -> hasRacRepresentation(q, field))) missing.add(p.name + "." + field.name);
             }

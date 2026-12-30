@@ -2458,6 +2458,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** RAC: ghost locals whose initializer reads a model field without a representation, mapped to that field (#1195) */
 	protected Map<Symbol,String> racNoRepGhosts = new HashMap<>();
 
+	/** RAC: true while translating the assignment or initialization of a ghost variable. Skipping one at run time would leave a stale ghost
+	 *  value, so it is skipped at compile time, with later uses of the ghost, if the static type of the receiver of a model
+	 *  field has no representation. Other JML is skipped at run time, by the field's default implementation (#1098). */
+	protected boolean racGhostCode = false;
+
+	/** RAC: true while translating a set statement that only calls a method, which is skipped at run time if it reads a model
+	 *  field without a representation (#1098) */
+	protected boolean racSetCall = false;
+
 	/** RAC: true in an adder that only probes a ghost field's initializer; it reports nothing (#1203) */
 	protected boolean racProbe = false;
 
@@ -3594,6 +3603,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 			stats.add(M.at(p).Throw(treeutils.makeUtilsMethodCall(p, "evaluationError",
 					treeutils.makeIdent(p, ex.sym), treeutils.makeStringLiteral(p, message), treeutils.makeBooleanLiteral(p, !javaAssert))));
+			if (racSetCall) {
+				JCExpression noRep = treeutils.makeUtilsMethodCall(p, "isNoRepresentation", treeutils.makeIdent(p, ex.sym));
+				return List.of(M.at(p).If(treeutils.makeNot(p, noRep), M.at(p).Block(0L, stats.toList()), null));
+			}
 			return stats.toList();
 		});
 	}
@@ -4694,7 +4707,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		// clsym is the static class of the receiver, which may not have derived
 		// represents clauses
 		Type staticBasetype = clsym.type;
-		if (classDecl != null) {
+		if (rac) {
+			Type t = translatedSelector == null ? null : translatedSelector.type;
+			if (t != null && t.tsym instanceof ClassSymbol c && c.isSubClass(clsym, types)) staticBasetype = t;
+		} else if (classDecl != null) {
 			if (classDecl.type.tsym.isSubClass(clsym, types))
 				staticBasetype = classDecl.type;
 		}
@@ -4706,6 +4722,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					result = eresult = app;
 					treeutils.copyEndPosition(eresult, that);
 					if ((md.mods.flags & Utils.JMLADDED) == 0) return; // model field has a real rep
+					if (!racGhostCode) return; // the generated method for the object's dynamic type decides
 				}
 				// The current model method has no representation
 				
@@ -13730,7 +13747,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									// well)
 							preId.pos = pre.pos;
 							addStat(treeutils.makeAssignStat(pre.pos, copy(preId), pre));
-							if (preUnknown == null && !treeutils.isTrueLit(pre)) {
+							// The block may also evaluate old clauses (#1098)
+							if (preUnknown == null && !(treeutils.isTrueLit(pre) && racNeedsNoGuard(M.at(pre).Block(0L, currentStatements.toList())))) {
 								ListBuffer<JCStatement> save = currentStatements;
 								currentStatements = outerDeclarations;
 								preUnknown = newTemp(treeutils.falseLit);
@@ -20779,7 +20797,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				result = eresult = copy(that);
 
 			} else if (rac && utils.isModel(sym) && sym instanceof VarSymbol && !convertingAssignable) {
-			    JCExpression recv = currentEnv.currentReceiver != null ? copy(currentEnv.currentReceiver) : copy(that);
+			    JCExpression recv = utils.isJMLStatic(sym) ? treeutils.makeType(that.pos, sym.owner.type)
+			            : currentEnv.currentReceiver != null ? copy(currentEnv.currentReceiver) : copy(that);
                 JCFieldAccess fcn = M.at(that.pos).Select(recv, names.fromString(Strings.modelFieldMethodPrefix + that.name.toString()));
                 var mm = JmlMemberEnter.instance(context).modelMethods.get(sym);
                 if (mm != null) {
@@ -26070,7 +26089,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		result = null;
 		if (that.clauseType == SetStatement.setClause) {
 			boolean saved = translatingJML;
+			boolean savedGhostCode = racGhostCode;
+			boolean savedSetCall = racSetCall;
 			translatingJML = true;
+			racSetCall = rac && that.statement instanceof JCExpressionStatement st && st.expr instanceof JCMethodInvocation;
+			racGhostCode = rac && !racSetCall;
 			condition = treeutils.trueLit;
 			try {
 				addTraceableComment(that); // after the check on the key
@@ -26084,6 +26107,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				result = null;
 			} finally {
 				translatingJML = saved;
+				racGhostCode = savedGhostCode;
+				racSetCall = savedSetCall;
 				condition = null;
 			}
         } else if (that.clauseType == Refining.endClause) {
@@ -28015,7 +28040,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					// checkAccessEnabled = enclosingMethod != null; // FIXME - decide how to handle
 					// initialization of class fields
 //					try {
-					init = attr.isGhost(that.mods) ? convertJML(that.init) : convertExpr(that.init);
+					boolean savedGhostCode = racGhostCode;
+					racGhostCode = rac && attr.isGhost(that.mods);
+					try {
+						init = attr.isGhost(that.mods) ? convertJML(that.init) : convertExpr(that.init);
+					} finally {
+						racGhostCode = savedGhostCode;
+					}
 					if (rac) racSetFieldInitTranslates(that.sym, true);
 //					} catch (Utils.JmlNotImplementedException e) {
 //					    throw e;

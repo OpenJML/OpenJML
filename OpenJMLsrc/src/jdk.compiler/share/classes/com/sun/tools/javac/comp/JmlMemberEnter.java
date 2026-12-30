@@ -718,7 +718,6 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
             if (init == null) init = JmlTreeUtils.instance(context).makeZeroEquivalentLit(vdecl,vdecl.sym.type);
             
             JCTree.JCReturn returnStatement = jmlF.Return(init);
-            JCTree.JCThrow throwStatement = jmlF.Throw(jmlF.NewClass(null, List.<JCExpression>nil(), utils.nametree(decl.pos,-1,Strings.jmlSpecsPackage + ".NoModelFieldMethod",null), List.<JCExpression>nil(), null));
             
             modelMethodNames.put(vsym.name,vdecl);
             JmlMethodDecl mr = makeModelFieldMethod(vdecl,tsp);
@@ -746,12 +745,23 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
             }
             if (mr.body == null) mr.body = jmlF.Block(0,null);
             mr.body.stats = List.<JCStatement>of(returnStatement);
+            if (found == null) {
+                // The default implementation; an overriding method is generated for a represents clause in a derived class
+                String opt = JmlOption.RAC_MISSING_MODEL_FIELD_REP.value(context);
+                if (!opt.startsWith("zero")) {
+                    JmlTreeUtils treeutils = JmlTreeUtils.instance(context);
+                    JCExpression call = treeutils.makeUtilsMethodCall(vdecl.pos,
+                            opt.startsWith("fail") ? "noRepresentationFail" : "noRepresentationSkip",
+                            treeutils.makeStringLiteral(vdecl.pos, sym.name + "." + vdecl.name));
+                    mr.body.stats = mr.body.stats.prepend(jmlF.at(vdecl.pos).Exec(call));
+                }
+            }
 
             // NOTE: Various conditions on model fields and represents clauses are checked later during attribution
             //if (vdecl.name.toString().equals("theFloat")) System.out.println("theFloat rep = " + (found != null) + " " + isAbstract + " " + ((mr.mods.flags & Utils.JMLADDED) == 0));
-            if (found == null && !vdecl.sym.isAbstract()) { // no complaint if model field is abstract
+            if (found == null) {
                 boolean inheritable = !utils.isJMLStatic(vdecl.sym) && (vdecl.sym.flags() & Flags.PRIVATE) == 0;
-                if (inheritable && (sym.flags() & (Flags.INTERFACE|Flags.ABSTRACT)) != 0) {
+                if (vdecl.sym.isAbstract() || inheritable && (sym.flags() & (Flags.INTERFACE|Flags.ABSTRACT)) != 0) {
                     // Reported for each concrete class that has no representation (JmlAttr.checkInheritedModelFields)
                     inheritedModelFields.computeIfAbsent(sym, k -> new java.util.ArrayList<>()).add(vdecl.sym);
                 } else {
@@ -817,8 +827,8 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
         return newdefs;
     }
     
-    /** RAC: for an interface or abstract class, its model fields that have no representation there and that a
-     *  concrete class may give one (#1098) */
+    /** RAC: for a class or interface, its model fields that have no representation there and that a derived class is to
+     *  give one: the abstract ones and, in an interface or abstract class, all that are inherited (#1098) */
     public final java.util.Map<ClassSymbol, java.util.List<VarSymbol>> inheritedModelFields = new java.util.HashMap<>();
 
     /** RAC: reports, per --rac-missing-model-field-rep, that model fields have no representation;
@@ -826,10 +836,9 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
     public void reportNoRepresentation(JavaFileObject source, DiagnosticPosition pos, String keySuffix, String fieldNames) {
         String opt = JmlOption.RAC_MISSING_MODEL_FIELD_REP.value(context);
         switch (opt) {
-            case "skip" -> utils.warning(source, pos, "jml.no.model.method.implementation" + keySuffix, fieldNames);
-            case "fail" -> utils.error(source, pos, "jml.no.model.method.implementation" + keySuffix, fieldNames);
+            case "skip", "fail" -> utils.warning(source, pos, "jml.no.model.method.implementation" + keySuffix, fieldNames);
             case "zero" -> utils.warning(source, pos, "jml.no.model.method.default" + keySuffix, fieldNames);
-            case "skip-quiet", "zero-quiet" -> {}
+            case "skip-quiet", "zero-quiet", "fail-quiet" -> {}
             default -> utils.error(source, pos, "jml.internal", "Missing case for a value of " + JmlOption.RAC_MISSING_MODEL_FIELD_REP + ": " + opt);
         }
     }

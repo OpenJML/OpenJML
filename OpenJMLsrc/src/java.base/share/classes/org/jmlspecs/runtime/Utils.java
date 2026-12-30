@@ -876,10 +876,39 @@ public class Utils {
         throw new NoModelMethodImplementationException(name);
     }
 
-    /** True if e is RAC's signal that a model method has no implementation: not an exception of the
-     *  program, so it is not checked against signals and signals_only clauses (#1380) */
+    /** True if e is RAC's signal that a model method has no implementation or that an evaluation of JML is to end: not an
+     *  exception of the program, so it is not checked against signals and signals_only clauses (#1380, #1098) */
     public static boolean isNoModelMethodImplementation(Throwable e) {
-        return e instanceof NoModelMethodImplementationException;
+        return e instanceof NoModelMethodImplementationException || e instanceof Undefined;
+    }
+
+    /** Thrown to end the evaluation of JML that reads a model field without a representation; not reported (#1098) */
+    private static class NoRepresentation extends Undefined {
+        private static final long serialVersionUID = 1L;
+        NoRepresentation(String message) {
+            super(message, UNDEFINED_EXCEPTION, null);
+        }
+    }
+
+    /** True if t was thrown because a model field has no representation and the JML that reads it is to be skipped */
+    public static boolean isNoRepresentation(Throwable t) {
+        return t instanceof NoRepresentation;
+    }
+
+    /** The default implementation of a model field without a representation: silently ends the evaluation of the JML
+     *  statement or clause that reads the field, which is then skipped (#1098) */
+    public static void noRepresentationSkip(String name) {
+        throw new NoRepresentation(noRepresentationMessage(name));
+    }
+
+    /** The default implementation of a model field without a representation, for --rac-missing-model-field-rep=fail:
+     *  always ends the program, however assertion failures are reported (#1098) */
+    public static void noRepresentationFail(String name) {
+        throw new JmlAssertionError(noRepresentationMessage(name), UNDEFINED_EXCEPTION);
+    }
+
+    private static String noRepresentationMessage(String name) {
+        return "JML model field does not have a representation: " + name;
     }
     
     /** Used just for debugging - a breakpoint is kept set within the method */

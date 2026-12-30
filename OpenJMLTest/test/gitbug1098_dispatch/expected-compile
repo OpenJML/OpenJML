@@ -1,0 +1,4 @@
+test/gitbug1098_dispatch/A.java:15: warning: Inherited JML model fields do not have a representation: I.size
+class Bad implements I {
+^
+1 warning
