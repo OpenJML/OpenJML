@@ -1411,4 +1411,16 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1436() {
         helpEscSimple();
     }
+
+    // A call of an inner-class method havocs a field of the enclosing class on the callee's enclosing instance (#1376)
+    @Test
+    public void gitbug1376() {
+        helpEscSimple();
+    }
+
+    // The specifications a class inherits from an inner class are about the enclosing instance of the latter (#1376)
+    @Test
+    public void gitbug1376_subclass() {
+        helpEscSimple();
+    }
 }
