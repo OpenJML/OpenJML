@@ -1,0 +1,161 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.setNextF(@Nullable TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setNextF(@Nullable TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.setNext2(@Nullable TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setNext2(@Nullable TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.setNextAll(@Nullable TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setNextAll(@Nullable TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.setArr(@Nullable TestJava,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setArr(@Nullable TestJava,int) with prover !!!! - no warnings
+Starting proof of TestJava.setArrAll(@Nullable TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setArrAll(@Nullable TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.setElem(@Nullable TestJava @Nullable [],int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.setElem(@Nullable TestJava @Nullable [],int) with prover !!!! - no warnings
+Starting proof of TestJava.callNull(TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callNull(TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.callNullField(TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callNullField(TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.callNonNull(TestJava,TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.callNonNull(TestJava,TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.callMayChange(TestJava) with prover !!!!
+test/gitbug1257a/TestJava.java:79: verify: The prover cannot establish an assertion (Assert) in method callMayChange
+        //@ check a.next.f == f0; // ERROR
+            ^
+Completed proof of TestJava.callMayChange(TestJava) with prover !!!! - with warnings
+Starting proof of TestJava.callMaybeNull(TestJava) with prover !!!!
+test/gitbug1257a/TestJava.java:85: verify: The prover cannot establish an assertion (Assignable: test/gitbug1257a/TestJava.java:83:) in method callMaybeNull: o.next.f
+        setNextF(a); // ERROR: a.next may be non-null
+                ^
+test/gitbug1257a/TestJava.java:83: verify: Associated declaration: test/gitbug1257a/TestJava.java:85:
+    //@   assignable \nothing;
+          ^
+Completed proof of TestJava.callMaybeNull(TestJava) with prover !!!! - with warnings
+Starting proof of TestJava.getNextF(@Nullable TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.getNextF(@Nullable TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.readsNothing() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.readsNothing() with prover !!!! - no warnings
+Starting proof of TestJava.loop(@Nullable TestJava,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.loop(@Nullable TestJava,int) with prover !!!! - no warnings
+Starting proof of TestJava.havocs(TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.havocs(TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.deref(@Nullable TestJava) with prover !!!!
+test/gitbug1257a/TestJava.java:120: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method deref
+    public static void deref(/*@ nullable */ TestJava o) { o.next.f = 1; } // ERROR: o or o.next may be null
+                                                            ^
+test/gitbug1257a/TestJava.java:120: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method deref
+    public static void deref(/*@ nullable */ TestJava o) { o.next.f = 1; } // ERROR: o or o.next may be null
+                                                                 ^
+Completed proof of TestJava.deref(@Nullable TestJava) with prover !!!! - with warnings
+Starting proof of TestJava.wrong(@Nullable TestJava) with prover !!!!
+test/gitbug1257a/TestJava.java:124: verify: The prover cannot establish an assertion (Assignable: test/gitbug1257a/TestJava.java:123:) in method wrong: o.next.g
+    public static void wrong(/*@ nullable */ TestJava o) { if (o != null && o.next != null) o.next.g = 1; } // ERROR: not in the frame
+                                                                                                     ^
+test/gitbug1257a/TestJava.java:123: verify: Associated declaration: test/gitbug1257a/TestJava.java:124:
+    //@   assignable o.next.f;
+          ^
+Completed proof of TestJava.wrong(@Nullable TestJava) with prover !!!! - with warnings
+Starting proof of TestJava.badIndex(@Nullable TestJava @Nullable [],int) with prover !!!!
+test/gitbug1257a/TestJava.java:127: verify: The prover cannot establish an assertion (UndefinedTooLargeIndex) in method badIndex
+    //@   assignable a[i].f; // ERROR: index
+                      ^
+test/gitbug1257a/TestJava.java:127: verify: The prover cannot establish an assertion (UndefinedNegativeIndex) in method badIndex
+    //@   assignable a[i].f; // ERROR: index
+                      ^
+Completed proof of TestJava.badIndex(@Nullable TestJava @Nullable [],int) with prover !!!! - with warnings
+Starting proof of TestJava.badIndexValue(int @Nullable [],@Nullable TestJava) with prover !!!!
+test/gitbug1257a/TestJava.java:132: verify: The prover cannot establish an assertion (UndefinedNullDeReference) in method badIndexValue
+    //@   assignable a[p.f - p.f]; // ERROR: p may be null, and matters if a is not null
+                        ^
+Completed proof of TestJava.badIndexValue(int @Nullable [],@Nullable TestJava) with prover !!!! - with warnings
+Starting proof of TestJava.unusedIndexValue(int @Nullable [],@Nullable TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.unusedIndexValue(int @Nullable [],@Nullable TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.elems(@Nullable TestJava @Nullable []) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.elems(@Nullable TestJava @Nullable []) with prover !!!! - no warnings
+Starting proof of TestJava.elemsNull(TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.elemsNull(TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.elemsEmpty(@Nullable TestJava[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.elemsEmpty(@Nullable TestJava[]) with prover !!!! - no warnings
+Starting proof of TestJava.elemsAllNull(@Nullable TestJava[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.elemsAllNull(@Nullable TestJava[]) with prover !!!! - no warnings
+Starting proof of TestJava.elemsSomeNull(@Nullable TestJava[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.elemsSomeNull(@Nullable TestJava[]) with prover !!!! - no warnings
+Starting proof of TestJava.elemsNotAll(@Nullable TestJava[]) with prover !!!!
+test/gitbug1257a/TestJava.java:172: verify: The prover cannot establish an assertion (Assignable: test/gitbug1257a/TestJava.java:171:) in method elemsNotAll: a[*].f
+    public static void elemsNotAll(/*@ nullable */ TestJava[] a) { elems(a); } // ERROR: a[0].f
+                                                                        ^
+test/gitbug1257a/TestJava.java:171: verify: Associated declaration: test/gitbug1257a/TestJava.java:172:
+    //@   assignable a[1].f;
+          ^
+Completed proof of TestJava.elemsNotAll(@Nullable TestJava[]) with prover !!!! - with warnings
+Starting proof of TestJava.elemsNullOrSame(@Nullable TestJava[],@Nullable TestJava @Nullable []) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.elemsNullOrSame(@Nullable TestJava[],@Nullable TestJava @Nullable []) with prover !!!! - no warnings
+Starting proof of TestJava.kids(@Nullable TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.kids(@Nullable TestJava) with prover !!!! - no warnings
+Starting proof of TestJava.kidsNull() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.kidsNull() with prover !!!! - no warnings
+Starting proof of TestJava.rows(int @Nullable [] @Nullable []) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.rows(int @Nullable [] @Nullable []) with prover !!!! - no warnings
+Starting proof of TestJava.rowsNull() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.rowsNull() with prover !!!! - no warnings
+Starting proof of TestJava.rowsMaybeNull(int @Nullable [] @Nullable []) with prover !!!!
+test/gitbug1257a/TestJava.java:199: verify: The prover cannot establish an assertion (Assignable: test/gitbug1257a/TestJava.java:198:) in method rowsMaybeNull: m[*][*]
+    public static void rowsMaybeNull(int /*@ nullable */ [] /*@ nullable */ [] m) { rows(m); } // ERROR: m may be non-null
+                                                                                        ^
+test/gitbug1257a/TestJava.java:198: verify: Associated declaration: test/gitbug1257a/TestJava.java:199:
+    //@   assignable \nothing;
+          ^
+Completed proof of TestJava.rowsMaybeNull(int @Nullable [] @Nullable []) with prover !!!! - with warnings
+Completed proving methods in TestJava
+14 verification failures
