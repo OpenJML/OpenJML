@@ -5,5 +5,7 @@ LOCAL=$(dirname "$BASH_SOURCE[0]" )
 
 ## A --compile'd program runs as plain Java: ghost initializers and JML statements do not execute (#1082)
 rm -rf actual bin
-(openjml --compile -d bin src/p/R.java && "$JDKBIN/java$EXE" -cp bin p.R) >& actual
+( expect_exit 0 openjml --compile -d bin src/p/R.java
+  expect_exit 0 "$JDKBIN/java$EXE" -cp bin p.R
+) >& actual
 expected_output expected | diff actual - && rm -rf actual bin
