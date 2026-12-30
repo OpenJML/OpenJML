@@ -7,7 +7,8 @@ import java.nio.file.*;
 import org.jmlspecs.openjmltest.*;
 import org.junit.*;
 
-/** Tests '*' as the line number of a library spec location in expected output (Issue #1453) */
+/** Tests of the test harness: '*' as the line number of a library spec location in expected output (Issue #1453),
+ * and reading the output of RAC programs (#1485) */
 public class outputcompare extends JmlTestSuite {
 
     static final String LIST = "$SPECS/java/util/List.jml:";
@@ -65,5 +66,26 @@ public class outputcompare extends JmlTestSuite {
             Files.delete(exp);
             Files.delete(act);
         }
+    }
+
+    /** The output of a RAC program is read to its end, also if the program ends before that (#1485) */
+    @Test
+    public void slowOutput() {
+        var slow = new java.io.InputStream() {
+            int n = 0;
+            @Override
+            public int read() {
+                if (n == 5) return -1;
+                try {
+                    Thread.sleep(50);
+                } catch (InterruptedException e) {
+                    return -1;
+                }
+                return 'a' + n++;
+            }
+        };
+        var gobbler = new StreamGobbler(slow);
+        gobbler.start();
+        assertEquals("abcde", gobbler.input());
     }
 }
