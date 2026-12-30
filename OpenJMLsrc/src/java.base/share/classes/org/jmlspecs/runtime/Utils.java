@@ -177,15 +177,15 @@ public class Utils {
         return t instanceof Undefined u ? u : new Undefined(t.toString(), UNDEFINED_EXCEPTION, t);
     }
 
-    /** True if t says that a JML member is not in the class file, since the class was compiled without OpenJML. (A model
-     * method without an implementation is not one of these: calling it is undefined.) */
+    /** True if t says that a JML member is not in the class file, since the class was compiled without OpenJML. */
     private static boolean isMissing(Throwable t) {
         return t instanceof NoSuchMethodError || t instanceof NoSuchFieldError;
     }
 
     /** The report for t; associated is a further line for it, or null */
     public static String undefinedMessage(Throwable t, String message, @Nullable String associated) {
-        message = message + exceptionDescription(t);
+        if (t instanceof NoImplementation n) message = withText(message, NO_IMPLEMENTATION + "; the clause is skipped: " + n.member);
+        else message = message + exceptionDescription(t);
         return associated == null ? message : message + associated;
     }
 
@@ -233,6 +233,11 @@ public class Utils {
     }
 
     public static boolean isUndefinedQuiet(Throwable t, String message) {
+        if (t instanceof NoImplementation n) {
+            boolean report = n.report;
+            n.report = false;
+            return report;
+        }
         if (t instanceof Undefined) return false;
         if (isAssertionFailure(t)) throw (Error)t;
         if (t instanceof VirtualMachineError) throw evaluationError(t, message, true);
@@ -245,7 +250,9 @@ public class Utils {
         if (isAssertionFailure(t)) return (Error)t;
         String label = UNDEFINED_EXCEPTION;
         Throwable cause = t;
-        if (t instanceof Undefined u) {
+        if (t instanceof NoImplementation) {
+            message = withText(message, t.getMessage());
+        } else if (t instanceof Undefined u) {
             message = u.getMessage();
             label = u.label;
             cause = u.getCause();
@@ -865,52 +872,41 @@ public class Utils {
         return Character.toString(b);
     }
     
-    static public class NoModelMethodImplementationException extends RuntimeException {
+    /** Thrown to end the evaluation of JML that uses a model field without a represents clause or a model method without a
+     *  body, in the class of the object or its supertypes (#1098) */
+    private static class NoImplementation extends Undefined {
         private static final long serialVersionUID = 1L;
-        public NoModelMethodImplementationException(String name) {
-            super("No model method implementation found for " + name);
-        }
-    }
-    
-    public static void noModelMethodImplementation(String name) {
-        throw new NoModelMethodImplementationException(name);
-    }
-
-    /** True if e is RAC's signal that a model method has no implementation or that an evaluation of JML is to end: not an
-     *  exception of the program, so it is not checked against signals and signals_only clauses (#1380, #1098) */
-    public static boolean isNoModelMethodImplementation(Throwable e) {
-        return e instanceof NoModelMethodImplementationException || e instanceof Undefined;
-    }
-
-    /** Thrown to end the evaluation of JML that reads a model field without a representation; not reported (#1098) */
-    private static class NoRepresentation extends Undefined {
-        private static final long serialVersionUID = 1L;
-        NoRepresentation(String message) {
-            super(message, UNDEFINED_EXCEPTION, null);
+        final String member;
+        boolean report; // whether it is still to be reported
+        NoImplementation(String member, boolean report) {
+            super(NO_IMPLEMENTATION + ": " + member, UNDEFINED_EXCEPTION, null);
+            this.member = member;
+            this.report = report;
         }
     }
 
-    /** True if t was thrown because a model field has no representation and the JML that reads it is to be skipped */
-    public static boolean isNoRepresentation(Throwable t) {
-        return t instanceof NoRepresentation;
+    private static final String NO_IMPLEMENTATION = "JML model field or method has no implementation";
+
+    /** The default implementation of a model field or method: the JML statement or clause that uses it is skipped, which is
+     *  reported if report is true. A ghost statement cannot be skipped: that ends the program. */
+    public static void noImplementation(String member, boolean report) {
+        throw new NoImplementation(member, report);
     }
 
-    /** The default implementation of a model field without a representation: silently ends the evaluation of the JML
-     *  statement or clause that reads the field, which is then skipped (#1098) */
-    public static void noRepresentationSkip(String name) {
-        throw new NoRepresentation(noRepresentationMessage(name));
+    /** The location and source line of message, the report of an undefined expression, but with the given text */
+    private static String withText(String message, String text) {
+        int k = message.indexOf(" verify: ");
+        int begin = k < 0 ? 0 : k + " verify: ".length();
+        int end = message.indexOf('\n', begin);
+        return message.substring(0, begin) + text + (end < 0 ? "" : message.substring(end));
     }
 
-    /** The default implementation of a model field without a representation, for --rac-missing-model-field-rep=fail:
-     *  always ends the program, however assertion failures are reported (#1098) */
-    public static void noRepresentationFail(String name) {
-        throw new JmlAssertionError(noRepresentationMessage(name), UNDEFINED_EXCEPTION);
+    /** True if e is RAC's signal that an evaluation of JML is to end: not an exception of the program, so it is not checked
+     *  against signals and signals_only clauses (#1380, #1098) */
+    public static boolean isEndOfEvaluation(Throwable e) {
+        return e instanceof Undefined;
     }
 
-    private static String noRepresentationMessage(String name) {
-        return "JML model field does not have a representation: " + name;
-    }
-    
     /** Used just for debugging - a breakpoint is kept set within the method */
     public boolean print(String msg) {
         System.out.println(msg);

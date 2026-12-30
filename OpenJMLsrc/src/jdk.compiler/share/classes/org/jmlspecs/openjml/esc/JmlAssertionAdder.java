@@ -2455,18 +2455,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** RAC: ghost locals whose initializer could not be translated; JML that uses them is skipped too (#1151) */
 	protected Set<Symbol> racUninitializedGhosts = new HashSet<>();
 
-	/** RAC: ghost locals whose initializer reads a model field without a representation, mapped to that field (#1195) */
-	protected Map<Symbol,String> racNoRepGhosts = new HashMap<>();
-
-	/** RAC: true while translating the assignment or initialization of a ghost variable. Skipping one at run time would leave a stale ghost
-	 *  value, so it is skipped at compile time, with later uses of the ghost, if the static type of the receiver of a model
-	 *  field has no representation. Other JML is skipped at run time, by the field's default implementation (#1098). */
-	protected boolean racGhostCode = false;
-
-	/** RAC: true while translating a set statement that only calls a method, which is skipped at run time if it reads a model
-	 *  field without a representation (#1098) */
-	protected boolean racSetCall = false;
-
 	/** RAC: true in an adder that only probes a ghost field's initializer; it reports nothing (#1203) */
 	protected boolean racProbe = false;
 
@@ -2484,28 +2472,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	/** RAC: records whether the initializer of v, if a field, translates (#1203) */
 	protected void racSetFieldInitTranslates(VarSymbol v, boolean ok) {
-		racSetFieldInitTranslates(v, ok, null);
-	}
-
-	/** RAC: as above, also recording the model field without a representation that the initializer reads (#1195) */
-	protected void racSetFieldInitTranslates(VarSymbol v, boolean ok, String missingRep) {
 		if (v.owner instanceof ClassSymbol) {
 			var fs = specs.get(v);
-			if (fs != null) {
-				fs.racInitTranslates = ok;
-				fs.racInitMissingRep = missingRep;
-			}
+			if (fs != null) fs.racInitTranslates = ok;
 		}
 	}
 
 	/** RAC: the exception for a use of ghost sym, which racUntranslatedGhost says is untranslated (#1195) */
 	protected JmlNotImplementedException racUntranslatedGhostUse(DiagnosticPosition pos, Symbol sym) {
-		String rep = racNoRepGhosts.get(sym);
-		if (rep == null && sym.owner instanceof ClassSymbol) {
-			var fs = specs.get((VarSymbol)sym);
-			if (fs != null) rep = fs.racInitMissingRep;
-		}
-		if (rep != null) return new JmlNotImplementedException.NoRep(pos, sym.name.toString(), rep);
 		return new JmlNotImplementedException(pos, "ghost variable " + sym.name + ", whose initializer is not implemented");
 	}
 
@@ -2546,15 +2520,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 
 	public void notImplemented(String location, JmlNotImplementedException source, JavaFileObject file) {
-		if (source instanceof JmlNotImplementedException.NoRep nr) {
-			// Reported like the model field itself, per --rac-missing-model-field-rep (#1195)
-			if (racProbe || !"skip".equals(JmlOption.RAC_MISSING_MODEL_FIELD_REP.value(context))) return;
-			if (!racMessages.add(source.pos.getPreferredPosition() + "norep" + nr.ghost)) return;
-			JavaFileObject prev = file == null ? null : log.useSource(file);
-			utils.warning(source.pos, "jml.no.model.method.ghost.ignore", nr.ghost, nr.modelField);
-			if (file != null) log.useSource(prev);
-			return;
-		}
 		reportNotImplemented(source.pos, location + source.getMessage(), file, false);
 	}
 
@@ -3603,10 +3568,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 			stats.add(M.at(p).Throw(treeutils.makeUtilsMethodCall(p, "evaluationError",
 					treeutils.makeIdent(p, ex.sym), treeutils.makeStringLiteral(p, message), treeutils.makeBooleanLiteral(p, !javaAssert))));
-			if (racSetCall) {
-				JCExpression noRep = treeutils.makeUtilsMethodCall(p, "isNoRepresentation", treeutils.makeIdent(p, ex.sym));
-				return List.of(M.at(p).If(treeutils.makeNot(p, noRep), M.at(p).Block(0L, stats.toList()), null));
-			}
 			return stats.toList();
 		});
 	}
@@ -4666,10 +4627,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return null;
 	}
 
-	/** RAC: whether sym is a model field of the current class whose uses are skipped because it has no
-	 *  representation (cf. --rac-missing-model-field-rep); then its implicit checks are skipped too (#1387) */
+	/** RAC: whether sym is a model field of the current class that has no representation; then its implicit checks are
+	 *  skipped (#1387), unless --rac-missing-model-rep gives it a value */
 	protected boolean racUnrepresentedModelField(Symbol sym) {
-		if (!isModel(sym) || !JmlOption.RAC_MISSING_MODEL_FIELD_REP.value(context).startsWith("skip")) return false;
+		if (!isModel(sym) || "zero".equals(JmlOption.RAC_MISSING_MODEL_REP.value(context))) return false;
 		JmlMethodDecl md = racModelFieldMethod(classDecl.type, sym);
 		return md == null || (md.mods.flags & Utils.JMLADDED) != 0;
 	}
@@ -4707,10 +4668,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		// clsym is the static class of the receiver, which may not have derived
 		// represents clauses
 		Type staticBasetype = clsym.type;
-		if (rac) {
-			Type t = translatedSelector == null ? null : translatedSelector.type;
-			if (t != null && t.tsym instanceof ClassSymbol c && c.isSubClass(clsym, types)) staticBasetype = t;
-		} else if (classDecl != null) {
+		if (classDecl != null) {
 			if (classDecl.type.tsym.isSubClass(clsym, types))
 				staticBasetype = classDecl.type;
 		}
@@ -4721,29 +4679,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					JCMethodInvocation app = treeutils.makeMethodInvocation(that, translatedSelector, md.sym);
 					result = eresult = app;
 					treeutils.copyEndPosition(eresult, that);
-					if ((md.mods.flags & Utils.JMLADDED) == 0) return; // model field has a real rep
-					if (!racGhostCode) return; // the generated method for the object's dynamic type decides
+					return; // the generated method for the object's dynamic type decides what happens (#1098)
 				}
-				// The current model method has no representation
-				
-				//result = eresult = treeutils.makeSelect(that.pos, translatedSelector, varsym);
-				//Env<AttrContext> env = JmlEnter.instance(context).getEnv(clsym);
-				// We don't warn if the problem is that we just have a binary class and
-				// consequently no implementations of model fields
-				// FIXME - need some tests for these options - not sure the binary ones have any
-				// effect here???
-				// FIXME - get failures when this test is corrected
-				{
-					String opt = JmlOption.RAC_MISSING_MODEL_FIELD_REP.value(context);
-					String qname = varsym.owner.getQualifiedName().toString() + "." + varsym.toString();
-                    if ("skip".equals(opt)) {
-                        utils.warning(that.pos, "jml.no.model.method.ignore", qname);
-                        throw new NoModelMethod("No represents clause for model field " + varsym, qname);
-                    } else if ("skip-quiet".equals(opt)) {
-                        throw new NoModelMethod("No represents clause for model field " + varsym, qname);
-					}
+				// There is no generated method, e.g. for a field that is declared only in the specs of a binary class
+				if ("skip".equals(JmlOption.RAC_MISSING_MODEL_REP.value(context))) {
+					throw new NoModelMethod("No generated method for model field " + varsym.owner.getQualifiedName() + "." + varsym);
 				}
-				return;
+				return; // reported by the caller as not implemented
 			}
 			if (esc) {
 				if (translatedSelector == null && varsym.owner instanceof ClassSymbol && utils.isJMLStatic(varsym)) {
@@ -7325,10 +7267,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 						}
 					} catch (NoModelMethod e) {
-						JavaFileObject orig = log.useSource(clause.source());
-						warning(clause, "jml.skipping.no.model", ""); // FIXME - can we tell which field is not
-																		// implemented?
-						log.useSource(orig);
 						// continue - ignore any clause containing a model field that is not represented
 					} catch (JmlNotImplementedException e) {
 						notImplemented(clause.clauseKind.keyword() + " clause containing ", e, clause.source());
@@ -7396,7 +7334,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (!bl.stats.isEmpty() && !isOnlyComment(bl)) {
 				// RAC's signal that a model method has no implementation is not an exception of the program:
 				// skip the exceptional postconditions, notably the default signals_only \nothing (#1380)
-				JCExpression noModel = treeutils.makeUtilsMethodCall(methodDecl.pos, "isNoModelMethodImplementation",
+				JCExpression noModel = treeutils.makeUtilsMethodCall(methodDecl.pos, "isEndOfEvaluation",
 						treeutils.makeIdent(methodDecl.pos, exceptionSym));
 				exsuresStats = new ListBuffer<JCStatement>();
 				exsuresStats.add(M.at(methodDecl.pos).If(treeutils.makeNot(methodDecl.pos, noModel), bl, null));
@@ -20481,13 +20419,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			super(msg);
 		}
 
-		/** The qualified name of the model field without a representation (#1195) */
-		public String modelField;
-
-		public NoModelMethod(String msg, String modelField) {
-			super(msg);
-			this.modelField = modelField;
-		}
 	}
 
 	// FIXME - check use of condition everywhere
@@ -26089,11 +26020,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		result = null;
 		if (that.clauseType == SetStatement.setClause) {
 			boolean saved = translatingJML;
-			boolean savedGhostCode = racGhostCode;
-			boolean savedSetCall = racSetCall;
 			translatingJML = true;
-			racSetCall = rac && that.statement instanceof JCExpressionStatement st && st.expr instanceof JCMethodInvocation;
-			racGhostCode = rac && !racSetCall;
 			condition = treeutils.trueLit;
 			try {
 				addTraceableComment(that); // after the check on the key
@@ -26107,8 +26034,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				result = null;
 			} finally {
 				translatingJML = saved;
-				racGhostCode = savedGhostCode;
-				racSetCall = savedSetCall;
 				condition = null;
 			}
         } else if (that.clauseType == Refining.endClause) {
@@ -28040,13 +27965,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					// checkAccessEnabled = enclosingMethod != null; // FIXME - decide how to handle
 					// initialization of class fields
 //					try {
-					boolean savedGhostCode = racGhostCode;
-					racGhostCode = rac && attr.isGhost(that.mods);
-					try {
-						init = attr.isGhost(that.mods) ? convertJML(that.init) : convertExpr(that.init);
-					} finally {
-						racGhostCode = savedGhostCode;
-					}
+					init = attr.isGhost(that.mods) ? convertJML(that.init) : convertExpr(that.init);
 					if (rac) racSetFieldInitTranslates(that.sym, true);
 //					} catch (Utils.JmlNotImplementedException e) {
 //					    throw e;
@@ -28087,13 +28006,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     if (rac && statementStack.get(0) != null) racUninitializedGhosts.add(that.sym);
                     if (rac) racSetFieldInitTranslates(that.sym, false);
                 } catch (NoModelMethod e) {
-                    // The model field without a representation has already been reported, per --rac-missing-model-field-rep (#1195)
                     init = null;
-                    if (rac && statementStack.get(0) != null) {
-                        racUninitializedGhosts.add(that.sym);
-                        if (e.modelField != null) racNoRepGhosts.put(that.sym, e.modelField);
-                    }
-                    if (rac) racSetFieldInitTranslates(that.sym, false, e.modelField);
+                    if (rac && statementStack.get(0) != null) racUninitializedGhosts.add(that.sym);
+                    if (rac) racSetFieldInitTranslates(that.sym, false);
 				} catch (PropagatedException e) {
 					throw e;
 				} catch (Exception e) {

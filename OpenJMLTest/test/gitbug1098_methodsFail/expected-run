@@ -1,0 +1,54 @@
+OUT:
+Good
+test/gitbug1098_methods/A.java:19: verify: JML assertion is false
+        //@ check i.value() == 2; // false for Good, skipped for Bad
+            ^
+Bad
+test/gitbug1098_methods/A.java:19: verify: JML model field or method has no implementation; the clause is skipped: I.value
+        //@ check i.value() == 2; // false for Good, skipped for Bad
+            ^
+test/gitbug1098_methods/A.java:24: verify: JML model field or method has no implementation; the clause is skipped: A.own
+    void post() { }
+         ^
+test/gitbug1098_methods/A.java:22: verify: Associated declaration: test/gitbug1098_methods/A.java:24:
+    //@ ensures own() == 1;
+        ^
+test/gitbug1098_methods/A.java:24: verify: JML postcondition is false
+    void post() { }
+         ^
+test/gitbug1098_methods/A.java:23: verify: Associated declaration: test/gitbug1098_methods/A.java:24:
+    //@ ensures n == 1; // false
+        ^
+test/gitbug1098_methods/A.java:36: verify: JML model field or method has no implementation; the clause is skipped: A.own
+        a.post();
+              ^
+test/gitbug1098_methods/A.java:22: verify: Associated declaration: test/gitbug1098_methods/A.java:36:
+    //@ ensures own() == 1;
+        ^
+test/gitbug1098_methods/A.java:36: verify: JML postcondition is false
+        a.post();
+              ^
+test/gitbug1098_methods/A.java:23: verify: Associated declaration: test/gitbug1098_methods/A.java:36:
+    //@ ensures n == 1; // false
+        ^
+test/gitbug1098_methods/A.java:37: verify: JML model field or method has no implementation; the clause is skipped: A.own
+        a.pre();
+             ^
+test/gitbug1098_methods/A.java:26: verify: Associated declaration: test/gitbug1098_methods/A.java:37:
+    //@ requires own() == 1;
+                       ^
+test/gitbug1098_methods/A.java:26: verify: JML model field or method has no implementation; the clause is skipped: A.own
+    //@ requires own() == 1;
+                       ^
+test/gitbug1098_methods/A.java:38: verify: JML model field or method has no implementation: A.own
+        //@ ghost int g = a.own(); // cannot be skipped: ends the program
+                      ^
+
+ERR:
+Exception in thread "main" org.jmlspecs.runtime.JmlAssertionError: test/gitbug1098_methods/A.java:38: verify: JML model field or method has no implementation: A.own
+        //@ ghost int g = a.own(); // cannot be skipped: ends the program
+                      ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.evaluationError(Utils.java:276)
+	at A.main(A.java:38)
+Caused by: org.jmlspecs.runtime.Utils$NoImplementation: JML model field or method has no implementation: A.own

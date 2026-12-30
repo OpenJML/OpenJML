@@ -1144,9 +1144,9 @@ public class compiler extends JmlTestSuite{
 
     @Test
     public void testOptionMissingModelRep() {
-        helper(new String[] {"--rac-missing-model-field-rep=zzz","-sourcepath",src + "testNoErrors",src + "testNoErrors/A.java"}, 2, 0,
+        helper(new String[] {"--rac-missing-model-rep=zzz","-sourcepath",src + "testNoErrors",src + "testNoErrors/A.java"}, 2, 0,
                 """
-                error: Command-line argument error: Expected one of zero zero-quiet skip skip-quiet fail fail-quiet for --rac-missing-model-field-rep : zzz
+                error: Command-line argument error: Expected one of zero skip fail for --rac-missing-model-rep : zzz
                 """);
     }
 

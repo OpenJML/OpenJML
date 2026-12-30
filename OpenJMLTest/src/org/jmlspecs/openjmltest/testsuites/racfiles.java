@@ -133,79 +133,63 @@ public class racfiles extends RacBase {
 
     @Test
     public void racNoModel1() {
-        helpRac("test/racNoModel","test/racNoModel/test1","NoModelTest","--rac-missing-model-field-rep=skip");
+        expectedRACExit = 1;
+        helpRac("test/racNoModel","test/racNoModel/test1","NoModelTest","--rac-missing-model-rep=skip");
     }
 
     @Test
     public void racNoModel2() {
         expectedRACExit = 1;
-        helpRac("test/racNoModel","test/racNoModel/test2","NoModelTest","--rac-missing-model-field-rep=fail");
+        helpRac("test/racNoModel","test/racNoModel/test2","NoModelTest","--rac-missing-model-rep=fail");
     }
 
     @Test
     public void racNoModel3() {
-        helpRac("test/racNoModel","test/racNoModel/test3","NoModelTest","--rac-missing-model-field-rep=zero");
-    }
-
-    @Test
-    public void racNoModel4() {
-        helpRac("test/racNoModel","test/racNoModel/test4","NoModelTest","--rac-missing-model-field-rep=skip-quiet");
-    }
-
-    @Test
-    public void racNoModel5() {
-        helpRac("test/racNoModel","test/racNoModel/test5","NoModelTest","--rac-missing-model-field-rep=zero-quiet");
+        helpRac("test/racNoModel","test/racNoModel/test3","NoModelTest","--rac-missing-model-rep=zero");
     }
 
     @Test
     public void racNoModel6() {
         expectedExit = 2;
         runrac=false;
-        helpRac("test/racNoModel","test/racNoModel/test6","NoModelTest","--rac-missing-model-field-rep=zzz");
+        helpRac("test/racNoModel","test/racNoModel/test6","NoModelTest","--rac-missing-model-rep=zzz");
     }
 
     @Test
     public void racNoModel7() { // Same result as test1
-        helpRac("test/racNoModel","test/racNoModel/test1","NoModelTest","--rac-missing-model-field-rep=");
+        expectedRACExit = 1;
+        helpRac("test/racNoModel","test/racNoModel/test1","NoModelTest","--rac-missing-model-rep=");
     }
     
     @Test
     public void racNoModelInh1() {
-        helpRac("test/racNoModelInh","test/racNoModelInh/test1","NoModelTest","--rac-missing-model-field-rep=skip");
+        expectedRACExit = 1;
+        helpRac("test/racNoModelInh","test/racNoModelInh/test1","NoModelTest","--rac-missing-model-rep=skip");
     }
 
     @Test
     public void racNoModelInh2() {
         expectedRACExit = 1;
-        helpRac("test/racNoModelInh","test/racNoModelInh/test2","NoModelTest","--rac-missing-model-field-rep=fail");
+        helpRac("test/racNoModelInh","test/racNoModelInh/test2","NoModelTest","--rac-missing-model-rep=fail");
     }
 
     @Test
     public void racNoModelInh3() {
-        helpRac("test/racNoModelInh","test/racNoModelInh/test3","NoModelTest","--rac-missing-model-field-rep=zero");
-    }
-
-    @Test
-    public void racNoModelInh4() {
-        helpRac("test/racNoModelInh","test/racNoModelInh/test4","NoModelTest","--rac-missing-model-field-rep=skip-quiet");
-    }
-
-    @Test
-    public void racNoModelInh5() {
-        helpRac("test/racNoModelInh","test/racNoModelInh/test5","NoModelTest","--rac-missing-model-field-rep=zero-quiet");
+        helpRac("test/racNoModelInh","test/racNoModelInh/test3","NoModelTest","--rac-missing-model-rep=zero");
     }
 
     @Test
     public void racNoModelInh6() {
         expectedExit = 2;
         runrac=false;
-        helpRac("test/racNoModelInh","test/racNoModelInh/test6","NoModelTest","--rac-missing-model-field-rep=zzz");
+        helpRac("test/racNoModelInh","test/racNoModelInh/test6","NoModelTest","--rac-missing-model-rep=zzz");
     }
 
     @Test
     public void racNoModelInh7() { // Same result as test1
+        expectedRACExit = 1;
         expectedExit = 0;
-        helpRac("test/racNoModelInh","test/racNoModelInh/test1","NoModelTest","--rac-missing-model-field-rep=");
+        helpRac("test/racNoModelInh","test/racNoModelInh/test1","NoModelTest","--rac-missing-model-rep=");
     }
 
     @Test
@@ -284,11 +268,11 @@ public class racfiles extends RacBase {
     }
     
     @Test public void gitbug500c() {
-        helpCompileOnly("--rac-missing-model-field-rep=skip-quiet");  // Just RAC compilation - did have a RAC compile crash
+        helpCompileOnly("--rac-missing-model-rep=skip");  // Just RAC compilation - did have a RAC compile crash
     }
 
     @Test public void gitbug500d() {
-        helpRac("test/gitbug500c", "test/gitbug500d", null, "--rac-missing-model-field-rep=zero-quiet");  // Just RAC compilation - RAC compile crash
+        helpRac("test/gitbug500c", "test/gitbug500d", null, "--rac-missing-model-rep=zero");  // Just RAC compilation - RAC compile crash
     }
 
     @Test public void gitbug529() {
@@ -395,12 +379,12 @@ public class racfiles extends RacBase {
 
     @Test
     public void gitbug548rac() {
-        helpCompileRun("Test");
+        helpCompileRun("Test", "--rac-missing-model-rep=fail");
     }
 
     @Test
     public void gitbug548racB() {
-        helpCompileRun("Test");
+        helpCompileRun("Test", "--rac-missing-model-rep=fail");
     }
 
     @Test
@@ -415,12 +399,12 @@ public class racfiles extends RacBase {
 
     @Test
     public void gitbug584a() {
-        helpRac("test/gitbug584", "test/gitbug584a", "AClass", "--rac-missing-model-field-rep=zero");
+        helpRac("test/gitbug584", "test/gitbug584a", "AClass", "--rac-missing-model-rep=zero");
     }
 
     @Test
     public void gitbug584b() {
-        helpRac("test/gitbug584", "test/gitbug584b", "AClass", "--rac-missing-model-field-rep=fail");
+        helpRac("test/gitbug584", "test/gitbug584b", "AClass", "--rac-missing-model-rep=fail");
     }
 
     @Test
@@ -512,7 +496,7 @@ public class racfiles extends RacBase {
     @Test
     public void sfbug402() {
         runrac = false; // FIXME - why false
-        helpCompileRun("Main","--rac-missing-model-field-rep=zero-quiet");
+        helpCompileRun("Main","--rac-missing-model-rep=zero");
     }
 
     @Test
@@ -920,12 +904,13 @@ public class racfiles extends RacBase {
     // A ghost initialized from a model field with no representation (#1195)
     @Test
     public void gitbug1195() {
+        expectedRACExit = 1;
         helpRac("test/gitbug1195", "test/gitbug1195", "A");
     }
 
     @Test
-    public void gitbug1195_quiet() {
-        helpRac("test/gitbug1195", "test/gitbug1195/quiet", "A", "--rac-missing-model-field-rep=skip-quiet");
+    public void gitbug1195_zero() {
+        helpRac("test/gitbug1195", "test/gitbug1195/zero", "A", "--rac-missing-model-rep=zero");
     }
 
     // A call to a method specified by a model program (#1206)
@@ -1128,28 +1113,6 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1098/A.java", "test/gitbug1098", "A");
     }
 
-    // Model fields of interfaces and abstract classes are reported at the concrete classes that do not represent them
-    @Test
-    public void gitbug1098_inherited() {
-        helpRac("test/gitbug1098_inherited", "test/gitbug1098_inherited", "A");
-    }
-
-    @Test
-    public void gitbug1098_inheritedZero() {
-        helpRac("test/gitbug1098_inherited", "test/gitbug1098_inheritedZero", "A", "--rac-missing-model-field-rep=zero");
-    }
-
-    @Test
-    public void gitbug1098_inheritedFail() {
-        expectedRACExit = 1;
-        helpRac("test/gitbug1098_inherited", "test/gitbug1098_inheritedFail", "A", "--rac-missing-model-field-rep=fail");
-    }
-
-    @Test
-    public void gitbug1098_represented() {
-        helpRac("test/gitbug1098_represented", "test/gitbug1098_represented", "A", "--rac-missing-model-field-rep=fail");
-    }
-
     @Test
     public void gitbug1098_indirect() {
         helpRac("test/gitbug1098_indirect", "test/gitbug1098_indirect", "A");
@@ -1163,14 +1126,30 @@ public class racfiles extends RacBase {
 
     @Test
     public void gitbug1098_dispatchZero() {
-        helpRac("test/gitbug1098_dispatch", "test/gitbug1098_dispatchZero", "A", "--rac-missing-model-field-rep=zero-quiet");
+        helpRac("test/gitbug1098_dispatch", "test/gitbug1098_dispatchZero", "A", "--rac-missing-model-rep=zero");
     }
 
-    // The program ends when the field is read
     @Test
     public void gitbug1098_dispatchFail() {
+        helpRac("test/gitbug1098_dispatch", "test/gitbug1098_dispatchFail", "A", "--rac-missing-model-rep=fail");
+    }
+
+    // Model methods without a body are treated like model fields without a representation
+    @Test
+    public void gitbug1098_methods() {
         expectedRACExit = 1;
-        helpRac("test/gitbug1098_dispatch", "test/gitbug1098_dispatchFail", "A", "--rac-missing-model-field-rep=fail-quiet");
+        helpRac("test/gitbug1098_methods", "test/gitbug1098_methods", "A");
+    }
+
+    @Test
+    public void gitbug1098_methodsZero() {
+        helpRac("test/gitbug1098_methods", "test/gitbug1098_methodsZero", "A", "--rac-missing-model-rep=zero");
+    }
+
+    @Test
+    public void gitbug1098_methodsFail() {
+        expectedRACExit = 1;
+        helpRac("test/gitbug1098_methods", "test/gitbug1098_methodsFail", "A", "--rac-missing-model-rep=fail");
     }
 
     // Stream programs compile and run with no warnings: specs that use model fields are not for RAC

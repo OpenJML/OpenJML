@@ -1,7 +1,0 @@
-test/racNoModelInh/NoModelTest.java:3: warning: JML model field does not have a representation: z
-    //@ model int z;              // ERROR: No rep in Parent
-                  ^
-test/racNoModelInh/NoModelTest.java:12: warning: Inherited JML model fields do not have a representation: Parent.q
-public class NoModelTest extends Parent {
-       ^
-2 warnings

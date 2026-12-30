@@ -1,4 +1,3 @@
-T.java:4: verify: JML expression is undefined because its evaluation threw an exception
+T.java:4: verify: JML model field or method has no implementation; the clause is skipped: P.q
     //@ assert q() == 11;
         ^
-    org.jmlspecs.runtime.Utils$NoModelMethodImplementationException: No model method implementation found for q

@@ -1,4 +1,0 @@
-test/gitbug547d/Test547.java:5: warning: Inherited JML model fields do not have a representation: I.state
-public class Test547 implements I {
-       ^
-1 warning

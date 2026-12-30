@@ -146,7 +146,7 @@ public class OpenJMLOptions {
     public static final String racShowSourceKey        = "openjml.racShowSource";
     /** Warn about non-executable constructs (--show-not-executable). */
     public static final String showNotExecutableKey    = "openjml.showNotExecutable";
-    /** Action when model field has no rep clause (--rac-missing-model-field-rep). */
+    /** Action when a model field or method has no implementation (--rac-missing-model-rep). */
     public static final String racMissingModelFieldRepKey = "openjml.racMissingModelFieldRep";
 
     // -----------------------------------------------------------------------
@@ -367,7 +367,7 @@ public class OpenJMLOptions {
         new ToolOption(racPreconditionEntryKey,    "--rac-precondition-entry",      "false",      true),
         new ToolOption(racShowSourceKey,           "--rac-show-source",             "source",     false),
         new ToolOption(showNotExecutableKey,       "--show-not-executable",         "false",      true),
-        new ToolOption(racMissingModelFieldRepKey, "--rac-missing-model-field-rep", "skip",       false)
+        new ToolOption(racMissingModelFieldRepKey, "--rac-missing-model-rep", "skip",       false)
     );
 
     // -----------------------------------------------------------------------

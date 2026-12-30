@@ -571,8 +571,8 @@ public class JmlOption {
     public static final JmlOption RAC_JAVA_CHECKS = new JmlOption("--rac-java-checks",false,false,"RAC: Enables explicit checking of Java language checks",null);
     public static final JmlOption RAC_COMPILE_TO_JAVA_ASSERT = new JmlOption("--rac-compile-to-java-assert",false,false,"RAC: Compiles JML checks as Java asserts",null);
     public static final JmlOption RAC_PRECONDITION_ENTRY = new JmlOption("--rac-precondition-entry",false,false,"RAC: Distinguishes Precondition failures on entry calls",null);
-    public static final JmlOption RAC_MISSING_MODEL_FIELD_REP = new JmlOption("--rac-missing-model-field-rep",true,"skip","RAC: action when a model field has no representation (zero,zero-quiet,skip,skip-quiet,fail,fail-quiet)",null) {
-        public final static String[] values = new String[] { "zero", "zero-quiet", "skip", "skip-quiet", "fail", "fail-quiet" };
+    public static final JmlOption RAC_MISSING_MODEL_REP = new JmlOption("--rac-missing-model-rep",true,"skip","RAC: action when JML uses a model field without a represents clause or a model method without a body: skip the clause, skip and report it, or use a zero-equivalent value (skip,fail,zero)",null) {
+        public final static String[] values = new String[] { "zero", "skip", "fail" };
         public boolean check(Context context, boolean negate) {
             JmlOptions options = JmlOptions.instance(context);
             String val = options.get(optionName());

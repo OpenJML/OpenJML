@@ -613,7 +613,6 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             if (cd != null) attribLineAnnotations(cd, env, c);
             
             specs.getAttrSpecs(c); // if not yet attributed, attribute the class specs
-            if (cd != null && (c.flags() & (Flags.INTERFACE|Flags.ABSTRACT)) == 0) checkInheritedModelFields(cd, c);
             
         } finally {
         	this.attribJmlDecls = savedAttribJmlDecls;
@@ -624,32 +623,6 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         }
     }
     
-    /** RAC: reports the model fields that concrete class c, or a function object of functional interface c, inherits
-     *  from interfaces and abstract classes, or that are declared abstract, without any represents clause for them (#1098) */
-    protected void checkInheritedModelFields(DiagnosticPosition pos, ClassSymbol c) {
-        if (!utils.rac) return;
-        var memberEnter = JmlMemberEnter.instance(context);
-        var parents = utils.parents(c, false);
-        var missing = new java.util.TreeSet<String>();
-        for (ClassSymbol p: parents) {
-            if (p == c && !c.isInterface()) continue; // c declares its own field abstract, to be represented in a derived class
-            for (VarSymbol field: memberEnter.inheritedModelFields.getOrDefault(p, java.util.List.of())) {
-                if (parents.stream().noneMatch(q -> hasRacRepresentation(q, field))) missing.add(p.name + "." + field.name);
-            }
-        }
-        if (!missing.isEmpty()) {
-            memberEnter.reportNoRepresentation(log.currentSourceFile(), pos, ".inherited", String.join(", ", missing));
-        }
-    }
-
-    /** Whether c has a represents clause for the field that RAC can execute */
-    private boolean hasRacRepresentation(ClassSymbol c, VarSymbol field) {
-        for (JmlTypeClause clause: specs.getAttrSpecs(c).clauses) {
-            if (clause instanceof JmlTypeClauseRepresents rep && !rep.suchThat && TreeInfo.symbol(rep.ident) == field) return true;
-        }
-        return false;
-    }
-
     @Override
     public Type attribStat(JCTree tree, Env<AttrContext> env) {
     	// The type clauses that need checking are the ones in the specs database, not those
@@ -8867,7 +8840,6 @@ public class JmlAttr extends Attr implements IJmlVisitor {
         } finally {
             skipDefaultNullity = saved;
         }
-        checkFunctionObject(that);
         Type savedResult = result;
         if (that instanceof JmlLambda) {
             JmlLambda jmlthat = (JmlLambda) that;
@@ -8894,19 +8866,6 @@ public class JmlAttr extends Attr implements IJmlVisitor {
 
 
     
-    @Override
-    public void visitReference(final JCMemberReference that) {
-        super.visitReference(that);
-        checkFunctionObject(that);
-    }
-
-    /** A function object cannot have represents clauses, so its interface must have any that are needed */
-    private void checkFunctionObject(JCFunctionalExpression that) {
-        if (that.type != null && !that.type.isErroneous() && that.type.tsym instanceof ClassSymbol c) {
-            checkInheritedModelFields(that, c);
-        }
-    }
-
     // These are here mostly to make them visible to extensions
 
     /** This is here also to do some checking for missing implementations */

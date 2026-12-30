@@ -1,4 +1,0 @@
-test/gitbug1396/A.java:5: warning: JML model field does not have a representation: _m
-    //@ public model nullable String _m;
-                                     ^
-1 warning
