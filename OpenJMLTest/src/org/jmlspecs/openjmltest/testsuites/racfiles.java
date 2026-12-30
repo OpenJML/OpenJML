@@ -1170,4 +1170,10 @@ public class racfiles extends RacBase {
     public void gitbug1379_elements() {
         helpRac("test/gitbug1379_elements/Test.java", "test/gitbug1379_elements", "Test");
     }
+
+    // Array initializers and declarations of 1 to 3 dimensions; also an ESC test in escfiles3 (#1379)
+    @Test
+    public void gitbug1379_dims() {
+        helpRac("test/gitbug1379_dims/TestJava.java", "test/gitbug1379_dims", "TestJava");
+    }
 }
