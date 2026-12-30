@@ -8,6 +8,13 @@ public class TestFile {
         nonnull();
         wrong_getParent();
         wrong_getParentFile();
+        compare(new File("a"), new File("b"));
+        wrong_compare(new File("a"), new File("b"));
+        try {
+            wrong_compareNull(new File("a"));
+        } catch (NullPointerException e) {
+            System.out.println("NullPointerException");
+        }
         System.out.println("DONE");
     }
 
@@ -35,5 +42,21 @@ public class TestFile {
     public static void wrong_getParentFile() throws Exception {
         /*@ nullable */ File p = new File("a").getParentFile();
         //@ check p != null;
+    }
+
+    // compareTo (Specs #31)
+    public static void compare(File f, File g) {
+        int i = f.compareTo(f);
+        //@ check i == 0;
+        i = f.compareTo(g);
+    }
+
+    public static void wrong_compare(File f, File g) {
+        int i = f.compareTo(g);
+        //@ check i == 0;
+    }
+
+    public static void wrong_compareNull(File f) {
+        int i = f.compareTo(null);
     }
 }
