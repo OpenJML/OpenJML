@@ -292,6 +292,9 @@ public class Label {
     /** Used to designate a POSSIBLY_BAD_CAST that occurs within a JML expression */
     /*@ non_null*/ public final static Label UNDEFINED_BADCAST = new Label("UndefinedBadCast");
     
+    /** Used to designate a call that may throw an exception that a forbid line annotation on its line forbids */
+    /*@ non_null*/ public final static Label FORBIDDEN_EXCEPTION = new Label("ForbiddenException");
+
     /** Used to designate a possible ArrayStoreException because of an array assignment */
     /*@ non_null*/ public final static Label POSSIBLY_BAD_ARRAY_ASSIGNMENT = new Label("PossiblyBadArrayAssignment");
 

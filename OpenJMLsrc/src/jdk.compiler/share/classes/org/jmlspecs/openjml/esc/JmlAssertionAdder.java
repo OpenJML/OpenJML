@@ -1003,6 +1003,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			methodEnv.allHeaps.clear();
 			methodEnv.jumpHeaps.clear();
 			heapMethods.clear();
+			calleeNumbers.clear();
 			axiomsAdded.clear();
 		}
 		JCIdent savedExplicitThisId = this.explicitThisId;
@@ -5992,7 +5993,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                         // in the same scope, so we have to rename them for rac. For esc, they get different
                                         // names when creating the SSA translation. cf. also convertSymbol in visitIdent.
                                         Name name = names.fromString(
-                                                decl.name.toString() + "__OLD_" + decl.pos + "_" + nextUnique());
+                                                decl.name.toString() + "__OLD_" + nextUnique());
                                         newdecl = treeutils.makeDupDecl(decl, methodDecl.sym, name, clause.pos);
                                         mapSymbols.put(decl.sym, newdecl.sym);
                                     } else {
@@ -12472,6 +12473,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				: treeutils.makeVarDef(syms.exceptionType, exceptionNameCall,
 						methodDecl == null ? classDecl.sym : methodDecl.sym, that.pos);
 
+		// RAC, if the call's line has a forbid annotation: whether a violated precondition has been reported
+		/* @ nullable */
+		JCExpression racPreconditionFailed = null;
+
 		// Line annotations, catch clauses and signals_only clauses do not apply to calls in JML
 		RecommendsCases recommendsCases = translatingJML ? null
 				: new RecommendsCases(that, callSource, new HashMap<>(), new HashSet<>(), new HashSet<>());
@@ -13096,7 +13101,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					if (t instanceof Type.TypeVar)
 						t = paramActuals_.get(t.toString()).type;
 					JCVariableDecl decl = treeutils.makeVarDef(t,
-							names.fromString(Strings.newObjectVarString + that.pos + "_" + nextUnique()), null,
+							names.fromString(Strings.newObjectVarString + nextUnique()), null,
 							that.pos);
 					addStat(decl);
 					resultSym = decl.sym;
@@ -13536,7 +13541,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										    // in the same scope, so we have to rename them for rac. For esc, they get different
 										    // names when creating the SSA translation. cf. also convertSymbol in visitIdent.
 	                                        Name name = names.fromString(
-	                                                decl.name.toString() + "__OLD_" + decl.pos + "_" + nextUnique());
+	                                                decl.name.toString() + "__OLD_" + nextUnique());
 										    newdecl = treeutils.makeDupDecl(decl, methodDecl.sym, name, clause.pos);
 	                                        if (print) Utils.debugOut().println("MAPPING " + decl.name + " " + newdecl.name + " " + decl.sym + " " + newdecl.sym);
 	                                        mapSymbols.put(decl.sym, newdecl.sym);
@@ -13807,6 +13812,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// clauseToReference is null if the precondition is just a true literal // FIXME
 				// - this is confusing if there is more than one clause in one spec case
 				if (anyVisibleSpecCases) {
+					if (rac && !translatingJML && lineHandlings(that, callSource).stream().anyMatch(h -> h.handling() == ExceptionHandling.FORBID)) {
+						racPreconditionFailed = newTemp(treeutils.falseLit);
+					}
 					ListBuffer<JCStatement> check3 = pushBlock();
 					boolean alwaysTrue = treeutils.isTrueLit(combinedPrecondition);
 					if (splitExpressions) {
@@ -13858,6 +13866,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							((JmlStatementExpr) stat).description = combinedPrecondition.toString();
 						else if (stat instanceof JCTree.JCIf && ((JCIf) stat).thenpart instanceof JmlStatementExpr)
 							((JmlStatementExpr) ((JCIf) stat).thenpart).description = combinedPrecondition.toString();
+						if (racPreconditionFailed != null) {
+							addStat(treeutils.makeAssignStat(that.pos, copy(racPreconditionFailed), treeutils.makeNot(that.pos, copy(combinedPrecondition))));
+						}
 					}
 					JCBlock bl = popBlock(that, check3);
 					// A case whose precondition cannot be evaluated might permit the call, so nothing is reported (cf. #1396)
@@ -13878,7 +13889,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (splitExpressions) { //if (!translatingJML) {
 			    addStat(comment("Label for call: " + that));
 				JCBlock bl = M.at(that).Block(0L, com.sun.tools.javac.util.List.<JCStatement>nil());
-				String label = "_JMLCALL_" + that.pos + "_" + nextUnique();
+				String label = "_JMLCALL_" + nextUnique();
 				calllabel = names.fromString(label);
 				JmlLabeledStatement stat = M.at(that).JmlLabeledStatement(calllabel, null, bl);
 				addStat(stat);
@@ -14280,7 +14291,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     pushArithMode(calleeMethodSym, true);
 					JmlMethodDecl mdecl = specs.getAttrSpecs(calleeMethodSym).cases.decl;
 					int p = (mdecl != null) ? mdecl.pos : 0;
-					Name newMethodName = newNameForCallee(p, calleeMethodSym, heap);
+					Name newMethodName = newNameForCallee(calleeMethodSym, heap);
 					ListBuffer<JCExpression> newargs = new ListBuffer<JCExpression>();
 					if (!utils.isJMLStatic(calleeMethodSym)) newargs.add(newThisExpr);
 					newargs.addAll(trArgs);
@@ -14995,6 +15006,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			currentStatements = saved;
 
 			if (exceptionDeclCall != null) {
+				if (!translatingJML && exceptionSym != null) {
+					currentStatements = exsuresStatsOuter;
+					var prevsource = log.useSource(callSource);
+					try {
+						addLineAnnotationChecks(that, exceptionDeclCall.sym, calleeMethodSym, recommendsCases, racPreconditionFailed);
+					} finally {
+						log.useSource(prevsource);
+						currentStatements = saved;
+					}
+				}
 				exsuresStatsOuter.add(M.at(that).Throw(treeutils.makeIdent(that.pos, exceptionDeclCall.sym)));
 				methodEnv.jumpHeaps.add(currentHeap); // the call's exceptional exit
 			} else if (rac) {
@@ -16076,7 +16097,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			// work for translatigJML if there is a quantifier expression
 			checkNewArrayElements(that, elems);
 			JCVariableDecl decl = treeutils.makeVarDef(that.type,
-					names.fromString(Strings.newArrayVarString + that.pos + "_" + nextUnique()), null, that.pos);
+					names.fromString(Strings.newArrayVarString + nextUnique()), null, that.pos);
 			addStat(decl);
 			JCIdent id = treeutils.makeIdent(that.pos, decl.sym);
 
@@ -19202,7 +19223,15 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 if (explicitCast) {
                     JCExpression cond = treeutils.makeOr(pos, eqnull, typeok);
                     cond = conditionedAssertion(pos, cond);
-                    if (rac && methodEnv.javaChecks && localVariables.isEmpty()) {
+                    // Line annotations, catch clauses and signals_only clauses apply as for the checks of addJavaCheck (#1440)
+                    ClassSymbol castException = attr.createClass("java.lang.ClassCastException");
+                    var handling = translatingJML || !methodEnv.javaChecks || !splitExpressions || !localVariables.isEmpty()
+                            ? ExceptionHandling.FORBID : exceptionHandling(pos, castException.type);
+                    if (handling == ExceptionHandling.IGNORE) {
+                        if (!rac) addAssume(pos, Label.POSSIBLY_BADCAST, cond);
+                    } else if (handling == ExceptionHandling.ALLOW) {
+                        if (!rac) conditionalException(pos, cond, castException); // For rac, Java throws the exception
+                    } else if (rac && methodEnv.javaChecks && localVariables.isEmpty()) {
                         addAssert(pos, translatingJML ? Label.UNDEFINED_BADCAST : Label.POSSIBLY_BADCAST, cond,
                                 oldtype, newtype);
                     } else if (esc) {
@@ -19761,32 +19790,95 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return ExceptionHandling.FORBID;
 	}
 
-	/** The handling of exType stated by the line annotations on the line of p in the current class, or null if there is none.
-	 *  Of the annotations that name exType or a superclass of it, those naming the most specific class apply. If these differ,
-	 *  a warning is given and forbid takes precedence over allow, and allow over ignore, so that no error is hidden. */
-	private ExceptionHandling explicitLineAnnotation(DiagnosticPosition p, Type exType) {
-		if (classDecl.lineAnnotations == null) return null;
-		long line = JCDiagnostic.Factory.instance(context).error(null, log.currentSource(), p, "jml.message")
-				.getLineNumber();
-		Type best = null;
-		var kinds = new java.util.HashSet<IJmlClauseKind>(); // the kinds of the annotations that name best
-		for (ExceptionLineAnnotation a : classDecl.lineAnnotations) {
-			if (a.line != line) continue;
+	/** What the line annotations on a line say about the exceptions of a type; conflicting if they differ */
+	protected record LineHandling(Type type, ExceptionHandling handling, boolean conflicting) {}
+
+	/** The line annotations on the line of p in the given source file, one entry for each type they name. If those for the
+	 *  same type differ, forbid takes precedence over allow, and allow over ignore, so that no error is hidden. */
+	protected java.util.List<LineHandling> lineHandlings(DiagnosticPosition p, JavaFileObject source) {
+		var result = new java.util.ArrayList<LineHandling>();
+		if (classDecl.toplevel == null || classDecl.toplevel.lineAnnotations.isEmpty()) return result;
+		long line = new DiagnosticSource(source, log).getLineNumber(p.getPreferredPosition());
+		var kinds = new java.util.LinkedHashMap<Type, Set<IJmlClauseKind>>();
+		for (ExceptionLineAnnotation a : classDecl.toplevel.lineAnnotations) {
+			if (a.line != line || !source.equals(a.source)) continue;
 			for (JCExpression e : a.exprs()) {
-				if (e.type == null || e.type.isErroneous() || !types.isSubtype(exType, e.type)) continue;
-				// The superclasses of exType are totally ordered, so any two matching types are comparable
-				if (best == null || !types.isSubtype(best, e.type)) {
-					best = e.type;
-					kinds.clear();
-				}
-				if (types.isSameType(best, e.type)) kinds.add(a.clauseKind());
+				if (e.type == null || e.type.isErroneous()) continue;
+				Type key = e.type;
+				for (Type t : kinds.keySet()) if (types.isSameType(t, e.type)) key = t;
+				kinds.computeIfAbsent(key, k -> new HashSet<>()).add(a.clauseKind());
 			}
 		}
+		for (var entry : kinds.entrySet()) {
+			var k = entry.getValue();
+			var handling = k.contains(LineAnnotationClauses.forbidClauseKind) ? ExceptionHandling.FORBID
+					: k.contains(LineAnnotationClauses.allowClauseKind) ? ExceptionHandling.ALLOW : ExceptionHandling.IGNORE;
+			result.add(new LineHandling(entry.getKey(), handling, k.size() > 1));
+		}
+		return result;
+	}
+
+	/** The handling of exType stated by the line annotations on the line of p in the current source file, or null if there is
+	 *  none. Of the annotations that name exType or a superclass of it, those naming the most specific class apply; there is
+	 *  a warning if these differ. */
+	private ExceptionHandling explicitLineAnnotation(DiagnosticPosition p, Type exType) {
+		LineHandling best = null;
+		for (var h : lineHandlings(p, log.currentSourceFile())) {
+			// The superclasses of exType are totally ordered, so any two matching types are comparable
+			if (types.isSubtype(exType, h.type) && (best == null || types.isSubtype(h.type, best.type))) best = h;
+		}
 		if (best == null) return null;
-		if (kinds.size() > 1) utils.warning(p, "jml.conflicting.line.annotations");
-		if (kinds.contains(LineAnnotationClauses.forbidClauseKind)) return ExceptionHandling.FORBID;
-		if (kinds.contains(LineAnnotationClauses.allowClauseKind)) return ExceptionHandling.ALLOW;
-		return ExceptionHandling.IGNORE;
+		if (best.conflicting) utils.warning(p, "jml.conflicting.line.annotations");
+		return best.handling;
+	}
+
+	/** Applies the forbid and ignore annotations on the line of a call to the exception that the call throws, however the
+	 *  callee's specification describes it (#1440); that a recommends clause is violated has already been reported.
+	 *  The statements are added to the exceptional exit of the call. */
+	protected void addLineAnnotationChecks(JCExpression call, VarSymbol exception, MethodSymbol callee,
+			RecommendsCases recommendsCases, /*@ nullable */ JCExpression racPreconditionFailed) {
+		var handlings = lineHandlings(call, log.currentSourceFile());
+		// The recommends clauses have given the warning for a conflict
+		if (recommendsCases.cases.isEmpty() && handlings.stream().anyMatch(h -> h.conflicting)) {
+			utils.warning(call, "jml.conflicting.line.annotations");
+		}
+		JCExpression ignored = lineAnnotationTest(call, exception, handlings, ExceptionHandling.IGNORE);
+		if (ignored != null && !rac) addAssume(call, Label.IMPLICIT_ASSUME, treeutils.makeNot(call.pos, ignored));
+		JCExpression forbidden = lineAnnotationTest(call, exception, handlings, ExceptionHandling.FORBID);
+		if (forbidden != null) {
+			JCExpression ok = treeutils.makeNot(call.pos, forbidden);
+			if (racPreconditionFailed != null) ok = treeutils.makeOr(call.pos, copy(racPreconditionFailed), ok);
+			String name = callee.owner + "." + callee;
+			var calleeSpecs = specs.getAttrSpecs(callee);
+			var decl = calleeSpecs == null ? null : calleeSpecs.specDecl;
+			if (decl != null) {
+				addAssert(call, Label.FORBIDDEN_EXCEPTION, ok, decl.pos(), decl.sourcefile, name);
+			} else {
+				addAssert(call, Label.FORBIDDEN_EXCEPTION, ok, name);
+			}
+		}
+	}
+
+	/** An expression that is true if the most specific of the handlings that match the dynamic type of the exception is the
+	 *  given one; null if none is */
+	private /*@ nullable */ JCExpression lineAnnotationTest(JCExpression pos, VarSymbol exception,
+			java.util.List<LineHandling> handlings, ExceptionHandling handling) {
+		JCExpression result = null;
+		for (var h : handlings) {
+			if (h.handling != handling) continue;
+			JCExpression test = exceptionTest(pos, exception, h.type);
+			for (var other : handlings) {
+				if (other != h && other.handling != handling && types.isSubtype(other.type, h.type)) {
+					test = treeutils.makeAnd(pos.pos, test, treeutils.makeNot(pos.pos, exceptionTest(pos, exception, other.type)));
+				}
+			}
+			result = result == null ? test : treeutils.makeOr(pos.pos, result, test);
+		}
+		return result;
+	}
+
+	private JCExpression exceptionTest(JCExpression pos, VarSymbol exception, Type type) {
+		return M.at(pos).TypeTest(treeutils.makeIdent(pos.pos, exception), treeutils.makeType(pos.pos, type)).setType(syms.booleanType);
 	}
 
 	public void conditionalException(DiagnosticPosition p, JCExpression cond, ClassSymbol csym) {
@@ -21809,8 +21901,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			n.typeSpecs = null; // that.typeSpecs; // not copied - FIXME? here and elsewhere
 			if (savedClassDefs != null && n.sym.owner instanceof ClassSymbol) {
 				savedClassDefs.add(n);
-			} else if (currentStatements != null) {
-				addStat(n);
+			} else if (rac && savedCurrentStatements != null && !n.sym.isAnonymous()) {
+				addStat(savedCurrentStatements, n); // a local class; an anonymous one is part of its 'new' expression
 			}
 			result = n;
 			classBiMap.put(that, n);
@@ -22471,7 +22563,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    // FIXME - move making this declaration to JmlAttr
 		int p = pos.getPreferredPosition();
 		if (p < 0) p = 0;
-		Name indexName = names.fromString(Strings.countVarPrefix + p + "_" + nextUnique());
+		Name indexName = names.fromString(Strings.countVarPrefix + nextUnique());
 		JCVariableDecl indexDecl = treeutils.makeVarDef(syms.intType, indexName, methodDecl.sym, treeutils.zero);
 		indexDecl.sym.pos = pos.getPreferredPosition();
 		indexDecl.pos = pos.getPreferredPosition();
@@ -22983,7 +23075,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	protected void loopHelperMakeBody(JCStatement body) {
 		addTraceableComment(body, null, "Begin loop body");
 		JCBlock bodyBlock = M.at(body).Block(0, null);
-		Name label = names.fromString("loopBody_" + body.pos + "_" + nextUnique());
+		Name label = names.fromString("loopBody_" + nextUnique());
 		JCLabeledStatement lab = M.at(body).JmlLabeledStatement(label, null, bodyBlock);
 		continueStack.push(lab);
 		loopBodyLabels.put(body, lab);
@@ -24765,7 +24857,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				names.fromString("invariant_for"),
 				new Type.MethodType(List.of(syms.objectType), syms.booleanType, List.nil(), syms.methodClass), c));
 		int p = pos.getPreferredPosition();
-		String name = "_JML_invariant_for_" + utils.qualifiedName(csym).replace('.', '_') + (limited ? "_lim" : "") + "_H" + currentPredicateHeap();
+		String name = "_JML_invariant_for_" + SMTTranslator.className(csym).replace('.', '_') + (limited ? "_lim" : "") + "_H" + currentPredicateHeap();
 		JCIdent id = M.at(p).Ident(names.fromString(name));
 		id.sym = msym;
 		id.type = msym.type;
@@ -28894,7 +28986,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            || (clause instanceof JmlMethodClauseExpr ce && ce.expression instanceof JmlQuantifiedExpr);
 	}
 
-	protected Name newNameForCallee(int pos, MethodSymbol msym, boolean useheap) {
+	/** The number of each method that has an SMT function, which distinguishes overloads (#1207) */
+	private final Map<MethodSymbol, Integer> calleeNumbers = new HashMap<>();
+
+	/** The name of the SMT function for a method in the current heap (only used in ESC) */
+	protected Name newNameForCallee(MethodSymbol msym, boolean useheap) {
+		int number = calleeNumbers.computeIfAbsent(msym, m -> calleeNumbers.size() + 1);
 		int heap = currentEnv.stateLabel != null ? labelPropertiesStore.get(currentEnv.stateLabel).heap.heapID : currentHeap.heapID;
 //		if (msym.getTypeParameters().size() != 0) {
 //		    System.out.println("NEWNAME " + utils.qualifiedName(msym).replace('.', '_') + " " + msym.asType());
@@ -28904,7 +29001,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //		}
 		String typeArguments = Utils.join("_", msym.getTypeParameters()); // FIXME - need type arguments, not parameters
 		return names
-				.fromString(utils.qualifiedName(msym).replace('.', '_') + "$" + typeArguments + (!useheap ? "_" : "_H" + heap + "_") + pos);
+				.fromString(SMTTranslator.className(msym.owner).replace('.', '_') + "_" + msym.name.toString().replace('_', '~')
+						+ "$" + typeArguments + (!useheap ? "" : "_H" + heap) + "~M" + number);
 	}
 
 	/**
@@ -29502,7 +29600,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
        // Create the symbol for the new method
 		//System.out.println("NEWPARAMTYPES " + newParamTypes);
-		Name newMethodNameWithHeap = newNameForCallee(calleeDeclPos, msym, 
+		Name newMethodNameWithHeap = newNameForCallee(msym, 
 				(useNamesForHeap && !isFunction && !msym.owner.toString().startsWith("org.jmlspecs.lang.")));
 		JCModifiers newmods;
 		if (inClassDecl()) {

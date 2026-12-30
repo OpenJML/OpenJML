@@ -288,6 +288,7 @@ public class JmlParser extends JavacParser {
     			// compilation unit in which the declaration sits.
     			// This code sets that field in after the whole tree is parsed.
     			JmlCompilationUnit jmlcu = (JmlCompilationUnit) u;
+    			jmlcu.lineAnnotations = S.lineAnnotations;
     			if (addOrgJmlspecsLang) {
     				var p = (JCFieldAccess)utils.nametree(0, 0, "org.jmlspecs.lang.*", this);
         			JmlImport m = jmlF.at(0).Import(p,  false);
@@ -760,16 +761,13 @@ public class JmlParser extends JavacParser {
 
     }
 
-    /** Overrides in order to collect and reset line annotations for this declaration */
     @Override
     public JCClassDecl classDeclaration(JCModifiers mods, Comment dc) {
         int namePos = S.token(1).pos; // token(0)=CLASS, token(1)=name
     	boolean injml = inJmlDeclaration;
         JCClassDecl cd = super.classDeclaration(mods, dc);
         ((JmlClassDecl)cd).namePosition = namePos;
-        ((JmlClassDecl)cd).lineAnnotations = S.lineAnnotations;
         if (injml) Utils.setJML(cd.mods);
-        S.lineAnnotations = new java.util.LinkedList<>();
         return cd;
     }
 

@@ -548,6 +548,30 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     }
     
     boolean attribJmlDecls = true;
+
+    /** Attributes the line annotations within cd. Those in nested classes have already been attributed, in the scope of those
+     *  classes. For a top-level class, warns about annotations on lines that have nothing they could apply to (#1440). */
+    private void attribLineAnnotations(JmlClassDecl cd, Env<AttrContext> env, ClassSymbol c) {
+        var cu = cd.toplevel;
+        if (cu == null || cu.lineAnnotations.isEmpty() || cu.endPositions == null) return;
+        int start = TreeInfo.getStartPos(cd);
+        int end = TreeInfo.getEndPos(cd, cu.endPositions);
+        var within = new java.util.LinkedList<ExceptionLineAnnotation>();
+        for (var a: cu.lineAnnotations) {
+            if (start <= a.keywordPos && (a.keywordPos < end || end == Position.NOPOS)) within.add(a);
+        }
+        if (within.isEmpty()) return;
+        for (var a: within) a.typecheck(this, env);
+        if (c.owner.kind == Kinds.Kind.PCK && log.nerrors == 0) {
+            var lines = new org.jmlspecs.openjml.visitors.ExceptionSiteLines(context, types, log.currentSource());
+            lines.scan(cd);
+            for (var a: within) {
+                if (!lines.contains(a.line)) {
+                    utils.warning(WarningCategory.JML_LINT, a.source, a.keywordPos, "jml.line.annotation.no.effect", a.clauseKind().keyword());
+                }
+            }
+        }
+    }
     
     /** Overrides in order to attribute class specs appropriately. */
     @Override
@@ -586,11 +610,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
 
             //if (env.tree instanceof JCClassDecl cdd) System.out.println("JMLATTR " + c + " " + cdd.name + " " + cdd.sym + " " + (c == cd.sym) + " " + c.hashCode() + " " + cdd.sym.hashCode() + " " + env + " " + env.hashCode());
             super.attribClassBody(env,c);
-            if (cd != null && cd.lineAnnotations != null) {
-                for (ExceptionLineAnnotation a: cd.lineAnnotations) {
-                    a.typecheck(this, env);
-                }
-            }
+            if (cd != null) attribLineAnnotations(cd, env, c);
             
             specs.getAttrSpecs(c); // if not yet attributed, attribute the class specs
             

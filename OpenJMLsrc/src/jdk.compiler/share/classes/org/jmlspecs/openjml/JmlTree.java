@@ -1166,6 +1166,9 @@ public class JmlTree {
          *  the two different cus can each hold their own env. In particular each env points back to its own toplevel instance.
          */
         public Env<AttrContext> topLevelEnv;
+
+        /** The line annotations (allow, forbid, ignore) anywhere in this file, in textual order (#1440) */
+        public java.util.List<ExceptionLineAnnotation> lineAnnotations = new java.util.LinkedList<>();
         
         public boolean isSpecs() { return sourcefile.getKind() != JavaFileObject.Kind.SOURCE; }
         //public boolean forBinary() { return sourceCU == null; }
@@ -1409,8 +1412,6 @@ public class JmlTree {
         public JCBlock staticInitializerBlock;
         public Env<AttrContext> staticInitializerBlockEnv;
         
-        public java.util.List<ExceptionLineAnnotation> lineAnnotations;
-
         /** Source position of the class/interface/enum/record name token; Position.NOPOS if not set. */
         public int namePosition = Position.NOPOS;
 

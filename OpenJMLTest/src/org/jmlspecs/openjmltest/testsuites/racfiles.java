@@ -583,6 +583,12 @@ public class racfiles extends RacBase {
         helpCompileRun("L");
     }
 
+    // The program of gitbug1207, at runtime
+    @Test
+    public void gitbug1207_rac() {
+        helpRac("test/gitbug1207", "test/gitbug1207_rac", "Test");
+    }
+
     // As gitbug1431, at runtime
     @Test
     public void gitbug1431_rac() {
@@ -592,6 +598,12 @@ public class racfiles extends RacBase {
     // As gitbug1431_lines, at runtime
     @Test
     public void gitbug1431_lines_rac() {
+        helpCompileRun("Test");
+    }
+
+    // As gitbug1440, at runtime
+    @Test
+    public void gitbug1440_rac() {
         helpCompileRun("Test");
     }
 

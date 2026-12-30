@@ -106,34 +106,34 @@ test/escTraceLoops/trace.java:179: 	//@ loop_invariant j == \count && 0 <= \coun
 			VALUE: 0 <= \count	 === true
 			VALUE: j == \count && 0 <= \count	 === true
 			VALUE: \count	 === 0
-			VALUE: a.length	 === 1073741825
+			VALUE: a.length	 === 2147483647
 			VALUE: \count <= a.length	 === true
 			VALUE: j == \count && 0 <= \count && \count <= a.length	 === true
 test/escTraceLoops/trace.java:179: 	UndefinedNullDeReference assertion: !(a != null) || a != null
 test/escTraceLoops/trace.java:179: 	LoopInvariantBeforeLoop assertion: `conditionalResult_9
 test/escTraceLoops/trace.java:179: 	//@ loop_invariant j == \count && 0 <= \count && \count <= a.length;
-			VALUE: j	 === 1073741824
-			VALUE: \count	 === 1073741824
+			VALUE: j	 === 2147483646
+			VALUE: \count	 === 2147483646
 			VALUE: j == \count	 === true
 			VALUE: 0	 === 0
-			VALUE: \count	 === 1073741824
+			VALUE: \count	 === 2147483646
 			VALUE: 0 <= \count	 === true
 			VALUE: j == \count && 0 <= \count	 === true
-			VALUE: \count	 === 1073741824
-			VALUE: a.length	 === 1073741825
+			VALUE: \count	 === 2147483646
+			VALUE: a.length	 === 2147483647
 			VALUE: \count <= a.length	 === true
 			VALUE: j == \count && 0 <= \count && \count <= a.length	 === true
 test/escTraceLoops/trace.java:179: 	UndefinedNullDeReference assertion: !(a != null) || a != null
 test/escTraceLoops/trace.java:180: 	Loop test
-			VALUE: \count	 === 1073741824
-			VALUE: _JML__tmp`5	 === 1073741825
+			VALUE: \count	 === 2147483646
+			VALUE: _JML__tmp`5	 === 2147483647
 			VALUE: \count < _JML__tmp`5	 === true
 test/escTraceLoops/trace.java:181: 	j = j + j + 1
-			VALUE: j	 === 1073741824
-			VALUE: j	 === 1073741824
-			VALUE: j + j	 === (- 2147483648)
+			VALUE: j	 === 2147483646
+			VALUE: j	 === 2147483646
+			VALUE: j + j	 === (- 4)
 			VALUE: 1	 === 1
-			VALUE: j + j + 1	 === (- 2147483647)
+			VALUE: j + j + 1	 === (- 3)
 			VALUE: j = j + j + 1	 === 0
 test/escTraceLoops/trace.java:181: 	ArithmeticOperationRange assertion: _JML__tmp`31 || (!(0 < _JML__tmp`28 && 0 < _JML__tmp`29) || _JML__tmp`28 <= 2147483647 - _JML__tmp`29)
 			VALUE: !(0 < _JML__tmp`28 && 0 < _JML__tmp`29) || _JML__tmp`28 <= 2147483647 - _JML__tmp`29	 === false

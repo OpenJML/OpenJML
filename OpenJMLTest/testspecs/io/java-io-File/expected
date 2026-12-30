@@ -6,14 +6,36 @@ Starting proof of TestFile.nonnull() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestFile.nonnull() with prover !!!! - no warnings
 Starting proof of TestFile.wrong_getParent() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_getParent
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_getParent
         //@ check p != null;
             ^
 Completed proof of TestFile.wrong_getParent() with prover !!!! - with warnings
 Starting proof of TestFile.wrong_getParentFile() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_getParentFile
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_getParentFile
         //@ check p != null;
             ^
 Completed proof of TestFile.wrong_getParentFile() with prover !!!! - with warnings
+Starting proof of TestFile.compare(java.io.File,java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFile.compare(java.io.File,java.io.File) with prover !!!! - no warnings
+Starting proof of TestFile.wrong_compare(java.io.File,java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_compare
+        //@ check i == 0;
+            ^
+Completed proof of TestFile.wrong_compare(java.io.File,java.io.File) with prover !!!! - with warnings
+Starting proof of TestFile.wrong_compareNull(java.io.File) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:60: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/io/File.jml:*:) in method wrong_compareNull
+        int i = f.compareTo(null);
+                           ^
+$SPECS/java/io/File.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-File/TestFile.java:60:
+    public int compareTo(/*@ nullable*/ File pathname);
+               ^
+$SPECS/java/lang/Comparable.jml:*: verify: Precondition conjunct is false: o != null
+      @      recommends o != null else NullPointerException;
+                          ^
+$SPECS/java/io/File.jml:*: verify: Precondition conjunct is false: pathname != null
+    //@   recommends pathname != null else NullPointerException; // (Specs #31)
+                              ^
+Completed proof of TestFile.wrong_compareNull(java.io.File) with prover !!!! - with warnings
 Completed proving methods in TestFile
-2 verification failures
+7 verification failures

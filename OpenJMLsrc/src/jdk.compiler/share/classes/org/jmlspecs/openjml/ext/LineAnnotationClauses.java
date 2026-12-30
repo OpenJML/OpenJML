@@ -1,5 +1,7 @@
 package org.jmlspecs.openjml.ext;
 
+import javax.tools.JavaFileObject;
+
 import org.jmlspecs.openjml.IJmlClauseKind;
 import org.jmlspecs.openjml.JmlExtension;
 import org.jmlspecs.openjml.JmlTree;
@@ -123,6 +125,7 @@ public class LineAnnotationClauses extends JmlExtension {
                     a.line = scanner.jmltokenizer.getLineMap().getLineNumber(keywordPos);
                     a.clauseKind = clauseKind;
                     a.keywordPos = keywordPos;
+                    a.source = Log.instance(context).currentSourceFile();
                     a.exceptionTypes = exprs;
                     scanner.lineAnnotations.add(a);
                 }
@@ -135,13 +138,17 @@ public class LineAnnotationClauses extends JmlExtension {
     public static class ExceptionLineAnnotation extends IJmlClauseKind.LineAnnotationKind.LineAnnotation {
         java.util.List<JCTree.JCExpression> exceptionTypes = new java.util.LinkedList<>();
 
+        /** The file that contains the annotation */
+        public JavaFileObject source;
+
         @Override
         public java.util.List<JCExpression> exprs() { return exceptionTypes; }
 
         @Override
         public Type typecheck(JmlAttr attr, Env<AttrContext> env) {
-            for (JCTree.JCExpression e : this.exprs()){  // FIXME - not for nowarn
-                e.type = attr.attribType(e,env);
+            for (JCTree.JCExpression e : this.exprs()){
+                // Already done if the annotation is in a nested class, whose scope is the right one
+                if (e.type == null || e.type.isErroneous()) e.type = attr.attribType(e,env);
             }
             return null;
         }

@@ -324,6 +324,8 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
         this.localVars.clear();
         this.isDefined.clear();
         this.unique = 0;
+        this.variableCount = this.fieldCount = this.arrayCount = this.typeCount = 0;
+        this.singleNameNumbers.clear();
         this.newdefs = new LinkedList<BasicProgram.Definition>();
         this.background = new LinkedList<JCExpression>();
         this.blockmaps.clear();
@@ -392,22 +394,35 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
     }
     
 
-    /** Creates an encoded name from a symbol and an incarnation position and the
-     * current value of unique - so each call of this method returns a different
-     * name, even with the same arguments.
-     * If the symbol has a null owner (which is illegal if being compiled for RAC),
-     * the symbol is considered to be a one-time-use temporary and the name is
-     * not encoded.
-     * If the symbol has a negative declaration position, that value is not included in the string
+    /** Numbers of the variables and fields named so far in this method. Names use counts, not source positions, since a
+     * position changes with any edit earlier in the file, and solvers are sensitive to names (#1207). Each kind has its
+     * own count and letter; '~' is not legal in a Java identifier, so these names differ from any in the program. */
+    private int variableCount, fieldCount, arrayCount, typeCount;
+
+    /** The number of each variable that has just one name */
+    private final Map<VarSymbol,Integer> singleNameNumbers = new HashMap<>();
+
+    /** The name of a variable that has just one name; the same each time it is called for a given symbol */
+    private Name singleName(VarSymbol sym) {
+        Integer n = singleNameNumbers.computeIfAbsent(sym, s -> singleNameNumbers.size() + 1);
+        return names.fromString(sym.name + "~L" + n);
+    }
+
+    /** Whether sym is one of the symbols made by getArrayBaseSym (a program's variable has an owner) */
+    private static boolean isArrayHeap(VarSymbol sym) {
+        return sym.owner == null && sym.name.toString().startsWith(ARRAY_BASE_NAME);
+    }
+
+    /** Creates an encoded name for a symbol. A symbol that is assigned at most once has a single name.
+     * For others each call of this method returns a different name, even with the same arguments.
      * @param sym the symbol being given a logical name
-     * @param incarnationPosition the position (character position in
-     * the source file) at which the symbol is used - note that incarnation positions
-     * are not necessarily unique, but can be used for debugging
+     * @param incarnationPosition the position (character position in the source file) at which the symbol is used,
+     * or NOPOS if the symbol has a single name
      * @return the new name
      */
     protected Name encodedName(VarSymbol sym, long incarnationPosition) {
         Symbol own = sym.owner;
-        // No uniqueness information is attached if any one of the following is true
+        // The symbol has a single name if any one of the following is true
         // a) the position information provided is NOPOS
         // b) there is no owner (i.e. it is a generated, single-use temporary)
         // c) it is final and not in a constructor (so it will only ever have one instantiation)
@@ -415,25 +430,21 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
         if (incarnationPosition == Position.NOPOS || own == null || (!isConstructor && (sym.flags() & Flags.FINAL) != 0) || (isConstructor && (sym.flags() & (Flags.STATIC|Flags.FINAL)) == (Flags.STATIC|Flags.FINAL))) { 
             //Name n = utils.isJMLStatic(sym) ? sym.getQualifiedName() : sym.name;
             Name n = sym.name;
-            if (sym.owner instanceof MethodSymbol) {
-                n = names.fromString(n.toString() + ("_" + sym.pos));
+            if (isArrayHeap(sym)) {
+                n = names.fromString(n + "_0"); // the initial heap; see encodedArrayName for the others
+            } else if (own instanceof MethodSymbol) {
+                n = singleName(sym);
             } else if (sym.pos >= 0 && (sym.flags() & Flags.FINAL) == 0 && !n.toString().equals(Strings.THIS)) {
-                n = names.fromString(n.toString() + ("_" + sym.pos));
+                n = singleName(sym);
             }
             if (own != null && (utils.isJMLStatic(sym) || own != methodDecl.sym.owner) && own instanceof TypeSymbol) {
-                Name s = own.getQualifiedName();
-                n = names.fromString(s.toString() + "_" + n.toString());
+                n = names.fromString(SMTTranslator.className(own) + "_" + n.toString());
             }
             return n;
-        } else
-            return names.fromString(
-                    //sym.getQualifiedName() 
-                    sym.name 
-                    + (sym.pos < 0 ? "_" : ("_" + sym.pos + "_")) // declaration position
-                    + incarnationPosition // new definition position
-                    + "___" 
-                    + (++unique) // unique suffix
-                    );
+        } else {
+            ++unique;
+            return names.fromString(sym.name + (own instanceof TypeSymbol ? "~F" + (++fieldCount) : "~V" + (++variableCount)));
+        }
     }
     
     /** A new name for an array name */ // FIXME ??
@@ -442,12 +453,8 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
         if (incarnationPosition == 0) {
             n = sym.getQualifiedName();
         } else {
-            n = names.fromString(sym.getQualifiedName() 
-                    + (sym.pos < 0 ? "_" : ("_" + sym.pos + "_")) 
-                    + incarnationPosition 
-                    + "___" 
-                    + (++unique)
-                    );
+            ++unique;
+            n = names.fromString(sym.getQualifiedName() + "_A" + (++arrayCount));
         }
         if (isDefined.add(n)) {
             JCIdent id = treeutils.makeIdent(0, sym);
@@ -463,9 +470,8 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
      * @return the new name
      */
     protected Name encodedTypeName(TypeSymbol sym, int declarationPosition) {
-        return names.fromString(sym.flatName() + 
-                (declarationPosition < 0 ? "_" : "_" + declarationPosition) + 
-                "__" + (++unique));
+        ++unique;
+        return names.fromString(sym.flatName() + "~T" + (++typeCount));
     }
     
 
@@ -1301,7 +1307,7 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
                             !vsym.name.toString().equals(Strings.allocName)) {
                         newIdentIncarnation(vsym, storeref.pos);
                         //System.out.println("    HAVOCING " + vsym.owner + " " + vsym);
-                    } else if (vsym.toString().startsWith("arrays_")) {
+                    } else if (isArrayHeap(vsym)) {
                         newArrayIdentIncarnation(vsym, storeref.pos);
                         //System.out.println("    HAVOCING " + vsym.owner + " " + vsym);
                     } else {
@@ -1324,7 +1330,7 @@ public class BasicBlocker2 extends BasicBlockerParent<BasicProgram.BasicBlock,Ba
                         !vsym.name.toString().equals(Strings.allocName)) {
                         newIdentIncarnation(vsym, storeref.pos);
                         //System.out.println("    HAVOCING " + vsym.owner + " " + vsym);
-                    } else if (vsym.toString().startsWith("arrays_")) {
+                    } else if (isArrayHeap(vsym)) {
                         newArrayIdentIncarnation(vsym, storeref.pos);
                         //System.out.println("    HAVOCING " + vsym.owner + " " + vsym);
                     } else {

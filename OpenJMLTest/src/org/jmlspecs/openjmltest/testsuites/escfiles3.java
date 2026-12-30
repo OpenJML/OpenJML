@@ -1310,6 +1310,24 @@ public class escfiles3 extends EscBaseFiles {
         helpEscFile("test/gitbug1360_copySign", "test/gitbug1360_copySignReal", "--code-math=safe", "--fpreal");
     }
 
+    // allow, forbid, ignore on calls whose specs have no recommends clauses, and on casts (#1440)
+    @Test
+    public void gitbug1440() {
+        helpEscSimple();
+    }
+
+    // Line annotations in interfaces, enums, records, nested, local and anonymous classes (#1440)
+    @Test
+    public void gitbug1440_places() {
+        helpEscSimple();
+    }
+
+    // Warnings for line annotations that can have no effect (#1440)
+    @Test
+    public void gitbug1440_lint() {
+        helpEscSimple("--check");
+    }
+
     // allow, forbid, ignore, catch and signals_only at calls that violate recommends clauses (#1431)
     @Test
     public void gitbug1431() {
@@ -1397,6 +1415,12 @@ public class escfiles3 extends EscBaseFiles {
     // Two calls of library methods with default specs (assignable \everything) each give fields new values
     @Test
     public void defaultSpecsHavoc() {
+        helpEscSimple();
+    }
+
+    // Different classes, members and variables whose names could become the same SMT name (#1207)
+    @Test
+    public void gitbug1207() {
         helpEscSimple();
     }
 

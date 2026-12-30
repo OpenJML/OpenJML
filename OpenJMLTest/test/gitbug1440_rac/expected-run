@@ -1,0 +1,43 @@
+OUT:
+none
+thrown: java.lang.IllegalArgumentException
+forbid: error
+test/gitbug1440_rac/Test.java:18: verify: JML a call throws an exception that a line annotation forbids: Test.reqElse(int)
+        reqElse(i); //@ forbid IllegalArgumentException;
+               ^
+test/gitbug1440_rac/Test.java:7: verify: Associated declaration: test/gitbug1440_rac/Test.java:18:
+    public static void reqElse(int i) { if (i < 0) throw new IllegalArgumentException(); }
+                       ^
+thrown: java.lang.IllegalArgumentException
+forbid, no exception
+forbidOther
+thrown: java.lang.IllegalArgumentException
+allowSpecific
+thrown: java.lang.IllegalArgumentException
+ignore
+thrown: java.lang.IllegalArgumentException
+forbidRec: one error
+test/gitbug1440_rac/Test.java:30: verify: JML precondition is false
+        rec(i); //@ forbid IllegalArgumentException;
+           ^
+test/gitbug1440_rac/Test.java:12: verify: Associated declaration: test/gitbug1440_rac/Test.java:30:
+    public static void rec(int i) { if (i < 0) throw new IllegalArgumentException(); }
+                       ^
+thrown: java.lang.IllegalArgumentException
+forbidParse: error
+test/gitbug1440_rac/Test.java:33: verify: JML a call throws an exception that a line annotation forbids: java.lang.Integer.parseInt(java.lang.String)
+        Integer.parseInt(s); //@ forbid NumberFormatException;
+                        ^
+$SPECS/java/lang/Integer.jml:169: verify: Associated declaration: test/gitbug1440_rac/Test.java:33:
+    public static /*@ spec_pure @*/ int parseInt(String s)
+                                        ^
+thrown: java.lang.NumberFormatException
+cast: error if Java checks are on
+thrown: java.lang.ClassCastException
+castAllow
+thrown: java.lang.ClassCastException
+castCaught
+caught
+END
+
+ERR:
