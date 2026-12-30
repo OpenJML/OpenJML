@@ -21960,6 +21960,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		ListBuffer<JCStatement> savedCurrentStatements = this.currentStatements;
 		Symbol savedAllocSym = this.allocSym;
 		Symbol savedIsAllocSym = this.isAllocSym;
+		// Initializers of this class set these; an enclosing method still needs its own (#1459)
+		VarSymbol savedExceptionSym = this.exceptionSym;
+		VarSymbol savedTerminationSym = this.terminationSym;
 		this.currentEnv = this.currentEnv.pushEnvCopy();
 //		JCExpression savedThisExpr = this.currentEnv.currentReceiver;
 //		IArithmeticMode savedMode = this.currentEnv.arithmeticMode;
@@ -22121,6 +22124,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			this.textClass = savedTextClass;
 			this.allocSym = savedAllocSym;
 			this.isAllocSym = savedIsAllocSym;
+			this.exceptionSym = savedExceptionSym;
+			this.terminationSym = savedTerminationSym;
 			this.currentEnv = this.currentEnv.popEnv();
 			this.enclosingExpr = null;
 			JmlOptions.instance(context).popOptions();

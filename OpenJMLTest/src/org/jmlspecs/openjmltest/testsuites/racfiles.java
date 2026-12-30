@@ -1241,4 +1241,16 @@ public class racfiles extends RacBase {
     public void gitbug1379_dims() {
         helpRac("test/gitbug1379_dims/TestJava.java", "test/gitbug1379_dims", "TestJava");
     }
+
+    // Local and anonymous classes with field initializers and initializer blocks (#1459)
+    @Test
+    public void gitbug1459() {
+        helpRac("test/gitbug1459/TestJava.java", "test/gitbug1459", "TestJava");
+    }
+
+    // The specifications of a method whose body declares such a class are checked (#1459)
+    @Test
+    public void gitbug1459_specs() {
+        helpRac("test/gitbug1459_specs/TestJava.java", "test/gitbug1459_specs", "TestJava");
+    }
 }

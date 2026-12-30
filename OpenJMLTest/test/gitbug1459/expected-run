@@ -1,0 +1,11 @@
+OUT:
+literal 7
+captured 0
+block 7
+local class 7
+nested 9 1
+lambda 3
+instance method 7
+END
+
+ERR:
