@@ -7,8 +7,8 @@
 ## If there are command-line arguments, they must be a list of
 ## specific testsuites to run. If the number of permitted JOBS is 0, then the testsuites are run
 ## sequentially, without spawning any subprocesses.
-## SHARD=k/n runs only the k-th of n shares of the testsuites (every n-th one, which spreads the long SpecsEsc
-## suites over the shares), so that n machines together run them all; the Nightly does this.
+## SHARD=k/n runs only the k-th of n shares (every n-th one) of the testsuites and parts of testsuites, so that
+## n machines together run them all; the Nightly does this. All n must agree on whether JOBS is more than 1.
 
 ## The tests within a test suite are run sequentially (controlled by THREADS, but see comments in OpenJMLTestRunner).
 
@@ -56,14 +56,8 @@ alias wtv="while [ \$(lsc) -ge $numjobs ]; do echo Waiting \$(lsc); sleep 10; do
 alias wt="while [ \$(lsc) -ge $numjobs ]; do sleep 10; done"
 
 if [ -z "$*" ]; then
-    if [ -n "$SHARD" ]; then
-        k=${SHARD%/*}
-        n=${SHARD#*/}
-        if ! [[ "$SHARD" =~ ^[1-9][0-9]*/[1-9][0-9]*$ ]] || [ $k -gt $n ]; then echo "runpar: SHARD must be k/n with 1 <= k <= n: $SHARD"; exit 1; fi
-        testlist=$(cd ../src/org/jmlspecs/openjmltest/testsuites ; ls *.java | awk -v k=$k -v n=$n 'NR % n == k % n' | sed -e 's/\.java//')
-        echo "Shard $SHARD:" $testlist
-    else
-        testlist=$(cd ../src/org/jmlspecs/openjmltest/testsuites ; ls *.java | sed -e 's/\.java//')
+    testlist=$(cd ../src/org/jmlspecs/openjmltest/testsuites ; ls *.java | sed -e 's/\.java//')
+    if [ -z "$SHARD" ]; then
         FULLRUN=1
         ## A full run: remove all old logs, including those of suites that no longer exist,
         ## so that retry sees only this run's results
@@ -102,6 +96,15 @@ if [ $numjobs -gt 1 ] && [ -z "${COV++}${COV_BY_TEST++}" ]; then
         fi
     done
     testlist=$list
+fi
+
+## Keep only this machine's share, dealt out after the split so that the parts of a long suite go to different machines
+if [ -n "$SHARD" ]; then
+    k=${SHARD%/*}
+    n=${SHARD#*/}
+    if ! [[ "$SHARD" =~ ^[1-9][0-9]*/[1-9][0-9]*$ ]] || [ $k -gt $n ]; then echo "runpar: SHARD must be k/n with 1 <= k <= n: $SHARD"; exit 1; fi
+    testlist=$(echo $testlist | tr ' ' '\n' | awk -v k=$k -v n=$n 'NR % n == k % n')
+    echo "Shard $SHARD:" $testlist
 fi
 
 ## The log file of an element of testlist, <suite> or <suite>:<k>/<n>
