@@ -49,6 +49,7 @@ leaveUndefined(java.lang.Throwable,java.lang.String,java.lang.String)
 leaveUndefinedQuiet(java.lang.Throwable,java.lang.String,java.lang.String)
 makeTYPE0(java.lang.Class<?>)
 noModelMethodImplementation(java.lang.String)
+noNullElements(java.lang.Object,int)
 nonnullElementCheck(java.lang.Object[])
 numVerificationErrors
 print(java.lang.String)
