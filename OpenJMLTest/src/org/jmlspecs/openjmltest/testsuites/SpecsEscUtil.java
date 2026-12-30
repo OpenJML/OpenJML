@@ -17,7 +17,7 @@ public class SpecsEscUtil extends SpecsEscBase {
 
     @Parameters
     static public Collection<String[]> datax() {
-        return SpecsFolders.testFolders(group);
+        return SpecsFolders.part(SpecsFolders.testFolders(group), "expected");
     }
 
     public SpecsEscUtil(String foldername) {

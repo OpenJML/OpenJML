@@ -53,6 +53,18 @@ public class SpecsGroups extends JmlTestSuite {
         }
     }
 
+    /** The parts in which runpar runs a suite have each of its tests exactly once */
+    @Test
+    public void partsAreComplete() {
+        var all = SpecsFolders.testFolders("lang");
+        for (int n: new int[]{ 1, 3, 4, all.size(), all.size() + 1 }) {
+            var names = new java.util.ArrayList<String>();
+            for (int k = 1; k <= n; k++) for (String[] t: SpecsFolders.part(all, "expected", k + "/" + n)) names.add(t[0]);
+            names.sort(null);
+            org.junit.Assert.assertEquals(all.stream().map(t -> t[0]).toList(), names);
+        }
+    }
+
     /** testspecs holds only group folders and the README (and perhaps macOS Finder's .DS_Store, which git ignores) */
     @Test
     public void onlyGroupFolders() {

@@ -3,7 +3,7 @@ This folder contains tests and test results for testing all the library specific
 Layout: testspecs/<group>/<class folder>/, where the class folder is the fully-qualified class name with '.'
 replaced by '-' (e.g. testspecs/util/java-util-ArrayList/). See OpenJMLTest/src/org/jmlspecs/openjmltest/SpecsFolders.java.
 Each group folder has its own ESC suite, SpecsEsc<Group> (testspecs/lang -> SpecsEscLang), so that runpar runs the groups
-in parallel. Class folders may be moved among the groups to balance the suites' run times. To add a group, create the
+in parallel. runpar also runs the long suites in parts (PARTS in unittests/runpar), so the groups need not be balanced. To add a group, create the
 folder, add a suite like SpecsEscLang, and add it to LONGSUITES in unittests/runpar; the SpecsGroups suite checks that
 every group folder has its suite.
 
