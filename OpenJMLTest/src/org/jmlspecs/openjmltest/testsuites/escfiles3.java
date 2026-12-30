@@ -278,6 +278,19 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Nor does a path with a null reference before its receiver, or a null element of a[*].f (#1257)
+    @Test
+    public void gitbug1257a() {
+        helpEscSimple();
+    }
+
+    // JUnit's assertEquals has one specification case for null and non-null arguments (#1257)
+    @Test
+    public void gitbug1257b() {
+        String sep = java.io.File.pathSeparator;
+        helpEscSimple("-classpath", "test/gitbug1257b" + sep + "libs/junit-4.13.2.jar" + sep + "libs/hamcrest-core-1.3.jar");
+    }
+
     // A bad option value is warned about once per run, not once per method (#1249)
     @Test
     public void gitbug1249() {
@@ -428,6 +441,12 @@ public class escfiles3 extends EscBaseFiles {
     @Test
     public void gitbug1266_binary() {
         helpEscSimple("--specs-path", "test/gitbug1266_binary/specs");
+    }
+
+    // The implicit sealing of an enum with constant bodies, for enums known only from their class files (#1264)
+    @Test
+    public void gitbug1264_binary() {
+        helpEscSimple("--specs-path", "test/gitbug1264_binary/specs");
     }
 
     // 'abstract' on an enum declaration in a .jml is an error (#1266)
