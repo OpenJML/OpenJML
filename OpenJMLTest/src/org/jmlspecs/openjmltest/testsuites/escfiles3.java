@@ -1412,6 +1412,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Object's model methods called on a receiver whose static type is an interface (#1378)
+    @Test
+    public void gitbug1378() {
+        helpEscSimple();
+    }
+
     // The general spec case of Object.toString is behavior, so a call may throw (#1457)
     @Test
     public void gitbug1457() {

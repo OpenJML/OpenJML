@@ -1035,6 +1035,12 @@ public class racfiles extends RacBase {
         helpRac("test/racOldFalsePrecondition/TestJava.java", "test/racOldFalsePrecondition", "TestJava");
     }
 
+    // Object's methods called on a receiver whose static type is an interface (#1378)
+    @Test
+    public void gitbug1378_rac() {
+        helpRac("test/gitbug1378_rac/TestJava.java", "test/gitbug1378_rac", "TestJava");
+    }
+
     // As gitbug1457, at runtime
     @Test
     public void gitbug1457_rac() {
