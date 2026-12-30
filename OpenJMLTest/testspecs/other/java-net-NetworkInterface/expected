@@ -12,44 +12,67 @@ Starting proof of TestNetworkInterface.equality(java.net.NetworkInterface) with 
 Feasibility check - at implicit return : OK
 Completed proof of TestNetworkInterface.equality(java.net.NetworkInterface) with prover !!!! - no warnings
 Starting proof of TestNetworkInterface.wrong_query_1(java.net.NetworkInterface) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:65: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
         //@ check s == null;
             ^
 Completed proof of TestNetworkInterface.wrong_query_1(java.net.NetworkInterface) with prover !!!! - with warnings
 Starting proof of TestNetworkInterface.wrong_query_2(java.net.NetworkInterface) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
         //@ check !(k >= -1);
             ^
 Completed proof of TestNetworkInterface.wrong_query_2(java.net.NetworkInterface) with prover !!!! - with warnings
 Starting proof of TestNetworkInterface.wrong_query_3(java.net.NetworkInterface) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_query_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_query_3
         //@ check l == null;
             ^
 Completed proof of TestNetworkInterface.wrong_query_3(java.net.NetworkInterface) with prover !!!! - with warnings
 Starting proof of TestNetworkInterface.wrong_query_4(java.net.NetworkInterface) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_query_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_query_4
         //@ check t == null;
             ^
 Completed proof of TestNetworkInterface.wrong_query_4(java.net.NetworkInterface) with prover !!!! - with warnings
 Starting proof of TestNetworkInterface.wrong_lookup() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_lookup
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_lookup
         //@ check e == null;
             ^
 Completed proof of TestNetworkInterface.wrong_lookup() with prover !!!! - with warnings
 Starting proof of TestNetworkInterface.wrong_badIndex() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_badIndex
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_badIndex
         //@ check !thrown;
             ^
 Completed proof of TestNetworkInterface.wrong_badIndex() with prover !!!! - with warnings
 Starting proof of TestNetworkInterface.wrong_equality_1(java.net.NetworkInterface) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
         //@ check b;
             ^
 Completed proof of TestNetworkInterface.wrong_equality_1(java.net.NetworkInterface) with prover !!!! - with warnings
 Starting proof of TestNetworkInterface.wrong_equality_2(java.net.NetworkInterface) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
         //@ check !c;
             ^
 Completed proof of TestNetworkInterface.wrong_equality_2(java.net.NetworkInterface) with prover !!!! - with warnings
+Starting proof of TestNetworkInterface.collections(java.net.NetworkInterface) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNetworkInterface.collections(java.net.NetworkInterface) with prover !!!! - no warnings
+Starting proof of TestNetworkInterface.wrong_collections_1(java.net.NetworkInterface) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_collections_1
+        //@ check a == null;
+            ^
+Completed proof of TestNetworkInterface.wrong_collections_1(java.net.NetworkInterface) with prover !!!! - with warnings
+Starting proof of TestNetworkInterface.wrong_collections_2(java.net.NetworkInterface) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_collections_2
+        //@ check b == null;
+            ^
+Completed proof of TestNetworkInterface.wrong_collections_2(java.net.NetworkInterface) with prover !!!! - with warnings
+Starting proof of TestNetworkInterface.wrong_collections_3(java.net.NetworkInterface) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_collections_3
+        //@ check c == null;
+            ^
+Completed proof of TestNetworkInterface.wrong_collections_3(java.net.NetworkInterface) with prover !!!! - with warnings
+Starting proof of TestNetworkInterface.wrong_collections_4(java.net.NetworkInterface) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_collections_4
+        //@ check d == e;
+            ^
+Completed proof of TestNetworkInterface.wrong_collections_4(java.net.NetworkInterface) with prover !!!! - with warnings
 Completed proving methods in TestNetworkInterface
-8 verification failures
+12 verification failures

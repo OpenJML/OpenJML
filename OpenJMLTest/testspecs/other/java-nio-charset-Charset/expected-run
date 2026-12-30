@@ -1,51 +1,57 @@
 OUT:
-testspecs/other/java-nio-charset-Charset/TestCharset.java:87: verify: JML assertion is false
+testspecs/other/java-nio-charset-Charset/TestCharset.java:99: verify: JML assertion is false
         //@ check s != c.name();
             ^
-testspecs/other/java-nio-charset-Charset/TestCharset.java:93: verify: JML assertion is false
+testspecs/other/java-nio-charset-Charset/TestCharset.java:105: verify: JML assertion is false
         //@ check t != s;
             ^
-testspecs/other/java-nio-charset-Charset/TestCharset.java:100: verify: JML assertion is false
+testspecs/other/java-nio-charset-Charset/TestCharset.java:112: verify: JML assertion is false
         //@ check !(d != null & e != null);
             ^
-testspecs/other/java-nio-charset-Charset/TestCharset.java:108: verify: JML assertion is false
+testspecs/other/java-nio-charset-Charset/TestCharset.java:120: verify: JML assertion is false
         //@ check a == null;
             ^
-testspecs/other/java-nio-charset-Charset/TestCharset.java:114: verify: JML assertion is false
+testspecs/other/java-nio-charset-Charset/TestCharset.java:126: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-nio-charset-Charset/TestCharset.java:122: verify: JML assertion is false
+testspecs/other/java-nio-charset-Charset/TestCharset.java:134: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-nio-charset-Charset/TestCharset.java:127: verify: JML assertion is false
+testspecs/other/java-nio-charset-Charset/TestCharset.java:139: verify: JML assertion is false
         //@ check d == null;
             ^
-testspecs/other/java-nio-charset-Charset/TestCharset.java:132: verify: JML assertion is false
+testspecs/other/java-nio-charset-Charset/TestCharset.java:144: verify: JML assertion is false
         //@ check !b;
             ^
-testspecs/other/java-nio-charset-Charset/TestCharset.java:138: verify: JML assertion is false
+testspecs/other/java-nio-charset-Charset/TestCharset.java:150: verify: JML assertion is false
         //@ check d;
             ^
-testspecs/other/java-nio-charset-Charset/TestCharset.java:145: verify: JML assertion is false
+testspecs/other/java-nio-charset-Charset/TestCharset.java:157: verify: JML assertion is false
         //@ check e;
             ^
-testspecs/other/java-nio-charset-Charset/TestCharset.java:153: verify: JML assertion is false
+testspecs/other/java-nio-charset-Charset/TestCharset.java:165: verify: JML assertion is false
         //@ check n != 0;
             ^
-testspecs/other/java-nio-charset-Charset/TestCharset.java:158: verify: JML assertion is false
+testspecs/other/java-nio-charset-Charset/TestCharset.java:170: verify: JML assertion is false
         //@ check b == null;
             ^
-testspecs/other/java-nio-charset-Charset/TestCharset.java:164: verify: JML assertion is false
+testspecs/other/java-nio-charset-Charset/TestCharset.java:176: verify: JML assertion is false
         //@ check d == null;
             ^
-testspecs/other/java-nio-charset-Charset/TestCharset.java:172: verify: JML assertion is false
+testspecs/other/java-nio-charset-Charset/TestCharset.java:184: verify: JML assertion is false
         //@ check p == null;
             ^
-testspecs/other/java-nio-charset-Charset/TestCharset.java:181: verify: JML assertion is false
+testspecs/other/java-nio-charset-Charset/TestCharset.java:193: verify: JML assertion is false
         //@ check q == null;
             ^
-testspecs/other/java-nio-charset-Charset/TestCharset.java:186: verify: JML assertion is false
+testspecs/other/java-nio-charset-Charset/TestCharset.java:198: verify: JML assertion is false
         //@ check c != Charset.defaultCharset();
+            ^
+testspecs/other/java-nio-charset-Charset/TestCharset.java:210: verify: JML assertion is false
+        //@ check d == null;
+            ^
+testspecs/other/java-nio-charset-Charset/TestCharset.java:216: verify: JML assertion is false
+        //@ check m == null;
             ^
 DONE
 

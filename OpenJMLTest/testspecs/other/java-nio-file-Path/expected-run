@@ -1,21 +1,39 @@
 OUT:
-testspecs/other/java-nio-file-Path/TestPath.java:97: verify: JML assertion is false
+testspecs/other/java-nio-file-Path/TestPath.java:106: verify: JML assertion is false
         //@ check n < 0;
             ^
-testspecs/other/java-nio-file-Path/TestPath.java:102: verify: JML assertion is false
+testspecs/other/java-nio-file-Path/TestPath.java:111: verify: JML assertion is false
         //@ check !a.isAbsolute();
             ^
-testspecs/other/java-nio-file-Path/TestPath.java:108: verify: JML assertion is false
+testspecs/other/java-nio-file-Path/TestPath.java:117: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-nio-file-Path/TestPath.java:35: verify: JML assertion is false
+testspecs/other/java-nio-file-Path/TestPath.java:44: verify: JML assertion is false
         //@ check p != null;
             ^
-testspecs/other/java-nio-file-Path/TestPath.java:40: verify: JML assertion is false
+testspecs/other/java-nio-file-Path/TestPath.java:49: verify: JML assertion is false
         //@ check p != null;
             ^
-testspecs/other/java-nio-file-Path/TestPath.java:45: verify: JML assertion is false
+testspecs/other/java-nio-file-Path/TestPath.java:54: verify: JML assertion is false
         //@ check p != null;
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:143: verify: JML assertion is false
+        //@ check e != p.endsWith(q);
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:149: verify: JML assertion is false
+        //@ check r == null;
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:156: verify: JML assertion is false
+        //@ check r == null;
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:164: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:169: verify: JML assertion is false
+        //@ check !r.isAbsolute();
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:174: verify: JML assertion is false
+        //@ check p == null;
             ^
 DONE
 

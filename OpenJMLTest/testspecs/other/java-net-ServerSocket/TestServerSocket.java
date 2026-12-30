@@ -28,7 +28,26 @@ public class TestServerSocket {
         wrong_options_1(new ServerSocket());
         wrong_options_2(new ServerSocket());
         wrong_options_3(new ServerSocket());
+        local(InetAddress.getLoopbackAddress());
+        wrong_local_1(InetAddress.getLoopbackAddress());
+        wrong_local_2(InetAddress.getLoopbackAddress());
+        bindBacklog(new ServerSocket());
+        wrong_bindBacklog(new ServerSocket());
+        settings(new ServerSocket());
+        wrong_settings_1(new ServerSocket());
+        wrong_settings_2(new ServerSocket());
+        wrong_settings_3(new ServerSocket());
         System.out.println("DONE");
+    }
+
+    // Calls the protected members
+    abstract static class MySocket extends ServerSocket {
+        public MySocket(SocketImpl i) {
+            super(i);
+            //@ check this != null;
+        }
+
+        public void take(Socket s) throws IOException { implAccept(s); }
     }
 
     public static void construct() throws java.io.IOException {
@@ -193,5 +212,70 @@ public class TestServerSocket {
         n = s.getReceiveBufferSize();
         String x = s.toString();
         //@ check x == null;
+    }
+
+    public static void local(InetAddress a) throws java.io.IOException {
+        ServerSocket s = new ServerSocket(0, 5), t = new ServerSocket(0, 5, a);
+        boolean b = s.isBound(), c = t.isBound();
+        //@ check b;
+        //@ check c;
+        /*@ nullable */ java.nio.channels.ServerSocketChannel h = s.getChannel();
+        s.close();
+        t.close();
+    }
+
+    public static void bindBacklog(ServerSocket s) throws java.io.IOException {
+        s.setPerformancePreferences(1, 2, 3);
+        s.bind(null, 5);
+        boolean b = s.isBound();
+        //@ check b;
+        s.close();
+    }
+
+    public static void settings(ServerSocket s) throws java.io.IOException {
+        ServerSocket t = s.setOption(StandardSocketOptions.SO_REUSEADDR, true);
+        //@ check t == s;
+        /*@ nullable */ Boolean b = s.getOption(StandardSocketOptions.SO_REUSEADDR);
+        //@ check !s.isClosed();
+        java.util.Set<SocketOption<?>> o = s.supportedOptions();
+        //@ check o != null;
+    }
+
+    public static void wrong_local_1(InetAddress a) throws java.io.IOException {
+        ServerSocket s = new ServerSocket(0, 5), t = new ServerSocket(0, 5, a);
+        boolean b = s.isBound(), c = t.isBound();
+        //@ check !b;
+    }
+
+    public static void wrong_local_2(InetAddress a) throws java.io.IOException {
+        ServerSocket s = new ServerSocket(0, 5), t = new ServerSocket(0, 5, a);
+        boolean b = s.isBound(), c = t.isBound();
+        //@ check !c;
+    }
+
+    public static void wrong_bindBacklog(ServerSocket s) throws java.io.IOException {
+        s.setPerformancePreferences(1, 2, 3);
+        s.bind(null, 5);
+        boolean b = s.isBound();
+        //@ check !b;
+        s.close();
+    }
+
+    public static void wrong_settings_1(ServerSocket s) throws java.io.IOException {
+        ServerSocket t = s.setOption(StandardSocketOptions.SO_REUSEADDR, true);
+        //@ check t != s;
+    }
+
+    public static void wrong_settings_2(ServerSocket s) throws java.io.IOException {
+        ServerSocket t = s.setOption(StandardSocketOptions.SO_REUSEADDR, true);
+        /*@ nullable */ Boolean b = s.getOption(StandardSocketOptions.SO_REUSEADDR);
+        //@ check s.isClosed();
+    }
+
+    public static void wrong_settings_3(ServerSocket s) throws java.io.IOException {
+        ServerSocket t = s.setOption(StandardSocketOptions.SO_REUSEADDR, true);
+        /*@ nullable */ Boolean b = s.getOption(StandardSocketOptions.SO_REUSEADDR);
+        java.util.Set<SocketOption<?>> o = s.supportedOptions();
+        //@ check o == null;
     }
 }

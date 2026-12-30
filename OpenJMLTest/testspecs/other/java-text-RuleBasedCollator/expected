@@ -9,29 +9,47 @@ Starting proof of TestRuleBasedCollator.equality(java.text.RuleBasedCollator) wi
 Feasibility check - at implicit return : OK
 Completed proof of TestRuleBasedCollator.equality(java.text.RuleBasedCollator) with prover !!!! - no warnings
 Starting proof of TestRuleBasedCollator.wrong_construct_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
         //@ check s != Collator.TERTIARY;
             ^
 Completed proof of TestRuleBasedCollator.wrong_construct_1() with prover !!!! - with warnings
 Starting proof of TestRuleBasedCollator.wrong_construct_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
         //@ check d != Collator.CANONICAL_DECOMPOSITION;
             ^
 Completed proof of TestRuleBasedCollator.wrong_construct_2() with prover !!!! - with warnings
 Starting proof of TestRuleBasedCollator.wrong_use_1(java.text.RuleBasedCollator) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_use_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_use_1
         //@ check t != "a";
             ^
 Completed proof of TestRuleBasedCollator.wrong_use_1(java.text.RuleBasedCollator) with prover !!!! - with warnings
 Starting proof of TestRuleBasedCollator.wrong_use_2(java.text.RuleBasedCollator) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_use_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_use_2
         //@ check r != c.getRules();
             ^
 Completed proof of TestRuleBasedCollator.wrong_use_2(java.text.RuleBasedCollator) with prover !!!! - with warnings
 Starting proof of TestRuleBasedCollator.wrong_equality(java.text.RuleBasedCollator) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
         //@ check !(b & !d);
             ^
 Completed proof of TestRuleBasedCollator.wrong_equality(java.text.RuleBasedCollator) with prover !!!! - with warnings
+Starting proof of TestRuleBasedCollator.copy(java.text.RuleBasedCollator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRuleBasedCollator.copy(java.text.RuleBasedCollator) with prover !!!! - no warnings
+Starting proof of TestRuleBasedCollator.wrong_copy_1(java.text.RuleBasedCollator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_copy_1
+        //@ check d == c;
+            ^
+Completed proof of TestRuleBasedCollator.wrong_copy_1(java.text.RuleBasedCollator) with prover !!!! - with warnings
+Starting proof of TestRuleBasedCollator.wrong_copy_2(java.text.RuleBasedCollator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_copy_2
+        //@ check ((RuleBasedCollator)d).getStrength() != c.getStrength();
+            ^
+Completed proof of TestRuleBasedCollator.wrong_copy_2(java.text.RuleBasedCollator) with prover !!!! - with warnings
+Starting proof of TestRuleBasedCollator.wrong_copy_3(java.text.RuleBasedCollator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_copy_3
+        //@ check i == j;
+            ^
+Completed proof of TestRuleBasedCollator.wrong_copy_3(java.text.RuleBasedCollator) with prover !!!! - with warnings
 Completed proving methods in TestRuleBasedCollator
-5 verification failures
+8 verification failures

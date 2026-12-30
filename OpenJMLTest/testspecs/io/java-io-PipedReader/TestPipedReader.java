@@ -11,6 +11,10 @@ public class TestPipedReader {
         wrong_connectLater(new PipedReader(), new PipedWriter());
         badSize();
         wrong_badSize();
+        sized(new PipedWriter());
+        wrong_sized(new PipedWriter());
+        badSizeOf(new PipedWriter());
+        wrong_badSizeOf(new PipedWriter());
         System.out.println("DONE");
     }
 
@@ -53,6 +57,30 @@ public class TestPipedReader {
     public static void wrong_badSize() throws IOException {
         boolean thrown = false;
         try { new PipedReader(0); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void sized(PipedWriter b) throws IOException {
+        PipedReader a = new PipedReader(b, 8);
+        //-RAC@ check a.isOpen;
+        a.close();
+    }
+
+    public static void badSizeOf(PipedWriter b) throws IOException {
+        boolean thrown = false;
+        try { new PipedReader(b, 0); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void wrong_sized(PipedWriter b) throws IOException {
+        PipedReader a = new PipedReader(b, 8);
+        //-RAC@ check !a.isOpen;
+        a.close();
+    }
+
+    public static void wrong_badSizeOf(PipedWriter b) throws IOException {
+        boolean thrown = false;
+        try { new PipedReader(b, 0); } catch (IllegalArgumentException e) { thrown = true; }
         //@ check !thrown;
     }
 }

@@ -1,6 +1,9 @@
 OUT:
-testspecs/other/java-nio-file-Watchable/TestWatchable.java:19: verify: JML assertion is false
+testspecs/other/java-nio-file-Watchable/TestWatchable.java:21: verify: JML assertion is false
         //@ check k == null;
+            ^
+testspecs/other/java-nio-file-Watchable/TestWatchable.java:31: verify: JML assertion is false
+        //@ check r == null;
             ^
 DONE
 

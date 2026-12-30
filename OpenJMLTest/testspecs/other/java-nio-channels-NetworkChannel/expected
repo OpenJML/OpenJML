@@ -3,9 +3,22 @@ Starting proof of TestNetworkChannel.bind(java.nio.channels.NetworkChannel) with
 Feasibility check - at implicit return : OK
 Completed proof of TestNetworkChannel.bind(java.nio.channels.NetworkChannel) with prover !!!! - no warnings
 Starting proof of TestNetworkChannel.wrong_bind(java.nio.channels.NetworkChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-NetworkChannel/TestNetworkChannel.java:19: verify: The prover cannot establish an assertion (Assert) in method wrong_bind
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-NetworkChannel/TestNetworkChannel.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_bind
         //@ check d != c;
             ^
 Completed proof of TestNetworkChannel.wrong_bind(java.nio.channels.NetworkChannel) with prover !!!! - with warnings
+Starting proof of TestNetworkChannel.options(java.nio.channels.NetworkChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNetworkChannel.options(java.nio.channels.NetworkChannel) with prover !!!! - no warnings
+Starting proof of TestNetworkChannel.wrong_options_1(java.nio.channels.NetworkChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-NetworkChannel/TestNetworkChannel.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_options_1
+        //@ check d != c;
+            ^
+Completed proof of TestNetworkChannel.wrong_options_1(java.nio.channels.NetworkChannel) with prover !!!! - with warnings
+Starting proof of TestNetworkChannel.wrong_options_2(java.nio.channels.NetworkChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-NetworkChannel/TestNetworkChannel.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_options_2
+        //@ check s == null;
+            ^
+Completed proof of TestNetworkChannel.wrong_options_2(java.nio.channels.NetworkChannel) with prover !!!! - with warnings
 Completed proving methods in TestNetworkChannel
-1 verification failure
+3 verification failures

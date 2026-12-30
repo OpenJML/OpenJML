@@ -32,7 +32,41 @@ public class TestDatagramSocket {
         options(new DatagramSocket());
         wrong_options_1(new DatagramSocket());
         wrong_options_2(new DatagramSocket());
+        local(InetAddress.getLoopbackAddress());
+        wrong_local_1(InetAddress.getLoopbackAddress());
+        wrong_local_2(InetAddress.getLoopbackAddress());
+        wrong_local_3(InetAddress.getLoopbackAddress());
+        wrong_local_4(InetAddress.getLoopbackAddress());
+        badPortAt(InetAddress.getLoopbackAddress());
+        wrong_badPortAt(InetAddress.getLoopbackAddress());
+        settings(new DatagramSocket());
+        wrong_settings_1(new DatagramSocket());
+        wrong_settings_2(new DatagramSocket());
+        wrong_settings_3(new DatagramSocket());
+        connectTo(new DatagramSocket(), new InetSocketAddress(InetAddress.getLoopbackAddress(), 9));
+        wrong_connectTo_1(new DatagramSocket(), new InetSocketAddress(InetAddress.getLoopbackAddress(), 9));
+        wrong_connectTo_2(new DatagramSocket(), new InetSocketAddress(InetAddress.getLoopbackAddress(), 9));
+        badConnect(new DatagramSocket());
+        wrong_badConnect(new DatagramSocket());
+        send(new DatagramSocket(), new DatagramPacket(new byte[4], 4, InetAddress.getLoopbackAddress(), 9));
+        wrong_send(new DatagramSocket(), new DatagramPacket(new byte[4], 4, InetAddress.getLoopbackAddress(), 9));
         System.out.println("DONE");
+    }
+
+    // Calls the protected constructor
+    abstract static class MySocket extends DatagramSocket {
+        public MySocket(DatagramSocketImpl i) {
+            super(i);
+            //@ check this != null;
+        }
+    }
+
+    // Not called: these need arguments that RAC cannot be given here
+    @org.jmlspecs.annotation.SkipEsc
+    public static void escOnly() throws java.io.IOException {
+        groups(null, null, null);
+        wrong_groups_1(null, null, null);
+        wrong_groups_2(null, null, null);
     }
 
     public static void construct() throws java.io.IOException {
@@ -246,5 +280,168 @@ public class TestDatagramSocket {
         s.setTrafficClass(0);
         DatagramSocket t = s.setOption(StandardSocketOptions.SO_SNDBUF, 1000);
         //@ check s.isClosed();
+    }
+
+    public static void local(InetAddress a) throws java.io.IOException {
+        DatagramSocket s = new DatagramSocket(0, a);
+        boolean b = s.isBound();
+        //@ check b;
+        /*@ nullable */ InetAddress l = s.getLocalAddress();
+        /*@ nullable */ SocketAddress r = s.getRemoteSocketAddress(), m = s.getLocalSocketAddress();
+        //@ check r == null;
+        /*@ nullable */ java.nio.channels.DatagramChannel c = s.getChannel();
+        s.close();
+        l = s.getLocalAddress();
+        //@ check l == null;
+        m = s.getLocalSocketAddress();
+        //@ check m == null;
+    }
+
+    public static void badPortAt(InetAddress a) throws java.io.IOException {
+        boolean thrown = false;
+        try { new DatagramSocket(-1, a); } catch (IllegalArgumentException e) { thrown = true; } catch (SocketException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void settings(DatagramSocket s) throws java.io.IOException {
+        int r = s.getReceiveBufferSize(), t = s.getSendBufferSize(), c = s.getTrafficClass();
+        boolean b = s.getReuseAddress();
+        //@ check !s.isClosed();
+        java.util.Set<SocketOption<?>> o = s.supportedOptions();
+        //@ check o != null;
+        /*@ nullable */ Integer i = s.getOption(StandardSocketOptions.SO_RCVBUF);
+        //@ check !s.isClosed();
+    }
+
+    public static void connectTo(DatagramSocket s, InetSocketAddress a) throws java.io.IOException {
+        s.connect(a);
+        boolean b = s.isConnected();
+        //@ check b;
+        /*@ nullable */ SocketAddress r = s.getRemoteSocketAddress();
+        //@ check r != null;
+    }
+
+    public static void badConnect(DatagramSocket s) throws java.io.IOException {
+        boolean thrown = false;
+        try { s.connect(null); } catch (IllegalArgumentException e) { thrown = true; } catch (SocketException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void send(DatagramSocket s, DatagramPacket p) throws java.io.IOException {
+        s.send(p);
+        boolean b = s.isClosed();
+        //@ check !b;
+    }
+
+    public static void groups(DatagramSocket s, SocketAddress a, NetworkInterface i) throws java.io.IOException {
+        s.joinGroup(a, i);
+        boolean b = s.isClosed();
+        //@ check !b;
+        s.leaveGroup(a, i);
+        b = s.isClosed();
+        //@ check !b;
+    }
+
+    public static void wrong_local_1(InetAddress a) throws java.io.IOException {
+        DatagramSocket s = new DatagramSocket(0, a);
+        boolean b = s.isBound();
+        //@ check !b;
+    }
+
+    public static void wrong_local_2(InetAddress a) throws java.io.IOException {
+        DatagramSocket s = new DatagramSocket(0, a);
+        boolean b = s.isBound();
+        /*@ nullable */ InetAddress l = s.getLocalAddress();
+        /*@ nullable */ SocketAddress r = s.getRemoteSocketAddress(), m = s.getLocalSocketAddress();
+        //@ check r != null;
+    }
+
+    public static void wrong_local_3(InetAddress a) throws java.io.IOException {
+        DatagramSocket s = new DatagramSocket(0, a);
+        boolean b = s.isBound();
+        /*@ nullable */ InetAddress l = s.getLocalAddress();
+        /*@ nullable */ SocketAddress r = s.getRemoteSocketAddress(), m = s.getLocalSocketAddress();
+        /*@ nullable */ java.nio.channels.DatagramChannel c = s.getChannel();
+        s.close();
+        l = s.getLocalAddress();
+        //@ check l != null;
+    }
+
+    public static void wrong_local_4(InetAddress a) throws java.io.IOException {
+        DatagramSocket s = new DatagramSocket(0, a);
+        boolean b = s.isBound();
+        /*@ nullable */ InetAddress l = s.getLocalAddress();
+        /*@ nullable */ SocketAddress r = s.getRemoteSocketAddress(), m = s.getLocalSocketAddress();
+        /*@ nullable */ java.nio.channels.DatagramChannel c = s.getChannel();
+        s.close();
+        l = s.getLocalAddress();
+        m = s.getLocalSocketAddress();
+        //@ check m != null;
+    }
+
+    public static void wrong_badPortAt(InetAddress a) throws java.io.IOException {
+        boolean thrown = false;
+        try { new DatagramSocket(-1, a); } catch (IllegalArgumentException e) { thrown = true; } catch (SocketException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void wrong_settings_1(DatagramSocket s) throws java.io.IOException {
+        int r = s.getReceiveBufferSize(), t = s.getSendBufferSize(), c = s.getTrafficClass();
+        boolean b = s.getReuseAddress();
+        //@ check s.isClosed();
+    }
+
+    public static void wrong_settings_2(DatagramSocket s) throws java.io.IOException {
+        int r = s.getReceiveBufferSize(), t = s.getSendBufferSize(), c = s.getTrafficClass();
+        boolean b = s.getReuseAddress();
+        java.util.Set<SocketOption<?>> o = s.supportedOptions();
+        //@ check o == null;
+    }
+
+    public static void wrong_settings_3(DatagramSocket s) throws java.io.IOException {
+        int r = s.getReceiveBufferSize(), t = s.getSendBufferSize(), c = s.getTrafficClass();
+        boolean b = s.getReuseAddress();
+        java.util.Set<SocketOption<?>> o = s.supportedOptions();
+        /*@ nullable */ Integer i = s.getOption(StandardSocketOptions.SO_RCVBUF);
+        //@ check s.isClosed();
+    }
+
+    public static void wrong_connectTo_1(DatagramSocket s, InetSocketAddress a) throws java.io.IOException {
+        s.connect(a);
+        boolean b = s.isConnected();
+        //@ check !b;
+    }
+
+    public static void wrong_connectTo_2(DatagramSocket s, InetSocketAddress a) throws java.io.IOException {
+        s.connect(a);
+        boolean b = s.isConnected();
+        /*@ nullable */ SocketAddress r = s.getRemoteSocketAddress();
+        //@ check r == null;
+    }
+
+    public static void wrong_badConnect(DatagramSocket s) throws java.io.IOException {
+        boolean thrown = false;
+        try { s.connect(null); } catch (IllegalArgumentException e) { thrown = true; } catch (SocketException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void wrong_send(DatagramSocket s, DatagramPacket p) throws java.io.IOException {
+        s.send(p);
+        boolean b = s.isClosed();
+        //@ check b;
+    }
+
+    public static void wrong_groups_1(DatagramSocket s, SocketAddress a, NetworkInterface i) throws java.io.IOException {
+        s.joinGroup(a, i);
+        boolean b = s.isClosed();
+        //@ check b;
+    }
+
+    public static void wrong_groups_2(DatagramSocket s, SocketAddress a, NetworkInterface i) throws java.io.IOException {
+        s.joinGroup(a, i);
+        boolean b = s.isClosed();
+        s.leaveGroup(a, i);
+        b = s.isClosed();
+        //@ check b;
     }
 }

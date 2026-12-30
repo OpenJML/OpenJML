@@ -1,0 +1,41 @@
+Proving methods in TestAbstractInterruptibleChannel
+Proving methods in TestAbstractInterruptibleChannel.Closer
+Starting proof of TestAbstractInterruptibleChannel.Closer.Closer() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractInterruptibleChannel.Closer.Closer() with prover !!!! - no warnings
+Starting proof of TestAbstractInterruptibleChannel.Closer.implClose() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractInterruptibleChannel.Closer.implClose() with prover !!!! - no warnings
+Completed proving methods in TestAbstractInterruptibleChannel.Closer
+Proving methods in TestAbstractInterruptibleChannel.MyChannel
+Starting proof of TestAbstractInterruptibleChannel.MyChannel.MyChannel() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractInterruptibleChannel.MyChannel.MyChannel() with prover !!!! - no warnings
+Starting proof of TestAbstractInterruptibleChannel.MyChannel.implCloseChannel() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractInterruptibleChannel.MyChannel.implCloseChannel() with prover !!!! - no warnings
+Starting proof of TestAbstractInterruptibleChannel.MyChannel.operate(boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractInterruptibleChannel.MyChannel.operate(boolean) with prover !!!! - no warnings
+Starting proof of TestAbstractInterruptibleChannel.MyChannel.implClose() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractInterruptibleChannel.MyChannel.implClose() with prover !!!! - no warnings
+Completed proving methods in TestAbstractInterruptibleChannel.MyChannel
+Starting proof of TestAbstractInterruptibleChannel.close(java.nio.channels.spi.AbstractInterruptibleChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractInterruptibleChannel.close(java.nio.channels.spi.AbstractInterruptibleChannel) with prover !!!! - no warnings
+Starting proof of TestAbstractInterruptibleChannel.operate(TestAbstractInterruptibleChannel.MyChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractInterruptibleChannel.operate(TestAbstractInterruptibleChannel.MyChannel) with prover !!!! - no warnings
+Starting proof of TestAbstractInterruptibleChannel.wrong_close(java.nio.channels.spi.AbstractInterruptibleChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AbstractInterruptibleChannel/TestAbstractInterruptibleChannel.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_close
+        //@ check b;
+            ^
+Completed proof of TestAbstractInterruptibleChannel.wrong_close(java.nio.channels.spi.AbstractInterruptibleChannel) with prover !!!! - with warnings
+Starting proof of TestAbstractInterruptibleChannel.wrong_operate(TestAbstractInterruptibleChannel.MyChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AbstractInterruptibleChannel/TestAbstractInterruptibleChannel.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_operate
+        //@ check c == null;
+            ^
+Completed proof of TestAbstractInterruptibleChannel.wrong_operate(TestAbstractInterruptibleChannel.MyChannel) with prover !!!! - with warnings
+Completed proving methods in TestAbstractInterruptibleChannel
+2 verification failures

@@ -14,14 +14,22 @@ Starting proof of TestCompletionHandler.handle() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestCompletionHandler.handle() with prover !!!! - no warnings
 Starting proof of TestCompletionHandler.wrong_handle_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-CompletionHandler/TestCompletionHandler.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_handle_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-CompletionHandler/TestCompletionHandler.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_handle_1
         //@ check c.n != 1;
             ^
 Completed proof of TestCompletionHandler.wrong_handle_1() with prover !!!! - with warnings
 Starting proof of TestCompletionHandler.wrong_handle_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-CompletionHandler/TestCompletionHandler.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_handle_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-CompletionHandler/TestCompletionHandler.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_handle_2
         //@ check c.n != 2;
             ^
 Completed proof of TestCompletionHandler.wrong_handle_2() with prover !!!! - with warnings
+Starting proof of TestCompletionHandler.handler(java.nio.channels.CompletionHandler<Integer,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCompletionHandler.handler(java.nio.channels.CompletionHandler<Integer,String>) with prover !!!! - no warnings
+Starting proof of TestCompletionHandler.wrong_handler(java.nio.channels.CompletionHandler<Integer,String>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-CompletionHandler/TestCompletionHandler.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_handler
+        //@ check h == null;
+            ^
+Completed proof of TestCompletionHandler.wrong_handler(java.nio.channels.CompletionHandler<Integer,String>) with prover !!!! - with warnings
 Completed proving methods in TestCompletionHandler
-2 verification failures
+3 verification failures

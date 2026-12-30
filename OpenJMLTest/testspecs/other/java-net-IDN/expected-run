@@ -1,8 +1,11 @@
 OUT:
-testspecs/other/java-net-IDN/TestIDN.java:22: verify: JML assertion is false
+testspecs/other/java-net-IDN/TestIDN.java:24: verify: JML assertion is false
         //@ check !(t != null & u != null);
             ^
-testspecs/other/java-net-IDN/TestIDN.java:28: verify: JML assertion is false
+testspecs/other/java-net-IDN/TestIDN.java:30: verify: JML assertion is false
+        //@ check t == null;
+            ^
+testspecs/other/java-net-IDN/TestIDN.java:40: verify: JML assertion is false
         //@ check t == null;
             ^
 DONE

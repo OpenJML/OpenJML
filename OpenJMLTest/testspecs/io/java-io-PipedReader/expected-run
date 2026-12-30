@@ -1,5 +1,8 @@
 OUT:
-testspecs/io/java-io-PipedReader/TestPipedReader.java:56: verify: JML assertion is false
+testspecs/io/java-io-PipedReader/TestPipedReader.java:60: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-PipedReader/TestPipedReader.java:84: verify: JML assertion is false
         //@ check !thrown;
             ^
 DONE

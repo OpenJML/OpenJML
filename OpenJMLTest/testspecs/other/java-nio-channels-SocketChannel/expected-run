@@ -1,24 +1,66 @@
 OUT:
-testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:48: verify: JML assertion is false
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:92: verify: JML assertion is false
         //@ check !(!b & o & k);
             ^
-testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:55: verify: JML assertion is false
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:99: verify: JML assertion is false
         //@ check !(v == SelectionKey.OP_READ + SelectionKey.OP_WRITE + SelectionKey.OP_CONNECT);
             ^
-testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:64: verify: JML assertion is false
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:108: verify: JML assertion is false
         //@ check o;
             ^
-testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:69: verify: JML assertion is false
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:113: verify: JML assertion is false
         //@ check s != c;
             ^
-testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:75: verify: JML assertion is false
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:119: verify: JML assertion is false
         //@ check b;
             ^
-testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:80: verify: JML assertion is false
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:124: verify: JML assertion is false
         //@ check !(k.channel() == c & k.selector() == s);
             ^
-testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:86: verify: JML assertion is false
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:130: verify: JML assertion is false
         //@ check a != "a";
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:192: verify: JML assertion is false
+        //@ check d != c;
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:199: verify: JML assertion is false
+        //@ check d != c;
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:208: verify: JML assertion is false
+        //@ check s != c.socket();
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:214: verify: JML assertion is false
+        //@ check p;
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:221: verify: JML assertion is false
+        //@ check b != c.isConnected();
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:230: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:236: verify: JML assertion is false
+        //@ check b != c.isConnected();
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:241: verify: JML assertion is false
+        //@ check d != c;
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:247: verify: JML assertion is false
+        //@ check d != c;
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:252: verify: JML assertion is false
+        //@ check !(n >= -1);
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:258: verify: JML assertion is false
+        //@ check !(n >= 0);
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:263: verify: JML assertion is false
+        //@ check !(n >= -1);
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:269: verify: JML assertion is false
+        //@ check !(n >= 0);
+            ^
+testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:275: verify: JML assertion is false
+        //@ check !thrown;
             ^
 DONE
 

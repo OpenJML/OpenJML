@@ -1,18 +1,33 @@
 OUT:
-testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:47: verify: JML assertion is false
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:55: verify: JML assertion is false
         //@ check n != 3;
             ^
-testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:55: verify: JML assertion is false
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:63: verify: JML assertion is false
         //@ check !b;
             ^
-testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:65: verify: JML assertion is false
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:73: verify: JML assertion is false
         //@ check m != RoundingMode.UP;
             ^
-testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:77: verify: JML assertion is false
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:85: verify: JML assertion is false
         //@ check !b;
             ^
-testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:83: verify: JML assertion is false
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:91: verify: JML assertion is false
         //@ check !thrown;
+            ^
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:122: verify: JML assertion is false
+        //@ check m != java.math.RoundingMode.HALF_EVEN;
+            ^
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:130: verify: JML assertion is false
+        //@ check m != java.math.RoundingMode.HALF_EVEN;
+            ^
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:136: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:143: verify: JML assertion is false
+        //@ check g == f;
+            ^
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:151: verify: JML assertion is false
+        //@ check k != 0;
             ^
 DONE
 

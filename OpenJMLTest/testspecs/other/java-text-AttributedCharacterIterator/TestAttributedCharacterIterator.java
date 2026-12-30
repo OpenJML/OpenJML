@@ -19,7 +19,26 @@ public class TestAttributedCharacterIterator {
         wrong_attributes_3();
         wrong_attributes_4();
         wrong_attributes_5();
+        attribute("x");
+        wrong_attribute("x");
         System.out.println("DONE");
+    }
+
+    static class MyAttribute extends AttributedCharacterIterator.Attribute {
+        //@ public normal_behavior
+        //-RAC@   ensures this.name == name;
+        //@ pure
+        public MyAttribute(String name) { super(name); }
+
+        //@ public normal_behavior
+        //-RAC@   ensures \result == name;
+        //@ spec_pure
+        public String theName() { return getName(); }
+
+        //@ public behavior
+        //@   signals_only java.io.InvalidObjectException;
+        //@ pure
+        public Object resolve() throws java.io.InvalidObjectException { return readResolve(); }
     }
 
     public static void runs(AttributedCharacterIterator i) {
@@ -128,5 +147,19 @@ public class TestAttributedCharacterIterator {
         boolean d = a.equals(null);
         String s = a.toString();
         //@ check s == null;
+    }
+
+    public static void attribute(String s) {
+        MyAttribute a = new MyAttribute(s);
+        String n = a.theName();
+        //@ check n == s;
+        try { a.resolve(); } catch (java.io.InvalidObjectException e) { }
+    }
+
+    public static void wrong_attribute(String s) {
+        MyAttribute a = new MyAttribute(s);
+        String n = a.theName();
+        //@ check n != s;
+        try { a.resolve(); } catch (java.io.InvalidObjectException e) { }
     }
 }

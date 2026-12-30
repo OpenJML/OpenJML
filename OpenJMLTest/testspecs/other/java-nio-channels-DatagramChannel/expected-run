@@ -1,18 +1,45 @@
 OUT:
-testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:46: verify: JML assertion is false
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:77: verify: JML assertion is false
         //@ check b;
             ^
-testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:53: verify: JML assertion is false
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:84: verify: JML assertion is false
         //@ check !(v == SelectionKey.OP_READ + SelectionKey.OP_WRITE);
             ^
-testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:59: verify: JML assertion is false
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:90: verify: JML assertion is false
         //@ check !(d == c & b);
             ^
-testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:67: verify: JML assertion is false
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:98: verify: JML assertion is false
         //@ check b;
             ^
-testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:73: verify: JML assertion is false
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:104: verify: JML assertion is false
         //@ check !(a == null ==> b.position() == 0);
+            ^
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:148: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:155: verify: JML assertion is false
+        //@ check d != c;
+            ^
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:165: verify: JML assertion is false
+        //@ check s != c.socket();
+            ^
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:170: verify: JML assertion is false
+        //@ check !(p == k + n);
+            ^
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:175: verify: JML assertion is false
+        //@ check !(n >= -1);
+            ^
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:181: verify: JML assertion is false
+        //@ check !(n >= 0);
+            ^
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:186: verify: JML assertion is false
+        //@ check !(n >= -1);
+            ^
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:192: verify: JML assertion is false
+        //@ check !(n >= 0);
+            ^
+testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:198: verify: JML assertion is false
+        //@ check !thrown;
             ^
 DONE
 

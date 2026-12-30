@@ -1,9 +1,18 @@
 OUT:
-testspecs/other/java-net-JarURLConnection/TestJarURLConnection.java:35: verify: JML assertion is false
+testspecs/other/java-net-JarURLConnection/TestJarURLConnection.java:49: verify: JML assertion is false
             //@ check e != null;
                 ^
-testspecs/other/java-net-JarURLConnection/TestJarURLConnection.java:46: verify: JML assertion is false
+testspecs/other/java-net-JarURLConnection/TestJarURLConnection.java:60: verify: JML assertion is false
         //@ check u != v;
+            ^
+testspecs/other/java-net-JarURLConnection/TestJarURLConnection.java:87: verify: JML assertion is false
+        //@ check f == null;
+            ^
+testspecs/other/java-net-JarURLConnection/TestJarURLConnection.java:97: verify: JML assertion is false
+        //@ check a != null;
+            ^
+testspecs/other/java-net-JarURLConnection/TestJarURLConnection.java:104: verify: JML assertion is false
+        //@ check a != null;
             ^
 DONE
 

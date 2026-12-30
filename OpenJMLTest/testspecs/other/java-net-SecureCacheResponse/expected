@@ -1,0 +1,50 @@
+Proving methods in TestSecureCacheResponse
+Proving methods in TestSecureCacheResponse.Response
+Starting proof of TestSecureCacheResponse.Response.Response() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSecureCacheResponse.Response.Response() with prover !!!! - no warnings
+Starting proof of TestSecureCacheResponse.Response.getHeaders() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestSecureCacheResponse.Response.getHeaders() with prover !!!! - no warnings
+Starting proof of TestSecureCacheResponse.Response.getBody() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestSecureCacheResponse.Response.getBody() with prover !!!! - no warnings
+Starting proof of TestSecureCacheResponse.Response.getCipherSuite() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestSecureCacheResponse.Response.getCipherSuite() with prover !!!! - no warnings
+Starting proof of TestSecureCacheResponse.Response.getLocalCertificateChain() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestSecureCacheResponse.Response.getLocalCertificateChain() with prover !!!! - no warnings
+Starting proof of TestSecureCacheResponse.Response.getServerCertificateChain() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestSecureCacheResponse.Response.getServerCertificateChain() with prover !!!! - no warnings
+Starting proof of TestSecureCacheResponse.Response.getPeerPrincipal() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestSecureCacheResponse.Response.getPeerPrincipal() with prover !!!! - no warnings
+Starting proof of TestSecureCacheResponse.Response.getLocalPrincipal() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestSecureCacheResponse.Response.getLocalPrincipal() with prover !!!! - no warnings
+Completed proving methods in TestSecureCacheResponse.Response
+Starting proof of TestSecureCacheResponse.query(java.net.SecureCacheResponse) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSecureCacheResponse.query(java.net.SecureCacheResponse) with prover !!!! - no warnings
+Starting proof of TestSecureCacheResponse.session(java.net.SecureCacheResponse) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSecureCacheResponse.session(java.net.SecureCacheResponse) with prover !!!! - no warnings
+Starting proof of TestSecureCacheResponse.wrong_query_1(java.net.SecureCacheResponse) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SecureCacheResponse/TestSecureCacheResponse.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+        //@ check s == null;
+            ^
+Completed proof of TestSecureCacheResponse.wrong_query_1(java.net.SecureCacheResponse) with prover !!!! - with warnings
+Starting proof of TestSecureCacheResponse.wrong_query_2(java.net.SecureCacheResponse) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SecureCacheResponse/TestSecureCacheResponse.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+        //@ check c == null;
+            ^
+Completed proof of TestSecureCacheResponse.wrong_query_2(java.net.SecureCacheResponse) with prover !!!! - with warnings
+Starting proof of TestSecureCacheResponse.wrong_session(java.net.SecureCacheResponse) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SecureCacheResponse/TestSecureCacheResponse.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_session
+        //@ check r == null;
+            ^
+Completed proof of TestSecureCacheResponse.wrong_session(java.net.SecureCacheResponse) with prover !!!! - with warnings
+Completed proving methods in TestSecureCacheResponse
+3 verification failures

@@ -1,14 +1,20 @@
 OUT:
-testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:34: verify: JML assertion is false
+testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:38: verify: JML assertion is false
         //@ check p != 2;
             ^
-testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:39: verify: JML assertion is false
+testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:43: verify: JML assertion is false
         //@ check s != 3;
             ^
-testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:44: verify: JML assertion is false
+testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:48: verify: JML assertion is false
         //@ check t != 4;
             ^
-testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:50: verify: JML assertion is false
+testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:54: verify: JML assertion is false
+        //@ check !(k >= 0);
+            ^
+testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:74: verify: JML assertion is false
+        //@ check !(n >= 1);
+            ^
+testspecs/other/java-text-CollationElementIterator/TestCollationElementIterator.java:81: verify: JML assertion is false
         //@ check !(k >= 0);
             ^
 DONE

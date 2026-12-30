@@ -24,7 +24,29 @@ public class TestURL {
         wrong_equality_3(new URL("http://127.0.0.1/c"));
         nullProxy(new URL("http://a.b/c"));
         wrong_nullProxy(new URL("http://a.b/c"));
+        open(file());
+        wrong_open_1(file());
+        wrong_open_2(file());
+        content(file(), new Class<?>[]{ String.class });
+        wrong_content(file(), new Class<?>[]{ String.class });
+        sameFile(file(), file());
+        wrong_sameFile(file(), file());
         System.out.println("DONE");
+    }
+
+    // The URL of a new file
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static URL file() throws java.io.IOException {
+        java.io.File f = java.io.File.createTempFile("test", ".txt");
+        f.deleteOnExit();
+        return f.toURI().toURL();
+    }
+
+    // Not called: these need arguments that RAC cannot be given here
+    @org.jmlspecs.annotation.SkipEsc
+    public static void escOnly() throws Exception {
+        factory(null);
+        wrong_factory(null);
     }
 
     public static void parts() throws Exception {
@@ -157,5 +179,56 @@ public class TestURL {
         boolean thrown = false;
         try { u.openConnection(null); } catch (IllegalArgumentException e) { thrown = true; } catch (UnsupportedOperationException | java.io.IOException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void open(URL u) throws Exception {
+        URLConnection c = u.openConnection();
+        //@ check c != null;
+        java.io.InputStream s = u.openStream();
+        //@ check s != null;
+        s.close();
+    }
+
+    public static void content(URL u, Class<?>[] k) throws Exception {
+        /*@ nullable */ Object o = u.getContent();
+        o = u.getContent(k);
+        //@ check u != null;
+    }
+
+    public static void sameFile(URL u, URL v) throws Exception {
+        boolean b = u.sameFile(v);
+        //@ check u != null;
+    }
+
+    public static void factory(URLStreamHandlerFactory f) throws Exception {
+        URL.setURLStreamHandlerFactory(f);
+        //@ check f != null;
+    }
+
+    public static void wrong_open_1(URL u) throws Exception {
+        URLConnection c = u.openConnection();
+        //@ check c == null;
+    }
+
+    public static void wrong_open_2(URL u) throws Exception {
+        URLConnection c = u.openConnection();
+        java.io.InputStream s = u.openStream();
+        //@ check s == null;
+    }
+
+    public static void wrong_content(URL u, Class<?>[] k) throws Exception {
+        /*@ nullable */ Object o = u.getContent();
+        o = u.getContent(k);
+        //@ check u == null;
+    }
+
+    public static void wrong_sameFile(URL u, URL v) throws Exception {
+        boolean b = u.sameFile(v);
+        //@ check u == null;
+    }
+
+    public static void wrong_factory(URLStreamHandlerFactory f) throws Exception {
+        URL.setURLStreamHandlerFactory(f);
+        //@ check f == null;
     }
 }

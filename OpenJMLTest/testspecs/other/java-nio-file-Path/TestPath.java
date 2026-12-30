@@ -16,6 +16,15 @@ public class TestPath {
         wrong_getParent();
         wrong_getRoot();
         wrong_getFileName();
+        more(Path.of("a", "b"), Path.of("b"));
+        wrong_more_1(Path.of("a", "b"), Path.of("b"));
+        wrong_more_2(Path.of("a", "b"), Path.of("b"));
+        wrong_more_3(Path.of("a", "b"), Path.of("b"));
+        wrong_more_4(Path.of("a", "b"), Path.of("b"));
+        real(Path.of("."));
+        wrong_real(Path.of("."));
+        ofUri(java.net.URI.create("file:///a"));
+        wrong_ofUri(java.net.URI.create("file:///a"));
         System.out.println("DONE");
     }
 
@@ -106,5 +115,62 @@ public class TestPath {
         boolean thrown = false;
         try { p.getName(-1); } catch (IllegalArgumentException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void more(Path p, Path q) throws Exception {
+        boolean b = p.startsWith("a"), e = p.endsWith(q);
+        //@ check e == p.endsWith(q);
+        Path r = p.resolve("c");
+        //@ check r != null;
+        r = p.resolve(q);
+        //@ check r != null;
+        String s = p.toString();
+        //@ check s != null;
+    }
+
+    public static void real(Path p) throws Exception {
+        Path r = p.toRealPath();
+        //@ check r.isAbsolute();
+    }
+
+    public static void ofUri(java.net.URI u) throws Exception {
+        Path p = Path.of(u);
+        //@ check p != null;
+    }
+
+    public static void wrong_more_1(Path p, Path q) throws Exception {
+        boolean b = p.startsWith("a"), e = p.endsWith(q);
+        //@ check e != p.endsWith(q);
+    }
+
+    public static void wrong_more_2(Path p, Path q) throws Exception {
+        boolean b = p.startsWith("a"), e = p.endsWith(q);
+        Path r = p.resolve("c");
+        //@ check r == null;
+    }
+
+    public static void wrong_more_3(Path p, Path q) throws Exception {
+        boolean b = p.startsWith("a"), e = p.endsWith(q);
+        Path r = p.resolve("c");
+        r = p.resolve(q);
+        //@ check r == null;
+    }
+
+    public static void wrong_more_4(Path p, Path q) throws Exception {
+        boolean b = p.startsWith("a"), e = p.endsWith(q);
+        Path r = p.resolve("c");
+        r = p.resolve(q);
+        String s = p.toString();
+        //@ check s == null;
+    }
+
+    public static void wrong_real(Path p) throws Exception {
+        Path r = p.toRealPath();
+        //@ check !r.isAbsolute();
+    }
+
+    public static void wrong_ofUri(java.net.URI u) throws Exception {
+        Path p = Path.of(u);
+        //@ check p == null;
     }
 }

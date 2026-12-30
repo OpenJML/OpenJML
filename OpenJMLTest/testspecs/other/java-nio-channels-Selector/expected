@@ -1,4 +1,17 @@
 Proving methods in TestSelector
+Proving methods in TestSelector.MySelector
+Starting proof of TestSelector.MySelector.MySelector() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSelector.MySelector.MySelector() with prover !!!! - no warnings
+Completed proving methods in TestSelector.MySelector
+Proving methods in TestSelector.Action
+Starting proof of TestSelector.Action.Action() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSelector.Action.Action() with prover !!!! - no warnings
+Starting proof of TestSelector.Action.accept(java.nio.channels.SelectionKey) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSelector.Action.accept(java.nio.channels.SelectionKey) with prover !!!! - no warnings
+Completed proving methods in TestSelector.Action
 Starting proof of TestSelector.open() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestSelector.open() with prover !!!! - no warnings
@@ -9,29 +22,81 @@ Starting proof of TestSelector.badTimeout(java.nio.channels.Selector) with prove
 Feasibility check - at implicit return : OK
 Completed proof of TestSelector.badTimeout(java.nio.channels.Selector) with prover !!!! - no warnings
 Starting proof of TestSelector.wrong_open_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_open_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_open_1
         //@ check !b;
             ^
 Completed proof of TestSelector.wrong_open_1() with prover !!!! - with warnings
 Starting proof of TestSelector.wrong_open_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_open_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_open_2
         //@ check b;
             ^
 Completed proof of TestSelector.wrong_open_2() with prover !!!! - with warnings
 Starting proof of TestSelector.wrong_select_1(java.nio.channels.Selector) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_select_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_select_1
         //@ check !(n >= 0);
             ^
 Completed proof of TestSelector.wrong_select_1(java.nio.channels.Selector) with prover !!!! - with warnings
 Starting proof of TestSelector.wrong_select_2(java.nio.channels.Selector) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_select_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_select_2
         //@ check t != s;
             ^
 Completed proof of TestSelector.wrong_select_2(java.nio.channels.Selector) with prover !!!! - with warnings
 Starting proof of TestSelector.wrong_badTimeout(java.nio.channels.Selector) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_badTimeout
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_badTimeout
         //@ check !thrown;
             ^
 Completed proof of TestSelector.wrong_badTimeout(java.nio.channels.Selector) with prover !!!! - with warnings
+Starting proof of TestSelector.query(java.nio.channels.Selector) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSelector.query(java.nio.channels.Selector) with prover !!!! - no warnings
+Starting proof of TestSelector.waiting(java.nio.channels.Selector) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSelector.waiting(java.nio.channels.Selector) with prover !!!! - no warnings
+Starting proof of TestSelector.actions(java.nio.channels.Selector,TestSelector.Action) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSelector.actions(java.nio.channels.Selector,TestSelector.Action) with prover !!!! - no warnings
+Starting proof of TestSelector.badActionTimeout(java.nio.channels.Selector,TestSelector.Action) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSelector.badActionTimeout(java.nio.channels.Selector,TestSelector.Action) with prover !!!! - no warnings
+Starting proof of TestSelector.wrong_query_1(java.nio.channels.Selector) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+        //@ check k == null;
+            ^
+Completed proof of TestSelector.wrong_query_1(java.nio.channels.Selector) with prover !!!! - with warnings
+Starting proof of TestSelector.wrong_query_2(java.nio.channels.Selector) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+        //@ check t == null;
+            ^
+Completed proof of TestSelector.wrong_query_2(java.nio.channels.Selector) with prover !!!! - with warnings
+Starting proof of TestSelector.wrong_query_3(java.nio.channels.Selector) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_query_3
+        //@ check p != s.provider();
+            ^
+Completed proof of TestSelector.wrong_query_3(java.nio.channels.Selector) with prover !!!! - with warnings
+Starting proof of TestSelector.wrong_waiting(java.nio.channels.Selector) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_waiting
+        //@ check !(n >= 0);
+            ^
+Completed proof of TestSelector.wrong_waiting(java.nio.channels.Selector) with prover !!!! - with warnings
+Starting proof of TestSelector.wrong_actions_1(java.nio.channels.Selector,TestSelector.Action) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:156: verify: The prover cannot establish an assertion (Assert) in method wrong_actions_1
+        //@ check !(n >= 0);
+            ^
+Completed proof of TestSelector.wrong_actions_1(java.nio.channels.Selector,TestSelector.Action) with prover !!!! - with warnings
+Starting proof of TestSelector.wrong_actions_2(java.nio.channels.Selector,TestSelector.Action) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:162: verify: The prover cannot establish an assertion (Assert) in method wrong_actions_2
+        //@ check !(n >= 0);
+            ^
+Completed proof of TestSelector.wrong_actions_2(java.nio.channels.Selector,TestSelector.Action) with prover !!!! - with warnings
+Starting proof of TestSelector.wrong_actions_3(java.nio.channels.Selector,TestSelector.Action) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:169: verify: The prover cannot establish an assertion (Assert) in method wrong_actions_3
+        //@ check !(n >= 0);
+            ^
+Completed proof of TestSelector.wrong_actions_3(java.nio.channels.Selector,TestSelector.Action) with prover !!!! - with warnings
+Starting proof of TestSelector.wrong_badActionTimeout(java.nio.channels.Selector,TestSelector.Action) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Selector/TestSelector.java:175: verify: The prover cannot establish an assertion (Assert) in method wrong_badActionTimeout
+        //@ check !thrown;
+            ^
+Completed proof of TestSelector.wrong_badActionTimeout(java.nio.channels.Selector,TestSelector.Action) with prover !!!! - with warnings
 Completed proving methods in TestSelector
-5 verification failures
+13 verification failures

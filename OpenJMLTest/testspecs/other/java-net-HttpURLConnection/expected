@@ -1,4 +1,13 @@
 Proving methods in TestHttpURLConnection
+Proving methods in TestHttpURLConnection.1
+Completed proving methods in TestHttpURLConnection.1
+Proving methods in TestHttpURLConnection.2
+Completed proving methods in TestHttpURLConnection.2
+Proving methods in TestHttpURLConnection.MyConnection
+Starting proof of TestHttpURLConnection.MyConnection.MyConnection(java.net.URL) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpURLConnection.MyConnection.MyConnection(java.net.URL) with prover !!!! - no warnings
+Completed proving methods in TestHttpURLConnection.MyConnection
 Starting proof of TestHttpURLConnection.redirects(java.net.HttpURLConnection) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestHttpURLConnection.redirects(java.net.HttpURLConnection) with prover !!!! - no warnings
@@ -12,31 +21,47 @@ Starting proof of TestHttpURLConnection.chunked(java.net.HttpURLConnection) with
 Feasibility check - at implicit return : OK
 Completed proof of TestHttpURLConnection.chunked(java.net.HttpURLConnection) with prover !!!! - no warnings
 Starting proof of TestHttpURLConnection.wrong_redirects_1(java.net.HttpURLConnection) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_redirects_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_redirects_1
         //@ check c.getInstanceFollowRedirects();
             ^
 Completed proof of TestHttpURLConnection.wrong_redirects_1(java.net.HttpURLConnection) with prover !!!! - with warnings
 Starting proof of TestHttpURLConnection.wrong_redirects_2(java.net.HttpURLConnection) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_redirects_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_redirects_2
         //@ check HttpURLConnection.getFollowRedirects() == b;
             ^
 Completed proof of TestHttpURLConnection.wrong_redirects_2(java.net.HttpURLConnection) with prover !!!! - with warnings
 Starting proof of TestHttpURLConnection.wrong_method(java.net.HttpURLConnection,String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_method
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_method
         //@ check c.getRequestMethod() != m;
             ^
 Completed proof of TestHttpURLConnection.wrong_method(java.net.HttpURLConnection,String) with prover !!!! - with warnings
 Starting proof of TestHttpURLConnection.wrong_streaming(java.net.HttpURLConnection) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_streaming
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_streaming
         //@ check !thrown;
             ^
 Completed proof of TestHttpURLConnection.wrong_streaming(java.net.HttpURLConnection) with prover !!!! - with warnings
 Starting proof of TestHttpURLConnection.wrong_chunked(java.net.HttpURLConnection) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_chunked
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_chunked
         //@ check !thrown;
             ^
 Completed proof of TestHttpURLConnection.wrong_chunked(java.net.HttpURLConnection) with prover !!!! - with warnings
+Starting proof of TestHttpURLConnection.response(java.net.HttpURLConnection) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpURLConnection.response(java.net.HttpURLConnection) with prover !!!! - no warnings
+Starting proof of TestHttpURLConnection.permission(java.net.HttpURLConnection,java.net.Authenticator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpURLConnection.permission(java.net.HttpURLConnection,java.net.Authenticator) with prover !!!! - no warnings
+Starting proof of TestHttpURLConnection.wrong_response(java.net.HttpURLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:129: verify: The prover cannot establish an assertion (Assert) in method wrong_response
+        //@ check c == null;
+            ^
+Completed proof of TestHttpURLConnection.wrong_response(java.net.HttpURLConnection) with prover !!!! - with warnings
+Starting proof of TestHttpURLConnection.wrong_permission(java.net.HttpURLConnection,java.net.Authenticator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_permission
+        //@ check a == null;
+            ^
+Completed proof of TestHttpURLConnection.wrong_permission(java.net.HttpURLConnection,java.net.Authenticator) with prover !!!! - with warnings
 Completed proving methods in TestHttpURLConnection
 Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpURLConnection/TestHttpURLConnection.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-5 verification failures
+7 verification failures

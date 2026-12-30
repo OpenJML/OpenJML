@@ -12,7 +12,19 @@ public class TestObjectInput {
         wrong_read_5(input());
         wrong_read_6(input());
         wrong_read_7(input());
+        readObject(object());
+        wrong_readObject(object());
         System.out.println("DONE");
+    }
+
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static ObjectInput object() throws IOException {
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
+        ObjectOutputStream o = new ObjectOutputStream(b);
+        o.writeObject("abc");
+        o.writeByte(1);
+        o.flush();
+        return new ObjectInputStream(new ByteArrayInputStream(b.toByteArray()));
     }
 
     //@ skipesc
@@ -90,5 +102,17 @@ public class TestObjectInput {
         long k = i.skip(5);
         n = i.available();
         //@ check !(n >= 0);
+    }
+
+    public static void readObject(ObjectInput i) throws Exception {
+        /*@ nullable */ Object o = i.readObject();
+        int n = i.read();
+        //@ check n >= -1;
+    }
+
+    public static void wrong_readObject(ObjectInput i) throws Exception {
+        /*@ nullable */ Object o = i.readObject();
+        int n = i.read();
+        //@ check !(n >= -1);
     }
 }

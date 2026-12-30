@@ -9,7 +9,15 @@ public class TestCookieHandler {
         wrong_setDefault_2(new CookieManager());
         use(new CookieManager(), URI.create("http://a.b"));
         wrong_use(new CookieManager(), URI.create("http://a.b"));
+        subclass();
+        wrong_subclass();
         System.out.println("DONE");
+    }
+
+    static class None extends CookieHandler {
+        public None() { }
+        public java.util.Map<String, java.util.List<String>> get(URI uri, java.util.Map<String, java.util.List<String>> requestHeaders) { return new java.util.HashMap<>(); }
+        public void put(URI uri, java.util.Map<String, java.util.List<String>> responseHeaders) { }
     }
 
     public static void setDefault(CookieHandler h) throws java.io.IOException {
@@ -42,5 +50,21 @@ public class TestCookieHandler {
         java.util.Map<String, java.util.List<String>> r = h.get(u, m);
         //@ check r == null;
         h.put(u, m);
+    }
+
+    public static void subclass() throws java.io.IOException {
+        CookieHandler h = new None();
+        CookieHandler.setDefault(h);
+        /*@ nullable */ CookieHandler k = CookieHandler.getDefault();
+        //@ check k == h;
+        CookieHandler.setDefault(null);
+    }
+
+    public static void wrong_subclass() throws java.io.IOException {
+        CookieHandler h = new None();
+        CookieHandler.setDefault(h);
+        /*@ nullable */ CookieHandler k = CookieHandler.getDefault();
+        //@ check k != h;
+        CookieHandler.setDefault(null);
     }
 }

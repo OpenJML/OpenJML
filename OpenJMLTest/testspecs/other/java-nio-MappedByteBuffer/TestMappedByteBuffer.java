@@ -7,6 +7,11 @@ public class TestMappedByteBuffer {
         put(make());
         wrong_put_1(make());
         wrong_put_2(make());
+        loadForce(make());
+        wrong_loadForce_1(make());
+        wrong_loadForce_2(make());
+        badForce(make());
+        wrong_badForce(make());
         System.out.println("DONE");
     }
 
@@ -40,5 +45,42 @@ public class TestMappedByteBuffer {
         MappedByteBuffer f = m.force();
         byte b = m.get(2);
         //@ check b != 5;
+    }
+
+    public static void loadForce(MappedByteBuffer m) throws java.io.IOException {
+        //@ assume m.limit() == 16;
+        MappedByteBuffer r = m.load();
+        //@ check r == m;
+        boolean b = m.isLoaded();
+        r = m.force(4, 8);
+        //@ check r == m;
+    }
+
+    public static void badForce(MappedByteBuffer m) throws java.io.IOException {
+        //@ assume m.limit() == 16;
+        boolean thrown = false;
+        try { m.force(10, 7); } catch (IndexOutOfBoundsException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void wrong_loadForce_1(MappedByteBuffer m) throws java.io.IOException {
+        //@ assume m.limit() == 16;
+        MappedByteBuffer r = m.load();
+        //@ check r != m;
+    }
+
+    public static void wrong_loadForce_2(MappedByteBuffer m) throws java.io.IOException {
+        //@ assume m.limit() == 16;
+        MappedByteBuffer r = m.load();
+        boolean b = m.isLoaded();
+        r = m.force(4, 8);
+        //@ check r != m;
+    }
+
+    public static void wrong_badForce(MappedByteBuffer m) throws java.io.IOException {
+        //@ assume m.limit() == 16;
+        boolean thrown = false;
+        try { m.force(10, 7); } catch (IndexOutOfBoundsException e) { thrown = true; }
+        //@ check !thrown;
     }
 }

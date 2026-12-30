@@ -1,39 +1,60 @@
 OUT:
-testspecs/other/java-net-URLConnection/TestURLConnection.java:77: verify: JML assertion is false
+testspecs/other/java-net-URLConnection/TestURLConnection.java:116: verify: JML assertion is false
         //@ check c.getConnectTimeout() != 5;
             ^
-testspecs/other/java-net-URLConnection/TestURLConnection.java:83: verify: JML assertion is false
+testspecs/other/java-net-URLConnection/TestURLConnection.java:122: verify: JML assertion is false
         //@ check c.getReadTimeout() != 7;
             ^
-testspecs/other/java-net-URLConnection/TestURLConnection.java:89: verify: JML assertion is false
+testspecs/other/java-net-URLConnection/TestURLConnection.java:128: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-net-URLConnection/TestURLConnection.java:99: verify: JML assertion is false
+testspecs/other/java-net-URLConnection/TestURLConnection.java:138: verify: JML assertion is false
         //@ check !c.getDoOutput();
             ^
-testspecs/other/java-net-URLConnection/TestURLConnection.java:109: verify: JML assertion is false
+testspecs/other/java-net-URLConnection/TestURLConnection.java:148: verify: JML assertion is false
         //@ check c.getDoInput();
             ^
-testspecs/other/java-net-URLConnection/TestURLConnection.java:119: verify: JML assertion is false
+testspecs/other/java-net-URLConnection/TestURLConnection.java:158: verify: JML assertion is false
         //@ check c.getUseCaches();
             ^
-testspecs/other/java-net-URLConnection/TestURLConnection.java:129: verify: JML assertion is false
+testspecs/other/java-net-URLConnection/TestURLConnection.java:168: verify: JML assertion is false
         //@ check c.getIfModifiedSince() != 9;
             ^
-testspecs/other/java-net-URLConnection/TestURLConnection.java:139: verify: JML assertion is false
+testspecs/other/java-net-URLConnection/TestURLConnection.java:178: verify: JML assertion is false
         //@ check !c.getAllowUserInteraction();
             ^
-testspecs/other/java-net-URLConnection/TestURLConnection.java:150: verify: JML assertion is false
+testspecs/other/java-net-URLConnection/TestURLConnection.java:189: verify: JML assertion is false
         //@ check u != c.getURL();
             ^
-testspecs/other/java-net-URLConnection/TestURLConnection.java:159: verify: JML assertion is false
+testspecs/other/java-net-URLConnection/TestURLConnection.java:198: verify: JML assertion is false
         //@ check m == null;
             ^
-testspecs/other/java-net-URLConnection/TestURLConnection.java:165: verify: JML assertion is false
+testspecs/other/java-net-URLConnection/TestURLConnection.java:204: verify: JML assertion is false
         //@ check URLConnection.getDefaultAllowUserInteraction() == b;
             ^
-testspecs/other/java-net-URLConnection/TestURLConnection.java:172: verify: JML assertion is false
+testspecs/other/java-net-URLConnection/TestURLConnection.java:211: verify: JML assertion is false
         //@ check c.getDefaultUseCaches();
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:280: verify: JML assertion is false
+        //@ check i == null;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:288: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:304: verify: JML assertion is false
+        //@ check m == null;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:311: verify: JML assertion is false
+        //@ check c == null;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:317: verify: JML assertion is false
+        //@ check d == null;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:324: verify: JML assertion is false
+        //@ check m == null;
+            ^
+testspecs/other/java-net-URLConnection/TestURLConnection.java:330: verify: JML assertion is false
+        //@ check i == null;
             ^
 DONE
 

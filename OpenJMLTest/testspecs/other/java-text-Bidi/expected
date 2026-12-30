@@ -10,39 +10,107 @@ Feasibility check - at return statement : OK
 Feasibility check - at implicit return : OK
 Completed proof of TestBidi.badRange(char[]) with prover !!!! - no warnings
 Starting proof of TestBidi.wrong_construct_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
         //@ check n != 3;
             ^
 Completed proof of TestBidi.wrong_construct_1() with prover !!!! - with warnings
 Starting proof of TestBidi.wrong_construct_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
         //@ check n != 2;
             ^
 Completed proof of TestBidi.wrong_construct_2() with prover !!!! - with warnings
 Starting proof of TestBidi.wrong_direction_1(java.text.Bidi) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_direction_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_direction_1
         //@ check !(!(l & r));
             ^
 Completed proof of TestBidi.wrong_direction_1(java.text.Bidi) with prover !!!! - with warnings
 Starting proof of TestBidi.wrong_direction_2(java.text.Bidi) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_direction_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_direction_2
         //@ check !(!(m & l));
             ^
 Completed proof of TestBidi.wrong_direction_2(java.text.Bidi) with prover !!!! - with warnings
 Starting proof of TestBidi.wrong_direction_3(java.text.Bidi) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_direction_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_direction_3
         //@ check i != k;
             ^
 Completed proof of TestBidi.wrong_direction_3(java.text.Bidi) with prover !!!! - with warnings
 Starting proof of TestBidi.wrong_direction_4(java.text.Bidi) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_direction_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_direction_4
             //@ check !(s >= 0);
                 ^
 Completed proof of TestBidi.wrong_direction_4(java.text.Bidi) with prover !!!! - with warnings
 Starting proof of TestBidi.wrong_badRange(char[]) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_badRange
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:106: verify: The prover cannot establish an assertion (Assert) in method wrong_badRange
         //@ check !thrown;
             ^
 Completed proof of TestBidi.wrong_badRange(char[]) with prover !!!! - with warnings
+Starting proof of TestBidi.fromArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBidi.fromArray() with prover !!!! - no warnings
+Starting proof of TestBidi.fromIterator(java.text.AttributedCharacterIterator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBidi.fromIterator(java.text.AttributedCharacterIterator) with prover !!!! - no warnings
+Starting proof of TestBidi.runs(java.text.Bidi) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestBidi.runs(java.text.Bidi) with prover !!!! - no warnings
+Starting proof of TestBidi.reorder() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBidi.reorder() with prover !!!! - no warnings
+Starting proof of TestBidi.wrong_fromArray_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_fromArray_1
+        //@ check n != 3;
+            ^
+Completed proof of TestBidi.wrong_fromArray_1() with prover !!!! - with warnings
+Starting proof of TestBidi.wrong_fromArray_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_fromArray_2
+        //@ check !thrown;
+            ^
+Completed proof of TestBidi.wrong_fromArray_2() with prover !!!! - with warnings
+Starting proof of TestBidi.wrong_fromArray_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:173: verify: The prover cannot establish an assertion (Assert) in method wrong_fromArray_3
+        //@ check !thrown;
+            ^
+Completed proof of TestBidi.wrong_fromArray_3() with prover !!!! - with warnings
+Starting proof of TestBidi.wrong_fromIterator(java.text.AttributedCharacterIterator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:180: verify: The prover cannot establish an assertion (Assert) in method wrong_fromIterator
+        //@ check n != 4;
+            ^
+Completed proof of TestBidi.wrong_fromIterator(java.text.AttributedCharacterIterator) with prover !!!! - with warnings
+Starting proof of TestBidi.wrong_runs_1(java.text.Bidi) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:186: verify: The prover cannot establish an assertion (Assert) in method wrong_runs_1
+        //@ check !(l == (k % 2 == 0));
+            ^
+Completed proof of TestBidi.wrong_runs_1(java.text.Bidi) with prover !!!! - with warnings
+Starting proof of TestBidi.wrong_runs_2(java.text.Bidi) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_runs_2
+        //@ check !(e <= b.getLength());
+            ^
+Completed proof of TestBidi.wrong_runs_2(java.text.Bidi) with prover !!!! - with warnings
+Starting proof of TestBidi.wrong_runs_3(java.text.Bidi) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:202: verify: The prover cannot establish an assertion (Assert) in method wrong_runs_3
+        //@ check !(v >= 0);
+            ^
+Completed proof of TestBidi.wrong_runs_3(java.text.Bidi) with prover !!!! - with warnings
+Starting proof of TestBidi.wrong_runs_4(java.text.Bidi) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:211: verify: The prover cannot establish an assertion (Assert) in method wrong_runs_4
+        //@ check s == null;
+            ^
+Completed proof of TestBidi.wrong_runs_4(java.text.Bidi) with prover !!!! - with warnings
+Starting proof of TestBidi.wrong_reorder_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:217: verify: The prover cannot establish an assertion (Assert) in method wrong_reorder_1
+        //@ check a.length != 3;
+            ^
+Completed proof of TestBidi.wrong_reorder_1() with prover !!!! - with warnings
+Starting proof of TestBidi.wrong_reorder_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:225: verify: The prover cannot establish an assertion (Assert) in method wrong_reorder_2
+        //@ check !thrown;
+            ^
+Completed proof of TestBidi.wrong_reorder_2() with prover !!!! - with warnings
+Starting proof of TestBidi.wrong_reorder_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Bidi/TestBidi.java:235: verify: The prover cannot establish an assertion (Assert) in method wrong_reorder_3
+        //@ check !thrown;
+            ^
+Completed proof of TestBidi.wrong_reorder_3() with prover !!!! - with warnings
 Completed proving methods in TestBidi
-7 verification failures
+18 verification failures

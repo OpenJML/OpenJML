@@ -2,6 +2,7 @@ import java.io.IOException;
 import java.nio.channels.SelectableChannel;
 import java.nio.channels.SocketChannel;
 import java.nio.channels.spi.AbstractSelectableChannel;
+import java.nio.channels.*;
 
 // Tests AbstractSelectableChannel.configureBlocking (#1433).
 // Each wrong_ method makes one false claim, which must be reported.
@@ -15,7 +16,22 @@ public class TestAbstractSelectableChannel {
         getters();
         wrong_mode();
         wrong_isRegistered();
+        key(SocketChannel.open(), Selector.open());
+        wrong_key(SocketChannel.open(), Selector.open());
         System.out.println("DONE");
+    }
+
+    // Calls the protected members
+    abstract static class MyChannel extends AbstractSelectableChannel {
+        public MyChannel(java.nio.channels.spi.SelectorProvider p) {
+            super(p);
+            //@ check provider() == p;
+        }
+
+        public void callAll() throws java.io.IOException {
+            implConfigureBlocking(true);
+            implCloseSelectableChannel();
+        }
     }
 
     public static void result() throws IOException {
@@ -72,5 +88,15 @@ public class TestAbstractSelectableChannel {
         boolean b = c.isRegistered();
         //@ check b;
         c.close();
+    }
+
+    public static void key(AbstractSelectableChannel c, Selector s) throws Exception {
+        /*@ nullable */ SelectionKey k = c.keyFor(s);
+        //@ check c != null;
+    }
+
+    public static void wrong_key(AbstractSelectableChannel c, Selector s) throws Exception {
+        /*@ nullable */ SelectionKey k = c.keyFor(s);
+        //@ check c == null;
     }
 }

@@ -1,16 +1,50 @@
 Proving methods in TestAsynchronousChannelProvider
+Proving methods in TestAsynchronousChannelProvider.MyAsynchronousChannelProvider
+Starting proof of TestAsynchronousChannelProvider.MyAsynchronousChannelProvider.MyAsynchronousChannelProvider() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousChannelProvider.MyAsynchronousChannelProvider.MyAsynchronousChannelProvider() with prover !!!! - no warnings
+Completed proving methods in TestAsynchronousChannelProvider.MyAsynchronousChannelProvider
 Starting proof of TestAsynchronousChannelProvider.open(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestAsynchronousChannelProvider.open(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!! - no warnings
 Starting proof of TestAsynchronousChannelProvider.wrong_open_1(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AsynchronousChannelProvider/TestAsynchronousChannelProvider.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_open_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AsynchronousChannelProvider/TestAsynchronousChannelProvider.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_open_1
         //@ check !c.isOpen();
             ^
 Completed proof of TestAsynchronousChannelProvider.wrong_open_1(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!! - with warnings
 Starting proof of TestAsynchronousChannelProvider.wrong_open_2(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AsynchronousChannelProvider/TestAsynchronousChannelProvider.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_open_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AsynchronousChannelProvider/TestAsynchronousChannelProvider.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_open_2
         //@ check c.isOpen();
             ^
 Completed proof of TestAsynchronousChannelProvider.wrong_open_2(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!! - with warnings
+Starting proof of TestAsynchronousChannelProvider.openServer(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousChannelProvider.openServer(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!! - no warnings
+Starting proof of TestAsynchronousChannelProvider.openGroups(java.nio.channels.spi.AsynchronousChannelProvider,java.util.concurrent.ThreadFactory,java.util.concurrent.ExecutorService) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousChannelProvider.openGroups(java.nio.channels.spi.AsynchronousChannelProvider,java.util.concurrent.ThreadFactory,java.util.concurrent.ExecutorService) with prover !!!! - no warnings
+Starting proof of TestAsynchronousChannelProvider.badSize(java.nio.channels.spi.AsynchronousChannelProvider,java.util.concurrent.ThreadFactory) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousChannelProvider.badSize(java.nio.channels.spi.AsynchronousChannelProvider,java.util.concurrent.ThreadFactory) with prover !!!! - no warnings
+Starting proof of TestAsynchronousChannelProvider.wrong_openServer(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AsynchronousChannelProvider/TestAsynchronousChannelProvider.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_openServer
+        //@ check !b;
+            ^
+Completed proof of TestAsynchronousChannelProvider.wrong_openServer(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!! - with warnings
+Starting proof of TestAsynchronousChannelProvider.wrong_openGroups_1(java.nio.channels.spi.AsynchronousChannelProvider,java.util.concurrent.ThreadFactory,java.util.concurrent.ExecutorService) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AsynchronousChannelProvider/TestAsynchronousChannelProvider.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_openGroups_1
+        //@ check b;
+            ^
+Completed proof of TestAsynchronousChannelProvider.wrong_openGroups_1(java.nio.channels.spi.AsynchronousChannelProvider,java.util.concurrent.ThreadFactory,java.util.concurrent.ExecutorService) with prover !!!! - with warnings
+Starting proof of TestAsynchronousChannelProvider.wrong_openGroups_2(java.nio.channels.spi.AsynchronousChannelProvider,java.util.concurrent.ThreadFactory,java.util.concurrent.ExecutorService) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AsynchronousChannelProvider/TestAsynchronousChannelProvider.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_openGroups_2
+        //@ check c;
+            ^
+Completed proof of TestAsynchronousChannelProvider.wrong_openGroups_2(java.nio.channels.spi.AsynchronousChannelProvider,java.util.concurrent.ThreadFactory,java.util.concurrent.ExecutorService) with prover !!!! - with warnings
+Starting proof of TestAsynchronousChannelProvider.wrong_badSize(java.nio.channels.spi.AsynchronousChannelProvider,java.util.concurrent.ThreadFactory) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AsynchronousChannelProvider/TestAsynchronousChannelProvider.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_badSize
+        //@ check !thrown;
+            ^
+Completed proof of TestAsynchronousChannelProvider.wrong_badSize(java.nio.channels.spi.AsynchronousChannelProvider,java.util.concurrent.ThreadFactory) with prover !!!! - with warnings
 Completed proving methods in TestAsynchronousChannelProvider
-2 verification failures
+6 verification failures

@@ -10,6 +10,8 @@ public class TestMulticastSocket {
         ttl(new MulticastSocket());
         wrong_ttl_1(new MulticastSocket());
         wrong_ttl_2(new MulticastSocket());
+        onPort(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()));
+        wrong_onPort(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()));
         System.out.println("DONE");
     }
 
@@ -51,5 +53,21 @@ public class TestMulticastSocket {
         boolean thrown = false;
         try { s.setTimeToLive(256); } catch (IllegalArgumentException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void onPort(NetworkInterface n) throws java.io.IOException {
+        MulticastSocket s = new MulticastSocket(0);
+        s.setNetworkInterface(n);
+        NetworkInterface m = s.getNetworkInterface();
+        //@ check m != null;
+        s.close();
+    }
+
+    public static void wrong_onPort(NetworkInterface n) throws java.io.IOException {
+        MulticastSocket s = new MulticastSocket(0);
+        s.setNetworkInterface(n);
+        NetworkInterface m = s.getNetworkInterface();
+        //@ check m == null;
+        s.close();
     }
 }

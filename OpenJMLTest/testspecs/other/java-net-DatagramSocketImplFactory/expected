@@ -1,0 +1,11 @@
+Proving methods in TestDatagramSocketImplFactory
+Starting proof of TestDatagramSocketImplFactory.create(java.net.DatagramSocketImplFactory) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramSocketImplFactory.create(java.net.DatagramSocketImplFactory) with prover !!!! - no warnings
+Starting proof of TestDatagramSocketImplFactory.wrong_create(java.net.DatagramSocketImplFactory) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-DatagramSocketImplFactory/TestDatagramSocketImplFactory.java:24: verify: The prover cannot establish an assertion (Assert) in method wrong_create
+        //@ check i == null;
+            ^
+Completed proof of TestDatagramSocketImplFactory.wrong_create(java.net.DatagramSocketImplFactory) with prover !!!! - with warnings
+Completed proving methods in TestDatagramSocketImplFactory
+1 verification failure

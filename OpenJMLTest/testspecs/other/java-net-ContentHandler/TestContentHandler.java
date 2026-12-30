@@ -6,6 +6,8 @@ public class TestContentHandler {
     public static void main(String... args) throws java.io.IOException {
         get(new Text(), new URL("http://localhost/").openConnection());
         wrong_get(new Text(), new URL("http://localhost/").openConnection());
+        getAs(new Text(), new URL("http://localhost/").openConnection(), new Class<?>[]{ String.class });
+        wrong_getAs(new Text(), new URL("http://localhost/").openConnection(), new Class<?>[]{ String.class });
         System.out.println("DONE");
     }
 
@@ -24,5 +26,17 @@ public class TestContentHandler {
     public static void wrong_get(Text t, URLConnection c) throws java.io.IOException {
         /*@ nullable */ Object o = t.getContent(c);
         //@ check !(o instanceof String);
+    }
+
+    public static void getAs(ContentHandler h, URLConnection c, Class<?>[] k) throws java.io.IOException {
+        /*@ nullable */ Object o = h.getContent(c);
+        o = h.getContent(c, k);
+        //@ check k.length == \old(k.length);
+    }
+
+    public static void wrong_getAs(ContentHandler h, URLConnection c, Class<?>[] k) throws java.io.IOException {
+        /*@ nullable */ Object o = h.getContent(c);
+        o = h.getContent(c, k);
+        //@ check !(k.length == \old(k.length));
     }
 }

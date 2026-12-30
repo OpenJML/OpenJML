@@ -13,7 +13,34 @@ public class TestHttpURLConnection {
         wrong_streaming((HttpURLConnection) new URL("http://a.b/c").openConnection());
         chunked((HttpURLConnection) new URL("http://a.b/c").openConnection());
         wrong_chunked((HttpURLConnection) new URL("http://a.b/c").openConnection());
+        response(answered());
+        wrong_response(answered());
+        permission((HttpURLConnection)new URL("http://127.0.0.1/c").openConnection(), new Authenticator() { });
+        wrong_permission((HttpURLConnection)new URL("http://127.0.0.1/c").openConnection(), new Authenticator() { });
         System.out.println("DONE");
+    }
+
+    // Calls the protected constructor
+    abstract static class MyConnection extends HttpURLConnection {
+        public MyConnection(URL u) {
+            super(u);
+            //-RAC@ check !connected & responseCode == -1;
+        }
+    }
+
+    // A connection to a server that answers one request
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static HttpURLConnection answered() throws java.io.IOException {
+        ServerSocket s = new ServerSocket(0, 5, InetAddress.getLoopbackAddress());
+        Thread t = new Thread(() -> {
+            try (Socket c = s.accept()) {
+                c.getInputStream().read(new byte[1000]);
+                c.getOutputStream().write("HTTP/1.0 404 Not Found\r\nContent-Length: 0\r\n\r\n".getBytes());
+            } catch (java.io.IOException e) { }
+        });
+        t.setDaemon(true);
+        t.start();
+        return (HttpURLConnection)new URL("http", s.getInetAddress().getHostAddress(), s.getLocalPort(), "/a").openConnection(Proxy.NO_PROXY);
     }
 
     public static void redirects(HttpURLConnection c) throws java.io.IOException {
@@ -80,5 +107,31 @@ public class TestHttpURLConnection {
         boolean thrown = false;
         try { c.setFixedLengthStreamingMode(5L); } catch (IllegalStateException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void response(HttpURLConnection c) throws java.io.IOException {
+        int n = c.getResponseCode();
+        /*@ nullable */ String m = c.getResponseMessage(), k = c.getHeaderFieldKey(1), v = c.getHeaderField(1);
+        /*@ nullable */ java.io.InputStream s = c.getErrorStream();
+        //@ check c != null;
+    }
+
+    public static void permission(HttpURLConnection c, Authenticator a) throws java.io.IOException {
+        /*@ nullable */ java.security.Permission p = c.getPermission();
+        c.setAuthenticator(a);
+        //@ check a != null;
+    }
+
+    public static void wrong_response(HttpURLConnection c) throws java.io.IOException {
+        int n = c.getResponseCode();
+        /*@ nullable */ String m = c.getResponseMessage(), k = c.getHeaderFieldKey(1), v = c.getHeaderField(1);
+        /*@ nullable */ java.io.InputStream s = c.getErrorStream();
+        //@ check c == null;
+    }
+
+    public static void wrong_permission(HttpURLConnection c, Authenticator a) throws java.io.IOException {
+        /*@ nullable */ java.security.Permission p = c.getPermission();
+        c.setAuthenticator(a);
+        //@ check a == null;
     }
 }

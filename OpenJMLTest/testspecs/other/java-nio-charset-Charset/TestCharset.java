@@ -1,4 +1,5 @@
 import java.nio.charset.*;
+import java.nio.*;
 
 public class TestCharset {
 
@@ -26,7 +27,18 @@ public class TestCharset {
         wrong_coding_4(StandardCharsets.UTF_8);
         defaultCharset();
         wrong_defaultCharset();
+        encodeBuffer(StandardCharsets.UTF_8, CharBuffer.wrap("ab"));
+        wrong_encodeBuffer_1(StandardCharsets.UTF_8, CharBuffer.wrap("ab"));
+        wrong_encodeBuffer_2(StandardCharsets.UTF_8, CharBuffer.wrap("ab"));
         System.out.println("DONE");
+    }
+
+    // Calls the protected constructor
+    abstract static class MyCharset extends Charset {
+        public MyCharset(String name, String /*@ nullable */ [] aliases) {
+            super(name, aliases);
+            //@ check this != null;
+        }
     }
 
     public static void names(Charset c) {
@@ -184,5 +196,23 @@ public class TestCharset {
     public static void wrong_defaultCharset() {
         Charset c = Charset.defaultCharset();
         //@ check c != Charset.defaultCharset();
+    }
+
+    public static void encodeBuffer(Charset c, CharBuffer b) {
+        ByteBuffer d = c.encode(b);
+        //@ check d != null;
+        java.util.SortedMap<String,Charset> m = Charset.availableCharsets();
+        //@ check m != null;
+    }
+
+    public static void wrong_encodeBuffer_1(Charset c, CharBuffer b) {
+        ByteBuffer d = c.encode(b);
+        //@ check d == null;
+    }
+
+    public static void wrong_encodeBuffer_2(Charset c, CharBuffer b) {
+        ByteBuffer d = c.encode(b);
+        java.util.SortedMap<String,Charset> m = Charset.availableCharsets();
+        //@ check m == null;
     }
 }

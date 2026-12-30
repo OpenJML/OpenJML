@@ -9,6 +9,9 @@ public class TestUserDefinedFileAttributeView {
         wrong_view_1(Files.getFileAttributeView(Files.createTempFile("jml", "tmp"), UserDefinedFileAttributeView.class));
         wrong_view_2(Files.getFileAttributeView(Files.createTempFile("jml", "tmp"), UserDefinedFileAttributeView.class));
         wrong_view_3(Files.getFileAttributeView(Files.createTempFile("jml", "tmp"), UserDefinedFileAttributeView.class));
+        names(Files.getFileAttributeView(Files.createTempFile("jml", "tmp"), UserDefinedFileAttributeView.class));
+        wrong_names_1(Files.getFileAttributeView(Files.createTempFile("jml", "tmp"), UserDefinedFileAttributeView.class));
+        wrong_names_2(Files.getFileAttributeView(Files.createTempFile("jml", "tmp"), UserDefinedFileAttributeView.class));
         System.out.println("DONE");
     }
 
@@ -44,5 +47,23 @@ public class TestUserDefinedFileAttributeView {
         java.nio.ByteBuffer c = java.nio.ByteBuffer.allocate(4);
         int m = v.read("a", c);
         //@ check c.position() != m;
+    }
+
+    public static void names(UserDefinedFileAttributeView v) throws java.io.IOException {
+        String s = v.name();
+        //@ check s.equals("user");
+        java.util.List<String> l = v.list();
+        //@ check l != null;
+    }
+
+    public static void wrong_names_1(UserDefinedFileAttributeView v) throws java.io.IOException {
+        String s = v.name();
+        //@ check !(s.equals("user"));
+    }
+
+    public static void wrong_names_2(UserDefinedFileAttributeView v) throws java.io.IOException {
+        String s = v.name();
+        java.util.List<String> l = v.list();
+        //@ check l == null;
     }
 }

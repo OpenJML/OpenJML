@@ -11,11 +11,19 @@ Starting proof of TestContentHandler.get(TestContentHandler.Text,java.net.URLCon
 Feasibility check - at implicit return : OK
 Completed proof of TestContentHandler.get(TestContentHandler.Text,java.net.URLConnection) with prover !!!! - no warnings
 Starting proof of TestContentHandler.wrong_get(TestContentHandler.Text,java.net.URLConnection) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ContentHandler/TestContentHandler.java:26: verify: The prover cannot establish an assertion (Assert) in method wrong_get
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ContentHandler/TestContentHandler.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_get
         //@ check !(o instanceof String);
             ^
 Completed proof of TestContentHandler.wrong_get(TestContentHandler.Text,java.net.URLConnection) with prover !!!! - with warnings
+Starting proof of TestContentHandler.getAs(java.net.ContentHandler,java.net.URLConnection,Class<?>[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestContentHandler.getAs(java.net.ContentHandler,java.net.URLConnection,Class<?>[]) with prover !!!! - no warnings
+Starting proof of TestContentHandler.wrong_getAs(java.net.ContentHandler,java.net.URLConnection,Class<?>[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ContentHandler/TestContentHandler.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_getAs
+        //@ check !(k.length == \old(k.length));
+            ^
+Completed proof of TestContentHandler.wrong_getAs(java.net.ContentHandler,java.net.URLConnection,Class<?>[]) with prover !!!! - with warnings
 Completed proving methods in TestContentHandler
 Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ContentHandler/TestContentHandler.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-1 verification failure
+2 verification failures

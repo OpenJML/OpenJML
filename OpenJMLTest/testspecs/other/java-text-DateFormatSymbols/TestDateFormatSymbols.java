@@ -14,6 +14,10 @@ public class TestDateFormatSymbols {
         wrong_equality_1(new DateFormatSymbols());
         wrong_equality_2(new DateFormatSymbols());
         wrong_equality_3(new DateFormatSymbols());
+        instances();
+        wrong_instances_1();
+        wrong_instances_2();
+        wrong_instances_3();
         System.out.println("DONE");
     }
 
@@ -88,5 +92,36 @@ public class TestDateFormatSymbols {
         boolean c = d.equals(null);
         Object k = d.clone();
         //@ check k == d;
+    }
+
+    public static void instances() {
+        DateFormatSymbols a = new DateFormatSymbols(java.util.Locale.US), b = DateFormatSymbols.getInstance();
+        //@ check a != b;
+        String[][] z = a.getZoneStrings(), y = a.getZoneStrings();
+        //@ check z != y;
+        java.util.Locale[] l = DateFormatSymbols.getAvailableLocales();
+        if (l.length == 0) return;
+        java.util.Locale x = l[0];
+        //@ check x != null;
+    }
+
+    public static void wrong_instances_1() {
+        DateFormatSymbols a = new DateFormatSymbols(java.util.Locale.US), b = DateFormatSymbols.getInstance();
+        //@ check a == b;
+    }
+
+    public static void wrong_instances_2() {
+        DateFormatSymbols a = new DateFormatSymbols(java.util.Locale.US), b = DateFormatSymbols.getInstance();
+        String[][] z = a.getZoneStrings(), y = a.getZoneStrings();
+        //@ check z == y;
+    }
+
+    public static void wrong_instances_3() {
+        DateFormatSymbols a = new DateFormatSymbols(java.util.Locale.US), b = DateFormatSymbols.getInstance();
+        String[][] z = a.getZoneStrings(), y = a.getZoneStrings();
+        java.util.Locale[] l = DateFormatSymbols.getAvailableLocales();
+        if (l.length == 0) return;
+        java.util.Locale x = l[0];
+        //@ check x == null;
     }
 }

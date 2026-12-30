@@ -16,6 +16,11 @@ public class TestNetworkInterface {
         equality(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()));
         wrong_equality_1(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()));
         wrong_equality_2(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()));
+        collections(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()));
+        wrong_collections_1(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()));
+        wrong_collections_2(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()));
+        wrong_collections_3(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()));
+        wrong_collections_4(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()));
         System.out.println("DONE");
     }
 
@@ -108,5 +113,42 @@ public class TestNetworkInterface {
         boolean b = n.equals(null);
         boolean c = n.equals(n);
         //@ check !c;
+    }
+
+    public static void collections(NetworkInterface n) throws java.io.IOException {
+        java.util.Enumeration<InetAddress> a = n.getInetAddresses();
+        //@ check a != null;
+        java.util.Enumeration<NetworkInterface> b = n.getSubInterfaces();
+        //@ check b != null;
+        java.util.stream.Stream<InetAddress> c = n.inetAddresses();
+        //@ check c != null;
+        java.util.stream.Stream<NetworkInterface> d = n.subInterfaces(), e = NetworkInterface.networkInterfaces();
+        //@ check d != e;
+    }
+
+    public static void wrong_collections_1(NetworkInterface n) throws java.io.IOException {
+        java.util.Enumeration<InetAddress> a = n.getInetAddresses();
+        //@ check a == null;
+    }
+
+    public static void wrong_collections_2(NetworkInterface n) throws java.io.IOException {
+        java.util.Enumeration<InetAddress> a = n.getInetAddresses();
+        java.util.Enumeration<NetworkInterface> b = n.getSubInterfaces();
+        //@ check b == null;
+    }
+
+    public static void wrong_collections_3(NetworkInterface n) throws java.io.IOException {
+        java.util.Enumeration<InetAddress> a = n.getInetAddresses();
+        java.util.Enumeration<NetworkInterface> b = n.getSubInterfaces();
+        java.util.stream.Stream<InetAddress> c = n.inetAddresses();
+        //@ check c == null;
+    }
+
+    public static void wrong_collections_4(NetworkInterface n) throws java.io.IOException {
+        java.util.Enumeration<InetAddress> a = n.getInetAddresses();
+        java.util.Enumeration<NetworkInterface> b = n.getSubInterfaces();
+        java.util.stream.Stream<InetAddress> c = n.inetAddresses();
+        java.util.stream.Stream<NetworkInterface> d = n.subInterfaces(), e = NetworkInterface.networkInterfaces();
+        //@ check d == e;
     }
 }

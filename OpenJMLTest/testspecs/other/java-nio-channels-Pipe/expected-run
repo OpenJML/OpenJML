@@ -1,11 +1,11 @@
 OUT:
-testspecs/other/java-nio-channels-Pipe/TestPipe.java:29: verify: JML assertion is false
+testspecs/other/java-nio-channels-Pipe/TestPipe.java:53: verify: JML assertion is false
         //@ check !(s.isOpen() & k.isOpen());
             ^
-testspecs/other/java-nio-channels-Pipe/TestPipe.java:37: verify: JML assertion is false
+testspecs/other/java-nio-channels-Pipe/TestPipe.java:61: verify: JML assertion is false
         //@ check !(a == SelectionKey.OP_READ & b == SelectionKey.OP_WRITE);
             ^
-testspecs/other/java-nio-channels-Pipe/TestPipe.java:46: verify: JML assertion is false
+testspecs/other/java-nio-channels-Pipe/TestPipe.java:70: verify: JML assertion is false
         //@ check s.isOpen();
             ^
 DONE

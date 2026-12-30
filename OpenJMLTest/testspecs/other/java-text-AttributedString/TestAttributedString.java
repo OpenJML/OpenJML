@@ -19,6 +19,15 @@ public class TestAttributedString {
         badRange("abc");
         wrong_badRange_1("abc");
         wrong_badRange_2("abc");
+        withAttributes(java.util.Map.of(Attribute.LANGUAGE, "en"));
+        wrong_withAttributes_1(java.util.Map.of(Attribute.LANGUAGE, "en"));
+        wrong_withAttributes_2(java.util.Map.of(Attribute.LANGUAGE, "en"));
+        copies(new AttributedString("abcd").getIterator());
+        wrong_copies(new AttributedString("abcd").getIterator());
+        copyRange(new AttributedString("abcd").getIterator());
+        wrong_copyRange(new AttributedString("abcd").getIterator());
+        badCopyRange(new AttributedString("abcd").getIterator());
+        wrong_badCopyRange(new AttributedString("abcd").getIterator());
         System.out.println("DONE");
     }
 
@@ -143,6 +152,73 @@ public class TestAttributedString {
         try { a.addAttribute(Attribute.LANGUAGE, "x", 1, 1); } catch (IllegalArgumentException e) { thrown = true; }
         thrown = false;
         try { a.getIterator(null, 2, 4); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void withAttributes(java.util.Map<Attribute,?> m) {
+        AttributedString a = new AttributedString("abc", m);
+        AttributedCharacterIterator i = a.getIterator();
+        //@ check i.getEndIndex() == 3;
+        a.addAttributes(m, 1, 2);
+        boolean thrown = false;
+        try { a.addAttributes(m, 2, 4); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void copies(AttributedCharacterIterator t) {
+        //@ assume t.getBeginIndex() == 0 & t.getEndIndex() == 4;
+        AttributedString a = new AttributedString(t);
+        AttributedCharacterIterator i = a.getIterator();
+        //@ check i.getEndIndex() == 4;
+    }
+
+    public static void copyRange(AttributedCharacterIterator t) {
+        //@ assume t.getBeginIndex() == 0 & t.getEndIndex() == 4;
+        AttributedString a = new AttributedString(t, 1, 3, null);
+        AttributedCharacterIterator i = a.getIterator();
+        //@ check i.getEndIndex() == 2;
+    }
+
+    public static void badCopyRange(AttributedCharacterIterator t) {
+        //@ assume t.getBeginIndex() == 0 & t.getEndIndex() == 4;
+        boolean thrown = false;
+        try { new AttributedString(t, 1, 9, null); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void wrong_withAttributes_1(java.util.Map<Attribute,?> m) {
+        AttributedString a = new AttributedString("abc", m);
+        AttributedCharacterIterator i = a.getIterator();
+        //@ check i.getEndIndex() != 3;
+    }
+
+    public static void wrong_withAttributes_2(java.util.Map<Attribute,?> m) {
+        AttributedString a = new AttributedString("abc", m);
+        AttributedCharacterIterator i = a.getIterator();
+        a.addAttributes(m, 1, 2);
+        boolean thrown = false;
+        try { a.addAttributes(m, 2, 4); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void wrong_copies(AttributedCharacterIterator t) {
+        //@ assume t.getBeginIndex() == 0 & t.getEndIndex() == 4;
+        AttributedString a = new AttributedString(t);
+        AttributedCharacterIterator i = a.getIterator();
+        //@ check i.getEndIndex() != 4;
+    }
+
+    public static void wrong_copyRange(AttributedCharacterIterator t) {
+        //@ assume t.getBeginIndex() == 0 & t.getEndIndex() == 4;
+        AttributedString a = new AttributedString(t, 1, 3, null);
+        AttributedCharacterIterator i = a.getIterator();
+        //@ check i.getEndIndex() != 2;
+    }
+
+    public static void wrong_badCopyRange(AttributedCharacterIterator t) {
+        //@ assume t.getBeginIndex() == 0 & t.getEndIndex() == 4;
+        boolean thrown = false;
+        try { new AttributedString(t, 1, 9, null); } catch (IllegalArgumentException e) { thrown = true; }
         //@ check !thrown;
     }
 }

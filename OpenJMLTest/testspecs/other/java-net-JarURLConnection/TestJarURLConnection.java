@@ -7,7 +7,21 @@ public class TestJarURLConnection {
         entry(make());
         wrong_entry_1(make());
         wrong_entry_2(make());
+        contents(make());
+        wrong_contents(make());
+        noEntry(make());
+        wrong_noEntry(make());
+        noCertificates(make());
+        wrong_noCertificates(make());
         System.out.println("DONE");
+    }
+
+    // Calls the protected constructor
+    abstract static class MyConnection extends JarURLConnection {
+        public MyConnection(URL u) throws MalformedURLException {
+            super(u);
+            //@ check this != null;
+        }
     }
 
     @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
@@ -44,5 +58,49 @@ public class TestJarURLConnection {
         }
         URL u = c.getJarFileURL(), v = c.getJarFileURL();
         //@ check u != v;
+    }
+
+    public static void contents(JarURLConnection c) throws java.io.IOException {
+        java.util.jar.JarFile f = c.getJarFile();
+        //@ check f != null;
+        /*@ nullable */ java.util.jar.Manifest m = c.getManifest();
+        /*@ nullable */ java.util.jar.Attributes a = c.getMainAttributes();
+        f.close();
+    }
+
+    public static void noEntry(JarURLConnection c) throws java.io.IOException {
+        /*@ nullable */ String n = c.getEntryName();
+        if (n != null) return;
+        /*@ nullable */ java.util.jar.Attributes a = c.getAttributes();
+        //@ check a == null;
+    }
+
+    public static void noCertificates(JarURLConnection c) throws java.io.IOException {
+        /*@ nullable */ String n = c.getEntryName();
+        if (n != null) return;
+        java.security.cert.Certificate /*@ nullable */ [] a = c.getCertificates();
+        //@ check a == null;
+    }
+
+    public static void wrong_contents(JarURLConnection c) throws java.io.IOException {
+        java.util.jar.JarFile f = c.getJarFile();
+        //@ check f == null;
+        /*@ nullable */ java.util.jar.Manifest m = c.getManifest();
+        /*@ nullable */ java.util.jar.Attributes a = c.getMainAttributes();
+        f.close();
+    }
+
+    public static void wrong_noEntry(JarURLConnection c) throws java.io.IOException {
+        /*@ nullable */ String n = c.getEntryName();
+        if (n != null) return;
+        /*@ nullable */ java.util.jar.Attributes a = c.getAttributes();
+        //@ check a != null;
+    }
+
+    public static void wrong_noCertificates(JarURLConnection c) throws java.io.IOException {
+        /*@ nullable */ String n = c.getEntryName();
+        if (n != null) return;
+        java.security.cert.Certificate /*@ nullable */ [] a = c.getCertificates();
+        //@ check a != null;
     }
 }

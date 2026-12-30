@@ -10,6 +10,10 @@ public class TestCollationElementIterator {
         wrong_parts_3();
         iterate(new RuleBasedCollator("< a < b").getCollationElementIterator("ab"));
         wrong_iterate(new RuleBasedCollator("< a < b").getCollationElementIterator("ab"));
+        expansion(new RuleBasedCollator("< a < b").getCollationElementIterator("ab"), 0x10000);
+        wrong_expansion(new RuleBasedCollator("< a < b").getCollationElementIterator("ab"), 0x10000);
+        position(new RuleBasedCollator("< a < b").getCollationElementIterator("ab"));
+        wrong_position(new RuleBasedCollator("< a < b").getCollationElementIterator("ab"));
         System.out.println("DONE");
     }
 
@@ -51,5 +55,29 @@ public class TestCollationElementIterator {
         i.reset();
         i.setText("ba");
         n = i.previous();
+    }
+
+    public static void expansion(CollationElementIterator i, int order) throws ParseException {
+        int n = i.getMaxExpansion(order);
+        //@ check n >= 1;
+    }
+
+    public static void position(CollationElementIterator i) throws ParseException {
+        i.setText(new StringCharacterIterator("bab"));
+        i.setOffset(1);
+        int k = i.getOffset();
+        //@ check k >= 0;
+    }
+
+    public static void wrong_expansion(CollationElementIterator i, int order) throws ParseException {
+        int n = i.getMaxExpansion(order);
+        //@ check !(n >= 1);
+    }
+
+    public static void wrong_position(CollationElementIterator i) throws ParseException {
+        i.setText(new StringCharacterIterator("bab"));
+        i.setOffset(1);
+        int k = i.getOffset();
+        //@ check !(k >= 0);
     }
 }

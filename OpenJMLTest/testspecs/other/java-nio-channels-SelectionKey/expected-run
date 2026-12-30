@@ -1,27 +1,39 @@
 OUT:
-testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:66: verify: JML assertion is false
+testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:81: verify: JML assertion is false
         //@ check p != o;
             ^
-testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:73: verify: JML assertion is false
+testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:88: verify: JML assertion is false
         //@ check r != null;
             ^
-testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:80: verify: JML assertion is false
-        //@ check n != 0;
-            ^
-testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:88: verify: JML assertion is false
-        //@ check n != 0;
-            ^
 testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:95: verify: JML assertion is false
+        //@ check n != 0;
+            ^
+testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:103: verify: JML assertion is false
+        //@ check n != 0;
+            ^
+testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:110: verify: JML assertion is false
         //@ check !(n == 0 ==> !r & !w);
             ^
-testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:102: verify: JML assertion is false
+testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:117: verify: JML assertion is false
         //@ check !(n == SelectionKey.OP_READ + SelectionKey.OP_WRITE ==> r & w);
             ^
-testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:108: verify: JML assertion is false
+testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:123: verify: JML assertion is false
         //@ check b;
             ^
-testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:116: verify: JML assertion is false
+testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:131: verify: JML assertion is false
         //@ check !thrown;
+            ^
+testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:156: verify: JML assertion is false
+        //@ check c != k.channel();
+            ^
+testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:162: verify: JML assertion is false
+        //@ check s != k.selector();
+            ^
+testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:169: verify: JML assertion is false
+        //@ check !(n == 0 ==> !a & !c);
+            ^
+testspecs/other/java-nio-channels-SelectionKey/TestSelectionKey.java:175: verify: JML assertion is false
+        //@ check n != m;
             ^
 DONE
 

@@ -1,9 +1,12 @@
 OUT:
-testspecs/other/java-nio-channels-CompletionHandler/TestCompletionHandler.java:37: verify: JML assertion is false
+testspecs/other/java-nio-channels-CompletionHandler/TestCompletionHandler.java:39: verify: JML assertion is false
         //@ check c.n != 1;
             ^
-testspecs/other/java-nio-channels-CompletionHandler/TestCompletionHandler.java:44: verify: JML assertion is false
+testspecs/other/java-nio-channels-CompletionHandler/TestCompletionHandler.java:46: verify: JML assertion is false
         //@ check c.n != 2;
+            ^
+testspecs/other/java-nio-channels-CompletionHandler/TestCompletionHandler.java:58: verify: JML assertion is false
+        //@ check h == null;
             ^
 DONE
 

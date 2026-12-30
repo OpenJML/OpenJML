@@ -1,45 +1,57 @@
 OUT:
-testspecs/other/java-net-URL/TestURL.java:79: verify: JML assertion is false
+testspecs/other/java-net-URL/TestURL.java:101: verify: JML assertion is false
         //@ check u.getPort() != 80;
             ^
-testspecs/other/java-net-URL/TestURL.java:85: verify: JML assertion is false
+testspecs/other/java-net-URL/TestURL.java:107: verify: JML assertion is false
         //@ check p != u.getProtocol();
             ^
-testspecs/other/java-net-URL/TestURL.java:91: verify: JML assertion is false
+testspecs/other/java-net-URL/TestURL.java:113: verify: JML assertion is false
         //@ check f != u.getFile();
             ^
-testspecs/other/java-net-URL/TestURL.java:98: verify: JML assertion is false
+testspecs/other/java-net-URL/TestURL.java:120: verify: JML assertion is false
         //@ check v.getPort() != -1;
             ^
-testspecs/other/java-net-URL/TestURL.java:106: verify: JML assertion is false
+testspecs/other/java-net-URL/TestURL.java:128: verify: JML assertion is false
         //@ check !(d >= -1);
             ^
-testspecs/other/java-net-URL/TestURL.java:111: verify: JML assertion is false
+testspecs/other/java-net-URL/TestURL.java:133: verify: JML assertion is false
         //@ check q != u.getQuery();
             ^
-testspecs/other/java-net-URL/TestURL.java:116: verify: JML assertion is false
+testspecs/other/java-net-URL/TestURL.java:138: verify: JML assertion is false
         //@ check h != u.getHost();
             ^
-testspecs/other/java-net-URL/TestURL.java:122: verify: JML assertion is false
+testspecs/other/java-net-URL/TestURL.java:144: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-net-URL/TestURL.java:128: verify: JML assertion is false
+testspecs/other/java-net-URL/TestURL.java:150: verify: JML assertion is false
         //@ check j == null;
             ^
-testspecs/other/java-net-URL/TestURL.java:135: verify: JML assertion is false
+testspecs/other/java-net-URL/TestURL.java:157: verify: JML assertion is false
         //@ check !(s != null & t != null);
             ^
-testspecs/other/java-net-URL/TestURL.java:140: verify: JML assertion is false
+testspecs/other/java-net-URL/TestURL.java:162: verify: JML assertion is false
         //@ check b;
             ^
-testspecs/other/java-net-URL/TestURL.java:146: verify: JML assertion is false
+testspecs/other/java-net-URL/TestURL.java:168: verify: JML assertion is false
         //@ check c;
             ^
-testspecs/other/java-net-URL/TestURL.java:153: verify: JML assertion is false
+testspecs/other/java-net-URL/TestURL.java:175: verify: JML assertion is false
         //@ check !d;
             ^
-testspecs/other/java-net-URL/TestURL.java:159: verify: JML assertion is false
+testspecs/other/java-net-URL/TestURL.java:181: verify: JML assertion is false
         //@ check !thrown;
+            ^
+testspecs/other/java-net-URL/TestURL.java:210: verify: JML assertion is false
+        //@ check c == null;
+            ^
+testspecs/other/java-net-URL/TestURL.java:216: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-net-URL/TestURL.java:222: verify: JML assertion is false
+        //@ check u == null;
+            ^
+testspecs/other/java-net-URL/TestURL.java:227: verify: JML assertion is false
+        //@ check u == null;
             ^
 DONE
 

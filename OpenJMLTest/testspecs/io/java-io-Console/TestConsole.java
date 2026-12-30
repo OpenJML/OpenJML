@@ -11,6 +11,13 @@ public class TestConsole {
         System.out.println("DONE");
     }
 
+    // Not called: these need arguments that RAC cannot be given here
+    @org.jmlspecs.annotation.SkipEsc
+    public static void escOnly() {
+        read(null);
+        wrong_read(null);
+    }
+
     public static void use(/*@ nullable */ Console c) {
         if (c == null) return;
         PrintWriter w = c.writer();
@@ -45,5 +52,23 @@ public class TestConsole {
         Console d = c.format("a%n");
         d = c.printf("b%n");
         //@ check d != c;
+    }
+
+    public static void read(Console c) {
+        /*@ nullable */ String s = c.readLine();
+        s = c.readLine("a%s", "b");
+        char /*@ nullable */ [] p = c.readPassword();
+        p = c.readPassword("a%s", "b");
+        java.nio.charset.Charset k = c.charset();
+        //@ check k == c.charset();
+    }
+
+    public static void wrong_read(Console c) {
+        /*@ nullable */ String s = c.readLine();
+        s = c.readLine("a%s", "b");
+        char /*@ nullable */ [] p = c.readPassword();
+        p = c.readPassword("a%s", "b");
+        java.nio.charset.Charset k = c.charset();
+        //@ check k != c.charset();
     }
 }

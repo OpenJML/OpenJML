@@ -1,7 +1,4 @@
 Proving methods in TestFileSystems
-Starting proof of TestFileSystems.getDefault() with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of TestFileSystems.getDefault() with prover !!!! - no warnings
 Starting proof of TestFileSystems.byUri(java.net.URI) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestFileSystems.byUri(java.net.URI) with prover !!!! - no warnings
@@ -9,19 +6,40 @@ Starting proof of TestFileSystems.newSystem(java.nio.file.Path) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestFileSystems.newSystem(java.nio.file.Path) with prover !!!! - no warnings
 Starting proof of TestFileSystems.wrong_getDefault() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystems/TestFileSystems.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_getDefault
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystems/TestFileSystems.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_getDefault
         //@ check f != FileSystems.getDefault();
             ^
 Completed proof of TestFileSystems.wrong_getDefault() with prover !!!! - with warnings
 Starting proof of TestFileSystems.wrong_byUri(java.net.URI) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystems/TestFileSystems.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_byUri
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystems/TestFileSystems.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_byUri
         //@ check f == null;
             ^
 Completed proof of TestFileSystems.wrong_byUri(java.net.URI) with prover !!!! - with warnings
 Starting proof of TestFileSystems.wrong_newSystem(java.nio.file.Path) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystems/TestFileSystems.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_newSystem
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystems/TestFileSystems.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_newSystem
         //@ check failed;
             ^
 Completed proof of TestFileSystems.wrong_newSystem(java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestFileSystems.zipFiles(java.nio.file.Path,java.util.Map<String,?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystems.zipFiles(java.nio.file.Path,java.util.Map<String,?>) with prover !!!! - no warnings
+Starting proof of TestFileSystems.zipUris(java.net.URI,java.util.Map<String,?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystems.zipUris(java.net.URI,java.util.Map<String,?>) with prover !!!! - no warnings
+Starting proof of TestFileSystems.wrong_zipFiles_1(java.nio.file.Path,java.util.Map<String,?>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystems/TestFileSystems.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_zipFiles_1
+        //@ check a == b;
+            ^
+Completed proof of TestFileSystems.wrong_zipFiles_1(java.nio.file.Path,java.util.Map<String,?>) with prover !!!! - with warnings
+Starting proof of TestFileSystems.wrong_zipFiles_2(java.nio.file.Path,java.util.Map<String,?>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystems/TestFileSystems.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_zipFiles_2
+        //@ check c == b;
+            ^
+Completed proof of TestFileSystems.wrong_zipFiles_2(java.nio.file.Path,java.util.Map<String,?>) with prover !!!! - with warnings
+Starting proof of TestFileSystems.wrong_zipUris(java.net.URI,java.util.Map<String,?>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystems/TestFileSystems.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_zipUris
+        //@ check a == b;
+            ^
+Completed proof of TestFileSystems.wrong_zipUris(java.net.URI,java.util.Map<String,?>) with prover !!!! - with warnings
 Completed proving methods in TestFileSystems
-3 verification failures
+6 verification failures

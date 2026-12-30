@@ -8,7 +8,15 @@ public class TestUserPrincipalLookupService {
         lookup(FileSystems.getDefault().getUserPrincipalLookupService());
         wrong_lookup_1(FileSystems.getDefault().getUserPrincipalLookupService());
         wrong_lookup_2(FileSystems.getDefault().getUserPrincipalLookupService());
+        subclass();
+        wrong_subclass();
         System.out.println("DONE");
+    }
+
+    static class MyService extends UserPrincipalLookupService {
+        public MyService() { }
+        public UserPrincipal lookupPrincipalByName(String name) throws java.io.IOException { throw new UserPrincipalNotFoundException(name); }
+        public GroupPrincipal lookupPrincipalByGroupName(String group) throws java.io.IOException { throw new UserPrincipalNotFoundException(group); }
     }
 
     public static void lookup(UserPrincipalLookupService s) throws java.io.IOException {
@@ -34,5 +42,19 @@ public class TestUserPrincipalLookupService {
             GroupPrincipal g = s.lookupPrincipalByGroupName("wheel");
             //@ check g == null;
         } catch (java.io.IOException e) { }
+    }
+
+    public static void subclass() throws java.io.IOException {
+        UserPrincipalLookupService s = new MyService();
+        boolean found = false;
+        try { s.lookupPrincipalByName("a"); found = true; } catch (java.io.IOException e) { }
+        //@ check s != null;
+    }
+
+    public static void wrong_subclass() throws java.io.IOException {
+        UserPrincipalLookupService s = new MyService();
+        boolean found = false;
+        try { s.lookupPrincipalByName("a"); found = true; } catch (java.io.IOException e) { }
+        //@ check s == null;
     }
 }

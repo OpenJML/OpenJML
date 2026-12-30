@@ -12,7 +12,23 @@ public class TestFileStore {
         wrong_query_4(Files.getFileStore(Path.of(".")));
         wrong_query_5(Files.getFileStore(Path.of(".")));
         wrong_query_6(Files.getFileStore(Path.of(".")));
+        subclass();
+        wrong_subclass();
         System.out.println("DONE");
+    }
+
+    static class MyStore extends FileStore {
+        public MyStore() { }
+        public String name() { return "a"; }
+        public String type() { return "b"; }
+        public boolean isReadOnly() { return true; }
+        public long getTotalSpace() { return 1; }
+        public long getUsableSpace() { return 1; }
+        public long getUnallocatedSpace() { return 1; }
+        public boolean supportsFileAttributeView(Class<? extends FileAttributeView> type) { return false; }
+        public boolean supportsFileAttributeView(String name) { return false; }
+        public <V extends FileStoreAttributeView> /*@ nullable */ V getFileStoreAttributeView(Class<V> type) { return null; }
+        public Object getAttribute(String attribute) { return attribute; }
     }
 
     public static void query(FileStore s) throws java.io.IOException {
@@ -83,5 +99,19 @@ public class TestFileStore {
         boolean y = s.supportsFileAttributeView(BasicFileAttributeView.class);
         Object o = s.getAttribute("totalSpace");
         //@ check o == null;
+    }
+
+    public static void subclass() throws java.io.IOException {
+        FileStore s = new MyStore();
+        long n = s.getTotalSpace();
+        //@ check n >= 0;
+        /*@ nullable */ FileStoreAttributeView v = s.getFileStoreAttributeView(FileStoreAttributeView.class);
+    }
+
+    public static void wrong_subclass() throws java.io.IOException {
+        FileStore s = new MyStore();
+        long n = s.getTotalSpace();
+        //@ check !(n >= 0);
+        /*@ nullable */ FileStoreAttributeView v = s.getFileStoreAttributeView(FileStoreAttributeView.class);
     }
 }

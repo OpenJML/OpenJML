@@ -1,0 +1,37 @@
+Proving methods in TestMulticastChannel
+Starting proof of TestMulticastChannel.join(java.nio.channels.MulticastChannel,java.net.InetAddress,java.net.NetworkInterface) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMulticastChannel.join(java.nio.channels.MulticastChannel,java.net.InetAddress,java.net.NetworkInterface) with prover !!!! - no warnings
+Starting proof of TestMulticastChannel.joinSource(java.nio.channels.MulticastChannel,java.net.InetAddress,java.net.NetworkInterface,java.net.InetAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMulticastChannel.joinSource(java.nio.channels.MulticastChannel,java.net.InetAddress,java.net.NetworkInterface,java.net.InetAddress) with prover !!!! - no warnings
+Starting proof of TestMulticastChannel.close(java.nio.channels.MulticastChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMulticastChannel.close(java.nio.channels.MulticastChannel) with prover !!!! - no warnings
+Starting proof of TestMulticastChannel.wrong_join_1(java.nio.channels.MulticastChannel,java.net.InetAddress,java.net.NetworkInterface) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-MulticastChannel/TestMulticastChannel.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_join_1
+        //@ check !b;
+            ^
+Completed proof of TestMulticastChannel.wrong_join_1(java.nio.channels.MulticastChannel,java.net.InetAddress,java.net.NetworkInterface) with prover !!!! - with warnings
+Starting proof of TestMulticastChannel.wrong_join_2(java.nio.channels.MulticastChannel,java.net.InetAddress,java.net.NetworkInterface) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-MulticastChannel/TestMulticastChannel.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_join_2
+        //@ check s != null;
+            ^
+Completed proof of TestMulticastChannel.wrong_join_2(java.nio.channels.MulticastChannel,java.net.InetAddress,java.net.NetworkInterface) with prover !!!! - with warnings
+Starting proof of TestMulticastChannel.wrong_joinSource_1(java.nio.channels.MulticastChannel,java.net.InetAddress,java.net.NetworkInterface,java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-MulticastChannel/TestMulticastChannel.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_joinSource_1
+        //@ check h != g;
+            ^
+Completed proof of TestMulticastChannel.wrong_joinSource_1(java.nio.channels.MulticastChannel,java.net.InetAddress,java.net.NetworkInterface,java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestMulticastChannel.wrong_joinSource_2(java.nio.channels.MulticastChannel,java.net.InetAddress,java.net.NetworkInterface,java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-MulticastChannel/TestMulticastChannel.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_joinSource_2
+        //@ check s != a;
+            ^
+Completed proof of TestMulticastChannel.wrong_joinSource_2(java.nio.channels.MulticastChannel,java.net.InetAddress,java.net.NetworkInterface,java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestMulticastChannel.wrong_close(java.nio.channels.MulticastChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-MulticastChannel/TestMulticastChannel.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_close
+        //@ check b;
+            ^
+Completed proof of TestMulticastChannel.wrong_close(java.nio.channels.MulticastChannel) with prover !!!! - with warnings
+Completed proving methods in TestMulticastChannel
+5 verification failures

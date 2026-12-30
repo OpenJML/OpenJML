@@ -9,7 +9,19 @@ public class TestServerSocketChannel {
         wrong_open_2();
         wrong_open_3();
         accept(ServerSocketChannel.open());
+        options();
+        wrong_options_1();
+        wrong_options_2();
+        wrong_options_3();
         System.out.println("DONE");
+    }
+
+    // Calls the protected constructor
+    abstract static class MyServerSocketChannel extends ServerSocketChannel {
+        public MyServerSocketChannel(java.nio.channels.spi.SelectorProvider p) {
+            super(p);
+            //@ check provider() == p;
+        }
     }
 
     public static void open() throws java.io.IOException {
@@ -53,5 +65,39 @@ public class TestServerSocketChannel {
         c.close();
         o = c.isOpen();
         //@ check o;
+    }
+
+    public static void options() throws java.io.IOException {
+        ServerSocketChannel c = ServerSocketChannel.open(java.net.StandardProtocolFamily.INET);
+        ServerSocketChannel d = c.setOption(java.net.StandardSocketOptions.SO_REUSEADDR, true);
+        //@ check d == c;
+        d = c.bind(null, 5);
+        //@ check d == c;
+        /*@ nullable */ java.net.SocketAddress a = c.getLocalAddress();
+        java.net.ServerSocket s = c.socket();
+        //@ check s == c.socket();
+        c.close();
+    }
+
+    public static void wrong_options_1() throws java.io.IOException {
+        ServerSocketChannel c = ServerSocketChannel.open(java.net.StandardProtocolFamily.INET);
+        ServerSocketChannel d = c.setOption(java.net.StandardSocketOptions.SO_REUSEADDR, true);
+        //@ check d != c;
+    }
+
+    public static void wrong_options_2() throws java.io.IOException {
+        ServerSocketChannel c = ServerSocketChannel.open(java.net.StandardProtocolFamily.INET);
+        ServerSocketChannel d = c.setOption(java.net.StandardSocketOptions.SO_REUSEADDR, true);
+        d = c.bind(null, 5);
+        //@ check d != c;
+    }
+
+    public static void wrong_options_3() throws java.io.IOException {
+        ServerSocketChannel c = ServerSocketChannel.open(java.net.StandardProtocolFamily.INET);
+        ServerSocketChannel d = c.setOption(java.net.StandardSocketOptions.SO_REUSEADDR, true);
+        d = c.bind(null, 5);
+        /*@ nullable */ java.net.SocketAddress a = c.getLocalAddress();
+        java.net.ServerSocket s = c.socket();
+        //@ check s != c.socket();
     }
 }

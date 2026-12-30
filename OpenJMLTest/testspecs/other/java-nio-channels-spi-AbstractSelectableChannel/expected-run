@@ -1,12 +1,15 @@
 OUT:
-testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:37: verify: JML assertion is false
+testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:53: verify: JML assertion is false
         //@ check !threw;
             ^
-testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:66: verify: JML assertion is false
+testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:82: verify: JML assertion is false
         //@ check b;
             ^
-testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:73: verify: JML assertion is false
+testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:89: verify: JML assertion is false
         //@ check b;
+            ^
+testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:100: verify: JML assertion is false
+        //@ check c == null;
             ^
 DONE
 

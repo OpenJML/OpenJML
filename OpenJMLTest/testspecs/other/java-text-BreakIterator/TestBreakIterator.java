@@ -20,7 +20,29 @@ public class TestBreakIterator {
         wrong_instances_2();
         wrong_instances_3();
         wrong_instances_4();
+        forLocale();
+        wrong_forLocale_1();
+        wrong_forLocale_2();
+        textFromIterator(BreakIterator.getWordInstance(Locale.ROOT), new StringCharacterIterator("ab cd"));
+        wrong_textFromIterator(BreakIterator.getWordInstance(Locale.ROOT), new StringCharacterIterator("ab cd"));
+        subclass();
+        wrong_subclass();
         System.out.println("DONE");
+    }
+
+    static class MyIterator extends BreakIterator {
+        public int first() { return current(); }
+        public int last() { return current(); }
+        public int next(int n) { return DONE; }
+        public int next() { return DONE; }
+        public int previous() { return DONE; }
+        public int following(int offset) { return DONE; }
+        //@ also public normal_behavior
+        //@   ensures \result == 0;
+        //@ spec_pure
+        public int current() { return 0; }
+        public CharacterIterator getText() { return new StringCharacterIterator(""); }
+        public void setText(CharacterIterator newText) { }
     }
 
     public static void move(BreakIterator b) {
@@ -149,5 +171,45 @@ public class TestBreakIterator {
         Object c = a.clone();
         Locale[] l = BreakIterator.getAvailableLocales();
         //@ check l == null;
+    }
+
+    public static void forLocale() {
+        BreakIterator a = BreakIterator.getCharacterInstance(Locale.US), b = BreakIterator.getLineInstance(Locale.US), c = BreakIterator.getSentenceInstance(Locale.US);
+        //@ check a != b;
+        //@ check b != c;
+    }
+
+    public static void textFromIterator(BreakIterator b, CharacterIterator t) {
+        b.setText(t);
+        int n = b.first();
+        //@ check n == b.current();
+    }
+
+    public static void subclass() {
+        BreakIterator b = new MyIterator();
+        int n = b.first();
+        //@ check n == b.current();
+    }
+
+    public static void wrong_forLocale_1() {
+        BreakIterator a = BreakIterator.getCharacterInstance(Locale.US), b = BreakIterator.getLineInstance(Locale.US), c = BreakIterator.getSentenceInstance(Locale.US);
+        //@ check a == b;
+    }
+
+    public static void wrong_forLocale_2() {
+        BreakIterator a = BreakIterator.getCharacterInstance(Locale.US), b = BreakIterator.getLineInstance(Locale.US), c = BreakIterator.getSentenceInstance(Locale.US);
+        //@ check b == c;
+    }
+
+    public static void wrong_textFromIterator(BreakIterator b, CharacterIterator t) {
+        b.setText(t);
+        int n = b.first();
+        //@ check n != b.current();
+    }
+
+    public static void wrong_subclass() {
+        BreakIterator b = new MyIterator();
+        int n = b.first();
+        //@ check n != b.current();
     }
 }

@@ -11,19 +11,43 @@ public class TestDateFormat {
         format(DateFormat.getInstance(), new Date());
         parse(DateFormat.getInstance(), DateFormat.getInstance().format(new Date(0)));
         badObject(DateFormat.getInstance());
-        instances();
-        wrong_instances_1();
-        wrong_instances_2();
-        wrong_instances_3();
         badStyle();
         wrong_badStyle();
         equality(DateFormat.getInstance());
         wrong_equality(DateFormat.getInstance());
-        field();
-        wrong_field();
         badField();
         wrong_badField();
+        subclass();
+        wrong_subclass();
+        field(3);
+        wrong_field(3);
+        instances();
+        wrong_instances_1();
+        wrong_instances_2();
+        wrong_instances_3();
+        badStyles();
+        wrong_badStyles_1();
+        wrong_badStyles_2();
+        wrong_badStyles_3();
+        parsing(DateFormat.getDateInstance(DateFormat.SHORT, java.util.Locale.US), "x");
+        wrong_parsing(DateFormat.getDateInstance(DateFormat.SHORT, java.util.Locale.US), "x");
+        moreInstances(java.util.Locale.US);
+        wrong_moreInstances_1(java.util.Locale.US);
+        wrong_moreInstances_2(java.util.Locale.US);
         System.out.println("DONE");
+    }
+
+    static class MyFormat extends DateFormat {
+        public MyFormat() { calendar = java.util.Calendar.getInstance(); numberFormat = NumberFormat.getInstance(); }
+        public StringBuffer format(java.util.Date date, StringBuffer toAppendTo, FieldPosition fieldPosition) { return toAppendTo; }
+        public /*@ nullable */ java.util.Date parse(String source, ParsePosition pos) { return null; }
+    }
+
+    static class MyField extends DateFormat.Field {
+        //@ public normal_behavior
+        //@   ensures getCalendarField() == calendarField;
+        //@ pure
+        public MyField(String name, int calendarField) { super(name, calendarField); }
     }
 
     public static void fields(DateFormat f, Calendar c, NumberFormat n) throws ParseException {
@@ -58,15 +82,6 @@ public class TestDateFormat {
         //@ check thrown;
     }
 
-    public static void instances() throws ParseException {
-        DateFormat f = DateFormat.getDateInstance(DateFormat.SHORT), g = DateFormat.getTimeInstance(DateFormat.LONG, Locale.ROOT);
-        //@ check f != g;
-        g = DateFormat.getDateTimeInstance(DateFormat.FULL, DateFormat.DEFAULT);
-        //@ check f != g;
-        Locale[] l = DateFormat.getAvailableLocales();
-        //@ check l != null;
-    }
-
     public static void badStyle() throws ParseException {
         boolean thrown = false;
         try { DateFormat.getDateInstance(4); } catch (IllegalArgumentException e) { thrown = true; }
@@ -79,12 +94,6 @@ public class TestDateFormat {
         //@ check b & !c & k != f;
     }
 
-    public static void field() throws ParseException {
-        /*@ nullable */ DateFormat.Field f = DateFormat.Field.ofCalendarField(Calendar.YEAR);
-        int n = DateFormat.Field.ERA.getCalendarField();
-        //@ check n == DateFormat.Field.ERA.getCalendarField();
-    }
-
     public static void badField() throws ParseException {
         boolean thrown = false;
         try { DateFormat.Field.ofCalendarField(-1); } catch (IllegalArgumentException e) { thrown = true; }
@@ -94,24 +103,6 @@ public class TestDateFormat {
     public static void wrong_lenient(DateFormat f) throws ParseException {
         f.setLenient(false);
         //@ check f.isLenient();
-    }
-
-    public static void wrong_instances_1() throws ParseException {
-        DateFormat f = DateFormat.getDateInstance(DateFormat.SHORT), g = DateFormat.getTimeInstance(DateFormat.LONG, Locale.ROOT);
-        //@ check f == g;
-    }
-
-    public static void wrong_instances_2() throws ParseException {
-        DateFormat f = DateFormat.getDateInstance(DateFormat.SHORT), g = DateFormat.getTimeInstance(DateFormat.LONG, Locale.ROOT);
-        g = DateFormat.getDateTimeInstance(DateFormat.FULL, DateFormat.DEFAULT);
-        //@ check f == g;
-    }
-
-    public static void wrong_instances_3() throws ParseException {
-        DateFormat f = DateFormat.getDateInstance(DateFormat.SHORT), g = DateFormat.getTimeInstance(DateFormat.LONG, Locale.ROOT);
-        g = DateFormat.getDateTimeInstance(DateFormat.FULL, DateFormat.DEFAULT);
-        Locale[] l = DateFormat.getAvailableLocales();
-        //@ check l == null;
     }
 
     public static void wrong_badStyle() throws ParseException {
@@ -126,15 +117,135 @@ public class TestDateFormat {
         //@ check !(b & !c & k != f);
     }
 
-    public static void wrong_field() throws ParseException {
-        /*@ nullable */ DateFormat.Field f = DateFormat.Field.ofCalendarField(Calendar.YEAR);
-        int n = DateFormat.Field.ERA.getCalendarField();
-        //@ check n != DateFormat.Field.ERA.getCalendarField();
-    }
-
     public static void wrong_badField() throws ParseException {
         boolean thrown = false;
         try { DateFormat.Field.ofCalendarField(-1); } catch (IllegalArgumentException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void subclass() throws ParseException {
+        DateFormat f = new MyFormat();
+        java.util.Calendar c = f.getCalendar();
+        //@ check c != null;
+    }
+
+    public static void field(int i) throws ParseException {
+        MyField f = new MyField("x", i);
+        int n = f.getCalendarField();
+        //@ check n == i;
+    }
+
+    public static void instances() throws ParseException {
+        DateFormat a = DateFormat.getDateInstance(), b = DateFormat.getDateTimeInstance();
+        //@ check a != b;
+        a = DateFormat.getTimeInstance();
+        b = DateFormat.getTimeInstance(DateFormat.SHORT);
+        //@ check a != b;
+        a = DateFormat.getDateInstance(DateFormat.LONG, java.util.Locale.US);
+        b = DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.SHORT, java.util.Locale.US);
+        //@ check a != b;
+    }
+
+    public static void badStyles() throws ParseException {
+        boolean thrown = false;
+        try { DateFormat.getTimeInstance(4); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check thrown;
+        thrown = false;
+        try { DateFormat.getDateInstance(-1, java.util.Locale.US); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check thrown;
+        thrown = false;
+        try { DateFormat.getDateTimeInstance(0, 4, java.util.Locale.US); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void parsing(DateFormat f, String s) throws ParseException {
+        ParsePosition p = new ParsePosition(0);
+        /*@ nullable */ Object o = f.parseObject(s, p);
+        if (o != null) return;
+        int k = p.getIndex();
+        //@ check k == 0;
+    }
+
+    public static void wrong_subclass() throws ParseException {
+        DateFormat f = new MyFormat();
+        java.util.Calendar c = f.getCalendar();
+        //@ check c == null;
+    }
+
+    public static void wrong_field(int i) throws ParseException {
+        MyField f = new MyField("x", i);
+        int n = f.getCalendarField();
+        //@ check n != i;
+    }
+
+    public static void wrong_instances_1() throws ParseException {
+        DateFormat a = DateFormat.getDateInstance(), b = DateFormat.getDateTimeInstance();
+        //@ check a == b;
+    }
+
+    public static void wrong_instances_2() throws ParseException {
+        DateFormat a = DateFormat.getDateInstance(), b = DateFormat.getDateTimeInstance();
+        a = DateFormat.getTimeInstance();
+        b = DateFormat.getTimeInstance(DateFormat.SHORT);
+        //@ check a == b;
+    }
+
+    public static void wrong_instances_3() throws ParseException {
+        DateFormat a = DateFormat.getDateInstance(), b = DateFormat.getDateTimeInstance();
+        a = DateFormat.getTimeInstance();
+        b = DateFormat.getTimeInstance(DateFormat.SHORT);
+        a = DateFormat.getDateInstance(DateFormat.LONG, java.util.Locale.US);
+        b = DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.SHORT, java.util.Locale.US);
+        //@ check a == b;
+    }
+
+    public static void wrong_badStyles_1() throws ParseException {
+        boolean thrown = false;
+        try { DateFormat.getTimeInstance(4); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void wrong_badStyles_2() throws ParseException {
+        boolean thrown = false;
+        try { DateFormat.getTimeInstance(4); } catch (IllegalArgumentException e) { thrown = true; }
+        thrown = false;
+        try { DateFormat.getDateInstance(-1, java.util.Locale.US); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void wrong_badStyles_3() throws ParseException {
+        boolean thrown = false;
+        try { DateFormat.getTimeInstance(4); } catch (IllegalArgumentException e) { thrown = true; }
+        thrown = false;
+        try { DateFormat.getDateInstance(-1, java.util.Locale.US); } catch (IllegalArgumentException e) { thrown = true; }
+        thrown = false;
+        try { DateFormat.getDateTimeInstance(0, 4, java.util.Locale.US); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void wrong_parsing(DateFormat f, String s) throws ParseException {
+        ParsePosition p = new ParsePosition(0);
+        /*@ nullable */ Object o = f.parseObject(s, p);
+        if (o != null) return;
+        int k = p.getIndex();
+        //@ check k != 0;
+    }
+
+    public static void moreInstances(java.util.Locale l) throws ParseException {
+        DateFormat a = DateFormat.getTimeInstance(DateFormat.SHORT, l), b = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.LONG);
+        //@ check a != b;
+        java.util.Locale[] k = DateFormat.getAvailableLocales();
+        //@ check k != null;
+    }
+
+    public static void wrong_moreInstances_1(java.util.Locale l) throws ParseException {
+        DateFormat a = DateFormat.getTimeInstance(DateFormat.SHORT, l), b = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.LONG);
+        //@ check a == b;
+    }
+
+    public static void wrong_moreInstances_2(java.util.Locale l) throws ParseException {
+        DateFormat a = DateFormat.getTimeInstance(DateFormat.SHORT, l), b = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.LONG);
+        java.util.Locale[] k = DateFormat.getAvailableLocales();
+        //@ check k == null;
     }
 }

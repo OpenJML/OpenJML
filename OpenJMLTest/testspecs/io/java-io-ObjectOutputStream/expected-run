@@ -1,6 +1,18 @@
 OUT:
-testspecs/io/java-io-ObjectOutputStream/TestObjectOutputStream.java:55: verify: JML assertion is false
+testspecs/io/java-io-ObjectOutputStream/TestObjectOutputStream.java:133: verify: JML assertion is false
         //@ check !thrown;
+            ^
+testspecs/io/java-io-ObjectOutputStream/TestObjectOutputStream.java:164: verify: JML assertion is false
+        //@ check f == null;
+            ^
+testspecs/io/java-io-ObjectOutputStream/TestObjectOutputStream.java:169: verify: JML assertion is false
+        //@ check o == null;
+            ^
+testspecs/io/java-io-ObjectOutputStream/TestObjectOutputStream.java:175: verify: JML assertion is false
+        //@ check c == null;
+            ^
+testspecs/io/java-io-ObjectOutputStream/TestObjectOutputStream.java:181: verify: JML assertion is false
+        //@ check f == null;
             ^
 DONE
 

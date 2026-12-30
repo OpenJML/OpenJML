@@ -25,9 +25,39 @@ public class TestRandomAccessFile {
         wrong_badMode();
         badRange(new RandomAccessFile(File.createTempFile("abc", null), "rw"));
         wrong_badRange(new RandomAccessFile(File.createTempFile("abc", null), "rw"));
+        readValues(zeros());
+        wrong_readValues_1(zeros());
+        wrong_readValues_2(zeros());
+        wrong_readValues_3(zeros());
+        wrong_readValues_4(zeros());
+        readArrays(zeros());
+        wrong_readArrays_1(zeros());
+        wrong_readArrays_2(zeros());
+        wrong_readArrays_3(zeros());
+        wrong_readArrays_4(zeros());
+        writeValues(zeros());
+        wrong_writeValues(zeros());
+        writeStrings(zeros(), "abc");
+        wrong_writeStrings_1(zeros(), "abc");
+        wrong_writeStrings_2(zeros(), "abc");
+        channel(zeros());
+        wrong_channel_1(zeros());
+        wrong_channel_2(zeros());
         System.out.println("DONE");
     }
 
+    // A new file of 100 bytes, each 0
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static RandomAccessFile zeros() throws IOException {
+        File f = File.createTempFile("abc", null);
+        f.deleteOnExit();
+        RandomAccessFile r = new RandomAccessFile(f, "rw");
+        r.setLength(100);
+        return r;
+    }
+
+    // A new file of 100 bytes, each 0
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
     public static void seek(RandomAccessFile f) throws IOException {
         f.seek(5);
         long n = f.getFilePointer();
@@ -240,5 +270,209 @@ public class TestRandomAccessFile {
         boolean thrown = false;
         try { f.write(new byte[3], 1, 3); } catch (IndexOutOfBoundsException e) { thrown = true; } catch (IOException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void readValues(RandomAccessFile f) throws IOException {
+        f.seek(0);
+        boolean z = f.readBoolean();
+        byte b = f.readByte();
+        char c = f.readChar();
+        long n = f.getFilePointer();
+        //@ check n == 4;
+        int i = f.readInt();
+        long l = f.readLong();
+        n = f.getFilePointer();
+        //@ check n == 16;
+        float r = f.readFloat();
+        double d = f.readDouble();
+        short s = f.readShort();
+        int u = f.readUnsignedShort();
+        //@ check 0 <= u & u <= 65535;
+        n = f.getFilePointer();
+        //@ check n == 32;
+        f.close();
+    }
+
+    public static void readArrays(RandomAccessFile f) throws IOException {
+        f.seek(0);
+        byte[] b = new byte[8];
+        int k = f.read(b);
+        //@ check k <= 8;
+        f.seek(0);
+        f.readFully(b, 2, 3);
+        long n = f.getFilePointer();
+        //@ check n == 3;
+        boolean thrown = false;
+        try { f.readFully(b, 6, 3); } catch (IndexOutOfBoundsException e) { thrown = true; }
+        //@ check thrown;
+        String s = f.readUTF();
+        //@ check s != null;
+        f.close();
+    }
+
+    public static void writeValues(RandomAccessFile f) throws IOException {
+        f.seek(0);
+        f.writeByte(1);
+        f.writeChar('a');
+        f.writeFloat(1.5f);
+        long n = f.getFilePointer();
+        //@ check n == 7;
+        f.writeUTF("ab");
+        f.close();
+    }
+
+    public static void writeStrings(RandomAccessFile f, String s) throws IOException {
+        //@ assume s.length() == 3;
+        f.seek(0);
+        f.writeBytes(s);
+        long n = f.getFilePointer();
+        //@ check n == 3;
+        f.writeChars(s);
+        n = f.getFilePointer();
+        //@ check n == 9;
+        f.close();
+    }
+
+    public static void channel(RandomAccessFile f) throws IOException {
+        java.nio.channels.FileChannel c = f.getChannel();
+        //@ check c != null;
+        FileDescriptor d = f.getFD();
+        //@ check d != null;
+    }
+
+    public static void wrong_readValues_1(RandomAccessFile f) throws IOException {
+        f.seek(0);
+        boolean z = f.readBoolean();
+        byte b = f.readByte();
+        char c = f.readChar();
+        long n = f.getFilePointer();
+        //@ check n != 4;
+    }
+
+    public static void wrong_readValues_2(RandomAccessFile f) throws IOException {
+        f.seek(0);
+        boolean z = f.readBoolean();
+        byte b = f.readByte();
+        char c = f.readChar();
+        long n = f.getFilePointer();
+        int i = f.readInt();
+        long l = f.readLong();
+        n = f.getFilePointer();
+        //@ check n != 16;
+    }
+
+    public static void wrong_readValues_3(RandomAccessFile f) throws IOException {
+        f.seek(0);
+        boolean z = f.readBoolean();
+        byte b = f.readByte();
+        char c = f.readChar();
+        long n = f.getFilePointer();
+        int i = f.readInt();
+        long l = f.readLong();
+        n = f.getFilePointer();
+        float r = f.readFloat();
+        double d = f.readDouble();
+        short s = f.readShort();
+        int u = f.readUnsignedShort();
+        //@ check !(0 <= u & u <= 65535);
+    }
+
+    public static void wrong_readValues_4(RandomAccessFile f) throws IOException {
+        f.seek(0);
+        boolean z = f.readBoolean();
+        byte b = f.readByte();
+        char c = f.readChar();
+        long n = f.getFilePointer();
+        int i = f.readInt();
+        long l = f.readLong();
+        n = f.getFilePointer();
+        float r = f.readFloat();
+        double d = f.readDouble();
+        short s = f.readShort();
+        int u = f.readUnsignedShort();
+        n = f.getFilePointer();
+        //@ check n != 32;
+    }
+
+    public static void wrong_readArrays_1(RandomAccessFile f) throws IOException {
+        f.seek(0);
+        byte[] b = new byte[8];
+        int k = f.read(b);
+        //@ check !(k <= 8);
+    }
+
+    public static void wrong_readArrays_2(RandomAccessFile f) throws IOException {
+        f.seek(0);
+        byte[] b = new byte[8];
+        int k = f.read(b);
+        f.seek(0);
+        f.readFully(b, 2, 3);
+        long n = f.getFilePointer();
+        //@ check n != 3;
+    }
+
+    public static void wrong_readArrays_3(RandomAccessFile f) throws IOException {
+        f.seek(0);
+        byte[] b = new byte[8];
+        int k = f.read(b);
+        f.seek(0);
+        f.readFully(b, 2, 3);
+        long n = f.getFilePointer();
+        boolean thrown = false;
+        try { f.readFully(b, 6, 3); } catch (IndexOutOfBoundsException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void wrong_readArrays_4(RandomAccessFile f) throws IOException {
+        f.seek(0);
+        byte[] b = new byte[8];
+        int k = f.read(b);
+        f.seek(0);
+        f.readFully(b, 2, 3);
+        long n = f.getFilePointer();
+        boolean thrown = false;
+        try { f.readFully(b, 6, 3); } catch (IndexOutOfBoundsException e) { thrown = true; }
+        String s = f.readUTF();
+        //@ check s == null;
+    }
+
+    public static void wrong_writeValues(RandomAccessFile f) throws IOException {
+        f.seek(0);
+        f.writeByte(1);
+        f.writeChar('a');
+        f.writeFloat(1.5f);
+        long n = f.getFilePointer();
+        //@ check n != 7;
+        f.writeUTF("ab");
+        f.close();
+    }
+
+    public static void wrong_writeStrings_1(RandomAccessFile f, String s) throws IOException {
+        //@ assume s.length() == 3;
+        f.seek(0);
+        f.writeBytes(s);
+        long n = f.getFilePointer();
+        //@ check n != 3;
+    }
+
+    public static void wrong_writeStrings_2(RandomAccessFile f, String s) throws IOException {
+        //@ assume s.length() == 3;
+        f.seek(0);
+        f.writeBytes(s);
+        long n = f.getFilePointer();
+        f.writeChars(s);
+        n = f.getFilePointer();
+        //@ check n != 9;
+    }
+
+    public static void wrong_channel_1(RandomAccessFile f) throws IOException {
+        java.nio.channels.FileChannel c = f.getChannel();
+        //@ check c == null;
+    }
+
+    public static void wrong_channel_2(RandomAccessFile f) throws IOException {
+        java.nio.channels.FileChannel c = f.getChannel();
+        FileDescriptor d = f.getFD();
+        //@ check d == null;
     }
 }

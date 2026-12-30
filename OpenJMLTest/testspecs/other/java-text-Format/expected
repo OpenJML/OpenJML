@@ -1,37 +1,64 @@
 Proving methods in TestFormat
+Proving methods in TestFormat.MyFormat
+Starting proof of TestFormat.MyFormat.MyFormat() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFormat.MyFormat.MyFormat() with prover !!!! - no warnings
+Starting proof of TestFormat.MyFormat.format(@Nullable Object,StringBuffer,java.text.FieldPosition) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFormat.MyFormat.format(@Nullable Object,StringBuffer,java.text.FieldPosition) with prover !!!! - no warnings
+Starting proof of TestFormat.MyFormat.parseObject(String,java.text.ParsePosition) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFormat.MyFormat.parseObject(String,java.text.ParsePosition) with prover !!!! - no warnings
+Completed proving methods in TestFormat.MyFormat
+Proving methods in TestFormat.MyField
+Starting proof of TestFormat.MyField.MyField(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFormat.MyField.MyField(String) with prover !!!! - no warnings
+Starting proof of TestFormat.MyField.theName() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFormat.MyField.theName() with prover !!!! - no warnings
+Completed proving methods in TestFormat.MyField
 Starting proof of TestFormat.format(java.text.Format,Object) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestFormat.format(java.text.Format,Object) with prover !!!! - no warnings
 Starting proof of TestFormat.parse(java.text.Format) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestFormat.parse(java.text.Format) with prover !!!! - no warnings
-Starting proof of TestFormat.field() with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of TestFormat.field() with prover !!!! - no warnings
 Starting proof of TestFormat.wrong_format_1(java.text.Format,Object) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Format/TestFormat.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_format_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Format/TestFormat.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_format_1
         //@ check s == null;
             ^
 Completed proof of TestFormat.wrong_format_1(java.text.Format,Object) with prover !!!! - with warnings
 Starting proof of TestFormat.wrong_format_2(java.text.Format,Object) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Format/TestFormat.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_format_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Format/TestFormat.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_format_2
         //@ check c != b;
             ^
 Completed proof of TestFormat.wrong_format_2(java.text.Format,Object) with prover !!!! - with warnings
 Starting proof of TestFormat.wrong_format_3(java.text.Format,Object) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Format/TestFormat.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_format_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Format/TestFormat.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_format_3
         //@ check i == null;
             ^
 Completed proof of TestFormat.wrong_format_3(java.text.Format,Object) with prover !!!! - with warnings
 Starting proof of TestFormat.wrong_parse(java.text.Format) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Format/TestFormat.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_parse
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Format/TestFormat.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_parse
         //@ check c == f;
             ^
 Completed proof of TestFormat.wrong_parse(java.text.Format) with prover !!!! - with warnings
-Starting proof of TestFormat.wrong_field() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Format/TestFormat.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_field
-        //@ check x == null;
+Starting proof of TestFormat.subclass() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFormat.subclass() with prover !!!! - no warnings
+Starting proof of TestFormat.field(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFormat.field(String) with prover !!!! - no warnings
+Starting proof of TestFormat.wrong_subclass() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Format/TestFormat.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_subclass
+        //@ check c == f;
             ^
-Completed proof of TestFormat.wrong_field() with prover !!!! - with warnings
+Completed proof of TestFormat.wrong_subclass() with prover !!!! - with warnings
+Starting proof of TestFormat.wrong_field(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-Format/TestFormat.java:106: verify: The prover cannot establish an assertion (Assert) in method wrong_field
+        //@ check n != s;
+            ^
+Completed proof of TestFormat.wrong_field(String) with prover !!!! - with warnings
 Completed proving methods in TestFormat
-5 verification failures
+6 verification failures

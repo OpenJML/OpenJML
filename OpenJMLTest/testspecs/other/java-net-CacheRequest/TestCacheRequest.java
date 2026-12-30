@@ -7,6 +7,8 @@ public class TestCacheRequest {
         abort();
         wrong_abort_1();
         wrong_abort_2();
+        use(new Request());
+        wrong_use(new Request());
         System.out.println("DONE");
     }
 
@@ -41,5 +43,17 @@ public class TestCacheRequest {
         r.abort();
         java.io.OutputStream o = r.getBody();
         //@ check o == null;
+    }
+
+    public static void use(CacheRequest r) throws java.io.IOException {
+        java.io.OutputStream o = r.getBody();
+        //@ check o != null;
+        r.abort();
+    }
+
+    public static void wrong_use(CacheRequest r) throws java.io.IOException {
+        java.io.OutputStream o = r.getBody();
+        //@ check o == null;
+        r.abort();
     }
 }

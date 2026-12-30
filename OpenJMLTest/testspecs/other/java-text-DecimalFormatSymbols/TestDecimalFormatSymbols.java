@@ -35,6 +35,8 @@ public class TestDecimalFormatSymbols {
         wrong_equality_1(new DecimalFormatSymbols(java.util.Locale.ROOT));
         wrong_equality_2(new DecimalFormatSymbols(java.util.Locale.ROOT));
         wrong_equality_3(new DecimalFormatSymbols(java.util.Locale.ROOT));
+        defaultLocale();
+        wrong_defaultLocale();
         System.out.println("DONE");
     }
 
@@ -292,5 +294,19 @@ public class TestDecimalFormatSymbols {
         boolean c = d.equals(null);
         Object k = d.clone();
         //@ check k == d;
+    }
+
+    public static void defaultLocale() {
+        DecimalFormatSymbols s = new DecimalFormatSymbols();
+        s.setZeroDigit('x');
+        char c = s.getZeroDigit();
+        //@ check c == 'x';
+    }
+
+    public static void wrong_defaultLocale() {
+        DecimalFormatSymbols s = new DecimalFormatSymbols();
+        s.setZeroDigit('x');
+        char c = s.getZeroDigit();
+        //@ check !(c == 'x');
     }
 }

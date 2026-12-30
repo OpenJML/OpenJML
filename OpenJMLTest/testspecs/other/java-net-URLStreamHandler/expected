@@ -1,0 +1,38 @@
+Proving methods in TestURLStreamHandler
+Proving methods in TestURLStreamHandler.Opener
+Starting proof of TestURLStreamHandler.Opener.Opener() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLStreamHandler.Opener.Opener() with prover !!!! - no warnings
+Starting proof of TestURLStreamHandler.Opener.open(java.net.URL) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLStreamHandler.Opener.open(java.net.URL) with prover !!!! - no warnings
+Completed proving methods in TestURLStreamHandler.Opener
+Proving methods in TestURLStreamHandler.Handler
+Starting proof of TestURLStreamHandler.Handler.Handler() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLStreamHandler.Handler.Handler() with prover !!!! - no warnings
+Starting proof of TestURLStreamHandler.Handler.openConnection(java.net.URL) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestURLStreamHandler.Handler.openConnection(java.net.URL) with prover !!!! - no warnings
+Starting proof of TestURLStreamHandler.Handler.query(java.net.URL,java.net.URL) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLStreamHandler.Handler.query(java.net.URL,java.net.URL) with prover !!!! - no warnings
+Starting proof of TestURLStreamHandler.Handler.change(java.net.URL) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLStreamHandler.Handler.change(java.net.URL) with prover !!!! - no warnings
+Starting proof of TestURLStreamHandler.Handler.open(java.net.URL) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLStreamHandler.Handler.open(java.net.URL) with prover !!!! - no warnings
+Completed proving methods in TestURLStreamHandler.Handler
+Starting proof of TestURLStreamHandler.callProtected(TestURLStreamHandler.Handler) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLStreamHandler.callProtected(TestURLStreamHandler.Handler) with prover !!!! - no warnings
+Starting proof of TestURLStreamHandler.wrong_callProtected(TestURLStreamHandler.Handler) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLStreamHandler/TestURLStreamHandler.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_callProtected
+        //@ check u == null;
+            ^
+Completed proof of TestURLStreamHandler.wrong_callProtected(TestURLStreamHandler.Handler) with prover !!!! - with warnings
+Completed proving methods in TestURLStreamHandler
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLStreamHandler/TestURLStreamHandler.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 verification failure

@@ -11,7 +11,21 @@ public class TestPipedInputStream {
         wrong_connectLater(new PipedInputStream(), new PipedOutputStream());
         badSize();
         wrong_badSize();
+        sized(new PipedOutputStream());
+        wrong_sized(new PipedOutputStream());
+        badSizeOf(new PipedOutputStream());
+        wrong_badSizeOf(new PipedOutputStream());
+        receive(new PipedOutputStream());
+        wrong_receive(new PipedOutputStream());
         System.out.println("DONE");
+    }
+
+    static class MyInput extends PipedInputStream {
+        public MyInput(PipedOutputStream s) throws IOException { super(s, 8); }
+        //@ public behavior
+        //@   assignable objectState;
+        //@   signals_only IOException;
+        public void accept(int b) throws IOException { receive(b); }
     }
 
     public static void connect(PipedOutputStream b) throws IOException {
@@ -54,5 +68,41 @@ public class TestPipedInputStream {
         boolean thrown = false;
         try { new PipedInputStream(0); } catch (IllegalArgumentException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void sized(PipedOutputStream b) throws IOException {
+        PipedInputStream a = new PipedInputStream(b, 8);
+        //-RAC@ check a.isOpen;
+        a.close();
+    }
+
+    public static void badSizeOf(PipedOutputStream b) throws IOException {
+        boolean thrown = false;
+        try { new PipedInputStream(b, 0); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void receive(PipedOutputStream b) throws IOException {
+        MyInput a = new MyInput(b);
+        a.accept(7);
+        //@ check a != null;
+    }
+
+    public static void wrong_sized(PipedOutputStream b) throws IOException {
+        PipedInputStream a = new PipedInputStream(b, 8);
+        //-RAC@ check !a.isOpen;
+        a.close();
+    }
+
+    public static void wrong_badSizeOf(PipedOutputStream b) throws IOException {
+        boolean thrown = false;
+        try { new PipedInputStream(b, 0); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void wrong_receive(PipedOutputStream b) throws IOException {
+        MyInput a = new MyInput(b);
+        a.accept(7);
+        //@ check a == null;
     }
 }

@@ -10,9 +10,32 @@ public class TestFormat {
         wrong_format_3(NumberFormat.getInstance(java.util.Locale.ROOT), 12);
         parse(NumberFormat.getInstance(java.util.Locale.ROOT));
         wrong_parse(NumberFormat.getInstance(java.util.Locale.ROOT));
-        field();
-        wrong_field();
+        subclass();
+        wrong_subclass();
+        field("x");
+        wrong_field("x");
         System.out.println("DONE");
+    }
+
+    static class MyFormat extends Format {
+        //@ public normal_behavior
+        //@   ensures true;
+        //@ pure
+        public MyFormat() { }
+        public StringBuffer format(/*@ nullable */ Object obj, StringBuffer toAppendTo, FieldPosition pos) { return toAppendTo; }
+        public /*@ nullable */ Object parseObject(String source, ParsePosition pos) { return null; }
+    }
+
+    static class MyField extends Format.Field {
+        //@ public normal_behavior
+        //-RAC@   ensures this.name == name;
+        //@ pure
+        public MyField(String name) { super(name); }
+
+        //@ public normal_behavior
+        //-RAC@   ensures \result == name;
+        //@ spec_pure
+        public String theName() { return getName(); }
     }
 
     public static void format(Format f, Object o) throws ParseException {
@@ -30,11 +53,6 @@ public class TestFormat {
         o = f.parseObject("12", new ParsePosition(0));
         Object c = f.clone();
         //@ check c != f;
-    }
-
-    public static void field() throws ParseException {
-        Format.Field x = NumberFormat.Field.SIGN;
-        //@ check x != null;
     }
 
     public static void wrong_format_1(Format f, Object o) throws ParseException {
@@ -64,8 +82,27 @@ public class TestFormat {
         //@ check c == f;
     }
 
-    public static void wrong_field() throws ParseException {
-        Format.Field x = NumberFormat.Field.SIGN;
-        //@ check x == null;
+    public static void subclass() throws ParseException {
+        Format f = new MyFormat();
+        Object c = f.clone();
+        //@ check c != f;
+    }
+
+    public static void field(String s) throws ParseException {
+        MyField f = new MyField(s);
+        String n = f.theName();
+        //@ check n == s;
+    }
+
+    public static void wrong_subclass() throws ParseException {
+        Format f = new MyFormat();
+        Object c = f.clone();
+        //@ check c == f;
+    }
+
+    public static void wrong_field(String s) throws ParseException {
+        MyField f = new MyField(s);
+        String n = f.theName();
+        //@ check n != s;
     }
 }

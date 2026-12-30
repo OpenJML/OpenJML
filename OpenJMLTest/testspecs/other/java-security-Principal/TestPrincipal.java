@@ -11,6 +11,8 @@ public class TestPrincipal {
         wrong_query_2(Files.getOwner(Path.of(".")));
         wrong_query_3(Files.getOwner(Path.of(".")));
         wrong_query_4(Files.getOwner(Path.of(".")));
+        implies(new javax.security.auth.x500.X500Principal("CN=a"), new javax.security.auth.Subject());
+        wrong_implies(new javax.security.auth.x500.X500Principal("CN=a"), new javax.security.auth.Subject());
         System.out.println("DONE");
     }
 
@@ -49,5 +51,17 @@ public class TestPrincipal {
         boolean b = p.equals(null);
         boolean c = p.equals(p);
         //@ check !c;
+    }
+
+    public static void implies(java.security.Principal p, javax.security.auth.Subject s) throws java.io.IOException {
+        boolean b = p.implies(null);
+        //@ check !b;
+        b = p.implies(s);
+    }
+
+    public static void wrong_implies(java.security.Principal p, javax.security.auth.Subject s) throws java.io.IOException {
+        boolean b = p.implies(null);
+        //@ check b;
+        b = p.implies(s);
     }
 }

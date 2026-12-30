@@ -1,18 +1,51 @@
 OUT:
-testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:48: verify: JML assertion is false
+testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:90: verify: JML assertion is false
         //@ check !(n >= 0);
             ^
-testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:54: verify: JML assertion is false
+testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:96: verify: JML assertion is false
         //@ check d != c;
             ^
-testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:61: verify: JML assertion is false
+testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:103: verify: JML assertion is false
             //@ check p != 2;
                 ^
-testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:71: verify: JML assertion is false
+testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:113: verify: JML assertion is false
             //@ check !(v & !s);
                 ^
-testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:78: verify: JML assertion is false
+testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:120: verify: JML assertion is false
         //@ check !thrown;
+            ^
+testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:192: verify: JML assertion is false
+        //@ check r == null;
+            ^
+testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:197: verify: JML assertion is false
+        //@ check w == null;
+            ^
+testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:204: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:209: verify: JML assertion is false
+        //@ check f == null;
+            ^
+testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:216: verify: JML assertion is false
+        //@ check f == null;
+            ^
+testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:224: verify: JML assertion is false
+        //@ check p != 0;
+            ^
+testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:229: verify: JML assertion is false
+        //@ check h == null;
+            ^
+testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:235: verify: JML assertion is false
+        //@ check h == null;
+            ^
+testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:240: verify: JML assertion is false
+        //@ check h == null;
+            ^
+testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:245: verify: JML assertion is false
+        //@ check h == null;
+            ^
+testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:251: verify: JML assertion is false
+        //@ check !b;
             ^
 DONE
 

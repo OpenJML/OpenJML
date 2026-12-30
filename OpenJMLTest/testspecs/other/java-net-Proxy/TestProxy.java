@@ -21,6 +21,9 @@ public class TestProxy {
         wrong_equality_3();
         wrong_equality_4();
         wrong_equality_5();
+        types("DIRECT");
+        wrong_types_1("DIRECT");
+        wrong_types_2("DIRECT");
         System.out.println("DONE");
     }
 
@@ -153,5 +156,23 @@ public class TestProxy {
         boolean e = p.equals("x");
         int h = p.hashCode(), k = q.hashCode();
         //@ check h != k;
+    }
+
+    public static void types(String s) {
+        Proxy.Type[] a = Proxy.Type.values();
+        //@ check a.length == 3;
+        Proxy.Type t = Proxy.Type.valueOf(s);
+        //@ check t != null;
+    }
+
+    public static void wrong_types_1(String s) {
+        Proxy.Type[] a = Proxy.Type.values();
+        //@ check a.length != 3;
+    }
+
+    public static void wrong_types_2(String s) {
+        Proxy.Type[] a = Proxy.Type.values();
+        Proxy.Type t = Proxy.Type.valueOf(s);
+        //@ check t == null;
     }
 }

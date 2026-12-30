@@ -4,7 +4,7 @@ import java.io.IOException;
 public class TestInetAddress {
 
     @org.jmlspecs.annotation.SkipEsc
-    public static void main(String... args) throws IOException {
+    public static void main(String... args) throws java.io.IOException {
         bytes((byte) 200);
         wrong_bytes_1((byte) 200);
         wrong_bytes_2((byte) 200);
@@ -32,7 +32,16 @@ public class TestInetAddress {
         badTimeout(InetAddress.getLoopbackAddress());
         wrong_badTimeout_1(InetAddress.getLoopbackAddress());
         wrong_badTimeout_2(InetAddress.getLoopbackAddress());
+        canonical(InetAddress.getLoopbackAddress());
+        wrong_canonical(InetAddress.getLoopbackAddress());
         System.out.println("DONE");
+    }
+
+    // Not called: these need arguments that RAC cannot be given here
+    @org.jmlspecs.annotation.SkipEsc
+    public static void escOnly() throws java.io.IOException {
+        local();
+        wrong_local();
     }
 
     public static void bytes(byte x) throws IOException {
@@ -230,5 +239,25 @@ public class TestInetAddress {
         thrown = false;
         try { a.isReachable(null, -1, 1); } catch (IllegalArgumentException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void canonical(InetAddress a) throws java.io.IOException {
+        String s = a.getCanonicalHostName();
+        //@ check s != null;
+    }
+
+    public static void local() throws java.io.IOException {
+        InetAddress a = InetAddress.getLocalHost();
+        //@ check a != null;
+    }
+
+    public static void wrong_canonical(InetAddress a) throws java.io.IOException {
+        String s = a.getCanonicalHostName();
+        //@ check s == null;
+    }
+
+    public static void wrong_local() throws java.io.IOException {
+        InetAddress a = InetAddress.getLocalHost();
+        //@ check a == null;
     }
 }

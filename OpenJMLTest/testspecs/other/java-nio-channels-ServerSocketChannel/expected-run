@@ -1,12 +1,21 @@
 OUT:
-testspecs/other/java-nio-channels-ServerSocketChannel/TestServerSocketChannel.java:39: verify: JML assertion is false
+testspecs/other/java-nio-channels-ServerSocketChannel/TestServerSocketChannel.java:51: verify: JML assertion is false
         //@ check !(o & b);
             ^
-testspecs/other/java-nio-channels-ServerSocketChannel/TestServerSocketChannel.java:46: verify: JML assertion is false
+testspecs/other/java-nio-channels-ServerSocketChannel/TestServerSocketChannel.java:58: verify: JML assertion is false
         //@ check v != SelectionKey.OP_ACCEPT;
             ^
-testspecs/other/java-nio-channels-ServerSocketChannel/TestServerSocketChannel.java:55: verify: JML assertion is false
+testspecs/other/java-nio-channels-ServerSocketChannel/TestServerSocketChannel.java:67: verify: JML assertion is false
         //@ check o;
+            ^
+testspecs/other/java-nio-channels-ServerSocketChannel/TestServerSocketChannel.java:85: verify: JML assertion is false
+        //@ check d != c;
+            ^
+testspecs/other/java-nio-channels-ServerSocketChannel/TestServerSocketChannel.java:92: verify: JML assertion is false
+        //@ check d != c;
+            ^
+testspecs/other/java-nio-channels-ServerSocketChannel/TestServerSocketChannel.java:101: verify: JML assertion is false
+        //@ check s != c.socket();
             ^
 DONE
 

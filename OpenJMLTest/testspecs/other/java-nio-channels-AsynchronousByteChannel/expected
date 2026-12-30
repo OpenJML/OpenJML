@@ -1,0 +1,46 @@
+Proving methods in TestAsynchronousByteChannel
+Proving methods in TestAsynchronousByteChannel.Handler
+Starting proof of TestAsynchronousByteChannel.Handler.Handler() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousByteChannel.Handler.Handler() with prover !!!! - no warnings
+Starting proof of TestAsynchronousByteChannel.Handler.completed(@Nullable Integer,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousByteChannel.Handler.completed(@Nullable Integer,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestAsynchronousByteChannel.Handler.failed(Throwable,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousByteChannel.Handler.failed(Throwable,@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestAsynchronousByteChannel.Handler
+Starting proof of TestAsynchronousByteChannel.futures(java.nio.channels.AsynchronousByteChannel,java.nio.ByteBuffer,java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousByteChannel.futures(java.nio.channels.AsynchronousByteChannel,java.nio.ByteBuffer,java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of TestAsynchronousByteChannel.badRead(java.nio.channels.AsynchronousByteChannel,java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousByteChannel.badRead(java.nio.channels.AsynchronousByteChannel,java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of TestAsynchronousByteChannel.readHandler(java.nio.channels.AsynchronousByteChannel,java.nio.ByteBuffer,TestAsynchronousByteChannel.Handler) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousByteChannel.readHandler(java.nio.channels.AsynchronousByteChannel,java.nio.ByteBuffer,TestAsynchronousByteChannel.Handler) with prover !!!! - no warnings
+Starting proof of TestAsynchronousByteChannel.writeHandler(java.nio.channels.AsynchronousByteChannel,java.nio.ByteBuffer,TestAsynchronousByteChannel.Handler) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousByteChannel.writeHandler(java.nio.channels.AsynchronousByteChannel,java.nio.ByteBuffer,TestAsynchronousByteChannel.Handler) with prover !!!! - no warnings
+Starting proof of TestAsynchronousByteChannel.wrong_futures(java.nio.channels.AsynchronousByteChannel,java.nio.ByteBuffer,java.nio.ByteBuffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousByteChannel/TestAsynchronousByteChannel.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_futures
+        //@ check !(w != null & r != null);
+            ^
+Completed proof of TestAsynchronousByteChannel.wrong_futures(java.nio.channels.AsynchronousByteChannel,java.nio.ByteBuffer,java.nio.ByteBuffer) with prover !!!! - with warnings
+Starting proof of TestAsynchronousByteChannel.wrong_badRead(java.nio.channels.AsynchronousByteChannel,java.nio.ByteBuffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousByteChannel/TestAsynchronousByteChannel.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_badRead
+        //@ check !thrown;
+            ^
+Completed proof of TestAsynchronousByteChannel.wrong_badRead(java.nio.channels.AsynchronousByteChannel,java.nio.ByteBuffer) with prover !!!! - with warnings
+Starting proof of TestAsynchronousByteChannel.wrong_readHandler(java.nio.channels.AsynchronousByteChannel,java.nio.ByteBuffer,TestAsynchronousByteChannel.Handler) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousByteChannel/TestAsynchronousByteChannel.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_readHandler
+        //@ check h == null;
+            ^
+Completed proof of TestAsynchronousByteChannel.wrong_readHandler(java.nio.channels.AsynchronousByteChannel,java.nio.ByteBuffer,TestAsynchronousByteChannel.Handler) with prover !!!! - with warnings
+Starting proof of TestAsynchronousByteChannel.wrong_writeHandler(java.nio.channels.AsynchronousByteChannel,java.nio.ByteBuffer,TestAsynchronousByteChannel.Handler) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousByteChannel/TestAsynchronousByteChannel.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_writeHandler
+        //@ check h == null;
+            ^
+Completed proof of TestAsynchronousByteChannel.wrong_writeHandler(java.nio.channels.AsynchronousByteChannel,java.nio.ByteBuffer,TestAsynchronousByteChannel.Handler) with prover !!!! - with warnings
+Completed proving methods in TestAsynchronousByteChannel
+4 verification failures

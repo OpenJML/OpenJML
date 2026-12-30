@@ -9,7 +9,14 @@ public class TestWatchEvent {
         wrong_query_2(new Event());
         wrong_query_3(new Event());
         wrong_query_4(new Event());
+        modifier(new MyModifier());
+        wrong_modifier(new MyModifier());
         System.out.println("DONE");
+    }
+
+    static class MyModifier implements WatchEvent.Modifier {
+        public MyModifier() { }
+        public String name() { return "a"; }
     }
 
     static class Event implements WatchEvent<Path> {
@@ -55,5 +62,15 @@ public class TestWatchEvent {
         String s = k.name();
         /*@ nullable */ Path p = e.context();
         //@ check p != e.context();
+    }
+
+    public static void modifier(WatchEvent.Modifier m) {
+        String s = m.name();
+        //@ check s == m.name();
+    }
+
+    public static void wrong_modifier(WatchEvent.Modifier m) {
+        String s = m.name();
+        //@ check s != m.name();
     }
 }

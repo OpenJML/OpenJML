@@ -23,7 +23,25 @@ public class TestMessageFormat {
         wrong_equality_1(new MessageFormat("a {0}"));
         wrong_equality_2(new MessageFormat("a {0}"));
         wrong_equality_3(new MessageFormat("a {0}"));
+        field("x");
+        wrong_field("x");
+        byArgument(new MessageFormat("a {0} b {1}"));
+        wrong_byArgument(new MessageFormat("a {0} b {1}"));
+        parsing(new MessageFormat("a {0} b {1}"), "x");
+        wrong_parsing(new MessageFormat("a {0} b {1}"), "x");
         System.out.println("DONE");
+    }
+
+    static class MyField extends MessageFormat.Field {
+        //@ public normal_behavior
+        //-RAC@   ensures this.name == name;
+        //@ pure
+        public MyField(String name) { super(name); }
+
+        //@ public normal_behavior
+        //-RAC@   ensures \result == name;
+        //@ spec_pure
+        public String theName() { return getName(); }
     }
 
     public static void locale(Locale l) throws ParseException {
@@ -163,5 +181,43 @@ public class TestMessageFormat {
         boolean c = m.equals(null);
         Object k = m.clone();
         //@ check k == m;
+    }
+
+    public static void field(String s) throws ParseException {
+        MyField f = new MyField(s);
+        String n = f.theName();
+        //@ check n == s;
+    }
+
+    public static void byArgument(MessageFormat m) throws ParseException {
+        /*@ nullable */ Format[] a = m.getFormatsByArgumentIndex(), b = m.getFormatsByArgumentIndex();
+        //@ check a != b;
+    }
+
+    public static void parsing(MessageFormat m, String s) throws ParseException {
+        ParsePosition p = new ParsePosition(0);
+        /*@ nullable */ Object o = m.parseObject(s, p);
+        if (o != null) return;
+        int k = p.getIndex();
+        //@ check k == 0;
+    }
+
+    public static void wrong_field(String s) throws ParseException {
+        MyField f = new MyField(s);
+        String n = f.theName();
+        //@ check n != s;
+    }
+
+    public static void wrong_byArgument(MessageFormat m) throws ParseException {
+        /*@ nullable */ Format[] a = m.getFormatsByArgumentIndex(), b = m.getFormatsByArgumentIndex();
+        //@ check a == b;
+    }
+
+    public static void wrong_parsing(MessageFormat m, String s) throws ParseException {
+        ParsePosition p = new ParsePosition(0);
+        /*@ nullable */ Object o = m.parseObject(s, p);
+        if (o != null) return;
+        int k = p.getIndex();
+        //@ check k != 0;
     }
 }

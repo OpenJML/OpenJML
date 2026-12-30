@@ -1,0 +1,149 @@
+Proving methods in TestByteBufferRanges
+Starting proof of TestByteBufferRanges.allocateDirect() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferRanges.allocateDirect() with prover !!!! - no warnings
+Starting proof of TestByteBufferRanges.stateMethods() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferRanges.stateMethods() with prover !!!! - no warnings
+Starting proof of TestByteBufferRanges.sliceRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferRanges.sliceRange() with prover !!!! - no warnings
+Starting proof of TestByteBufferRanges.absoluteRanges() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferRanges.absoluteRanges() with prover !!!! - no warnings
+Starting proof of TestByteBufferRanges.putBufferRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferRanges.putBufferRange() with prover !!!! - no warnings
+Starting proof of TestByteBufferRanges.charView() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferRanges.charView() with prover !!!! - no warnings
+Starting proof of TestByteBufferRanges.shortView() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferRanges.shortView() with prover !!!! - no warnings
+Starting proof of TestByteBufferRanges.floatView() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferRanges.floatView() with prover !!!! - no warnings
+Starting proof of TestByteBufferRanges.longView() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferRanges.longView() with prover !!!! - no warnings
+Starting proof of TestByteBufferRanges.doubleView() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferRanges.doubleView() with prover !!!! - no warnings
+Starting proof of TestByteBufferRanges.mismatch(java.nio.ByteBuffer,java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferRanges.mismatch(java.nio.ByteBuffer,java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of TestByteBufferRanges.alignmentOffset(java.nio.ByteBuffer,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferRanges.alignmentOffset(java.nio.ByteBuffer,int) with prover !!!! - no warnings
+Starting proof of TestByteBufferRanges.wrong_allocateDirect_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_allocateDirect_1
+        //@ check !(b.isDirect() & b.position() == 0 & b.limit() == 8 & b.capacity() == 8 & !b.isReadOnly());
+            ^
+Completed proof of TestByteBufferRanges.wrong_allocateDirect_1() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_allocateDirect_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_allocateDirect_2
+        //@ check x != 5;
+            ^
+Completed proof of TestByteBufferRanges.wrong_allocateDirect_2() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_stateMethods_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_stateMethods_1
+        //@ check !(r == b & b.position() == 3 & b.limit() == 3);
+            ^
+Completed proof of TestByteBufferRanges.wrong_stateMethods_1() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_stateMethods_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:173: verify: The prover cannot establish an assertion (Assert) in method wrong_stateMethods_2
+        //@ check !(r == b & b.position() == 0 & b.limit() == 3);
+            ^
+Completed proof of TestByteBufferRanges.wrong_stateMethods_2() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_stateMethods_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_stateMethods_3
+        //@ check !(r == b & b.position() == 0 & b.limit() == 8);
+            ^
+Completed proof of TestByteBufferRanges.wrong_stateMethods_3() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_stateMethods_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:193: verify: The prover cannot establish an assertion (Assert) in method wrong_stateMethods_4
+        //@ check !(r == b & b.position() == 0 & b.limit() == 4);
+            ^
+Completed proof of TestByteBufferRanges.wrong_stateMethods_4() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_sliceRange_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:200: verify: The prover cannot establish an assertion (Assert) in method wrong_sliceRange_1
+        //@ check !(s.position() == 0 & s.limit() == 3 & s.capacity() == 3);
+            ^
+Completed proof of TestByteBufferRanges.wrong_sliceRange_1() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_sliceRange_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:208: verify: The prover cannot establish an assertion (Assert) in method wrong_sliceRange_2
+        //@ check x != 4;
+            ^
+Completed proof of TestByteBufferRanges.wrong_sliceRange_2() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_sliceRange_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:218: verify: The prover cannot establish an assertion (Assert) in method wrong_sliceRange_3
+        //@ check !thrown;
+            ^
+Completed proof of TestByteBufferRanges.wrong_sliceRange_3() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_absoluteRanges_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:226: verify: The prover cannot establish an assertion (Assert) in method wrong_absoluteRanges_1
+        //@ check !(r == b & b.position() == 0 & d[0] == 0 & d[1] == 3 & d[2] == 4 & d[3] == 0);
+            ^
+Completed proof of TestByteBufferRanges.wrong_absoluteRanges_1() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_absoluteRanges_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:235: verify: The prover cannot establish an assertion (Assert) in method wrong_absoluteRanges_2
+        //@ check !(r == b & b.position() == 0 & a[0] == 8 & a[1] == 9 & a[2] == 3);
+            ^
+Completed proof of TestByteBufferRanges.wrong_absoluteRanges_2() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_putBufferRange_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:243: verify: The prover cannot establish an assertion (Assert) in method wrong_putBufferRange_1
+        //@ check !(r == b & b.position() == 0 & s.position() == 0);
+            ^
+Completed proof of TestByteBufferRanges.wrong_putBufferRange_1() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_putBufferRange_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:251: verify: The prover cannot establish an assertion (Assert) in method wrong_putBufferRange_2
+        //@ check !(a[1] == 2 & a[2] == 8 & a[3] == 9);
+            ^
+Completed proof of TestByteBufferRanges.wrong_putBufferRange_2() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_charView() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:258: verify: The prover cannot establish an assertion (Assert) in method wrong_charView
+        //@ check !(v.position() == 0 & v.limit() == 8 & v.capacity() == 8 & !v.hasArray() & !v.isReadOnly() & b.position() == 1);
+            ^
+Completed proof of TestByteBufferRanges.wrong_charView() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_shortView() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:265: verify: The prover cannot establish an assertion (Assert) in method wrong_shortView
+        //@ check !(v.position() == 0 & v.limit() == 8 & v.capacity() == 8 & b.position() == 1);
+            ^
+Completed proof of TestByteBufferRanges.wrong_shortView() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_floatView() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:272: verify: The prover cannot establish an assertion (Assert) in method wrong_floatView
+        //@ check !(v.position() == 0 & v.limit() == 4 & v.capacity() == 4 & b.position() == 1);
+            ^
+Completed proof of TestByteBufferRanges.wrong_floatView() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_longView() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:279: verify: The prover cannot establish an assertion (Assert) in method wrong_longView
+        //@ check !(v.position() == 0 & v.limit() == 2 & v.capacity() == 2 & b.position() == 1);
+            ^
+Completed proof of TestByteBufferRanges.wrong_longView() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_doubleView() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:286: verify: The prover cannot establish an assertion (Assert) in method wrong_doubleView
+        //@ check !(v.position() == 0 & v.limit() == 2 & v.capacity() == 2 & b.position() == 1);
+            ^
+Completed proof of TestByteBufferRanges.wrong_doubleView() with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_mismatch_1(java.nio.ByteBuffer,java.nio.ByteBuffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:291: verify: The prover cannot establish an assertion (Assert) in method wrong_mismatch_1
+        //@ check !(-1 <= k);
+            ^
+Completed proof of TestByteBufferRanges.wrong_mismatch_1(java.nio.ByteBuffer,java.nio.ByteBuffer) with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_mismatch_2(java.nio.ByteBuffer,java.nio.ByteBuffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:296: verify: The prover cannot establish an assertion (Assert) in method wrong_mismatch_2
+        //@ check !(k <= n | k <= m);
+            ^
+Completed proof of TestByteBufferRanges.wrong_mismatch_2(java.nio.ByteBuffer,java.nio.ByteBuffer) with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_alignmentOffset_1(java.nio.ByteBuffer,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:302: verify: The prover cannot establish an assertion (Assert) in method wrong_alignmentOffset_1
+        //@ check !(0 <= k & k < 4);
+            ^
+Completed proof of TestByteBufferRanges.wrong_alignmentOffset_1(java.nio.ByteBuffer,int) with prover !!!! - with warnings
+Starting proof of TestByteBufferRanges.wrong_alignmentOffset_2(java.nio.ByteBuffer,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-ranges/TestByteBufferRanges.java:310: verify: The prover cannot establish an assertion (Assert) in method wrong_alignmentOffset_2
+        //@ check !thrown;
+            ^
+Completed proof of TestByteBufferRanges.wrong_alignmentOffset_2(java.nio.ByteBuffer,int) with prover !!!! - with warnings
+Completed proving methods in TestByteBufferRanges
+22 verification failures

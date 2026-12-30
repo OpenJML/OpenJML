@@ -10,7 +10,45 @@ public class TestFileLock {
         wrong_overlap_3(lock());
         release(lock());
         wrong_release(lock());
+        subclass(file());
+        wrong_subclass_1(file());
+        wrong_subclass_2(file());
+        wrong_subclass_3(file());
+        subclassAsynchronous(asynchronousFile());
+        wrong_subclassAsynchronous_1(asynchronousFile());
+        wrong_subclassAsynchronous_2(asynchronousFile());
         System.out.println("DONE");
+    }
+
+    static class MyLock extends FileLock {
+        //@ public behavior
+        //@   requires position >= 0 & size >= 0 & size <= Long.MAX_VALUE - position;
+        //@   ensures acquiredBy() == c & position() == position & size() == size & isShared() == shared;
+        //@   signals_only \nothing;
+        public MyLock(FileChannel c, long position, long size, boolean shared) { super(c, position, size, shared); }
+
+        //@ public behavior
+        //@   requires position >= 0 & size >= 0 & size <= Long.MAX_VALUE - position;
+        //@   ensures acquiredBy() == c & position() == position & size() == size & isShared() == shared;
+        //@   signals_only \nothing;
+        public MyLock(AsynchronousFileChannel c, long position, long size, boolean shared) { super(c, position, size, shared); }
+
+        //@ also public normal_behavior
+        //@   ensures !\result;
+        //@ spec_pure
+        public boolean isValid() { return false; }
+
+        public void release() { }
+    }
+
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static FileChannel file() throws java.io.IOException {
+        return FileChannel.open(java.nio.file.Files.createTempFile("jml", "tmp"), java.nio.file.StandardOpenOption.WRITE, java.nio.file.StandardOpenOption.DELETE_ON_CLOSE);
+    }
+
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static AsynchronousFileChannel asynchronousFile() throws java.io.IOException {
+        return AsynchronousFileChannel.open(java.nio.file.Files.createTempFile("jml", "tmp"), java.nio.file.StandardOpenOption.WRITE, java.nio.file.StandardOpenOption.DELETE_ON_CLOSE);
     }
 
     @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
@@ -62,5 +100,58 @@ public class TestFileLock {
         l.release();
         boolean v = l.isValid();
         //@ check v;
+    }
+
+    public static void subclass(FileChannel c) throws java.io.IOException {
+        FileLock k = new MyLock(c, 3, 4, true);
+        /*@ nullable */ FileChannel d = k.channel();
+        //@ check d == c;
+        long p = k.position();
+        //@ check p == 3;
+        String s = k.toString();
+        //@ check s != null;
+        k.close();
+    }
+
+    public static void subclassAsynchronous(AsynchronousFileChannel c) throws java.io.IOException {
+        FileLock k = new MyLock(c, 3, 4, false);
+        Channel d = k.acquiredBy();
+        //@ check d == c;
+        long n = k.size();
+        //@ check n == 4;
+    }
+
+    public static void wrong_subclass_1(FileChannel c) throws java.io.IOException {
+        FileLock k = new MyLock(c, 3, 4, true);
+        /*@ nullable */ FileChannel d = k.channel();
+        //@ check d != c;
+    }
+
+    public static void wrong_subclass_2(FileChannel c) throws java.io.IOException {
+        FileLock k = new MyLock(c, 3, 4, true);
+        /*@ nullable */ FileChannel d = k.channel();
+        long p = k.position();
+        //@ check p != 3;
+    }
+
+    public static void wrong_subclass_3(FileChannel c) throws java.io.IOException {
+        FileLock k = new MyLock(c, 3, 4, true);
+        /*@ nullable */ FileChannel d = k.channel();
+        long p = k.position();
+        String s = k.toString();
+        //@ check s == null;
+    }
+
+    public static void wrong_subclassAsynchronous_1(AsynchronousFileChannel c) throws java.io.IOException {
+        FileLock k = new MyLock(c, 3, 4, false);
+        Channel d = k.acquiredBy();
+        //@ check d != c;
+    }
+
+    public static void wrong_subclassAsynchronous_2(AsynchronousFileChannel c) throws java.io.IOException {
+        FileLock k = new MyLock(c, 3, 4, false);
+        Channel d = k.acquiredBy();
+        long n = k.size();
+        //@ check n != 4;
     }
 }

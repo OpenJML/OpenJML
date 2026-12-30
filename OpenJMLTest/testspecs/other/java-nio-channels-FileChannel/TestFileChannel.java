@@ -22,7 +22,38 @@ public class TestFileChannel {
         wrong_lock_1(channel());
         wrong_lock_2(channel());
         wrong_lock_3(channel());
+        transfer(channel(), new ByteBuffer[]{ ByteBuffer.allocate(2), ByteBuffer.allocate(2) });
+        wrong_transfer_1(channel(), new ByteBuffer[]{ ByteBuffer.allocate(2), ByteBuffer.allocate(2) });
+        wrong_transfer_2(channel(), new ByteBuffer[]{ ByteBuffer.allocate(2), ByteBuffer.allocate(2) });
+        transferPart(channel(), new ByteBuffer[]{ ByteBuffer.allocate(2), ByteBuffer.allocate(2) });
+        wrong_transferPart_1(channel(), new ByteBuffer[]{ ByteBuffer.allocate(2), ByteBuffer.allocate(2) });
+        wrong_transferPart_2(channel(), new ByteBuffer[]{ ByteBuffer.allocate(2), ByteBuffer.allocate(2) });
+        badTransfer(channel(), new ByteBuffer[]{ ByteBuffer.allocate(2) });
+        wrong_badTransfer(channel(), new ByteBuffer[]{ ByteBuffer.allocate(2) });
+        copy(channel(), channel());
+        wrong_copy_1(channel(), channel());
+        wrong_copy_2(channel(), channel());
+        truncate(channel());
+        wrong_truncate(channel());
+        lockAll(channel());
+        wrong_lockAll_1(channel());
+        wrong_lockAll_2(channel());
+        tryLockPart(channel());
+        wrong_tryLockPart_1(channel());
+        wrong_tryLockPart_2(channel());
+        openWith(java.util.Set.of(StandardOpenOption.READ, StandardOpenOption.DELETE_ON_CLOSE));
+        wrong_openWith(java.util.Set.of(StandardOpenOption.READ, StandardOpenOption.DELETE_ON_CLOSE));
+        mode(FileChannel.MapMode.PRIVATE);
+        wrong_mode(FileChannel.MapMode.PRIVATE);
         System.out.println("DONE");
+    }
+
+    // Calls the protected constructor
+    abstract static class MyFileChannel extends FileChannel {
+        public MyFileChannel() {
+            super();
+            //@ check this != null;
+        }
     }
 
     @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
@@ -135,5 +166,147 @@ public class TestFileChannel {
         l.release();
         /*@ nullable */ FileLock k = c.tryLock();
         //@ check !(k != null ==> k.isValid() & k.position() == 0);
+    }
+
+    public static void transfer(FileChannel c, ByteBuffer[] b) throws java.io.IOException {
+        long n = c.write(b);
+        //@ check n >= 0;
+        n = c.read(b);
+        //@ check n >= -1;
+        c.force(true);
+    }
+
+    public static void transferPart(FileChannel c, ByteBuffer[] b) throws java.io.IOException {
+        long n = c.write(b, 0, b.length);
+        //@ check n >= 0;
+        n = c.read(b, 0, b.length);
+        //@ check n >= -1;
+    }
+
+    public static void badTransfer(FileChannel c, ByteBuffer[] b) throws java.io.IOException {
+        boolean thrown = false;
+        try { c.read(b, 1, b.length); } catch (IndexOutOfBoundsException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void copy(FileChannel c, FileChannel d) throws java.io.IOException {
+        long n = c.transferTo(0, 5, d);
+        //@ check 0 <= n & n <= 5;
+        n = c.transferFrom(d, 0, 6);
+        //@ check 0 <= n & n <= 6;
+    }
+
+    public static void truncate(FileChannel c) throws java.io.IOException {
+        FileChannel d = c.truncate(3);
+        //@ check d == c;
+    }
+
+    public static void lockAll(FileChannel c) throws java.io.IOException {
+        FileLock k = c.lock();
+        long p = k.position();
+        //@ check p == 0;
+        //-RAC@ check k.size() == Long.MAX_VALUE;
+    }
+
+    public static void tryLockPart(FileChannel c) throws java.io.IOException {
+        /*@ nullable */ FileLock k = c.tryLock(1, 2, false);
+        if (k == null) return;
+        long p = k.position(), n = k.size();
+        //@ check p == 1;
+        //@ check n == 2;
+    }
+
+    public static void openWith(java.util.Set<java.nio.file.OpenOption> o) throws java.io.IOException {
+        FileChannel c = FileChannel.open(java.nio.file.Files.createTempFile("jml", "tmp"), o);
+        boolean b = c.isOpen();
+        //@ check b;
+        c.close();
+    }
+
+    public static void mode(FileChannel.MapMode m) throws java.io.IOException {
+        String s = m.toString();
+        //@ check s != null;
+    }
+
+    public static void wrong_transfer_1(FileChannel c, ByteBuffer[] b) throws java.io.IOException {
+        long n = c.write(b);
+        //@ check !(n >= 0);
+    }
+
+    public static void wrong_transfer_2(FileChannel c, ByteBuffer[] b) throws java.io.IOException {
+        long n = c.write(b);
+        n = c.read(b);
+        //@ check !(n >= -1);
+    }
+
+    public static void wrong_transferPart_1(FileChannel c, ByteBuffer[] b) throws java.io.IOException {
+        long n = c.write(b, 0, b.length);
+        //@ check !(n >= 0);
+    }
+
+    public static void wrong_transferPart_2(FileChannel c, ByteBuffer[] b) throws java.io.IOException {
+        long n = c.write(b, 0, b.length);
+        n = c.read(b, 0, b.length);
+        //@ check !(n >= -1);
+    }
+
+    public static void wrong_badTransfer(FileChannel c, ByteBuffer[] b) throws java.io.IOException {
+        boolean thrown = false;
+        try { c.read(b, 1, b.length); } catch (IndexOutOfBoundsException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void wrong_copy_1(FileChannel c, FileChannel d) throws java.io.IOException {
+        long n = c.transferTo(0, 5, d);
+        //@ check !(0 <= n & n <= 5);
+    }
+
+    public static void wrong_copy_2(FileChannel c, FileChannel d) throws java.io.IOException {
+        long n = c.transferTo(0, 5, d);
+        n = c.transferFrom(d, 0, 6);
+        //@ check !(0 <= n & n <= 6);
+    }
+
+    public static void wrong_truncate(FileChannel c) throws java.io.IOException {
+        FileChannel d = c.truncate(3);
+        //@ check d != c;
+    }
+
+    public static void wrong_lockAll_1(FileChannel c) throws java.io.IOException {
+        FileLock k = c.lock();
+        long p = k.position();
+        //@ check p != 0;
+    }
+
+    public static void wrong_lockAll_2(FileChannel c) throws java.io.IOException {
+        FileLock k = c.lock();
+        long p = k.position();
+        //-RAC@ check k.size() != Long.MAX_VALUE;
+    }
+
+    public static void wrong_tryLockPart_1(FileChannel c) throws java.io.IOException {
+        /*@ nullable */ FileLock k = c.tryLock(1, 2, false);
+        if (k == null) return;
+        long p = k.position(), n = k.size();
+        //@ check p != 1;
+    }
+
+    public static void wrong_tryLockPart_2(FileChannel c) throws java.io.IOException {
+        /*@ nullable */ FileLock k = c.tryLock(1, 2, false);
+        if (k == null) return;
+        long p = k.position(), n = k.size();
+        //@ check n != 2;
+    }
+
+    public static void wrong_openWith(java.util.Set<java.nio.file.OpenOption> o) throws java.io.IOException {
+        FileChannel c = FileChannel.open(java.nio.file.Files.createTempFile("jml", "tmp"), o);
+        boolean b = c.isOpen();
+        //@ check !b;
+        c.close();
+    }
+
+    public static void wrong_mode(FileChannel.MapMode m) throws java.io.IOException {
+        String s = m.toString();
+        //@ check s == null;
     }
 }

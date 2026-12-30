@@ -1,4 +1,9 @@
 Proving methods in TestFileChannel
+Proving methods in TestFileChannel.MyFileChannel
+Starting proof of TestFileChannel.MyFileChannel.MyFileChannel() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileChannel.MyFileChannel.MyFileChannel() with prover !!!! - no warnings
+Completed proving methods in TestFileChannel.MyFileChannel
 Starting proof of TestFileChannel.seek(java.nio.channels.FileChannel) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestFileChannel.seek(java.nio.channels.FileChannel) with prover !!!! - no warnings
@@ -15,59 +20,157 @@ Starting proof of TestFileChannel.lock(java.nio.channels.FileChannel) with prove
 Feasibility check - at implicit return : OK
 Completed proof of TestFileChannel.lock(java.nio.channels.FileChannel) with prover !!!! - no warnings
 Starting proof of TestFileChannel.wrong_seek_1(java.nio.channels.FileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_seek_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_seek_1
         //@ check !(d == c & p == 5);
             ^
 Completed proof of TestFileChannel.wrong_seek_1(java.nio.channels.FileChannel) with prover !!!! - with warnings
 Starting proof of TestFileChannel.wrong_seek_2(java.nio.channels.FileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_seek_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_seek_2
         //@ check p != 5;
             ^
 Completed proof of TestFileChannel.wrong_seek_2(java.nio.channels.FileChannel) with prover !!!! - with warnings
 Starting proof of TestFileChannel.wrong_absolute_1(java.nio.channels.FileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_absolute_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:121: verify: The prover cannot establish an assertion (Assert) in method wrong_absolute_1
         //@ check !(n == -1 ==> b.position() == 0);
             ^
 Completed proof of TestFileChannel.wrong_absolute_1(java.nio.channels.FileChannel) with prover !!!! - with warnings
 Starting proof of TestFileChannel.wrong_absolute_2(java.nio.channels.FileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_absolute_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_absolute_2
         //@ check !(n >= 0 ==> b.position() == n);
             ^
 Completed proof of TestFileChannel.wrong_absolute_2(java.nio.channels.FileChannel) with prover !!!! - with warnings
 Starting proof of TestFileChannel.wrong_badPosition(java.nio.channels.FileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_badPosition
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:133: verify: The prover cannot establish an assertion (Assert) in method wrong_badPosition
         //@ check !thrown;
             ^
 Completed proof of TestFileChannel.wrong_badPosition(java.nio.channels.FileChannel) with prover !!!! - with warnings
 Starting proof of TestFileChannel.wrong_map_1(java.nio.channels.FileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_map_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:138: verify: The prover cannot establish an assertion (Assert) in method wrong_map_1
         //@ check !(m.capacity() == 10 & m.position() == 0);
             ^
 Completed proof of TestFileChannel.wrong_map_1(java.nio.channels.FileChannel) with prover !!!! - with warnings
 Starting proof of TestFileChannel.wrong_map_2(java.nio.channels.FileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_map_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:143: verify: The prover cannot establish an assertion (Assert) in method wrong_map_2
         //@ check m.isReadOnly();
             ^
 Completed proof of TestFileChannel.wrong_map_2(java.nio.channels.FileChannel) with prover !!!! - with warnings
 Starting proof of TestFileChannel.wrong_map_3(java.nio.channels.FileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_map_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:150: verify: The prover cannot establish an assertion (Assert) in method wrong_map_3
         //@ check !(f == m & m.position() == 1);
             ^
 Completed proof of TestFileChannel.wrong_map_3(java.nio.channels.FileChannel) with prover !!!! - with warnings
 Starting proof of TestFileChannel.wrong_lock_1(java.nio.channels.FileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_lock_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_lock_1
         //@ check !(l.isValid() & l.position() == 3 & l.size() == 4);
             ^
 Completed proof of TestFileChannel.wrong_lock_1(java.nio.channels.FileChannel) with prover !!!! - with warnings
 Starting proof of TestFileChannel.wrong_lock_2(java.nio.channels.FileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_lock_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:161: verify: The prover cannot establish an assertion (Assert) in method wrong_lock_2
         //@ check l.isValid();
             ^
 Completed proof of TestFileChannel.wrong_lock_2(java.nio.channels.FileChannel) with prover !!!! - with warnings
 Starting proof of TestFileChannel.wrong_lock_3(java.nio.channels.FileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_lock_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_lock_3
         //@ check !(k != null ==> k.isValid() & k.position() == 0);
             ^
 Completed proof of TestFileChannel.wrong_lock_3(java.nio.channels.FileChannel) with prover !!!! - with warnings
+Starting proof of TestFileChannel.transfer(java.nio.channels.FileChannel,java.nio.ByteBuffer[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileChannel.transfer(java.nio.channels.FileChannel,java.nio.ByteBuffer[]) with prover !!!! - no warnings
+Starting proof of TestFileChannel.transferPart(java.nio.channels.FileChannel,java.nio.ByteBuffer[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileChannel.transferPart(java.nio.channels.FileChannel,java.nio.ByteBuffer[]) with prover !!!! - no warnings
+Starting proof of TestFileChannel.badTransfer(java.nio.channels.FileChannel,java.nio.ByteBuffer[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileChannel.badTransfer(java.nio.channels.FileChannel,java.nio.ByteBuffer[]) with prover !!!! - no warnings
+Starting proof of TestFileChannel.copy(java.nio.channels.FileChannel,java.nio.channels.FileChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileChannel.copy(java.nio.channels.FileChannel,java.nio.channels.FileChannel) with prover !!!! - no warnings
+Starting proof of TestFileChannel.truncate(java.nio.channels.FileChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileChannel.truncate(java.nio.channels.FileChannel) with prover !!!! - no warnings
+Starting proof of TestFileChannel.lockAll(java.nio.channels.FileChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileChannel.lockAll(java.nio.channels.FileChannel) with prover !!!! - no warnings
+Starting proof of TestFileChannel.tryLockPart(java.nio.channels.FileChannel) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestFileChannel.tryLockPart(java.nio.channels.FileChannel) with prover !!!! - no warnings
+Starting proof of TestFileChannel.openWith(java.util.Set<java.nio.file.OpenOption>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileChannel.openWith(java.util.Set<java.nio.file.OpenOption>) with prover !!!! - no warnings
+Starting proof of TestFileChannel.mode(java.nio.channels.FileChannel.MapMode) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileChannel.mode(java.nio.channels.FileChannel.MapMode) with prover !!!! - no warnings
+Starting proof of TestFileChannel.wrong_transfer_1(java.nio.channels.FileChannel,java.nio.ByteBuffer[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:233: verify: The prover cannot establish an assertion (Assert) in method wrong_transfer_1
+        //@ check !(n >= 0);
+            ^
+Completed proof of TestFileChannel.wrong_transfer_1(java.nio.channels.FileChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
+Starting proof of TestFileChannel.wrong_transfer_2(java.nio.channels.FileChannel,java.nio.ByteBuffer[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:239: verify: The prover cannot establish an assertion (Assert) in method wrong_transfer_2
+        //@ check !(n >= -1);
+            ^
+Completed proof of TestFileChannel.wrong_transfer_2(java.nio.channels.FileChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
+Starting proof of TestFileChannel.wrong_transferPart_1(java.nio.channels.FileChannel,java.nio.ByteBuffer[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:244: verify: The prover cannot establish an assertion (Assert) in method wrong_transferPart_1
+        //@ check !(n >= 0);
+            ^
+Completed proof of TestFileChannel.wrong_transferPart_1(java.nio.channels.FileChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
+Starting proof of TestFileChannel.wrong_transferPart_2(java.nio.channels.FileChannel,java.nio.ByteBuffer[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:250: verify: The prover cannot establish an assertion (Assert) in method wrong_transferPart_2
+        //@ check !(n >= -1);
+            ^
+Completed proof of TestFileChannel.wrong_transferPart_2(java.nio.channels.FileChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
+Starting proof of TestFileChannel.wrong_badTransfer(java.nio.channels.FileChannel,java.nio.ByteBuffer[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:256: verify: The prover cannot establish an assertion (Assert) in method wrong_badTransfer
+        //@ check !thrown;
+            ^
+Completed proof of TestFileChannel.wrong_badTransfer(java.nio.channels.FileChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
+Starting proof of TestFileChannel.wrong_copy_1(java.nio.channels.FileChannel,java.nio.channels.FileChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:261: verify: The prover cannot establish an assertion (Assert) in method wrong_copy_1
+        //@ check !(0 <= n & n <= 5);
+            ^
+Completed proof of TestFileChannel.wrong_copy_1(java.nio.channels.FileChannel,java.nio.channels.FileChannel) with prover !!!! - with warnings
+Starting proof of TestFileChannel.wrong_copy_2(java.nio.channels.FileChannel,java.nio.channels.FileChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:267: verify: The prover cannot establish an assertion (Assert) in method wrong_copy_2
+        //@ check !(0 <= n & n <= 6);
+            ^
+Completed proof of TestFileChannel.wrong_copy_2(java.nio.channels.FileChannel,java.nio.channels.FileChannel) with prover !!!! - with warnings
+Starting proof of TestFileChannel.wrong_truncate(java.nio.channels.FileChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:272: verify: The prover cannot establish an assertion (Assert) in method wrong_truncate
+        //@ check d != c;
+            ^
+Completed proof of TestFileChannel.wrong_truncate(java.nio.channels.FileChannel) with prover !!!! - with warnings
+Starting proof of TestFileChannel.wrong_lockAll_1(java.nio.channels.FileChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:278: verify: The prover cannot establish an assertion (Assert) in method wrong_lockAll_1
+        //@ check p != 0;
+            ^
+Completed proof of TestFileChannel.wrong_lockAll_1(java.nio.channels.FileChannel) with prover !!!! - with warnings
+Starting proof of TestFileChannel.wrong_lockAll_2(java.nio.channels.FileChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:284: verify: The prover cannot establish an assertion (Assert) in method wrong_lockAll_2
+        //-RAC@ check k.size() != Long.MAX_VALUE;
+                ^
+Completed proof of TestFileChannel.wrong_lockAll_2(java.nio.channels.FileChannel) with prover !!!! - with warnings
+Starting proof of TestFileChannel.wrong_tryLockPart_1(java.nio.channels.FileChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:291: verify: The prover cannot establish an assertion (Assert) in method wrong_tryLockPart_1
+        //@ check p != 1;
+            ^
+Completed proof of TestFileChannel.wrong_tryLockPart_1(java.nio.channels.FileChannel) with prover !!!! - with warnings
+Starting proof of TestFileChannel.wrong_tryLockPart_2(java.nio.channels.FileChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:298: verify: The prover cannot establish an assertion (Assert) in method wrong_tryLockPart_2
+        //@ check n != 2;
+            ^
+Completed proof of TestFileChannel.wrong_tryLockPart_2(java.nio.channels.FileChannel) with prover !!!! - with warnings
+Starting proof of TestFileChannel.wrong_openWith(java.util.Set<java.nio.file.OpenOption>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:304: verify: The prover cannot establish an assertion (Assert) in method wrong_openWith
+        //@ check !b;
+            ^
+Completed proof of TestFileChannel.wrong_openWith(java.util.Set<java.nio.file.OpenOption>) with prover !!!! - with warnings
+Starting proof of TestFileChannel.wrong_mode(java.nio.channels.FileChannel.MapMode) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-FileChannel/TestFileChannel.java:310: verify: The prover cannot establish an assertion (Assert) in method wrong_mode
+        //@ check s == null;
+            ^
+Completed proof of TestFileChannel.wrong_mode(java.nio.channels.FileChannel.MapMode) with prover !!!! - with warnings
 Completed proving methods in TestFileChannel
-11 verification failures
+25 verification failures

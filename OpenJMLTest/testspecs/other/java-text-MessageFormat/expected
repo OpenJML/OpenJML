@@ -1,4 +1,12 @@
 Proving methods in TestMessageFormat
+Proving methods in TestMessageFormat.MyField
+Starting proof of TestMessageFormat.MyField.MyField(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMessageFormat.MyField.MyField(String) with prover !!!! - no warnings
+Starting proof of TestMessageFormat.MyField.theName() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestMessageFormat.MyField.theName() with prover !!!! - no warnings
+Completed proving methods in TestMessageFormat.MyField
 Starting proof of TestMessageFormat.locale(java.util.Locale) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestMessageFormat.locale(java.util.Locale) with prover !!!! - no warnings
@@ -15,69 +23,94 @@ Starting proof of TestMessageFormat.equality(java.text.MessageFormat) with prove
 Feasibility check - at implicit return : OK
 Completed proof of TestMessageFormat.equality(java.text.MessageFormat) with prover !!!! - no warnings
 Starting proof of TestMessageFormat.wrong_locale_1(java.util.Locale) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_locale_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_locale_1
         //@ check m.getLocale() != l;
             ^
 Completed proof of TestMessageFormat.wrong_locale_1(java.util.Locale) with prover !!!! - with warnings
 Starting proof of TestMessageFormat.wrong_locale_2(java.util.Locale) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_locale_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_locale_2
         //@ check m.getLocale() != null;
             ^
 Completed proof of TestMessageFormat.wrong_locale_2(java.util.Locale) with prover !!!! - with warnings
 Starting proof of TestMessageFormat.wrong_format_1(Object) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_format_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_format_1
         //@ check s == null;
             ^
 Completed proof of TestMessageFormat.wrong_format_1(Object) with prover !!!! - with warnings
 Starting proof of TestMessageFormat.wrong_format_2(Object) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_format_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_format_2
         //@ check c != b;
             ^
 Completed proof of TestMessageFormat.wrong_format_2(Object) with prover !!!! - with warnings
 Starting proof of TestMessageFormat.wrong_formats_1(java.text.MessageFormat,java.util.Locale) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_formats_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:121: verify: The prover cannot establish an assertion (Assert) in method wrong_formats_1
         //@ check f == null;
             ^
 Completed proof of TestMessageFormat.wrong_formats_1(java.text.MessageFormat,java.util.Locale) with prover !!!! - with warnings
 Starting proof of TestMessageFormat.wrong_formats_2(java.text.MessageFormat,java.util.Locale) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:113: verify: The prover cannot establish an assertion (Assert) in method wrong_formats_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_formats_2
         //@ check m.getLocale() != l;
             ^
 Completed proof of TestMessageFormat.wrong_formats_2(java.text.MessageFormat,java.util.Locale) with prover !!!! - with warnings
 Starting proof of TestMessageFormat.wrong_formats_3(java.text.MessageFormat,java.util.Locale) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_formats_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:142: verify: The prover cannot establish an assertion (Assert) in method wrong_formats_3
         //@ check m.getLocale() != l;
             ^
 Completed proof of TestMessageFormat.wrong_formats_3(java.text.MessageFormat,java.util.Locale) with prover !!!! - with warnings
 Starting proof of TestMessageFormat.wrong_formats_4(java.text.MessageFormat,java.util.Locale) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:136: verify: The prover cannot establish an assertion (Assert) in method wrong_formats_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_formats_4
         //@ check p == null;
             ^
 Completed proof of TestMessageFormat.wrong_formats_4(java.text.MessageFormat,java.util.Locale) with prover !!!! - with warnings
 Starting proof of TestMessageFormat.wrong_parse_1(java.text.MessageFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_parse_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_parse_1
         //@ check a == null;
             ^
 Completed proof of TestMessageFormat.wrong_parse_1(java.text.MessageFormat) with prover !!!! - with warnings
 Starting proof of TestMessageFormat.wrong_parse_2(java.text.MessageFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_parse_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_parse_2
         //@ check b.length != 0;
             ^
 Completed proof of TestMessageFormat.wrong_parse_2(java.text.MessageFormat) with prover !!!! - with warnings
 Starting proof of TestMessageFormat.wrong_equality_1(java.text.MessageFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:170: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
         //@ check !b;
             ^
 Completed proof of TestMessageFormat.wrong_equality_1(java.text.MessageFormat) with prover !!!! - with warnings
 Starting proof of TestMessageFormat.wrong_equality_2(java.text.MessageFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
         //@ check c;
             ^
 Completed proof of TestMessageFormat.wrong_equality_2(java.text.MessageFormat) with prover !!!! - with warnings
 Starting proof of TestMessageFormat.wrong_equality_3(java.text.MessageFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:183: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
         //@ check k == m;
             ^
 Completed proof of TestMessageFormat.wrong_equality_3(java.text.MessageFormat) with prover !!!! - with warnings
+Starting proof of TestMessageFormat.field(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMessageFormat.field(String) with prover !!!! - no warnings
+Starting proof of TestMessageFormat.byArgument(java.text.MessageFormat) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMessageFormat.byArgument(java.text.MessageFormat) with prover !!!! - no warnings
+Starting proof of TestMessageFormat.parsing(java.text.MessageFormat,String) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestMessageFormat.parsing(java.text.MessageFormat,String) with prover !!!! - no warnings
+Starting proof of TestMessageFormat.wrong_field(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:208: verify: The prover cannot establish an assertion (Assert) in method wrong_field
+        //@ check n != s;
+            ^
+Completed proof of TestMessageFormat.wrong_field(String) with prover !!!! - with warnings
+Starting proof of TestMessageFormat.wrong_byArgument(java.text.MessageFormat) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:213: verify: The prover cannot establish an assertion (Assert) in method wrong_byArgument
+        //@ check a == b;
+            ^
+Completed proof of TestMessageFormat.wrong_byArgument(java.text.MessageFormat) with prover !!!! - with warnings
+Starting proof of TestMessageFormat.wrong_parsing(java.text.MessageFormat,String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-MessageFormat/TestMessageFormat.java:221: verify: The prover cannot establish an assertion (Assert) in method wrong_parsing
+        //@ check k != 0;
+            ^
+Completed proof of TestMessageFormat.wrong_parsing(java.text.MessageFormat,String) with prover !!!! - with warnings
 Completed proving methods in TestMessageFormat
-13 verification failures
+16 verification failures

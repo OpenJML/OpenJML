@@ -3,7 +3,7 @@ import java.net.*;
 public class TestInet6Address {
 
     @org.jmlspecs.annotation.SkipEsc
-    public static void main(String... args) throws UnknownHostException {
+    public static void main(String... args) throws java.io.IOException {
         scope();
         wrong_scope();
         badLength();
@@ -15,6 +15,8 @@ public class TestInet6Address {
         wrong_kinds_3();
         wrong_kinds_4();
         wrong_kinds_5();
+        loopback((Inet6Address)InetAddress.getByName("::1"));
+        wrong_loopback((Inet6Address)InetAddress.getByName("::1"));
         System.out.println("DONE");
     }
 
@@ -116,5 +118,15 @@ public class TestInet6Address {
         boolean c = a.isIPv4CompatibleAddress();
         boolean y = a.isAnyLocalAddress();
         //@ check y;
+    }
+
+    public static void loopback(Inet6Address a) throws java.io.IOException {
+        boolean b = a.isLoopbackAddress();
+        //@ check b == a.isLoopbackAddress();
+    }
+
+    public static void wrong_loopback(Inet6Address a) throws java.io.IOException {
+        boolean b = a.isLoopbackAddress();
+        //@ check b != a.isLoopbackAddress();
     }
 }

@@ -1,12 +1,15 @@
 OUT:
-testspecs/other/java-net-CookieHandler/TestCookieHandler.java:31: verify: JML assertion is false
+testspecs/other/java-net-CookieHandler/TestCookieHandler.java:39: verify: JML assertion is false
         //@ check CookieHandler.getDefault() != h;
             ^
-testspecs/other/java-net-CookieHandler/TestCookieHandler.java:37: verify: JML assertion is false
+testspecs/other/java-net-CookieHandler/TestCookieHandler.java:45: verify: JML assertion is false
         //@ check CookieHandler.getDefault() != null;
             ^
-testspecs/other/java-net-CookieHandler/TestCookieHandler.java:43: verify: JML assertion is false
+testspecs/other/java-net-CookieHandler/TestCookieHandler.java:51: verify: JML assertion is false
         //@ check r == null;
+            ^
+testspecs/other/java-net-CookieHandler/TestCookieHandler.java:67: verify: JML assertion is false
+        //@ check k != h;
             ^
 DONE
 

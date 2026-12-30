@@ -39,8 +39,44 @@ public class TestSocket {
         wrong_options_3(new Socket());
         wrong_options_4(new Socket());
         wrong_options_5(new Socket());
+        toAddress(InetAddress.getLoopbackAddress(), port());
+        wrong_toAddress_1(InetAddress.getLoopbackAddress(), port());
+        wrong_toAddress_2(InetAddress.getLoopbackAddress(), port());
+        toHost(InetAddress.getLoopbackAddress().getHostAddress(), port());
+        wrong_toHost_1(InetAddress.getLoopbackAddress().getHostAddress(), port());
+        wrong_toHost_2(InetAddress.getLoopbackAddress().getHostAddress(), port());
+        badPort(InetAddress.getLoopbackAddress());
+        wrong_badPort(InetAddress.getLoopbackAddress());
+        connectWithin(new Socket(), new InetSocketAddress(InetAddress.getLoopbackAddress(), port()));
+        wrong_connectWithin(new Socket(), new InetSocketAddress(InetAddress.getLoopbackAddress(), port()));
+        badConnect(new Socket(), new InetSocketAddress(InetAddress.getLoopbackAddress(), 9));
+        wrong_badConnect(new Socket(), new InetSocketAddress(InetAddress.getLoopbackAddress(), 9));
+        shutdown(connected());
+        wrong_shutdown_1(connected());
+        wrong_shutdown_2(connected());
+        settings(connected());
+        wrong_settings_1(connected());
+        wrong_settings_2(connected());
+        optionValues(connected());
+        wrong_optionValues_1(connected());
+        wrong_optionValues_2(connected());
         System.out.println("DONE");
     }
+
+    // Calls the protected constructor
+    abstract static class MySocket extends Socket {
+        public MySocket(/*@ nullable */ SocketImpl i) throws SocketException {
+            super(i);
+            //@ check this != null;
+        }
+    }
+
+    // The port of a new server
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static int port() throws IOException { return new ServerSocket(0, 5, InetAddress.getLoopbackAddress()).getLocalPort(); }
+
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static Socket connected() throws IOException { return new Socket(InetAddress.getLoopbackAddress(), port()); }
 
     public static void construct() throws java.io.IOException {
         Socket s = new Socket();
@@ -322,5 +358,165 @@ public class TestSocket {
         Socket t = s.setOption(StandardSocketOptions.SO_SNDBUF, 1000);
         String x = s.toString();
         //@ check x == null;
+    }
+
+    public static void toAddress(InetAddress a, int p) throws java.io.IOException {
+        //@ assume 0 <= p <= 65535;
+        Socket s = new Socket(a, p);
+        boolean b = s.isConnected();
+        //@ check b;
+        Socket t = new Socket(a, p, null, 0);
+        b = t.isConnected();
+        //@ check b;
+    }
+
+    public static void toHost(String h, int p) throws java.io.IOException {
+        //@ assume 0 <= p <= 65535;
+        Socket s = new Socket(h, p);
+        boolean b = s.isConnected();
+        //@ check b;
+        Socket t = new Socket(h, p, null, 0);
+        b = t.isConnected();
+        //@ check b;
+    }
+
+    public static void badPort(InetAddress a) throws java.io.IOException {
+        boolean thrown = false;
+        try { new Socket(a, 65536); } catch (IllegalArgumentException e) { thrown = true; } catch (IOException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void connectWithin(Socket s, InetSocketAddress a) throws java.io.IOException {
+        s.connect(a, 1000);
+        boolean b = s.isConnected();
+        //@ check b;
+    }
+
+    public static void badConnect(Socket s, InetSocketAddress a) throws java.io.IOException {
+        boolean thrown = false;
+        try { s.connect(a, -1); } catch (IllegalArgumentException e) { thrown = true; } catch (IOException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void shutdown(Socket s) throws java.io.IOException {
+        s.sendUrgentData(1);
+        s.shutdownInput();
+        boolean b = s.isInputShutdown();
+        //@ check b;
+        s.shutdownOutput();
+        b = s.isOutputShutdown();
+        //@ check b;
+    }
+
+    public static void settings(Socket s) throws java.io.IOException {
+        s.setPerformancePreferences(1, 2, 3);
+        s.setOOBInline(true);
+        boolean a = s.getOOBInline(), b = s.getKeepAlive(), c = s.getReuseAddress();
+        int n = s.getSendBufferSize(), t = s.getTrafficClass();
+        //@ check !s.isClosed();
+        InetAddress l = s.getLocalAddress();
+        //@ check l != null;
+        /*@ nullable */ java.nio.channels.SocketChannel h = s.getChannel();
+    }
+
+    public static void optionValues(Socket s) throws java.io.IOException {
+        java.util.Set<SocketOption<?>> o = s.supportedOptions();
+        //@ check o != null;
+        /*@ nullable */ Boolean b = s.getOption(StandardSocketOptions.SO_KEEPALIVE);
+        //@ check !s.isClosed();
+    }
+
+    public static void wrong_toAddress_1(InetAddress a, int p) throws java.io.IOException {
+        //@ assume 0 <= p <= 65535;
+        Socket s = new Socket(a, p);
+        boolean b = s.isConnected();
+        //@ check !b;
+    }
+
+    public static void wrong_toAddress_2(InetAddress a, int p) throws java.io.IOException {
+        //@ assume 0 <= p <= 65535;
+        Socket s = new Socket(a, p);
+        boolean b = s.isConnected();
+        Socket t = new Socket(a, p, null, 0);
+        b = t.isConnected();
+        //@ check !b;
+    }
+
+    public static void wrong_toHost_1(String h, int p) throws java.io.IOException {
+        //@ assume 0 <= p <= 65535;
+        Socket s = new Socket(h, p);
+        boolean b = s.isConnected();
+        //@ check !b;
+    }
+
+    public static void wrong_toHost_2(String h, int p) throws java.io.IOException {
+        //@ assume 0 <= p <= 65535;
+        Socket s = new Socket(h, p);
+        boolean b = s.isConnected();
+        Socket t = new Socket(h, p, null, 0);
+        b = t.isConnected();
+        //@ check !b;
+    }
+
+    public static void wrong_badPort(InetAddress a) throws java.io.IOException {
+        boolean thrown = false;
+        try { new Socket(a, 65536); } catch (IllegalArgumentException e) { thrown = true; } catch (IOException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void wrong_connectWithin(Socket s, InetSocketAddress a) throws java.io.IOException {
+        s.connect(a, 1000);
+        boolean b = s.isConnected();
+        //@ check !b;
+    }
+
+    public static void wrong_badConnect(Socket s, InetSocketAddress a) throws java.io.IOException {
+        boolean thrown = false;
+        try { s.connect(a, -1); } catch (IllegalArgumentException e) { thrown = true; } catch (IOException e) { thrown = true; }
+        //@ check !thrown;
+    }
+
+    public static void wrong_shutdown_1(Socket s) throws java.io.IOException {
+        s.sendUrgentData(1);
+        s.shutdownInput();
+        boolean b = s.isInputShutdown();
+        //@ check !b;
+    }
+
+    public static void wrong_shutdown_2(Socket s) throws java.io.IOException {
+        s.sendUrgentData(1);
+        s.shutdownInput();
+        boolean b = s.isInputShutdown();
+        s.shutdownOutput();
+        b = s.isOutputShutdown();
+        //@ check !b;
+    }
+
+    public static void wrong_settings_1(Socket s) throws java.io.IOException {
+        s.setPerformancePreferences(1, 2, 3);
+        s.setOOBInline(true);
+        boolean a = s.getOOBInline(), b = s.getKeepAlive(), c = s.getReuseAddress();
+        int n = s.getSendBufferSize(), t = s.getTrafficClass();
+        //@ check s.isClosed();
+    }
+
+    public static void wrong_settings_2(Socket s) throws java.io.IOException {
+        s.setPerformancePreferences(1, 2, 3);
+        s.setOOBInline(true);
+        boolean a = s.getOOBInline(), b = s.getKeepAlive(), c = s.getReuseAddress();
+        int n = s.getSendBufferSize(), t = s.getTrafficClass();
+        InetAddress l = s.getLocalAddress();
+        //@ check l == null;
+    }
+
+    public static void wrong_optionValues_1(Socket s) throws java.io.IOException {
+        java.util.Set<SocketOption<?>> o = s.supportedOptions();
+        //@ check o == null;
+    }
+
+    public static void wrong_optionValues_2(Socket s) throws java.io.IOException {
+        java.util.Set<SocketOption<?>> o = s.supportedOptions();
+        /*@ nullable */ Boolean b = s.getOption(StandardSocketOptions.SO_KEEPALIVE);
+        //@ check s.isClosed();
     }
 }

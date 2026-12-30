@@ -1,15 +1,33 @@
 OUT:
-testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:28: verify: JML assertion is false
+testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:46: verify: JML assertion is false
         //@ check !c.isOpen();
             ^
-testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:34: verify: JML assertion is false
+testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:52: verify: JML assertion is false
         //@ check !s.isOpen();
             ^
-testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:41: verify: JML assertion is false
+testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:59: verify: JML assertion is false
         //@ check s.isOpen();
             ^
-testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:49: verify: JML assertion is false
+testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:67: verify: JML assertion is false
         //@ check c.isOpen();
+            ^
+testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:101: verify: JML assertion is false
+        //@ check !a;
+            ^
+testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:107: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:113: verify: JML assertion is false
+        //@ check !a;
+            ^
+testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:119: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:125: verify: JML assertion is false
+        //@ check !a;
+            ^
+testspecs/other/java-nio-channels-spi-SelectorProvider/TestSelectorProvider.java:133: verify: JML assertion is false
+        //@ check q == null;
             ^
 DONE
 

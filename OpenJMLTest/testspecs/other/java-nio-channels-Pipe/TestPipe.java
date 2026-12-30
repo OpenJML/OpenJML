@@ -11,6 +11,30 @@ public class TestPipe {
         System.out.println("DONE");
     }
 
+    // Calls the protected constructor
+    abstract static class MyPipe extends Pipe {
+        public MyPipe() {
+            super();
+            //@ check this != null;
+        }
+    }
+
+    // Calls the protected constructor
+    abstract static class MySourceChannel extends Pipe.SourceChannel {
+        public MySourceChannel(java.nio.channels.spi.SelectorProvider p) {
+            super(p);
+            //@ check provider() == p;
+        }
+    }
+
+    // Calls the protected constructor
+    abstract static class MySinkChannel extends Pipe.SinkChannel {
+        public MySinkChannel(java.nio.channels.spi.SelectorProvider p) {
+            super(p);
+            //@ check provider() == p;
+        }
+    }
+
     public static void open() throws java.io.IOException {
         Pipe p = Pipe.open();
         Pipe.SourceChannel s = p.source();
@@ -45,4 +69,5 @@ public class TestPipe {
         s.close();
         //@ check s.isOpen();
     }
+
 }

@@ -12,54 +12,91 @@ Starting proof of TestAttributedString.badRange(String) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestAttributedString.badRange(String) with prover !!!! - no warnings
 Starting proof of TestAttributedString.wrong_iterate_1(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_iterate_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_iterate_1
         //@ check i.getBeginIndex() != 0;
             ^
 Completed proof of TestAttributedString.wrong_iterate_1(String) with prover !!!! - with warnings
 Starting proof of TestAttributedString.wrong_iterate_2(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_iterate_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_iterate_2
         //@ check i.getEndIndex() != 3;
             ^
 Completed proof of TestAttributedString.wrong_iterate_2(String) with prover !!!! - with warnings
 Starting proof of TestAttributedString.wrong_iterate_3(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_iterate_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_iterate_3
         //@ check i.getIndex() != 0;
             ^
 Completed proof of TestAttributedString.wrong_iterate_3(String) with prover !!!! - with warnings
 Starting proof of TestAttributedString.wrong_iterate_4(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_iterate_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_iterate_4
         //@ check i.getIndex() != 1;
             ^
 Completed proof of TestAttributedString.wrong_iterate_4(String) with prover !!!! - with warnings
 Starting proof of TestAttributedString.wrong_iterate_5(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_iterate_5
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_iterate_5
         //@ check i.getEndIndex() != 2;
             ^
 Completed proof of TestAttributedString.wrong_iterate_5(String) with prover !!!! - with warnings
 Starting proof of TestAttributedString.wrong_add_1(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_add_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_add_1
         //@ check i.getEndIndex() != 3;
             ^
 Completed proof of TestAttributedString.wrong_add_1(String) with prover !!!! - with warnings
 Starting proof of TestAttributedString.wrong_add_2(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:121: verify: The prover cannot establish an assertion (Assert) in method wrong_add_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_add_2
         //@ check j.getEndIndex() != 2;
             ^
 Completed proof of TestAttributedString.wrong_add_2(String) with prover !!!! - with warnings
 Starting proof of TestAttributedString.wrong_emptyText() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_emptyText
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_emptyText
         //@ check !thrown;
             ^
 Completed proof of TestAttributedString.wrong_emptyText() with prover !!!! - with warnings
 Starting proof of TestAttributedString.wrong_badRange_1(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:136: verify: The prover cannot establish an assertion (Assert) in method wrong_badRange_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:145: verify: The prover cannot establish an assertion (Assert) in method wrong_badRange_1
         //@ check !thrown;
             ^
 Completed proof of TestAttributedString.wrong_badRange_1(String) with prover !!!! - with warnings
 Starting proof of TestAttributedString.wrong_badRange_2(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_badRange_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_badRange_2
         //@ check !thrown;
             ^
 Completed proof of TestAttributedString.wrong_badRange_2(String) with prover !!!! - with warnings
+Starting proof of TestAttributedString.withAttributes(java.util.Map<java.text.AttributedCharacterIterator.Attribute,?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributedString.withAttributes(java.util.Map<java.text.AttributedCharacterIterator.Attribute,?>) with prover !!!! - no warnings
+Starting proof of TestAttributedString.copies(java.text.AttributedCharacterIterator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributedString.copies(java.text.AttributedCharacterIterator) with prover !!!! - no warnings
+Starting proof of TestAttributedString.copyRange(java.text.AttributedCharacterIterator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributedString.copyRange(java.text.AttributedCharacterIterator) with prover !!!! - no warnings
+Starting proof of TestAttributedString.badCopyRange(java.text.AttributedCharacterIterator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributedString.badCopyRange(java.text.AttributedCharacterIterator) with prover !!!! - no warnings
+Starting proof of TestAttributedString.wrong_withAttributes_1(java.util.Map<java.text.AttributedCharacterIterator.Attribute,?>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:192: verify: The prover cannot establish an assertion (Assert) in method wrong_withAttributes_1
+        //@ check i.getEndIndex() != 3;
+            ^
+Completed proof of TestAttributedString.wrong_withAttributes_1(java.util.Map<java.text.AttributedCharacterIterator.Attribute,?>) with prover !!!! - with warnings
+Starting proof of TestAttributedString.wrong_withAttributes_2(java.util.Map<java.text.AttributedCharacterIterator.Attribute,?>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_withAttributes_2
+        //@ check !thrown;
+            ^
+Completed proof of TestAttributedString.wrong_withAttributes_2(java.util.Map<java.text.AttributedCharacterIterator.Attribute,?>) with prover !!!! - with warnings
+Starting proof of TestAttributedString.wrong_copies(java.text.AttributedCharacterIterator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:208: verify: The prover cannot establish an assertion (Assert) in method wrong_copies
+        //@ check i.getEndIndex() != 4;
+            ^
+Completed proof of TestAttributedString.wrong_copies(java.text.AttributedCharacterIterator) with prover !!!! - with warnings
+Starting proof of TestAttributedString.wrong_copyRange(java.text.AttributedCharacterIterator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:215: verify: The prover cannot establish an assertion (Assert) in method wrong_copyRange
+        //@ check i.getEndIndex() != 2;
+            ^
+Completed proof of TestAttributedString.wrong_copyRange(java.text.AttributedCharacterIterator) with prover !!!! - with warnings
+Starting proof of TestAttributedString.wrong_badCopyRange(java.text.AttributedCharacterIterator) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-AttributedString/TestAttributedString.java:222: verify: The prover cannot establish an assertion (Assert) in method wrong_badCopyRange
+        //@ check !thrown;
+            ^
+Completed proof of TestAttributedString.wrong_badCopyRange(java.text.AttributedCharacterIterator) with prover !!!! - with warnings
 Completed proving methods in TestAttributedString
-10 verification failures
+15 verification failures

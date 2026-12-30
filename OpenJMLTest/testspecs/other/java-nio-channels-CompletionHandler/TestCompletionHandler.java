@@ -7,6 +7,8 @@ public class TestCompletionHandler {
         handle();
         wrong_handle_1();
         wrong_handle_2();
+        handler(new Count());
+        wrong_handler(new Count());
         System.out.println("DONE");
     }
 
@@ -42,5 +44,17 @@ public class TestCompletionHandler {
         c.completed(1, null);
         c.failed(new Exception(), "a");
         //@ check c.n != 2;
+    }
+
+    public static void handler(CompletionHandler<Integer, String> h) {
+        h.completed(1, "a");
+        h.failed(new Exception(), null);
+        //@ check h != null;
+    }
+
+    public static void wrong_handler(CompletionHandler<Integer, String> h) {
+        h.completed(1, "a");
+        h.failed(new Exception(), null);
+        //@ check h == null;
     }
 }

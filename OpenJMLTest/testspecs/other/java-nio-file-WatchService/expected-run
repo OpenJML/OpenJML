@@ -1,5 +1,5 @@
 OUT:
-testspecs/other/java-nio-file-WatchService/TestWatchService.java:28: verify: JML assertion is false
+testspecs/other/java-nio-file-WatchService/TestWatchService.java:35: verify: JML assertion is false
         //@ check w == null;
             ^
 DONE

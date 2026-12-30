@@ -1,72 +1,99 @@
 OUT:
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:131: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:167: verify: JML assertion is false
         //@ check !(f.getMaximumIntegerDigits() == (n < 0 ? 0 : n));
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:137: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:173: verify: JML assertion is false
         //@ check !(f.getMinimumIntegerDigits() <= f.getMaximumIntegerDigits());
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:143: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:179: verify: JML assertion is false
         //@ check f.getMinimumFractionDigits() != 2;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:149: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:185: verify: JML assertion is false
         //@ check f.getMinimumIntegerDigits() != 8;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:155: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:191: verify: JML assertion is false
         //@ check f.getMaximumIntegerDigits() != 8;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:161: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:197: verify: JML assertion is false
         //@ check f.getMaximumFractionDigits() != 4;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:167: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:203: verify: JML assertion is false
         //@ check f.getMinimumFractionDigits() != 1;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:173: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:209: verify: JML assertion is false
         //@ check f.getMaximumFractionDigits() != 6;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:179: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:215: verify: JML assertion is false
         //@ check f.getMinimumFractionDigits() != 6;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:184: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:220: verify: JML assertion is false
         //@ check f.isGroupingUsed() != b;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:190: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:226: verify: JML assertion is false
         //@ check !(f.isParseIntegerOnly() == !b);
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:195: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:231: verify: JML assertion is false
         //@ check s == null;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:201: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:237: verify: JML assertion is false
         //@ check t == null;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:209: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:245: verify: JML assertion is false
         //@ check c != b;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:218: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:254: verify: JML assertion is false
         //@ check c != b;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:228: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:264: verify: JML assertion is false
         //@ check c != b;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:233: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:269: verify: JML assertion is false
         //@ check n == null;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:239: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:275: verify: JML assertion is false
         //@ check f == g;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:250: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:286: verify: JML assertion is false
         //@ check f == g;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:262: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:298: verify: JML assertion is false
         //@ check a == null;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:267: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:303: verify: JML assertion is false
         //@ check !b;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:273: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:309: verify: JML assertion is false
         //@ check c;
             ^
-testspecs/other/java-text-NumberFormat/TestNumberFormat.java:279: verify: JML assertion is false
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:315: verify: JML assertion is false
         //@ check r == null;
+            ^
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:360: verify: JML assertion is false
+        //@ check n != 40;
+            ^
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:367: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:373: verify: JML assertion is false
+        //@ check n != s;
+            ^
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:378: verify: JML assertion is false
+        //@ check s.length != 2;
+            ^
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:384: verify: JML assertion is false
+        //@ check t == null;
+            ^
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:389: verify: JML assertion is false
+        //@ check a == b;
+            ^
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:394: verify: JML assertion is false
+        //@ check b == c;
+            ^
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:400: verify: JML assertion is false
+        //@ check d == a;
+            ^
+testspecs/other/java-text-NumberFormat/TestNumberFormat.java:408: verify: JML assertion is false
+        //@ check k != 0;
             ^
 DONE
 

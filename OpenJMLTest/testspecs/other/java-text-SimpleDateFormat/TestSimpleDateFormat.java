@@ -11,6 +11,10 @@ public class TestSimpleDateFormat {
         wrong_symbols(new SimpleDateFormat("yyyy"));
         equality(new SimpleDateFormat("yyyy"));
         wrong_equality(new SimpleDateFormat("yyyy"));
+        withSymbols();
+        wrong_withSymbols();
+        parsing(new SimpleDateFormat("yyyy"), "x");
+        wrong_parsing(new SimpleDateFormat("yyyy"), "x");
         System.out.println("DONE");
     }
 
@@ -59,5 +63,33 @@ public class TestSimpleDateFormat {
         boolean b = f.equals(f), c = f.equals(null);
         Object k = f.clone();
         //@ check !(b & !c & k != f);
+    }
+
+    public static void withSymbols() throws ParseException {
+        SimpleDateFormat f = new SimpleDateFormat("yyyy", DateFormatSymbols.getInstance(java.util.Locale.US));
+        java.util.Calendar c = f.getCalendar();
+        //@ check c != null;
+    }
+
+    public static void parsing(SimpleDateFormat f, String s) throws ParseException {
+        ParsePosition p = new ParsePosition(0);
+        /*@ nullable */ java.util.Date d = f.parse(s, p);
+        if (d != null) return;
+        int k = p.getIndex();
+        //@ check k == 0;
+    }
+
+    public static void wrong_withSymbols() throws ParseException {
+        SimpleDateFormat f = new SimpleDateFormat("yyyy", DateFormatSymbols.getInstance(java.util.Locale.US));
+        java.util.Calendar c = f.getCalendar();
+        //@ check c == null;
+    }
+
+    public static void wrong_parsing(SimpleDateFormat f, String s) throws ParseException {
+        ParsePosition p = new ParsePosition(0);
+        /*@ nullable */ java.util.Date d = f.parse(s, p);
+        if (d != null) return;
+        int k = p.getIndex();
+        //@ check k != 0;
     }
 }

@@ -1,9 +1,17 @@
 Proving methods in TestAbstractSelectableChannel
+Proving methods in TestAbstractSelectableChannel.MyChannel
+Starting proof of TestAbstractSelectableChannel.MyChannel.MyChannel(java.nio.channels.spi.SelectorProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractSelectableChannel.MyChannel.MyChannel(java.nio.channels.spi.SelectorProvider) with prover !!!! - no warnings
+Starting proof of TestAbstractSelectableChannel.MyChannel.callAll() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractSelectableChannel.MyChannel.callAll() with prover !!!! - no warnings
+Completed proving methods in TestAbstractSelectableChannel.MyChannel
 Starting proof of TestAbstractSelectableChannel.result() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestAbstractSelectableChannel.result() with prover !!!! - no warnings
 Starting proof of TestAbstractSelectableChannel.wrong_configureBlocking() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_configureBlocking
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_configureBlocking
         //@ check !threw;
             ^
 Completed proof of TestAbstractSelectableChannel.wrong_configureBlocking() with prover !!!! - with warnings
@@ -14,14 +22,22 @@ Starting proof of TestAbstractSelectableChannel.getters() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestAbstractSelectableChannel.getters() with prover !!!! - no warnings
 Starting proof of TestAbstractSelectableChannel.wrong_mode() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_mode
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_mode
         //@ check b;
             ^
 Completed proof of TestAbstractSelectableChannel.wrong_mode() with prover !!!! - with warnings
 Starting proof of TestAbstractSelectableChannel.wrong_isRegistered() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_isRegistered
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_isRegistered
         //@ check b;
             ^
 Completed proof of TestAbstractSelectableChannel.wrong_isRegistered() with prover !!!! - with warnings
+Starting proof of TestAbstractSelectableChannel.key(java.nio.channels.spi.AbstractSelectableChannel,java.nio.channels.Selector) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractSelectableChannel.key(java.nio.channels.spi.AbstractSelectableChannel,java.nio.channels.Selector) with prover !!!! - no warnings
+Starting proof of TestAbstractSelectableChannel.wrong_key(java.nio.channels.spi.AbstractSelectableChannel,java.nio.channels.Selector) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AbstractSelectableChannel/TestAbstractSelectableChannel.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_key
+        //@ check c == null;
+            ^
+Completed proof of TestAbstractSelectableChannel.wrong_key(java.nio.channels.spi.AbstractSelectableChannel,java.nio.channels.Selector) with prover !!!! - with warnings
 Completed proving methods in TestAbstractSelectableChannel
-3 verification failures
+4 verification failures

@@ -1,4 +1,78 @@
 Proving methods in TestObjectInputStream
+Proving methods in TestObjectInputStream.Fields
+Starting proof of TestObjectInputStream.Fields.Fields() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.Fields.Fields() with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.Fields.validateObject() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.Fields.validateObject() with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.Fields.readObject(java.io.ObjectInputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.Fields.readObject(java.io.ObjectInputStream) with prover !!!! - no warnings
+Completed proving methods in TestObjectInputStream.Fields
+Proving methods in TestObjectInputStream.Simple
+Starting proof of TestObjectInputStream.Simple.Simple() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.Simple.Simple() with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.Simple.readObject(java.io.ObjectInputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.Simple.readObject(java.io.ObjectInputStream) with prover !!!! - no warnings
+Completed proving methods in TestObjectInputStream.Simple
+Proving methods in TestObjectInputStream.MyFields
+Starting proof of TestObjectInputStream.MyFields.MyFields() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.MyFields.MyFields() with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.MyFields.defaulted(String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestObjectInputStream.MyFields.defaulted(String) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.MyFields.get(String,boolean) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestObjectInputStream.MyFields.get(String,boolean) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.MyFields.get(String,byte) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestObjectInputStream.MyFields.get(String,byte) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.MyFields.get(String,char) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestObjectInputStream.MyFields.get(String,char) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.MyFields.get(String,short) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestObjectInputStream.MyFields.get(String,short) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.MyFields.get(String,int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestObjectInputStream.MyFields.get(String,int) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.MyFields.get(String,long) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestObjectInputStream.MyFields.get(String,long) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.MyFields.get(String,float) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestObjectInputStream.MyFields.get(String,float) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.MyFields.get(String,double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestObjectInputStream.MyFields.get(String,double) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.MyFields.get(String,@Nullable Object) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestObjectInputStream.MyFields.get(String,@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in TestObjectInputStream.MyFields
+Proving methods in TestObjectInputStream.MyInput
+Starting proof of TestObjectInputStream.MyInput.MyInput() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.MyInput.MyInput() with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.MyInput.MyInput(java.io.InputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.MyInput.MyInput(java.io.InputStream) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.MyInput.callAll(java.io.ObjectStreamClass) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.MyInput.callAll(java.io.ObjectStreamClass) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.MyInput.header() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.MyInput.header() with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.MyInput.descriptor() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestObjectInputStream.MyInput.descriptor() with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.MyInput.readObjectOverride() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestObjectInputStream.MyInput.readObjectOverride() with prover !!!! - no warnings
+Completed proving methods in TestObjectInputStream.MyInput
 Starting proof of TestObjectInputStream.read(java.io.ObjectInputStream) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestObjectInputStream.read(java.io.ObjectInputStream) with prover !!!! - no warnings
@@ -6,14 +80,70 @@ Starting proof of TestObjectInputStream.filter(java.io.ObjectInputStream) with p
 Feasibility check - at implicit return : OK
 Completed proof of TestObjectInputStream.filter(java.io.ObjectInputStream) with prover !!!! - no warnings
 Starting proof of TestObjectInputStream.wrong_read(java.io.ObjectInputStream) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_read
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:136: verify: The prover cannot establish an assertion (Assert) in method wrong_read
         //@ check !(0 <= b <= 255);
             ^
 Completed proof of TestObjectInputStream.wrong_read(java.io.ObjectInputStream) with prover !!!! - with warnings
 Starting proof of TestObjectInputStream.wrong_filter(java.io.ObjectInputStream) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_filter
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:143: verify: The prover cannot establish an assertion (Assert) in method wrong_filter
         //@ check f != null;
             ^
 Completed proof of TestObjectInputStream.wrong_filter(java.io.ObjectInputStream) with prover !!!! - with warnings
+Starting proof of TestObjectInputStream.fieldByField(java.io.ObjectInputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.fieldByField(java.io.ObjectInputStream) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.defaultFields(java.io.ObjectInputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.defaultFields(java.io.ObjectInputStream) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.unshared(java.io.ObjectInputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.unshared(java.io.ObjectInputStream) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.override() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.override() with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.callProtected(java.io.ObjectStreamClass) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.callProtected(java.io.ObjectStreamClass) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.readDescriptor(TestObjectInputStream.MyInput) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.readDescriptor(TestObjectInputStream.MyInput) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.ownFields(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.ownFields(int) with prover !!!! - no warnings
+Starting proof of TestObjectInputStream.wrong_fieldByField(java.io.ObjectInputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:189: verify: The prover cannot establish an assertion (Assert) in method wrong_fieldByField
+        //@ check s == null;
+            ^
+Completed proof of TestObjectInputStream.wrong_fieldByField(java.io.ObjectInputStream) with prover !!!! - with warnings
+Starting proof of TestObjectInputStream.wrong_defaultFields(java.io.ObjectInputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_defaultFields
+        //@ check s == null;
+            ^
+Completed proof of TestObjectInputStream.wrong_defaultFields(java.io.ObjectInputStream) with prover !!!! - with warnings
+Starting proof of TestObjectInputStream.wrong_unshared(java.io.ObjectInputStream) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:199: verify: The prover cannot establish an assertion (Assert) in method wrong_unshared
+        //@ check s == null;
+            ^
+Completed proof of TestObjectInputStream.wrong_unshared(java.io.ObjectInputStream) with prover !!!! - with warnings
+Starting proof of TestObjectInputStream.wrong_override() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:204: verify: The prover cannot establish an assertion (Assert) in method wrong_override
+        //@ check i == null;
+            ^
+Completed proof of TestObjectInputStream.wrong_override() with prover !!!! - with warnings
+Starting proof of TestObjectInputStream.wrong_callProtected(java.io.ObjectStreamClass) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:211: verify: The prover cannot establish an assertion (Assert) in method wrong_callProtected
+        //@ check i == null;
+            ^
+Completed proof of TestObjectInputStream.wrong_callProtected(java.io.ObjectStreamClass) with prover !!!! - with warnings
+Starting proof of TestObjectInputStream.wrong_readDescriptor(TestObjectInputStream.MyInput) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:217: verify: The prover cannot establish an assertion (Assert) in method wrong_readDescriptor
+        //@ check c == null;
+            ^
+Completed proof of TestObjectInputStream.wrong_readDescriptor(TestObjectInputStream.MyInput) with prover !!!! - with warnings
+Starting proof of TestObjectInputStream.wrong_ownFields(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:225: verify: The prover cannot establish an assertion (Assert) in method wrong_ownFields
+        //@ check c == null;
+            ^
+Completed proof of TestObjectInputStream.wrong_ownFields(int) with prover !!!! - with warnings
 Completed proving methods in TestObjectInputStream
-2 verification failures
+9 verification failures

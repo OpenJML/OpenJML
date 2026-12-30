@@ -27,6 +27,12 @@ public class TestDecimalFormat {
         equality(new DecimalFormat());
         wrong_equality_1(new DecimalFormat());
         wrong_equality_2(new DecimalFormat());
+        withSymbols();
+        wrong_withSymbols_1();
+        wrong_withSymbols_2();
+        wrong_withSymbols_3();
+        parsing(new DecimalFormat("#0.00"), "x");
+        wrong_parsing(new DecimalFormat("#0.00"), "x");
         System.out.println("DONE");
     }
 
@@ -197,5 +203,70 @@ public class TestDecimalFormat {
         boolean b = d.equals(d);
         boolean c = d.equals(null);
         //@ check c;
+    }
+
+    public static void withSymbols() throws ParseException {
+        DecimalFormat f = new DecimalFormat("#0.00", DecimalFormatSymbols.getInstance(java.util.Locale.US));
+        f.applyLocalizedPattern("#0.0");
+        f.setCurrency(java.util.Currency.getInstance("EUR"));
+        /*@ nullable */ java.util.Currency c = f.getCurrency();
+        f.setMinimumIntegerDigits(3);
+        int n = f.getMinimumIntegerDigits();
+        //@ check n == 3;
+        n = f.getMaximumIntegerDigits();
+        //@ check n >= 3;
+        f.setMinimumFractionDigits(2);
+        n = f.getMinimumFractionDigits();
+        //@ check n == 2;
+    }
+
+    public static void parsing(DecimalFormat f, String s) throws ParseException {
+        ParsePosition p = new ParsePosition(0);
+        /*@ nullable */ Number o = f.parse(s, p);
+        if (o != null) return;
+        int k = p.getIndex();
+        //@ check k == 0;
+    }
+
+    public static void wrong_withSymbols_1() throws ParseException {
+        DecimalFormat f = new DecimalFormat("#0.00", DecimalFormatSymbols.getInstance(java.util.Locale.US));
+        f.applyLocalizedPattern("#0.0");
+        f.setCurrency(java.util.Currency.getInstance("EUR"));
+        /*@ nullable */ java.util.Currency c = f.getCurrency();
+        f.setMinimumIntegerDigits(3);
+        int n = f.getMinimumIntegerDigits();
+        //@ check n != 3;
+    }
+
+    public static void wrong_withSymbols_2() throws ParseException {
+        DecimalFormat f = new DecimalFormat("#0.00", DecimalFormatSymbols.getInstance(java.util.Locale.US));
+        f.applyLocalizedPattern("#0.0");
+        f.setCurrency(java.util.Currency.getInstance("EUR"));
+        /*@ nullable */ java.util.Currency c = f.getCurrency();
+        f.setMinimumIntegerDigits(3);
+        int n = f.getMinimumIntegerDigits();
+        n = f.getMaximumIntegerDigits();
+        //@ check !(n >= 3);
+    }
+
+    public static void wrong_withSymbols_3() throws ParseException {
+        DecimalFormat f = new DecimalFormat("#0.00", DecimalFormatSymbols.getInstance(java.util.Locale.US));
+        f.applyLocalizedPattern("#0.0");
+        f.setCurrency(java.util.Currency.getInstance("EUR"));
+        /*@ nullable */ java.util.Currency c = f.getCurrency();
+        f.setMinimumIntegerDigits(3);
+        int n = f.getMinimumIntegerDigits();
+        n = f.getMaximumIntegerDigits();
+        f.setMinimumFractionDigits(2);
+        n = f.getMinimumFractionDigits();
+        //@ check n != 2;
+    }
+
+    public static void wrong_parsing(DecimalFormat f, String s) throws ParseException {
+        ParsePosition p = new ParsePosition(0);
+        /*@ nullable */ Number o = f.parse(s, p);
+        if (o != null) return;
+        int k = p.getIndex();
+        //@ check k != 0;
     }
 }

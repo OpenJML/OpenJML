@@ -13,7 +13,29 @@ public class TestFileSystem {
         wrong_make_1(FileSystems.getDefault());
         wrong_make_2(FileSystems.getDefault());
         wrong_make_3(FileSystems.getDefault());
+        subclass();
+        wrong_subclass();
+        principals(FileSystems.getDefault());
+        wrong_principals(FileSystems.getDefault());
         System.out.println("DONE");
+    }
+
+    static class MySystem extends FileSystem {
+        public MySystem() { }
+        @org.jmlspecs.annotation.SkipEsc
+        public java.nio.file.spi.FileSystemProvider provider() { return FileSystems.getDefault().provider(); }
+        @org.jmlspecs.annotation.SkipEsc
+        public void close() { }
+        public boolean isOpen() { return true; }
+        public boolean isReadOnly() { return true; }
+        public String getSeparator() { return "/"; }
+        public Iterable<Path> getRootDirectories() { return FileSystems.getDefault().getRootDirectories(); }
+        public Iterable<FileStore> getFileStores() { return FileSystems.getDefault().getFileStores(); }
+        public java.util.Set<String> supportedFileAttributeViews() { return FileSystems.getDefault().supportedFileAttributeViews(); }
+        public Path getPath(String first, String... more) { return Path.of(first, more); }
+        public PathMatcher getPathMatcher(String syntaxAndPattern) { return FileSystems.getDefault().getPathMatcher(syntaxAndPattern); }
+        public java.nio.file.attribute.UserPrincipalLookupService getUserPrincipalLookupService() { throw new UnsupportedOperationException(); }
+        public WatchService newWatchService() throws java.io.IOException { return FileSystems.getDefault().newWatchService(); }
     }
 
     public static void query(FileSystem f) throws java.io.IOException {
@@ -83,5 +105,27 @@ public class TestFileSystem {
         PathMatcher m = f.getPathMatcher("glob:*");
         WatchService w = f.newWatchService();
         //@ check w == null;
+    }
+
+    public static void subclass() throws java.io.IOException {
+        FileSystem f = new MySystem();
+        String s = f.getSeparator();
+        //@ check s == f.getSeparator();
+    }
+
+    public static void principals(FileSystem f) throws java.io.IOException {
+        java.nio.file.attribute.UserPrincipalLookupService s = f.getUserPrincipalLookupService();
+        //@ check s != null;
+    }
+
+    public static void wrong_subclass() throws java.io.IOException {
+        FileSystem f = new MySystem();
+        String s = f.getSeparator();
+        //@ check s != f.getSeparator();
+    }
+
+    public static void wrong_principals(FileSystem f) throws java.io.IOException {
+        java.nio.file.attribute.UserPrincipalLookupService s = f.getUserPrincipalLookupService();
+        //@ check s == null;
     }
 }

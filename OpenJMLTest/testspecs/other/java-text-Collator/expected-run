@@ -1,30 +1,42 @@
 OUT:
-testspecs/other/java-text-Collator/TestCollator.java:64: verify: JML assertion is false
+testspecs/other/java-text-Collator/TestCollator.java:81: verify: JML assertion is false
         //@ check c.getStrength() != 0;
             ^
-testspecs/other/java-text-Collator/TestCollator.java:70: verify: JML assertion is false
+testspecs/other/java-text-Collator/TestCollator.java:87: verify: JML assertion is false
         //@ check c.getDecomposition() != 2;
             ^
-testspecs/other/java-text-Collator/TestCollator.java:76: verify: JML assertion is false
+testspecs/other/java-text-Collator/TestCollator.java:93: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-text-Collator/TestCollator.java:82: verify: JML assertion is false
+testspecs/other/java-text-Collator/TestCollator.java:99: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-text-Collator/TestCollator.java:90: verify: JML assertion is false
+testspecs/other/java-text-Collator/TestCollator.java:107: verify: JML assertion is false
         //@ check k.getSourceString() != s;
             ^
-testspecs/other/java-text-Collator/TestCollator.java:95: verify: JML assertion is false
+testspecs/other/java-text-Collator/TestCollator.java:112: verify: JML assertion is false
         //@ check !b;
             ^
-testspecs/other/java-text-Collator/TestCollator.java:101: verify: JML assertion is false
+testspecs/other/java-text-Collator/TestCollator.java:118: verify: JML assertion is false
         //@ check d;
             ^
-testspecs/other/java-text-Collator/TestCollator.java:108: verify: JML assertion is false
+testspecs/other/java-text-Collator/TestCollator.java:125: verify: JML assertion is false
         //@ check e == c;
             ^
-testspecs/other/java-text-Collator/TestCollator.java:115: verify: JML assertion is false
+testspecs/other/java-text-Collator/TestCollator.java:132: verify: JML assertion is false
         //@ check e.getStrength() != c.getStrength();
+            ^
+testspecs/other/java-text-Collator/TestCollator.java:154: verify: JML assertion is false
+        //@ check s != Collator.TERTIARY;
+            ^
+testspecs/other/java-text-Collator/TestCollator.java:160: verify: JML assertion is false
+        //@ check d != Collator.CANONICAL_DECOMPOSITION;
+            ^
+testspecs/other/java-text-Collator/TestCollator.java:165: verify: JML assertion is false
+        //@ check a == b;
+            ^
+testspecs/other/java-text-Collator/TestCollator.java:173: verify: JML assertion is false
+        //@ check x == null;
             ^
 DONE
 

@@ -38,7 +38,43 @@ public class TestNumberFormat {
         wrong_equality_2(NumberFormat.getInstance(Locale.ROOT));
         modes(NumberFormat.getInstance(Locale.ROOT));
         wrong_modes(NumberFormat.getInstance(Locale.ROOT));
+        subclass();
+        wrong_subclass_1();
+        wrong_subclass_2();
+        field("x");
+        wrong_field("x");
+        styles();
+        wrong_styles_1();
+        wrong_styles_2();
+        forLocale();
+        wrong_forLocale_1();
+        wrong_forLocale_2();
+        wrong_forLocale_3();
+        parsing(NumberFormat.getNumberInstance(java.util.Locale.US), "x");
+        wrong_parsing(NumberFormat.getNumberInstance(java.util.Locale.US), "x");
         System.out.println("DONE");
+    }
+
+    static class MyFormat extends NumberFormat {
+        //@ public normal_behavior
+        //@   ensures getMaximumIntegerDigits() == 40 & getMaximumFractionDigits() == 3 & !isParseIntegerOnly();
+        //@ pure
+        public MyFormat() { }
+        public StringBuffer format(double number, StringBuffer toAppendTo, FieldPosition pos) { return toAppendTo; }
+        public StringBuffer format(long number, StringBuffer toAppendTo, FieldPosition pos) { return toAppendTo; }
+        public /*@ nullable */ Number parse(String source, ParsePosition parsePosition) { return null; }
+    }
+
+    static class MyField extends NumberFormat.Field {
+        //@ public normal_behavior
+        //-RAC@   ensures this.name == name;
+        //@ pure
+        public MyField(String name) { super(name); }
+
+        //@ public normal_behavior
+        //-RAC@   ensures \result == name;
+        //@ spec_pure
+        public String theName() { return getName(); }
     }
 
     public static void maximumInteger(NumberFormat f, int n) throws ParseException {
@@ -278,5 +314,97 @@ public class TestNumberFormat {
         java.math.RoundingMode r = f.getRoundingMode();
         //@ check r == null;
         /*@ nullable */ java.util.Currency c = f.getCurrency();
+    }
+
+    public static void subclass() throws ParseException {
+        NumberFormat f = new MyFormat();
+        int n = f.getMaximumIntegerDigits();
+        //@ check n == 40;
+        boolean b = f.isParseIntegerOnly();
+        //@ check !b;
+    }
+
+    public static void field(String s) throws ParseException {
+        MyField f = new MyField(s);
+        String n = f.theName();
+        //@ check n == s;
+    }
+
+    public static void styles() throws ParseException {
+        NumberFormat.Style[] s = NumberFormat.Style.values();
+        //@ check s.length == 2;
+        NumberFormat.Style t = NumberFormat.Style.valueOf("LONG");
+        //@ check t != null;
+    }
+
+    public static void forLocale() throws ParseException {
+        NumberFormat a = NumberFormat.getNumberInstance(java.util.Locale.US), b = NumberFormat.getPercentInstance(java.util.Locale.US), c = NumberFormat.getCurrencyInstance(java.util.Locale.US);
+        //@ check a != b;
+        //@ check b != c;
+        Object d = a.clone();
+        //@ check d != a;
+        c.setCurrency(java.util.Currency.getInstance("EUR"));
+    }
+
+    public static void parsing(NumberFormat f, String s) throws ParseException {
+        ParsePosition p = new ParsePosition(0);
+        /*@ nullable */ Object o = f.parseObject(s, p);
+        if (o != null) return;
+        int k = p.getIndex();
+        //@ check k == 0;
+    }
+
+    public static void wrong_subclass_1() throws ParseException {
+        NumberFormat f = new MyFormat();
+        int n = f.getMaximumIntegerDigits();
+        //@ check n != 40;
+    }
+
+    public static void wrong_subclass_2() throws ParseException {
+        NumberFormat f = new MyFormat();
+        int n = f.getMaximumIntegerDigits();
+        boolean b = f.isParseIntegerOnly();
+        //@ check b;
+    }
+
+    public static void wrong_field(String s) throws ParseException {
+        MyField f = new MyField(s);
+        String n = f.theName();
+        //@ check n != s;
+    }
+
+    public static void wrong_styles_1() throws ParseException {
+        NumberFormat.Style[] s = NumberFormat.Style.values();
+        //@ check s.length != 2;
+    }
+
+    public static void wrong_styles_2() throws ParseException {
+        NumberFormat.Style[] s = NumberFormat.Style.values();
+        NumberFormat.Style t = NumberFormat.Style.valueOf("LONG");
+        //@ check t == null;
+    }
+
+    public static void wrong_forLocale_1() throws ParseException {
+        NumberFormat a = NumberFormat.getNumberInstance(java.util.Locale.US), b = NumberFormat.getPercentInstance(java.util.Locale.US), c = NumberFormat.getCurrencyInstance(java.util.Locale.US);
+        //@ check a == b;
+    }
+
+    public static void wrong_forLocale_2() throws ParseException {
+        NumberFormat a = NumberFormat.getNumberInstance(java.util.Locale.US), b = NumberFormat.getPercentInstance(java.util.Locale.US), c = NumberFormat.getCurrencyInstance(java.util.Locale.US);
+        //@ check b == c;
+    }
+
+    public static void wrong_forLocale_3() throws ParseException {
+        NumberFormat a = NumberFormat.getNumberInstance(java.util.Locale.US), b = NumberFormat.getPercentInstance(java.util.Locale.US), c = NumberFormat.getCurrencyInstance(java.util.Locale.US);
+        Object d = a.clone();
+        //@ check d == a;
+    }
+
+    public static void wrong_parsing(NumberFormat f, String s) throws ParseException {
+        ParsePosition p = new ParsePosition(0);
+        /*@ nullable */ Object o = f.parseObject(s, p);
+        if (o != null) return;
+        int k = p.getIndex();
+        //@ check k != 0;
     }
 }

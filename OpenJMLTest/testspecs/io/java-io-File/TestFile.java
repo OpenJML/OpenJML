@@ -26,9 +26,27 @@ public class TestFile {
         } catch (NullPointerException e) {
             System.out.println("NullPointerException");
         }
+        childOf(null);
+        wrong_childOf(null);
+        directories(make());
+        wrong_directories_1(make());
+        wrong_directories_2(make());
+        temporaryIn(make());
+        wrong_temporaryIn_1(make());
+        wrong_temporaryIn_2(make());
         System.out.println("DONE");
     }
 
+    // A new directory
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static File make() throws IOException {
+        File d = java.nio.file.Files.createTempDirectory("jml").toFile();
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> { new File(d, "x").delete(); new File(d, "y/z").delete(); new File(d, "y").delete(); new File(d, "f").delete(); d.delete(); }));
+        return d;
+    }
+
+    // A new directory
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
     public static void parents() throws Exception {
         File f = new File("a/b");
         /*@ nullable */ String p = f.getParent();
@@ -154,5 +172,73 @@ public class TestFile {
     public static void wrong_equality(File f) throws Exception {
         boolean b = f.equals(f);
         //@ check !b;
+    }
+
+    public static void childOf(/*@ nullable */ File p) throws Exception {
+        File f = new File(p, "a");
+        String s = f.getName();
+        //@ check s != null;
+    }
+
+    public static void directories(File d) throws Exception {
+        File f = new File(d, "x"), g = new File(new File(d, "y"), "z");
+        boolean a = f.mkdir(), b = g.mkdirs(), c = new File(d, "f").createNewFile();
+        String /*@ nullable */ [] n = d.list((FilenameFilter)null);
+        if (n == null) return;
+        //@ check \nonnullelements(n);
+        File /*@ nullable */ [] l = d.listFiles((FilenameFilter)null);
+        if (l == null) return;
+        //@ check \nonnullelements(l);
+        new File(d, "f").delete();
+    }
+
+    public static void temporaryIn(File d) throws Exception {
+        File f = File.createTempFile("abc", null, d), g = File.createTempFile("abc", null, null);
+        f.deleteOnExit();
+        g.deleteOnExit();
+        //@ check f != g;
+        boolean thrown = false;
+        try { File.createTempFile("ab", null, d); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void wrong_childOf(/*@ nullable */ File p) throws Exception {
+        File f = new File(p, "a");
+        String s = f.getName();
+        //@ check s == null;
+    }
+
+    public static void wrong_directories_1(File d) throws Exception {
+        File f = new File(d, "x"), g = new File(new File(d, "y"), "z");
+        boolean a = f.mkdir(), b = g.mkdirs(), c = new File(d, "f").createNewFile();
+        String /*@ nullable */ [] n = d.list((FilenameFilter)null);
+        if (n == null) return;
+        //@ check !(\nonnullelements(n));
+    }
+
+    public static void wrong_directories_2(File d) throws Exception {
+        File f = new File(d, "x"), g = new File(new File(d, "y"), "z");
+        boolean a = f.mkdir(), b = g.mkdirs(), c = new File(d, "f").createNewFile();
+        String /*@ nullable */ [] n = d.list((FilenameFilter)null);
+        if (n == null) return;
+        File /*@ nullable */ [] l = d.listFiles((FilenameFilter)null);
+        if (l == null) return;
+        //@ check !(\nonnullelements(l));
+    }
+
+    public static void wrong_temporaryIn_1(File d) throws Exception {
+        File f = File.createTempFile("abc", null, d), g = File.createTempFile("abc", null, null);
+        f.deleteOnExit();
+        g.deleteOnExit();
+        //@ check f == g;
+    }
+
+    public static void wrong_temporaryIn_2(File d) throws Exception {
+        File f = File.createTempFile("abc", null, d), g = File.createTempFile("abc", null, null);
+        f.deleteOnExit();
+        g.deleteOnExit();
+        boolean thrown = false;
+        try { File.createTempFile("ab", null, d); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check !thrown;
     }
 }

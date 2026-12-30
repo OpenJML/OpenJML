@@ -10,6 +10,13 @@ public class TestDosFileAttributeView {
         System.out.println("DONE");
     }
 
+    // Not called: these need arguments that RAC cannot be given here
+    @org.jmlspecs.annotation.SkipEsc
+    public static void escOnly() throws java.io.IOException {
+        attributes(null);
+        wrong_attributes(null);
+    }
+
     // A view of a new file, of the kind if there is one, or else an object that does nothing
     @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
     public static <V extends FileAttributeView> V view(Class<V> c) throws java.io.IOException {
@@ -37,5 +44,15 @@ public class TestDosFileAttributeView {
         v.setReadOnly(false);
         v.setSystem(false);
         v.setArchive(false);
+    }
+
+    public static void attributes(DosFileAttributeView v) throws java.io.IOException {
+        DosFileAttributes a = v.readAttributes();
+        //@ check a != null;
+    }
+
+    public static void wrong_attributes(DosFileAttributeView v) throws java.io.IOException {
+        DosFileAttributes a = v.readAttributes();
+        //@ check a == null;
     }
 }

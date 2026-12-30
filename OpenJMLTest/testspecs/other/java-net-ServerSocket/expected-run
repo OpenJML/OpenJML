@@ -1,51 +1,69 @@
 OUT:
-testspecs/other/java-net-ServerSocket/TestServerSocket.java:96: verify: JML assertion is false
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:115: verify: JML assertion is false
         //@ check s.isBound();
             ^
-testspecs/other/java-net-ServerSocket/TestServerSocket.java:101: verify: JML assertion is false
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:120: verify: JML assertion is false
         //@ check s.isClosed();
             ^
-testspecs/other/java-net-ServerSocket/TestServerSocket.java:106: verify: JML assertion is false
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:125: verify: JML assertion is false
         //@ check s.getLocalPort() != -1;
             ^
-testspecs/other/java-net-ServerSocket/TestServerSocket.java:112: verify: JML assertion is false
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:131: verify: JML assertion is false
         //@ check a != null;
             ^
-testspecs/other/java-net-ServerSocket/TestServerSocket.java:119: verify: JML assertion is false
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:138: verify: JML assertion is false
         //@ check r != null;
             ^
-testspecs/other/java-net-ServerSocket/TestServerSocket.java:127: verify: JML assertion is false
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:146: verify: JML assertion is false
         //@ check !s.isClosed();
             ^
-testspecs/other/java-net-ServerSocket/TestServerSocket.java:132: verify: JML assertion is false
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:151: verify: JML assertion is false
         //@ check !s.isBound();
             ^
-testspecs/other/java-net-ServerSocket/TestServerSocket.java:137: verify: JML assertion is false
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:156: verify: JML assertion is false
         //@ check !(s.getLocalPort() <= 65535);
             ^
-testspecs/other/java-net-ServerSocket/TestServerSocket.java:143: verify: JML assertion is false
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:162: verify: JML assertion is false
         //@ check r == null;
             ^
-testspecs/other/java-net-ServerSocket/TestServerSocket.java:148: verify: JML assertion is false
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:167: verify: JML assertion is false
         //@ check !s.isBound();
             ^
-testspecs/other/java-net-ServerSocket/TestServerSocket.java:155: verify: JML assertion is false
-        //@ check !thrown;
-            ^
-testspecs/other/java-net-ServerSocket/TestServerSocket.java:161: verify: JML assertion is false
-        //@ check !thrown;
-            ^
-testspecs/other/java-net-ServerSocket/TestServerSocket.java:168: verify: JML assertion is false
-        //@ check !thrown;
-            ^
 testspecs/other/java-net-ServerSocket/TestServerSocket.java:174: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:180: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:187: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:193: verify: JML assertion is false
         //@ check !(n >= 0);
             ^
-testspecs/other/java-net-ServerSocket/TestServerSocket.java:184: verify: JML assertion is false
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:203: verify: JML assertion is false
         //@ check s.isClosed();
             ^
-testspecs/other/java-net-ServerSocket/TestServerSocket.java:195: verify: JML assertion is false
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:214: verify: JML assertion is false
         //@ check x == null;
+            ^
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:247: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:253: verify: JML assertion is false
+        //@ check !c;
+            ^
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:260: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:266: verify: JML assertion is false
+        //@ check t != s;
+            ^
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:272: verify: JML assertion is false
+        //@ check s.isClosed();
+            ^
+testspecs/other/java-net-ServerSocket/TestServerSocket.java:279: verify: JML assertion is false
+        //@ check o == null;
             ^
 DONE
 

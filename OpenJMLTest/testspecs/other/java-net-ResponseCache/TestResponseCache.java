@@ -8,6 +8,8 @@ public class TestResponseCache {
         setDefault();
         wrong_setDefault_1();
         wrong_setDefault_2();
+        use(new None(), URI.create("http://localhost/"), new URL("http://localhost/").openConnection());
+        wrong_use(new None(), URI.create("http://localhost/"), new URL("http://localhost/").openConnection());
         System.out.println("DONE");
     }
 
@@ -46,5 +48,17 @@ public class TestResponseCache {
         ResponseCache.setDefault(null);
         d = ResponseCache.getDefault();
         //@ check d != null;
+    }
+
+    public static void use(ResponseCache c, URI u, URLConnection n) throws java.io.IOException {
+        /*@ nullable */ CacheResponse r = c.get(u, "GET", new HashMap<String, List<String>>());
+        /*@ nullable */ CacheRequest q = c.put(u, n);
+        //@ check c != null;
+    }
+
+    public static void wrong_use(ResponseCache c, URI u, URLConnection n) throws java.io.IOException {
+        /*@ nullable */ CacheResponse r = c.get(u, "GET", new HashMap<String, List<String>>());
+        /*@ nullable */ CacheRequest q = c.put(u, n);
+        //@ check c == null;
     }
 }

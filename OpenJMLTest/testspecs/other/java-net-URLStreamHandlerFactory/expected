@@ -11,9 +11,17 @@ Starting proof of TestURLStreamHandlerFactory.none() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestURLStreamHandlerFactory.none() with prover !!!! - no warnings
 Starting proof of TestURLStreamHandlerFactory.wrong_none() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLStreamHandlerFactory/TestURLStreamHandlerFactory.java:26: verify: The prover cannot establish an assertion (Assert) in method wrong_none
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLStreamHandlerFactory/TestURLStreamHandlerFactory.java:28: verify: The prover cannot establish an assertion (Assert) in method wrong_none
         //@ check h != null;
             ^
 Completed proof of TestURLStreamHandlerFactory.wrong_none() with prover !!!! - with warnings
+Starting proof of TestURLStreamHandlerFactory.create(java.net.URLStreamHandlerFactory) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLStreamHandlerFactory.create(java.net.URLStreamHandlerFactory) with prover !!!! - no warnings
+Starting proof of TestURLStreamHandlerFactory.wrong_create(java.net.URLStreamHandlerFactory) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLStreamHandlerFactory/TestURLStreamHandlerFactory.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_create
+        //@ check f == null;
+            ^
+Completed proof of TestURLStreamHandlerFactory.wrong_create(java.net.URLStreamHandlerFactory) with prover !!!! - with warnings
 Completed proving methods in TestURLStreamHandlerFactory
-1 verification failure
+2 verification failures
