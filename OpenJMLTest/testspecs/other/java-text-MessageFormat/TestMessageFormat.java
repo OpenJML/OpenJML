@@ -1,0 +1,167 @@
+import java.text.*;
+import java.util.Locale;
+
+public class TestMessageFormat {
+
+    @org.jmlspecs.annotation.SkipEsc
+    public static void main(String... args) throws ParseException {
+        locale(Locale.ROOT);
+        wrong_locale_1(Locale.ROOT);
+        wrong_locale_2(Locale.ROOT);
+        format("x");
+        wrong_format_1("x");
+        wrong_format_2("x");
+        formats(new MessageFormat("a {0}"), Locale.ROOT);
+        wrong_formats_1(new MessageFormat("a {0}"), Locale.ROOT);
+        wrong_formats_2(new MessageFormat("a {0}"), Locale.ROOT);
+        wrong_formats_3(new MessageFormat("a {0}"), Locale.ROOT);
+        wrong_formats_4(new MessageFormat("a {0}"), Locale.ROOT);
+        parse(new MessageFormat("a {0}"));
+        wrong_parse_1(new MessageFormat("a {0}"));
+        wrong_parse_2(new MessageFormat("a {0}"));
+        equality(new MessageFormat("a {0}"));
+        wrong_equality_1(new MessageFormat("a {0}"));
+        wrong_equality_2(new MessageFormat("a {0}"));
+        wrong_equality_3(new MessageFormat("a {0}"));
+        System.out.println("DONE");
+    }
+
+    public static void locale(Locale l) throws ParseException {
+        MessageFormat m = new MessageFormat("a {0}", l);
+        //@ check m.getLocale() == l;
+        m.setLocale(null);
+        //@ check m.getLocale() == null;
+    }
+
+    public static void format(Object o) throws ParseException {
+        String s = MessageFormat.format("a {0}", o);
+        //@ check s != null;
+        MessageFormat m = new MessageFormat("a {0}");
+        StringBuffer b = new StringBuffer();
+        StringBuffer c = m.format(new Object[]{ o }, b, new FieldPosition(0));
+        //@ check c == b;
+    }
+
+    public static void formats(MessageFormat m, Locale l) throws ParseException {
+        m.setLocale(l);
+        /*@ nullable */ Format[] f = m.getFormats();
+        //@ check f != null;
+        m.setFormats(f);
+        m.setFormatsByArgumentIndex(f);
+        m.setFormatByArgumentIndex(5, null);
+        m.setFormat(0, null);
+        //@ check m.getLocale() == l;
+        m.applyPattern("b {0}");
+        //@ check m.getLocale() == l;
+        String p = m.toPattern();
+        //@ check p != null;
+    }
+
+    public static void parse(MessageFormat m) throws ParseException {
+        /*@ nullable */ Object[] a = m.parse("a b");
+        //@ check a != null;
+        /*@ nullable */ Object /*@ nullable */ [] b = m.parse(null, new ParsePosition(0));
+        //@ check b.length == 0;
+    }
+
+    public static void equality(MessageFormat m) throws ParseException {
+        boolean b = m.equals(m);
+        //@ check b;
+        boolean c = m.equals(null);
+        //@ check !c;
+        Object k = m.clone();
+        //@ check k != m;
+    }
+
+    public static void wrong_locale_1(Locale l) throws ParseException {
+        MessageFormat m = new MessageFormat("a {0}", l);
+        //@ check m.getLocale() != l;
+    }
+
+    public static void wrong_locale_2(Locale l) throws ParseException {
+        MessageFormat m = new MessageFormat("a {0}", l);
+        m.setLocale(null);
+        //@ check m.getLocale() != null;
+    }
+
+    public static void wrong_format_1(Object o) throws ParseException {
+        String s = MessageFormat.format("a {0}", o);
+        //@ check s == null;
+    }
+
+    public static void wrong_format_2(Object o) throws ParseException {
+        String s = MessageFormat.format("a {0}", o);
+        MessageFormat m = new MessageFormat("a {0}");
+        StringBuffer b = new StringBuffer();
+        StringBuffer c = m.format(new Object[]{ o }, b, new FieldPosition(0));
+        //@ check c != b;
+    }
+
+    public static void wrong_formats_1(MessageFormat m, Locale l) throws ParseException {
+        m.setLocale(l);
+        /*@ nullable */ Format[] f = m.getFormats();
+        //@ check f == null;
+    }
+
+    public static void wrong_formats_2(MessageFormat m, Locale l) throws ParseException {
+        m.setLocale(l);
+        /*@ nullable */ Format[] f = m.getFormats();
+        m.setFormats(f);
+        m.setFormatsByArgumentIndex(f);
+        m.setFormatByArgumentIndex(5, null);
+        m.setFormat(0, null);
+        //@ check m.getLocale() != l;
+    }
+
+    public static void wrong_formats_3(MessageFormat m, Locale l) throws ParseException {
+        m.setLocale(l);
+        /*@ nullable */ Format[] f = m.getFormats();
+        m.setFormats(f);
+        m.setFormatsByArgumentIndex(f);
+        m.setFormatByArgumentIndex(5, null);
+        m.setFormat(0, null);
+        m.applyPattern("b {0}");
+        //@ check m.getLocale() != l;
+    }
+
+    public static void wrong_formats_4(MessageFormat m, Locale l) throws ParseException {
+        m.setLocale(l);
+        /*@ nullable */ Format[] f = m.getFormats();
+        m.setFormats(f);
+        m.setFormatsByArgumentIndex(f);
+        m.setFormatByArgumentIndex(5, null);
+        m.setFormat(0, null);
+        m.applyPattern("b {0}");
+        String p = m.toPattern();
+        //@ check p == null;
+    }
+
+    public static void wrong_parse_1(MessageFormat m) throws ParseException {
+        /*@ nullable */ Object[] a = m.parse("a b");
+        //@ check a == null;
+    }
+
+    public static void wrong_parse_2(MessageFormat m) throws ParseException {
+        /*@ nullable */ Object[] a = m.parse("a b");
+        /*@ nullable */ Object /*@ nullable */ [] b = m.parse(null, new ParsePosition(0));
+        //@ check b.length != 0;
+    }
+
+    public static void wrong_equality_1(MessageFormat m) throws ParseException {
+        boolean b = m.equals(m);
+        //@ check !b;
+    }
+
+    public static void wrong_equality_2(MessageFormat m) throws ParseException {
+        boolean b = m.equals(m);
+        boolean c = m.equals(null);
+        //@ check c;
+    }
+
+    public static void wrong_equality_3(MessageFormat m) throws ParseException {
+        boolean b = m.equals(m);
+        boolean c = m.equals(null);
+        Object k = m.clone();
+        //@ check k == m;
+    }
+}
