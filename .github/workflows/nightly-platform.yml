@@ -1,7 +1,7 @@
 name: Nightly test of OpenJML on one platform
 
 ## Called by nightly.yml, once for each platform: builds OpenJML, then runs all the tests on that build.
-## The build job uploads the built JDK as an artifact, and the test jobs (othertests, unittests1/2/3) download it instead of rebuilding.
+## The build job uploads the built JDK as an artifact, and the test jobs (othertests, unittests1, unittests2, ...) download it instead of rebuilding.
 
 ## Windows: OpenJML is a Windows build used from WSL. The test jobs run their run: steps under wsl-bash on
 ## Windows (bash elsewhere), so those steps must not use Windows environment variables such as GITHUB_WORKSPACE or
@@ -133,8 +133,14 @@ jobs:
         os-label: ${{ inputs.label }}
         
 
-  ## These jobs download the pre-built artifact and run subsets of the unit tests in parallel
-  unittests1:
+  ## These jobs download the pre-built artifact and each run a share of the unit tests
+  unittests:
+    name: unittests${{ matrix.part }}
+    strategy:
+      matrix:
+        ## The number of shares is the length of this list, and only of this list
+        part: [ 1, 2, 3, 4 ]
+      fail-fast: false
     ## To revert to self-contained jobs (no artifact sharing): remove 'needs: build',
     ## comment out the Download step below, and uncomment the Build step below.
     needs: build
@@ -171,107 +177,12 @@ jobs:
         ## One test JVM per core: more jobs than cores slow proofs into solver timeouts
         export JOBS=$(getconf _NPROCESSORS_ONLN)
         echo "JOBS=$JOBS; memory: $( (free -h 2>/dev/null || sysctl -n hw.memsize) | head -2 | tr '\n' ' ')"
-        PATH="$(cd ../OpenJMLsrc && pwd):$PATH" START=1 LINES=40 make unittests-par
+        PATH="$(cd ../OpenJMLsrc && pwd):$PATH" SHARD=${{ matrix.part }}/${{ strategy.job-total }} make unittests-par
 
     ## Reports the failed tests in this job's log and uploads the test logs, whether or not the tests passed
     - name: Report test failures and upload test logs
       if: always()
       uses: ./ACTIONS/.github/actions/openjml-test-report/
       with:
-        job-name: unittests1
-        os-label: ${{ inputs.label }}
-
-  unittests2:
-    ## To revert to self-contained jobs (no artifact sharing): remove 'needs: build',
-    ## comment out the Download step below, and uncomment the Build step below.
-    needs: build
-    runs-on: ${{ inputs.os }}
-    ## On Windows, run: steps use bash in WSL (see the note at the top)
-    defaults:
-      run:
-        shell: ${{ inputs.label == 'windows' && 'wsl-bash {0}' || 'bash' }}
-
-    steps:
-    - name: Checkout actions
-      uses: actions/checkout@v6
-      with:
-        sparse-checkout: ./.github
-        path: ACTIONS
-    - name: OS setup
-      uses: ./ACTIONS/.github/actions/os-setup/
-    - name: Checkout OpenJML
-      uses: ./ACTIONS/.github/actions/openjml-checkout/
-      with:
-        branch: ${{ github.ref_name }}
-        specs-branch: ${{ inputs.specs-branch }}
-        os-label: ${{ inputs.label }}
-    #- name: Build OpenJML  ## uncomment (and remove Download step) to revert to self-contained
-    #  uses: ./ACTIONS/.github/actions/openjml-build/
-    - name: Download build artifact
-      uses: ./ACTIONS/.github/actions/openjml-download/
-      with:
-        os-label: ${{ inputs.label }}
-
-    - name: Run unit tests
-      run: |
-        cd OpenJML/OpenJMLTest
-        ## One test JVM per core: more jobs than cores slow proofs into solver timeouts
-        export JOBS=$(getconf _NPROCESSORS_ONLN)
-        echo "JOBS=$JOBS; memory: $( (free -h 2>/dev/null || sysctl -n hw.memsize) | head -2 | tr '\n' ' ')"
-        PATH="$(cd ../OpenJMLsrc && pwd):$PATH" START=41 LINES=30 make unittests-par
-
-    ## Reports the failed tests in this job's log and uploads the test logs, whether or not the tests passed
-    - name: Report test failures and upload test logs
-      if: always()
-      uses: ./ACTIONS/.github/actions/openjml-test-report/
-      with:
-        job-name: unittests2
-        os-label: ${{ inputs.label }}
-
-  unittests3:
-    ## To revert to self-contained jobs (no artifact sharing): remove 'needs: build',
-    ## comment out the Download step below, and uncomment the Build step below.
-    needs: build
-    runs-on: ${{ inputs.os }}
-    ## On Windows, run: steps use bash in WSL (see the note at the top)
-    defaults:
-      run:
-        shell: ${{ inputs.label == 'windows' && 'wsl-bash {0}' || 'bash' }}
-
-    steps:
-    - name: Checkout actions
-      uses: actions/checkout@v6
-      with:
-        sparse-checkout: ./.github
-        path: ACTIONS
-    - name: OS setup
-      uses: ./ACTIONS/.github/actions/os-setup/
-    - name: Checkout OpenJML
-      uses: ./ACTIONS/.github/actions/openjml-checkout/
-      with:
-        branch: ${{ github.ref_name }}
-        specs-branch: ${{ inputs.specs-branch }}
-        os-label: ${{ inputs.label }}
-    #- name: Build OpenJML  ## uncomment (and remove Download step) to revert to self-contained
-    #  uses: ./ACTIONS/.github/actions/openjml-build/
-    - name: Download build artifact
-      uses: ./ACTIONS/.github/actions/openjml-download/
-      with:
-        os-label: ${{ inputs.label }}
-
-    - name: Run unit tests
-      run: |
-        cd OpenJML/OpenJMLTest
-        ## The last of the unittests jobs: LINES is large, so that it runs all the remaining suites
-        ## One test JVM per core: more jobs than cores slow proofs into solver timeouts
-        export JOBS=$(getconf _NPROCESSORS_ONLN)
-        echo "JOBS=$JOBS; memory: $( (free -h 2>/dev/null || sysctl -n hw.memsize) | head -2 | tr '\n' ' ')"
-        PATH="$(cd ../OpenJMLsrc && pwd):$PATH" START=71 LINES=1000 make unittests-par
-
-    ## Reports the failed tests in this job's log and uploads the test logs, whether or not the tests passed
-    - name: Report test failures and upload test logs
-      if: always()
-      uses: ./ACTIONS/.github/actions/openjml-test-report/
-      with:
-        job-name: unittests3
+        job-name: unittests${{ matrix.part }}
         os-label: ${{ inputs.label }}
