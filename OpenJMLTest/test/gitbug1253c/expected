@@ -1,0 +1,8 @@
+test/gitbug1253c/TestJava.jml:6: error: The implicit accessor TestJava.a() of a record cannot be declared in a specification file: declare it in the .java file as well
+    public int a(); // ERROR
+               ^
+test/gitbug1253c/TestJava.jml:13: error: There is no method to match this Java declaration in the specification file: TestJava.c()
+    public int c(); // ERROR
+               ^
+Operation not performed because of parse or type errors
+2 errors

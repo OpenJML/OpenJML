@@ -1459,4 +1459,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1253b() {
         helpEscSimple();
     }
+
+    // A .jml file that specifies an implicit accessor (#1253)
+    @Test
+    public void gitbug1253c() {
+        helpEscSimple();
+    }
 }

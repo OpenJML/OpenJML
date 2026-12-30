@@ -339,12 +339,11 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
     				// A Java method declaration in the specification file
     				if (matchSym == null) {
                         ok = false;
-                        if (!sourceDecl.sym.isRecord()) {
-                            utils.error(specMethodDecl.sourcefile, specMethodDecl, "jml.message", "There is no method to match this Java declaration in the specification file: " + sourceDecl.sym + "." + specMethodDecl.sym);
+                        if (specMethodDecl.params.isEmpty() && TreeInfo.recordFields(sourceDecl).stream().anyMatch(f -> f.name == specMethodDecl.name)) {
+                            // An implicit accessor has no body to check specifications against (#1253)
+                            utils.error(specMethodDecl.sourcefile, specMethodDecl, "jml.implicit.accessor.specs", sourceDecl.sym + "." + specMethodDecl.sym);
                         } else {
-                            boolean matchesParameter = false;
-                            for (var p: specsDecl.defs) if (p instanceof JCVariableDecl vp && vp.name == specMethodDecl.name) matchesParameter = true;
-                            if (!matchesParameter) utils.error(specMethodDecl.sourcefile, specMethodDecl, "jml.message", "There is no method to match this Java declaration in the specification file: " + sourceDecl.sym + "." + specMethodDecl.sym);
+                            utils.error(specMethodDecl.sourcefile, specMethodDecl, "jml.message", "There is no method to match this Java declaration in the specification file: " + sourceDecl.sym + "." + specMethodDecl.sym);
                         }
     				} else {
     				    boolean print = false;//specMethodDecl.name.toString().equals("of");
