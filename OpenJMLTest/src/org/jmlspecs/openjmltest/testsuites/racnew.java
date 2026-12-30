@@ -4302,7 +4302,7 @@ public class racnew extends RacBase {
                 );
     }
 
-    // RAC reports a non_null loop variable over an array whose elements may be null (#1399)
+    // RAC reports each null array element read into a non_null loop variable (#1399, #1379)
     @Test
     public void gitbug1399_NullElement() {
         helpRacText("tt.TestJava",
@@ -4316,8 +4316,8 @@ public class racnew extends RacBase {
                   }
                 }
                 """
-                ,"/tt/TestJava.java:5: warning: o is non_null but the type of b allows null array elements",33
-                ,"/tt/TestJava.java:5: JML array elements may be null where non-null elements are required"
+                ,"/tt/TestJava.java:5: JML null initialization of non_null variable o" // b[0]
+                ,"/tt/TestJava.java:5: JML null initialization of non_null variable o" // b[1]
                 ,"END"
                 );
     }

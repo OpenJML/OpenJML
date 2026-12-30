@@ -22180,6 +22180,27 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return loopSpecs;
     }
 
+	/** The type of the elements of an Iterable: the type argument of Iterable, which need not be one of 'type' itself */
+	protected Type iterableElementType(Type type) {
+		Type base = types.asSuper(type, syms.iterableType.tsym);
+		if (base == null || base.allparams().isEmpty()) return syms.objectType;
+		return types.wildUpperBound(base.allparams().head);
+	}
+
+	/** Whether the type of a for-each variable or element is non-null; the loop may be from a model program, in which
+	 *  a type variable stands for the caller's type argument */
+	protected boolean isNonNullForeachType(Type type) {
+		return specs.isNonNull(typevarValue(type, typevarMapping), enclosingClass);
+	}
+
+	/** Checks that the just-declared variable of a for-each loop is not null, if it is non-null and the element type is
+	 *  not (#1379). RAC also needs the check to follow the declaration (#947). */
+	protected void checkForeachVariable(JmlEnhancedForLoop that, boolean elementNonNull, VarSymbol sym) {
+		if (elementNonNull || !isNonNullForeachType(that.var.type)) return;
+		addAssert(that.var, Label.POSSIBLY_NULL_INITIALIZATION,
+				treeutils.makeNeqObject(that.var.pos, treeutils.makeIdent(that.var.pos, sym), treeutils.nullLit), that.var.name);
+	}
+
 	// OK
 	@Override
 	public void visitJmlEnhancedForLoop(JmlEnhancedForLoop that) {
@@ -22267,6 +22288,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		Boolean splitInfo = null;
 		boolean doRemainderOfLoop = true;
 		boolean isArray = that.expr.type.getTag() == TypeTag.ARRAY;
+		boolean elementNonNull; // whether the type of the elements is non-null
 		if (isArray || !rac) {
 
 			JCExpression lengthExpr = null;
@@ -22274,14 +22296,6 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				array = convertExpr(that.expr);
 				lengthExpr = treeutils.makeLength(array, array);
 				lengthExpr = newTemp(lengthExpr); // FIXME - could give it a recognizable name
-				Type elemType = ((Type.ArrayType)that.expr.type).getComponentType();
-                //System.out.println("FOREACH " + that.expr + " " + that.expr.type + " " + array.type + " " + elemType);
-				if (isNonNullLocal(that.var.type) && isNullableLocal(elemType)) {
-//				    utils.warning(that.var, "jml.message", that.var.name + " is non_null but the type of " + that.expr + " allows null array elements");
-                    // The raw \nonnullelements function is not tied to .length in SMT (#1372)
-                    JCExpression e4 = wrapTranslatedNonnullelements(that.expr, copy(array));
-                    addAssert(that.expr, Label.NULL_ELEMENT, e4);
-				}
 			} else {
 			    //System.out.println("LOOP " + that.expr.type + " " + that);
 				JCExpression e = convertExpr(that.expr);
@@ -22352,6 +22366,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				JCExpression aa = new JmlBBArrayAccess(null, array, treeutils.makeIdent(that.pos, indexDecl.sym));
 				aa.pos = array.pos;
 				aa.setType(typevarValue(((Type.ArrayType) array.type).elemtype, typevarMapping));
+				elementNonNull = isNonNullLocal(typevarValue(((Type.ArrayType)that.expr.type).getComponentType(), typevarMapping)); // as in visitIndexed
+				if (esc && elementNonNull)
+					addAssume(that.var, Label.IMPLICIT_ASSUME, treeutils.makeNotNull(that.var, copy(aa)));
 				aa = addImplicitConversion(array, that.var.type, aa);
 				JCVariableDecl loopVarDecl = treeutils.makeVarDef(that.var.type, that.var.name, methodDecl.sym, aa);
 				loopVarDecl.sym = that.var.sym; // We share syms; if we don't we have to add
@@ -22383,10 +22400,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				fa.sym = syms.iterableType.tsym.members().findFirst(niter);
 				fa.type = typevarValue(fa.sym.type, typevarMapping);
 
-				var typeargs = that.expr.type.getTypeArguments();
-				var typearg = syms.objectType;
-				if (typeargs.size() > 0)
-					typearg = typeargs.head;
+				Type typearg = iterableElementType(that.expr.type);
 
 		        //System.out.println("FOREACH MAP-B " + typevarMapping);
                 //System.out.println("CALLED TYPEVARVALUE-B " + fa.sym.type + " " + fa.type + " " + typevarMapping + " " + typearg); Utils.dumpStack();
@@ -22396,14 +22410,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				e = M.at(that.var).Indexed(fa, index);
 				e.type = typearg;
 
-				boolean nn = specs.isNonNull(typearg, enclosingClass);
+				elementNonNull = isNonNullForeachType(typearg);
 				e = convertJML(e);
-				if (nn)
+				if (elementNonNull)
 					addAssume(that.var, Label.IMPLICIT_ASSUME, treeutils.makeNotNull(that.var, e));
-
-				// FIXME - the above is not a general solution to calculating argtype
-				// FIXME - should also check the nullity of the declared variable and see if an
-				// assert is needed
 
                 //System.out.println("FOREACH MAP-C " + typevarMapping);
 				Type vtype = typevarValue(that.var.type, typevarMapping);
@@ -22414,11 +22424,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				// assign the foreach loop variable
 				addStat(loopVarDecl);
 				//Utils.debugOut().println("    DECL " + loopVarDecl);
-				if (specs.isNonNull(vtype)) { // Only checks for explicit NonNull -- FIXME - is that correct
-					addAssume(that, Label.NULL_CHECK,
-							treeutils.makeNotNull(that, treeutils.makeIdent(that, loopVarDecl.sym)));
-				}
 			}
+
+			if (doRemainderOfLoop) checkForeachVariable(that, elementNonNull, that.var.sym);
 
 		} else { // rac && !isArray
 			// Have an iterable instead of an array, with RAC
@@ -22486,6 +22494,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				vd.sym = that.var.sym; // We share syms; if we don't we have to add
 				// a mapping to paramActuals
 			}
+			elementNonNull = isNonNullForeachType(iterableElementType(that.expr.type));
+			checkForeachVariable(that, elementNonNull, vd.sym);
 
 		}
 

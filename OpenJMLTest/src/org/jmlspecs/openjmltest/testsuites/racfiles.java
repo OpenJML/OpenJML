@@ -1152,4 +1152,10 @@ public class racfiles extends RacBase {
     public void gitbug1429loops() {
         helpRac("test/gitbug1429loops/LoopFrames.java", "test/gitbug1429loops", "LoopFrames");
     }
+
+    // For-each loops check each element read into a non-null variable (#1379)
+    @Test
+    public void gitbug1379_rac() {
+        helpRac("test/gitbug1379_rac/Test.java", "test/gitbug1379_rac", "Test");
+    }
 }

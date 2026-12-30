@@ -1411,4 +1411,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1436() {
         helpEscSimple();
     }
+
+    // For-each loops check each element read into a non-null variable (#1379)
+    @Test
+    public void gitbug1379() {
+        helpEscSimple();
+    }
 }
