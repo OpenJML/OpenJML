@@ -1411,4 +1411,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1436() {
         helpEscSimple();
     }
+
+    // Set.of throws IllegalArgumentException for duplicate elements
+    @Test
+    public void gitbug1460() {
+        helpEscSimple();
+    }
 }
