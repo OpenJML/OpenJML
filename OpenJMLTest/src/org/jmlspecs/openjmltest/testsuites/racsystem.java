@@ -45,7 +45,7 @@ public class racsystem extends RacBase {
                 }
                 """
                 ,"Catching an AssertionError: class org.jmlspecs.runtime.JmlAssertionError$Precondition /tt/TestJava.java:10: verify: JML precondition is false"
-                ,"$SPECS/java/io/File.jml:104: verify: Associated declaration: /tt/TestJava.java:10:"
+                ,"$SPECS/java/io/File.jml:297: verify: Associated declaration: /tt/TestJava.java:10:"
                 ,"END"
                 );
     }
