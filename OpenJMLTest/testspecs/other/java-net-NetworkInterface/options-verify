@@ -1,2 +1,3 @@
 # Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
---method=.*NetworkInterface\.(boundInetAddress0|<T>enumerationFromArray|getAll|getByIndex0|getByInetAddress0|getByName0|getDefault|getDisplayName|getMacAddr0|getMTU0|getName|getParent|init|isBoundInetAddress|isLoopback0|isP2P0|isUp0|isVirtual|<T>streamFromArray|supportsMulticast0|toString)\(.*
+--method=.*java\.net\.NetworkInterface\.(boundInetAddress0|enumerationFromArray|getAll|getByIndex0|getByInetAddress0|getByName0|getDefault|getDisplayName|getMTU0|getMacAddr0|getName|getParent|init|isBoundInetAddress|isLoopback0|isP2P0|isUp0|isVirtual|streamFromArray|supportsMulticast0|toString)\(.*
+--exclude=readObject;writeObject;readObjectNoData;readResolve;writeReplace;java\.net\.NetworkInterface\.1\.hasMoreElements\(.*;java\.net\.NetworkInterface\.1\.nextElement\(.*

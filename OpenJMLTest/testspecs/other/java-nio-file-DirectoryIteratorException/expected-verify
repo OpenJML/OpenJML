@@ -1,0 +1,7 @@
+Proving methods in java.nio.file.DirectoryIteratorException
+Starting proof of java.nio.file.DirectoryIteratorException.DirectoryIteratorException(java.io.IOException) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.file.DirectoryIteratorException.DirectoryIteratorException(java.io.IOException) with prover !!!! - no warnings
+Skipping proof of java.nio.file.DirectoryIteratorException.getCause() (Skipping java.nio.file.DirectoryIteratorException.getCause because it matches the exclusion getCause)
+Skipping proof of java.nio.file.DirectoryIteratorException.readObject(java.io.ObjectInputStream) (Skipping java.nio.file.DirectoryIteratorException.readObject because it matches the exclusion readObject)
+Completed proving methods in java.nio.file.DirectoryIteratorException

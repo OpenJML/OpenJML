@@ -1,0 +1,17 @@
+Proving methods in java.net.JarURLConnection
+Skipping proof of java.net.JarURLConnection.JarURLConnection(java.net.URL) (Skipping java.net.JarURLConnection.JarURLConnection because it does not match .*JarURLConnection\.(getEntryName|getJarFile|getJarFileURL)\(.*)
+Skipping proof of java.net.JarURLConnection.parseSpecs(java.net.URL) (Skipping java.net.JarURLConnection.parseSpecs because it does not match .*JarURLConnection\.(getEntryName|getJarFile|getJarFileURL)\(.*)
+Starting proof of java.net.JarURLConnection.getJarFileURL() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.JarURLConnection.getJarFileURL() with prover !!!! - no warnings
+Starting proof of java.net.JarURLConnection.getEntryName() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.JarURLConnection.getEntryName() with prover !!!! - no warnings
+Starting proof of java.net.JarURLConnection.getJarFile() with prover !!!!
+Completed proof of java.net.JarURLConnection.getJarFile() with prover !!!! - no warnings
+Skipping proof of java.net.JarURLConnection.getManifest() (Skipping java.net.JarURLConnection.getManifest because it does not match .*JarURLConnection\.(getEntryName|getJarFile|getJarFileURL)\(.*)
+Skipping proof of java.net.JarURLConnection.getJarEntry() (Skipping java.net.JarURLConnection.getJarEntry because it does not match .*JarURLConnection\.(getEntryName|getJarFile|getJarFileURL)\(.*)
+Skipping proof of java.net.JarURLConnection.getAttributes() (Skipping java.net.JarURLConnection.getAttributes because it does not match .*JarURLConnection\.(getEntryName|getJarFile|getJarFileURL)\(.*)
+Skipping proof of java.net.JarURLConnection.getMainAttributes() (Skipping java.net.JarURLConnection.getMainAttributes because it does not match .*JarURLConnection\.(getEntryName|getJarFile|getJarFileURL)\(.*)
+Skipping proof of java.net.JarURLConnection.getCertificates() (Skipping java.net.JarURLConnection.getCertificates because it does not match .*JarURLConnection\.(getEntryName|getJarFile|getJarFileURL)\(.*)
+Completed proving methods in java.net.JarURLConnection

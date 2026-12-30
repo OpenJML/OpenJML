@@ -1,0 +1,53 @@
+Proving methods in java.net.DatagramSocket
+Starting proof of java.net.DatagramSocket.delegate() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.DatagramSocket.delegate() with prover !!!! - no warnings
+Skipping proof of java.net.DatagramSocket.DatagramSocket(java.net.DatagramSocket) (Skipping java.net.DatagramSocket.DatagramSocket because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.DatagramSocket() (Skipping java.net.DatagramSocket.DatagramSocket because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.DatagramSocket(java.net.DatagramSocketImpl) (Skipping java.net.DatagramSocket.DatagramSocket because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.DatagramSocket(java.net.@Nullable SocketAddress) (Skipping java.net.DatagramSocket.DatagramSocket because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.DatagramSocket(int) (Skipping java.net.DatagramSocket.DatagramSocket because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.DatagramSocket(int,java.net.@Nullable InetAddress) (Skipping java.net.DatagramSocket.DatagramSocket because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.bind(java.net.@Nullable SocketAddress) (Skipping java.net.DatagramSocket.bind because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.connect(java.net.@Nullable InetAddress,int) (Skipping java.net.DatagramSocket.connect because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.connect(java.net.@Nullable SocketAddress) (Skipping java.net.DatagramSocket.connect because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.disconnect() (Skipping java.net.DatagramSocket.disconnect because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.isBound() (Skipping java.net.DatagramSocket.isBound because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.isConnected() (Skipping java.net.DatagramSocket.isConnected because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.getInetAddress() (Skipping java.net.DatagramSocket.getInetAddress because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.getPort() (Skipping java.net.DatagramSocket.getPort because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.getRemoteSocketAddress() (Skipping java.net.DatagramSocket.getRemoteSocketAddress because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.getLocalSocketAddress() (Skipping java.net.DatagramSocket.getLocalSocketAddress because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.send(java.net.DatagramPacket) (Skipping java.net.DatagramSocket.send because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.receive(java.net.DatagramPacket) (Skipping java.net.DatagramSocket.receive because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.getLocalAddress() (Skipping java.net.DatagramSocket.getLocalAddress because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.getLocalPort() (Skipping java.net.DatagramSocket.getLocalPort because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.setSoTimeout(int) (Skipping java.net.DatagramSocket.setSoTimeout because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.getSoTimeout() (Skipping java.net.DatagramSocket.getSoTimeout because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.setSendBufferSize(int) (Skipping java.net.DatagramSocket.setSendBufferSize because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.getSendBufferSize() (Skipping java.net.DatagramSocket.getSendBufferSize because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.setReceiveBufferSize(int) (Skipping java.net.DatagramSocket.setReceiveBufferSize because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.getReceiveBufferSize() (Skipping java.net.DatagramSocket.getReceiveBufferSize because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.setReuseAddress(boolean) (Skipping java.net.DatagramSocket.setReuseAddress because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.getReuseAddress() (Skipping java.net.DatagramSocket.getReuseAddress because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.setBroadcast(boolean) (Skipping java.net.DatagramSocket.setBroadcast because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.getBroadcast() (Skipping java.net.DatagramSocket.getBroadcast because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.setTrafficClass(int) (Skipping java.net.DatagramSocket.setTrafficClass because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.getTrafficClass() (Skipping java.net.DatagramSocket.getTrafficClass because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.close() (Skipping java.net.DatagramSocket.close because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.isClosed() (Skipping java.net.DatagramSocket.isClosed because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Starting proof of java.net.DatagramSocket.getChannel() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.DatagramSocket.getChannel() with prover !!!! - no warnings
+Skipping proof of java.net.DatagramSocket.setDatagramSocketImplFactory(java.net.DatagramSocketImplFactory) (Skipping java.net.DatagramSocket.setDatagramSocketImplFactory because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.<T>setOption(java.net.SocketOption<T>,@Nullable T) (Skipping java.net.DatagramSocket.setOption because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.<T>getOption(java.net.SocketOption<T>) (Skipping java.net.DatagramSocket.getOption because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.supportedOptions() (Skipping java.net.DatagramSocket.supportedOptions because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.joinGroup(java.net.@Nullable SocketAddress,java.net.@Nullable NetworkInterface) (Skipping java.net.DatagramSocket.joinGroup because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.leaveGroup(java.net.@Nullable SocketAddress,java.net.@Nullable NetworkInterface) (Skipping java.net.DatagramSocket.leaveGroup because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Proving methods in java.net.DatagramSocket.1
+Completed proving methods in java.net.DatagramSocket.1
+Skipping proof of java.net.DatagramSocket.toSocketException(java.io.IOException) (Skipping java.net.DatagramSocket.toSocketException because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.<T>createDelegate(java.net.SocketAddress,Class<T>) (Skipping java.net.DatagramSocket.createDelegate because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Skipping proof of java.net.DatagramSocket.<clinit>() (Skipping java.net.DatagramSocket.<clinit> because it does not match .*java\.net\.DatagramSocket\.(delegate|getChannel)\(.*)
+Completed proving methods in java.net.DatagramSocket

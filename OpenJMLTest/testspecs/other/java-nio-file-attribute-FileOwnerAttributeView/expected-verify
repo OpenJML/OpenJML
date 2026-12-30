@@ -1,0 +1,8 @@
+Proving methods in java.nio.file.attribute.FileOwnerAttributeView
+Starting proof of java.nio.file.attribute.FileOwnerAttributeView.name() with prover !!!!
+Completed proof of java.nio.file.attribute.FileOwnerAttributeView.name() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.FileOwnerAttributeView.getOwner() with prover !!!!
+Completed proof of java.nio.file.attribute.FileOwnerAttributeView.getOwner() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.FileOwnerAttributeView.setOwner(java.nio.file.attribute.UserPrincipal) with prover !!!!
+Completed proof of java.nio.file.attribute.FileOwnerAttributeView.setOwner(java.nio.file.attribute.UserPrincipal) with prover !!!! - no warnings
+Completed proving methods in java.nio.file.attribute.FileOwnerAttributeView

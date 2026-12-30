@@ -1,0 +1,47 @@
+Proving methods in java.net.Authenticator
+Starting proof of java.net.Authenticator.Authenticator() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.Authenticator.Authenticator() with prover !!!! - no warnings
+Proving methods in java.net.Authenticator.RequestorType
+Skipping proof of java.net.Authenticator.RequestorType.RequestorType() (Skipping java.net.Authenticator.RequestorType.RequestorType because it does not match .*Authenticator\.(Authenticator|getPasswordAuthentication|getRequestingHost|getRequestingPort|getRequestingPrompt|getRequestingProtocol|getRequestingScheme|getRequestingSite|getRequestingURL|getRequestorType|requestPasswordAuthenticationInstance|reset)\(.*)
+Completed proving methods in java.net.Authenticator.RequestorType
+Starting proof of java.net.Authenticator.reset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.Authenticator.reset() with prover !!!! - no warnings
+Skipping proof of java.net.Authenticator.setDefault(java.net.@Nullable Authenticator) (Skipping java.net.Authenticator.setDefault because it does not match .*Authenticator\.(Authenticator|getPasswordAuthentication|getRequestingHost|getRequestingPort|getRequestingPrompt|getRequestingProtocol|getRequestingScheme|getRequestingSite|getRequestingURL|getRequestorType|requestPasswordAuthenticationInstance|reset)\(.*)
+Skipping proof of java.net.Authenticator.getDefault() (Skipping java.net.Authenticator.getDefault because it does not match .*Authenticator\.(Authenticator|getPasswordAuthentication|getRequestingHost|getRequestingPort|getRequestingPrompt|getRequestingProtocol|getRequestingScheme|getRequestingSite|getRequestingURL|getRequestorType|requestPasswordAuthenticationInstance|reset)\(.*)
+Skipping proof of java.net.Authenticator.requestPasswordAuthentication(java.net.@Nullable InetAddress,int,@Nullable String,@Nullable String,@Nullable String) (Skipping java.net.Authenticator.requestPasswordAuthentication because it does not match .*Authenticator\.(Authenticator|getPasswordAuthentication|getRequestingHost|getRequestingPort|getRequestingPrompt|getRequestingProtocol|getRequestingScheme|getRequestingSite|getRequestingURL|getRequestorType|requestPasswordAuthenticationInstance|reset)\(.*)
+Skipping proof of java.net.Authenticator.requestPasswordAuthentication(@Nullable String,java.net.@Nullable InetAddress,int,@Nullable String,@Nullable String,@Nullable String) (Skipping java.net.Authenticator.requestPasswordAuthentication because it does not match .*Authenticator\.(Authenticator|getPasswordAuthentication|getRequestingHost|getRequestingPort|getRequestingPrompt|getRequestingProtocol|getRequestingScheme|getRequestingSite|getRequestingURL|getRequestorType|requestPasswordAuthenticationInstance|reset)\(.*)
+Skipping proof of java.net.Authenticator.requestPasswordAuthentication(@Nullable String,java.net.@Nullable InetAddress,int,@Nullable String,@Nullable String,@Nullable String,java.net.@Nullable URL,java.net.Authenticator.@Nullable RequestorType) (Skipping java.net.Authenticator.requestPasswordAuthentication because it does not match .*Authenticator\.(Authenticator|getPasswordAuthentication|getRequestingHost|getRequestingPort|getRequestingPrompt|getRequestingProtocol|getRequestingScheme|getRequestingSite|getRequestingURL|getRequestorType|requestPasswordAuthenticationInstance|reset)\(.*)
+Skipping proof of java.net.Authenticator.requestPasswordAuthentication(java.net.@Nullable Authenticator,@Nullable String,java.net.@Nullable InetAddress,int,@Nullable String,@Nullable String,@Nullable String,java.net.@Nullable URL,java.net.Authenticator.@Nullable RequestorType) (Skipping java.net.Authenticator.requestPasswordAuthentication because it does not match .*Authenticator\.(Authenticator|getPasswordAuthentication|getRequestingHost|getRequestingPort|getRequestingPrompt|getRequestingProtocol|getRequestingScheme|getRequestingSite|getRequestingURL|getRequestorType|requestPasswordAuthenticationInstance|reset)\(.*)
+Starting proof of java.net.Authenticator.requestPasswordAuthenticationInstance(@Nullable String,java.net.@Nullable InetAddress,int,@Nullable String,@Nullable String,@Nullable String,java.net.@Nullable URL,java.net.Authenticator.@Nullable RequestorType) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Authenticator.requestPasswordAuthenticationInstance(@Nullable String,java.net.@Nullable InetAddress,int,@Nullable String,@Nullable String,@Nullable String,java.net.@Nullable URL,java.net.Authenticator.@Nullable RequestorType) with prover !!!! - no warnings
+Starting proof of java.net.Authenticator.getRequestingHost() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Authenticator.getRequestingHost() with prover !!!! - no warnings
+Starting proof of java.net.Authenticator.getRequestingSite() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Authenticator.getRequestingSite() with prover !!!! - no warnings
+Starting proof of java.net.Authenticator.getRequestingPort() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Authenticator.getRequestingPort() with prover !!!! - no warnings
+Starting proof of java.net.Authenticator.getRequestingProtocol() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Authenticator.getRequestingProtocol() with prover !!!! - no warnings
+Starting proof of java.net.Authenticator.getRequestingPrompt() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Authenticator.getRequestingPrompt() with prover !!!! - no warnings
+Starting proof of java.net.Authenticator.getRequestingScheme() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Authenticator.getRequestingScheme() with prover !!!! - no warnings
+Starting proof of java.net.Authenticator.getPasswordAuthentication() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Authenticator.getPasswordAuthentication() with prover !!!! - no warnings
+Starting proof of java.net.Authenticator.getRequestingURL() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Authenticator.getRequestingURL() with prover !!!! - no warnings
+Starting proof of java.net.Authenticator.getRequestorType() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Authenticator.getRequestorType() with prover !!!! - no warnings
+Completed proving methods in java.net.Authenticator

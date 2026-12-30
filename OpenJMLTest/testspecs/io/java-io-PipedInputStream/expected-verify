@@ -1,0 +1,28 @@
+Proving methods in java.io.PipedInputStream
+Starting proof of java.io.PipedInputStream.PipedInputStream(java.io.PipedOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.PipedInputStream.PipedInputStream(java.io.PipedOutputStream) with prover !!!! - no warnings
+Skipping proof of java.io.PipedInputStream.PipedInputStream(java.io.PipedOutputStream,int) (Skipping java.io.PipedInputStream.PipedInputStream because it does not match .*PipedInputStream\.(checkStateForReceive|connect|initPipe|receivedLast)\(.*;.*PipedInputStream\.PipedInputStream\(java\.io\.PipedOutputStream\))
+Skipping proof of java.io.PipedInputStream.PipedInputStream() (Skipping java.io.PipedInputStream.PipedInputStream because it does not match .*PipedInputStream\.(checkStateForReceive|connect|initPipe|receivedLast)\(.*;.*PipedInputStream\.PipedInputStream\(java\.io\.PipedOutputStream\))
+Skipping proof of java.io.PipedInputStream.PipedInputStream(int) (Skipping java.io.PipedInputStream.PipedInputStream because it does not match .*PipedInputStream\.(checkStateForReceive|connect|initPipe|receivedLast)\(.*;.*PipedInputStream\.PipedInputStream\(java\.io\.PipedOutputStream\))
+Starting proof of java.io.PipedInputStream.initPipe(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.PipedInputStream.initPipe(int) with prover !!!! - no warnings
+Starting proof of java.io.PipedInputStream.connect(java.io.PipedOutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.PipedInputStream.connect(java.io.PipedOutputStream) with prover !!!! - no warnings
+Skipping proof of java.io.PipedInputStream.receive(int) (Skipping java.io.PipedInputStream.receive because it does not match .*PipedInputStream\.(checkStateForReceive|connect|initPipe|receivedLast)\(.*;.*PipedInputStream\.PipedInputStream\(java\.io\.PipedOutputStream\))
+Skipping proof of java.io.PipedInputStream.receive(byte[],int,int) (Skipping java.io.PipedInputStream.receive because it does not match .*PipedInputStream\.(checkStateForReceive|connect|initPipe|receivedLast)\(.*;.*PipedInputStream\.PipedInputStream\(java\.io\.PipedOutputStream\))
+Starting proof of java.io.PipedInputStream.checkStateForReceive() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.PipedInputStream.checkStateForReceive() with prover !!!! - no warnings
+Skipping proof of java.io.PipedInputStream.awaitSpace() (Skipping java.io.PipedInputStream.awaitSpace because it does not match .*PipedInputStream\.(checkStateForReceive|connect|initPipe|receivedLast)\(.*;.*PipedInputStream\.PipedInputStream\(java\.io\.PipedOutputStream\))
+Starting proof of java.io.PipedInputStream.receivedLast() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.PipedInputStream.receivedLast() with prover !!!! - no warnings
+Skipping proof of java.io.PipedInputStream.read() (Skipping java.io.PipedInputStream.read because it does not match .*PipedInputStream\.(checkStateForReceive|connect|initPipe|receivedLast)\(.*;.*PipedInputStream\.PipedInputStream\(java\.io\.PipedOutputStream\))
+Skipping proof of java.io.PipedInputStream.read(byte[],int,int) (Skipping java.io.PipedInputStream.read because it does not match .*PipedInputStream\.(checkStateForReceive|connect|initPipe|receivedLast)\(.*;.*PipedInputStream\.PipedInputStream\(java\.io\.PipedOutputStream\))
+Skipping proof of java.io.PipedInputStream.available() (Skipping java.io.PipedInputStream.available because it does not match .*PipedInputStream\.(checkStateForReceive|connect|initPipe|receivedLast)\(.*;.*PipedInputStream\.PipedInputStream\(java\.io\.PipedOutputStream\))
+Skipping proof of java.io.PipedInputStream.close() (Skipping java.io.PipedInputStream.close because it does not match .*PipedInputStream\.(checkStateForReceive|connect|initPipe|receivedLast)\(.*;.*PipedInputStream\.PipedInputStream\(java\.io\.PipedOutputStream\))
+Skipping proof of java.io.PipedInputStream.<clinit>() (Skipping java.io.PipedInputStream.<clinit> because it does not match .*PipedInputStream\.(checkStateForReceive|connect|initPipe|receivedLast)\(.*;.*PipedInputStream\.PipedInputStream\(java\.io\.PipedOutputStream\))
+Completed proving methods in java.io.PipedInputStream

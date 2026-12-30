@@ -1,2 +1,2 @@
 # Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
---method=.*Collator\.(Collator|getCollationKey|getDecomposition|getStrength|hashCode|setDecomposition|setStrength)\(.*;.*Collator\.compare\(String,String\);.*Collator\.equals\(String,String\);.*Collator\.getInstance\(\)
+--method=.*java\.text\.Collator\.(Collator|getCollationKey|getDecomposition|getStrength|hashCode|setDecomposition|setStrength)\(.*;.*java\.text\.Collator\.compare\((java\.lang\.)?String,(java\.lang\.)?String\);.*java\.text\.Collator\.equals\((java\.lang\.)?String,(java\.lang\.)?String\);.*java\.text\.Collator\.getInstance\(\)

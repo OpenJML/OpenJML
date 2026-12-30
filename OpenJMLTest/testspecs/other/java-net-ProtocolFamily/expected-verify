@@ -1,0 +1,4 @@
+Proving methods in java.net.ProtocolFamily
+Starting proof of java.net.ProtocolFamily.name() with prover !!!!
+Completed proof of java.net.ProtocolFamily.name() with prover !!!! - no warnings
+Completed proving methods in java.net.ProtocolFamily

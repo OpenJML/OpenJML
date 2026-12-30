@@ -1,0 +1,11 @@
+Proving methods in java.security.Principal
+Starting proof of java.security.Principal.equals(@Nullable Object) with prover !!!!
+Completed proof of java.security.Principal.equals(@Nullable Object) with prover !!!! - no warnings
+Starting proof of java.security.Principal.toString() with prover !!!!
+Completed proof of java.security.Principal.toString() with prover !!!! - no warnings
+Starting proof of java.security.Principal.hashCode() with prover !!!!
+Completed proof of java.security.Principal.hashCode() with prover !!!! - no warnings
+Starting proof of java.security.Principal.getName() with prover !!!!
+Completed proof of java.security.Principal.getName() with prover !!!! - no warnings
+Skipping proof of java.security.Principal.implies(javax.security.auth.@Nullable Subject) (Skipping java.security.Principal.implies because it does not match .*Principal\.(equals|getName|hashCode|toString)\(.*)
+Completed proving methods in java.security.Principal

@@ -1,0 +1,11 @@
+Proving methods in java.net.CookieHandler
+Starting proof of java.net.CookieHandler.CookieHandler() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.CookieHandler.CookieHandler() with prover !!!! - no warnings
+Skipping proof of java.net.CookieHandler.getDefault() (Skipping java.net.CookieHandler.getDefault because it does not match .*CookieHandler\.(CookieHandler|get|put)\(.*)
+Skipping proof of java.net.CookieHandler.setDefault(java.net.@Nullable CookieHandler) (Skipping java.net.CookieHandler.setDefault because it does not match .*CookieHandler\.(CookieHandler|get|put)\(.*)
+Starting proof of java.net.CookieHandler.get(java.net.URI,java.util.Map<String,java.util.List<String>>) with prover !!!!
+Completed proof of java.net.CookieHandler.get(java.net.URI,java.util.Map<String,java.util.List<String>>) with prover !!!! - no warnings
+Starting proof of java.net.CookieHandler.put(java.net.URI,java.util.Map<String,java.util.List<String>>) with prover !!!!
+Completed proof of java.net.CookieHandler.put(java.net.URI,java.util.Map<String,java.util.List<String>>) with prover !!!! - no warnings
+Completed proving methods in java.net.CookieHandler

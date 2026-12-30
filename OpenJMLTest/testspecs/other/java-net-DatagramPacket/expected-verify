@@ -1,0 +1,38 @@
+Proving methods in java.net.DatagramPacket
+Skipping proof of java.net.DatagramPacket.DatagramPacket(byte[],int,int) (Skipping java.net.DatagramPacket.DatagramPacket because it does not match .*java\.net\.DatagramPacket\.(getAddress|getData|getLength|getOffset|getPort|getSocketAddress|setAddress|setPort|setSocketAddress)\(.*)
+Skipping proof of java.net.DatagramPacket.DatagramPacket(byte[],int) (Skipping java.net.DatagramPacket.DatagramPacket because it does not match .*java\.net\.DatagramPacket\.(getAddress|getData|getLength|getOffset|getPort|getSocketAddress|setAddress|setPort|setSocketAddress)\(.*)
+Skipping proof of java.net.DatagramPacket.DatagramPacket(byte[],int,int,java.net.@Nullable InetAddress,int) (Skipping java.net.DatagramPacket.DatagramPacket because it does not match .*java\.net\.DatagramPacket\.(getAddress|getData|getLength|getOffset|getPort|getSocketAddress|setAddress|setPort|setSocketAddress)\(.*)
+Skipping proof of java.net.DatagramPacket.DatagramPacket(byte[],int,int,java.net.@Nullable SocketAddress) (Skipping java.net.DatagramPacket.DatagramPacket because it does not match .*java\.net\.DatagramPacket\.(getAddress|getData|getLength|getOffset|getPort|getSocketAddress|setAddress|setPort|setSocketAddress)\(.*)
+Skipping proof of java.net.DatagramPacket.DatagramPacket(byte[],int,java.net.@Nullable InetAddress,int) (Skipping java.net.DatagramPacket.DatagramPacket because it does not match .*java\.net\.DatagramPacket\.(getAddress|getData|getLength|getOffset|getPort|getSocketAddress|setAddress|setPort|setSocketAddress)\(.*)
+Skipping proof of java.net.DatagramPacket.DatagramPacket(byte[],int,java.net.@Nullable SocketAddress) (Skipping java.net.DatagramPacket.DatagramPacket because it does not match .*java\.net\.DatagramPacket\.(getAddress|getData|getLength|getOffset|getPort|getSocketAddress|setAddress|setPort|setSocketAddress)\(.*)
+Starting proof of java.net.DatagramPacket.getAddress() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.DatagramPacket.getAddress() with prover !!!! - no warnings
+Starting proof of java.net.DatagramPacket.getPort() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.DatagramPacket.getPort() with prover !!!! - no warnings
+Starting proof of java.net.DatagramPacket.getData() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.DatagramPacket.getData() with prover !!!! - no warnings
+Starting proof of java.net.DatagramPacket.getOffset() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.DatagramPacket.getOffset() with prover !!!! - no warnings
+Starting proof of java.net.DatagramPacket.getLength() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.DatagramPacket.getLength() with prover !!!! - no warnings
+Skipping proof of java.net.DatagramPacket.setData(byte[],int,int) (Skipping java.net.DatagramPacket.setData because it does not match .*java\.net\.DatagramPacket\.(getAddress|getData|getLength|getOffset|getPort|getSocketAddress|setAddress|setPort|setSocketAddress)\(.*)
+Starting proof of java.net.DatagramPacket.setAddress(java.net.@Nullable InetAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.DatagramPacket.setAddress(java.net.@Nullable InetAddress) with prover !!!! - no warnings
+Starting proof of java.net.DatagramPacket.setPort(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.DatagramPacket.setPort(int) with prover !!!! - no warnings
+Starting proof of java.net.DatagramPacket.setSocketAddress(java.net.@Nullable SocketAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.DatagramPacket.setSocketAddress(java.net.@Nullable SocketAddress) with prover !!!! - no warnings
+Starting proof of java.net.DatagramPacket.getSocketAddress() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.DatagramPacket.getSocketAddress() with prover !!!! - no warnings
+Skipping proof of java.net.DatagramPacket.setData(byte[]) (Skipping java.net.DatagramPacket.setData because it does not match .*java\.net\.DatagramPacket\.(getAddress|getData|getLength|getOffset|getPort|getSocketAddress|setAddress|setPort|setSocketAddress)\(.*)
+Skipping proof of java.net.DatagramPacket.setLength(int) (Skipping java.net.DatagramPacket.setLength because it does not match .*java\.net\.DatagramPacket\.(getAddress|getData|getLength|getOffset|getPort|getSocketAddress|setAddress|setPort|setSocketAddress)\(.*)
+Completed proving methods in java.net.DatagramPacket

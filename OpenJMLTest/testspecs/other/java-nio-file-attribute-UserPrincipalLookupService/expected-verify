@@ -1,0 +1,9 @@
+Proving methods in java.nio.file.attribute.UserPrincipalLookupService
+Starting proof of java.nio.file.attribute.UserPrincipalLookupService.UserPrincipalLookupService() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.file.attribute.UserPrincipalLookupService.UserPrincipalLookupService() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.UserPrincipalLookupService.lookupPrincipalByName(String) with prover !!!!
+Completed proof of java.nio.file.attribute.UserPrincipalLookupService.lookupPrincipalByName(String) with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.UserPrincipalLookupService.lookupPrincipalByGroupName(String) with prover !!!!
+Completed proof of java.nio.file.attribute.UserPrincipalLookupService.lookupPrincipalByGroupName(String) with prover !!!! - no warnings
+Completed proving methods in java.nio.file.attribute.UserPrincipalLookupService

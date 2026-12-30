@@ -1,0 +1,11 @@
+Proving methods in java.net.ResponseCache
+Starting proof of java.net.ResponseCache.ResponseCache() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.ResponseCache.ResponseCache() with prover !!!! - no warnings
+Skipping proof of java.net.ResponseCache.getDefault() (Skipping java.net.ResponseCache.getDefault because it does not match .*ResponseCache\.(ResponseCache|get|put)\(.*)
+Skipping proof of java.net.ResponseCache.setDefault(java.net.@Nullable ResponseCache) (Skipping java.net.ResponseCache.setDefault because it does not match .*ResponseCache\.(ResponseCache|get|put)\(.*)
+Starting proof of java.net.ResponseCache.get(java.net.URI,String,java.util.Map<String,java.util.List<String>>) with prover !!!!
+Completed proof of java.net.ResponseCache.get(java.net.URI,String,java.util.Map<String,java.util.List<String>>) with prover !!!! - no warnings
+Starting proof of java.net.ResponseCache.put(java.net.URI,java.net.URLConnection) with prover !!!!
+Completed proof of java.net.ResponseCache.put(java.net.URI,java.net.URLConnection) with prover !!!! - no warnings
+Completed proving methods in java.net.ResponseCache

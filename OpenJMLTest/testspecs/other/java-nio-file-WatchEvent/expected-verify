@@ -1,0 +1,18 @@
+Proving methods in java.nio.file.WatchEvent
+Proving methods in java.nio.file.WatchEvent.Kind
+Starting proof of java.nio.file.WatchEvent.Kind.name() with prover !!!!
+Completed proof of java.nio.file.WatchEvent.Kind.name() with prover !!!! - no warnings
+Starting proof of java.nio.file.WatchEvent.Kind.type() with prover !!!!
+Completed proof of java.nio.file.WatchEvent.Kind.type() with prover !!!! - no warnings
+Completed proving methods in java.nio.file.WatchEvent.Kind
+Proving methods in java.nio.file.WatchEvent.Modifier
+Starting proof of java.nio.file.WatchEvent.Modifier.name() with prover !!!!
+Completed proof of java.nio.file.WatchEvent.Modifier.name() with prover !!!! - no warnings
+Completed proving methods in java.nio.file.WatchEvent.Modifier
+Starting proof of java.nio.file.WatchEvent.kind() with prover !!!!
+Completed proof of java.nio.file.WatchEvent.kind() with prover !!!! - no warnings
+Starting proof of java.nio.file.WatchEvent.count() with prover !!!!
+Completed proof of java.nio.file.WatchEvent.count() with prover !!!! - no warnings
+Starting proof of java.nio.file.WatchEvent.context() with prover !!!!
+Completed proof of java.nio.file.WatchEvent.context() with prover !!!! - no warnings
+Completed proving methods in java.nio.file.WatchEvent

@@ -1,2 +1,3 @@
 # Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
---method=.*FileSystems\.(FileSystems)\(.*;.*FileSystems\.newFileSystem\(java\.net\.URI,java\.util\.Map<String,\?>\);.*FileSystems\.newFileSystem\(java\.nio\.file\.Path,java\.util\.Map<String,\?>\)
+--method=.*java\.nio\.file\.FileSystems\.(FileSystems)\(.*
+--exclude=readObject;writeObject;readObjectNoData;readResolve;writeReplace;java\.nio\.file\.FileSystems\.DefaultFileSystemHolder\.<clinit>\(.*;java\.nio\.file\.FileSystems\.DefaultFileSystemHolder\.getDefaultProvider\(.*

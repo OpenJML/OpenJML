@@ -1,0 +1,8 @@
+Proving methods in java.nio.file.attribute.PosixFileAttributes
+Starting proof of java.nio.file.attribute.PosixFileAttributes.owner() with prover !!!!
+Completed proof of java.nio.file.attribute.PosixFileAttributes.owner() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.PosixFileAttributes.group() with prover !!!!
+Completed proof of java.nio.file.attribute.PosixFileAttributes.group() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.PosixFileAttributes.permissions() with prover !!!!
+Completed proof of java.nio.file.attribute.PosixFileAttributes.permissions() with prover !!!! - no warnings
+Completed proving methods in java.nio.file.attribute.PosixFileAttributes

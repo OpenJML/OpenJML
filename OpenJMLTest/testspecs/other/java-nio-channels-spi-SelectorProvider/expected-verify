@@ -1,0 +1,36 @@
+Proving methods in java.nio.channels.spi.SelectorProvider
+Skipping proof of java.nio.channels.spi.SelectorProvider.checkPermission() (Skipping java.nio.channels.spi.SelectorProvider.checkPermission because it does not match .*java\.nio\.channels\.spi\.SelectorProvider\.(inheritedChannel|openDatagramChannel|openPipe|openSelector|openServerSocketChannel|openSocketChannel|provider)\(.*;.*java\.nio\.channels\.spi\.SelectorProvider\.SelectorProvider\((java\.lang\.)?Void\))
+Starting proof of java.nio.channels.spi.SelectorProvider.SelectorProvider(Void) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.channels.spi.SelectorProvider.SelectorProvider(Void) with prover !!!! - no warnings
+Skipping proof of java.nio.channels.spi.SelectorProvider.SelectorProvider() (Skipping java.nio.channels.spi.SelectorProvider.SelectorProvider because it does not match .*java\.nio\.channels\.spi\.SelectorProvider\.(inheritedChannel|openDatagramChannel|openPipe|openSelector|openServerSocketChannel|openSocketChannel|provider)\(.*;.*java\.nio\.channels\.spi\.SelectorProvider\.SelectorProvider\((java\.lang\.)?Void\))
+Proving methods in java.nio.channels.spi.SelectorProvider.Holder
+Skipping proof of java.nio.channels.spi.SelectorProvider.Holder.Holder() (Skipping java.nio.channels.spi.SelectorProvider.Holder.Holder because it does not match .*java\.nio\.channels\.spi\.SelectorProvider\.(inheritedChannel|openDatagramChannel|openPipe|openSelector|openServerSocketChannel|openSocketChannel|provider)\(.*;.*java\.nio\.channels\.spi\.SelectorProvider\.SelectorProvider\((java\.lang\.)?Void\))
+Skipping proof of java.nio.channels.spi.SelectorProvider.Holder.provider() (Skipping java.nio.channels.spi.SelectorProvider.Holder.provider because it does not match .*java\.nio\.channels\.spi\.SelectorProvider\.(inheritedChannel|openDatagramChannel|openPipe|openSelector|openServerSocketChannel|openSocketChannel|provider)\(.*;.*java\.nio\.channels\.spi\.SelectorProvider\.SelectorProvider\((java\.lang\.)?Void\))
+Skipping proof of java.nio.channels.spi.SelectorProvider.Holder.loadProviderFromProperty() (Skipping java.nio.channels.spi.SelectorProvider.Holder.loadProviderFromProperty because it does not match .*java\.nio\.channels\.spi\.SelectorProvider\.(inheritedChannel|openDatagramChannel|openPipe|openSelector|openServerSocketChannel|openSocketChannel|provider)\(.*;.*java\.nio\.channels\.spi\.SelectorProvider\.SelectorProvider\((java\.lang\.)?Void\))
+Skipping proof of java.nio.channels.spi.SelectorProvider.Holder.loadProviderAsService() (Skipping java.nio.channels.spi.SelectorProvider.Holder.loadProviderAsService because it does not match .*java\.nio\.channels\.spi\.SelectorProvider\.(inheritedChannel|openDatagramChannel|openPipe|openSelector|openServerSocketChannel|openSocketChannel|provider)\(.*;.*java\.nio\.channels\.spi\.SelectorProvider\.SelectorProvider\((java\.lang\.)?Void\))
+Skipping proof of java.nio.channels.spi.SelectorProvider.Holder.<clinit>() (Skipping java.nio.channels.spi.SelectorProvider.Holder.<clinit> because it does not match .*java\.nio\.channels\.spi\.SelectorProvider\.(inheritedChannel|openDatagramChannel|openPipe|openSelector|openServerSocketChannel|openSocketChannel|provider)\(.*;.*java\.nio\.channels\.spi\.SelectorProvider\.SelectorProvider\((java\.lang\.)?Void\))
+Completed proving methods in java.nio.channels.spi.SelectorProvider.Holder
+Starting proof of java.nio.channels.spi.SelectorProvider.provider() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.spi.SelectorProvider.provider() with prover !!!! - no warnings
+Starting proof of java.nio.channels.spi.SelectorProvider.openDatagramChannel() with prover !!!!
+Completed proof of java.nio.channels.spi.SelectorProvider.openDatagramChannel() with prover !!!! - no warnings
+Starting proof of java.nio.channels.spi.SelectorProvider.openDatagramChannel(java.net.ProtocolFamily) with prover !!!!
+Completed proof of java.nio.channels.spi.SelectorProvider.openDatagramChannel(java.net.ProtocolFamily) with prover !!!! - no warnings
+Starting proof of java.nio.channels.spi.SelectorProvider.openPipe() with prover !!!!
+Completed proof of java.nio.channels.spi.SelectorProvider.openPipe() with prover !!!! - no warnings
+Starting proof of java.nio.channels.spi.SelectorProvider.openSelector() with prover !!!!
+Completed proof of java.nio.channels.spi.SelectorProvider.openSelector() with prover !!!! - no warnings
+Starting proof of java.nio.channels.spi.SelectorProvider.openServerSocketChannel() with prover !!!!
+Completed proof of java.nio.channels.spi.SelectorProvider.openServerSocketChannel() with prover !!!! - no warnings
+Starting proof of java.nio.channels.spi.SelectorProvider.openSocketChannel() with prover !!!!
+Completed proof of java.nio.channels.spi.SelectorProvider.openSocketChannel() with prover !!!! - no warnings
+Starting proof of java.nio.channels.spi.SelectorProvider.inheritedChannel() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.spi.SelectorProvider.inheritedChannel() with prover !!!! - no warnings
+Starting proof of java.nio.channels.spi.SelectorProvider.openSocketChannel(java.net.ProtocolFamily) with prover !!!!
+Completed proof of java.nio.channels.spi.SelectorProvider.openSocketChannel(java.net.ProtocolFamily) with prover !!!! - no warnings
+Starting proof of java.nio.channels.spi.SelectorProvider.openServerSocketChannel(java.net.ProtocolFamily) with prover !!!!
+Completed proof of java.nio.channels.spi.SelectorProvider.openServerSocketChannel(java.net.ProtocolFamily) with prover !!!! - no warnings
+Completed proving methods in java.nio.channels.spi.SelectorProvider

@@ -1,0 +1,87 @@
+Proving methods in java.io.File
+Proving methods in java.io.File.PathStatus
+Skipping proof of java.io.File.PathStatus.PathStatus() (Skipping java.io.File.PathStatus.PathStatus because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Completed proving methods in java.io.File.PathStatus
+Starting proof of java.io.File.isInvalid() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.File.isInvalid() with prover !!!! - no warnings
+Starting proof of java.io.File.getPrefixLength() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.File.getPrefixLength() with prover !!!! - no warnings
+Skipping proof of java.io.File.File(String,int) (Skipping java.io.File.File because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.File(String,java.io.File) (Skipping java.io.File.File because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.File(String) (Skipping java.io.File.File because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.File(@Nullable String,String) (Skipping java.io.File.File because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.File(java.io.@Nullable File,String) (Skipping java.io.File.File because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.File(java.net.URI) (Skipping java.io.File.File because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.getName() (Skipping java.io.File.getName because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.getParent() (Skipping java.io.File.getParent because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.getParentFile() (Skipping java.io.File.getParentFile because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Starting proof of java.io.File.getPath() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.File.getPath() with prover !!!! - no warnings
+Skipping proof of java.io.File.isAbsolute() (Skipping java.io.File.isAbsolute because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.getAbsolutePath() (Skipping java.io.File.getAbsolutePath because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.getAbsoluteFile() (Skipping java.io.File.getAbsoluteFile because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.getCanonicalPath() (Skipping java.io.File.getCanonicalPath because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.getCanonicalFile() (Skipping java.io.File.getCanonicalFile because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Starting proof of java.io.File.slashify(String,boolean) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.File.slashify(String,boolean) with prover !!!! - no warnings
+Skipping proof of java.io.File.toURL() (Skipping java.io.File.toURL because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.toURI() (Skipping java.io.File.toURI because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.canRead() (Skipping java.io.File.canRead because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.canWrite() (Skipping java.io.File.canWrite because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.exists() (Skipping java.io.File.exists because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.isDirectory() (Skipping java.io.File.isDirectory because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.isFile() (Skipping java.io.File.isFile because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.isHidden() (Skipping java.io.File.isHidden because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.lastModified() (Skipping java.io.File.lastModified because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.length() (Skipping java.io.File.length because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.createNewFile() (Skipping java.io.File.createNewFile because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.delete() (Skipping java.io.File.delete because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.deleteOnExit() (Skipping java.io.File.deleteOnExit because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.list() (Skipping java.io.File.list because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.normalizedList() (Skipping java.io.File.normalizedList because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.list(java.io.@Nullable FilenameFilter) (Skipping java.io.File.list because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.listFiles() (Skipping java.io.File.listFiles because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.listFiles(java.io.@Nullable FilenameFilter) (Skipping java.io.File.listFiles because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.listFiles(java.io.@Nullable FileFilter) (Skipping java.io.File.listFiles because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.mkdir() (Skipping java.io.File.mkdir because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.mkdirs() (Skipping java.io.File.mkdirs because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.renameTo(java.io.File) (Skipping java.io.File.renameTo because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.setLastModified(long) (Skipping java.io.File.setLastModified because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.setReadOnly() (Skipping java.io.File.setReadOnly because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.setWritable(boolean,boolean) (Skipping java.io.File.setWritable because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.setWritable(boolean) (Skipping java.io.File.setWritable because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.setReadable(boolean,boolean) (Skipping java.io.File.setReadable because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.setReadable(boolean) (Skipping java.io.File.setReadable because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.setExecutable(boolean,boolean) (Skipping java.io.File.setExecutable because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.setExecutable(boolean) (Skipping java.io.File.setExecutable because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.canExecute() (Skipping java.io.File.canExecute because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.listRoots() (Skipping java.io.File.listRoots because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.getTotalSpace() (Skipping java.io.File.getTotalSpace because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.getFreeSpace() (Skipping java.io.File.getFreeSpace because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.getUsableSpace() (Skipping java.io.File.getUsableSpace because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Proving methods in java.io.File.TempDirectory
+Skipping proof of java.io.File.TempDirectory.TempDirectory() (Skipping java.io.File.TempDirectory.TempDirectory because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.TempDirectory.location() (Skipping java.io.File.TempDirectory.location because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.TempDirectory.shortenSubName(int,int,int) (Skipping java.io.File.TempDirectory.shortenSubName because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.TempDirectory.generateFile(String,String,java.io.File) (Skipping java.io.File.TempDirectory.generateFile because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.TempDirectory.<clinit>() (Skipping java.io.File.TempDirectory.<clinit> because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Completed proving methods in java.io.File.TempDirectory
+Skipping proof of java.io.File.createTempFile(String,@Nullable String,java.io.@Nullable File) (Skipping java.io.File.createTempFile because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.createTempFile(String,@Nullable String) (Skipping java.io.File.createTempFile because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.compareTo(java.io.@Nullable File) (Skipping java.io.File.compareTo because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.equals(@Nullable Object) (Skipping java.io.File.equals because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.hashCode() (Skipping java.io.File.hashCode because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.toString() (Skipping java.io.File.toString because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Skipping proof of java.io.File.writeObject(java.io.ObjectOutputStream) (Skipping java.io.File.writeObject because it matches the exclusion writeObject)
+Skipping proof of java.io.File.readObject(java.io.ObjectInputStream) (Skipping java.io.File.readObject because it matches the exclusion readObject)
+Starting proof of java.io.File.toPath() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.File.toPath() with prover !!!! - no warnings
+Starting proof of java.io.File.definedComparison(@NonNull Object) with prover !!!!
+Completed proof of java.io.File.definedComparison(@NonNull Object) with prover !!!! - no warnings
+Skipping proof of java.io.File.<clinit>() (Skipping java.io.File.<clinit> because it does not match .*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*)
+Completed proving methods in java.io.File

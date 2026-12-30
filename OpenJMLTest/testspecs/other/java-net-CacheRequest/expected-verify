@@ -1,0 +1,9 @@
+Proving methods in java.net.CacheRequest
+Starting proof of java.net.CacheRequest.CacheRequest() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.CacheRequest.CacheRequest() with prover !!!! - no warnings
+Starting proof of java.net.CacheRequest.getBody() with prover !!!!
+Completed proof of java.net.CacheRequest.getBody() with prover !!!! - no warnings
+Starting proof of java.net.CacheRequest.abort() with prover !!!!
+Completed proof of java.net.CacheRequest.abort() with prover !!!! - no warnings
+Completed proving methods in java.net.CacheRequest

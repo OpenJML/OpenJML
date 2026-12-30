@@ -1,0 +1,50 @@
+Proving methods in java.net.ServerSocket
+Skipping proof of java.net.ServerSocket.ServerSocket(Void,java.net.SocketImpl) (Skipping java.net.ServerSocket.ServerSocket because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.ServerSocket(java.net.SocketImpl) (Skipping java.net.ServerSocket.ServerSocket because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.checkPermission() (Skipping java.net.ServerSocket.checkPermission because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.ServerSocket() (Skipping java.net.ServerSocket.ServerSocket because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.ServerSocket(int) (Skipping java.net.ServerSocket.ServerSocket because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.ServerSocket(int,int) (Skipping java.net.ServerSocket.ServerSocket because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.ServerSocket(int,int,java.net.@Nullable InetAddress) (Skipping java.net.ServerSocket.ServerSocket because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.createImpl() (Skipping java.net.ServerSocket.createImpl because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.getImpl() (Skipping java.net.ServerSocket.getImpl because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.bind(java.net.@Nullable SocketAddress) (Skipping java.net.ServerSocket.bind because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.bind(java.net.@Nullable SocketAddress,int) (Skipping java.net.ServerSocket.bind because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.getInetAddress() (Skipping java.net.ServerSocket.getInetAddress because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.getLocalPort() (Skipping java.net.ServerSocket.getLocalPort because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.getLocalSocketAddress() (Skipping java.net.ServerSocket.getLocalSocketAddress because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.accept() (Skipping java.net.ServerSocket.accept because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.implAccept(java.net.Socket) (Skipping java.net.ServerSocket.implAccept because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.implAccept() (Skipping java.net.ServerSocket.implAccept because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.platformImplAccept() (Skipping java.net.ServerSocket.platformImplAccept because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.customImplAccept(java.net.SocketImpl) (Skipping java.net.ServerSocket.customImplAccept because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.implAccept(java.net.SocketImpl) (Skipping java.net.ServerSocket.implAccept because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Starting proof of java.net.ServerSocket.ensureCompatible(java.net.SocketImpl) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.ServerSocket.ensureCompatible(java.net.SocketImpl) with prover !!!! - no warnings
+Skipping proof of java.net.ServerSocket.close() (Skipping java.net.ServerSocket.close because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Starting proof of java.net.ServerSocket.getChannel() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.ServerSocket.getChannel() with prover !!!! - no warnings
+Starting proof of java.net.ServerSocket.isBound() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.ServerSocket.isBound() with prover !!!! - no warnings
+Starting proof of java.net.ServerSocket.isClosed() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.ServerSocket.isClosed() with prover !!!! - no warnings
+Skipping proof of java.net.ServerSocket.setSoTimeout(int) (Skipping java.net.ServerSocket.setSoTimeout because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.getSoTimeout() (Skipping java.net.ServerSocket.getSoTimeout because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.setReuseAddress(boolean) (Skipping java.net.ServerSocket.setReuseAddress because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.getReuseAddress() (Skipping java.net.ServerSocket.getReuseAddress because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.toString() (Skipping java.net.ServerSocket.toString because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.setSocketFactory(java.net.SocketImplFactory) (Skipping java.net.ServerSocket.setSocketFactory because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.setReceiveBufferSize(int) (Skipping java.net.ServerSocket.setReceiveBufferSize because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.getReceiveBufferSize() (Skipping java.net.ServerSocket.getReceiveBufferSize because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Starting proof of java.net.ServerSocket.setPerformancePreferences(int,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.ServerSocket.setPerformancePreferences(int,int,int) with prover !!!! - no warnings
+Skipping proof of java.net.ServerSocket.<T>setOption(java.net.SocketOption<T>,@Nullable T) (Skipping java.net.ServerSocket.setOption because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.<T>getOption(java.net.SocketOption<T>) (Skipping java.net.ServerSocket.getOption because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.supportedOptions() (Skipping java.net.ServerSocket.supportedOptions because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Skipping proof of java.net.ServerSocket.<clinit>() (Skipping java.net.ServerSocket.<clinit> because it does not match .*java\.net\.ServerSocket\.(ensureCompatible|getChannel|isBound|isClosed|setPerformancePreferences)\(.*)
+Completed proving methods in java.net.ServerSocket

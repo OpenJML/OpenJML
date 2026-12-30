@@ -1,0 +1,97 @@
+Proving methods in java.net.Socket
+Skipping proof of java.net.Socket.getAndBitwiseOrState(int) (Skipping java.net.Socket.getAndBitwiseOrState because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.isBound(int) (Skipping java.net.Socket.isBound because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.isConnected(int) (Skipping java.net.Socket.isConnected because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.isClosed(int) (Skipping java.net.Socket.isClosed because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.isInputShutdown(int) (Skipping java.net.Socket.isInputShutdown because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.isOutputShutdown(int) (Skipping java.net.Socket.isOutputShutdown because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.Socket(Void,java.net.SocketImpl) (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.Socket() (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.Socket(java.net.@Nullable Proxy) (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.Socket(java.net.@Nullable SocketImpl) (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.checkPermission(java.net.SocketImpl) (Skipping java.net.Socket.checkPermission because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.Socket(@Nullable String,int) (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.Socket(java.net.InetAddress,int) (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.Socket(@Nullable String,int,java.net.@Nullable InetAddress,int) (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.Socket(java.net.InetAddress,int,java.net.@Nullable InetAddress,int) (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.Socket(String,int,boolean) (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.Socket(java.net.InetAddress,int,boolean) (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.Socket(java.net.SocketAddress,java.net.SocketAddress,boolean) (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.createImpl() (Skipping java.net.Socket.createImpl because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.getImpl() (Skipping java.net.Socket.getImpl because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Starting proof of java.net.Socket.impl() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Socket.impl() with prover !!!! - no warnings
+Skipping proof of java.net.Socket.setConnectedImpl(java.net.SocketImpl) (Skipping java.net.Socket.setConnectedImpl because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Starting proof of java.net.Socket.setImpl(java.net.SocketImpl) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.Socket.setImpl(java.net.SocketImpl) with prover !!!! - no warnings
+Skipping proof of java.net.Socket.setConnected() (Skipping java.net.Socket.setConnected because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.connect(java.net.@Nullable SocketAddress) (Skipping java.net.Socket.connect because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.connect(java.net.@Nullable SocketAddress,int) (Skipping java.net.Socket.connect because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.bind(java.net.@Nullable SocketAddress) (Skipping java.net.Socket.bind because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.checkAddress(java.net.InetAddress,String) (Skipping java.net.Socket.checkAddress because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.getInetAddress() (Skipping java.net.Socket.getInetAddress because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.getLocalAddress() (Skipping java.net.Socket.getLocalAddress because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.getPort() (Skipping java.net.Socket.getPort because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.getLocalPort() (Skipping java.net.Socket.getLocalPort because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.getRemoteSocketAddress() (Skipping java.net.Socket.getRemoteSocketAddress because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.getLocalSocketAddress() (Skipping java.net.Socket.getLocalSocketAddress because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Starting proof of java.net.Socket.getChannel() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Socket.getChannel() with prover !!!! - no warnings
+Skipping proof of java.net.Socket.getInputStream() (Skipping java.net.Socket.getInputStream because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Proving methods in java.net.Socket.SocketInputStream
+Skipping proof of java.net.Socket.SocketInputStream.SocketInputStream(java.net.Socket,java.io.InputStream) (Skipping java.net.Socket.SocketInputStream.SocketInputStream because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.SocketInputStream.read() (Skipping java.net.Socket.SocketInputStream.read because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.SocketInputStream.read(byte[],int,int) (Skipping java.net.Socket.SocketInputStream.read because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.SocketInputStream.available() (Skipping java.net.Socket.SocketInputStream.available because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.SocketInputStream.close() (Skipping java.net.Socket.SocketInputStream.close because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Completed proving methods in java.net.Socket.SocketInputStream
+Skipping proof of java.net.Socket.getOutputStream() (Skipping java.net.Socket.getOutputStream because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Proving methods in java.net.Socket.SocketOutputStream
+Skipping proof of java.net.Socket.SocketOutputStream.SocketOutputStream(java.net.Socket,java.io.OutputStream) (Skipping java.net.Socket.SocketOutputStream.SocketOutputStream because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.SocketOutputStream.write(int) (Skipping java.net.Socket.SocketOutputStream.write because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.SocketOutputStream.write(byte[],int,int) (Skipping java.net.Socket.SocketOutputStream.write because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.SocketOutputStream.close() (Skipping java.net.Socket.SocketOutputStream.close because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Completed proving methods in java.net.Socket.SocketOutputStream
+Skipping proof of java.net.Socket.setTcpNoDelay(boolean) (Skipping java.net.Socket.setTcpNoDelay because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.getTcpNoDelay() (Skipping java.net.Socket.getTcpNoDelay because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.setSoLinger(boolean,int) (Skipping java.net.Socket.setSoLinger because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.getSoLinger() (Skipping java.net.Socket.getSoLinger because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.sendUrgentData(int) (Skipping java.net.Socket.sendUrgentData because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.setOOBInline(boolean) (Skipping java.net.Socket.setOOBInline because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.getOOBInline() (Skipping java.net.Socket.getOOBInline because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.setSoTimeout(int) (Skipping java.net.Socket.setSoTimeout because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.getSoTimeout() (Skipping java.net.Socket.getSoTimeout because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.setSendBufferSize(int) (Skipping java.net.Socket.setSendBufferSize because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.getSendBufferSize() (Skipping java.net.Socket.getSendBufferSize because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.setReceiveBufferSize(int) (Skipping java.net.Socket.setReceiveBufferSize because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.getReceiveBufferSize() (Skipping java.net.Socket.getReceiveBufferSize because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.setKeepAlive(boolean) (Skipping java.net.Socket.setKeepAlive because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.getKeepAlive() (Skipping java.net.Socket.getKeepAlive because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.setTrafficClass(int) (Skipping java.net.Socket.setTrafficClass because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.getTrafficClass() (Skipping java.net.Socket.getTrafficClass because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.setReuseAddress(boolean) (Skipping java.net.Socket.setReuseAddress because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.getReuseAddress() (Skipping java.net.Socket.getReuseAddress because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.close() (Skipping java.net.Socket.close because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.shutdownInput() (Skipping java.net.Socket.shutdownInput because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.shutdownOutput() (Skipping java.net.Socket.shutdownOutput because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.toString() (Skipping java.net.Socket.toString because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.isConnected() (Skipping java.net.Socket.isConnected because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.isBound() (Skipping java.net.Socket.isBound because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.isClosed() (Skipping java.net.Socket.isClosed because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.isInputShutdown() (Skipping java.net.Socket.isInputShutdown because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.isOutputShutdown() (Skipping java.net.Socket.isOutputShutdown because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Starting proof of java.net.Socket.socketImplFactory() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Socket.socketImplFactory() with prover !!!! - no warnings
+Skipping proof of java.net.Socket.setSocketImplFactory(java.net.SocketImplFactory) (Skipping java.net.Socket.setSocketImplFactory because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Starting proof of java.net.Socket.setPerformancePreferences(int,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.Socket.setPerformancePreferences(int,int,int) with prover !!!! - no warnings
+Skipping proof of java.net.Socket.<T>setOption(java.net.SocketOption<T>,@Nullable T) (Skipping java.net.Socket.setOption because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.<T>getOption(java.net.SocketOption<T>) (Skipping java.net.Socket.getOption because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.supportedOptions() (Skipping java.net.Socket.supportedOptions because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.<clinit>() (Skipping java.net.Socket.<clinit> because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Completed proving methods in java.net.Socket

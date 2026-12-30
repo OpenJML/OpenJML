@@ -1,2 +1,3 @@
 # Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
---method=.*IDN\.(IDN|isAllASCII|isLabelSeparator|isNonLDHAsciiCodePoint|isRootLabel)\(.*;.*IDN\.toASCII\(String\);.*IDN\.toASCIILower\(char\);.*IDN\.toUnicode\(String\)
+--method=.*java\.net\.IDN\.(IDN|isAllASCII|isLabelSeparator|isNonLDHAsciiCodePoint|isRootLabel)\(.*;.*java\.net\.IDN\.toASCII\((java\.lang\.)?String\);.*java\.net\.IDN\.toASCIILower\(char\);.*java\.net\.IDN\.toUnicode\((java\.lang\.)?String\)
+--exclude=readObject;writeObject;readObjectNoData;readResolve;writeReplace;java\.net\.IDN\.1\.run\(.*

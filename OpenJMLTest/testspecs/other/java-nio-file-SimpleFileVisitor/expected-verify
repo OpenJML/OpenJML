@@ -1,0 +1,16 @@
+Proving methods in java.nio.file.SimpleFileVisitor
+Starting proof of java.nio.file.SimpleFileVisitor.SimpleFileVisitor() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.file.SimpleFileVisitor.SimpleFileVisitor() with prover !!!! - no warnings
+Starting proof of java.nio.file.SimpleFileVisitor.preVisitDirectory(T,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.file.SimpleFileVisitor.preVisitDirectory(T,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - no warnings
+Starting proof of java.nio.file.SimpleFileVisitor.visitFile(T,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.file.SimpleFileVisitor.visitFile(T,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - no warnings
+Starting proof of java.nio.file.SimpleFileVisitor.visitFileFailed(T,java.io.IOException) with prover !!!!
+Completed proof of java.nio.file.SimpleFileVisitor.visitFileFailed(T,java.io.IOException) with prover !!!! - no warnings
+Starting proof of java.nio.file.SimpleFileVisitor.postVisitDirectory(T,java.io.@Nullable IOException) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.file.SimpleFileVisitor.postVisitDirectory(T,java.io.@Nullable IOException) with prover !!!! - no warnings
+Completed proving methods in java.nio.file.SimpleFileVisitor

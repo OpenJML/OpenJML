@@ -1,0 +1,7 @@
+Proving methods in java.nio.charset.MalformedInputException
+Skipping proof of java.nio.charset.MalformedInputException.MalformedInputException(int) (Skipping java.nio.charset.MalformedInputException.MalformedInputException because it matches the exclusion MalformedInputException)
+Starting proof of java.nio.charset.MalformedInputException.getInputLength() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.charset.MalformedInputException.getInputLength() with prover !!!! - no warnings
+Skipping proof of java.nio.charset.MalformedInputException.getMessage() (Skipping java.nio.charset.MalformedInputException.getMessage because it matches the exclusion getMessage)
+Completed proving methods in java.nio.charset.MalformedInputException

@@ -1,0 +1,35 @@
+Proving methods in java.nio.channels.FileLock
+Skipping proof of java.nio.channels.FileLock.FileLock(java.nio.channels.FileChannel,long,long,boolean) (Skipping java.nio.channels.FileLock.FileLock because it does not match .*FileLock\.(acquiredBy|channel|close|isShared|isValid|overlaps|position|release|size|toString)\(.*)
+Skipping proof of java.nio.channels.FileLock.FileLock(java.nio.channels.AsynchronousFileChannel,long,long,boolean) (Skipping java.nio.channels.FileLock.FileLock because it does not match .*FileLock\.(acquiredBy|channel|close|isShared|isValid|overlaps|position|release|size|toString)\(.*)
+Starting proof of java.nio.channels.FileLock.channel() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.FileLock.channel() with prover !!!! - no warnings
+Starting proof of java.nio.channels.FileLock.acquiredBy() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.FileLock.acquiredBy() with prover !!!! - no warnings
+Starting proof of java.nio.channels.FileLock.position() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.FileLock.position() with prover !!!! - no warnings
+Starting proof of java.nio.channels.FileLock.size() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.FileLock.size() with prover !!!! - no warnings
+Starting proof of java.nio.channels.FileLock.isShared() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.FileLock.isShared() with prover !!!! - no warnings
+Starting proof of java.nio.channels.FileLock.overlaps(long,long) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.FileLock.overlaps(long,long) with prover !!!! - no warnings
+Starting proof of java.nio.channels.FileLock.isValid() with prover !!!!
+Completed proof of java.nio.channels.FileLock.isValid() with prover !!!! - no warnings
+Starting proof of java.nio.channels.FileLock.release() with prover !!!!
+Completed proof of java.nio.channels.FileLock.release() with prover !!!! - no warnings
+Starting proof of java.nio.channels.FileLock.close() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.channels.FileLock.close() with prover !!!! - no warnings
+Starting proof of java.nio.channels.FileLock.toString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.FileLock.toString() with prover !!!! - no warnings
+Completed proving methods in java.nio.channels.FileLock

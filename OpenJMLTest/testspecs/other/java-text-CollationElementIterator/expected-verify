@@ -1,0 +1,42 @@
+Proving methods in java.text.CollationElementIterator
+Skipping proof of java.text.CollationElementIterator.CollationElementIterator(String,java.text.RuleBasedCollator) (Skipping java.text.CollationElementIterator.CollationElementIterator because it does not match .*CollationElementIterator\.(isIgnorable|isLaoBaseConsonant|isLaoPreVowel|isThaiBaseConsonant|isThaiPreVowel|primaryOrder|secondaryOrder|strengthOrder|tertiaryOrder)\(.*)
+Skipping proof of java.text.CollationElementIterator.CollationElementIterator(java.text.CharacterIterator,java.text.RuleBasedCollator) (Skipping java.text.CollationElementIterator.CollationElementIterator because it does not match .*CollationElementIterator\.(isIgnorable|isLaoBaseConsonant|isLaoPreVowel|isThaiBaseConsonant|isThaiPreVowel|primaryOrder|secondaryOrder|strengthOrder|tertiaryOrder)\(.*)
+Skipping proof of java.text.CollationElementIterator.reset() (Skipping java.text.CollationElementIterator.reset because it does not match .*CollationElementIterator\.(isIgnorable|isLaoBaseConsonant|isLaoPreVowel|isThaiBaseConsonant|isThaiPreVowel|primaryOrder|secondaryOrder|strengthOrder|tertiaryOrder)\(.*)
+Skipping proof of java.text.CollationElementIterator.next() (Skipping java.text.CollationElementIterator.next because it does not match .*CollationElementIterator\.(isIgnorable|isLaoBaseConsonant|isLaoPreVowel|isThaiBaseConsonant|isThaiPreVowel|primaryOrder|secondaryOrder|strengthOrder|tertiaryOrder)\(.*)
+Skipping proof of java.text.CollationElementIterator.previous() (Skipping java.text.CollationElementIterator.previous because it does not match .*CollationElementIterator\.(isIgnorable|isLaoBaseConsonant|isLaoPreVowel|isThaiBaseConsonant|isThaiPreVowel|primaryOrder|secondaryOrder|strengthOrder|tertiaryOrder)\(.*)
+Starting proof of java.text.CollationElementIterator.primaryOrder(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.CollationElementIterator.primaryOrder(int) with prover !!!! - no warnings
+Starting proof of java.text.CollationElementIterator.secondaryOrder(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.CollationElementIterator.secondaryOrder(int) with prover !!!! - no warnings
+Starting proof of java.text.CollationElementIterator.tertiaryOrder(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.CollationElementIterator.tertiaryOrder(int) with prover !!!! - no warnings
+Starting proof of java.text.CollationElementIterator.strengthOrder(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.CollationElementIterator.strengthOrder(int) with prover !!!! - no warnings
+Skipping proof of java.text.CollationElementIterator.setOffset(int) (Skipping java.text.CollationElementIterator.setOffset because it does not match .*CollationElementIterator\.(isIgnorable|isLaoBaseConsonant|isLaoPreVowel|isThaiBaseConsonant|isThaiPreVowel|primaryOrder|secondaryOrder|strengthOrder|tertiaryOrder)\(.*)
+Skipping proof of java.text.CollationElementIterator.getOffset() (Skipping java.text.CollationElementIterator.getOffset because it does not match .*CollationElementIterator\.(isIgnorable|isLaoBaseConsonant|isLaoPreVowel|isThaiBaseConsonant|isThaiPreVowel|primaryOrder|secondaryOrder|strengthOrder|tertiaryOrder)\(.*)
+Skipping proof of java.text.CollationElementIterator.getMaxExpansion(int) (Skipping java.text.CollationElementIterator.getMaxExpansion because it does not match .*CollationElementIterator\.(isIgnorable|isLaoBaseConsonant|isLaoPreVowel|isThaiBaseConsonant|isThaiPreVowel|primaryOrder|secondaryOrder|strengthOrder|tertiaryOrder)\(.*)
+Skipping proof of java.text.CollationElementIterator.setText(String) (Skipping java.text.CollationElementIterator.setText because it does not match .*CollationElementIterator\.(isIgnorable|isLaoBaseConsonant|isLaoPreVowel|isThaiBaseConsonant|isThaiPreVowel|primaryOrder|secondaryOrder|strengthOrder|tertiaryOrder)\(.*)
+Skipping proof of java.text.CollationElementIterator.setText(java.text.CharacterIterator) (Skipping java.text.CollationElementIterator.setText because it does not match .*CollationElementIterator\.(isIgnorable|isLaoBaseConsonant|isLaoPreVowel|isThaiBaseConsonant|isThaiPreVowel|primaryOrder|secondaryOrder|strengthOrder|tertiaryOrder)\(.*)
+Starting proof of java.text.CollationElementIterator.isThaiPreVowel(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.CollationElementIterator.isThaiPreVowel(int) with prover !!!! - no warnings
+Starting proof of java.text.CollationElementIterator.isThaiBaseConsonant(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.CollationElementIterator.isThaiBaseConsonant(int) with prover !!!! - no warnings
+Starting proof of java.text.CollationElementIterator.isLaoPreVowel(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.CollationElementIterator.isLaoPreVowel(int) with prover !!!! - no warnings
+Starting proof of java.text.CollationElementIterator.isLaoBaseConsonant(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.CollationElementIterator.isLaoBaseConsonant(int) with prover !!!! - no warnings
+Skipping proof of java.text.CollationElementIterator.makeReorderedBuffer(int,int,int[],boolean) (Skipping java.text.CollationElementIterator.makeReorderedBuffer because it does not match .*CollationElementIterator\.(isIgnorable|isLaoBaseConsonant|isLaoPreVowel|isThaiBaseConsonant|isThaiPreVowel|primaryOrder|secondaryOrder|strengthOrder|tertiaryOrder)\(.*)
+Starting proof of java.text.CollationElementIterator.isIgnorable(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.CollationElementIterator.isIgnorable(int) with prover !!!! - no warnings
+Skipping proof of java.text.CollationElementIterator.nextContractChar(int) (Skipping java.text.CollationElementIterator.nextContractChar because it does not match .*CollationElementIterator\.(isIgnorable|isLaoBaseConsonant|isLaoPreVowel|isThaiBaseConsonant|isThaiPreVowel|primaryOrder|secondaryOrder|strengthOrder|tertiaryOrder)\(.*)
+Skipping proof of java.text.CollationElementIterator.prevContractChar(int) (Skipping java.text.CollationElementIterator.prevContractChar because it does not match .*CollationElementIterator\.(isIgnorable|isLaoBaseConsonant|isLaoPreVowel|isThaiBaseConsonant|isThaiPreVowel|primaryOrder|secondaryOrder|strengthOrder|tertiaryOrder)\(.*)
+Completed proving methods in java.text.CollationElementIterator

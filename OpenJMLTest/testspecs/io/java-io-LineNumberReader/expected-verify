@@ -1,0 +1,22 @@
+Proving methods in java.io.LineNumberReader
+Starting proof of java.io.LineNumberReader.LineNumberReader(java.io.Reader) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.LineNumberReader.LineNumberReader(java.io.Reader) with prover !!!! - no warnings
+Starting proof of java.io.LineNumberReader.LineNumberReader(java.io.Reader,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.LineNumberReader.LineNumberReader(java.io.Reader,int) with prover !!!! - no warnings
+Starting proof of java.io.LineNumberReader.setLineNumber(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.LineNumberReader.setLineNumber(int) with prover !!!! - no warnings
+Starting proof of java.io.LineNumberReader.getLineNumber() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.LineNumberReader.getLineNumber() with prover !!!! - no warnings
+Skipping proof of java.io.LineNumberReader.read() (Skipping java.io.LineNumberReader.read because it does not match .*LineNumberReader\.(LineNumberReader|getLineNumber|reset|setLineNumber)\(.*)
+Skipping proof of java.io.LineNumberReader.read(char[],int,int) (Skipping java.io.LineNumberReader.read because it does not match .*LineNumberReader\.(LineNumberReader|getLineNumber|reset|setLineNumber)\(.*)
+Skipping proof of java.io.LineNumberReader.readLine() (Skipping java.io.LineNumberReader.readLine because it does not match .*LineNumberReader\.(LineNumberReader|getLineNumber|reset|setLineNumber)\(.*)
+Skipping proof of java.io.LineNumberReader.skip(long) (Skipping java.io.LineNumberReader.skip because it does not match .*LineNumberReader\.(LineNumberReader|getLineNumber|reset|setLineNumber)\(.*)
+Skipping proof of java.io.LineNumberReader.mark(int) (Skipping java.io.LineNumberReader.mark because it does not match .*LineNumberReader\.(LineNumberReader|getLineNumber|reset|setLineNumber)\(.*)
+Starting proof of java.io.LineNumberReader.reset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.LineNumberReader.reset() with prover !!!! - no warnings
+Completed proving methods in java.io.LineNumberReader
