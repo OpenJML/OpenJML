@@ -2005,7 +2005,6 @@ public class racnew extends RacBase {
                     }
                 }
                 """
-                ,"/tt/A.java:4: warning: JML model field does not have a representation: i",26
                 ,"/tt/A.java:5: Note: Not implemented for runtime assertion checking: relational represents clauses (\\such_that)",16 // FIXME -point to the \such_that token instead?
                 ,"END"
                 );
@@ -2090,6 +2089,7 @@ public class racnew extends RacBase {
    
     /** Represents with super model field */
     @Test public void testModelField3() {
+        addOptions("--rac-missing-model-rep=skip");
         continueAnyway = true; // That is, even though there are compile errors
         helpRacText("tt.PA",
                 """
@@ -2101,7 +2101,7 @@ public class racnew extends RacBase {
                         PA a = new PA();
                         PB b = new PB();
                         //@ set System.out.println("A " + a.i);
-                        //@ set System.out.println("B " + b.i);
+                        //@ check b.i == 100; // skipped: PB has no representation
                         b = new PA();
                         //@ set System.out.println("B " + b.i);
                         System.out.println("END");
@@ -2111,9 +2111,7 @@ public class racnew extends RacBase {
                     //@ model  int i;
                 }
                 """
-                ,"/tt/PA.java:16: warning: JML model field does not have a representation: i",20
                 ,"A 6"
-                ,"B 0"
                 ,"B 6"
                 ,"END"
                 );
@@ -2168,7 +2166,6 @@ public class racnew extends RacBase {
                     //@ model protected int i;
                 }
                 """
-                ,"/tt/PA.java:14: warning: JML model field does not have a representation: i",29
                 ,"A 6"
                 ,"B 6"
                 ,"END"
@@ -2203,7 +2200,7 @@ public class racnew extends RacBase {
 
     /** Represents with super model field */
     @Test public void testModelField4() {
-        addOptions("--rac-missing-model-field-rep=zero");
+        addOptions("--rac-missing-model-rep=zero");
         helpRacText("tt.QA",
                 """
                 package tt;
@@ -2222,7 +2219,6 @@ public class racnew extends RacBase {
                 class QB { //@ model  int i;
                 }
                 """
-                ,"/tt/QA.java:14: warning: JML substituting zero-equivalent representation because model field does not have a representation: i",27
                 ,"A 0"
                 ,"B 0"
                 ,"B 0"
@@ -2230,11 +2226,10 @@ public class racnew extends RacBase {
                 );
     }
 
-    /** Model field with no represents */
+    /** Model field with no represents: a ghost statement that uses it ends the program */
     @Test public void testModelField2() {
-        addOptions("--rac-missing-model-field-rep=skip");
-        expectedExit = 0;
-        continueAnyway = true;
+        addOptions("--rac-missing-model-rep=skip");
+        expectedRACExit = 1;
         helpRacText("tt.A",
                 """
                 package tt; public class A {
@@ -2246,15 +2241,20 @@ public class racnew extends RacBase {
                   }
                 }
                 """
-                ,"/tt/A.java:3: warning: JML model field does not have a representation: i", 24
-                ,"/tt/A.java:5: warning: JML ignoring statement because model field does not have a representation: tt.A.i",39
-                ,"END"
+                ,"/tt/A.java:5: verify: JML model field or method has no implementation: A.i"
+                ,"    (see the option --rac-missing-model-rep)"
+                ,"Exception in thread \"main\" org.jmlspecs.runtime.JmlAssertionError: /tt/A.java:5: verify: JML model field or method has no implementation: A.i"
+                ,"    (see the option --rac-missing-model-rep)"
+                ,"\tat java.base/org.jmlspecs.runtime.Utils.createException"+locA
+                ,"\tat java.base/org.jmlspecs.runtime.Utils.evaluationError"+locE
+                ,"\tat tt.A.main(A.java:5)"
+                ,"Caused by: org.jmlspecs.runtime.Utils$NoImplementation: JML model field or method has no implementation: A.i"
         );
     }
 
     /** Model field with no represents */
     @Test public void testModelField2x() {
-        addOptions("--rac-missing-model-field-rep=zero");
+        addOptions("--rac-missing-model-rep=zero");
         expectedExit = 0;
         continueAnyway = true;
         helpRacText("tt.A",
@@ -2268,7 +2268,6 @@ public class racnew extends RacBase {
                   }
                 }
                 """
-                ,"/tt/A.java:3: warning: JML substituting zero-equivalent representation because model field does not have a representation: i", 24
                 ,"A 0"
                 ,"END"
         );
@@ -2973,14 +2972,13 @@ public class racnew extends RacBase {
                     }
                 }
                 """
-                ,"/$A/tt/B.java:1: warning: JML model field does not have a representation: i",36
                 ,"END"
                 );
     }
 
     /** Represents with super model field */
     @Test public void testModelField5() {
-        addOptions("--rac-missing-model-field-rep=zero");
+        addOptions("--rac-missing-model-rep=zero");
         continueAnyway = true;
         addMockFile("$A/tt/B.java","package tt; class B{ //@ model int i; \n}");
         helpRacText("tt.A",
@@ -2999,7 +2997,6 @@ public class racnew extends RacBase {
                     }
                 }
                 """
-                ,"/$A/tt/B.java:1: warning: JML substituting zero-equivalent representation because model field does not have a representation: i",36
                 ,"A 0"  //FIXME - check this
                 ,"B 0"
                 ,"B 0"

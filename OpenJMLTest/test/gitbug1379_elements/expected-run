@@ -46,6 +46,10 @@ two dimensions, partial
 test/gitbug1379_elements/Test.java:61: verify: JML array has a null element where non-null elements are required
         aa = new String[2][]; // NullElement
            ^
-END 10
+rows of an initializer
+test/gitbug1379_elements/Test.java:63: verify: JML array has a null element where non-null elements are required
+        aa = new String[][]{make("b"), make(null)}; // NullElement
+                                           ^
+END 12
 
 ERR:

@@ -1057,6 +1057,11 @@ public class JmlSpecs {
     // TODO - document
     public MethodSpecs defaultSpecs(/*@ nullable */ JmlMethodDecl decl, MethodSymbol sym, int pos) {
         // decl can be null in the case of Enum.values(), and others
+        MethodSpecs recordSpecs = RecordSpecs.instance(context).equalitySpecs(sym); // (#1253)
+        if (recordSpecs != null) {
+            putSpecs(sym, recordSpecs);
+            return recordSpecs;
+        }
         JmlTree.Maker M = JmlTree.Maker.fixedPosInstance(context);
         Symtab syms = Symtab.instance(context);
         JmlTreeUtils treeutils = JmlTreeUtils.instance(context);
@@ -1142,7 +1147,8 @@ public class JmlSpecs {
                     // of the parameter. This appears to work OK for JmlAssertionAdder
                     var rhs = M.at(pos).Ident(param);
                     var fi = treeutils.makeIdent(pos, field);
-                    var eq = treeutils.makeEqObject(pos, fi, rhs);
+                    // For float and double the identity, not ==, which is false for NaN (#1253)
+                    var eq = field.type.isPrimitive() ? treeutils.makeEquality(pos, fi, rhs) : treeutils.makeEqObject(pos, fi, rhs);
                     JmlMethodClause ens = M.at(pos).JmlMethodClauseExpr(ensuresID, ensuresClauseKind, eq);
                     clauses.add(ens);
                 }
@@ -1155,11 +1161,10 @@ public class JmlSpecs {
             } else if (sym.name.toString().equals("toString")) {
             } else if (sym.name.toString().equals("hashCode")) {
             } else if (sym.name.toString().equals("equals")) {
+                // For ESC, see RecordSpecs
             } else if (sym.params.length() == 0) {
                 Symbol field = sym.owner.members().findFirst(sym.name, s->!(s instanceof MethodSymbol));
                 if (field != null) {
-                    var cspecs = getAttrSpecs((ClassSymbol)sym.owner);
-                    var thissym = cspecs.javaDecl == null ? null : cspecs.javaDecl.thisSymbol; // null for a binary record (#1144)
                     ListBuffer<JmlMethodClause> clauses = new ListBuffer<>();
                     if (utils.esc) { 
                         // Note: This code is executed before the record class is attributed and thissym computed and stored
@@ -1172,18 +1177,18 @@ public class JmlSpecs {
                         var idd = M.at(pos).Ident(nm);
                         idd.sym = field;
                         idd.type = field.type;
-                        var eq = treeutils.makeEqObject(pos, res, idd);
+                        var eq = field.type.isPrimitive() ? treeutils.makeEquality(pos, res, idd) : treeutils.makeEqObject(pos, res, idd); // As above
                         JmlMethodClause reads = M.at(pos).JmlMethodClauseStoreRef(readsID, accessibleClauseKind, 
                                 com.sun.tools.javac.util.List.<JCExpression>of(idd));
                         clauses.add(reads);
                         JmlMethodClause ens = M.at(pos).JmlMethodClauseExpr(ensuresID, ensuresClauseKind, eq);
                         clauses.add(ens);
                     }
-                    var csm = M.Modifiers(Flags.PUBLIC|Flags.FINAL);
+                    var csm = M.Modifiers(Flags.PUBLIC);
                     JmlSpecificationCase cs = M.at(pos).JmlSpecificationCase( csm, false, MethodSimpleClauseExtensions.normalBehaviorClause,null,clauses.toList(),null);
                     mspecs.cases.cases = com.sun.tools.javac.util.List.<JmlSpecificationCase>of(cs);
                     addModifier(pos, Modifiers.STRICTLY_PURE, mods);
-                    addModifier(pos, Modifiers.HELPER, mods);
+                    addModifier(pos, Modifiers.HELPER, mods); // But see RecordSpecs.finishAccessors
                     JmlSpecs.instance(context).putSpecs(sym, mspecs);
                     return mspecs;
 
@@ -2356,10 +2361,6 @@ public class JmlSpecs {
         /** RAC: whether this ghost field's initializer translates; null until first tried (#1203) */
         //@ nullable
         public Boolean racInitTranslates;
-
-        /** RAC: the model field without a representation that the initializer reads, if that is why it does not translate (#1195) */
-        //@ nullable
-        public String racInitMissingRep;
         
         // FIXME - should this be initialized with the specsDecl? and are the clauses already present?
         /** Creates a FieldSpecs object initialized with only the given modifiers */

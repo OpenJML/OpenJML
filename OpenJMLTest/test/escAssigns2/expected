@@ -30,10 +30,9 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of SR.m2b(int[],SR) with prover !!!! - no warnings
 Starting proof of SR.m3a(int[],SR) with prover !!!!
-test/escAssigns2/SR.java:33: verify: The prover cannot establish an assertion (UndefinedNullDeReference) in method m3a
-  //@ assigns t.s.* ;
-               ^
-Completed proof of SR.m3a(int[],SR) with prover !!!! - with warnings
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of SR.m3a(int[],SR) with prover !!!! - no warnings
 Starting proof of SR.m3b(int[],SR) with prover !!!!
 test/escAssigns2/SR.java:37: verify: The prover cannot establish an assertion (UndefinedTooLargeIndex) in method m3b
   //@ assigns b[1..5] ;
@@ -50,4 +49,4 @@ test/escAssigns2/SR.java:45: verify: The prover cannot establish an assertion (U
                    ^
 Completed proof of SR.m5(int[],SR) with prover !!!! - with warnings
 Completed proving methods in SR
-6 verification failures
+5 verification failures

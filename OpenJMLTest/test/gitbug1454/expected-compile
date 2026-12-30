@@ -1,0 +1,30 @@
+test/gitbug1454/TestJava.java:6: Note: Not implemented for runtime assertion checking: ensures clause containing an enclosing instance that Java cannot name here
+        //@ ensures v == 1;
+                    ^
+test/gitbug1454/TestJava.java:8: Note: Not implemented for runtime assertion checking: ensures clause containing an enclosing instance that Java cannot name here
+        //@ ensures TestJava.this.v == 2;
+                            ^
+test/gitbug1454/TestJava.java:10: Note: Not implemented for runtime assertion checking: requires clause containing an enclosing instance that Java cannot name here
+        //@ requires v >= 0;
+                     ^
+test/gitbug1454/TestJava.java:11: Note: Not implemented for runtime assertion checking: ensures clause containing an enclosing instance that Java cannot name here
+        //@ ensures v == \old(v) + 1;
+                    ^
+test/gitbug1454/TestJava.java:6: Note: Not implemented for runtime assertion checking: ensures clause containing an enclosing instance that Java cannot name here
+        //@ ensures v == 1;
+                    ^
+test/gitbug1454/TestJava.java:8: Note: Not implemented for runtime assertion checking: ensures clause containing an enclosing instance that Java cannot name here
+        //@ ensures TestJava.this.v == 2;
+                            ^
+test/gitbug1454/TestJava.java:10: Note: Not implemented for runtime assertion checking: requires clause containing an enclosing instance that Java cannot name here
+        //@ requires v >= 0;
+                     ^
+test/gitbug1454/TestJava.java:11: Note: Not implemented for runtime assertion checking: ensures clause containing an enclosing instance that Java cannot name here
+        //@ ensures v == \old(v) + 1;
+                    ^
+test/gitbug1454/TestJava.java:6: Note: Not implemented for runtime assertion checking: ensures clause containing an enclosing instance that Java cannot name here
+        //@ ensures v == 1;
+                    ^
+test/gitbug1454/TestJava.java:8: Note: Not implemented for runtime assertion checking: ensures clause containing an enclosing instance that Java cannot name here
+        //@ ensures TestJava.this.v == 2;
+                            ^

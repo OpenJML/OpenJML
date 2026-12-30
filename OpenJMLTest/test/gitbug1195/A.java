@@ -1,8 +1,8 @@
-// A ghost initialized from a model field with no representation is left uninitialized,
-// and JML that uses it is skipped, as for any untranslatable ghost initializer (#1195)
+// A ghost initialized from a model field with no representation cannot have a value, so the program ends there
+// (#1195, #1098), here in the static initializer of A. With --rac-missing-model-rep=zero the ghosts are 0.
 class B { // translated before A
     static void m() {
-        //@ check A.sg == 0; // skipped
+        //@ check A.sg == 0;
     }
 }
 
@@ -16,14 +16,14 @@ public class A {
     //@ static ghost public int sg = sm;
     //@ ghost public int ok = r;
 
-    //@ ensures h == 1; // skipped
+    //@ ensures h == 1;
     void p() {}
 
     public static void main(String... args) {
         A a = new A();
-        //@ check a.h == 1; // skipped
+        //@ check a.h == 1;
         //@ ghost int k = a.m;
-        //@ check k == 0; // skipped
+        //@ check k == 0;
         //@ check a.ok == 5;
         //@ check a.ok == 6; // reported
         a.p();

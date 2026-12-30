@@ -1,0 +1,11 @@
+test/gitbug1253b/TestJava.jml:2: error: Type of field TestJava.b in specification differs from type in source/binary: long vs. int
+public record TestJava(int a, long b, int c) {} // ERROR ERROR
+                              ^
+test/gitbug1253b/TestJava.java:1: error: Associated declaration: test/gitbug1253b/TestJava.jml:2:
+public record TestJava(int a, int b) {}
+                                  ^
+test/gitbug1253b/TestJava.jml:2: error: There is no field to match this Java declaration in the specification file: TestJava.c
+public record TestJava(int a, long b, int c) {} // ERROR ERROR
+                                          ^
+Operation not performed because of parse or type errors
+3 errors

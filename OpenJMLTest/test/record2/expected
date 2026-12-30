@@ -1,0 +1,5 @@
+test/record2/R.jml:10: error: The implicit accessor R.x() of a record cannot be declared in a specification file: declare it in the .java file as well
+  public int x();
+             ^
+Operation not performed because of parse or type errors
+1 error

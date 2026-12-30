@@ -1,0 +1,32 @@
+OUT:
+java.lang.RuntimeException: message
+Unspecified
+NOW THROWS
+test/gitbug1457_throwable_rac/TestJava.java:8: verify: JML signals condition is false
+        public String toString() { throw new IllegalStateException(); } // ERROR
+                      ^
+$SPECS/java/lang/Throwable.jml:215: verify: Associated declaration: test/gitbug1457_throwable_rac/TestJava.java:8:
+    //@ also public normal_behavior
+                    ^
+test/gitbug1457_throwable_rac/TestJava.java:8: verify: JML unexpected exception for the signals_only clause: java.lang.IllegalStateException
+        public String toString() { throw new IllegalStateException(); } // ERROR
+                      ^
+$SPECS/java/lang/Throwable.jml:217: verify: Associated declaration: test/gitbug1457_throwable_rac/TestJava.java:8:
+    public /*@ pure */ /*@ non_null @*/ String toString();
+                                               ^
+test/gitbug1457_throwable_rac/TestJava.java:13: verify: JML signals condition is false
+            System.out.println(t.toString());
+                                         ^
+$SPECS/java/lang/Throwable.jml:215: verify: Associated declaration: test/gitbug1457_throwable_rac/TestJava.java:13:
+    //@ also public normal_behavior
+                    ^
+test/gitbug1457_throwable_rac/TestJava.java:13: verify: JML unexpected exception for the signals_only clause: java.lang.IllegalStateException
+            System.out.println(t.toString());
+                                         ^
+$SPECS/java/lang/Throwable.jml:217: verify: Associated declaration: test/gitbug1457_throwable_rac/TestJava.java:13:
+    public /*@ pure */ /*@ non_null @*/ String toString();
+                                               ^
+exception
+END
+
+ERR:

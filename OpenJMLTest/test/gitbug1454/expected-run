@@ -1,0 +1,35 @@
+OUT:
+Same
+test/gitbug1454/TestJava.java:17: verify: JML postcondition is false
+        public void setq() { v = 7; } // ERROR
+                    ^
+test/gitbug1454/TestJava.java:8: verify: Associated declaration: test/gitbug1454/TestJava.java:17:
+        //@ ensures TestJava.this.v == 2;
+            ^
+Sub
+test/gitbug1454/TestJava.java:10: verify: JML precondition is false
+        //@ requires v >= 0;
+            ^
+test/gitbug1454/TestJava.java:10: verify: JML precondition is false
+        //@ requires v >= 0;
+            ^
+Bad
+test/gitbug1454/TestJava.java:63: verify: JML postcondition is false
+        public void set() { v = 3; } // ERROR
+                    ^
+test/gitbug1454/TestJava.java:6: verify: Associated declaration: test/gitbug1454/TestJava.java:63:
+        //@ ensures v == 1;
+            ^
+test/gitbug1454/TestJava.java:64: verify: JML postcondition is false
+        public void setq() { v = 3; } // ERROR
+                    ^
+test/gitbug1454/TestJava.java:8: verify: Associated declaration: test/gitbug1454/TestJava.java:64:
+        //@ ensures TestJava.this.v == 2;
+            ^
+Qualified
+2 0
+Unrelated
+2
+END
+
+ERR:

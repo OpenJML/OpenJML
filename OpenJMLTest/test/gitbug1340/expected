@@ -30,7 +30,7 @@ $SPECS/java/util/ArrayList.jml:*: verify: Associated declaration: test/gitbug134
 test/gitbug1340/A.java:36: verify: Precondition conjunct is false: o != null
         list.add(null); // ERROR - Integer elements are non-null
                  ^
-test/gitbug1340/A.java:36: verify: Precondition conjunct is false: e != null
+test/gitbug1340/A.java:36: verify: Precondition conjunct is false: o != null
         list.add(null); // ERROR - Integer elements are non-null
                  ^
 Completed proof of A.nonnullAdd() with prover !!!! - with warnings
@@ -63,7 +63,7 @@ $SPECS/java/util/ArrayList.jml:*: verify: Associated declaration: test/gitbug134
 test/gitbug1340/A.java:60: verify: Precondition conjunct is false: o != null
         list.add(null); // ERROR - E is non-null by default
                  ^
-test/gitbug1340/A.java:60: verify: Precondition conjunct is false: e != null
+test/gitbug1340/A.java:60: verify: Precondition conjunct is false: o != null
         list.add(null); // ERROR - E is non-null by default
                  ^
 Completed proof of A.typeVariableNull() with prover !!!! - with warnings

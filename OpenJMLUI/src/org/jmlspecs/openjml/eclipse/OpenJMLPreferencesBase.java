@@ -423,11 +423,11 @@ abstract class OpenJMLPreferencesBase extends PreferencePage
                 "Warn about non-executable constructs (--show-not-executable)");
 
         addEditor(new ComboFieldEditor(OpenJMLOptions.racMissingModelFieldRepKey,
-                "Action when model field has no rep clause (--rac-missing-model-field-rep):",
+                "Action when a model field or method has no implementation (--rac-missing-model-rep):",
                 new String[][] {
-                    { "skip",  "skip"  },
-                    { "warn",  "warn"  },
-                    { "error", "error" } },
+                    { "skip", "skip" },
+                    { "fail", "fail" },
+                    { "zero", "zero" } },
                 parent));
 
         finalizeTab(parent);

@@ -198,7 +198,15 @@ public abstract class JmlTestSuite {
             this.is = is;
         }
         
+        /** All of the stream's text: waits until this (started) thread has read to the end, which may be
+         * after the process has ended (#1485) */
         public String input() {
+            try {
+                join(10000); // The limit is for a child of the process that keeps the stream open
+            } catch (InterruptedException e) {
+                throw new AssertionError("Interrupted while reading the output of a process");
+            }
+            if (isAlive()) throw new AssertionError("The output of a process did not end within the timeout period");
             return input.toString();
         }
         

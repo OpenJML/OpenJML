@@ -1,0 +1,14 @@
+// An implicit accessor cannot be given specifications: it has no body to check them against (#1253)
+public record TestJava(int a, int b) {
+    //@ public normal_behavior
+    //@   ensures \result == a + 1;
+    //@ pure
+    public int a(); // ERROR
+
+    //@ public normal_behavior
+    //@   ensures \result == b;
+    //@ pure
+    public int b();
+
+    public int c(); // ERROR
+}

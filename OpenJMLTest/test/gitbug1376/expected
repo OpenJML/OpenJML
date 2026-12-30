@@ -1,0 +1,156 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Inner
+Starting proof of TestJava.Inner.Inner() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Inner() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.set() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.set() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.set1() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.set1() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.setq() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.setq() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.setq1() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.setq1() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.elems() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.elems() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.group() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.group() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.inherited() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.inherited() with prover !!!! - no warnings
+Proving methods in TestJava.Inner.Two
+Starting proof of TestJava.Inner.Two.Two() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Two.Two() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.Two.two() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Two.two() with prover !!!! - no warnings
+Completed proving methods in TestJava.Inner.Two
+Starting proof of TestJava.Inner.insideOK() with prover !!!!
+test/gitbug1376/TestJava.java:42: verify: The prover cannot establish an assertion (Assert) in method insideOK
+            //@ check v == o; // ERROR
+                ^
+Completed proof of TestJava.Inner.insideOK() with prover !!!! - with warnings
+Starting proof of TestJava.Inner.newInside() with prover !!!!
+test/gitbug1376/TestJava.java:48: verify: The prover cannot establish an assertion (Assert) in method newInside
+            //@ check false; // ERROR
+                ^
+Completed proof of TestJava.Inner.newInside() with prover !!!! - with warnings
+Completed proving methods in TestJava.Inner
+Starting proof of TestJava.param(TestJava.Inner) with prover !!!!
+test/gitbug1376/TestJava.java:54: verify: The prover cannot establish an assertion (Assert) in method param
+        //@ check v == o; // ERROR
+            ^
+Completed proof of TestJava.param(TestJava.Inner) with prover !!!! - with warnings
+Starting proof of TestJava.created() with prover !!!!
+test/gitbug1376/TestJava.java:60: verify: The prover cannot establish an assertion (Assert) in method created
+        //@ check v == o; // ERROR
+            ^
+Completed proof of TestJava.created() with prover !!!! - with warnings
+Starting proof of TestJava.createdPost() with prover !!!!
+test/gitbug1376/TestJava.java:67: verify: The prover cannot establish an assertion (Assert) in method createdPost
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.createdPost() with prover !!!! - with warnings
+Starting proof of TestJava.qualified(TestJava.Inner) with prover !!!!
+test/gitbug1376/TestJava.java:72: verify: The prover cannot establish an assertion (Assert) in method qualified
+        //@ check v == o; // ERROR
+            ^
+Completed proof of TestJava.qualified(TestJava.Inner) with prover !!!! - with warnings
+Starting proof of TestJava.qualifiedPost(TestJava.Inner) with prover !!!!
+test/gitbug1376/TestJava.java:77: verify: The prover cannot establish an assertion (Assert) in method qualifiedPost
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.qualifiedPost(TestJava.Inner) with prover !!!! - with warnings
+Starting proof of TestJava.otherChanged(TestJava,TestJava) with prover !!!!
+test/gitbug1376/TestJava.java:86: verify: The prover cannot establish an assertion (Assert) in method otherChanged
+        //@ check p.v == op; // ERROR
+            ^
+Completed proof of TestJava.otherChanged(TestJava,TestJava) with prover !!!! - with warnings
+Starting proof of TestJava.elements(TestJava.Inner) with prover !!!!
+test/gitbug1376/TestJava.java:92: verify: The prover cannot establish an assertion (Assert) in method elements
+        //@ check a[0] == o; // ERROR
+            ^
+Completed proof of TestJava.elements(TestJava.Inner) with prover !!!! - with warnings
+Starting proof of TestJava.inGroup(TestJava.Inner) with prover !!!!
+test/gitbug1376/TestJava.java:99: verify: The prover cannot establish an assertion (Assert) in method inGroup
+        //@ check w == o; // ERROR
+            ^
+Completed proof of TestJava.inGroup(TestJava.Inner) with prover !!!! - with warnings
+Starting proof of TestJava.mapped(TestJava.Inner) with prover !!!!
+test/gitbug1376/TestJava.java:105: verify: The prover cannot establish an assertion (Assert) in method mapped
+        //@ check m[0] == o; // ERROR
+            ^
+Completed proof of TestJava.mapped(TestJava.Inner) with prover !!!! - with warnings
+Starting proof of TestJava.inherited(TestJava.Inner) with prover !!!!
+test/gitbug1376/TestJava.java:110: verify: The prover cannot establish an assertion (Assert) in method inherited
+        //@ check b == o; // ERROR
+            ^
+Completed proof of TestJava.inherited(TestJava.Inner) with prover !!!! - with warnings
+Starting proof of TestJava.nested() with prover !!!!
+test/gitbug1376/TestJava.java:117: verify: The prover cannot establish an assertion (Assert) in method nested
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.nested() with prover !!!! - with warnings
+Proving methods in L
+Starting proof of L.L() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of L.L() with prover !!!! - no warnings
+Starting proof of L.set() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of L.set() with prover !!!! - no warnings
+Completed proving methods in L
+Starting proof of TestJava.local() with prover !!!!
+test/gitbug1376/TestJava.java:130: verify: The prover cannot establish an assertion (Assert) in method local
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.local() with prover !!!! - with warnings
+Proving methods in TestJava.1
+Starting proof of TestJava.1.set1() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.1.set1() with prover !!!! - no warnings
+Completed proving methods in TestJava.1
+Starting proof of TestJava.anonymous() with prover !!!!
+test/gitbug1376/TestJava.java:139: verify: The prover cannot establish an assertion (Assert) in method anonymous
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.anonymous() with prover !!!! - with warnings
+Starting proof of TestJava.frame(TestJava.Inner) with prover !!!!
+test/gitbug1376/TestJava.java:143: verify: The prover cannot establish an assertion (Assignable: test/gitbug1376/TestJava.java:141:) in method frame: TestJava.this.v
+        i.set(); // ERROR
+             ^
+test/gitbug1376/TestJava.java:141: verify: Associated declaration: test/gitbug1376/TestJava.java:143:
+    //@ assignable \nothing;
+        ^
+Completed proof of TestJava.frame(TestJava.Inner) with prover !!!! - with warnings
+Completed proving methods in TestJava
+Proving methods in Base
+Starting proof of Base.Base() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Base.Base() with prover !!!! - no warnings
+Completed proving methods in Base
+17 verification failures

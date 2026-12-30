@@ -39,7 +39,7 @@ public abstract class RacBase extends JmlTestSuite {
     public static final String locB = "(Utils.java:94)";
     public static final String locC = "(Utils.java:96)";
     public static final String locD = "(Utils.java:127)";
-    public static final String locE = "(Utils.java:269)"; // in evaluationError
+    public static final String locE = "(Utils.java:276)"; // in evaluationError
     
     // These fields may be set by tests, in the test method itself, or after calling super.setUp
     protected int expectedExit = 0; // Expected result of compiler; may be set in a test

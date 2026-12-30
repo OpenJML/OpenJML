@@ -1,0 +1,45 @@
+OUT:
+Good
+test/gitbug1098_methods/A.java:19: verify: JML assertion is false
+        //@ check i.value() == 2; // false for Good, skipped for Bad
+            ^
+Bad
+test/gitbug1098_methods/A.java:19: verify: JML assertion is false
+        //@ check i.value() == 2; // false for Good, skipped for Bad
+            ^
+test/gitbug1098_methods/A.java:24: verify: JML postcondition is false
+    void post() { }
+         ^
+test/gitbug1098_methods/A.java:22: verify: Associated declaration: test/gitbug1098_methods/A.java:24:
+    //@ ensures own() == 1;
+        ^
+test/gitbug1098_methods/A.java:24: verify: JML postcondition is false
+    void post() { }
+         ^
+test/gitbug1098_methods/A.java:23: verify: Associated declaration: test/gitbug1098_methods/A.java:24:
+    //@ ensures n == 1; // false
+        ^
+test/gitbug1098_methods/A.java:36: verify: JML postcondition is false
+        a.post();
+              ^
+test/gitbug1098_methods/A.java:22: verify: Associated declaration: test/gitbug1098_methods/A.java:36:
+    //@ ensures own() == 1;
+        ^
+test/gitbug1098_methods/A.java:36: verify: JML postcondition is false
+        a.post();
+              ^
+test/gitbug1098_methods/A.java:23: verify: Associated declaration: test/gitbug1098_methods/A.java:36:
+    //@ ensures n == 1; // false
+        ^
+test/gitbug1098_methods/A.java:37: verify: JML precondition is false
+        a.pre();
+             ^
+test/gitbug1098_methods/A.java:28: verify: Associated declaration: test/gitbug1098_methods/A.java:37:
+    void pre() { }
+         ^
+test/gitbug1098_methods/A.java:26: verify: JML precondition is false
+    //@ requires own() == 1;
+        ^
+END
+
+ERR:

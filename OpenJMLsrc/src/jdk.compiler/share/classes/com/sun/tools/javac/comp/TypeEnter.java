@@ -1144,6 +1144,7 @@ public class TypeEnter implements Completer {
             memberEnter.memberEnter(defsToEnter, env);
             if (isRecord) {
                 addRecordMembersIfNeeded(tree, env);
+                if (org.jmlspecs.openjml.Utils.isJMLContext(context)) org.jmlspecs.openjml.RecordSpecs.instance(context).implicitMembersEntered((org.jmlspecs.openjml.JmlTree.JmlClassDecl)tree); // OPENJML -- cf Issue 1253
             }
             if (tree.sym.isAnnotationType()) {
                 Assert.check(tree.sym.isCompleted());
