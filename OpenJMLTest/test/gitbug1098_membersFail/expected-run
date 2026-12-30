@@ -28,6 +28,7 @@ test/gitbug1098_members/A.java:26: verify: JML model field or method has no impl
 test/gitbug1098_members/A.java:20: verify: Associated declaration: test/gitbug1098_members/A.java:26:
     //@   old int x = i.v;
           ^
+    (see the option --rac-missing-model-rep)
 test/gitbug1098_members/A.java:22: verify: JML model field or method has no implementation; the clause is skipped: I.v
     public static void old(I i) { }
                        ^

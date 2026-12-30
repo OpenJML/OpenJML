@@ -2241,7 +2241,9 @@ public class racnew extends RacBase {
                 }
                 """
                 ,"/tt/A.java:5: verify: JML model field or method has no implementation: A.i"
+                ,"    (see the option --rac-missing-model-rep)"
                 ,"Exception in thread \"main\" org.jmlspecs.runtime.JmlAssertionError: /tt/A.java:5: verify: JML model field or method has no implementation: A.i"
+                ,"    (see the option --rac-missing-model-rep)"
                 ,"\tat java.base/org.jmlspecs.runtime.Utils.createException"+locA
                 ,"\tat java.base/org.jmlspecs.runtime.Utils.evaluationError"+locE
                 ,"\tat tt.A.main(A.java:5)"

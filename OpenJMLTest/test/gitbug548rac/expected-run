@@ -20,6 +20,7 @@ test/gitbug548rac/Test.java:8: verify: JML assertion is false
 test/gitbug548rac/Test.java:12: verify: JML model field or method has no implementation; the clause is skipped: IFace.get
         //@ assert t.get(1) == 1;
             ^
+    (see the option --rac-missing-model-rep)
 test/gitbug548rac/Test.java:18: verify: JML model field or method has no implementation; the clause is skipped: Base.cget
         //@ assert t.cget(1) == 1;  // Exception
             ^

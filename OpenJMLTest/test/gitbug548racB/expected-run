@@ -2,5 +2,6 @@ OUT:
 test/gitbug548racB/Test.java:7: verify: JML model field or method has no implementation; the clause is skipped: IFace.get
         //@ assert t.get(1) == 1;
             ^
+    (see the option --rac-missing-model-rep)
 
 ERR:

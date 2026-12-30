@@ -184,8 +184,8 @@ public class Utils {
 
     /** The report for t; associated is a further line for it, or null */
     public static String undefinedMessage(Throwable t, String message, @Nullable String associated) {
-        if (t instanceof NoImplementation n) message = withText(message, NO_IMPLEMENTATION + "; the clause is skipped: " + n.member);
-        else message = message + exceptionDescription(t);
+        if (t instanceof NoImplementation n) return withText(message, NO_IMPLEMENTATION + "; the clause is skipped: " + n.member) + (associated == null ? "" : associated) + optionHint();
+        message = message + exceptionDescription(t);
         return associated == null ? message : message + associated;
     }
 
@@ -251,7 +251,7 @@ public class Utils {
         String label = UNDEFINED_EXCEPTION;
         Throwable cause = t;
         if (t instanceof NoImplementation) {
-            message = withText(message, t.getMessage());
+            message = withText(message, t.getMessage()) + optionHint();
         } else if (t instanceof Undefined u) {
             message = u.getMessage();
             label = u.label;
@@ -891,6 +891,13 @@ public class Utils {
      *  reported if report is true. A ghost statement cannot be skipped: that ends the program. */
     public static void noImplementation(String member, boolean report) {
         throw new NoImplementation(member, report);
+    }
+
+    private static final java.util.concurrent.atomic.AtomicBoolean optionHintGiven = new java.util.concurrent.atomic.AtomicBoolean();
+
+    /** A line, for the first report of a missing implementation only, that refers to the option that controls it */
+    private static String optionHint() {
+        return optionHintGiven.getAndSet(true) ? "" : "\n    (see the option --rac-missing-model-rep)";
     }
 
     /** The location and source line of message, the report of an undefined expression, but with the given text */

@@ -7,6 +7,7 @@ Bad
 test/gitbug1098_methods/A.java:19: verify: JML model field or method has no implementation; the clause is skipped: I.value
         //@ check i.value() == 2; // false for Good, skipped for Bad
             ^
+    (see the option --rac-missing-model-rep)
 test/gitbug1098_methods/A.java:24: verify: JML model field or method has no implementation; the clause is skipped: A.own
     void post() { }
          ^

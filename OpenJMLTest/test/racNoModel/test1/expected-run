@@ -2,11 +2,13 @@ OUT:
 test/racNoModel/NoModelTest.java:9: verify: JML model field or method has no implementation: NoModelTest.zzz
       //@ set System.out.println("RESULT-ZZZ: " + t.zzz);
           ^
+    (see the option --rac-missing-model-rep)
 
 ERR:
 Exception in thread "main" org.jmlspecs.runtime.JmlAssertionError: test/racNoModel/NoModelTest.java:9: verify: JML model field or method has no implementation: NoModelTest.zzz
       //@ set System.out.println("RESULT-ZZZ: " + t.zzz);
           ^
+    (see the option --rac-missing-model-rep)
 	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
 	at java.base/org.jmlspecs.runtime.Utils.evaluationError(Utils.java:276)
 	at NoModelTest.main(NoModelTest.java:9)

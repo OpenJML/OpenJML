@@ -5,6 +5,7 @@ test/gitbug1395/q/V.java:13: verify: JML model field or method has no implementa
 test/gitbug1395/q/V.java:23: verify: Associated declaration: test/gitbug1395/q/V.java:13:
     //@   requires _m != null && f(_m);
                               ^
+    (see the option --rac-missing-model-rep)
 test/gitbug1395/q/V.java:23: verify: JML model field or method has no implementation; the clause is skipped: S._m
     //@   requires _m != null && f(_m);
                               ^

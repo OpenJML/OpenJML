@@ -6,6 +6,7 @@ test/gitbug1098_zero/A.java:33: verify: JML assertion is false
 test/gitbug1098_zero/A.java:34: verify: JML model field or method has no implementation; the clause is skipped: I.d (it is non-null, so it has no zero-equivalent value)
         //@ check i.d != null; // no value
             ^
+    (see the option --rac-missing-model-rep)
 test/gitbug1098_zero/A.java:35: verify: JML model field or method has no implementation; the clause is skipped: I.s (it is non-null, so it has no zero-equivalent value)
         //@ check i.s != null; // no value
             ^

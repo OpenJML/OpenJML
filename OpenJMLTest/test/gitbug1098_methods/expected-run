@@ -19,11 +19,13 @@ test/gitbug1098_methods/A.java:23: verify: Associated declaration: test/gitbug10
 test/gitbug1098_methods/A.java:38: verify: JML model field or method has no implementation: A.own
         //@ ghost int g = a.own(); // cannot be skipped: ends the program
                       ^
+    (see the option --rac-missing-model-rep)
 
 ERR:
 Exception in thread "main" org.jmlspecs.runtime.JmlAssertionError: test/gitbug1098_methods/A.java:38: verify: JML model field or method has no implementation: A.own
         //@ ghost int g = a.own(); // cannot be skipped: ends the program
                       ^
+    (see the option --rac-missing-model-rep)
 	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
 	at java.base/org.jmlspecs.runtime.Utils.evaluationError(Utils.java:276)
 	at A.main(A.java:38)
