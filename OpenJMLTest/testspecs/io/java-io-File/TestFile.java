@@ -6,6 +6,17 @@ public class TestFile {
     public static void main(String... args) throws Exception {
         parents();
         nonnull();
+        paths(new File("a"));
+        query(new File("a"));
+        listing(new File("a"));
+        temporary();
+        permissions(new File("no-such-file"));
+        badTime(new File("no-such-file"));
+        badPrefix();
+        equality(new File("a"));
+        wrong_length(new File("a"));
+        wrong_list(new File("a"));
+        wrong_equality(new File("a"));
         wrong_getParent();
         wrong_getParentFile();
         compare(new File("a"), new File("b"));
@@ -58,5 +69,90 @@ public class TestFile {
 
     public static void wrong_compareNull(File f) {
         int i = f.compareTo(null);
+    }
+
+    public static void paths(File f) throws Exception {
+        String s = f.toString();
+        //@ check s == f.getPath();
+        boolean b = f.isAbsolute();
+        //@ check b == f.isAbsolute();
+        String c = f.getCanonicalPath();
+        File g = f.getCanonicalFile();
+        java.net.URI u = f.toURI();
+        java.nio.file.Path p = f.toPath();
+        //@ check c != null & g != null & u != null & p != null;
+        File h = new File(u);
+    }
+
+    public static void query(File f) throws Exception {
+        long n = f.length();
+        //@ check n >= 0;
+        n = f.lastModified();
+        n = f.getTotalSpace();
+        n = f.getFreeSpace();
+        n = f.getUsableSpace();
+        boolean b = f.canRead() | f.canWrite() | f.canExecute() | f.exists() | f.isDirectory() | f.isFile() | f.isHidden();
+        String p = f.getPath();
+        //@ check p == f.getPath();
+    }
+
+    public static void listing(File f) throws Exception {
+        File /*@ nullable */ [] a = f.listFiles();
+        if (a != null && a.length > 0) { String s = a[0].getPath(); }
+        a = f.listFiles((FileFilter) null);
+        if (a != null && a.length > 0) { String s = a[0].getPath(); }
+        String /*@ nullable */ [] b = f.list();
+        if (b != null && b.length > 0) { int n = b[0].length(); }
+        File /*@ nullable */ [] r = File.listRoots();
+        if (r != null && r.length > 0) { String s = r[0].getPath(); }
+    }
+
+    public static void temporary() throws Exception {
+        File f = File.createTempFile("abc", null);
+        //@ check f != null;
+        String p = f.getPath();
+        boolean b = f.setLastModified(0) | f.setReadable(true) | f.setWritable(true, true) | f.setExecutable(false);
+        b = f.renameTo(f);
+        //@ check p == f.getPath();
+        b = f.delete();
+    }
+
+    public static void permissions(File f) throws Exception {
+        boolean b = f.setReadOnly() | f.setReadable(true, false) | f.setWritable(true) | f.setExecutable(true, false);
+        b = f.delete();
+    }
+
+    public static void badTime(File f) throws Exception {
+        boolean thrown = false;
+        try { f.setLastModified(-1); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check thrown;
+    }
+
+    public static void badPrefix() throws Exception {
+        boolean thrown = false;
+        try { File.createTempFile("ab", null); } catch (IllegalArgumentException e) { thrown = true; } catch (IOException e) { }
+        //@ check thrown;
+    }
+
+    public static void equality(File f) throws Exception {
+        boolean b = f.equals(f);
+        //@ check b;
+        boolean c = f.equals("a");
+        //@ check !c;
+    }
+
+    public static void wrong_length(File f) throws Exception {
+        long n = f.length();
+        //@ check n > 0;
+    }
+
+    public static void wrong_list(File f) throws Exception {
+        String /*@ nullable */ [] a = f.list();
+        //@ check a != null;
+    }
+
+    public static void wrong_equality(File f) throws Exception {
+        boolean b = f.equals(f);
+        //@ check !b;
     }
 }

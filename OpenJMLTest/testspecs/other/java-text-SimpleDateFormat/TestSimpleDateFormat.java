@@ -1,0 +1,63 @@
+import java.text.*;
+import java.util.*;
+
+public class TestSimpleDateFormat {
+
+    @org.jmlspecs.annotation.SkipEsc
+    public static void main(String... args) throws ParseException {
+        construct(new Date());
+        patterns(new SimpleDateFormat("yyyy"), Calendar.getInstance());
+        symbols(new SimpleDateFormat("yyyy"));
+        wrong_symbols(new SimpleDateFormat("yyyy"));
+        equality(new SimpleDateFormat("yyyy"));
+        wrong_equality(new SimpleDateFormat("yyyy"));
+        System.out.println("DONE");
+    }
+
+    public static void construct(Date d) throws ParseException {
+        SimpleDateFormat f = new SimpleDateFormat("yyyy", Locale.ROOT);
+        String s = f.format(d);
+        int n = s.length();
+        Date e = f.parse("2020");
+        long t = e.getTime();
+        SimpleDateFormat g = new SimpleDateFormat();
+        //@ check f != g;
+    }
+
+    public static void patterns(SimpleDateFormat f, Calendar c) throws ParseException {
+        f.setCalendar(c);
+        f.applyPattern("yy");
+        String p = f.toPattern();
+        int n = p.length();
+        f.applyLocalizedPattern(f.toLocalizedPattern());
+        //@ check f.getCalendar() == c;
+    }
+
+    public static void symbols(SimpleDateFormat f) throws ParseException {
+        DateFormatSymbols a = f.getDateFormatSymbols(), b = f.getDateFormatSymbols();
+        //@ check a != b;
+        f.setDateFormatSymbols(a);
+        Date s = f.get2DigitYearStart();
+        f.set2DigitYearStart(s);
+    }
+
+    public static void equality(SimpleDateFormat f) throws ParseException {
+        boolean b = f.equals(f), c = f.equals(null);
+        Object k = f.clone();
+        //@ check b & !c & k != f;
+    }
+
+    public static void wrong_symbols(SimpleDateFormat f) throws ParseException {
+        DateFormatSymbols a = f.getDateFormatSymbols(), b = f.getDateFormatSymbols();
+        //@ check a == b;
+        f.setDateFormatSymbols(a);
+        Date s = f.get2DigitYearStart();
+        f.set2DigitYearStart(s);
+    }
+
+    public static void wrong_equality(SimpleDateFormat f) throws ParseException {
+        boolean b = f.equals(f), c = f.equals(null);
+        Object k = f.clone();
+        //@ check !(b & !c & k != f);
+    }
+}
