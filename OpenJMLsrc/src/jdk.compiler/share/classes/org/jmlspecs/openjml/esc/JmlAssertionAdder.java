@@ -11479,7 +11479,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            } else if (id.sym.isStatic()) {
                     item = new StoreRefGroup.Item((VarSymbol)id.sym); // static field
 	            } else {
-                    item = new StoreRefGroup.Item(currentEnv.currentReceiver, (VarSymbol)id.sym); // instance field
+                    item = new StoreRefGroup.Item(memberReceiver(id.pos, id.sym), (VarSymbol)id.sym); // instance field, perhaps of an enclosing class (#1376)
 	            }
 	        } else if (sr instanceof JCFieldAccess fa) {
 	            if (fa.sym == null) {
