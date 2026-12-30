@@ -18,6 +18,7 @@ public class TestHashSet {
 		wrong_nulls_3();
 		wrong_nulls_4();
 		wrong_nulls_5();
+		copies();
 	}
 	
 	public static void esc(int i) {
@@ -151,5 +152,46 @@ public class TestHashSet {
         b = a.contains(null);
         b = a.remove(null);
         //@ check !(a.size() == 0);
+    }
+
+    /** The tests of HashSet(Collection) (Specs #27) */
+    @org.jmlspecs.annotation.SkipEsc
+    public static void copies() {
+        java.util.ArrayList<String> dups = new java.util.ArrayList<String>();
+        dups.add("x");
+        dups.add("x");
+        copy(dups);
+        copySet(new HashSet<String>(dups));
+        wrong_copy_1(dups);
+        wrong_copy_2(dups);
+        wrong_copy_3(dups);
+    }
+
+    public static void copy(java.util.Collection<String> c) {
+        HashSet<String> a = new HashSet<String>(c);
+        //@ check a.size() <= c.size();
+        //@ check a.isEmpty() == c.isEmpty();
+    }
+
+    public static void copySet(java.util.Set<String> c) {
+        HashSet<String> a = new HashSet<String>(c);
+        //@ check a.size() == c.size();
+    }
+
+    // The elements of a collection that is not a Set may have duplicates
+    public static void wrong_copy_1(java.util.Collection<String> c) {
+        HashSet<String> a = new HashSet<String>(c);
+        //@ check a.size() == c.size();
+    }
+
+    public static void wrong_copy_2(java.util.Collection<String> c) {
+        HashSet<String> a = new HashSet<String>(c);
+        //@ check !(a.size() <= c.size());
+    }
+
+    //@ requires !c.isEmpty();
+    public static void wrong_copy_3(java.util.Collection<String> c) {
+        HashSet<String> a = new HashSet<String>(c);
+        //@ check a.isEmpty();
     }
 }
