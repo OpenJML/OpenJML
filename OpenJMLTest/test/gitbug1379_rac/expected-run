@@ -1,0 +1,24 @@
+OUT:
+array, null element not read
+array
+a
+test/gitbug1379_rac/Test.java:16: verify: JML null initialization of non_null variable s
+        for (String s : arr) { System.out.println(s); } // null
+                    ^
+null
+array, nullable variable
+a
+null
+list, null element not read
+list
+a
+test/gitbug1379_rac/Test.java:23: verify: JML null initialization of non_null variable s
+        for (String s : list) { System.out.println(s); } // null
+                    ^
+null
+list, nullable variable
+a
+null
+END
+
+ERR:

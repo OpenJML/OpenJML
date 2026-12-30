@@ -100,7 +100,7 @@ public class racnew2 extends RacBase {
                     //@ assert aa[1].length == 3;
                     //@ assert (new int[]{1,2,3}).length == 3;
                     //@ assert (new int[]{1,2,3})[1] == 2;
-                    String[][] aaa = new String[1][2];
+                    /*@ nullable */ String[][] aaa = new String[1][2];
                     //@ assert aaa.length == 1;
                     //@ assert aaa[0].length == 2;
                     //@ assert aaa[0][0] == null;
@@ -130,7 +130,7 @@ public class racnew2 extends RacBase {
                     boolean b = aa[1][0].equals("g");
                     //@ assert i == 2;
                     //@ assert aa[1].length == 3;
-                    String[][] aaa = new String[1][2];
+                    /*@ nullable */ String[][] aaa = new String[1][2];
                     //@ assert aaa.length == 1;
                     //@ assert aaa[0].length == 2;
                     //@ assert aaa[0][0] == null;
