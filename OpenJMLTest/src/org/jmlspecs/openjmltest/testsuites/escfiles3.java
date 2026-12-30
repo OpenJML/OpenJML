@@ -1469,6 +1469,7 @@ public class escfiles3 extends EscBaseFiles {
     // As gitbug1462, for Vector.clone
     @Test
     public void gitbug1462v() {
+        // TODO: enable the feasibility checks (remove the option) when they no longer time out after Vector.add (cf. #1374)
         helpEscSimple("--check-feasibility=none");
     }
 }
