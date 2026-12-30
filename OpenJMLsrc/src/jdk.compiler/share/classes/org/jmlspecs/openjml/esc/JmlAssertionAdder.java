@@ -4630,7 +4630,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** RAC: whether sym is a model field of the current class that has no representation; then its implicit checks are
 	 *  skipped (#1387), unless --rac-missing-model-rep gives it a value */
 	protected boolean racUnrepresentedModelField(Symbol sym) {
-		if (!isModel(sym) || "zero".equals(JmlOption.RAC_MISSING_MODEL_REP.value(context))) return false;
+		if (!isModel(sym)) return false;
+		if ("zero".equals(JmlOption.RAC_MISSING_MODEL_REP.value(context))
+				&& JmlMemberEnter.instance(context).hasZeroEquivalent(sym.type, specs.isNonNull(sym))) return false;
 		JmlMethodDecl md = racModelFieldMethod(classDecl.type, sym);
 		return md == null || (md.mods.flags & Utils.JMLADDED) != 0;
 	}

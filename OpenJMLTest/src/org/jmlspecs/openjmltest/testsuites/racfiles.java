@@ -1134,6 +1134,13 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1098_dispatch", "test/gitbug1098_dispatchFail", "A"); // the default
     }
 
+    // A non-null field or method has no zero-equivalent value
+    @Test
+    public void gitbug1098_zero() {
+        expectedRACExit = 1;
+        helpRac("test/gitbug1098_zero", "test/gitbug1098_zero", "A", "--rac-missing-model-rep=zero");
+    }
+
     // Indirect uses of a model field without a representation
     @Test
     public void gitbug1098_members() {

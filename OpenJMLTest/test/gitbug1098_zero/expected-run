@@ -1,0 +1,69 @@
+OUT:
+I
+test/gitbug1098_zero/A.java:33: verify: JML assertion is false
+        //@ check i.i != 0;    // false
+            ^
+test/gitbug1098_zero/A.java:34: verify: JML model field or method has no implementation; the clause is skipped: I.d (it is non-null, so it has no zero-equivalent value)
+        //@ check i.d != null; // no value
+            ^
+test/gitbug1098_zero/A.java:35: verify: JML model field or method has no implementation; the clause is skipped: I.s (it is non-null, so it has no zero-equivalent value)
+        //@ check i.s != null; // no value
+            ^
+test/gitbug1098_zero/A.java:36: verify: JML assertion is false
+        //@ check i.n != null; // false
+            ^
+test/gitbug1098_zero/A.java:37: verify: JML model field or method has no implementation; the clause is skipped: I.a (it is non-null, so it has no zero-equivalent value)
+        //@ check i.a != null; // no value
+            ^
+test/gitbug1098_zero/A.java:38: verify: JML assertion is false
+        //@ check i.b != null; // false
+            ^
+test/gitbug1098_zero/A.java:39: verify: JML assertion is false
+        //@ check i.big != 0;  // false
+            ^
+test/gitbug1098_zero/A.java:40: verify: JML assertion is false
+        //@ check i.q.length != 0; // false
+            ^
+test/gitbug1098_zero/A.java:41: verify: JML assertion is false
+        //@ check i.mi() != 0;    // false
+            ^
+test/gitbug1098_zero/A.java:42: verify: JML model field or method has no implementation; the clause is skipped: I.md (it is non-null, so it has no zero-equivalent value)
+        //@ check i.md() != null; // no value
+            ^
+test/gitbug1098_zero/A.java:43: verify: JML model field or method has no implementation; the clause is skipped: I.ms (it is non-null, so it has no zero-equivalent value)
+        //@ check i.ms() != null; // no value
+            ^
+test/gitbug1098_zero/A.java:44: verify: JML assertion is false
+        //@ check i.mn() != null; // false
+            ^
+test/gitbug1098_zero/A.java:45: verify: JML model field or method has no implementation; the clause is skipped: I.ma (it is non-null, so it has no zero-equivalent value)
+        //@ check i.ma() != null; // no value
+            ^
+test/gitbug1098_zero/A.java:46: verify: JML assertion is false
+        //@ check i.mb() != null; // false
+            ^
+N
+test/gitbug1098_zero/A.java:50: verify: JML assertion is false
+        //@ check i.d != null; // false
+            ^
+test/gitbug1098_zero/A.java:51: verify: JML model field or method has no implementation; the clause is skipped: N.s (it is non-null, so it has no zero-equivalent value)
+        //@ check i.s != null; // no value
+            ^
+test/gitbug1098_zero/A.java:52: verify: JML assertion is false
+        //@ check i.md() != null; // false
+            ^
+test/gitbug1098_zero/A.java:53: verify: JML model field or method has no implementation; the clause is skipped: N.ms (it is non-null, so it has no zero-equivalent value)
+        //@ check i.ms() != null; // no value
+            ^
+test/gitbug1098_zero/A.java:66: verify: JML model field or method has no implementation: I.s (it is non-null, so it has no zero-equivalent value)
+        //@ ghost String g = new Bad().s; // no value: ends the program
+                         ^
+
+ERR:
+Exception in thread "main" org.jmlspecs.runtime.JmlAssertionError: test/gitbug1098_zero/A.java:66: verify: JML model field or method has no implementation: I.s (it is non-null, so it has no zero-equivalent value)
+        //@ ghost String g = new Bad().s; // no value: ends the program
+                         ^
+	at java.base/org.jmlspecs.runtime.Utils.createException(Utils.java:143)
+	at java.base/org.jmlspecs.runtime.Utils.evaluationError(Utils.java:276)
+	at A.main(A.java:66)
+Caused by: org.jmlspecs.runtime.Utils$NoImplementation: JML model field or method has no implementation: I.s (it is non-null, so it has no zero-equivalent value)
