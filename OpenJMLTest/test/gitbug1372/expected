@@ -1,9 +1,3 @@
-test/gitbug1372/TestJava.java:80: warning: x is non_null but the type of a allows null array elements
-        for (Integer x : a) {}
-                     ^
-test/gitbug1372/TestJava.java:85: warning: x is non_null but the type of a allows null array elements
-        for (Integer x : a) {}
-                     ^
 Proving methods in TestJava
 Starting proof of TestJava.TestJava() with prover !!!!
 Feasibility check - end of preconditions : OK
@@ -107,5 +101,4 @@ test/gitbug1372/TestJava.java:99: verify: The prover cannot establish an asserti
           ^
 Completed proof of TestJava.assignment(@Nullable Integer[],Integer[]) with prover !!!! - with warnings
 Completed proving methods in TestJava
-2 warnings
 9 verification failures

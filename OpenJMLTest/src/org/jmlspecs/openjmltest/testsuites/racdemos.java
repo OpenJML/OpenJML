@@ -119,7 +119,7 @@ public class racdemos extends RacBase {
         expectedExit = 1;
         runrac = false;
         expectedRACExit = 0;
-        helpRac(dir,dir+"/../bug","Game","-cp",dir,"-progress","-racJavaChecks");
+        helpRac(dir,dir+"/../bug","Game","-cp",dir,"-progress","--rac-java-checks");
     }
 
 

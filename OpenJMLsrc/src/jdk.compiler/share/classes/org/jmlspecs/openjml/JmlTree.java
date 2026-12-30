@@ -3876,6 +3876,14 @@ public class JmlTree {
     	/*@ nullable */ public JmlStoreRef linkedFrom = null;
     	/** For a linked store-ref, its receiver if all the links before it are not null (#1352) */
     	/*@ nullable */ public JCExpression linkReceiver = null;
+    	/** For a linked store-ref, the object whose class has the maps clause (#1441) */
+    	/*@ nullable */ public JCExpression linkRoot = null;
+    	/** If not null, the store-ref stands for locations only if this (converted) condition holds (#1441) */
+    	/*@ nullable */ public JCExpression condition = null;
+    	/** True for a group whose contents are not all listed, as the group is recursive (#1441) */
+    	public boolean cutOff = false;
+    	/** True for the elements of an array that is in a group of a linked object (#1441) */
+    	public boolean nested = false;
 
     	@Override
 		public void accept(Visitor v) {

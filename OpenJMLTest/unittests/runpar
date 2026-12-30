@@ -2,10 +2,13 @@
 
 ## This script runs all the unittests, running each testsuite (with all of its testcases) sequentially,
 ## but executing various testsuites concurrently. The number of concurrent jobs can be set by
-## executing the script as 'JOBS=n ./runpar' for a particular number 'n' (default is 8)
+## executing the script as 'JOBS=n ./runpar' for a particular number 'n' (default is 10;
+## use 6 if another runpar is running on the machine).
 ## If there are command-line arguments, they must be a list of
 ## specific testsuites to run. If the number of permitted JOBS is 0, then the testsuites are run
 ## sequentially, without spawning any subprocesses.
+## SHARD=k/n runs only the k-th of n shares (every n-th one) of the testsuites and parts of testsuites, so that
+## n machines together run them all; the Nightly does this. All n must agree on whether JOBS is more than 1.
 
 ## The tests within a test suite are run sequentially (controlled by THREADS, but see comments in OpenJMLTestRunner).
 
@@ -38,7 +41,7 @@ rm -f unittestframework
 shopt -s expand_aliases
 
 if [ -z "$JOBS" ]; then
-    numjobs=8
+    numjobs=10
 else
     numjobs=$JOBS
 fi
@@ -53,10 +56,8 @@ alias wtv="while [ \$(lsc) -ge $numjobs ]; do echo Waiting \$(lsc); sleep 10; do
 alias wt="while [ \$(lsc) -ge $numjobs ]; do sleep 10; done"
 
 if [ -z "$*" ]; then
-    if [ -n "$START" ]; then
-        testlist=$(cd ../src/org/jmlspecs/openjmltest/testsuites ; ls *.java | tail -n +$START | head -n $LINES | sed -e 's/\.java//')
-    else 
-        testlist=$(cd ../src/org/jmlspecs/openjmltest/testsuites ; ls *.java | sed -e 's/\.java//')
+    testlist=$(cd ../src/org/jmlspecs/openjmltest/testsuites ; ls *.java | sed -e 's/\.java//')
+    if [ -z "$SHARD" ]; then
         FULLRUN=1
         ## A full run: remove all old logs, including those of suites that no longer exist,
         ## so that retry sees only this run's results
@@ -69,7 +70,7 @@ fi
 ## With several jobs, start the longest-running suites first, so that they do not finish last
 ## (the list can be set with LONGSUITES="suite1 suite2 ...")
 if [ $numjobs -gt 1 ]; then
-    long=${LONGSUITES-"SpecsEscOther SpecsEscUtil SpecsEscLang SpecsEscIo SpecsVerify SpecsEscBigdecimal"}
+    long=${LONGSUITES-"SpecsEscIo SpecsEscUtil SpecsEscLang SpecsEscOther SpecsVerify SpecsEscBigdecimal escfp"}
     testlist=$(echo $testlist)
     first=""
     rest=""
@@ -78,7 +79,46 @@ if [ $numjobs -gt 1 ]; then
     testlist="$first$rest"
 fi
 
-for d in $testlist; do rm -f log-${d%.java}; done
+## With several jobs, run the longest suites in parts, each in its own JVM with its own log (log-<suite>-<k>of<n>),
+## because the tests of a suite run one after another. PARTS="suite1=n1 suite2=n2 ..." sets the number of parts
+## (PARTS= for none); a suite in it must select its tests with SpecsFolders.part. The names of tests do not change.
+## The number of parts is such that each takes 5-20 minutes. Not with coverage, whose files are named by suite.
+if [ $numjobs -gt 1 ] && [ -z "${COV++}${COV_BY_TEST++}" ]; then
+    parts=${PARTS-"SpecsEscIo=5 SpecsEscUtil=5 SpecsEscLang=4 SpecsEscOther=4 SpecsVerify=3"}
+    list=""
+    for d in $testlist; do
+        n=1
+        for p in $parts; do if [ "${p%=*}" == "${d%.java}" ]; then n=${p#*=}; fi; done
+        if [ $n -gt 1 ]; then
+            for k in $(seq 1 $n); do list="$list ${d%.java}:$k/$n"; done
+        else
+            list="$list $d"
+        fi
+    done
+    testlist=$list
+fi
+
+## Keep only this machine's share, dealt out after the split so that the parts of a long suite go to different machines
+if [ -n "$SHARD" ]; then
+    k=${SHARD%/*}
+    n=${SHARD#*/}
+    if ! [[ "$SHARD" =~ ^[1-9][0-9]*/[1-9][0-9]*$ ]] || [ $k -gt $n ]; then echo "runpar: SHARD must be k/n with 1 <= k <= n: $SHARD"; exit 1; fi
+    testlist=$(echo $testlist | tr ' ' '\n' | awk -v k=$k -v n=$n 'NR % n == k % n')
+    echo "Shard $SHARD:" $testlist
+fi
+
+## The log file of an element of testlist, <suite> or <suite>:<k>/<n>
+logname() { local nm=${1%.java}; nm=${nm/:/-}; echo log-${nm/\//of}; }
+## Runs an element of testlist
+runsuite() {
+    case $1 in
+        *:*) TESTPART=${1#*:} ./run-summary $(logname $1) ${1%:*} ;;
+        *) ./run-summary $(logname $1) ${1%.java} ;;
+    esac
+}
+
+## Remove the old logs of these suites, whole or in parts: retry looks at all logs
+for d in $testlist; do nm=${d%:*}; nm=${nm%.java}; rm -f log-$nm log-$nm-[0-9]*of[0-9]*; done
 
 RUNERR=0
 ## Set when a testsuite produced no summary (run-summary exits 2); retry cannot see such a suite
@@ -88,19 +128,15 @@ if [ $numjobs -eq 0 ]; then
     echo Running $(echo $testlist | wc -w) testsuites sequentially
     sync
     for d in $testlist; do
-        nm=${d%.java}
-        #echo Starting $nm
-        ./run-summary log-$nm $nm
+        runsuite $d
         note $?
     done
 else
-    echo Running $(echo $testlist | wc -w) testsuites with $numjobs concurrent jobs
+    echo Running $(echo $testlist | wc -w) testsuites and parts of testsuites with $numjobs concurrent jobs
     sync
     pids=()
     for d in $testlist; do
-        nm=${d%.java}
-        #echo Starting $nm
-        ./run-summary log-$nm $nm &
+        runsuite $d &
         pids+=($!)
         sleep 1
         wt
@@ -155,7 +191,7 @@ else
     fi
 fi
 ## Count of tests not run (@Ignore, or a failed JUnit assumption); the log-* files list them with reasons
-NIGNORED=$(for d in $testlist; do grep -h '^IGNORED: ' log-${d%.java} 2>/dev/null; done | sort -u | wc -l | tr -d ' ')
+NIGNORED=$(for d in $testlist; do grep -h '^IGNORED: ' $(logname $d) 2>/dev/null; done | sort -u | wc -l | tr -d ' ')
 if [ "$NIGNORED" -ne 0 ]; then echo "Ignored tests: $NIGNORED (listed in the log-* files as IGNORED:)"; fi
 if [ $GAVEUP -ne 0 ]; then echo "Some testsuites produced no results (see 'Giving up' above)"; fi
 echo END `date`

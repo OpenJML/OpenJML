@@ -432,6 +432,16 @@ public class Utils {
         }
         return true;
     }
+
+    /** Whether no element at the given depth of nested arrays is null (depth 1: the array's own elements); null
+     *  arrays have no elements */
+    public static boolean noNullElements(Object array, int depth) {
+        if (!(array instanceof Object[] a)) return true;
+        for (Object o: a) {
+            if (depth == 1 ? o == null : !noNullElements(o, depth-1)) return false;
+        }
+        return true;
+    }
     
     // The report... methods provide a mechanism for reporting
     // values encountered during execution.

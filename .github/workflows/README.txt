@@ -16,9 +16,9 @@ Some comments:
 -- The build workflow on dev-21 will fail if there already is draft release for the current version number. You can inspect the build details to see if the
 build and test were actually successful, and it is just the prep for upload that fails.
 
--- In the nightly workflow, the build job is performed for a matrix of runners, and then the test job is performed for the same matrix of runners.
-Each test job only 'needs' that the build job for its same runner has completed, but github requires all the first matrix of jobs complete successfully before
-any of the second set of jobs will start.
+-- The nightly workflow calls nightly-platform.yml once for each platform; that file has the build job and the test jobs. Github makes a job that
+'needs' a matrixed job wait for the success of the whole matrix, so with the jobs matrixed separately one failed build kept every platform from being tested.
+The build workflow still has separate matrices: it uploads no platform unless all of them build.
 
 -- FIXME: composite actions seem to require an explicit shell. Is there a way to define the default shell ? And what should the shell actually be?
 

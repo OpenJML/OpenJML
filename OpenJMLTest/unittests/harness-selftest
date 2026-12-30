@@ -94,6 +94,41 @@ for q in $(cat "$D/pids" 2>/dev/null); do kill -0 $q 2>/dev/null && left="$left 
 if [ -n "$left" ]; then fail "runpar: processes still running after Ctrl-C:$left"; kill $left 2>/dev/null; fi
 if [ $(cat "$D/pids" 2>/dev/null | wc -w) -ne 4 ]; then fail "runpar: stub testsuites did not start"; fi
 
+## 5. runpar runs a suite in PARTS as separate runs, each with its part in TESTPART and its own log, and removes the
+##    suite's old logs; a suite not in PARTS, and any suite with JOBS=0, is run whole
+D="$T/parts"; mkdir "$D"; cp "$R/runpar" "$D/"
+cat > "$D/run-summary" <<'EOF'
+#! /bin/bash
+echo "$1 $2 ${TESTPART:-all}" >> runs
+echo "0 failures" > $1
+EOF
+cat > "$D/retry" <<'EOF'
+#! /bin/bash
+exit 0
+EOF
+chmod +x "$D/run-summary" "$D/retry"
+touch "$D/log-suiteA" "$D/log-suiteA-7of9" "$D/log-suiteAB"
+( cd "$D"; unset COV COV_BY_TEST; PARTS="suiteA=2" JOBS=2 ./runpar suiteB suiteA > out 2>&1 )
+got=$(sort "$D/runs" | tr '\n' ',')
+if [ "$got" != "log-suiteA-1of2 suiteA 1/2,log-suiteA-2of2 suiteA 2/2,log-suiteB suiteB all," ]; then fail "runpar: wrong parts: $got"; fi
+logs=$(cd "$D"; ls log-* | tr '\n' ' ')
+if [ "$logs" != "log-suiteA-1of2 log-suiteA-2of2 log-suiteAB log-suiteB " ]; then fail "runpar: wrong logs with parts: $logs"; fi
+rm "$D/runs"
+( cd "$D"; unset COV COV_BY_TEST; PARTS="suiteA=2" JOBS=0 ./runpar suiteA > out 2>&1 )
+got=$(cat "$D/runs")
+if [ "$got" != "log-suiteA suiteA all" ]; then fail "runpar: a sequential run used parts: $got"; fi
+
+## 6. The shares SHARD=1/n ... n/n of runpar together run every suite and part once, and the parts of a suite are
+##    in different shares; a wrong SHARD is an error
+D2="$T/shards"; mkdir "$D2"; cp "$R/runpar" "$D/run-summary" "$D/retry" "$D2/"
+for k in 1 2; do
+    ( cd "$D2"; unset COV COV_BY_TEST; SHARD=$k/2 PARTS="suiteA=2" JOBS=2 ./runpar suiteA suiteB suiteC > out$k 2>&1 )
+    if [ $(grep -c suiteA "$D2/runs") -ne $k ]; then fail "runpar: SHARD does not spread the parts of a suite"; fi
+done
+got=$(sort "$D2/runs" | tr '\n' ',')
+if [ "$got" != "log-suiteA-1of2 suiteA 1/2,log-suiteA-2of2 suiteA 2/2,log-suiteB suiteB all,log-suiteC suiteC all," ]; then fail "runpar: wrong shares: $got"; fi
+if ( cd "$D2"; SHARD=3/2 ./runpar suiteA > out3 2>&1 ); then fail "runpar: accepted SHARD=3/2"; fi
+
 rm -rf "$T"
 if [ $ERR -eq 0 ]; then echo "harness-selftest: OK"; fi
 exit $ERR

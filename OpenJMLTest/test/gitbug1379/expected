@@ -1,0 +1,121 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.arrayBreak() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.arrayBreak() with prover !!!! - no warnings
+Starting proof of TestJava.arrayBreakNoInvariant() with prover !!!!
+test/gitbug1379/TestJava.java:21: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method arrayBreakNoInvariant: s
+        for (String s : arr) { break; } // null: without the invariant, any element may be the one read
+                    ^
+Completed proof of TestJava.arrayBreakNoInvariant() with prover !!!! - with warnings
+Starting proof of TestJava.array(@Nullable String[]) with prover !!!!
+test/gitbug1379/TestJava.java:27: verify: The prover cannot establish an assertion (Assert) in method array
+            //@ check false; // must fail
+                ^
+test/gitbug1379/TestJava.java:25: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method array: s
+        for (String s : arr) { // null
+                    ^
+Completed proof of TestJava.array(@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.arrayNonNullElements(@Nullable String[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.arrayNonNullElements(@Nullable String[]) with prover !!!! - no warnings
+Starting proof of TestJava.arrayChanged(@Nullable String[]) with prover !!!!
+test/gitbug1379/TestJava.java:39: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method arrayChanged: s
+        for (String s : arr) { // null, in the second iteration
+                    ^
+Completed proof of TestJava.arrayChanged(@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.arrayNonNullType(String[]) with prover !!!!
+test/gitbug1379/TestJava.java:49: verify: The prover cannot establish an assertion (Assert) in method arrayNonNullType
+            //@ check false; // must fail
+                ^
+Completed proof of TestJava.arrayNonNullType(String[]) with prover !!!! - with warnings
+Starting proof of TestJava.arrayNullableVariable(@Nullable String[]) with prover !!!!
+test/gitbug1379/TestJava.java:55: verify: The prover cannot establish an assertion (Assert) in method arrayNullableVariable
+            //@ check s != null; // must fail
+                ^
+Completed proof of TestJava.arrayNullableVariable(@Nullable String[]) with prover !!!! - with warnings
+Starting proof of TestJava.arrayUnbox(@Nullable Integer[]) with prover !!!!
+test/gitbug1379/TestJava.java:60: verify: The prover cannot establish an assertion (PossiblyNullUnbox) in method arrayUnbox
+        for (int i : arr) { } // PossiblyNullUnbox
+                     ^
+Completed proof of TestJava.arrayUnbox(@Nullable Integer[]) with prover !!!! - with warnings
+Starting proof of TestJava.arrayUnboxNonNullType(Integer[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.arrayUnboxNonNullType(Integer[]) with prover !!!! - no warnings
+Starting proof of TestJava.list(java.util.List<@Nullable String>) with prover !!!!
+test/gitbug1379/TestJava.java:72: verify: The prover cannot establish an assertion (Assert) in method list
+            //@ check false; // must fail
+                ^
+test/gitbug1379/TestJava.java:70: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method list: s
+        for (String s : c) { // null
+                    ^
+Completed proof of TestJava.list(java.util.List<@Nullable String>) with prover !!!! - with warnings
+Starting proof of TestJava.listExplicit(java.util.List<@Nullable String>) with prover !!!!
+test/gitbug1379/TestJava.java:77: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method listExplicit: s
+        for (@NonNull String s : c) { // null
+                             ^
+Completed proof of TestJava.listExplicit(java.util.List<@Nullable String>) with prover !!!! - with warnings
+Starting proof of TestJava.listNonNullType(java.util.List<String>) with prover !!!!
+test/gitbug1379/TestJava.java:85: verify: The prover cannot establish an assertion (Assert) in method listNonNullType
+            //@ check false; // must fail
+                ^
+Completed proof of TestJava.listNonNullType(java.util.List<String>) with prover !!!! - with warnings
+Starting proof of TestJava.listNullableVariable(java.util.List<@Nullable String>) with prover !!!!
+test/gitbug1379/TestJava.java:91: verify: The prover cannot establish an assertion (Assert) in method listNullableVariable
+            //@ check s != null; // must fail
+                ^
+Completed proof of TestJava.listNullableVariable(java.util.List<@Nullable String>) with prover !!!! - with warnings
+Starting proof of TestJava.listVar(java.util.List<@Nullable String>) with prover !!!!
+test/gitbug1379/TestJava.java:96: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method listVar: s
+        for (var s : c) { // null: as in 'var s = x;', s has the default nullity
+                 ^
+Completed proof of TestJava.listVar(java.util.List<@Nullable String>) with prover !!!! - with warnings
+Starting proof of TestJava.listUnbox(java.util.List<@Nullable Integer>) with prover !!!!
+test/gitbug1379/TestJava.java:102: verify: The prover cannot establish an assertion (PossiblyNullUnbox) in method listUnbox
+        for (int i : c) { } // PossiblyNullUnbox
+                 ^
+Completed proof of TestJava.listUnbox(java.util.List<@Nullable Integer>) with prover !!!! - with warnings
+Starting proof of TestJava.listWildcard(java.util.List<? extends @Nullable String>) with prover !!!!
+test/gitbug1379/TestJava.java:106: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method listWildcard: s
+        for (String s : c) { } // null
+                    ^
+Completed proof of TestJava.listWildcard(java.util.List<? extends @Nullable String>) with prover !!!! - with warnings
+Starting proof of TestJava.<T>typeVariable(java.util.List<T>,T[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.<T>typeVariable(java.util.List<T>,T[]) with prover !!!! - no warnings
+Starting proof of TestJava.noTypeArgument(NullableStrings) with prover !!!!
+test/gitbug1379/TestJava.java:119: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method noTypeArgument: s
+        for (String s : c) { // null
+                    ^
+Completed proof of TestJava.noTypeArgument(NullableStrings) with prover !!!! - with warnings
+Starting proof of TestJava.secondNullable(Second<String,@Nullable Integer>) with prover !!!!
+test/gitbug1379/TestJava.java:125: verify: The prover cannot establish an assertion (PossiblyNullInitialization) in method secondNullable: i
+        for (Integer i : c) { } // null
+                     ^
+Completed proof of TestJava.secondNullable(Second<String,@Nullable Integer>) with prover !!!! - with warnings
+Starting proof of TestJava.secondNonNull(Second<@Nullable String,Integer>) with prover !!!!
+test/gitbug1379/TestJava.java:131: verify: The prover cannot establish an assertion (Assert) in method secondNonNull
+            //@ check false; // must fail
+                ^
+Completed proof of TestJava.secondNonNull(Second<@Nullable String,Integer>) with prover !!!! - with warnings
+Completed proving methods in TestJava
+Proving methods in NullableStrings
+Starting proof of NullableStrings.NullableStrings() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of NullableStrings.NullableStrings() with prover !!!! - no warnings
+Completed proving methods in NullableStrings
+Proving methods in Second
+Starting proof of Second.Second() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Second.Second() with prover !!!! - no warnings
+Completed proving methods in Second
+18 verification failures

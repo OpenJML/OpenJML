@@ -76,7 +76,7 @@ public class TestJava {
     }
 
     //@ requires \nonnullelements(a);
-    public static void loop(@Nullable Integer[] a) { // the for-each check uses the same NullElement test
+    public static void loop(@Nullable Integer[] a) { // for-each loops check each element: #1379
         for (Integer x : a) {}
     }
 
