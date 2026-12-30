@@ -54,20 +54,20 @@ Starting proof of TestStrictMathFma.fmaZero(double,double) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestStrictMathFma.fmaZero(double,double) with prover !!!! - no warnings
 Starting proof of TestStrictMathFma.wrong_clamp(double) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_clamp
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:196: verify: The prover cannot establish an assertion (Assert) in method wrong_clamp
         //@ check r == v;
             ^
 Completed proof of TestStrictMathFma.wrong_clamp(double) with prover !!!! - with warnings
 Starting proof of TestStrictMathFma.wrong_clampNaN(double) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:199: verify: The prover cannot establish an assertion (Assert) in method wrong_clampNaN
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_clampNaN
         //@ check 1.0 <= r <= 3.0;
             ^
 Completed proof of TestStrictMathFma.wrong_clampNaN(double) with prover !!!! - with warnings
 Starting proof of TestStrictMathFma.wrong_clampLimits(float) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:204: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/lang/StrictMath.jml:*:) in method wrong_clampLimits
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:206: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/lang/StrictMath.jml:*:) in method wrong_clampLimits
         StrictMath.clamp(5.0f, 3.0f, max);
                         ^
-$SPECS/java/lang/StrictMath.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:204:
+$SPECS/java/lang/StrictMath.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:206:
     public static /*@ spec_pure @*/ float clamp(float value, float min, float max);
                                           ^
 $SPECS/java/lang/StrictMath.jml:*: verify: Precondition conjunct is false: Float.compare(min, max) <= 0
@@ -75,24 +75,32 @@ $SPECS/java/lang/StrictMath.jml:*: verify: Precondition conjunct is false: Float
                                              ^
 Completed proof of TestStrictMathFma.wrong_clampLimits(float) with prover !!!! - with warnings
 Starting proof of TestStrictMathFma.wrong_nextDown(double) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:209: verify: The prover cannot establish an assertion (Assert) in method wrong_nextDown
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:211: verify: The prover cannot establish an assertion (Assert) in method wrong_nextDown
         //@ check r < d;
             ^
 Completed proof of TestStrictMathFma.wrong_nextDown(double) with prover !!!! - with warnings
 Starting proof of TestStrictMathFma.wrong_nextDownFloat(float) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:215: verify: The prover cannot establish an assertion (Assert) in method wrong_nextDownFloat
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:217: verify: The prover cannot establish an assertion (Assert) in method wrong_nextDownFloat
         //@ check r >= f;
             ^
 Completed proof of TestStrictMathFma.wrong_nextDownFloat(float) with prover !!!! - with warnings
 Starting proof of TestStrictMathFma.wrong_fma(double) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:222: verify: The prover cannot establish an assertion (Assert) in method wrong_fma
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:224: verify: The prover cannot establish an assertion (Assert) in method wrong_fma
         //@ check Double.isFinite(r);
             ^
 Completed proof of TestStrictMathFma.wrong_fma(double) with prover !!!! - with warnings
 Starting proof of TestStrictMathFma.wrong_fmaInfinite() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:227: verify: The prover cannot establish an assertion (Assert) in method wrong_fmaInfinite
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:229: verify: The prover cannot establish an assertion (Assert) in method wrong_fmaInfinite
         //@ check r == Double.POSITIVE_INFINITY;
             ^
 Completed proof of TestStrictMathFma.wrong_fmaInfinite() with prover !!!! - with warnings
+Starting proof of TestStrictMathFma.random() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStrictMathFma.random() with prover !!!! - no warnings
+Starting proof of TestStrictMathFma.wrong_random() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:239: verify: The prover cannot establish an assertion (Assert) in method wrong_random
+        //@ check d < 0.0;
+            ^
+Completed proof of TestStrictMathFma.wrong_random() with prover !!!! - with warnings
 Completed proving methods in TestStrictMathFma
-9 verification failures
+10 verification failures

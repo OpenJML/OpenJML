@@ -7,6 +7,7 @@ public class TestFloat {
         sizes();
         nan();
         limits();
+        constable();
         wrong_sizes();
         wrong_nan();
         wrong_minValue();
@@ -26,6 +27,13 @@ public class TestFloat {
         //@ check 0 < Float.MIN_VALUE < Float.MIN_NORMAL < Float.MAX_VALUE;
         boolean b = Float.MAX_VALUE < Float.POSITIVE_INFINITY && Float.NEGATIVE_INFINITY < -Float.MAX_VALUE;
         //@ check b;
+    }
+
+    public static void constable() {
+        Float d = 1.5f;
+        java.util.Optional<Float> o = d.describeConstable();
+        //@ check o.isPresent() && o.get() == d;
+        //@ check d.resolveConstantDesc(null) == d;
     }
 
     public static void wrong_sizes() {

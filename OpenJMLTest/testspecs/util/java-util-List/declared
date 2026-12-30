@@ -1,2 +1,1 @@
-addAll(int,java.util.Collection<? extends E>)
 spliterator()

@@ -37,6 +37,8 @@ public class TestStrictMathFma {
         wrong_nextDownFloat(0.0f);
         wrong_fma(1.0E308);
         wrong_fmaInfinite();
+        random();
+        wrong_random();
         System.out.println("DONE");
     }
 
@@ -225,5 +227,15 @@ public class TestStrictMathFma {
     public static void wrong_fmaInfinite() {
         double r = StrictMath.fma(Double.POSITIVE_INFINITY, 0.0, 1.0);
         //@ check r == Double.POSITIVE_INFINITY;
+    }
+
+    public static void random() {
+        double d = StrictMath.random();
+        //@ check 0.0 <= d < 1.0;
+    }
+
+    public static void wrong_random() {
+        double d = StrictMath.random();
+        //@ check d < 0.0;
     }
 }

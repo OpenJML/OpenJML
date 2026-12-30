@@ -1,4 +1,1 @@
-<T>toArray(T[])
-forEach(java.util.function.Consumer<? super E>)
-removeIf(java.util.function.Predicate<? super E>)
 spliterator()

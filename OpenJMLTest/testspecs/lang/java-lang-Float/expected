@@ -8,18 +8,21 @@ Completed proof of TestFloat.nan() with prover !!!! - no warnings
 Starting proof of TestFloat.limits() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestFloat.limits() with prover !!!! - no warnings
+Starting proof of TestFloat.constable() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFloat.constable() with prover !!!! - no warnings
 Starting proof of TestFloat.wrong_sizes() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Float/TestFloat.java:32: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Float/TestFloat.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes
         //@ check Float.SIZE == 4;
             ^
 Completed proof of TestFloat.wrong_sizes() with prover !!!! - with warnings
 Starting proof of TestFloat.wrong_nan() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Float/TestFloat.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_nan
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Float/TestFloat.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_nan
         //@ check Float.NaN == Float.NaN;
             ^
 Completed proof of TestFloat.wrong_nan() with prover !!!! - with warnings
 Starting proof of TestFloat.wrong_minValue() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Float/TestFloat.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_minValue
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Float/TestFloat.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_minValue
         //@ check Float.MIN_VALUE < 0;
             ^
 Completed proof of TestFloat.wrong_minValue() with prover !!!! - with warnings

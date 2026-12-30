@@ -7,24 +7,24 @@ Starting proof of TestJava.badSetSub() with prover !!!!
 test/gitbug1352_gaps/TestJava.java:9: verify: The prover cannot establish an assertion (Assert) in method badSetSub
     //@ check s.get(0) == 1;
         ^
-test/gitbug1352_gaps/TestJava.java:9: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:188:) in method badSetSub
+test/gitbug1352_gaps/TestJava.java:9: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:*:) in method badSetSub
     //@ check s.get(0) == 1;
                    ^
-$SPECS/java/util/List.jml:188: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:9:
+$SPECS/java/util/List.jml:*: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:9:
     /*@ spec_pure @*/ E get(int index);
                         ^
-$SPECS/java/util/List.jml:184: verify: Precondition conjunct is false: 0 <= index < size()
+$SPECS/java/util/List.jml:*: verify: Precondition conjunct is false: 0 <= index < size()
     //@   recommends 0 <= index < size() else IndexOutOfBoundsException;
                                 ^
 Completed proof of TestJava.badSetSub() with prover !!!! - with warnings
 Starting proof of TestJava.badSiblings() with prover !!!!
-test/gitbug1352_gaps/TestJava.java:12: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:188:) in method badSiblings
+test/gitbug1352_gaps/TestJava.java:12: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:*:) in method badSiblings
     //@ check t.get(0) == 1;
                    ^
-$SPECS/java/util/List.jml:188: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:12:
+$SPECS/java/util/List.jml:*: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:12:
     /*@ spec_pure @*/ E get(int index);
                         ^
-$SPECS/java/util/List.jml:184: verify: Precondition conjunct is false: 0 <= index < size()
+$SPECS/java/util/List.jml:*: verify: Precondition conjunct is false: 0 <= index < size()
     //@   recommends 0 <= index < size() else IndexOutOfBoundsException;
                                 ^
 test/gitbug1352_gaps/TestJava.java:12: verify: The prover cannot establish an assertion (Assert) in method badSiblings
@@ -88,13 +88,13 @@ test/gitbug1352_gaps/TestJava.java:65: verify: The prover cannot establish an as
         ^
 Completed proof of TestJava.badSet() with prover !!!! - with warnings
 Starting proof of TestJava.badWrite() with prover !!!!
-test/gitbug1352_gaps/TestJava.java:68: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:188:) in method badWrite
+test/gitbug1352_gaps/TestJava.java:68: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:*:) in method badWrite
     //@ check l.get(0) == 1;
                    ^
-$SPECS/java/util/List.jml:188: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:68:
+$SPECS/java/util/List.jml:*: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:68:
     /*@ spec_pure @*/ E get(int index);
                         ^
-$SPECS/java/util/List.jml:184: verify: Precondition conjunct is false: 0 <= index < size()
+$SPECS/java/util/List.jml:*: verify: Precondition conjunct is false: 0 <= index < size()
     //@   recommends 0 <= index < size() else IndexOutOfBoundsException;
                                 ^
 test/gitbug1352_gaps/TestJava.java:68: verify: The prover cannot establish an assertion (Assert) in method badWrite
@@ -107,13 +107,13 @@ test/gitbug1352_gaps/TestJava.java:71: verify: The prover cannot establish an as
         ^
 Completed proof of TestJava.badSub() with prover !!!! - with warnings
 Starting proof of TestJava.badSubWrite() with prover !!!!
-test/gitbug1352_gaps/TestJava.java:74: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:188:) in method badSubWrite
+test/gitbug1352_gaps/TestJava.java:74: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:*:) in method badSubWrite
     //@ check l.get(0) == 1;
                    ^
-$SPECS/java/util/List.jml:188: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:74:
+$SPECS/java/util/List.jml:*: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:74:
     /*@ spec_pure @*/ E get(int index);
                         ^
-$SPECS/java/util/List.jml:184: verify: Precondition conjunct is false: 0 <= index < size()
+$SPECS/java/util/List.jml:*: verify: Precondition conjunct is false: 0 <= index < size()
     //@   recommends 0 <= index < size() else IndexOutOfBoundsException;
                                 ^
 test/gitbug1352_gaps/TestJava.java:74: verify: The prover cannot establish an assertion (Assert) in method badSubWrite
@@ -121,13 +121,13 @@ test/gitbug1352_gaps/TestJava.java:74: verify: The prover cannot establish an as
         ^
 Completed proof of TestJava.badSubWrite() with prover !!!! - with warnings
 Starting proof of TestJava.badTwo() with prover !!!!
-test/gitbug1352_gaps/TestJava.java:77: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:188:) in method badTwo
+test/gitbug1352_gaps/TestJava.java:77: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:*:) in method badTwo
     //@ check k.get(0) == 1;
                    ^
-$SPECS/java/util/List.jml:188: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:77:
+$SPECS/java/util/List.jml:*: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:77:
     /*@ spec_pure @*/ E get(int index);
                         ^
-$SPECS/java/util/List.jml:184: verify: Precondition conjunct is false: 0 <= index < size()
+$SPECS/java/util/List.jml:*: verify: Precondition conjunct is false: 0 <= index < size()
     //@   recommends 0 <= index < size() else IndexOutOfBoundsException;
                                 ^
 test/gitbug1352_gaps/TestJava.java:77: verify: The prover cannot establish an assertion (Assert) in method badTwo
@@ -135,13 +135,13 @@ test/gitbug1352_gaps/TestJava.java:77: verify: The prover cannot establish an as
         ^
 Completed proof of TestJava.badTwo() with prover !!!! - with warnings
 Starting proof of TestJava.badFill() with prover !!!!
-test/gitbug1352_gaps/TestJava.java:80: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:188:) in method badFill
+test/gitbug1352_gaps/TestJava.java:80: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:*:) in method badFill
     //@ check l.get(0) == 1;
                    ^
-$SPECS/java/util/List.jml:188: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:80:
+$SPECS/java/util/List.jml:*: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:80:
     /*@ spec_pure @*/ E get(int index);
                         ^
-$SPECS/java/util/List.jml:184: verify: Precondition conjunct is false: 0 <= index < size()
+$SPECS/java/util/List.jml:*: verify: Precondition conjunct is false: 0 <= index < size()
     //@   recommends 0 <= index < size() else IndexOutOfBoundsException;
                                 ^
 test/gitbug1352_gaps/TestJava.java:80: verify: The prover cannot establish an assertion (Assert) in method badFill
@@ -149,13 +149,13 @@ test/gitbug1352_gaps/TestJava.java:80: verify: The prover cannot establish an as
         ^
 Completed proof of TestJava.badFill() with prover !!!! - with warnings
 Starting proof of TestJava.badLoop() with prover !!!!
-test/gitbug1352_gaps/TestJava.java:87: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:188:) in method badLoop
+test/gitbug1352_gaps/TestJava.java:87: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/List.jml:*:) in method badLoop
     //@ check l.get(0) == 1;
                    ^
-$SPECS/java/util/List.jml:188: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:87:
+$SPECS/java/util/List.jml:*: verify: Associated declaration: test/gitbug1352_gaps/TestJava.java:87:
     /*@ spec_pure @*/ E get(int index);
                         ^
-$SPECS/java/util/List.jml:184: verify: Precondition conjunct is false: 0 <= index < size()
+$SPECS/java/util/List.jml:*: verify: Precondition conjunct is false: 0 <= index < size()
     //@   recommends 0 <= index < size() else IndexOutOfBoundsException;
                                 ^
 test/gitbug1352_gaps/TestJava.java:87: verify: The prover cannot establish an assertion (Assert) in method badLoop

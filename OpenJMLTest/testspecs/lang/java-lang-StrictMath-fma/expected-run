@@ -1,30 +1,33 @@
 OUT:
 Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Double.identical
 Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Float.identical
-testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:194: verify: JML assertion is false
+testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:196: verify: JML assertion is false
         //@ check r == v;
             ^
-testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:199: verify: JML assertion is false
+testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:201: verify: JML assertion is false
         //@ check 1.0 <= r <= 3.0;
             ^
-testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:204: verify: JML precondition is false
+testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:206: verify: JML precondition is false
         StrictMath.clamp(5.0f, 3.0f, max);
                         ^
-$SPECS/java/lang/StrictMath.jml:*: verify: Associated declaration: testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:204:
+$SPECS/java/lang/StrictMath.jml:*: verify: Associated declaration: testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:206:
     public static /*@ spec_pure @*/ float clamp(float value, float min, float max);
                                           ^
 CAUGHT
-testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:209: verify: JML assertion is false
+testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:211: verify: JML assertion is false
         //@ check r < d;
             ^
-testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:215: verify: JML assertion is false
+testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:217: verify: JML assertion is false
         //@ check r >= f;
             ^
-testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:222: verify: JML assertion is false
+testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:224: verify: JML assertion is false
         //@ check Double.isFinite(r);
             ^
-testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:227: verify: JML assertion is false
+testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:229: verify: JML assertion is false
         //@ check r == Double.POSITIVE_INFINITY;
+            ^
+testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:239: verify: JML assertion is false
+        //@ check d < 0.0;
             ^
 DONE
 

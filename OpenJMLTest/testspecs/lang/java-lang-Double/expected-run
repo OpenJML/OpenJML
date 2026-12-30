@@ -1,11 +1,11 @@
 OUT:
-testspecs/lang/java-lang-Double/TestDouble.java:32: verify: JML assertion is false
+testspecs/lang/java-lang-Double/TestDouble.java:40: verify: JML assertion is false
         //@ check Double.SIZE == 8;
             ^
-testspecs/lang/java-lang-Double/TestDouble.java:36: verify: JML assertion is false
+testspecs/lang/java-lang-Double/TestDouble.java:44: verify: JML assertion is false
         //@ check Double.NaN == Double.NaN;
             ^
-testspecs/lang/java-lang-Double/TestDouble.java:40: verify: JML assertion is false
+testspecs/lang/java-lang-Double/TestDouble.java:48: verify: JML assertion is false
         //@ check Double.MIN_VALUE < 0;
             ^
 DONE

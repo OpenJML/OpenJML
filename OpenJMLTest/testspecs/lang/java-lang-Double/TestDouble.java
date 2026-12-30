@@ -7,6 +7,7 @@ public class TestDouble {
         sizes();
         nan();
         limits();
+        constable();
         wrong_sizes();
         wrong_nan();
         wrong_minValue();
@@ -26,6 +27,13 @@ public class TestDouble {
         //@ check 0 < Double.MIN_VALUE < Double.MIN_NORMAL < Double.MAX_VALUE;
         boolean b = Double.MAX_VALUE < Double.POSITIVE_INFINITY && Double.NEGATIVE_INFINITY < -Double.MAX_VALUE;
         //@ check b;
+    }
+
+    public static void constable() {
+        Double d = 1.5;
+        java.util.Optional<Double> o = d.describeConstable();
+        //@ check o.isPresent() && o.get() == d;
+        //@ check d.resolveConstantDesc(null) == d;
     }
 
     public static void wrong_sizes() {
