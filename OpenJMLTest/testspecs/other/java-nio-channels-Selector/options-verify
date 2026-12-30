@@ -1,0 +1,2 @@
+# Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
+--method=.*Selector\.(close|isOpen|keys|provider|selectedKeys|wakeup)\(.*;.*Selector\.select\(long\);.*Selector\.select\(\);.*Selector\.select\(java\.util\.function\.Consumer<java\.nio\.channels\.SelectionKey>\);.*Selector\.selectNow\(\)
