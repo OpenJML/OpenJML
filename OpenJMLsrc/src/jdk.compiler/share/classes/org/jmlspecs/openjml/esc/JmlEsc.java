@@ -255,8 +255,8 @@ public class JmlEsc extends JmlTreeScanner {
         if (debugEsc) Utils.debugOut().println("[esc] Method: " + decl.sym.owner + " " + decl.sym);
         if (decl.sym.isConstructor() && decl.sym.owner.isAnonymous()) {
             // Constructors for anonymous classes are not explicit. They are checked
-            // in the course of instantiating the anonymous object.
-            return;
+            // in the course of instantiating the anonymous object, if that code is translated.
+            if (!assertionAdder.separateAnonymousClasses.contains(decl.sym.owner)) return;
         }
 
         // Generated constructors are proved too, because they include all the initialization, and so are a record's implicit
@@ -268,16 +268,28 @@ public class JmlEsc extends JmlTreeScanner {
         JmlMethodDecl methodDecl = (JmlMethodDecl)decl;
 
         // Do any nested classes and methods first (which will recursively call visitMethodDef)
-        super.visitMethodDef(methodDecl);
+        // The method's options, and skipesc, apply to them too
+        boolean savedWithinSkipped = withinSkipped;
+        withinSkipped |= skip(methodDecl);
+        JmlOptions.instance(context).pushOptions(methodDecl.mods);
+        try {
+            super.visitMethodDef(methodDecl);
+        } finally {
+            JmlOptions.instance(context).popOptions();
+            withinSkipped = savedWithinSkipped;
+        }
         proveMethodDecl(methodDecl);
     }
+
+    /** True while visiting the body of a skipesc method */
+    private boolean withinSkipped = false;
 
     /** Proves one method, unless it is skipped or filtered out */
     protected void proveMethodDecl(JmlMethodDecl methodDecl) {
         // filter is applied even to a skipesc method, so that a --method item that selects it is recorded as
         // matching a method (cf. Utils.warnUnmatchedMethodItems)
         var reason = utils.filter(methodDecl);
-        if (skip(methodDecl)) {
+        if (withinSkipped || skip(methodDecl)) {
             markMethodSkipped(methodDecl," (excluded by skipesc)"); //$NON-NLS-1$
             return;
         }

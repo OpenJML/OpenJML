@@ -1157,4 +1157,34 @@ public class escfiles3 extends EscBaseFiles {
         // TODO: enable the feasibility checks (remove the option) when they no longer time out after Vector.add (cf. #1374)
         helpEscSimple("--check-feasibility=none");
     }
+
+    // Methods of the anonymous classes in the static initialization of an enum
+    @Test
+    public void gitbug1322() {
+        helpEscSimple();
+    }
+
+    // skipesc and @Options on a method apply to the classes declared in it
+    @Test
+    public void gitbug1322_scope() {
+        helpEscSimple();
+    }
+
+    // Field initializers and initializer blocks of anonymous classes
+    @Test
+    public void gitbug1322_initializers() {
+        helpEscSimple();
+    }
+
+    // The frame of an enum constructor
+    @Test
+    public void gitbug1322_constructor() {
+        helpEscSimple();
+    }
+
+    // Methods of anonymous classes created in lambdas
+    @Test
+    public void gitbug1337() {
+        helpEscSimple();
+    }
 }

@@ -1,0 +1,207 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Proving methods in Test.1
+Completed proving methods in Test.1
+Starting proof of Test.divide() with prover !!!!
+test/gitbug1322_initializers/Test.java:10: verify: The prover cannot establish an assertion (PossiblyDivideByZero) in method divide
+    void divide() { Object o = new Object() { int z = 0; int w = 1/z; }; }
+                                                                  ^
+Completed proof of Test.divide() with prover !!!! - with warnings
+Proving methods in Test.2
+Completed proving methods in Test.2
+Starting proof of Test.divideOK(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.divideOK(int) with prover !!!! - no warnings
+Proving methods in Test.3
+Completed proving methods in Test.3
+Starting proof of Test.block() with prover !!!!
+test/gitbug1322_initializers/Test.java:14: verify: The prover cannot establish an assertion (Assert) in method block
+    void block() { Object o = new Object() { int k = 3; { //@ assert k == 4;
+                                                              ^
+Completed proof of Test.block() with prover !!!! - with warnings
+Proving methods in Test.4
+Completed proving methods in Test.4
+Starting proof of Test.blockOK() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.blockOK() with prover !!!! - no warnings
+Proving methods in Test.5
+Completed proving methods in Test.5
+Starting proof of Test.defaultOK() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.defaultOK() with prover !!!! - no warnings
+Proving methods in Test.6
+Completed proving methods in Test.6
+Starting proof of Test.finalOK(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.finalOK(int) with prover !!!! - no warnings
+Proving methods in Test.7
+Completed proving methods in Test.7
+Starting proof of Test.finalField(int) with prover !!!!
+test/gitbug1322_initializers/Test.java:27: verify: The prover cannot establish an assertion (Assert) in method finalField
+    void finalField(int i) { Object o = new Object() { final int j; { j = i; //@ assert j != i;
+                                                                                 ^
+Completed proof of Test.finalField(int) with prover !!!! - with warnings
+Proving methods in Test.8
+Completed proving methods in Test.8
+Starting proof of Test.frame() with prover !!!!
+test/gitbug1322_initializers/Test.java:32: verify: The prover cannot establish an assertion (Assignable: test/gitbug1322_initializers/Test.java:31:) in method frame: Test.this.count
+    void frame() { Object o = new Object() { { count++; } }; }
+                                                    ^
+test/gitbug1322_initializers/Test.java:31: verify: Associated declaration: test/gitbug1322_initializers/Test.java:32:
+    //@ assignable \nothing;
+        ^
+Completed proof of Test.frame() with prover !!!! - with warnings
+Proving methods in Test.9
+Completed proving methods in Test.9
+Starting proof of Test.frameOK() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.frameOK() with prover !!!! - no warnings
+Proving methods in Test.10
+Completed proving methods in Test.10
+Starting proof of Test.invariant() with prover !!!!
+test/gitbug1322_initializers/Test.java:39: verify: The prover cannot establish an assertion (InvariantExit: test/gitbug1322_initializers/Test.java:39:) in method invariant: Test.10.()
+    void invariant() { Object o = new Object() { int k = 3; //@ invariant k > 3;
+                                  ^
+test/gitbug1322_initializers/Test.java:39: verify: Associated declaration: test/gitbug1322_initializers/Test.java:39:
+    void invariant() { Object o = new Object() { int k = 3; //@ invariant k > 3;
+                                                                ^
+Completed proof of Test.invariant() with prover !!!! - with warnings
+Proving methods in Test.11
+Completed proving methods in Test.11
+Starting proof of Test.invariantOK() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.invariantOK() with prover !!!! - no warnings
+Proving methods in Test.Positive
+Starting proof of Test.Positive.val() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of Test.Positive.val() with prover !!!! - no warnings
+Completed proving methods in Test.Positive
+Proving methods in Test.12
+Starting proof of Test.12.val() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.12.val() with prover !!!! - no warnings
+Completed proving methods in Test.12
+Starting proof of Test.initial() with prover !!!!
+test/gitbug1322_initializers/Test.java:52: verify: The prover cannot establish an assertion (Initially: test/gitbug1322_initializers/Test.java:46:) in method initial
+    void initial() { Object o = new Positive() { public int k = 0;
+                                ^
+test/gitbug1322_initializers/Test.java:46: verify: Associated declaration: test/gitbug1322_initializers/Test.java:52:
+        //@ public initially val() > 0;
+                   ^
+Completed proof of Test.initial() with prover !!!! - with warnings
+Proving methods in Test.13
+Starting proof of Test.13.val() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.13.val() with prover !!!! - no warnings
+Completed proving methods in Test.13
+Starting proof of Test.initialOK() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.initialOK() with prover !!!! - no warnings
+Proving methods in Test.14
+Completed proving methods in Test.14
+Starting proof of Test.ownInitially() with prover !!!!
+test/gitbug1322_initializers/Test.java:60: verify: The prover cannot establish an assertion (Initially: test/gitbug1322_initializers/Test.java:60:) in method ownInitially
+    void ownInitially() { Object o = new Object() { int k = 1; //@ initially k == 2;
+                                     ^
+test/gitbug1322_initializers/Test.java:60: verify: Associated declaration: test/gitbug1322_initializers/Test.java:60:
+    void ownInitially() { Object o = new Object() { int k = 1; //@ initially k == 2;
+                                                                   ^
+Completed proof of Test.ownInitially() with prover !!!! - with warnings
+Proving methods in Test.15
+Completed proving methods in Test.15
+Starting proof of Test.ownInitiallyOK() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.ownInitiallyOK() with prover !!!! - no warnings
+Proving methods in Test.16
+Completed proving methods in Test.16
+Starting proof of Test.notVacuous() with prover !!!!
+test/gitbug1322_initializers/Test.java:67: verify: The prover cannot establish an assertion (Assert) in method notVacuous
+        }; //@ assert false;
+               ^
+Completed proof of Test.notVacuous() with prover !!!! - with warnings
+Proving methods in Test.17
+Completed proving methods in Test.17
+Starting proof of Test.nonNull() with prover !!!!
+test/gitbug1322_initializers/Test.java:70: verify: The prover cannot establish an assertion (NullField) in method nonNull
+    void nonNull() { Object o = new Object() { String s; }; }
+                                                      ^
+Completed proof of Test.nonNull() with prover !!!! - with warnings
+Proving methods in Test.18
+Completed proving methods in Test.18
+Starting proof of Test.exception(boolean) with prover !!!!
+test/gitbug1322_initializers/Test.java:73: verify: The prover cannot establish an assertion (ExceptionalPostcondition: test/gitbug1322_initializers/Test.java:72:) in method exception
+    void exception(boolean b) { Object o = new Object() { { if (b) throw new RuntimeException(); } }; }
+                                                                   ^
+test/gitbug1322_initializers/Test.java:72: verify: Associated declaration: test/gitbug1322_initializers/Test.java:73:
+    //@ signals (Exception) false;
+        ^
+Completed proof of Test.exception(boolean) with prover !!!! - with warnings
+Proving methods in Test.E
+Proving methods in Test.E.1
+Starting proof of Test.E.1.(int) with prover !!!!
+test/gitbug1322_initializers/Test.java:76: verify: The prover cannot establish an assertion (PossiblyDivideByZero) in method <anonymous Test$E$1>
+        A(1) { int z = 0; int w = 1/z; },
+                                   ^
+Completed proof of Test.E.1.(int) with prover !!!! - with warnings
+Completed proving methods in Test.E.1
+Proving methods in Test.E.2
+Starting proof of Test.E.2.(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.E.2.(int) with prover !!!! - no warnings
+Completed proving methods in Test.E.2
+Starting proof of Test.E.E(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.E.E(int) with prover !!!! - no warnings
+Completed proving methods in Test.E
+Proving methods in Test.InField
+Starting proof of Test.InField.InField() with prover !!!!
+test/gitbug1322_initializers/Test.java:82: verify: The prover cannot establish an assertion (PossiblyDivideByZero) in method InField
+    static class InField { Object field = new Object() { int z = 0; int w = 1/z; }; }
+                                                                             ^
+Completed proof of Test.InField.InField() with prover !!!! - with warnings
+Proving methods in Test.InField.1
+Completed proving methods in Test.InField.1
+Completed proving methods in Test.InField
+Proving methods in Test.InStaticField
+Starting proof of Test.InStaticField.InStaticField() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.InStaticField.InStaticField() with prover !!!! - no warnings
+Proving methods in Test.InStaticField.1
+Completed proving methods in Test.InStaticField.1
+Starting proof of Test.InStaticField.<clinit>() with prover !!!!
+test/gitbug1322_initializers/Test.java:83: verify: The prover cannot establish an assertion (PossiblyDivideByZero) in method <clinit>
+    static class InStaticField { static Object field = new Object() { int z = 0; int w = 1/z; }; }
+                                                                                          ^
+Completed proof of Test.InStaticField.<clinit>() with prover !!!! - with warnings
+Completed proving methods in Test.InStaticField
+Proving methods in Test.InLambda
+Starting proof of Test.InLambda.InLambda() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.InLambda.InLambda() with prover !!!! - no warnings
+Proving methods in Test.InLambda.1
+Starting proof of Test.InLambda.1.() with prover !!!!
+test/gitbug1322_initializers/Test.java:84: verify: The prover cannot establish an assertion (PossiblyDivideByZero) in method <anonymous Test$InLambda$1>
+    static class InLambda { Supplier<Object> s = () -> new Object() { int z = 0; int w = 1/z; }; }
+                                                                                          ^
+Completed proof of Test.InLambda.1.() with prover !!!! - with warnings
+Completed proving methods in Test.InLambda.1
+Completed proving methods in Test.InLambda
+Completed proving methods in Test
+19 verification failures
