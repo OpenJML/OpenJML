@@ -690,6 +690,19 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Nor does a path with a null reference before its receiver, or a null element of a[*].f (#1257)
+    @Test
+    public void gitbug1257a() {
+        helpEscSimple();
+    }
+
+    // JUnit's assertEquals has one specification case for null and non-null arguments (#1257)
+    @Test
+    public void gitbug1257b() {
+        String sep = java.io.File.pathSeparator;
+        helpEscSimple("-classpath", "test/gitbug1257b" + sep + "libs/junit-4.13.2.jar" + sep + "libs/hamcrest-core-1.3.jar");
+    }
+
     // A bad option value is warned about once per run, not once per method (#1249)
     @Test
     public void gitbug1249() {
