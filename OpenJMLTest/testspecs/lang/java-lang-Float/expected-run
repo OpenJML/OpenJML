@@ -1,0 +1,13 @@
+OUT:
+testspecs/lang/java-lang-Float/TestFloat.java:32: verify: JML assertion is false
+        //@ check Float.SIZE == 4;
+            ^
+testspecs/lang/java-lang-Float/TestFloat.java:36: verify: JML assertion is false
+        //@ check Float.NaN == Float.NaN;
+            ^
+testspecs/lang/java-lang-Float/TestFloat.java:40: verify: JML assertion is false
+        //@ check Float.MIN_VALUE < 0;
+            ^
+DONE
+
+ERR:

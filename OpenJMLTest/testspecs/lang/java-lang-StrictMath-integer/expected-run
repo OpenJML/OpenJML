@@ -1,0 +1,37 @@
+OUT:
+testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:273: verify: JML assertion is false
+        //@ check q == x / -4;
+            ^
+testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:277: verify: JML assertion is false
+        //@ check StrictMath.ceilDiv(Integer.MIN_VALUE, -1) > 0;
+            ^
+testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:282: verify: JML assertion is false
+        //@ check r >= 0;
+            ^
+testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:286: verify: JML assertion is false
+        //@ check StrictMath.divideExact(x, 2) * 2 == x;
+            ^
+testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:290: verify: JML assertion is false
+        //@ check StrictMath.floorDivExact(x, 4L) == x / 4;
+            ^
+testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:294: verify: JML assertion is false
+        //@ check StrictMath.ceilDivExact(x, 4) == x / 4;
+            ^
+testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:299: verify: JML assertion is false
+        //@ check StrictMath.absExact(a) == -a;
+            ^
+testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:303: verify: JML assertion is false
+        //@ check StrictMath.clamp(v, 1L, 3L) == v;
+            ^
+testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:308: verify: JML assertion is false
+        //@ check r <= Integer.MAX_VALUE && r > x;
+            ^
+testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:312: verify: JML assertion is false
+        //@ check StrictMath.multiplyHigh(-1L, 1L) == 0;
+            ^
+testspecs/lang/java-lang-StrictMath-integer/TestStrictMathInteger.java:316: verify: JML assertion is false
+        //@ check StrictMath.unsignedMultiplyHigh(-1L, -1L) == 0;
+            ^
+DONE
+
+ERR:

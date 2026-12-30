@@ -1,0 +1,43 @@
+Proving methods in TestStackTraceElement
+Starting proof of TestStackTraceElement.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStackTraceElement.construct() with prover !!!! - no warnings
+Starting proof of TestStackTraceElement.constructFull(@Nullable String,@Nullable String,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStackTraceElement.constructFull(@Nullable String,@Nullable String,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestStackTraceElement.nullClass() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStackTraceElement.nullClass() with prover !!!! - no warnings
+Starting proof of TestStackTraceElement.wrong_className() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StackTraceElement/TestStackTraceElement.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_className
+        //@ check e.getClassName() == "m";
+            ^
+Completed proof of TestStackTraceElement.wrong_className() with prover !!!! - with warnings
+Starting proof of TestStackTraceElement.wrong_lineNumber() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StackTraceElement/TestStackTraceElement.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_lineNumber
+        //@ check e.getLineNumber() == 8;
+            ^
+Completed proof of TestStackTraceElement.wrong_lineNumber() with prover !!!! - with warnings
+Starting proof of TestStackTraceElement.wrong_native() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StackTraceElement/TestStackTraceElement.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_native
+        //@ check e.isNativeMethod();
+            ^
+Completed proof of TestStackTraceElement.wrong_native() with prover !!!! - with warnings
+Starting proof of TestStackTraceElement.wrong_nullMethod() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StackTraceElement/TestStackTraceElement.java:67: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/lang/StackTraceElement.jml:*:) in method wrong_nullMethod
+        new StackTraceElement("C", null, null, 1);
+        ^
+$SPECS/java/lang/StackTraceElement.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StackTraceElement/TestStackTraceElement.java:67:
+    public StackTraceElement(/*@ nullable @*/ String declaringClass, /*@ nullable @*/ String methodName, /*@ nullable @*/ String fileName, int lineNumber);
+           ^
+$SPECS/java/lang/StackTraceElement.jml:*: verify: Precondition conjunct is false: methodName != null
+    //@   recommends methodName != null else NullPointerException;
+                                ^
+Completed proof of TestStackTraceElement.wrong_nullMethod() with prover !!!! - with warnings
+Starting proof of TestStackTraceElement.wrong_fileName(StackTraceElement) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-StackTraceElement/TestStackTraceElement.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_fileName
+        //@ check e.getFileName() != null; // it may be unknown
+            ^
+Completed proof of TestStackTraceElement.wrong_fileName(StackTraceElement) with prover !!!! - with warnings
+Completed proving methods in TestStackTraceElement
+7 verification failures

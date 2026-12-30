@@ -1,6 +1,3 @@
-BYTES
-PRECISION
-SIZE
 describeConstable()
 float16ToFloat(short)
 floatToFloat16(float)

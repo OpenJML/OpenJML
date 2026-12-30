@@ -1,0 +1,23 @@
+OUT:
+testspecs/lang/java-lang-StackTraceElement/TestStackTraceElement.java:53: verify: JML assertion is false
+        //@ check e.getClassName() == "m";
+            ^
+testspecs/lang/java-lang-StackTraceElement/TestStackTraceElement.java:58: verify: JML assertion is false
+        //@ check e.getLineNumber() == 8;
+            ^
+testspecs/lang/java-lang-StackTraceElement/TestStackTraceElement.java:63: verify: JML assertion is false
+        //@ check e.isNativeMethod();
+            ^
+testspecs/lang/java-lang-StackTraceElement/TestStackTraceElement.java:67: verify: JML precondition is false
+        new StackTraceElement("C", null, null, 1);
+        ^
+$SPECS/java/lang/StackTraceElement.jml:*: verify: Associated declaration: testspecs/lang/java-lang-StackTraceElement/TestStackTraceElement.java:67:
+    public StackTraceElement(/*@ nullable @*/ String declaringClass, /*@ nullable @*/ String methodName, /*@ nullable @*/ String fileName, int lineNumber);
+           ^
+CAUGHT NullPointerException
+testspecs/lang/java-lang-StackTraceElement/TestStackTraceElement.java:71: verify: JML assertion is false
+        //@ check e.getFileName() != null; // it may be unknown
+            ^
+DONE
+
+ERR:

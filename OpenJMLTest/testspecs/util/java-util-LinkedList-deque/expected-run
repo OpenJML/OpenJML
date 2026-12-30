@@ -1,0 +1,24 @@
+OUT:
+testspecs/util/java-util-LinkedList-deque/TestLinkedListDeque.java:217: verify: JML assertion is false
+        //@ check r == 1;
+            ^
+testspecs/util/java-util-LinkedList-deque/TestLinkedListDeque.java:225: verify: JML assertion is false
+        //@ check r == 2;
+            ^
+testspecs/util/java-util-LinkedList-deque/TestLinkedListDeque.java:233: verify: JML assertion is false
+        //@ check r == 1;
+            ^
+testspecs/util/java-util-LinkedList-deque/TestLinkedListDeque.java:241: verify: JML assertion is false
+        //@ check a.size() == 1;
+            ^
+testspecs/util/java-util-LinkedList-deque/TestLinkedListDeque.java:247: verify: JML assertion is false
+        //@ check r != null;
+            ^
+CAUGHT NoSuchElementException
+CAUGHT NoSuchElementException
+testspecs/util/java-util-LinkedList-deque/TestLinkedListDeque.java:264: verify: JML assertion is false
+        //@ check !b;
+            ^
+DONE
+
+ERR:
