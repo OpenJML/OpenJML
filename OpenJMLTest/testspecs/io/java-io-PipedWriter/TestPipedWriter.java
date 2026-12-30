@@ -11,6 +11,7 @@ public class TestPipedWriter {
         wrong_connectLater(new PipedWriter(), new PipedReader());
         write(new PipedWriter(), new PipedReader());
         wrong_write(new PipedWriter(), new PipedReader());
+        transfer(new PipedReader());
         System.out.println("DONE");
     }
 
@@ -56,5 +57,13 @@ public class TestPipedWriter {
         a.connect(b);
         a.write(5);
         //-RAC@ check !a.isOpen;
+    }
+
+    public static void transfer(PipedReader i) throws IOException {
+        PipedWriter o = new PipedWriter(i);
+        char[] b = { 'x', 'y', 'z' };
+        o.write(b, 1, 2);
+        o.flush();
+        //@ check b[0] == 'x' & b[1] == 'y';
     }
 }

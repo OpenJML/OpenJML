@@ -1,32 +1,32 @@
 OUT:
-testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:70: verify: JML assertion is false
+testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:71: verify: JML assertion is false
         //@ check a == b;
             ^
-testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:81: verify: JML assertion is false
+testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:82: verify: JML assertion is false
         //@ check d.getLocalPatternChars() != s;
             ^
-testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:88: verify: JML assertion is false
+testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:89: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:93: verify: JML assertion is false
+testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:94: verify: JML assertion is false
         //@ check !b;
             ^
-testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:99: verify: JML assertion is false
+testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:100: verify: JML assertion is false
         //@ check c;
             ^
-testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:106: verify: JML assertion is false
+testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:107: verify: JML assertion is false
         //@ check k == d;
             ^
-testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:122: verify: JML assertion is false
+testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:123: verify: JML assertion is false
         //@ check a == b;
             ^
-testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:128: verify: JML assertion is false
+testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:129: verify: JML assertion is false
         //@ check z == y;
             ^
-testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:137: verify: JML assertion is false
+testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:138: verify: JML assertion is false
         //@ check x == null;
             ^
-testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:145: verify: JML assertion is false
+testspecs/other/java-text-DateFormatSymbols/TestDateFormatSymbols.java:146: verify: JML assertion is false
         //@ check c[0] == a[0];
             ^
 DONE

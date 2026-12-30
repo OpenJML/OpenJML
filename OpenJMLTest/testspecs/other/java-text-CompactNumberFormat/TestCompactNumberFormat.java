@@ -25,6 +25,10 @@ public class TestCompactNumberFormat {
         getSetGroupingUsed((CompactNumberFormat)NumberFormat.getCompactNumberInstance(), true, false);
         getSetParseIntegerOnly((CompactNumberFormat)NumberFormat.getCompactNumberInstance(), true, false);
         getSetGroupingSize((CompactNumberFormat)NumberFormat.getCompactNumberInstance(), 1, 2);
+        getSetDigits(make());
+        overrides(make());
+        formats(make(), new StringBuffer());
+        formatObject(make(), new StringBuffer());
         System.out.println("DONE");
     }
 
@@ -210,5 +214,39 @@ public class TestCompactNumberFormat {
         x.setGroupingSize(q);
         int s = x.getGroupingSize();
         //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetDigits(CompactNumberFormat f) {
+        f.setMaximumIntegerDigits(9);
+        f.setMinimumIntegerDigits(2);
+        f.setMaximumFractionDigits(5);
+        f.setMinimumFractionDigits(1);
+        int a = f.getMaximumIntegerDigits(), b = f.getMinimumIntegerDigits(), c = f.getMaximumFractionDigits(), d = f.getMinimumFractionDigits();
+        f.setMaximumIntegerDigits(8);
+        f.setMinimumIntegerDigits(3);
+        f.setMaximumFractionDigits(6);
+        f.setMinimumFractionDigits(2);
+        int a2 = f.getMaximumIntegerDigits(), b2 = f.getMinimumIntegerDigits(), c2 = f.getMaximumFractionDigits(), d2 = f.getMinimumFractionDigits();
+        //@ check a == 9 & b == 2 & c == 5 & d == 1;
+        //@ check a2 == 8 & b2 == 3 & c2 == 6 & d2 == 2;
+    }
+
+    public static void overrides(CompactNumberFormat f) {
+        boolean e = f.equals(f);
+        int h = f.hashCode();
+        int k = f.hashCode();
+        //@ check e & h == k;
+    }
+
+    public static void formats(CompactNumberFormat f, StringBuffer b) {
+        StringBuffer r = f.format(5L, b, new FieldPosition(0));
+        StringBuffer s = f.format(5.0, b, new FieldPosition(0));
+        //@ check r == b & s == b;
+    }
+
+    public static void formatObject(CompactNumberFormat f, StringBuffer b) {
+        StringBuffer r = f.format(Integer.valueOf(5), b, new FieldPosition(0));
+        AttributedCharacterIterator i = f.formatToCharacterIterator(Integer.valueOf(5));
+        //@ check r == b & i != null;
     }
 }

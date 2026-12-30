@@ -1,0 +1,14 @@
+Proving methods in TestHttpHeaders
+Starting proof of TestHttpHeaders.query(java.net.http.HttpHeaders) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpHeaders.query(java.net.http.HttpHeaders) with prover !!!! - no warnings
+Starting proof of TestHttpHeaders.number(java.net.http.HttpHeaders) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpHeaders.number(java.net.http.HttpHeaders) with prover !!!! - no warnings
+Starting proof of TestHttpHeaders.equality(java.net.http.HttpHeaders) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpHeaders.equality(java.net.http.HttpHeaders) with prover !!!! - no warnings
+Starting proof of TestHttpHeaders.construct(java.util.Map<String,java.util.List<String>>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpHeaders.construct(java.util.Map<String,java.util.List<String>>) with prover !!!! - no warnings
+Completed proving methods in TestHttpHeaders

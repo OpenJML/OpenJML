@@ -1,38 +1,38 @@
 OUT:
-testspecs/other/java-net-Inet4Address/TestInet4Address.java:67: verify: JML assertion is false
+testspecs/other/java-net-Inet4Address/TestInet4Address.java:68: verify: JML assertion is false
         //@ check !(a instanceof Inet4Address);
             ^
-testspecs/other/java-net-Inet4Address/TestInet4Address.java:74: verify: JML assertion is false
+testspecs/other/java-net-Inet4Address/TestInet4Address.java:75: verify: JML assertion is false
             //@ check !b;
                 ^
-testspecs/other/java-net-Inet4Address/TestInet4Address.java:83: verify: JML assertion is false
+testspecs/other/java-net-Inet4Address/TestInet4Address.java:84: verify: JML assertion is false
             //@ check c;
                 ^
-testspecs/other/java-net-Inet4Address/TestInet4Address.java:92: verify: JML assertion is false
+testspecs/other/java-net-Inet4Address/TestInet4Address.java:93: verify: JML assertion is false
             //@ check d;
                 ^
-testspecs/other/java-net-Inet4Address/TestInet4Address.java:101: verify: JML assertion is false
+testspecs/other/java-net-Inet4Address/TestInet4Address.java:102: verify: JML assertion is false
             //@ check e;
                 ^
-testspecs/other/java-net-Inet4Address/TestInet4Address.java:111: verify: JML assertion is false
+testspecs/other/java-net-Inet4Address/TestInet4Address.java:112: verify: JML assertion is false
             //@ check !(s.length() > 0);
                 ^
-testspecs/other/java-net-Inet4Address/TestInet4Address.java:119: verify: JML assertion is false
+testspecs/other/java-net-Inet4Address/TestInet4Address.java:120: verify: JML assertion is false
         //@ check s.length != 4;
             ^
-testspecs/other/java-net-Inet4Address/TestInet4Address.java:127: verify: JML assertion is false
+testspecs/other/java-net-Inet4Address/TestInet4Address.java:128: verify: JML assertion is false
         //@ check !b;
             ^
-testspecs/other/java-net-Inet4Address/TestInet4Address.java:136: verify: JML assertion is false
+testspecs/other/java-net-Inet4Address/TestInet4Address.java:137: verify: JML assertion is false
         //@ check !c;
             ^
-testspecs/other/java-net-Inet4Address/TestInet4Address.java:146: verify: JML assertion is false
+testspecs/other/java-net-Inet4Address/TestInet4Address.java:147: verify: JML assertion is false
         //@ check d;
             ^
-testspecs/other/java-net-Inet4Address/TestInet4Address.java:151: verify: JML assertion is false
+testspecs/other/java-net-Inet4Address/TestInet4Address.java:152: verify: JML assertion is false
         //@ check !b;
             ^
-testspecs/other/java-net-Inet4Address/TestInet4Address.java:157: verify: JML assertion is false
+testspecs/other/java-net-Inet4Address/TestInet4Address.java:158: verify: JML assertion is false
         //@ check c;
             ^
 DONE

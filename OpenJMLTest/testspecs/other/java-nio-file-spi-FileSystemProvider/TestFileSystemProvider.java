@@ -17,6 +17,13 @@ public class TestFileSystemProvider {
         System.out.println("DONE");
     }
 
+    abstract static class MyProvider extends FileSystemProvider {
+        //@ public behavior
+        //@   signals_only SecurityException;
+        //@ pure
+        public MyProvider() { super(); }
+    }
+
     @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
     static Path temp() throws java.io.IOException {
         Path p = Files.createTempFile("TestFileSystemProvider", null);
@@ -114,4 +121,5 @@ public class TestFileSystemProvider {
         boolean b = v.isSameFile(p, q);
         //@ check b;
     }
+
 }

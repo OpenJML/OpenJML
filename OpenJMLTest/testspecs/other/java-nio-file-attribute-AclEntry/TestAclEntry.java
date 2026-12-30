@@ -27,6 +27,7 @@ public class TestAclEntry {
     // Not called: these need arguments that RAC cannot be given here
     @org.jmlspecs.annotation.SkipEsc
     public static void escOnly() throws java.io.IOException {
+        sameHash(null);
         builderTwice(null);
     }
 
@@ -151,5 +152,11 @@ public class TestAclEntry {
         AclEntry b = AclEntry.newBuilder(a).setType(AclEntryType.ALLOW).build();
         AclEntryType s = a.type(), t = b.type();
         //@ check s == AclEntryType.DENY & t == AclEntryType.ALLOW;
+    }
+
+    public static void sameHash(AclEntry x) throws java.io.IOException {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
     }
 }

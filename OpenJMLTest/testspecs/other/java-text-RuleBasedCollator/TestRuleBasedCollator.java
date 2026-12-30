@@ -16,6 +16,7 @@ public class TestRuleBasedCollator {
         wrong_copy_1(new RuleBasedCollator("< a < b"));
         wrong_copy_2(new RuleBasedCollator("< a < b"));
         wrong_copy_3(new RuleBasedCollator("< a < b"));
+        sameHash((RuleBasedCollator)Collator.getInstance(java.util.Locale.ROOT));
         System.out.println("DONE");
     }
 
@@ -99,5 +100,11 @@ public class TestRuleBasedCollator {
         CollationElementIterator i = c.getCollationElementIterator(new StringCharacterIterator("ab"));
         CollationElementIterator j = c.getCollationElementIterator(new StringCharacterIterator("ab"));
         //@ check i == j;
+    }
+
+    public static void sameHash(RuleBasedCollator x) throws ParseException {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
     }
 }

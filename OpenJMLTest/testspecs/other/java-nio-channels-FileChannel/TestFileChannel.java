@@ -48,7 +48,13 @@ public class TestFileChannel {
         badPosition(channel(), java.nio.ByteBuffer.allocate(1), -1);
         badMap(channel(), -1, 1);
         badLock(channel(), -1, 1);
+        writeRead(readWrite(), ByteBuffer.allocate(3), ByteBuffer.allocate(4));
         System.out.println("DONE");
+    }
+
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static FileChannel readWrite() throws java.io.IOException {
+        return FileChannel.open(java.nio.file.Files.createTempFile("TestFileChannel", null), StandardOpenOption.READ, StandardOpenOption.WRITE, StandardOpenOption.DELETE_ON_CLOSE);
     }
 
     @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
@@ -345,5 +351,22 @@ public class TestFileChannel {
         boolean t1 = false;
         try { FileLock l = c.tryLock(p, n, false); } catch (IllegalArgumentException e) { t1 = true; }
         //@ check t0 & t1;
+    }
+
+    public static void writeRead(FileChannel c, ByteBuffer b, ByteBuffer d) throws java.io.IOException {
+        int p = b.position(), n = b.remaining();
+        int w = c.write(b);
+        //@ check 0 <= w <= n & b.position() == p + w;
+        long z = c.size();
+        //@ check z >= 0;
+        //+RAC@ check z == 3;
+        c.position(0L);
+        //@ assume !d.isReadOnly();
+        int q = d.position(), m = d.remaining();
+        int r = c.read(d);
+        //@ check -1 <= r <= m & d.position() == q + (r == -1 ? 0 : r);
+        long x = c.position();
+        //@ check x == (r == -1 ? 0 : r);
+        //+RAC@ check r == 3;
     }
 }

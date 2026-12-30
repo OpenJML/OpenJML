@@ -11,6 +11,7 @@ public class TestInterfaceAddress {
         wrong_query_4(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()).getInterfaceAddresses().get(0));
         wrong_query_5(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()).getInterfaceAddresses().get(0));
         wrong_query_6(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()).getInterfaceAddresses().get(0));
+        sameHash(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()).getInterfaceAddresses().get(0));
         System.out.println("DONE");
     }
 
@@ -72,5 +73,11 @@ public class TestInterfaceAddress {
         boolean f = a.equals(a);
         String s = a.toString();
         //@ check s == null;
+    }
+
+    public static void sameHash(InterfaceAddress x) throws java.io.IOException {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
     }
 }

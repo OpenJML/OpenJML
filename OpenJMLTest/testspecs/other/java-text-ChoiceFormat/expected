@@ -18,84 +18,87 @@ Starting proof of TestChoiceFormat.doubles() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestChoiceFormat.doubles() with prover !!!! - no warnings
 Starting proof of TestChoiceFormat.wrong_construct_1(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
         //@ check m.length != 2;
             ^
 Completed proof of TestChoiceFormat.wrong_construct_1(String) with prover !!!! - with warnings
 Starting proof of TestChoiceFormat.wrong_construct_2(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
         //@ check m == l;
             ^
 Completed proof of TestChoiceFormat.wrong_construct_2(String) with prover !!!! - with warnings
 Starting proof of TestChoiceFormat.wrong_construct_3(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
         //@ check m[1] != 2.0;
             ^
 Completed proof of TestChoiceFormat.wrong_construct_3(String) with prover !!!! - with warnings
 Starting proof of TestChoiceFormat.wrong_construct_4(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_4
         //@ check g.length != 2;
             ^
 Completed proof of TestChoiceFormat.wrong_construct_4(String) with prover !!!! - with warnings
 Starting proof of TestChoiceFormat.wrong_construct_5(String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:126: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_5
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_5
         //@ check g[0] != s;
             ^
 Completed proof of TestChoiceFormat.wrong_construct_5(String) with prover !!!! - with warnings
 Starting proof of TestChoiceFormat.wrong_setChoices_1(java.text.ChoiceFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_setChoices_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:133: verify: The prover cannot establish an assertion (Assert) in method wrong_setChoices_1
         //@ check m.length != 1;
             ^
 Completed proof of TestChoiceFormat.wrong_setChoices_1(java.text.ChoiceFormat) with prover !!!! - with warnings
 Starting proof of TestChoiceFormat.wrong_setChoices_2(java.text.ChoiceFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:139: verify: The prover cannot establish an assertion (Assert) in method wrong_setChoices_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_setChoices_2
         //@ check g[0] != "z";
             ^
 Completed proof of TestChoiceFormat.wrong_setChoices_2(java.text.ChoiceFormat) with prover !!!! - with warnings
 Starting proof of TestChoiceFormat.wrong_lengths() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:145: verify: The prover cannot establish an assertion (Assert) in method wrong_lengths
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_lengths
         //@ check !thrown;
             ^
 Completed proof of TestChoiceFormat.wrong_lengths() with prover !!!! - with warnings
 Starting proof of TestChoiceFormat.wrong_setLengths(java.text.ChoiceFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_setLengths
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_setLengths
         //@ check !thrown;
             ^
 Completed proof of TestChoiceFormat.wrong_setLengths(java.text.ChoiceFormat) with prover !!!! - with warnings
 Starting proof of TestChoiceFormat.wrong_pattern_1(java.text.ChoiceFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:156: verify: The prover cannot establish an assertion (Assert) in method wrong_pattern_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:157: verify: The prover cannot establish an assertion (Assert) in method wrong_pattern_1
         //@ check s == null;
             ^
 Completed proof of TestChoiceFormat.wrong_pattern_1(java.text.ChoiceFormat) with prover !!!! - with warnings
 Starting proof of TestChoiceFormat.wrong_pattern_2(java.text.ChoiceFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_pattern_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:164: verify: The prover cannot establish an assertion (Assert) in method wrong_pattern_2
         //@ check !(n instanceof Double);
             ^
 Completed proof of TestChoiceFormat.wrong_pattern_2(java.text.ChoiceFormat) with prover !!!! - with warnings
 Starting proof of TestChoiceFormat.wrong_pattern_3(java.text.ChoiceFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:172: verify: The prover cannot establish an assertion (Assert) in method wrong_pattern_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:173: verify: The prover cannot establish an assertion (Assert) in method wrong_pattern_3
         //@ check d != b;
             ^
 Completed proof of TestChoiceFormat.wrong_pattern_3(java.text.ChoiceFormat) with prover !!!! - with warnings
 Starting proof of TestChoiceFormat.wrong_pattern_4(java.text.ChoiceFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_pattern_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:183: verify: The prover cannot establish an assertion (Assert) in method wrong_pattern_4
         //@ check k == c;
             ^
 Completed proof of TestChoiceFormat.wrong_pattern_4(java.text.ChoiceFormat) with prover !!!! - with warnings
 Starting proof of TestChoiceFormat.wrong_doubles_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:187: verify: The prover cannot establish an assertion (Assert) in method wrong_doubles_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:188: verify: The prover cannot establish an assertion (Assert) in method wrong_doubles_1
         //@ check !(d >= 2.0);
             ^
 Completed proof of TestChoiceFormat.wrong_doubles_1() with prover !!!! - with warnings
 Starting proof of TestChoiceFormat.wrong_doubles_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:193: verify: The prover cannot establish an assertion (Assert) in method wrong_doubles_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_doubles_2
         //@ check !(d <= 2.0);
             ^
 Completed proof of TestChoiceFormat.wrong_doubles_2() with prover !!!! - with warnings
 Starting proof of TestChoiceFormat.wrong_doubles_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:200: verify: The prover cannot establish an assertion (Assert) in method wrong_doubles_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_doubles_3
         //@ check !(d >= 2.0);
             ^
 Completed proof of TestChoiceFormat.wrong_doubles_3() with prover !!!! - with warnings
+Starting proof of TestChoiceFormat.overrides(java.text.ChoiceFormat,double,StringBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestChoiceFormat.overrides(java.text.ChoiceFormat,double,StringBuffer) with prover !!!! - no warnings
 Completed proving methods in TestChoiceFormat
 16 verification failures

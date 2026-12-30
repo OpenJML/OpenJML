@@ -17,6 +17,8 @@ public class TestInet6Address {
         wrong_kinds_5();
         loopback((Inet6Address)InetAddress.getByName("::1"));
         wrong_loopback((Inet6Address)InetAddress.getByName("::1"));
+        overrides((Inet6Address)InetAddress.getByName("::1"));
+        scopes((Inet6Address)InetAddress.getByName("::1"));
         System.out.println("DONE");
     }
 
@@ -128,5 +130,20 @@ public class TestInet6Address {
     public static void wrong_loopback(Inet6Address a) throws java.io.IOException {
         boolean b = a.isLoopbackAddress();
         //@ check b != a.isLoopbackAddress();
+    }
+
+    public static void overrides(Inet6Address a) throws java.io.IOException {
+        byte[] b = a.getAddress();
+        String s = a.getHostAddress();
+        boolean e = a.equals(a);
+        int h = a.hashCode();
+        int k = a.hashCode();
+        //@ check b.length == 16 & s != null & e & h == k;
+    }
+
+    public static void scopes(Inet6Address a) throws java.io.IOException {
+        boolean g = a.isMCGlobal(), n = a.isMCNodeLocal(), l = a.isMCLinkLocal(), s = a.isMCSiteLocal(), o = a.isMCOrgLocal();
+        boolean g2 = a.isMCGlobal(), n2 = a.isMCNodeLocal(), l2 = a.isMCLinkLocal(), s2 = a.isMCSiteLocal(), o2 = a.isMCOrgLocal();
+        //@ check g == g2 & n == n2 & l == l2 & s == s2 & o == o2;
     }
 }

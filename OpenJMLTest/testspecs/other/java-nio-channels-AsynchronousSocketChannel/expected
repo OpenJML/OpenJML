@@ -22,22 +22,22 @@ Starting proof of TestAsynchronousSocketChannel.badRead(java.nio.channels.Asynch
 Feasibility check - at implicit return : OK
 Completed proof of TestAsynchronousSocketChannel.badRead(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer) with prover !!!! - no warnings
 Starting proof of TestAsynchronousSocketChannel.wrong_open_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:81: verify: The prover cannot establish an assertion (Assert) in method wrong_open_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_open_1
         //@ check !c.isOpen();
             ^
 Completed proof of TestAsynchronousSocketChannel.wrong_open_1() with prover !!!! - with warnings
 Starting proof of TestAsynchronousSocketChannel.wrong_open_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_open_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_open_2
         //@ check d != c;
             ^
 Completed proof of TestAsynchronousSocketChannel.wrong_open_2() with prover !!!! - with warnings
 Starting proof of TestAsynchronousSocketChannel.wrong_open_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_open_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_open_3
         //@ check c.isOpen();
             ^
 Completed proof of TestAsynchronousSocketChannel.wrong_open_3() with prover !!!! - with warnings
 Starting proof of TestAsynchronousSocketChannel.wrong_badRead(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_badRead
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_badRead
         //@ check !thrown;
             ^
 Completed proof of TestAsynchronousSocketChannel.wrong_badRead(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer) with prover !!!! - with warnings
@@ -69,59 +69,71 @@ Starting proof of TestAsynchronousSocketChannel.badScatter(java.nio.channels.Asy
 Feasibility check - at implicit return : OK
 Completed proof of TestAsynchronousSocketChannel.badScatter(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer[],TestAsynchronousSocketChannel.Handler<Long>) with prover !!!! - no warnings
 Starting proof of TestAsynchronousSocketChannel.wrong_options_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_options_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:167: verify: The prover cannot establish an assertion (Assert) in method wrong_options_1
         //@ check d != c;
             ^
 Completed proof of TestAsynchronousSocketChannel.wrong_options_1() with prover !!!! - with warnings
 Starting proof of TestAsynchronousSocketChannel.wrong_options_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:171: verify: The prover cannot establish an assertion (Assert) in method wrong_options_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:175: verify: The prover cannot establish an assertion (Assert) in method wrong_options_2
         //@ check p != c.provider();
             ^
 Completed proof of TestAsynchronousSocketChannel.wrong_options_2() with prover !!!! - with warnings
 Starting proof of TestAsynchronousSocketChannel.wrong_shutdown_1(java.nio.channels.AsynchronousSocketChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_shutdown_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:180: verify: The prover cannot establish an assertion (Assert) in method wrong_shutdown_1
         //@ check d != c;
             ^
 Completed proof of TestAsynchronousSocketChannel.wrong_shutdown_1(java.nio.channels.AsynchronousSocketChannel) with prover !!!! - with warnings
 Starting proof of TestAsynchronousSocketChannel.wrong_shutdown_2(java.nio.channels.AsynchronousSocketChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_shutdown_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:186: verify: The prover cannot establish an assertion (Assert) in method wrong_shutdown_2
         //@ check d != c;
             ^
 Completed proof of TestAsynchronousSocketChannel.wrong_shutdown_2(java.nio.channels.AsynchronousSocketChannel) with prover !!!! - with warnings
 Starting proof of TestAsynchronousSocketChannel.wrong_connect(java.net.SocketAddress) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:188: verify: The prover cannot establish an assertion (Assert) in method wrong_connect
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:192: verify: The prover cannot establish an assertion (Assert) in method wrong_connect
         //@ check f == null;
             ^
 Completed proof of TestAsynchronousSocketChannel.wrong_connect(java.net.SocketAddress) with prover !!!! - with warnings
 Starting proof of TestAsynchronousSocketChannel.wrong_connectHandler(java.net.SocketAddress,TestAsynchronousSocketChannel.Handler<Void>) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_connectHandler
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:198: verify: The prover cannot establish an assertion (Assert) in method wrong_connectHandler
         //@ check h == null;
             ^
 Completed proof of TestAsynchronousSocketChannel.wrong_connectHandler(java.net.SocketAddress,TestAsynchronousSocketChannel.Handler<Void>) with prover !!!! - with warnings
 Starting proof of TestAsynchronousSocketChannel.wrong_readHandler(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer,TestAsynchronousSocketChannel.Handler<Integer>) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:200: verify: The prover cannot establish an assertion (Assert) in method wrong_readHandler
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:204: verify: The prover cannot establish an assertion (Assert) in method wrong_readHandler
         //@ check h == null;
             ^
 Completed proof of TestAsynchronousSocketChannel.wrong_readHandler(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer,TestAsynchronousSocketChannel.Handler<Integer>) with prover !!!! - with warnings
 Starting proof of TestAsynchronousSocketChannel.wrong_writeHandler(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer,TestAsynchronousSocketChannel.Handler<Integer>) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:205: verify: The prover cannot establish an assertion (Assert) in method wrong_writeHandler
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:209: verify: The prover cannot establish an assertion (Assert) in method wrong_writeHandler
         //@ check h == null;
             ^
 Completed proof of TestAsynchronousSocketChannel.wrong_writeHandler(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer,TestAsynchronousSocketChannel.Handler<Integer>) with prover !!!! - with warnings
 Starting proof of TestAsynchronousSocketChannel.wrong_scatter(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer[],TestAsynchronousSocketChannel.Handler<Long>) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:210: verify: The prover cannot establish an assertion (Assert) in method wrong_scatter
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:214: verify: The prover cannot establish an assertion (Assert) in method wrong_scatter
         //@ check h == null;
             ^
 Completed proof of TestAsynchronousSocketChannel.wrong_scatter(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer[],TestAsynchronousSocketChannel.Handler<Long>) with prover !!!! - with warnings
 Starting proof of TestAsynchronousSocketChannel.wrong_gather(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer[],TestAsynchronousSocketChannel.Handler<Long>) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:215: verify: The prover cannot establish an assertion (Assert) in method wrong_gather
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:219: verify: The prover cannot establish an assertion (Assert) in method wrong_gather
         //@ check h == null;
             ^
 Completed proof of TestAsynchronousSocketChannel.wrong_gather(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer[],TestAsynchronousSocketChannel.Handler<Long>) with prover !!!! - with warnings
 Starting proof of TestAsynchronousSocketChannel.wrong_badScatter(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer[],TestAsynchronousSocketChannel.Handler<Long>) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:221: verify: The prover cannot establish an assertion (Assert) in method wrong_badScatter
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousSocketChannel/TestAsynchronousSocketChannel.java:225: verify: The prover cannot establish an assertion (Assert) in method wrong_badScatter
         //@ check !thrown;
             ^
 Completed proof of TestAsynchronousSocketChannel.wrong_badScatter(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer[],TestAsynchronousSocketChannel.Handler<Long>) with prover !!!! - with warnings
+Starting proof of TestAsynchronousSocketChannel.futures(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousSocketChannel.futures(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of TestAsynchronousSocketChannel.attached(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer,java.nio.channels.CompletionHandler<Integer,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousSocketChannel.attached(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer,java.nio.channels.CompletionHandler<Integer,String>) with prover !!!! - no warnings
+Starting proof of TestAsynchronousSocketChannel.attachedRead(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer,java.nio.channels.CompletionHandler<Integer,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousSocketChannel.attachedRead(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer,java.nio.channels.CompletionHandler<Integer,String>) with prover !!!! - no warnings
+Starting proof of TestAsynchronousSocketChannel.future(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousSocketChannel.future(java.nio.channels.AsynchronousSocketChannel,java.nio.ByteBuffer) with prover !!!! - no warnings
 Completed proving methods in TestAsynchronousSocketChannel
 15 verification failures

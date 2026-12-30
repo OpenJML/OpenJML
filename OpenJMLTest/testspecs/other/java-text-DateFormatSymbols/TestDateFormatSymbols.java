@@ -30,6 +30,7 @@ public class TestDateFormatSymbols {
         getSetShortWeekdays(new DateFormatSymbols(java.util.Locale.ROOT), new String[]{ "a", "b" }, new String[]{ "c" });
         getSetAmPmStrings(new DateFormatSymbols(java.util.Locale.ROOT), new String[]{ "a", "b" }, new String[]{ "c" });
         getSetPatternChars(new DateFormatSymbols(java.util.Locale.ROOT), "a", "b");
+        sameHash(new DateFormatSymbols(java.util.Locale.ROOT));
         System.out.println("DONE");
     }
 
@@ -232,5 +233,11 @@ public class TestDateFormatSymbols {
         d.setLocalPatternChars(b);
         String q = d.getLocalPatternChars();
         //@ check p == a & q == b;
+    }
+
+    public static void sameHash(DateFormatSymbols x) {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
     }
 }

@@ -37,6 +37,8 @@ public class TestPath {
         wrong_normal(Path.of("a/../b"));
         wrong_root(Path.of("a"));
         wrong_prefix(Path.of("a/b"), Path.of("b"));
+        overrides(Path.of("a", "b"));
+        watch(Path.of("."), FileSystems.getDefault().newWatchService());
         System.out.println("DONE");
     }
 
@@ -262,5 +264,21 @@ public class TestPath {
         if (q.getNameCount() >= p.getNameCount()) return;
         boolean b = p.startsWith(q);
         //@ check b;
+    }
+
+    public static void overrides(Path p) throws Exception {
+        int c = p.compareTo(p);
+        int h = p.hashCode();
+        int k = p.hashCode();
+        java.util.Iterator<Path> i = p.iterator();
+        //@ check c == 0 & h == k & i != null;
+    }
+
+    public static void watch(Path p, WatchService w) throws Exception {
+        WatchKey k = p.register(w, StandardWatchEventKinds.ENTRY_CREATE);
+        //@ check k != null;
+        WatchKey j = p.register(w, new WatchEvent.Kind<?>[]{ StandardWatchEventKinds.ENTRY_DELETE }, new WatchEvent.Modifier[0]);
+        //@ check j != null;
+        //+RAC@ check j == k;
     }
 }

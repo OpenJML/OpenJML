@@ -1,0 +1,60 @@
+Proving methods in TestHttpClient
+Proving methods in TestHttpClient.MyAuthenticator
+Starting proof of TestHttpClient.MyAuthenticator.MyAuthenticator() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpClient.MyAuthenticator.MyAuthenticator() with prover !!!! - no warnings
+Completed proving methods in TestHttpClient.MyAuthenticator
+Proving methods in TestHttpClient.MyClient
+Starting proof of TestHttpClient.MyClient.MyClient() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpClient.MyClient.MyClient() with prover !!!! - no warnings
+Completed proving methods in TestHttpClient.MyClient
+Starting proof of TestHttpClient.defaults() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpClient.defaults() with prover !!!! - no warnings
+Starting proof of TestHttpClient.getSetVersion() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpClient.getSetVersion() with prover !!!! - no warnings
+Starting proof of TestHttpClient.getSetRedirect() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpClient.getSetRedirect() with prover !!!! - no warnings
+Starting proof of TestHttpClient.getSetTimeout(java.time.Duration,java.time.Duration) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpClient.getSetTimeout(java.time.Duration,java.time.Duration) with prover !!!! - no warnings
+Starting proof of TestHttpClient.getSetOthers(java.net.CookieHandler,java.util.concurrent.Executor,java.net.ProxySelector,java.net.Authenticator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpClient.getSetOthers(java.net.CookieHandler,java.util.concurrent.Executor,java.net.ProxySelector,java.net.Authenticator) with prover !!!! - no warnings
+Starting proof of TestHttpClient.chained() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpClient.chained() with prover !!!! - no warnings
+Starting proof of TestHttpClient.badPriority(int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpClient.badPriority(int) with prover !!!! - no warnings
+Starting proof of TestHttpClient.badTimeout(java.time.Duration) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpClient.badTimeout(java.time.Duration) with prover !!!! - no warnings
+Starting proof of TestHttpClient.ssl(java.net.http.HttpClient) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpClient.ssl(java.net.http.HttpClient) with prover !!!! - no warnings
+Starting proof of TestHttpClient.address(java.net.InetAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpClient.address(java.net.InetAddress) with prover !!!! - no warnings
+Starting proof of TestHttpClient.webSocket(java.net.http.HttpClient) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpClient.webSocket(java.net.http.HttpClient) with prover !!!! - no warnings
+Starting proof of TestHttpClient.send(java.net.http.HttpClient,java.net.http.HttpRequest,java.net.http.HttpResponse.BodyHandler<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpClient.send(java.net.http.HttpClient,java.net.http.HttpRequest,java.net.http.HttpResponse.BodyHandler<String>) with prover !!!! - no warnings
+Starting proof of TestHttpClient.sendAsync(java.net.http.HttpClient,java.net.http.HttpRequest,java.net.http.HttpResponse.BodyHandler<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpClient.sendAsync(java.net.http.HttpClient,java.net.http.HttpRequest,java.net.http.HttpResponse.BodyHandler<String>) with prover !!!! - no warnings
+Starting proof of TestHttpClient.shutdown(java.net.http.HttpClient) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpClient.shutdown(java.net.http.HttpClient) with prover !!!! - no warnings
+Starting proof of TestHttpClient.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpClient.construct() with prover !!!! - no warnings
+Completed proving methods in TestHttpClient

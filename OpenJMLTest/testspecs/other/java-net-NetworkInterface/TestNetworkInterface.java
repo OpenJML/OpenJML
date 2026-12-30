@@ -21,6 +21,7 @@ public class TestNetworkInterface {
         wrong_collections_2(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()));
         wrong_collections_3(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()));
         wrong_collections_4(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()));
+        sameHash(NetworkInterface.getByInetAddress(InetAddress.getLoopbackAddress()));
         System.out.println("DONE");
     }
 
@@ -150,5 +151,11 @@ public class TestNetworkInterface {
         java.util.stream.Stream<InetAddress> c = n.inetAddresses();
         java.util.stream.Stream<NetworkInterface> d = n.subInterfaces(), e = NetworkInterface.networkInterfaces();
         //@ check d == e;
+    }
+
+    public static void sameHash(NetworkInterface x) throws java.io.IOException {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
     }
 }

@@ -9,24 +9,27 @@ Starting proof of TestPipedOutputStream.write(java.io.PipedOutputStream,java.io.
 Feasibility check - at implicit return : OK
 Completed proof of TestPipedOutputStream.write(java.io.PipedOutputStream,java.io.PipedInputStream) with prover !!!! - no warnings
 Starting proof of TestPipedOutputStream.wrong_connect_1(java.io.PipedInputStream) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedOutputStream/TestPipedOutputStream.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedOutputStream/TestPipedOutputStream.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_1
         //-RAC@ check !a.isOpen;
                 ^
 Completed proof of TestPipedOutputStream.wrong_connect_1(java.io.PipedInputStream) with prover !!!! - with warnings
 Starting proof of TestPipedOutputStream.wrong_connect_2(java.io.PipedInputStream) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedOutputStream/TestPipedOutputStream.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedOutputStream/TestPipedOutputStream.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_2
         //-RAC@ check a.isOpen;
                 ^
 Completed proof of TestPipedOutputStream.wrong_connect_2(java.io.PipedInputStream) with prover !!!! - with warnings
 Starting proof of TestPipedOutputStream.wrong_connectLater(java.io.PipedOutputStream,java.io.PipedInputStream) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedOutputStream/TestPipedOutputStream.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_connectLater
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedOutputStream/TestPipedOutputStream.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_connectLater
         //-RAC@ check !a.isOpen;
                 ^
 Completed proof of TestPipedOutputStream.wrong_connectLater(java.io.PipedOutputStream,java.io.PipedInputStream) with prover !!!! - with warnings
 Starting proof of TestPipedOutputStream.wrong_write(java.io.PipedOutputStream,java.io.PipedInputStream) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedOutputStream/TestPipedOutputStream.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_write
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PipedOutputStream/TestPipedOutputStream.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_write
         //-RAC@ check !a.isOpen;
                 ^
 Completed proof of TestPipedOutputStream.wrong_write(java.io.PipedOutputStream,java.io.PipedInputStream) with prover !!!! - with warnings
+Starting proof of TestPipedOutputStream.transfer(java.io.PipedInputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPipedOutputStream.transfer(java.io.PipedInputStream) with prover !!!! - no warnings
 Completed proving methods in TestPipedOutputStream
 4 verification failures

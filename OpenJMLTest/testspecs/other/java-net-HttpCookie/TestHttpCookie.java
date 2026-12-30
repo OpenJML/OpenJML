@@ -60,6 +60,7 @@ public class TestHttpCookie {
         getSetHttpOnly(new HttpCookie("a", "b"), true, false);
         getSetMaxAge(new HttpCookie("a", "b"), 1, 2);
         getSetVersion(new HttpCookie("a", "b"), 1, 0);
+        sameHash(new HttpCookie("a", "b"));
         System.out.println("DONE");
     }
 
@@ -510,5 +511,11 @@ public class TestHttpCookie {
         x.setVersion(q);
         int s = x.getVersion();
         //@ check q == a & r == b & s == a;
+    }
+
+    public static void sameHash(HttpCookie x) {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
     }
 }

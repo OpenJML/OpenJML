@@ -59,6 +59,7 @@ public class TestNumberFormat {
         getSetMinimumFractionDigits(NumberFormat.getInstance(), 3, 4);
         getSetGroupingUsed(NumberFormat.getInstance(), true, false);
         getSetParseIntegerOnly(NumberFormat.getInstance(), true, false);
+        sameHash(NumberFormat.getInstance());
         System.out.println("DONE");
     }
 
@@ -495,5 +496,11 @@ public class TestNumberFormat {
         x.setParseIntegerOnly(q);
         boolean s = x.isParseIntegerOnly();
         //@ check q == a & r == b & s == a;
+    }
+
+    public static void sameHash(NumberFormat x) throws ParseException {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
     }
 }

@@ -51,6 +51,9 @@ public class TestDecimalFormat {
         getSetMaximumFractionDigits(new DecimalFormat("0"), 3, 4);
         getSetMinimumFractionDigits(new DecimalFormat("0"), 3, 4);
         getSetCurrency(new DecimalFormat("0"), java.util.Currency.getInstance("USD"), java.util.Currency.getInstance("EUR"));
+        overrides(new DecimalFormat("0.0", new DecimalFormatSymbols(java.util.Locale.ROOT)));
+        getSetGrouping(new DecimalFormat("0.0", new DecimalFormatSymbols(java.util.Locale.ROOT)));
+        formats(new DecimalFormat("0.0", new DecimalFormatSymbols(java.util.Locale.ROOT)), new StringBuffer());
         System.out.println("DONE");
     }
 
@@ -470,5 +473,27 @@ public class TestDecimalFormat {
         f.setCurrency(b);
         /*@ nullable */ java.util.Currency q = f.getCurrency();
         //@ check p == a & q == b;
+    }
+
+    public static void overrides(DecimalFormat f) throws ParseException {
+        Object c = f.clone();
+        int h = f.hashCode();
+        int k = f.hashCode();
+        //@ check c != f & h == k;
+    }
+
+    public static void getSetGrouping(DecimalFormat f) throws ParseException {
+        f.setGroupingUsed(true);
+        boolean a = f.isGroupingUsed();
+        f.setGroupingUsed(false);
+        boolean b = f.isGroupingUsed();
+        //@ check a & !b;
+    }
+
+    public static void formats(DecimalFormat f, StringBuffer b) throws ParseException {
+        StringBuffer r = f.format(5.0, b, new FieldPosition(0));
+        StringBuffer s = f.format(Integer.valueOf(5), b, new FieldPosition(0));
+        AttributedCharacterIterator i = f.formatToCharacterIterator(Integer.valueOf(5));
+        //@ check r == b & s == b & i != null;
     }
 }

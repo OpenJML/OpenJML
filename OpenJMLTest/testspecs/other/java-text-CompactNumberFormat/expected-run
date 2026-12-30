@@ -1,32 +1,32 @@
 OUT:
-testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:60: verify: JML assertion is false
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:64: verify: JML assertion is false
         //@ check n != 3;
             ^
-testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:68: verify: JML assertion is false
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:72: verify: JML assertion is false
         //@ check !b;
             ^
-testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:78: verify: JML assertion is false
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:82: verify: JML assertion is false
         //@ check m != RoundingMode.UP;
             ^
-testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:90: verify: JML assertion is false
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:94: verify: JML assertion is false
         //@ check !b;
             ^
-testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:96: verify: JML assertion is false
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:100: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:127: verify: JML assertion is false
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:131: verify: JML assertion is false
         //@ check m != java.math.RoundingMode.HALF_EVEN;
             ^
-testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:135: verify: JML assertion is false
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:139: verify: JML assertion is false
         //@ check m != java.math.RoundingMode.HALF_EVEN;
             ^
-testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:141: verify: JML assertion is false
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:145: verify: JML assertion is false
         //@ check !b;
             ^
-testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:148: verify: JML assertion is false
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:152: verify: JML assertion is false
         //@ check g == f;
             ^
-testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:156: verify: JML assertion is false
+testspecs/other/java-text-CompactNumberFormat/TestCompactNumberFormat.java:160: verify: JML assertion is false
         //@ check k != 0;
             ^
 DONE

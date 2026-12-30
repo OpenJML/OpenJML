@@ -34,6 +34,7 @@ public class TestStringCharacterIterator {
         copy();
         wrong_copy();
         nullText(new StringCharacterIterator("a"));
+        sameHash(new StringCharacterIterator("abc"));
         System.out.println("DONE");
     }
 
@@ -280,5 +281,11 @@ public class TestStringCharacterIterator {
         boolean t = false;
         try { i.setText(null); } catch (NullPointerException e) { t = true; }
         //@ check t;
+    }
+
+    public static void sameHash(StringCharacterIterator x) {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
     }
 }

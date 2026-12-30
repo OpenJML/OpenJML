@@ -32,6 +32,7 @@ public class TestCharset {
         wrong_encodeBuffer_2(StandardCharsets.UTF_8, CharBuffer.wrap("ab"));
         containsItself(StandardCharsets.UTF_8);
         wrong_contains(StandardCharsets.US_ASCII, StandardCharsets.UTF_8);
+        sameHash(Charset.forName("UTF-8"));
         System.out.println("DONE");
     }
 
@@ -226,5 +227,11 @@ public class TestCharset {
     public static void wrong_contains(Charset c, Charset d) {
         boolean b = c.contains(d);
         //@ check b;
+    }
+
+    public static void sameHash(Charset x) {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
     }
 }

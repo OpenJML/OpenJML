@@ -26,6 +26,7 @@ public class TestChoiceFormat {
         wrong_doubles_1();
         wrong_doubles_2();
         wrong_doubles_3();
+        overrides(new ChoiceFormat("0#a|1#b"), 1, new StringBuffer());
         System.out.println("DONE");
     }
 
@@ -198,5 +199,14 @@ public class TestChoiceFormat {
         d = ChoiceFormat.previousDouble(2.0);
         d = ChoiceFormat.nextDouble(2.0, true);
         //@ check !(d >= 2.0);
+    }
+
+    public static void overrides(ChoiceFormat f, double d, StringBuffer b) {
+        StringBuffer r = f.format(d, b, new FieldPosition(0));
+        boolean e = f.equals(f);
+        int h = f.hashCode();
+        int k = f.hashCode();
+        //@ check r == b & e;
+        //+RAC@ check h == k; // ESC does not prove it
     }
 }

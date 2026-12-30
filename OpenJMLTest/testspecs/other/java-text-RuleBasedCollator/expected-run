@@ -1,26 +1,26 @@
 OUT:
-testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:47: verify: JML assertion is false
+testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:48: verify: JML assertion is false
         //@ check s != Collator.TERTIARY;
             ^
-testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:53: verify: JML assertion is false
+testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:54: verify: JML assertion is false
         //@ check d != Collator.CANONICAL_DECOMPOSITION;
             ^
-testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:61: verify: JML assertion is false
+testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:62: verify: JML assertion is false
         //@ check t != "a";
             ^
-testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:70: verify: JML assertion is false
+testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:71: verify: JML assertion is false
         //@ check r != c.getRules();
             ^
-testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:75: verify: JML assertion is false
+testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:76: verify: JML assertion is false
         //@ check !(b & !d);
             ^
-testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:89: verify: JML assertion is false
+testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:90: verify: JML assertion is false
         //@ check d == c;
             ^
-testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:94: verify: JML assertion is false
+testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:95: verify: JML assertion is false
         //@ check ((RuleBasedCollator)d).getStrength() != c.getStrength();
             ^
-testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:101: verify: JML assertion is false
+testspecs/other/java-text-RuleBasedCollator/TestRuleBasedCollator.java:102: verify: JML assertion is false
         //@ check i == j;
             ^
 DONE

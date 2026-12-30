@@ -32,6 +32,10 @@ public class TestAsynchronousSocketChannel {
         wrong_gather(connected(), new ByteBuffer[]{ ByteBuffer.allocate(2) }, new Handler<Long>());
         badScatter(connected(), new ByteBuffer[]{ ByteBuffer.allocate(2) }, new Handler<Long>());
         wrong_badScatter(connected(), new ByteBuffer[]{ ByteBuffer.allocate(2) }, new Handler<Long>());
+        futures(connected(), ByteBuffer.allocate(4));
+        attached(connected(), ByteBuffer.allocate(4), new Handler<Integer>());
+        attachedRead(connected(), ByteBuffer.allocate(4), new Handler<Integer>());
+        future(connected(), ByteBuffer.allocate(4));
         System.out.println("DONE");
     }
 
@@ -219,5 +223,25 @@ public class TestAsynchronousSocketChannel {
         boolean thrown = false;
         try { c.read(b, 1, b.length, 1, TimeUnit.SECONDS, "a", h); } catch (IndexOutOfBoundsException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void futures(AsynchronousSocketChannel c, ByteBuffer b) throws Exception {
+        java.util.concurrent.Future<Integer> w = c.write(b);
+        //@ check w != null;
+    }
+
+    public static void attached(AsynchronousSocketChannel c, ByteBuffer b, CompletionHandler<Integer,String> h) throws Exception {
+        c.write(b, null, h);
+    }
+
+    public static void attachedRead(AsynchronousSocketChannel c, ByteBuffer b, CompletionHandler<Integer,String> h) throws Exception {
+        //@ assume !b.isReadOnly();
+        c.read(b, null, h);
+    }
+
+    public static void future(AsynchronousSocketChannel c, ByteBuffer b) throws Exception {
+        //@ assume !b.isReadOnly();
+        java.util.concurrent.Future<Integer> r = c.read(b);
+        //@ check r != null;
     }
 }

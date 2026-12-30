@@ -17,6 +17,7 @@ public class TestPipedInputStream {
         wrong_badSizeOf(new PipedOutputStream());
         receive(new PipedOutputStream());
         wrong_receive(new PipedOutputStream());
+        transfer(new PipedOutputStream());
         System.out.println("DONE");
     }
 
@@ -104,5 +105,17 @@ public class TestPipedInputStream {
         MyInput a = new MyInput(b);
         a.accept(7);
         //@ check a == null;
+    }
+
+    public static void transfer(PipedOutputStream o) throws IOException {
+        PipedInputStream i = new PipedInputStream(o);
+        byte[] b = new byte[4];
+        o.write(b, 0, 3);
+        o.write(5);
+        o.flush();
+        int a = i.available();
+        int c = i.read();
+        int n = i.read(b, 1, 2);
+        //@ check a >= 0 & -1 <= c <= 255 & -1 <= n <= 2;
     }
 }

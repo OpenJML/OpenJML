@@ -18,6 +18,7 @@ public class TestObjectOutputStream {
         wrong_callProtected(new MyOutput(new ByteArrayOutputStream()), ObjectStreamClass.lookupAny(String.class));
         ownFields();
         wrong_ownFields();
+        primitives(new ObjectOutputStream(new ByteArrayOutputStream()));
         System.out.println("DONE");
     }
 
@@ -189,5 +190,22 @@ public class TestObjectOutputStream {
 
     public static void oldWrite(ObjectOutputStream.PutField f, ObjectOutput o) throws IOException {
         f.write(o);
+    }
+
+    public static void primitives(ObjectOutputStream o) throws IOException {
+        byte[] b = { 1, 2, 3 };
+        o.write(1);
+        o.write(b);
+        o.write(b, 1, 2);
+        o.writeByte(1);
+        o.writeShort(2);
+        o.writeChar('c');
+        o.writeLong(3L);
+        o.writeFloat(1.0f);
+        o.writeDouble(2.0);
+        o.writeBytes("ab");
+        o.writeChars("cd");
+        o.flush();
+        //@ check b[0] == 1 & b[2] == 3;
     }
 }

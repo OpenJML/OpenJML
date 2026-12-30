@@ -44,6 +44,8 @@ public class TestFile {
         modified(File.createTempFile("TestFile", null), 5000);
         badTime(new File("a"), -1);
         wrong_modified(new File("no-such-file"), 5000);
+        sameHash(new File("a"));
+        url(new File("/a"));
         System.out.println("DONE");
     }
 
@@ -310,5 +312,19 @@ public class TestFile {
         boolean b = f.setLastModified(t);
         long l = f.lastModified();
         //@ check l == t;
+    }
+
+    public static void sameHash(File x) throws Exception {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
+    }
+
+    public static void url(File f) throws Exception {
+        try {
+            java.net.URL u = f.toURL();
+            //@ check u != null;
+            //+RAC@ check u.getPath().equals("/a");
+        } catch (java.net.MalformedURLException e) { }
     }
 }

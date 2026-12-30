@@ -15,6 +15,7 @@ public class TestPipedReader {
         wrong_sized(new PipedWriter());
         badSizeOf(new PipedWriter());
         wrong_badSizeOf(new PipedWriter());
+        transfer(new PipedWriter());
         System.out.println("DONE");
     }
 
@@ -82,5 +83,16 @@ public class TestPipedReader {
         boolean thrown = false;
         try { new PipedReader(b, 0); } catch (IllegalArgumentException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void transfer(PipedWriter o) throws IOException {
+        PipedReader i = new PipedReader(o);
+        char[] b = new char[4];
+        o.write(b, 0, 3);
+        o.flush();
+        boolean y = i.ready();
+        int c = i.read();
+        int n = i.read(b, 1, 2);
+        //@ check -1 <= c <= 65535 & -1 <= n <= 2;
     }
 }

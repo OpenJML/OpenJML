@@ -1,0 +1,28 @@
+Proving methods in TestWebSocket
+Proving methods in TestWebSocket.MyListener
+Starting proof of TestWebSocket.MyListener.MyListener() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWebSocket.MyListener.MyListener() with prover !!!! - no warnings
+Completed proving methods in TestWebSocket.MyListener
+Proving methods in TestWebSocket.MySocket
+Starting proof of TestWebSocket.MySocket.MySocket() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWebSocket.MySocket.MySocket() with prover !!!! - no warnings
+Completed proving methods in TestWebSocket.MySocket
+Starting proof of TestWebSocket.messages(java.net.http.WebSocket,java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWebSocket.messages(java.net.http.WebSocket,java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of TestWebSocket.abort(java.net.http.WebSocket) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWebSocket.abort(java.net.http.WebSocket) with prover !!!! - no warnings
+Starting proof of TestWebSocket.badRequest(java.net.http.WebSocket,long) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestWebSocket.badRequest(java.net.http.WebSocket,long) with prover !!!! - no warnings
+Starting proof of TestWebSocket.builder(java.net.http.WebSocket.Builder,java.net.URI,java.net.http.WebSocket.Listener) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWebSocket.builder(java.net.http.WebSocket.Builder,java.net.URI,java.net.http.WebSocket.Listener) with prover !!!! - no warnings
+Starting proof of TestWebSocket.listen(java.net.http.WebSocket.Listener,java.net.http.WebSocket) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestWebSocket.listen(java.net.http.WebSocket.Listener,java.net.http.WebSocket) with prover !!!! - no warnings
+Completed proving methods in TestWebSocket

@@ -42,6 +42,7 @@ public class TestCharBuffer {
         compact();
         wrong_compact_1();
         wrong_compact_2();
+        stream(CharBuffer.allocate(2));
         System.out.println("DONE");
     }
 
@@ -372,5 +373,10 @@ public class TestCharBuffer {
         b.position(4);
         b.compact();
         //@ check !(a[0] == 'e' & a[1] == 'f');
+    }
+
+    public static void stream(CharBuffer b) throws java.io.IOException {
+        java.util.stream.IntStream s = b.chars();
+        //@ check s != null;
     }
 }

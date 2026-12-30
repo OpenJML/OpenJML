@@ -1,50 +1,50 @@
 OUT:
-testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:92: verify: JML assertion is false
+testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:93: verify: JML assertion is false
         //@ check m.length != 2;
             ^
-testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:100: verify: JML assertion is false
+testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:101: verify: JML assertion is false
         //@ check m == l;
             ^
-testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:108: verify: JML assertion is false
+testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:109: verify: JML assertion is false
         //@ check m[1] != 2.0;
             ^
-testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:117: verify: JML assertion is false
+testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:118: verify: JML assertion is false
         //@ check g.length != 2;
             ^
-testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:126: verify: JML assertion is false
+testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:127: verify: JML assertion is false
         //@ check g[0] != s;
             ^
-testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:132: verify: JML assertion is false
+testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:133: verify: JML assertion is false
         //@ check m.length != 1;
             ^
-testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:139: verify: JML assertion is false
+testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:140: verify: JML assertion is false
         //@ check g[0] != "z";
             ^
-testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:145: verify: JML assertion is false
+testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:146: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:151: verify: JML assertion is false
+testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:152: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:156: verify: JML assertion is false
+testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:157: verify: JML assertion is false
         //@ check s == null;
             ^
-testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:163: verify: JML assertion is false
+testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:164: verify: JML assertion is false
         //@ check !(n instanceof Double);
             ^
-testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:172: verify: JML assertion is false
+testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:173: verify: JML assertion is false
         //@ check d != b;
             ^
-testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:182: verify: JML assertion is false
+testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:183: verify: JML assertion is false
         //@ check k == c;
             ^
-testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:187: verify: JML assertion is false
+testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:188: verify: JML assertion is false
         //@ check !(d >= 2.0);
             ^
-testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:193: verify: JML assertion is false
+testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:194: verify: JML assertion is false
         //@ check !(d <= 2.0);
             ^
-testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:200: verify: JML assertion is false
+testspecs/other/java-text-ChoiceFormat/TestChoiceFormat.java:201: verify: JML assertion is false
         //@ check !(d >= 2.0);
             ^
 DONE

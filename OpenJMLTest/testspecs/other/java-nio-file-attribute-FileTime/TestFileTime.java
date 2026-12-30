@@ -20,6 +20,7 @@ public class TestFileTime {
         others(FileTime.fromMillis(-3));
         wrong_others_1(FileTime.fromMillis(-3));
         wrong_others_2(FileTime.fromMillis(-3));
+        sameHash(FileTime.fromMillis(5));
         System.out.println("DONE");
     }
 
@@ -124,5 +125,11 @@ public class TestFileTime {
         FileTime u = FileTime.from(i);
         String s = u.toString();
         //@ check s == null;
+    }
+
+    public static void sameHash(FileTime x) {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
     }
 }

@@ -17,6 +17,7 @@ public class TestMulticastSocket {
         wrong_oldTtl(new MulticastSocket());
         setTtl(new MulticastSocket(), 200, (byte)-3);
         badTtl(new MulticastSocket(), 256);
+        notGroup(new MulticastSocket(), new InetSocketAddress(InetAddress.getLoopbackAddress(), 0));
         System.out.println("DONE");
     }
 
@@ -132,5 +133,15 @@ public class TestMulticastSocket {
         boolean t = false;
         try { s.setTimeToLive(n); } catch (IllegalArgumentException e) { t = true; }
         //@ check t;
+    }
+
+    public static void notGroup(MulticastSocket s, SocketAddress a) throws java.io.IOException {
+        boolean joined = false;
+        try { s.joinGroup(a, null); joined = true; } catch (IllegalArgumentException | java.net.SocketException e) { }
+        //@ check joined ==> !s.isClosed();
+        boolean left = false;
+        try { s.leaveGroup(a, null); left = true; } catch (IllegalArgumentException | java.net.SocketException e) { }
+        //@ check left ==> !s.isClosed();
+        //+RAC@ check !joined & !left;
     }
 }

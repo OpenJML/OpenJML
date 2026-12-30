@@ -19,6 +19,7 @@ public class TestInet4Address {
         equality(make((byte)10, (byte)0, (byte)0, (byte)1));
         wrong_equality_1(make((byte)10, (byte)0, (byte)0, (byte)1));
         wrong_equality_2(make((byte)10, (byte)0, (byte)0, (byte)1));
+        sameHash((Inet4Address)InetAddress.getByName("127.0.0.1"));
         System.out.println("DONE");
     }
 
@@ -155,5 +156,11 @@ public class TestInet4Address {
         boolean b = a.equals(a);
         boolean c = a.equals("x");
         //@ check c;
+    }
+
+    public static void sameHash(Inet4Address x) throws UnknownHostException {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
     }
 }

@@ -20,6 +20,7 @@ public class TestSimpleDateFormat {
         getSetPattern("yyyy", "MM");
         getSetCentury(new SimpleDateFormat("yy"), new java.util.Date(0), new java.util.Date(5));
         centuryCopied(new SimpleDateFormat("yy"));
+        overrides(new SimpleDateFormat("yyyy", java.util.Locale.ROOT), new java.util.Date(0), new StringBuffer());
         System.out.println("DONE");
     }
 
@@ -139,5 +140,14 @@ public class TestSimpleDateFormat {
         java.util.Date p = f.get2DigitYearStart();
         long i = p.getTime();
         //@ check i == 0;
+    }
+
+    public static void overrides(SimpleDateFormat f, java.util.Date d, StringBuffer b) throws ParseException {
+        StringBuffer r = f.format(d, b, new FieldPosition(0));
+        AttributedCharacterIterator i = f.formatToCharacterIterator(d);
+        int h = f.hashCode();
+        int k = f.hashCode();
+        //@ check r == b & i != null;
+        //+RAC@ check h == k; // ESC does not prove it
     }
 }

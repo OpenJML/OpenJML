@@ -32,6 +32,7 @@ public class TestMessageFormat {
         wrong_formatsAreCopies(new MessageFormat("{0} {1}"), new DecimalFormat("0"));
         setAllFormats(new MessageFormat("{0} {1}"), new DecimalFormat("0"), new DecimalFormat("00"));
         byIndex(new MessageFormat("{0} {1}"), new DecimalFormat("0"));
+        overrides(new MessageFormat("a {0}"), new StringBuffer());
         System.out.println("DONE");
     }
 
@@ -249,5 +250,14 @@ public class TestMessageFormat {
         f.setFormatsByArgumentIndex(a);
         int m = f.getFormats().length;
         //@ check m == n;
+    }
+
+    public static void overrides(MessageFormat f, StringBuffer b) throws ParseException {
+        Object[] a = { "x" };
+        StringBuffer r = f.format((Object)a, b, new FieldPosition(0));
+        AttributedCharacterIterator i = f.formatToCharacterIterator(a);
+        int h = f.hashCode();
+        int k = f.hashCode();
+        //@ check r == b & i != null & h == k;
     }
 }

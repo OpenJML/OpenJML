@@ -56,6 +56,7 @@ public class TestDecimalFormatSymbols {
         getSetInfinity(new DecimalFormatSymbols(), "a", "b");
         getSetNaN(new DecimalFormatSymbols(), "a", "b");
         getSetExponentSeparator(new DecimalFormatSymbols(), "a", "b");
+        sameHash(new DecimalFormatSymbols(java.util.Locale.ROOT));
         System.out.println("DONE");
     }
 
@@ -510,5 +511,11 @@ public class TestDecimalFormatSymbols {
         x.setExponentSeparator(q);
         String s = x.getExponentSeparator();
         //@ check q == a & r == b & s == a;
+    }
+
+    public static void sameHash(DecimalFormatSymbols x) {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
     }
 }

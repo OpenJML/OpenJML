@@ -18,6 +18,7 @@ public class TestAbstractSelectableChannel {
         wrong_isRegistered();
         key(SocketChannel.open(), Selector.open());
         wrong_key(SocketChannel.open(), Selector.open());
+        register((AbstractSelectableChannel)SocketChannel.open().configureBlocking(false), Selector.open());
         System.out.println("DONE");
     }
 
@@ -31,6 +32,7 @@ public class TestAbstractSelectableChannel {
         public void callAll() throws java.io.IOException {
             implConfigureBlocking(true);
             implCloseSelectableChannel();
+            implCloseChannel();
         }
     }
 
@@ -98,5 +100,12 @@ public class TestAbstractSelectableChannel {
     public static void wrong_key(AbstractSelectableChannel c, Selector s) throws Exception {
         /*@ nullable */ SelectionKey k = c.keyFor(s);
         //@ check c == null;
+    }
+
+    public static void register(AbstractSelectableChannel c, Selector s) throws Exception {
+        SelectionKey k = c.register(s, SelectionKey.OP_CONNECT, null);
+        //@ check k != null;
+        /*@ nullable */ SelectionKey j = c.keyFor(s);
+        //+RAC@ check j == k;
     }
 }

@@ -10,6 +10,7 @@ public class TestUnixDomainSocketAddress {
         wrong_path_3(java.nio.file.Path.of("a"));
         wrong_path_4(java.nio.file.Path.of("a"));
         wrong_path_5(java.nio.file.Path.of("a"));
+        sameHash(UnixDomainSocketAddress.of("a"));
         System.out.println("DONE");
     }
 
@@ -59,5 +60,11 @@ public class TestUnixDomainSocketAddress {
         UnixDomainSocketAddress d = UnixDomainSocketAddress.of("b");
         String s = d.toString();
         //@ check s == null;
+    }
+
+    public static void sameHash(UnixDomainSocketAddress x) {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
     }
 }

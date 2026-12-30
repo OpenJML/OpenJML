@@ -11,6 +11,7 @@ public class TestPipedOutputStream {
         wrong_connectLater(new PipedOutputStream(), new PipedInputStream());
         write(new PipedOutputStream(), new PipedInputStream());
         wrong_write(new PipedOutputStream(), new PipedInputStream());
+        transfer(new PipedInputStream());
         System.out.println("DONE");
     }
 
@@ -56,5 +57,13 @@ public class TestPipedOutputStream {
         a.connect(b);
         a.write(5);
         //-RAC@ check !a.isOpen;
+    }
+
+    public static void transfer(PipedInputStream i) throws IOException {
+        PipedOutputStream o = new PipedOutputStream(i);
+        byte[] b = { 7, 8, 9 };
+        o.write(b, 1, 2);
+        o.flush();
+        //@ check b[0] == 7 & b[1] == 8;
     }
 }

@@ -27,6 +27,7 @@ public class TestCollator {
         getSetDecomposition(Collator.getInstance(java.util.Locale.ROOT), Collator.NO_DECOMPOSITION, Collator.CANONICAL_DECOMPOSITION);
         compareSame(Collator.getInstance(java.util.Locale.ROOT), "a");
         wrong_compare(Collator.getInstance(java.util.Locale.ROOT), "a", "b");
+        sameHash(Collator.getInstance(java.util.Locale.ROOT));
         System.out.println("DONE");
     }
 
@@ -201,5 +202,11 @@ public class TestCollator {
     public static void wrong_compare(Collator c, String s, String t) {
         int i = c.compare(s, t);
         //@ check i == 0;
+    }
+
+    public static void sameHash(Collator x) {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
     }
 }

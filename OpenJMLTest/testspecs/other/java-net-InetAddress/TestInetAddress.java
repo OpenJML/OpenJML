@@ -38,6 +38,7 @@ public class TestInetAddress {
         scopesV4(new byte[]{ -32, 0, 0, 1 });
         loopback();
         wrong_multicast(new byte[]{ -32, 0, 0, 1 });
+        sameHash(InetAddress.getLoopbackAddress());
         System.out.println("DONE");
     }
 
@@ -301,5 +302,11 @@ public class TestInetAddress {
         InetAddress a = InetAddress.getByAddress(b);
         boolean g = a.isMCGlobal(), m = a.isMulticastAddress();
         //@ check m ==> g;
+    }
+
+    public static void sameHash(InetAddress x) throws java.io.IOException {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
     }
 }

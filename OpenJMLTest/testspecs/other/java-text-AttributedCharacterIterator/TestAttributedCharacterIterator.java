@@ -21,6 +21,7 @@ public class TestAttributedCharacterIterator {
         wrong_attributes_5();
         attribute("x");
         wrong_attribute("x");
+        sameHash(AttributedCharacterIterator.Attribute.LANGUAGE);
         System.out.println("DONE");
     }
 
@@ -161,5 +162,11 @@ public class TestAttributedCharacterIterator {
         String n = a.theName();
         //@ check n != s;
         try { a.resolve(); } catch (java.io.InvalidObjectException e) { }
+    }
+
+    public static void sameHash(AttributedCharacterIterator.Attribute x) {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
     }
 }

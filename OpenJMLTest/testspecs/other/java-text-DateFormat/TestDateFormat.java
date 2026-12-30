@@ -39,7 +39,21 @@ public class TestDateFormat {
         getSetLenient(DateFormat.getInstance(), true, false);
         getSetCalendar(DateFormat.getInstance(), java.util.Calendar.getInstance(), java.util.Calendar.getInstance());
         getSetNumberFormat(DateFormat.getInstance(), NumberFormat.getInstance(), NumberFormat.getInstance());
+        sameHash(DateFormat.getInstance());
+        resolve(new MyOther());
         System.out.println("DONE");
+    }
+
+    static class MyOther extends DateFormat.Field {
+        //@ public behavior
+        //@   signals_only IllegalArgumentException;
+        //@ pure
+        public MyOther() { super("a", 1); }
+
+        //@ public behavior
+        //@   assignable \nothing;
+        //@   signals_only java.io.InvalidObjectException;
+        public void resolve() throws java.io.InvalidObjectException { readResolve(); }
     }
 
     static class MyFormat extends DateFormat {
@@ -297,5 +311,17 @@ public class TestDateFormat {
         x.setNumberFormat(q);
         NumberFormat s = x.getNumberFormat();
         //@ check q == a & r == b & s == a;
+    }
+
+    public static void sameHash(DateFormat x) throws ParseException {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //+RAC@ check h == k;
+    }
+
+    public static void resolve(MyOther f) throws ParseException {
+        boolean thrown = false;
+        try { f.resolve(); } catch (java.io.InvalidObjectException e) { thrown = true; }
+        //+RAC@ check thrown;
     }
 }

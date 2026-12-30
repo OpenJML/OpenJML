@@ -12,67 +12,70 @@ Starting proof of TestAclEntry.missing() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestAclEntry.missing() with prover !!!! - no warnings
 Starting proof of TestAclEntry.wrong_build_1(java.nio.file.attribute.UserPrincipal) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_build_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_build_1
         //@ check e.type() != AclEntryType.ALLOW;
             ^
 Completed proof of TestAclEntry.wrong_build_1(java.nio.file.attribute.UserPrincipal) with prover !!!! - with warnings
 Starting proof of TestAclEntry.wrong_build_2(java.nio.file.attribute.UserPrincipal) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_build_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_build_2
         //@ check e.principal() != u;
             ^
 Completed proof of TestAclEntry.wrong_build_2(java.nio.file.attribute.UserPrincipal) with prover !!!! - with warnings
 Starting proof of TestAclEntry.wrong_build_3(java.nio.file.attribute.UserPrincipal) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_build_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_build_3
         //@ check p == null;
             ^
 Completed proof of TestAclEntry.wrong_build_3(java.nio.file.attribute.UserPrincipal) with prover !!!! - with warnings
 Starting proof of TestAclEntry.wrong_build_4(java.nio.file.attribute.UserPrincipal) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_build_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_build_4
         //@ check g == null;
             ^
 Completed proof of TestAclEntry.wrong_build_4(java.nio.file.attribute.UserPrincipal) with prover !!!! - with warnings
 Starting proof of TestAclEntry.wrong_build_5(java.nio.file.attribute.UserPrincipal) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_build_5
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_build_5
         //@ check s == null;
             ^
 Completed proof of TestAclEntry.wrong_build_5(java.nio.file.attribute.UserPrincipal) with prover !!!! - with warnings
 Starting proof of TestAclEntry.wrong_copy_1(java.nio.file.attribute.UserPrincipal) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_copy_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_copy_1
         //@ check d == e;
             ^
 Completed proof of TestAclEntry.wrong_copy_1(java.nio.file.attribute.UserPrincipal) with prover !!!! - with warnings
 Starting proof of TestAclEntry.wrong_copy_2(java.nio.file.attribute.UserPrincipal) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_copy_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_copy_2
         //@ check d.type() != AclEntryType.DENY;
             ^
 Completed proof of TestAclEntry.wrong_copy_2(java.nio.file.attribute.UserPrincipal) with prover !!!! - with warnings
 Starting proof of TestAclEntry.wrong_copy_3(java.nio.file.attribute.UserPrincipal) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_copy_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_copy_3
         //@ check d.principal() != u;
             ^
 Completed proof of TestAclEntry.wrong_copy_3(java.nio.file.attribute.UserPrincipal) with prover !!!! - with warnings
 Starting proof of TestAclEntry.wrong_equality_1(java.nio.file.attribute.UserPrincipal) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
         //@ check !b;
             ^
 Completed proof of TestAclEntry.wrong_equality_1(java.nio.file.attribute.UserPrincipal) with prover !!!! - with warnings
 Starting proof of TestAclEntry.wrong_equality_2(java.nio.file.attribute.UserPrincipal) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
         //@ check c;
             ^
 Completed proof of TestAclEntry.wrong_equality_2(java.nio.file.attribute.UserPrincipal) with prover !!!! - with warnings
 Starting proof of TestAclEntry.wrong_equality_3(java.nio.file.attribute.UserPrincipal) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
         //@ check f;
             ^
 Completed proof of TestAclEntry.wrong_equality_3(java.nio.file.attribute.UserPrincipal) with prover !!!! - with warnings
 Starting proof of TestAclEntry.wrong_missing() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_missing
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_missing
         //@ check !thrown;
             ^
 Completed proof of TestAclEntry.wrong_missing() with prover !!!! - with warnings
 Starting proof of TestAclEntry.builderTwice(java.nio.file.attribute.AclEntry) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestAclEntry.builderTwice(java.nio.file.attribute.AclEntry) with prover !!!! - no warnings
+Starting proof of TestAclEntry.sameHash(java.nio.file.attribute.AclEntry) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAclEntry.sameHash(java.nio.file.attribute.AclEntry) with prover !!!! - no warnings
 Completed proving methods in TestAclEntry
 12 verification failures

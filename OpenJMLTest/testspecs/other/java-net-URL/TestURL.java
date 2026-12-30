@@ -31,6 +31,8 @@ public class TestURL {
         wrong_content(file(), new Class<?>[]{ String.class });
         sameFile(file(), file());
         wrong_sameFile(file(), file());
+        sameHash(new URL("http://127.0.0.1/c"));
+        oldConstructors(new URL("http://a.b/c"));
         System.out.println("DONE");
     }
 
@@ -230,5 +232,18 @@ public class TestURL {
     public static void wrong_factory(URLStreamHandlerFactory f) throws Exception {
         URL.setURLStreamHandlerFactory(f);
         //@ check f == null;
+    }
+
+    public static void sameHash(URL x) throws Exception {
+        int h = x.hashCode();
+        int k = x.hashCode();
+        //@ check h == k;
+    }
+
+    public static void oldConstructors(URL c) throws Exception {
+        URL u = new URL("http", "a.b", 80, "/d", null);
+        URL v = new URL(c, "e");
+        URL w = new URL(c, "f", null);
+        //@ check u != c & v != c & w != c;
     }
 }

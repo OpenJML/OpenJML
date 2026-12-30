@@ -23,82 +23,82 @@ Starting proof of TestCharset.defaultCharset() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestCharset.defaultCharset() with prover !!!! - no warnings
 Starting proof of TestCharset.wrong_names_1(java.nio.charset.Charset) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_names_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_names_1
         //@ check s != c.name();
             ^
 Completed proof of TestCharset.wrong_names_1(java.nio.charset.Charset) with prover !!!! - with warnings
 Starting proof of TestCharset.wrong_names_2(java.nio.charset.Charset) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_names_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_names_2
         //@ check t != s;
             ^
 Completed proof of TestCharset.wrong_names_2(java.nio.charset.Charset) with prover !!!! - with warnings
 Starting proof of TestCharset.wrong_names_3(java.nio.charset.Charset) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_names_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_names_3
         //@ check !(d != null & e != null);
             ^
 Completed proof of TestCharset.wrong_names_3(java.nio.charset.Charset) with prover !!!! - with warnings
 Starting proof of TestCharset.wrong_names_4(java.nio.charset.Charset) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_names_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_names_4
         //@ check a == null;
             ^
 Completed proof of TestCharset.wrong_names_4(java.nio.charset.Charset) with prover !!!! - with warnings
 Starting proof of TestCharset.wrong_nullName_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_nullName_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:129: verify: The prover cannot establish an assertion (Assert) in method wrong_nullName_1
         //@ check !thrown;
             ^
 Completed proof of TestCharset.wrong_nullName_1() with prover !!!! - with warnings
 Starting proof of TestCharset.wrong_nullName_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:136: verify: The prover cannot establish an assertion (Assert) in method wrong_nullName_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_nullName_2
         //@ check !thrown;
             ^
 Completed proof of TestCharset.wrong_nullName_2() with prover !!!! - with warnings
 Starting proof of TestCharset.wrong_fallback(java.nio.charset.Charset) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_fallback
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:142: verify: The prover cannot establish an assertion (Assert) in method wrong_fallback
         //@ check d == null;
             ^
 Completed proof of TestCharset.wrong_fallback(java.nio.charset.Charset) with prover !!!! - with warnings
 Starting proof of TestCharset.wrong_equality_1(java.nio.charset.Charset) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
         //@ check !b;
             ^
 Completed proof of TestCharset.wrong_equality_1(java.nio.charset.Charset) with prover !!!! - with warnings
 Starting proof of TestCharset.wrong_equality_2(java.nio.charset.Charset) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
         //@ check d;
             ^
 Completed proof of TestCharset.wrong_equality_2(java.nio.charset.Charset) with prover !!!! - with warnings
 Starting proof of TestCharset.wrong_equality_3(java.nio.charset.Charset) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:160: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
         //@ check e;
             ^
 Completed proof of TestCharset.wrong_equality_3(java.nio.charset.Charset) with prover !!!! - with warnings
 Starting proof of TestCharset.wrong_equality_4(java.nio.charset.Charset) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:167: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_4
         //@ check n != 0;
             ^
 Completed proof of TestCharset.wrong_equality_4(java.nio.charset.Charset) with prover !!!! - with warnings
 Starting proof of TestCharset.wrong_coding_1(java.nio.charset.Charset) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:172: verify: The prover cannot establish an assertion (Assert) in method wrong_coding_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:173: verify: The prover cannot establish an assertion (Assert) in method wrong_coding_1
         //@ check b == null;
             ^
 Completed proof of TestCharset.wrong_coding_1(java.nio.charset.Charset) with prover !!!! - with warnings
 Starting proof of TestCharset.wrong_coding_2(java.nio.charset.Charset) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:178: verify: The prover cannot establish an assertion (Assert) in method wrong_coding_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:179: verify: The prover cannot establish an assertion (Assert) in method wrong_coding_2
         //@ check d == null;
             ^
 Completed proof of TestCharset.wrong_coding_2(java.nio.charset.Charset) with prover !!!! - with warnings
 Starting proof of TestCharset.wrong_coding_3(java.nio.charset.Charset) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:186: verify: The prover cannot establish an assertion (Assert) in method wrong_coding_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:187: verify: The prover cannot establish an assertion (Assert) in method wrong_coding_3
         //@ check p == null;
             ^
 Completed proof of TestCharset.wrong_coding_3(java.nio.charset.Charset) with prover !!!! - with warnings
 Starting proof of TestCharset.wrong_coding_4(java.nio.charset.Charset) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:195: verify: The prover cannot establish an assertion (Assert) in method wrong_coding_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:196: verify: The prover cannot establish an assertion (Assert) in method wrong_coding_4
         //@ check q == null;
             ^
 Completed proof of TestCharset.wrong_coding_4(java.nio.charset.Charset) with prover !!!! - with warnings
 Starting proof of TestCharset.wrong_defaultCharset() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:200: verify: The prover cannot establish an assertion (Assert) in method wrong_defaultCharset
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_defaultCharset
         //@ check c != Charset.defaultCharset();
             ^
 Completed proof of TestCharset.wrong_defaultCharset() with prover !!!! - with warnings
@@ -106,12 +106,12 @@ Starting proof of TestCharset.encodeBuffer(java.nio.charset.Charset,java.nio.Cha
 Feasibility check - at implicit return : OK
 Completed proof of TestCharset.encodeBuffer(java.nio.charset.Charset,java.nio.CharBuffer) with prover !!!! - no warnings
 Starting proof of TestCharset.wrong_encodeBuffer_1(java.nio.charset.Charset,java.nio.CharBuffer) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:212: verify: The prover cannot establish an assertion (Assert) in method wrong_encodeBuffer_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:213: verify: The prover cannot establish an assertion (Assert) in method wrong_encodeBuffer_1
         //@ check d == null;
             ^
 Completed proof of TestCharset.wrong_encodeBuffer_1(java.nio.charset.Charset,java.nio.CharBuffer) with prover !!!! - with warnings
 Starting proof of TestCharset.wrong_encodeBuffer_2(java.nio.charset.Charset,java.nio.CharBuffer) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:218: verify: The prover cannot establish an assertion (Assert) in method wrong_encodeBuffer_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:219: verify: The prover cannot establish an assertion (Assert) in method wrong_encodeBuffer_2
         //@ check m == null;
             ^
 Completed proof of TestCharset.wrong_encodeBuffer_2(java.nio.charset.Charset,java.nio.CharBuffer) with prover !!!! - with warnings
@@ -119,9 +119,12 @@ Starting proof of TestCharset.containsItself(java.nio.charset.Charset) with prov
 Feasibility check - at implicit return : OK
 Completed proof of TestCharset.containsItself(java.nio.charset.Charset) with prover !!!! - no warnings
 Starting proof of TestCharset.wrong_contains(java.nio.charset.Charset,java.nio.charset.Charset) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:228: verify: The prover cannot establish an assertion (Assert) in method wrong_contains
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-Charset/TestCharset.java:229: verify: The prover cannot establish an assertion (Assert) in method wrong_contains
         //@ check b;
             ^
 Completed proof of TestCharset.wrong_contains(java.nio.charset.Charset,java.nio.charset.Charset) with prover !!!! - with warnings
+Starting proof of TestCharset.sameHash(java.nio.charset.Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharset.sameHash(java.nio.charset.Charset) with prover !!!! - no warnings
 Completed proving methods in TestCharset
 19 verification failures

@@ -18,122 +18,122 @@ Starting proof of TestDecimalFormatSymbols.equality(java.text.DecimalFormatSymbo
 Feasibility check - at implicit return : OK
 Completed proof of TestDecimalFormatSymbols.equality(java.text.DecimalFormatSymbols) with prover !!!! - no warnings
 Starting proof of TestDecimalFormatSymbols.wrong_construct_1(java.util.Locale) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:134: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
         //@ check d.getLocale() != l;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_construct_1(java.util.Locale) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_construct_2(java.util.Locale) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:139: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
         //@ check e == f;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_construct_2(java.util.Locale) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_construct_3(java.util.Locale) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:145: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
         //@ check a == null;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_construct_3(java.util.Locale) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_chars_1(java.text.DecimalFormatSymbols,char) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:150: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_1
         //@ check d.getZeroDigit() != c;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_chars_1(java.text.DecimalFormatSymbols,char) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_chars_2(java.text.DecimalFormatSymbols,char) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:156: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:157: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_2
         //@ check d.getGroupingSeparator() != c;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_chars_2(java.text.DecimalFormatSymbols,char) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_chars_3(java.text.DecimalFormatSymbols,char) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:164: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_3
         //@ check d.getDecimalSeparator() != c;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_chars_3(java.text.DecimalFormatSymbols,char) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_chars_4(java.text.DecimalFormatSymbols,char) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:171: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:172: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_4
         //@ check d.getPerMill() != c;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_chars_4(java.text.DecimalFormatSymbols,char) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_chars_5(java.text.DecimalFormatSymbols,char) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:180: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_5
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:181: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_5
         //@ check d.getPercent() != c;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_chars_5(java.text.DecimalFormatSymbols,char) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_chars_6(java.text.DecimalFormatSymbols,char) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:190: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_6
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:191: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_6
         //@ check d.getDigit() != c;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_chars_6(java.text.DecimalFormatSymbols,char) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_chars_7(java.text.DecimalFormatSymbols,char) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_7
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:202: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_7
         //@ check d.getPatternSeparator() != c;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_chars_7(java.text.DecimalFormatSymbols,char) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_chars_8(java.text.DecimalFormatSymbols,char) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:213: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_8
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:214: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_8
         //@ check d.getMinusSign() != c;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_chars_8(java.text.DecimalFormatSymbols,char) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_chars_9(java.text.DecimalFormatSymbols,char) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:226: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_9
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:227: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_9
         //@ check d.getMonetaryDecimalSeparator() != c;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_chars_9(java.text.DecimalFormatSymbols,char) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_chars_10(java.text.DecimalFormatSymbols,char) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:240: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_10
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:241: verify: The prover cannot establish an assertion (Assert) in method wrong_chars_10
         //@ check d.getMonetaryGroupingSeparator() != c;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_chars_10(java.text.DecimalFormatSymbols,char) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_separate_1(java.text.DecimalFormatSymbols) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:246: verify: The prover cannot establish an assertion (Assert) in method wrong_separate_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:247: verify: The prover cannot establish an assertion (Assert) in method wrong_separate_1
         //@ check !(d.getPercent() == 'p');
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_separate_1(java.text.DecimalFormatSymbols) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_separate_2(java.text.DecimalFormatSymbols) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:252: verify: The prover cannot establish an assertion (Assert) in method wrong_separate_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:253: verify: The prover cannot establish an assertion (Assert) in method wrong_separate_2
         //@ check !(d.getDigit() == 'd');
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_separate_2(java.text.DecimalFormatSymbols) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_strings_1(java.text.DecimalFormatSymbols,String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:257: verify: The prover cannot establish an assertion (Assert) in method wrong_strings_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:258: verify: The prover cannot establish an assertion (Assert) in method wrong_strings_1
         //@ check d.getInfinity() != s;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_strings_1(java.text.DecimalFormatSymbols,String) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_strings_2(java.text.DecimalFormatSymbols,String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:263: verify: The prover cannot establish an assertion (Assert) in method wrong_strings_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:264: verify: The prover cannot establish an assertion (Assert) in method wrong_strings_2
         //@ check d.getNaN() != s;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_strings_2(java.text.DecimalFormatSymbols,String) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_strings_3(java.text.DecimalFormatSymbols,String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:270: verify: The prover cannot establish an assertion (Assert) in method wrong_strings_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:271: verify: The prover cannot establish an assertion (Assert) in method wrong_strings_3
         //@ check d.getExponentSeparator() != s;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_strings_3(java.text.DecimalFormatSymbols,String) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_currency_1(java.text.DecimalFormatSymbols,java.util.Currency) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:277: verify: The prover cannot establish an assertion (Assert) in method wrong_currency_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:278: verify: The prover cannot establish an assertion (Assert) in method wrong_currency_1
         //@ check s == null;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_currency_1(java.text.DecimalFormatSymbols,java.util.Currency) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_currency_2(java.text.DecimalFormatSymbols,java.util.Currency) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:286: verify: The prover cannot establish an assertion (Assert) in method wrong_currency_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:287: verify: The prover cannot establish an assertion (Assert) in method wrong_currency_2
         //@ check s == null;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_currency_2(java.text.DecimalFormatSymbols,java.util.Currency) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_currency_3(java.text.DecimalFormatSymbols,java.util.Currency) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:297: verify: The prover cannot establish an assertion (Assert) in method wrong_currency_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:298: verify: The prover cannot establish an assertion (Assert) in method wrong_currency_3
         //@ check !(d.getPercent() == 'p');
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_currency_3(java.text.DecimalFormatSymbols,java.util.Currency) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_equality_1(java.text.DecimalFormatSymbols) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:302: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:303: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
         //@ check !b;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_equality_1(java.text.DecimalFormatSymbols) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_equality_2(java.text.DecimalFormatSymbols) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:308: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:309: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
         //@ check c;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_equality_2(java.text.DecimalFormatSymbols) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_equality_3(java.text.DecimalFormatSymbols) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:315: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:316: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
         //@ check k == d;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_equality_3(java.text.DecimalFormatSymbols) with prover !!!! - with warnings
@@ -141,7 +141,7 @@ Starting proof of TestDecimalFormatSymbols.defaultLocale() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestDecimalFormatSymbols.defaultLocale() with prover !!!! - no warnings
 Starting proof of TestDecimalFormatSymbols.wrong_defaultLocale() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:329: verify: The prover cannot establish an assertion (Assert) in method wrong_defaultLocale
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:330: verify: The prover cannot establish an assertion (Assert) in method wrong_defaultLocale
         //@ check !(c == 'x');
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_defaultLocale() with prover !!!! - with warnings
@@ -155,12 +155,12 @@ Starting proof of TestDecimalFormatSymbols.getSetCode(java.text.DecimalFormatSym
 Feasibility check - at implicit return : OK
 Completed proof of TestDecimalFormatSymbols.getSetCode(java.text.DecimalFormatSymbols) with prover !!!! - no warnings
 Starting proof of TestDecimalFormatSymbols.wrong_codeKeepsSymbol(java.text.DecimalFormatSymbols) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:362: verify: The prover cannot establish an assertion (Assert) in method wrong_codeKeepsSymbol
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:363: verify: The prover cannot establish an assertion (Assert) in method wrong_codeKeepsSymbol
         //@ check a == b;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_codeKeepsSymbol(java.text.DecimalFormatSymbols) with prover !!!! - with warnings
 Starting proof of TestDecimalFormatSymbols.wrong_currencyKeepsCode(java.text.DecimalFormatSymbols,java.util.Currency) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:369: verify: The prover cannot establish an assertion (Assert) in method wrong_currencyKeepsCode
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormatSymbols/TestDecimalFormatSymbols.java:370: verify: The prover cannot establish an assertion (Assert) in method wrong_currencyKeepsCode
         //@ check a == b;
             ^
 Completed proof of TestDecimalFormatSymbols.wrong_currencyKeepsCode(java.text.DecimalFormatSymbols,java.util.Currency) with prover !!!! - with warnings
@@ -203,5 +203,8 @@ Completed proof of TestDecimalFormatSymbols.getSetNaN(java.text.DecimalFormatSym
 Starting proof of TestDecimalFormatSymbols.getSetExponentSeparator(java.text.DecimalFormatSymbols,String,String) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestDecimalFormatSymbols.getSetExponentSeparator(java.text.DecimalFormatSymbols,String,String) with prover !!!! - no warnings
+Starting proof of TestDecimalFormatSymbols.sameHash(java.text.DecimalFormatSymbols) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormatSymbols.sameHash(java.text.DecimalFormatSymbols) with prover !!!! - no warnings
 Completed proving methods in TestDecimalFormatSymbols
 27 verification failures

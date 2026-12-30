@@ -17,6 +17,7 @@ public class TestFileSystem {
         wrong_subclass();
         principals(FileSystems.getDefault());
         wrong_principals(FileSystems.getDefault());
+        close(FileSystems.getDefault());
         System.out.println("DONE");
     }
 
@@ -127,5 +128,12 @@ public class TestFileSystem {
     public static void wrong_principals(FileSystem f) throws java.io.IOException {
         java.nio.file.attribute.UserPrincipalLookupService s = f.getUserPrincipalLookupService();
         //@ check s == null;
+    }
+
+    public static void close(FileSystem f) throws java.io.IOException {
+        boolean closed = false;
+        try { f.close(); closed = true; } catch (UnsupportedOperationException e) { }
+        //@ check closed ==> !f.isOpen();
+        //+RAC@ check !closed;
     }
 }

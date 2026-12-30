@@ -12,6 +12,8 @@ public class TestMappedByteBuffer {
         wrong_loadForce_2(make());
         badForce(make());
         wrong_badForce(make());
+        positions(make());
+        copies(make());
         System.out.println("DONE");
     }
 
@@ -82,5 +84,34 @@ public class TestMappedByteBuffer {
         boolean thrown = false;
         try { m.force(10, 7); } catch (IndexOutOfBoundsException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void positions(MappedByteBuffer b) throws java.io.IOException {
+        if (b.capacity() < 4) return;
+        b.clear();
+        b.limit(3);
+        b.position(2);
+        int p = b.position(), l = b.limit();
+        b.mark();
+        b.position(3);
+        b.reset();
+        int q = b.position();
+        b.flip();
+        int r = b.position(), m = b.limit();
+        b.position(1);
+        b.rewind();
+        int z = b.position();
+        //@ check p == 2 & l == 3 & q == 2 & r == 0 & m == 2 & z == 0;
+    }
+
+    public static void copies(MappedByteBuffer b) throws java.io.IOException {
+        if (b.capacity() < 4 || b.isReadOnly()) return;
+        b.clear();
+        b.position(1);
+        MappedByteBuffer s = b.slice(), t = b.slice(1, 2), d = b.duplicate();
+        int n = s.capacity(), m = t.capacity(), p = d.position(), c = b.capacity();
+        b.compact();
+        int q = b.position();
+        //@ check n == c - 1 & m == 2 & p == 1 & q == c - 1;
     }
 }

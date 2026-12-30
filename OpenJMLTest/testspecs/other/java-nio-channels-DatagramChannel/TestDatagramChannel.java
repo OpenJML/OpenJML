@@ -30,6 +30,7 @@ public class TestDatagramChannel {
         wrong_badTransfer(self(), new ByteBuffer[]{ ByteBuffer.allocate(2) });
         badReadRange(new java.nio.ByteBuffer[]{ java.nio.ByteBuffer.allocate(1) }, 1, 1);
         receiveReadOnly(java.nio.ByteBuffer.allocate(1));
+        writeRead(self(), ByteBuffer.allocate(3), ByteBuffer.allocate(4));
         System.out.println("DONE");
     }
 
@@ -214,5 +215,16 @@ public class TestDatagramChannel {
         boolean t = false;
         try { java.net.SocketAddress a = c.receive(d); } catch (IllegalArgumentException e) { t = true; }
         //@ check t;
+    }
+
+    public static void writeRead(DatagramChannel c, ByteBuffer b, ByteBuffer d) throws java.io.IOException {
+        //-RAC@ assume b != d & b.hb != d.hb;
+        int p = b.position(), n = b.remaining();
+        int w = c.write(b);
+        //@ check 0 <= w <= n & b.position() == p + w;
+        //@ assume !d.isReadOnly();
+        int q = d.position(), m = d.remaining();
+        int r = c.read(d);
+        //@ check -1 <= r <= m & d.position() == q + (r == -1 ? 0 : r);
     }
 }

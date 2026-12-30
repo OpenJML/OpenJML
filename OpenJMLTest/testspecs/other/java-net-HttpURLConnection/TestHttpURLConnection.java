@@ -22,6 +22,12 @@ public class TestHttpURLConnection {
         System.out.println("DONE");
     }
 
+    // Not called: these need arguments that RAC cannot be given here
+    @org.jmlspecs.annotation.SkipEsc
+    public static void escOnly() throws java.io.IOException {
+        headerDate(null, 0);
+    }
+
     // Calls the protected constructor
     abstract static class MyConnection extends HttpURLConnection {
         public MyConnection(URL u) {
@@ -157,5 +163,10 @@ public class TestHttpURLConnection {
         x.setRequestMethod(q);
         String s = x.getRequestMethod();
         //@ check q == a & r == b & s == a;
+    }
+
+    public static void headerDate(HttpURLConnection c, long d) throws java.io.IOException {
+        long r = c.getHeaderFieldDate("Date", d);
+        //@ check Long.MIN_VALUE <= r;
     }
 }

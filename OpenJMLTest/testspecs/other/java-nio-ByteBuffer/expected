@@ -54,27 +54,27 @@ Starting proof of TestByteBuffer.longValues() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestByteBuffer.longValues() with prover !!!! - no warnings
 Starting proof of TestByteBuffer.wrong_sliceOffset() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:243: verify: The prover cannot establish an assertion (Assert) in method wrong_sliceOffset
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:244: verify: The prover cannot establish an assertion (Assert) in method wrong_sliceOffset
         //@ check k == 1;
             ^
 Completed proof of TestByteBuffer.wrong_sliceOffset() with prover !!!! - with warnings
 Starting proof of TestByteBuffer.wrong_sliceGetArray() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:252: verify: The prover cannot establish an assertion (Assert) in method wrong_sliceGetArray
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:253: verify: The prover cannot establish an assertion (Assert) in method wrong_sliceGetArray
         //@ check false;
             ^
 Completed proof of TestByteBuffer.wrong_sliceGetArray() with prover !!!! - with warnings
 Starting proof of TestByteBuffer.wrong_putShortMoves() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:258: verify: The prover cannot establish an assertion (Assert) in method wrong_putShortMoves
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:259: verify: The prover cannot establish an assertion (Assert) in method wrong_putShortMoves
         //@ check b.position() == 2;
             ^
 Completed proof of TestByteBuffer.wrong_putShortMoves() with prover !!!! - with warnings
 Starting proof of TestByteBuffer.wrong_getOwnArray() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:266: verify: The prover cannot establish an assertion (Assert) in method wrong_getOwnArray
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:267: verify: The prover cannot establish an assertion (Assert) in method wrong_getOwnArray
         //@ check a[1] == 2;
             ^
 Completed proof of TestByteBuffer.wrong_getOwnArray() with prover !!!! - with warnings
 Starting proof of TestByteBuffer.wrong_duplicateShares() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:274: verify: The prover cannot establish an assertion (Assert) in method wrong_duplicateShares
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:275: verify: The prover cannot establish an assertion (Assert) in method wrong_duplicateShares
         //@ check a[0] == 1;
             ^
 Completed proof of TestByteBuffer.wrong_duplicateShares() with prover !!!! - with warnings
@@ -82,7 +82,7 @@ Starting proof of TestByteBuffer.byteOrder() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestByteBuffer.byteOrder() with prover !!!! - no warnings
 Starting proof of TestByteBuffer.wrong_byteOrder() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:293: verify: The prover cannot establish an assertion (Assert) in method wrong_byteOrder
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:294: verify: The prover cannot establish an assertion (Assert) in method wrong_byteOrder
         //@ check s == 258;
             ^
 Completed proof of TestByteBuffer.wrong_byteOrder() with prover !!!! - with warnings
@@ -102,7 +102,7 @@ Starting proof of TestByteBuffer.alignedSlice() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestByteBuffer.alignedSlice() with prover !!!! - no warnings
 Starting proof of TestByteBuffer.wrong_alignedSlice() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:337: verify: The prover cannot establish an assertion (Assert) in method wrong_alignedSlice
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:338: verify: The prover cannot establish an assertion (Assert) in method wrong_alignedSlice
         //@ check s.isReadOnly(); // ERROR
             ^
 Completed proof of TestByteBuffer.wrong_alignedSlice() with prover !!!! - with warnings
@@ -203,5 +203,8 @@ Starting proof of TestByteBuffer.badUnit(int) with prover !!!!
 Feasibility check - at return statement : OK
 Feasibility check - at implicit return : OK
 Completed proof of TestByteBuffer.badUnit(int) with prover !!!! - no warnings
+Starting proof of TestByteBuffer.overrides(java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBuffer.overrides(java.nio.ByteBuffer) with prover !!!! - no warnings
 Completed proving methods in TestByteBuffer
 7 verification failures

@@ -65,6 +65,7 @@ public class TestByteBuffer {
         badDoubleIndex(1);
         badPutIndex(1);
         badUnit(3);
+        overrides(ByteBuffer.allocate(2));
         System.out.println("DONE");
     }
 
@@ -561,5 +562,14 @@ public class TestByteBuffer {
         boolean t = false;
         try { ByteBuffer c = b.alignedSlice(n); } catch (IllegalArgumentException e) { t = true; }
         //@ check t;
+    }
+
+    public static void overrides(ByteBuffer b) throws Exception {
+        String s = b.toString();
+        int c = b.compareTo(b);
+        boolean e = b.equals(b);
+        int h = b.hashCode();
+        int k = b.hashCode();
+        //@ check s != null & c == 0 & e & h == k;
     }
 }

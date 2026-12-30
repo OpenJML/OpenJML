@@ -37,6 +37,8 @@ public class TestSocketChannel {
         badTransfer(connected(), new ByteBuffer[]{ ByteBuffer.allocate(1) });
         wrong_badTransfer(connected(), new ByteBuffer[]{ ByteBuffer.allocate(1) });
         badReadRange(new java.nio.ByteBuffer[]{ java.nio.ByteBuffer.allocate(1) }, 1, 1);
+        writeRead(connected(), ByteBuffer.allocate(3));
+        noRead(connected(), ByteBuffer.allocate(0));
         System.out.println("DONE");
     }
 
@@ -282,5 +284,18 @@ public class TestSocketChannel {
         boolean t = false;
         try { long l = c.read(b, o, n); } catch (IndexOutOfBoundsException e) { t = true; }
         //@ check t;
+    }
+
+    public static void writeRead(SocketChannel c, ByteBuffer b) throws java.io.IOException {
+        int p = b.position(), n = b.remaining();
+        int w = c.write(b);
+        //@ check 0 <= w <= n & b.position() == p + w;
+    }
+
+    public static void noRead(SocketChannel c, ByteBuffer d) throws java.io.IOException {
+        //@ assume !d.isReadOnly();
+        int q = d.position(), m = d.remaining();
+        int r = c.read(d);
+        //@ check -1 <= r <= m & d.position() == q + (r == -1 ? 0 : r);
     }
 }

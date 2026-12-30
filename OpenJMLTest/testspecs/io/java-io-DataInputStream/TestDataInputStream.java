@@ -44,6 +44,7 @@ public class TestDataInputStream {
         wrong_text_2();
         utfEof();
         wrong_utfEof();
+        line(new byte[]{ 'a', '\n', 'b' });
         System.out.println("DONE");
     }
 
@@ -338,5 +339,15 @@ public class TestDataInputStream {
         boolean thrown = false;
         try { d.readUTF(); } catch (IOException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void line(byte[] b) throws IOException {
+        DataInputStream d = new DataInputStream(new ByteArrayInputStream(b));
+        /*@ nullable */ String s = d.readLine();
+        //+RAC@ check s.equals("a");
+        /*@ nullable */ String t = d.readLine();
+        //+RAC@ check t.equals("b");
+        /*@ nullable */ String u = d.readLine();
+        //+RAC@ check u == null;
     }
 }

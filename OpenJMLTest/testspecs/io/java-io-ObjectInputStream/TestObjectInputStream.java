@@ -20,7 +20,26 @@ public class TestObjectInputStream {
         wrong_callProtected(ObjectStreamClass.lookupAny(String.class));
         ownFields(5);
         wrong_ownFields(5);
+        primitives();
         System.out.println("DONE");
+    }
+
+    // Not in main, whose RAC version would be too large
+    @org.jmlspecs.annotation.SkipEsc
+    public static void primitives() throws IOException, ClassNotFoundException {
+        integers(zeros());
+        others(zeros());
+        arrays(zeros());
+    }
+
+    // A stream with 80 bytes of primitive data
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static ObjectInputStream zeros() throws IOException {
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
+        ObjectOutputStream o = new ObjectOutputStream(b);
+        o.write(new byte[80]);
+        o.close();
+        return new ObjectInputStream(new ByteArrayInputStream(b.toByteArray()));
     }
 
     // Reads its fields one by one
@@ -228,5 +247,35 @@ public class TestObjectInputStream {
 
     public static void oldReadLine(ObjectInputStream s) throws IOException, ClassNotFoundException {
         /*@ nullable */ String t = s.readLine();
+    }
+
+    public static void integers(ObjectInputStream i) throws IOException, ClassNotFoundException {
+        byte b = i.readByte();
+        char c = i.readChar();
+        short s = i.readShort();
+        int u = i.readUnsignedShort();
+        int n = i.readInt();
+        long l = i.readLong();
+        //@ check 0 <= u <= 65535;
+    }
+
+    public static void others(ObjectInputStream i) throws IOException, ClassNotFoundException {
+        boolean z = i.readBoolean();
+        float f = i.readFloat();
+        double d = i.readDouble();
+        String s = i.readUTF();
+        int k = i.skipBytes(3);
+        //@ check s != null & k <= 3;
+    }
+
+    public static void arrays(ObjectInputStream i) throws IOException, ClassNotFoundException {
+        byte[] b = new byte[4];
+        int a = i.available();
+        int c = i.read();
+        int n = i.read(b, 1, 2);
+        i.readFully(b);
+        i.readFully(b, 0, 3);
+        i.close();
+        //@ check a >= 0 & -1 <= c <= 255 & -1 <= n <= 2;
     }
 }
