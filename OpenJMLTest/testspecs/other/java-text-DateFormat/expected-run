@@ -1,0 +1,55 @@
+OUT:
+testspecs/other/java-text-DateFormat/TestDateFormat.java:124: verify: JML assertion is false
+        //@ check f.isLenient();
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:130: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:136: verify: JML assertion is false
+        //@ check !(b & !c & k != f);
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:142: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:191: verify: JML assertion is false
+        //@ check c == null;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:197: verify: JML assertion is false
+        //@ check n != i;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:202: verify: JML assertion is false
+        //@ check a == b;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:209: verify: JML assertion is false
+        //@ check a == b;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:218: verify: JML assertion is false
+        //@ check a == b;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:224: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:232: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:242: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:250: verify: JML assertion is false
+        //@ check k != 0;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:262: verify: JML assertion is false
+        //@ check a == b;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:268: verify: JML assertion is false
+        //@ check k == null;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:274: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-text-DateFormat/TestDateFormat.java:280: verify: JML assertion is false
+        //@ check n == 0;
+            ^
+DONE
+
+ERR:

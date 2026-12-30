@@ -1,0 +1,39 @@
+Proving methods in java.text.ChoiceFormat
+Skipping proof of java.text.ChoiceFormat.applyPattern(String) (Skipping java.text.ChoiceFormat.applyPattern because it does not match .*ChoiceFormat\.(ChoiceFormat|clone|format|getFormats|getLimits|setChoices)\(.*;.*ChoiceFormat\.nextDouble\(double\))
+Skipping proof of java.text.ChoiceFormat.toPattern() (Skipping java.text.ChoiceFormat.toPattern because it does not match .*ChoiceFormat\.(ChoiceFormat|clone|format|getFormats|getLimits|setChoices)\(.*;.*ChoiceFormat\.nextDouble\(double\))
+Starting proof of java.text.ChoiceFormat.ChoiceFormat(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.ChoiceFormat.ChoiceFormat(String) with prover !!!! - no warnings
+Starting proof of java.text.ChoiceFormat.ChoiceFormat(double[],String[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.ChoiceFormat.ChoiceFormat(double[],String[]) with prover !!!! - no warnings
+Starting proof of java.text.ChoiceFormat.setChoices(double[],String[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.ChoiceFormat.setChoices(double[],String[]) with prover !!!! - no warnings
+Starting proof of java.text.ChoiceFormat.getLimits() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.ChoiceFormat.getLimits() with prover !!!! - no warnings
+Starting proof of java.text.ChoiceFormat.getFormats() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.ChoiceFormat.getFormats() with prover !!!! - no warnings
+Starting proof of java.text.ChoiceFormat.format(long,StringBuffer,java.text.FieldPosition) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.ChoiceFormat.format(long,StringBuffer,java.text.FieldPosition) with prover !!!! - no warnings
+Starting proof of java.text.ChoiceFormat.format(double,StringBuffer,java.text.FieldPosition) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.ChoiceFormat.format(double,StringBuffer,java.text.FieldPosition) with prover !!!! - no warnings
+Skipping proof of java.text.ChoiceFormat.parse(String,java.text.ParsePosition) (Skipping java.text.ChoiceFormat.parse because it does not match .*ChoiceFormat\.(ChoiceFormat|clone|format|getFormats|getLimits|setChoices)\(.*;.*ChoiceFormat\.nextDouble\(double\))
+Starting proof of java.text.ChoiceFormat.nextDouble(double) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.ChoiceFormat.nextDouble(double) with prover !!!! - no warnings
+Skipping proof of java.text.ChoiceFormat.previousDouble(double) (Skipping java.text.ChoiceFormat.previousDouble because it does not match .*ChoiceFormat\.(ChoiceFormat|clone|format|getFormats|getLimits|setChoices)\(.*;.*ChoiceFormat\.nextDouble\(double\))
+Starting proof of java.text.ChoiceFormat.clone() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.ChoiceFormat.clone() with prover !!!! - no warnings
+Skipping proof of java.text.ChoiceFormat.hashCode() (Skipping java.text.ChoiceFormat.hashCode because it does not match .*ChoiceFormat\.(ChoiceFormat|clone|format|getFormats|getLimits|setChoices)\(.*;.*ChoiceFormat\.nextDouble\(double\))
+Skipping proof of java.text.ChoiceFormat.equals(@Nullable Object) (Skipping java.text.ChoiceFormat.equals because it does not match .*ChoiceFormat\.(ChoiceFormat|clone|format|getFormats|getLimits|setChoices)\(.*;.*ChoiceFormat\.nextDouble\(double\))
+Skipping proof of java.text.ChoiceFormat.readObject(java.io.ObjectInputStream) (Skipping java.text.ChoiceFormat.readObject because it matches the exclusion readObject)
+Skipping proof of java.text.ChoiceFormat.nextDouble(double,boolean) (Skipping java.text.ChoiceFormat.nextDouble because it does not match .*ChoiceFormat\.(ChoiceFormat|clone|format|getFormats|getLimits|setChoices)\(.*;.*ChoiceFormat\.nextDouble\(double\))
+Skipping proof of java.text.ChoiceFormat.doubleArraySize(double[]) (Skipping java.text.ChoiceFormat.doubleArraySize because it does not match .*ChoiceFormat\.(ChoiceFormat|clone|format|getFormats|getLimits|setChoices)\(.*;.*ChoiceFormat\.nextDouble\(double\))
+Skipping proof of java.text.ChoiceFormat.doubleArraySize(String[]) (Skipping java.text.ChoiceFormat.doubleArraySize because it does not match .*ChoiceFormat\.(ChoiceFormat|clone|format|getFormats|getLimits|setChoices)\(.*;.*ChoiceFormat\.nextDouble\(double\))
+Completed proving methods in java.text.ChoiceFormat

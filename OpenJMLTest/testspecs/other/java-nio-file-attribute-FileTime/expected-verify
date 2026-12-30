@@ -1,0 +1,20 @@
+Proving methods in java.nio.file.attribute.FileTime
+Skipping proof of java.nio.file.attribute.FileTime.FileTime(long,java.util.concurrent.TimeUnit,java.time.Instant) (Skipping java.nio.file.attribute.FileTime.FileTime because it does not match .*FileTime\.(toInstant)\(.*)
+Skipping proof of java.nio.file.attribute.FileTime.from(long,java.util.concurrent.TimeUnit) (Skipping java.nio.file.attribute.FileTime.from because it does not match .*FileTime\.(toInstant)\(.*)
+Skipping proof of java.nio.file.attribute.FileTime.fromMillis(long) (Skipping java.nio.file.attribute.FileTime.fromMillis because it does not match .*FileTime\.(toInstant)\(.*)
+Skipping proof of java.nio.file.attribute.FileTime.from(java.time.Instant) (Skipping java.nio.file.attribute.FileTime.from because it does not match .*FileTime\.(toInstant)\(.*)
+Skipping proof of java.nio.file.attribute.FileTime.to(java.util.concurrent.TimeUnit) (Skipping java.nio.file.attribute.FileTime.to because it does not match .*FileTime\.(toInstant)\(.*)
+Skipping proof of java.nio.file.attribute.FileTime.toMillis() (Skipping java.nio.file.attribute.FileTime.toMillis because it does not match .*FileTime\.(toInstant)\(.*)
+Skipping proof of java.nio.file.attribute.FileTime.scale(long,long,long) (Skipping java.nio.file.attribute.FileTime.scale because it does not match .*FileTime\.(toInstant)\(.*)
+Starting proof of java.nio.file.attribute.FileTime.toInstant() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.file.attribute.FileTime.toInstant() with prover !!!! - no warnings
+Skipping proof of java.nio.file.attribute.FileTime.equals(@Nullable Object) (Skipping java.nio.file.attribute.FileTime.equals because it does not match .*FileTime\.(toInstant)\(.*)
+Skipping proof of java.nio.file.attribute.FileTime.hashCode() (Skipping java.nio.file.attribute.FileTime.hashCode because it does not match .*FileTime\.(toInstant)\(.*)
+Skipping proof of java.nio.file.attribute.FileTime.toDays() (Skipping java.nio.file.attribute.FileTime.toDays because it does not match .*FileTime\.(toInstant)\(.*)
+Skipping proof of java.nio.file.attribute.FileTime.toExcessNanos(long) (Skipping java.nio.file.attribute.FileTime.toExcessNanos because it does not match .*FileTime\.(toInstant)\(.*)
+Skipping proof of java.nio.file.attribute.FileTime.compareTo(java.nio.file.attribute.FileTime) (Skipping java.nio.file.attribute.FileTime.compareTo because it does not match .*FileTime\.(toInstant)\(.*)
+Skipping proof of java.nio.file.attribute.FileTime.append(StringBuilder,int,int) (Skipping java.nio.file.attribute.FileTime.append because it does not match .*FileTime\.(toInstant)\(.*)
+Skipping proof of java.nio.file.attribute.FileTime.toString() (Skipping java.nio.file.attribute.FileTime.toString because it does not match .*FileTime\.(toInstant)\(.*)
+Skipping proof of java.nio.file.attribute.FileTime.<clinit>() (Skipping java.nio.file.attribute.FileTime.<clinit> because it does not match .*FileTime\.(toInstant)\(.*)
+Completed proving methods in java.nio.file.attribute.FileTime

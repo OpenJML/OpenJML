@@ -1,0 +1,65 @@
+Proving methods in TestSelectableChannel
+Proving methods in TestSelectableChannel.MySelectableChannel
+Starting proof of TestSelectableChannel.MySelectableChannel.MySelectableChannel() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSelectableChannel.MySelectableChannel.MySelectableChannel() with prover !!!! - no warnings
+Completed proving methods in TestSelectableChannel.MySelectableChannel
+Starting proof of TestSelectableChannel.blocking(java.nio.channels.SelectableChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSelectableChannel.blocking(java.nio.channels.SelectableChannel) with prover !!!! - no warnings
+Starting proof of TestSelectableChannel.wrong_blocking_1(java.nio.channels.SelectableChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_blocking_1
+        //@ check !(d == c & !b);
+            ^
+Completed proof of TestSelectableChannel.wrong_blocking_1(java.nio.channels.SelectableChannel) with prover !!!! - with warnings
+Starting proof of TestSelectableChannel.wrong_blocking_2(java.nio.channels.SelectableChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_blocking_2
+        //@ check !b;
+            ^
+Completed proof of TestSelectableChannel.wrong_blocking_2(java.nio.channels.SelectableChannel) with prover !!!! - with warnings
+Starting proof of TestSelectableChannel.query(java.nio.channels.SelectableChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSelectableChannel.query(java.nio.channels.SelectableChannel) with prover !!!! - no warnings
+Starting proof of TestSelectableChannel.register(java.nio.channels.SelectableChannel,java.nio.channels.Selector) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSelectableChannel.register(java.nio.channels.SelectableChannel,java.nio.channels.Selector) with prover !!!! - no warnings
+Starting proof of TestSelectableChannel.registerWith(java.nio.channels.SelectableChannel,java.nio.channels.Selector) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSelectableChannel.registerWith(java.nio.channels.SelectableChannel,java.nio.channels.Selector) with prover !!!! - no warnings
+Starting proof of TestSelectableChannel.wrong_query_1(java.nio.channels.SelectableChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+        //@ check k != c.blockingLock();
+            ^
+Completed proof of TestSelectableChannel.wrong_query_1(java.nio.channels.SelectableChannel) with prover !!!! - with warnings
+Starting proof of TestSelectableChannel.wrong_query_2(java.nio.channels.SelectableChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+        //@ check p != c.provider();
+            ^
+Completed proof of TestSelectableChannel.wrong_query_2(java.nio.channels.SelectableChannel) with prover !!!! - with warnings
+Starting proof of TestSelectableChannel.wrong_query_3(java.nio.channels.SelectableChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_query_3
+        //@ check !(n > 0);
+            ^
+Completed proof of TestSelectableChannel.wrong_query_3(java.nio.channels.SelectableChannel) with prover !!!! - with warnings
+Starting proof of TestSelectableChannel.wrong_register_1(java.nio.channels.SelectableChannel,java.nio.channels.Selector) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_register_1
+        //@ check a != null;
+            ^
+Completed proof of TestSelectableChannel.wrong_register_1(java.nio.channels.SelectableChannel,java.nio.channels.Selector) with prover !!!! - with warnings
+Starting proof of TestSelectableChannel.wrong_register_2(java.nio.channels.SelectableChannel,java.nio.channels.Selector) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_register_2
+        //@ check k.channel() != c;
+            ^
+Completed proof of TestSelectableChannel.wrong_register_2(java.nio.channels.SelectableChannel,java.nio.channels.Selector) with prover !!!! - with warnings
+Starting proof of TestSelectableChannel.wrong_registerWith_1(java.nio.channels.SelectableChannel,java.nio.channels.Selector) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_registerWith_1
+        //@ check a != "a";
+            ^
+Completed proof of TestSelectableChannel.wrong_registerWith_1(java.nio.channels.SelectableChannel,java.nio.channels.Selector) with prover !!!! - with warnings
+Starting proof of TestSelectableChannel.wrong_registerWith_2(java.nio.channels.SelectableChannel,java.nio.channels.Selector) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:121: verify: The prover cannot establish an assertion (Assert) in method wrong_registerWith_2
+        //@ check k.selector() != s;
+            ^
+Completed proof of TestSelectableChannel.wrong_registerWith_2(java.nio.channels.SelectableChannel,java.nio.channels.Selector) with prover !!!! - with warnings
+Completed proving methods in TestSelectableChannel
+9 verification failures

@@ -1,0 +1,13 @@
+OUT:
+testspecs/other/java-nio-channels-GatheringByteChannel/TestGatheringByteChannel.java:36: verify: JML assertion is false
+        //@ check !(n >= 0);
+            ^
+testspecs/other/java-nio-channels-GatheringByteChannel/TestGatheringByteChannel.java:42: verify: JML assertion is false
+        //@ check !(n >= 0);
+            ^
+testspecs/other/java-nio-channels-GatheringByteChannel/TestGatheringByteChannel.java:48: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

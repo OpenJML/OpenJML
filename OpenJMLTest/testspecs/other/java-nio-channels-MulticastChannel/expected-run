@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-channels-MulticastChannel/TestMulticastChannel.java:75: verify: JML assertion is false
+        //@ check b;
+            ^
+DONE
+
+ERR:

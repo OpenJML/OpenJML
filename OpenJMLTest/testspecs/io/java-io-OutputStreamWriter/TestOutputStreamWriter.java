@@ -501,6 +501,19 @@ public class TestOutputStreamWriter {
         wrong_closed_close();
         closed_getEncoding();
         wrong_closed_getEncoding();
+        openCharsets(new ByteArrayOutputStream(), java.nio.charset.StandardCharsets.UTF_8);
+        openName(new ByteArrayOutputStream(), "UTF-8");
         System.out.println("END");
+    }
+
+    public static void openCharsets(OutputStream o, java.nio.charset.Charset c) throws IOException {
+        OutputStreamWriter w = new OutputStreamWriter(o, c), x = new OutputStreamWriter(o, c.newEncoder());
+        //-RAC@ check w.isOpen & w.underlyingStream == o;
+        //-RAC@ check x.isOpen & x.underlyingStream == o;
+    }
+
+    public static void openName(OutputStream o, String n) throws IOException {
+        OutputStreamWriter w = new OutputStreamWriter(o, n);
+        //-RAC@ check w.isOpen & w.underlyingStream == o;
     }
 }

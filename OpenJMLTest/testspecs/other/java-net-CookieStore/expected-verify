@@ -1,0 +1,14 @@
+Proving methods in java.net.CookieStore
+Starting proof of java.net.CookieStore.add(java.net.@Nullable URI,java.net.HttpCookie) with prover !!!!
+Completed proof of java.net.CookieStore.add(java.net.@Nullable URI,java.net.HttpCookie) with prover !!!! - no warnings
+Starting proof of java.net.CookieStore.get(java.net.URI) with prover !!!!
+Completed proof of java.net.CookieStore.get(java.net.URI) with prover !!!! - no warnings
+Starting proof of java.net.CookieStore.getCookies() with prover !!!!
+Completed proof of java.net.CookieStore.getCookies() with prover !!!! - no warnings
+Starting proof of java.net.CookieStore.getURIs() with prover !!!!
+Completed proof of java.net.CookieStore.getURIs() with prover !!!! - no warnings
+Starting proof of java.net.CookieStore.remove(java.net.@Nullable URI,java.net.HttpCookie) with prover !!!!
+Completed proof of java.net.CookieStore.remove(java.net.@Nullable URI,java.net.HttpCookie) with prover !!!! - no warnings
+Starting proof of java.net.CookieStore.removeAll() with prover !!!!
+Completed proof of java.net.CookieStore.removeAll() with prover !!!! - no warnings
+Completed proving methods in java.net.CookieStore

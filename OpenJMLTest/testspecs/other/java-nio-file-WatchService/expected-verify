@@ -1,0 +1,10 @@
+Proving methods in java.nio.file.WatchService
+Starting proof of java.nio.file.WatchService.close() with prover !!!!
+Completed proof of java.nio.file.WatchService.close() with prover !!!! - no warnings
+Starting proof of java.nio.file.WatchService.poll() with prover !!!!
+Completed proof of java.nio.file.WatchService.poll() with prover !!!! - no warnings
+Starting proof of java.nio.file.WatchService.poll(long,java.util.concurrent.TimeUnit) with prover !!!!
+Completed proof of java.nio.file.WatchService.poll(long,java.util.concurrent.TimeUnit) with prover !!!! - no warnings
+Starting proof of java.nio.file.WatchService.take() with prover !!!!
+Completed proof of java.nio.file.WatchService.take() with prover !!!! - no warnings
+Completed proving methods in java.nio.file.WatchService

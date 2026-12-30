@@ -189,6 +189,30 @@ public class TestOutputStream {
         wrong_closed_flush_works();
         closed_close();
         wrong_closed_close();
+        constructed();
+        badRange(new ByteArrayOutputStream(), new byte[2], 1, 2);
         System.out.println("END");
+    }
+
+    static class Sink extends OutputStream {
+        //-RAC@ public normal_behavior
+        //-RAC@   ensures isOpen & outputBytes.length == 0;
+        //@ pure
+        public Sink() { super(); }
+        @org.jmlspecs.annotation.SkipEsc
+        public void write(int b) { }
+    }
+
+    public static void constructed() throws IOException {
+        Sink s = new Sink();
+        //-RAC@ check s.isOpen & s.outputBytes.length == 0;
+    }
+
+    public static void badRange(OutputStream s, byte[] b, int o, int n) throws IOException {
+        if (o >= 0 && n >= 0 && n <= b.length - o) return;
+        //-RAC@ assume s.isOpen;
+        boolean t = false;
+        try { s.write(b, o, n); } catch (IndexOutOfBoundsException e) { t = true; }
+        //@ check t;
     }
 }

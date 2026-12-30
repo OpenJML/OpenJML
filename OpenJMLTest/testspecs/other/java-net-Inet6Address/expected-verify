@@ -1,0 +1,73 @@
+Proving methods in java.net.Inet6Address
+Proving methods in java.net.Inet6Address.Inet6AddressHolder
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.Inet6AddressHolder() (Skipping java.net.Inet6Address.Inet6AddressHolder.Inet6AddressHolder because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.Inet6AddressHolder(byte[],int,boolean,java.net.NetworkInterface,boolean) (Skipping java.net.Inet6Address.Inet6AddressHolder.Inet6AddressHolder because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.setAddr(byte[]) (Skipping java.net.Inet6Address.Inet6AddressHolder.setAddr because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.init(byte[],int) (Skipping java.net.Inet6Address.Inet6AddressHolder.init because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.init(byte[],java.net.NetworkInterface) (Skipping java.net.Inet6Address.Inet6AddressHolder.init because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.getHostAddress() (Skipping java.net.Inet6Address.Inet6AddressHolder.getHostAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.equals(Object) (Skipping java.net.Inet6Address.Inet6AddressHolder.equals because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.hashCode() (Skipping java.net.Inet6Address.Inet6AddressHolder.hashCode because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.isIPv4CompatibleAddress() (Skipping java.net.Inet6Address.Inet6AddressHolder.isIPv4CompatibleAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.isMulticastAddress() (Skipping java.net.Inet6Address.Inet6AddressHolder.isMulticastAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.isAnyLocalAddress() (Skipping java.net.Inet6Address.Inet6AddressHolder.isAnyLocalAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.isLoopbackAddress() (Skipping java.net.Inet6Address.Inet6AddressHolder.isLoopbackAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.isLinkLocalAddress() (Skipping java.net.Inet6Address.Inet6AddressHolder.isLinkLocalAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.isSiteLocalAddress() (Skipping java.net.Inet6Address.Inet6AddressHolder.isSiteLocalAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.isMCGlobal() (Skipping java.net.Inet6Address.Inet6AddressHolder.isMCGlobal because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.isMCNodeLocal() (Skipping java.net.Inet6Address.Inet6AddressHolder.isMCNodeLocal because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.isMCLinkLocal() (Skipping java.net.Inet6Address.Inet6AddressHolder.isMCLinkLocal because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.isMCSiteLocal() (Skipping java.net.Inet6Address.Inet6AddressHolder.isMCSiteLocal because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6AddressHolder.isMCOrgLocal() (Skipping java.net.Inet6Address.Inet6AddressHolder.isMCOrgLocal because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Completed proving methods in java.net.Inet6Address.Inet6AddressHolder
+Skipping proof of java.net.Inet6Address.Inet6Address() (Skipping java.net.Inet6Address.Inet6Address because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6Address(String,byte[],int) (Skipping java.net.Inet6Address.Inet6Address because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6Address(String,byte[]) (Skipping java.net.Inet6Address.Inet6Address because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6Address(String,byte[],java.net.NetworkInterface) (Skipping java.net.Inet6Address.Inet6Address because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.Inet6Address(String,byte[],String) (Skipping java.net.Inet6Address.Inet6Address because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.getByAddress(@Nullable String,byte @Nullable [],java.net.@Nullable NetworkInterface) (Skipping java.net.Inet6Address.getByAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.getByAddress(@Nullable String,byte @Nullable [],int) (Skipping java.net.Inet6Address.getByAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.initstr(String,byte[],String) (Skipping java.net.Inet6Address.initstr because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Starting proof of java.net.Inet6Address.initif(String,byte[],java.net.NetworkInterface) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.Inet6Address.initif(String,byte[],java.net.NetworkInterface) with prover !!!! - no warnings
+Starting proof of java.net.Inet6Address.isDifferentLocalAddressType(byte[],byte[]) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.net.Inet6Address.isDifferentLocalAddressType(byte[],byte[]) with prover !!!! - no warnings
+Skipping proof of java.net.Inet6Address.deriveNumericScope(byte[],java.net.NetworkInterface) (Skipping java.net.Inet6Address.deriveNumericScope because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.deriveNumericScope(String) (Skipping java.net.Inet6Address.deriveNumericScope because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.readObject(java.io.ObjectInputStream) (Skipping java.net.Inet6Address.readObject because it matches the exclusion readObject)
+Skipping proof of java.net.Inet6Address.writeObject(java.io.ObjectOutputStream) (Skipping java.net.Inet6Address.writeObject because it matches the exclusion writeObject)
+Skipping proof of java.net.Inet6Address.isMulticastAddress() (Skipping java.net.Inet6Address.isMulticastAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.isAnyLocalAddress() (Skipping java.net.Inet6Address.isAnyLocalAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.isLoopbackAddress() (Skipping java.net.Inet6Address.isLoopbackAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.isLinkLocalAddress() (Skipping java.net.Inet6Address.isLinkLocalAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.isLinkLocalAddress(byte[]) (Skipping java.net.Inet6Address.isLinkLocalAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.isSiteLocalAddress() (Skipping java.net.Inet6Address.isSiteLocalAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.isSiteLocalAddress(byte[]) (Skipping java.net.Inet6Address.isSiteLocalAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.isMCGlobal() (Skipping java.net.Inet6Address.isMCGlobal because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.isMCNodeLocal() (Skipping java.net.Inet6Address.isMCNodeLocal because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.isMCLinkLocal() (Skipping java.net.Inet6Address.isMCLinkLocal because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.isMCSiteLocal() (Skipping java.net.Inet6Address.isMCSiteLocal because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.isMCOrgLocal() (Skipping java.net.Inet6Address.isMCOrgLocal because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.getAddress() (Skipping java.net.Inet6Address.getAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Starting proof of java.net.Inet6Address.addressBytes() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Inet6Address.addressBytes() with prover !!!! - no warnings
+Starting proof of java.net.Inet6Address.getScopeId() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Inet6Address.getScopeId() with prover !!!! - no warnings
+Starting proof of java.net.Inet6Address.getScopedInterface() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Inet6Address.getScopedInterface() with prover !!!! - no warnings
+Skipping proof of java.net.Inet6Address.getHostAddress() (Skipping java.net.Inet6Address.getHostAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.hashCode() (Skipping java.net.Inet6Address.hashCode because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.equals(@Nullable Object) (Skipping java.net.Inet6Address.equals because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.isIPv4CompatibleAddress() (Skipping java.net.Inet6Address.isIPv4CompatibleAddress because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Skipping proof of java.net.Inet6Address.numericToTextFormat(byte[]) (Skipping java.net.Inet6Address.numericToTextFormat because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Starting proof of java.net.Inet6Address.init() with prover !!!!
+Completed proof of java.net.Inet6Address.init() with prover !!!! - no warnings
+Skipping proof of java.net.Inet6Address.<clinit>() (Skipping java.net.Inet6Address.<clinit> because it does not match .*Inet6Address\.(addressBytes|getScopedInterface|getScopeId|init|initif|isDifferentLocalAddressType)\(.*)
+Completed proving methods in java.net.Inet6Address

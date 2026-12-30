@@ -1,0 +1,70 @@
+OUT:
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:121: verify: JML assertion is false
+        //@ check !r.isUnderflow();
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:126: verify: JML assertion is false
+        //@ check r.isOverflow();
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:131: verify: JML assertion is false
+        //@ check r.isError();
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:136: verify: JML assertion is false
+        //@ check !r.isOverflow();
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:141: verify: JML assertion is false
+        //@ check r.isUnderflow();
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:146: verify: JML assertion is false
+        //@ check r.isError();
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:152: verify: JML assertion is false
+        //@ check !r.isMalformed();
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:158: verify: JML assertion is false
+        //@ check r.isUnmappable();
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:164: verify: JML assertion is false
+        //@ check !r.isError();
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:170: verify: JML assertion is false
+        //@ check r.length() != n;
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:177: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:183: verify: JML assertion is false
+        //@ check !r.isUnmappable();
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:189: verify: JML assertion is false
+        //@ check r.isMalformed();
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:195: verify: JML assertion is false
+        //@ check !r.isError();
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:201: verify: JML assertion is false
+        //@ check r.length() != n;
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:207: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:213: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:219: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:225: verify: JML assertion is false
+        //@ check n != 3;
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:231: verify: JML assertion is false
+        //@ check n != 4;
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:237: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-charset-CoderResult/TestCoderResult.java:243: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

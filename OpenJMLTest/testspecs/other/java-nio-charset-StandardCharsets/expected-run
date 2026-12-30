@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-charset-StandardCharsets/TestStandardCharsets.java:19: verify: JML assertion is false
+        //@ check StandardCharsets.UTF_8 == StandardCharsets.US_ASCII;
+            ^
+DONE
+
+ERR:

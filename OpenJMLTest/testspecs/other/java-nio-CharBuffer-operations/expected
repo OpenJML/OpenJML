@@ -1,0 +1,128 @@
+Proving methods in TestCharBufferOperations
+Starting proof of TestCharBufferOperations.markReset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferOperations.markReset() with prover !!!! - no warnings
+Starting proof of TestCharBufferOperations.limitClear() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferOperations.limitClear() with prover !!!! - no warnings
+Starting proof of TestCharBufferOperations.limitAny(java.nio.CharBuffer,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferOperations.limitAny(java.nio.CharBuffer,int) with prover !!!! - no warnings
+Starting proof of TestCharBufferOperations.wholeArrays() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferOperations.wholeArrays() with prover !!!! - no warnings
+Starting proof of TestCharBufferOperations.putGetAny(java.nio.CharBuffer,char,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferOperations.putGetAny(java.nio.CharBuffer,char,int) with prover !!!! - no warnings
+Starting proof of TestCharBufferOperations.arrayOffset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferOperations.arrayOffset() with prover !!!! - no warnings
+Starting proof of TestCharBufferOperations.badPut() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferOperations.badPut() with prover !!!! - no warnings
+Starting proof of TestCharBufferOperations.badPutAt() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferOperations.badPutAt() with prover !!!! - no warnings
+Starting proof of TestCharBufferOperations.badGetAt() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferOperations.badGetAt() with prover !!!! - no warnings
+Starting proof of TestCharBufferOperations.noAccessibleArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferOperations.noAccessibleArray() with prover !!!! - no warnings
+Starting proof of TestCharBufferOperations.resetUnmarked() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharBufferOperations.resetUnmarked() with prover !!!! - no warnings
+Starting proof of TestCharBufferOperations.wrong_markReset_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:139: verify: The prover cannot establish an assertion (Assert) in method wrong_markReset_1
+        //@ check r != b;
+            ^
+Completed proof of TestCharBufferOperations.wrong_markReset_1() with prover !!!! - with warnings
+Starting proof of TestCharBufferOperations.wrong_markReset_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_markReset_2
+        //@ check !(r == b & b.position() == 2 & b.limit() == 6);
+            ^
+Completed proof of TestCharBufferOperations.wrong_markReset_2() with prover !!!! - with warnings
+Starting proof of TestCharBufferOperations.wrong_limitClear_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:155: verify: The prover cannot establish an assertion (Assert) in method wrong_limitClear_1
+        //@ check !(r == b & b.position() == 2 & b.limit() == 2);
+            ^
+Completed proof of TestCharBufferOperations.wrong_limitClear_1() with prover !!!! - with warnings
+Starting proof of TestCharBufferOperations.wrong_limitClear_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_limitClear_2
+        //@ check !(r == b & b.position() == 0 & b.limit() == 2);
+            ^
+Completed proof of TestCharBufferOperations.wrong_limitClear_2() with prover !!!! - with warnings
+Starting proof of TestCharBufferOperations.wrong_limitClear_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:173: verify: The prover cannot establish an assertion (Assert) in method wrong_limitClear_3
+        //@ check !(r == b & b.position() == 0 & b.limit() == 6);
+            ^
+Completed proof of TestCharBufferOperations.wrong_limitClear_3() with prover !!!! - with warnings
+Starting proof of TestCharBufferOperations.wrong_limitAny_1(java.nio.CharBuffer,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:180: verify: The prover cannot establish an assertion (Assert) in method wrong_limitAny_1
+        //@ check b.limit() != n;
+            ^
+Completed proof of TestCharBufferOperations.wrong_limitAny_1(java.nio.CharBuffer,int) with prover !!!! - with warnings
+Starting proof of TestCharBufferOperations.wrong_limitAny_2(java.nio.CharBuffer,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:187: verify: The prover cannot establish an assertion (Assert) in method wrong_limitAny_2
+        //@ check !(b.position() == (p > n ? n : p));
+            ^
+Completed proof of TestCharBufferOperations.wrong_limitAny_2(java.nio.CharBuffer,int) with prover !!!! - with warnings
+Starting proof of TestCharBufferOperations.wrong_wholeArrays_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:195: verify: The prover cannot establish an assertion (Assert) in method wrong_wholeArrays_1
+        //@ check !(r == b & a[0] == 'a' & a[1] == 'h' & a[2] == 'i' & a[3] == 'd' & b.position() == 3);
+            ^
+Completed proof of TestCharBufferOperations.wrong_wholeArrays_1() with prover !!!! - with warnings
+Starting proof of TestCharBufferOperations.wrong_wholeArrays_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:204: verify: The prover cannot establish an assertion (Assert) in method wrong_wholeArrays_2
+        //@ check !(r == b & b.position() == 3 & a[2] == 'i' & a[3] == 'f' & a[4] == 'e');
+            ^
+Completed proof of TestCharBufferOperations.wrong_wholeArrays_2() with prover !!!! - with warnings
+Starting proof of TestCharBufferOperations.wrong_wholeArrays_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:215: verify: The prover cannot establish an assertion (Assert) in method wrong_wholeArrays_3
+        //@ check !(r == b & b.position() == 3 & d[0] == 'i' & d[1] == 'f');
+            ^
+Completed proof of TestCharBufferOperations.wrong_wholeArrays_3() with prover !!!! - with warnings
+Starting proof of TestCharBufferOperations.wrong_putGetAny(java.nio.CharBuffer,char,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:223: verify: The prover cannot establish an assertion (Assert) in method wrong_putGetAny
+        //@ check d[0] != x;
+            ^
+Completed proof of TestCharBufferOperations.wrong_putGetAny(java.nio.CharBuffer,char,int) with prover !!!! - with warnings
+Starting proof of TestCharBufferOperations.wrong_arrayOffset_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:231: verify: The prover cannot establish an assertion (Assert) in method wrong_arrayOffset_1
+        //@ check n != 0;
+            ^
+Completed proof of TestCharBufferOperations.wrong_arrayOffset_1() with prover !!!! - with warnings
+Starting proof of TestCharBufferOperations.wrong_arrayOffset_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:239: verify: The prover cannot establish an assertion (Assert) in method wrong_arrayOffset_2
+        //@ check k != 2;
+            ^
+Completed proof of TestCharBufferOperations.wrong_arrayOffset_2() with prover !!!! - with warnings
+Starting proof of TestCharBufferOperations.wrong_badPut() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:246: verify: The prover cannot establish an assertion (Assert) in method wrong_badPut
+        //@ check !thrown;
+            ^
+Completed proof of TestCharBufferOperations.wrong_badPut() with prover !!!! - with warnings
+Starting proof of TestCharBufferOperations.wrong_badPutAt() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:253: verify: The prover cannot establish an assertion (Assert) in method wrong_badPutAt
+        //@ check !thrown;
+            ^
+Completed proof of TestCharBufferOperations.wrong_badPutAt() with prover !!!! - with warnings
+Starting proof of TestCharBufferOperations.wrong_badGetAt() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:260: verify: The prover cannot establish an assertion (Assert) in method wrong_badGetAt
+        //@ check !thrown;
+            ^
+Completed proof of TestCharBufferOperations.wrong_badGetAt() with prover !!!! - with warnings
+Starting proof of TestCharBufferOperations.wrong_noAccessibleArray() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:267: verify: The prover cannot establish an assertion (Assert) in method wrong_noAccessibleArray
+        //@ check !thrown;
+            ^
+Completed proof of TestCharBufferOperations.wrong_noAccessibleArray() with prover !!!! - with warnings
+Starting proof of TestCharBufferOperations.wrong_resetUnmarked() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:274: verify: The prover cannot establish an assertion (Assert) in method wrong_resetUnmarked
+        //@ check !thrown;
+            ^
+Completed proof of TestCharBufferOperations.wrong_resetUnmarked() with prover !!!! - with warnings
+Completed proving methods in TestCharBufferOperations
+18 verification failures

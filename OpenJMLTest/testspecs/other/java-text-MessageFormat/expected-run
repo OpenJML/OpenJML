@@ -1,0 +1,46 @@
+OUT:
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:109: verify: JML assertion is false
+        //@ check m.getLocale() != l;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:115: verify: JML assertion is false
+        //@ check m.getLocale() != null;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:120: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:128: verify: JML assertion is false
+        //@ check c != b;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:134: verify: JML assertion is false
+        //@ check f == null;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:139: verify: JML assertion is false
+        //@ check a == null;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:145: verify: JML assertion is false
+        //@ check b.length != 0;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:150: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:156: verify: JML assertion is false
+        //@ check c;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:163: verify: JML assertion is false
+        //@ check k == m;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:188: verify: JML assertion is false
+        //@ check n != s;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:193: verify: JML assertion is false
+        //@ check a == b;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:201: verify: JML assertion is false
+        //@ check k != 0;
+            ^
+testspecs/other/java-text-MessageFormat/TestMessageFormat.java:234: verify: JML assertion is false
+        //@ check a[0] == null;
+            ^
+DONE
+
+ERR:

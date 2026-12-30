@@ -1,39 +1,42 @@
 OUT:
-testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:53: verify: JML assertion is false
+testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:55: verify: JML assertion is false
         //@ check e0.classname != null;
             ^
-testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:58: verify: JML assertion is false
+testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:60: verify: JML assertion is false
         //@ check e0.getCause() != null;
             ^
-testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:66: verify: JML assertion is false
+testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:68: verify: JML assertion is false
         //@ check !(!thrown & e0.getCause() == c2);
             ^
-testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:75: verify: JML assertion is false
+testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:77: verify: JML assertion is false
         //@ check e1.classname != "C";
             ^
-testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:84: verify: JML assertion is false
+testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:86: verify: JML assertion is false
         //@ check e1.getCause() != null;
             ^
-testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:93: verify: JML assertion is false
+testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:95: verify: JML assertion is false
         //@ check e2.classname != null;
             ^
-testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:103: verify: JML assertion is false
+testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:105: verify: JML assertion is false
         //@ check e3.classname != null;
             ^
-testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:113: verify: JML assertion is false
+testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:115: verify: JML assertion is false
         //@ check e3.getCause() != c;
             ^
-testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:125: verify: JML assertion is false
+testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:127: verify: JML assertion is false
         //@ check !(thrown & e3.getCause() == c);
             ^
-testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:138: verify: JML assertion is false
+testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:140: verify: JML assertion is false
         //@ check e4.classname != "C";
             ^
-testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:151: verify: JML assertion is false
+testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:153: verify: JML assertion is false
         //@ check e4.getCause() != c;
             ^
-testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:164: verify: JML assertion is false
+testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:166: verify: JML assertion is false
         //@ check e5.getCause() != null;
+            ^
+testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:177: verify: JML assertion is false
+        //@ check m == null;
             ^
 DONE
 

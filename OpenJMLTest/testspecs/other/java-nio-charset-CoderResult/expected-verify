@@ -1,0 +1,34 @@
+Proving methods in java.nio.charset.CoderResult
+Starting proof of java.nio.charset.CoderResult.CoderResult(int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.charset.CoderResult.CoderResult(int,int) with prover !!!! - no warnings
+Starting proof of java.nio.charset.CoderResult.toString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.charset.CoderResult.toString() with prover !!!! - no warnings
+Starting proof of java.nio.charset.CoderResult.isUnderflow() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.charset.CoderResult.isUnderflow() with prover !!!! - no warnings
+Starting proof of java.nio.charset.CoderResult.isOverflow() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.charset.CoderResult.isOverflow() with prover !!!! - no warnings
+Starting proof of java.nio.charset.CoderResult.isError() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.charset.CoderResult.isError() with prover !!!! - no warnings
+Starting proof of java.nio.charset.CoderResult.isMalformed() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.charset.CoderResult.isMalformed() with prover !!!! - no warnings
+Starting proof of java.nio.charset.CoderResult.isUnmappable() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.charset.CoderResult.isUnmappable() with prover !!!! - no warnings
+Starting proof of java.nio.charset.CoderResult.length() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.charset.CoderResult.length() with prover !!!! - no warnings
+Proving methods in java.nio.charset.CoderResult.Cache
+Skipping proof of java.nio.charset.CoderResult.Cache.Cache() (Skipping java.nio.charset.CoderResult.Cache.Cache because it does not match .*CoderResult\.(CoderResult|isError|isMalformed|isOverflow|isUnderflow|isUnmappable|length|toString)\(.*)
+Skipping proof of java.nio.charset.CoderResult.Cache.<clinit>() (Skipping java.nio.charset.CoderResult.Cache.<clinit> because it does not match .*CoderResult\.(CoderResult|isError|isMalformed|isOverflow|isUnderflow|isUnmappable|length|toString)\(.*)
+Completed proving methods in java.nio.charset.CoderResult.Cache
+Skipping proof of java.nio.charset.CoderResult.malformedForLength(int) (Skipping java.nio.charset.CoderResult.malformedForLength because it does not match .*CoderResult\.(CoderResult|isError|isMalformed|isOverflow|isUnderflow|isUnmappable|length|toString)\(.*)
+Skipping proof of java.nio.charset.CoderResult.unmappableForLength(int) (Skipping java.nio.charset.CoderResult.unmappableForLength because it does not match .*CoderResult\.(CoderResult|isError|isMalformed|isOverflow|isUnderflow|isUnmappable|length|toString)\(.*)
+Skipping proof of java.nio.charset.CoderResult.throwException() (Skipping java.nio.charset.CoderResult.throwException because it does not match .*CoderResult\.(CoderResult|isError|isMalformed|isOverflow|isUnderflow|isUnmappable|length|toString)\(.*)
+Skipping proof of java.nio.charset.CoderResult.<clinit>() (Skipping java.nio.charset.CoderResult.<clinit> because it does not match .*CoderResult\.(CoderResult|isError|isMalformed|isOverflow|isUnderflow|isUnmappable|length|toString)\(.*)
+Completed proving methods in java.nio.charset.CoderResult

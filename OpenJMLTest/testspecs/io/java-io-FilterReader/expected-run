@@ -1,0 +1,19 @@
+OUT:
+testspecs/io/java-io-FilterReader/TestFilterReader.java:71: verify: JML assertion is false
+        //@ check !(-1 <= a <= 65535);
+            ^
+testspecs/io/java-io-FilterReader/TestFilterReader.java:78: verify: JML assertion is false
+        //@ check !(-1 <= n <= 2);
+            ^
+testspecs/io/java-io-FilterReader/TestFilterReader.java:86: verify: JML assertion is false
+        //@ check !(0 <= k <= 1);
+            ^
+testspecs/io/java-io-FilterReader/TestFilterReader.java:101: verify: JML assertion is false
+        //@ check !s;
+            ^
+testspecs/io/java-io-FilterReader/TestFilterReader.java:132: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

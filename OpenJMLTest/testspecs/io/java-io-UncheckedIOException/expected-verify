@@ -1,0 +1,10 @@
+Proving methods in java.io.UncheckedIOException
+Starting proof of java.io.UncheckedIOException.UncheckedIOException(String,java.io.IOException) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.UncheckedIOException.UncheckedIOException(String,java.io.IOException) with prover !!!! - no warnings
+Starting proof of java.io.UncheckedIOException.UncheckedIOException(java.io.IOException) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.UncheckedIOException.UncheckedIOException(java.io.IOException) with prover !!!! - no warnings
+Skipping proof of java.io.UncheckedIOException.getCause() (Skipping java.io.UncheckedIOException.getCause because it matches the exclusion getCause)
+Skipping proof of java.io.UncheckedIOException.readObject(java.io.ObjectInputStream) (Skipping java.io.UncheckedIOException.readObject because it matches the exclusion readObject)
+Completed proving methods in java.io.UncheckedIOException

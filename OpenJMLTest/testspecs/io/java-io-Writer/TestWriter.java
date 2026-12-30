@@ -461,6 +461,38 @@ public class TestWriter {
         wrong_closed_appendBadRange();
         closed_close();
         wrong_closed_close();
+        constructed(new Object());
+        badAppend(new StringWriter(), "ab", 1, 3);
         System.out.println("END");
+    }
+
+    static class Sink extends Writer {
+        //-RAC@ public normal_behavior
+        //-RAC@   ensures isOpen;
+        //@ pure
+        public Sink() { super(); }
+        //-RAC@ public normal_behavior
+        //-RAC@   ensures isOpen;
+        //@ pure
+        public Sink(Object lock) { super(lock); }
+        @org.jmlspecs.annotation.SkipEsc
+        public void write(char[] b, int off, int len) { }
+        @org.jmlspecs.annotation.SkipEsc
+        public void flush() { }
+        @org.jmlspecs.annotation.SkipEsc
+        public void close() { }
+    }
+
+    public static void constructed(Object k) throws IOException {
+        Sink s = new Sink(), t = new Sink(k);
+        //-RAC@ check s.isOpen & t.isOpen;
+    }
+
+    public static void badAppend(Writer w, String s, int i, int j) throws IOException {
+        if (0 <= i && i <= j && j <= s.length()) return;
+        //-RAC@ assume w.isOpen;
+        boolean t = false;
+        try { w.append(s, i, j); } catch (IndexOutOfBoundsException e) { t = true; }
+        //@ check t;
     }
 }

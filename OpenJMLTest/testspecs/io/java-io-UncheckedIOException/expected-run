@@ -1,0 +1,37 @@
+OUT:
+testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:79: verify: JML assertion is false
+        //@ check e.getCause() != c;
+            ^
+testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:86: verify: JML assertion is false
+        //@ check !(msg.equals("m"));
+            ^
+testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:94: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:100: verify: JML assertion is false
+        //@ check e.getCause() != c;
+            ^
+testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:107: verify: JML assertion is false
+        //@ check msg != null;
+            ^
+testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:113: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:119: verify: JML assertion is false
+        //@ check e.getCause() != c;
+            ^
+testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:126: verify: JML assertion is false
+        //@ check msg == null;
+            ^
+testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:134: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:140: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-UncheckedIOException/TestUncheckedIOException.java:147: verify: JML assertion is false
+        //@ check caught != c;
+            ^
+DONE
+
+ERR:

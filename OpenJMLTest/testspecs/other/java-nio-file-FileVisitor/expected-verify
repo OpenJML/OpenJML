@@ -1,0 +1,10 @@
+Proving methods in java.nio.file.FileVisitor
+Starting proof of java.nio.file.FileVisitor.preVisitDirectory(T,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+Completed proof of java.nio.file.FileVisitor.preVisitDirectory(T,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - no warnings
+Starting proof of java.nio.file.FileVisitor.visitFile(T,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+Completed proof of java.nio.file.FileVisitor.visitFile(T,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - no warnings
+Starting proof of java.nio.file.FileVisitor.visitFileFailed(T,java.io.IOException) with prover !!!!
+Completed proof of java.nio.file.FileVisitor.visitFileFailed(T,java.io.IOException) with prover !!!! - no warnings
+Starting proof of java.nio.file.FileVisitor.postVisitDirectory(T,java.io.@Nullable IOException) with prover !!!!
+Completed proof of java.nio.file.FileVisitor.postVisitDirectory(T,java.io.@Nullable IOException) with prover !!!! - no warnings
+Completed proving methods in java.nio.file.FileVisitor

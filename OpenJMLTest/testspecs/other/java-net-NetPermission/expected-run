@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-net-NetPermission/TestNetPermission.java:19: verify: JML assertion is false
+        //@ check p == q;
+            ^
+DONE
+
+ERR:

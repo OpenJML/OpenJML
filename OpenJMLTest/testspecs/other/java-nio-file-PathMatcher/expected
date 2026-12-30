@@ -1,0 +1,11 @@
+Proving methods in TestPathMatcher
+Starting proof of TestPathMatcher.matches(java.nio.file.PathMatcher,java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPathMatcher.matches(java.nio.file.PathMatcher,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestPathMatcher.wrong_matches(java.nio.file.PathMatcher,java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-PathMatcher/TestPathMatcher.java:19: verify: The prover cannot establish an assertion (Assert) in method wrong_matches
+        //@ check !(b || !b);
+            ^
+Completed proof of TestPathMatcher.wrong_matches(java.nio.file.PathMatcher,java.nio.file.Path) with prover !!!! - with warnings
+Completed proving methods in TestPathMatcher
+1 verification failure

@@ -5152,7 +5152,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							Utils.debugOut().println("    PARENTS " + tt);
 					}
 					try {
-						JCExpression ee3 = treeutils.makeDynamicTypeInEquality(pos, copy(id), t);
+						JCExpression ee3 = treeutils.makeDynamicTypeInEquality(pos, copy(id), instantiatedParent(sym.type, t));
 						e3 = e3 == null ? ee3 : treeutils.makeAnd(ee3.pos, e3, ee3);
 					} catch (AssertionError e) {
 						Utils.debugOut().println("NULL PARENT " + sym + " " + sym.type.tsym.type);
@@ -5252,7 +5252,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			} else {
 				e3 = null;
 				for (Type t : parents(sym.type.tsym.type, false)) { // OK - no enclsoing types
-					JCExpression ee3 = treeutils.makeNonNullDynamicTypeInEquality(pos, copy(id), t);
+					JCExpression ee3 = treeutils.makeNonNullDynamicTypeInEquality(pos, copy(id), instantiatedParent(sym.type, t));
 					e3 = e3 == null ? ee3 : treeutils.makeAnd(ee3.pos, e3, ee3);
 				}
 				if (!nnull) {
@@ -13697,9 +13697,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						}
 						JCExpression pre = copy(translatingJML ? savedCondition : treeutils.trueLit);
 						JCExpression prex = treeutils.trueLit;
+						// The guard is conjoined after nnRequires, whose translation is shared by the spec cases (#1487)
+						JCExpression guard = null;
 						if (guardCodeCases && (cs.code || cs == codeDefault)) {
-							prex = codeCaseGuard(that, calleeMethodSym, newThisExpr);
-							if (cs == codeDefault) prex = treeutils.makeNotSimp(that.pos, prex);
+							guard = codeCaseGuard(that, calleeMethodSym, newThisExpr);
+							if (cs == codeDefault) guard = treeutils.makeNotSimp(that.pos, guard);
 						}
 						boolean noModel = false;
 						JavaFileObject prev = log.useSource(cs.source());
@@ -13714,6 +13716,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							    clauses = clauses.prepend(nnRequires);
 							}
 							for (JmlMethodClause clause : clauses) {
+                              if (guard != null && clause != nnRequires) {
+                                  prex = treeutils.makeAndSimp(that.pos, prex, guard);
+                                  guard = null;
+                              }
                               JavaFileObject prevClauseSource = clause == nnRequires ? log.useSource(clause.source()) : null;
                               try {
                                 if (skipRemainder) continue;
@@ -13910,6 +13916,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                                 if (clause == nnRequires) log.useSource(prevClauseSource);
                               }
 							}
+							if (guard != null) prex = treeutils.makeAndSimp(that.pos, prex, guard);
 							pre = prex;
 							if (diverges != null) {
 								diverges = treeutils.makeAnd(diverges.pos, pre, treeutils.makeNot(diverges, diverges));
@@ -28645,6 +28652,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //		}
 //	}
 
+    /** The supertype of type (or type itself) that has the class of parent, a result of parents(type.tsym.type, false),
+     *  with the type arguments that type gives it instead of type variables of its declaration (#1494) */
+    protected Type instantiatedParent(Type type, Type parent) {
+        if (!(type instanceof Type.ClassType) || !parent.isParameterized()) return parent;
+        Type t = types.asSuper(type, parent.tsym);
+        return t == null ? parent : t;
+    }
+
 	/**
 	 * Returns a list of super classes and interfaces, as types; the order is that
 	 * Object comes first, then interfaces, and then classes, with super classes/interfaces 
@@ -28949,12 +28964,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return false;
 	}
 
+	/** The methods whose specs apply to a call of m on a receiver of type classType, each with its class, instantiated
+	 *  as classType instantiates it, so that type variables in the specs have their actual values (#1494) */
 	public java.util.List<Pair<MethodSymbol, Type>> parents(MethodSymbol m, Type classType) {
 		java.util.List<Pair<MethodSymbol, Type>> methods = new LinkedList<Pair<MethodSymbol, Type>>();
 		if (utils.isJMLStatic(m)) {
 			methods.add(pair(m, m.owner.type));
 		} else if (m.isConstructor()) {
-			methods.add(pair(m, m.owner.type));
+			methods.add(pair(m, instantiatedParent(classType, m.owner.type)));
 		} else {
 			// System.out.println(" CHECKING " + classType.tsym + " " +
 			// classType.tsym.getClass() + " " + classType.getClass());
@@ -28970,7 +28987,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							&& (mem == m || m.overrides(mem, csym, Types.instance(context), true)
 									|| ((MethodSymbol) mem).overrides(m, (TypeSymbol) m.owner, Types.instance(context),
 											true))) {
-						methods.add(pair((MethodSymbol) mem, csym.type));
+						methods.add(pair((MethodSymbol) mem, instantiatedParent(classType, csym.type)));
 					}
 				}
 			}

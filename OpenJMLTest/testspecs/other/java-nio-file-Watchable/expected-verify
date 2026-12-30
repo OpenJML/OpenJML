@@ -1,0 +1,6 @@
+Proving methods in java.nio.file.Watchable
+Starting proof of java.nio.file.Watchable.register(java.nio.file.WatchService,java.nio.file.WatchEvent.Kind<?>[],java.nio.file.WatchEvent.Modifier...) with prover !!!!
+Completed proof of java.nio.file.Watchable.register(java.nio.file.WatchService,java.nio.file.WatchEvent.Kind<?>[],java.nio.file.WatchEvent.Modifier...) with prover !!!! - no warnings
+Starting proof of java.nio.file.Watchable.register(java.nio.file.WatchService,java.nio.file.WatchEvent.Kind<?>...) with prover !!!!
+Completed proof of java.nio.file.Watchable.register(java.nio.file.WatchService,java.nio.file.WatchEvent.Kind<?>...) with prover !!!! - no warnings
+Completed proving methods in java.nio.file.Watchable

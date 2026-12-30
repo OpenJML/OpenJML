@@ -1,0 +1,51 @@
+Proving methods in TestHttpResponse
+Proving methods in TestHttpResponse.MyResponse
+Starting proof of TestHttpResponse.MyResponse.MyResponse() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpResponse.MyResponse.MyResponse() with prover !!!! - no warnings
+Completed proving methods in TestHttpResponse.MyResponse
+Proving methods in TestHttpResponse.Text
+Starting proof of TestHttpResponse.Text.Text() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpResponse.Text.Text() with prover !!!! - no warnings
+Completed proving methods in TestHttpResponse.Text
+Starting proof of TestHttpResponse.query(java.net.http.HttpResponse<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpResponse.query(java.net.http.HttpResponse<String>) with prover !!!! - no warnings
+Starting proof of TestHttpResponse.info(java.net.http.HttpResponse.ResponseInfo) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpResponse.info(java.net.http.HttpResponse.ResponseInfo) with prover !!!! - no warnings
+Starting proof of TestHttpResponse.apply(java.net.http.HttpResponse.ResponseInfo,java.net.http.HttpResponse.BodyHandler<String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpResponse.apply(java.net.http.HttpResponse.ResponseInfo,java.net.http.HttpResponse.BodyHandler<String>) with prover !!!! - no warnings
+Starting proof of TestHttpResponse.push(java.net.http.HttpResponse.PushPromiseHandler<String>,java.net.http.HttpRequest) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpResponse.push(java.net.http.HttpResponse.PushPromiseHandler<String>,java.net.http.HttpRequest) with prover !!!! - no warnings
+Starting proof of TestHttpResponse.handlers() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpResponse.handlers() with prover !!!! - no warnings
+Starting proof of TestHttpResponse.handlersFrom(TestHttpResponse.Text,java.net.http.HttpResponse.BodySubscriber<Void>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpResponse.handlersFrom(TestHttpResponse.Text,java.net.http.HttpResponse.BodySubscriber<Void>) with prover !!!! - no warnings
+Starting proof of TestHttpResponse.handlersOther(java.net.http.HttpResponse.BodyHandler<String>,java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpResponse.handlersOther(java.net.http.HttpResponse.BodyHandler<String>,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestHttpResponse.handlersBad(java.net.http.HttpResponse.BodyHandler<String>,java.nio.file.Path,TestHttpResponse.Text) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpResponse.handlersBad(java.net.http.HttpResponse.BodyHandler<String>,java.nio.file.Path,TestHttpResponse.Text) with prover !!!! - no warnings
+Starting proof of TestHttpResponse.subscribers() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpResponse.subscribers() with prover !!!! - no warnings
+Starting proof of TestHttpResponse.subscribersFrom(TestHttpResponse.Text,java.net.http.HttpResponse.BodySubscriber<Void>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpResponse.subscribersFrom(TestHttpResponse.Text,java.net.http.HttpResponse.BodySubscriber<Void>) with prover !!!! - no warnings
+Starting proof of TestHttpResponse.subscribersOther(java.net.http.HttpResponse.BodySubscriber<String>,java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpResponse.subscribersOther(java.net.http.HttpResponse.BodySubscriber<String>,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestHttpResponse.subscribersBad(java.net.http.HttpResponse.BodySubscriber<String>,java.nio.file.Path,TestHttpResponse.Text) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpResponse.subscribersBad(java.net.http.HttpResponse.BodySubscriber<String>,java.nio.file.Path,TestHttpResponse.Text) with prover !!!! - no warnings
+Starting proof of TestHttpResponse.downloadBad(java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpResponse.downloadBad(java.nio.file.Path) with prover !!!! - no warnings
+Completed proving methods in TestHttpResponse

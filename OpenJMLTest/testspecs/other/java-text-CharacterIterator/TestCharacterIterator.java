@@ -22,6 +22,10 @@ public class TestCharacterIterator {
         wrong_positions_1(new StringCharacterIterator("abcdef", 1, 4, 2));
         wrong_positions_2(new StringCharacterIterator("abcdef", 1, 4, 2));
         wrong_positions_3(new StringCharacterIterator("abcdef", 1, 4, 2));
+        copy(new StringCharacterIterator("abc", 1));
+        wrong_copy_1(new StringCharacterIterator("abc", 1));
+        wrong_copy_2(new StringCharacterIterator("abc", 1));
+        wrong_copy_3(new StringCharacterIterator("abc", 1));
         System.out.println("DONE");
     }
 
@@ -129,5 +133,30 @@ public class TestCharacterIterator {
             }
         }
         //@ check it.getIndex() != e;
+    }
+
+    public static void copy(CharacterIterator i) {
+        Object c = i.clone();
+        //@ check c != i;
+        CharacterIterator j = (CharacterIterator)c;
+        //@ check j.getIndex() == i.getIndex();
+        //@ check j.getEndIndex() == i.getEndIndex();
+    }
+
+    public static void wrong_copy_1(CharacterIterator i) {
+        Object c = i.clone();
+        //@ check c == i;
+    }
+
+    public static void wrong_copy_2(CharacterIterator i) {
+        Object c = i.clone();
+        CharacterIterator j = (CharacterIterator)c;
+        //@ check j.getIndex() != i.getIndex();
+    }
+
+    public static void wrong_copy_3(CharacterIterator i) {
+        Object c = i.clone();
+        CharacterIterator j = (CharacterIterator)c;
+        //@ check j.getEndIndex() != i.getEndIndex();
     }
 }

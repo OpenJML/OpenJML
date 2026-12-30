@@ -1,18 +1,42 @@
 OUT:
-testspecs/other/java-nio-Buffer/TestBuffer.java:152: verify: JML assertion is false
+testspecs/other/java-nio-Buffer/TestBuffer.java:168: verify: JML assertion is false
         //@ check false;
             ^
-testspecs/other/java-nio-Buffer/TestBuffer.java:159: verify: JML assertion is false
+testspecs/other/java-nio-Buffer/TestBuffer.java:175: verify: JML assertion is false
         //@ check b.position() == 5;
             ^
-testspecs/other/java-nio-Buffer/TestBuffer.java:166: verify: JML assertion is false
-        //@ check !threw;
-            ^
-testspecs/other/java-nio-Buffer/TestBuffer.java:175: verify: JML assertion is false
-        //@ check !threw;
-            ^
 testspecs/other/java-nio-Buffer/TestBuffer.java:182: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-nio-Buffer/TestBuffer.java:191: verify: JML assertion is false
+        //@ check !threw;
+            ^
+testspecs/other/java-nio-Buffer/TestBuffer.java:198: verify: JML assertion is false
         //@ check b.limit() == 10;
+            ^
+testspecs/other/java-nio-Buffer/TestBuffer.java:249: verify: JML assertion is false
+        //@ check !(d != b & d.position() == b.position() & d.limit() == b.limit());
+            ^
+testspecs/other/java-nio-Buffer/TestBuffer.java:255: verify: JML assertion is false
+        //@ check !(s != b & s.position() == 0 & s.capacity() == b.remaining());
+            ^
+testspecs/other/java-nio-Buffer/TestBuffer.java:261: verify: JML assertion is false
+        //@ check t.capacity() != n;
+            ^
+testspecs/other/java-nio-Buffer/TestBuffer.java:268: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-Buffer/TestBuffer.java:274: verify: JML assertion is false
+        //@ check a == null;
+            ^
+testspecs/other/java-nio-Buffer/TestBuffer.java:281: verify: JML assertion is false
+        //@ check k != b.arrayOffset();
+            ^
+testspecs/other/java-nio-Buffer/TestBuffer.java:288: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-Buffer/TestBuffer.java:295: verify: JML assertion is false
+        //@ check !thrown;
             ^
 DONE
 

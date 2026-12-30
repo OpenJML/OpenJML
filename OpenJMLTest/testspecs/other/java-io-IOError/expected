@@ -1,0 +1,31 @@
+Proving methods in TestIOError
+Starting proof of TestIOError.construct_Throwable() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestIOError.construct_Throwable() with prover !!!! - no warnings
+Starting proof of TestIOError.wrong_construct_Throwable_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-IOError/TestIOError.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_1
+        //@ check msg0 == null;
+            ^
+Completed proof of TestIOError.wrong_construct_Throwable_1() with prover !!!! - with warnings
+Starting proof of TestIOError.wrong_construct_Throwable_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-IOError/TestIOError.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_2
+        //@ check e0.getCause() != c;
+            ^
+Completed proof of TestIOError.wrong_construct_Throwable_2() with prover !!!! - with warnings
+Starting proof of TestIOError.wrong_construct_Throwable_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-IOError/TestIOError.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_3
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+Completed proof of TestIOError.wrong_construct_Throwable_3() with prover !!!! - with warnings
+Starting proof of TestIOError.wrong_construct_Throwable_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-IOError/TestIOError.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_4
+        //@ check msg1 != null;
+            ^
+Completed proof of TestIOError.wrong_construct_Throwable_4() with prover !!!! - with warnings
+Starting proof of TestIOError.wrong_construct_Throwable_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-IOError/TestIOError.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_Throwable_5
+        //@ check e1.getCause() != null;
+            ^
+Completed proof of TestIOError.wrong_construct_Throwable_5() with prover !!!! - with warnings
+Completed proving methods in TestIOError
+5 verification failures

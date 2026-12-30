@@ -97,6 +97,10 @@ public class runscripts1 extends RunBase {
         doTest();
     }
 
+    @Test public void gitbug1497() {
+        doTest();
+    }
+
     @Test public void javaonly() {
         doTest();
     }

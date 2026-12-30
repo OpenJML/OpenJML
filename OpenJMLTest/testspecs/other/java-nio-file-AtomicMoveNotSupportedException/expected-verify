@@ -1,0 +1,5 @@
+Proving methods in java.nio.file.AtomicMoveNotSupportedException
+Starting proof of java.nio.file.AtomicMoveNotSupportedException.AtomicMoveNotSupportedException(String,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.file.AtomicMoveNotSupportedException.AtomicMoveNotSupportedException(String,String,String) with prover !!!! - no warnings
+Completed proving methods in java.nio.file.AtomicMoveNotSupportedException

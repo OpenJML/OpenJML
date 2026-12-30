@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-net-ContentHandlerFactory/TestContentHandlerFactory.java:19: verify: JML assertion is false
+        //@ check f == null;
+            ^
+DONE
+
+ERR:

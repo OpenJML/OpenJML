@@ -1,0 +1,26 @@
+Proving methods in TestSequenceInputStream
+Starting proof of TestSequenceInputStream.two(byte,byte) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSequenceInputStream.two(byte,byte) with prover !!!! - no warnings
+Starting proof of TestSequenceInputStream.marks() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSequenceInputStream.marks() with prover !!!! - no warnings
+Starting proof of TestSequenceInputStream.nested() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSequenceInputStream.nested() with prover !!!! - no warnings
+Starting proof of TestSequenceInputStream.readRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSequenceInputStream.readRange() with prover !!!! - no warnings
+Starting proof of TestSequenceInputStream.transfer() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSequenceInputStream.transfer() with prover !!!! - no warnings
+Starting proof of TestSequenceInputStream.closed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSequenceInputStream.closed() with prover !!!! - no warnings
+Starting proof of TestSequenceInputStream.wrong_ofEnumeration() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-SequenceInputStream/TestSequenceInputStream.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_ofEnumeration
+        //@ check n == 0;
+            ^
+Completed proof of TestSequenceInputStream.wrong_ofEnumeration() with prover !!!! - with warnings
+Completed proving methods in TestSequenceInputStream
+1 verification failure

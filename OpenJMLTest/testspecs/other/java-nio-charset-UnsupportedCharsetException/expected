@@ -1,0 +1,39 @@
+Proving methods in TestUnsupportedCharsetException
+Starting proof of TestUnsupportedCharsetException.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnsupportedCharsetException.construct() with prover !!!! - no warnings
+Starting proof of TestUnsupportedCharsetException.nullName() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestUnsupportedCharsetException.nullName() with prover !!!! - no warnings
+Starting proof of TestUnsupportedCharsetException.wrong_construct_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-UnsupportedCharsetException/TestUnsupportedCharsetException.java:38: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+        //@ check e.getCharsetName() != "n";
+            ^
+Completed proof of TestUnsupportedCharsetException.wrong_construct_1() with prover !!!! - with warnings
+Starting proof of TestUnsupportedCharsetException.wrong_construct_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-UnsupportedCharsetException/TestUnsupportedCharsetException.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+        //@ check e.getCause() != null;
+            ^
+Completed proof of TestUnsupportedCharsetException.wrong_construct_2() with prover !!!! - with warnings
+Starting proof of TestUnsupportedCharsetException.wrong_construct_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-UnsupportedCharsetException/TestUnsupportedCharsetException.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
+        //@ check !(msg.equals("n"));
+            ^
+Completed proof of TestUnsupportedCharsetException.wrong_construct_3() with prover !!!! - with warnings
+Starting proof of TestUnsupportedCharsetException.wrong_construct_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-UnsupportedCharsetException/TestUnsupportedCharsetException.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_4
+        //@ check thrown;
+            ^
+Completed proof of TestUnsupportedCharsetException.wrong_construct_4() with prover !!!! - with warnings
+Starting proof of TestUnsupportedCharsetException.wrong_nullName_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-UnsupportedCharsetException/TestUnsupportedCharsetException.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_nullName_1
+        //@ check e.getCharsetName() != null;
+            ^
+Completed proof of TestUnsupportedCharsetException.wrong_nullName_1() with prover !!!! - with warnings
+Starting proof of TestUnsupportedCharsetException.wrong_nullName_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-UnsupportedCharsetException/TestUnsupportedCharsetException.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_nullName_2
+        //@ check !(msg.equals("null"));
+            ^
+Completed proof of TestUnsupportedCharsetException.wrong_nullName_2() with prover !!!! - with warnings
+Completed proving methods in TestUnsupportedCharsetException
+6 verification failures

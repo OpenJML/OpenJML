@@ -1,0 +1,55 @@
+Proving methods in TestSeekableByteChannel
+Starting proof of TestSeekableByteChannel.write(java.nio.channels.SeekableByteChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSeekableByteChannel.write(java.nio.channels.SeekableByteChannel) with prover !!!! - no warnings
+Starting proof of TestSeekableByteChannel.read(java.nio.channels.SeekableByteChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSeekableByteChannel.read(java.nio.channels.SeekableByteChannel) with prover !!!! - no warnings
+Starting proof of TestSeekableByteChannel.seek(java.nio.channels.SeekableByteChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSeekableByteChannel.seek(java.nio.channels.SeekableByteChannel) with prover !!!! - no warnings
+Starting proof of TestSeekableByteChannel.badSeek(java.nio.channels.SeekableByteChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSeekableByteChannel.badSeek(java.nio.channels.SeekableByteChannel) with prover !!!! - no warnings
+Starting proof of TestSeekableByteChannel.wrong_write(java.nio.channels.SeekableByteChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SeekableByteChannel/TestSeekableByteChannel.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_write
+        //@ check !(0 <= n <= 3 & b.position() == n);
+            ^
+Completed proof of TestSeekableByteChannel.wrong_write(java.nio.channels.SeekableByteChannel) with prover !!!! - with warnings
+Starting proof of TestSeekableByteChannel.wrong_read_1(java.nio.channels.SeekableByteChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SeekableByteChannel/TestSeekableByteChannel.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_read_1
+        //@ check !(n == -1 ==> b.position() == 0 & p == 2);
+            ^
+Completed proof of TestSeekableByteChannel.wrong_read_1(java.nio.channels.SeekableByteChannel) with prover !!!! - with warnings
+Starting proof of TestSeekableByteChannel.wrong_read_2(java.nio.channels.SeekableByteChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SeekableByteChannel/TestSeekableByteChannel.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_read_2
+        //@ check !(n > 0 ==> b.position() == n & p == 2 + n);
+            ^
+Completed proof of TestSeekableByteChannel.wrong_read_2(java.nio.channels.SeekableByteChannel) with prover !!!! - with warnings
+Starting proof of TestSeekableByteChannel.wrong_seek_1(java.nio.channels.SeekableByteChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SeekableByteChannel/TestSeekableByteChannel.java:89: verify: The prover cannot establish an assertion (Assert) in method wrong_seek_1
+        //@ check p != 5;
+            ^
+Completed proof of TestSeekableByteChannel.wrong_seek_1(java.nio.channels.SeekableByteChannel) with prover !!!! - with warnings
+Starting proof of TestSeekableByteChannel.wrong_seek_2(java.nio.channels.SeekableByteChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SeekableByteChannel/TestSeekableByteChannel.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_seek_2
+        //@ check p != 3;
+            ^
+Completed proof of TestSeekableByteChannel.wrong_seek_2(java.nio.channels.SeekableByteChannel) with prover !!!! - with warnings
+Starting proof of TestSeekableByteChannel.wrong_seek_3(java.nio.channels.SeekableByteChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SeekableByteChannel/TestSeekableByteChannel.java:106: verify: The prover cannot establish an assertion (Assert) in method wrong_seek_3
+        //@ check !(n >= 0);
+            ^
+Completed proof of TestSeekableByteChannel.wrong_seek_3(java.nio.channels.SeekableByteChannel) with prover !!!! - with warnings
+Starting proof of TestSeekableByteChannel.wrong_badSeek_1(java.nio.channels.SeekableByteChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SeekableByteChannel/TestSeekableByteChannel.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_badSeek_1
+        //@ check !thrown;
+            ^
+Completed proof of TestSeekableByteChannel.wrong_badSeek_1(java.nio.channels.SeekableByteChannel) with prover !!!! - with warnings
+Starting proof of TestSeekableByteChannel.wrong_badSeek_2(java.nio.channels.SeekableByteChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SeekableByteChannel/TestSeekableByteChannel.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_badSeek_2
+        //@ check !thrown;
+            ^
+Completed proof of TestSeekableByteChannel.wrong_badSeek_2(java.nio.channels.SeekableByteChannel) with prover !!!! - with warnings
+Completed proving methods in TestSeekableByteChannel
+8 verification failures

@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-file-spi-FileTypeDetector/TestFileTypeDetector.java:24: verify: JML assertion is false
+        //@ check d == null;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,82 @@
+Proving methods in TestByteBufferValues
+Starting proof of TestByteBufferValues.relativeChar() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferValues.relativeChar() with prover !!!! - no warnings
+Starting proof of TestByteBufferValues.relativeInt() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferValues.relativeInt() with prover !!!! - no warnings
+Starting proof of TestByteBufferValues.relativeLong() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferValues.relativeLong() with prover !!!! - no warnings
+Starting proof of TestByteBufferValues.floatValues(float) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferValues.floatValues(float) with prover !!!! - no warnings
+Starting proof of TestByteBufferValues.doubleValues(double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferValues.doubleValues(double) with prover !!!! - no warnings
+Starting proof of TestByteBufferValues.floatUnderflow() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferValues.floatUnderflow() with prover !!!! - no warnings
+Starting proof of TestByteBufferValues.doubleOverflow() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferValues.doubleOverflow() with prover !!!! - no warnings
+Starting proof of TestByteBufferValues.badCharIndex() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestByteBufferValues.badCharIndex() with prover !!!! - no warnings
+Starting proof of TestByteBufferValues.wrong_relativeChar() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_relativeChar
+        //@ check !(c == 'x' & b.position() == 4);
+            ^
+Completed proof of TestByteBufferValues.wrong_relativeChar() with prover !!!! - with warnings
+Starting proof of TestByteBufferValues.wrong_relativeInt() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_relativeInt
+        //@ check !(i == 1234 & b.position() == 8);
+            ^
+Completed proof of TestByteBufferValues.wrong_relativeInt() with prover !!!! - with warnings
+Starting proof of TestByteBufferValues.wrong_relativeLong() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_relativeLong
+        //@ check !(l == 98765L & b.position() == 8);
+            ^
+Completed proof of TestByteBufferValues.wrong_relativeLong() with prover !!!! - with warnings
+Starting proof of TestByteBufferValues.wrong_floatValues_1(float) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_floatValues_1
+        //@ check !(r == b & b.position() == 4);
+            ^
+Completed proof of TestByteBufferValues.wrong_floatValues_1(float) with prover !!!! - with warnings
+Starting proof of TestByteBufferValues.wrong_floatValues_2(float) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:134: verify: The prover cannot establish an assertion (Assert) in method wrong_floatValues_2
+        //@ check g != f;
+            ^
+Completed proof of TestByteBufferValues.wrong_floatValues_2(float) with prover !!!! - with warnings
+Starting proof of TestByteBufferValues.wrong_floatValues_3(float) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:145: verify: The prover cannot establish an assertion (Assert) in method wrong_floatValues_3
+        //@ check !(g == f & b.position() == 4);
+            ^
+Completed proof of TestByteBufferValues.wrong_floatValues_3(float) with prover !!!! - with warnings
+Starting proof of TestByteBufferValues.wrong_doubleValues_1(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_doubleValues_1
+        //@ check !(r == b & b.position() == 8);
+            ^
+Completed proof of TestByteBufferValues.wrong_doubleValues_1(double) with prover !!!! - with warnings
+Starting proof of TestByteBufferValues.wrong_doubleValues_2(double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:161: verify: The prover cannot establish an assertion (Assert) in method wrong_doubleValues_2
+        //@ check !(e == d & b.position() == 8);
+            ^
+Completed proof of TestByteBufferValues.wrong_doubleValues_2(double) with prover !!!! - with warnings
+Starting proof of TestByteBufferValues.wrong_floatUnderflow() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_floatUnderflow
+        //@ check !thrown;
+            ^
+Completed proof of TestByteBufferValues.wrong_floatUnderflow() with prover !!!! - with warnings
+Starting proof of TestByteBufferValues.wrong_doubleOverflow() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:175: verify: The prover cannot establish an assertion (Assert) in method wrong_doubleOverflow
+        //@ check !thrown;
+            ^
+Completed proof of TestByteBufferValues.wrong_doubleOverflow() with prover !!!! - with warnings
+Starting proof of TestByteBufferValues.wrong_badCharIndex() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-ByteBuffer-values/TestByteBufferValues.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_badCharIndex
+        //@ check !thrown;
+            ^
+Completed proof of TestByteBufferValues.wrong_badCharIndex() with prover !!!! - with warnings
+Completed proving methods in TestByteBufferValues
+11 verification failures

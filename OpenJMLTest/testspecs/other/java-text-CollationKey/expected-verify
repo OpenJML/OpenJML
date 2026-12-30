@@ -1,0 +1,12 @@
+Proving methods in java.text.CollationKey
+Starting proof of java.text.CollationKey.compareTo(java.text.CollationKey) with prover !!!!
+Completed proof of java.text.CollationKey.compareTo(java.text.CollationKey) with prover !!!! - no warnings
+Starting proof of java.text.CollationKey.getSourceString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.CollationKey.getSourceString() with prover !!!! - no warnings
+Starting proof of java.text.CollationKey.toByteArray() with prover !!!!
+Completed proof of java.text.CollationKey.toByteArray() with prover !!!! - no warnings
+Starting proof of java.text.CollationKey.CollationKey(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.CollationKey.CollationKey(String) with prover !!!! - no warnings
+Completed proving methods in java.text.CollationKey

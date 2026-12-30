@@ -1,0 +1,16 @@
+Proving methods in TestAbstractSelectionKey
+Proving methods in TestAbstractSelectionKey.MyAbstractSelectionKey
+Starting proof of TestAbstractSelectionKey.MyAbstractSelectionKey.MyAbstractSelectionKey() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractSelectionKey.MyAbstractSelectionKey.MyAbstractSelectionKey() with prover !!!! - no warnings
+Completed proving methods in TestAbstractSelectionKey.MyAbstractSelectionKey
+Starting proof of TestAbstractSelectionKey.cancel(java.nio.channels.spi.AbstractSelectionKey) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAbstractSelectionKey.cancel(java.nio.channels.spi.AbstractSelectionKey) with prover !!!! - no warnings
+Starting proof of TestAbstractSelectionKey.wrong_cancel(java.nio.channels.spi.AbstractSelectionKey) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-spi-AbstractSelectionKey/TestAbstractSelectionKey.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_cancel
+        //@ check b;
+            ^
+Completed proof of TestAbstractSelectionKey.wrong_cancel(java.nio.channels.spi.AbstractSelectionKey) with prover !!!! - with warnings
+Completed proving methods in TestAbstractSelectionKey
+1 verification failure

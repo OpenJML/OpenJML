@@ -1,0 +1,49 @@
+OUT:
+testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:64: verify: JML assertion is false
+        //@ check e.responseCode() != 401;
+            ^
+testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:69: verify: JML assertion is false
+        //@ check e.getReason() != "m";
+            ^
+testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:74: verify: JML assertion is false
+        //@ check e.getLocation() != null;
+            ^
+testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:79: verify: JML assertion is false
+        //@ check e.getCause() != null;
+            ^
+testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:85: verify: JML assertion is false
+        //@ check !(msg.equals("m"));
+            ^
+testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:92: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:97: verify: JML assertion is false
+        //@ check e.responseCode() != 301;
+            ^
+testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:102: verify: JML assertion is false
+        //@ check e.getReason() != "m";
+            ^
+testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:107: verify: JML assertion is false
+        //@ check e.getLocation() != "u";
+            ^
+testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:112: verify: JML assertion is false
+        //@ check e.getCause() != null;
+            ^
+testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:118: verify: JML assertion is false
+        //@ check !(msg.equals("m"));
+            ^
+testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:125: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:130: verify: JML assertion is false
+        //@ check e.getReason() != null;
+            ^
+testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:135: verify: JML assertion is false
+        //@ check e.getLocation() != null;
+            ^
+testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:141: verify: JML assertion is false
+        //@ check msg != null;
+            ^
+DONE
+
+ERR:

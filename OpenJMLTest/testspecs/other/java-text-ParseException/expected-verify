@@ -1,0 +1,8 @@
+Proving methods in java.text.ParseException
+Starting proof of java.text.ParseException.ParseException(String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.ParseException.ParseException(String,int) with prover !!!! - no warnings
+Starting proof of java.text.ParseException.getErrorOffset() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.ParseException.getErrorOffset() with prover !!!! - no warnings
+Completed proving methods in java.text.ParseException

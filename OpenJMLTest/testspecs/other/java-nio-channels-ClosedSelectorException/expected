@@ -1,0 +1,21 @@
+Proving methods in TestClosedSelectorException
+Starting proof of TestClosedSelectorException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestClosedSelectorException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestClosedSelectorException.wrong_construct_noargs_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-ClosedSelectorException/TestClosedSelectorException.java:29: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_1
+        //@ check msg0 != null;
+            ^
+Completed proof of TestClosedSelectorException.wrong_construct_noargs_1() with prover !!!! - with warnings
+Starting proof of TestClosedSelectorException.wrong_construct_noargs_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-ClosedSelectorException/TestClosedSelectorException.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_2
+        //@ check e0.getCause() != null;
+            ^
+Completed proof of TestClosedSelectorException.wrong_construct_noargs_2() with prover !!!! - with warnings
+Starting proof of TestClosedSelectorException.wrong_construct_noargs_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-ClosedSelectorException/TestClosedSelectorException.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_3
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestClosedSelectorException.wrong_construct_noargs_3() with prover !!!! - with warnings
+Completed proving methods in TestClosedSelectorException
+3 verification failures

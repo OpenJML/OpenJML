@@ -1,0 +1,28 @@
+OUT:
+testspecs/other/java-net-StandardProtocolFamily/TestStandardProtocolFamily.java:48: verify: JML assertion is false
+        //@ check v.length != 3;
+            ^
+testspecs/other/java-net-StandardProtocolFamily/TestStandardProtocolFamily.java:53: verify: JML assertion is false
+        //@ check v[0] != StandardProtocolFamily.INET;
+            ^
+testspecs/other/java-net-StandardProtocolFamily/TestStandardProtocolFamily.java:58: verify: JML assertion is false
+        //@ check v[2] != StandardProtocolFamily.UNIX;
+            ^
+testspecs/other/java-net-StandardProtocolFamily/TestStandardProtocolFamily.java:63: verify: JML assertion is false
+        //@ check StandardProtocolFamily.INET == StandardProtocolFamily.UNIX;
+            ^
+testspecs/other/java-net-StandardProtocolFamily/TestStandardProtocolFamily.java:67: verify: JML assertion is false
+        //@ check StandardProtocolFamily.INET.ordinal() != 0;
+            ^
+testspecs/other/java-net-StandardProtocolFamily/TestStandardProtocolFamily.java:71: verify: JML assertion is false
+        //@ check StandardProtocolFamily.UNIX.ordinal() != 2;
+            ^
+testspecs/other/java-net-StandardProtocolFamily/TestStandardProtocolFamily.java:76: verify: JML assertion is false
+        //@ check e == null;
+            ^
+testspecs/other/java-net-StandardProtocolFamily/TestStandardProtocolFamily.java:82: verify: JML assertion is false
+        //@ check s == null;
+            ^
+DONE
+
+ERR:

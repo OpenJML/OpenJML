@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-file-PathMatcher/TestPathMatcher.java:19: verify: JML assertion is false
+        //@ check !(b || !b);
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,49 @@
+Proving methods in TestMembershipKey
+Proving methods in TestMembershipKey.MyMembershipKey
+Starting proof of TestMembershipKey.MyMembershipKey.MyMembershipKey() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMembershipKey.MyMembershipKey.MyMembershipKey() with prover !!!! - no warnings
+Completed proving methods in TestMembershipKey.MyMembershipKey
+Starting proof of TestMembershipKey.query(java.nio.channels.MembershipKey) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMembershipKey.query(java.nio.channels.MembershipKey) with prover !!!! - no warnings
+Starting proof of TestMembershipKey.change(java.nio.channels.MembershipKey,java.net.InetAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMembershipKey.change(java.nio.channels.MembershipKey,java.net.InetAddress) with prover !!!! - no warnings
+Starting proof of TestMembershipKey.wrong_query_1(java.nio.channels.MembershipKey) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-MembershipKey/TestMembershipKey.java:56: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+        //@ check c != k.channel();
+            ^
+Completed proof of TestMembershipKey.wrong_query_1(java.nio.channels.MembershipKey) with prover !!!! - with warnings
+Starting proof of TestMembershipKey.wrong_query_2(java.nio.channels.MembershipKey) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-MembershipKey/TestMembershipKey.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+        //@ check g != k.group();
+            ^
+Completed proof of TestMembershipKey.wrong_query_2(java.nio.channels.MembershipKey) with prover !!!! - with warnings
+Starting proof of TestMembershipKey.wrong_query_3(java.nio.channels.MembershipKey) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-MembershipKey/TestMembershipKey.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_query_3
+        //@ check i != k.networkInterface();
+            ^
+Completed proof of TestMembershipKey.wrong_query_3(java.nio.channels.MembershipKey) with prover !!!! - with warnings
+Starting proof of TestMembershipKey.wrong_query_4(java.nio.channels.MembershipKey) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-MembershipKey/TestMembershipKey.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_query_4
+        //@ check s != k.sourceAddress();
+            ^
+Completed proof of TestMembershipKey.wrong_query_4(java.nio.channels.MembershipKey) with prover !!!! - with warnings
+Starting proof of TestMembershipKey.wrong_change_1(java.nio.channels.MembershipKey,java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-MembershipKey/TestMembershipKey.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_change_1
+        //@ check m != k;
+            ^
+Completed proof of TestMembershipKey.wrong_change_1(java.nio.channels.MembershipKey,java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestMembershipKey.wrong_change_2(java.nio.channels.MembershipKey,java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-MembershipKey/TestMembershipKey.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_change_2
+        //@ check m != k;
+            ^
+Completed proof of TestMembershipKey.wrong_change_2(java.nio.channels.MembershipKey,java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestMembershipKey.wrong_change_3(java.nio.channels.MembershipKey,java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-MembershipKey/TestMembershipKey.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_change_3
+        //@ check b;
+            ^
+Completed proof of TestMembershipKey.wrong_change_3(java.nio.channels.MembershipKey,java.net.InetAddress) with prover !!!! - with warnings
+Completed proving methods in TestMembershipKey
+7 verification failures

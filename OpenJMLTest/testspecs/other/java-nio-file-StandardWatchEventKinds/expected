@@ -1,0 +1,26 @@
+Proving methods in TestStandardWatchEventKinds
+Starting proof of TestStandardWatchEventKinds.different() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStandardWatchEventKinds.different() with prover !!!! - no warnings
+Starting proof of TestStandardWatchEventKinds.wrong_different_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-StandardWatchEventKinds/TestStandardWatchEventKinds.java:23: verify: The prover cannot establish an assertion (Assert) in method wrong_different_1
+        //@ check StandardWatchEventKinds.ENTRY_CREATE == StandardWatchEventKinds.ENTRY_DELETE;
+            ^
+Completed proof of TestStandardWatchEventKinds.wrong_different_1() with prover !!!! - with warnings
+Starting proof of TestStandardWatchEventKinds.wrong_different_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-StandardWatchEventKinds/TestStandardWatchEventKinds.java:27: verify: The prover cannot establish an assertion (Assert) in method wrong_different_2
+        //@ check StandardWatchEventKinds.ENTRY_CREATE == StandardWatchEventKinds.ENTRY_MODIFY;
+            ^
+Completed proof of TestStandardWatchEventKinds.wrong_different_2() with prover !!!! - with warnings
+Starting proof of TestStandardWatchEventKinds.wrong_different_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-StandardWatchEventKinds/TestStandardWatchEventKinds.java:31: verify: The prover cannot establish an assertion (Assert) in method wrong_different_3
+        //@ check StandardWatchEventKinds.ENTRY_DELETE == StandardWatchEventKinds.ENTRY_MODIFY;
+            ^
+Completed proof of TestStandardWatchEventKinds.wrong_different_3() with prover !!!! - with warnings
+Starting proof of TestStandardWatchEventKinds.wrong_different_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-StandardWatchEventKinds/TestStandardWatchEventKinds.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_different_4
+        //@ check (Object)StandardWatchEventKinds.OVERFLOW == StandardWatchEventKinds.ENTRY_MODIFY;
+            ^
+Completed proof of TestStandardWatchEventKinds.wrong_different_4() with prover !!!! - with warnings
+Completed proving methods in TestStandardWatchEventKinds
+4 verification failures

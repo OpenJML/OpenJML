@@ -1,0 +1,16 @@
+Proving methods in TestSocketAddress
+Proving methods in TestSocketAddress.Sub
+Starting proof of TestSocketAddress.Sub.Sub() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketAddress.Sub.Sub() with prover !!!! - no warnings
+Completed proving methods in TestSocketAddress.Sub
+Starting proof of TestSocketAddress.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketAddress.construct() with prover !!!! - no warnings
+Starting proof of TestSocketAddress.wrong_construct() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketAddress/TestSocketAddress.java:27: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check a == b;
+            ^
+Completed proof of TestSocketAddress.wrong_construct() with prover !!!! - with warnings
+Completed proving methods in TestSocketAddress
+1 verification failure

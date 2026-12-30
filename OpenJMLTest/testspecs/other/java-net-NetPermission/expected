@@ -1,0 +1,11 @@
+Proving methods in TestNetPermission
+Starting proof of TestNetPermission.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNetPermission.construct() with prover !!!! - no warnings
+Starting proof of TestNetPermission.wrong_construct() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-NetPermission/TestNetPermission.java:19: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check p == q;
+            ^
+Completed proof of TestNetPermission.wrong_construct() with prover !!!! - with warnings
+Completed proving methods in TestNetPermission
+1 verification failure

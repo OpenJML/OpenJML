@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-channels-ReadableByteChannel/TestReadableByteChannel.java:21: verify: JML assertion is false
+        //@ check !(-1 <= n <= 8);
+            ^
+DONE
+
+ERR:

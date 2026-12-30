@@ -1,0 +1,23 @@
+Proving methods in java.nio.channels.ServerSocketChannel
+Starting proof of java.nio.channels.ServerSocketChannel.ServerSocketChannel(java.nio.channels.spi.SelectorProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.channels.ServerSocketChannel.ServerSocketChannel(java.nio.channels.spi.SelectorProvider) with prover !!!! - no warnings
+Skipping proof of java.nio.channels.ServerSocketChannel.open() (Skipping java.nio.channels.ServerSocketChannel.open because it does not match .*ServerSocketChannel\.(ServerSocketChannel|accept|bind|getLocalAddress|<T>setOption|socket|validOps)\(.*)
+Skipping proof of java.nio.channels.ServerSocketChannel.open(java.net.ProtocolFamily) (Skipping java.nio.channels.ServerSocketChannel.open because it does not match .*ServerSocketChannel\.(ServerSocketChannel|accept|bind|getLocalAddress|<T>setOption|socket|validOps)\(.*)
+Starting proof of java.nio.channels.ServerSocketChannel.validOps() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.ServerSocketChannel.validOps() with prover !!!! - no warnings
+Starting proof of java.nio.channels.ServerSocketChannel.bind(java.net.@Nullable SocketAddress) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.ServerSocketChannel.bind(java.net.@Nullable SocketAddress) with prover !!!! - no warnings
+Starting proof of java.nio.channels.ServerSocketChannel.bind(java.net.@Nullable SocketAddress,int) with prover !!!!
+Completed proof of java.nio.channels.ServerSocketChannel.bind(java.net.@Nullable SocketAddress,int) with prover !!!! - no warnings
+Starting proof of java.nio.channels.ServerSocketChannel.<T>setOption(java.net.SocketOption<T>,@Nullable T) with prover !!!!
+Completed proof of java.nio.channels.ServerSocketChannel.<T>setOption(java.net.SocketOption<T>,@Nullable T) with prover !!!! - no warnings
+Starting proof of java.nio.channels.ServerSocketChannel.socket() with prover !!!!
+Completed proof of java.nio.channels.ServerSocketChannel.socket() with prover !!!! - no warnings
+Starting proof of java.nio.channels.ServerSocketChannel.accept() with prover !!!!
+Completed proof of java.nio.channels.ServerSocketChannel.accept() with prover !!!! - no warnings
+Starting proof of java.nio.channels.ServerSocketChannel.getLocalAddress() with prover !!!!
+Completed proof of java.nio.channels.ServerSocketChannel.getLocalAddress() with prover !!!! - no warnings
+Completed proving methods in java.nio.channels.ServerSocketChannel

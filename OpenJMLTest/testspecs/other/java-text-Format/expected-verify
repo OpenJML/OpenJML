@@ -1,0 +1,27 @@
+Proving methods in java.text.Format
+Starting proof of java.text.Format.Format() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.Format.Format() with prover !!!! - no warnings
+Starting proof of java.text.Format.format(@Nullable Object) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.Format.format(@Nullable Object) with prover !!!! - no warnings
+Starting proof of java.text.Format.format(@Nullable Object,StringBuffer,java.text.FieldPosition) with prover !!!!
+Completed proof of java.text.Format.format(@Nullable Object,StringBuffer,java.text.FieldPosition) with prover !!!! - no warnings
+Skipping proof of java.text.Format.formatToCharacterIterator(Object) (Skipping java.text.Format.formatToCharacterIterator because it does not match .*java\.text\.Format\.(Format|clone|format)\(.*)
+Skipping proof of java.text.Format.parseObject(String,java.text.ParsePosition) (Skipping java.text.Format.parseObject because it does not match .*java\.text\.Format\.(Format|clone|format)\(.*)
+Skipping proof of java.text.Format.parseObject(String) (Skipping java.text.Format.parseObject because it does not match .*java\.text\.Format\.(Format|clone|format)\(.*)
+Starting proof of java.text.Format.clone() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.Format.clone() with prover !!!! - no warnings
+Skipping proof of java.text.Format.createAttributedCharacterIterator(String) (Skipping java.text.Format.createAttributedCharacterIterator because it does not match .*java\.text\.Format\.(Format|clone|format)\(.*)
+Skipping proof of java.text.Format.createAttributedCharacterIterator(java.text.AttributedCharacterIterator[]) (Skipping java.text.Format.createAttributedCharacterIterator because it does not match .*java\.text\.Format\.(Format|clone|format)\(.*)
+Skipping proof of java.text.Format.createAttributedCharacterIterator(String,java.text.AttributedCharacterIterator.Attribute,Object) (Skipping java.text.Format.createAttributedCharacterIterator because it does not match .*java\.text\.Format\.(Format|clone|format)\(.*)
+Skipping proof of java.text.Format.createAttributedCharacterIterator(java.text.AttributedCharacterIterator,java.text.AttributedCharacterIterator.Attribute,Object) (Skipping java.text.Format.createAttributedCharacterIterator because it does not match .*java\.text\.Format\.(Format|clone|format)\(.*)
+Proving methods in java.text.Format.Field
+Skipping proof of java.text.Format.Field.Field(String) (Skipping java.text.Format.Field.Field because it does not match .*java\.text\.Format\.(Format|clone|format)\(.*)
+Completed proving methods in java.text.Format.Field
+Proving methods in java.text.Format.FieldDelegate
+Skipping proof of java.text.Format.FieldDelegate.formatted(java.text.Format.Field,Object,int,int,StringBuffer) (Skipping java.text.Format.FieldDelegate.formatted because it does not match .*java\.text\.Format\.(Format|clone|format)\(.*)
+Skipping proof of java.text.Format.FieldDelegate.formatted(int,java.text.Format.Field,Object,int,int,StringBuffer) (Skipping java.text.Format.FieldDelegate.formatted because it does not match .*java\.text\.Format\.(Format|clone|format)\(.*)
+Completed proving methods in java.text.Format.FieldDelegate
+Completed proving methods in java.text.Format

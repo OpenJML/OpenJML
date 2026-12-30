@@ -1,0 +1,24 @@
+Proving methods in TestGatheringByteChannel
+Starting proof of TestGatheringByteChannel.write(java.nio.channels.GatheringByteChannel,java.nio.ByteBuffer[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGatheringByteChannel.write(java.nio.channels.GatheringByteChannel,java.nio.ByteBuffer[]) with prover !!!! - no warnings
+Starting proof of TestGatheringByteChannel.badWrite(java.nio.channels.GatheringByteChannel,java.nio.ByteBuffer[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGatheringByteChannel.badWrite(java.nio.channels.GatheringByteChannel,java.nio.ByteBuffer[]) with prover !!!! - no warnings
+Starting proof of TestGatheringByteChannel.wrong_write_1(java.nio.channels.GatheringByteChannel,java.nio.ByteBuffer[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-GatheringByteChannel/TestGatheringByteChannel.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_write_1
+        //@ check !(n >= 0);
+            ^
+Completed proof of TestGatheringByteChannel.wrong_write_1(java.nio.channels.GatheringByteChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
+Starting proof of TestGatheringByteChannel.wrong_write_2(java.nio.channels.GatheringByteChannel,java.nio.ByteBuffer[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-GatheringByteChannel/TestGatheringByteChannel.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_write_2
+        //@ check !(n >= 0);
+            ^
+Completed proof of TestGatheringByteChannel.wrong_write_2(java.nio.channels.GatheringByteChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
+Starting proof of TestGatheringByteChannel.wrong_badWrite(java.nio.channels.GatheringByteChannel,java.nio.ByteBuffer[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-GatheringByteChannel/TestGatheringByteChannel.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_badWrite
+        //@ check !thrown;
+            ^
+Completed proof of TestGatheringByteChannel.wrong_badWrite(java.nio.channels.GatheringByteChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
+Completed proving methods in TestGatheringByteChannel
+3 verification failures

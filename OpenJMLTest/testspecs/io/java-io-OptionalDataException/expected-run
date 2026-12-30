@@ -1,0 +1,7 @@
+OUT:
+testspecs/io/java-io-OptionalDataException/TestOptionalDataException.java:36: verify: JML assertion is false
+        //@ check e.length == 0;
+            ^
+DONE
+
+ERR:

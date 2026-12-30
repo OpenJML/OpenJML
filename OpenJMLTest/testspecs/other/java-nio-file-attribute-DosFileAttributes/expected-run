@@ -1,0 +1,16 @@
+OUT:
+testspecs/other/java-nio-file-attribute-DosFileAttributes/TestDosFileAttributes.java:42: verify: JML assertion is false
+        //@ check r != f.isReadOnly();
+            ^
+testspecs/other/java-nio-file-attribute-DosFileAttributes/TestDosFileAttributes.java:47: verify: JML assertion is false
+        //@ check h != f.isHidden();
+            ^
+testspecs/other/java-nio-file-attribute-DosFileAttributes/TestDosFileAttributes.java:52: verify: JML assertion is false
+        //@ check a != f.isArchive();
+            ^
+testspecs/other/java-nio-file-attribute-DosFileAttributes/TestDosFileAttributes.java:57: verify: JML assertion is false
+        //@ check s != f.isSystem();
+            ^
+DONE
+
+ERR:

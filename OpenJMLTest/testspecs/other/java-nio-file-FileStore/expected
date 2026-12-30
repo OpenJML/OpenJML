@@ -1,0 +1,79 @@
+Proving methods in TestFileStore
+Proving methods in TestFileStore.MyStore
+Starting proof of TestFileStore.MyStore.MyStore() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileStore.MyStore.MyStore() with prover !!!! - no warnings
+Starting proof of TestFileStore.MyStore.name() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileStore.MyStore.name() with prover !!!! - no warnings
+Starting proof of TestFileStore.MyStore.type() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileStore.MyStore.type() with prover !!!! - no warnings
+Starting proof of TestFileStore.MyStore.isReadOnly() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileStore.MyStore.isReadOnly() with prover !!!! - no warnings
+Starting proof of TestFileStore.MyStore.getTotalSpace() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileStore.MyStore.getTotalSpace() with prover !!!! - no warnings
+Starting proof of TestFileStore.MyStore.getUsableSpace() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileStore.MyStore.getUsableSpace() with prover !!!! - no warnings
+Starting proof of TestFileStore.MyStore.getUnallocatedSpace() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileStore.MyStore.getUnallocatedSpace() with prover !!!! - no warnings
+Starting proof of TestFileStore.MyStore.supportsFileAttributeView(Class<? extends java.nio.file.attribute.FileAttributeView>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileStore.MyStore.supportsFileAttributeView(Class<? extends java.nio.file.attribute.FileAttributeView>) with prover !!!! - no warnings
+Starting proof of TestFileStore.MyStore.supportsFileAttributeView(String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileStore.MyStore.supportsFileAttributeView(String) with prover !!!! - no warnings
+Starting proof of TestFileStore.MyStore.<V>getFileStoreAttributeView(Class<V>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileStore.MyStore.<V>getFileStoreAttributeView(Class<V>) with prover !!!! - no warnings
+Starting proof of TestFileStore.MyStore.getAttribute(String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileStore.MyStore.getAttribute(String) with prover !!!! - no warnings
+Completed proving methods in TestFileStore.MyStore
+Starting proof of TestFileStore.query(java.nio.file.FileStore) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileStore.query(java.nio.file.FileStore) with prover !!!! - no warnings
+Starting proof of TestFileStore.wrong_query_1(java.nio.file.FileStore) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileStore/TestFileStore.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+        //@ check !(n != null & t != null);
+            ^
+Completed proof of TestFileStore.wrong_query_1(java.nio.file.FileStore) with prover !!!! - with warnings
+Starting proof of TestFileStore.wrong_query_2(java.nio.file.FileStore) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileStore/TestFileStore.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+        //@ check !(a >= 0);
+            ^
+Completed proof of TestFileStore.wrong_query_2(java.nio.file.FileStore) with prover !!!! - with warnings
+Starting proof of TestFileStore.wrong_query_3(java.nio.file.FileStore) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileStore/TestFileStore.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_query_3
+        //@ check !(u >= 0);
+            ^
+Completed proof of TestFileStore.wrong_query_3(java.nio.file.FileStore) with prover !!!! - with warnings
+Starting proof of TestFileStore.wrong_query_4(java.nio.file.FileStore) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileStore/TestFileStore.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_query_4
+        //@ check !(v >= 0);
+            ^
+Completed proof of TestFileStore.wrong_query_4(java.nio.file.FileStore) with prover !!!! - with warnings
+Starting proof of TestFileStore.wrong_query_5(java.nio.file.FileStore) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileStore/TestFileStore.java:88: verify: The prover cannot establish an assertion (Assert) in method wrong_query_5
+        //@ check !(b > 0);
+            ^
+Completed proof of TestFileStore.wrong_query_5(java.nio.file.FileStore) with prover !!!! - with warnings
+Starting proof of TestFileStore.wrong_query_6(java.nio.file.FileStore) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileStore/TestFileStore.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_query_6
+        //@ check o == null;
+            ^
+Completed proof of TestFileStore.wrong_query_6(java.nio.file.FileStore) with prover !!!! - with warnings
+Starting proof of TestFileStore.subclass() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileStore.subclass() with prover !!!! - no warnings
+Starting proof of TestFileStore.wrong_subclass() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileStore/TestFileStore.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_subclass
+        //@ check !(n >= 0);
+            ^
+Completed proof of TestFileStore.wrong_subclass() with prover !!!! - with warnings
+Completed proving methods in TestFileStore
+7 verification failures

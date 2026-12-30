@@ -1,0 +1,37 @@
+Proving methods in java.nio.channels.AsynchronousFileChannel
+Starting proof of java.nio.channels.AsynchronousFileChannel.AsynchronousFileChannel() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.channels.AsynchronousFileChannel.AsynchronousFileChannel() with prover !!!! - no warnings
+Skipping proof of java.nio.channels.AsynchronousFileChannel.open(java.nio.file.Path,java.util.Set<? extends java.nio.file.OpenOption>,java.util.concurrent.@Nullable ExecutorService,java.nio.file.attribute.FileAttribute<?>...) (Skipping java.nio.channels.AsynchronousFileChannel.open because it does not match .*AsynchronousFileChannel\.(AsynchronousFileChannel|force|<A>lock|lock|<A>read|read|size|truncate|tryLock|<A>write|write)\(.*)
+Skipping proof of java.nio.channels.AsynchronousFileChannel.open(java.nio.file.Path,java.nio.file.OpenOption...) (Skipping java.nio.channels.AsynchronousFileChannel.open because it does not match .*AsynchronousFileChannel\.(AsynchronousFileChannel|force|<A>lock|lock|<A>read|read|size|truncate|tryLock|<A>write|write)\(.*)
+Starting proof of java.nio.channels.AsynchronousFileChannel.size() with prover !!!!
+Completed proof of java.nio.channels.AsynchronousFileChannel.size() with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousFileChannel.truncate(long) with prover !!!!
+Completed proof of java.nio.channels.AsynchronousFileChannel.truncate(long) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousFileChannel.force(boolean) with prover !!!!
+Completed proof of java.nio.channels.AsynchronousFileChannel.force(boolean) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousFileChannel.<A>lock(long,long,boolean,@Nullable A,java.nio.channels.CompletionHandler<java.nio.channels.FileLock,? super A>) with prover !!!!
+Completed proof of java.nio.channels.AsynchronousFileChannel.<A>lock(long,long,boolean,@Nullable A,java.nio.channels.CompletionHandler<java.nio.channels.FileLock,? super A>) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousFileChannel.<A>lock(@Nullable A,java.nio.channels.CompletionHandler<java.nio.channels.FileLock,? super A>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.channels.AsynchronousFileChannel.<A>lock(@Nullable A,java.nio.channels.CompletionHandler<java.nio.channels.FileLock,? super A>) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousFileChannel.lock(long,long,boolean) with prover !!!!
+Completed proof of java.nio.channels.AsynchronousFileChannel.lock(long,long,boolean) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousFileChannel.lock() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.AsynchronousFileChannel.lock() with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousFileChannel.tryLock(long,long,boolean) with prover !!!!
+Completed proof of java.nio.channels.AsynchronousFileChannel.tryLock(long,long,boolean) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousFileChannel.tryLock() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.AsynchronousFileChannel.tryLock() with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousFileChannel.<A>read(java.nio.ByteBuffer,long,@Nullable A,java.nio.channels.CompletionHandler<Integer,? super A>) with prover !!!!
+Completed proof of java.nio.channels.AsynchronousFileChannel.<A>read(java.nio.ByteBuffer,long,@Nullable A,java.nio.channels.CompletionHandler<Integer,? super A>) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousFileChannel.read(java.nio.ByteBuffer,long) with prover !!!!
+Completed proof of java.nio.channels.AsynchronousFileChannel.read(java.nio.ByteBuffer,long) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousFileChannel.<A>write(java.nio.ByteBuffer,long,@Nullable A,java.nio.channels.CompletionHandler<Integer,? super A>) with prover !!!!
+Completed proof of java.nio.channels.AsynchronousFileChannel.<A>write(java.nio.ByteBuffer,long,@Nullable A,java.nio.channels.CompletionHandler<Integer,? super A>) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousFileChannel.write(java.nio.ByteBuffer,long) with prover !!!!
+Completed proof of java.nio.channels.AsynchronousFileChannel.write(java.nio.ByteBuffer,long) with prover !!!! - no warnings
+Skipping proof of java.nio.channels.AsynchronousFileChannel.<clinit>() (Skipping java.nio.channels.AsynchronousFileChannel.<clinit> because it does not match .*AsynchronousFileChannel\.(AsynchronousFileChannel|force|<A>lock|lock|<A>read|read|size|truncate|tryLock|<A>write|write)\(.*)
+Completed proving methods in java.nio.channels.AsynchronousFileChannel

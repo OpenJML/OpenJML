@@ -1,0 +1,3 @@
+# Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
+--method=.*java\.nio\.channels\.spi\.SelectorProvider\.(inheritedChannel|openDatagramChannel|openPipe|openSelector|openServerSocketChannel|openSocketChannel|provider)\(.*;.*java\.nio\.channels\.spi\.SelectorProvider\.SelectorProvider\((java\.lang\.)?Void\)
+--exclude=readObject;writeObject;readObjectNoData;readResolve;writeReplace;java\.nio\.channels\.spi\.SelectorProvider\.Holder\.<clinit>\(.*;java\.nio\.channels\.spi\.SelectorProvider\.Holder\.loadProviderAsService\(.*;java\.nio\.channels\.spi\.SelectorProvider\.Holder\.loadProviderFromProperty\(.*

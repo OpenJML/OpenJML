@@ -1,0 +1,2 @@
+# Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
+--method=.*SimpleDateFormat\.(checkNegativeNumberExpression|getDateFormatSymbols|initializeCalendar|isDigit|shouldObeyCount|toPattern|useDateFormatSymbols)\(.*

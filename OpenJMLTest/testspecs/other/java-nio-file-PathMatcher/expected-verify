@@ -1,0 +1,4 @@
+Proving methods in java.nio.file.PathMatcher
+Starting proof of java.nio.file.PathMatcher.matches(java.nio.file.Path) with prover !!!!
+Completed proof of java.nio.file.PathMatcher.matches(java.nio.file.Path) with prover !!!! - no warnings
+Completed proving methods in java.nio.file.PathMatcher

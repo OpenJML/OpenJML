@@ -1,0 +1,6 @@
+Proving methods in java.net.SocketOption
+Starting proof of java.net.SocketOption.name() with prover !!!!
+Completed proof of java.net.SocketOption.name() with prover !!!! - no warnings
+Starting proof of java.net.SocketOption.type() with prover !!!!
+Completed proof of java.net.SocketOption.type() with prover !!!! - no warnings
+Completed proving methods in java.net.SocketOption

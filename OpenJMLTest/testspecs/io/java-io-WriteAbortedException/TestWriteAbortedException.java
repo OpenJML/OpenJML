@@ -9,6 +9,8 @@ public class TestWriteAbortedException {
         wrong_construct_String_Exception_2();
         wrong_construct_String_Exception_3();
         wrong_construct_String_Exception_4();
+        detail("s", new IOException());
+        wrong_message(new WriteAbortedException("s", new IOException()));
         System.out.println("DONE");
     }
 
@@ -67,5 +69,16 @@ public class TestWriteAbortedException {
         thrown = false;
         try { e1.initCause(c2); } catch (IllegalStateException x) { thrown = true; }
         //@ check !(thrown & e1.getCause() == null);
+    }
+
+    public static void detail(String s, Exception x) {
+        WriteAbortedException e = new WriteAbortedException(s, x);
+        /*@ nullable */ Throwable c = e.getCause();
+        //@ check c == x & e.detail == x;
+    }
+
+    public static void wrong_message(WriteAbortedException e) {
+        /*@ nullable */ String m = e.getMessage();
+        //@ check m == null;
     }
 }

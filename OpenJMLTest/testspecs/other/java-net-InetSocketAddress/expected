@@ -1,0 +1,148 @@
+Proving methods in TestInetSocketAddress
+Starting proof of TestInetSocketAddress.port(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetSocketAddress.port(int) with prover !!!! - no warnings
+Starting proof of TestInetSocketAddress.address(java.net.InetAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetSocketAddress.address(java.net.InetAddress) with prover !!!! - no warnings
+Starting proof of TestInetSocketAddress.nullAddress() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetSocketAddress.nullAddress() with prover !!!! - no warnings
+Starting proof of TestInetSocketAddress.hostname() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetSocketAddress.hostname() with prover !!!! - no warnings
+Starting proof of TestInetSocketAddress.unresolved() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetSocketAddress.unresolved() with prover !!!! - no warnings
+Starting proof of TestInetSocketAddress.badPort() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetSocketAddress.badPort() with prover !!!! - no warnings
+Starting proof of TestInetSocketAddress.badPort2(java.net.InetAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetSocketAddress.badPort2(java.net.InetAddress) with prover !!!! - no warnings
+Starting proof of TestInetSocketAddress.nullHost() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetSocketAddress.nullHost() with prover !!!! - no warnings
+Starting proof of TestInetSocketAddress.nullHost2() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetSocketAddress.nullHost2() with prover !!!! - no warnings
+Starting proof of TestInetSocketAddress.equality() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInetSocketAddress.equality() with prover !!!! - no warnings
+Starting proof of TestInetSocketAddress.wrong_port_1(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_port_1
+        //@ check a.getPort() != p;
+            ^
+Completed proof of TestInetSocketAddress.wrong_port_1(int) with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_port_2(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_port_2
+        //@ check a.getAddress() == null;
+            ^
+Completed proof of TestInetSocketAddress.wrong_port_2(int) with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_port_3(int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:134: verify: The prover cannot establish an assertion (Assert) in method wrong_port_3
+        //@ check a.isUnresolved();
+            ^
+Completed proof of TestInetSocketAddress.wrong_port_3(int) with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_address_1(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:139: verify: The prover cannot establish an assertion (Assert) in method wrong_address_1
+        //@ check a.getPort() != 80;
+            ^
+Completed proof of TestInetSocketAddress.wrong_address_1(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_address_2(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_address_2
+        //@ check a.getAddress() != i;
+            ^
+Completed proof of TestInetSocketAddress.wrong_address_2(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_address_3(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_address_3
+        //@ check a.isUnresolved();
+            ^
+Completed proof of TestInetSocketAddress.wrong_address_3(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_nullAddress() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_nullAddress
+        //@ check a.getAddress() == null;
+            ^
+Completed proof of TestInetSocketAddress.wrong_nullAddress() with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_hostname_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_hostname_1
+        //@ check a.getPort() != 80;
+            ^
+Completed proof of TestInetSocketAddress.wrong_hostname_1() with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_hostname_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:164: verify: The prover cannot establish an assertion (Assert) in method wrong_hostname_2
+        //@ check !(a.isUnresolved() == (a.getAddress() == null));
+            ^
+Completed proof of TestInetSocketAddress.wrong_hostname_2() with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_hostname_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:170: verify: The prover cannot establish an assertion (Assert) in method wrong_hostname_3
+        //@ check s == null;
+            ^
+Completed proof of TestInetSocketAddress.wrong_hostname_3() with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_unresolved_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:175: verify: The prover cannot establish an assertion (Assert) in method wrong_unresolved_1
+        //@ check !a.isUnresolved();
+            ^
+Completed proof of TestInetSocketAddress.wrong_unresolved_1() with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_unresolved_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:180: verify: The prover cannot establish an assertion (Assert) in method wrong_unresolved_2
+        //@ check a.getAddress() != null;
+            ^
+Completed proof of TestInetSocketAddress.wrong_unresolved_2() with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_unresolved_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:185: verify: The prover cannot establish an assertion (Assert) in method wrong_unresolved_3
+        //@ check a.getPort() != 80;
+            ^
+Completed proof of TestInetSocketAddress.wrong_unresolved_3() with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_unresolved_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:191: verify: The prover cannot establish an assertion (Assert) in method wrong_unresolved_4
+        //@ check s == null;
+            ^
+Completed proof of TestInetSocketAddress.wrong_unresolved_4() with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_unresolved_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:198: verify: The prover cannot establish an assertion (Assert) in method wrong_unresolved_5
+        //@ check t == null;
+            ^
+Completed proof of TestInetSocketAddress.wrong_unresolved_5() with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_badPort() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:204: verify: The prover cannot establish an assertion (Assert) in method wrong_badPort
+        //@ check !thrown;
+            ^
+Completed proof of TestInetSocketAddress.wrong_badPort() with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_badPort2(java.net.InetAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:210: verify: The prover cannot establish an assertion (Assert) in method wrong_badPort2
+        //@ check !thrown;
+            ^
+Completed proof of TestInetSocketAddress.wrong_badPort2(java.net.InetAddress) with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_nullHost() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:216: verify: The prover cannot establish an assertion (Assert) in method wrong_nullHost
+        //@ check !thrown;
+            ^
+Completed proof of TestInetSocketAddress.wrong_nullHost() with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_nullHost2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:222: verify: The prover cannot establish an assertion (Assert) in method wrong_nullHost2
+        //@ check !thrown;
+            ^
+Completed proof of TestInetSocketAddress.wrong_nullHost2() with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_equality_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:228: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
+        //@ check b;
+            ^
+Completed proof of TestInetSocketAddress.wrong_equality_1() with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_equality_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:235: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
+        //@ check c;
+            ^
+Completed proof of TestInetSocketAddress.wrong_equality_2() with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_equality_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:243: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
+        //@ check !d;
+            ^
+Completed proof of TestInetSocketAddress.wrong_equality_3() with prover !!!! - with warnings
+Starting proof of TestInetSocketAddress.wrong_equality_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-InetSocketAddress/TestInetSocketAddress.java:252: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_4
+        //@ check e;
+            ^
+Completed proof of TestInetSocketAddress.wrong_equality_4() with prover !!!! - with warnings
+Completed proving methods in TestInetSocketAddress
+23 verification failures

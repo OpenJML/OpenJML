@@ -1,0 +1,16 @@
+OUT:
+testspecs/other/java-nio-channels-AsynchronousByteChannel/TestAsynchronousByteChannel.java:62: verify: JML assertion is false
+        //@ check !(w != null & r != null);
+            ^
+testspecs/other/java-nio-channels-AsynchronousByteChannel/TestAsynchronousByteChannel.java:68: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-channels-AsynchronousByteChannel/TestAsynchronousByteChannel.java:74: verify: JML assertion is false
+        //@ check h == null;
+            ^
+testspecs/other/java-nio-channels-AsynchronousByteChannel/TestAsynchronousByteChannel.java:79: verify: JML assertion is false
+        //@ check h == null;
+            ^
+DONE
+
+ERR:

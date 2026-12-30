@@ -1,0 +1,26 @@
+Proving methods in TestGroupPrincipal
+Starting proof of TestGroupPrincipal.query(java.nio.file.attribute.GroupPrincipal) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestGroupPrincipal.query(java.nio.file.attribute.GroupPrincipal) with prover !!!! - no warnings
+Starting proof of TestGroupPrincipal.wrong_query_1(java.nio.file.attribute.GroupPrincipal) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-GroupPrincipal/TestGroupPrincipal.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+        //@ check n != p.getName();
+            ^
+Completed proof of TestGroupPrincipal.wrong_query_1(java.nio.file.attribute.GroupPrincipal) with prover !!!! - with warnings
+Starting proof of TestGroupPrincipal.wrong_query_2(java.nio.file.attribute.GroupPrincipal) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-GroupPrincipal/TestGroupPrincipal.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+        //@ check s == null;
+            ^
+Completed proof of TestGroupPrincipal.wrong_query_2(java.nio.file.attribute.GroupPrincipal) with prover !!!! - with warnings
+Starting proof of TestGroupPrincipal.wrong_query_3(java.nio.file.attribute.GroupPrincipal) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-GroupPrincipal/TestGroupPrincipal.java:43: verify: The prover cannot establish an assertion (Assert) in method wrong_query_3
+        //@ check b;
+            ^
+Completed proof of TestGroupPrincipal.wrong_query_3(java.nio.file.attribute.GroupPrincipal) with prover !!!! - with warnings
+Starting proof of TestGroupPrincipal.wrong_query_4(java.nio.file.attribute.GroupPrincipal) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-GroupPrincipal/TestGroupPrincipal.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_query_4
+        //@ check !c;
+            ^
+Completed proof of TestGroupPrincipal.wrong_query_4(java.nio.file.attribute.GroupPrincipal) with prover !!!! - with warnings
+Completed proving methods in TestGroupPrincipal
+4 verification failures

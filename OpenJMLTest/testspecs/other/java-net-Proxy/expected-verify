@@ -1,0 +1,22 @@
+Proving methods in java.net.Proxy
+Proving methods in java.net.Proxy.Type
+Skipping proof of java.net.Proxy.Type.Type() (Skipping java.net.Proxy.Type.Type because it does not match .*Proxy\.(address|toString|type)\(.*;.*Proxy\.Proxy\(\))
+Completed proving methods in java.net.Proxy.Type
+Starting proof of java.net.Proxy.Proxy() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.Proxy.Proxy() with prover !!!! - no warnings
+Skipping proof of java.net.Proxy.Proxy(java.net.Proxy.Type,java.net.@Nullable SocketAddress) (Skipping java.net.Proxy.Proxy because it does not match .*Proxy\.(address|toString|type)\(.*;.*Proxy\.Proxy\(\))
+Starting proof of java.net.Proxy.type() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Proxy.type() with prover !!!! - no warnings
+Starting proof of java.net.Proxy.address() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Proxy.address() with prover !!!! - no warnings
+Starting proof of java.net.Proxy.toString() with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.net.Proxy.toString() with prover !!!! - no warnings
+Skipping proof of java.net.Proxy.equals(@Nullable Object) (Skipping java.net.Proxy.equals because it does not match .*Proxy\.(address|toString|type)\(.*;.*Proxy\.Proxy\(\))
+Skipping proof of java.net.Proxy.hashCode() (Skipping java.net.Proxy.hashCode because it does not match .*Proxy\.(address|toString|type)\(.*;.*Proxy\.Proxy\(\))
+Skipping proof of java.net.Proxy.<clinit>() (Skipping java.net.Proxy.<clinit> because it does not match .*Proxy\.(address|toString|type)\(.*;.*Proxy\.Proxy\(\))
+Completed proving methods in java.net.Proxy

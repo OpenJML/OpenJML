@@ -1,15 +1,18 @@
 OUT:
-testspecs/io/java-io-WriteAbortedException/TestWriteAbortedException.java:35: verify: JML assertion is false
+testspecs/io/java-io-WriteAbortedException/TestWriteAbortedException.java:37: verify: JML assertion is false
         //@ check e0.getCause() != x0;
             ^
-testspecs/io/java-io-WriteAbortedException/TestWriteAbortedException.java:45: verify: JML assertion is false
+testspecs/io/java-io-WriteAbortedException/TestWriteAbortedException.java:47: verify: JML assertion is false
         //@ check !(thrown & e0.getCause() == x0);
             ^
-testspecs/io/java-io-WriteAbortedException/TestWriteAbortedException.java:56: verify: JML assertion is false
+testspecs/io/java-io-WriteAbortedException/TestWriteAbortedException.java:58: verify: JML assertion is false
         //@ check e1.getCause() != null;
             ^
-testspecs/io/java-io-WriteAbortedException/TestWriteAbortedException.java:69: verify: JML assertion is false
+testspecs/io/java-io-WriteAbortedException/TestWriteAbortedException.java:71: verify: JML assertion is false
         //@ check !(thrown & e1.getCause() == null);
+            ^
+testspecs/io/java-io-WriteAbortedException/TestWriteAbortedException.java:82: verify: JML assertion is false
+        //@ check m == null;
             ^
 DONE
 

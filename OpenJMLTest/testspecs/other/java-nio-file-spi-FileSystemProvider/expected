@@ -1,0 +1,42 @@
+Proving methods in TestFileSystemProvider
+Proving methods in TestFileSystemProvider.MyProvider
+Starting proof of TestFileSystemProvider.MyProvider.MyProvider() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystemProvider.MyProvider.MyProvider() with prover !!!! - no warnings
+Completed proving methods in TestFileSystemProvider.MyProvider
+Starting proof of TestFileSystemProvider.installed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystemProvider.installed() with prover !!!! - no warnings
+Starting proof of TestFileSystemProvider.same(java.nio.file.spi.FileSystemProvider,java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystemProvider.same(java.nio.file.spi.FileSystemProvider,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestFileSystemProvider.output(java.nio.file.spi.FileSystemProvider,java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystemProvider.output(java.nio.file.spi.FileSystemProvider,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestFileSystemProvider.channels(java.nio.file.spi.FileSystemProvider,java.nio.file.Path,java.util.Set<java.nio.file.OpenOption>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystemProvider.channels(java.nio.file.spi.FileSystemProvider,java.nio.file.Path,java.util.Set<java.nio.file.OpenOption>) with prover !!!! - no warnings
+Starting proof of TestFileSystemProvider.queries(java.nio.file.spi.FileSystemProvider,java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystemProvider.queries(java.nio.file.spi.FileSystemProvider,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestFileSystemProvider.changes(java.nio.file.spi.FileSystemProvider,java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystemProvider.changes(java.nio.file.spi.FileSystemProvider,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestFileSystemProvider.systems(java.nio.file.spi.FileSystemProvider,java.net.URI) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystemProvider.systems(java.nio.file.spi.FileSystemProvider,java.net.URI) with prover !!!! - no warnings
+Starting proof of TestFileSystemProvider.newSystem(java.nio.file.spi.FileSystemProvider,java.net.URI,java.nio.file.Path,java.util.Map<String,String>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystemProvider.newSystem(java.nio.file.spi.FileSystemProvider,java.net.URI,java.nio.file.Path,java.util.Map<String,String>) with prover !!!! - no warnings
+Starting proof of TestFileSystemProvider.wrong_exists(java.nio.file.spi.FileSystemProvider,java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-spi-FileSystemProvider/TestFileSystemProvider.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_exists
+        //@ check x;
+            ^
+Completed proof of TestFileSystemProvider.wrong_exists(java.nio.file.spi.FileSystemProvider,java.nio.file.Path) with prover !!!! - with warnings
+Starting proof of TestFileSystemProvider.wrong_same(java.nio.file.spi.FileSystemProvider,java.nio.file.Path,java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-spi-FileSystemProvider/TestFileSystemProvider.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_same
+        //@ check b;
+            ^
+Completed proof of TestFileSystemProvider.wrong_same(java.nio.file.spi.FileSystemProvider,java.nio.file.Path,java.nio.file.Path) with prover !!!! - with warnings
+Completed proving methods in TestFileSystemProvider
+2 verification failures

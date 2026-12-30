@@ -1,0 +1,28 @@
+Proving methods in TestCharsetDecoderCoding
+Starting proof of TestCharsetDecoderCoding.steps(java.nio.charset.CharsetDecoder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharsetDecoderCoding.steps(java.nio.charset.CharsetDecoder) with prover !!!! - no warnings
+Starting proof of TestCharsetDecoderCoding.badFlush(java.nio.charset.CharsetDecoder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharsetDecoderCoding.badFlush(java.nio.charset.CharsetDecoder) with prover !!!! - no warnings
+Starting proof of TestCharsetDecoderCoding.whole(java.nio.charset.CharsetDecoder) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestCharsetDecoderCoding.whole(java.nio.charset.CharsetDecoder) with prover !!!! - no warnings
+Starting proof of TestCharsetDecoderCoding.wrong_badFlush(java.nio.charset.CharsetDecoder) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder-coding/TestCharsetDecoderCoding.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_badFlush
+        //@ check !thrown;
+            ^
+Completed proof of TestCharsetDecoderCoding.wrong_badFlush(java.nio.charset.CharsetDecoder) with prover !!!! - with warnings
+Starting proof of TestCharsetDecoderCoding.wrong_steps(java.nio.charset.CharsetDecoder) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder-coding/TestCharsetDecoderCoding.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_steps
+        //@ check p == 0;
+            ^
+Completed proof of TestCharsetDecoderCoding.wrong_steps(java.nio.charset.CharsetDecoder) with prover !!!! - with warnings
+Starting proof of TestCharsetDecoderCoding.wrong_whole(java.nio.charset.CharsetDecoder) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder-coding/TestCharsetDecoderCoding.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_whole
+        //@ check n == 1;
+            ^
+Completed proof of TestCharsetDecoderCoding.wrong_whole(java.nio.charset.CharsetDecoder) with prover !!!! - with warnings
+Completed proving methods in TestCharsetDecoderCoding
+3 verification failures

@@ -1,0 +1,58 @@
+OUT:
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:140: verify: JML assertion is false
+        //@ check r != b;
+            ^
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:149: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 2 & b.limit() == 6);
+            ^
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:156: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 2 & b.limit() == 2);
+            ^
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:164: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 0 & b.limit() == 2);
+            ^
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:174: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 0 & b.limit() == 6);
+            ^
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:181: verify: JML assertion is false
+        //@ check b.limit() != n;
+            ^
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:188: verify: JML assertion is false
+        //@ check !(b.position() == (p > n ? n : p));
+            ^
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:196: verify: JML assertion is false
+        //@ check !(r == b & a[0] == 1 & a[1] == 8 & a[2] == 9 & a[3] == 4 & b.position() == 3);
+            ^
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:205: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 3 & a[2] == 9 & a[3] == 6 & a[4] == 5);
+            ^
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:216: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 3 & d[0] == 9 & d[1] == 6);
+            ^
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:225: verify: JML assertion is false
+        //@ check d[0] != x;
+            ^
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:233: verify: JML assertion is false
+        //@ check n != 0;
+            ^
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:241: verify: JML assertion is false
+        //@ check k != 2;
+            ^
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:248: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:255: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:262: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:269: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-FloatBuffer-operations/TestFloatBufferOperations.java:276: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

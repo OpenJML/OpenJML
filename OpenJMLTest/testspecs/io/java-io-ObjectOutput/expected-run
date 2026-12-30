@@ -1,0 +1,13 @@
+OUT:
+testspecs/io/java-io-ObjectOutput/TestObjectOutput.java:46: verify: JML assertion is false
+        //@ check b[1] != 2;
+            ^
+testspecs/io/java-io-ObjectOutput/TestObjectOutput.java:53: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-ObjectOutput/TestObjectOutput.java:59: verify: JML assertion is false
+        //@ check o == null;
+            ^
+DONE
+
+ERR:

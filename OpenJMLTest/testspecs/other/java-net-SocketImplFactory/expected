@@ -1,0 +1,11 @@
+Proving methods in TestSocketImplFactory
+Starting proof of TestSocketImplFactory.create(java.net.SocketImplFactory) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImplFactory.create(java.net.SocketImplFactory) with prover !!!! - no warnings
+Starting proof of TestSocketImplFactory.wrong_create(java.net.SocketImplFactory) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-SocketImplFactory/TestSocketImplFactory.java:24: verify: The prover cannot establish an assertion (Assert) in method wrong_create
+        //@ check i == null;
+            ^
+Completed proof of TestSocketImplFactory.wrong_create(java.net.SocketImplFactory) with prover !!!! - with warnings
+Completed proving methods in TestSocketImplFactory
+1 verification failure

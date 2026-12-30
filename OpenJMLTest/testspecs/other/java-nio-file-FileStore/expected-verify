@@ -1,0 +1,27 @@
+Proving methods in java.nio.file.FileStore
+Starting proof of java.nio.file.FileStore.FileStore() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.file.FileStore.FileStore() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileStore.name() with prover !!!!
+Completed proof of java.nio.file.FileStore.name() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileStore.type() with prover !!!!
+Completed proof of java.nio.file.FileStore.type() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileStore.isReadOnly() with prover !!!!
+Completed proof of java.nio.file.FileStore.isReadOnly() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileStore.getTotalSpace() with prover !!!!
+Completed proof of java.nio.file.FileStore.getTotalSpace() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileStore.getUsableSpace() with prover !!!!
+Completed proof of java.nio.file.FileStore.getUsableSpace() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileStore.getUnallocatedSpace() with prover !!!!
+Completed proof of java.nio.file.FileStore.getUnallocatedSpace() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileStore.getBlockSize() with prover !!!!
+Completed proof of java.nio.file.FileStore.getBlockSize() with prover !!!! - no warnings
+Starting proof of java.nio.file.FileStore.supportsFileAttributeView(Class<? extends java.nio.file.attribute.FileAttributeView>) with prover !!!!
+Completed proof of java.nio.file.FileStore.supportsFileAttributeView(Class<? extends java.nio.file.attribute.FileAttributeView>) with prover !!!! - no warnings
+Starting proof of java.nio.file.FileStore.supportsFileAttributeView(String) with prover !!!!
+Completed proof of java.nio.file.FileStore.supportsFileAttributeView(String) with prover !!!! - no warnings
+Starting proof of java.nio.file.FileStore.<V>getFileStoreAttributeView(Class<V>) with prover !!!!
+Completed proof of java.nio.file.FileStore.<V>getFileStoreAttributeView(Class<V>) with prover !!!! - no warnings
+Starting proof of java.nio.file.FileStore.getAttribute(String) with prover !!!!
+Completed proof of java.nio.file.FileStore.getAttribute(String) with prover !!!! - no warnings
+Completed proving methods in java.nio.file.FileStore

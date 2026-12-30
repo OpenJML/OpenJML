@@ -1,4 +1,0 @@
-begin()
-end(boolean)
-implCloseChannel()
-isOpen()

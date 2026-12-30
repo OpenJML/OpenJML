@@ -1,0 +1,94 @@
+OUT:
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:147: verify: JML assertion is false
+        //@ check p.getData() != b;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:153: verify: JML assertion is false
+        //@ check p.getOffset() != 0;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:159: verify: JML assertion is false
+        //@ check p.getLength() != 5;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:165: verify: JML assertion is false
+        //@ check p.getAddress() != null;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:172: verify: JML assertion is false
+        //@ check p.getData() != b;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:179: verify: JML assertion is false
+        //@ check p.getOffset() != off;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:186: verify: JML assertion is false
+        //@ check p.getLength() != len;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:191: verify: JML assertion is false
+        //@ check p.getAddress() != a;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:196: verify: JML assertion is false
+        //@ check p.getPort() != 80;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:201: verify: JML assertion is false
+        //@ check q.getAddress() != a;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:206: verify: JML assertion is false
+        //@ check q.getOffset() != 1;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:211: verify: JML assertion is false
+        //@ check p.getAddress() != a;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:216: verify: JML assertion is false
+        //@ check p.getPort() != 80;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:221: verify: JML assertion is false
+        //@ check q.getAddress() != a;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:228: verify: JML assertion is false
+        //@ check p.getData() != c;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:235: verify: JML assertion is false
+        //@ check p.getOffset() != 3;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:242: verify: JML assertion is false
+        //@ check p.getLength() != 4;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:250: verify: JML assertion is false
+        //@ check p.getLength() != 17;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:259: verify: JML assertion is false
+        //@ check p.getPort() != 81;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:269: verify: JML assertion is false
+        //@ check p.getAddress() != a;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:280: verify: JML assertion is false
+        //@ check p.getAddress() != null;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:292: verify: JML assertion is false
+        //@ check p.getOffset() != 0;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:304: verify: JML assertion is false
+        //@ check p.getLength() != 20;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:310: verify: JML assertion is false
+        //@ check p.getAddress() != a;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:317: verify: JML assertion is false
+        //@ check s.getPort() != 80;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:324: verify: JML assertion is false
+        //@ check s.getAddress() != a;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:330: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:337: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:344: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-DatagramPacket/TestDatagramPacket.java:351: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

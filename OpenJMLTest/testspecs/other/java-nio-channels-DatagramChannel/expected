@@ -1,0 +1,112 @@
+Proving methods in TestDatagramChannel
+Proving methods in TestDatagramChannel.MyDatagramChannel
+Starting proof of TestDatagramChannel.MyDatagramChannel.MyDatagramChannel(java.nio.channels.spi.SelectorProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramChannel.MyDatagramChannel.MyDatagramChannel(java.nio.channels.spi.SelectorProvider) with prover !!!! - no warnings
+Completed proving methods in TestDatagramChannel.MyDatagramChannel
+Starting proof of TestDatagramChannel.open() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramChannel.open() with prover !!!! - no warnings
+Starting proof of TestDatagramChannel.connect(java.nio.channels.DatagramChannel,java.net.SocketAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramChannel.connect(java.nio.channels.DatagramChannel,java.net.SocketAddress) with prover !!!! - no warnings
+Starting proof of TestDatagramChannel.receive(java.nio.channels.DatagramChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramChannel.receive(java.nio.channels.DatagramChannel) with prover !!!! - no warnings
+Starting proof of TestDatagramChannel.wrong_open_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_open_1
+        //@ check b;
+            ^
+Completed proof of TestDatagramChannel.wrong_open_1() with prover !!!! - with warnings
+Starting proof of TestDatagramChannel.wrong_open_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_open_2
+        //@ check !(v == SelectionKey.OP_READ + SelectionKey.OP_WRITE);
+            ^
+Completed proof of TestDatagramChannel.wrong_open_2() with prover !!!! - with warnings
+Starting proof of TestDatagramChannel.wrong_connect_1(java.nio.channels.DatagramChannel,java.net.SocketAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_1
+        //@ check !(d == c & b);
+            ^
+Completed proof of TestDatagramChannel.wrong_connect_1(java.nio.channels.DatagramChannel,java.net.SocketAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramChannel.wrong_connect_2(java.nio.channels.DatagramChannel,java.net.SocketAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_2
+        //@ check b;
+            ^
+Completed proof of TestDatagramChannel.wrong_connect_2(java.nio.channels.DatagramChannel,java.net.SocketAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramChannel.wrong_receive(java.nio.channels.DatagramChannel) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_receive
+        //@ check !(a == null ==> b.position() == 0);
+            ^
+Completed proof of TestDatagramChannel.wrong_receive(java.nio.channels.DatagramChannel) with prover !!!! - with warnings
+Starting proof of TestDatagramChannel.query() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramChannel.query() with prover !!!! - no warnings
+Starting proof of TestDatagramChannel.send(java.nio.channels.DatagramChannel,java.nio.ByteBuffer,java.net.SocketAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramChannel.send(java.nio.channels.DatagramChannel,java.nio.ByteBuffer,java.net.SocketAddress) with prover !!!! - no warnings
+Starting proof of TestDatagramChannel.transfer(java.nio.channels.DatagramChannel,java.nio.ByteBuffer[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramChannel.transfer(java.nio.channels.DatagramChannel,java.nio.ByteBuffer[]) with prover !!!! - no warnings
+Starting proof of TestDatagramChannel.transferPart(java.nio.channels.DatagramChannel,java.nio.ByteBuffer[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramChannel.transferPart(java.nio.channels.DatagramChannel,java.nio.ByteBuffer[]) with prover !!!! - no warnings
+Starting proof of TestDatagramChannel.badTransfer(java.nio.channels.DatagramChannel,java.nio.ByteBuffer[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramChannel.badTransfer(java.nio.channels.DatagramChannel,java.nio.ByteBuffer[]) with prover !!!! - no warnings
+Starting proof of TestDatagramChannel.wrong_query_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+        //@ check b;
+            ^
+Completed proof of TestDatagramChannel.wrong_query_1() with prover !!!! - with warnings
+Starting proof of TestDatagramChannel.wrong_query_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+        //@ check d != c;
+            ^
+Completed proof of TestDatagramChannel.wrong_query_2() with prover !!!! - with warnings
+Starting proof of TestDatagramChannel.wrong_query_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_query_3
+        //@ check s != c.socket();
+            ^
+Completed proof of TestDatagramChannel.wrong_query_3() with prover !!!! - with warnings
+Starting proof of TestDatagramChannel.wrong_send(java.nio.channels.DatagramChannel,java.nio.ByteBuffer,java.net.SocketAddress) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:173: verify: The prover cannot establish an assertion (Assert) in method wrong_send
+        //@ check !(p == k + n);
+            ^
+Completed proof of TestDatagramChannel.wrong_send(java.nio.channels.DatagramChannel,java.nio.ByteBuffer,java.net.SocketAddress) with prover !!!! - with warnings
+Starting proof of TestDatagramChannel.wrong_transfer_1(java.nio.channels.DatagramChannel,java.nio.ByteBuffer[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:178: verify: The prover cannot establish an assertion (Assert) in method wrong_transfer_1
+        //@ check !(n >= -1);
+            ^
+Completed proof of TestDatagramChannel.wrong_transfer_1(java.nio.channels.DatagramChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
+Starting proof of TestDatagramChannel.wrong_transfer_2(java.nio.channels.DatagramChannel,java.nio.ByteBuffer[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:184: verify: The prover cannot establish an assertion (Assert) in method wrong_transfer_2
+        //@ check !(n >= 0);
+            ^
+Completed proof of TestDatagramChannel.wrong_transfer_2(java.nio.channels.DatagramChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
+Starting proof of TestDatagramChannel.wrong_transferPart_1(java.nio.channels.DatagramChannel,java.nio.ByteBuffer[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:189: verify: The prover cannot establish an assertion (Assert) in method wrong_transferPart_1
+        //@ check !(n >= -1);
+            ^
+Completed proof of TestDatagramChannel.wrong_transferPart_1(java.nio.channels.DatagramChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
+Starting proof of TestDatagramChannel.wrong_transferPart_2(java.nio.channels.DatagramChannel,java.nio.ByteBuffer[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:195: verify: The prover cannot establish an assertion (Assert) in method wrong_transferPart_2
+        //@ check !(n >= 0);
+            ^
+Completed proof of TestDatagramChannel.wrong_transferPart_2(java.nio.channels.DatagramChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
+Starting proof of TestDatagramChannel.wrong_badTransfer(java.nio.channels.DatagramChannel,java.nio.ByteBuffer[]) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-DatagramChannel/TestDatagramChannel.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_badTransfer
+        //@ check !thrown;
+            ^
+Completed proof of TestDatagramChannel.wrong_badTransfer(java.nio.channels.DatagramChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
+Starting proof of TestDatagramChannel.badReadRange(java.nio.ByteBuffer[],int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramChannel.badReadRange(java.nio.ByteBuffer[],int,int) with prover !!!! - no warnings
+Starting proof of TestDatagramChannel.receiveReadOnly(java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramChannel.receiveReadOnly(java.nio.ByteBuffer) with prover !!!! - no warnings
+Starting proof of TestDatagramChannel.writeRead(java.nio.channels.DatagramChannel,java.nio.ByteBuffer,java.nio.ByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDatagramChannel.writeRead(java.nio.channels.DatagramChannel,java.nio.ByteBuffer,java.nio.ByteBuffer) with prover !!!! - no warnings
+Completed proving methods in TestDatagramChannel
+14 verification failures

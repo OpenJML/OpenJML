@@ -1,0 +1,106 @@
+Proving methods in TestObjectInputFilter
+Proving methods in TestObjectInputFilter.Info
+Starting proof of TestObjectInputFilter.Info.Info() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputFilter.Info.Info() with prover !!!! - no warnings
+Starting proof of TestObjectInputFilter.Info.serialClass() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestObjectInputFilter.Info.serialClass() with prover !!!! - no warnings
+Starting proof of TestObjectInputFilter.Info.arrayLength() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestObjectInputFilter.Info.arrayLength() with prover !!!! - no warnings
+Starting proof of TestObjectInputFilter.Info.depth() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestObjectInputFilter.Info.depth() with prover !!!! - no warnings
+Starting proof of TestObjectInputFilter.Info.references() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestObjectInputFilter.Info.references() with prover !!!! - no warnings
+Starting proof of TestObjectInputFilter.Info.streamBytes() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestObjectInputFilter.Info.streamBytes() with prover !!!! - no warnings
+Completed proving methods in TestObjectInputFilter.Info
+Starting proof of TestObjectInputFilter.merge(java.io.ObjectInputFilter) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputFilter.merge(java.io.ObjectInputFilter) with prover !!!! - no warnings
+Starting proof of TestObjectInputFilter.wrong_merge_1(java.io.ObjectInputFilter) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_merge_1
+        //@ check g != f;
+            ^
+Completed proof of TestObjectInputFilter.wrong_merge_1(java.io.ObjectInputFilter) with prover !!!! - with warnings
+Starting proof of TestObjectInputFilter.wrong_merge_2(java.io.ObjectInputFilter) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_merge_2
+        //@ check h != null;
+            ^
+Completed proof of TestObjectInputFilter.wrong_merge_2(java.io.ObjectInputFilter) with prover !!!! - with warnings
+Starting proof of TestObjectInputFilter.info(java.io.ObjectInputFilter.FilterInfo) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputFilter.info(java.io.ObjectInputFilter.FilterInfo) with prover !!!! - no warnings
+Starting proof of TestObjectInputFilter.filters(java.io.ObjectInputFilter,java.io.ObjectInputFilter.FilterInfo) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputFilter.filters(java.io.ObjectInputFilter,java.io.ObjectInputFilter.FilterInfo) with prover !!!! - no warnings
+Starting proof of TestObjectInputFilter.statuses(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputFilter.statuses(String) with prover !!!! - no warnings
+Starting proof of TestObjectInputFilter.config() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputFilter.config() with prover !!!! - no warnings
+Starting proof of TestObjectInputFilter.setConfig(java.io.ObjectInputFilter,java.util.function.BinaryOperator<java.io.ObjectInputFilter>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputFilter.setConfig(java.io.ObjectInputFilter,java.util.function.BinaryOperator<java.io.ObjectInputFilter>) with prover !!!! - no warnings
+Starting proof of TestObjectInputFilter.wrong_info_1(java.io.ObjectInputFilter.FilterInfo) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_info_1
+        //@ check !(a >= -1);
+            ^
+Completed proof of TestObjectInputFilter.wrong_info_1(java.io.ObjectInputFilter.FilterInfo) with prover !!!! - with warnings
+Starting proof of TestObjectInputFilter.wrong_info_2(java.io.ObjectInputFilter.FilterInfo) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_info_2
+        //@ check !(d >= 1);
+            ^
+Completed proof of TestObjectInputFilter.wrong_info_2(java.io.ObjectInputFilter.FilterInfo) with prover !!!! - with warnings
+Starting proof of TestObjectInputFilter.wrong_info_3(java.io.ObjectInputFilter.FilterInfo) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:113: verify: The prover cannot establish an assertion (Assert) in method wrong_info_3
+        //@ check !(r >= 0);
+            ^
+Completed proof of TestObjectInputFilter.wrong_info_3(java.io.ObjectInputFilter.FilterInfo) with prover !!!! - with warnings
+Starting proof of TestObjectInputFilter.wrong_info_4(java.io.ObjectInputFilter.FilterInfo) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_info_4
+        //@ check !(s >= 0);
+            ^
+Completed proof of TestObjectInputFilter.wrong_info_4(java.io.ObjectInputFilter.FilterInfo) with prover !!!! - with warnings
+Starting proof of TestObjectInputFilter.wrong_filters_1(java.io.ObjectInputFilter,java.io.ObjectInputFilter.FilterInfo) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_filters_1
+        //@ check g == f;
+            ^
+Completed proof of TestObjectInputFilter.wrong_filters_1(java.io.ObjectInputFilter,java.io.ObjectInputFilter.FilterInfo) with prover !!!! - with warnings
+Starting proof of TestObjectInputFilter.wrong_filters_2(java.io.ObjectInputFilter,java.io.ObjectInputFilter.FilterInfo) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_filters_2
+        //@ check h == f;
+            ^
+Completed proof of TestObjectInputFilter.wrong_filters_2(java.io.ObjectInputFilter,java.io.ObjectInputFilter.FilterInfo) with prover !!!! - with warnings
+Starting proof of TestObjectInputFilter.wrong_filters_3(java.io.ObjectInputFilter,java.io.ObjectInputFilter.FilterInfo) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_filters_3
+        //@ check s == null;
+            ^
+Completed proof of TestObjectInputFilter.wrong_filters_3(java.io.ObjectInputFilter,java.io.ObjectInputFilter.FilterInfo) with prover !!!! - with warnings
+Starting proof of TestObjectInputFilter.wrong_statuses_1(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:142: verify: The prover cannot establish an assertion (Assert) in method wrong_statuses_1
+        //@ check a.length != 3;
+            ^
+Completed proof of TestObjectInputFilter.wrong_statuses_1(String) with prover !!!! - with warnings
+Starting proof of TestObjectInputFilter.wrong_statuses_2(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_statuses_2
+        //@ check s == null;
+            ^
+Completed proof of TestObjectInputFilter.wrong_statuses_2(String) with prover !!!! - with warnings
+Starting proof of TestObjectInputFilter.wrong_config() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:154: verify: The prover cannot establish an assertion (Assert) in method wrong_config
+        //@ check o == null;
+            ^
+Completed proof of TestObjectInputFilter.wrong_config() with prover !!!! - with warnings
+Starting proof of TestObjectInputFilter.wrong_setConfig(java.io.ObjectInputFilter,java.util.function.BinaryOperator<java.io.ObjectInputFilter>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:160: verify: The prover cannot establish an assertion (Assert) in method wrong_setConfig
+        //@ check f == null;
+            ^
+Completed proof of TestObjectInputFilter.wrong_setConfig(java.io.ObjectInputFilter,java.util.function.BinaryOperator<java.io.ObjectInputFilter>) with prover !!!! - with warnings
+Completed proving methods in TestObjectInputFilter
+13 verification failures

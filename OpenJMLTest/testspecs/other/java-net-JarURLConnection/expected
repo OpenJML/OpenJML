@@ -1,0 +1,49 @@
+Proving methods in TestJarURLConnection
+Proving methods in TestJarURLConnection.MyConnection
+Starting proof of TestJarURLConnection.MyConnection.MyConnection(java.net.URL) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarURLConnection.MyConnection.MyConnection(java.net.URL) with prover !!!! - no warnings
+Completed proving methods in TestJarURLConnection.MyConnection
+Starting proof of TestJarURLConnection.entry(java.net.JarURLConnection) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarURLConnection.entry(java.net.JarURLConnection) with prover !!!! - no warnings
+Starting proof of TestJarURLConnection.wrong_entry_1(java.net.JarURLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-JarURLConnection/TestJarURLConnection.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_entry_1
+            //@ check e != null;
+                ^
+Completed proof of TestJarURLConnection.wrong_entry_1(java.net.JarURLConnection) with prover !!!! - with warnings
+Starting proof of TestJarURLConnection.wrong_entry_2(java.net.JarURLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-JarURLConnection/TestJarURLConnection.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_entry_2
+        //@ check u != v;
+            ^
+Completed proof of TestJarURLConnection.wrong_entry_2(java.net.JarURLConnection) with prover !!!! - with warnings
+Starting proof of TestJarURLConnection.contents(java.net.JarURLConnection) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJarURLConnection.contents(java.net.JarURLConnection) with prover !!!! - no warnings
+Starting proof of TestJarURLConnection.noEntry(java.net.JarURLConnection) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestJarURLConnection.noEntry(java.net.JarURLConnection) with prover !!!! - no warnings
+Starting proof of TestJarURLConnection.noCertificates(java.net.JarURLConnection) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestJarURLConnection.noCertificates(java.net.JarURLConnection) with prover !!!! - no warnings
+Starting proof of TestJarURLConnection.wrong_contents(java.net.JarURLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-JarURLConnection/TestJarURLConnection.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_contents
+        //@ check f == null;
+            ^
+Completed proof of TestJarURLConnection.wrong_contents(java.net.JarURLConnection) with prover !!!! - with warnings
+Starting proof of TestJarURLConnection.wrong_noEntry(java.net.JarURLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-JarURLConnection/TestJarURLConnection.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_noEntry
+        //@ check a != null;
+            ^
+Completed proof of TestJarURLConnection.wrong_noEntry(java.net.JarURLConnection) with prover !!!! - with warnings
+Starting proof of TestJarURLConnection.wrong_noCertificates(java.net.JarURLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-JarURLConnection/TestJarURLConnection.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_noCertificates
+        //@ check a != null;
+            ^
+Completed proof of TestJarURLConnection.wrong_noCertificates(java.net.JarURLConnection) with prover !!!! - with warnings
+Completed proving methods in TestJarURLConnection
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-JarURLConnection/TestJarURLConnection.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+5 verification failures

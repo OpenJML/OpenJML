@@ -1,0 +1,27 @@
+Proving methods in TestCacheResponse
+Proving methods in TestCacheResponse.Empty
+Starting proof of TestCacheResponse.Empty.Empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCacheResponse.Empty.Empty() with prover !!!! - no warnings
+Starting proof of TestCacheResponse.Empty.getHeaders() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCacheResponse.Empty.getHeaders() with prover !!!! - no warnings
+Starting proof of TestCacheResponse.Empty.getBody() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestCacheResponse.Empty.getBody() with prover !!!! - no warnings
+Completed proving methods in TestCacheResponse.Empty
+Starting proof of TestCacheResponse.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCacheResponse.empty() with prover !!!! - no warnings
+Starting proof of TestCacheResponse.wrong_empty_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CacheResponse/TestCacheResponse.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_1
+        //@ check m == null;
+            ^
+Completed proof of TestCacheResponse.wrong_empty_1() with prover !!!! - with warnings
+Starting proof of TestCacheResponse.wrong_empty_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-CacheResponse/TestCacheResponse.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_2
+        //@ check i == null;
+            ^
+Completed proof of TestCacheResponse.wrong_empty_2() with prover !!!! - with warnings
+Completed proving methods in TestCacheResponse
+2 verification failures

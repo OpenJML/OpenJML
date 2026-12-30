@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-nio-MappedByteBuffer/TestMappedByteBuffer.java:41: verify: JML assertion is false
+        //@ check f != m;
+            ^
+testspecs/other/java-nio-MappedByteBuffer/TestMappedByteBuffer.java:49: verify: JML assertion is false
+        //@ check b != 5;
+            ^
+testspecs/other/java-nio-MappedByteBuffer/TestMappedByteBuffer.java:71: verify: JML assertion is false
+        //@ check r != m;
+            ^
+testspecs/other/java-nio-MappedByteBuffer/TestMappedByteBuffer.java:79: verify: JML assertion is false
+        //@ check r != m;
+            ^
+testspecs/other/java-nio-MappedByteBuffer/TestMappedByteBuffer.java:86: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

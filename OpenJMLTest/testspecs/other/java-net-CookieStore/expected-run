@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-net-CookieStore/TestCookieStore.java:34: verify: JML assertion is false
+        //@ check c.getName() != "n";
+            ^
+testspecs/other/java-net-CookieStore/TestCookieStore.java:41: verify: JML assertion is false
+        //@ check l == null;
+            ^
+testspecs/other/java-net-CookieStore/TestCookieStore.java:49: verify: JML assertion is false
+        //@ check l == null;
+            ^
+testspecs/other/java-net-CookieStore/TestCookieStore.java:58: verify: JML assertion is false
+        //@ check m == null;
+            ^
+testspecs/other/java-net-CookieStore/TestCookieStore.java:69: verify: JML assertion is false
+        //@ check c.getName() != "n";
+            ^
+DONE
+
+ERR:
