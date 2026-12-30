@@ -21,12 +21,12 @@ Starting proof of java.util.LongSummaryStatistics.getMax() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.util.LongSummaryStatistics.getMax() with prover !!!! - no warnings
 Starting proof of java.util.LongSummaryStatistics.toString() with prover !!!!
-../OpenJMLsrc/src/java.base/share/classes/java/util/LongSummaryStatistics.java:218: verify: The prover cannot establish an assertion (ExceptionalPostcondition: $SPECS/java/lang/Object.jml:201:) in method toString
+../OpenJMLsrc/src/java.base/share/classes/java/util/LongSummaryStatistics.java:218: verify: The prover cannot establish an assertion (ExceptionalPostcondition: $SPECS/java/util/LongSummaryStatistics.jml:99:) in method toString
         return String.format(
                             ^
-$SPECS/java/lang/Object.jml:201: verify: Associated declaration: ../OpenJMLsrc/src/java.base/share/classes/java/util/LongSummaryStatistics.java:218:
-    /*-RAC@   public normal_behavior
-                     ^
+$SPECS/java/util/LongSummaryStatistics.jml:99: verify: Associated declaration: ../OpenJMLsrc/src/java.base/share/classes/java/util/LongSummaryStatistics.java:218:
+    //@ also public normal_behavior
+                    ^
 Completed proof of java.util.LongSummaryStatistics.toString() with prover !!!! - with warnings
 Completed proving methods in java.util.LongSummaryStatistics
 2 verification failures

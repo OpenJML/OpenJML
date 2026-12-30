@@ -1,0 +1,281 @@
+OUT:
+1-dimensional, nullable: none
+test/gitbug1379_dims/TestJava.java:15: verify: JML array has a null element where non-null elements are required
+    static void d1_nonnull_none(@Nullable String n, String[] r, @Nullable String[] nr) { String[] a = {null}; }
+                                                                                                       ^
+test/gitbug1379_dims/TestJava.java:16: verify: JML array has a null element where non-null elements are required
+    static void d1_nonnull_mix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] a = {"a", n}; }
+                                                                                                           ^
+1-dimensional, nullable: strings
+2-dimensional, nullable: none
+test/gitbug1379_dims/TestJava.java:27: verify: JML array has a null element where non-null elements are required
+    static void d2_nonnull_stringNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] a = {{n}}; }
+                                                                                                                 ^
+test/gitbug1379_dims/TestJava.java:28: verify: JML array has a null element where non-null elements are required
+    static void d2_nonnull_stringMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] a = {{"a"}, {"b", n}}; }
+                                                                                                                            ^
+test/gitbug1379_dims/TestJava.java:29: verify: JML array has a null element where non-null elements are required
+    static void d2_nonnull_rowNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] a = {null}; }
+                                                                                                             ^
+test/gitbug1379_dims/TestJava.java:30: verify: JML array has a null element where non-null elements are required
+    static void d2_nonnull_rowMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] a = {{"a"}, null}; }
+                                                                                                                   ^
+test/gitbug1379_dims/TestJava.java:31: verify: JML array has a null element where non-null elements are required
+    static void d2_nonnull_bothMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] a = {{"a", n}, null}; }
+                                                                                                                   ^
+test/gitbug1379_dims/TestJava.java:31: verify: JML array has a null element where non-null elements are required
+    static void d2_nonnull_bothMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] a = {{"a", n}, null}; }
+                                                                                                                       ^
+test/gitbug1379_dims/TestJava.java:32: verify: JML array has a null element where non-null elements are required
+    static void d2_nonnull_unfilled(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] a = {{"a"}, new String[2]}; }
+                                                                                                                     ^
+test/gitbug1379_dims/TestJava.java:34: verify: JML array has a null element where non-null elements are required
+    static void d2_nonnull_rowVarNull(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] a = {r, nr}; }
+                                                                                                                   ^
+2-dimensional, nullable: strings
+test/gitbug1379_dims/TestJava.java:41: verify: JML array has a null element where non-null elements are required
+    static void d2_s_rowNone(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] a = {null}; }
+                                                                                                                       ^
+test/gitbug1379_dims/TestJava.java:42: verify: JML array has a null element where non-null elements are required
+    static void d2_s_rowMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] a = {{"a"}, null}; }
+                                                                                                                             ^
+test/gitbug1379_dims/TestJava.java:43: verify: JML array has a null element where non-null elements are required
+    static void d2_s_bothMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] a = {{"a", n}, null}; }
+                                                                                                                                 ^
+2-dimensional, nullable: rows
+test/gitbug1379_dims/TestJava.java:51: verify: JML array has a null element where non-null elements are required
+    static void d2_r_stringNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] a = {{n}}; }
+                                                                                                                           ^
+test/gitbug1379_dims/TestJava.java:52: verify: JML array has a null element where non-null elements are required
+    static void d2_r_stringMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] a = {{"a"}, {"b", n}}; }
+                                                                                                                                      ^
+test/gitbug1379_dims/TestJava.java:55: verify: JML array has a null element where non-null elements are required
+    static void d2_r_bothMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] a = {{"a", n}, null}; }
+                                                                                                                             ^
+test/gitbug1379_dims/TestJava.java:56: verify: JML array has a null element where non-null elements are required
+    static void d2_r_unfilled(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] a = {{"a"}, new String[2]}; }
+                                                                                                                               ^
+test/gitbug1379_dims/TestJava.java:58: verify: JML array has a null element where non-null elements are required
+    static void d2_r_rowVarNull(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] a = {r, nr}; }
+                                                                                                                             ^
+2-dimensional, nullable: rows, strings
+3-dimensional, nullable: none
+test/gitbug1379_dims/TestJava.java:75: verify: JML array has a null element where non-null elements are required
+    static void d3_nonnull_stringNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{n}}}; }
+                                                                                                                     ^
+test/gitbug1379_dims/TestJava.java:76: verify: JML array has a null element where non-null elements are required
+    static void d3_nonnull_stringMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a"}, {"b", n}}, {{"c"}}}; }
+                                                                                                                                ^
+test/gitbug1379_dims/TestJava.java:77: verify: JML array has a null element where non-null elements are required
+    static void d3_nonnull_rowNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{null}}; }
+                                                                                                                 ^
+test/gitbug1379_dims/TestJava.java:78: verify: JML array has a null element where non-null elements are required
+    static void d3_nonnull_rowMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a"}, null}, {{"b"}}}; }
+                                                                                                                       ^
+test/gitbug1379_dims/TestJava.java:79: verify: JML array has a null element where non-null elements are required
+    static void d3_nonnull_planeNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {null}; }
+                                                                                                                  ^
+test/gitbug1379_dims/TestJava.java:80: verify: JML array has a null element where non-null elements are required
+    static void d3_nonnull_planeMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a"}}, null}; }
+                                                                                                                          ^
+test/gitbug1379_dims/TestJava.java:81: verify: JML array has a null element where non-null elements are required
+    static void d3_nonnull_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a", n}, null}, null}; }
+                                                                                                                      ^
+test/gitbug1379_dims/TestJava.java:81: verify: JML array has a null element where non-null elements are required
+    static void d3_nonnull_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a", n}, null}, null}; }
+                                                                                                                          ^
+test/gitbug1379_dims/TestJava.java:81: verify: JML array has a null element where non-null elements are required
+    static void d3_nonnull_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                 ^
+test/gitbug1379_dims/TestJava.java:82: verify: JML array has a null element where non-null elements are required
+    static void d3_nonnull_unfilledRow(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a"}, new String[2]}}; }
+                                                                                                                            ^
+test/gitbug1379_dims/TestJava.java:83: verify: JML array has a null element where non-null elements are required
+    static void d3_nonnull_unfilledPlane(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a"}}, new String[2][2]}; }
+                                                                                                                               ^
+test/gitbug1379_dims/TestJava.java:84: verify: JML array has a null element where non-null elements are required
+    static void d3_nonnull_missingRows(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{{"a"}}, new String[2][]}; }
+                                                                                                                             ^
+test/gitbug1379_dims/TestJava.java:85: verify: JML array has a null element where non-null elements are required
+    static void d3_nonnull_rowVarNull(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] [] a = {{r}, {nr}}; }
+                                                                                                                         ^
+3-dimensional, nullable: strings
+test/gitbug1379_dims/TestJava.java:92: verify: JML array has a null element where non-null elements are required
+    static void d3_s_rowNone(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] [] a = {{null}}; }
+                                                                                                                           ^
+test/gitbug1379_dims/TestJava.java:93: verify: JML array has a null element where non-null elements are required
+    static void d3_s_rowMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] [] a = {{{"a"}, null}, {{"b"}}}; }
+                                                                                                                                 ^
+test/gitbug1379_dims/TestJava.java:94: verify: JML array has a null element where non-null elements are required
+    static void d3_s_planeNone(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] [] a = {null}; }
+                                                                                                                            ^
+test/gitbug1379_dims/TestJava.java:95: verify: JML array has a null element where non-null elements are required
+    static void d3_s_planeMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] [] a = {{{"a"}}, null}; }
+                                                                                                                                    ^
+test/gitbug1379_dims/TestJava.java:96: verify: JML array has a null element where non-null elements are required
+    static void d3_s_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                    ^
+test/gitbug1379_dims/TestJava.java:96: verify: JML array has a null element where non-null elements are required
+    static void d3_s_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                           ^
+test/gitbug1379_dims/TestJava.java:99: verify: JML array has a null element where non-null elements are required
+    static void d3_s_missingRows(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] [] a = {{{"a"}}, new String[2][]}; }
+                                                                                                                                       ^
+3-dimensional, nullable: rows
+test/gitbug1379_dims/TestJava.java:105: verify: JML array has a null element where non-null elements are required
+    static void d3_r_stringNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {{{n}}}; }
+                                                                                                                               ^
+test/gitbug1379_dims/TestJava.java:106: verify: JML array has a null element where non-null elements are required
+    static void d3_r_stringMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {{{"a"}, {"b", n}}, {{"c"}}}; }
+                                                                                                                                          ^
+test/gitbug1379_dims/TestJava.java:109: verify: JML array has a null element where non-null elements are required
+    static void d3_r_planeNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {null}; }
+                                                                                                                            ^
+test/gitbug1379_dims/TestJava.java:110: verify: JML array has a null element where non-null elements are required
+    static void d3_r_planeMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {{{"a"}}, null}; }
+                                                                                                                                    ^
+test/gitbug1379_dims/TestJava.java:111: verify: JML array has a null element where non-null elements are required
+    static void d3_r_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                ^
+test/gitbug1379_dims/TestJava.java:111: verify: JML array has a null element where non-null elements are required
+    static void d3_r_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                           ^
+test/gitbug1379_dims/TestJava.java:112: verify: JML array has a null element where non-null elements are required
+    static void d3_r_unfilledRow(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {{{"a"}, new String[2]}}; }
+                                                                                                                                      ^
+test/gitbug1379_dims/TestJava.java:113: verify: JML array has a null element where non-null elements are required
+    static void d3_r_unfilledPlane(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {{{"a"}}, new String[2][2]}; }
+                                                                                                                                         ^
+test/gitbug1379_dims/TestJava.java:115: verify: JML array has a null element where non-null elements are required
+    static void d3_r_rowVarNull(@Nullable String n, String[] r, @Nullable String[] nr) { String[] [] /*@ nullable */ [] a = {{r}, {nr}}; }
+                                                                                                                                   ^
+3-dimensional, nullable: rows, strings
+test/gitbug1379_dims/TestJava.java:124: verify: JML array has a null element where non-null elements are required
+    static void d3_rs_planeNone(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] /*@ nullable */ [] a = {null}; }
+                                                                                                                                             ^
+test/gitbug1379_dims/TestJava.java:125: verify: JML array has a null element where non-null elements are required
+    static void d3_rs_planeMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] /*@ nullable */ [] a = {{{"a"}}, null}; }
+                                                                                                                                                     ^
+test/gitbug1379_dims/TestJava.java:126: verify: JML array has a null element where non-null elements are required
+    static void d3_rs_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] [] /*@ nullable */ [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                                            ^
+3-dimensional, nullable: planes
+test/gitbug1379_dims/TestJava.java:135: verify: JML array has a null element where non-null elements are required
+    static void d3_p_stringNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{{n}}}; }
+                                                                                                                               ^
+test/gitbug1379_dims/TestJava.java:136: verify: JML array has a null element where non-null elements are required
+    static void d3_p_stringMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{{"a"}, {"b", n}}, {{"c"}}}; }
+                                                                                                                                          ^
+test/gitbug1379_dims/TestJava.java:137: verify: JML array has a null element where non-null elements are required
+    static void d3_p_rowNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{null}}; }
+                                                                                                                           ^
+test/gitbug1379_dims/TestJava.java:138: verify: JML array has a null element where non-null elements are required
+    static void d3_p_rowMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{{"a"}, null}, {{"b"}}}; }
+                                                                                                                                 ^
+test/gitbug1379_dims/TestJava.java:141: verify: JML array has a null element where non-null elements are required
+    static void d3_p_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                ^
+test/gitbug1379_dims/TestJava.java:141: verify: JML array has a null element where non-null elements are required
+    static void d3_p_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                    ^
+test/gitbug1379_dims/TestJava.java:142: verify: JML array has a null element where non-null elements are required
+    static void d3_p_unfilledRow(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{{"a"}, new String[2]}}; }
+                                                                                                                                      ^
+test/gitbug1379_dims/TestJava.java:143: verify: JML array has a null element where non-null elements are required
+    static void d3_p_unfilledPlane(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{{"a"}}, new String[2][2]}; }
+                                                                                                                                         ^
+test/gitbug1379_dims/TestJava.java:144: verify: JML array has a null element where non-null elements are required
+    static void d3_p_missingRows(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{{"a"}}, new String[2][]}; }
+                                                                                                                                       ^
+test/gitbug1379_dims/TestJava.java:145: verify: JML array has a null element where non-null elements are required
+    static void d3_p_rowVarNull(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] [] a = {{r}, {nr}}; }
+                                                                                                                                   ^
+3-dimensional, nullable: planes, strings
+test/gitbug1379_dims/TestJava.java:152: verify: JML array has a null element where non-null elements are required
+    static void d3_ps_rowNone(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] /*@ nullable */ [] [] a = {{null}}; }
+                                                                                                                                            ^
+test/gitbug1379_dims/TestJava.java:153: verify: JML array has a null element where non-null elements are required
+    static void d3_ps_rowMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] /*@ nullable */ [] [] a = {{{"a"}, null}, {{"b"}}}; }
+                                                                                                                                                  ^
+test/gitbug1379_dims/TestJava.java:156: verify: JML array has a null element where non-null elements are required
+    static void d3_ps_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] /*@ nullable */ [] [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                                     ^
+test/gitbug1379_dims/TestJava.java:159: verify: JML array has a null element where non-null elements are required
+    static void d3_ps_missingRows(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] /*@ nullable */ [] [] a = {{{"a"}}, new String[2][]}; }
+                                                                                                                                                        ^
+3-dimensional, nullable: planes, rows
+test/gitbug1379_dims/TestJava.java:165: verify: JML array has a null element where non-null elements are required
+    static void d3_pr_stringNone(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] /*@ nullable */ [] a = {{{n}}}; }
+                                                                                                                                                ^
+test/gitbug1379_dims/TestJava.java:166: verify: JML array has a null element where non-null elements are required
+    static void d3_pr_stringMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] /*@ nullable */ [] a = {{{"a"}, {"b", n}}, {{"c"}}}; }
+                                                                                                                                                           ^
+test/gitbug1379_dims/TestJava.java:171: verify: JML array has a null element where non-null elements are required
+    static void d3_pr_allMix(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] /*@ nullable */ [] a = {{{"a", n}, null}, null}; }
+                                                                                                                                                 ^
+test/gitbug1379_dims/TestJava.java:172: verify: JML array has a null element where non-null elements are required
+    static void d3_pr_unfilledRow(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] /*@ nullable */ [] a = {{{"a"}, new String[2]}}; }
+                                                                                                                                                       ^
+test/gitbug1379_dims/TestJava.java:173: verify: JML array has a null element where non-null elements are required
+    static void d3_pr_unfilledPlane(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] /*@ nullable */ [] a = {{{"a"}}, new String[2][2]}; }
+                                                                                                                                                          ^
+test/gitbug1379_dims/TestJava.java:175: verify: JML array has a null element where non-null elements are required
+    static void d3_pr_rowVarNull(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] /*@ nullable */ [] a = {{r}, {nr}}; }
+                                                                                                                                                    ^
+3-dimensional, nullable: planes, rows, strings
+The array variable itself is nullable
+test/gitbug1379_dims/TestJava.java:193: verify: JML array has a null element where non-null elements are required
+    static void var1(@Nullable String n, String[] r, @Nullable String[] nr) { String /*@ nullable */ [] a = {"a", n}; }
+                                                                                                                  ^
+test/gitbug1379_dims/TestJava.java:195: verify: JML array has a null element where non-null elements are required
+    static void var2(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String /*@ nullable */ [][] a = {{n}, null}; }
+                                                                                                                                    ^
+The new expression has its own nullness, which its initializer must meet
+test/gitbug1379_dims/TestJava.java:198: verify: JML array has a null element where non-null elements are required
+    static void new1(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[] a = new String[]{"a", n}; }
+                                                                                                                             ^
+test/gitbug1379_dims/TestJava.java:200: verify: JML array has a null element where non-null elements are required
+    static void new1c(@Nullable String n, String[] r, @Nullable String[] nr) { String[] a = new @Nullable String[]{"a", n}; }
+                                                                                            ^
+test/gitbug1379_dims/TestJava.java:201: verify: JML array has a null element where non-null elements are required
+    static void new2(@Nullable String n, String[] r, @Nullable String[] nr) { String[][] a = new String[][]{{"a", n}, null}; }
+                                                                                                                  ^
+test/gitbug1379_dims/TestJava.java:201: verify: JML array has a null element where non-null elements are required
+    static void new2(@Nullable String n, String[] r, @Nullable String[] nr) { String[][] a = new String[][]{{"a", n}, null}; }
+                                                                                                                      ^
+test/gitbug1379_dims/TestJava.java:202: verify: JML array has a null element where non-null elements are required
+    static void new2s(@Nullable String n, String[] r, @Nullable String[] nr) { /*@ nullable */ String[][] a = new @Nullable String[][]{{"a", n}, null}; }
+                                                                                                                                                 ^
+test/gitbug1379_dims/TestJava.java:203: verify: JML array has a null element where non-null elements are required
+    static void new2r(@Nullable String n, String[] r, @Nullable String[] nr) { String[] /*@ nullable */ [] a = new String[] @Nullable []{{"a", n}, null}; }
+                                                                                                                                               ^
+test/gitbug1379_dims/TestJava.java:204: verify: JML array has a null element where non-null elements are required
+    static void new2c(@Nullable String n, String[] r, @Nullable String[] nr) { String[][] a = new String[] @Nullable []{{"a"}, null}; }
+                                                                                              ^
+test/gitbug1379_dims/TestJava.java:205: verify: JML array has a null element where non-null elements are required
+    static void new3(@Nullable String n, String[] r, @Nullable String[] nr) { String[][][] a = new String[][][]{{{"a", n}, null}, null}; }
+                                                                                                                       ^
+test/gitbug1379_dims/TestJava.java:205: verify: JML array has a null element where non-null elements are required
+    static void new3(@Nullable String n, String[] r, @Nullable String[] nr) { String[][][] a = new String[][][]{{{"a", n}, null}, null}; }
+                                                                                                                           ^
+test/gitbug1379_dims/TestJava.java:205: verify: JML array has a null element where non-null elements are required
+    static void new3(@Nullable String n, String[] r, @Nullable String[] nr) { String[][][] a = new String[][][]{{{"a", n}, null}, null}; }
+                                                                                                                                  ^
+Primitive elements
+test/gitbug1379_dims/TestJava.java:209: verify: JML array has a null element where non-null elements are required
+    static void int2(@Nullable String n, String[] r, @Nullable String[] nr) { int[][] a = {{1}, null}; }
+                                                                                                ^
+test/gitbug1379_dims/TestJava.java:212: verify: JML array has a null element where non-null elements are required
+    static void int3(@Nullable String n, String[] r, @Nullable String[] nr) { int[][][] a = {{{1}, null}, null}; }
+                                                                                                   ^
+test/gitbug1379_dims/TestJava.java:212: verify: JML array has a null element where non-null elements are required
+    static void int3(@Nullable String n, String[] r, @Nullable String[] nr) { int[][][] a = {{{1}, null}, null}; }
+                                                                                                          ^
+test/gitbug1379_dims/TestJava.java:213: verify: JML array has a null element where non-null elements are required
+    static void int3m(@Nullable String n, String[] r, @Nullable String[] nr) { int[][][] a = {{{1}}, new int[2][]}; }
+                                                                                                     ^
+test/gitbug1379_dims/TestJava.java:214: verify: JML array has a null element where non-null elements are required
+    static void int3n(@Nullable String n, String[] r, @Nullable String[] nr) { int[] /*@ nullable */ [][] a = {{{1}, null}, null}; }
+                                                                                                                     ^
+
+ERR:

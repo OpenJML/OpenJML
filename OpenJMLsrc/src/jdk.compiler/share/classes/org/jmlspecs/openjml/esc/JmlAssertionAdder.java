@@ -12750,7 +12750,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				typeargs = convert(typeargs);
 				trArgs = convertArgs(that, untrArgs, meth.type.asMethodType().argtypes);
 
-				calleeMethodSym = (MethodSymbol) id.sym;
+				// For a method of Object called on an interface, javac makes a symbol owned by the interface;
+				// baseSymbol() is Object's method, which has the specs (#1378)
+				calleeMethodSym = (MethodSymbol) id.sym.baseSymbol();
 				newTypeVarMapping = typemapping2(apply, convertedReceiver, trArgs, typevarMapping);
 				// newTypeVarMapping = typevarMapping = typemapping(receiverType,
 				// calleeMethodSym, typeargs);
@@ -12774,14 +12776,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 						: (splitExpressions && currentEnv.currentReceiver != explicitThisId) ? newTemp(currentEnv.currentReceiver)
 								: currentEnv.currentReceiver;
 				newThisId = newThisExpr instanceof JCIdent ? (JCIdent) newThisExpr : null;
-				enclosingMethod = (MethodSymbol)id.sym;
-				enclosingClass = (ClassSymbol)id.sym.owner;
+				enclosingMethod = calleeMethodSym;
+				enclosingClass = (ClassSymbol)calleeMethodSym.owner;
 				if (print)
 					Utils.debugOut().println("APPLYHELPER-B " + calleeMethodSym.owner + " " + calleeMethodSym + " "
 							+ specs.status(calleeMethodSym) );
 
 			} else if (meth instanceof JCFieldAccess fa) {
-                calleeMethodSym = (MethodSymbol) fa.sym;
+                calleeMethodSym = (MethodSymbol) fa.sym.baseSymbol(); // As above (#1378)
 				if (fa.selected instanceof JCIdent faid && (faid.name == names._this || faid.name == names._super)) {
 					// We make a special case of this so that when 'this' is explicitly used in a
 					// parent class,
@@ -12881,8 +12883,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				mExpr.setType(that.type);
 				mExpr.varargsElement = null; // We have combined the arargs elements into an array
 				trExpr = mExpr; // rewritten expression - for RAC
-				enclosingMethod = (MethodSymbol)fa.sym;
-				enclosingClass = (ClassSymbol)fa.sym.owner;
+				enclosingMethod = calleeMethodSym;
+				enclosingClass = (ClassSymbol)calleeMethodSym.owner;
 
 			} else if (newclass != null) {
 				if (print) Utils.debugOut().println("APPLYHELPER-NEWCLASS " + calleeMethodSym + " " + newclass);
@@ -16296,7 +16298,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		ListBuffer<JCExpression> elems = new ListBuffer<JCExpression>();
 		if (that.elems != null) {
 			for (JCExpression elem : that.elems) {
-				elems.add(convertExpr(elem)); // FIXME - we need implicit conversions
+				JCExpression e = convertExpr(elem); // FIXME - we need implicit conversions
+				// For ESC, addArrayElementAssumptions checks the elements of a row (#1379)
+				if (rac && !translatingJML && that.type instanceof Type.ArrayType at) {
+					e = checkElementNullity(elem, at.getComponentType(), e);
+				}
+				elems.add(e);
 			}
 		} else {
 			elems = null;

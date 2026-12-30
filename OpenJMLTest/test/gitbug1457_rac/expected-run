@@ -1,0 +1,21 @@
+OUT:
+true
+true
+exception
+NOW WRONG
+test/gitbug1457_rac/TestJava.java:13: verify: JML signals condition is false
+        public String toString() { throw new IllegalStateException(); } // ERROR
+                      ^
+test/gitbug1457_rac/TestJava.java:12: verify: Associated declaration: test/gitbug1457_rac/TestJava.java:13:
+        //@ also public normal_behavior
+                        ^
+test/gitbug1457_rac/TestJava.java:13: verify: JML unexpected exception for the signals_only clause: java.lang.IllegalStateException
+        public String toString() { throw new IllegalStateException(); } // ERROR
+                      ^
+test/gitbug1457_rac/TestJava.java:13: verify: Associated declaration: test/gitbug1457_rac/TestJava.java:13:
+        public String toString() { throw new IllegalStateException(); } // ERROR
+                      ^
+exception
+END
+
+ERR:
