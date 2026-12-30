@@ -53,6 +53,49 @@ public class RecordSpecs {
         this.isEqualTo = names.fromString("isEqualTo");
     }
 
+    /** Called when the implicit members of a record have been entered */
+    public void implicitMembersEntered(JmlClassDecl decl) {
+        setAccessorNullness(decl);
+        enterIsEqualTo(decl.sym);
+    }
+
+    /** Gives the parameters of the implicit constructor the nullness that the .jml file, if any, states for the components:
+     *  javac copies their types from the .java file */
+    public void setConstructorNullness(JmlClassDecl decl) {
+        for (JCTree t: decl.defs) {
+            if (!(t instanceof JmlMethodDecl m) || m.sym == null || (m.sym.flags() & Flags.GENERATEDCONSTR) == 0) continue;
+            ListBuffer<Type> argtypes = new ListBuffer<>();
+            for (JCVariableDecl p: m.params) {
+                Type type = p.sym.type;
+                JmlVariableDecl spec = componentSpec(decl, p.name);
+                if (spec != null) p.type = p.sym.type = type = specs.withSpecNullness(spec.vartype, type);
+                argtypes.add(type);
+            }
+            m.sym.type = new Type.MethodType(argtypes.toList(), m.sym.type.getReturnType(), m.sym.type.getThrownTypes(), syms.methodClass);
+        }
+    }
+
+    /** As setConstructorNullness, for the results of the implicit accessors */
+    protected void setAccessorNullness(JmlClassDecl decl) {
+        for (VarSymbol field: componentFields(decl.sym)) {
+            JmlVariableDecl spec = componentSpec(decl, field.name);
+            if (spec == null) continue;
+            for (Symbol s: decl.sym.members().getSymbolsByName(field.name)) {
+                if (!(s instanceof MethodSymbol m) || !isGenerated(m) || !m.type.getParameterTypes().isEmpty()) continue;
+                Type result = specs.withSpecNullness(spec.vartype, m.type.getReturnType());
+                m.type = new Type.MethodType(List.nil(), result, m.type.getThrownTypes(), syms.methodClass);
+            }
+        }
+    }
+
+    /** The declaration of the component in the .jml file, or null if there is none */
+    protected /*@ nullable */ JmlVariableDecl componentSpec(JmlClassDecl decl, Name name) {
+        for (JCVariableDecl field: TreeInfo.recordFields(decl)) {
+            if (field.name == name && field instanceof JmlVariableDecl f && f.specsDecl != f) return f.specsDecl;
+        }
+        return null;
+    }
+
     /** Enters the model method isEqualTo into a record, once its other members are entered, if the record has an implicit
      *  equals, does not declare isEqualTo, and has only immutable components. With a mutable component, an isEqualTo
      *  that depends on the component would be contradictory after the component changes (#1386). */

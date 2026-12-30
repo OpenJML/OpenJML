@@ -243,6 +243,8 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
         	return;
     	}
     	//System.out.println("MATCHING MEMBERS "+ cd.name);
+    	// For a record, trees omits the component fields and the declared constructors, which are already entered (#1253)
+    	List<? extends JCTree> javaDefs = sourceDecl.sym.isRecord() ? sourceDecl.defs : trees;
     	var revisedDefs = new ListBuffer<JCTree>();
 		boolean hasStaticInit = false;
 		boolean hasInstanceInit = false;
@@ -251,7 +253,7 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
     		//System.out.println("MATCHING " + t);
     		boolean ok = true;
     		if (t instanceof JmlVariableDecl specVarDecl) {
-    			var match = trees.stream().filter(tt -> (tt instanceof JmlVariableDecl vd && vd.name == specVarDecl.name)).findFirst();
+    			var match = javaDefs.stream().filter(tt -> (tt instanceof JmlVariableDecl vd && vd.name == specVarDecl.name)).findFirst();
     			if (utils.isJML(specVarDecl)) {
     				// Specification field is ghost or model
     				if (match.isEmpty()) {
@@ -272,12 +274,9 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
     			} else {
     				// Specification field is a Java declaration (in the .jml file)
     				if (match.isEmpty()) {
-    				    if (sourceDecl.sym.isRecord()) {
-    				    Utils.debugOut().println("NO MATCH " + sourceDecl.sym + " " + sourceDecl.sym.isRecord() + " " + t + " " + sourceDecl);
-    				    } else {
-    				        // Error: but there is no match for it
-    				        utils.error(specVarDecl.sourcefile, specVarDecl, "jml.message", "There is no field to match this Java declaration in the specification file: " + sourceDecl.sym.flatname + "." + specVarDecl.name);
-    				    }
+    				    // Error: but there is no match for it
+    				    utils.error(specVarDecl.sourcefile, specVarDecl, "jml.message", "There is no field to match this Java declaration in the specification file: " + sourceDecl.sym.flatname + "." + specVarDecl.name);
+    				    ok = false;
     				} else {
     				    // There is a matching declaration in the .java file
 						JmlVariableDecl javaVarDecl = (JmlVariableDecl)match.get();
@@ -302,6 +301,7 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
         						specs.checkNullnessRepeated(javaVarDecl.vartype, javaVarDecl.sourcefile, specVarDecl.vartype, specVarDecl.sourcefile);
         						specs.checkConflictingNullness(specVarDecl.vartype, specVarDecl.sourcefile);
         						javaVarDecl.sym.type = specs.withSpecNullness(specVarDecl.vartype, javaVarDecl.sym.type);
+        						if (specVarDecl.fieldSpecs == null) specVarDecl.fieldSpecs = new JmlSpecs.FieldSpecs(specVarDecl); // A record component
         						specs.putSpecs(javaVarDecl.sym, specVarDecl.fieldSpecs);
             					//System.out.println("MATCHED JAVA FIELD " + cd.name + " " + vd.name);
                         	}
@@ -419,8 +419,10 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
     	log.useSource(prev);
     	specsDecl.defs = revisedDefs.toList();
     	
+    	if (sourceDecl.sym.isRecord()) org.jmlspecs.openjml.RecordSpecs.instance(context).setConstructorNullness(sourceDecl);
+    	
     	// Now check for any unmatched Java declarations
-    	for (var t: trees) {
+    	for (var t: javaDefs) {
     		if (t instanceof JmlVariableDecl vd) {
     			if (vd.specsDecl == null) {
     				vd.specsDecl = vd;

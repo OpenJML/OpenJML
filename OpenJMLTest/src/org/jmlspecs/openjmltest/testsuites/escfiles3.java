@@ -1447,4 +1447,16 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1253() {
         helpEscSimple();
     }
+
+    // A record with a .jml file (#1253)
+    @Test
+    public void gitbug1253a() {
+        helpEscSimple();
+    }
+
+    // A .jml file whose record components are not those of the .java file (#1253)
+    @Test
+    public void gitbug1253b() {
+        helpEscSimple();
+    }
 }

@@ -2175,7 +2175,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
 					JmlVariableDecl jmlparam = (JmlVariableDecl) jmliter.next();
 					javaparam.specsDecl = jmlparam;
 					jmlparam.sym = javaparam.sym;
-					long diffs = (javaparam.mods.flags ^ jmlparam.mods.flags) & ~(Flags.COMPOUND|Flags.RECORD); // FIXME - why does the specs file not automatically get these modifiers
+					long diffs = (javaparam.mods.flags ^ jmlparam.mods.flags) & ~(Flags.COMPOUND|Flags.RECORD|Flags.MANDATED); // MANDATED: a compact constructor (#1253) // FIXME - why does the specs file not automatically get these modifiers
 					if (diffs != 0) {
 						utils.errorAndAssociatedDeclaration(specMethodDecl.sourcefile, jmlparam.pos(),
 								javaMatch.sourcefile, javaparam.pos(), 

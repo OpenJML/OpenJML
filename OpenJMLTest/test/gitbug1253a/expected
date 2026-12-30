@@ -1,0 +1,85 @@
+Proving methods in N
+Completed proving methods in N
+Proving methods in P
+Starting proof of P.isEqualTo(@Nullable Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of P.isEqualTo(@Nullable Object) with prover !!!! - no warnings
+Completed proving methods in P
+Proving methods in Q
+Starting proof of Q.Q(int,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.Q(int,int) with prover !!!! - no warnings
+Starting proof of Q.length() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Q.length() with prover !!!! - no warnings
+Completed proving methods in Q
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.constructor(int) with prover !!!!
+test/gitbug1253a/TestJava.java:9: verify: The prover cannot establish an assertion (Assert) in method constructor
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.constructor(int) with prover !!!! - with warnings
+Starting proof of TestJava.constructorPrecondition() with prover !!!!
+test/gitbug1253a/TestJava.java:13: verify: The prover cannot establish an assertion (Precondition: test/gitbug1253a/P.jml:8:) in method constructorPrecondition
+        P p = new P(0, "x"); // ERROR
+              ^
+test/gitbug1253a/P.jml:8: verify: Associated declaration: test/gitbug1253a/TestJava.java:13:
+    public P(int a, /*@ nullable */ String s);
+           ^
+test/gitbug1253a/P.jml:5: verify: Precondition conjunct is false: a != 0
+    //@   requires a != 0;
+                     ^
+Completed proof of TestJava.constructorPrecondition() with prover !!!! - with warnings
+Starting proof of TestJava.invariant(P) with prover !!!!
+test/gitbug1253a/TestJava.java:19: verify: The prover cannot establish an assertion (Assert) in method invariant
+        //@ check false; // ERROR
+            ^
+test/gitbug1253a/TestJava.java:18: verify: The prover cannot establish an assertion (Assert) in method invariant
+        //@ check p.s() != null; // ERROR
+            ^
+Completed proof of TestJava.invariant(P) with prover !!!! - with warnings
+Starting proof of TestJava.equality(P,P) with prover !!!!
+test/gitbug1253a/TestJava.java:28: verify: The prover cannot establish an assertion (Assert) in method equality
+        //@ check false; // ERROR
+            ^
+test/gitbug1253a/TestJava.java:27: verify: The prover cannot establish an assertion (Assert) in method equality
+        //@ check p.isEqualTo(q) ==> b; // ERROR
+            ^
+Completed proof of TestJava.equality(P,P) with prover !!!! - with warnings
+Starting proof of TestJava.method(Q) with prover !!!!
+test/gitbug1253a/TestJava.java:35: verify: The prover cannot establish an assertion (Assert) in method method
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.method(Q) with prover !!!! - with warnings
+Starting proof of TestJava.generated(Q,Q) with prover !!!!
+test/gitbug1253a/TestJava.java:43: verify: The prover cannot establish an assertion (Assert) in method generated
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.generated(Q,Q) with prover !!!! - with warnings
+Starting proof of TestJava.compact() with prover !!!!
+test/gitbug1253a/TestJava.java:50: verify: The prover cannot establish an assertion (Precondition: test/gitbug1253a/Q.jml:8:) in method compact
+        Q r = new Q(3, 1); // ERROR
+              ^
+test/gitbug1253a/Q.jml:8: verify: Associated declaration: test/gitbug1253a/TestJava.java:50:
+    public Q(int lo, int hi);
+           ^
+test/gitbug1253a/Q.jml:5: verify: Precondition conjunct is false: lo <= hi
+    //@   requires 0 <= lo && lo <= hi;
+                                 ^
+Completed proof of TestJava.compact() with prover !!!! - with warnings
+Starting proof of TestJava.nullness(N) with prover !!!!
+test/gitbug1253a/TestJava.java:58: verify: The prover cannot establish an assertion (Assert) in method nullness
+        //@ check false; // ERROR
+            ^
+test/gitbug1253a/TestJava.java:57: verify: The prover cannot establish an assertion (Assert) in method nullness
+        //@ check n.s() != null; // ERROR
+            ^
+Completed proof of TestJava.nullness(N) with prover !!!! - with warnings
+Completed proving methods in TestJava
+15 verification failures

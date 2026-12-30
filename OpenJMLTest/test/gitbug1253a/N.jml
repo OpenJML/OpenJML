@@ -1,0 +1,1 @@
+public record N(int a, /*@ nullable */ String s) {}
