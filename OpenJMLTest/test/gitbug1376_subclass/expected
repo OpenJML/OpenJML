@@ -1,0 +1,122 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Inner
+Starting proof of TestJava.Inner.Inner() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.Inner() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.set() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.set() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.setq() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.setq() with prover !!!! - no warnings
+Starting proof of TestJava.Inner.needs5() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Inner.needs5() with prover !!!! - no warnings
+Completed proving methods in TestJava.Inner
+Proving methods in TestJava.Plain
+Starting proof of TestJava.Plain.Plain() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Plain.Plain() with prover !!!! - no warnings
+Starting proof of TestJava.Plain.set() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Plain.set() with prover !!!! - no warnings
+Completed proving methods in TestJava.Plain
+Starting proof of TestJava.plain(TestJava.Plain) with prover !!!!
+test/gitbug1376_subclass/TestJava.java:25: verify: The prover cannot establish an assertion (Assert) in method plain
+        //@ check v == 1; // ERROR - p may have another enclosing instance
+            ^
+Completed proof of TestJava.plain(TestJava.Plain) with prover !!!! - with warnings
+Starting proof of TestJava.plainNew() with prover !!!!
+test/gitbug1376_subclass/TestJava.java:32: verify: The prover cannot establish an assertion (Assert) in method plainNew
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.plainNew() with prover !!!! - with warnings
+Proving methods in TestJava.Same
+Starting proof of TestJava.Same.Same(TestJava) with prover !!!!
+test/gitbug1376_subclass/TestJava.java:45: verify: The prover cannot establish an assertion (Assert) in method Same
+            //@ check false; // ERROR
+                ^
+Completed proof of TestJava.Same.Same(TestJava) with prover !!!! - with warnings
+Completed proving methods in TestJava.Same
+Completed proving methods in TestJava
+Proving methods in Other
+Starting proof of Other.Other() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Other.Other() with prover !!!! - no warnings
+Proving methods in Other.Sub
+Starting proof of Other.Sub.Sub(TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Other.Sub.Sub(TestJava) with prover !!!! - no warnings
+Starting proof of Other.Sub.set() with prover !!!!
+test/gitbug1376_subclass/TestJava.java:55: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1376_subclass/TestJava.java:8:) in method set
+        public void set() { v = 1; } // ERROR - Other.this.v, not s.v
+                    ^
+test/gitbug1376_subclass/TestJava.java:8: verify: Associated declaration: test/gitbug1376_subclass/TestJava.java:55:
+        //@ ensures v == 1;
+            ^
+test/gitbug1376_subclass/TestJava.java:55: verify: The prover cannot establish an assertion (Assignable: test/gitbug1376_subclass/TestJava.java:7:) in method set: TestJava.this.v
+        public void set() { v = 1; } // ERROR - Other.this.v, not s.v
+                              ^
+test/gitbug1376_subclass/TestJava.java:7: verify: Associated declaration: test/gitbug1376_subclass/TestJava.java:55:
+        //@ assignable v;
+            ^
+Completed proof of Other.Sub.set() with prover !!!! - with warnings
+Completed proving methods in Other.Sub
+Proving methods in Other.Null
+Starting proof of Other.Null.Null(@Nullable TestJava) with prover !!!!
+test/gitbug1376_subclass/TestJava.java:58: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method Null
+        Null(/*@ nullable */ TestJava s) { s.super(); } // ERROR
+                                            ^
+Completed proof of Other.Null.Null(@Nullable TestJava) with prover !!!! - with warnings
+Completed proving methods in Other.Null
+Proving methods in Other.Implicit
+Starting proof of Other.Implicit.Implicit(TestJava) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Other.Implicit.Implicit(TestJava) with prover !!!! - no warnings
+Starting proof of Other.Implicit.Implicit() with prover !!!!
+test/gitbug1376_subclass/TestJava.java:67: verify: The prover cannot establish an assertion (Assert) in method Implicit
+            //@ check false; // ERROR
+                ^
+Completed proof of Other.Implicit.Implicit() with prover !!!! - with warnings
+Completed proving methods in Other.Implicit
+Starting proof of Other.wrong(TestJava) with prover !!!!
+test/gitbug1376_subclass/TestJava.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong
+        //@ check v == 1; // ERROR
+            ^
+Completed proof of Other.wrong(TestJava) with prover !!!! - with warnings
+Starting proof of Other.wrongQualified(TestJava) with prover !!!!
+test/gitbug1376_subclass/TestJava.java:82: verify: The prover cannot establish an assertion (Assert) in method wrongQualified
+        //@ check v == 1; // ERROR
+            ^
+Completed proof of Other.wrongQualified(TestJava) with prover !!!! - with warnings
+Starting proof of Other.change(TestJava) with prover !!!!
+test/gitbug1376_subclass/TestJava.java:89: verify: The prover cannot establish an assertion (Assert) in method change
+        //@ check s.v == o; // ERROR
+            ^
+Completed proof of Other.change(TestJava) with prover !!!! - with warnings
+Starting proof of Other.pre(Other.Sub) with prover !!!!
+test/gitbug1376_subclass/TestJava.java:93: verify: The prover cannot establish an assertion (Precondition: test/gitbug1376_subclass/TestJava.java:15:) in method pre
+        i.needs5(); // ERROR
+                ^
+test/gitbug1376_subclass/TestJava.java:15: verify: Associated declaration: test/gitbug1376_subclass/TestJava.java:93:
+        public void needs5() { }
+                    ^
+test/gitbug1376_subclass/TestJava.java:13: verify: Precondition conjunct is false: v == 5
+        //@ requires v == 5;
+                       ^
+Completed proof of Other.pre(Other.Sub) with prover !!!! - with warnings
+Completed proving methods in Other
+15 verification failures
