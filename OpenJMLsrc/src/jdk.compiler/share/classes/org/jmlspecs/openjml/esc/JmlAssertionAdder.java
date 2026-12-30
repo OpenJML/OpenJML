@@ -5152,7 +5152,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							Utils.debugOut().println("    PARENTS " + tt);
 					}
 					try {
-						JCExpression ee3 = treeutils.makeDynamicTypeInEquality(pos, copy(id), t);
+						JCExpression ee3 = treeutils.makeDynamicTypeInEquality(pos, copy(id), instantiatedParent(sym.type, t));
 						e3 = e3 == null ? ee3 : treeutils.makeAnd(ee3.pos, e3, ee3);
 					} catch (AssertionError e) {
 						Utils.debugOut().println("NULL PARENT " + sym + " " + sym.type.tsym.type);
@@ -5252,7 +5252,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			} else {
 				e3 = null;
 				for (Type t : parents(sym.type.tsym.type, false)) { // OK - no enclsoing types
-					JCExpression ee3 = treeutils.makeNonNullDynamicTypeInEquality(pos, copy(id), t);
+					JCExpression ee3 = treeutils.makeNonNullDynamicTypeInEquality(pos, copy(id), instantiatedParent(sym.type, t));
 					e3 = e3 == null ? ee3 : treeutils.makeAnd(ee3.pos, e3, ee3);
 				}
 				if (!nnull) {
@@ -28644,6 +28644,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //			vars = vm;
 //		}
 //	}
+
+    /** The supertype of type (or type itself) that has the class of parent, a result of parents(type.tsym.type, false),
+     *  with the type arguments that type gives it instead of type variables of its declaration (#1494) */
+    protected Type instantiatedParent(Type type, Type parent) {
+        if (!(type instanceof Type.ClassType) || !parent.isParameterized()) return parent;
+        Type t = types.asSuper(type, parent.tsym);
+        return t == null ? parent : t;
+    }
 
 	/**
 	 * Returns a list of super classes and interfaces, as types; the order is that

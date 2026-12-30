@@ -1,0 +1,91 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.F
+Starting proof of TestJava.F.F() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.F.F() with prover !!!! - no warnings
+Completed proving methods in TestJava.F
+Proving methods in TestJava.S
+Starting proof of TestJava.S.S() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.S.S() with prover !!!! - no warnings
+Completed proving methods in TestJava.S
+Proving methods in TestJava.D
+Starting proof of TestJava.D.D() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.D.D() with prover !!!! - no warnings
+Skipping proof of TestJava.D.iterator() (excluded by skipesc)
+Completed proving methods in TestJava.D
+Starting proof of TestJava.fs() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.fs() with prover !!!! - no warnings
+Starting proof of TestJava.fi() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.fi() with prover !!!! - no warnings
+Starting proof of TestJava.fw() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.fw() with prover !!!! - no warnings
+Starting proof of TestJava.<X>fx() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.<X>fx() with prover !!!! - no warnings
+Starting proof of TestJava.ds() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.ds() with prover !!!! - no warnings
+Starting proof of TestJava.di() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.di() with prover !!!! - no warnings
+Starting proof of TestJava.os() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.os() with prover !!!! - no warnings
+Starting proof of TestJava.oi() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.oi() with prover !!!! - no warnings
+Starting proof of TestJava.wrong_final() with prover !!!!
+test/gitbug1494/TestJava.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_final
+        //@ check false;
+            ^
+Completed proof of TestJava.wrong_final() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_wildcard() with prover !!!!
+test/gitbug1494/TestJava.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_wildcard
+        //@ check false;
+            ^
+Completed proof of TestJava.wrong_wildcard() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_method() with prover !!!!
+test/gitbug1494/TestJava.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_method
+        //@ check false;
+            ^
+Completed proof of TestJava.wrong_method() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_supertypes() with prover !!!!
+test/gitbug1494/TestJava.java:54: verify: The prover cannot establish an assertion (Assert) in method wrong_supertypes
+        //@ check false;
+            ^
+Completed proof of TestJava.wrong_supertypes() with prover !!!! - with warnings
+Starting proof of TestJava.wrong_library() with prover !!!!
+test/gitbug1494/TestJava.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_library
+        //@ check false;
+            ^
+Completed proof of TestJava.wrong_library() with prover !!!! - with warnings
+Starting proof of TestJava.types() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.types() with prover !!!! - no warnings
+Starting proof of TestJava.supertypes(TestJava.D<Integer>) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.supertypes(TestJava.D<Integer>) with prover !!!! - no warnings
+Completed proving methods in TestJava
+5 verification failures

@@ -1157,4 +1157,10 @@ public class escfiles3 extends EscBaseFiles {
         // TODO: enable the feasibility checks (remove the option) when they no longer time out after Vector.add (cf. #1374)
         helpEscSimple("--check-feasibility=none");
     }
+
+    // Two calls that return a final generic class with different type arguments are not contradictory (#1494)
+    @Test
+    public void gitbug1494() {
+        helpEscSimple();
+    }
 }
