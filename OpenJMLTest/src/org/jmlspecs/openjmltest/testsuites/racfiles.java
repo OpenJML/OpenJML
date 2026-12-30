@@ -1152,4 +1152,10 @@ public class racfiles extends RacBase {
     public void gitbug1429loops() {
         helpRac("test/gitbug1429loops/LoopFrames.java", "test/gitbug1429loops", "LoopFrames");
     }
+
+    // Inherited specifications that name the enclosing instance of a superclass declared in another class (#1454)
+    @Test
+    public void gitbug1454() {
+        helpRac("test/gitbug1454/TestJava.java", "test/gitbug1454", "TestJava");
+    }
 }

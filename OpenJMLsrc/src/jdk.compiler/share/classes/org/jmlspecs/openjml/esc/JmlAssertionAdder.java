@@ -1239,8 +1239,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								callingThis = true;
 							else if (id.name.equals(names._super))
 								callingSuper = true;
-						} else if (esc && mi.meth instanceof JCFieldAccess fa && fa.name == names._super) {
-							callingSuper = true; // outer.super(...) (#1376)
+						} else if (mi.meth instanceof JCFieldAccess fa && fa.name == names._super) {
+							callingSuper = true; // outer.super(...) (#1376, #1454)
 						}
 					}
 				}
@@ -4145,7 +4145,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return expr;
 	}
 
-	/** ESC: the class in whose text the specification being translated is written, if it is inherited or a callee's; null
+	/** The class in whose text the specification being translated is written, if it is inherited or a callee's; null
 	 * for the text of the receiver's own class. A name of an enclosing class is resolved outward from this class: a subclass
 	 * of an inner class may be declared in another outer class (#1376) */
 	protected /*@ nullable */ ClassSymbol textClass = null;
@@ -4157,7 +4157,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** Until the result is closed, specifications are translated as text of the given class (#1376) */
 	protected TextScope inTextOf(Symbol c) {
 		ClassSymbol saved = textClass;
-		textClass = esc && c instanceof ClassSymbol cs ? cs : null;
+		textClass = c instanceof ClassSymbol cs ? cs : null;
 		return () -> { textClass = saved; };
 	}
 
@@ -4185,8 +4185,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return c;
 	}
 
-	/** ESC: the instance of 'target', a class that encloses c or is c, for the object e seen as an instance of its class or
-	 * superclass c; null if there is none (#1376) */
+	/** The instance of 'target', a class that encloses c or is c, for the object e seen as an instance of its class or
+	 * superclass c; null if there is none, or RAC cannot express it (#1376, #1454) */
 	protected /*@ nullable */ JCExpression enclosingInstance(int pos, JCExpression e, ClassSymbol c, ClassSymbol target) {
 		while (e != null && c != target) {
 			e = directlyEnclosingInstance(pos, e, c);
@@ -4195,9 +4195,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return e;
 	}
 
-	/** ESC: the directly enclosing instance of the object e with respect to c, which is its class or a superclass. The two
+	/** The directly enclosing instance of the object e with respect to c, which is its class or a superclass. The two
 	 * differ in general, but if the subclass calls super(...) without a qualifier, that of c is the subclass's enclosing
-	 * instance, or one farther out (JLS 8.8.7.1) (#1376) */
+	 * instance, or one farther out (JLS 8.8.7.1) (#1376). In RAC, null if Java cannot express it: it can only for 'this' (#1454) */
 	protected /*@ nullable */ JCExpression directlyEnclosingInstance(int pos, JCExpression e, ClassSymbol c) {
 		ClassSymbol outer = outerInstanceClass(c);
 		if (outer == null) return null;
@@ -4210,10 +4210,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			JCExpression implicit = implicitOuter(pos, e, sub, c, false);
 			if (implicit != null) return implicit;
 		}
+		if (rac) return et.tsym == c && isThisInOwnCode(e) ? makeQualifiedThis(pos, outer) : null;
 		return treeutils.makeSelect(pos, copy(e), makeEnclosingSymbol(c, e));
 	}
 
-	/** ESC: the enclosing instance that an unqualified super(...) or new in class k gives to an object of the inner class c,
+	/** The enclosing instance that an unqualified super(...) or new in class k gives to an object of the inner class c,
 	 * for the object e of class k; for new, k itself is considered (JLS 8.8.7.1, 15.9.2). Null if there is none (#1376) */
 	protected /*@ nullable */ JCExpression implicitOuter(int pos, JCExpression e, ClassSymbol k, ClassSymbol c, boolean isNew) {
 		ClassSymbol outer = outerInstanceClass(c);
@@ -4223,6 +4224,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (t == outer || (!local && t.isSubClass(outer, types))) return enclosingInstance(pos, e, k, t);
 		}
 		return null;
+	}
+
+	/** True if e is 'this', in the code of its class, or X.this */
+	protected boolean isThisInOwnCode(JCExpression e) {
+		return e instanceof JCIdent id ? id.name == names._this && classDecl != null && e.type.tsym == classDecl.sym
+				: e instanceof JCFieldAccess fa && fa.name == names._this && treeutils.isATypeTree(fa.selected);
 	}
 
 	/** ESC: for a new object e of class c, created by constructor ctor with the given (translated) arguments, assumes what is known
@@ -4346,21 +4353,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return e;
 	}
 
-	/** The receiver, in RAC code, of a (non-static) field of class fieldOwner referenced by its simple name: the
-	 * current receiver, or, when that is 'this' of an inner class and the field belongs to an enclosing class
-	 * (as Java allows), the enclosing instance Outer.this (#1012)
+	/** The receiver, in RAC code, of a (non-static) member of class memberOwner referenced by its simple name: the
+	 * current receiver or, if the member belongs to an enclosing class, the enclosing instance X.this (#1012). In a
+	 * specification that may be one that Java cannot express: then it is not implemented (#1454)
 	 */
-	protected JCExpression racFieldReceiver(int pos, ClassSymbol fieldOwner) {
+	protected JCExpression racMemberReceiver(DiagnosticPosition pos, ClassSymbol memberOwner) {
 		JCExpression receiver = currentEnv.currentReceiver;
-		if (!(receiver instanceof JCIdent id && id.name == names._this && receiver.type != null
-				&& receiver.type.tsym instanceof ClassSymbol c)) return receiver;
-		while (!c.isSubClass(fieldOwner, types)) {
-			Symbol owner = c.owner;
-			while (owner instanceof MethodSymbol) owner = owner.owner;
-			if (!c.hasOuterInstance() || !(owner instanceof ClassSymbol outer)) return receiver;
-			c = outer;
-		}
-		return c == receiver.type.tsym ? receiver : makeQualifiedThis(pos, c);
+		if (receiver == null || receiver.type == null || !(receiver.type.tsym instanceof ClassSymbol c)) return receiver;
+		ClassSymbol k = enclosingClassWithMember(c, memberOwner);
+		if (k == c) return receiver;
+		JCExpression e = enclosingInstance(pos.getPreferredPosition(), receiver, textClassFor(c), k);
+		if (e == null && translatingJML) throw new JmlNotImplementedException(pos, "an enclosing instance that Java cannot name here");
+		return e != null ? e : receiver;
 	}
 
 	/** Makes Outer.this, the enclosing instance of class outer, for RAC code within an inner class of outer
@@ -20546,9 +20550,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //			System.out.println("VISITSEL " + that + " " + s + " " + s.owner + " " + (s.owner instanceof ClassSymbol) + " " + treeutils.isATypeTree(selected));
 			// Tested on the source tree: in an old state the translated X is \old(X) (#1315)
 			if (treeutils.isATypeTree(that.selected) && (s.name == names._this || s.name == names._super)) {
-				// X.this or X.super (#1129). RAC leaves both to javac, which calls X.super.m() without dynamic dispatch
+				// X.this or X.super (#1129). RAC leaves both to javac, which calls X.super.m() without dynamic dispatch,
+				// but in a specification X.this may be an enclosing instance of another class or object (#1454)
 				if (rac) {
-					result = eresult = that;
+					boolean ofSpec = translatingJML && s.name == names._this && currentEnv.currentReceiver != null;
+					result = eresult = ofSpec ? qualifiedThis(that) : that;
 					return;
 				}
 	            if (print) Utils.debugOut().println("VISITSELECT-R " + that + " " + trexpr);
@@ -21017,7 +21023,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					if (utils.isJMLStatic(sym))
 						newfa = treeutils.makeSelect(that.pos, treeutils.makeType(that.pos, sym.owner.type), sym);
 					else if (rac)
-						newfa = treeutils.makeSelect(that.pos, racFieldReceiver(that.pos, (ClassSymbol) sym.owner), sym);
+						newfa = treeutils.makeSelect(that.pos, racMemberReceiver(that, (ClassSymbol) sym.owner), sym);
 					else
 						newfa = treeutils.makeSelect(that.pos, currentEnv.currentReceiver, sym);
 				}
@@ -21823,7 +21829,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		}
 	}
 
-	/** ESC: the object that X.this denotes, for the X of 'that' (X.this or X.super): the receiver if its class is X or a
+	/** The object that X.this denotes, for the X of 'that' (X.this or X.super): the receiver if its class is X or a
 	 * subtype (or X is one of its interfaces), else the first enclosing instance outward whose class is (#1129) */
 	protected JCExpression qualifiedThis(JCFieldAccess that) {
 		JCExpression e = copy(currentEnv.currentReceiver);
@@ -21835,8 +21841,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		for (ClassSymbol k = c; k != null; k = outerInstanceClass(k)) lexical |= k == x;
 		while (lexical ? c != x : !c.isSubClass(x, types)) {
 			e = directlyEnclosingInstance(that.pos, e, c);
-			if (e == null) throw new JmlNotImplementedException(that, that + " where " + c + " has no enclosing instance");
-			addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeNotNull(that.pos, e));
+			if (e == null) throw new JmlNotImplementedException(that, rac ? "an enclosing instance that Java cannot name here"
+					: that + " where " + c + " has no enclosing instance");
+			if (esc) addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeNotNull(that.pos, e));
 			c = outerInstanceClass(c);
 		}
 		return e;
