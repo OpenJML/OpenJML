@@ -1,0 +1,2 @@
+# Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
+--method=.*NumberFormat\.(clone|getCurrency|getRoundingMode|isGroupingUsed|isParseIntegerOnly|parseObject|setCurrency|setRoundingMode)\(.*;.*NumberFormat\.format\(double,StringBuffer,java\.text\.FieldPosition\);.*NumberFormat\.format\(long,StringBuffer,java\.text\.FieldPosition\);.*NumberFormat\.getInstance\(java\.util\.Locale,java\.text\.NumberFormat\.Style,int\);.*NumberFormat\.parse\(String,java\.text\.ParsePosition\)
