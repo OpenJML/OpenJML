@@ -42,6 +42,8 @@ public class escfileslist extends EscBaseFiles implements Utils {
             "org.jmlspecs.openjmltest.testsuites.escfiles",
             "org.jmlspecs.openjmltest.testsuites.escfiles2",
             "org.jmlspecs.openjmltest.testsuites.escfiles3",
+            "org.jmlspecs.openjmltest.testsuites.escfiles4",
+            "org.jmlspecs.openjmltest.testsuites.escfiles5",
             "org.jmlspecs.openjmltest.testsuites.escfilesdemo",
             "org.jmlspecs.openjmltest.testsuites.escfilesmodels",
             "org.jmlspecs.openjmltest.testsuites.escfilesTrace",
