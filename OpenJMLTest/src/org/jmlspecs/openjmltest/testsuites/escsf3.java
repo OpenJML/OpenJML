@@ -414,6 +414,13 @@ public class escsf3 extends SFBugsBase {
         helpEscSimple();
     }
 
+    /** String + and conversions of primitive values to String satisfy a reads clause (#1244) */
+    @Test
+    public void gitbug1244b() {
+        expectedExit = 6;
+        helpEscSimple("--check-accessible");
+    }
+
     /** getMessage() and getLocalizedMessage() may have different results (#1392) */
     @Test
     public void gitbug1392d() {

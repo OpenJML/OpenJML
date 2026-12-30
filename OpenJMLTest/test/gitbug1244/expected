@@ -4,12 +4,12 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of M.M() with prover !!!! - no warnings
 Starting proof of M.wrong_sameObject() with prover !!!!
-test/gitbug1244/M.java:15: verify: The prover cannot establish an assertion (Assert) in method wrong_sameObject
+test/gitbug1244/M.java:17: verify: The prover cannot establish an assertion (Assert) in method wrong_sameObject
         //@ check m1 == m2; // ERROR
             ^
 Completed proof of M.wrong_sameObject() with prover !!!! - with warnings
 Starting proof of M.wrong_sameObjectThrowable() with prover !!!!
-test/gitbug1244/M.java:22: verify: The prover cannot establish an assertion (Assert) in method wrong_sameObjectThrowable
+test/gitbug1244/M.java:24: verify: The prover cannot establish an assertion (Assert) in method wrong_sameObjectThrowable
         //@ check m1 == m2; // ERROR
             ^
 Completed proof of M.wrong_sameObjectThrowable() with prover !!!! - with warnings
@@ -18,42 +18,42 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of M.sameChars() with prover !!!! - no warnings
 Starting proof of M.wrong_classname() with prover !!!!
-test/gitbug1244/M.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_classname
+test/gitbug1244/M.java:39: verify: The prover cannot establish an assertion (Assert) in method wrong_classname
         //@ check m1 != null && m2 != null ==> m1.chars == m2.chars; // ERROR
             ^
 Completed proof of M.wrong_classname() with prover !!!! - with warnings
 Starting proof of M.wrong_classnameNull() with prover !!!!
-test/gitbug1244/M.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_classnameNull
+test/gitbug1244/M.java:47: verify: The prover cannot establish an assertion (Assert) in method wrong_classnameNull
         //@ check (m1 == null) == (m2 == null); // ERROR
             ^
 Completed proof of M.wrong_classnameNull() with prover !!!! - with warnings
 Starting proof of M.wrong_classnameLocalized() with prover !!!!
-test/gitbug1244/M.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_classnameLocalized
+test/gitbug1244/M.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_classnameLocalized
         //@ check m1 != null && m2 != null ==> m1.chars == m2.chars; // ERROR
             ^
 Completed proof of M.wrong_classnameLocalized() with prover !!!! - with warnings
 Starting proof of M.wrong_classnameLocalizedNull() with prover !!!!
-test/gitbug1244/M.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_classnameLocalizedNull
+test/gitbug1244/M.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_classnameLocalizedNull
         //@ check (m1 == null) == (m2 == null); // ERROR
             ^
 Completed proof of M.wrong_classnameLocalizedNull() with prover !!!! - with warnings
 Starting proof of M.wrong_writeAborted() with prover !!!!
-test/gitbug1244/M.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_writeAborted
+test/gitbug1244/M.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_writeAborted
         //@ check m1 != null && m2 != null ==> m1.chars == m2.chars; // ERROR
             ^
 Completed proof of M.wrong_writeAborted() with prover !!!! - with warnings
 Starting proof of M.wrong_remote(java.rmi.RemoteException) with prover !!!!
-test/gitbug1244/M.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_remote
+test/gitbug1244/M.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_remote
         //@ check m1 != null && m2 != null ==> m1.chars == m2.chars; // ERROR
             ^
 Completed proof of M.wrong_remote(java.rmi.RemoteException) with prover !!!! - with warnings
 Starting proof of M.wrong_remoteCause(java.rmi.RemoteException,Throwable) with prover !!!!
-test/gitbug1244/M.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_remoteCause
+test/gitbug1244/M.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_remoteCause
         //@ check c1 == c2; // ERROR
             ^
 Completed proof of M.wrong_remoteCause(java.rmi.RemoteException,Throwable) with prover !!!! - with warnings
 Starting proof of M.wrong_serverClone(java.rmi.server.ServerCloneException) with prover !!!!
-test/gitbug1244/M.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_serverClone
+test/gitbug1244/M.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_serverClone
         //@ check m1 != null && m2 != null ==> m1.chars == m2.chars; // ERROR
             ^
 Completed proof of M.wrong_serverClone(java.rmi.server.ServerCloneException) with prover !!!! - with warnings
@@ -62,9 +62,42 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of M.formatWidth() with prover !!!! - no warnings
 Starting proof of M.wrong_formatWidth() with prover !!!!
-test/gitbug1244/M.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_formatWidth
+test/gitbug1244/M.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_formatWidth
         //@ check m.chars != "%d".chars; // ERROR
             ^
 Completed proof of M.wrong_formatWidth() with prover !!!! - with warnings
+Starting proof of M.wrong_initCause(org.xml.sax.SAXException,Exception) with prover !!!!
+test/gitbug1244/M.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_initCause
+        //@ check (m1 == null) == (m2 == null); // ERROR
+            ^
+Completed proof of M.wrong_initCause(org.xml.sax.SAXException,Exception) with prover !!!! - with warnings
+Starting proof of M.wrong_initCauseLocalized(Throwable,Exception) with prover !!!!
+test/gitbug1244/M.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_initCauseLocalized
+        //@ check (m1 == null) == (m2 == null); // ERROR
+            ^
+Completed proof of M.wrong_initCauseLocalized(Throwable,Exception) with prover !!!! - with warnings
+Starting proof of M.initCause(Exception) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.initCause(Exception) with prover !!!! - no warnings
+Starting proof of M.wrong_initCauseSame(Exception) with prover !!!!
+test/gitbug1244/M.java:142: verify: The prover cannot establish an assertion (Assert) in method wrong_initCauseSame
+        //@ check m == null; // ERROR
+            ^
+Completed proof of M.wrong_initCauseSame(Exception) with prover !!!! - with warnings
+Starting proof of M.wrong_toString(javax.naming.NamingException) with prover !!!!
+test/gitbug1244/M.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_toString
+        //@ check s.chars == e.getClass().getName().chars; // ERROR
+            ^
+Completed proof of M.wrong_toString(javax.naming.NamingException) with prover !!!! - with warnings
+Starting proof of M.toStringThrowable() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of M.toStringThrowable() with prover !!!! - no warnings
+Starting proof of M.wrong_toStringThrowable() with prover !!!!
+test/gitbug1244/M.java:161: verify: The prover cannot establish an assertion (Assert) in method wrong_toStringThrowable
+        //@ check s.chars == e.getClass().getName().chars; // ERROR
+            ^
+Completed proof of M.wrong_toStringThrowable() with prover !!!! - with warnings
 Completed proving methods in M
-11 verification failures
+16 verification failures

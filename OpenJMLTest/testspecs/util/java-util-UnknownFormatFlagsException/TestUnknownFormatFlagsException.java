@@ -10,6 +10,8 @@ public class TestUnknownFormatFlagsException {
         wrong_construct_String_3();
         wrong_construct_String_4();
         wrong_construct_String_5();
+        message();
+        wrong_message();
         System.out.println("DONE");
     }
 
@@ -60,5 +62,17 @@ public class TestUnknownFormatFlagsException {
         thrown = false;
         try { new UnknownFormatFlagsException((String) null); } catch (NullPointerException x) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void message() {
+        UnknownFormatFlagsException e0 = new UnknownFormatFlagsException("f");
+        String msg = e0.getMessage();
+        //@ check msg.equals("Flags = f");
+    }
+
+    public static void wrong_message() {
+        UnknownFormatFlagsException e0 = new UnknownFormatFlagsException("f");
+        String msg = e0.getMessage();
+        //@ check !msg.equals("Flags = f");
     }
 }

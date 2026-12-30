@@ -3,34 +3,42 @@ Starting proof of TestFormatFlagsConversionMismatchException.construct_String_ch
 Feasibility check - at implicit return : OK
 Completed proof of TestFormatFlagsConversionMismatchException.construct_String_char() with prover !!!! - no warnings
 Starting proof of TestFormatFlagsConversionMismatchException.wrong_construct_String_char_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_char_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:37: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_char_1
         //@ check e0.getFlags() != "f";
             ^
 Completed proof of TestFormatFlagsConversionMismatchException.wrong_construct_String_char_1() with prover !!!! - with warnings
 Starting proof of TestFormatFlagsConversionMismatchException.wrong_construct_String_char_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_char_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_char_2
         //@ check !(e0.getConversion() == 'x');
             ^
 Completed proof of TestFormatFlagsConversionMismatchException.wrong_construct_String_char_2() with prover !!!! - with warnings
 Starting proof of TestFormatFlagsConversionMismatchException.wrong_construct_String_char_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_char_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_char_3
         //@ check msg2 == null;
             ^
 Completed proof of TestFormatFlagsConversionMismatchException.wrong_construct_String_char_3() with prover !!!! - with warnings
 Starting proof of TestFormatFlagsConversionMismatchException.wrong_construct_String_char_4() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_char_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_char_4
         //@ check e0.getCause() != null;
             ^
 Completed proof of TestFormatFlagsConversionMismatchException.wrong_construct_String_char_4() with prover !!!! - with warnings
 Starting proof of TestFormatFlagsConversionMismatchException.wrong_construct_String_char_5() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_char_5
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_char_5
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 Completed proof of TestFormatFlagsConversionMismatchException.wrong_construct_String_char_5() with prover !!!! - with warnings
 Starting proof of TestFormatFlagsConversionMismatchException.wrong_construct_String_char_6() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_char_6
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_char_6
         //@ check !thrown;
             ^
 Completed proof of TestFormatFlagsConversionMismatchException.wrong_construct_String_char_6() with prover !!!! - with warnings
+Starting proof of TestFormatFlagsConversionMismatchException.message() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFormatFlagsConversionMismatchException.message() with prover !!!! - no warnings
+Starting proof of TestFormatFlagsConversionMismatchException.wrong_message() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-FormatFlagsConversionMismatchException/TestFormatFlagsConversionMismatchException.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_message
+        //@ check !msg.equals("Conversion = d, Flags = f");
+            ^
+Completed proof of TestFormatFlagsConversionMismatchException.wrong_message() with prover !!!! - with warnings
 Completed proving methods in TestFormatFlagsConversionMismatchException
-6 verification failures
+7 verification failures

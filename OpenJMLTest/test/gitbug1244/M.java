@@ -6,6 +6,8 @@ import java.rmi.RemoteException;
 import java.rmi.server.ServerCloneException;
 import java.util.IllegalFormatPrecisionException;
 import java.util.MissingFormatWidthException;
+import javax.naming.NamingException;
+import org.xml.sax.SAXException;
 
 public class M {
     public void wrong_sameObject() {
@@ -103,5 +105,59 @@ public class M {
         MissingFormatWidthException e = new MissingFormatWidthException("%d");
         String m = e.getMessage();
         //@ check m.chars != "%d".chars; // ERROR
+    }
+
+    // SAXException.getMessage() falls back to the message of the cause
+    //@ requires !e._causeSet & e != c;
+    public void wrong_initCause(SAXException e, Exception c) {
+        /*@ nullable */ String m1 = e.getMessage();
+        e.initCause(c);
+        /*@ nullable */ String m2 = e.getMessage();
+        //@ check (m1 == null) == (m2 == null); // ERROR
+    }
+
+    //@ requires !e._causeSet & e != c;
+    public void wrong_initCauseLocalized(Throwable e, Exception c) {
+        /*@ nullable */ String m1 = e.getLocalizedMessage();
+        e.initCause(c);
+        /*@ nullable */ String m2 = e.getLocalizedMessage();
+        //@ check (m1 == null) == (m2 == null); // ERROR
+    }
+
+    // Throwable itself does not use the cause in the message
+    public void initCause(Exception c) {
+        Throwable e = new Throwable("a");
+        e.initCause(c);
+        //@ check e.getCause() == c;
+        /*@ nullable */ String m = e.getMessage();
+        //@ check m != null && m.chars == "a".chars;
+        /*@ nullable */ String lm = e.getLocalizedMessage();
+        //@ check lm != null && lm.chars == "a".chars;
+    }
+
+    public void wrong_initCauseSame(Exception c) {
+        Throwable e = new Throwable("a");
+        e.initCause(c);
+        /*@ nullable */ String m = e.getMessage();
+        //@ check m == null; // ERROR
+    }
+
+    // An overriding toString() may add to the class name even if there is no message
+    //@ requires !e._hasLocalizedMessage;
+    public void wrong_toString(NamingException e) {
+        String s = e.toString();
+        //@ check s.chars == e.getClass().getName().chars; // ERROR
+    }
+
+    public void toStringThrowable() {
+        Throwable e = new Throwable();
+        String s = e.toString();
+        //@ check s.chars == e.getClass().getName().chars;
+    }
+
+    public void wrong_toStringThrowable() {
+        Throwable e = new Throwable("a");
+        String s = e.toString();
+        //@ check s.chars == e.getClass().getName().chars; // ERROR
     }
 }

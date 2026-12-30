@@ -3,64 +3,72 @@ Starting proof of TestInvalidClassException.construct_all() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestInvalidClassException.construct_all() with prover !!!! - no warnings
 Starting proof of TestInvalidClassException.wrong_construct_all_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_1
         //@ check e0.classname != null;
             ^
 Completed proof of TestInvalidClassException.wrong_construct_all_1() with prover !!!! - with warnings
 Starting proof of TestInvalidClassException.wrong_construct_all_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_2
         //@ check e0.getCause() != null;
             ^
 Completed proof of TestInvalidClassException.wrong_construct_all_2() with prover !!!! - with warnings
 Starting proof of TestInvalidClassException.wrong_construct_all_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:66: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_3
         //@ check !(!thrown & e0.getCause() == c2);
             ^
 Completed proof of TestInvalidClassException.wrong_construct_all_3() with prover !!!! - with warnings
 Starting proof of TestInvalidClassException.wrong_construct_all_4() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:75: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_4
         //@ check e1.classname != "C";
             ^
 Completed proof of TestInvalidClassException.wrong_construct_all_4() with prover !!!! - with warnings
 Starting proof of TestInvalidClassException.wrong_construct_all_5() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:84: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_5
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_5
         //@ check e1.getCause() != null;
             ^
 Completed proof of TestInvalidClassException.wrong_construct_all_5() with prover !!!! - with warnings
 Starting proof of TestInvalidClassException.wrong_construct_all_6() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_6
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_6
         //@ check e2.classname != null;
             ^
 Completed proof of TestInvalidClassException.wrong_construct_all_6() with prover !!!! - with warnings
 Starting proof of TestInvalidClassException.wrong_construct_all_7() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_7
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_7
         //@ check e3.classname != null;
             ^
 Completed proof of TestInvalidClassException.wrong_construct_all_7() with prover !!!! - with warnings
 Starting proof of TestInvalidClassException.wrong_construct_all_8() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:113: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_8
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_8
         //@ check e3.getCause() != c;
             ^
 Completed proof of TestInvalidClassException.wrong_construct_all_8() with prover !!!! - with warnings
 Starting proof of TestInvalidClassException.wrong_construct_all_9() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_9
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_9
         //@ check !(thrown & e3.getCause() == c);
             ^
 Completed proof of TestInvalidClassException.wrong_construct_all_9() with prover !!!! - with warnings
 Starting proof of TestInvalidClassException.wrong_construct_all_10() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:138: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_10
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_10
         //@ check e4.classname != "C";
             ^
 Completed proof of TestInvalidClassException.wrong_construct_all_10() with prover !!!! - with warnings
 Starting proof of TestInvalidClassException.wrong_construct_all_11() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_11
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_11
         //@ check e4.getCause() != c;
             ^
 Completed proof of TestInvalidClassException.wrong_construct_all_11() with prover !!!! - with warnings
 Starting proof of TestInvalidClassException.wrong_construct_all_12() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:164: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_12
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:166: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_all_12
         //@ check e5.getCause() != null;
             ^
 Completed proof of TestInvalidClassException.wrong_construct_all_12() with prover !!!! - with warnings
+Starting proof of TestInvalidClassException.message() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidClassException.message() with prover !!!! - no warnings
+Starting proof of TestInvalidClassException.wrong_message() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-InvalidClassException/TestInvalidClassException.java:178: verify: The prover cannot establish an assertion (Assert) in method wrong_message
+        //@ check !msg.equals("A; r");
+            ^
+Completed proof of TestInvalidClassException.wrong_message() with prover !!!! - with warnings
 Completed proving methods in TestInvalidClassException
-12 verification failures
+13 verification failures
