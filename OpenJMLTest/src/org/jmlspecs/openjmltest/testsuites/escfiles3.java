@@ -1411,4 +1411,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1436() {
         helpEscSimple();
     }
+
+    // The general spec case of Object.toString is behavior, so a call may throw (#1457)
+    @Test
+    public void gitbug1457() {
+        helpEscSimple();
+    }
 }

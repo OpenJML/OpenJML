@@ -1035,6 +1035,12 @@ public class racfiles extends RacBase {
         helpRac("test/racOldFalsePrecondition/TestJava.java", "test/racOldFalsePrecondition", "TestJava");
     }
 
+    // As gitbug1457, at runtime
+    @Test
+    public void gitbug1457_rac() {
+        helpRac("test/gitbug1457_rac/TestJava.java", "test/gitbug1457_rac", "TestJava");
+    }
+
     // An exception thrown while evaluating JML is reported and does not reach the program (#1429)
     @Test
     public void gitbug1429() {
