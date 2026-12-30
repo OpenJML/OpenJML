@@ -72,4 +72,35 @@ public class TestJava {
         //@ check \typeof(x) <:= \type(S<String,Integer>);
         //@ check \typeof(d) <:= \type(S<String,Integer>);
     }
+
+    static class H<T> {
+        //@ requires \type(T) != \type(Integer);
+        //@ pure
+        public H() { }
+
+        //@ requires \type(T) != \type(Integer);
+        //@ pure
+        public void m() { }
+    }
+
+    // Also if the class is not final
+    public static void wrong_new() {
+        Object x = new S<String,String>();
+        Object y = new S<String,Integer>();
+        //@ check false;
+    }
+
+    // The type variables of a class have their actual values in the specs of its constructors and methods
+    public static void typeArguments(H<String> h) {
+        Object x = new H<Object>();
+        h.m();
+    }
+
+    public static void wrong_typeArgumentNew() {
+        Object x = new H<Integer>();
+    }
+
+    public static void wrong_typeArgument(H<Integer> h) {
+        h.m();
+    }
 }

@@ -28957,12 +28957,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return false;
 	}
 
+	/** The methods whose specs apply to a call of m on a receiver of type classType, each with its class, instantiated
+	 *  as classType instantiates it, so that type variables in the specs have their actual values (#1494) */
 	public java.util.List<Pair<MethodSymbol, Type>> parents(MethodSymbol m, Type classType) {
 		java.util.List<Pair<MethodSymbol, Type>> methods = new LinkedList<Pair<MethodSymbol, Type>>();
 		if (utils.isJMLStatic(m)) {
 			methods.add(pair(m, m.owner.type));
 		} else if (m.isConstructor()) {
-			methods.add(pair(m, m.owner.type));
+			methods.add(pair(m, instantiatedParent(classType, m.owner.type)));
 		} else {
 			// System.out.println(" CHECKING " + classType.tsym + " " +
 			// classType.tsym.getClass() + " " + classType.getClass());
@@ -28978,7 +28980,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							&& (mem == m || m.overrides(mem, csym, Types.instance(context), true)
 									|| ((MethodSymbol) mem).overrides(m, (TypeSymbol) m.owner, Types.instance(context),
 											true))) {
-						methods.add(pair((MethodSymbol) mem, csym.type));
+						methods.add(pair((MethodSymbol) mem, instantiatedParent(classType, csym.type)));
 					}
 				}
 			}
