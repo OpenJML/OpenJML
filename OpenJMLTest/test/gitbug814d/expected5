@@ -20,21 +20,9 @@ Skipping proof of BinaryTree.toArray() (Skipping BinaryTree.toArray because it d
 Skipping proof of BinaryTree.between(int,int) (Skipping BinaryTree.between because it does not match btw)
 Skipping proof of BinaryTree.btwT(BinaryTree.Node,int,int) (Skipping BinaryTree.btwT because it does not match btw)
 Starting proof of BinaryTree.btw(BinaryTree.Node,int,int) with prover !!!!
-test/gitbug814d/BinaryTree.java:148: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: $SPECS/java/util/Set.jml:*:) in method btw
-      @ ensures Set.of(\result).isEqualTo(Node.ks(n).subSet(a,false,b,false));
-                      ^
-Note: Call stack
-  test/gitbug814d/BinaryTree.java:148: java.util.Set.of
-  test/gitbug814d/BinaryTree.java:155: BinaryTree.btw
-$SPECS/java/util/Set.jml:*: verify: Associated declaration: test/gitbug814d/BinaryTree.java:148:
-    public static <E> Set<E> of(/*@ nullable */ E e1);
-                             ^
-test/gitbug814d/BinaryTree.java:162: verify: Associated method exit
-    }
-     ^
-$SPECS/java/util/Set.jml:*: verify: Precondition conjunct is false: e1 != null
-    //@   recommends e1 != null else NullPointerException;
-                        ^
+test/gitbug814d/BinaryTree.java:157: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method btw
+        int[] r = Arrays.copyOf(r1, r1.length + 1 + r2.length);
+                                      ^
 Completed proof of BinaryTree.btw(BinaryTree.Node,int,int) with prover !!!! - with warnings
 Completed proving methods in BinaryTree
-4 verification failures
+1 verification failure

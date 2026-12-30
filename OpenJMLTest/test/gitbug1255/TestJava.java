@@ -132,7 +132,7 @@ public class TestJava {
 
     // Values of different types are not equal, though their values agree
     public static void shortInteger() {
-        Short s = Short.valueOf((short)42); // not 'Short s = 42' (#1377)
+        Short s = Short.valueOf((short)42); // 'Short s = 42' is tested in gitbug1377
         Integer i = Integer.valueOf(42);
         //@ check !s.isEqualTo(i);
         //@ check s.uniqueHash != i.uniqueHash;

@@ -1,0 +1,129 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.H
+Starting proof of TestJava.H.H() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.H.H() with prover !!!! - no warnings
+Completed proving methods in TestJava.H
+Starting proof of TestJava.declShort() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.declShort() with prover !!!! - no warnings
+Starting proof of TestJava.wrong_declShort() with prover !!!!
+test/gitbug1377bv/TestJava.java:16: verify: The prover cannot establish an assertion (Assert) in method wrong_declShort
+        //@ assert false;
+            ^
+Completed proof of TestJava.wrong_declShort() with prover !!!! - with warnings
+Starting proof of TestJava.declByte() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.declByte() with prover !!!! - no warnings
+Starting proof of TestJava.wrong_declByte() with prover !!!!
+test/gitbug1377bv/TestJava.java:26: verify: The prover cannot establish an assertion (Assert) in method wrong_declByte
+        //@ assert false;
+            ^
+Completed proof of TestJava.wrong_declByte() with prover !!!! - with warnings
+Starting proof of TestJava.declCharacter() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.declCharacter() with prover !!!! - no warnings
+Starting proof of TestJava.wrong_declCharacter() with prover !!!!
+test/gitbug1377bv/TestJava.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_declCharacter
+        //@ assert false;
+            ^
+Completed proof of TestJava.wrong_declCharacter() with prover !!!! - with warnings
+Starting proof of TestJava.charToShort() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.charToShort() with prover !!!! - no warnings
+Starting proof of TestJava.wrong_charToShort() with prover !!!!
+test/gitbug1377bv/TestJava.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_charToShort
+        //@ assert false;
+            ^
+Completed proof of TestJava.wrong_charToShort() with prover !!!! - with warnings
+Starting proof of TestJava.constantVariable() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.constantVariable() with prover !!!! - no warnings
+Starting proof of TestJava.wrong_constantVariable() with prover !!!!
+test/gitbug1377bv/TestJava.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_constantVariable
+        //@ assert false;
+            ^
+Completed proof of TestJava.wrong_constantVariable() with prover !!!! - with warnings
+Starting proof of TestJava.switchExpr(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.switchExpr(int) with prover !!!! - no warnings
+Starting proof of TestJava.wrong_switchExpr(int) with prover !!!!
+test/gitbug1377bv/TestJava.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_switchExpr
+        //@ assert false;
+            ^
+Completed proof of TestJava.wrong_switchExpr(int) with prover !!!! - with warnings
+Starting proof of TestJava.assign() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.assign() with prover !!!! - no warnings
+Starting proof of TestJava.wrong_assign() with prover !!!!
+test/gitbug1377bv/TestJava.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_assign
+        //@ assert \typeof(s) == \type(Integer);
+            ^
+Completed proof of TestJava.wrong_assign() with prover !!!! - with warnings
+Starting proof of TestJava.fieldAndArray(TestJava.H,Short[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.fieldAndArray(TestJava.H,Short[]) with prover !!!! - no warnings
+Starting proof of TestJava.wrong_fieldAndArray(TestJava.H,Short[]) with prover !!!!
+test/gitbug1377bv/TestJava.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_fieldAndArray
+        //@ assert false;
+            ^
+Completed proof of TestJava.wrong_fieldAndArray(TestJava.H,Short[]) with prover !!!! - with warnings
+Starting proof of TestJava.ret() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.ret() with prover !!!! - no warnings
+Starting proof of TestJava.wrong_ret() with prover !!!!
+test/gitbug1377bv/TestJava.java:107: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1377bv/TestJava.java:105:) in method wrong_ret
+        return 42;
+        ^
+test/gitbug1377bv/TestJava.java:105: verify: Associated declaration: test/gitbug1377bv/TestJava.java:107:
+    //@ ensures \result == 43;
+        ^
+Completed proof of TestJava.wrong_ret() with prover !!!! - with warnings
+Starting proof of TestJava.widened() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.widened() with prover !!!! - no warnings
+Starting proof of TestJava.wrong_widened() with prover !!!!
+test/gitbug1377bv/TestJava.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_widened
+        //@ assert false;
+            ^
+Completed proof of TestJava.wrong_widened() with prover !!!! - with warnings
+Starting proof of TestJava.increment(Short,Byte) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.increment(Short,Byte) with prover !!!! - no warnings
+Starting proof of TestJava.wrong_increment(Short) with prover !!!!
+test/gitbug1377bv/TestJava.java:138: verify: The prover cannot establish an assertion (Assert) in method wrong_increment
+        //@ assert false;
+            ^
+Completed proof of TestJava.wrong_increment(Short) with prover !!!! - with warnings
+Starting proof of TestJava.wrong_incrementOverflow(Short) with prover !!!!
+test/gitbug1377bv/TestJava.java:143: verify: The prover cannot establish an assertion (ArithmeticCastRange) in method wrong_incrementOverflow
+        s++; // out of range in safe math mode
+        ^
+Completed proof of TestJava.wrong_incrementOverflow(Short) with prover !!!! - with warnings
+Starting proof of TestJava.wrong_decrementOverflow(Byte) with prover !!!!
+test/gitbug1377bv/TestJava.java:148: verify: The prover cannot establish an assertion (ArithmeticCastRange) in method wrong_decrementOverflow
+        b--; // out of range in safe math mode
+        ^
+Completed proof of TestJava.wrong_decrementOverflow(Byte) with prover !!!! - with warnings
+Starting proof of TestJava.incrementWraps(Short) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.incrementWraps(Short) with prover !!!! - no warnings
+Completed proving methods in TestJava
+14 verification failures
