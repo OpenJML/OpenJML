@@ -84,19 +84,7 @@ test/gitbug1293/C.java:149: verify: The prover cannot establish an assertion (As
 test/gitbug1293/C.java:149: verify: Associated declaration: test/gitbug1293/C.java:149:
         for (int i = 0; i < n; i++) noFrame();
         ^
-test/gitbug1293/C.java:149: verify: The prover cannot establish an assertion (InvariantExit: $SPECS/java/util/ArrayList.jml:33:) in method calleeEverything: C.calleeEverything(int) (field list)
-        for (int i = 0; i < n; i++) noFrame();
-                                           ^
-$SPECS/java/util/ArrayList.jml:33: verify: Associated declaration: test/gitbug1293/C.java:149:
-    //-RAC@ public invariant !nullQueryThrows && !typedQueries; // queries never throw (#1380)
-                   ^
-test/gitbug1293/C.java:149: verify: The prover cannot establish an assertion (InvariantExit: $SPECS/java/util/List.jml:32:) in method calleeEverything: C.calleeEverything(int) (field list)
-        for (int i = 0; i < n; i++) noFrame();
-                                           ^
-$SPECS/java/util/List.jml:32: verify: Associated declaration: test/gitbug1293/C.java:149:
-    //-RAC@ public instance invariant viewedMap == null; // the views of a map are not lists (#1352)
-                            ^
 Completed proof of C.calleeEverything(int) with prover !!!! - with warnings
 Completed proving methods in C
 2 warnings
-10 verification failures
+6 verification failures
