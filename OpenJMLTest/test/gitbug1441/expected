@@ -1,0 +1,209 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Cell
+Starting proof of TestJava.Cell.Cell() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Cell.Cell() with prover !!!! - no warnings
+Completed proving methods in TestJava.Cell
+Proving methods in TestJava.Mid
+Starting proof of TestJava.Mid.Mid() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Mid.Mid() with prover !!!! - no warnings
+Completed proving methods in TestJava.Mid
+Proving methods in TestJava.Counter
+Starting proof of TestJava.Counter.Counter() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Counter.Counter() with prover !!!! - no warnings
+Starting proof of TestJava.Counter.change() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Counter.change() with prover !!!! - no warnings
+Starting proof of TestJava.Counter.changeAll() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Counter.changeAll() with prover !!!! - no warnings
+Starting proof of TestJava.Counter.changeDeep() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Counter.changeDeep() with prover !!!! - no warnings
+Starting proof of TestJava.Counter.frame() with prover !!!!
+test/gitbug1441/TestJava.java:36: verify: The prover cannot establish an assertion (Assignable: test/gitbug1441/TestJava.java:35:) in method frame: mid.in.state
+        public void frame() { mid.in.state = 1; } // ERROR: not in the frame
+                                           ^
+test/gitbug1441/TestJava.java:35: verify: Associated declaration: test/gitbug1441/TestJava.java:36:
+        //@   assignable count;
+              ^
+Completed proof of TestJava.Counter.frame() with prover !!!! - with warnings
+Starting proof of TestJava.Counter.readDeep() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Counter.readDeep() with prover !!!! - no warnings
+Starting proof of TestJava.Counter.cases(boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Counter.cases(boolean) with prover !!!! - no warnings
+Completed proving methods in TestJava.Counter
+Starting proof of TestJava.call(TestJava.Counter) with prover !!!!
+test/gitbug1441/TestJava.java:56: verify: The prover cannot establish an assertion (Assert) in method call
+        //@ check c.cell.state == s; // ERROR
+            ^
+Completed proof of TestJava.call(TestJava.Counter) with prover !!!! - with warnings
+Starting proof of TestJava.callAll(TestJava.Counter) with prover !!!!
+test/gitbug1441/TestJava.java:61: verify: The prover cannot establish an assertion (Assert) in method callAll
+        //@ check c.cell.state == s; // ERROR
+            ^
+Completed proof of TestJava.callAll(TestJava.Counter) with prover !!!! - with warnings
+Starting proof of TestJava.callDeep(TestJava.Counter) with prover !!!!
+test/gitbug1441/TestJava.java:66: verify: The prover cannot establish an assertion (Assert) in method callDeep
+        //@ check c.mid.in.state == s; // ERROR
+            ^
+Completed proof of TestJava.callDeep(TestJava.Counter) with prover !!!! - with warnings
+Starting proof of TestJava.callDeepArray(TestJava.Counter) with prover !!!!
+test/gitbug1441/TestJava.java:72: verify: The prover cannot establish an assertion (Assert) in method callDeepArray
+        //@ check c.mid.arr[0] == s; // ERROR
+            ^
+Completed proof of TestJava.callDeepArray(TestJava.Counter) with prover !!!! - with warnings
+Starting proof of TestJava.unrelated(TestJava.Counter,TestJava.Cell) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.unrelated(TestJava.Counter,TestJava.Cell) with prover !!!! - no warnings
+Starting proof of TestJava.casesTrue(TestJava.Counter) with prover !!!!
+test/gitbug1441/TestJava.java:83: verify: The prover cannot establish an assertion (Assert) in method casesTrue
+        //@ check c.cell.state == s; // ERROR
+            ^
+Completed proof of TestJava.casesTrue(TestJava.Counter) with prover !!!! - with warnings
+Starting proof of TestJava.casesFalse(TestJava.Counter) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.casesFalse(TestJava.Counter) with prover !!!! - no warnings
+Starting proof of TestJava.havocStatement(TestJava.Counter) with prover !!!!
+test/gitbug1441/TestJava.java:93: verify: The prover cannot establish an assertion (Assert) in method havocStatement
+        //@ check c.cell.state == s; // ERROR
+            ^
+Completed proof of TestJava.havocStatement(TestJava.Counter) with prover !!!! - with warnings
+Starting proof of TestJava.loop(TestJava.Counter) with prover !!!!
+test/gitbug1441/TestJava.java:101: verify: The prover cannot establish an assertion (Assert) in method loop
+        //@ check c.cell.state == s; // ERROR
+            ^
+Completed proof of TestJava.loop(TestJava.Counter) with prover !!!! - with warnings
+Starting proof of TestJava.block(TestJava.Counter) with prover !!!!
+Proof attempt for split A
+test/gitbug1441/TestJava.java:109: verify: The prover cannot establish an assertion (Assert) in method block
+        //@ check c.cell.state == s; // ERROR
+            ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.block(TestJava.Counter) with prover !!!! - with warnings
+Starting proof of TestJava.reads(TestJava.Counter) with prover !!!!
+test/gitbug1441/TestJava.java:117: verify: The prover cannot establish an assertion (Assert) in method reads
+        //@ check a == b; // ERROR
+            ^
+Completed proof of TestJava.reads(TestJava.Counter) with prover !!!! - with warnings
+Starting proof of TestJava.readsOther(TestJava.Counter) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.readsOther(TestJava.Counter) with prover !!!! - no warnings
+Proving methods in TestJava.Sub
+Starting proof of TestJava.Sub.Sub() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Sub.Sub() with prover !!!! - no warnings
+Starting proof of TestJava.Sub.change() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Sub.change() with prover !!!! - no warnings
+Completed proving methods in TestJava.Sub
+Starting proof of TestJava.invariant(TestJava.Counter) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.invariant(TestJava.Counter) with prover !!!! - no warnings
+Starting proof of TestJava.invariantInherited(TestJava.Sub) with prover !!!!
+test/gitbug1441/TestJava.java:138: verify: The prover cannot establish an assertion (Assert) in method invariantInherited
+        //@ check c.cell.state >= 0; // ERROR: not known before the call, and at its exit Sub.change is not checked for the object of an inherited field
+            ^
+Completed proof of TestJava.invariantInherited(TestJava.Sub) with prover !!!! - with warnings
+Starting proof of TestJava.parameter(TestJava.Counter,TestJava.Cell) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.parameter(TestJava.Counter,TestJava.Cell) with prover !!!! - no warnings
+Proving methods in TestJava.Tally
+Starting proof of TestJava.Tally.Tally() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Tally.Tally() with prover !!!! - no warnings
+Completed proving methods in TestJava.Tally
+Proving methods in TestJava.Board
+Starting proof of TestJava.Board.Board() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Board.Board() with prover !!!! - no warnings
+Starting proof of TestJava.Board.change() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Board.change() with prover !!!! - no warnings
+Completed proving methods in TestJava.Board
+Starting proof of TestJava.value(TestJava.Board) with prover !!!!
+test/gitbug1441/TestJava.java:160: verify: The prover cannot establish an assertion (Assert) in method value
+        //@ check b.tally.cell.state == s; // ERROR
+            ^
+Completed proof of TestJava.value(TestJava.Board) with prover !!!! - with warnings
+Proving methods in TestJava.Link1
+Starting proof of TestJava.Link1.Link1(TestJava.Cell) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Link1.Link1(TestJava.Cell) with prover !!!! - no warnings
+Completed proving methods in TestJava.Link1
+Proving methods in TestJava.Link2
+Starting proof of TestJava.Link2.Link2(TestJava.Link1) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Link2.Link2(TestJava.Link1) with prover !!!! - no warnings
+Completed proving methods in TestJava.Link2
+Proving methods in TestJava.Link3
+Starting proof of TestJava.Link3.Link3(TestJava.Link2) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Link3.Link3(TestJava.Link2) with prover !!!! - no warnings
+Starting proof of TestJava.Link3.change() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Link3.change() with prover !!!! - no warnings
+Completed proving methods in TestJava.Link3
+Starting proof of TestJava.newLinkedBad(TestJava.Cell) with prover !!!!
+test/gitbug1441/TestJava.java:192: verify: The prover cannot establish an assertion (Assignable: test/gitbug1441/TestJava.java:191:) in method newLinkedBad: g
+    static void newLinkedBad(Cell c) { new Link3(new Link2(new Link1(c))).change(); } // ERROR
+                                                                                ^
+test/gitbug1441/TestJava.java:191: verify: Associated declaration: test/gitbug1441/TestJava.java:192:
+    //@ assignable \nothing;
+        ^
+Completed proof of TestJava.newLinkedBad(TestJava.Cell) with prover !!!! - with warnings
+Starting proof of TestJava.newLinked(TestJava.Cell) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.newLinked(TestJava.Cell) with prover !!!! - no warnings
+Starting proof of TestJava.newLinkedNew() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.newLinkedNew() with prover !!!! - no warnings
+Starting proof of TestJava.reader(java.io.InputStream) with prover !!!!
+test/gitbug1441/TestJava.java:202: verify: The prover cannot establish an assertion (Assert) in method reader
+        //@ check s.readPosition == old; // ERROR
+            ^
+Completed proof of TestJava.reader(java.io.InputStream) with prover !!!! - with warnings
+Starting proof of TestJava.filter(java.io.InputStream) with prover !!!!
+test/gitbug1441/TestJava.java:208: verify: The prover cannot establish an assertion (Assert) in method filter
+        //@ check s.readPosition == old; // ERROR
+            ^
+Completed proof of TestJava.filter(java.io.InputStream) with prover !!!! - with warnings
+Completed proving methods in TestJava
+17 verification failures
