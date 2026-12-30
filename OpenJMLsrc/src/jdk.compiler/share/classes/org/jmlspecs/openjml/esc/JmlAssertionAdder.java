@@ -12670,6 +12670,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			JCIdent newThisId = null; // The translated receiver
 			JCExpression newThisExpr = null; // The translated receiver
 			List<JCExpression> untrArgs; // The untranslated arguments
+			boolean qualifiedAnonymous = false; // p.new A() {...}: trArgs begins with p, a formal of the anonymous class's constructor only
 			List<JCExpression> trArgs; // The untranslated arguments
 			List<JCExpression> typeargs;
 			// The un/translated type arguments
@@ -12875,7 +12876,16 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 if (!typeargs.isEmpty()) addStat(comment("Converting type arguments"));
 				typeargs = convert(typeargs);
                 addStat(comment("Converting arguments for " + that));
-				trArgs = convertArgs(that, untrArgs, calleeMethodSym.type.asMethodType().argtypes);
+				// The constructor of an anonymous class has the qualifier of the 'new' as its first parameter, for outer.super(...).
+				// The qualifier is not the enclosing instance of the anonymous class itself. (RAC leaves this to javac's Lower.) (#1455)
+				qualifiedAnonymous = esc && newclass.def != null && convertedReceiver != null;
+				List<Type> ctorArgTypes = calleeMethodSym.type.asMethodType().argtypes;
+				if (qualifiedAnonymous) convertedReceiver = newTempIfNeeded(convertedReceiver);
+				trArgs = convertArgs(that, untrArgs, qualifiedAnonymous ? ctorArgTypes.tail : ctorArgTypes);
+				if (qualifiedAnonymous) {
+					trArgs = trArgs.prepend(convertedReceiver);
+					convertedReceiver = null;
+				}
 
 				JCNewClass expr = M.at(that).NewClass(convertedReceiver, typeargs, convert(newclass.clazz), trArgs,
 						convert(newclass.def)); // This call will recursively translate the methods in the body of the
@@ -13004,7 +13014,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 if (print) Utils.debugOut().println("   MAPPING " + info.decl.params + " -> " + trArgs);
                 // presuming all parameter symbols across all methods are unique
 			    // map params of info.parentMethodSymbol to trArgs
-			    var iter = trArgs.iterator();
+			    var iter = (qualifiedAnonymous && info.parentMethodSymbol != calleeMethodSym ? trArgs.tail : trArgs).iterator();
 			    if (info.decl != null) {
 			        for (JCVariableDecl vd: info.decl.params) {
 			            if (!iter.hasNext()) {
@@ -13036,12 +13046,20 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 			// The spec cases used below come from 'overridden', which includes overrides in the receiver's
 			// dynamic type that SpecCaseIterator does not visit; map their formals too (#1245)
-			for (var pair: overridden) {
-			    var ds = specs.getDenestedSpecs(pair.first);
+			// For an anonymous class they are those of the superclass constructor that it calls (#1455)
+			var specified = new ArrayList<MethodSymbol>();
+			for (var pair: overridden) specified.add(pair.first);
+			if (that instanceof JmlNewClass jnc && jnc.def != null) {
+				MethodSymbol m = findParentConstructor(jnc);
+				if (m != null) specified.add(m);
+			}
+			for (var msym: specified) {
+			    var ds = specs.getDenestedSpecs(msym);
 			    java.util.List<VarSymbol> formals = ds != null && ds.decl != null
-			            ? ds.decl.params.stream().map(d -> d.sym).toList() : pair.first.params;
-			    if (formals == null || formals.size() != trArgs.size()) continue;
-			    var iter = trArgs.iterator();
+			            ? ds.decl.params.stream().map(d -> d.sym).toList() : msym.params;
+			    var actuals = qualifiedAnonymous && msym != calleeMethodSym ? trArgs.tail : trArgs;
+			    if (formals == null || formals.size() != actuals.size()) continue;
+			    var iter = actuals.iterator();
 			    for (VarSymbol v: formals) pmap.putIfAbsent(v, iter.next());
 			}
             if (print) Utils.debugOut().println("ALL PA " + paramActuals_);

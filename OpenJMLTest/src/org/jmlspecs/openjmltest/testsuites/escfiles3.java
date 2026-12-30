@@ -1429,4 +1429,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1456() {
         helpEscSimple();
     }
+
+    // An anonymous class created with a qualifier: p.new A() {...} (#1455)
+    @Test
+    public void gitbug1455() {
+        helpEscSimple();
+    }
 }
