@@ -1018,6 +1018,18 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Object's model methods called on a receiver whose static type is an interface (#1378)
+    @Test
+    public void gitbug1378() {
+        helpEscSimple();
+    }
+
+    // The general spec case of Object.toString is behavior, so a call may throw (#1457)
+    @Test
+    public void gitbug1457() {
+        helpEscSimple();
+    }
+
     // Set.of throws IllegalArgumentException for duplicate elements
     @Test
     public void gitbug1460() {
@@ -1046,6 +1058,12 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1377bv() {
         // As gitbug1377, with the bit-vector encoding, in which the constant and the boxed value must have the same width
         helpEscSimple("--esc-bv=true");
+    }
+
+    // The general spec case of Throwable.toString is normal_behavior (#1457)
+    @Test
+    public void gitbug1457_throwable() {
+        helpEscSimple();
     }
 
     // A Math or StrictMath method without parameters in a specification

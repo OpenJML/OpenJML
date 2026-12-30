@@ -150,6 +150,6 @@ escfiles3.gitbug1254_inherited   # an inherited spec case's reads of obj.equalit
 escfiles3.gitbug1416   # calls miss locations in partially overlapping callee frames (unsound); no expected output file yet (#1416)
 escfiles2.gitbug880                   # feasibility check in getFormat times out, at every solver seed tried (0-5) (#1251)
 SpecsEscLang.testSpecificationFile[java-lang-StringBuilder]   # solver luck: feasibility check in reversePairHigh times out at seed 0, passes at 1-3 (#1251)
-SpecsEscIo.testSpecificationFile[java-io-PrintWriter]   # feasibility check of open() times out: quantified formulas about outputText (#1448)
 SpecsEscLang.testSpecificationFile[java-lang-StringBuilder-edit]   # solver luck: feasibility check in repeatBadCodePoint times out at seed 0, passes at 1-3 (#1251)
-SpecsEscOther.testSpecificationFile[java-math-BigInteger]   # extra Precondition warning for modInverse in wrong_modular_3, at every solver seed tried (0-5)
+SpecsEscOther.testSpecificationFile[java-math-BigInteger]   # false extra Precondition warning in wrong_modular_3 at every seed tried (0-5), since the names of #1207 (#1251)
+SpecsEscIo.testSpecificationFile[java-io-PrintWriter]   # feasibility check of open() times out: quantified formulas about outputText (#1448)
