@@ -51,6 +51,15 @@ public class TestJava extends T {
         //@ check s.v == 1; // OK
         //@ check false; // ERROR
     }
+    // a class and its superclass in the same outer class
+    public static void sameOuter(T s, T t) {
+        T.InnerSub i = t.new InnerSub(s);
+        //@ assume s != t && t.v == 0;
+        i.set();
+        //@ check s.v == 1; // OK
+        //@ check t.v == 0; // OK
+        //@ check false; // ERROR
+    }
     //@ requires a.length > 0 && a[0] != null;
     public void notFormal(T s, T[] a) {
         Sub i = new Sub(s, a);
@@ -75,5 +84,8 @@ class T {
         //@ assignable v;
         //@ ensures v == 1;
         public void set() { v = 1; }
+    }
+    public class InnerSub extends Inner {
+        public InnerSub(T s) { s.super(); }
     }
 }

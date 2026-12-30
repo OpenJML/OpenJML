@@ -21836,7 +21836,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			// FIXME - this modeling of the enclosing this is not complete and likely not
 			// right.
 			// FIXME - enclosingThisExpr does not work as an initializer
-			String s = "this$encl";
+			// Named for the class: the fields for two inner classes of one class have the same owner (#1456)
+			String s = "this$encl$" + sym.flatName().toString().replace('.', '_');
 			Type enclType = owner.type;
 			Name nm = names.fromString(s);
 			// The enclosing instance never changes, so a havoc of \everything keeps it, as it does final fields (#1456)
