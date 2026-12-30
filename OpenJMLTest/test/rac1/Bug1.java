@@ -5,7 +5,7 @@ import java.util.List;
 public class Bug1 {
 
     public static void main(String... args) {
-        LinkedList<?>[] a = new LinkedList<?>[1];
+        /*@ nullable */ LinkedList<?>[] a = new LinkedList<?>[1];
         a[0] = new LinkedList<Boolean>();
         int k = 0; Object o = new Object();
         //@ ghost \TYPE t = \elemtype(\typeof(a));
