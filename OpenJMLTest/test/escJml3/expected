@@ -3,6 +3,5 @@ Starting proof of StorageParameters.StorageParameters(long @Nullable []) with pr
 Completed proof of StorageParameters.StorageParameters(long @Nullable []) with prover !!!! - no warnings
 Starting proof of StorageParameters.getConfigurationSizes() with prover !!!!
 Completed proof of StorageParameters.getConfigurationSizes() with prover !!!! - no warnings
-Starting proof of StorageParameters.main(String...) with prover !!!!
-Completed proof of StorageParameters.main(String...) with prover !!!! - no warnings
+Skipping proof of StorageParameters.main(String...) (excluded by skipesc)
 Completed proving methods in StorageParameters

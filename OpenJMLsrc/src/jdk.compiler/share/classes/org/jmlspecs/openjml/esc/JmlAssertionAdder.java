@@ -24,6 +24,7 @@ import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.tools.JavaFileObject;
 
+import com.sun.tools.javac.main.JmlCompiler;
 import org.jmlspecs.openjml.*;
 import org.jmlspecs.openjml.JmlSpecs.FieldSpecs;
 import org.jmlspecs.openjml.JmlSpecs.SpecsStatus;
@@ -986,7 +987,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	/** Internal method to do the method body conversion */
 	protected JCBlock convertMethodBodyNoInit(JmlMethodDecl pmethodDecl, JmlClassDecl pclassDecl) {
 		//System.out.println("CONVERTING " + pclassDecl.sym + " " + pmethodDecl.sym);
-		JmlOptions.instance(context).pushOptions(pmethodDecl.mods);
+		JmlOptions.instance(context).pushOptions(pmethodDecl);
 		int prevAssumeCheckCount = feasibilityCheckCount;
 		JmlMethodDecl prevMethodDecl = this.methodDecl;
 		JmlClassDecl prevClass = this.classDecl;
@@ -21978,7 +21979,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     public void visitClassDef(JCClassDecl jcthat) {
 	    JmlClassDecl that = (JmlClassDecl)jcthat;
 
-		JmlOptions.instance(context).pushOptions(that.mods);
+		JmlOptions.instance(context).pushOptions(that);
+		// For skiprac, Java fields and initializer blocks are kept without checks, as are Java methods (cf. visitMethodDef);
+		// ghost fields and model fields and methods are translated because specifications elsewhere may use them.
+		boolean skipRac = rac && JmlOption.SKIPRAC.isSet(context);
 
 		JmlMethodDecl savedMethodDecl = this.methodDecl;
 		JmlClassDecl savedClassDecl = this.classDecl;
@@ -22058,7 +22062,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			// However, for rac, we potentially modify each declaration, in order, so all
 			// declarations are scanned here.
 			for (JCTree t : that.defs) {
-				if (t instanceof JmlClassDecl 
+				if (skipRac && (t instanceof JCBlock || (t instanceof JmlVariableDecl vd && !Utils.isJML(vd.mods)))) {
+					JmlCompiler.removeJML(t);
+					this.classDefs.add(t);
+				} else if (t instanceof JmlClassDecl 
 				        || t instanceof JmlMethodDecl
 				        || (rac && (t instanceof JmlVariableDecl || t instanceof JmlBlock))
 				        ) {
@@ -22096,9 +22103,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				pushBlock();
 				discoveredFields = popBlock(that);
 			}
-			JCBlock bl = checkStaticInitialization();
+			JCBlock bl = skipRac ? null : checkStaticInitialization();
 			if (bl != null) this.classDefs.add(bl);
-			if (rac) {
+			if (rac && !skipRac) {
 				// Last among the instance initializers, so it runs at the end of each constructor's prelude (#774)
 				bl = checkInstanceInitialization();
 				if (bl != null) this.classDefs.add(bl);
@@ -22167,17 +22174,18 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	/** Translates the local and anonymous classes in cd that were not translated with their containing code, because
 	 *  that code is not translated: the static initialization of an enum (#1322) or the body of a lambda (#1337).
-	 *  Those within a skipped or unselected method are skipped with it. */
+	 *  Those within an unselected method are skipped with it; skipesc applies to the methods of each class. */
 	protected void translateRemainingClasses(JmlClassDecl cd) {
 		JmlTreeScanner finder = new JmlTreeScanner() {
 			@Override public void visitClassDef(JCClassDecl d) {
 				if (d.sym == null || classBiMap.getf((JmlClassDecl) d) != null) return;
-				if (d.sym.isAnonymous() && needsInitialization((JmlClassDecl) d)) separateAnonymousClasses.add(d.sym);
+				if (d.sym.isAnonymous() && !JmlOption.SKIPESC.isSet(JmlAssertionAdder.this.context)
+						&& needsInitialization((JmlClassDecl) d)) separateAnonymousClasses.add(d.sym);
 				JmlAssertionAdder.this.scan(d);
 			}
 			@Override public void visitMethodDef(JCMethodDecl m) {
-				if (JmlEsc.instance(JmlAssertionAdder.this.context).skip((JmlMethodDecl) m) || utils.filter(m) != null) return;
-				JmlOptions.instance(JmlAssertionAdder.this.context).pushOptions(m.mods);
+				if (utils.filter(m) != null) return;
+				JmlOptions.instance(JmlAssertionAdder.this.context).pushOptions((JmlMethodDecl) m);
 				try {
 					super.visitMethodDef(m);
 				} finally {
@@ -24035,7 +24043,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		// body would make it call itself (#848)
 		boolean userEmpty = rac && that.name.toString().equals("empty") && that.params.isEmpty()
 		        && (that.mods.flags & Flags.STATIC) != 0 && jmltypes.isUserJmlType(that.sym.owner.type);
-		if (rac && (JmlEsc.instance(context).skipRac(that) || that.body == null || userEmpty)) {
+		boolean skipRac = rac && JmlEsc.instance(context).skipRac(that);
+		if (skipRac) JmlCompiler.removeJML(that);
+		if (skipRac || (rac && (that.body == null || userEmpty))) {
 			if (that.body == null && that.sym.owner.isInterface() && (that.mods.flags & Flags.DEFAULT) != 0) {
 				// A default was put on a method with no body, presumably because it was a model
 				// method in an interface

@@ -17,6 +17,7 @@ import org.jmlspecs.openjml.JmlOption;
 import org.jmlspecs.openjml.JmlOptions;
 import org.jmlspecs.openjml.JmlPretty;
 import org.jmlspecs.openjml.JmlSpecs;
+import org.jmlspecs.openjml.JmlTree.JmlClassDecl;
 import org.jmlspecs.openjml.JmlTree.JmlMethodDecl;
 import org.jmlspecs.openjml.Main;
 import org.jmlspecs.openjml.RecordSpecs;
@@ -28,6 +29,8 @@ import org.jmlspecs.openjml.proverinterface.ProverResult;
 import org.jmlspecs.openjml.visitors.JmlTreeScanner;
 
 import com.sun.tools.javac.code.Flags;
+import com.sun.tools.javac.code.Symbol;
+import com.sun.tools.javac.code.Symbol.ClassSymbol;
 import com.sun.tools.javac.code.Symbol.MethodSymbol;
 import com.sun.tools.javac.code.Symtab;
 import com.sun.tools.javac.tree.JCTree;
@@ -148,6 +151,8 @@ public class JmlEsc extends JmlTreeScanner {
             checkEncodings();
         }
         RecordSpecs.instance(context).finishAccessors(); // Those of records loaded during attribution
+        // For a single method (cf. IAPI.doESC), the options of the enclosing classes
+        int pushed = tree instanceof JmlMethodDecl m ? pushEnclosingOptions(m.sym.owner) : 0;
         this.assertionAdder = new JmlAssertionAdder(context, true, false);
         try {
             if (tree instanceof JCTree.JCModuleDecl) return;  // module-info.java has no methods to prove
@@ -188,7 +193,20 @@ public class JmlEsc extends JmlTreeScanner {
             if (tree instanceof JCCompilationUnit) info = "compilation unit " + (((JCCompilationUnit)tree).sourcefile.toString());
             log.error("jml.internal","Should not be catching a " + e.getClass().getName() + " in JmlEsc.check: "+ e.toString() + " while translating " + info);
             Utils.conditionalPrintStack(e);
+        } finally {
+            while (pushed-- > 0) JmlOptions.instance(context).popOptions();
         }
+    }
+
+    /** Pushes the options of sym, if it is a class, and of the classes enclosing it, outermost first; returns the
+     *  number of pushes */
+    private int pushEnclosingOptions(Symbol sym) {
+        if (sym == null || sym instanceof Symbol.PackageSymbol) return 0;
+        int n = pushEnclosingOptions(sym.owner);
+        var ts = sym instanceof ClassSymbol c ? JmlSpecs.instance(context).get(c) : null;
+        if (ts == null || ts.javaDecl == null) return n;
+        JmlOptions.instance(context).pushOptions(ts.javaDecl);
+        return n + 1;
     }
     
     @Override
@@ -205,7 +223,7 @@ public class JmlEsc extends JmlTreeScanner {
         if (debugEsc) Utils.debugOut().println("[esc] Class: " + node.sym.owner + " " + node.name);
         boolean savedMethodsOK = allMethodsOK;
         allMethodsOK = true;
-        JmlOptions.instance(context).pushOptions(node.mods);
+        JmlOptions.instance(context).pushOptions((JmlClassDecl)node);
 
         // The super class takes care of visiting all the methods
         //System.out.println("ABOUT TO P{RINT " + JmlOption.VERBOSENESS.getInt(context) + " " + utils.jmlverbose);
@@ -268,39 +286,32 @@ public class JmlEsc extends JmlTreeScanner {
         JmlMethodDecl methodDecl = (JmlMethodDecl)decl;
 
         // Do any nested classes and methods first (which will recursively call visitMethodDef)
-        // The method's options, and skipesc, apply to them too
-        boolean savedWithinSkipped = withinSkipped;
-        withinSkipped |= skip(methodDecl);
-        JmlOptions.instance(context).pushOptions(methodDecl.mods);
+        // The method's options, including skipesc, apply to them too
+        JmlOptions.instance(context).pushOptions(methodDecl);
         try {
             super.visitMethodDef(methodDecl);
         } finally {
             JmlOptions.instance(context).popOptions();
-            withinSkipped = savedWithinSkipped;
         }
         proveMethodDecl(methodDecl);
     }
-
-    /** True while visiting the body of a skipesc method */
-    private boolean withinSkipped = false;
 
     /** Proves one method, unless it is skipped or filtered out */
     protected void proveMethodDecl(JmlMethodDecl methodDecl) {
         // filter is applied even to a skipesc method, so that a --method item that selects it is recorded as
         // matching a method (cf. Utils.warnUnmatchedMethodItems)
         var reason = utils.filter(methodDecl);
-        if (withinSkipped || skip(methodDecl)) {
-            markMethodSkipped(methodDecl," (excluded by skipesc)"); //$NON-NLS-1$
-            return;
-        }
-
-        if (reason != null) {
+        if (reason != null && !skip(methodDecl)) {
             markMethodSkipped(methodDecl," (" + reason + ")"); //$NON-NLS-1$ // FIXME excluded by -method or -exclude
             return;
         }
 
-        JmlOptions.instance(context).pushOptions(methodDecl.mods);
+        JmlOptions.instance(context).pushOptions(methodDecl);
         try {
+            if (JmlOption.SKIPESC.isSet(context)) {
+                markMethodSkipped(methodDecl," (excluded by skipesc)"); //$NON-NLS-1$
+                return;
+            }
             // Stop immediately if ESC was cancelled between methods.
             if (Main.instance(context).canceled) throw new Main.JmlCanceledException("");
             doMethod(methodDecl);
@@ -315,13 +326,24 @@ public class JmlEsc extends JmlTreeScanner {
         return;        
     }
     
+    /** True if skipesc applies to the method, by its own declaration or the current options (those of its enclosing scopes) */
     public boolean skip(JmlMethodDecl methodDecl) {
-        return utils.hasMod(methodDecl.mods, Modifiers.SKIPESC);
+        return isSetFor(methodDecl, JmlOption.SKIPESC);
     }
     
     // FIXME - perhaps should not be in JmlEsc
+    /** As skip, for skiprac. A model method of a skipped class is not skipped: specifications elsewhere may use it. */
     public boolean skipRac(JmlMethodDecl methodDecl) {
-        return utils.hasMod(methodDecl.mods, Modifiers.SKIPRAC);
+        return !Utils.isJML(methodDecl.mods) && isSetFor(methodDecl, JmlOption.SKIPRAC);
+    }
+
+    private boolean isSetFor(JmlMethodDecl methodDecl, JmlOption option) {
+        JmlOptions.instance(context).pushOptions(methodDecl);
+        try {
+            return option.isSet(context);
+        } finally {
+            JmlOptions.instance(context).popOptions();
+        }
     }
     
     public IProverResult markMethodSkipped(JmlMethodDecl methodDecl, String reason) {
@@ -368,9 +390,6 @@ public class JmlEsc extends JmlTreeScanner {
         String proverToUse = pickProver(context);
 
         // A method without a body is checked too: its specs' well-definedness and reads (#896)
-        if (skip(methodDecl)) {
-            return markMethodSkipped(methodDecl," (because of SkipEsc annotation)");
-        }
         boolean testingMode = Options.instance(context).getBoolean(JmlOption.JMLTESTING.optionName());
 
         //System.out.println("DOING " + utils.abbrevMethodSig(methodDecl.sym));

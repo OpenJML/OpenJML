@@ -23,10 +23,13 @@ import java.util.Set;
 import java.util.Stack;
 import java.util.stream.Collectors;
 
+import org.jmlspecs.openjml.JmlTree.JmlClassDecl;
+import org.jmlspecs.openjml.JmlTree.JmlMethodDecl;
 import org.jmlspecs.openjml.JmlTree.JmlModifiers;
 import org.jmlspecs.openjml.Main.Cmd;
 import org.jmlspecs.openjml.Main.PrintProgressReporter;
 import org.jmlspecs.openjml.esc.MethodProverSMT;
+import org.jmlspecs.openjml.ext.Modifiers;
 
 import javax.tools.JavaFileObject;
 
@@ -553,25 +556,37 @@ public class JmlOptions extends Options {
     // FIXME - the options popped and pushed should not be ones that have modifier/annotation equivalents
     // So no nonnullbydefault/nullablebydefault and code-math and spec-math
 
-    /** Pushes the current options on the option stack (cf. JmlOption), retaining a copy;
-     * then adds the given modifiers to the current options.
-     * @param mods
-     */
-    public void pushOptions(JCModifiers mods) {
-        Name optionName = Names.instance(context).fromString("org.jmlspecs.annotation.Options");
+    /** Pushes the current options (cf. pushOptions()) and then applies those given by the class declaration, in
+     *  the .java and the .jml file: @Options, skipesc and skiprac */
+    public void pushOptions(JmlClassDecl decl) {
+        pushOptions();
+        applyOptions(decl.mods);
+        if (decl.specsDecl != null && decl.specsDecl.mods != decl.mods) applyOptions(decl.specsDecl.mods);
+    }
 
-        JmlOptions.instance(context).pushOptions();
-        {
-            JCAnnotation addedOptionsAnnotation = Utils.instance(context).findMod(mods, optionName);
-            if (addedOptionsAnnotation != null) {
-                List<JCExpression> exprs = addedOptionsAnnotation.getArguments();
-                JCExpression rhs = ((JCAssign)exprs.head).rhs;
-                String[] opts = rhs instanceof JCNewArray ? ((JCNewArray)rhs).elems.stream().map(e->e.toString()).collect(Collectors.toList()).toArray(new String[((JCNewArray)rhs).elems.size()])
-                        : rhs instanceof JCLiteral ? new String[]{ rhs.toString() }
-                : null;
-                addOptions(opts);
+    /** Pushes the current options (cf. pushOptions()) and then applies those given by the method declaration, in
+     *  the .java and the .jml file: @Options, skipesc and skiprac */
+    public void pushOptions(JmlMethodDecl decl) {
+        pushOptions();
+        applyOptions(decl.mods);
+        if (decl.specsDecl != null && decl.specsDecl.mods != decl.mods) applyOptions(decl.specsDecl.mods);
+    }
+
+    /** Adds to the current options those of an @Options annotation and of the modifiers (or annotations) skipesc and skiprac */
+    private void applyOptions(JCModifiers mods) {
+        Utils utils = Utils.instance(context);
+        JCAnnotation annotation = utils.findMod(mods, Names.instance(context).fromString("org.jmlspecs.annotation.Options"));
+        if (annotation != null && annotation.getArguments().nonEmpty()) {
+            JCExpression rhs = annotation.getArguments().head;
+            if (rhs instanceof JCAssign assign) rhs = assign.rhs;
+            if (rhs instanceof JCNewArray array) {
+                addOptions(array.elems.stream().map(e -> e.toString()).toArray(String[]::new));
+            } else if (rhs instanceof JCLiteral) {
+                addOptions(rhs.toString());
             }
         }
+        if (utils.hasMod(mods, Modifiers.SKIPESC)) put(JmlOption.SKIPESC.optionName(), "true");
+        if (utils.hasMod(mods, Modifiers.SKIPRAC)) put(JmlOption.SKIPRAC.optionName(), "true");
     }
 
     /** Pushes a copy of the current options on the options stack, so the current state of the options can

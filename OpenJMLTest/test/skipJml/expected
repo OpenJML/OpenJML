@@ -1,0 +1,44 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Skipping proof of Test.m() (excluded by skipesc)
+Starting proof of Test.bad() with prover !!!!
+test/skipJml/Test.java:5: verify: The prover cannot establish an assertion (Assert) in method bad
+    static void bad() { //@ check false; // BAD
+                            ^
+Completed proof of Test.bad() with prover !!!! - with warnings
+Proving methods in Test.N
+Skipping proof of Test.N.N() (excluded by skipesc)
+Skipping proof of Test.N.m() (excluded by skipesc)
+Completed proving methods in Test.N
+Proving methods in Test.B
+Starting proof of Test.B.B() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.B.B() with prover !!!! - no warnings
+Starting proof of Test.B.bad() with prover !!!!
+test/skipJml/Test.java:12: verify: The prover cannot establish an assertion (Assert) in method bad
+        static void bad() { //@ check false; // BAD
+                                ^
+Completed proof of Test.B.bad() with prover !!!! - with warnings
+Completed proving methods in Test.B
+Starting proof of Test.main(String...) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.main(String...) with prover !!!! - no warnings
+Completed proving methods in Test
+Proving methods in Top
+Skipping proof of Top.Top() (excluded by skipesc)
+Skipping proof of Top.m() (excluded by skipesc)
+Proving methods in Top.N
+Skipping proof of Top.N.N() (excluded by skipesc)
+Skipping proof of Top.N.m() (excluded by skipesc)
+Completed proving methods in Top.N
+Completed proving methods in Top
+Proving methods in Top2
+Skipping proof of Top2.Top2() (excluded by skipesc)
+Skipping proof of Top2.m() (excluded by skipesc)
+Completed proving methods in Top2
+2 verification failures

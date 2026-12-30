@@ -1187,4 +1187,22 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1337() {
         helpEscSimple();
     }
+
+    // skipesc and @SkipEsc on each kind of method and class
+    @Test
+    public void skipEsc() {
+        helpEscSimple();
+    }
+
+    // skipesc in @Options, turned off again in inner scopes
+    @Test
+    public void skipOptions() {
+        helpEscSimple();
+    }
+
+    // skipesc in a .jml file
+    @Test
+    public void skipJml() {
+        helpEscSimple("--specs-path=test/skipJml:../../Specs/specs");
+    }
 }
