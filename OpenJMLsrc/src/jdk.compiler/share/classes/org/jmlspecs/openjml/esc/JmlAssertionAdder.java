@@ -16765,7 +16765,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			// e.g. Object o = 42
 			newtype = boxedType(expr.type);
 		} else if (!types.isSameType(unboxedNewtype, expr.type)) {
-			// A constant that is narrowed, then boxed, e.g. Short s = 42; javac has checked that it fits (#1377)
+			// Narrowed, then boxed (#1377): a constant, e.g. Short s = 42, which javac has checked to fit, or the result
+			// of ++ or --, whose range is checked when the cast is converted, according to the arithmetic mode
 			expr = addConversion(expr, unboxedNewtype, expr, true, false);
 		}
 //        String methodName =

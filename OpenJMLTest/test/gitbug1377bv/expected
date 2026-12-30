@@ -102,5 +102,28 @@ test/gitbug1377bv/TestJava.java:123: verify: The prover cannot establish an asse
         //@ assert false;
             ^
 Completed proof of TestJava.wrong_widened() with prover !!!! - with warnings
+Starting proof of TestJava.increment(Short,Byte) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.increment(Short,Byte) with prover !!!! - no warnings
+Starting proof of TestJava.wrong_increment(Short) with prover !!!!
+test/gitbug1377bv/TestJava.java:138: verify: The prover cannot establish an assertion (Assert) in method wrong_increment
+        //@ assert false;
+            ^
+Completed proof of TestJava.wrong_increment(Short) with prover !!!! - with warnings
+Starting proof of TestJava.wrong_incrementOverflow(Short) with prover !!!!
+test/gitbug1377bv/TestJava.java:143: verify: The prover cannot establish an assertion (ArithmeticCastRange) in method wrong_incrementOverflow
+        s++; // out of range in safe math mode
+        ^
+Completed proof of TestJava.wrong_incrementOverflow(Short) with prover !!!! - with warnings
+Starting proof of TestJava.wrong_decrementOverflow(Byte) with prover !!!!
+test/gitbug1377bv/TestJava.java:148: verify: The prover cannot establish an assertion (ArithmeticCastRange) in method wrong_decrementOverflow
+        b--; // out of range in safe math mode
+        ^
+Completed proof of TestJava.wrong_decrementOverflow(Byte) with prover !!!! - with warnings
+Starting proof of TestJava.incrementWraps(Short) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.incrementWraps(Short) with prover !!!! - no warnings
 Completed proving methods in TestJava
-11 verification failures
+14 verification failures

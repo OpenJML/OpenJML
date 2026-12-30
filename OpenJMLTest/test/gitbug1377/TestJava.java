@@ -122,4 +122,36 @@ public class TestJava {
         Number n = 42;
         //@ assert false;
     }
+
+    // The int result of ++ or -- is also narrowed and boxed
+    //@ requires s == 5 && b == 5;
+    public static void increment(Short s, Byte b) {
+        s++;
+        --b;
+        //@ assert s == 6 && \typeof(s) == \type(Short);
+        //@ assert b == 4 && \typeof(b) == \type(Byte);
+    }
+
+    //@ requires s == 5;
+    public static void wrong_increment(Short s) {
+        s++;
+        //@ assert false;
+    }
+
+    //@ requires s == 32767;
+    public static void wrong_incrementOverflow(Short s) {
+        s++; // out of range in safe math mode
+    }
+
+    //@ requires b == -128;
+    public static void wrong_decrementOverflow(Byte b) {
+        b--; // out of range in safe math mode
+    }
+
+    //@ requires s == 32767;
+    //@ code_java_math
+    public static void incrementWraps(Short s) {
+        s++;
+        //@ assert s == -32768;
+    }
 }
