@@ -10,8 +10,15 @@ import java.util.HashSet;
 public class TestFiles {
 
     @org.jmlspecs.annotation.SkipEsc
-    public static void main(String... args) {
+    public static void main(String... args) throws IOException {
         missing();
+        Path p = Files.createTempFile("jml", "tmp"), t = Files.createTempFile("jml", "tmp");
+        fileContent(p);
+        wrong_fileContent(p);
+        streams(p);
+        badDepth(p);
+        wrong_copies(p, t);
+        copies(p, t);
         wrong_readAllBytes();
         wrong_setPosixFilePermissions();
         wrong_deleteIfExists();
@@ -55,5 +62,56 @@ public class TestFiles {
             threw = true;
         }
         //@ check !threw;
+    }
+
+    // The methods return their argument, and read and write a new file
+    public static void fileContent(Path p) throws IOException {
+        Path q = Files.writeString(p, "a");
+        //@ check q == p;
+        long n = Files.size(p), m = Files.mismatch(p, q);
+        //@ check n >= 0 & m >= -1;
+        String s = Files.readString(p);
+        java.util.List<String> l = Files.readAllLines(p);
+        boolean h = Files.isSymbolicLink(p), k = Files.isSameFile(p, q);
+        //@ check k;
+        q = Files.setLastModifiedTime(p, Files.getLastModifiedTime(p));
+        //@ check q == p;
+    }
+
+    public static void wrong_fileContent(Path p) throws IOException {
+        long n = Files.size(p);
+        //@ check n < 0;
+    }
+
+    public static void streams(Path p) throws IOException {
+        java.io.OutputStream o = Files.newOutputStream(p);
+        //-RAC@ check o.isOpen;
+        java.io.InputStream i = Files.newInputStream(p);
+        //-RAC@ check i.isOpen;
+        java.nio.channels.SeekableByteChannel c = Files.newByteChannel(p);
+        boolean b = c.isOpen();
+        //@ check b;
+        java.io.BufferedReader r = Files.newBufferedReader(p);
+        java.io.BufferedWriter w = Files.newBufferedWriter(p);
+        //-RAC@ check r.isOpen & w.isOpen;
+    }
+
+    public static void copies(Path p, Path t) throws IOException {
+        Path q = Files.copy(p, t, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        //@ check q == t;
+        q = Files.move(p, t, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        //@ check q == t;
+        Files.delete(t);
+    }
+
+    public static void wrong_copies(Path p, Path t) throws IOException {
+        Path q = Files.copy(p, t, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        //@ check q != t;
+    }
+
+    public static void badDepth(Path p) throws IOException {
+        boolean thrown = false;
+        try { Files.walk(p, -1); } catch (IllegalArgumentException e) { thrown = true; }
+        //@ check thrown;
     }
 }

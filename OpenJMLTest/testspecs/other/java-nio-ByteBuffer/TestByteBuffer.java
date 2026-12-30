@@ -23,6 +23,12 @@ public class TestByteBuffer {
         shortValues();
         intValues();
         longValues();
+        byteOrder();
+        otherValues();
+        absoluteArrays();
+        compact();
+        view();
+        wrong_byteOrder();
         wrong_sliceOffset();
         wrong_sliceGetArray();
         wrong_putShortMoves();
@@ -235,5 +241,55 @@ public class TestByteBuffer {
         ByteBuffer d = b.duplicate();
         d.put((byte)9);
         //@ check a[0] == 1;
+    }
+
+    public static void byteOrder() {
+        ByteBuffer b = ByteBuffer.wrap(new byte[]{ 1, 2, 3, 4 });
+        ByteOrder o = b.order();
+        //@ check o == ByteOrder.BIG_ENDIAN;
+        short s = b.getShort(0);
+        //@ check s == 258;
+        b.order(ByteOrder.LITTLE_ENDIAN);
+        o = b.order();
+        //@ check o == ByteOrder.LITTLE_ENDIAN;
+    }
+
+    // With the bytes in little-endian order the value is 513
+    public static void wrong_byteOrder() {
+        ByteBuffer b = ByteBuffer.wrap(new byte[]{ 1, 2, 3, 4 });
+        b.order(ByteOrder.LITTLE_ENDIAN);
+        short s = b.getShort(0);
+        //@ check s == 258;
+    }
+
+    public static void otherValues() {
+        ByteBuffer b = ByteBuffer.allocate(16);
+        b.putChar('a');
+        char c = b.getChar(0);
+        //@ check c == 'a' & b.position() == 2;
+        b.putDouble(8, 2.5);
+        double d = b.getDouble(8);
+        //@ check d == 2.5 & b.position() == 2;
+    }
+
+    public static void absoluteArrays() {
+        ByteBuffer b = ByteBuffer.allocate(8);
+        b.put(2, new byte[]{ 1, 2, 3 });
+        byte[] a = new byte[2];
+        b.get(3, a);
+        //@ check a[0] == 2 & a[1] == 3 & b.position() == 0;
+    }
+
+    public static void compact() {
+        byte[] a = new byte[]{ 1, 2, 3, 4 };
+        ByteBuffer b = ByteBuffer.wrap(a);
+        b.position(3).compact();
+        //@ check a[0] == 4 & b.position() == 1 & b.limit() == 4;
+    }
+
+    public static void view() {
+        ByteBuffer b = ByteBuffer.allocate(10);
+        IntBuffer i = b.asIntBuffer();
+        //@ check i.capacity() == 2 & i.position() == 0 & !i.hasArray();
     }
 }
