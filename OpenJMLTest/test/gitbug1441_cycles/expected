@@ -1,0 +1,109 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Node
+Starting proof of TestJava.Node.Node() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Node.Node() with prover !!!! - no warnings
+Starting proof of TestJava.Node.change() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Node.change() with prover !!!! - no warnings
+Starting proof of TestJava.Node.changeOther(TestJava.Node) with prover !!!!
+test/gitbug1441_cycles/TestJava.java:15: verify: The prover cannot establish an assertion (Assignable: test/gitbug1441_cycles/TestJava.java:14:) in method changeOther: n.v
+        public void changeOther(Node n) { n.v = 1; } // ERROR: n may be any node
+                                              ^
+test/gitbug1441_cycles/TestJava.java:14: verify: Associated declaration: test/gitbug1441_cycles/TestJava.java:15:
+        //@   assignable g;
+              ^
+Completed proof of TestJava.Node.changeOther(TestJava.Node) with prover !!!! - with warnings
+Starting proof of TestJava.Node.changeNext() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Node.changeNext() with prover !!!! - no warnings
+Starting proof of TestJava.Node.read() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Node.read() with prover !!!! - no warnings
+Completed proving methods in TestJava.Node
+Starting proof of TestJava.first(TestJava.Node) with prover !!!!
+test/gitbug1441_cycles/TestJava.java:32: verify: The prover cannot establish an assertion (Assert) in method first
+        //@ check n.v == s; // ERROR
+            ^
+Completed proof of TestJava.first(TestJava.Node) with prover !!!! - with warnings
+Starting proof of TestJava.second(TestJava.Node) with prover !!!!
+test/gitbug1441_cycles/TestJava.java:38: verify: The prover cannot establish an assertion (Assert) in method second
+        //@ check n.next.v == s; // ERROR
+            ^
+Completed proof of TestJava.second(TestJava.Node) with prover !!!! - with warnings
+Starting proof of TestJava.fourth(TestJava.Node) with prover !!!!
+test/gitbug1441_cycles/TestJava.java:46: verify: The prover cannot establish an assertion (Assert) in method fourth
+        //@ check n.next.next.next.v == s; // ERROR
+            ^
+Completed proof of TestJava.fourth(TestJava.Node) with prover !!!! - with warnings
+Starting proof of TestJava.noNext(TestJava.Node,TestJava.Node) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.noNext(TestJava.Node,TestJava.Node) with prover !!!! - no warnings
+Starting proof of TestJava.reads(TestJava.Node) with prover !!!!
+test/gitbug1441_cycles/TestJava.java:60: verify: The prover cannot establish an assertion (Assert) in method reads
+        //@ check a == b; // ERROR
+            ^
+Completed proof of TestJava.reads(TestJava.Node) with prover !!!! - with warnings
+Starting proof of TestJava.readsOther(TestJava.Node) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.readsOther(TestJava.Node) with prover !!!! - no warnings
+Starting proof of TestJava.block(TestJava.Node) with prover !!!!
+Proof attempt for split A
+test/gitbug1441_cycles/TestJava.java:76: verify: The prover cannot establish an assertion (Assert) in method block
+        //@ check n.next.next.v == s; // ERROR
+            ^
+Result of split A is Not verified
+Proof attempt for split B
+Feasibility check - end of preconditions : OK
+Feasibility check - at end of refining statement block : OK
+Result of split B is Verified
+Composite result Not verified
+Completed proof of TestJava.block(TestJava.Node) with prover !!!! - with warnings
+Proving methods in TestJava.ANode
+Starting proof of TestJava.ANode.ANode() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.ANode.ANode() with prover !!!! - no warnings
+Starting proof of TestJava.ANode.change() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.ANode.change() with prover !!!! - no warnings
+Completed proving methods in TestJava.ANode
+Starting proof of TestJava.arrays(TestJava.ANode) with prover !!!!
+test/gitbug1441_cycles/TestJava.java:95: verify: The prover cannot establish an assertion (Assert) in method arrays
+        //@ check a[0] == s; // ERROR
+            ^
+Completed proof of TestJava.arrays(TestJava.ANode) with prover !!!! - with warnings
+Proving methods in TestJava.P
+Starting proof of TestJava.P.P() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.P.P() with prover !!!! - no warnings
+Starting proof of TestJava.P.change() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.P.change() with prover !!!! - no warnings
+Completed proving methods in TestJava.P
+Proving methods in TestJava.Q
+Starting proof of TestJava.Q.Q() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Q.Q() with prover !!!! - no warnings
+Completed proving methods in TestJava.Q
+Starting proof of TestJava.mutual(TestJava.P) with prover !!!!
+test/gitbug1441_cycles/TestJava.java:115: verify: The prover cannot establish an assertion (Assert) in method mutual
+        //@ check p.q.back.q.qv == s; // ERROR
+            ^
+Completed proof of TestJava.mutual(TestJava.P) with prover !!!! - with warnings
+Completed proving methods in TestJava
+9 verification failures

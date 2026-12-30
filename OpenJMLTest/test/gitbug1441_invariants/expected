@@ -1,0 +1,48 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.Cell
+Starting proof of TestJava.Cell.Cell() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Cell.Cell() with prover !!!! - no warnings
+Completed proving methods in TestJava.Cell
+Proving methods in TestJava.Mid
+Starting proof of TestJava.Mid.Mid() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Mid.Mid() with prover !!!! - no warnings
+Completed proving methods in TestJava.Mid
+Proving methods in TestJava.C
+Starting proof of TestJava.C.C() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.C.C() with prover !!!! - no warnings
+Skipping proof of TestJava.C.change() (excluded by skipesc)
+Skipping proof of TestJava.C.help() (excluded by skipesc)
+Completed proving methods in TestJava.C
+Starting proof of TestJava.kept(TestJava.C) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.kept(TestJava.C) with prover !!!! - no warnings
+Starting proof of TestJava.broken(TestJava.C) with prover !!!!
+test/gitbug1441_invariants/TestJava.java:26: verify: The prover cannot establish an assertion (Assert) in method broken
+        //@ check false; // ERROR
+            ^
+test/gitbug1441_invariants/TestJava.java:25: verify: The prover cannot establish an assertion (Assert) in method broken
+        //@ check c.mid.in.state >= 0; // ERROR
+            ^
+Completed proof of TestJava.broken(TestJava.C) with prover !!!! - with warnings
+Starting proof of TestJava.helper(TestJava.C) with prover !!!!
+test/gitbug1441_invariants/TestJava.java:30: verify: The prover cannot establish an assertion (Assert) in method helper
+        //@ check c.mid.in.state >= 0; // ERROR
+            ^
+Completed proof of TestJava.helper(TestJava.C) with prover !!!! - with warnings
+Starting proof of TestJava.two(TestJava.C) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.two(TestJava.C) with prover !!!! - no warnings
+Completed proving methods in TestJava
+3 verification failures

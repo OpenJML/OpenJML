@@ -6521,7 +6521,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			specs.getAttrSpecs(d.sym);
 			if (utils.isJavaOrJmlPrimitiveType(d.sym.type)) continue;
 			if (staticOnly && !utils.isJMLStatic(d.sym)) continue;
-			if (noFinal && isFinal(d.sym)) continue; // No need to repeat final invariants
+			// A final field still refers to the same object, but a call may have changed that object (#1441)
+			if (noFinal && isFinal(d.sym) && (utils.isJMLStatic(d.sym) || jmltypes.isJmlType(d.sym.type)
+					|| d.sym.type.tsym instanceof ClassSymbol fcs && attr.isImmutable(fcs))) continue;
 			if (attr.isHelper(d.sym)) continue;
 			if (rac && racUntranslatedGhost(d.sym)) continue; // its value is only the default (#1203)
 
@@ -10286,7 +10288,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		while (tsym instanceof TypeVariableSymbol tv) tsym = ((Type.TypeVar)tv.type).getUpperBound().tsym;
 		//System.out.println("   WAS " + ((JmlMethodClauseStoreRef) clause).list);
 		//System.out.println("   NOW " + storerefs);
-		JmlStoreRef lsexpr = (JmlStoreRef)convertAssignableToLocsetExpression(clause, storerefs, (ClassSymbol)tsym, true);
+		JmlStoreRef lsexpr = (JmlStoreRef)convertAssignableToLocsetExpression(clause, storerefs, (ClassSymbol)tsym, true, Expand.MORE);
+		if (esc && linkedAtCall != null) noteLinkedInvariants(cs, ((JmlMethodInvocation)lsexpr.expression).args, linkedAtCall);
 		// At the end of the method's own body the caller guards by the case's precondition
 		return havocLocations(clause, clause.source(), cs, ((JmlMethodInvocation)lsexpr.expression).args, calleeEnv, currentPreLabel,
 				item -> !atCall ? treeutils.trueLit : checkAccess2(clause.clauseKind, that, item, item, false,
@@ -10492,6 +10495,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			JCBlock bl = popBlock(cs, check4);
 			//System.out.println("HAVOCBLOCK " + prex + " " + bl);
 			if (!bl.stats.isEmpty()) {
+				if (item.condition != null) prex = treeutils.makeAndSimp(item.pos, copy(item.condition), prex);
 				if (item.linked) prex = treeutils.makeAndSimp(item.pos, treeutils.makeNotNull(item.pos, convertJML(item.receiver, calleeEnv)), prex);
 				JCStatement st = treeutils.isTrueLit(prex) ? bl : M.at(cs.getPreferredPosition() + 1).If(prex, bl, null);
 				addStat(st);
@@ -10899,8 +10903,22 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return result;
     }
 
+    /** How a data group in a frame is expanded into the locations in it. A group may contain itself by way of maps clauses, as with
+     * 'maps next.g \\into g'; the expansion stops there, and the mode says on which side it errs (#1441). */
+    protected enum Expand {
+        /** Not expanded: the store-ref stands for itself */
+        NONE,
+        /** Some locations of a recursive group are left out: for a frame that locations are checked against */
+        FEWER,
+        /** A recursive group includes locations of every object of its class: for havocs */
+        MORE,
+        /** As MORE, but without the fields that 'in' clauses put into a group that is itself listed: for comparisons that use isContainedIn */
+        MORE_GROUPS
+    }
+
     /* Makes a JmlStoreRef value from a store-ref-expression */
-    public List<JmlStoreRef> makeJmlStoreRef(DiagnosticPosition pos, JCExpression e, ClassSymbol baseClassSym, boolean expand) {
+    public List<JmlStoreRef> makeJmlStoreRef(DiagnosticPosition pos, JCExpression e, ClassSymbol baseClassSym, Expand mode) {
+        boolean expand = mode != Expand.NONE;
         boolean check = true;
         ListBuffer<JmlStoreRef> list = new ListBuffer<>();
         JmlStoreRef sr = null;
@@ -10921,7 +10939,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         mfClass = enclosingClassWithMember(baseClassSym, v);
                         sr = M.at(e.pos).JmlStoreRef(false, null, null, convertJML(fieldReceiverTree(pos, baseClassSym, mfClass)), null, v, e);
                     }
-                    if (expand) list.addAll(collectModelFieldContents(sr, mfClass, sr.receiver, v)); // Does not include itself
+                    if (expand) list.addAll(collectModelFieldContents(sr, mfClass, sr.receiver, v, mode)); // Does not include itself
                     //System.out.println("MJSR-A " + e + " : " + list);
                 } else { // Local variable or 'this'
                     sr = M.at(e.pos).JmlStoreRef(false, id.sym, null, null, null, null, e);
@@ -11021,7 +11039,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     sr = M.at(e.pos).JmlStoreRef(false, null, null, nt, null, null, e);
                 }
                 //System.out.println("MJSRN-A " + e + " " + isStatic + " " + s + " " + sym + " : " + sr);
-                if (expand) list.addAll(collectModelFieldContents(fa,(ClassSymbol)(isStatic ? sym : fa.selected.type.tsym), sr.receiver, null));
+                if (expand) list.addAll(collectModelFieldContents(fa,(ClassSymbol)(isStatic ? sym : fa.selected.type.tsym), sr.receiver, null, mode));
                 else list.add(sr);
                 //System.out.println("MJSRN-B " + e + " : " + list);
 
@@ -11050,7 +11068,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     //System.out.println("JSR-FA " + sel + " " + cc + " " + eold + " " + sr + " " + sr.receiver + " " + sr.field);
                     list.add(sr);
                     if (expand && jmltypes.skipTypeVars(fa.selected.type, false).tsym instanceof ClassSymbol ccsym) {
-                        list.addAll(collectModelFieldContents(fa,ccsym, sr.receiver, v)); // Does not include itself
+                        list.addAll(collectModelFieldContents(fa,ccsym, sr.receiver, v, mode)); // Does not include itself
                     }
                     //System.out.println("MJSR-C "  + e + " : " + list);
                 } else {
@@ -11086,7 +11104,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             if (utils.jmlverbose == Utils.JMLVERBOSE) log.error(e.pos, "jml.message", "expected a \\locset type: " + e + " " + e.type);
         } else if (e instanceof JmlMethodInvocation mi && mi.kind == LocsetExtensions.unionKind) {
             // A call of union -- we flatten the call
-            mi.args.stream().forEach(arg -> list.addAll(makeJmlStoreRef(pos, arg, baseClassSym, expand)));
+            mi.args.stream().forEach(arg -> list.addAll(makeJmlStoreRef(pos, arg, baseClassSym, mode)));
         } else if (e instanceof JmlMethodInvocation mi && mi.kind == LocsetExtensions.intersectionKind) {
             // A call of intersection
             // FIXME - did not expect this
@@ -11121,7 +11139,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         sr = M.at(e.pos).JmlStoreRef(false, null, null, fieldReceiverTree(pos, baseClassSym, mfClass), null, v, e);
                     }
                     //if (!expand) list.add(M.at(sr).JmlStoreRef(false,null,null,sr.receiver,null,v,null));
-                    if (expand) list.addAll(collectModelFieldContents(sr, mfClass, sr.receiver, v)); // Does not include itself
+                    if (expand) list.addAll(collectModelFieldContents(sr, mfClass, sr.receiver, v, Expand.FEWER)); // Does not include itself
                     //System.out.println("MJSR-A " + e + " : " + list);
                 } else { // Local variable or 'this'
                     sr = M.at(e.pos).JmlStoreRef(false, id.sym, null, null, null, null, e);
@@ -11192,7 +11210,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 } else {
                     sr = M.at(e.pos).JmlStoreRef(false, null, null, fa.selected, null, null, e);
                 }
-                if (expand) list.addAll(collectModelFieldContents(fa,(ClassSymbol)(isStatic ? sym : fa.selected.type.tsym), sr.receiver, null));
+                if (expand) list.addAll(collectModelFieldContents(fa,(ClassSymbol)(isStatic ? sym : fa.selected.type.tsym), sr.receiver, null, Expand.FEWER));
                 else list.add(sr);
                 //System.out.println("MJSRN-B " + e + " : " + list);
 
@@ -11208,7 +11226,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     sr = M.at(e.pos).JmlStoreRef(false, null, null, isStatic ? null : fa.selected, null, v, e);
                     list.add(sr);
                     if (expand && jmltypes.skipTypeVars(fa.selected.type, false).tsym instanceof ClassSymbol ccsym) {
-                        list.addAll(collectModelFieldContents(fa,ccsym, sr.receiver, v)); // Does not include itself
+                        list.addAll(collectModelFieldContents(fa,ccsym, sr.receiver, v, Expand.FEWER)); // Does not include itself
                     }
                     Utils.debugOut().println("MJSR-C " + fa.selected.type.tsym + " " + e + " : " + list);
                 } else {
@@ -11244,7 +11262,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             if (utils.jmlverbose == Utils.JMLVERBOSE) log.error(e.pos, "jml.message", "expected a \\locset type: " + e + " " + e.type);
         } else if (e instanceof JmlMethodInvocation mi && mi.kind == LocsetExtensions.unionKind) {
             // A call of union -- we flatten the call
-            mi.args.stream().forEach(arg -> list.addAll(makeJmlStoreRef(pos, arg, baseClassSym, expand)));
+            mi.args.stream().forEach(arg -> list.addAll(makeJmlStoreRef(pos, arg, baseClassSym, expand ? Expand.FEWER : Expand.NONE)));
         } else {
             // A locset expression
             sr = M.at(e.pos).JmlStoreRef(false, null, e, null, null, null, e);
@@ -11256,6 +11274,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 	public JCExpression convertAssignableToLocsetExpression(JmlSource pos, List<JCExpression> list,
 			ClassSymbol baseType, boolean inJML) {
+	    return convertAssignableToLocsetExpression(pos, list, baseType, inJML, Expand.FEWER);
+	}
+
+	public JCExpression convertAssignableToLocsetExpression(JmlSource pos, List<JCExpression> list,
+			ClassSymbol baseType, boolean inJML, Expand mode) {
 	    boolean saved = translatingJML ;
 	    translatingJML = inJML;
 		var locsetType = JmlPrimitiveTypes.locsetTypeKind.getType(context);
@@ -11264,7 +11287,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		try {
 			//System.out.println("CONVERTASSIGNABLE " + list);
 			for (JCExpression e : list) {
-			    var srs = makeJmlStoreRef(pos.pos(), e, baseType, true);
+			    var srs = makeJmlStoreRef(pos.pos(), e, baseType, mode);
 			    //System.out.println("   RES " + e + " : " + srs);
 				locsets.addAll(srs);
 			}
@@ -14351,6 +14374,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 			if (print) Utils.debugOut().println("APPLYHELPER-V " + calleeMethodSym.owner + " " + calleeMethodSym);
 			boolean anyHavocs = false;
+			var linkedObjects = new java.util.LinkedHashMap<String, KeptInvariants>(); // objects that maps clauses link to the frame (#1441)
 			if (esc && !calleeIsPure && !(convertedReceiver instanceof JCLambda)) {
 				// Now we iterate over all specification cases in all parent
 				// methods again, this time putting in the assignable havoc statements
@@ -14424,7 +14448,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 //                                        ListBuffer<JCStatement> elses = new ListBuffer<>();
 											int depth = statementStack.size();
 											try {
-												if (havocAssignableClause(clause, that, cs, calleeMethodSym, newThisId, calleeEnv, true)) anyHavocs = true;
+												var savedLinked = linkedAtCall;
+												linkedAtCall = isHelper(calleeMethodSym) || !inProcessInvariants.isEmpty() ? null : linkedObjects;
+												try {
+													if (havocAssignableClause(clause, that, cs, calleeMethodSym, newThisId, calleeEnv, true)) anyHavocs = true;
+												} finally {
+													linkedAtCall = savedLinked;
+												}
 											} catch (JmlNotImplementedException e) {
 												// An untranslatable clause havocs \everything (#1228)
 												discardBlocksTo(depth);
@@ -14530,6 +14560,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
 				boolean isObjectConstructor = calleeMethodSym.isConstructor() && calleeMethodSym.owner == syms.objectType.tsym && calleeMethodSym.params.size() == 0;
 				
+				assumeKeptInvariants(that, new java.util.ArrayList<>(linkedObjects.values()));
 				if (!isHelper(calleeMethodSym) && !isObjectConstructor) {
 					addInvariants(that, calleeClass.type, newThisExpr, currentStatements, false,
 							calleeMethodSym, false, true, true,
@@ -15211,17 +15242,17 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	    } else {
 	        JCExpression hasIntersection = treeutils.falseLit;
 	        for (JCExpression srex: readsList) { 
-	            JmlStoreRef jmlsr = makeJmlStoreRef(srex, srex, (ClassSymbol)calleeMethodSym.owner, false).head;
+	            JmlStoreRef jmlsr = makeJmlStoreRef(srex, srex, (ClassSymbol)calleeMethodSym.owner, Expand.NONE).head;
 	            if (jmlsr == null) continue; // srex is \nothing
 	            JmlStoreRef sr = null;
 	            /*if (oldhavocs instanceof JCFieldAccess fa) {
-	                sr = makeJmlStoreRef(fa, fa, (ClassSymbol)fa.sym.owner, false).head;
+	                sr = makeJmlStoreRef(fa, fa, (ClassSymbol)fa.sym.owner, Expand.NONE).head;
 	            } if (oldhavocs instanceof JCIdent id) {
 	                if (id.sym.owner instanceof ClassSymbol) {
-	                    sr = makeJmlStoreRef(id, id, (ClassSymbol)id.sym.owner, false).head;
+	                    sr = makeJmlStoreRef(id, id, (ClassSymbol)id.sym.owner, Expand.NONE).head;
 	                } // otherwise is a local assignment that does not affect the heap
 	            } else if (oldhavocs instanceof JCArrayAccess aa) {
-	                sr = makeJmlStoreRef(aa, aa, (ClassSymbol)calleeMethodSym.owner, false).head;
+	                sr = makeJmlStoreRef(aa, aa, (ClassSymbol)calleeMethodSym.owner, Expand.NONE).head;
 	            } else */
 	            {
 	                // FIXME - watch out for fresh receivers
@@ -16983,7 +17014,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                 targetEnv.allocCount = block.allocCount;
             }
             //System.out.println("CA2-LM " + methodDecl.sym + " " + lhsUnconverted + " " + currentEnv.currentReceiver + " " + currentEnv.allocCount + " " + frameTop);
-            var srlist = lhs instanceof JmlStoreRef j ? List.<JmlStoreRef>of(j) : makeJmlStoreRef(pos, lhs, (ClassSymbol)methodSym.owner, false);
+            var srlist = lhs instanceof JmlStoreRef j ? List.<JmlStoreRef>of(j) : makeJmlStoreRef(pos, lhs, (ClassSymbol)methodSym.owner, Expand.NONE);
             var kindLabel = Label.ASSIGNABLE;
             //System.out.println("SSLIST " + srlist);
             for (var sr: srlist) {
@@ -17051,14 +17082,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			if (!isConverted && lhsUnconverted instanceof JCArrayAccess uaa && indexedModelField(uaa) != null) {
 			    // An indexed model field (e.g. a callee's assignable elems[n]): the model field itself, with its
 			    // index, compared with the frame by index (#980). convertLHS2 would make it an array access.
-			    JmlStoreRef msr = makeJmlStoreRef(pos, convertLHS2(uaa.indexed), (ClassSymbol)methodSym.owner, false).head;
+			    JmlStoreRef msr = makeJmlStoreRef(pos, convertLHS2(uaa.indexed), (ClassSymbol)methodSym.owner, Expand.NONE).head;
 			    msr.noContents = true;
 			    msr.modelIndex = convertedIndexRange(uaa);
 			    lhs = msr;
 			    isConverted = true;
 			} else if (!isConverted && lhsUnconverted instanceof JCFieldAccess ufa && elementSetCollection(ufa) != null) {
 			    // a[*].g or s.g: the elements' field, not a field of one object (#1254)
-			    lhs = makeJmlStoreRef(pos, lhsUnconverted, (ClassSymbol)methodSym.owner, false).head;
+			    lhs = makeJmlStoreRef(pos, lhsUnconverted, (ClassSymbol)methodSym.owner, Expand.NONE).head;
 			    isConverted = true;
 			} else if (!isConverted) {
 			    // This conversion replaces formal ids with their actual expressions and does any other standard conversion
@@ -17068,7 +17099,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 			// IF we are comparing lhs to 
 			
-			var srlist = lhs instanceof JmlStoreRef j ? List.<JmlStoreRef>of(j) : makeJmlStoreRef(pos, lhs, (ClassSymbol)methodSym.owner, false);
+			var srlist = lhs instanceof JmlStoreRef j ? List.<JmlStoreRef>of(j) : makeJmlStoreRef(pos, lhs, (ClassSymbol)methodSym.owner, Expand.NONE);
 			var kindLabel = kind == assignableClauseKind ? Label.ASSIGNABLE
 					: kind == accessibleClauseKind ? Label.ACCESSIBLE
 							: kind == capturesClauseKind ? Label.CAPTURES : Label.UNKNOWN;
@@ -17149,7 +17180,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 									try {
 										lsexpr = convertAssignableToLocsetExpression(clause,
 												((JmlMethodClauseStoreRef) clause).list, (ClassSymbol) methodSym.owner,
-												true);
+												true,
+												// The result for a callee's frame is the guard of a havoc, which must not leave out a location (#1441)
+												comparingToCallee ? Expand.MORE : Expand.FEWER);
 									} catch (JmlNotImplementedException e) {
 										// An untranslatable frame clause stands for \everything, which allows any location (#1316)
 										discardBlocksTo(depth);
@@ -26435,8 +26468,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     if (isField) addContainingModelFields(null, (VarSymbol)((JCFieldAccess)e).sym, fields);
                     continue;
                 }
-                var srs = makeJmlStoreRef(pos, e, classDecl.sym, true);
-                boolean simple = srs.stream().allMatch(sr -> sr.field != null && sr.range == null && !sr.linked && !(sr.receiver instanceof JmlStoreRef.ElementSet));
+                var srs = makeJmlStoreRef(pos, e, classDecl.sym, Expand.MORE);
+                boolean simple = srs.stream().allMatch(sr -> sr.field != null && sr.range == null && !sr.linked && sr.condition == null && !(sr.receiver instanceof JmlStoreRef.ElementSet));
                 if (!simple) {
                     others.appendList(List.<JCExpression>from(srs));
                     continue;
@@ -26515,6 +26548,33 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             if (inv != null) result.add(new KeptInvariants(o, newTemp(inv)));
         }
         return result;
+    }
+
+    /** The linked objects of the call being translated, by their paths; null if their invariants are not to be assumed (#1441) */
+    private /*@ nullable */ java.util.Map<String, KeptInvariants> linkedAtCall = null;
+
+    /** For each object that a maps clause links to one of the given locations, which a call is about to havoc: evaluates in the state
+     * before the call whether its invariants hold. If so they hold after the call too, as a method that is not a helper preserves the
+     * invariants of the objects it changes (#1441). Not for the links that replaceByLinkers handles (#1352). */
+    private void noteLinkedInvariants(DiagnosticPosition pos, List<JCExpression> locations, java.util.Map<String, KeptInvariants> kept) {
+        int p = pos.getPreferredPosition();
+        for (JCExpression e : locations) {
+            if (!(e instanceof JmlStoreRef sr) || !sr.linked || !(sr.originalStoreRef instanceof JCFieldAccess)) continue;
+            Type t = jmltypes.erasure(jmltypes.skipTypeVars(sr.receiver.type, false));
+            if (!(t.tsym instanceof ClassSymbol cs) || !selfLinks(cs, sr.field).isEmpty()) continue;
+            // Each specification case has its own temporaries
+            String path = p + ":" + linkPath(sr);
+            if (kept.containsKey(path)) continue;
+            JCIdent obj = newTemp(copy(sr.receiver));
+            JCExpression inv = getInvariantAll(pos, t, obj, true);
+            if (inv == null) continue;
+            kept.put(path, new KeptInvariants(obj, newTemp(treeutils.makeAnd(p, treeutils.makeNotNull(p, copy(obj)), inv))));
+        }
+    }
+
+    private String linkPath(JmlStoreRef sr) {
+        String root = sr.linkedFrom != null ? linkPath(sr.linkedFrom) : String.valueOf(sr.linkRoot);
+        return root + (sr.originalStoreRef instanceof JCFieldAccess fa ? "." + fa.selected : "");
     }
 
     private void assumeKeptInvariants(DiagnosticPosition pos, java.util.List<KeptInvariants> kept) {
@@ -27113,7 +27173,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         if (e instanceof JmlStoreRef sr) {
             if (sr.isNothing() || sr.local != null) return true;
             if (sr.expression != null) return addFrameLocations(sr.expression, result);
-            if (sr.isEverything || (sr.field == null && sr.range == null)) return false;
+            if (sr.isEverything || sr.cutOff || (sr.field == null && sr.range == null)) return false;
             result.add(sr);
             return true;
         }
@@ -29718,6 +29778,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 
 	private int mappedDepth = 0;
+	/** The groups being checked by mappedAllowed, outermost first */
+	private final java.util.ArrayDeque<GroupOfClass> mappedGroups = new java.util.ArrayDeque<>();
 
 	/** That the locations which maps clauses put into the group sr.field of the object sr.receiver are new or in bigger. Only the clauses
 	 * 'maps k.f' and 'maps k[*]' for a final field k are considered: a call that changes sr.field may give another k a new value, of which
@@ -29727,15 +29789,22 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JCExpression ok = treeutils.makeBooleanLiteral(pos, true);
 		Type rt = sr.receiver.type;
 		while (rt instanceof Type.TypeVar tv) rt = tv.getUpperBound();
-		if (mappedDepth > MAX_LINKS || !isModel(sr.field) || !isLinkedObject(sr) || !(rt.tsym instanceof ClassSymbol cs)) return ok;
+		if (!isModel(sr.field) || !isLinkedObject(sr) || !(rt.tsym instanceof ClassSymbol cs)) return ok;
+		var group = new GroupOfClass(cs, sr.field);
+		if (!selfLinks(cs, sr.field).isEmpty()) {
+			if (mappedDepth > MAX_LINKS) return ok; // (#1352)
+		} else if (mappedGroups.contains(group)) {
+			return treeutils.makeBooleanLiteral(pos, false); // A recursive group is not followed further, so it is reported (#1441)
+		}
 		JCExpression savedReceiver = currentEnv.currentReceiver;
 		currentEnv.currentReceiver = sr.receiver;
 		mappedDepth++;
+		mappedGroups.addLast(group);
 		try {
 			for (JCExpression mapped : mappedInto(cs, sr.field)) {
 				VarSymbol k = linkOf(mapped);
 				if (k == null || !k.isFinal()) continue;
-				for (JmlStoreRef m : makeJmlStoreRef(pos, mapped, cs, false)) {
+				for (JmlStoreRef m : makeJmlStoreRef(pos, mapped, cs, Expand.NONE)) {
 					// Only the locations of another object or array; an element set or a 2-D range is not checked
 					if (m.receiver == null || m.receiver == sr.receiver || m.receiver instanceof JmlStoreRef.ElementSet
 							|| m.receiver instanceof JmlStoreRef.ArrayRangeSet || m.receiver.type.isPrimitive() || jmltypes.isJmlType(m.receiver.type)) continue;
@@ -29744,6 +29813,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				}
 			}
 		} finally {
+			mappedGroups.removeLast();
 			mappedDepth--;
 			currentEnv.currentReceiver = savedReceiver;
 		}
@@ -29844,9 +29914,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return new StoreRefGroup.Item(StoreRefGroup.Kind.EVERYTHING);
     }
 
-    /** The groups with, for each instance data group item, the locations that maps clauses put into it, one level
-     *  deep, as assignable clauses are expanded (#1254). A mapped location that is not a field or array range
-     *  becomes \everything. */
+    /** The groups with, for each instance data group item, the locations that maps clauses put into it, also by way of other
+     *  groups (#1254, #1441). A mapped location that is not a field or array range becomes \everything. */
     protected java.util.List<StoreRefGroup> withMappedLocations(DiagnosticPosition pos, java.util.List<StoreRefGroup> groups) {
         var result = new java.util.ArrayList<StoreRefGroup>();
         for (var g: groups) {
@@ -29857,16 +29926,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         || !(item.receiver.type.tsym instanceof ClassSymbol cs)) {
                     continue;
                 }
-                JCExpression savedReceiver = currentEnv.currentReceiver;
-                currentEnv.currentReceiver = item.receiver;
-                try {
-                    for (JCExpression mapped: mappedInto(cs, item.field)) {
-                        for (JmlStoreRef sr: makeJmlStoreRef(pos, mapped, cs, false)) {
-                            items.add(frameItem(sr));
-                        }
-                    }
-                } finally {
-                    currentEnv.currentReceiver = savedReceiver;
+                for (JmlStoreRef sr: collectModelFieldContents(pos, cs, item.receiver, item.field, Expand.MORE_GROUPS)) {
+                    if (sr.condition == null) items.add(frameItem(sr));
+                    else result.add(new StoreRefGroup(treeutils.makeAndSimp(pos, copy(g.guard), copy(sr.condition)), List.of(frameItem(sr))));
                 }
             }
             result.add(new StoreRefGroup(g.guard, items.toList()));
@@ -30162,6 +30224,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							isSmallerConverted ? receiver : convertJML(receiver));
 				}
 				if (field == sr.field || (field != null && !sr.noContents && isContainedIn(field, sr.field))) {
+					// The field of every object, in a static or recursive group (#1441); as the smaller location, only in the guard of a havoc
+					if (!utils.isJMLStatic(sr.field) && sr.receiver == null
+							|| !utils.isJMLStatic(field) && receiver == null) return treeutils.makeBooleanLiteral(pos, true);
 					JCExpression ee = utils.isJMLStatic(field) ? treeutils.makeBooleanLiteral(pos, true)
 							: makeEqObjectSimp(pos.getPreferredPosition(),
 									isSmallerConverted ? receiver : convertJML(receiver),
@@ -30457,7 +30522,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
     /** Whether item comes from a clause 'maps k[*] \\into f', for an o.f that is also among items: the havoc of o.f includes o.k[*]
      * (replaceByLinkers) (#1352) */
     private boolean coveredByRoot(JmlStoreRef item, List<JCExpression> items) {
-        if (item.range == null || !(item.originalStoreRef instanceof JCArrayAccess aa) || !(aa.indexed instanceof JCIdent id)) return false;
+        if (item.range == null || item.nested || !(item.originalStoreRef instanceof JCArrayAccess aa) || !(aa.indexed instanceof JCIdent id)) return false;
         for (var link : arrayLinks()) {
             if (link.k() == id.sym && items.stream().anyMatch(i -> i instanceof JmlStoreRef root && root.field == link.f() && !root.linked && isLinkedObject(root))) return true;
         }
@@ -30566,33 +30631,120 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return arrayLinks = result;
     }
 
-    /** The contents, by way of its own maps clauses, of the group sr.field of the linked object sr.receiver; none
-     * if that object is null (#1352) */
-    private List<JmlStoreRef> linkedContents(DiagnosticPosition pos, JmlStoreRef sr) {
+    /** The groups being expanded, outermost first */
+    private record GroupOfClass(ClassSymbol cs, VarSymbol group) {}
+    private final java.util.ArrayDeque<GroupOfClass> expanding = new java.util.ArrayDeque<>();
+
+    /** The contents of the group sr.field of the object sr.receiver, which a maps clause puts into the group sr.linkGroup; none if that
+     * object is null. A group that is already being expanded is recursive: 'mode' says what stands for its contents (#1441). */
+    private List<JmlStoreRef> linkedContents(DiagnosticPosition pos, JmlStoreRef sr, Expand mode) {
         var result = new ListBuffer<JmlStoreRef>();
-        if (linkDepth >= MAX_LINKS || sr.receiver == null || !(sr.receiver.type.tsym instanceof ClassSymbol cs)) return result.toList();
-        linkDepth++;
+        if (!isModel(sr.field) || !(jmltypes.skipTypeVars(sr.receiver.type, false).tsym instanceof ClassSymbol cs)) return result.toList();
+        // A model field with a value that is linked to the same field of other objects, such as the values of a collection that views
+        // another: replaceByLinkers handles the links, so only the same field is followed, and only MAX_LINKS times (#1352)
+        boolean isValueLink = !selfLinks(cs, sr.field).isEmpty();
+        if (isValueLink && linkDepth > MAX_LINKS) return result.toList();
+        boolean followLinks = !isValueLink || (sr.field == sr.linkGroup && linkDepth < MAX_LINKS);
+        if (!isValueLink && expanding.contains(new GroupOfClass(cs, sr.field))) {
+            sr.cutOff = true;
+            if (mode != Expand.FEWER) {
+                everyObjectContents(pos, cs, sr.field, new java.util.HashSet<>(), result);
+                for (var s : result) s.condition = isLinkNotNull(sr);
+            }
+            return result.toList();
+        }
+        int savedDepth = linkDepth;
+        if (isValueLink) linkDepth = followLinks ? linkDepth + 1 : MAX_LINKS + 1; // beyond the limit: only the fields in the group itself
+        JCExpression savedCondition = condition;
         try {
-            for (var s : collectModelFieldContents(pos, cs, sr.receiver, sr.field)) {
-                if (s.field != sr.field || !isLinkedObject(s) || s.receiver == sr.receiver) continue;
-                int p = pos.getPreferredPosition();
-                var recv = treeutils.makeConditional(p, treeutils.makeEqNull(p, sr.receiver),
-                        treeutils.makeNullLiteral(p), s.receiver);
-                recv.type = s.receiver.type;
-                var linked = M.at(p).JmlStoreRef(false, null, null, recv, null, s.field, s.originalStoreRef);
-                linked.linked = true;
-                linked.linkReceiver = s.linkReceiver;
-                linked.linkGroup = sr.linkGroup != null ? sr.linkGroup : sr.field;
-                linked.linkedFrom = s.linkedFrom == null ? sr : s.linkedFrom;
-                result.add(linked);
+            int p = pos.getPreferredPosition();
+            // There are no locations, and nothing to check, if the object is null
+            var notNull = treeutils.makeNotNull(p, copy(sr.receiver));
+            condition = condition == null ? notNull : treeutils.makeAndSimp(p, condition, notNull);
+            for (var s : collectModelFieldContents(pos, cs, sr.receiver, sr.field, mode)) {
+                boolean ofOneObject = s.field != null && isLinkedObject(s);
+                if (isValueLink && !(ofOneObject && (!s.linked || (followLinks && s.field == sr.field)))) continue;
+                if (ofOneObject || (s.receiver != null && s.range != null && !(s.receiver instanceof JmlStoreRef.ArrayRangeSet))) {
+                    var recv = treeutils.makeConditional(p, treeutils.makeEqNull(p, copy(sr.receiver)),
+                            treeutils.makeNullLiteral(p), s.receiver);
+                    recv.type = s.receiver.type;
+                    var linked = M.at(p).JmlStoreRef(false, null, null, recv, s.range, s.field, s.originalStoreRef);
+                    linked.type = locsetType;
+                    linked.cutOff = s.cutOff;
+                    if (ofOneObject) {
+                        linked.linked = true;
+                        linked.linkReceiver = s.linked ? s.linkReceiver : s.receiver;
+                        linked.linkGroup = sr.linkGroup;
+                        linked.linkedFrom = s.linkedFrom == null ? sr : s.linkedFrom;
+                    } else {
+                        linked.condition = isLinkNotNull(sr);
+                        linked.nested = true;
+                    }
+                    result.add(linked);
+                } else if (mode != Expand.FEWER) {
+                    // Without its condition, such a location is not known to be in the frame, so it is left out for FEWER
+                    var notNullLink = isLinkNotNull(sr);
+                    s.condition = s.condition == null ? notNullLink : treeutils.makeAndSimp(p, notNullLink, s.condition);
+                    result.add(s);
+                }
             }
         } finally {
-            linkDepth--;
+            condition = savedCondition;
+            linkDepth = savedDepth;
         }
         return result.toList();
     }
 
-	public List<JmlStoreRef> collectModelFieldContents(DiagnosticPosition pos, ClassSymbol rootClass, JCExpression receiver, VarSymbol modelField) {
+    /** That the object of the linked store-ref sr is not null; its receiver is null if an earlier link is */
+    private JCExpression isLinkNotNull(JmlStoreRef sr) {
+        return treeutils.makeNotNull(sr.pos, copy(sr.receiver));
+    }
+
+    /** Adds locations that include those in the group g of every object of class cs, by way of any number of maps clauses: the fields
+     * of every object, or \everything if there are other locations, such as array elements (#1441) */
+    private void everyObjectContents(DiagnosticPosition pos, ClassSymbol cs, VarSymbol g, java.util.Set<GroupOfClass> done, ListBuffer<JmlStoreRef> result) {
+        if (!done.add(new GroupOfClass(cs, g))) return;
+        everyObjectField(pos, g, result);
+        for (Type t : parents(cs.type, false)) {
+            for (Symbol s : t.tsym.getEnclosedElements()) {
+                JmlSpecs.FieldSpecs fs = s instanceof VarSymbol vs ? specs.getAttrSpecs(vs) : null;
+                if (fs == null) continue;
+                VarSymbol vs = (VarSymbol)s;
+                if (!vs.isFinal() && vs != g && isContainedIn(vs, g)) everyObjectField(pos, vs, result);
+                for (var cl : fs.list) {
+                    if (!(cl instanceof JmlTypeClauseMaps m) || m.list.stream().noneMatch(n -> isContainedIn(n.sym, g))) continue;
+                    for (JCExpression e : m.expressions) {
+                        if (isNullLink(cs, e)) continue;
+                        if (e instanceof JCFieldAccess fa && fa.name != null && fa.sym instanceof VarSymbol f) {
+                            everyObjectField(pos, f, result);
+                            Type ot = elementSetCollection(fa) == null ? jmltypes.skipTypeVars(fa.selected.type, false)
+                                    : elementClass(elementSetCollection(fa)) != null ? elementClass(elementSetCollection(fa)).type : syms.objectType;
+                            if (isModel(f) && ot.tsym instanceof ClassSymbol ocs) everyObjectContents(pos, ocs, f, done, result);
+                        } else {
+                            result.add(M.at(pos).JmlStoreRef(true, null, null, null, null, null, e));
+                        }
+                    }
+                }
+            }
+        }
+        for (var sr : result) sr.type = locsetType;
+    }
+
+    private void everyObjectField(DiagnosticPosition pos, VarSymbol f, ListBuffer<JmlStoreRef> result) {
+        if (result.stream().noneMatch(r -> r.field == f)) result.add(M.at(pos).JmlStoreRef(false, null, null, null, null, f, null));
+    }
+
+	/** The locations in the group modelField of receiver, other than itself; all the fields of receiver if modelField is null */
+	public List<JmlStoreRef> collectModelFieldContents(DiagnosticPosition pos, ClassSymbol rootClass, JCExpression receiver, VarSymbol modelField, Expand mode) {
+		expanding.addLast(new GroupOfClass(rootClass, modelField));
+		try {
+			return collectModelFieldContents1(pos, rootClass, receiver, modelField, mode);
+		} finally {
+			expanding.removeLast();
+		}
+	}
+
+	private List<JmlStoreRef> collectModelFieldContents1(DiagnosticPosition pos, ClassSymbol rootClass, JCExpression receiver, VarSymbol modelField, Expand mode) {
 		//System.out.println("COLLECTING MODEL FIELD CONTENTS " + modelField.owner + " " + modelField + " " + rootClass);
 		ListBuffer<JmlStoreRef> maps = new ListBuffer<>();
 		var supertypes = new java.util.ArrayList<Type>(parents(rootClass.type, false));
@@ -30640,13 +30792,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										    try {
 										        m.expressions.forEach( e->
 											      { if (isNullLink(rootClass, e)) return;
-											        var srs = makeJmlStoreRef(e, e, rootClass, false);
+											        var srs = makeJmlStoreRef(e, e, rootClass, Expand.NONE);
 											        maps.addAll(srs);
 											        for (var sr : srs) if (sr.field != null && isLinkedObject(sr)) {
 											            sr.linked = true;
 											            sr.linkReceiver = sr.receiver;
+											            sr.linkRoot = receiver;
 											            sr.linkGroup = g.sym;
-											            if (sr.field == g.sym) maps.addAll(linkedContents(e, sr));
+											            maps.addAll(linkedContents(e, sr, mode));
 											        } });
 										    } finally {
 										        currentEnv.currentReceiver = savedReceiver;
@@ -30654,7 +30807,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 										}
 									}
 								}
-								if (cl instanceof JmlTypeClauseIn m && !vs.isFinal()) {
+								if (cl instanceof JmlTypeClauseIn m && !vs.isFinal() && mode != Expand.MORE_GROUPS) {
 									//System.out.println("IN CLAUSE " + t + " " + s + " " + cl);
 									for (JmlGroupName g : m.list) {
 										if (isContainedIn(g.sym, modelField)) {
