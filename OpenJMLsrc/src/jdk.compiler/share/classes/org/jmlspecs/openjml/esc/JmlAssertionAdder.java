@@ -13695,7 +13695,13 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 							JCIdent unknown = preUnknown;
 							JCBlock preBlock = popBlock(pre);
 							var prevSource = log.useSource(callSource);
-							addStat(racClause(that, preBlock, pre, cs.sourcefile,
+							DiagnosticPosition prePos = pre;
+							if (pre.pos <= 0) { // No position, as there is no explicit requires clause: the block evaluates old clauses
+								for (JmlMethodClause cl : cs.clauses) {
+									if (cl.clauseKind == MethodDeclClauseExtension.oldClause) { prePos = cl; break; }
+								}
+							}
+							addStat(racClause(that, preBlock, prePos, cs.sourcefile,
 									() -> unknown == null ? List.<JCStatement>nil()
 										: List.<JCStatement>of(treeutils.makeAssignStat(unknown.pos, copy(unknown), treeutils.trueLit))));
 							log.useSource(prevSource);

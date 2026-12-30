@@ -1,0 +1,45 @@
+OUT:
+Good
+test/gitbug1098_members/A.java:22: verify: JML postcondition is false
+    public static void old(I i) { }
+                       ^
+test/gitbug1098_members/A.java:21: verify: Associated declaration: test/gitbug1098_members/A.java:22:
+    //@   ensures x == 1;
+          ^
+test/gitbug1098_members/A.java:26: verify: JML postcondition is false
+        old(i);
+           ^
+test/gitbug1098_members/A.java:21: verify: Associated declaration: test/gitbug1098_members/A.java:26:
+    //@   ensures x == 1;
+          ^
+test/gitbug1098_members/A.java:27: verify: JML assertion is false
+        //@ check i.mv() == 0;
+            ^
+test/gitbug1098_members/A.java:28: verify: JML assertion is false
+        //@ check i.ml() == 0;
+            ^
+test/gitbug1098_members/A.java:29: verify: JML assertion is false
+        //@ check i.c == 0;
+            ^
+Bad
+test/gitbug1098_members/A.java:26: verify: JML model field or method has no implementation; the clause is skipped: I.v
+        old(i);
+           ^
+test/gitbug1098_members/A.java:20: verify: Associated declaration: test/gitbug1098_members/A.java:26:
+    //@   old int x = i.v;
+          ^
+test/gitbug1098_members/A.java:22: verify: JML model field or method has no implementation; the clause is skipped: I.v
+    public static void old(I i) { }
+                       ^
+test/gitbug1098_members/A.java:27: verify: JML model field or method has no implementation; the clause is skipped: I.v
+        //@ check i.mv() == 0;
+            ^
+test/gitbug1098_members/A.java:28: verify: JML model field or method has no implementation; the clause is skipped: I.v
+        //@ check i.ml() == 0;
+            ^
+test/gitbug1098_members/A.java:29: verify: JML model field or method has no implementation; the clause is skipped: I.v
+        //@ check i.c == 0;
+            ^
+END
+
+ERR:

@@ -1134,6 +1134,17 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1098_dispatch", "test/gitbug1098_dispatchFail", "A", "--rac-missing-model-rep=fail");
     }
 
+    // Indirect uses of a model field without a representation
+    @Test
+    public void gitbug1098_members() {
+        helpRac("test/gitbug1098_members", "test/gitbug1098_members", "A");
+    }
+
+    @Test
+    public void gitbug1098_membersFail() {
+        helpRac("test/gitbug1098_members", "test/gitbug1098_membersFail", "A", "--rac-missing-model-rep=fail");
+    }
+
     // Model methods without a body are treated like model fields without a representation
     @Test
     public void gitbug1098_methods() {
