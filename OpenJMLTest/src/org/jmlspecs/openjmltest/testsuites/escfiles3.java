@@ -1423,4 +1423,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1376_subclass() {
         helpEscSimple();
     }
+
+    // After new Sub(s), where Sub's constructor calls s.super(), s is the enclosing instance of the superclass (#1456)
+    @Test
+    public void gitbug1456() {
+        helpEscSimple();
+    }
 }

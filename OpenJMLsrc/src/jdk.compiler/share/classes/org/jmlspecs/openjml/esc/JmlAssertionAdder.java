@@ -4225,17 +4225,73 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return null;
 	}
 
-	/** ESC: for a new object e of class c, relates the enclosing instances of its superclasses to that of c, where super(...)
-	 * has no qualifier, for when e is seen as an instance of a superclass (#1376) */
-	protected void assumeInheritedOuters(DiagnosticPosition pos, JCExpression e, ClassSymbol c) {
+	/** ESC: for a new object e of class c, created by constructor ctor with the given (translated) arguments, assumes what is known
+	 * of the enclosing instances of its superclasses: super(...) without a qualifier gives that of c or one farther out (#1376);
+	 * for outer.super(...) it is known if outer is a formal of the constructor (#1456) */
+	protected void assumeInheritedOuters(DiagnosticPosition pos, JCExpression e, ClassSymbol c, MethodSymbol ctor, List<JCExpression> args) {
 		int p = pos.getPreferredPosition();
-		while (types.supertype(c.type).tsym instanceof ClassSymbol sup && outerInstanceClass(sup) != null && !mayQualifySuper(c)) {
-			JCExpression outer = implicitOuter(p, e, c, sup, false);
-			if (outer == null) return;
-			JCExpression field = treeutils.makeSelect(p, copy(e), makeEnclosingSymbol(sup, e));
-			addAssume(pos, Label.IMPLICIT_ASSUME, treeutils.makeEqObject(p, field, outer));
-			c = sup;
+		JCMethodDecl decl = constructorDecl(c, ctor);
+		Map<Name, JCExpression> actuals = actualsByName(decl, args, a -> a);
+		while (types.supertype(c.type).tsym instanceof ClassSymbol sup && sup != syms.objectType.tsym) {
+			JCMethodInvocation call = decl == null ? null : TreeInfo.firstConstructorCall(decl);
+			boolean known = call != null || !mayQualifySuper(c);
+			Name name = call == null ? null : TreeInfo.name(call.meth);
+			var knownActuals = actuals;
+			JCMethodDecl next = call != null && TreeInfo.symbol(call.meth) instanceof MethodSymbol m
+					? constructorDecl(name == names._this ? c : sup, m) : null;
+			Map<Name, JCExpression> nextActuals = actualsByName(next, call == null ? List.nil() : call.args, a -> formalPassed(a, call, knownActuals));
+			if (name != names._this) {
+				if (known && outerInstanceClass(sup) != null) {
+					JCExpression outer = call != null && call.meth instanceof JCFieldAccess fa ? formalPassed(fa.selected, call, actuals)
+							: implicitOuter(p, e, c, sup, false);
+					if (outer != null) {
+						JCExpression field = treeutils.makeSelect(p, copy(e), makeEnclosingSymbol(sup, e));
+						addAssume(pos, Label.IMPLICIT_ASSUME, treeutils.makeEqObject(p, field, copy(outer)));
+					}
+				}
+				c = sup;
+			} else if (next == null) {
+				return;
+			}
+			decl = next;
+			actuals = nextActuals;
 		}
+	}
+
+	/** The source of constructor ctor of class c, or null if it is not available */
+	protected /*@ nullable */ JCMethodDecl constructorDecl(ClassSymbol c, MethodSymbol ctor) {
+		var env = JmlEnter.instance(context).getEnv(c);
+		if (env == null || !(env.tree instanceof JCClassDecl decl)) return null;
+		for (JCTree t : decl.defs) {
+			if (t instanceof JCMethodDecl m && m.sym == ctor && m.body != null) return m;
+		}
+		return null;
+	}
+
+	/** The values of the arguments args, by the names of the formals of decl; those for which 'value' gives null (not known) are omitted */
+	protected Map<Name, JCExpression> actualsByName(/*@ nullable */ JCMethodDecl decl, List<JCExpression> args,
+			java.util.function.Function<JCExpression, JCExpression> value) {
+		Map<Name, JCExpression> map = new HashMap<>();
+		if (decl == null || decl.params.size() != args.size()) return map;
+		var iter = args.iterator();
+		for (JCVariableDecl d : decl.params) {
+			JCExpression a = value.apply(iter.next());
+			if (a != null) map.put(d.name, a);
+		}
+		return map;
+	}
+
+	/** The value in actuals of e, a part of the constructor call, if e is a formal that the call does not assign; else null */
+	protected /*@ nullable */ JCExpression formalPassed(JCExpression e, JCMethodInvocation call, Map<Name, JCExpression> actuals) {
+		if (!(TreeInfo.skipParens(e) instanceof JCIdent id)) return null;
+		boolean[] assigned = { false };
+		new JmlTreeScanner() {
+			void check(JCExpression lhs) {
+				assigned[0] |= TreeInfo.skipParens(lhs) instanceof JCIdent v && v.name == id.name;
+			}
+			@Override public void visitAssign(JCAssign t) { check(t.lhs); super.visitAssign(t); }
+		}.scan(call);
+		return assigned[0] ? null : actuals.get(id.name);
 	}
 
 	/** Whether a constructor of c might call super(...) with a qualifier; true if c's source is not available (#1376) */
@@ -13232,9 +13288,9 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 								JCExpression fa = treeutils.makeSelect(that.pos, resultExpr, vsym);
 								JCExpression bin = treeutils.makeEqObject(that.pos, fa, cr);
 								addAssume(that.pos(), Label.IMPLICIT_ASSUME, bin);
-								assumeInheritedOuters(that, resultExpr, (ClassSymbol) calleeMethodSym.owner);
 							}
 						}
+						assumeInheritedOuters(that, resultExpr, (ClassSymbol) calleeMethodSym.owner, calleeMethodSym, trArgs);
 					}
 				}
 				if (print)
@@ -21783,7 +21839,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			String s = "this$encl";
 			Type enclType = owner.type;
 			Name nm = names.fromString(s);
-			JCVariableDecl decl = treeutils.makeVarDef(enclType, nm, owner, enclosingThisExpr.pos);
+			// The enclosing instance never changes, so a havoc of \everything keeps it, as it does final fields (#1456)
+			JCVariableDecl decl = treeutils.makeVarDef(enclType, nm, owner, Flags.FINAL, enclosingThisExpr.pos);
 			if (currentStatements != null)
 				addStat(decl);
 			else
