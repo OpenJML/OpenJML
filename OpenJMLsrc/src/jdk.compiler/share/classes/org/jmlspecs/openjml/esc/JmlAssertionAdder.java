@@ -11962,7 +11962,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                         || currentArgType.isPrimitive() || types.isNumeric(currentArgType) || types.isJmlType(convtype))) {                                                 
                     a = addImplicitConversion(a, convtype, a);
                 } else if (esc && !translatingJML) {
-                    checkElementNullity(a, convtype, a); // as addImplicitConversion does (#1372)
+                    a = checkElementNullity(a, convtype, a); // as addImplicitConversion does (#1372)
                 }
             }
 			if (useMethodAxioms && translatingJML) {
@@ -16061,6 +16061,20 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			result = eresult = M.at(that).NewArray(elemtype, dims.toList(), elems == null ? null : elems.toList())
 					.setType(that.type);
 			result = eresult = newTemp(eresult);
+			if (elems != null && !translatingJML && that.type instanceof Type.ArrayType at && isNonNullLocal(at.getComponentType())) {
+				// As checkNewArrayElements, but after the elements are stored, so that each is evaluated once (#1379)
+				int i = 0;
+				for (JCExpression e : elems) {
+					JCExpression index = treeutils.makeIntLiteral(e.pos, i++);
+					if (utils.isJavaOrJmlPrimitiveType(e.type) || e instanceof JCLiteral && e.type.getTag() != TypeTag.BOT
+							|| e instanceof JCLambda || e instanceof JCMemberReference) continue;
+					JmlBBArrayAccess aa = new JmlBBArrayAccess(null, copy(eresult), index);
+					aa.setPos(e.pos);
+					aa.setType(at.getComponentType());
+					addCheck(e, Label.NULL_ELEMENT, treeutils.makeNotNull(e.pos, aa));
+				}
+				result = eresult = copy(eresult);
+			}
 		} else { // esc
 			// FIXME - Creating a decl and initializing it outside the expression doe snot
 			// work for translatigJML if there is a quantifier expression
@@ -16091,8 +16105,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	}
 
 	/** Checks that an array converted to an array type has no null elements at each depth where the target's element
-	 *  type is non-null and the array's is nullable (#1372); reads of the elements assume the target's nullity. */
-	protected void checkElementNullity(DiagnosticPosition pos, Type target, JCExpression expr) {
+	 *  type is non-null and the array's is nullable (#1372); reads of the elements assume the target's nullity.
+	 *  Returns the expression to use from here on: for RAC it may be a temporary, so that 'expr' is evaluated once. */
+	protected JCExpression checkElementNullity(DiagnosticPosition pos, Type target, JCExpression expr) {
+		if (rac) return racCheckElementNullity(pos, target, expr);
 		int p = pos.getPreferredPosition();
 		Type tt = target;
 		Type et = expr.type;
@@ -16122,6 +16138,23 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			}
 			guard = treeutils.makeBitAnd(p, guard, treeutils.makeNotNull(p, copy(elem)));
 		}
+		return expr;
+	}
+
+	/** The RAC version of checkElementNullity (#1379) */
+	private JCExpression racCheckElementNullity(DiagnosticPosition pos, Type target, JCExpression expr) {
+		Type tt = target;
+		Type et = expr.type;
+		for (int depth = 1; tt instanceof Type.ArrayType ta && et instanceof Type.ArrayType ea; depth++) {
+			tt = ta.getComponentType();
+			et = ea.getComponentType();
+			if (isNonNullLocal(tt) && isNullableLocal(et)) {
+				if (!isIdOrLit(expr)) expr = newTemp(expr);
+				addCheck(pos, Label.NULL_ELEMENT, methodCallUtilsExpression(pos, "noNullElements", copy(expr),
+						treeutils.makeIntLiteral(pos.getPreferredPosition(), depth)));
+			}
+		}
+		return expr;
 	}
 
 	protected void addArrayElementAssumptions(DiagnosticPosition p, JCIdent array, ListBuffer<JCExpression> dims,
@@ -16395,7 +16428,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	            utils.error(pos, "jml.internal", msg);
 	            throw new RuntimeException(msg);
 	        }
-	        if (esc && !translatingJML) checkElementNullity(pos, nullityType, expr);
+	        if (!translatingJML) expr = checkElementNullity(pos, nullityType, expr);
 	        if (types.isSameType(annotatedNewtype, expr.type)) return expr;
 	        return addConversion(pos, annotatedNewtype, expr, false, esc || splitExpressions); // FIXME -- need to add in RAC checks as expressions
 //	    } else {
@@ -22136,12 +22169,17 @@ public class JmlAssertionAdder extends JmlTreeScanner {
         return isNullableExplicit(t) || (!isNonNullExplicit(t) && specs.defaultNullity(enclosingClass) == Modifiers.NULLABLE);
     }
 
+    /** The default nullity here; RAC translates field initializers and initializer blocks with no enclosing method */
+    private boolean isNonNullDefault() {
+        return enclosingMethod == null ? specs.isNonNull(enclosingClass) : attr.isNonNull(enclosingMethod, null);
+    }
+
     public boolean isNonNullLocal(Type t) {
-        return !utils.isJavaOrJmlPrimitiveType(t) && ( hasNonNull(t) || (!hasNullable(t) && attr.isNonNull(enclosingMethod,null) ));
+        return !utils.isJavaOrJmlPrimitiveType(t) && ( hasNonNull(t) || (!hasNullable(t) && isNonNullDefault() ));
     }
 
     public boolean isNullableLocal(Type t) {
-        return !utils.isJavaOrJmlPrimitiveType(t) && ( hasNullable(t) || (!hasNonNull(t) && !attr.isNonNull(enclosingMethod,null) ));
+        return !utils.isJavaOrJmlPrimitiveType(t) && ( hasNullable(t) || (!hasNonNull(t) && !isNonNullDefault() ));
     }
     
     public List<JmlStatementLoop> handleInlinedLoopSpecs(IJmlLoop that, List<JmlStatementLoop>loopSpecs, JCVariableDecl indexDecl) {
