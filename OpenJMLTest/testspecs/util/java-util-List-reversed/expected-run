@@ -1,0 +1,19 @@
+OUT:
+testspecs/util/java-util-List-reversed/TestListReversed.java:96: verify: JML assertion is false
+        //@ check a.size() == 1;
+            ^
+testspecs/util/java-util-List-reversed/TestListReversed.java:139: verify: JML assertion is false
+        //@ check a.size() == 1;
+            ^
+testspecs/util/java-util-List-reversed/TestListReversed.java:104: verify: JML assertion is false
+        //@ check a.size() == 1;
+            ^
+testspecs/util/java-util-List-reversed/TestListReversed.java:112: verify: JML assertion is false
+        //@ check r.size() == 1;
+            ^
+testspecs/util/java-util-List-reversed/TestListReversed.java:120: verify: JML assertion is false
+        //@ check r.get(0) == a.get(0);
+            ^
+DONE
+
+ERR:

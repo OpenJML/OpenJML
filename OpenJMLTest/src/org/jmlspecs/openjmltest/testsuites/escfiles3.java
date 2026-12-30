@@ -1442,6 +1442,18 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // Set.of throws IllegalArgumentException for duplicate elements
+    @Test
+    public void gitbug1460() {
+        helpEscSimple();
+    }
+
+    // For-each loops check each element read into a non-null variable (#1379)
+    @Test
+    public void gitbug1379() {
+        helpEscSimple();
+    }
+
     // A narrowed constant is boxed as the target type, e.g. Short s = 42 (#1377)
     @Test
     public void gitbug1377() {
@@ -1458,5 +1470,23 @@ public class escfiles3 extends EscBaseFiles {
     @Test
     public void gitbug1457_throwable() {
         helpEscSimple();
+    }
+
+    // A Math or StrictMath method without parameters in a specification
+    @Test
+    public void gitbug1461() {
+        helpEscSimple("--specs-path=test/gitbug1461/specs:../../Specs/specs");
+    }
+
+    // The result of ArrayList.clone and LinkedList.clone satisfies the invariants of its class
+    @Test
+    public void gitbug1462() {
+        helpEscSimple();
+    }
+
+    // As gitbug1462, for Vector.clone
+    @Test
+    public void gitbug1462v() {
+        helpEscSimple("--check-feasibility=none");
     }
 }

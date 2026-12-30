@@ -2,7 +2,7 @@ public class TSeq {
     
     public static void errors1() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.get(-1);
@@ -12,7 +12,7 @@ public class TSeq {
     }
     public static void errors2() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.get(5);
@@ -22,7 +22,7 @@ public class TSeq {
     }
     public static void errors3() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.put(-1, oo);
@@ -32,7 +32,7 @@ public class TSeq {
     }
     public static void errors4() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.put(5, oo);
@@ -42,7 +42,7 @@ public class TSeq {
     }
     public static void errors5() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.remove(-1);
@@ -52,7 +52,7 @@ public class TSeq {
     }
     public static void errors6() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.remove(5);
@@ -62,7 +62,7 @@ public class TSeq {
     }
     public static void errors7() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.insert(0, oo);
@@ -74,7 +74,7 @@ public class TSeq {
     }
     public static void errors8() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.insert(-1, oo);
@@ -84,7 +84,7 @@ public class TSeq {
     }
     public static void errors9() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.insert(6, oo);
@@ -94,7 +94,7 @@ public class TSeq {
     }
     public static void errors10() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var t = \seq.<Object>empty().head();
@@ -104,7 +104,7 @@ public class TSeq {
     }
     public static void errors11() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.head(-1);
@@ -114,7 +114,7 @@ public class TSeq {
     }
     public static void errors12() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.head(s.length()+1);
@@ -124,7 +124,7 @@ public class TSeq {
     }
     public static void errors13() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.tail(-1);
@@ -134,7 +134,7 @@ public class TSeq {
     }
     public static void errors14() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.tail(s.length()+1);
@@ -144,7 +144,7 @@ public class TSeq {
     }
     public static void errors15() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.subseq(-1,s.length());
@@ -154,7 +154,7 @@ public class TSeq {
     }
     public static void errors16() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.subseq(0,s.length()+1);
@@ -164,7 +164,7 @@ public class TSeq {
     }
     public static void errors17() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             //@ ghost var o = s.subseq(1,0);
@@ -174,7 +174,7 @@ public class TSeq {
     }
     public static void errors18() {
         Object oo = new Object();
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \seq.<Object>of(a);
         try {
             Object o = new Object();

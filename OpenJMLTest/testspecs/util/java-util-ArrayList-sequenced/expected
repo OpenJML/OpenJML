@@ -1,0 +1,76 @@
+Proving methods in TestArrayListSequenced
+Starting proof of TestArrayListSequenced.ends() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayListSequenced.ends() with prover !!!! - no warnings
+Starting proof of TestArrayListSequenced.addEnds() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayListSequenced.addEnds() with prover !!!! - no warnings
+Starting proof of TestArrayListSequenced.removeEnds() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayListSequenced.removeEnds() with prover !!!! - no warnings
+Starting proof of TestArrayListSequenced.symbolic(java.util.ArrayList<Integer>,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayListSequenced.symbolic(java.util.ArrayList<Integer>,Integer) with prover !!!! - no warnings
+Starting proof of TestArrayListSequenced.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayListSequenced.empty() with prover !!!! - no warnings
+Starting proof of TestArrayListSequenced.wrong_getFirst() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList-sequenced/TestArrayListSequenced.java:106: verify: The prover cannot establish an assertion (Assert) in method wrong_getFirst
+        //@ check f == 2;
+            ^
+Completed proof of TestArrayListSequenced.wrong_getFirst() with prover !!!! - with warnings
+Starting proof of TestArrayListSequenced.wrong_getLast() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList-sequenced/TestArrayListSequenced.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_getLast
+        //@ check l == 1;
+            ^
+Completed proof of TestArrayListSequenced.wrong_getLast() with prover !!!! - with warnings
+Starting proof of TestArrayListSequenced.wrong_getFirstEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList-sequenced/TestArrayListSequenced.java:119: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/ArrayList.jml:*:) in method wrong_getFirstEmpty
+        a.getFirst();
+                  ^
+$SPECS/java/util/ArrayList.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList-sequenced/TestArrayListSequenced.java:119:
+    public /*@ spec_pure @*/ E getFirst();
+                               ^
+$SPECS/java/util/List.jml:*: verify: Precondition conjunct is false: !isEmpty()
+      @   requires !isEmpty();
+                   ^
+$SPECS/java/util/SequencedCollection.jml:*: verify: Precondition conjunct is false: !isEmpty()
+      @    recommends !isEmpty() else NoSuchElementException;
+                      ^
+Completed proof of TestArrayListSequenced.wrong_getFirstEmpty() with prover !!!! - with warnings
+Starting proof of TestArrayListSequenced.wrong_removeLastEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList-sequenced/TestArrayListSequenced.java:124: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/ArrayList.jml:*:) in method wrong_removeLastEmpty
+        a.removeLast();
+                    ^
+$SPECS/java/util/ArrayList.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList-sequenced/TestArrayListSequenced.java:124:
+    public E removeLast();
+             ^
+$SPECS/java/util/List.jml:*: verify: Precondition conjunct is false: !isEmpty()
+      @   requires !isEmpty();
+                   ^
+$SPECS/java/util/SequencedCollection.jml:*: verify: Precondition conjunct is false: !isEmpty()
+      @    recommends !isEmpty() else NoSuchElementException;
+                      ^
+Completed proof of TestArrayListSequenced.wrong_removeLastEmpty() with prover !!!! - with warnings
+Starting proof of TestArrayListSequenced.wrong_addFirst() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList-sequenced/TestArrayListSequenced.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_addFirst
+        //@ check a.get(0) == 1;
+            ^
+Completed proof of TestArrayListSequenced.wrong_addFirst() with prover !!!! - with warnings
+Starting proof of TestArrayListSequenced.wrong_addLast() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList-sequenced/TestArrayListSequenced.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_addLast
+        //@ check a.size() == 2;
+            ^
+Completed proof of TestArrayListSequenced.wrong_addLast() with prover !!!! - with warnings
+Starting proof of TestArrayListSequenced.wrong_removeFirst() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList-sequenced/TestArrayListSequenced.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_removeFirst
+        //@ check a.get(0) == 1;
+            ^
+Completed proof of TestArrayListSequenced.wrong_removeFirst() with prover !!!! - with warnings
+Starting proof of TestArrayListSequenced.wrong_removeLast() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayList-sequenced/TestArrayListSequenced.java:156: verify: The prover cannot establish an assertion (Assert) in method wrong_removeLast
+        //@ check a.get(0) == 2;
+            ^
+Completed proof of TestArrayListSequenced.wrong_removeLast() with prover !!!! - with warnings
+Completed proving methods in TestArrayListSequenced
+14 verification failures

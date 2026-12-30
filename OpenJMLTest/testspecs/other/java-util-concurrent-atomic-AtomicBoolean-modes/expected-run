@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-util-concurrent-atomic-AtomicBoolean-modes/TestAtomicBooleanModes.java:115: verify: JML assertion is false
+        //@ check r == false;
+            ^
+testspecs/other/java-util-concurrent-atomic-AtomicBoolean-modes/TestAtomicBooleanModes.java:121: verify: JML assertion is false
+        //@ check a.get() == true;
+            ^
+testspecs/other/java-util-concurrent-atomic-AtomicBoolean-modes/TestAtomicBooleanModes.java:127: verify: JML assertion is false
+        //@ check r == false; // the result is the old value
+            ^
+testspecs/other/java-util-concurrent-atomic-AtomicBoolean-modes/TestAtomicBooleanModes.java:133: verify: JML assertion is false
+        //@ check a.get() == false;
+            ^
+testspecs/other/java-util-concurrent-atomic-AtomicBoolean-modes/TestAtomicBooleanModes.java:139: verify: JML assertion is false
+        //@ check a.get() == true;
+            ^
+DONE
+
+ERR:

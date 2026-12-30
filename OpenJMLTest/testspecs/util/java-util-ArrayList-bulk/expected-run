@@ -1,0 +1,14 @@
+OUT:
+testspecs/util/java-util-ArrayList-bulk/TestArrayListBulk.java:72: verify: JML assertion is false
+        //@ check a.size() == 2;
+            ^
+testspecs/util/java-util-ArrayList-bulk/TestArrayListBulk.java:82: verify: JML assertion is false
+        //@ check a.get(0) == 1;
+            ^
+testspecs/util/java-util-ArrayList-bulk/TestArrayListBulk.java:90: verify: JML assertion is false
+        //@ check a.size() == 2;
+            ^
+CAUGHT IndexOutOfBoundsException
+DONE
+
+ERR:

@@ -1,0 +1,58 @@
+Proving methods in TestAtomicIntegerModes
+Starting proof of TestAtomicIntegerModes.getSetPlain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerModes.getSetPlain() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerModes.getSetOpaque() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerModes.getSetOpaque() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerModes.getSetAcquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerModes.getSetAcquire() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerModes.exchange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerModes.exchange() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerModes.exchangeAcquireRelease() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerModes.exchangeAcquireRelease() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerModes.exchangeSymbolic(int,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerModes.exchangeSymbolic(int,int,int) with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerModes.weakPlain() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerModes.weakPlain() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerModes.weakVolatile() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerModes.weakVolatile() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerModes.weakAcquire() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerModes.weakAcquire() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerModes.weakRelease() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAtomicIntegerModes.weakRelease() with prover !!!! - no warnings
+Starting proof of TestAtomicIntegerModes.wrong_getPlain() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger-modes/TestAtomicIntegerModes.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_getPlain
+        //@ check r == 6;
+            ^
+Completed proof of TestAtomicIntegerModes.wrong_getPlain() with prover !!!! - with warnings
+Starting proof of TestAtomicIntegerModes.wrong_setRelease() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger-modes/TestAtomicIntegerModes.java:121: verify: The prover cannot establish an assertion (Assert) in method wrong_setRelease
+        //@ check a.get() == 5;
+            ^
+Completed proof of TestAtomicIntegerModes.wrong_setRelease() with prover !!!! - with warnings
+Starting proof of TestAtomicIntegerModes.wrong_exchange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger-modes/TestAtomicIntegerModes.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_exchange
+        //@ check r == 6; // the result is the old value
+            ^
+Completed proof of TestAtomicIntegerModes.wrong_exchange() with prover !!!! - with warnings
+Starting proof of TestAtomicIntegerModes.wrong_exchangeFails() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger-modes/TestAtomicIntegerModes.java:133: verify: The prover cannot establish an assertion (Assert) in method wrong_exchangeFails
+        //@ check a.get() == 6;
+            ^
+Completed proof of TestAtomicIntegerModes.wrong_exchangeFails() with prover !!!! - with warnings
+Starting proof of TestAtomicIntegerModes.wrong_weak() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-util-concurrent-atomic-AtomicInteger-modes/TestAtomicIntegerModes.java:139: verify: The prover cannot establish an assertion (Assert) in method wrong_weak
+        //@ check a.get() == 5;
+            ^
+Completed proof of TestAtomicIntegerModes.wrong_weak() with prover !!!! - with warnings
+Completed proving methods in TestAtomicIntegerModes
+5 verification failures

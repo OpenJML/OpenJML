@@ -1,0 +1,14 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.vector() with prover !!!!
+Completed proof of TestJava.vector() with prover !!!! - no warnings
+Starting proof of TestJava.empty() with prover !!!!
+Completed proof of TestJava.empty() with prover !!!! - no warnings
+Starting proof of TestJava.bad() with prover !!!!
+test/gitbug1462v/TestJava.java:26: verify: The prover cannot establish an assertion (Assert) in method bad
+        //@ assert false; // ERROR
+            ^
+Completed proof of TestJava.bad() with prover !!!! - with warnings
+Completed proving methods in TestJava
+1 verification failure

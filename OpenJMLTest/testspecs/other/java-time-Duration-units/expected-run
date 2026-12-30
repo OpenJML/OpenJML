@@ -1,0 +1,15 @@
+OUT:
+estimated unit
+overflow
+testspecs/other/java-time-Duration-units/TestDurationUnits.java:96: verify: JML assertion is false
+        //@ check d.getSeconds() == 180;
+            ^
+testspecs/other/java-time-Duration-units/TestDurationUnits.java:101: verify: JML assertion is false
+        //@ check d.getSeconds() == 9;
+            ^
+testspecs/other/java-time-Duration-units/TestDurationUnits.java:106: verify: JML assertion is false
+        //@ check d.getSeconds() == 3725;
+            ^
+DONE
+
+ERR:

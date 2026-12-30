@@ -31,14 +31,16 @@ runs:
         for t in $FAILED; do
           suite=${t%%.*}; name=${t#*.}
           echo "::group::FAILED $t"
-          if [ -f "$U/log-$suite" ]; then
+          ## runpar runs a long suite in parts, whose logs are log-<suite>-<k>of<n>; the test is in one of them
+          for log in "$U/log-$suite" "$U/log-$suite"-[0-9]*of[0-9]*; do
+            [ -f "$log" ] || continue
             ## the test's output: from 'Testing class ...<t> using' to its 'Test FAILED' line (at most 200 lines)
             awk -v start="testsuites.$t using" -v fail="testsuites.$t" '
               index($0, start) { p = 1 }
               p { print; n++ }
               p && index($0, "Test FAILED") && index($0, fail) { exit }
-              n >= 200 { print "... (truncated)"; exit }' "$U/log-$suite"
-          fi
+              n >= 200 { print "... (truncated)"; exit }' "$log"
+          done
           ## a file-based test's folder: the test name, or for escfileslist-style tests the name in test[...]
           base=$name
           case "$name" in test\[*\]) base=${name#test[}; base=${base%]} ;; esac
