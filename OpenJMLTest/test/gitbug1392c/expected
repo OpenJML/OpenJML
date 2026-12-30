@@ -7,5 +7,8 @@ S.java:15: warning: [serial] non-transient instance field of a serializable clas
 $SPECS/java/lang/Throwable.jml:63: warning: [serial] non-transient instance field of a serializable class declared with a non-serializable type
     private java.util.List<Throwable> suppressedExceptions;
                                       ^
-3 warnings
+$SPECS/java/lang/Enum.jml:4: warning: [serial] serializable class Enum has no definition of serialVersionUID
+public abstract class Enum<E  extends Enum<E>> implements Comparable<E>, java.io.Serializable {
+                ^
+4 warnings
 exit 0
