@@ -28,8 +28,6 @@ public class TestFileSystems {
         return f.toPath();
     }
 
-    // A new zip file
-    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
     public static void getDefault() throws java.io.IOException {
         FileSystem f = FileSystems.getDefault();
         //@ check f == FileSystems.getDefault();

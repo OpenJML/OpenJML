@@ -34,6 +34,9 @@ public class TestFile {
         temporaryIn(make());
         wrong_temporaryIn_1(make());
         wrong_temporaryIn_2(make());
+        wrong_isAbsolute(new File("a"));
+        wrong_exists(new File("nosuch"));
+        wrong_toFile(new File("a"));
         System.out.println("DONE");
     }
 
@@ -45,8 +48,6 @@ public class TestFile {
         return d;
     }
 
-    // A new directory
-    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
     public static void parents() throws Exception {
         File f = new File("a/b");
         /*@ nullable */ String p = f.getParent();
@@ -240,5 +241,20 @@ public class TestFile {
         boolean thrown = false;
         try { File.createTempFile("ab", null, d); } catch (IllegalArgumentException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void wrong_isAbsolute(File f) throws Exception {
+        boolean b = f.isAbsolute();
+        //@ check b;
+    }
+
+    public static void wrong_exists(File f) throws Exception {
+        boolean b = f.exists();
+        //@ check b;
+    }
+
+    public static void wrong_toFile(File f) throws Exception {
+        File g = f.toPath().toFile();
+        //@ check g == f;
     }
 }

@@ -40,22 +40,22 @@ Starting proof of TestDateFormat.badField() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestDateFormat.badField() with prover !!!! - no warnings
 Starting proof of TestDateFormat.wrong_lenient(java.text.DateFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_lenient
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_lenient
         //@ check f.isLenient();
             ^
 Completed proof of TestDateFormat.wrong_lenient(java.text.DateFormat) with prover !!!! - with warnings
 Starting proof of TestDateFormat.wrong_badStyle() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_badStyle
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:113: verify: The prover cannot establish an assertion (Assert) in method wrong_badStyle
         //@ check !thrown;
             ^
 Completed proof of TestDateFormat.wrong_badStyle() with prover !!!! - with warnings
 Starting proof of TestDateFormat.wrong_equality(java.text.DateFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
         //@ check !(b & !c & k != f);
             ^
 Completed proof of TestDateFormat.wrong_equality(java.text.DateFormat) with prover !!!! - with warnings
 Starting proof of TestDateFormat.wrong_badField() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_badField
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_badField
         //@ check !thrown;
             ^
 Completed proof of TestDateFormat.wrong_badField() with prover !!!! - with warnings
@@ -76,47 +76,47 @@ Feasibility check - at return statement : OK
 Feasibility check - at implicit return : OK
 Completed proof of TestDateFormat.parsing(java.text.DateFormat,String) with prover !!!! - no warnings
 Starting proof of TestDateFormat.wrong_subclass() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:172: verify: The prover cannot establish an assertion (Assert) in method wrong_subclass
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:174: verify: The prover cannot establish an assertion (Assert) in method wrong_subclass
         //@ check c == null;
             ^
 Completed proof of TestDateFormat.wrong_subclass() with prover !!!! - with warnings
 Starting proof of TestDateFormat.wrong_field(int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:178: verify: The prover cannot establish an assertion (Assert) in method wrong_field
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:180: verify: The prover cannot establish an assertion (Assert) in method wrong_field
         //@ check n != i;
             ^
 Completed proof of TestDateFormat.wrong_field(int) with prover !!!! - with warnings
 Starting proof of TestDateFormat.wrong_instances_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:183: verify: The prover cannot establish an assertion (Assert) in method wrong_instances_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:185: verify: The prover cannot establish an assertion (Assert) in method wrong_instances_1
         //@ check a == b;
             ^
 Completed proof of TestDateFormat.wrong_instances_1() with prover !!!! - with warnings
 Starting proof of TestDateFormat.wrong_instances_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:190: verify: The prover cannot establish an assertion (Assert) in method wrong_instances_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:192: verify: The prover cannot establish an assertion (Assert) in method wrong_instances_2
         //@ check a == b;
             ^
 Completed proof of TestDateFormat.wrong_instances_2() with prover !!!! - with warnings
 Starting proof of TestDateFormat.wrong_instances_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:199: verify: The prover cannot establish an assertion (Assert) in method wrong_instances_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_instances_3
         //@ check a == b;
             ^
 Completed proof of TestDateFormat.wrong_instances_3() with prover !!!! - with warnings
 Starting proof of TestDateFormat.wrong_badStyles_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:205: verify: The prover cannot establish an assertion (Assert) in method wrong_badStyles_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:207: verify: The prover cannot establish an assertion (Assert) in method wrong_badStyles_1
         //@ check !thrown;
             ^
 Completed proof of TestDateFormat.wrong_badStyles_1() with prover !!!! - with warnings
 Starting proof of TestDateFormat.wrong_badStyles_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:213: verify: The prover cannot establish an assertion (Assert) in method wrong_badStyles_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:215: verify: The prover cannot establish an assertion (Assert) in method wrong_badStyles_2
         //@ check !thrown;
             ^
 Completed proof of TestDateFormat.wrong_badStyles_2() with prover !!!! - with warnings
 Starting proof of TestDateFormat.wrong_badStyles_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:223: verify: The prover cannot establish an assertion (Assert) in method wrong_badStyles_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:225: verify: The prover cannot establish an assertion (Assert) in method wrong_badStyles_3
         //@ check !thrown;
             ^
 Completed proof of TestDateFormat.wrong_badStyles_3() with prover !!!! - with warnings
 Starting proof of TestDateFormat.wrong_parsing(java.text.DateFormat,String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:231: verify: The prover cannot establish an assertion (Assert) in method wrong_parsing
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:233: verify: The prover cannot establish an assertion (Assert) in method wrong_parsing
         //@ check k != 0;
             ^
 Completed proof of TestDateFormat.wrong_parsing(java.text.DateFormat,String) with prover !!!! - with warnings
@@ -124,14 +124,24 @@ Starting proof of TestDateFormat.moreInstances(java.util.Locale) with prover !!!
 Feasibility check - at implicit return : OK
 Completed proof of TestDateFormat.moreInstances(java.util.Locale) with prover !!!! - no warnings
 Starting proof of TestDateFormat.wrong_moreInstances_1(java.util.Locale) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:243: verify: The prover cannot establish an assertion (Assert) in method wrong_moreInstances_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:245: verify: The prover cannot establish an assertion (Assert) in method wrong_moreInstances_1
         //@ check a == b;
             ^
 Completed proof of TestDateFormat.wrong_moreInstances_1(java.util.Locale) with prover !!!! - with warnings
 Starting proof of TestDateFormat.wrong_moreInstances_2(java.util.Locale) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:249: verify: The prover cannot establish an assertion (Assert) in method wrong_moreInstances_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:251: verify: The prover cannot establish an assertion (Assert) in method wrong_moreInstances_2
         //@ check k == null;
             ^
 Completed proof of TestDateFormat.wrong_moreInstances_2(java.util.Locale) with prover !!!! - with warnings
+Starting proof of TestDateFormat.wrong_fields(java.text.DateFormat,java.util.Calendar) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:257: verify: The prover cannot establish an assertion (Assert) in method wrong_fields
+        //@ check !b;
+            ^
+Completed proof of TestDateFormat.wrong_fields(java.text.DateFormat,java.util.Calendar) with prover !!!! - with warnings
+Starting proof of TestDateFormat.wrong_format(java.text.DateFormat,java.util.Date) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DateFormat/TestDateFormat.java:263: verify: The prover cannot establish an assertion (Assert) in method wrong_format
+        //@ check n == 0;
+            ^
+Completed proof of TestDateFormat.wrong_format(java.text.DateFormat,java.util.Date) with prover !!!! - with warnings
 Completed proving methods in TestDateFormat
-15 verification failures
+17 verification failures

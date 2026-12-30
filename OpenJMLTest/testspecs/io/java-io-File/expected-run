@@ -1,43 +1,52 @@
 OUT:
-testspecs/io/java-io-File/TestFile.java:164: verify: JML assertion is false
+testspecs/io/java-io-File/TestFile.java:165: verify: JML assertion is false
         //@ check n > 0;
             ^
-testspecs/io/java-io-File/TestFile.java:169: verify: JML assertion is false
+testspecs/io/java-io-File/TestFile.java:170: verify: JML assertion is false
         //@ check a != null;
             ^
-testspecs/io/java-io-File/TestFile.java:174: verify: JML assertion is false
+testspecs/io/java-io-File/TestFile.java:175: verify: JML assertion is false
         //@ check !b;
             ^
-testspecs/io/java-io-File/TestFile.java:68: verify: JML assertion is false
+testspecs/io/java-io-File/TestFile.java:69: verify: JML assertion is false
         //@ check p != null;
             ^
-testspecs/io/java-io-File/TestFile.java:73: verify: JML assertion is false
+testspecs/io/java-io-File/TestFile.java:74: verify: JML assertion is false
         //@ check p != null;
             ^
-testspecs/io/java-io-File/TestFile.java:85: verify: JML assertion is false
+testspecs/io/java-io-File/TestFile.java:86: verify: JML assertion is false
         //@ check i == 0;
             ^
-testspecs/io/java-io-File/TestFile.java:89: verify: JML precondition is false
+testspecs/io/java-io-File/TestFile.java:90: verify: JML precondition is false
         int i = f.compareTo(null);
                            ^
-$SPECS/java/io/File.jml:*: verify: Associated declaration: testspecs/io/java-io-File/TestFile.java:89:
+$SPECS/java/io/File.jml:*: verify: Associated declaration: testspecs/io/java-io-File/TestFile.java:90:
     public int compareTo(/*@ nullable*/ File pathname);
                ^
 NullPointerException
-testspecs/io/java-io-File/TestFile.java:208: verify: JML assertion is false
+testspecs/io/java-io-File/TestFile.java:209: verify: JML assertion is false
         //@ check s == null;
             ^
-testspecs/io/java-io-File/TestFile.java:216: verify: JML assertion is false
+testspecs/io/java-io-File/TestFile.java:217: verify: JML assertion is false
         //@ check !(\nonnullelements(n));
             ^
-testspecs/io/java-io-File/TestFile.java:226: verify: JML assertion is false
+testspecs/io/java-io-File/TestFile.java:227: verify: JML assertion is false
         //@ check !(\nonnullelements(l));
             ^
-testspecs/io/java-io-File/TestFile.java:233: verify: JML assertion is false
+testspecs/io/java-io-File/TestFile.java:234: verify: JML assertion is false
         //@ check f == g;
             ^
-testspecs/io/java-io-File/TestFile.java:242: verify: JML assertion is false
+testspecs/io/java-io-File/TestFile.java:243: verify: JML assertion is false
         //@ check !thrown;
+            ^
+testspecs/io/java-io-File/TestFile.java:248: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/io/java-io-File/TestFile.java:253: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/io/java-io-File/TestFile.java:258: verify: JML assertion is false
+        //@ check g == f;
             ^
 DONE
 

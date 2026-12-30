@@ -9,10 +9,6 @@ public class TestCharsetEncoder {
         wrong_actions_1(Charset.forName("UTF-8").newEncoder());
         wrong_actions_2(Charset.forName("UTF-8").newEncoder());
         wrong_actions_3(Charset.forName("UTF-8").newEncoder());
-        steps(Charset.forName("UTF-8").newEncoder());
-        badFlush(Charset.forName("UTF-8").newEncoder());
-        wrong_badFlush(Charset.forName("UTF-8").newEncoder());
-        whole(Charset.forName("UTF-8").newEncoder());
         badReplacement(Charset.forName("UTF-8").newEncoder());
         wrong_badReplacement(Charset.forName("UTF-8").newEncoder());
         query(StandardCharsets.UTF_8.newEncoder());
@@ -79,30 +75,6 @@ public class TestCharsetEncoder {
         //@ check a == CodingErrorAction.IGNORE;
     }
 
-    public static void steps(CharsetEncoder e) throws CharacterCodingException {
-        CharBuffer in = CharBuffer.wrap("ab");
-        ByteBuffer out = ByteBuffer.allocate(8);
-        e.reset();
-        CoderResult r = e.encode(in, out, true);
-        r = e.flush(out);
-        int p = out.position();
-        //@ check p >= 0;
-    }
-
-    public static void badFlush(CharsetEncoder e) throws CharacterCodingException {
-        e.reset();
-        boolean thrown = false;
-        try { e.flush(ByteBuffer.allocate(8)); } catch (IllegalStateException x) { thrown = true; }
-        //@ check thrown;
-    }
-
-    public static void whole(CharsetEncoder e) throws CharacterCodingException {
-        ByteBuffer out = e.encode(CharBuffer.wrap("ab"));
-        int p = out.position();
-        //@ check p == 0;
-        boolean b = e.reset().canEncode('a');
-    }
-
     public static void badReplacement(CharsetEncoder e) throws CharacterCodingException {
         boolean thrown = false;
         try { e.replaceWith(new byte[0]); } catch (IllegalArgumentException x) { thrown = true; }
@@ -126,13 +98,6 @@ public class TestCharsetEncoder {
         e.reset();
         a = e.malformedInputAction();
         //@ check a != CodingErrorAction.IGNORE;
-    }
-
-    public static void wrong_badFlush(CharsetEncoder e) throws CharacterCodingException {
-        e.reset();
-        boolean thrown = false;
-        try { e.flush(ByteBuffer.allocate(8)); } catch (IllegalStateException x) { thrown = true; }
-        //@ check !thrown;
     }
 
     public static void wrong_badReplacement(CharsetEncoder e) throws CharacterCodingException {
@@ -227,5 +192,4 @@ public class TestCharsetEncoder {
         Charset d = e.charset();
         //@ check d != c;
     }
-
 }

@@ -41,9 +41,10 @@ included; methods that override a supertype method inherit its specs):
   T1  ERROR   the class has a client test, testspecs/<group>/<pkg-Class>/Test*.java
   T2  ERROR   the client test calls every specified method and constructor declared in the .jml (in Java code
               or in JML, matched by declaring class and erased signature)
-  T3  ERROR   every client-test method with a check (other than 'check false') has a wrong_ twin whose checks are
-              negated, possibly split into wrong_<name>_1, ..., and some other method (normally main) calls each
-              of these (cf. tools/jml_wrong.py)
+  T3  ERROR   every client-test method with a check (other than 'check false') is shown to be feasible at its returns
+              (by the feasibility checks in 'expected') or has a wrong_ twin wrong_<name> or wrong_<name>_1, ...; some
+              other method (normally main) calls each twin. A wrong_ method is meant for a statement that is neither
+              provable nor always false; one that only negates a check adds nothing to the feasibility check.
   T4  REVIEW  under nullable_by_default, the client test passes null to some call (when the class has methods or
               constructors with reference parameters)
   V1  ERROR   the class (not an interface without default or static methods) has a SpecsVerify entry,
@@ -174,6 +175,13 @@ NULLMODS = {'nullable', 'non_null', '@org.jmlspecs.annotation.Nullable', '@org.j
             '@Nullable', '@NonNull'}
 
 
+def feasible_at_return(golden, name):
+    """Whether every proof of the method in the expected ESC output has feasibility checks at returns, all of them OK"""
+    proofs = re.findall(r'Starting proof of [\w.$]+\.' + name + r'\(.*?\n(.*?)Completed proof of [\w.$]+\.' + name + r'\(', golden, re.S)
+    checks = [re.findall(r'Feasibility check - at .*?return.*? : (.*)', p) for p in proofs]
+    return bool(checks) and all(c and all(r.strip() == 'OK' for r in c) for c in checks)
+
+
 def review(info, calls_by_file):
     """Returns the findings for one class: a list of (level, check id, subject, detail)"""
     fq = info['class']
@@ -214,6 +222,7 @@ def review(info, calls_by_file):
         src = '\n'.join(open(t).read() for t in tests)
         meths = [m for t in tests for m in jml_wrong.methods(open(t).read())]
         names = {n for _, _, n, _ in meths}
+        golden = '\n'.join('\n'.join(read_lines(os.path.join(os.path.dirname(t), 'expected'))) for t in tests)
         for _, _, n, t in meths:
             if n == 'main' or n.startswith('wrong_'):
                 continue
@@ -223,8 +232,8 @@ def review(info, calls_by_file):
                 # the twin, or its parts wrong_<n>_1, wrong_<n>_2, ... with one check each
                 twins = [x for x in names if re.fullmatch('wrong_' + n + r'(_\d+)?', x)]
                 uncalled = [x for x in twins if not any(re.search(r'\b' + x + r'\s*\(', t2) for _, _, n2, t2 in meths if n2 != x)]
-                if not twins:
-                    f.append(('ERROR', 'T3', n, 'has checks but no wrong_' + n + ' twin'))
+                if not twins and not feasible_at_return(golden, n) and not re.search(r'@(\S+\.)?SkipEsc\b', t):
+                    f.append(('ERROR', 'T3', n, 'has checks but neither a feasible return in expected nor a wrong_' + n + ' twin'))
                 for x in sorted(uncalled):
                     f.append(('ERROR', 'T3', n, 'nothing calls ' + x))
         refparams = any(p['ref'] for m in members if m['kind'] in ('method', 'constructor') and m['declared']

@@ -25,6 +25,8 @@ public class TestPath {
         wrong_real(Path.of("."));
         ofUri(java.net.URI.create("file:///a"));
         wrong_ofUri(java.net.URI.create("file:///a"));
+        wrong_startsWith(Path.of("a"), Path.of("b"));
+        wrong_equality(Path.of("a"), Path.of("b"));
         System.out.println("DONE");
     }
 
@@ -172,5 +174,15 @@ public class TestPath {
     public static void wrong_ofUri(java.net.URI u) throws Exception {
         Path p = Path.of(u);
         //@ check p == null;
+    }
+
+    public static void wrong_startsWith(Path p, Path q) throws Exception {
+        boolean b = p.startsWith(q);
+        //@ check b;
+    }
+
+    public static void wrong_equality(Path p, Path q) throws Exception {
+        boolean b = p.equals(q);
+        //@ check b;
     }
 }

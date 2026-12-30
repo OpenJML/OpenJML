@@ -56,8 +56,6 @@ public class TestRandomAccessFile {
         return r;
     }
 
-    // A new file of 100 bytes, each 0
-    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
     public static void seek(RandomAccessFile f) throws IOException {
         f.seek(5);
         long n = f.getFilePointer();

@@ -13,6 +13,7 @@ public class TestServerSocketChannel {
         wrong_options_1();
         wrong_options_2();
         wrong_options_3();
+        wrong_acceptNonblocking(ServerSocketChannel.open());
         System.out.println("DONE");
     }
 
@@ -99,5 +100,12 @@ public class TestServerSocketChannel {
         /*@ nullable */ java.net.SocketAddress a = c.getLocalAddress();
         java.net.ServerSocket s = c.socket();
         //@ check s != c.socket();
+    }
+
+    public static void wrong_acceptNonblocking(ServerSocketChannel c) throws java.io.IOException {
+        c.bind(null);
+        c.configureBlocking(false);
+        /*@ nullable */ SocketChannel s = c.accept();
+        //@ check s != null;
     }
 }

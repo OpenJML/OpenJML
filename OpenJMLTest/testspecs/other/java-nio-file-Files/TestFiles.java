@@ -95,8 +95,6 @@ public class TestFiles {
         public Visitor() { }
     }
 
-    // A new directory with one file, a; both are deleted when the program ends
-    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
     public static void missing() {
         Path p = Paths.get("no-such-directory", "no-such-file");
         try {

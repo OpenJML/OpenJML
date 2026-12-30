@@ -34,6 +34,8 @@ public class TestDateFormat {
         moreInstances(java.util.Locale.US);
         wrong_moreInstances_1(java.util.Locale.US);
         wrong_moreInstances_2(java.util.Locale.US);
+        wrong_fields(DateFormat.getInstance(), Calendar.getInstance());
+        wrong_format(DateFormat.getInstance(), new Date());
         System.out.println("DONE");
     }
 
@@ -247,5 +249,17 @@ public class TestDateFormat {
         DateFormat a = DateFormat.getTimeInstance(DateFormat.SHORT, l), b = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.LONG);
         java.util.Locale[] k = DateFormat.getAvailableLocales();
         //@ check k == null;
+    }
+
+    public static void wrong_fields(DateFormat f, Calendar c) throws ParseException {
+        f.setCalendar(c);
+        boolean b = f.isLenient();
+        //@ check !b;
+    }
+
+    public static void wrong_format(DateFormat f, Date d) throws ParseException {
+        String s = f.format(d);
+        int n = s.length();
+        //@ check n == 0;
     }
 }

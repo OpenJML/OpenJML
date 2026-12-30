@@ -15,6 +15,8 @@ public class TestSimpleDateFormat {
         wrong_withSymbols();
         parsing(new SimpleDateFormat("yyyy"), "x");
         wrong_parsing(new SimpleDateFormat("yyyy"), "x");
+        wrong_construct(new Date());
+        wrong_patterns(new SimpleDateFormat("yyyy"));
         System.out.println("DONE");
     }
 
@@ -91,5 +93,18 @@ public class TestSimpleDateFormat {
         if (d != null) return;
         int k = p.getIndex();
         //@ check k != 0;
+    }
+
+    public static void wrong_construct(Date d) throws ParseException {
+        SimpleDateFormat f = new SimpleDateFormat("yyyy", Locale.ROOT);
+        Date e = f.parse("2020");
+        long t = e.getTime();
+        //@ check t == 0;
+    }
+
+    public static void wrong_patterns(SimpleDateFormat f) throws ParseException {
+        f.applyPattern("yy");
+        int n = f.toPattern().length();
+        //@ check n == 0;
     }
 }
