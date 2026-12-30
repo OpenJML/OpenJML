@@ -101,7 +101,6 @@ escfileslist3.test[gitbug897]   # substring and loop
 escfileslist3.test[listNullity]
 escfileslist3.test[jmlreal]     # Treal.main times out (on dev-21 before #1298 too)
 escfileslist3.test[locsetTests]
-escfileslist3.test[record2]
 escfileslist3.test[gitbug908]   # THe weird OJ= problem
 
 esclambdas.testIdentity
