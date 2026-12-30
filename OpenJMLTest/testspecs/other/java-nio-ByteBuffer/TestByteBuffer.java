@@ -36,6 +36,35 @@ public class TestByteBuffer {
         wrong_putShortMoves();
         wrong_getOwnArray();
         wrong_duplicateShares();
+        badCapacity(-1);
+        putItself(ByteBuffer.allocate(2));
+        compactReadOnly(ByteBuffer.allocate(2));
+        getCharAtEnd();
+        putCharAtEnd();
+        putCharReadOnly();
+        badCharIndex(1);
+        getShortAtEnd();
+        putShortAtEnd();
+        putShortReadOnly();
+        badShortIndex(1);
+        getIntAtEnd();
+        putIntAtEnd();
+        putIntReadOnly();
+        badIntIndex(1);
+        getLongAtEnd();
+        putLongAtEnd();
+        putLongReadOnly();
+        badLongIndex(1);
+        getFloatAtEnd();
+        putFloatAtEnd();
+        putFloatReadOnly();
+        badFloatIndex(1);
+        getDoubleAtEnd();
+        putDoubleAtEnd();
+        putDoubleReadOnly();
+        badDoubleIndex(1);
+        badPutIndex(1);
+        badUnit(3);
         System.out.println("DONE");
     }
 
@@ -306,5 +335,231 @@ public class TestByteBuffer {
         ByteBuffer b = ByteBuffer.allocate(20);
         ByteBuffer s = b.alignedSlice(4);
         //@ check s.isReadOnly(); // ERROR
+    }
+
+    public static void badCapacity(int n) throws Exception {
+        if (n >= 0) return;
+        boolean t0 = false;
+        try { ByteBuffer b = ByteBuffer.allocate(n); } catch (IllegalArgumentException e) { t0 = true; }
+        boolean t1 = false;
+        try { ByteBuffer c = ByteBuffer.allocateDirect(n); } catch (IllegalArgumentException e) { t1 = true; }
+        //@ check t0 & t1;
+    }
+
+    public static void putItself(ByteBuffer b) throws Exception {
+        if (b.isReadOnly()) return;
+        boolean t = false;
+        try { b.put(b); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void compactReadOnly(ByteBuffer b) throws Exception {
+        ByteBuffer c = b.asReadOnlyBuffer();
+        boolean t = false;
+        try { c.compact(); } catch (ReadOnlyBufferException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void getCharAtEnd() throws Exception {
+        ByteBuffer b = ByteBuffer.allocate(1);
+        boolean t = false;
+        try { char v = b.getChar(); } catch (BufferUnderflowException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void putCharAtEnd() throws Exception {
+        ByteBuffer b = ByteBuffer.allocate(1);
+        boolean t = false;
+        try { b.putChar('a'); } catch (BufferOverflowException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void putCharReadOnly() throws Exception {
+        ByteBuffer c = ByteBuffer.allocate(8).asReadOnlyBuffer();
+        boolean t0 = false;
+        try { c.putChar('a'); } catch (ReadOnlyBufferException e) { t0 = true; }
+        boolean t1 = false;
+        try { c.putChar(0, 'a'); } catch (ReadOnlyBufferException e) { t1 = true; }
+        //@ check t0 & t1;
+    }
+
+    public static void badCharIndex(int i) throws Exception {
+        if (i == 0) return;
+        ByteBuffer b = ByteBuffer.allocate(2);
+        boolean t = false;
+        try { char v = b.getChar(i); } catch (IndexOutOfBoundsException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void getShortAtEnd() throws Exception {
+        ByteBuffer b = ByteBuffer.allocate(1);
+        boolean t = false;
+        try { short v = b.getShort(); } catch (BufferUnderflowException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void putShortAtEnd() throws Exception {
+        ByteBuffer b = ByteBuffer.allocate(1);
+        boolean t = false;
+        try { b.putShort((short)1); } catch (BufferOverflowException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void putShortReadOnly() throws Exception {
+        ByteBuffer c = ByteBuffer.allocate(8).asReadOnlyBuffer();
+        boolean t0 = false;
+        try { c.putShort((short)1); } catch (ReadOnlyBufferException e) { t0 = true; }
+        boolean t1 = false;
+        try { c.putShort(0, (short)1); } catch (ReadOnlyBufferException e) { t1 = true; }
+        //@ check t0 & t1;
+    }
+
+    public static void badShortIndex(int i) throws Exception {
+        if (i == 0) return;
+        ByteBuffer b = ByteBuffer.allocate(2);
+        boolean t = false;
+        try { short v = b.getShort(i); } catch (IndexOutOfBoundsException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void getIntAtEnd() throws Exception {
+        ByteBuffer b = ByteBuffer.allocate(1);
+        boolean t = false;
+        try { int v = b.getInt(); } catch (BufferUnderflowException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void putIntAtEnd() throws Exception {
+        ByteBuffer b = ByteBuffer.allocate(1);
+        boolean t = false;
+        try { b.putInt(1); } catch (BufferOverflowException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void putIntReadOnly() throws Exception {
+        ByteBuffer c = ByteBuffer.allocate(8).asReadOnlyBuffer();
+        boolean t0 = false;
+        try { c.putInt(1); } catch (ReadOnlyBufferException e) { t0 = true; }
+        boolean t1 = false;
+        try { c.putInt(0, 1); } catch (ReadOnlyBufferException e) { t1 = true; }
+        //@ check t0 & t1;
+    }
+
+    public static void badIntIndex(int i) throws Exception {
+        if (i == 0) return;
+        ByteBuffer b = ByteBuffer.allocate(4);
+        boolean t = false;
+        try { int v = b.getInt(i); } catch (IndexOutOfBoundsException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void getLongAtEnd() throws Exception {
+        ByteBuffer b = ByteBuffer.allocate(1);
+        boolean t = false;
+        try { long v = b.getLong(); } catch (BufferUnderflowException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void putLongAtEnd() throws Exception {
+        ByteBuffer b = ByteBuffer.allocate(1);
+        boolean t = false;
+        try { b.putLong(1L); } catch (BufferOverflowException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void putLongReadOnly() throws Exception {
+        ByteBuffer c = ByteBuffer.allocate(8).asReadOnlyBuffer();
+        boolean t0 = false;
+        try { c.putLong(1L); } catch (ReadOnlyBufferException e) { t0 = true; }
+        boolean t1 = false;
+        try { c.putLong(0, 1L); } catch (ReadOnlyBufferException e) { t1 = true; }
+        //@ check t0 & t1;
+    }
+
+    public static void badLongIndex(int i) throws Exception {
+        if (i == 0) return;
+        ByteBuffer b = ByteBuffer.allocate(8);
+        boolean t = false;
+        try { long v = b.getLong(i); } catch (IndexOutOfBoundsException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void getFloatAtEnd() throws Exception {
+        ByteBuffer b = ByteBuffer.allocate(1);
+        boolean t = false;
+        try { float v = b.getFloat(); } catch (BufferUnderflowException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void putFloatAtEnd() throws Exception {
+        ByteBuffer b = ByteBuffer.allocate(1);
+        boolean t = false;
+        try { b.putFloat(1.0f); } catch (BufferOverflowException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void putFloatReadOnly() throws Exception {
+        ByteBuffer c = ByteBuffer.allocate(8).asReadOnlyBuffer();
+        boolean t0 = false;
+        try { c.putFloat(1.0f); } catch (ReadOnlyBufferException e) { t0 = true; }
+        boolean t1 = false;
+        try { c.putFloat(0, 1.0f); } catch (ReadOnlyBufferException e) { t1 = true; }
+        //@ check t0 & t1;
+    }
+
+    public static void badFloatIndex(int i) throws Exception {
+        if (i == 0) return;
+        ByteBuffer b = ByteBuffer.allocate(4);
+        boolean t = false;
+        try { float v = b.getFloat(i); } catch (IndexOutOfBoundsException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void getDoubleAtEnd() throws Exception {
+        ByteBuffer b = ByteBuffer.allocate(1);
+        boolean t = false;
+        try { double v = b.getDouble(); } catch (BufferUnderflowException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void putDoubleAtEnd() throws Exception {
+        ByteBuffer b = ByteBuffer.allocate(1);
+        boolean t = false;
+        try { b.putDouble(1.0); } catch (BufferOverflowException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void putDoubleReadOnly() throws Exception {
+        ByteBuffer c = ByteBuffer.allocate(8).asReadOnlyBuffer();
+        boolean t0 = false;
+        try { c.putDouble(1.0); } catch (ReadOnlyBufferException e) { t0 = true; }
+        boolean t1 = false;
+        try { c.putDouble(0, 1.0); } catch (ReadOnlyBufferException e) { t1 = true; }
+        //@ check t0 & t1;
+    }
+
+    public static void badDoubleIndex(int i) throws Exception {
+        if (i == 0) return;
+        ByteBuffer b = ByteBuffer.allocate(8);
+        boolean t = false;
+        try { double v = b.getDouble(i); } catch (IndexOutOfBoundsException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void badPutIndex(int i) throws Exception {
+        if (i == 0) return;
+        ByteBuffer b = ByteBuffer.allocate(4), c = ByteBuffer.allocate(8);
+        boolean t = false, u = false;
+        try { b.putFloat(i, 1.0f); } catch (IndexOutOfBoundsException e) { t = true; }
+        try { c.putDouble(i, 1.0); } catch (IndexOutOfBoundsException e) { u = true; }
+        //@ check t & u;
+    }
+
+    public static void badUnit(int n) throws Exception {
+        if (n != 3 && n != 0 && n != -2) return;
+        ByteBuffer b = ByteBuffer.allocate(8);
+        boolean t = false;
+        try { ByteBuffer c = b.alignedSlice(n); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
     }
 }

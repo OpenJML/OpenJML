@@ -1,3 +1,0 @@
-Socket(java.lang.String,int,boolean)
-Socket(java.net.InetAddress,int,boolean)
-setSocketImplFactory(java.net.SocketImplFactory)

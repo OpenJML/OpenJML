@@ -1,15 +1,18 @@
 OUT:
-testspecs/other/java-net-URLDecoder/TestURLDecoder.java:32: verify: JML assertion is false
+testspecs/other/java-net-URLDecoder/TestURLDecoder.java:34: verify: JML assertion is false
         //@ check s.length() != 0;
             ^
-testspecs/other/java-net-URLDecoder/TestURLDecoder.java:38: verify: JML assertion is false
+testspecs/other/java-net-URLDecoder/TestURLDecoder.java:40: verify: JML assertion is false
         //@ check t.length() != 0;
             ^
-testspecs/other/java-net-URLDecoder/TestURLDecoder.java:43: verify: JML assertion is false
+testspecs/other/java-net-URLDecoder/TestURLDecoder.java:45: verify: JML assertion is false
         //@ check s == null;
             ^
-testspecs/other/java-net-URLDecoder/TestURLDecoder.java:49: verify: JML assertion is false
+testspecs/other/java-net-URLDecoder/TestURLDecoder.java:51: verify: JML assertion is false
         //@ check t == null;
+            ^
+testspecs/other/java-net-URLDecoder/TestURLDecoder.java:61: verify: JML assertion is false
+        //@ check u.length() == 0;
             ^
 DONE
 

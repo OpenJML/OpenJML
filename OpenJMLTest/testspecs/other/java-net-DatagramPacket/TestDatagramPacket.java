@@ -44,6 +44,9 @@ public class TestDatagramPacket {
         wrong_badSetLength();
         nullSocketAddress();
         wrong_nullSocketAddress();
+        getSetPort(new DatagramPacket(new byte[2], 2), 1, 2);
+        badData(new byte[2], 1, 2);
+        getSetAddress(new InetSocketAddress(InetAddress.getLoopbackAddress(), 5), new InetSocketAddress(InetAddress.getLoopbackAddress(), 6));
         System.out.println("DONE");
     }
 
@@ -346,5 +349,35 @@ public class TestDatagramPacket {
         boolean thrown = false;
         try { p.setSocketAddress(null); } catch (IllegalArgumentException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void getSetPort(DatagramPacket x, int a, int b) {
+        if (a < 0 || b < 0 || a > 65535 || b > 65535) return;
+        int p = x.getPort();
+        x.setPort(a);
+        int q = x.getPort();
+        x.setPort(b);
+        int r = x.getPort();
+        x.setPort(q);
+        int s = x.getPort();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void badData(byte[] b, int o, int n) {
+        if (o >= 0 && n >= 0 && n <= b.length - o) return;
+        DatagramPacket p = new DatagramPacket(new byte[2], 2);
+        boolean t = false;
+        try { p.setData(b, o, n); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void getSetAddress(InetSocketAddress a, InetSocketAddress b) {
+        if (a.isUnresolved() || b.isUnresolved()) return;
+        DatagramPacket p = new DatagramPacket(new byte[2], 2);
+        p.setSocketAddress(a);
+        int i = p.getPort(), m = a.getPort();
+        p.setSocketAddress(b);
+        int j = p.getPort(), n = b.getPort();
+        //@ check i == m & j == n;
     }
 }

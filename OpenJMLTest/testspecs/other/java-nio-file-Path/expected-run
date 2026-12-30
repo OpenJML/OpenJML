@@ -1,44 +1,53 @@
 OUT:
-testspecs/other/java-nio-file-Path/TestPath.java:108: verify: JML assertion is false
+testspecs/other/java-nio-file-Path/TestPath.java:118: verify: JML assertion is false
         //@ check n < 0;
             ^
-testspecs/other/java-nio-file-Path/TestPath.java:113: verify: JML assertion is false
+testspecs/other/java-nio-file-Path/TestPath.java:123: verify: JML assertion is false
         //@ check !a.isAbsolute();
             ^
-testspecs/other/java-nio-file-Path/TestPath.java:119: verify: JML assertion is false
+testspecs/other/java-nio-file-Path/TestPath.java:129: verify: JML assertion is false
         //@ check !thrown;
-            ^
-testspecs/other/java-nio-file-Path/TestPath.java:46: verify: JML assertion is false
-        //@ check p != null;
-            ^
-testspecs/other/java-nio-file-Path/TestPath.java:51: verify: JML assertion is false
-        //@ check p != null;
             ^
 testspecs/other/java-nio-file-Path/TestPath.java:56: verify: JML assertion is false
         //@ check p != null;
             ^
-testspecs/other/java-nio-file-Path/TestPath.java:145: verify: JML assertion is false
+testspecs/other/java-nio-file-Path/TestPath.java:61: verify: JML assertion is false
+        //@ check p != null;
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:66: verify: JML assertion is false
+        //@ check p != null;
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:155: verify: JML assertion is false
         //@ check e != p.endsWith(q);
             ^
-testspecs/other/java-nio-file-Path/TestPath.java:151: verify: JML assertion is false
+testspecs/other/java-nio-file-Path/TestPath.java:161: verify: JML assertion is false
         //@ check r == null;
             ^
-testspecs/other/java-nio-file-Path/TestPath.java:158: verify: JML assertion is false
+testspecs/other/java-nio-file-Path/TestPath.java:168: verify: JML assertion is false
         //@ check r == null;
-            ^
-testspecs/other/java-nio-file-Path/TestPath.java:166: verify: JML assertion is false
-        //@ check s == null;
-            ^
-testspecs/other/java-nio-file-Path/TestPath.java:171: verify: JML assertion is false
-        //@ check !r.isAbsolute();
             ^
 testspecs/other/java-nio-file-Path/TestPath.java:176: verify: JML assertion is false
-        //@ check p == null;
+        //@ check s == null;
             ^
 testspecs/other/java-nio-file-Path/TestPath.java:181: verify: JML assertion is false
-        //@ check b;
+        //@ check !r.isAbsolute();
             ^
 testspecs/other/java-nio-file-Path/TestPath.java:186: verify: JML assertion is false
+        //@ check p == null;
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:191: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:196: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:253: verify: JML assertion is false
+        //@ check j == i;
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:258: verify: JML assertion is false
+        //@ check r != null;
+            ^
+testspecs/other/java-nio-file-Path/TestPath.java:264: verify: JML assertion is false
         //@ check b;
             ^
 DONE

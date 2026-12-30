@@ -1,15 +1,18 @@
 OUT:
-testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:35: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:57: verify: JML assertion is false
         //@ check f.getName() != "count";
             ^
-testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:40: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:62: verify: JML assertion is false
         //@ check f.isUnshared();
             ^
-testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:45: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:67: verify: JML assertion is false
         //@ check g.getName() != "next";
             ^
-testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:50: verify: JML assertion is false
+testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:72: verify: JML assertion is false
         //@ check !g.isUnshared();
+            ^
+testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:116: verify: JML assertion is false
+        //@ check b;
             ^
 DONE
 

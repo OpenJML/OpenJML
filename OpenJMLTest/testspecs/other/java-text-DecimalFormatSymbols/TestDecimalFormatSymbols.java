@@ -1,5 +1,6 @@
 import java.text.*;
 import java.util.Locale;
+import java.util.*;
 
 public class TestDecimalFormatSymbols {
 
@@ -37,6 +38,24 @@ public class TestDecimalFormatSymbols {
         wrong_equality_3(new DecimalFormatSymbols(java.util.Locale.ROOT));
         defaultLocale();
         wrong_defaultLocale();
+        getSetCurrency(new DecimalFormatSymbols(Locale.US), Currency.getInstance("EUR"), Currency.getInstance("JPY"));
+        getSetCurrencySymbol(new DecimalFormatSymbols(Locale.US), "x");
+        getSetCode(new DecimalFormatSymbols(Locale.US));
+        wrong_codeKeepsSymbol(new DecimalFormatSymbols(Locale.US));
+        wrong_currencyKeepsCode(new DecimalFormatSymbols(Locale.US), Currency.getInstance("EUR"));
+        getSetZeroDigit(new DecimalFormatSymbols(), 'a', 'b');
+        getSetGroupingSeparator(new DecimalFormatSymbols(), 'a', 'b');
+        getSetDecimalSeparator(new DecimalFormatSymbols(), 'a', 'b');
+        getSetPerMill(new DecimalFormatSymbols(), 'a', 'b');
+        getSetPercent(new DecimalFormatSymbols(), 'a', 'b');
+        getSetDigit(new DecimalFormatSymbols(), 'a', 'b');
+        getSetPatternSeparator(new DecimalFormatSymbols(), 'a', 'b');
+        getSetMinusSign(new DecimalFormatSymbols(), 'a', 'b');
+        getSetMonetaryDecimalSeparator(new DecimalFormatSymbols(), 'a', 'b');
+        getSetMonetaryGroupingSeparator(new DecimalFormatSymbols(), 'a', 'b');
+        getSetInfinity(new DecimalFormatSymbols(), "a", "b");
+        getSetNaN(new DecimalFormatSymbols(), "a", "b");
+        getSetExponentSeparator(new DecimalFormatSymbols(), "a", "b");
         System.out.println("DONE");
     }
 
@@ -308,5 +327,188 @@ public class TestDecimalFormatSymbols {
         s.setZeroDigit('x');
         char c = s.getZeroDigit();
         //@ check !(c == 'x');
+    }
+
+    public static void getSetCurrency(DecimalFormatSymbols d, Currency u, Currency v) {
+        d.setCurrency(u);
+        /*@ nullable */ Currency a = d.getCurrency();
+        d.setCurrency(v);
+        /*@ nullable */ Currency b = d.getCurrency();
+        //@ check a == u & b == v;
+    }
+
+    public static void getSetCurrencySymbol(DecimalFormatSymbols d, String s) {
+        /*@ nullable */ Currency u = d.getCurrency();
+        d.setCurrencySymbol(s);
+        String a = d.getCurrencySymbol();
+        /*@ nullable */ Currency v = d.getCurrency();
+        d.setCurrencySymbol("y");
+        String b = d.getCurrencySymbol();
+        //@ check a == s & b == "y" & u == v;
+    }
+
+    public static void getSetCode(DecimalFormatSymbols d) {
+        d.setInternationalCurrencySymbol("CHF");
+        String a = d.getInternationalCurrencySymbol();
+        d.setInternationalCurrencySymbol("none");
+        String b = d.getInternationalCurrencySymbol();
+        //@ check a == "CHF" & b == "none";
+    }
+
+    public static void wrong_codeKeepsSymbol(DecimalFormatSymbols d) {
+        String a = d.getCurrencySymbol();
+        d.setInternationalCurrencySymbol("JPY");
+        String b = d.getCurrencySymbol();
+        //@ check a == b;
+    }
+
+    public static void wrong_currencyKeepsCode(DecimalFormatSymbols d, Currency u) {
+        String a = d.getInternationalCurrencySymbol();
+        d.setCurrency(u);
+        String b = d.getInternationalCurrencySymbol();
+        //@ check a == b;
+    }
+
+    public static void getSetZeroDigit(DecimalFormatSymbols x, char a, char b) {
+        char p = x.getZeroDigit();
+        x.setZeroDigit(a);
+        char q = x.getZeroDigit();
+        x.setZeroDigit(b);
+        char r = x.getZeroDigit();
+        x.setZeroDigit(q);
+        char s = x.getZeroDigit();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetGroupingSeparator(DecimalFormatSymbols x, char a, char b) {
+        char p = x.getGroupingSeparator();
+        x.setGroupingSeparator(a);
+        char q = x.getGroupingSeparator();
+        x.setGroupingSeparator(b);
+        char r = x.getGroupingSeparator();
+        x.setGroupingSeparator(q);
+        char s = x.getGroupingSeparator();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetDecimalSeparator(DecimalFormatSymbols x, char a, char b) {
+        char p = x.getDecimalSeparator();
+        x.setDecimalSeparator(a);
+        char q = x.getDecimalSeparator();
+        x.setDecimalSeparator(b);
+        char r = x.getDecimalSeparator();
+        x.setDecimalSeparator(q);
+        char s = x.getDecimalSeparator();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetPerMill(DecimalFormatSymbols x, char a, char b) {
+        char p = x.getPerMill();
+        x.setPerMill(a);
+        char q = x.getPerMill();
+        x.setPerMill(b);
+        char r = x.getPerMill();
+        x.setPerMill(q);
+        char s = x.getPerMill();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetPercent(DecimalFormatSymbols x, char a, char b) {
+        char p = x.getPercent();
+        x.setPercent(a);
+        char q = x.getPercent();
+        x.setPercent(b);
+        char r = x.getPercent();
+        x.setPercent(q);
+        char s = x.getPercent();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetDigit(DecimalFormatSymbols x, char a, char b) {
+        char p = x.getDigit();
+        x.setDigit(a);
+        char q = x.getDigit();
+        x.setDigit(b);
+        char r = x.getDigit();
+        x.setDigit(q);
+        char s = x.getDigit();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetPatternSeparator(DecimalFormatSymbols x, char a, char b) {
+        char p = x.getPatternSeparator();
+        x.setPatternSeparator(a);
+        char q = x.getPatternSeparator();
+        x.setPatternSeparator(b);
+        char r = x.getPatternSeparator();
+        x.setPatternSeparator(q);
+        char s = x.getPatternSeparator();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetMinusSign(DecimalFormatSymbols x, char a, char b) {
+        char p = x.getMinusSign();
+        x.setMinusSign(a);
+        char q = x.getMinusSign();
+        x.setMinusSign(b);
+        char r = x.getMinusSign();
+        x.setMinusSign(q);
+        char s = x.getMinusSign();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetMonetaryDecimalSeparator(DecimalFormatSymbols x, char a, char b) {
+        char p = x.getMonetaryDecimalSeparator();
+        x.setMonetaryDecimalSeparator(a);
+        char q = x.getMonetaryDecimalSeparator();
+        x.setMonetaryDecimalSeparator(b);
+        char r = x.getMonetaryDecimalSeparator();
+        x.setMonetaryDecimalSeparator(q);
+        char s = x.getMonetaryDecimalSeparator();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetMonetaryGroupingSeparator(DecimalFormatSymbols x, char a, char b) {
+        char p = x.getMonetaryGroupingSeparator();
+        x.setMonetaryGroupingSeparator(a);
+        char q = x.getMonetaryGroupingSeparator();
+        x.setMonetaryGroupingSeparator(b);
+        char r = x.getMonetaryGroupingSeparator();
+        x.setMonetaryGroupingSeparator(q);
+        char s = x.getMonetaryGroupingSeparator();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetInfinity(DecimalFormatSymbols x, String a, String b) {
+        String p = x.getInfinity();
+        x.setInfinity(a);
+        String q = x.getInfinity();
+        x.setInfinity(b);
+        String r = x.getInfinity();
+        x.setInfinity(q);
+        String s = x.getInfinity();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetNaN(DecimalFormatSymbols x, String a, String b) {
+        String p = x.getNaN();
+        x.setNaN(a);
+        String q = x.getNaN();
+        x.setNaN(b);
+        String r = x.getNaN();
+        x.setNaN(q);
+        String s = x.getNaN();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetExponentSeparator(DecimalFormatSymbols x, String a, String b) {
+        String p = x.getExponentSeparator();
+        x.setExponentSeparator(a);
+        String q = x.getExponentSeparator();
+        x.setExponentSeparator(b);
+        String r = x.getExponentSeparator();
+        x.setExponentSeparator(q);
+        String s = x.getExponentSeparator();
+        //@ check q == a & r == b & s == a;
     }
 }

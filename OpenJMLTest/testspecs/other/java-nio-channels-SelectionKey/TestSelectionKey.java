@@ -23,7 +23,16 @@ public class TestSelectionKey {
         wrong_readiness(key());
         removeInterest(key());
         wrong_removeInterest(key());
+        cancelledOps(key());
+        cancelledQueries(key());
         System.out.println("DONE");
+    }
+
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static SelectionKey key() throws java.io.IOException {
+        SocketChannel c = SocketChannel.open();
+        c.configureBlocking(false);
+        return c.register(Selector.open(), SelectionKey.OP_CONNECT);
     }
 
     // Calls the protected constructor
@@ -32,13 +41,6 @@ public class TestSelectionKey {
             super();
             //@ check this != null;
         }
-    }
-
-    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
-    static SelectionKey key() throws java.io.IOException {
-        Pipe.SourceChannel c = Pipe.open().source();
-        c.configureBlocking(false);
-        return c.register(Selector.open(), SelectionKey.OP_READ);
     }
 
     public static void attachment(SelectionKey k, Object o) throws java.io.IOException {
@@ -173,5 +175,29 @@ public class TestSelectionKey {
         if (!k.isValid()) return;
         int m = k.interestOps(), n = k.interestOpsAnd(0);
         //@ check n != m;
+    }
+
+    public static void cancelledOps(SelectionKey k) throws java.io.IOException {
+        k.cancel();
+        boolean t0 = false;
+        try { int i = k.interestOpsOr(1); } catch (CancelledKeyException e) { t0 = true; }
+        boolean t1 = false;
+        try { int j = k.interestOpsAnd(1); } catch (CancelledKeyException e) { t1 = true; }
+        boolean t2 = false;
+        try { int l = k.readyOps(); } catch (CancelledKeyException e) { t2 = true; }
+        //@ check t0 & t1 & t2;
+    }
+
+    public static void cancelledQueries(SelectionKey k) throws java.io.IOException {
+        k.cancel();
+        boolean t0 = false;
+        try { boolean a = k.isReadable(); } catch (CancelledKeyException e) { t0 = true; }
+        boolean t1 = false;
+        try { boolean b = k.isWritable(); } catch (CancelledKeyException e) { t1 = true; }
+        boolean t2 = false;
+        try { boolean c = k.isConnectable(); } catch (CancelledKeyException e) { t2 = true; }
+        boolean t3 = false;
+        try { boolean d = k.isAcceptable(); } catch (CancelledKeyException e) { t3 = true; }
+        //@ check t0 & t1 & t2 & t3;
     }
 }

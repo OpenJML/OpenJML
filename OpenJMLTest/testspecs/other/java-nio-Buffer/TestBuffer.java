@@ -38,6 +38,7 @@ public class TestBuffer {
         wrong_noArray(ByteBuffer.allocate(5).asReadOnlyBuffer());
         noArrayOffset(ByteBuffer.allocate(5).asReadOnlyBuffer());
         wrong_noArrayOffset(ByteBuffer.allocate(5).asReadOnlyBuffer());
+        arrayReadOnly();
         System.out.println("DONE");
     }
 
@@ -292,5 +293,14 @@ public class TestBuffer {
         boolean thrown = false;
         try { b.arrayOffset(); } catch (UnsupportedOperationException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void arrayReadOnly() throws Exception {
+        Buffer b = IntBuffer.allocate(2).asReadOnlyBuffer();
+        boolean t0 = false;
+        try { Object a = b.array(); } catch (UnsupportedOperationException e) { t0 = true; }
+        boolean t1 = false;
+        try { int o = b.arrayOffset(); } catch (UnsupportedOperationException e) { t1 = true; }
+        //@ check t0 & t1;
     }
 }

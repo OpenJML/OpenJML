@@ -1,46 +1,26 @@
 Proving methods in java.net.MulticastSocket
-Skipping proof of java.net.MulticastSocket.delegate() (Skipping java.net.MulticastSocket.delegate because it does not match .*MulticastSocket\.(getInterface|getLoopbackMode|getTTL|joinGroup|leaveGroup|setInterface|setLoopbackMode|setTTL)\(.*;.*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.delegate() (Skipping java.net.MulticastSocket.delegate because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
 Starting proof of java.net.MulticastSocket.MulticastSocket(java.net.MulticastSocket) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of java.net.MulticastSocket.MulticastSocket(java.net.MulticastSocket) with prover !!!! - no warnings
-Skipping proof of java.net.MulticastSocket.MulticastSocket() (Skipping java.net.MulticastSocket.MulticastSocket because it does not match .*MulticastSocket\.(getInterface|getLoopbackMode|getTTL|joinGroup|leaveGroup|setInterface|setLoopbackMode|setTTL)\(.*;.*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.MulticastSocket() (Skipping java.net.MulticastSocket.MulticastSocket because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
 Starting proof of java.net.MulticastSocket.MulticastSocket(int) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of java.net.MulticastSocket.MulticastSocket(int) with prover !!!! - no warnings
-Skipping proof of java.net.MulticastSocket.MulticastSocket(java.net.@Nullable SocketAddress) (Skipping java.net.MulticastSocket.MulticastSocket because it does not match .*MulticastSocket\.(getInterface|getLoopbackMode|getTTL|joinGroup|leaveGroup|setInterface|setLoopbackMode|setTTL)\(.*;.*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
-Starting proof of java.net.MulticastSocket.setTTL(byte) with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of java.net.MulticastSocket.setTTL(byte) with prover !!!! - no warnings
-Skipping proof of java.net.MulticastSocket.setTimeToLive(int) (Skipping java.net.MulticastSocket.setTimeToLive because it does not match .*MulticastSocket\.(getInterface|getLoopbackMode|getTTL|joinGroup|leaveGroup|setInterface|setLoopbackMode|setTTL)\(.*;.*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
-Starting proof of java.net.MulticastSocket.getTTL() with prover !!!!
-Feasibility check - at return statement : OK
-Completed proof of java.net.MulticastSocket.getTTL() with prover !!!! - no warnings
-Skipping proof of java.net.MulticastSocket.getTimeToLive() (Skipping java.net.MulticastSocket.getTimeToLive because it does not match .*MulticastSocket\.(getInterface|getLoopbackMode|getTTL|joinGroup|leaveGroup|setInterface|setLoopbackMode|setTTL)\(.*;.*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
-Starting proof of java.net.MulticastSocket.joinGroup(java.net.InetAddress) with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of java.net.MulticastSocket.joinGroup(java.net.InetAddress) with prover !!!! - no warnings
-Starting proof of java.net.MulticastSocket.leaveGroup(java.net.InetAddress) with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of java.net.MulticastSocket.leaveGroup(java.net.InetAddress) with prover !!!! - no warnings
-Starting proof of java.net.MulticastSocket.joinGroup(java.net.SocketAddress,java.net.@Nullable NetworkInterface) with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of java.net.MulticastSocket.joinGroup(java.net.SocketAddress,java.net.@Nullable NetworkInterface) with prover !!!! - no warnings
-Starting proof of java.net.MulticastSocket.leaveGroup(java.net.SocketAddress,java.net.@Nullable NetworkInterface) with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of java.net.MulticastSocket.leaveGroup(java.net.SocketAddress,java.net.@Nullable NetworkInterface) with prover !!!! - no warnings
-Starting proof of java.net.MulticastSocket.setInterface(java.net.InetAddress) with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of java.net.MulticastSocket.setInterface(java.net.InetAddress) with prover !!!! - no warnings
-Starting proof of java.net.MulticastSocket.getInterface() with prover !!!!
-Feasibility check - at return statement : OK
-Completed proof of java.net.MulticastSocket.getInterface() with prover !!!! - no warnings
-Skipping proof of java.net.MulticastSocket.setNetworkInterface(java.net.NetworkInterface) (Skipping java.net.MulticastSocket.setNetworkInterface because it does not match .*MulticastSocket\.(getInterface|getLoopbackMode|getTTL|joinGroup|leaveGroup|setInterface|setLoopbackMode|setTTL)\(.*;.*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
-Skipping proof of java.net.MulticastSocket.getNetworkInterface() (Skipping java.net.MulticastSocket.getNetworkInterface because it does not match .*MulticastSocket\.(getInterface|getLoopbackMode|getTTL|joinGroup|leaveGroup|setInterface|setLoopbackMode|setTTL)\(.*;.*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
-Starting proof of java.net.MulticastSocket.setLoopbackMode(boolean) with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of java.net.MulticastSocket.setLoopbackMode(boolean) with prover !!!! - no warnings
-Starting proof of java.net.MulticastSocket.getLoopbackMode() with prover !!!!
-Feasibility check - at return statement : OK
-Completed proof of java.net.MulticastSocket.getLoopbackMode() with prover !!!! - no warnings
-Skipping proof of java.net.MulticastSocket.send(java.net.DatagramPacket,byte) (Skipping java.net.MulticastSocket.send because it does not match .*MulticastSocket\.(getInterface|getLoopbackMode|getTTL|joinGroup|leaveGroup|setInterface|setLoopbackMode|setTTL)\(.*;.*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.MulticastSocket(java.net.@Nullable SocketAddress) (Skipping java.net.MulticastSocket.MulticastSocket because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.setTTL(byte) (Skipping java.net.MulticastSocket.setTTL because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.setTimeToLive(int) (Skipping java.net.MulticastSocket.setTimeToLive because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.getTTL() (Skipping java.net.MulticastSocket.getTTL because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.getTimeToLive() (Skipping java.net.MulticastSocket.getTimeToLive because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.joinGroup(java.net.InetAddress) (Skipping java.net.MulticastSocket.joinGroup because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.leaveGroup(java.net.InetAddress) (Skipping java.net.MulticastSocket.leaveGroup because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.joinGroup(java.net.SocketAddress,java.net.@Nullable NetworkInterface) (Skipping java.net.MulticastSocket.joinGroup because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.leaveGroup(java.net.SocketAddress,java.net.@Nullable NetworkInterface) (Skipping java.net.MulticastSocket.leaveGroup because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.setInterface(java.net.InetAddress) (Skipping java.net.MulticastSocket.setInterface because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.getInterface() (Skipping java.net.MulticastSocket.getInterface because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.setNetworkInterface(java.net.NetworkInterface) (Skipping java.net.MulticastSocket.setNetworkInterface because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.getNetworkInterface() (Skipping java.net.MulticastSocket.getNetworkInterface because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.setLoopbackMode(boolean) (Skipping java.net.MulticastSocket.setLoopbackMode because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.getLoopbackMode() (Skipping java.net.MulticastSocket.getLoopbackMode because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
+Skipping proof of java.net.MulticastSocket.send(java.net.DatagramPacket,byte) (Skipping java.net.MulticastSocket.send because it does not match .*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\))
 Completed proving methods in java.net.MulticastSocket

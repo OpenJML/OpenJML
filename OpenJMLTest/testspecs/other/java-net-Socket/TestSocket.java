@@ -23,7 +23,6 @@ public class TestSocket {
         notConnected();
         wrong_notConnected_1();
         wrong_notConnected_2();
-        badTimeout(new Socket());
         wrong_badTimeout(new Socket());
         badTraffic(new Socket());
         wrong_badTraffic(new Socket());
@@ -60,7 +59,40 @@ public class TestSocket {
         optionValues(connected());
         wrong_optionValues_1(connected());
         wrong_optionValues_2(connected());
+        oldBadPort(65536);
+        toggleTcpNoDelay(new Socket(), true);
+        toggleOOBInline(new Socket(), true);
+        toggleKeepAlive(new Socket(), true);
+        toggleReuseAddress(new Socket(), true);
+        timeout(new Socket(), 7);
+        badTimeout(new Socket());
+        wrong_timeout(new Socket());
+        badSendBufferSize(new Socket(), 0);
+        wrong_sendBufferSize(new Socket(), 5000);
+        badReceiveBufferSize(new Socket(), 0);
+        wrong_receiveBufferSize(new Socket(), 5000);
+        badTrafficClass(new Socket(), 256);
+        wrong_trafficClass(new Socket(), 0);
+        linger(new Socket(), 70000);
+        badLinger(new Socket(), -1);
+        wrong_linger(new Socket(), 70000);
+        optionsOfClosed(new Socket(), new Socket());
+        option(new Socket(), true);
+        bindOther();
         System.out.println("DONE");
+    }
+
+    static class OtherAddress extends SocketAddress {
+        //@ public normal_behavior
+        //@ pure
+        public OtherAddress() { super(); }
+    }
+
+    // Not called: these need arguments that RAC cannot be given here
+    @org.jmlspecs.annotation.SkipEsc
+    public static void escOnly() throws java.io.IOException {
+        factory();
+        oldConstructors(null, 0);
     }
 
     // Calls the protected constructor
@@ -113,12 +145,6 @@ public class TestSocket {
         //@ check thrown;
         thrown = false;
         try { s.getOutputStream(); } catch (IOException e) { thrown = true; }
-        //@ check thrown;
-    }
-
-    public static void badTimeout(Socket s) throws java.io.IOException {
-        boolean thrown = false;
-        try { s.setSoTimeout(-1); } catch (IllegalArgumentException e) { thrown = true; } catch (SocketException e) { thrown = true; }
         //@ check thrown;
     }
 
@@ -518,5 +544,176 @@ public class TestSocket {
         java.util.Set<SocketOption<?>> o = s.supportedOptions();
         /*@ nullable */ Boolean b = s.getOption(StandardSocketOptions.SO_KEEPALIVE);
         //@ check s.isClosed();
+    }
+
+    public static void factory() throws java.io.IOException {
+        Socket.setSocketImplFactory(null);
+    }
+
+    public static void oldConstructors(InetAddress a, int port) throws java.io.IOException {
+        if (port < 0 || port > 65535) return;
+        Socket s = new Socket(a, port, true), t = new Socket("localhost", port, true);
+        boolean b = s.isConnected(), c = t.isBound();
+        //@ check b & c;
+    }
+
+    public static void oldBadPort(int port) throws java.io.IOException {
+        if (0 <= port && port <= 65535) return;
+        boolean t = false, u = false;
+        InetAddress a = InetAddress.getLoopbackAddress();
+        try { new Socket("localhost", port, true); } catch (IllegalArgumentException e) { t = true; }
+        try { new Socket(a, port, true); } catch (IllegalArgumentException e) { u = true; }
+        //@ check t & u;
+    }
+
+    public static void toggleTcpNoDelay(Socket s, boolean b) throws java.io.IOException {
+        boolean x = s.getTcpNoDelay();
+        s.setTcpNoDelay(!x);
+        boolean y = s.getTcpNoDelay();
+        s.setTcpNoDelay(b);
+        boolean z = s.getTcpNoDelay(), w = s.getTcpNoDelay();
+        //@ check y == !x;
+        //@ check z == b & w == z;
+    }
+
+    public static void toggleOOBInline(Socket s, boolean b) throws java.io.IOException {
+        boolean x = s.getOOBInline();
+        s.setOOBInline(!x);
+        boolean y = s.getOOBInline();
+        s.setOOBInline(b);
+        boolean z = s.getOOBInline(), w = s.getOOBInline();
+        //@ check y == !x;
+        //@ check z == b & w == z;
+    }
+
+    public static void toggleKeepAlive(Socket s, boolean b) throws java.io.IOException {
+        boolean x = s.getKeepAlive();
+        s.setKeepAlive(!x);
+        boolean y = s.getKeepAlive();
+        s.setKeepAlive(b);
+        boolean z = s.getKeepAlive(), w = s.getKeepAlive();
+        //@ check y == !x;
+        //@ check z == b & w == z;
+    }
+
+    public static void toggleReuseAddress(Socket s, boolean b) throws java.io.IOException {
+        boolean x = s.getReuseAddress();
+        s.setReuseAddress(!x);
+        boolean y = s.getReuseAddress();
+        s.setReuseAddress(b);
+        boolean z = s.getReuseAddress(), w = s.getReuseAddress();
+        //@ check y == !x;
+        //@ check z == b & w == z;
+    }
+
+    public static void timeout(Socket s, int n) throws java.io.IOException {
+        int x = s.getSoTimeout();
+        boolean t = false;
+        try { s.setSoTimeout(n); } catch (IllegalArgumentException e) { t = true; }
+        int y = s.getSoTimeout();
+        //@ check t == (n < 0);
+        //@ check n >= 0 ==> y == n;
+        //@ check n != x & n >= 0 ==> y != x;
+    }
+
+    public static void badTimeout(Socket s) throws java.io.IOException {
+        s.setSoTimeout(5);
+        boolean t = false;
+        try { s.setSoTimeout(-1); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void wrong_timeout(Socket s) throws java.io.IOException {
+        s.setSoTimeout(5);
+        s.setSoTimeout(6);
+        int n = s.getSoTimeout();
+        //@ check n == 5;
+    }
+
+    public static void badSendBufferSize(Socket s, int n) throws java.io.IOException {
+        if (n > 0) return;
+        boolean t = false;
+        try { s.setSendBufferSize(n); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void wrong_sendBufferSize(Socket s, int n) throws java.io.IOException {
+        if (!(n > 0)) return;
+        s.setSendBufferSize(n);
+        int k = s.getSendBufferSize(); // only a hint
+        //@ check k == n + 1;
+    }
+
+    public static void badReceiveBufferSize(Socket s, int n) throws java.io.IOException {
+        if (n > 0) return;
+        boolean t = false;
+        try { s.setReceiveBufferSize(n); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void wrong_receiveBufferSize(Socket s, int n) throws java.io.IOException {
+        if (!(n > 0)) return;
+        s.setReceiveBufferSize(n);
+        int k = s.getReceiveBufferSize(); // only a hint
+        //@ check k == n + 1;
+    }
+
+    public static void badTrafficClass(Socket s, int n) throws java.io.IOException {
+        if (0 <= n && n <= 255) return;
+        boolean t = false;
+        try { s.setTrafficClass(n); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void wrong_trafficClass(Socket s, int n) throws java.io.IOException {
+        if (!(0 <= n && n <= 255)) return;
+        s.setTrafficClass(n);
+        int k = s.getTrafficClass(); // only a hint
+        //@ check k == n + 1;
+    }
+
+    public static void linger(Socket s, int n) throws java.io.IOException {
+        if (n < 0) return;
+        s.setSoLinger(true, n);
+        int x = s.getSoLinger();
+        s.setSoLinger(false, -5);
+        int y = s.getSoLinger();
+        //@ check x == (n > 65535 ? 65535 : n) & y == -1;
+    }
+
+    public static void badLinger(Socket s, int n) throws java.io.IOException {
+        if (n >= 0) return;
+        boolean t = false;
+        try { s.setSoLinger(true, n); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void wrong_linger(Socket s, int n) throws java.io.IOException {
+        if (n < 0) return;
+        s.setSoLinger(true, n);
+        int x = s.getSoLinger();
+        //@ check x == n;
+    }
+
+    public static void optionsOfClosed(Socket s, Socket r) throws java.io.IOException {
+        s.close();
+        boolean a = false, b = false;
+        try { s.setTcpNoDelay(true); } catch (SocketException e) { a = true; }
+        r.close();
+        try { r.getKeepAlive(); } catch (SocketException e) { b = true; }
+        //@ check a & b;
+    }
+
+    public static void option(Socket s, boolean b) throws java.io.IOException {
+        Socket t = s.setOption(StandardSocketOptions.SO_KEEPALIVE, b);
+        /*@ nullable */ Boolean c = s.getOption(StandardSocketOptions.SO_KEEPALIVE);
+        //@ check t == s;
+    }
+
+    public static void bindOther() throws java.io.IOException {
+        Socket s = new Socket();
+        boolean t = false;
+        try { s.bind(new OtherAddress()); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
     }
 }

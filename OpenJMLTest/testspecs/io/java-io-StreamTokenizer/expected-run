@@ -1,30 +1,33 @@
 OUT:
-testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:69: verify: JML assertion is false
+testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:71: verify: JML assertion is false
         //@ check t.lineno() != 1;
             ^
-testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:74: verify: JML assertion is false
+testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:76: verify: JML assertion is false
         //@ check t.sval != null;
             ^
-testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:79: verify: JML assertion is false
+testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:81: verify: JML assertion is false
         //@ check t.ttype != -4;
             ^
-testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:84: verify: JML assertion is false
+testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:86: verify: JML assertion is false
         //@ check k != t.ttype;
             ^
-testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:90: verify: JML assertion is false
+testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:92: verify: JML assertion is false
             //@ check t.sval == null;
                 ^
-testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:99: verify: JML assertion is false
+testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:101: verify: JML assertion is false
         //@ check m != k;
             ^
-testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:108: verify: JML assertion is false
+testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:110: verify: JML assertion is false
         //@ check t.sval != s;
             ^
-testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:125: verify: JML assertion is false
+testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:127: verify: JML assertion is false
         //@ check t.lineno() != n;
             ^
-testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:143: verify: JML assertion is false
+testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:145: verify: JML assertion is false
         //@ check s == null;
+            ^
+testspecs/io/java-io-StreamTokenizer/TestStreamTokenizer.java:157: verify: JML assertion is false
+        //@ check n == -1;
             ^
 DONE
 

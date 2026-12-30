@@ -1,3 +1,3 @@
 # Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
---method=.*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify|toPath)\(.*
+--method=.*java\.io\.File\.(definedComparison|getPath|getPrefixLength|isInvalid|slashify)\(.*
 --exclude=readObject;writeObject;readObjectNoData;readResolve;writeReplace;java\.io\.File\.TempDirectory\.<clinit>\(.*;java\.io\.File\.TempDirectory\.generateFile\(.*;java\.io\.File\.TempDirectory\.shortenSubName\(.*

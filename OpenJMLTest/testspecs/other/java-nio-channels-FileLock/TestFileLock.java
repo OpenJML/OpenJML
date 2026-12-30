@@ -17,7 +17,28 @@ public class TestFileLock {
         subclassAsynchronous(asynchronousFile());
         wrong_subclassAsynchronous_1(asynchronousFile());
         wrong_subclassAsynchronous_2(asynchronousFile());
+        badRange(channel(), -1, 1);
         System.out.println("DONE");
+    }
+
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static FileChannel channel() throws java.io.IOException {
+        java.io.File f = java.io.File.createTempFile("TestFileLock", null);
+        f.deleteOnExit();
+        return FileChannel.open(f.toPath());
+    }
+    static class BadLock extends FileLock {
+        //@ public normal_behavior
+        //@   recommends p >= 0 & n >= 0 else IllegalArgumentException;
+        //@   recommends n <= Long.MAX_VALUE - p else IllegalArgumentException;
+        //@ pure
+        public BadLock(FileChannel c, long p, long n) { super(c, p, n, false); }
+        // inherits specs
+        @org.jmlspecs.annotation.SkipEsc
+        public boolean isValid() { return false; }
+        // inherits specs
+        @org.jmlspecs.annotation.SkipEsc
+        public void release() { }
     }
 
     static class MyLock extends FileLock {
@@ -153,5 +174,12 @@ public class TestFileLock {
         Channel d = k.acquiredBy();
         long n = k.size();
         //@ check n != 4;
+    }
+
+    public static void badRange(FileChannel c, long p, long n) throws java.io.IOException {
+        if (p >= 0 && n >= 0) return;
+        boolean t = false;
+        try { FileLock l = new BadLock(c, p, n); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
     }
 }

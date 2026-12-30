@@ -1,62 +1,62 @@
 OUT:
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:165: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:170: verify: JML assertion is false
         //@ check !(b.position() == 0 & b.limit() == 4 & b.capacity() == 4);
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:170: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:175: verify: JML assertion is false
         //@ check !(b.hasArray() & !b.isReadOnly() & !b.isDirect());
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:176: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:181: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:182: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:187: verify: JML assertion is false
         //@ check !(b.position() == 2 & b.limit() == 5 & b.capacity() == 6);
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:189: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:194: verify: JML assertion is false
         //@ check h != a;
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:197: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:202: verify: JML assertion is false
         //@ check !(s.position() == 0 & s.capacity() == 4);
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:205: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:210: verify: JML assertion is false
         //@ check !(d.position() == 2 & d.capacity() == 6);
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:213: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:218: verify: JML assertion is false
         //@ check !(t.position() == 0 & t.capacity() == 3);
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:222: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:227: verify: JML assertion is false
         //@ check !(x == 3.5 & y == 3.5);
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:227: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:232: verify: JML assertion is false
         //@ check !(b.isReadOnly() & !b.hasArray());
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:234: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:239: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:240: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:245: verify: JML assertion is false
         //@ check b.position() != 1;
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:247: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:252: verify: JML assertion is false
         //@ check !(x == 5.5 & y == 6.5);
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:255: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:260: verify: JML assertion is false
         //@ check !(b.position() == 0 & b.limit() == 1);
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:264: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:269: verify: JML assertion is false
         //@ check z != 5.5;
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:272: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:277: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:282: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:287: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:294: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:299: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:300: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:305: verify: JML assertion is false
         //@ check !(e & !f);
             ^
-testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:307: verify: JML assertion is false
+testspecs/other/java-nio-DoubleBuffer/TestDoubleBuffer.java:312: verify: JML assertion is false
         //@ check !(-1 <= m <= 3);
             ^
 DONE

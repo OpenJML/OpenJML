@@ -14,7 +14,17 @@ public class TestObjectInput {
         wrong_read_7(input());
         readObject(object());
         wrong_readObject(object());
+        badRange(input(), new byte[2], 1, 2);
         System.out.println("DONE");
+    }
+
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static ObjectInput input() throws IOException {
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
+        ObjectOutputStream o = new ObjectOutputStream(b);
+        o.writeInt(5);
+        o.close();
+        return new ObjectInputStream(new ByteArrayInputStream(b.toByteArray()));
     }
 
     @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
@@ -23,15 +33,6 @@ public class TestObjectInput {
         ObjectOutputStream o = new ObjectOutputStream(b);
         o.writeObject("abc");
         o.writeByte(1);
-        o.flush();
-        return new ObjectInputStream(new ByteArrayInputStream(b.toByteArray()));
-    }
-
-    //@ skipesc
-    static ObjectInput input() throws IOException {
-        ByteArrayOutputStream b = new ByteArrayOutputStream();
-        ObjectOutputStream o = new ObjectOutputStream(b);
-        o.writeLong(1); o.writeLong(2);
         o.flush();
         return new ObjectInputStream(new ByteArrayInputStream(b.toByteArray()));
     }
@@ -114,5 +115,12 @@ public class TestObjectInput {
         /*@ nullable */ Object o = i.readObject();
         int n = i.read();
         //@ check !(n >= -1);
+    }
+
+    public static void badRange(ObjectInput i, byte[] b, int o, int n) throws Exception {
+        if (o >= 0 && n >= 0 && n <= b.length - o) return;
+        boolean t = false;
+        try { int r = i.read(b, o, n); } catch (IndexOutOfBoundsException e) { t = true; }
+        //@ check t;
     }
 }

@@ -12,7 +12,6 @@ public class TestFileChannel {
         absolute(channel());
         wrong_absolute_1(channel());
         wrong_absolute_2(channel());
-        badPosition(channel());
         wrong_badPosition(channel());
         map(channel());
         wrong_map_1(channel());
@@ -28,7 +27,6 @@ public class TestFileChannel {
         transferPart(channel(), new ByteBuffer[]{ ByteBuffer.allocate(2), ByteBuffer.allocate(2) });
         wrong_transferPart_1(channel(), new ByteBuffer[]{ ByteBuffer.allocate(2), ByteBuffer.allocate(2) });
         wrong_transferPart_2(channel(), new ByteBuffer[]{ ByteBuffer.allocate(2), ByteBuffer.allocate(2) });
-        badTransfer(channel(), new ByteBuffer[]{ ByteBuffer.allocate(2) });
         wrong_badTransfer(channel(), new ByteBuffer[]{ ByteBuffer.allocate(2) });
         copy(channel(), channel());
         wrong_copy_1(channel(), channel());
@@ -45,7 +43,19 @@ public class TestFileChannel {
         wrong_openWith(java.util.Set.of(StandardOpenOption.READ, StandardOpenOption.DELETE_ON_CLOSE));
         mode(FileChannel.MapMode.PRIVATE);
         wrong_mode(FileChannel.MapMode.PRIVATE);
+        badWriteRange(channel(), new java.nio.ByteBuffer[]{ java.nio.ByteBuffer.allocate(1) }, 1, 1);
+        badTransfer(channel(), channel(), -1, 1);
+        badPosition(channel(), java.nio.ByteBuffer.allocate(1), -1);
+        badMap(channel(), -1, 1);
+        badLock(channel(), -1, 1);
         System.out.println("DONE");
+    }
+
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static FileChannel channel() throws java.io.IOException {
+        java.io.File f = java.io.File.createTempFile("TestFileChannel", null);
+        f.deleteOnExit();
+        return FileChannel.open(f.toPath(), java.nio.file.StandardOpenOption.READ, java.nio.file.StandardOpenOption.WRITE);
     }
 
     // Calls the protected constructor
@@ -54,11 +64,6 @@ public class TestFileChannel {
             super();
             //@ check this != null;
         }
-    }
-
-    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
-    static FileChannel channel() throws java.io.IOException {
-        return FileChannel.open(java.nio.file.Files.createTempFile("jml", "tmp"), StandardOpenOption.READ, StandardOpenOption.WRITE, StandardOpenOption.DELETE_ON_CLOSE);
     }
 
     public static void seek(FileChannel c) throws java.io.IOException {
@@ -75,12 +80,6 @@ public class TestFileChannel {
         int n = c.read(b, 100);
         //@ check n == -1 ==> b.position() == 0;
         //@ check n >= 0 ==> b.position() == n;
-    }
-
-    public static void badPosition(FileChannel c) throws java.io.IOException {
-        boolean thrown = false;
-        try { c.read(ByteBuffer.allocate(4), -1); } catch (IllegalArgumentException e) { thrown = true; }
-        //@ check thrown;
     }
 
     public static void map(FileChannel c) throws java.io.IOException {
@@ -181,12 +180,6 @@ public class TestFileChannel {
         //@ check n >= 0;
         n = c.read(b, 0, b.length);
         //@ check n >= -1;
-    }
-
-    public static void badTransfer(FileChannel c, ByteBuffer[] b) throws java.io.IOException {
-        boolean thrown = false;
-        try { c.read(b, 1, b.length); } catch (IndexOutOfBoundsException e) { thrown = true; }
-        //@ check thrown;
     }
 
     public static void copy(FileChannel c, FileChannel d) throws java.io.IOException {
@@ -308,5 +301,49 @@ public class TestFileChannel {
     public static void wrong_mode(FileChannel.MapMode m) throws java.io.IOException {
         String s = m.toString();
         //@ check s == null;
+    }
+
+    public static void badWriteRange(FileChannel c, java.nio.ByteBuffer[] b, int o, int n) throws java.io.IOException {
+        if (o >= 0 && n >= 0 && n <= b.length - o) return;
+        //-RAC@ assume c.isOpen();
+        boolean t = false;
+        try { long l = c.write(b, o, n); } catch (IndexOutOfBoundsException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void badTransfer(FileChannel c, FileChannel d, long p, long n) throws java.io.IOException {
+        if (p >= 0 && n >= 0) return;
+        //-RAC@ assume c.isOpen() & d.isOpen() & c != d;
+        boolean t0 = false;
+        try { long l = c.transferTo(p, n, d); } catch (IllegalArgumentException e) { t0 = true; }
+        boolean t1 = false;
+        try { long m = c.transferFrom(d, p, n); } catch (IllegalArgumentException e) { t1 = true; }
+        //@ check t0 & t1;
+    }
+
+    public static void badPosition(FileChannel c, java.nio.ByteBuffer b, long p) throws java.io.IOException {
+        if (p >= 0) return;
+        //-RAC@ assume c.isOpen();
+        boolean t = false;
+        try { int i = c.write(b, p); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void badMap(FileChannel c, long p, long n) throws java.io.IOException {
+        if (p >= 0 && n >= 0) return;
+        //-RAC@ assume c.isOpen();
+        boolean t = false;
+        try { java.nio.MappedByteBuffer b = c.map(FileChannel.MapMode.READ_ONLY, p, n); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void badLock(FileChannel c, long p, long n) throws java.io.IOException {
+        if (p >= 0 && n >= 0) return;
+        //-RAC@ assume c.isOpen();
+        boolean t0 = false;
+        try { FileLock k = c.lock(p, n, false); } catch (IllegalArgumentException e) { t0 = true; }
+        boolean t1 = false;
+        try { FileLock l = c.tryLock(p, n, false); } catch (IllegalArgumentException e) { t1 = true; }
+        //@ check t0 & t1;
     }
 }

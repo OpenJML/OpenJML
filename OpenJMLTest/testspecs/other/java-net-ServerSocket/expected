@@ -1,4 +1,9 @@
 Proving methods in TestServerSocket
+Proving methods in TestServerSocket.OtherAddress
+Starting proof of TestServerSocket.OtherAddress.OtherAddress() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServerSocket.OtherAddress.OtherAddress() with prover !!!! - no warnings
+Completed proving methods in TestServerSocket.OtherAddress
 Proving methods in TestServerSocket.MySocket
 Starting proof of TestServerSocket.MySocket.MySocket(java.net.SocketImpl) with prover !!!!
 Feasibility check - at implicit return : OK
@@ -19,9 +24,6 @@ Completed proof of TestServerSocket.bind(java.net.ServerSocket) with prover !!!!
 Starting proof of TestServerSocket.badPort() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestServerSocket.badPort() with prover !!!! - no warnings
-Starting proof of TestServerSocket.badTimeout(java.net.ServerSocket) with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of TestServerSocket.badTimeout(java.net.ServerSocket) with prover !!!! - no warnings
 Starting proof of TestServerSocket.unbound() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestServerSocket.unbound() with prover !!!! - no warnings
@@ -29,82 +31,82 @@ Starting proof of TestServerSocket.options(java.net.ServerSocket) with prover !!
 Feasibility check - at implicit return : OK
 Completed proof of TestServerSocket.options(java.net.ServerSocket) with prover !!!! - no warnings
 Starting proof of TestServerSocket.wrong_construct_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:115: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
         //@ check s.isBound();
             ^
 Completed proof of TestServerSocket.wrong_construct_1() with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_construct_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
         //@ check s.isClosed();
             ^
 Completed proof of TestServerSocket.wrong_construct_2() with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_construct_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
         //@ check s.getLocalPort() != -1;
             ^
 Completed proof of TestServerSocket.wrong_construct_3() with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_construct_4() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:143: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_4
         //@ check a != null;
             ^
 Completed proof of TestServerSocket.wrong_construct_4() with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_construct_5() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:138: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_5
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:150: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_5
         //@ check r != null;
             ^
 Completed proof of TestServerSocket.wrong_construct_5() with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_construct_6() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_6
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_6
         //@ check !s.isClosed();
             ^
 Completed proof of TestServerSocket.wrong_construct_6() with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_bound_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_bound_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_bound_1
         //@ check !s.isBound();
             ^
 Completed proof of TestServerSocket.wrong_bound_1() with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_bound_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:156: verify: The prover cannot establish an assertion (Assert) in method wrong_bound_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_bound_2
         //@ check !(s.getLocalPort() <= 65535);
             ^
 Completed proof of TestServerSocket.wrong_bound_2() with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_bound_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:162: verify: The prover cannot establish an assertion (Assert) in method wrong_bound_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:174: verify: The prover cannot establish an assertion (Assert) in method wrong_bound_3
         //@ check r == null;
             ^
 Completed proof of TestServerSocket.wrong_bound_3() with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_bind(java.net.ServerSocket) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:167: verify: The prover cannot establish an assertion (Assert) in method wrong_bind
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:179: verify: The prover cannot establish an assertion (Assert) in method wrong_bind
         //@ check !s.isBound();
             ^
 Completed proof of TestServerSocket.wrong_bind(java.net.ServerSocket) with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_badPort() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:174: verify: The prover cannot establish an assertion (Assert) in method wrong_badPort
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:186: verify: The prover cannot establish an assertion (Assert) in method wrong_badPort
         //@ check !thrown;
             ^
 Completed proof of TestServerSocket.wrong_badPort() with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_badTimeout(java.net.ServerSocket) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:180: verify: The prover cannot establish an assertion (Assert) in method wrong_badTimeout
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:192: verify: The prover cannot establish an assertion (Assert) in method wrong_badTimeout
         //@ check !thrown;
             ^
 Completed proof of TestServerSocket.wrong_badTimeout(java.net.ServerSocket) with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_unbound() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:187: verify: The prover cannot establish an assertion (Assert) in method wrong_unbound
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:199: verify: The prover cannot establish an assertion (Assert) in method wrong_unbound
         //@ check !thrown;
             ^
 Completed proof of TestServerSocket.wrong_unbound() with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_options_1(java.net.ServerSocket) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:193: verify: The prover cannot establish an assertion (Assert) in method wrong_options_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:205: verify: The prover cannot establish an assertion (Assert) in method wrong_options_1
         //@ check !(n >= 0);
             ^
 Completed proof of TestServerSocket.wrong_options_1(java.net.ServerSocket) with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_options_2(java.net.ServerSocket) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:203: verify: The prover cannot establish an assertion (Assert) in method wrong_options_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:215: verify: The prover cannot establish an assertion (Assert) in method wrong_options_2
         //@ check s.isClosed();
             ^
 Completed proof of TestServerSocket.wrong_options_2(java.net.ServerSocket) with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_options_3(java.net.ServerSocket) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:214: verify: The prover cannot establish an assertion (Assert) in method wrong_options_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:226: verify: The prover cannot establish an assertion (Assert) in method wrong_options_3
         //@ check x == null;
             ^
 Completed proof of TestServerSocket.wrong_options_3(java.net.ServerSocket) with prover !!!! - with warnings
@@ -118,34 +120,65 @@ Starting proof of TestServerSocket.settings(java.net.ServerSocket) with prover !
 Feasibility check - at implicit return : OK
 Completed proof of TestServerSocket.settings(java.net.ServerSocket) with prover !!!! - no warnings
 Starting proof of TestServerSocket.wrong_local_1(java.net.InetAddress) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:247: verify: The prover cannot establish an assertion (Assert) in method wrong_local_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:259: verify: The prover cannot establish an assertion (Assert) in method wrong_local_1
         //@ check !b;
             ^
 Completed proof of TestServerSocket.wrong_local_1(java.net.InetAddress) with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_local_2(java.net.InetAddress) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:253: verify: The prover cannot establish an assertion (Assert) in method wrong_local_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:265: verify: The prover cannot establish an assertion (Assert) in method wrong_local_2
         //@ check !c;
             ^
 Completed proof of TestServerSocket.wrong_local_2(java.net.InetAddress) with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_bindBacklog(java.net.ServerSocket) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:260: verify: The prover cannot establish an assertion (Assert) in method wrong_bindBacklog
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:272: verify: The prover cannot establish an assertion (Assert) in method wrong_bindBacklog
         //@ check !b;
             ^
 Completed proof of TestServerSocket.wrong_bindBacklog(java.net.ServerSocket) with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_settings_1(java.net.ServerSocket) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:266: verify: The prover cannot establish an assertion (Assert) in method wrong_settings_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:278: verify: The prover cannot establish an assertion (Assert) in method wrong_settings_1
         //@ check t != s;
             ^
 Completed proof of TestServerSocket.wrong_settings_1(java.net.ServerSocket) with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_settings_2(java.net.ServerSocket) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:272: verify: The prover cannot establish an assertion (Assert) in method wrong_settings_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:284: verify: The prover cannot establish an assertion (Assert) in method wrong_settings_2
         //@ check s.isClosed();
             ^
 Completed proof of TestServerSocket.wrong_settings_2(java.net.ServerSocket) with prover !!!! - with warnings
 Starting proof of TestServerSocket.wrong_settings_3(java.net.ServerSocket) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:279: verify: The prover cannot establish an assertion (Assert) in method wrong_settings_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:291: verify: The prover cannot establish an assertion (Assert) in method wrong_settings_3
         //@ check o == null;
             ^
 Completed proof of TestServerSocket.wrong_settings_3(java.net.ServerSocket) with prover !!!! - with warnings
+Starting proof of TestServerSocket.factory() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServerSocket.factory() with prover !!!! - no warnings
+Starting proof of TestServerSocket.toggleReuseAddress(java.net.ServerSocket,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServerSocket.toggleReuseAddress(java.net.ServerSocket,boolean) with prover !!!! - no warnings
+Starting proof of TestServerSocket.timeout(java.net.ServerSocket,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServerSocket.timeout(java.net.ServerSocket,int) with prover !!!! - no warnings
+Starting proof of TestServerSocket.badTimeout(java.net.ServerSocket) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServerSocket.badTimeout(java.net.ServerSocket) with prover !!!! - no warnings
+Starting proof of TestServerSocket.wrong_timeout(java.net.ServerSocket) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:329: verify: The prover cannot establish an assertion (Assert) in method wrong_timeout
+        //@ check n == 5;
+            ^
+Completed proof of TestServerSocket.wrong_timeout(java.net.ServerSocket) with prover !!!! - with warnings
+Starting proof of TestServerSocket.badReceiveBufferSize(java.net.ServerSocket,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestServerSocket.badReceiveBufferSize(java.net.ServerSocket,int) with prover !!!! - no warnings
+Starting proof of TestServerSocket.wrong_receiveBufferSize(java.net.ServerSocket,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java:343: verify: The prover cannot establish an assertion (Assert) in method wrong_receiveBufferSize
+        //@ check k == n + 1;
+            ^
+Completed proof of TestServerSocket.wrong_receiveBufferSize(java.net.ServerSocket,int) with prover !!!! - with warnings
+Starting proof of TestServerSocket.bindOther() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServerSocket.bindOther() with prover !!!! - no warnings
 Completed proving methods in TestServerSocket
-22 verification failures
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ServerSocket/TestServerSocket.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+24 verification failures

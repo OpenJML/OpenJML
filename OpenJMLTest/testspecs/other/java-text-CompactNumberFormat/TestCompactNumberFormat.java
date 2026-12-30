@@ -20,6 +20,11 @@ public class TestCompactNumberFormat {
         wrong_integerOnly_2(new CompactNumberFormat("#,##0.##", DecimalFormatSymbols.getInstance(java.util.Locale.US), new String[]{"", "0", "00", "0K"}));
         parsing(new CompactNumberFormat("#,##0.##", DecimalFormatSymbols.getInstance(java.util.Locale.US), new String[]{"", "0", "00", "0K"}), "x");
         wrong_parsing(new CompactNumberFormat("#,##0.##", DecimalFormatSymbols.getInstance(java.util.Locale.US), new String[]{"", "0", "00", "0K"}), "x");
+        getSetRoundingMode((CompactNumberFormat)NumberFormat.getCompactNumberInstance(), java.math.RoundingMode.UP, java.math.RoundingMode.DOWN);
+        getSetParseBigDecimal((CompactNumberFormat)NumberFormat.getCompactNumberInstance(), true, false);
+        getSetGroupingUsed((CompactNumberFormat)NumberFormat.getCompactNumberInstance(), true, false);
+        getSetParseIntegerOnly((CompactNumberFormat)NumberFormat.getCompactNumberInstance(), true, false);
+        getSetGroupingSize((CompactNumberFormat)NumberFormat.getCompactNumberInstance(), 1, 2);
         System.out.println("DONE");
     }
 
@@ -149,5 +154,61 @@ public class TestCompactNumberFormat {
         if (o != null) return;
         int k = p.getIndex();
         //@ check k != 0;
+    }
+
+    public static void getSetRoundingMode(CompactNumberFormat x, java.math.RoundingMode a, java.math.RoundingMode b) {
+        java.math.RoundingMode p = x.getRoundingMode();
+        x.setRoundingMode(a);
+        java.math.RoundingMode q = x.getRoundingMode();
+        x.setRoundingMode(b);
+        java.math.RoundingMode r = x.getRoundingMode();
+        x.setRoundingMode(q);
+        java.math.RoundingMode s = x.getRoundingMode();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetParseBigDecimal(CompactNumberFormat x, boolean a, boolean b) {
+        boolean p = x.isParseBigDecimal();
+        x.setParseBigDecimal(a);
+        boolean q = x.isParseBigDecimal();
+        x.setParseBigDecimal(b);
+        boolean r = x.isParseBigDecimal();
+        x.setParseBigDecimal(q);
+        boolean s = x.isParseBigDecimal();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetGroupingUsed(CompactNumberFormat x, boolean a, boolean b) {
+        boolean p = x.isGroupingUsed();
+        x.setGroupingUsed(a);
+        boolean q = x.isGroupingUsed();
+        x.setGroupingUsed(b);
+        boolean r = x.isGroupingUsed();
+        x.setGroupingUsed(q);
+        boolean s = x.isGroupingUsed();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetParseIntegerOnly(CompactNumberFormat x, boolean a, boolean b) {
+        boolean p = x.isParseIntegerOnly();
+        x.setParseIntegerOnly(a);
+        boolean q = x.isParseIntegerOnly();
+        x.setParseIntegerOnly(b);
+        boolean r = x.isParseIntegerOnly();
+        x.setParseIntegerOnly(q);
+        boolean s = x.isParseIntegerOnly();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetGroupingSize(CompactNumberFormat x, int a, int b) {
+        if (a < 0 || b < 0 || a > 127 || b > 127) return;
+        int p = x.getGroupingSize();
+        x.setGroupingSize(a);
+        int q = x.getGroupingSize();
+        x.setGroupingSize(b);
+        int r = x.getGroupingSize();
+        x.setGroupingSize(q);
+        int s = x.getGroupingSize();
+        //@ check q == a & r == b & s == a;
     }
 }

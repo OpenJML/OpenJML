@@ -14,37 +14,37 @@ Starting proof of TestSocketChannel.register(java.nio.channels.SocketChannel,jav
 Feasibility check - at implicit return : OK
 Completed proof of TestSocketChannel.register(java.nio.channels.SocketChannel,java.nio.channels.Selector) with prover !!!! - no warnings
 Starting proof of TestSocketChannel.wrong_open_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_open_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_open_1
         //@ check !(!b & o & k);
             ^
 Completed proof of TestSocketChannel.wrong_open_1() with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_open_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_open_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:100: verify: The prover cannot establish an assertion (Assert) in method wrong_open_2
         //@ check !(v == SelectionKey.OP_READ + SelectionKey.OP_WRITE + SelectionKey.OP_CONNECT);
             ^
 Completed proof of TestSocketChannel.wrong_open_2() with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_open_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_open_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_open_3
         //@ check o;
             ^
 Completed proof of TestSocketChannel.wrong_open_3() with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_blocking_1(java.nio.channels.SocketChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:113: verify: The prover cannot establish an assertion (Assert) in method wrong_blocking_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_blocking_1
         //@ check s != c;
             ^
 Completed proof of TestSocketChannel.wrong_blocking_1(java.nio.channels.SocketChannel) with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_blocking_2(java.nio.channels.SocketChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_blocking_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_blocking_2
         //@ check b;
             ^
 Completed proof of TestSocketChannel.wrong_blocking_2(java.nio.channels.SocketChannel) with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_register_1(java.nio.channels.SocketChannel,java.nio.channels.Selector) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_register_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_register_1
         //@ check !(k.channel() == c & k.selector() == s);
             ^
 Completed proof of TestSocketChannel.wrong_register_1(java.nio.channels.SocketChannel,java.nio.channels.Selector) with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_register_2(java.nio.channels.SocketChannel,java.nio.channels.Selector) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_register_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_register_2
         //@ check a != "a";
             ^
 Completed proof of TestSocketChannel.wrong_register_2(java.nio.channels.SocketChannel,java.nio.channels.Selector) with prover !!!! - with warnings
@@ -71,74 +71,78 @@ Starting proof of TestSocketChannel.badTransfer(java.nio.channels.SocketChannel,
 Feasibility check - at implicit return : OK
 Completed proof of TestSocketChannel.badTransfer(java.nio.channels.SocketChannel,java.nio.ByteBuffer[]) with prover !!!! - no warnings
 Starting proof of TestSocketChannel.wrong_options_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:192: verify: The prover cannot establish an assertion (Assert) in method wrong_options_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:193: verify: The prover cannot establish an assertion (Assert) in method wrong_options_1
         //@ check d != c;
             ^
 Completed proof of TestSocketChannel.wrong_options_1() with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_options_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:199: verify: The prover cannot establish an assertion (Assert) in method wrong_options_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:200: verify: The prover cannot establish an assertion (Assert) in method wrong_options_2
         //@ check d != c;
             ^
 Completed proof of TestSocketChannel.wrong_options_2() with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_options_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:208: verify: The prover cannot establish an assertion (Assert) in method wrong_options_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:209: verify: The prover cannot establish an assertion (Assert) in method wrong_options_3
         //@ check s != c.socket();
             ^
 Completed proof of TestSocketChannel.wrong_options_3() with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_connect_1(java.net.SocketAddress) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:214: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:215: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_1
         //@ check p;
             ^
 Completed proof of TestSocketChannel.wrong_connect_1(java.net.SocketAddress) with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_connect_2(java.net.SocketAddress) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:221: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:222: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_2
         //@ check b != c.isConnected();
             ^
 Completed proof of TestSocketChannel.wrong_connect_2(java.net.SocketAddress) with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_connect_3(java.net.SocketAddress) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:230: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:231: verify: The prover cannot establish an assertion (Assert) in method wrong_connect_3
         //@ check !b;
             ^
 Completed proof of TestSocketChannel.wrong_connect_3(java.net.SocketAddress) with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_finish(java.nio.channels.SocketChannel,java.net.SocketAddress) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:236: verify: The prover cannot establish an assertion (Assert) in method wrong_finish
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:237: verify: The prover cannot establish an assertion (Assert) in method wrong_finish
         //@ check b != c.isConnected();
             ^
 Completed proof of TestSocketChannel.wrong_finish(java.nio.channels.SocketChannel,java.net.SocketAddress) with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_shutdown_1(java.nio.channels.SocketChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:241: verify: The prover cannot establish an assertion (Assert) in method wrong_shutdown_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:242: verify: The prover cannot establish an assertion (Assert) in method wrong_shutdown_1
         //@ check d != c;
             ^
 Completed proof of TestSocketChannel.wrong_shutdown_1(java.nio.channels.SocketChannel) with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_shutdown_2(java.nio.channels.SocketChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:247: verify: The prover cannot establish an assertion (Assert) in method wrong_shutdown_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:248: verify: The prover cannot establish an assertion (Assert) in method wrong_shutdown_2
         //@ check d != c;
             ^
 Completed proof of TestSocketChannel.wrong_shutdown_2(java.nio.channels.SocketChannel) with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_transfer_1(java.nio.channels.SocketChannel,java.nio.ByteBuffer[]) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:252: verify: The prover cannot establish an assertion (Assert) in method wrong_transfer_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:253: verify: The prover cannot establish an assertion (Assert) in method wrong_transfer_1
         //@ check !(n >= -1);
             ^
 Completed proof of TestSocketChannel.wrong_transfer_1(java.nio.channels.SocketChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_transfer_2(java.nio.channels.SocketChannel,java.nio.ByteBuffer[]) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:258: verify: The prover cannot establish an assertion (Assert) in method wrong_transfer_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:259: verify: The prover cannot establish an assertion (Assert) in method wrong_transfer_2
         //@ check !(n >= 0);
             ^
 Completed proof of TestSocketChannel.wrong_transfer_2(java.nio.channels.SocketChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_transferPart_1(java.nio.channels.SocketChannel,java.nio.ByteBuffer[]) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:263: verify: The prover cannot establish an assertion (Assert) in method wrong_transferPart_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:264: verify: The prover cannot establish an assertion (Assert) in method wrong_transferPart_1
         //@ check !(n >= -1);
             ^
 Completed proof of TestSocketChannel.wrong_transferPart_1(java.nio.channels.SocketChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_transferPart_2(java.nio.channels.SocketChannel,java.nio.ByteBuffer[]) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:269: verify: The prover cannot establish an assertion (Assert) in method wrong_transferPart_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:270: verify: The prover cannot establish an assertion (Assert) in method wrong_transferPart_2
         //@ check !(n >= 0);
             ^
 Completed proof of TestSocketChannel.wrong_transferPart_2(java.nio.channels.SocketChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
 Starting proof of TestSocketChannel.wrong_badTransfer(java.nio.channels.SocketChannel,java.nio.ByteBuffer[]) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:275: verify: The prover cannot establish an assertion (Assert) in method wrong_badTransfer
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-SocketChannel/TestSocketChannel.java:276: verify: The prover cannot establish an assertion (Assert) in method wrong_badTransfer
         //@ check !thrown;
             ^
 Completed proof of TestSocketChannel.wrong_badTransfer(java.nio.channels.SocketChannel,java.nio.ByteBuffer[]) with prover !!!! - with warnings
+Starting proof of TestSocketChannel.badReadRange(java.nio.ByteBuffer[],int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketChannel.badReadRange(java.nio.ByteBuffer[],int,int) with prover !!!! - no warnings
 Completed proving methods in TestSocketChannel
 21 verification failures

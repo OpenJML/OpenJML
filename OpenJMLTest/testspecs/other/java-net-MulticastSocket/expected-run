@@ -1,18 +1,21 @@
 OUT:
-testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java:36: verify: JML assertion is false
+testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java:48: verify: JML assertion is false
         //@ check !(s.isBound() & !s.isClosed());
             ^
-testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java:41: verify: JML assertion is false
+testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java:53: verify: JML assertion is false
         //@ check t.isBound();
             ^
-testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java:47: verify: JML assertion is false
+testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java:59: verify: JML assertion is false
         //@ check !(0 <= n <= 255);
             ^
-testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java:55: verify: JML assertion is false
+testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java:67: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java:70: verify: JML assertion is false
+testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java:82: verify: JML assertion is false
         //@ check m == null;
+            ^
+testspecs/other/java-net-MulticastSocket/TestMulticastSocket.java:115: verify: JML assertion is false
+        //@ check b == 6;
             ^
 DONE
 

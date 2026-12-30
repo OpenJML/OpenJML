@@ -1,4 +1,5 @@
 import java.text.*;
+import java.util.Locale;
 
 public class TestDateFormatSymbols {
 
@@ -18,6 +19,17 @@ public class TestDateFormatSymbols {
         wrong_instances_1();
         wrong_instances_2();
         wrong_instances_3();
+        wrong_setIsCopy(new DateFormatSymbols(Locale.US), new String[]{ "a", "b" });
+        independent(new DateFormatSymbols(Locale.US));
+        zones(new DateFormatSymbols(java.util.Locale.ROOT));
+        badZones(new DateFormatSymbols(java.util.Locale.ROOT));
+        getSetEras(new DateFormatSymbols(java.util.Locale.ROOT), new String[]{ "a", "b" }, new String[]{ "c" });
+        getSetMonths(new DateFormatSymbols(java.util.Locale.ROOT), new String[]{ "a", "b" }, new String[]{ "c" });
+        getSetShortMonths(new DateFormatSymbols(java.util.Locale.ROOT), new String[]{ "a", "b" }, new String[]{ "c" });
+        getSetWeekdays(new DateFormatSymbols(java.util.Locale.ROOT), new String[]{ "a", "b" }, new String[]{ "c" });
+        getSetShortWeekdays(new DateFormatSymbols(java.util.Locale.ROOT), new String[]{ "a", "b" }, new String[]{ "c" });
+        getSetAmPmStrings(new DateFormatSymbols(java.util.Locale.ROOT), new String[]{ "a", "b" }, new String[]{ "c" });
+        getSetPatternChars(new DateFormatSymbols(java.util.Locale.ROOT), "a", "b");
         System.out.println("DONE");
     }
 
@@ -123,5 +135,102 @@ public class TestDateFormatSymbols {
         if (l.length == 0) return;
         java.util.Locale x = l[0];
         //@ check x == null;
+    }
+
+    public static void wrong_setIsCopy(DateFormatSymbols d, String[] a) {
+        if (a.length < 2) return;
+        d.setMonths(a);
+        a[0] = "other";
+        String[] c = d.getMonths();
+        //@ check c[0] == a[0];
+    }
+
+    public static void independent(DateFormatSymbols d) {
+        String[] a = d.getMonths();
+        d.setEras(new String[]{ "x", "y" });
+        String[] b = d.getMonths();
+        //@ check a.length == b.length;
+    }
+
+    public static void zones(DateFormatSymbols d) {
+        String[][] z = new String[][]{ { "a", "b", "c", "d", "e" } };
+        d.setZoneStrings(z);
+        String[][] y = d.getZoneStrings();
+        //@ check y != z;
+    }
+
+    public static void badZones(DateFormatSymbols d) {
+        String[][] z = new String[][]{ { "a", "b" } };
+        boolean t = false;
+        try { d.setZoneStrings(z); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void getSetEras(DateFormatSymbols d, String[] a, String[] b) {
+        if (a.length != 2 || b.length != 1) return;
+        d.setEras(a);
+        String[] p = d.getEras();
+        d.setEras(b);
+        String[] q = d.getEras();
+        //@ check p.length == 2 & q.length == 1;
+        //@ check p != a && p[1] == a[1] & q[0] == b[0];
+    }
+
+    public static void getSetMonths(DateFormatSymbols d, String[] a, String[] b) {
+        if (a.length != 2 || b.length != 1) return;
+        d.setMonths(a);
+        String[] p = d.getMonths();
+        d.setMonths(b);
+        String[] q = d.getMonths();
+        //@ check p.length == 2 & q.length == 1;
+        //@ check p != a && p[1] == a[1] & q[0] == b[0];
+    }
+
+    public static void getSetShortMonths(DateFormatSymbols d, String[] a, String[] b) {
+        if (a.length != 2 || b.length != 1) return;
+        d.setShortMonths(a);
+        String[] p = d.getShortMonths();
+        d.setShortMonths(b);
+        String[] q = d.getShortMonths();
+        //@ check p.length == 2 & q.length == 1;
+        //@ check p != a && p[1] == a[1] & q[0] == b[0];
+    }
+
+    public static void getSetWeekdays(DateFormatSymbols d, String[] a, String[] b) {
+        if (a.length != 2 || b.length != 1) return;
+        d.setWeekdays(a);
+        String[] p = d.getWeekdays();
+        d.setWeekdays(b);
+        String[] q = d.getWeekdays();
+        //@ check p.length == 2 & q.length == 1;
+        //@ check p != a && p[1] == a[1] & q[0] == b[0];
+    }
+
+    public static void getSetShortWeekdays(DateFormatSymbols d, String[] a, String[] b) {
+        if (a.length != 2 || b.length != 1) return;
+        d.setShortWeekdays(a);
+        String[] p = d.getShortWeekdays();
+        d.setShortWeekdays(b);
+        String[] q = d.getShortWeekdays();
+        //@ check p.length == 2 & q.length == 1;
+        //@ check p != a && p[1] == a[1] & q[0] == b[0];
+    }
+
+    public static void getSetAmPmStrings(DateFormatSymbols d, String[] a, String[] b) {
+        if (a.length != 2 || b.length != 1) return;
+        d.setAmPmStrings(a);
+        String[] p = d.getAmPmStrings();
+        d.setAmPmStrings(b);
+        String[] q = d.getAmPmStrings();
+        //@ check p.length == 2 & q.length == 1;
+        //@ check p != a && p[1] == a[1] & q[0] == b[0];
+    }
+
+    public static void getSetPatternChars(DateFormatSymbols d, String a, String b) {
+        d.setLocalPatternChars(a);
+        String p = d.getLocalPatternChars();
+        d.setLocalPatternChars(b);
+        String q = d.getLocalPatternChars();
+        //@ check p == a & q == b;
     }
 }

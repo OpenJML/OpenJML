@@ -80,12 +80,12 @@ Starting proof of TestObjectInputStream.filter(java.io.ObjectInputStream) with p
 Feasibility check - at implicit return : OK
 Completed proof of TestObjectInputStream.filter(java.io.ObjectInputStream) with prover !!!! - no warnings
 Starting proof of TestObjectInputStream.wrong_read(java.io.ObjectInputStream) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:136: verify: The prover cannot establish an assertion (Assert) in method wrong_read
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_read
         //@ check !(0 <= b <= 255);
             ^
 Completed proof of TestObjectInputStream.wrong_read(java.io.ObjectInputStream) with prover !!!! - with warnings
 Starting proof of TestObjectInputStream.wrong_filter(java.io.ObjectInputStream) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:143: verify: The prover cannot establish an assertion (Assert) in method wrong_filter
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:144: verify: The prover cannot establish an assertion (Assert) in method wrong_filter
         //@ check f != null;
             ^
 Completed proof of TestObjectInputStream.wrong_filter(java.io.ObjectInputStream) with prover !!!! - with warnings
@@ -111,39 +111,44 @@ Starting proof of TestObjectInputStream.ownFields(int) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestObjectInputStream.ownFields(int) with prover !!!! - no warnings
 Starting proof of TestObjectInputStream.wrong_fieldByField(java.io.ObjectInputStream) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:189: verify: The prover cannot establish an assertion (Assert) in method wrong_fieldByField
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:190: verify: The prover cannot establish an assertion (Assert) in method wrong_fieldByField
         //@ check s == null;
             ^
 Completed proof of TestObjectInputStream.wrong_fieldByField(java.io.ObjectInputStream) with prover !!!! - with warnings
 Starting proof of TestObjectInputStream.wrong_defaultFields(java.io.ObjectInputStream) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_defaultFields
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:195: verify: The prover cannot establish an assertion (Assert) in method wrong_defaultFields
         //@ check s == null;
             ^
 Completed proof of TestObjectInputStream.wrong_defaultFields(java.io.ObjectInputStream) with prover !!!! - with warnings
 Starting proof of TestObjectInputStream.wrong_unshared(java.io.ObjectInputStream) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:199: verify: The prover cannot establish an assertion (Assert) in method wrong_unshared
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:200: verify: The prover cannot establish an assertion (Assert) in method wrong_unshared
         //@ check s == null;
             ^
 Completed proof of TestObjectInputStream.wrong_unshared(java.io.ObjectInputStream) with prover !!!! - with warnings
 Starting proof of TestObjectInputStream.wrong_override() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:204: verify: The prover cannot establish an assertion (Assert) in method wrong_override
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:205: verify: The prover cannot establish an assertion (Assert) in method wrong_override
         //@ check i == null;
             ^
 Completed proof of TestObjectInputStream.wrong_override() with prover !!!! - with warnings
 Starting proof of TestObjectInputStream.wrong_callProtected(java.io.ObjectStreamClass) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:211: verify: The prover cannot establish an assertion (Assert) in method wrong_callProtected
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:212: verify: The prover cannot establish an assertion (Assert) in method wrong_callProtected
         //@ check i == null;
             ^
 Completed proof of TestObjectInputStream.wrong_callProtected(java.io.ObjectStreamClass) with prover !!!! - with warnings
 Starting proof of TestObjectInputStream.wrong_readDescriptor(TestObjectInputStream.MyInput) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:217: verify: The prover cannot establish an assertion (Assert) in method wrong_readDescriptor
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:218: verify: The prover cannot establish an assertion (Assert) in method wrong_readDescriptor
         //@ check c == null;
             ^
 Completed proof of TestObjectInputStream.wrong_readDescriptor(TestObjectInputStream.MyInput) with prover !!!! - with warnings
 Starting proof of TestObjectInputStream.wrong_ownFields(int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:225: verify: The prover cannot establish an assertion (Assert) in method wrong_ownFields
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:226: verify: The prover cannot establish an assertion (Assert) in method wrong_ownFields
         //@ check c == null;
             ^
 Completed proof of TestObjectInputStream.wrong_ownFields(int) with prover !!!! - with warnings
+Starting proof of TestObjectInputStream.oldReadLine(java.io.ObjectInputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputStream.oldReadLine(java.io.ObjectInputStream) with prover !!!! - no warnings
 Completed proving methods in TestObjectInputStream
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
 9 verification failures

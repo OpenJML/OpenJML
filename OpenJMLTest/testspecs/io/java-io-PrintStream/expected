@@ -448,5 +448,29 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-PrintStream/TestPrintStream.java:
         //@ check thrown;
             ^
 Completed proof of TestPrintStream.wrong_closed_charset() with prover !!!! - with warnings
+Starting proof of TestPrintStream.openStreams(java.io.OutputStream,boolean,java.nio.charset.Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintStream.openStreams(java.io.OutputStream,boolean,java.nio.charset.Charset) with prover !!!! - no warnings
+Starting proof of TestPrintStream.openEncoding(java.io.OutputStream,boolean,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintStream.openEncoding(java.io.OutputStream,boolean,String) with prover !!!! - no warnings
+Starting proof of TestPrintStream.openName(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintStream.openName(String) with prover !!!! - no warnings
+Starting proof of TestPrintStream.openNameEncoding(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintStream.openNameEncoding(String,String) with prover !!!! - no warnings
+Starting proof of TestPrintStream.openNameCharset(String,java.nio.charset.Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintStream.openNameCharset(String,java.nio.charset.Charset) with prover !!!! - no warnings
+Starting proof of TestPrintStream.openFile(java.io.File) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintStream.openFile(java.io.File) with prover !!!! - no warnings
+Starting proof of TestPrintStream.openFileEncoding(java.io.File,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintStream.openFileEncoding(java.io.File,String) with prover !!!! - no warnings
+Starting proof of TestPrintStream.openFileCharset(java.io.File,java.nio.charset.Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPrintStream.openFileCharset(java.io.File,java.nio.charset.Charset) with prover !!!! - no warnings
 Completed proving methods in TestPrintStream
 54 verification failures

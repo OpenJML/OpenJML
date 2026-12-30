@@ -7,7 +7,6 @@ public class TestURLConnection {
         timeouts(new URL("http://a.b/c").openConnection());
         wrong_timeouts_1(new URL("http://a.b/c").openConnection());
         wrong_timeouts_2(new URL("http://a.b/c").openConnection());
-        badTimeout(new URL("http://a.b/c").openConnection());
         wrong_badTimeout(new URL("http://a.b/c").openConnection());
         options(new URL("http://a.b/c").openConnection());
         wrong_options_1(new URL("http://a.b/c").openConnection());
@@ -37,7 +36,28 @@ public class TestURLConnection {
         wrong_protocolDefaults();
         guess(new java.io.ByteArrayInputStream(new byte[4]));
         wrong_guess(new java.io.ByteArrayInputStream(new byte[4]));
+        defaultProperty("a");
+        getSetConnectTimeout(new URL("file:/a").openConnection(), 1, 2);
+        getSetReadTimeout(new URL("file:/a").openConnection(), 1, 2);
+        getSetUseCaches(new URL("file:/a").openConnection(), true, false);
+        getSetDoInput(new URL("file:/a").openConnection(), true, false);
+        getSetDoOutput(new URL("file:/a").openConnection(), true, false);
+        getSetAllowUserInteraction(new URL("file:/a").openConnection(), true, false);
+        getSetIfModifiedSince(new URL("file:/a").openConnection(), 1, 2);
+        getSetDefaultUseCaches(new URL("file:/a").openConnection(), false, true);
+        badTimeout(new URL("file:/a").openConnection(), -1);
+        setWhenConnected(connected(), true);
+        propertiesWhenConnected(connected(), "a");
         System.out.println("DONE");
+    }
+
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static URLConnection connected() throws java.io.IOException {
+        java.io.File f = java.io.File.createTempFile("TestURLConnection", null);
+        f.deleteOnExit();
+        URLConnection c = f.toURI().toURL().openConnection();
+        c.connect();
+        return c;
     }
 
     static class MyConnection extends URLConnection {
@@ -68,12 +88,6 @@ public class TestURLConnection {
         c.setReadTimeout(7);
         //@ check c.getConnectTimeout() == 5;
         //@ check c.getReadTimeout() == 7;
-    }
-
-    public static void badTimeout(URLConnection c) throws java.io.IOException {
-        boolean thrown = false;
-        try { c.setReadTimeout(-1); } catch (IllegalArgumentException e) { thrown = true; }
-        //@ check thrown;
     }
 
     public static void options(URLConnection c) throws java.io.IOException {
@@ -333,5 +347,144 @@ public class TestURLConnection {
     public static void wrong_factory(ContentHandlerFactory f) throws java.io.IOException {
         URLConnection.setContentHandlerFactory(f);
         //@ check f == null;
+    }
+
+    public static void defaultProperty(String k) throws java.io.IOException {
+        /*@ nullable */ String a = URLConnection.getDefaultRequestProperty(k);
+        URLConnection.setDefaultRequestProperty(k, "b");
+        /*@ nullable */ String b = URLConnection.getDefaultRequestProperty(k);
+        //@ check a == null & b == null;
+    }
+
+    public static void getSetConnectTimeout(URLConnection x, int a, int b) throws java.io.IOException {
+        if (a < 0 || b < 0) return;
+        int p = x.getConnectTimeout();
+        x.setConnectTimeout(a);
+        int q = x.getConnectTimeout();
+        x.setConnectTimeout(b);
+        int r = x.getConnectTimeout();
+        x.setConnectTimeout(q);
+        int s = x.getConnectTimeout();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetReadTimeout(URLConnection x, int a, int b) throws java.io.IOException {
+        if (a < 0 || b < 0) return;
+        int p = x.getReadTimeout();
+        x.setReadTimeout(a);
+        int q = x.getReadTimeout();
+        x.setReadTimeout(b);
+        int r = x.getReadTimeout();
+        x.setReadTimeout(q);
+        int s = x.getReadTimeout();
+        //@ check q == a & r == b & s == a;
+    }
+
+    //-RAC@ requires !x.connected;
+    public static void getSetUseCaches(URLConnection x, boolean a, boolean b) throws java.io.IOException {
+        boolean p = x.getUseCaches();
+        x.setUseCaches(a);
+        boolean q = x.getUseCaches();
+        x.setUseCaches(b);
+        boolean r = x.getUseCaches();
+        x.setUseCaches(q);
+        boolean s = x.getUseCaches();
+        //@ check q == a & r == b & s == a;
+    }
+
+    //-RAC@ requires !x.connected;
+    public static void getSetDoInput(URLConnection x, boolean a, boolean b) throws java.io.IOException {
+        boolean p = x.getDoInput();
+        x.setDoInput(a);
+        boolean q = x.getDoInput();
+        x.setDoInput(b);
+        boolean r = x.getDoInput();
+        x.setDoInput(q);
+        boolean s = x.getDoInput();
+        //@ check q == a & r == b & s == a;
+    }
+
+    //-RAC@ requires !x.connected;
+    public static void getSetDoOutput(URLConnection x, boolean a, boolean b) throws java.io.IOException {
+        boolean p = x.getDoOutput();
+        x.setDoOutput(a);
+        boolean q = x.getDoOutput();
+        x.setDoOutput(b);
+        boolean r = x.getDoOutput();
+        x.setDoOutput(q);
+        boolean s = x.getDoOutput();
+        //@ check q == a & r == b & s == a;
+    }
+
+    //-RAC@ requires !x.connected;
+    public static void getSetAllowUserInteraction(URLConnection x, boolean a, boolean b) throws java.io.IOException {
+        boolean p = x.getAllowUserInteraction();
+        x.setAllowUserInteraction(a);
+        boolean q = x.getAllowUserInteraction();
+        x.setAllowUserInteraction(b);
+        boolean r = x.getAllowUserInteraction();
+        x.setAllowUserInteraction(q);
+        boolean s = x.getAllowUserInteraction();
+        //@ check q == a & r == b & s == a;
+    }
+
+    //-RAC@ requires !x.connected;
+    public static void getSetIfModifiedSince(URLConnection x, long a, long b) throws java.io.IOException {
+        long p = x.getIfModifiedSince();
+        x.setIfModifiedSince(a);
+        long q = x.getIfModifiedSince();
+        x.setIfModifiedSince(b);
+        long r = x.getIfModifiedSince();
+        x.setIfModifiedSince(q);
+        long s = x.getIfModifiedSince();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetDefaultUseCaches(URLConnection x, boolean a, boolean b) throws java.io.IOException {
+        boolean p = x.getDefaultUseCaches();
+        x.setDefaultUseCaches(a);
+        boolean q = x.getDefaultUseCaches();
+        x.setDefaultUseCaches(b);
+        boolean r = x.getDefaultUseCaches();
+        x.setDefaultUseCaches(q);
+        boolean s = x.getDefaultUseCaches();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void badTimeout(URLConnection c, int n) throws java.io.IOException {
+        if (n >= 0) return;
+        boolean t0 = false;
+        try { c.setConnectTimeout(n); } catch (IllegalArgumentException e) { t0 = true; }
+        boolean t1 = false;
+        try { c.setReadTimeout(n); } catch (IllegalArgumentException e) { t1 = true; }
+        //@ check t0 & t1;
+    }
+
+    public static void setWhenConnected(URLConnection c, boolean b) throws java.io.IOException {
+        //-RAC@ assume c.connected;
+        boolean t0 = false;
+        try { c.setDoInput(b); } catch (IllegalStateException e) { t0 = true; }
+        boolean t1 = false;
+        try { c.setDoOutput(b); } catch (IllegalStateException e) { t1 = true; }
+        boolean t2 = false;
+        try { c.setAllowUserInteraction(b); } catch (IllegalStateException e) { t2 = true; }
+        boolean t3 = false;
+        try { c.setUseCaches(b); } catch (IllegalStateException e) { t3 = true; }
+        boolean t4 = false;
+        try { c.setIfModifiedSince(5); } catch (IllegalStateException e) { t4 = true; }
+        //@ check t0 & t1 & t2 & t3 & t4;
+    }
+
+    public static void propertiesWhenConnected(URLConnection c, String s) throws java.io.IOException {
+        //-RAC@ assume c.connected;
+        boolean t0 = false;
+        try { c.setRequestProperty(s, s); } catch (IllegalStateException e) { t0 = true; }
+        boolean t1 = false;
+        try { c.addRequestProperty(s, s); } catch (IllegalStateException e) { t1 = true; }
+        boolean t2 = false;
+        try { String p = c.getRequestProperty(s); } catch (IllegalStateException e) { t2 = true; }
+        boolean t3 = false;
+        try { java.util.Map<String, java.util.List<String>> m = c.getRequestProperties(); } catch (IllegalStateException e) { t3 = true; }
+        //@ check t0 & t1 & t2 & t3;
     }
 }

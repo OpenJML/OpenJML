@@ -12,7 +12,6 @@ public class TestCollator {
         badDecomposition(Collator.getInstance(java.util.Locale.ROOT));
         wrong_badDecomposition(Collator.getInstance(java.util.Locale.ROOT));
         compare(Collator.getInstance(java.util.Locale.ROOT), "s");
-        wrong_compare(Collator.getInstance(java.util.Locale.ROOT), "s");
         equality(Collator.getInstance(java.util.Locale.ROOT));
         wrong_equality_1(Collator.getInstance(java.util.Locale.ROOT));
         wrong_equality_2(Collator.getInstance(java.util.Locale.ROOT));
@@ -24,6 +23,10 @@ public class TestCollator {
         instances();
         wrong_instances_1();
         wrong_instances_2();
+        getSetStrength(Collator.getInstance(java.util.Locale.ROOT), Collator.PRIMARY, Collator.TERTIARY);
+        getSetDecomposition(Collator.getInstance(java.util.Locale.ROOT), Collator.NO_DECOMPOSITION, Collator.CANONICAL_DECOMPOSITION);
+        compareSame(Collator.getInstance(java.util.Locale.ROOT), "a");
+        wrong_compare(Collator.getInstance(java.util.Locale.ROOT), "a", "b");
         System.out.println("DONE");
     }
 
@@ -99,14 +102,6 @@ public class TestCollator {
         //@ check !thrown;
     }
 
-    public static void wrong_compare(Collator c, String s) {
-        int n = c.compare(s, "t");
-        int m = c.compare((Object)s, (Object)"t");
-        boolean b = c.equals(s, "t");
-        CollationKey k = c.getCollationKey(s);
-        //@ check k.getSourceString() != s;
-    }
-
     public static void wrong_equality_1(Collator c) {
         boolean b = c.equals(c);
         //@ check !b;
@@ -171,5 +166,40 @@ public class TestCollator {
         if (l.length == 0) return;
         java.util.Locale x = l[0];
         //@ check x == null;
+    }
+
+    public static void getSetStrength(Collator x, int a, int b) {
+        if (a < 0 || b < 0 || a > 2 || b > 2) return;
+        int p = x.getStrength();
+        x.setStrength(a);
+        int q = x.getStrength();
+        x.setStrength(b);
+        int r = x.getStrength();
+        x.setStrength(q);
+        int s = x.getStrength();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetDecomposition(Collator x, int a, int b) {
+        if (a < 0 || b < 0 || a > 2 || b > 2) return;
+        int p = x.getDecomposition();
+        x.setDecomposition(a);
+        int q = x.getDecomposition();
+        x.setDecomposition(b);
+        int r = x.getDecomposition();
+        x.setDecomposition(q);
+        int s = x.getDecomposition();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void compareSame(Collator c, String s) {
+        int i = c.compare(s, s);
+        boolean b = c.equals(s, s);
+        //@ check i == 0 & b;
+    }
+
+    public static void wrong_compare(Collator c, String s, String t) {
+        int i = c.compare(s, t);
+        //@ check i == 0;
     }
 }

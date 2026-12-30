@@ -1,83 +1,83 @@
 OUT:
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:140: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:148: verify: JML assertion is false
         //@ check n != 5;
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:148: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:156: verify: JML assertion is false
         //@ check n != 9;
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:159: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:167: verify: JML assertion is false
         //@ check n != k;
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:172: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:180: verify: JML assertion is false
         //@ check n != 27;
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:183: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:191: verify: JML assertion is false
         //@ check n != 4;
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:194: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:202: verify: JML assertion is false
         //@ check !(0 <= i <= 255);
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:206: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:214: verify: JML assertion is false
         //@ check !(r <= 2);
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:219: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:227: verify: JML assertion is false
         //@ check !(-1 <= r <= 255);
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:234: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:242: verify: JML assertion is false
         //@ check !(l >= 0);
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:241: verify: JML assertion is false
-        //@ check n != 4;
-            ^
 testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:249: verify: JML assertion is false
-        //@ check !thrown;
-            ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:258: verify: JML assertion is false
-        //@ check !thrown;
-            ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:264: verify: JML assertion is false
-        //@ check !thrown;
-            ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:270: verify: JML assertion is false
-        //@ check !thrown;
-            ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:347: verify: JML assertion is false
         //@ check n != 4;
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:359: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:257: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:266: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:272: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:278: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:355: verify: JML assertion is false
+        //@ check n != 4;
+            ^
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:367: verify: JML assertion is false
         //@ check n != 16;
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:375: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:383: verify: JML assertion is false
         //@ check !(0 <= u & u <= 65535);
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:392: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:400: verify: JML assertion is false
         //@ check n != 32;
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:399: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:407: verify: JML assertion is false
         //@ check !(k <= 8);
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:409: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:417: verify: JML assertion is false
         //@ check n != 3;
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:421: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:429: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:434: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:442: verify: JML assertion is false
         //@ check s == null;
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:443: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:451: verify: JML assertion is false
         //@ check n != 7;
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:453: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:461: verify: JML assertion is false
         //@ check n != 3;
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:463: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:471: verify: JML assertion is false
         //@ check n != 9;
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:468: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:476: verify: JML assertion is false
         //@ check c == null;
             ^
-testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:474: verify: JML assertion is false
+testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:482: verify: JML assertion is false
         //@ check d == null;
             ^
 DONE

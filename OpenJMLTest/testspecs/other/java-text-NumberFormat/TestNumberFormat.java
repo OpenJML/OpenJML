@@ -52,7 +52,22 @@ public class TestNumberFormat {
         wrong_forLocale_3();
         parsing(NumberFormat.getNumberInstance(java.util.Locale.US), "x");
         wrong_parsing(NumberFormat.getNumberInstance(java.util.Locale.US), "x");
+        resolveField(new OwnField());
+        getSetMaximumIntegerDigits(NumberFormat.getInstance(), 3, 4);
+        getSetMinimumIntegerDigits(NumberFormat.getInstance(), 3, 4);
+        getSetMaximumFractionDigits(NumberFormat.getInstance(), 3, 4);
+        getSetMinimumFractionDigits(NumberFormat.getInstance(), 3, 4);
+        getSetGroupingUsed(NumberFormat.getInstance(), true, false);
+        getSetParseIntegerOnly(NumberFormat.getInstance(), true, false);
         System.out.println("DONE");
+    }
+
+    static class OwnField extends NumberFormat.Field {
+        public OwnField() { super("x"); }
+        public boolean resolve() {
+            try { Object o = readResolve(); } catch (java.io.InvalidObjectException e) { return true; }
+            return false;
+        }
     }
 
     static class MyFormat extends NumberFormat {
@@ -406,5 +421,79 @@ public class TestNumberFormat {
         if (o != null) return;
         int k = p.getIndex();
         //@ check k != 0;
+    }
+
+    public static void resolveField(OwnField f) throws ParseException {
+        boolean b = f.resolve();
+    }
+
+    public static void getSetMaximumIntegerDigits(NumberFormat x, int a, int b) throws ParseException {
+        if (a < 0 || b < 0 || a > 300 || b > 300) return;
+        int p = x.getMaximumIntegerDigits();
+        x.setMaximumIntegerDigits(a);
+        int q = x.getMaximumIntegerDigits();
+        x.setMaximumIntegerDigits(b);
+        int r = x.getMaximumIntegerDigits();
+        x.setMaximumIntegerDigits(q);
+        int s = x.getMaximumIntegerDigits();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetMinimumIntegerDigits(NumberFormat x, int a, int b) throws ParseException {
+        if (a < 0 || b < 0 || a > 300 || b > 300) return;
+        int p = x.getMinimumIntegerDigits();
+        x.setMinimumIntegerDigits(a);
+        int q = x.getMinimumIntegerDigits();
+        x.setMinimumIntegerDigits(b);
+        int r = x.getMinimumIntegerDigits();
+        x.setMinimumIntegerDigits(q);
+        int s = x.getMinimumIntegerDigits();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetMaximumFractionDigits(NumberFormat x, int a, int b) throws ParseException {
+        if (a < 0 || b < 0 || a > 300 || b > 300) return;
+        int p = x.getMaximumFractionDigits();
+        x.setMaximumFractionDigits(a);
+        int q = x.getMaximumFractionDigits();
+        x.setMaximumFractionDigits(b);
+        int r = x.getMaximumFractionDigits();
+        x.setMaximumFractionDigits(q);
+        int s = x.getMaximumFractionDigits();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetMinimumFractionDigits(NumberFormat x, int a, int b) throws ParseException {
+        if (a < 0 || b < 0 || a > 300 || b > 300) return;
+        int p = x.getMinimumFractionDigits();
+        x.setMinimumFractionDigits(a);
+        int q = x.getMinimumFractionDigits();
+        x.setMinimumFractionDigits(b);
+        int r = x.getMinimumFractionDigits();
+        x.setMinimumFractionDigits(q);
+        int s = x.getMinimumFractionDigits();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetGroupingUsed(NumberFormat x, boolean a, boolean b) throws ParseException {
+        boolean p = x.isGroupingUsed();
+        x.setGroupingUsed(a);
+        boolean q = x.isGroupingUsed();
+        x.setGroupingUsed(b);
+        boolean r = x.isGroupingUsed();
+        x.setGroupingUsed(q);
+        boolean s = x.isGroupingUsed();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetParseIntegerOnly(NumberFormat x, boolean a, boolean b) throws ParseException {
+        boolean p = x.isParseIntegerOnly();
+        x.setParseIntegerOnly(a);
+        boolean q = x.isParseIntegerOnly();
+        x.setParseIntegerOnly(b);
+        boolean r = x.isParseIntegerOnly();
+        x.setParseIntegerOnly(q);
+        boolean s = x.isParseIntegerOnly();
+        //@ check q == a & r == b & s == a;
     }
 }

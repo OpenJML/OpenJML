@@ -43,7 +43,15 @@ public class TestRandomAccessFile {
         channel(zeros());
         wrong_channel_1(zeros());
         wrong_channel_2(zeros());
+        lengthAndPointer(temp(), 4);
         System.out.println("DONE");
+    }
+
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static RandomAccessFile temp() throws IOException {
+        File f = File.createTempFile("TestRandomAccessFile", null);
+        f.deleteOnExit();
+        return new RandomAccessFile(f, "rw");
     }
 
     // A new file of 100 bytes, each 0
@@ -472,5 +480,14 @@ public class TestRandomAccessFile {
         java.nio.channels.FileChannel c = f.getChannel();
         FileDescriptor d = f.getFD();
         //@ check d == null;
+    }
+
+    public static void lengthAndPointer(RandomAccessFile f, long n) throws IOException {
+        if (n < 1) return;
+        f.setLength(n);
+        f.seek(n);
+        f.setLength(n - 1);
+        long p = f.getFilePointer(), l = f.length();
+        //@ check p == n - 1 & l >= 0;
     }
 }

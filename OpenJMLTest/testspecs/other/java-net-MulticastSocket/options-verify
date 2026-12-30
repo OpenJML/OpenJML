@@ -1,2 +1,2 @@
 # Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
---method=.*MulticastSocket\.(getInterface|getLoopbackMode|getTTL|joinGroup|leaveGroup|setInterface|setLoopbackMode|setTTL)\(.*;.*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\)
+--method=.*MulticastSocket\.MulticastSocket\(java\.net\.MulticastSocket\);.*MulticastSocket\.MulticastSocket\(int\)

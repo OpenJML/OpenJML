@@ -1,26 +1,26 @@
 OUT:
-testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:136: verify: JML assertion is false
+testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:137: verify: JML assertion is false
         //@ check !(0 <= b <= 255);
             ^
-testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:143: verify: JML assertion is false
+testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:144: verify: JML assertion is false
         //@ check f != null;
             ^
-testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:189: verify: JML assertion is false
+testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:190: verify: JML assertion is false
         //@ check s == null;
             ^
-testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:194: verify: JML assertion is false
+testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:195: verify: JML assertion is false
         //@ check s == null;
             ^
-testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:199: verify: JML assertion is false
+testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:200: verify: JML assertion is false
         //@ check s == null;
             ^
-testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:204: verify: JML assertion is false
+testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:205: verify: JML assertion is false
         //@ check i == null;
             ^
-testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:211: verify: JML assertion is false
+testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:212: verify: JML assertion is false
         //@ check i == null;
             ^
-testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:225: verify: JML assertion is false
+testspecs/io/java-io-ObjectInputStream/TestObjectInputStream.java:226: verify: JML assertion is false
         //@ check c == null;
             ^
 DONE

@@ -50,6 +50,16 @@ public class TestHttpCookie {
         wrong_equality_5(new HttpCookie("n", "v"));
         parse();
         wrong_parse();
+        getSetValue(new HttpCookie("a", "b"), "c", "d");
+        getSetComment(new HttpCookie("a", "b"), "c", "d");
+        getSetCommentURL(new HttpCookie("a", "b"), "c", "d");
+        getSetPortlist(new HttpCookie("a", "b"), "1", "2");
+        getSetPath(new HttpCookie("a", "b"), "/c", "/d");
+        getSetDiscard(new HttpCookie("a", "b"), true, false);
+        getSetSecure(new HttpCookie("a", "b"), true, false);
+        getSetHttpOnly(new HttpCookie("a", "b"), true, false);
+        getSetMaxAge(new HttpCookie("a", "b"), 1, 2);
+        getSetVersion(new HttpCookie("a", "b"), 1, 0);
         System.out.println("DONE");
     }
 
@@ -389,5 +399,116 @@ public class TestHttpCookie {
     public static void wrong_parse() {
         java.util.List<HttpCookie> l = HttpCookie.parse("Set-Cookie: a=b");
         //@ check l == null;
+    }
+
+    public static void getSetValue(HttpCookie x, String a, String b) {
+        /*@ nullable */ String p = x.getValue();
+        x.setValue(a);
+        /*@ nullable */ String q = x.getValue();
+        x.setValue(b);
+        /*@ nullable */ String r = x.getValue();
+        x.setValue(q);
+        /*@ nullable */ String s = x.getValue();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetComment(HttpCookie x, String a, String b) {
+        /*@ nullable */ String p = x.getComment();
+        x.setComment(a);
+        /*@ nullable */ String q = x.getComment();
+        x.setComment(b);
+        /*@ nullable */ String r = x.getComment();
+        x.setComment(q);
+        /*@ nullable */ String s = x.getComment();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetCommentURL(HttpCookie x, String a, String b) {
+        /*@ nullable */ String p = x.getCommentURL();
+        x.setCommentURL(a);
+        /*@ nullable */ String q = x.getCommentURL();
+        x.setCommentURL(b);
+        /*@ nullable */ String r = x.getCommentURL();
+        x.setCommentURL(q);
+        /*@ nullable */ String s = x.getCommentURL();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetPortlist(HttpCookie x, String a, String b) {
+        /*@ nullable */ String p = x.getPortlist();
+        x.setPortlist(a);
+        /*@ nullable */ String q = x.getPortlist();
+        x.setPortlist(b);
+        /*@ nullable */ String r = x.getPortlist();
+        x.setPortlist(q);
+        /*@ nullable */ String s = x.getPortlist();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetPath(HttpCookie x, String a, String b) {
+        /*@ nullable */ String p = x.getPath();
+        x.setPath(a);
+        /*@ nullable */ String q = x.getPath();
+        x.setPath(b);
+        /*@ nullable */ String r = x.getPath();
+        x.setPath(q);
+        /*@ nullable */ String s = x.getPath();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetDiscard(HttpCookie x, boolean a, boolean b) {
+        boolean p = x.getDiscard();
+        x.setDiscard(a);
+        boolean q = x.getDiscard();
+        x.setDiscard(b);
+        boolean r = x.getDiscard();
+        x.setDiscard(q);
+        boolean s = x.getDiscard();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetSecure(HttpCookie x, boolean a, boolean b) {
+        boolean p = x.getSecure();
+        x.setSecure(a);
+        boolean q = x.getSecure();
+        x.setSecure(b);
+        boolean r = x.getSecure();
+        x.setSecure(q);
+        boolean s = x.getSecure();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetHttpOnly(HttpCookie x, boolean a, boolean b) {
+        boolean p = x.isHttpOnly();
+        x.setHttpOnly(a);
+        boolean q = x.isHttpOnly();
+        x.setHttpOnly(b);
+        boolean r = x.isHttpOnly();
+        x.setHttpOnly(q);
+        boolean s = x.isHttpOnly();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetMaxAge(HttpCookie x, long a, long b) {
+        long p = x.getMaxAge();
+        x.setMaxAge(a);
+        long q = x.getMaxAge();
+        x.setMaxAge(b);
+        long r = x.getMaxAge();
+        x.setMaxAge(q);
+        long s = x.getMaxAge();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetVersion(HttpCookie x, int a, int b) {
+        if (a < 0 || b < 0 || a > 1 || b > 1) return;
+        int p = x.getVersion();
+        x.setVersion(a);
+        int q = x.getVersion();
+        x.setVersion(b);
+        int r = x.getVersion();
+        x.setVersion(q);
+        int s = x.getVersion();
+        //@ check q == a & r == b & s == a;
     }
 }

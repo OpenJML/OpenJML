@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-nio-file-attribute-FileAttribute/TestFileAttribute.java:38: verify: JML assertion is false
+        //@ check v.equals("y");
+            ^
+testspecs/other/java-nio-file-attribute-FileAttribute/TestFileAttribute.java:48: verify: JML assertion is false
+        //@ check n.length() == 0;
+            ^
+DONE
+
+ERR:

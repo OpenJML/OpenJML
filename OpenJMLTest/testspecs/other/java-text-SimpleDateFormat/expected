@@ -12,12 +12,12 @@ Starting proof of TestSimpleDateFormat.equality(java.text.SimpleDateFormat) with
 Feasibility check - at implicit return : OK
 Completed proof of TestSimpleDateFormat.equality(java.text.SimpleDateFormat) with prover !!!! - no warnings
 Starting proof of TestSimpleDateFormat.wrong_symbols(java.text.SimpleDateFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-SimpleDateFormat/TestSimpleDateFormat.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_symbols
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-SimpleDateFormat/TestSimpleDateFormat.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_symbols
         //@ check a == b;
             ^
 Completed proof of TestSimpleDateFormat.wrong_symbols(java.text.SimpleDateFormat) with prover !!!! - with warnings
 Starting proof of TestSimpleDateFormat.wrong_equality(java.text.SimpleDateFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-SimpleDateFormat/TestSimpleDateFormat.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-SimpleDateFormat/TestSimpleDateFormat.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_equality
         //@ check !(b & !c & k != f);
             ^
 Completed proof of TestSimpleDateFormat.wrong_equality(java.text.SimpleDateFormat) with prover !!!! - with warnings
@@ -29,24 +29,33 @@ Feasibility check - at return statement : OK
 Feasibility check - at implicit return : OK
 Completed proof of TestSimpleDateFormat.parsing(java.text.SimpleDateFormat,String) with prover !!!! - no warnings
 Starting proof of TestSimpleDateFormat.wrong_withSymbols() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-SimpleDateFormat/TestSimpleDateFormat.java:87: verify: The prover cannot establish an assertion (Assert) in method wrong_withSymbols
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-SimpleDateFormat/TestSimpleDateFormat.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_withSymbols
         //@ check c == null;
             ^
 Completed proof of TestSimpleDateFormat.wrong_withSymbols() with prover !!!! - with warnings
 Starting proof of TestSimpleDateFormat.wrong_parsing(java.text.SimpleDateFormat,String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-SimpleDateFormat/TestSimpleDateFormat.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_parsing
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-SimpleDateFormat/TestSimpleDateFormat.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_parsing
         //@ check k != 0;
             ^
 Completed proof of TestSimpleDateFormat.wrong_parsing(java.text.SimpleDateFormat,String) with prover !!!! - with warnings
 Starting proof of TestSimpleDateFormat.wrong_construct(java.util.Date) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-SimpleDateFormat/TestSimpleDateFormat.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-SimpleDateFormat/TestSimpleDateFormat.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
         //@ check t == 0;
             ^
 Completed proof of TestSimpleDateFormat.wrong_construct(java.util.Date) with prover !!!! - with warnings
 Starting proof of TestSimpleDateFormat.wrong_patterns(java.text.SimpleDateFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-SimpleDateFormat/TestSimpleDateFormat.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_patterns
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-SimpleDateFormat/TestSimpleDateFormat.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_patterns
         //@ check n == 0;
             ^
 Completed proof of TestSimpleDateFormat.wrong_patterns(java.text.SimpleDateFormat) with prover !!!! - with warnings
+Starting proof of TestSimpleDateFormat.getSetPattern(String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleDateFormat.getSetPattern(String,String) with prover !!!! - no warnings
+Starting proof of TestSimpleDateFormat.getSetCentury(java.text.SimpleDateFormat,java.util.Date,java.util.Date) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleDateFormat.getSetCentury(java.text.SimpleDateFormat,java.util.Date,java.util.Date) with prover !!!! - no warnings
+Starting proof of TestSimpleDateFormat.centuryCopied(java.text.SimpleDateFormat) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSimpleDateFormat.centuryCopied(java.text.SimpleDateFormat) with prover !!!! - no warnings
 Completed proving methods in TestSimpleDateFormat
 6 verification failures

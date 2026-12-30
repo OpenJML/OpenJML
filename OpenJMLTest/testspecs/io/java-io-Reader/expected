@@ -168,5 +168,16 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-Reader/TestReader.java:342: verif
         //@ check !(!r);
             ^
 Completed proof of TestReader.wrong_closed_markSupported() with prover !!!! - with warnings
+Proving methods in TestReader.Empty
+Starting proof of TestReader.Empty.Empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReader.Empty.Empty() with prover !!!! - no warnings
+Starting proof of TestReader.Empty.Empty(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReader.Empty.Empty(Object) with prover !!!! - no warnings
+Completed proving methods in TestReader.Empty
+Starting proof of TestReader.constructed(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReader.constructed(Object) with prover !!!! - no warnings
 Completed proving methods in TestReader
 23 verification failures

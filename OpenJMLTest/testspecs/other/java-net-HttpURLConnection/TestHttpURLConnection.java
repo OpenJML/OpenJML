@@ -17,6 +17,8 @@ public class TestHttpURLConnection {
         wrong_response(answered());
         permission((HttpURLConnection)new URL("http://127.0.0.1/c").openConnection(), new Authenticator() { });
         wrong_permission((HttpURLConnection)new URL("http://127.0.0.1/c").openConnection(), new Authenticator() { });
+        getSetInstanceFollowRedirects((HttpURLConnection)new URL("http://localhost/").openConnection(), true, false);
+        getSetRequestMethod((HttpURLConnection)new URL("http://localhost/").openConnection(), "HEAD", "PUT");
         System.out.println("DONE");
     }
 
@@ -133,5 +135,27 @@ public class TestHttpURLConnection {
         /*@ nullable */ java.security.Permission p = c.getPermission();
         c.setAuthenticator(a);
         //@ check a == null;
+    }
+
+    public static void getSetInstanceFollowRedirects(HttpURLConnection x, boolean a, boolean b) throws java.io.IOException {
+        boolean p = x.getInstanceFollowRedirects();
+        x.setInstanceFollowRedirects(a);
+        boolean q = x.getInstanceFollowRedirects();
+        x.setInstanceFollowRedirects(b);
+        boolean r = x.getInstanceFollowRedirects();
+        x.setInstanceFollowRedirects(q);
+        boolean s = x.getInstanceFollowRedirects();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetRequestMethod(HttpURLConnection x, String a, String b) throws java.io.IOException {
+        String p = x.getRequestMethod();
+        x.setRequestMethod(a);
+        String q = x.getRequestMethod();
+        x.setRequestMethod(b);
+        String r = x.getRequestMethod();
+        x.setRequestMethod(q);
+        String s = x.getRequestMethod();
+        //@ check q == a & r == b & s == a;
     }
 }

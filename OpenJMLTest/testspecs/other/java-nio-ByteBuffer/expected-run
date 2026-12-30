@@ -1,23 +1,23 @@
 OUT:
-testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:308: verify: JML assertion is false
+testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:337: verify: JML assertion is false
         //@ check s.isReadOnly(); // ERROR
             ^
-testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:264: verify: JML assertion is false
+testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:293: verify: JML assertion is false
         //@ check s == 258;
             ^
-testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:214: verify: JML assertion is false
+testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:243: verify: JML assertion is false
         //@ check k == 1;
             ^
-testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:223: verify: JML assertion is false
+testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:252: verify: JML assertion is false
         //@ check false;
             ^
-testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:229: verify: JML assertion is false
+testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:258: verify: JML assertion is false
         //@ check b.position() == 2;
             ^
-testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:237: verify: JML assertion is false
+testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:266: verify: JML assertion is false
         //@ check a[1] == 2;
             ^
-testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:245: verify: JML assertion is false
+testspecs/other/java-nio-ByteBuffer/TestByteBuffer.java:274: verify: JML assertion is false
         //@ check a[0] == 1;
             ^
 DONE

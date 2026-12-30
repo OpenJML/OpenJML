@@ -1,4 +1,14 @@
 Proving methods in TestURLStreamHandler
+Proving methods in TestURLStreamHandler.Setter
+Starting proof of TestURLStreamHandler.Setter.Setter() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLStreamHandler.Setter.Setter() with prover !!!! - no warnings
+Starting proof of TestURLStreamHandler.Setter.openConnection(java.net.URL) with prover !!!!
+Completed proof of TestURLStreamHandler.Setter.openConnection(java.net.URL) with prover !!!! - no warnings
+Starting proof of TestURLStreamHandler.Setter.set(java.net.URL) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLStreamHandler.Setter.set(java.net.URL) with prover !!!! - no warnings
+Completed proving methods in TestURLStreamHandler.Setter
 Proving methods in TestURLStreamHandler.Opener
 Starting proof of TestURLStreamHandler.Opener.Opener() with prover !!!!
 Feasibility check - at implicit return : OK
@@ -28,10 +38,13 @@ Starting proof of TestURLStreamHandler.callProtected(TestURLStreamHandler.Handle
 Feasibility check - at implicit return : OK
 Completed proof of TestURLStreamHandler.callProtected(TestURLStreamHandler.Handler) with prover !!!! - no warnings
 Starting proof of TestURLStreamHandler.wrong_callProtected(TestURLStreamHandler.Handler) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLStreamHandler/TestURLStreamHandler.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_callProtected
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLStreamHandler/TestURLStreamHandler.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_callProtected
         //@ check u == null;
             ^
 Completed proof of TestURLStreamHandler.wrong_callProtected(TestURLStreamHandler.Handler) with prover !!!! - with warnings
+Starting proof of TestURLStreamHandler.oldSetURL(java.net.URL) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLStreamHandler.oldSetURL(java.net.URL) with prover !!!! - no warnings
 Completed proving methods in TestURLStreamHandler
 Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLStreamHandler/TestURLStreamHandler.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.

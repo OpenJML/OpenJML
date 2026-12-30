@@ -393,6 +393,40 @@ public class TestFileReader {
         wrong_closed_markSupported(f);
         closed_getEncoding(f);
         wrong_closed_getEncoding(f);
+        openNames(temp().getPath(), java.nio.charset.StandardCharsets.UTF_8);
+        openFile(temp(), java.nio.charset.StandardCharsets.UTF_8);
+        openDescriptor(new FileDescriptor());
         System.out.println("END");
+    }
+
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static File temp() throws IOException {
+        File f = File.createTempFile("TestFileReader", null);
+        f.deleteOnExit();
+        return f;
+    }
+
+    public static void openNames(String n, java.nio.charset.Charset c) throws IOException {
+        FileReader r = new FileReader(n), s = new FileReader(n, c);
+        //-RAC@ check r.isOpen & s.isOpen;
+        r.close();
+        s.close();
+        boolean t = false;
+        try { int i = r.read(); } catch (IOException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void openFile(File f, java.nio.charset.Charset c) throws IOException {
+        FileReader s = new FileReader(f, c);
+        //-RAC@ check s.isOpen;
+        boolean m = s.markSupported();
+        //@ check !m;
+        s.close();
+        //-RAC@ check !s.isOpen;
+    }
+
+    public static void openDescriptor(FileDescriptor d) throws IOException {
+        FileReader s = new FileReader(d);
+        //-RAC@ check s.isOpen;
     }
 }

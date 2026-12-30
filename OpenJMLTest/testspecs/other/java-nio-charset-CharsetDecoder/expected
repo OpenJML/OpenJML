@@ -1,4 +1,9 @@
 Proving methods in TestCharsetDecoder
+Proving methods in TestCharsetDecoder.BadDecoder
+Starting proof of TestCharsetDecoder.BadDecoder.BadDecoder(java.nio.charset.Charset,float,float) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharsetDecoder.BadDecoder.BadDecoder(java.nio.charset.Charset,float,float) with prover !!!! - no warnings
+Completed proving methods in TestCharsetDecoder.BadDecoder
 Proving methods in TestCharsetDecoder.Caller
 Starting proof of TestCharsetDecoder.Caller.Caller(java.nio.charset.Charset) with prover !!!!
 Feasibility check - at implicit return : OK
@@ -31,17 +36,17 @@ Starting proof of TestCharsetDecoder.actions(java.nio.charset.CharsetDecoder) wi
 Feasibility check - at implicit return : OK
 Completed proof of TestCharsetDecoder.actions(java.nio.charset.CharsetDecoder) with prover !!!! - no warnings
 Starting proof of TestCharsetDecoder.wrong_actions_1(java.nio.charset.CharsetDecoder) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_actions_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_actions_1
         //@ check f != e;
             ^
 Completed proof of TestCharsetDecoder.wrong_actions_1(java.nio.charset.CharsetDecoder) with prover !!!! - with warnings
 Starting proof of TestCharsetDecoder.wrong_actions_2(java.nio.charset.CharsetDecoder) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_actions_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_actions_2
         //@ check !(a == CodingErrorAction.IGNORE & b == CodingErrorAction.REPLACE);
             ^
 Completed proof of TestCharsetDecoder.wrong_actions_2(java.nio.charset.CharsetDecoder) with prover !!!! - with warnings
 Starting proof of TestCharsetDecoder.wrong_actions_3(java.nio.charset.CharsetDecoder) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_actions_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_actions_3
         //@ check a != CodingErrorAction.IGNORE;
             ^
 Completed proof of TestCharsetDecoder.wrong_actions_3(java.nio.charset.CharsetDecoder) with prover !!!! - with warnings
@@ -62,39 +67,46 @@ Starting proof of TestCharsetDecoder.callOthers(TestCharsetDecoder.MyDecoder) wi
 Feasibility check - at implicit return : OK
 Completed proof of TestCharsetDecoder.callOthers(TestCharsetDecoder.MyDecoder) with prover !!!! - no warnings
 Starting proof of TestCharsetDecoder.wrong_query_1(java.nio.charset.CharsetDecoder) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:145: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
         //@ check c != e.charset();
             ^
 Completed proof of TestCharsetDecoder.wrong_query_1(java.nio.charset.CharsetDecoder) with prover !!!! - with warnings
 Starting proof of TestCharsetDecoder.wrong_query_2(java.nio.charset.CharsetDecoder) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:131: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
         //@ check !(a > 0);
             ^
 Completed proof of TestCharsetDecoder.wrong_query_2(java.nio.charset.CharsetDecoder) with prover !!!! - with warnings
 Starting proof of TestCharsetDecoder.wrong_detection_1(java.nio.charset.CharsetDecoder) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:138: verify: The prover cannot establish an assertion (Assert) in method wrong_detection_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_detection_1
         //@ check !thrown;
             ^
 Completed proof of TestCharsetDecoder.wrong_detection_1(java.nio.charset.CharsetDecoder) with prover !!!! - with warnings
 Starting proof of TestCharsetDecoder.wrong_detection_2(java.nio.charset.CharsetDecoder) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:147: verify: The prover cannot establish an assertion (Assert) in method wrong_detection_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:167: verify: The prover cannot establish an assertion (Assert) in method wrong_detection_2
         //@ check !thrown;
             ^
 Completed proof of TestCharsetDecoder.wrong_detection_2(java.nio.charset.CharsetDecoder) with prover !!!! - with warnings
 Starting proof of TestCharsetDecoder.wrong_subclass(java.nio.charset.Charset) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:153: verify: The prover cannot establish an assertion (Assert) in method wrong_subclass
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:173: verify: The prover cannot establish an assertion (Assert) in method wrong_subclass
         //@ check d != c;
             ^
 Completed proof of TestCharsetDecoder.wrong_subclass(java.nio.charset.Charset) with prover !!!! - with warnings
 Starting proof of TestCharsetDecoder.wrong_callProtected(TestCharsetDecoder.MyDecoder) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:160: verify: The prover cannot establish an assertion (Assert) in method wrong_callProtected
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:180: verify: The prover cannot establish an assertion (Assert) in method wrong_callProtected
         //@ check e == null;
             ^
 Completed proof of TestCharsetDecoder.wrong_callProtected(TestCharsetDecoder.MyDecoder) with prover !!!! - with warnings
 Starting proof of TestCharsetDecoder.wrong_callOthers(TestCharsetDecoder.MyDecoder) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_callOthers
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-charset-CharsetDecoder/TestCharsetDecoder.java:185: verify: The prover cannot establish an assertion (Assert) in method wrong_callOthers
         //@ check e == null;
             ^
 Completed proof of TestCharsetDecoder.wrong_callOthers(TestCharsetDecoder.MyDecoder) with prover !!!! - with warnings
+Starting proof of TestCharsetDecoder.badRates(java.nio.charset.Charset) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestCharsetDecoder.badRates(java.nio.charset.Charset) with prover !!!! - no warnings
+Starting proof of TestCharsetDecoder.decodeAfterEnd(java.nio.charset.CharsetDecoder,java.nio.ByteBuffer,java.nio.CharBuffer) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestCharsetDecoder.decodeAfterEnd(java.nio.charset.CharsetDecoder,java.nio.ByteBuffer,java.nio.CharBuffer) with prover !!!! - no warnings
 Completed proving methods in TestCharsetDecoder
 10 verification failures

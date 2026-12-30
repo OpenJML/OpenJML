@@ -45,6 +45,11 @@ public class TestIntBuffer {
         compare();
         wrong_compare_1();
         wrong_compare_2();
+        compareSelf(IntBuffer.allocate(2));
+        badWrap(new int[2], 1, 2);
+        badSlice(IntBuffer.allocate(2), 1, 2);
+        putItself(IntBuffer.allocate(2));
+        compactReadOnly(IntBuffer.allocate(2));
         System.out.println("DONE");
     }
 
@@ -398,5 +403,38 @@ public class TestIntBuffer {
         boolean e = b.equals(b), f = b.equals(null);
         int m = b.mismatch(c), k = b.compareTo(c), h = b.hashCode();
         //@ check !(-1 <= m <= 3);
+    }
+
+    public static void compareSelf(IntBuffer b) {
+        int i = b.compareTo(b);
+        //@ check i == 0;
+    }
+
+    public static void badWrap(int[] a, int o, int n) {
+        if (o >= 0 && n >= 0 && n <= a.length - o) return;
+        boolean t = false;
+        try { IntBuffer b = IntBuffer.wrap(a, o, n); } catch (IndexOutOfBoundsException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void badSlice(IntBuffer b, int i, int n) {
+        if (i >= 0 && n >= 0 && n <= b.limit() - i) return;
+        boolean t = false;
+        try { IntBuffer c = b.slice(i, n); } catch (IndexOutOfBoundsException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void putItself(IntBuffer b) {
+        if (b.isReadOnly()) return;
+        boolean t = false;
+        try { b.put(b); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void compactReadOnly(IntBuffer b) {
+        IntBuffer c = b.asReadOnlyBuffer();
+        boolean t = false;
+        try { c.compact(); } catch (ReadOnlyBufferException e) { t = true; }
+        //@ check t;
     }
 }

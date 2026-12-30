@@ -1,89 +1,89 @@
 OUT:
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:174: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:179: verify: JML assertion is false
         //@ check !(b.position() == 0 & b.limit() == 4 & b.capacity() == 4);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:179: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:184: verify: JML assertion is false
         //@ check !(b.hasArray() & !b.isReadOnly() & !b.isDirect());
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:185: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:190: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:191: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:196: verify: JML assertion is false
         //@ check !(b.position() == 2 & b.limit() == 5 & b.capacity() == 6);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:198: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:203: verify: JML assertion is false
         //@ check h != a;
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:206: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:211: verify: JML assertion is false
         //@ check !(s.position() == 0 & s.capacity() == 4);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:214: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:219: verify: JML assertion is false
         //@ check !(d.position() == 2 & d.capacity() == 6);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:222: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:227: verify: JML assertion is false
         //@ check !(t.position() == 0 & t.capacity() == 3);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:231: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:236: verify: JML assertion is false
         //@ check !(x == 3 & y == 3);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:236: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:241: verify: JML assertion is false
         //@ check !(b.isReadOnly() & !b.hasArray());
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:243: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:248: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:249: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:254: verify: JML assertion is false
         //@ check b.position() != 1;
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:256: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:261: verify: JML assertion is false
         //@ check !(x == 5 & y == 6);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:264: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:269: verify: JML assertion is false
         //@ check !(b.position() == 0 & b.limit() == 1);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:273: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:278: verify: JML assertion is false
         //@ check z != 5;
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:281: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:286: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:291: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:296: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:303: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:308: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:312: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:317: verify: JML assertion is false
         //@ check !(d[1] == 2 & d[2] == 3 & b.position() == 3);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:322: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:327: verify: JML assertion is false
         //@ check !(d[0] == 5 & d[1] == 2 & b.position() == 3);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:333: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:338: verify: JML assertion is false
         //@ check !(d[2] == 6 & b.position() == 6);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:341: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:346: verify: JML assertion is false
         //@ check !(x == 4 & b.position() == 3);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:351: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:356: verify: JML assertion is false
         //@ check !(x == 2 & b.position() == 3);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:360: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:365: verify: JML assertion is false
         //@ check !(x == 6 & b.position() == 2 & c.position() == 6);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:371: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:376: verify: JML assertion is false
         //@ check !(x == 3 & b.position() == 2);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:379: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:384: verify: JML assertion is false
         //@ check !(b.position() == 2 & b.limit() == 6);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:387: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:392: verify: JML assertion is false
         //@ check !(a[0] == 5 & a[1] == 6);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:393: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:398: verify: JML assertion is false
         //@ check !(e & !f);
             ^
-testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:400: verify: JML assertion is false
+testspecs/other/java-nio-IntBuffer/TestIntBuffer.java:405: verify: JML assertion is false
         //@ check !(-1 <= m <= 3);
             ^
 DONE

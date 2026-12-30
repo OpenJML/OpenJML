@@ -57,6 +57,9 @@ public class TestInputStream {
         wrong_closed_close();
         closed_markSupported();
         wrong_closed_markSupported();
+        constructed();
+        nullArguments();
+        nullArgumentN();
     } catch (Exception e) {
         System.out.println("Unexpected exception: " + e);
     }
@@ -503,5 +506,39 @@ public class TestInputStream {
         s.close();
         var r = s.markSupported();
         //@ check !(!r);
+    }
+
+    static class Empty extends InputStream {
+        //-RAC@ public normal_behavior
+        //-RAC@   ensures isOpen & !_markSupported;
+        //@ pure
+        public Empty() { super(); }
+        // inherits specs
+        @org.jmlspecs.annotation.SkipEsc
+        public int read() { return -1; }
+    }
+
+    public static void constructed() throws IOException {
+        Empty s = new Empty();
+        //-RAC@ check s.isOpen;
+        int i = s.read();
+        //@ check -1 <= i <= 255;
+        boolean m = s.markSupported();
+        //@ check !m;
+    }
+
+    public static void nullArguments() throws IOException {
+        InputStream s = InputStream.nullInputStream();
+        boolean t0 = false, t1 = false;
+        try { int i = s.read(null); } catch (NullPointerException e) { t0 = true; }
+        try { long l = s.transferTo(null); } catch (NullPointerException e) { t1 = true; }
+        //@ check t0 & t1;
+    }
+
+    public static void nullArgumentN() throws IOException {
+        InputStream s = InputStream.nullInputStream();
+        boolean t = false;
+        try { int i = s.readNBytes(null, 0, 0); } catch (NullPointerException e) { t = true; }
+        //@ check t;
     }
 }

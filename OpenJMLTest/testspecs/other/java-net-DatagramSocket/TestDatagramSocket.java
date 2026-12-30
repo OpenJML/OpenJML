@@ -26,7 +26,6 @@ public class TestDatagramSocket {
         wrong_badPort();
         nullAddress(new DatagramSocket());
         wrong_nullAddress(new DatagramSocket());
-        timeout(new DatagramSocket());
         wrong_timeout_1(new DatagramSocket());
         wrong_timeout_2(new DatagramSocket());
         options(new DatagramSocket());
@@ -50,7 +49,26 @@ public class TestDatagramSocket {
         wrong_badConnect(new DatagramSocket());
         send(new DatagramSocket(), new DatagramPacket(new byte[4], 4, InetAddress.getLoopbackAddress(), 9));
         wrong_send(new DatagramSocket(), new DatagramPacket(new byte[4], 4, InetAddress.getLoopbackAddress(), 9));
+        toggleReuseAddress(new DatagramSocket(), true);
+        toggleBroadcast(new DatagramSocket(), true);
+        timeout(new DatagramSocket(), 7);
+        badTimeout(new DatagramSocket());
+        wrong_timeout(new DatagramSocket());
+        badSendBufferSize(new DatagramSocket(), 0);
+        wrong_sendBufferSize(new DatagramSocket(), 5000);
+        badReceiveBufferSize(new DatagramSocket(), 0);
+        wrong_receiveBufferSize(new DatagramSocket(), 5000);
+        badTrafficClass(new DatagramSocket(), 256);
+        wrong_trafficClass(new DatagramSocket(), 0);
+        option(new DatagramSocket(), true);
+        bindOther();
         System.out.println("DONE");
+    }
+
+    static class OtherAddress extends SocketAddress {
+        //@ public normal_behavior
+        //@ pure
+        public OtherAddress() { super(); }
     }
 
     // Calls the protected constructor
@@ -64,6 +82,7 @@ public class TestDatagramSocket {
     // Not called: these need arguments that RAC cannot be given here
     @org.jmlspecs.annotation.SkipEsc
     public static void escOnly() throws java.io.IOException {
+        factory();
         groups(null, null, null);
         wrong_groups_1(null, null, null);
         wrong_groups_2(null, null, null);
@@ -116,18 +135,6 @@ public class TestDatagramSocket {
         boolean thrown = false;
         try { s.connect(null, 5); } catch (IllegalArgumentException e) { thrown = true; }
         //@ check thrown;
-    }
-
-    public static void timeout(DatagramSocket s) throws java.io.IOException {
-        s.setSoTimeout(1);
-        int n = s.getSoTimeout();
-        //@ check n >= 0;
-        byte[] b = new byte[10];
-        DatagramPacket p = new DatagramPacket(b, 10);
-        boolean thrown = false;
-        try { s.receive(p); } catch (IOException e) { thrown = true; }
-        /*@ nullable */ InetAddress a = p.getAddress();
-        //@ check b.length == 10;
     }
 
     public static void options(DatagramSocket s) throws java.io.IOException {
@@ -443,5 +450,108 @@ public class TestDatagramSocket {
         s.leaveGroup(a, i);
         b = s.isClosed();
         //@ check b;
+    }
+
+    public static void factory() throws java.io.IOException {
+        DatagramSocket.setDatagramSocketImplFactory(null);
+    }
+
+    public static void toggleReuseAddress(DatagramSocket s, boolean b) throws java.io.IOException {
+        boolean x = s.getReuseAddress();
+        s.setReuseAddress(!x);
+        boolean y = s.getReuseAddress();
+        s.setReuseAddress(b);
+        boolean z = s.getReuseAddress(), w = s.getReuseAddress();
+        //@ check y == !x;
+        //@ check z == b & w == z;
+    }
+
+    public static void toggleBroadcast(DatagramSocket s, boolean b) throws java.io.IOException {
+        boolean x = s.getBroadcast();
+        s.setBroadcast(!x);
+        boolean y = s.getBroadcast();
+        s.setBroadcast(b);
+        boolean z = s.getBroadcast(), w = s.getBroadcast();
+        //@ check y == !x;
+        //@ check z == b & w == z;
+    }
+
+    public static void timeout(DatagramSocket s, int n) throws java.io.IOException {
+        int x = s.getSoTimeout();
+        boolean t = false;
+        try { s.setSoTimeout(n); } catch (IllegalArgumentException e) { t = true; }
+        int y = s.getSoTimeout();
+        //@ check t == (n < 0);
+        //@ check n >= 0 ==> y == n;
+        //@ check n != x & n >= 0 ==> y != x;
+    }
+
+    public static void badTimeout(DatagramSocket s) throws java.io.IOException {
+        s.setSoTimeout(5);
+        boolean t = false;
+        try { s.setSoTimeout(-1); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void wrong_timeout(DatagramSocket s) throws java.io.IOException {
+        s.setSoTimeout(5);
+        s.setSoTimeout(6);
+        int n = s.getSoTimeout();
+        //@ check n == 5;
+    }
+
+    public static void badSendBufferSize(DatagramSocket s, int n) throws java.io.IOException {
+        if (n > 0) return;
+        boolean t = false;
+        try { s.setSendBufferSize(n); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void wrong_sendBufferSize(DatagramSocket s, int n) throws java.io.IOException {
+        if (!(n > 0)) return;
+        s.setSendBufferSize(n);
+        int k = s.getSendBufferSize(); // only a hint
+        //@ check k == n + 1;
+    }
+
+    public static void badReceiveBufferSize(DatagramSocket s, int n) throws java.io.IOException {
+        if (n > 0) return;
+        boolean t = false;
+        try { s.setReceiveBufferSize(n); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void wrong_receiveBufferSize(DatagramSocket s, int n) throws java.io.IOException {
+        if (!(n > 0)) return;
+        s.setReceiveBufferSize(n);
+        int k = s.getReceiveBufferSize(); // only a hint
+        //@ check k == n + 1;
+    }
+
+    public static void badTrafficClass(DatagramSocket s, int n) throws java.io.IOException {
+        if (0 <= n && n <= 255) return;
+        boolean t = false;
+        try { s.setTrafficClass(n); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void wrong_trafficClass(DatagramSocket s, int n) throws java.io.IOException {
+        if (!(0 <= n && n <= 255)) return;
+        s.setTrafficClass(n);
+        int k = s.getTrafficClass(); // only a hint
+        //@ check k == n + 1;
+    }
+
+    public static void option(DatagramSocket s, boolean b) throws java.io.IOException {
+        DatagramSocket t = s.setOption(StandardSocketOptions.SO_BROADCAST, b);
+        /*@ nullable */ Boolean c = s.getOption(StandardSocketOptions.SO_BROADCAST);
+        //@ check t == s;
+    }
+
+    public static void bindOther() throws java.io.IOException {
+        DatagramSocket s = new DatagramSocket(null);
+        boolean t = false;
+        try { s.bind(new OtherAddress()); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
     }
 }

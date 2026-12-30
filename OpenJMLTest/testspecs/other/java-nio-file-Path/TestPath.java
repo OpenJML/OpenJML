@@ -27,6 +27,16 @@ public class TestPath {
         wrong_ofUri(java.net.URI.create("file:///a"));
         wrong_startsWith(Path.of("a"), Path.of("b"));
         wrong_equality(Path.of("a"), Path.of("b"));
+        root(Path.of("/a/b"));
+        parent(Path.of("/a/b/c"));
+        noParent(Path.of("/"));
+        prefixes(Path.of("a/b"), Path.of("a/b/c"));
+        absolutePrefix(Path.of("/a/b"), Path.of("a"));
+        normal(Path.of("a/../b"));
+        absoluteSibling(Path.of("a/b"), Path.of("/c"));
+        wrong_normal(Path.of("a/../b"));
+        wrong_root(Path.of("a"));
+        wrong_prefix(Path.of("a/b"), Path.of("b"));
         System.out.println("DONE");
     }
 
@@ -183,6 +193,74 @@ public class TestPath {
 
     public static void wrong_equality(Path p, Path q) throws Exception {
         boolean b = p.equals(q);
+        //@ check b;
+    }
+
+    public static void root(Path p) throws Exception {
+        /*@ nullable */ Path r = p.getRoot();
+        boolean a = p.isAbsolute();
+        //@ check a ==> r != null;
+        int n = r == null ? 0 : r.getNameCount();
+        //@ check n == 0;
+    }
+
+    public static void parent(Path p) throws Exception {
+        if (p.getNameCount() != 3) return;
+        Path q = p.getParent();
+        //@ check q != null;
+        Path r = q.getParent();
+        //@ check r != null;
+        int m = q.getNameCount(), n = r.getNameCount();
+        //@ check m == 2 & n == 1;
+        boolean a = p.isAbsolute(), b = q.isAbsolute();
+        //@ check a == b;
+    }
+
+    public static void noParent(Path p) throws Exception {
+        if (p.getNameCount() != 0) return;
+        /*@ nullable */ Path q = p.getParent();
+        //@ check q == null;
+    }
+
+    public static void prefixes(Path p, Path q) throws Exception {
+        if (q.getNameCount() <= p.getNameCount()) return;
+        boolean a = p.startsWith(p), b = p.endsWith(p), c = p.startsWith(q), d = p.endsWith(q);
+        //@ check a & b & !c & !d;
+    }
+
+    public static void absolutePrefix(Path p, Path q) throws Exception {
+        if (!p.isAbsolute() || q.isAbsolute()) return;
+        boolean a = p.startsWith(q), b = q.startsWith(p), c = q.endsWith(p);
+        //@ check !a & !b & !c;
+    }
+
+    public static void normal(Path p) throws Exception {
+        Path n = p.normalize();
+        int i = p.getNameCount(), j = n.getNameCount();
+        boolean a = p.isAbsolute(), b = n.isAbsolute(), c = p.toFile().isAbsolute();
+        //@ check j <= i & a == b & a == c;
+    }
+
+    public static void absoluteSibling(Path p, Path q) throws Exception {
+        if (!q.isAbsolute()) return;
+        Path r = p.resolveSibling(q);
+        //@ check r == q;
+    }
+
+    public static void wrong_normal(Path p) throws Exception {
+        Path n = p.normalize();
+        int i = p.getNameCount(), j = n.getNameCount();
+        //@ check j == i;
+    }
+
+    public static void wrong_root(Path p) throws Exception {
+        /*@ nullable */ Path r = p.getRoot();
+        //@ check r != null;
+    }
+
+    public static void wrong_prefix(Path p, Path q) throws Exception {
+        if (q.getNameCount() >= p.getNameCount()) return;
+        boolean b = p.startsWith(q);
         //@ check b;
     }
 }

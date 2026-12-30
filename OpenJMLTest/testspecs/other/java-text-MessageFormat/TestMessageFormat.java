@@ -13,9 +13,6 @@ public class TestMessageFormat {
         wrong_format_2("x");
         formats(new MessageFormat("a {0}"), Locale.ROOT);
         wrong_formats_1(new MessageFormat("a {0}"), Locale.ROOT);
-        wrong_formats_2(new MessageFormat("a {0}"), Locale.ROOT);
-        wrong_formats_3(new MessageFormat("a {0}"), Locale.ROOT);
-        wrong_formats_4(new MessageFormat("a {0}"), Locale.ROOT);
         parse(new MessageFormat("a {0}"));
         wrong_parse_1(new MessageFormat("a {0}"));
         wrong_parse_2(new MessageFormat("a {0}"));
@@ -29,7 +26,21 @@ public class TestMessageFormat {
         wrong_byArgument(new MessageFormat("a {0} b {1}"));
         parsing(new MessageFormat("a {0} b {1}"), "x");
         wrong_parsing(new MessageFormat("a {0} b {1}"), "x");
+        resolveField(new OwnField());
+        getSetFormat(new MessageFormat("{0} {1}"), new DecimalFormat("0"), new DecimalFormat("00"));
+        badIndex(new MessageFormat("{0}"), new DecimalFormat("0"), 1);
+        wrong_formatsAreCopies(new MessageFormat("{0} {1}"), new DecimalFormat("0"));
+        setAllFormats(new MessageFormat("{0} {1}"), new DecimalFormat("0"), new DecimalFormat("00"));
+        byIndex(new MessageFormat("{0} {1}"), new DecimalFormat("0"));
         System.out.println("DONE");
+    }
+
+    static class OwnField extends MessageFormat.Field {
+        public OwnField() { super("x"); }
+        public boolean resolve() {
+            try { Object o = readResolve(); } catch (java.io.InvalidObjectException e) { return true; }
+            return false;
+        }
     }
 
     static class MyField extends MessageFormat.Field {
@@ -64,6 +75,7 @@ public class TestMessageFormat {
         m.setLocale(l);
         /*@ nullable */ Format[] f = m.getFormats();
         //@ check f != null;
+        if (f.length == 0) return;
         m.setFormats(f);
         m.setFormatsByArgumentIndex(f);
         m.setFormatByArgumentIndex(5, null);
@@ -119,39 +131,6 @@ public class TestMessageFormat {
         m.setLocale(l);
         /*@ nullable */ Format[] f = m.getFormats();
         //@ check f == null;
-    }
-
-    public static void wrong_formats_2(MessageFormat m, Locale l) throws ParseException {
-        m.setLocale(l);
-        /*@ nullable */ Format[] f = m.getFormats();
-        m.setFormats(f);
-        m.setFormatsByArgumentIndex(f);
-        m.setFormatByArgumentIndex(5, null);
-        m.setFormat(0, null);
-        //@ check m.getLocale() != l;
-    }
-
-    public static void wrong_formats_3(MessageFormat m, Locale l) throws ParseException {
-        m.setLocale(l);
-        /*@ nullable */ Format[] f = m.getFormats();
-        m.setFormats(f);
-        m.setFormatsByArgumentIndex(f);
-        m.setFormatByArgumentIndex(5, null);
-        m.setFormat(0, null);
-        m.applyPattern("b {0}");
-        //@ check m.getLocale() != l;
-    }
-
-    public static void wrong_formats_4(MessageFormat m, Locale l) throws ParseException {
-        m.setLocale(l);
-        /*@ nullable */ Format[] f = m.getFormats();
-        m.setFormats(f);
-        m.setFormatsByArgumentIndex(f);
-        m.setFormatByArgumentIndex(5, null);
-        m.setFormat(0, null);
-        m.applyPattern("b {0}");
-        String p = m.toPattern();
-        //@ check p == null;
     }
 
     public static void wrong_parse_1(MessageFormat m) throws ParseException {
@@ -219,5 +198,56 @@ public class TestMessageFormat {
         if (o != null) return;
         int k = p.getIndex();
         //@ check k != 0;
+    }
+
+    public static void resolveField(OwnField f) throws ParseException {
+        boolean b = f.resolve();
+    }
+
+    public static void getSetFormat(MessageFormat f, Format g, Format h) throws ParseException {
+        if (f.getFormats().length != 2) return;
+        f.setFormat(0, g);
+        f.setFormat(1, h);
+        /*@ nullable */ Format[] a = f.getFormats();
+        //@ check a.length == 2;
+        f.setFormat(0, null);
+        /*@ nullable */ Format[] b = f.getFormats();
+        //@ check b.length == 2;
+        //@ check a[0] == g & a[1] == h;
+        //@ check b[0] == null & b[1] == h;
+    }
+
+    public static void badIndex(MessageFormat f, Format g, int n) throws ParseException {
+        if (0 <= n && n < f.getFormats().length) return;
+        boolean t = false;
+        try { f.setFormat(n, g); } catch (ArrayIndexOutOfBoundsException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void wrong_formatsAreCopies(MessageFormat f, Format g) throws ParseException {
+        if (f.getFormats().length != 2) return;
+        f.setFormat(0, g);
+        /*@ nullable */ Format[] c = f.getFormats();
+        c[0] = null;
+        /*@ nullable */ Format[] a = f.getFormats();
+        //@ check a[0] == null;
+    }
+
+    public static void setAllFormats(MessageFormat f, Format g, Format h) throws ParseException {
+        if (f.getFormats().length != 2) return;
+        f.setFormat(1, h);
+        f.setFormats(new Format[]{ g });
+        /*@ nullable */ Format[] a = f.getFormats();
+        //@ check a.length == 2;
+        //@ check a[0] == g & a[1] == h;
+    }
+
+    public static void byIndex(MessageFormat f, Format g) throws ParseException {
+        int n = f.getFormats().length;
+        f.setFormatByArgumentIndex(0, g);
+        /*@ nullable */ Format[] a = f.getFormatsByArgumentIndex();
+        f.setFormatsByArgumentIndex(a);
+        int m = f.getFormats().length;
+        //@ check m == n;
     }
 }

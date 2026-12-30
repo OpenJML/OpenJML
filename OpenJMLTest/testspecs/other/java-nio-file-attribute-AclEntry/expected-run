@@ -1,38 +1,38 @@
 OUT:
-testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:66: verify: JML assertion is false
+testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:72: verify: JML assertion is false
         //@ check e.type() != AclEntryType.ALLOW;
             ^
-testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:71: verify: JML assertion is false
+testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:77: verify: JML assertion is false
         //@ check e.principal() != u;
             ^
-testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:77: verify: JML assertion is false
+testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:83: verify: JML assertion is false
         //@ check p == null;
             ^
-testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:84: verify: JML assertion is false
+testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:90: verify: JML assertion is false
         //@ check g == null;
             ^
-testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:92: verify: JML assertion is false
+testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:98: verify: JML assertion is false
         //@ check s == null;
             ^
-testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:98: verify: JML assertion is false
+testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:104: verify: JML assertion is false
         //@ check d == e;
             ^
-testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:104: verify: JML assertion is false
+testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:110: verify: JML assertion is false
         //@ check d.type() != AclEntryType.DENY;
             ^
-testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:110: verify: JML assertion is false
+testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:116: verify: JML assertion is false
         //@ check d.principal() != u;
             ^
-testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:117: verify: JML assertion is false
+testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:123: verify: JML assertion is false
         //@ check !b;
             ^
-testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:125: verify: JML assertion is false
+testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:131: verify: JML assertion is false
         //@ check c;
             ^
-testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:134: verify: JML assertion is false
+testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:140: verify: JML assertion is false
         //@ check f;
             ^
-testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:140: verify: JML assertion is false
+testspecs/other/java-nio-file-attribute-AclEntry/TestAclEntry.java:146: verify: JML assertion is false
         //@ check !thrown;
             ^
 DONE

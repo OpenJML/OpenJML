@@ -36,6 +36,9 @@ public class TestDateFormat {
         wrong_moreInstances_2(java.util.Locale.US);
         wrong_fields(DateFormat.getInstance(), Calendar.getInstance());
         wrong_format(DateFormat.getInstance(), new Date());
+        getSetLenient(DateFormat.getInstance(), true, false);
+        getSetCalendar(DateFormat.getInstance(), java.util.Calendar.getInstance(), java.util.Calendar.getInstance());
+        getSetNumberFormat(DateFormat.getInstance(), NumberFormat.getInstance(), NumberFormat.getInstance());
         System.out.println("DONE");
     }
 
@@ -261,5 +264,38 @@ public class TestDateFormat {
         String s = f.format(d);
         int n = s.length();
         //@ check n == 0;
+    }
+
+    public static void getSetLenient(DateFormat x, boolean a, boolean b) throws ParseException {
+        boolean p = x.isLenient();
+        x.setLenient(a);
+        boolean q = x.isLenient();
+        x.setLenient(b);
+        boolean r = x.isLenient();
+        x.setLenient(q);
+        boolean s = x.isLenient();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetCalendar(DateFormat x, java.util.Calendar a, java.util.Calendar b) throws ParseException {
+        java.util.Calendar p = x.getCalendar();
+        x.setCalendar(a);
+        java.util.Calendar q = x.getCalendar();
+        x.setCalendar(b);
+        java.util.Calendar r = x.getCalendar();
+        x.setCalendar(q);
+        java.util.Calendar s = x.getCalendar();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void getSetNumberFormat(DateFormat x, NumberFormat a, NumberFormat b) throws ParseException {
+        NumberFormat p = x.getNumberFormat();
+        x.setNumberFormat(a);
+        NumberFormat q = x.getNumberFormat();
+        x.setNumberFormat(b);
+        NumberFormat r = x.getNumberFormat();
+        x.setNumberFormat(q);
+        NumberFormat s = x.getNumberFormat();
+        //@ check q == a & r == b & s == a;
     }
 }

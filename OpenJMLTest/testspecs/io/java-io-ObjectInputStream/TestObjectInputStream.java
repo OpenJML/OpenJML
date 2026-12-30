@@ -102,6 +102,7 @@ public class TestObjectInputStream {
     // Not called: these need arguments that RAC cannot be given here
     @org.jmlspecs.annotation.SkipEsc
     public static void escOnly() throws IOException, ClassNotFoundException {
+        oldReadLine(null);
         readDescriptor(null);
         wrong_readDescriptor(null);
     }
@@ -223,5 +224,9 @@ public class TestObjectInputStream {
         boolean b = f.defaulted("a");
         ObjectStreamClass c = f.getObjectStreamClass();
         //@ check c == null;
+    }
+
+    public static void oldReadLine(ObjectInputStream s) throws IOException, ClassNotFoundException {
+        /*@ nullable */ String t = s.readLine();
     }
 }

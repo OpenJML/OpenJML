@@ -24,6 +24,12 @@ public class TestAclEntry {
         System.out.println("DONE");
     }
 
+    // Not called: these need arguments that RAC cannot be given here
+    @org.jmlspecs.annotation.SkipEsc
+    public static void escOnly() throws java.io.IOException {
+        builderTwice(null);
+    }
+
     public static void build(UserPrincipal u) throws java.io.IOException {
         AclEntry e = AclEntry.newBuilder().setType(AclEntryType.ALLOW).setPrincipal(u).setPermissions(AclEntryPermission.READ_DATA).setFlags(AclEntryFlag.FILE_INHERIT).build();
         //@ check e.type() == AclEntryType.ALLOW;
@@ -138,5 +144,12 @@ public class TestAclEntry {
         boolean thrown = false;
         try { AclEntry.newBuilder().build(); } catch (IllegalStateException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void builderTwice(AclEntry e) throws java.io.IOException {
+        AclEntry a = AclEntry.newBuilder(e).setType(AclEntryType.DENY).build();
+        AclEntry b = AclEntry.newBuilder(a).setType(AclEntryType.ALLOW).build();
+        AclEntryType s = a.type(), t = b.type();
+        //@ check s == AclEntryType.DENY & t == AclEntryType.ALLOW;
     }
 }

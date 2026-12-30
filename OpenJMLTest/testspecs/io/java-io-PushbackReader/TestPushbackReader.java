@@ -35,6 +35,7 @@ public class TestPushbackReader {
         wrong_closed_2();
         wrong_closed_3();
         wrong_closed_4();
+        badRange(new PushbackReader(new StringReader("a")), new char[2], 1, 2);
         System.out.println("DONE");
     }
 
@@ -303,5 +304,13 @@ public class TestPushbackReader {
         thrown = false;
         try { r.unread('a'); } catch (IOException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void badRange(PushbackReader r, char[] b, int o, int n) throws IOException {
+        if (o >= 0 && n >= 0 && n <= b.length - o) return;
+        //-RAC@ assume r.isOpen;
+        boolean t = false;
+        try { int i = r.read(b, o, n); } catch (IndexOutOfBoundsException e) { t = true; }
+        //@ check t;
     }
 }

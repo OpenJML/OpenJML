@@ -33,6 +33,7 @@ public class TestStringCharacterIterator {
         wrong_exceptions();
         copy();
         wrong_copy();
+        nullText(new StringCharacterIterator("a"));
         System.out.println("DONE");
     }
 
@@ -273,5 +274,11 @@ public class TestStringCharacterIterator {
         StringCharacterIterator it = new StringCharacterIterator("abcd", 2);
         CharacterIterator c = (CharacterIterator)it.clone();
         //@ check c.getIndex() == 1; // ERROR
+    }
+
+    public static void nullText(StringCharacterIterator i) {
+        boolean t = false;
+        try { i.setText(null); } catch (NullPointerException e) { t = true; }
+        //@ check t;
     }
 }

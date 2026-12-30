@@ -25,27 +25,27 @@ Starting proof of TestAsynchronousFileChannel.badPosition(java.nio.channels.Asyn
 Feasibility check - at implicit return : OK
 Completed proof of TestAsynchronousFileChannel.badPosition(java.nio.channels.AsynchronousFileChannel) with prover !!!! - no warnings
 Starting proof of TestAsynchronousFileChannel.wrong_size_1(java.nio.channels.AsynchronousFileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_size_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_size_1
         //@ check !(n >= 0);
             ^
 Completed proof of TestAsynchronousFileChannel.wrong_size_1(java.nio.channels.AsynchronousFileChannel) with prover !!!! - with warnings
 Starting proof of TestAsynchronousFileChannel.wrong_size_2(java.nio.channels.AsynchronousFileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_size_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_size_2
         //@ check d != c;
             ^
 Completed proof of TestAsynchronousFileChannel.wrong_size_2(java.nio.channels.AsynchronousFileChannel) with prover !!!! - with warnings
 Starting proof of TestAsynchronousFileChannel.wrong_lock_1(java.nio.channels.AsynchronousFileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_lock_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_lock_1
             //@ check p != 2;
                 ^
 Completed proof of TestAsynchronousFileChannel.wrong_lock_1(java.nio.channels.AsynchronousFileChannel) with prover !!!! - with warnings
 Starting proof of TestAsynchronousFileChannel.wrong_lock_2(java.nio.channels.AsynchronousFileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:113: verify: The prover cannot establish an assertion (Assert) in method wrong_lock_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_lock_2
             //@ check !(v & !s);
                 ^
 Completed proof of TestAsynchronousFileChannel.wrong_lock_2(java.nio.channels.AsynchronousFileChannel) with prover !!!! - with warnings
 Starting proof of TestAsynchronousFileChannel.wrong_badPosition(java.nio.channels.AsynchronousFileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_badPosition
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:129: verify: The prover cannot establish an assertion (Assert) in method wrong_badPosition
         //@ check !thrown;
             ^
 Completed proof of TestAsynchronousFileChannel.wrong_badPosition(java.nio.channels.AsynchronousFileChannel) with prover !!!! - with warnings
@@ -84,59 +84,67 @@ Starting proof of TestAsynchronousFileChannel.openWith(java.util.Set<java.nio.fi
 Feasibility check - at implicit return : OK
 Completed proof of TestAsynchronousFileChannel.openWith(java.util.Set<java.nio.file.OpenOption>) with prover !!!! - no warnings
 Starting proof of TestAsynchronousFileChannel.wrong_readFuture(java.nio.channels.AsynchronousFileChannel,java.nio.ByteBuffer) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:192: verify: The prover cannot establish an assertion (Assert) in method wrong_readFuture
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_readFuture
         //@ check r == null;
             ^
 Completed proof of TestAsynchronousFileChannel.wrong_readFuture(java.nio.channels.AsynchronousFileChannel,java.nio.ByteBuffer) with prover !!!! - with warnings
 Starting proof of TestAsynchronousFileChannel.wrong_writeFuture(java.nio.channels.AsynchronousFileChannel,java.nio.ByteBuffer) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:197: verify: The prover cannot establish an assertion (Assert) in method wrong_writeFuture
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:206: verify: The prover cannot establish an assertion (Assert) in method wrong_writeFuture
         //@ check w == null;
             ^
 Completed proof of TestAsynchronousFileChannel.wrong_writeFuture(java.nio.channels.AsynchronousFileChannel,java.nio.ByteBuffer) with prover !!!! - with warnings
 Starting proof of TestAsynchronousFileChannel.wrong_badRead(java.nio.channels.AsynchronousFileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:204: verify: The prover cannot establish an assertion (Assert) in method wrong_badRead
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:213: verify: The prover cannot establish an assertion (Assert) in method wrong_badRead
         //@ check !thrown;
             ^
 Completed proof of TestAsynchronousFileChannel.wrong_badRead(java.nio.channels.AsynchronousFileChannel) with prover !!!! - with warnings
 Starting proof of TestAsynchronousFileChannel.wrong_locks(java.nio.channels.AsynchronousFileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:209: verify: The prover cannot establish an assertion (Assert) in method wrong_locks
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:218: verify: The prover cannot establish an assertion (Assert) in method wrong_locks
         //@ check f == null;
             ^
 Completed proof of TestAsynchronousFileChannel.wrong_locks(java.nio.channels.AsynchronousFileChannel) with prover !!!! - with warnings
 Starting proof of TestAsynchronousFileChannel.wrong_lockAll(java.nio.channels.AsynchronousFileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:216: verify: The prover cannot establish an assertion (Assert) in method wrong_lockAll
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:225: verify: The prover cannot establish an assertion (Assert) in method wrong_lockAll
         //@ check f == null;
             ^
 Completed proof of TestAsynchronousFileChannel.wrong_lockAll(java.nio.channels.AsynchronousFileChannel) with prover !!!! - with warnings
 Starting proof of TestAsynchronousFileChannel.wrong_tryLockAll(java.nio.channels.AsynchronousFileChannel) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:224: verify: The prover cannot establish an assertion (Assert) in method wrong_tryLockAll
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:233: verify: The prover cannot establish an assertion (Assert) in method wrong_tryLockAll
         //@ check p != 0;
             ^
 Completed proof of TestAsynchronousFileChannel.wrong_tryLockAll(java.nio.channels.AsynchronousFileChannel) with prover !!!! - with warnings
 Starting proof of TestAsynchronousFileChannel.wrong_handlers(java.nio.channels.AsynchronousFileChannel,java.nio.ByteBuffer,TestAsynchronousFileChannel.Handler<Integer>) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:229: verify: The prover cannot establish an assertion (Assert) in method wrong_handlers
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:238: verify: The prover cannot establish an assertion (Assert) in method wrong_handlers
         //@ check h == null;
             ^
 Completed proof of TestAsynchronousFileChannel.wrong_handlers(java.nio.channels.AsynchronousFileChannel,java.nio.ByteBuffer,TestAsynchronousFileChannel.Handler<Integer>) with prover !!!! - with warnings
 Starting proof of TestAsynchronousFileChannel.wrong_readHandler(java.nio.channels.AsynchronousFileChannel,java.nio.ByteBuffer,TestAsynchronousFileChannel.Handler<Integer>) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:235: verify: The prover cannot establish an assertion (Assert) in method wrong_readHandler
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:244: verify: The prover cannot establish an assertion (Assert) in method wrong_readHandler
         //@ check h == null;
             ^
 Completed proof of TestAsynchronousFileChannel.wrong_readHandler(java.nio.channels.AsynchronousFileChannel,java.nio.ByteBuffer,TestAsynchronousFileChannel.Handler<Integer>) with prover !!!! - with warnings
 Starting proof of TestAsynchronousFileChannel.wrong_lockHandler(java.nio.channels.AsynchronousFileChannel,TestAsynchronousFileChannel.Handler<java.nio.channels.FileLock>) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:240: verify: The prover cannot establish an assertion (Assert) in method wrong_lockHandler
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:249: verify: The prover cannot establish an assertion (Assert) in method wrong_lockHandler
         //@ check h == null;
             ^
 Completed proof of TestAsynchronousFileChannel.wrong_lockHandler(java.nio.channels.AsynchronousFileChannel,TestAsynchronousFileChannel.Handler<java.nio.channels.FileLock>) with prover !!!! - with warnings
 Starting proof of TestAsynchronousFileChannel.wrong_lockRegionHandler(java.nio.channels.AsynchronousFileChannel,TestAsynchronousFileChannel.Handler<java.nio.channels.FileLock>) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:245: verify: The prover cannot establish an assertion (Assert) in method wrong_lockRegionHandler
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:254: verify: The prover cannot establish an assertion (Assert) in method wrong_lockRegionHandler
         //@ check h == null;
             ^
 Completed proof of TestAsynchronousFileChannel.wrong_lockRegionHandler(java.nio.channels.AsynchronousFileChannel,TestAsynchronousFileChannel.Handler<java.nio.channels.FileLock>) with prover !!!! - with warnings
 Starting proof of TestAsynchronousFileChannel.wrong_openWith(java.util.Set<java.nio.file.OpenOption>) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:251: verify: The prover cannot establish an assertion (Assert) in method wrong_openWith
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-AsynchronousFileChannel/TestAsynchronousFileChannel.java:260: verify: The prover cannot establish an assertion (Assert) in method wrong_openWith
         //@ check !b;
             ^
 Completed proof of TestAsynchronousFileChannel.wrong_openWith(java.util.Set<java.nio.file.OpenOption>) with prover !!!! - with warnings
+Starting proof of TestAsynchronousFileChannel.badTruncate(java.nio.channels.AsynchronousFileChannel,long) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousFileChannel.badTruncate(java.nio.channels.AsynchronousFileChannel,long) with prover !!!! - no warnings
+Starting proof of TestAsynchronousFileChannel.badLock(java.nio.channels.AsynchronousFileChannel,long,long) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestAsynchronousFileChannel.badLock(java.nio.channels.AsynchronousFileChannel,long,long) with prover !!!! - no warnings
 Completed proving methods in TestAsynchronousFileChannel
 16 verification failures

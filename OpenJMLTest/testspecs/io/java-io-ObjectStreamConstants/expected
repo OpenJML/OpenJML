@@ -3,19 +3,22 @@ Starting proof of TestObjectStreamConstants.values() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestObjectStreamConstants.values() with prover !!!! - no warnings
 Starting proof of TestObjectStreamConstants.wrong_values_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamConstants/TestObjectStreamConstants.java:25: verify: The prover cannot establish an assertion (Assert) in method wrong_values_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamConstants/TestObjectStreamConstants.java:26: verify: The prover cannot establish an assertion (Assert) in method wrong_values_1
         //@ check m != -21267;
             ^
 Completed proof of TestObjectStreamConstants.wrong_values_1() with prover !!!! - with warnings
 Starting proof of TestObjectStreamConstants.wrong_values_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamConstants/TestObjectStreamConstants.java:30: verify: The prover cannot establish an assertion (Assert) in method wrong_values_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamConstants/TestObjectStreamConstants.java:31: verify: The prover cannot establish an assertion (Assert) in method wrong_values_2
         //@ check !(r == n + 1);
             ^
 Completed proof of TestObjectStreamConstants.wrong_values_2() with prover !!!! - with warnings
 Starting proof of TestObjectStreamConstants.wrong_values_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamConstants/TestObjectStreamConstants.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_values_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamConstants/TestObjectStreamConstants.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_values_3
         //@ check v != 2;
             ^
 Completed proof of TestObjectStreamConstants.wrong_values_3() with prover !!!! - with warnings
+Starting proof of TestObjectStreamConstants.permissions() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamConstants.permissions() with prover !!!! - no warnings
 Completed proving methods in TestObjectStreamConstants
 3 verification failures

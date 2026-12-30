@@ -1,62 +1,62 @@
 OUT:
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:137: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:138: verify: JML assertion is false
         //@ check !y;
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:145: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:146: verify: JML assertion is false
         //@ check d != c;
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:154: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:155: verify: JML assertion is false
         //@ check !(-1 <= e <= 65535);
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:162: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:163: verify: JML assertion is false
         //@ check !(a == 'y');
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:170: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:171: verify: JML assertion is false
         //@ check !(b == 'x');
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:178: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:179: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:187: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:188: verify: JML assertion is false
         //@ check n != 3;
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:196: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:197: verify: JML assertion is false
         //@ check !(buf[0] == 'w');
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:205: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:206: verify: JML assertion is false
         //@ check !(buf[2] == 'y');
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:212: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:213: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:221: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:222: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:228: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:229: verify: JML assertion is false
         //@ check n != 2;
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:236: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:237: verify: JML assertion is false
         //@ check !(c == 'z');
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:246: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:247: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:252: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:253: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:258: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:259: verify: JML assertion is false
         //@ check s;
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:266: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:267: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:276: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:277: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:295: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:296: verify: JML assertion is false
         //@ check !thrown;
             ^
-testspecs/io/java-io-PushbackReader/TestPushbackReader.java:305: verify: JML assertion is false
+testspecs/io/java-io-PushbackReader/TestPushbackReader.java:306: verify: JML assertion is false
         //@ check !thrown;
             ^
 DONE

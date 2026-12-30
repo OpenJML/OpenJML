@@ -28,6 +28,8 @@ public class TestDatagramChannel {
         wrong_transferPart_2(self(), new ByteBuffer[]{ ByteBuffer.allocate(2), ByteBuffer.allocate(2) });
         badTransfer(self(), new ByteBuffer[]{ ByteBuffer.allocate(2) });
         wrong_badTransfer(self(), new ByteBuffer[]{ ByteBuffer.allocate(2) });
+        badReadRange(new java.nio.ByteBuffer[]{ java.nio.ByteBuffer.allocate(1) }, 1, 1);
+        receiveReadOnly(java.nio.ByteBuffer.allocate(1));
         System.out.println("DONE");
     }
 
@@ -196,5 +198,21 @@ public class TestDatagramChannel {
         boolean thrown = false;
         try { c.write(b, 1, b.length); } catch (IndexOutOfBoundsException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void badReadRange(java.nio.ByteBuffer[] b, int o, int n) throws java.io.IOException {
+        if (o >= 0 && n >= 0 && n <= b.length - o) return;
+        DatagramChannel c = DatagramChannel.open();
+        boolean t = false;
+        try { long l = c.read(b, o, n); } catch (IndexOutOfBoundsException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void receiveReadOnly(java.nio.ByteBuffer b) throws java.io.IOException {
+        DatagramChannel c = DatagramChannel.open();
+        java.nio.ByteBuffer d = b.asReadOnlyBuffer();
+        boolean t = false;
+        try { java.net.SocketAddress a = c.receive(d); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
     }
 }

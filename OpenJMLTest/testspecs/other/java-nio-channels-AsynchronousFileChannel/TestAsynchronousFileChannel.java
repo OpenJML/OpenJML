@@ -35,7 +35,16 @@ public class TestAsynchronousFileChannel {
         wrong_lockRegionHandler(both(), new Handler<FileLock>());
         openWith(java.util.Set.of(java.nio.file.StandardOpenOption.READ, java.nio.file.StandardOpenOption.DELETE_ON_CLOSE));
         wrong_openWith(java.util.Set.of(java.nio.file.StandardOpenOption.READ, java.nio.file.StandardOpenOption.DELETE_ON_CLOSE));
+        badTruncate(channel(), -1);
+        badLock(channel(), -1, 1);
         System.out.println("DONE");
+    }
+
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static AsynchronousFileChannel channel() throws java.io.IOException {
+        java.io.File f = java.io.File.createTempFile("TestAsynchronousFileChannel", null);
+        f.deleteOnExit();
+        return AsynchronousFileChannel.open(f.toPath(), java.nio.file.StandardOpenOption.READ, java.nio.file.StandardOpenOption.WRITE);
     }
 
     // Calls the protected constructor
@@ -250,5 +259,22 @@ public class TestAsynchronousFileChannel {
         boolean b = c.isOpen();
         //@ check !b;
         c.close();
+    }
+
+    public static void badTruncate(AsynchronousFileChannel c, long n) throws Exception {
+        if (n >= 0) return;
+        boolean t = false;
+        try { c.truncate(n); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void badLock(AsynchronousFileChannel c, long p, long n) throws Exception {
+        if (p >= 0 && n >= 0) return;
+        //-RAC@ assume c.isOpen();
+        boolean t0 = false;
+        try { java.util.concurrent.Future<FileLock> f = c.lock(p, n, false); } catch (IllegalArgumentException e) { t0 = true; }
+        boolean t1 = false;
+        try { FileLock l = c.tryLock(p, n, false); } catch (IllegalArgumentException e) { t1 = true; }
+        //@ check t0 & t1;
     }
 }

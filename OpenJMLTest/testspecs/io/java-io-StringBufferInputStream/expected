@@ -1,0 +1,20 @@
+Proving methods in TestStringBufferInputStream
+Starting proof of TestStringBufferInputStream.readAll() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferInputStream.readAll() with prover !!!! - no warnings
+Starting proof of TestStringBufferInputStream.resetRead(String) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferInputStream.resetRead(String) with prover !!!! - no warnings
+Starting proof of TestStringBufferInputStream.lowBits() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferInputStream.lowBits() with prover !!!! - no warnings
+Starting proof of TestStringBufferInputStream.skipRead() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferInputStream.skipRead() with prover !!!! - no warnings
+Starting proof of TestStringBufferInputStream.readRange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestStringBufferInputStream.readRange() with prover !!!! - no warnings
+Completed proving methods in TestStringBufferInputStream
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-StringBufferInputStream/TestStringBufferInputStream.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.

@@ -30,6 +30,8 @@ public class TestCharset {
         encodeBuffer(StandardCharsets.UTF_8, CharBuffer.wrap("ab"));
         wrong_encodeBuffer_1(StandardCharsets.UTF_8, CharBuffer.wrap("ab"));
         wrong_encodeBuffer_2(StandardCharsets.UTF_8, CharBuffer.wrap("ab"));
+        containsItself(StandardCharsets.UTF_8);
+        wrong_contains(StandardCharsets.US_ASCII, StandardCharsets.UTF_8);
         System.out.println("DONE");
     }
 
@@ -214,5 +216,15 @@ public class TestCharset {
         ByteBuffer d = c.encode(b);
         java.util.SortedMap<String,Charset> m = Charset.availableCharsets();
         //@ check m == null;
+    }
+
+    public static void containsItself(Charset c) {
+        boolean b = c.contains(c);
+        //@ check b;
+    }
+
+    public static void wrong_contains(Charset c, Charset d) {
+        boolean b = c.contains(d);
+        //@ check b;
     }
 }

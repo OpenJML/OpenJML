@@ -15,87 +15,87 @@ Starting proof of TestDecimalFormat.equality(java.text.DecimalFormat) with prove
 Feasibility check - at implicit return : OK
 Completed proof of TestDecimalFormat.equality(java.text.DecimalFormat) with prover !!!! - no warnings
 Starting proof of TestDecimalFormat.wrong_affixes_1(java.text.DecimalFormat,String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:93: verify: The prover cannot establish an assertion (Assert) in method wrong_affixes_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:111: verify: The prover cannot establish an assertion (Assert) in method wrong_affixes_1
         //@ check d.getPositivePrefix() != s;
             ^
 Completed proof of TestDecimalFormat.wrong_affixes_1(java.text.DecimalFormat,String) with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_affixes_2(java.text.DecimalFormat,String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_affixes_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_affixes_2
         //@ check d.getNegativePrefix() != s;
             ^
 Completed proof of TestDecimalFormat.wrong_affixes_2(java.text.DecimalFormat,String) with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_affixes_3(java.text.DecimalFormat,String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:106: verify: The prover cannot establish an assertion (Assert) in method wrong_affixes_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:124: verify: The prover cannot establish an assertion (Assert) in method wrong_affixes_3
         //@ check d.getPositiveSuffix() != s;
             ^
 Completed proof of TestDecimalFormat.wrong_affixes_3(java.text.DecimalFormat,String) with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_affixes_4(java.text.DecimalFormat,String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:114: verify: The prover cannot establish an assertion (Assert) in method wrong_affixes_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_affixes_4
         //@ check d.getNegativeSuffix() != s;
             ^
 Completed proof of TestDecimalFormat.wrong_affixes_4(java.text.DecimalFormat,String) with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_sizes_1(java.text.DecimalFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:119: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes_1
         //@ check d.getMultiplier() != 100;
             ^
 Completed proof of TestDecimalFormat.wrong_sizes_1(java.text.DecimalFormat) with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_sizes_2(java.text.DecimalFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:143: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes_2
         //@ check d.getGroupingSize() != 4;
             ^
 Completed proof of TestDecimalFormat.wrong_sizes_2(java.text.DecimalFormat) with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_sizes_3(java.text.DecimalFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:132: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:150: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes_3
         //@ check !d.isParseBigDecimal();
             ^
 Completed proof of TestDecimalFormat.wrong_sizes_3(java.text.DecimalFormat) with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_sizes_4(java.text.DecimalFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes_4
         //@ check !d.isDecimalSeparatorAlwaysShown();
             ^
 Completed proof of TestDecimalFormat.wrong_sizes_4(java.text.DecimalFormat) with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_sizes_5(java.text.DecimalFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes_5
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:167: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes_5
         //@ check d.getMaximumFractionDigits() != 5;
             ^
 Completed proof of TestDecimalFormat.wrong_sizes_5(java.text.DecimalFormat) with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_sizes_6(java.text.DecimalFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes_6
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:177: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes_6
         //@ check d.getRoundingMode() != RoundingMode.FLOOR;
             ^
 Completed proof of TestDecimalFormat.wrong_sizes_6(java.text.DecimalFormat) with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_badSize(java.text.DecimalFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_badSize
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:183: verify: The prover cannot establish an assertion (Assert) in method wrong_badSize
         //@ check !thrown;
             ^
 Completed proof of TestDecimalFormat.wrong_badSize(java.text.DecimalFormat) with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_use_1(java.text.DecimalFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:170: verify: The prover cannot establish an assertion (Assert) in method wrong_use_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:188: verify: The prover cannot establish an assertion (Assert) in method wrong_use_1
         //@ check c != b;
             ^
 Completed proof of TestDecimalFormat.wrong_use_1(java.text.DecimalFormat) with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_use_2(java.text.DecimalFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_use_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_use_2
         //@ check n == null;
             ^
 Completed proof of TestDecimalFormat.wrong_use_2(java.text.DecimalFormat) with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_use_3(java.text.DecimalFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:184: verify: The prover cannot establish an assertion (Assert) in method wrong_use_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:202: verify: The prover cannot establish an assertion (Assert) in method wrong_use_3
         //@ check !(p != null & q != null);
             ^
 Completed proof of TestDecimalFormat.wrong_use_3(java.text.DecimalFormat) with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_use_4(java.text.DecimalFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_use_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:212: verify: The prover cannot establish an assertion (Assert) in method wrong_use_4
         //@ check s == null;
             ^
 Completed proof of TestDecimalFormat.wrong_use_4(java.text.DecimalFormat) with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_equality_1(java.text.DecimalFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:199: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:217: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
         //@ check !b;
             ^
 Completed proof of TestDecimalFormat.wrong_equality_1(java.text.DecimalFormat) with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_equality_2(java.text.DecimalFormat) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:205: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:223: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
         //@ check c;
             ^
 Completed proof of TestDecimalFormat.wrong_equality_2(java.text.DecimalFormat) with prover !!!! - with warnings
@@ -107,24 +107,82 @@ Feasibility check - at return statement : OK
 Feasibility check - at implicit return : OK
 Completed proof of TestDecimalFormat.parsing(java.text.DecimalFormat,String) with prover !!!! - no warnings
 Starting proof of TestDecimalFormat.wrong_withSymbols_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:238: verify: The prover cannot establish an assertion (Assert) in method wrong_withSymbols_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:256: verify: The prover cannot establish an assertion (Assert) in method wrong_withSymbols_1
         //@ check n != 3;
             ^
 Completed proof of TestDecimalFormat.wrong_withSymbols_1() with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_withSymbols_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:249: verify: The prover cannot establish an assertion (Assert) in method wrong_withSymbols_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:267: verify: The prover cannot establish an assertion (Assert) in method wrong_withSymbols_2
         //@ check !(n >= 3);
             ^
 Completed proof of TestDecimalFormat.wrong_withSymbols_2() with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_withSymbols_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:262: verify: The prover cannot establish an assertion (Assert) in method wrong_withSymbols_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:280: verify: The prover cannot establish an assertion (Assert) in method wrong_withSymbols_3
         //@ check n != 2;
             ^
 Completed proof of TestDecimalFormat.wrong_withSymbols_3() with prover !!!! - with warnings
 Starting proof of TestDecimalFormat.wrong_parsing(java.text.DecimalFormat,String) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:270: verify: The prover cannot establish an assertion (Assert) in method wrong_parsing
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:288: verify: The prover cannot establish an assertion (Assert) in method wrong_parsing
         //@ check k != 0;
             ^
 Completed proof of TestDecimalFormat.wrong_parsing(java.text.DecimalFormat,String) with prover !!!! - with warnings
+Starting proof of TestDecimalFormat.getSetSymbols(java.text.DecimalFormat,java.text.DecimalFormatSymbols) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormat.getSetSymbols(java.text.DecimalFormat,java.text.DecimalFormatSymbols) with prover !!!! - no warnings
+Starting proof of TestDecimalFormat.wrong_symbolsAreCopied(java.text.DecimalFormat,java.text.DecimalFormatSymbols) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:307: verify: The prover cannot establish an assertion (Assert) in method wrong_symbolsAreCopied
+        //@ check c == 'b';
+            ^
+Completed proof of TestDecimalFormat.wrong_symbolsAreCopied(java.text.DecimalFormat,java.text.DecimalFormatSymbols) with prover !!!! - with warnings
+Starting proof of TestDecimalFormat.getSetRounding(java.text.DecimalFormat) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormat.getSetRounding(java.text.DecimalFormat) with prover !!!! - no warnings
+Starting proof of TestDecimalFormat.getSetFlags(java.text.DecimalFormat,boolean,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormat.getSetFlags(java.text.DecimalFormat,boolean,int) with prover !!!! - no warnings
+Starting proof of TestDecimalFormat.getSetPositivePrefix(java.text.DecimalFormat,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormat.getSetPositivePrefix(java.text.DecimalFormat,String,String) with prover !!!! - no warnings
+Starting proof of TestDecimalFormat.getSetNegativePrefix(java.text.DecimalFormat,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormat.getSetNegativePrefix(java.text.DecimalFormat,String,String) with prover !!!! - no warnings
+Starting proof of TestDecimalFormat.getSetPositiveSuffix(java.text.DecimalFormat,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormat.getSetPositiveSuffix(java.text.DecimalFormat,String,String) with prover !!!! - no warnings
+Starting proof of TestDecimalFormat.getSetNegativeSuffix(java.text.DecimalFormat,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormat.getSetNegativeSuffix(java.text.DecimalFormat,String,String) with prover !!!! - no warnings
+Starting proof of TestDecimalFormat.getSetMultiplier(java.text.DecimalFormat,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormat.getSetMultiplier(java.text.DecimalFormat,int,int) with prover !!!! - no warnings
+Starting proof of TestDecimalFormat.getSetGroupingSize(java.text.DecimalFormat,int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormat.getSetGroupingSize(java.text.DecimalFormat,int,int) with prover !!!! - no warnings
+Starting proof of TestDecimalFormat.getSetDecimalSeparatorAlwaysShown(java.text.DecimalFormat,boolean,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormat.getSetDecimalSeparatorAlwaysShown(java.text.DecimalFormat,boolean,boolean) with prover !!!! - no warnings
+Starting proof of TestDecimalFormat.getSetParseBigDecimal(java.text.DecimalFormat,boolean,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormat.getSetParseBigDecimal(java.text.DecimalFormat,boolean,boolean) with prover !!!! - no warnings
+Starting proof of TestDecimalFormat.getSetMaximumIntegerDigits(java.text.DecimalFormat,int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormat.getSetMaximumIntegerDigits(java.text.DecimalFormat,int,int) with prover !!!! - no warnings
+Starting proof of TestDecimalFormat.getSetMinimumIntegerDigits(java.text.DecimalFormat,int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormat.getSetMinimumIntegerDigits(java.text.DecimalFormat,int,int) with prover !!!! - no warnings
+Starting proof of TestDecimalFormat.getSetMaximumFractionDigits(java.text.DecimalFormat,int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormat.getSetMaximumFractionDigits(java.text.DecimalFormat,int,int) with prover !!!! - no warnings
+Starting proof of TestDecimalFormat.getSetMinimumFractionDigits(java.text.DecimalFormat,int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormat.getSetMinimumFractionDigits(java.text.DecimalFormat,int,int) with prover !!!! - no warnings
+Starting proof of TestDecimalFormat.getSetCurrency(java.text.DecimalFormat,java.util.Currency,java.util.Currency) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDecimalFormat.getSetCurrency(java.text.DecimalFormat,java.util.Currency,java.util.Currency) with prover !!!! - no warnings
 Completed proving methods in TestDecimalFormat
-21 verification failures
+22 verification failures

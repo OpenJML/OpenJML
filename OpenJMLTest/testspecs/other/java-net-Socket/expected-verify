@@ -14,7 +14,7 @@ Skipping proof of java.net.Socket.Socket(@Nullable String,int) (Skipping java.ne
 Skipping proof of java.net.Socket.Socket(java.net.InetAddress,int) (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
 Skipping proof of java.net.Socket.Socket(@Nullable String,int,java.net.@Nullable InetAddress,int) (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
 Skipping proof of java.net.Socket.Socket(java.net.InetAddress,int,java.net.@Nullable InetAddress,int) (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
-Skipping proof of java.net.Socket.Socket(String,int,boolean) (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.Socket(@Nullable String,int,boolean) (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
 Skipping proof of java.net.Socket.Socket(java.net.InetAddress,int,boolean) (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
 Skipping proof of java.net.Socket.Socket(java.net.SocketAddress,java.net.SocketAddress,boolean) (Skipping java.net.Socket.Socket because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
 Skipping proof of java.net.Socket.createImpl() (Skipping java.net.Socket.createImpl because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
@@ -86,7 +86,7 @@ Skipping proof of java.net.Socket.isOutputShutdown() (Skipping java.net.Socket.i
 Starting proof of java.net.Socket.socketImplFactory() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.net.Socket.socketImplFactory() with prover !!!! - no warnings
-Skipping proof of java.net.Socket.setSocketImplFactory(java.net.SocketImplFactory) (Skipping java.net.Socket.setSocketImplFactory because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
+Skipping proof of java.net.Socket.setSocketImplFactory(java.net.@Nullable SocketImplFactory) (Skipping java.net.Socket.setSocketImplFactory because it does not match .*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*)
 Starting proof of java.net.Socket.setPerformancePreferences(int,int,int) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of java.net.Socket.setPerformancePreferences(int,int,int) with prover !!!! - no warnings

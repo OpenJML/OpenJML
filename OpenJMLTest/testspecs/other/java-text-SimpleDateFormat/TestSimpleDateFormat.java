@@ -17,6 +17,9 @@ public class TestSimpleDateFormat {
         wrong_parsing(new SimpleDateFormat("yyyy"), "x");
         wrong_construct(new Date());
         wrong_patterns(new SimpleDateFormat("yyyy"));
+        getSetPattern("yyyy", "MM");
+        getSetCentury(new SimpleDateFormat("yy"), new java.util.Date(0), new java.util.Date(5));
+        centuryCopied(new SimpleDateFormat("yy"));
         System.out.println("DONE");
     }
 
@@ -106,5 +109,35 @@ public class TestSimpleDateFormat {
         f.applyPattern("yy");
         int n = f.toPattern().length();
         //@ check n == 0;
+    }
+
+    public static void getSetPattern(String p, String q) throws ParseException {
+        SimpleDateFormat f = new SimpleDateFormat(p);
+        String a = f.toPattern();
+        f.applyPattern(q);
+        String b = f.toPattern();
+        f.applyPattern(a);
+        String c = f.toPattern();
+        //@ check a == p & b == q & c == p;
+    }
+
+    public static void getSetCentury(SimpleDateFormat f, java.util.Date a, java.util.Date b) throws ParseException {
+        long m = a.getTime(), n = b.getTime();
+        f.set2DigitYearStart(a);
+        java.util.Date p = f.get2DigitYearStart();
+        long i = p.getTime();
+        f.set2DigitYearStart(b);
+        java.util.Date q = f.get2DigitYearStart();
+        long j = q.getTime();
+        //@ check i == m & j == n;
+    }
+
+    public static void centuryCopied(SimpleDateFormat f) throws ParseException {
+        java.util.Date a = new java.util.Date(0);
+        f.set2DigitYearStart(a);
+        a.setTime(5);
+        java.util.Date p = f.get2DigitYearStart();
+        long i = p.getTime();
+        //@ check i == 0;
     }
 }

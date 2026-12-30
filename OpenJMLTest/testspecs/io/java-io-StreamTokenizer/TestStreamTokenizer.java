@@ -17,6 +17,8 @@ public class TestStreamTokenizer {
         syntax(new StreamTokenizer(new StringReader("a 1")));
         wrong_syntax_1(new StreamTokenizer(new StringReader("a 1")));
         wrong_syntax_2(new StreamTokenizer(new StringReader("a 1")));
+        ofStream();
+        wrong_ofStream();
         System.out.println("DONE");
     }
 
@@ -141,5 +143,17 @@ public class TestStreamTokenizer {
         t.lowerCaseMode(true);
         String s = t.toString();
         //@ check s == null;
+    }
+
+    public static void ofStream() throws IOException {
+        StreamTokenizer t = new StreamTokenizer(new ByteArrayInputStream(new byte[]{ 'a' }));
+        int n = t.lineno();
+        //@ check n == 1 & t.ttype == -4 & t.sval == null;
+    }
+
+    public static void wrong_ofStream() throws IOException {
+        StreamTokenizer t = new StreamTokenizer(new ByteArrayInputStream(new byte[]{ 'a' }));
+        int n = t.nextToken();
+        //@ check n == -1;
     }
 }

@@ -24,7 +24,27 @@ public class TestCharsetEncoder {
         wrong_callOthers(new MyEncoder(StandardCharsets.UTF_8));
         subclassReplacement(StandardCharsets.UTF_8);
         wrong_subclassReplacement(StandardCharsets.UTF_8);
+        badRates(StandardCharsets.UTF_8);
+        encodeAfterEnd(ended(), java.nio.CharBuffer.allocate(1), java.nio.ByteBuffer.allocate(9));
+        canEncodeAfterEnd(ended(), "a");
         System.out.println("DONE");
+    }
+
+    static class BadEncoder extends CharsetEncoder {
+        //@ public behavior
+        //@   recommends 0 < a & a <= m else IllegalArgumentException;
+        //@   signals_only IllegalArgumentException;
+        //@ pure
+        public BadEncoder(Charset c, float a, float m) { super(c, a, m); }
+        // inherits specs
+        @org.jmlspecs.annotation.SkipEsc
+        protected CoderResult encodeLoop(java.nio.CharBuffer in, java.nio.ByteBuffer out) { return CoderResult.UNDERFLOW; }
+    }
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static CharsetEncoder ended() {
+        CharsetEncoder c = StandardCharsets.UTF_8.newEncoder();
+        c.encode(java.nio.CharBuffer.allocate(1), java.nio.ByteBuffer.allocate(9), true);
+        return c;
     }
 
     // Calls the abstract method
@@ -191,5 +211,28 @@ public class TestCharsetEncoder {
         MyEncoder e = new MyEncoder(c, new byte[]{ 65 });
         Charset d = e.charset();
         //@ check d != c;
+    }
+
+    public static void badRates(Charset c) throws CharacterCodingException {
+        boolean t0 = false;
+        try { CharsetEncoder d = new BadEncoder(c, 0.0f, 1.0f); } catch (IllegalArgumentException e) { t0 = true; }
+        boolean t1 = false;
+        try { CharsetEncoder e = new BadEncoder(c, 2.0f, 1.0f); } catch (IllegalArgumentException e) { t1 = true; }
+        //@ check t0 & t1;
+    }
+
+    public static void encodeAfterEnd(CharsetEncoder c, java.nio.CharBuffer i, java.nio.ByteBuffer o) throws CharacterCodingException {
+        if (o.isReadOnly()) return;
+        //-RAC@ assume c.state == 2;
+        boolean t = false;
+        try { CoderResult r = c.encode(i, o, false); } catch (IllegalStateException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void canEncodeAfterEnd(CharsetEncoder c, String s) throws CharacterCodingException {
+        //-RAC@ assume c.state == 2;
+        boolean t = false;
+        try { boolean b = c.canEncode(s); } catch (IllegalStateException e) { t = true; }
+        //@ check t;
     }
 }

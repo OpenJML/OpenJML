@@ -1,7 +1,7 @@
 Proving methods in java.nio.channels.FileChannel
-Skipping proof of java.nio.channels.FileChannel.FileChannel() (Skipping java.nio.channels.FileChannel.FileChannel because it does not match .*FileChannel\.(force|lock|map|position|read|size|transferFrom|transferTo|truncate|tryLock|write)\(.*)
-Skipping proof of java.nio.channels.FileChannel.open(java.nio.file.Path,java.util.Set<? extends java.nio.file.OpenOption>,java.nio.file.attribute.FileAttribute<?>...) (Skipping java.nio.channels.FileChannel.open because it does not match .*FileChannel\.(force|lock|map|position|read|size|transferFrom|transferTo|truncate|tryLock|write)\(.*)
-Skipping proof of java.nio.channels.FileChannel.open(java.nio.file.Path,java.nio.file.OpenOption...) (Skipping java.nio.channels.FileChannel.open because it does not match .*FileChannel\.(force|lock|map|position|read|size|transferFrom|transferTo|truncate|tryLock|write)\(.*)
+Skipping proof of java.nio.channels.FileChannel.FileChannel() (Skipping java.nio.channels.FileChannel.FileChannel because it does not match .*FileChannel\.(force|lock|position|read|size|transferFrom|transferTo|truncate|tryLock|write)\(.*;.*FileChannel\.map\([^,]*,long,long\))
+Skipping proof of java.nio.channels.FileChannel.open(java.nio.file.Path,java.util.Set<? extends java.nio.file.OpenOption>,java.nio.file.attribute.FileAttribute<?>...) (Skipping java.nio.channels.FileChannel.open because it does not match .*FileChannel\.(force|lock|position|read|size|transferFrom|transferTo|truncate|tryLock|write)\(.*;.*FileChannel\.map\([^,]*,long,long\))
+Skipping proof of java.nio.channels.FileChannel.open(java.nio.file.Path,java.nio.file.OpenOption...) (Skipping java.nio.channels.FileChannel.open because it does not match .*FileChannel\.(force|lock|position|read|size|transferFrom|transferTo|truncate|tryLock|write)\(.*;.*FileChannel\.map\([^,]*,long,long\))
 Starting proof of java.nio.channels.FileChannel.read(java.nio.ByteBuffer) with prover !!!!
 Completed proof of java.nio.channels.FileChannel.read(java.nio.ByteBuffer) with prover !!!! - no warnings
 Starting proof of java.nio.channels.FileChannel.read(java.nio.ByteBuffer[],int,int) with prover !!!!
@@ -35,14 +35,13 @@ Completed proof of java.nio.channels.FileChannel.read(java.nio.ByteBuffer,long) 
 Starting proof of java.nio.channels.FileChannel.write(java.nio.ByteBuffer,long) with prover !!!!
 Completed proof of java.nio.channels.FileChannel.write(java.nio.ByteBuffer,long) with prover !!!! - no warnings
 Proving methods in java.nio.channels.FileChannel.MapMode
-Skipping proof of java.nio.channels.FileChannel.MapMode.MapMode(String) (Skipping java.nio.channels.FileChannel.MapMode.MapMode because it does not match .*FileChannel\.(force|lock|map|position|read|size|transferFrom|transferTo|truncate|tryLock|write)\(.*)
-Skipping proof of java.nio.channels.FileChannel.MapMode.toString() (Skipping java.nio.channels.FileChannel.MapMode.toString because it does not match .*FileChannel\.(force|lock|map|position|read|size|transferFrom|transferTo|truncate|tryLock|write)\(.*)
-Skipping proof of java.nio.channels.FileChannel.MapMode.<clinit>() (Skipping java.nio.channels.FileChannel.MapMode.<clinit> because it does not match .*FileChannel\.(force|lock|map|position|read|size|transferFrom|transferTo|truncate|tryLock|write)\(.*)
+Skipping proof of java.nio.channels.FileChannel.MapMode.MapMode(String) (Skipping java.nio.channels.FileChannel.MapMode.MapMode because it does not match .*FileChannel\.(force|lock|position|read|size|transferFrom|transferTo|truncate|tryLock|write)\(.*;.*FileChannel\.map\([^,]*,long,long\))
+Skipping proof of java.nio.channels.FileChannel.MapMode.toString() (Skipping java.nio.channels.FileChannel.MapMode.toString because it does not match .*FileChannel\.(force|lock|position|read|size|transferFrom|transferTo|truncate|tryLock|write)\(.*;.*FileChannel\.map\([^,]*,long,long\))
+Skipping proof of java.nio.channels.FileChannel.MapMode.<clinit>() (Skipping java.nio.channels.FileChannel.MapMode.<clinit> because it does not match .*FileChannel\.(force|lock|position|read|size|transferFrom|transferTo|truncate|tryLock|write)\(.*;.*FileChannel\.map\([^,]*,long,long\))
 Completed proving methods in java.nio.channels.FileChannel.MapMode
 Starting proof of java.nio.channels.FileChannel.map(java.nio.channels.FileChannel.MapMode,long,long) with prover !!!!
 Completed proof of java.nio.channels.FileChannel.map(java.nio.channels.FileChannel.MapMode,long,long) with prover !!!! - no warnings
-Starting proof of java.nio.channels.FileChannel.map(java.nio.channels.FileChannel.MapMode,long,long,foreign.Arena) with prover !!!!
-Completed proof of java.nio.channels.FileChannel.map(java.nio.channels.FileChannel.MapMode,long,long,foreign.Arena) with prover !!!! - no warnings
+Skipping proof of java.nio.channels.FileChannel.map(java.nio.channels.FileChannel.MapMode,long,long,foreign.Arena) (Skipping java.nio.channels.FileChannel.map because it does not match .*FileChannel\.(force|lock|position|read|size|transferFrom|transferTo|truncate|tryLock|write)\(.*;.*FileChannel\.map\([^,]*,long,long\))
 Starting proof of java.nio.channels.FileChannel.lock(long,long,boolean) with prover !!!!
 Completed proof of java.nio.channels.FileChannel.lock(long,long,boolean) with prover !!!! - no warnings
 Starting proof of java.nio.channels.FileChannel.lock() with prover !!!!
@@ -53,5 +52,5 @@ Completed proof of java.nio.channels.FileChannel.tryLock(long,long,boolean) with
 Starting proof of java.nio.channels.FileChannel.tryLock() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.nio.channels.FileChannel.tryLock() with prover !!!! - no warnings
-Skipping proof of java.nio.channels.FileChannel.<clinit>() (Skipping java.nio.channels.FileChannel.<clinit> because it does not match .*FileChannel\.(force|lock|map|position|read|size|transferFrom|transferTo|truncate|tryLock|write)\(.*)
+Skipping proof of java.nio.channels.FileChannel.<clinit>() (Skipping java.nio.channels.FileChannel.<clinit> because it does not match .*FileChannel\.(force|lock|position|read|size|transferFrom|transferTo|truncate|tryLock|write)\(.*;.*FileChannel\.map\([^,]*,long,long\))
 Completed proving methods in java.nio.channels.FileChannel

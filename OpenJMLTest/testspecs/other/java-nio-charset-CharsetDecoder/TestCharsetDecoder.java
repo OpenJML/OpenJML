@@ -21,7 +21,27 @@ public class TestCharsetDecoder {
         wrong_callProtected(new MyDecoder(StandardCharsets.UTF_8));
         callOthers(new MyDecoder(StandardCharsets.UTF_8));
         wrong_callOthers(new MyDecoder(StandardCharsets.UTF_8));
+        badRates(StandardCharsets.UTF_8);
+        decodeAfterEnd(ended(), java.nio.ByteBuffer.allocate(1), java.nio.CharBuffer.allocate(9));
         System.out.println("DONE");
+    }
+
+    @org.jmlspecs.annotation.SkipEsc @org.jmlspecs.annotation.SkipRac
+    static CharsetDecoder ended() {
+        CharsetDecoder c = StandardCharsets.UTF_8.newDecoder();
+        c.decode(java.nio.ByteBuffer.allocate(1), java.nio.CharBuffer.allocate(9), true);
+        return c;
+    }
+
+    static class BadDecoder extends CharsetDecoder {
+        //@ public behavior
+        //@   recommends 0 < a & a <= m else IllegalArgumentException;
+        //@   signals_only IllegalArgumentException;
+        //@ pure
+        public BadDecoder(Charset c, float a, float m) { super(c, a, m); }
+        // inherits specs
+        @org.jmlspecs.annotation.SkipEsc
+        protected CoderResult decodeLoop(java.nio.ByteBuffer in, java.nio.CharBuffer out) { return CoderResult.UNDERFLOW; }
     }
 
     // Calls the abstract method
@@ -163,5 +183,21 @@ public class TestCharsetDecoder {
     public static void wrong_callOthers(MyDecoder e) throws CharacterCodingException {
         e.callOthers(CodingErrorAction.IGNORE);
         //@ check e == null;
+    }
+
+    public static void badRates(Charset c) throws CharacterCodingException {
+        boolean t0 = false;
+        try { CharsetDecoder d = new BadDecoder(c, 0.0f, 1.0f); } catch (IllegalArgumentException e) { t0 = true; }
+        boolean t1 = false;
+        try { CharsetDecoder e = new BadDecoder(c, 2.0f, 1.0f); } catch (IllegalArgumentException e) { t1 = true; }
+        //@ check t0 & t1;
+    }
+
+    public static void decodeAfterEnd(CharsetDecoder c, java.nio.ByteBuffer i, java.nio.CharBuffer o) throws CharacterCodingException {
+        if (o.isReadOnly()) return;
+        //-RAC@ assume c.state == 2;
+        boolean t = false;
+        try { CoderResult r = c.decode(i, o, false); } catch (IllegalStateException e) { t = true; }
+        //@ check t;
     }
 }

@@ -36,104 +36,122 @@ Starting proof of TestFloatBuffer.compare() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestFloatBuffer.compare() with prover !!!! - no warnings
 Starting proof of TestFloatBuffer.wrong_allocate_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:165: verify: The prover cannot establish an assertion (Assert) in method wrong_allocate_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:170: verify: The prover cannot establish an assertion (Assert) in method wrong_allocate_1
         //@ check !(b.position() == 0 & b.limit() == 4 & b.capacity() == 4);
             ^
 Completed proof of TestFloatBuffer.wrong_allocate_1() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_allocate_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:170: verify: The prover cannot establish an assertion (Assert) in method wrong_allocate_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:175: verify: The prover cannot establish an assertion (Assert) in method wrong_allocate_2
         //@ check !(b.hasArray() & !b.isReadOnly() & !b.isDirect());
             ^
 Completed proof of TestFloatBuffer.wrong_allocate_2() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_badAllocate() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_badAllocate
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:181: verify: The prover cannot establish an assertion (Assert) in method wrong_badAllocate
         //@ check !thrown;
             ^
 Completed proof of TestFloatBuffer.wrong_badAllocate() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_wrap_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_wrap_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:187: verify: The prover cannot establish an assertion (Assert) in method wrong_wrap_1
         //@ check !(b.position() == 2 & b.limit() == 5 & b.capacity() == 6);
             ^
 Completed proof of TestFloatBuffer.wrong_wrap_1() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_wrap_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:189: verify: The prover cannot establish an assertion (Assert) in method wrong_wrap_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:194: verify: The prover cannot establish an assertion (Assert) in method wrong_wrap_2
         //@ check h != a;
             ^
 Completed proof of TestFloatBuffer.wrong_wrap_2() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_views_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:197: verify: The prover cannot establish an assertion (Assert) in method wrong_views_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:202: verify: The prover cannot establish an assertion (Assert) in method wrong_views_1
         //@ check !(s.position() == 0 & s.capacity() == 4);
             ^
 Completed proof of TestFloatBuffer.wrong_views_1() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_views_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:205: verify: The prover cannot establish an assertion (Assert) in method wrong_views_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:210: verify: The prover cannot establish an assertion (Assert) in method wrong_views_2
         //@ check !(d.position() == 2 & d.capacity() == 6);
             ^
 Completed proof of TestFloatBuffer.wrong_views_2() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_views_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:213: verify: The prover cannot establish an assertion (Assert) in method wrong_views_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:218: verify: The prover cannot establish an assertion (Assert) in method wrong_views_3
         //@ check !(t.position() == 0 & t.capacity() == 3);
             ^
 Completed proof of TestFloatBuffer.wrong_views_3() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_views_4() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:222: verify: The prover cannot establish an assertion (Assert) in method wrong_views_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:227: verify: The prover cannot establish an assertion (Assert) in method wrong_views_4
         //@ check !(x == 3.5f & y == 3.5f);
             ^
 Completed proof of TestFloatBuffer.wrong_views_4() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_readOnly_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:227: verify: The prover cannot establish an assertion (Assert) in method wrong_readOnly_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:232: verify: The prover cannot establish an assertion (Assert) in method wrong_readOnly_1
         //@ check !(b.isReadOnly() & !b.hasArray());
             ^
 Completed proof of TestFloatBuffer.wrong_readOnly_1() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_readOnly_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:234: verify: The prover cannot establish an assertion (Assert) in method wrong_readOnly_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:239: verify: The prover cannot establish an assertion (Assert) in method wrong_readOnly_2
         //@ check !thrown;
             ^
 Completed proof of TestFloatBuffer.wrong_readOnly_2() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_getPut_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:240: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:245: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_1
         //@ check b.position() != 1;
             ^
 Completed proof of TestFloatBuffer.wrong_getPut_1() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_getPut_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:247: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:252: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_2
         //@ check !(x == 5.5f & y == 6.5f);
             ^
 Completed proof of TestFloatBuffer.wrong_getPut_2() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_getPut_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:255: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:260: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_3
         //@ check !(b.position() == 0 & b.limit() == 1);
             ^
 Completed proof of TestFloatBuffer.wrong_getPut_3() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_getPut_4() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:264: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:269: verify: The prover cannot establish an assertion (Assert) in method wrong_getPut_4
         //@ check z != 5.5f;
             ^
 Completed proof of TestFloatBuffer.wrong_getPut_4() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_ends_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:272: verify: The prover cannot establish an assertion (Assert) in method wrong_ends_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:277: verify: The prover cannot establish an assertion (Assert) in method wrong_ends_1
         //@ check !thrown;
             ^
 Completed proof of TestFloatBuffer.wrong_ends_1() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_ends_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:282: verify: The prover cannot establish an assertion (Assert) in method wrong_ends_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:287: verify: The prover cannot establish an assertion (Assert) in method wrong_ends_2
         //@ check !thrown;
             ^
 Completed proof of TestFloatBuffer.wrong_ends_2() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_ends_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:294: verify: The prover cannot establish an assertion (Assert) in method wrong_ends_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:299: verify: The prover cannot establish an assertion (Assert) in method wrong_ends_3
         //@ check !thrown;
             ^
 Completed proof of TestFloatBuffer.wrong_ends_3() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_compare_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:300: verify: The prover cannot establish an assertion (Assert) in method wrong_compare_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:305: verify: The prover cannot establish an assertion (Assert) in method wrong_compare_1
         //@ check !(e & !f);
             ^
 Completed proof of TestFloatBuffer.wrong_compare_1() with prover !!!! - with warnings
 Starting proof of TestFloatBuffer.wrong_compare_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:307: verify: The prover cannot establish an assertion (Assert) in method wrong_compare_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-FloatBuffer/TestFloatBuffer.java:312: verify: The prover cannot establish an assertion (Assert) in method wrong_compare_2
         //@ check !(-1 <= m <= 3);
             ^
 Completed proof of TestFloatBuffer.wrong_compare_2() with prover !!!! - with warnings
+Starting proof of TestFloatBuffer.compareSelf(java.nio.FloatBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFloatBuffer.compareSelf(java.nio.FloatBuffer) with prover !!!! - no warnings
+Starting proof of TestFloatBuffer.badWrap(float[],int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestFloatBuffer.badWrap(float[],int,int) with prover !!!! - no warnings
+Starting proof of TestFloatBuffer.badSlice(java.nio.FloatBuffer,int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestFloatBuffer.badSlice(java.nio.FloatBuffer,int,int) with prover !!!! - no warnings
+Starting proof of TestFloatBuffer.putItself(java.nio.FloatBuffer) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestFloatBuffer.putItself(java.nio.FloatBuffer) with prover !!!! - no warnings
+Starting proof of TestFloatBuffer.compactReadOnly(java.nio.FloatBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFloatBuffer.compactReadOnly(java.nio.FloatBuffer) with prover !!!! - no warnings
 Completed proving methods in TestFloatBuffer
 20 verification failures

@@ -1,2 +1,0 @@
-getDefaultRequestProperty(java.lang.String)
-setDefaultRequestProperty(java.lang.String,java.lang.String)

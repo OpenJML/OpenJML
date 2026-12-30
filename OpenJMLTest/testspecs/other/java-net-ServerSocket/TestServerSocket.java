@@ -20,7 +20,6 @@ public class TestServerSocket {
         wrong_bind(new ServerSocket());
         badPort();
         wrong_badPort();
-        badTimeout(new ServerSocket());
         wrong_badTimeout(new ServerSocket());
         unbound();
         wrong_unbound();
@@ -37,7 +36,26 @@ public class TestServerSocket {
         wrong_settings_1(new ServerSocket());
         wrong_settings_2(new ServerSocket());
         wrong_settings_3(new ServerSocket());
+        toggleReuseAddress(new ServerSocket(), true);
+        timeout(new ServerSocket(), 7);
+        badTimeout(new ServerSocket());
+        wrong_timeout(new ServerSocket());
+        badReceiveBufferSize(new ServerSocket(), 0);
+        wrong_receiveBufferSize(new ServerSocket(), 5000);
+        bindOther();
         System.out.println("DONE");
+    }
+
+    static class OtherAddress extends SocketAddress {
+        //@ public normal_behavior
+        //@ pure
+        public OtherAddress() { super(); }
+    }
+
+    // Not called: these need arguments that RAC cannot be given here
+    @org.jmlspecs.annotation.SkipEsc
+    public static void escOnly() throws java.io.IOException {
+        factory();
     }
 
     // Calls the protected members
@@ -81,12 +99,6 @@ public class TestServerSocket {
     public static void badPort() throws java.io.IOException {
         boolean thrown = false;
         try { new ServerSocket(-1); } catch (IllegalArgumentException e) { thrown = true; } catch (IOException e) { thrown = true; }
-        //@ check thrown;
-    }
-
-    public static void badTimeout(ServerSocket s) throws java.io.IOException {
-        boolean thrown = false;
-        try { s.setSoTimeout(-1); } catch (IllegalArgumentException e) { thrown = true; } catch (SocketException e) { thrown = true; }
         //@ check thrown;
     }
 
@@ -277,5 +289,66 @@ public class TestServerSocket {
         /*@ nullable */ Boolean b = s.getOption(StandardSocketOptions.SO_REUSEADDR);
         java.util.Set<SocketOption<?>> o = s.supportedOptions();
         //@ check o == null;
+    }
+
+    public static void factory() throws java.io.IOException {
+        ServerSocket.setSocketFactory(null);
+    }
+
+    public static void toggleReuseAddress(ServerSocket s, boolean b) throws java.io.IOException {
+        boolean x = s.getReuseAddress();
+        s.setReuseAddress(!x);
+        boolean y = s.getReuseAddress();
+        s.setReuseAddress(b);
+        boolean z = s.getReuseAddress(), w = s.getReuseAddress();
+        //@ check y == !x;
+        //@ check z == b & w == z;
+    }
+
+    public static void timeout(ServerSocket s, int n) throws java.io.IOException {
+        int x = s.getSoTimeout();
+        boolean t = false;
+        try { s.setSoTimeout(n); } catch (IllegalArgumentException e) { t = true; }
+        int y = s.getSoTimeout();
+        //@ check t == (n < 0);
+        //@ check n >= 0 ==> y == n;
+        //@ check n != x & n >= 0 ==> y != x;
+    }
+
+    public static void badTimeout(ServerSocket s) throws java.io.IOException {
+        s.setSoTimeout(5);
+        boolean t = false;
+        try { s.setSoTimeout(-1); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void wrong_timeout(ServerSocket s) throws java.io.IOException {
+        s.setSoTimeout(5);
+        s.setSoTimeout(6);
+        int n = s.getSoTimeout();
+        //@ check n == 5;
+    }
+
+    public static void badReceiveBufferSize(ServerSocket s, int n) throws java.io.IOException {
+        if (n > 0) return;
+        boolean t = false;
+        try { s.setReceiveBufferSize(n); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t;
+    }
+
+    public static void wrong_receiveBufferSize(ServerSocket s, int n) throws java.io.IOException {
+        if (!(n > 0)) return;
+        s.setReceiveBufferSize(n);
+        int k = s.getReceiveBufferSize(); // only a hint
+        //@ check k == n + 1;
+    }
+
+    public static void bindOther() throws java.io.IOException {
+        ServerSocket s = new ServerSocket();
+        boolean t0 = false;
+        try { s.bind(new OtherAddress()); } catch (IllegalArgumentException e) { t0 = true; }
+        boolean t1 = false;
+        try { s.bind(new OtherAddress(), 5); } catch (IllegalArgumentException e) { t1 = true; }
+        //@ check t0 & t1;
     }
 }

@@ -1,4 +1,12 @@
 Proving methods in TestObjectStreamField
+Proving methods in TestObjectStreamField.OffsetField
+Starting proof of TestObjectStreamField.OffsetField.OffsetField() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamField.OffsetField.OffsetField() with prover !!!! - no warnings
+Starting proof of TestObjectStreamField.OffsetField.set(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamField.OffsetField.set(int) with prover !!!! - no warnings
+Completed proving methods in TestObjectStreamField.OffsetField
 Starting proof of TestObjectStreamField.construct() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestObjectStreamField.construct() with prover !!!! - no warnings
@@ -6,24 +14,47 @@ Starting proof of TestObjectStreamField.exceptions() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestObjectStreamField.exceptions() with prover !!!! - no warnings
 Starting proof of TestObjectStreamField.wrong_construct_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:35: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
         //@ check f.getName() != "count";
             ^
 Completed proof of TestObjectStreamField.wrong_construct_1() with prover !!!! - with warnings
 Starting proof of TestObjectStreamField.wrong_construct_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
         //@ check f.isUnshared();
             ^
 Completed proof of TestObjectStreamField.wrong_construct_2() with prover !!!! - with warnings
 Starting proof of TestObjectStreamField.wrong_construct_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
         //@ check g.getName() != "next";
             ^
 Completed proof of TestObjectStreamField.wrong_construct_3() with prover !!!! - with warnings
 Starting proof of TestObjectStreamField.wrong_construct_4() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_4
         //@ check !g.isUnshared();
             ^
 Completed proof of TestObjectStreamField.wrong_construct_4() with prover !!!! - with warnings
+Starting proof of TestObjectStreamField.getSetOffset(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamField.getSetOffset(int) with prover !!!! - no warnings
+Starting proof of TestObjectStreamField.type(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamField.type(Class<?>) with prover !!!! - no warnings
+Starting proof of TestObjectStreamField.typeOfPrimitive(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamField.typeOfPrimitive(int) with prover !!!! - no warnings
+Starting proof of TestObjectStreamField.compareSelf(Class<?>) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamField.compareSelf(Class<?>) with prover !!!! - no warnings
+Starting proof of TestObjectStreamField.comparePrimitive() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamField.comparePrimitive() with prover !!!! - no warnings
+Starting proof of TestObjectStreamField.wrong_isPrimitive(Class<?>) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectStreamField/TestObjectStreamField.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_isPrimitive
+        //@ check b;
+            ^
+Completed proof of TestObjectStreamField.wrong_isPrimitive(Class<?>) with prover !!!! - with warnings
+Starting proof of TestObjectStreamField.compareOther(java.io.ObjectStreamField,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectStreamField.compareOther(java.io.ObjectStreamField,String) with prover !!!! - no warnings
 Completed proving methods in TestObjectStreamField
-4 verification failures
+5 verification failures

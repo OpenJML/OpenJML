@@ -744,6 +744,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // toString, append, toString of a StringBuilder is consistent (#1489)
+    @Test
+    public void gitbug1489() {
+        helpEscSimple();
+    }
+
     // A constructor's writes to objects other than the one it constructs are frame-checked (#1236)
     @Test
     public void gitbug1236() {

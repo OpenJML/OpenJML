@@ -6,7 +6,14 @@ public class TestURLStreamHandler {
     public static void main(String... args) throws java.io.IOException {
         callProtected(new Handler());
         wrong_callProtected(new Handler());
+        oldSetURL(new URL("http://a/b"));
         System.out.println("DONE");
+    }
+
+    static class Setter extends URLStreamHandler {
+        public Setter() { }
+        protected URLConnection openConnection(URL u) throws java.io.IOException { throw new java.io.IOException(); }
+        public void set(URL u) { setURL(u, "http", "h", 80, "/f", null); }
     }
 
     abstract static class Opener extends URLStreamHandler {
@@ -71,4 +78,9 @@ public class TestURLStreamHandler {
         //@ check u == null;
     }
 
+    public static void oldSetURL(URL u) throws java.io.IOException {
+        boolean t = false;
+        try { new Setter().set(u); } catch (SecurityException | IllegalArgumentException e) { t = true; } // u has another handler
+        //@ check u != null;
+    }
 }

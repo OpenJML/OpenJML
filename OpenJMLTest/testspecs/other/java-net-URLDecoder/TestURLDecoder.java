@@ -10,6 +10,8 @@ public class TestURLDecoder {
         text("a+b");
         wrong_text_1("a+b");
         wrong_text_2("a+b");
+        oldDecode("a+b");
+        wrong_oldDecode("a+b");
         System.out.println("DONE");
     }
 
@@ -47,5 +49,15 @@ public class TestURLDecoder {
         String s = URLDecoder.decode(x, java.nio.charset.StandardCharsets.UTF_8);
         String t = URLDecoder.decode(x, "UTF-8");
         //@ check t == null;
+    }
+
+    public static void oldDecode(String t) throws java.io.UnsupportedEncodingException {
+        String s = URLDecoder.decode(""), u = URLDecoder.decode("a");
+        //@ check s.length() == 0 & u != null;
+    }
+
+    public static void wrong_oldDecode(String t) throws java.io.UnsupportedEncodingException {
+        String u = URLDecoder.decode(t);
+        //@ check u.length() == 0;
     }
 }

@@ -3,37 +3,37 @@ Starting proof of TestObjectInput.read(java.io.ObjectInput) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestObjectInput.read(java.io.ObjectInput) with prover !!!! - no warnings
 Starting proof of TestObjectInput.wrong_read_1(java.io.ObjectInput) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInput/TestObjectInput.java:58: verify: The prover cannot establish an assertion (Assert) in method wrong_read_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInput/TestObjectInput.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_read_1
         //@ check !(-1 <= n);
             ^
 Completed proof of TestObjectInput.wrong_read_1(java.io.ObjectInput) with prover !!!! - with warnings
 Starting proof of TestObjectInput.wrong_read_2(java.io.ObjectInput) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInput/TestObjectInput.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_read_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInput/TestObjectInput.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_read_2
         //@ check !(n <= 255);
             ^
 Completed proof of TestObjectInput.wrong_read_2(java.io.ObjectInput) with prover !!!! - with warnings
 Starting proof of TestObjectInput.wrong_read_3(java.io.ObjectInput) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInput/TestObjectInput.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_read_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInput/TestObjectInput.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_read_3
         //@ check !(n <= 2);
             ^
 Completed proof of TestObjectInput.wrong_read_3(java.io.ObjectInput) with prover !!!! - with warnings
 Starting proof of TestObjectInput.wrong_read_4(java.io.ObjectInput) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInput/TestObjectInput.java:77: verify: The prover cannot establish an assertion (Assert) in method wrong_read_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInput/TestObjectInput.java:78: verify: The prover cannot establish an assertion (Assert) in method wrong_read_4
         //@ check b[0] != 1;
             ^
 Completed proof of TestObjectInput.wrong_read_4(java.io.ObjectInput) with prover !!!! - with warnings
 Starting proof of TestObjectInput.wrong_read_5(java.io.ObjectInput) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInput/TestObjectInput.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_read_5
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInput/TestObjectInput.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_read_5
         //@ check !(n <= 3);
             ^
 Completed proof of TestObjectInput.wrong_read_5(java.io.ObjectInput) with prover !!!! - with warnings
 Starting proof of TestObjectInput.wrong_read_6(java.io.ObjectInput) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInput/TestObjectInput.java:94: verify: The prover cannot establish an assertion (Assert) in method wrong_read_6
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInput/TestObjectInput.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_read_6
         //@ check !(k <= 5);
             ^
 Completed proof of TestObjectInput.wrong_read_6(java.io.ObjectInput) with prover !!!! - with warnings
 Starting proof of TestObjectInput.wrong_read_7(java.io.ObjectInput) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInput/TestObjectInput.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_read_7
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInput/TestObjectInput.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_read_7
         //@ check !(n >= 0);
             ^
 Completed proof of TestObjectInput.wrong_read_7(java.io.ObjectInput) with prover !!!! - with warnings
@@ -41,9 +41,13 @@ Starting proof of TestObjectInput.readObject(java.io.ObjectInput) with prover !!
 Feasibility check - at implicit return : OK
 Completed proof of TestObjectInput.readObject(java.io.ObjectInput) with prover !!!! - no warnings
 Starting proof of TestObjectInput.wrong_readObject(java.io.ObjectInput) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInput/TestObjectInput.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_readObject
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInput/TestObjectInput.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_readObject
         //@ check !(n >= -1);
             ^
 Completed proof of TestObjectInput.wrong_readObject(java.io.ObjectInput) with prover !!!! - with warnings
+Starting proof of TestObjectInput.badRange(java.io.ObjectInput,byte[],int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInput.badRange(java.io.ObjectInput,byte[],int,int) with prover !!!! - no warnings
 Completed proving methods in TestObjectInput
 8 verification failures

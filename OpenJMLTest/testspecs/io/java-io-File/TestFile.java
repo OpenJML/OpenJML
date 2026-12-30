@@ -11,7 +11,6 @@ public class TestFile {
         listing(new File("a"));
         temporary();
         permissions(new File("no-such-file"));
-        badTime(new File("no-such-file"));
         badPrefix();
         equality(new File("a"));
         wrong_length(new File("a"));
@@ -37,6 +36,14 @@ public class TestFile {
         wrong_isAbsolute(new File("a"));
         wrong_exists(new File("nosuch"));
         wrong_toFile(new File("a"));
+        absolute(new File("a/b"));
+        absoluteParent(new File("a"), "b");
+        nameLength(new File("a/b"));
+        absolutePath(new File("a"));
+        wrong_absolute(new File("a"));
+        modified(File.createTempFile("TestFile", null), 5000);
+        badTime(new File("a"), -1);
+        wrong_modified(new File("no-such-file"), 5000);
         System.out.println("DONE");
     }
 
@@ -139,12 +146,6 @@ public class TestFile {
     public static void permissions(File f) throws Exception {
         boolean b = f.setReadOnly() | f.setReadable(true, false) | f.setWritable(true) | f.setExecutable(true, false);
         b = f.delete();
-    }
-
-    public static void badTime(File f) throws Exception {
-        boolean thrown = false;
-        try { f.setLastModified(-1); } catch (IllegalArgumentException e) { thrown = true; }
-        //@ check thrown;
     }
 
     public static void badPrefix() throws Exception {
@@ -256,5 +257,58 @@ public class TestFile {
     public static void wrong_toFile(File f) throws Exception {
         File g = f.toPath().toFile();
         //@ check g == f;
+    }
+
+    public static void absolute(File f) throws Exception {
+        File a = f.getAbsoluteFile();
+        boolean b = a.isAbsolute();
+        String p = a.getPath(), q = a.getAbsolutePath();
+        //@ check b & p.equals(q);
+        File c = f.getCanonicalFile();
+        boolean d = c.isAbsolute();
+        //@ check d;
+    }
+
+    public static void absoluteParent(File f, String s) throws Exception {
+        File a = f.getAbsoluteFile(), c = new File(a, s);
+        boolean b = c.isAbsolute();
+        //@ check b;
+    }
+
+    public static void nameLength(File f) throws Exception {
+        String n = f.getName(), p = f.getPath();
+        //@ check n.length() <= p.length();
+    }
+
+    public static void absolutePath(File f) throws Exception {
+        boolean a = f.isAbsolute(), b = f.toPath().isAbsolute();
+        //@ check a == b;
+    }
+
+    public static void wrong_absolute(File f) throws Exception {
+        boolean a = f.isAbsolute();
+        //@ check a;
+    }
+
+    public static void modified(File f, long t) throws Exception {
+        if (t < 0) return;
+        f.deleteOnExit();
+        boolean b = f.setLastModified(t);
+        long l = f.lastModified();
+        //@ check b | !b;
+    }
+
+    public static void badTime(File f, long t) throws Exception {
+        if (t >= 0) return;
+        boolean x = false;
+        try { boolean b = f.setLastModified(t); } catch (IllegalArgumentException e) { x = true; }
+        //@ check x;
+    }
+
+    public static void wrong_modified(File f, long t) throws Exception {
+        if (t < 0) return;
+        boolean b = f.setLastModified(t);
+        long l = f.lastModified();
+        //@ check l == t;
     }
 }

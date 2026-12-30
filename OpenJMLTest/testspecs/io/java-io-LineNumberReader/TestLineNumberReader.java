@@ -26,6 +26,7 @@ public class TestLineNumberReader {
         closed();
         wrong_closed_1();
         wrong_closed_2();
+        getSetLineNumber(new LineNumberReader(new StringReader("a")), 1, 2);
         System.out.println("DONE");
     }
 
@@ -185,5 +186,16 @@ public class TestLineNumberReader {
         boolean thrown = false;
         try { r.readLine(); } catch (IOException e) { thrown = true; }
         //@ check !thrown;
+    }
+
+    public static void getSetLineNumber(LineNumberReader x, int a, int b) throws IOException {
+        int p = x.getLineNumber();
+        x.setLineNumber(a);
+        int q = x.getLineNumber();
+        x.setLineNumber(b);
+        int r = x.getLineNumber();
+        x.setLineNumber(q);
+        int s = x.getLineNumber();
+        //@ check q == a & r == b & s == a;
     }
 }

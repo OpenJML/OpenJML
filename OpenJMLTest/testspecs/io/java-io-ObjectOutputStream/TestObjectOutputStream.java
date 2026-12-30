@@ -21,6 +21,12 @@ public class TestObjectOutputStream {
         System.out.println("DONE");
     }
 
+    // Not called: these need arguments that RAC cannot be given here
+    @org.jmlspecs.annotation.SkipEsc
+    public static void escOnly() throws IOException {
+        oldWrite(null, null);
+    }
+
     // Writes its fields one by one
     static class Fields implements Serializable {
         boolean z;
@@ -179,5 +185,9 @@ public class TestObjectOutputStream {
         ObjectOutputStream.PutField f = new MyFields();
         f.put("a", 1);
         //@ check f == null;
+    }
+
+    public static void oldWrite(ObjectOutputStream.PutField f, ObjectOutput o) throws IOException {
+        f.write(o);
     }
 }

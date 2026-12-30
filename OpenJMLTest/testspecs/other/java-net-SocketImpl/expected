@@ -1,0 +1,66 @@
+Proving methods in TestSocketImpl
+Proving methods in TestSocketImpl.Impl
+Starting proof of TestSocketImpl.Impl.Impl() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.Impl.Impl() with prover !!!! - no warnings
+Starting proof of TestSocketImpl.Impl.fields() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.Impl.fields() with prover !!!! - no warnings
+Starting proof of TestSocketImpl.Impl.connecting(java.net.InetAddress) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.Impl.connecting(java.net.InetAddress) with prover !!!! - no warnings
+Starting proof of TestSocketImpl.Impl.accepting(java.net.SocketImpl) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.Impl.accepting(java.net.SocketImpl) with prover !!!! - no warnings
+Starting proof of TestSocketImpl.Impl.closing() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.Impl.closing() with prover !!!! - no warnings
+Starting proof of TestSocketImpl.Impl.options() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.Impl.options() with prover !!!! - no warnings
+Completed proving methods in TestSocketImpl.Impl
+Proving methods in TestSocketImpl.Simple
+Starting proof of TestSocketImpl.Simple.Simple() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.Simple.Simple() with prover !!!! - no warnings
+Starting proof of TestSocketImpl.Simple.create(boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.Simple.create(boolean) with prover !!!! - no warnings
+Starting proof of TestSocketImpl.Simple.connect(String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.Simple.connect(String,int) with prover !!!! - no warnings
+Starting proof of TestSocketImpl.Simple.connect(java.net.InetAddress,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.Simple.connect(java.net.InetAddress,int) with prover !!!! - no warnings
+Starting proof of TestSocketImpl.Simple.connect(java.net.SocketAddress,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.Simple.connect(java.net.SocketAddress,int) with prover !!!! - no warnings
+Starting proof of TestSocketImpl.Simple.bind(java.net.InetAddress,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.Simple.bind(java.net.InetAddress,int) with prover !!!! - no warnings
+Starting proof of TestSocketImpl.Simple.listen(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.Simple.listen(int) with prover !!!! - no warnings
+Starting proof of TestSocketImpl.Simple.accept(java.net.SocketImpl) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.Simple.accept(java.net.SocketImpl) with prover !!!! - no warnings
+Starting proof of TestSocketImpl.Simple.available() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestSocketImpl.Simple.available() with prover !!!! - no warnings
+Starting proof of TestSocketImpl.Simple.close() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.Simple.close() with prover !!!! - no warnings
+Starting proof of TestSocketImpl.Simple.sendUrgentData(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.Simple.sendUrgentData(int) with prover !!!! - no warnings
+Starting proof of TestSocketImpl.Simple.setOption(int,@Nullable Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.Simple.setOption(int,@Nullable Object) with prover !!!! - no warnings
+Starting proof of TestSocketImpl.Simple.getOption(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestSocketImpl.Simple.getOption(int) with prover !!!! - no warnings
+Completed proving methods in TestSocketImpl.Simple
+Starting proof of TestSocketImpl.use() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSocketImpl.use() with prover !!!! - no warnings
+Completed proving methods in TestSocketImpl

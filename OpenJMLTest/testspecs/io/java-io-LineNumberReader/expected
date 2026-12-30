@@ -24,74 +24,77 @@ Starting proof of TestLineNumberReader.closed() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestLineNumberReader.closed() with prover !!!! - no warnings
 Starting proof of TestLineNumberReader.wrong_start_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_start_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:99: verify: The prover cannot establish an assertion (Assert) in method wrong_start_1
         //@ check r.getLineNumber() != 0;
             ^
 Completed proof of TestLineNumberReader.wrong_start_1() with prover !!!! - with warnings
 Starting proof of TestLineNumberReader.wrong_start_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_start_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_start_2
         //@ check q.getLineNumber() != 0;
             ^
 Completed proof of TestLineNumberReader.wrong_start_2() with prover !!!! - with warnings
 Starting proof of TestLineNumberReader.wrong_set(int) with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_set
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:110: verify: The prover cannot establish an assertion (Assert) in method wrong_set
         //@ check r.getLineNumber() != n;
             ^
 Completed proof of TestLineNumberReader.wrong_set(int) with prover !!!! - with warnings
 Starting proof of TestLineNumberReader.wrong_readLine() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:116: verify: The prover cannot establish an assertion (Assert) in method wrong_readLine
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_readLine
         //@ check n != 1;
             ^
 Completed proof of TestLineNumberReader.wrong_readLine() with prover !!!! - with warnings
 Starting proof of TestLineNumberReader.wrong_read_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:122: verify: The prover cannot establish an assertion (Assert) in method wrong_read_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:123: verify: The prover cannot establish an assertion (Assert) in method wrong_read_1
         //@ check !(c != '\r');
             ^
 Completed proof of TestLineNumberReader.wrong_read_1() with prover !!!! - with warnings
 Starting proof of TestLineNumberReader.wrong_read_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:129: verify: The prover cannot establish an assertion (Assert) in method wrong_read_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_read_2
         //@ check n != 1;
             ^
 Completed proof of TestLineNumberReader.wrong_read_2() with prover !!!! - with warnings
 Starting proof of TestLineNumberReader.wrong_read_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:136: verify: The prover cannot establish an assertion (Assert) in method wrong_read_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:137: verify: The prover cannot establish an assertion (Assert) in method wrong_read_3
         //@ check !(r.getLineNumber() <= 1);
             ^
 Completed proof of TestLineNumberReader.wrong_read_3() with prover !!!! - with warnings
 Starting proof of TestLineNumberReader.wrong_markReset() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:145: verify: The prover cannot establish an assertion (Assert) in method wrong_markReset
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:146: verify: The prover cannot establish an assertion (Assert) in method wrong_markReset
         //@ check r.getLineNumber() != 10;
             ^
 Completed proof of TestLineNumberReader.wrong_markReset() with prover !!!! - with warnings
 Starting proof of TestLineNumberReader.wrong_skip_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:151: verify: The prover cannot establish an assertion (Assert) in method wrong_skip_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:152: verify: The prover cannot establish an assertion (Assert) in method wrong_skip_1
         //@ check !(0 <= k <= 3);
             ^
 Completed proof of TestLineNumberReader.wrong_skip_1() with prover !!!! - with warnings
 Starting proof of TestLineNumberReader.wrong_skip_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:158: verify: The prover cannot establish an assertion (Assert) in method wrong_skip_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_skip_2
         //@ check !(-1 <= m <= 4);
             ^
 Completed proof of TestLineNumberReader.wrong_skip_2() with prover !!!! - with warnings
 Starting proof of TestLineNumberReader.wrong_skip_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:167: verify: The prover cannot establish an assertion (Assert) in method wrong_skip_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:168: verify: The prover cannot establish an assertion (Assert) in method wrong_skip_3
         //@ check !thrown;
             ^
 Completed proof of TestLineNumberReader.wrong_skip_3() with prover !!!! - with warnings
 Starting proof of TestLineNumberReader.wrong_badSize() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:173: verify: The prover cannot establish an assertion (Assert) in method wrong_badSize
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:174: verify: The prover cannot establish an assertion (Assert) in method wrong_badSize
         //@ check !thrown;
             ^
 Completed proof of TestLineNumberReader.wrong_badSize() with prover !!!! - with warnings
 Starting proof of TestLineNumberReader.wrong_closed_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:179: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:180: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_1
         //-RAC@ check r.isOpen;
                 ^
 Completed proof of TestLineNumberReader.wrong_closed_1() with prover !!!! - with warnings
 Starting proof of TestLineNumberReader.wrong_closed_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:187: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-LineNumberReader/TestLineNumberReader.java:188: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_2
         //@ check !thrown;
             ^
 Completed proof of TestLineNumberReader.wrong_closed_2() with prover !!!! - with warnings
+Starting proof of TestLineNumberReader.getSetLineNumber(java.io.LineNumberReader,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLineNumberReader.getSetLineNumber(java.io.LineNumberReader,int,int) with prover !!!! - no warnings
 Completed proving methods in TestLineNumberReader
 14 verification failures

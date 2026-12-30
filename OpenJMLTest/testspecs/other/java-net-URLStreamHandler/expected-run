@@ -1,5 +1,5 @@
 OUT:
-testspecs/other/java-net-URLStreamHandler/TestURLStreamHandler.java:71: verify: JML assertion is false
+testspecs/other/java-net-URLStreamHandler/TestURLStreamHandler.java:78: verify: JML assertion is false
         //@ check u == null;
             ^
 DONE
