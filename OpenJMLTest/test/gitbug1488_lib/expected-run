@@ -1,0 +1,19 @@
+OUT:
+Skipping a specification clause because it contains an uncompiled model field: 'byte[] java.security.spec.X509EncodedKeySpec._bytes (test/gitbug1488_lib/A.java:18:)
+Skipping a specification clause because it contains an uncompiled model field: 'byte[] java.security.spec.X509EncodedKeySpec._bytes (test/gitbug1488_lib/A.java:19:)
+Skipping a specification clause because it contains an uncompiled model field: 'byte[] java.security.spec.X509EncodedKeySpec._bytes (test/gitbug1488_lib/A.java:20:)
+Skipping a specification clause because it contains an uncompiled model field: 'byte[] java.security.spec.X509EncodedKeySpec._bytes (test/gitbug1488_lib/A.java:9:)
+m 2
+Skipping a specification clause because it contains an uncompiled model field: 'byte[] java.security.spec.X509EncodedKeySpec._bytes (test/gitbug1488_lib/A.java:14:)
+Skipping a specification clause because it contains an uncompiled model field: 'byte[] java.security.spec.X509EncodedKeySpec._bytes (test/gitbug1488_lib/A.java:21:)
+Skipping a specification clause because it contains an uncompiled model field: 'byte[] java.security.spec.X509EncodedKeySpec._bytes (test/gitbug1488_lib/A.java:5:)
+Skipping a specification clause because it contains an uncompiled model field: 'byte[] java.security.spec.X509EncodedKeySpec._bytes (test/gitbug1488_lib/A.java:22:)
+Skipping a specification clause because it contains an uncompiled model field: 'byte[] java.security.spec.X509EncodedKeySpec._bytes (test/gitbug1488_lib/A.java:23:)
+Skipping a specification clause because it contains an uncompiled model field: 'int java.lang.Integer.theInteger (test/gitbug1488_lib/A.java:26:)
+test/gitbug1488_lib/A.java:36: verify: JML expression is undefined because its evaluation threw an exception
+        //@ ghost int z = five.theInteger;
+                      ^
+    java.lang.NoSuchMethodError: 'int java.lang.Integer.`model$theInteger()'
+Caught class org.jmlspecs.runtime.JmlAssertionError
+
+ERR:

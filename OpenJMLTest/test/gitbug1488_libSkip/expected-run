@@ -1,0 +1,9 @@
+OUT:
+m 2
+test/gitbug1488_lib/A.java:36: verify: JML expression is undefined because its evaluation threw an exception
+        //@ ghost int z = five.theInteger;
+                      ^
+    java.lang.NoSuchMethodError: 'int java.lang.Integer.`model$theInteger()'
+Caught class org.jmlspecs.runtime.JmlAssertionError
+
+ERR:

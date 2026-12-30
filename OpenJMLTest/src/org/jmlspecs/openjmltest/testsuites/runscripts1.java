@@ -101,6 +101,19 @@ public class runscripts1 extends RunBase {
         doTest();
     }
 
+    // RAC: model fields and methods of classes that are compiled separately, with or without RAC (#1488)
+    @Test public void gitbug1488() {
+        doTest();
+    }
+
+    @Test public void gitbug1488_types() {
+        doTest();
+    }
+
+    @Test public void gitbug1488_methods() {
+        doTest();
+    }
+
     @Test public void nomodelfield() {
         doTest();
     }

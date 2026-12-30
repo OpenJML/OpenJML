@@ -177,9 +177,10 @@ public class Utils {
         return t instanceof Undefined u ? u : new Undefined(t.toString(), UNDEFINED_EXCEPTION, t);
     }
 
-    /** True if t says that a JML member is not in the class file, since the class was compiled without OpenJML. */
+    /** True if t says that a JML member is not in the class file, since the class was compiled without OpenJML.
+     * (AbstractMethodError: the member is abstract in a supertype that was compiled with OpenJML.) */
     private static boolean isMissing(Throwable t) {
-        return t instanceof NoSuchMethodError || t instanceof NoSuchFieldError;
+        return t instanceof NoSuchMethodError || t instanceof NoSuchFieldError || t instanceof AbstractMethodError;
     }
 
     /** The report for t; associated is a further line for it, or null */
@@ -228,7 +229,7 @@ public class Utils {
         int k = message.indexOf(" verify: "); // after the location, if that is shown
         String location = k < 0 ? null : message.substring(0, k);
         if (t instanceof NoSuchFieldError e) reportNoSuchField(e, location);
-        else if (t instanceof NoSuchMethodError e) reportNoSuchMethod(e, null); // FIXME - the location of the call
+        else reportNoSuchMethod(t, location);
         return false;
     }
 
@@ -458,13 +459,22 @@ public class Utils {
         reportMissing(t, location, "Skipping a specification clause because it contains an uncompiled ghost or model field: ");
     }
     
-    public static void reportNoSuchMethod(NoSuchMethodError t, @Nullable String location) {
-        reportMissing(t, location, "Skipping a specification clause because it contains an uncompiled model method: ");
+    /** Must match Strings.modelFieldMethodPrefix */
+    private static final String MODEL_FIELD_METHOD_PREFIX = "`model$";
+
+    /** Reports a missing model method (location is then not shown), or model field, which is compiled as a method */
+    private static void reportNoSuchMethod(Throwable t, @Nullable String location) {
+        if (String.valueOf(t.getMessage()).contains(MODEL_FIELD_METHOD_PREFIX)) {
+            reportMissing(t, location, "Skipping a specification clause because it contains an uncompiled model field: ");
+        } else {
+            reportMissing(t, null, "Skipping a specification clause because it contains an uncompiled model method: "); // FIXME - the location of the call
+        }
     }
 
     /** Reports a clause skipped for a missing member, once per member and location; the stack only with showstack */
     private static void reportMissing(Throwable t, @Nullable String location, String prefix) {
-        String full = t.getMessage();
+        String full = String.valueOf(t.getMessage()).replace(MODEL_FIELD_METHOD_PREFIX, "");
+        if (t instanceof AbstractMethodError) full = full.replaceFirst("^.* resolved method (?=')", ""); // cf. HotSpot's message
         if (!reportedMissing.add(full + "|" + location)) return;
         String msg = full;
         int k = msg.indexOf('(');

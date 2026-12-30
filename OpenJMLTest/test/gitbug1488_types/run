@@ -1,0 +1,30 @@
+#! /usr/bin/env bash
+
+
+LOCAL=$(dirname "$BASH_SOURCE[0]" )
+. "$LOCAL/../setup-script"
+
+## Model fields of interfaces and superclasses compiled separately from the class that uses them (#1488)
+parallel() {
+    local i=0 c n=$#
+    for c in "$@"; do i=$((i+1)); (eval "$c") > out/log$i 2>&1 & done
+    wait
+    for ((i=1; i<=n; i++)); do cat out/log$i; done
+}
+compile() { local d=out/$1; shift; mkdir -p $d; openjml -d $d "$@"; echo "$d exit $?"; }
+runs() { openjml-java -cp $1 U; echo "run exit $?"; }
+
+rm -rf out actual; mkdir out
+(
+parallel "compile rac --rac lib/I.java lib/P.java lib/C.java" "compile plain --compile lib/I.java lib/P.java lib/C.java"
+parallel "compile use --rac -cp out/rac --specs-path specs use/U.java"
+## A mixture: I with RAC, C without
+mkdir out/mixed; cp out/plain/*.class out/mixed; cp out/rac/I.class out/mixed
+echo "## With RAC"
+runs out/use:out/rac
+echo "## Without RAC"
+runs out/use:out/plain
+echo "## I with RAC, C and P without"
+runs out/use:out/mixed
+) >& actual
+diff actual RUN.out && rm -rf actual out

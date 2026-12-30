@@ -1,0 +1,52 @@
+out/plain exit 0
+out/both exit 0
+out/skip exit 0
+## With RAC
+use/B.java:5: verify: JML assertion is false
+        //@ check x.mm() == 10;
+            ^
+use/B.java:6: verify: JML model field or method has no implementation; the clause is skipped: A.nobody
+        //@ check x.nobody() == 11;
+            ^
+    (see the option --rac-missing-model-rep)
+use/B.java:7: verify: JML assertion is false
+        //@ check x.abs() == 12;
+            ^
+END
+run exit 0
+## Without RAC
+Skipping a specification clause because it contains an uncompiled model method: 'int A.mm
+Skipping a specification clause because it contains an uncompiled model method: 'int A.nobody
+Skipping a specification clause because it contains an uncompiled model method: 'int A.abs
+use/B.java:8: verify: JML expression is undefined because its evaluation threw an exception
+        //@ set g = x.mm();
+            ^
+    java.lang.NoSuchMethodError: 'int A.mm()'
+Exception in thread "main" org.jmlspecs.runtime.JmlAssertionError: use/B.java:8: verify: JML expression is undefined because its evaluation threw an exception
+        //@ set g = x.mm();
+            ^
+    java.lang.NoSuchMethodError: 'int A.mm()'
+Caused by: java.lang.NoSuchMethodError: 'int A.mm()'
+run exit 1
+## Without RAC, B with skip
+use/B.java:8: verify: JML expression is undefined because its evaluation threw an exception
+        //@ set g = x.mm();
+            ^
+    java.lang.NoSuchMethodError: 'int A.mm()'
+Exception in thread "main" org.jmlspecs.runtime.JmlAssertionError: use/B.java:8: verify: JML expression is undefined because its evaluation threw an exception
+        //@ set g = x.mm();
+            ^
+    java.lang.NoSuchMethodError: 'int A.mm()'
+Caused by: java.lang.NoSuchMethodError: 'int A.mm()'
+run exit 1
+## A with RAC, D without: abs is abstract
+use/B.java:5: verify: JML assertion is false
+        //@ check x.mm() == 10;
+            ^
+use/B.java:6: verify: JML model field or method has no implementation; the clause is skipped: A.nobody
+        //@ check x.nobody() == 11;
+            ^
+    (see the option --rac-missing-model-rep)
+Skipping a specification clause because it contains an uncompiled model method: 'abstract int abs
+END
+run exit 0

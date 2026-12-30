@@ -3491,9 +3491,11 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		String message = racMessage(pos, "rac." + Label.UNDEFINED_EXCEPTION);
 		JCExpression associated = associatedPos == null ? treeutils.makeNullLiteral(p)
 				: treeutils.makeStringLiteral(p, racAssociated(pos, associatedPos, associatedSource));
-		// If not quiet, a missing member is reported
+		// If not quiet, a missing member is reported. The user can do nothing about one in library specs (#1488).
 		// FIXME - the report of a missing member needs the position of the clause and the name of the method
-		String quiet = utils.jmlverbose == 0 ? "Quiet" : "";
+		boolean noReport = utils.jmlverbose == 0 || "skip".equals(JmlOption.RAC_MISSING_MODEL_REP.value(context))
+				|| specs.isSystemSpecsFile(associatedSource != null ? associatedSource : log.currentSourceFile());
+		String quiet = noReport ? "Quiet" : "";
 		JCTry result = racTry(pos, block, ex -> {
 			ListBuffer<JCStatement> stats = new ListBuffer<>();
 			if (JmlOption.RAC_COMPILE_TO_JAVA_ASSERT.isSet(context)) { // the report
@@ -4793,6 +4795,25 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		return null;
 	}
 
+	/** RAC: the method to call for the value of the given model field. The class of a field that is not in this compilation
+	 *  might or might not have been compiled with RAC; only the class used at run time matters. So the call is generated
+	 *  anyway: if there is then no such method, the resulting NoSuchMethodError is handled as for model methods (#1488).
+	 *  But library classes are known not to have one, so clauses in library specs that use their fields are just skipped. */
+	protected MethodSymbol racModelFieldSymbol(Symbol field) {
+		JmlMethodDecl md = JmlMemberEnter.instance(context).modelMethods.get(field);
+		if (md != null) return md.sym;
+		ClassSymbol owner = (ClassSymbol) field.owner;
+		if (specs.isSystemSpecsFile(log.currentSourceFile()) && specs.isSystemSpecsFile(specs.getAttrSpecs(owner).file)) {
+			throw new NoModelMethod("No generated method for model field " + owner.getQualifiedName() + "." + field);
+		}
+		// Public, since Lower cannot make access methods for a class that is not being compiled
+		return racModelFieldSymbols.computeIfAbsent(field, f -> new MethodSymbol(
+				Flags.PUBLIC | Flags.SYNTHETIC | (utils.isJMLStatic(f) ? Flags.STATIC : 0),
+				names.fromString(Strings.modelFieldMethodPrefix + f.name),
+				new Type.MethodType(List.nil(), f.type, List.nil(), syms.methodClass), owner));
+	}
+	private final Map<Symbol, MethodSymbol> racModelFieldSymbols = new HashMap<>();
+
 	/** RAC: whether sym is a model field of the current class that has no representation; then its implicit checks are
 	 *  skipped (#1387), unless --rac-missing-model-rep gives it a value */
 	protected boolean racUnrepresentedModelField(Symbol sym) {
@@ -4849,12 +4870,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					treeutils.copyEndPosition(eresult, that);
 					return; // the generated method for the object's dynamic type decides what happens (#1098)
 				}
-				// There is no generated method, e.g. for a field that is declared only in the specs of a binary class
-				// or in library specs. The user cannot supply one, so the clause is skipped with no report, also for 'fail'.
-				if (!"zero".equals(JmlOption.RAC_MISSING_MODEL_REP.value(context))) {
-					throw new NoModelMethod("No generated method for model field " + varsym.owner.getQualifiedName() + "." + varsym);
-				}
-				return; // reported by the caller as not implemented
+				return; // The caller uses racModelFieldSymbol
 			}
 			if (esc) {
 				if (translatedSelector == null && varsym.owner instanceof ClassSymbol && utils.isJMLStatic(varsym)) {
@@ -20586,18 +20602,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
             
             if (rac && utils.isModel(s)) {
                 JCFieldAccess recv = M.at(that.pos).Select(trexpr, names.fromString(Strings.modelFieldMethodPrefix + that.name.toString()));
-                var mm = JmlMemberEnter.instance(context).modelMethods.get(s);
-                if (mm == null) {
-                    throw new JmlNotImplementedException(that, "method being rac-ed that contains an uncompiled model field: " + that);
-
-                } else {
-                    if (print) Utils.debugOut().println("MODEL-A " + that + " " + s + " " + s.owner + " " + JmlMemberEnter.instance(context).modelMethods);
-                    recv.sym = JmlMemberEnter.instance(context).modelMethods.get(s).sym;
-                    recv.type = recv.sym.type;
-                    result = eresult = M.at(that.pos).Apply(null,recv, List.<JCExpression>nil());
-                    eresult.type = that.type;
-                    //System.out.println("MODEL " + that + " " + eresult + " " + recv.sym + " " + recv.type);
-                }
+                recv.sym = racModelFieldSymbol(s);
+                if (print) Utils.debugOut().println("MODEL-A " + that + " " + s + " " + s.owner + " " + recv.sym);
+                recv.type = recv.sym.type;
+                result = eresult = M.at(that.pos).Apply(null,recv, List.<JCExpression>nil());
+                eresult.type = that.type;
+                //System.out.println("MODEL " + that + " " + eresult + " " + recv.sym + " " + recv.type);
             } else {
                 if (currentEnv.stateLabel != null) {
                     result = eresult = makeOld(newfa.pos, newfa, currentEnv.stateLabel);
@@ -21057,15 +21067,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			    JCExpression recv = utils.isJMLStatic(sym) ? treeutils.makeType(that.pos, sym.owner.type)
 			            : currentEnv.currentReceiver != null ? copy(currentEnv.currentReceiver) : copy(that);
                 JCFieldAccess fcn = M.at(that.pos).Select(recv, names.fromString(Strings.modelFieldMethodPrefix + that.name.toString()));
-                var mm = JmlMemberEnter.instance(context).modelMethods.get(sym);
-                if (mm != null) {
-                    fcn.sym = mm.sym;
-                    fcn.type = mm.type;
-                    result = eresult = M.at(that.pos).Apply(null, fcn, List.<JCExpression>nil());
-                    eresult.type = that.type;
-                } else {
-                    throw new JmlNotImplementedException(that, "method being rac-ed that contains an uncompiled model field: " + that);
-                }
+                fcn.sym = racModelFieldSymbol(sym);
+                fcn.type = fcn.sym.type;
+                result = eresult = M.at(that.pos).Apply(null, fcn, List.<JCExpression>nil());
+                eresult.type = that.type;
 			    
 			} else if (sym instanceof Symbol.TypeSymbol) {
 				Type t = typevarValue(that.type, typevarMapping);
