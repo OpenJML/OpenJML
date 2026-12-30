@@ -3,4 +3,12 @@ Starting proof of Point2dU.Point2dU(int,int) with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of Point2dU.Point2dU(int,int) with prover !!!! - no warnings
+Starting proof of Point2dU.x() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Point2dU.x() with prover !!!! - no warnings
+Starting proof of Point2dU.y() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Point2dU.y() with prover !!!! - no warnings
 Completed proving methods in Point2dU

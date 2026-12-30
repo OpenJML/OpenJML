@@ -1084,6 +1084,36 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--esc-bv=true");
     }
 
+    // The implicit equals of a record, and isEqualTo if its components are immutable, compare the components (#1253)
+    @Test
+    public void gitbug1253() {
+        helpEscSimple();
+    }
+
+    // A record with a .jml file (#1253)
+    @Test
+    public void gitbug1253a() {
+        helpEscSimple();
+    }
+
+    // A .jml file whose record components are not those of the .java file (#1253)
+    @Test
+    public void gitbug1253b() {
+        helpEscSimple();
+    }
+
+    // A .jml file that specifies an implicit accessor (#1253)
+    @Test
+    public void gitbug1253c() {
+        helpEscSimple();
+    }
+
+    // The implicit constructor and accessors of a record are verified (#1484)
+    @Test
+    public void gitbug1484() {
+        helpEscSimple();
+    }
+
     // The general spec case of Throwable.toString is normal_behavior (#1457)
     @Test
     public void gitbug1457_throwable() {

@@ -1,0 +1,2 @@
+// The components must be those of the .java file (#1253)
+public record TestJava(int a, long b, int c) {} // ERROR ERROR

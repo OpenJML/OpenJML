@@ -1,0 +1,14 @@
+public record P(int a, /*@ nullable */ String s) {
+    //@ public invariant a != 0;
+
+    //@ public normal_behavior
+    //@   requires a != 0;
+    //@   ensures this.a == a && this.s == s;
+    //@ pure
+    public P(int a, /*@ nullable */ String s);
+
+    //@ also public normal_behavior
+    //@   reads \nothing;
+    //@   ensures \result == (obj instanceof P && ((P)obj).a == this.a);
+    //@ public model pure boolean isEqualTo(nullable Object obj);
+}
