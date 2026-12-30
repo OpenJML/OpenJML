@@ -443,6 +443,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple("--specs-path", "test/gitbug1266_binary/specs");
     }
 
+    // The implicit sealing of an enum with constant bodies, for enums known only from their class files (#1264)
+    @Test
+    public void gitbug1264_binary() {
+        helpEscSimple("--specs-path", "test/gitbug1264_binary/specs");
+    }
+
     // 'abstract' on an enum declaration in a .jml is an error (#1266)
     @Test
     public void gitbug1266_abstractSpec() {

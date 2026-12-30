@@ -5355,6 +5355,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 	 *  constants are distinct and not null; the k-th declared constant has java.lang.Enum's ordinal k and
 	 *  name equal to its own name (Enum's fields, not fields an enum declares itself, #1127); the
 	 *  constants are the enum's only instances; and the model field _JMLvalues holds them in order.
+	 *  If the enum's source is known, also the dynamic type of each constant (#1264); a class file does not record it.
 	 *  Not in the enum's own constructors and static initializer, where they do not yet hold. */
 	protected void addEnumAxioms(DiagnosticPosition pos, ClassSymbol csym) {
 		if (!csym.isEnum() || methodDecl == null) return;
@@ -5392,6 +5393,19 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JCExpression all = M.at(p).JmlQuantifiedExpr(qforallKind, List.<JCVariableDecl>of(x), null, body);
 		all.type = syms.booleanType;
 		axioms.add(all);
+		// The dynamic type of a constant is the class of its body, or the enum if it has none (#1264)
+		// (for a binary enum the declaration is that of a .jml, which does not say which constants have bodies)
+		var enumEnv = Enter.instance(context).getEnv(csym);
+		if (enumEnv != null && enumEnv.tree instanceof JmlClassDecl enumDecl
+				&& enumDecl.sourcefile != null && enumDecl.sourcefile.getKind() == JavaFileObject.Kind.SOURCE) {
+			for (JCTree t : enumDecl.defs) {
+				if (t instanceof JCVariableDecl vd && (vd.mods.flags & Flags.ENUM) != 0 && vd.init instanceof JCNewClass nc) {
+					if (nc.def != null && nc.def.sym == null) continue; // not attributed
+					Type ctype = nc.def == null ? csym.type : nc.def.sym.type;
+					axioms.add(treeutils.makeDynamicTypeEquality(pos, constant(p, csym, vd.sym), ctype));
+				}
+			}
+		}
 		// The model field _JMLvalues holds the constants in order (see JmlSpecs.addEnumValuesField)
 		if (csym.members().findFirst(names.fromString(Strings.enumValuesField)) instanceof VarSymbol vals) {
 			JCExpression v = treeutils.makeSelect(p, treeutils.makeType(p, csym.type), vals);
