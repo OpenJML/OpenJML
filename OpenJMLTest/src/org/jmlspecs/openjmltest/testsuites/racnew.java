@@ -2088,6 +2088,7 @@ public class racnew extends RacBase {
    
     /** Represents with super model field */
     @Test public void testModelField3() {
+        addOptions("--rac-missing-model-rep=skip");
         continueAnyway = true; // That is, even though there are compile errors
         helpRacText("tt.PA",
                 """

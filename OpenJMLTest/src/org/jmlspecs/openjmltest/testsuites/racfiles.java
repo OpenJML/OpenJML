@@ -971,7 +971,7 @@ public class racfiles extends RacBase {
     // implicit non-null check of such a field (#1387)
     @Test
     public void gitbug1387() {
-        helpRac("test/gitbug1387/A.java", "test/gitbug1387", "A");
+        helpRac("test/gitbug1387/A.java", "test/gitbug1387", "A", "--rac-missing-model-rep=skip");
     }
 
     @Test
@@ -992,7 +992,7 @@ public class racfiles extends RacBase {
     // its other requires clauses still count for the method's precondition (#1396)
     @Test
     public void gitbug1396() {
-        helpRac("test/gitbug1396/A.java", "test/gitbug1396", "A");
+        helpRac("test/gitbug1396/A.java", "test/gitbug1396", "A", "--rac-missing-model-rep=skip");
     }
 
     // Library methods whose precondition cannot be evaluated by RAC, or that throw exceptions on purpose (#1353)
@@ -1110,18 +1110,18 @@ public class racfiles extends RacBase {
     // RAC skips statements and clauses that read a model field without a representation, with no compiler abort (#1098)
     @Test
     public void gitbug1098() {
-        helpRac("test/gitbug1098/A.java", "test/gitbug1098", "A");
+        helpRac("test/gitbug1098/A.java", "test/gitbug1098", "A", "--rac-missing-model-rep=skip");
     }
 
     @Test
     public void gitbug1098_indirect() {
-        helpRac("test/gitbug1098_indirect", "test/gitbug1098_indirect", "A");
+        helpRac("test/gitbug1098_indirect", "test/gitbug1098_indirect", "A", "--rac-missing-model-rep=skip");
     }
 
     // Whether a clause is skipped depends on the object, not on the static type of the receiver
     @Test
     public void gitbug1098_dispatch() {
-        helpRac("test/gitbug1098_dispatch", "test/gitbug1098_dispatch", "A");
+        helpRac("test/gitbug1098_dispatch", "test/gitbug1098_dispatch", "A", "--rac-missing-model-rep=skip");
     }
 
     @Test
@@ -1131,25 +1131,25 @@ public class racfiles extends RacBase {
 
     @Test
     public void gitbug1098_dispatchFail() {
-        helpRac("test/gitbug1098_dispatch", "test/gitbug1098_dispatchFail", "A", "--rac-missing-model-rep=fail");
+        helpRac("test/gitbug1098_dispatch", "test/gitbug1098_dispatchFail", "A"); // the default
     }
 
     // Indirect uses of a model field without a representation
     @Test
     public void gitbug1098_members() {
-        helpRac("test/gitbug1098_members", "test/gitbug1098_members", "A");
+        helpRac("test/gitbug1098_members", "test/gitbug1098_members", "A", "--rac-missing-model-rep=skip");
     }
 
     @Test
     public void gitbug1098_membersFail() {
-        helpRac("test/gitbug1098_members", "test/gitbug1098_membersFail", "A", "--rac-missing-model-rep=fail");
+        helpRac("test/gitbug1098_members", "test/gitbug1098_membersFail", "A"); // the default
     }
 
     // Model methods without a body are treated like model fields without a representation
     @Test
     public void gitbug1098_methods() {
         expectedRACExit = 1;
-        helpRac("test/gitbug1098_methods", "test/gitbug1098_methods", "A");
+        helpRac("test/gitbug1098_methods", "test/gitbug1098_methods", "A", "--rac-missing-model-rep=skip");
     }
 
     @Test
@@ -1160,7 +1160,7 @@ public class racfiles extends RacBase {
     @Test
     public void gitbug1098_methodsFail() {
         expectedRACExit = 1;
-        helpRac("test/gitbug1098_methods", "test/gitbug1098_methodsFail", "A", "--rac-missing-model-rep=fail");
+        helpRac("test/gitbug1098_methods", "test/gitbug1098_methodsFail", "A"); // the default
     }
 
     // Stream programs compile and run with no warnings: specs that use model fields are not for RAC

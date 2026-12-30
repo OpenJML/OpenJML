@@ -300,7 +300,7 @@ public class OpenJMLOptions {
         store.setDefault(racPreconditionEntryKey,     "false");
         store.setDefault(racShowSourceKey,            "source");
         store.setDefault(showNotExecutableKey,        "false");
-        store.setDefault(racMissingModelFieldRepKey,  "skip");
+        store.setDefault(racMissingModelFieldRepKey,  "fail");
         // Syntax color defaults (Tab 2 — Syntax Colors)
         initializeSyntaxColorDefaults(store);
     }
@@ -367,7 +367,7 @@ public class OpenJMLOptions {
         new ToolOption(racPreconditionEntryKey,    "--rac-precondition-entry",      "false",      true),
         new ToolOption(racShowSourceKey,           "--rac-show-source",             "source",     false),
         new ToolOption(showNotExecutableKey,       "--show-not-executable",         "false",      true),
-        new ToolOption(racMissingModelFieldRepKey, "--rac-missing-model-rep", "skip",       false)
+        new ToolOption(racMissingModelFieldRepKey, "--rac-missing-model-rep", "fail",       false)
     );
 
     // -----------------------------------------------------------------------

@@ -1,4 +1,13 @@
 OUT:
+test/gitbug1395/q/V.java:13: verify: JML model field or method has no implementation; the clause is skipped: S._m
+        new S().m();
+                 ^
+test/gitbug1395/q/V.java:23: verify: Associated declaration: test/gitbug1395/q/V.java:13:
+    //@   requires _m != null && f(_m);
+                              ^
+test/gitbug1395/q/V.java:23: verify: JML model field or method has no implementation; the clause is skipped: S._m
+    //@   requires _m != null && f(_m);
+                              ^
 END
 
 ERR:

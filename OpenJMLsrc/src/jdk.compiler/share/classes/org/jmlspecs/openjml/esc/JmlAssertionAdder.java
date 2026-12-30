@@ -4682,7 +4682,8 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 					return; // the generated method for the object's dynamic type decides what happens (#1098)
 				}
 				// There is no generated method, e.g. for a field that is declared only in the specs of a binary class
-				if ("skip".equals(JmlOption.RAC_MISSING_MODEL_REP.value(context))) {
+				// or in library specs. The user cannot supply one, so the clause is skipped with no report, also for 'fail'.
+				if (!"zero".equals(JmlOption.RAC_MISSING_MODEL_REP.value(context))) {
 					throw new NoModelMethod("No generated method for model field " + varsym.owner.getQualifiedName() + "." + varsym);
 				}
 				return; // reported by the caller as not implemented
@@ -20744,8 +20745,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
                     result = eresult = M.at(that.pos).Apply(null, fcn, List.<JCExpression>nil());
                     eresult.type = that.type;
                 } else {
-                    utils.error(that, "jml.internal", "Unexpectedly found no generated model method for field " + sym.owner + "." + sym);
-                    eresult = treeutils.makeZeroEquivalentLit(that, that.type); // FIXME - write a warning? or a skip exception?
+                    throw new JmlNotImplementedException(that, "method being rac-ed that contains an uncompiled model field: " + that);
                 }
 			    
 			} else if (sym instanceof Symbol.TypeSymbol) {
