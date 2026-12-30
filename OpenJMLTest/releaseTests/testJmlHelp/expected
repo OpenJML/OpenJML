@@ -138,7 +138,7 @@ JML options:
   --rac-java-checks          RAC: Enables explicit checking of Java language checks
   --rac-compile-to-java-assert RAC: Compiles JML checks as Java asserts
   --rac-precondition-entry   RAC: Distinguishes Precondition failures on entry calls
-  --rac-missing-model-field-rep RAC: action when a model field has no representation (zero,zero-quiet,skip,skip-quiet,fail)
+  --rac-missing-model-rep    RAC: action when JML uses a model field without a represents clause or a model method without a body: report and skip the clause (fail, the default), silently skip it (skip), or use a zero-equivalent value (zero)
   --properties               Specifies the path to the properties file
   --defaults                 Specifies various default behaviors: constructor:pure|everything
   --determinism              Experimental: enables better determinism (default is true)

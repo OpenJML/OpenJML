@@ -699,11 +699,9 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
                 if (!isModel) continue;
                 if ((md.mods.flags & Flags.DEFAULT) != 0 || (md.mods.flags & Flags.ABSTRACT) == 0) {
                     JmlTreeUtils treeutils = JmlTreeUtils.instance(context);
-                    JCExpression expr = treeutils.makeUtilsMethodCall(md.pos, "noModelMethodImplementation",
-                            treeutils.makeStringLiteral(md.pos, md.name.toString()));
-                    JCStatement stat = jmlF.Exec(expr);
                     JCStatement stat2 = jmlF.Return(treeutils.makeZeroEquivalentLit(decl,md.sym.getReturnType()));
-                    md.body = jmlF.Block(0L, List.<JCStatement>of(stat,stat2));
+                    md.body = jmlF.Block(0L, defaultImplementation(md.pos, sym.name + "." + md.name, stat2,
+                            hasZeroEquivalent(md.sym.getReturnType(), specs.isNonNullReturn(md.sym))));
                     md.body.flags = Utils.setJML(md.body.flags);
                 } 
                 continue;
@@ -718,7 +716,6 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
             if (init == null) init = JmlTreeUtils.instance(context).makeZeroEquivalentLit(vdecl,vdecl.sym.type);
             
             JCTree.JCReturn returnStatement = jmlF.Return(init);
-            JCTree.JCThrow throwStatement = jmlF.Throw(jmlF.NewClass(null, List.<JCExpression>nil(), utils.nametree(decl.pos,-1,Strings.jmlSpecsPackage + ".NoModelFieldMethod",null), List.<JCExpression>nil(), null));
             
             modelMethodNames.put(vsym.name,vdecl);
             JmlMethodDecl mr = makeModelFieldMethod(vdecl,tsp);
@@ -746,27 +743,12 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
             }
             if (mr.body == null) mr.body = jmlF.Block(0,null);
             mr.body.stats = List.<JCStatement>of(returnStatement);
+            // An overriding method is generated for a represents clause in a derived class
+            if (found == null) mr.body.stats = defaultImplementation(vdecl.pos, sym.name + "." + vdecl.name, returnStatement,
+                    hasZeroEquivalent(vsym.type, specs.isNonNull(vsym, vdecl)));
 
             // NOTE: Various conditions on model fields and represents clauses are checked later during attribution
             //if (vdecl.name.toString().equals("theFloat")) System.out.println("theFloat rep = " + (found != null) + " " + isAbstract + " " + ((mr.mods.flags & Utils.JMLADDED) == 0));
-            if (found == null) {
-                String fieldName = vdecl.name.toString();
-                String opt = JmlOption.RAC_MISSING_MODEL_FIELD_REP.value(context);
-                if  (vdecl.sym.isAbstract()) {
-                    // no complaint if model field is abstract
-                } else if ("skip".equals(opt)) {
-                    utils.warning(vdecl.source(), vdecl, "jml.no.model.method.implementation", fieldName);
-                } else if ("skip-quiet".equals(opt)) {
-                } else if ("fail".equals(opt)) {
-                    utils.error(vdecl.source(), vdecl, "jml.no.model.method.implementation", fieldName);
-                } else if ("zero-quiet".equals(opt)) {
-                } else if ("zero".equals(opt)) {
-                    utils.warning(vdecl.source(), vdecl, "jml.no.model.method.default", fieldName);
-                } else {
-                    utils.error(vdecl.source(), vdecl, "jml.internal", "Missing case for a value of " + JmlOption.RAC_MISSING_MODEL_FIELD_REP + ": " + opt);
-                }
-            }
-
         }
         
         List<JCTree> nd = newdefs.toList();
@@ -825,6 +807,25 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
         return newdefs;
     }
     
+    /** RAC: the body, per --rac-missing-model-rep, of the default implementation of a model field without a represents clause
+     *  or a model method without a body: returnZero, or a call that ends the evaluation of the JML that uses it (#1098).
+     *  With 'zero', a member for which hasZero is false is treated as with 'fail'. */
+    private List<JCStatement> defaultImplementation(int pos, String member, JCStatement returnZero, boolean hasZero) {
+        String opt = JmlOption.RAC_MISSING_MODEL_REP.value(context);
+        boolean zero = "zero".equals(opt);
+        if (zero && hasZero) return List.of(returnZero);
+        if (zero) member = member + " (it is non-null, so it has no zero-equivalent value)";
+        JmlTreeUtils treeutils = JmlTreeUtils.instance(context);
+        JCExpression call = treeutils.makeUtilsMethodCall(pos, "noImplementation",
+                treeutils.makeStringLiteral(pos, member), treeutils.makeBooleanLiteral(pos, !"skip".equals(opt)));
+        return List.of(jmlF.at(pos).Exec(call), returnZero);
+    }
+
+    /** Whether the zero-equivalent value of the type is a legal value: it is null for a Java reference type (#1098) */
+    public boolean hasZeroEquivalent(Type type, boolean nonNull) {
+        return !nonNull || type.isPrimitive() || com.sun.tools.javac.code.JmlTypes.instance(context).isJmlType(type);
+    }
+
     public java.util.Map<Symbol, JmlMethodDecl> modelMethods = new java.util.HashMap<>();
             
     public JmlMethodDecl makeModelFieldMethod(JmlVariableDecl modelVarDecl, JmlSpecs.TypeSpecs tsp) {

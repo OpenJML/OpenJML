@@ -1,0 +1,27 @@
+OUT:
+Good
+test/gitbug1098_members/A.java:22: verify: JML postcondition is false
+    public static void old(I i) { }
+                       ^
+test/gitbug1098_members/A.java:21: verify: Associated declaration: test/gitbug1098_members/A.java:22:
+    //@   ensures x == 1;
+          ^
+test/gitbug1098_members/A.java:26: verify: JML postcondition is false
+        old(i);
+           ^
+test/gitbug1098_members/A.java:21: verify: Associated declaration: test/gitbug1098_members/A.java:26:
+    //@   ensures x == 1;
+          ^
+test/gitbug1098_members/A.java:27: verify: JML assertion is false
+        //@ check i.mv() == 0;
+            ^
+test/gitbug1098_members/A.java:28: verify: JML assertion is false
+        //@ check i.ml() == 0;
+            ^
+test/gitbug1098_members/A.java:29: verify: JML assertion is false
+        //@ check i.c == 0;
+            ^
+Bad
+END
+
+ERR:

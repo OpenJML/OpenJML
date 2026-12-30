@@ -2276,4 +2276,18 @@ public class typechecking extends TCBase {
                 ,"/Test.java:5: error: The ESC/Java2 nowarn pragma is not supported", 50
         );
     }
+
+    /** An error in a lambda expression is reported at the lambda, not at line 1 */
+    @Test public void gitbug1098_lambdaPosition() {
+        helpTCText("A.java",
+                """
+                public class A {
+                    void m() {
+                        Runnable r = (x) -> { };
+                    }
+                }
+                """
+                ,"/A.java:3: error: incompatible types: incompatible parameter types in lambda expression",22
+        );
+    }
 }
