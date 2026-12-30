@@ -1,0 +1,2 @@
+# Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
+--method=.*DateFormat\.(clone|getCalendar)\(.*;.*DateFormat\.format\(java\.util\.Date,StringBuffer,java\.text\.FieldPosition\);.*DateFormat\.get\(int,int,int,java\.util\.Locale\)

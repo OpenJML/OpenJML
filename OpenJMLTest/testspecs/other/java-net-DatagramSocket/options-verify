@@ -1,0 +1,2 @@
+# Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
+--method=.*DatagramSocket\.(delegate|getChannel)\(.*;.*DatagramSocket\.DatagramSocket\(\);.*DatagramSocket\.DatagramSocket\(java\.net\.DatagramSocketImpl\);.*DatagramSocket\.DatagramSocket\(int\);.*DatagramSocket\.DatagramSocket\(int,java\.net\.InetAddress\)
