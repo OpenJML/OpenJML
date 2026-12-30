@@ -1,0 +1,8 @@
+A.java:8: warning: [rawtypes] found raw type: List
+    static void raw(List<List> p) { } // WARNS
+                         ^
+  missing type arguments for generic class List<E>
+  where E is a type-variable:
+    E extends Object declared in interface List
+1 warning
+exit 0
