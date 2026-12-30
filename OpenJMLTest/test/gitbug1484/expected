@@ -1,0 +1,139 @@
+Proving methods in InJml
+Starting proof of InJml.InJml(int) with prover !!!!
+test/gitbug1484/InJml.java:2: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1484/InJml.jml:3:) in method InJml
+public record InJml(int a) {} // ERROR
+       ^
+test/gitbug1484/InJml.jml:3: verify: Associated declaration: test/gitbug1484/InJml.java:2:
+    //@   ensures a() == a + 1;
+          ^
+Completed proof of InJml.InJml(int) with prover !!!! - with warnings
+Starting proof of InJml.a() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of InJml.a() with prover !!!! - no warnings
+Completed proving methods in InJml
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.HasX
+Starting proof of TestJava.HasX.x() with prover !!!!
+Feasibility check - end of preconditions : OK
+Completed proof of TestJava.HasX.x() with prover !!!! - no warnings
+Completed proving methods in TestJava.HasX
+Proving methods in TestJava.Unrestricted
+Starting proof of TestJava.Unrestricted.Unrestricted(int) with prover !!!!
+test/gitbug1484/TestJava.java:12: verify: The prover cannot establish an assertion (InvariantExit: test/gitbug1484/TestJava.java:13:) in method Unrestricted
+    public record Unrestricted(int a) { // ERROR: the constructor does not establish the invariant
+           ^
+test/gitbug1484/TestJava.java:13: verify: Associated declaration: test/gitbug1484/TestJava.java:12:
+        //@ public invariant a > 0;
+                   ^
+Completed proof of TestJava.Unrestricted.Unrestricted(int) with prover !!!! - with warnings
+Starting proof of TestJava.Unrestricted.a() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Unrestricted.a() with prover !!!! - no warnings
+Completed proving methods in TestJava.Unrestricted
+Proving methods in TestJava.Restricted
+Starting proof of TestJava.Restricted.Restricted(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Restricted.Restricted(int) with prover !!!! - no warnings
+Starting proof of TestJava.Restricted.a() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Restricted.a() with prover !!!! - no warnings
+Completed proving methods in TestJava.Restricted
+Proving methods in TestJava.Implicit
+Starting proof of TestJava.Implicit.Implicit(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Implicit.Implicit(int) with prover !!!! - no warnings
+Starting proof of TestJava.Implicit.x() with prover !!!!
+test/gitbug1484/TestJava.java:26: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1484/TestJava.java:7:) in method x
+    public record Implicit(int x) implements HasX {} // ERROR: x() may be negative
+                           ^
+test/gitbug1484/TestJava.java:7: verify: Associated declaration: test/gitbug1484/TestJava.java:26:
+        //@   ensures \result > 0;
+              ^
+Completed proof of TestJava.Implicit.x() with prover !!!! - with warnings
+Completed proving methods in TestJava.Implicit
+Proving methods in TestJava.Explicit
+Starting proof of TestJava.Explicit.Explicit(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Explicit.Explicit(int) with prover !!!! - no warnings
+Starting proof of TestJava.Explicit.x() with prover !!!!
+test/gitbug1484/TestJava.java:29: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1484/TestJava.java:7:) in method x
+        public int x() { return x; } // ERROR
+                         ^
+test/gitbug1484/TestJava.java:7: verify: Associated declaration: test/gitbug1484/TestJava.java:29:
+        //@   ensures \result > 0;
+              ^
+Completed proof of TestJava.Explicit.x() with prover !!!! - with warnings
+Completed proving methods in TestJava.Explicit
+Proving methods in TestJava.Positive
+Starting proof of TestJava.Positive.Positive(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Positive.Positive(int) with prover !!!! - no warnings
+Starting proof of TestJava.Positive.x() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Positive.x() with prover !!!! - no warnings
+Completed proving methods in TestJava.Positive
+Proving methods in TestJava.Values
+Starting proof of TestJava.Values.Values(double,float,int[],String,@Nullable String,T) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Values.Values(double,float,int[],String,@Nullable String,T) with prover !!!! - no warnings
+Starting proof of TestJava.Values.d() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Values.d() with prover !!!! - no warnings
+Starting proof of TestJava.Values.f() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Values.f() with prover !!!! - no warnings
+Starting proof of TestJava.Values.a() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Values.a() with prover !!!! - no warnings
+Starting proof of TestJava.Values.s() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Values.s() with prover !!!! - no warnings
+Starting proof of TestJava.Values.n() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Values.n() with prover !!!! - no warnings
+Starting proof of TestJava.Values.t() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Values.t() with prover !!!! - no warnings
+Completed proving methods in TestJava.Values
+Starting proof of TestJava.restricted() with prover !!!!
+test/gitbug1484/TestJava.java:49: verify: The prover cannot establish an assertion (Precondition: test/gitbug1484/TestJava.java:23:) in method restricted
+        Restricted s = new Restricted(0); // ERROR
+                       ^
+test/gitbug1484/TestJava.java:23: verify: Associated declaration: test/gitbug1484/TestJava.java:49:
+        public Restricted {}
+               ^
+test/gitbug1484/TestJava.java:20: verify: Precondition conjunct is false: a > 0
+        //@   requires a > 0;
+                         ^
+Completed proof of TestJava.restricted() with prover !!!! - with warnings
+Starting proof of TestJava.positive(TestJava.Positive) with prover !!!!
+test/gitbug1484/TestJava.java:57: verify: The prover cannot establish an assertion (Assert) in method positive
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.positive(TestJava.Positive) with prover !!!! - with warnings
+Starting proof of TestJava.values(String) with prover !!!!
+test/gitbug1484/TestJava.java:63: verify: The prover cannot establish an assertion (Assert) in method values
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.values(String) with prover !!!! - with warnings
+Completed proving methods in TestJava
+13 verification failures

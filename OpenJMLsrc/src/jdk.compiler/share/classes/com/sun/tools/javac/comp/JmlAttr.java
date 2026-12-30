@@ -406,6 +406,7 @@ public class JmlAttr extends Attr implements IJmlVisitor {
     @Override
     public void attribClass(ClassSymbol c) throws CompletionFailure {
         if (c == null) return; // Defensive. Should actually not get this case, but appears to result from previous errors sometimes.
+        RecordSpecs.instance(context).finishAccessors();
         
     	if (c.type instanceof Type.IntersectionClassType) {
     		// Synthetic class symbols for intersection type bounds (e.g. <R extends A & B>)
@@ -1619,8 +1620,9 @@ public class JmlAttr extends Attr implements IJmlVisitor {
             }
         }
         
-        if (ok) attrSpecs(methodSym, env); // FIXME - use a specsEnv here?
-        else specs.setStatus(methodSym,  JmlSpecs.SpecsStatus.ERROR);
+        boolean generated = (methodSym.flags() & Flags.GENERATED_MEMBER) != 0; // An implicit record accessor: its specs are built attributed
+        if (ok && !generated) attrSpecs(methodSym, env); // FIXME - use a specsEnv here?
+        else if (!ok) specs.setStatus(methodSym,  JmlSpecs.SpecsStatus.ERROR);
 //    	this.env = prevEnv;
     	
         jmlresolve.setAllowJML(prevAllow);

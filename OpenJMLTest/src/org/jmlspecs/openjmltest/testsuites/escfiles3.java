@@ -1465,4 +1465,10 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1253c() {
         helpEscSimple();
     }
+
+    // The implicit constructor and accessors of a record are verified (#1484)
+    @Test
+    public void gitbug1484() {
+        helpEscSimple();
+    }
 }

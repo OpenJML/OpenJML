@@ -1165,8 +1165,6 @@ public class JmlSpecs {
             } else if (sym.params.length() == 0) {
                 Symbol field = sym.owner.members().findFirst(sym.name, s->!(s instanceof MethodSymbol));
                 if (field != null) {
-                    var cspecs = getAttrSpecs((ClassSymbol)sym.owner);
-                    var thissym = cspecs.javaDecl == null ? null : cspecs.javaDecl.thisSymbol; // null for a binary record (#1144)
                     ListBuffer<JmlMethodClause> clauses = new ListBuffer<>();
                     if (utils.esc) { 
                         // Note: This code is executed before the record class is attributed and thissym computed and stored
@@ -1186,11 +1184,11 @@ public class JmlSpecs {
                         JmlMethodClause ens = M.at(pos).JmlMethodClauseExpr(ensuresID, ensuresClauseKind, eq);
                         clauses.add(ens);
                     }
-                    var csm = M.Modifiers(Flags.PUBLIC|Flags.FINAL);
+                    var csm = M.Modifiers(Flags.PUBLIC);
                     JmlSpecificationCase cs = M.at(pos).JmlSpecificationCase( csm, false, MethodSimpleClauseExtensions.normalBehaviorClause,null,clauses.toList(),null);
                     mspecs.cases.cases = com.sun.tools.javac.util.List.<JmlSpecificationCase>of(cs);
                     addModifier(pos, Modifiers.STRICTLY_PURE, mods);
-                    addModifier(pos, Modifiers.HELPER, mods);
+                    addModifier(pos, Modifiers.HELPER, mods); // But see RecordSpecs.finishAccessors
                     JmlSpecs.instance(context).putSpecs(sym, mspecs);
                     return mspecs;
 

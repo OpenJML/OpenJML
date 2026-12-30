@@ -5,6 +5,7 @@ package org.jmlspecs.openjml;
 
 import static org.jmlspecs.openjml.ext.AssignableClauseExtension.*;
 import static org.jmlspecs.openjml.ext.MethodExprClauseExtensions.*;
+import static org.jmlspecs.openjml.ext.MethodSimpleClauseExtensions.alsoClause;
 import static org.jmlspecs.openjml.ext.MethodSimpleClauseExtensions.normalBehaviorClause;
 
 import java.util.HashSet;
@@ -56,7 +57,48 @@ public class RecordSpecs {
     /** Called when the implicit members of a record have been entered */
     public void implicitMembersEntered(JmlClassDecl decl) {
         setAccessorNullness(decl);
+        addAccessorBodies(decl);
         enterIsEqualTo(decl.sym);
+    }
+
+    /** For ESC, adds the implicit accessors to the record, with the bodies that Lower gives them later, so that they are
+     *  checked against their specifications, including those inherited from an interface */
+    protected void addAccessorBodies(JmlClassDecl decl) {
+        if (!Utils.instance(context).esc) return;
+        for (RecordComponent rc: decl.sym.getRecordComponents()) {
+            if (!(rc.accessorMeth instanceof JmlMethodDecl m) || m.body != null || !isGenerated(m.sym)) continue;
+            JmlTree.Maker M = JmlTree.Maker.fixedPosInstance(context).at(m.pos);
+            m.body = M.Block(0, List.of(M.Return(M.Ident(rc.name))));
+            // Omit the component's annotations, which javac copied without their JML kinds: setReturnNullity uses the component's nullness
+            m.mods = M.Modifiers(m.mods.flags);
+            m.restype = M.Type(m.sym.type.getReturnType());
+            m.sourcefile = decl.sourcefile;
+            m.specsDecl = m;
+            decl.defs = decl.defs.append(m);
+            MethodSpecs mspecs = specs.defaultSpecs(m);
+            mspecs.specDecl = mspecs.javaDecl = m;
+            // Built with symbols and types; attributing it again would turn the identity of floating-point values into ==
+            specs.setStatus(m.sym, JmlSpecs.SpecsStatus.SPECS_ATTR);
+            unfinishedAccessors.add(m.sym);
+        }
+    }
+
+    /** Implicit accessors for which finishAccessors is still to be done */
+    protected final java.util.List<MethodSymbol> unfinishedAccessors = new java.util.ArrayList<>();
+
+    /** Completes the specifications of implicit accessors that implement an interface method. Such an accessor is not a
+     *  helper, since it may need the record's invariants to satisfy the inherited specification. This is not known when the
+     *  accessor is entered, because the members of the interface may be entered later. */
+    public void finishAccessors() {
+        if (unfinishedAccessors.isEmpty()) return;
+        var accessors = java.util.List.copyOf(unfinishedAccessors); // finding the overridden methods may load more records
+        unfinishedAccessors.clear();
+        for (MethodSymbol m: accessors) {
+            if (Utils.instance(context).parents(m, false).isEmpty()) continue;
+            MethodSpecs mspecs = specs.getLoadedSpecs(m);
+            ((JmlModifiers)mspecs.mods).jmlmods.removeIf(t -> t.jmlclausekind == Modifiers.HELPER);
+            mspecs.cases.cases.head.also = alsoClause;
+        }
     }
 
     /** Gives the parameters of the implicit constructor the nullness that the .jml file, if any, states for the components:

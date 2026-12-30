@@ -10,20 +10,108 @@ Feasibility check - at program exit : OK
 Completed proof of TestJava.Color.Color() with prover !!!! - no warnings
 Completed proving methods in TestJava.Color
 Proving methods in TestJava.P
+Starting proof of TestJava.P.P(int,boolean) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.P.P(int,boolean) with prover !!!! - no warnings
+Starting proof of TestJava.P.x() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.P.x() with prover !!!! - no warnings
+Starting proof of TestJava.P.b() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.P.b() with prover !!!! - no warnings
 Completed proving methods in TestJava.P
 Proving methods in TestJava.D
+Starting proof of TestJava.D.D(double,float) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.D.D(double,float) with prover !!!! - no warnings
+Starting proof of TestJava.D.d() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.D.d() with prover !!!! - no warnings
+Starting proof of TestJava.D.f() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.D.f() with prover !!!! - no warnings
 Completed proving methods in TestJava.D
 Proving methods in TestJava.S
+Starting proof of TestJava.S.S(String,@Nullable Integer) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.S.S(String,@Nullable Integer) with prover !!!! - no warnings
+Starting proof of TestJava.S.s() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.S.s() with prover !!!! - no warnings
+Starting proof of TestJava.S.n() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.S.n() with prover !!!! - no warnings
 Completed proving methods in TestJava.S
 Proving methods in TestJava.E
+Starting proof of TestJava.E.E(TestJava.Color,int[]) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.E.E(TestJava.Color,int[]) with prover !!!! - no warnings
+Starting proof of TestJava.E.c() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.E.c() with prover !!!! - no warnings
+Starting proof of TestJava.E.a() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.E.a() with prover !!!! - no warnings
 Completed proving methods in TestJava.E
 Proving methods in TestJava.N
+Starting proof of TestJava.N.N(TestJava.P,String) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.N.N(TestJava.P,String) with prover !!!! - no warnings
+Starting proof of TestJava.N.p() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.N.p() with prover !!!! - no warnings
+Starting proof of TestJava.N.s() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.N.s() with prover !!!! - no warnings
 Completed proving methods in TestJava.N
 Proving methods in TestJava.G
+Starting proof of TestJava.G.G(T,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.G.G(T,int) with prover !!!! - no warnings
+Starting proof of TestJava.G.t() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.G.t() with prover !!!! - no warnings
+Starting proof of TestJava.G.n() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.G.n() with prover !!!! - no warnings
 Completed proving methods in TestJava.G
 Proving methods in TestJava.Names
+Starting proof of TestJava.Names.Names(int,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Names.Names(int,int) with prover !!!! - no warnings
+Starting proof of TestJava.Names.o() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Names.o() with prover !!!! - no warnings
+Starting proof of TestJava.Names.obj() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Names.obj() with prover !!!! - no warnings
 Completed proving methods in TestJava.Names
 Proving methods in TestJava.Empty
+Starting proof of TestJava.Empty.Empty() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Empty.Empty() with prover !!!! - no warnings
 Completed proving methods in TestJava.Empty
 Proving methods in TestJava.Def
 Starting proof of TestJava.Def.Def(int) with prover !!!!
@@ -40,6 +128,14 @@ Completed proof of TestJava.Def.equals(@Nullable Object) with prover !!!! - no w
 Skipping proof of TestJava.Def.hashCode() (excluded by skipesc)
 Completed proving methods in TestJava.Def
 Proving methods in TestJava.RDef
+Starting proof of TestJava.RDef.RDef(TestJava.Def) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.RDef.RDef(TestJava.Def) with prover !!!! - no warnings
+Starting proof of TestJava.RDef.d() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.RDef.d() with prover !!!! - no warnings
 Completed proving methods in TestJava.RDef
 Proving methods in TestJava.Undef
 Starting proof of TestJava.Undef.Undef() with prover !!!!
@@ -53,6 +149,18 @@ Completed proof of TestJava.Undef.equals(@Nullable Object) with prover !!!! - no
 Skipping proof of TestJava.Undef.hashCode() (excluded by skipesc)
 Completed proving methods in TestJava.Undef
 Proving methods in TestJava.RUndef
+Starting proof of TestJava.RUndef.RUndef(TestJava.Undef,int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.RUndef.RUndef(TestJava.Undef,int) with prover !!!! - no warnings
+Starting proof of TestJava.RUndef.u() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.RUndef.u() with prover !!!! - no warnings
+Starting proof of TestJava.RUndef.n() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.RUndef.n() with prover !!!! - no warnings
 Completed proving methods in TestJava.RUndef
 Proving methods in TestJava.NoEquals
 Starting proof of TestJava.NoEquals.NoEquals(int) with prover !!!!
@@ -64,21 +172,65 @@ Feasibility check - end of preconditions : OK
 Completed proof of TestJava.NoEquals.isEqualTo(@Nullable Object) with prover !!!! - no warnings
 Completed proving methods in TestJava.NoEquals
 Proving methods in TestJava.RNoEquals
+Starting proof of TestJava.RNoEquals.RNoEquals(TestJava.NoEquals) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.RNoEquals.RNoEquals(TestJava.NoEquals) with prover !!!! - no warnings
+Starting proof of TestJava.RNoEquals.q() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.RNoEquals.q() with prover !!!! - no warnings
 Completed proving methods in TestJava.RNoEquals
 Proving methods in TestJava.Own
+Starting proof of TestJava.Own.Own(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Own.Own(int) with prover !!!! - no warnings
 Starting proof of TestJava.Own.equals(@Nullable Object) with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.Own.equals(@Nullable Object) with prover !!!! - no warnings
+Starting proof of TestJava.Own.x() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Own.x() with prover !!!! - no warnings
 Completed proving methods in TestJava.Own
 Proving methods in TestJava.ROwn
+Starting proof of TestJava.ROwn.ROwn(TestJava.Own) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.ROwn.ROwn(TestJava.Own) with prover !!!! - no warnings
+Starting proof of TestJava.ROwn.w() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.ROwn.w() with prover !!!! - no warnings
 Completed proving methods in TestJava.ROwn
 Proving methods in TestJava.OwnModel
+Starting proof of TestJava.OwnModel.OwnModel(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.OwnModel.OwnModel(int) with prover !!!! - no warnings
 Starting proof of TestJava.OwnModel.isEqualTo(@Nullable Object) with prover !!!!
 Feasibility check - end of preconditions : OK
 Completed proof of TestJava.OwnModel.isEqualTo(@Nullable Object) with prover !!!! - no warnings
+Starting proof of TestJava.OwnModel.x() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.OwnModel.x() with prover !!!! - no warnings
 Completed proving methods in TestJava.OwnModel
 Proving methods in TestJava.Node
+Starting proof of TestJava.Node.Node(int,TestJava.@Nullable Node) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Node.Node(int,TestJava.@Nullable Node) with prover !!!! - no warnings
+Starting proof of TestJava.Node.v() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Node.v() with prover !!!! - no warnings
+Starting proof of TestJava.Node.next() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.Node.next() with prover !!!! - no warnings
 Completed proving methods in TestJava.Node
 Starting proof of TestJava.primitives() with prover !!!!
 test/gitbug1253/TestJava.java:89: verify: The prover cannot establish an assertion (Assert) in method primitives
