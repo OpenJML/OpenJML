@@ -1436,6 +1436,12 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // For-each loops check each element read into a non-null variable (#1379)
+    @Test
+    public void gitbug1379() {
+        helpEscSimple();
+    }
+
     // A narrowed constant is boxed as the target type, e.g. Short s = 42 (#1377)
     @Test
     public void gitbug1377() {

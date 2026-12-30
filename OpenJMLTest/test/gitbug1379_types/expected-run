@@ -1,0 +1,19 @@
+OUT:
+raw
+a
+1
+no type arguments
+1
+1
+no type arguments, nullable elements
+u
+test/gitbug1379_types/Test.java:31: verify: JML null initialization of non_null variable s
+        for (String s : new NullableStrings()) { System.out.println(s); } // null
+                    ^
+null
+two type arguments
+8
+9
+END
+
+ERR:

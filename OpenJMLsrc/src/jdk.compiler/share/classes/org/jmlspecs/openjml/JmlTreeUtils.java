@@ -2380,7 +2380,15 @@ public class JmlTreeUtils {
             return;
         }
         if (targetType.tsym.isSubClass(formal.tsym, types)) {
-            accumulateTypeInstantiations(formal.allparams(), targetType.allparams(), map);
+            // The type arguments of the target as a 'formal', which may differ from its own (#1379)
+            Type base = formal instanceof Type.ClassType ? types.asSuper(targetType, formal.tsym) : targetType;
+            if (base == null) base = targetType;
+            if (formal.isParameterized() && base.allparams().isEmpty()) {
+                // A raw type: its type arguments are unknown
+                for (Type f: formal.allparams()) if (f instanceof TypeVar) map.put(f.tsym, types.erasure(f));
+            } else {
+                accumulateTypeInstantiations(formal.allparams(), base.allparams(), map);
+            }
         }
         // FIXME - iterate to deepser levels as well.
     }
