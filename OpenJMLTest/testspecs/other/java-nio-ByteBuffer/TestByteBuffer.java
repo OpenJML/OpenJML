@@ -28,6 +28,8 @@ public class TestByteBuffer {
         absoluteArrays();
         compact();
         view();
+        alignedSlice();
+        wrong_alignedSlice();
         wrong_byteOrder();
         wrong_sliceOffset();
         wrong_sliceGetArray();
@@ -291,5 +293,18 @@ public class TestByteBuffer {
         ByteBuffer b = ByteBuffer.allocate(10);
         IntBuffer i = b.asIntBuffer();
         //@ check i.capacity() == 2 & i.position() == 0 & !i.hasArray();
+    }
+
+    public static void alignedSlice() {
+        ByteBuffer b = ByteBuffer.allocate(20);
+        b.position(3);
+        ByteBuffer s = b.alignedSlice(4);
+        //@ check s.position() == 0 & s.capacity() <= 17 & !s.isReadOnly();
+    }
+
+    public static void wrong_alignedSlice() {
+        ByteBuffer b = ByteBuffer.allocate(20);
+        ByteBuffer s = b.alignedSlice(4);
+        //@ check s.isReadOnly(); // ERROR
     }
 }

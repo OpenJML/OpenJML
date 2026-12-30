@@ -31,6 +31,8 @@ public class TestStringCharacterIterator {
         wrong_equality_2();
         exceptions();
         wrong_exceptions();
+        copy();
+        wrong_copy();
         System.out.println("DONE");
     }
 
@@ -258,5 +260,18 @@ public class TestStringCharacterIterator {
         } catch (IllegalArgumentException e) {
         }
         //@ check it.getIndex() != 0;
+    }
+
+    public static void copy() {
+        StringCharacterIterator it = new StringCharacterIterator("abcd", 2);
+        CharacterIterator c = (CharacterIterator)it.clone();
+        //@ check c != it;
+        //@ check c.getIndex() == 2 & c.getEndIndex() == 4;
+    }
+
+    public static void wrong_copy() {
+        StringCharacterIterator it = new StringCharacterIterator("abcd", 2);
+        CharacterIterator c = (CharacterIterator)it.clone();
+        //@ check c.getIndex() == 1; // ERROR
     }
 }
