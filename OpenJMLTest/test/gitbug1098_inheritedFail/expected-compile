@@ -1,0 +1,25 @@
+test/gitbug1098_inherited/A.java:12: error: JML model field does not have a representation: hidden
+    //@ private model int hidden; // reported here: no other class can represent it
+                          ^
+test/gitbug1098_inherited/A.java:13: error: JML model field does not have a representation: count
+    //@ public model static int count; // reported here: a static field is not inherited by instances
+                                ^
+test/gitbug1098_inherited/A.java:46: error: Inherited JML model fields do not have a representation: Abs.extra
+class Bad1 extends Partial {
+^
+test/gitbug1098_inherited/A.java:51: error: Inherited JML model fields do not have a representation: Abs.extra, I.size
+class Bad2 extends Abs {
+^
+test/gitbug1098_inherited/A.java:65: error: Inherited JML model fields do not have a representation: I.size
+        I j = new I() {
+                      ^
+test/gitbug1098_inherited/A.java:70: error: Inherited JML model fields do not have a representation: I.size
+        I f = () -> 9;
+              ^
+test/gitbug1098_inherited/A.java:72: error: Inherited JML model fields do not have a representation: I.size
+        I h = g::size;
+              ^
+test/gitbug1098_inherited/A.java:75: error: Inherited JML model fields do not have a representation: I.size
+        call(() -> 10);
+             ^
+8 errors

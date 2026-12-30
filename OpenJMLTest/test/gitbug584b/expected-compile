@@ -1,13 +1,10 @@
 test/gitbug584/AClass.java:7: error: JML model field does not have a representation: classModel
     //@ public model int classModel;
                          ^
-test/gitbug584/AnInterface.java:6: error: JML model field does not have a representation: size
-    //@ public model instance int size;
-                                  ^
-test/gitbug584/AnInterface.java:7: error: JML model field does not have a representation: noRep
-    //@ public model instance Object noRep;
-                                     ^
 test/gitbug584/AnInterface.java:8: error: JML model field does not have a representation: count
     //@ public model static int count;
                                 ^
-4 errors
+test/gitbug584/AClass.java:2: error: Inherited JML model fields do not have a representation: AnInterface.noRep
+public class AClass implements AnInterface {
+       ^
+3 errors

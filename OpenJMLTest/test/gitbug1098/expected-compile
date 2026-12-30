@@ -1,9 +1,12 @@
 test/gitbug1098/A.java:4: warning: JML model field does not have a representation: count
     //@ public model static int count;
                                 ^
-test/gitbug1098/A.java:62: warning: JML model field does not have a representation: v
-    //@ public model instance int v;
-                                  ^
+test/gitbug1098/A.java:3: warning: Inherited JML model fields do not have a representation: I.v
+public class A implements I {
+       ^
+test/gitbug1098/A.java:68: warning: Inherited JML model fields do not have a representation: I.v
+class B implements I {
+^
 test/gitbug1098/A.java:7: warning: JML ignoring statement because model field does not have a representation: A.count
     //@ ensures count == 0;
                 ^
@@ -64,4 +67,4 @@ test/gitbug1098/A.java:72: warning: JML ignoring statement because model field d
 test/gitbug1098/A.java:73: warning: JML ignoring statement because model field does not have a representation: I.v
     //@ public initially v == 0;
                          ^
-22 warnings
+23 warnings

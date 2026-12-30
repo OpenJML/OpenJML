@@ -1129,6 +1129,28 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1098/A.java", "test/gitbug1098", "A");
     }
 
+    // Model fields of interfaces and abstract classes are reported at the concrete classes that do not represent them
+    @Test
+    public void gitbug1098_inherited() {
+        helpRac("test/gitbug1098_inherited", "test/gitbug1098_inherited", "A");
+    }
+
+    @Test
+    public void gitbug1098_inheritedZero() {
+        helpRac("test/gitbug1098_inherited", "test/gitbug1098_inheritedZero", "A", "--rac-missing-model-field-rep=zero");
+    }
+
+    @Test
+    public void gitbug1098_inheritedFail() {
+        expectedExit = 1;
+        helpRac("test/gitbug1098_inherited", "test/gitbug1098_inheritedFail", "A", "--rac-missing-model-field-rep=fail");
+    }
+
+    @Test
+    public void gitbug1098_represented() {
+        helpRac("test/gitbug1098_represented", "test/gitbug1098_represented", "A", "--rac-missing-model-field-rep=fail");
+    }
+
     // Stream programs compile and run with no warnings: specs that use model fields are not for RAC
     @Test
     public void racStreamSpecs() {

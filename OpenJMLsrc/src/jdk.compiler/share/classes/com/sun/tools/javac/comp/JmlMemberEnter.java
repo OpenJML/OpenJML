@@ -749,21 +749,13 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
 
             // NOTE: Various conditions on model fields and represents clauses are checked later during attribution
             //if (vdecl.name.toString().equals("theFloat")) System.out.println("theFloat rep = " + (found != null) + " " + isAbstract + " " + ((mr.mods.flags & Utils.JMLADDED) == 0));
-            if (found == null) {
-                String fieldName = vdecl.name.toString();
-                String opt = JmlOption.RAC_MISSING_MODEL_FIELD_REP.value(context);
-                if  (vdecl.sym.isAbstract()) {
-                    // no complaint if model field is abstract
-                } else if ("skip".equals(opt)) {
-                    utils.warning(vdecl.source(), vdecl, "jml.no.model.method.implementation", fieldName);
-                } else if ("skip-quiet".equals(opt)) {
-                } else if ("fail".equals(opt)) {
-                    utils.error(vdecl.source(), vdecl, "jml.no.model.method.implementation", fieldName);
-                } else if ("zero-quiet".equals(opt)) {
-                } else if ("zero".equals(opt)) {
-                    utils.warning(vdecl.source(), vdecl, "jml.no.model.method.default", fieldName);
+            if (found == null && !vdecl.sym.isAbstract()) { // no complaint if model field is abstract
+                boolean inheritable = !utils.isJMLStatic(vdecl.sym) && (vdecl.sym.flags() & Flags.PRIVATE) == 0;
+                if (inheritable && (sym.flags() & (Flags.INTERFACE|Flags.ABSTRACT)) != 0) {
+                    // Reported for each concrete class that has no representation (JmlAttr.checkInheritedModelFields)
+                    inheritedModelFields.computeIfAbsent(sym, k -> new java.util.ArrayList<>()).add(vdecl.sym);
                 } else {
-                    utils.error(vdecl.source(), vdecl, "jml.internal", "Missing case for a value of " + JmlOption.RAC_MISSING_MODEL_FIELD_REP + ": " + opt);
+                    reportNoRepresentation(vdecl.source(), vdecl, "", vdecl.name.toString());
                 }
             }
 
@@ -825,6 +817,23 @@ public class JmlMemberEnter extends MemberEnter  {// implements IJmlVisitor {
         return newdefs;
     }
     
+    /** RAC: for an interface or abstract class, its model fields that have no representation there and that a
+     *  concrete class may give one (#1098) */
+    public final java.util.Map<ClassSymbol, java.util.List<VarSymbol>> inheritedModelFields = new java.util.HashMap<>();
+
+    /** RAC: reports, per --rac-missing-model-field-rep, that model fields have no representation;
+     *  keySuffix selects the variant of the message */
+    public void reportNoRepresentation(JavaFileObject source, DiagnosticPosition pos, String keySuffix, String fieldNames) {
+        String opt = JmlOption.RAC_MISSING_MODEL_FIELD_REP.value(context);
+        switch (opt) {
+            case "skip" -> utils.warning(source, pos, "jml.no.model.method.implementation" + keySuffix, fieldNames);
+            case "fail" -> utils.error(source, pos, "jml.no.model.method.implementation" + keySuffix, fieldNames);
+            case "zero" -> utils.warning(source, pos, "jml.no.model.method.default" + keySuffix, fieldNames);
+            case "skip-quiet", "zero-quiet" -> {}
+            default -> utils.error(source, pos, "jml.internal", "Missing case for a value of " + JmlOption.RAC_MISSING_MODEL_FIELD_REP + ": " + opt);
+        }
+    }
+
     public java.util.Map<Symbol, JmlMethodDecl> modelMethods = new java.util.HashMap<>();
             
     public JmlMethodDecl makeModelFieldMethod(JmlVariableDecl modelVarDecl, JmlSpecs.TypeSpecs tsp) {
