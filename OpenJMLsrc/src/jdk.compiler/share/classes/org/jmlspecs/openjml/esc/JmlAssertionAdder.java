@@ -16079,7 +16079,12 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		ListBuffer<JCExpression> elems = new ListBuffer<JCExpression>();
 		if (that.elems != null) {
 			for (JCExpression elem : that.elems) {
-				elems.add(convertExpr(elem)); // FIXME - we need implicit conversions
+				JCExpression e = convertExpr(elem); // FIXME - we need implicit conversions
+				// For ESC, addArrayElementAssumptions checks the elements of a row (#1379)
+				if (rac && !translatingJML && that.type instanceof Type.ArrayType at) {
+					e = checkElementNullity(elem, at.getComponentType(), e);
+				}
+				elems.add(e);
 			}
 		} else {
 			elems = null;
