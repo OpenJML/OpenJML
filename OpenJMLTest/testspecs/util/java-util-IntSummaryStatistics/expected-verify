@@ -24,12 +24,12 @@ Starting proof of java.util.IntSummaryStatistics.getAverage() with prover !!!!
 Feasibility check - at return statement : OK
 Completed proof of java.util.IntSummaryStatistics.getAverage() with prover !!!! - no warnings
 Starting proof of java.util.IntSummaryStatistics.toString() with prover !!!!
-../OpenJMLsrc/src/java.base/share/classes/java/util/IntSummaryStatistics.java:205: verify: The prover cannot establish an assertion (ExceptionalPostcondition: $SPECS/java/lang/Object.jml:201:) in method toString
+../OpenJMLsrc/src/java.base/share/classes/java/util/IntSummaryStatistics.java:205: verify: The prover cannot establish an assertion (ExceptionalPostcondition: $SPECS/java/util/IntSummaryStatistics.jml:88:) in method toString
         return String.format(
                             ^
-$SPECS/java/lang/Object.jml:201: verify: Associated declaration: ../OpenJMLsrc/src/java.base/share/classes/java/util/IntSummaryStatistics.java:205:
-    /*-RAC@   public normal_behavior
-                     ^
+$SPECS/java/util/IntSummaryStatistics.jml:88: verify: Associated declaration: ../OpenJMLsrc/src/java.base/share/classes/java/util/IntSummaryStatistics.java:205:
+    //@ also public normal_behavior
+                    ^
 Completed proof of java.util.IntSummaryStatistics.toString() with prover !!!! - with warnings
 Completed proving methods in java.util.IntSummaryStatistics
 2 verification failures

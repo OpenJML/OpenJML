@@ -1,0 +1,14 @@
+public record Q(int lo, int hi) {
+    //@ public invariant 0 <= lo && lo <= hi;
+
+    //@ public normal_behavior
+    //@   requires 0 <= lo && lo <= hi;
+    //@   ensures this.lo == lo && this.hi == hi;
+    //@ pure
+    public Q(int lo, int hi);
+
+    //@ public normal_behavior
+    //@   ensures \result == hi - lo;
+    //@ pure
+    public int length();
+}

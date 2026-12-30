@@ -1,0 +1,6 @@
+public record InJml(int a) {
+    //@ public normal_behavior
+    //@   ensures a() == a + 1;
+    //@ pure
+    public InJml(int a);
+}

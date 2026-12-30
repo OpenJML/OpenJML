@@ -19,6 +19,7 @@ import org.jmlspecs.openjml.JmlPretty;
 import org.jmlspecs.openjml.JmlSpecs;
 import org.jmlspecs.openjml.JmlTree.JmlMethodDecl;
 import org.jmlspecs.openjml.Main;
+import org.jmlspecs.openjml.RecordSpecs;
 import org.jmlspecs.openjml.Strings;
 import org.jmlspecs.openjml.Utils;
 import org.jmlspecs.openjml.ext.Modifiers;
@@ -146,6 +147,7 @@ public class JmlEsc extends JmlTreeScanner {
             encodingsChecked = true;
             checkEncodings();
         }
+        RecordSpecs.instance(context).finishAccessors(); // Those of records loaded during attribution
         this.assertionAdder = new JmlAssertionAdder(context, true, false);
         try {
             if (tree instanceof JCTree.JCModuleDecl) return;  // module-info.java has no methods to prove
@@ -257,9 +259,8 @@ public class JmlEsc extends JmlTreeScanner {
             return;
         }
 
-        // We do prove generated constructors in general, because they include all the initialization
-        if ((decl.sym.flags() & Flags.GENERATEDCONSTR) != 0 && (decl.sym.flags() & Flags.RECORD) != 0) return; // Don't do generated code (particularly record constructors)
-        if ((decl.sym.flags() & Flags.GENERATED_MEMBER) != 0) return; // Don't do generated code (particularly record constructors)
+        // Generated constructors are proved too, because they include all the initialization, and so are a record's implicit
+        // constructor and accessors: callers assume the record's invariants and any inherited or .jml specifications
         if (!(decl instanceof JmlMethodDecl)) {
             utils.warning("jml.internal","Unexpected non-JmlMethodDecl in JmlEsc - not checking " + utils.abbrevMethodSig(decl.sym));
             return;

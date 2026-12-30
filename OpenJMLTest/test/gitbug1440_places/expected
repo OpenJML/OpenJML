@@ -91,10 +91,18 @@ Feasibility check - at program exit : OK
 Completed proof of En.inEnum(@Nullable Test) with prover !!!! - no warnings
 Completed proving methods in En
 Proving methods in R
+Starting proof of R.R(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.R(int) with prover !!!! - no warnings
 Starting proof of R.inRecord(@Nullable Test) with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of R.inRecord(@Nullable Test) with prover !!!! - no warnings
+Starting proof of R.i() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of R.i() with prover !!!! - no warnings
 Completed proving methods in R
 Proving methods in An
 Starting proof of An.An() with prover !!!!

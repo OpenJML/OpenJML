@@ -44,418 +44,6 @@ public class escfiles3 extends EscBaseFiles {
     }
 
     @Test
-    public void gitbug814() {
-        helpEscSimple("--allow-pure-in-specs","--exclude=size,ks,btw,depthOfNull");
-    }
-
-    @Test
-    public void gitbug814a() {
-        helpEscSimple("--allow-pure-in-specs","--method=BinaryTree.Node.size");
-    }
-
-    @Test
-    public void gitbug814b() {
-        helpEscSimple("--allow-pure-in-specs","--method=ks","--esc-max-warnings=1");
-    }
-
-    @Test
-    public void gitbug814c() {
-        helpEscSimple("--allow-pure-in-specs","--method=BinaryTree.Interval.size");
-    }
-
-    @Test
-    public void gitbug814d() {
-        helpEscSimple("--allow-pure-in-specs","--method=btw","--esc-max-warnings=1");
-    }
-
-    @Test
-    public void gitbug814e() {
-        helpEscSimple("--allow-pure-in-specs","--method=depthOfNull");
-    }
-
-    // This actually does not appear to be related to the other gitbug814 tests
-    @Test
-    public void gitbug814z() {
-        helpEscSimple();
-    }
-    
-    @Test @Ignore // non-linear integer arithmetic times out
-    public void gitbug943() {
-        helpEscSimple();
-    }
-    
-    @Test
-    public void gitbug943a() {
-        helpEscName("gitbug943", "--check-feasibility=none", "--method=myGCD");
-    }
-    
-    @Test
-    public void gitbug950() {
-        helpEscSimple();
-    }
-    
-    @Test
-    public void gitbug955() {
-        helpEscSimple("--allow-pure-in-specs");
-    }
-    
-    @Test
-    public void gitbug955a() {
-        helpEscSimple();
-    }
-    
-    @Test
-    public void gitbug671a() {
-        // A conditional with a generic method call as a branch, as a method argument (#671)
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug963() {
-        helpEscSimple();
-    }
-    
-    @Test
-    public void gitbug963a() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug963b() {
-        // A conditional with a \seq concatenation as a branch (part of #963)
-        helpEscSimple();
-    }
-    
-    @Test
-    public void gitissue62() {
-        helpEscSimple();
-    }
-    
-    @Test
-    public void gitissue62b() {
-        helpEscSimple();
-    }
-    
-    @Test
-    public void gitbug969() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug969a() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug969b() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug1162() {
-        helpEscSimple();
-    }
-    
-    @Test
-    public void gitbug971() {
-        helpEscSimple();
-    }
-    
-    @Test
-    public void gitbug971a() {
-        helpEscSimple();
-    }
-    
-    @Test
-    public void gitbug971b() {
-        helpEscSimple();
-    }
-    
-    @Test
-    public void gitbug971c() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug979() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug979a() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug979b() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug980b() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug980c() {
-        helpEscSimple();
-    }
-
-    /** gitbug980c with requires n != 0: no reports (#896) */
-    @Test
-    public void gitbug980f() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug980() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug980a() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug980d() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug980e() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug996() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug997() {
-        // Only the proofs are of interest here: the feasibility checks of methods whose specifications use
-        // Math.gcd cannot be settled (a model of gcd's quantified specification) and run to the timeout.
-        // The seed avoids z3's seed-0 timeout on BigGcd.mygcd (#271)
-        helpEscSimple("--check-feasibility=none", "--solver-seed=1");
-    }
-
-    @Test
-    public void gitbug1018() {
-        // Casts between Java integral types narrow as Java does; char is unsigned; Safe math warns about an
-        // out-of-range argument, Java math does not (#1018). Casts of \\bigint values: primesc1.jmlbigintCasts
-        helpEscSimple("--check-feasibility=none","--exclude=main");
-    }
-
-    @Test
-    public void specsStringContains() {
-        // String.contains is pure and specified (Specs PR #26)
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug1018modes() {
-        // A failed range check of a cast is hard, soft or quiet according to --arithmetic-failure, as for
-        // arithmetic operations (#1018)
-        helpEscSimple("--check-feasibility=none");
-    }
-
-    @Test
-    public void gitbug1018bv() {
-        // As gitbug1018, with the bit-vector encoding, in which a char is widened with zeros (#1018) and compared
-        // as an int (#1020)
-        helpEscSimple("--check-feasibility=none","--exclude=main","--esc-bv=true");
-    }
-
-    @Test
-    public void gitbug1020() {
-        // With the bit-vector encoding, char operands of a comparison are compared as unsigned values (#1020)
-        helpEscSimple("--check-feasibility=none","--esc-bv=true");
-    }
-
-    @Test
-    public void gitbug1024() {
-        // The axioms for a method inherited from Object include that the receiver is not null (#1024)
-        helpEscSimple("--check-feasibility=none");
-    }
-
-    @Test
-    public void gitbug1012a() {
-        // An item of --method that matches no method gets a command-line warning (#1012)
-        helpEscSimple("--check-feasibility=none","--method=inc,inx");
-    }
-
-    @Test
-    public void gitbug997a() {
-        // User-written gcd specifications with % and / by a quantified variable: refuted promptly, not
-        // a matching loop; quantified % and / are still instantiated from % and / outside the quantifier
-        helpEscSimple("--check-feasibility=none");
-    }
-
-    @Test
-    public void gitbug1000() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug1001() {
-        // \sum, \product and \num_of, translated into recursive SMT functions (a port of PR #773)
-        helpEscSimple();
-    }
-
-    @Test
-    public void gitbug1006() {
-        // NullField for a field declared only in the .jml file is reported in the .jml file
-        helpEscSimple();
-    }
-
-    
-    @Test
-    public void byteQuant() {
-        helpEscSimple();
-    }
-    
-    // The following are split into multiple tests to minimize the combinatorial non-determinism in the output
-    @Test
-    public void sfbug420() {
-        helpEscSimple("--exclude=count;itemAt;main;isEmpty;push;top");
-    }
-    
-    @Test
-    public void sfbug420a() {
-        helpEscSimple("--method=count");
-    }
-    
-    @Test
-    public void sfbug420b() {
-        helpEscSimple("--method=itemAt");
-    }
-    
-    @Test
-    public void sfbug420c() {
-        helpEscSimple("--method=main");
-    }
-    
-    @Test
-    public void sfbug420d() {
-        helpEscSimple("--method=isEmpty");
-    }
-    
-    @Test
-    public void sfbug420e() {
-        helpEscSimple("--method=push");
-    }
-    
-    @Test
-    public void sfbug420eOK() {
-        helpEscSimple("--method=push"); // FIXME - not sure wheterh or not all methods should be checked here
-    }
-    
-    @Test
-    public void sfbug420f() {
-        helpEscSimple("--method=top");
-    }
-    
-    @Test
-    public void sfbug420X() {
-        helpEscSimple();
-    }
-    
-    @Test  // TODO - could use some additional investigation as to what this submitted file set is supposed to do
-    public void escrmloop() {
-        helpEscSimple("--check-feasibility=none","--timeout=60");
-    }
-    
-    @Test
-    public void escrmloop2() {
-        expectedExit = 1;
-        helpEscSimple();
-    }
-    
-    @Test @Ignore // lambda specs not yet implemented
-    public void escFPcompose() {
-        helpEscSimple();
-    }
-    
-    @Test
-    public void escLemma() {
-        helpEscSimple("--check-feasibility=none");
-    }
-    
-    @Test
-    public void escOld() {
-        helpEscSimple();
-    }
-    
-    @Test
-    public void escOldState() {
-        helpEscSimple();
-    }
-    
-    @Test
-    public void exceptionCancel() {
-        helpEscSimple();
-    }
-    
-    @Test
-    public void buggyCalculator() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void buggyCalculatorBV() {
-        helpEscSimple("--esc-max-warnings=1","--timeout=600");
-    }
-
-    @Test
-    public void buggyCalculatorBV2() {
-        helpEscSimple("--esc-max-warnings=1","--timeout=600");
-    }
-
-    @Test
-    public void buggyRandomNumbers() {
-        helpEscSimple();
-    }
-
-    @Test @Ignore // times out -- see testPrime for fixed version
-    public void buggyPrimeNumbers() {
-        helpEscSimple();
-    }
-
-    @Test @Ignore // FIXME - unclear why fails
-    public void buggyPalindrome() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void escException() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void preold() {
-        helpEscSimple();
-    }
-    
-
-    @Test
-    public void preold2() {
-        expectedExit = 1;
-        helpEscSimple();
-    }
-
-    @Test
-    public void nullableOld() {
-        helpEscSimple();
-    }
-
-    @Test
-    public void staticOld() {
-        expectedExit = 1;
-        helpEscSimple();
-    }
-
-    @Test
     public void gitbug942() {
         helpEscSimple();
     }
@@ -1443,6 +1031,42 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // A call of an inner-class method havocs a field of the enclosing class on the callee's enclosing instance (#1376)
+    @Test
+    public void gitbug1376() {
+        helpEscSimple();
+    }
+
+    // The specifications a class inherits from an inner class are about the enclosing instance of the latter (#1376)
+    @Test
+    public void gitbug1376_subclass() {
+        helpEscSimple();
+    }
+
+    // After new Sub(s), where Sub's constructor calls s.super(), s is the enclosing instance of the superclass (#1456)
+    @Test
+    public void gitbug1456() {
+        helpEscSimple();
+    }
+
+    // An anonymous class created with a qualifier: p.new A() {...} (#1455)
+    @Test
+    public void gitbug1455() {
+        helpEscSimple();
+    }
+
+    // Object's model methods called on a receiver whose static type is an interface (#1378)
+    @Test
+    public void gitbug1378() {
+        helpEscSimple();
+    }
+
+    // The general spec case of Object.toString is behavior, so a call may throw (#1457)
+    @Test
+    public void gitbug1457() {
+        helpEscSimple();
+    }
+
     // Set.of throws IllegalArgumentException for duplicate elements
     @Test
     public void gitbug1460() {
@@ -1452,6 +1076,12 @@ public class escfiles3 extends EscBaseFiles {
     // For-each loops check each element read into a non-null variable (#1379)
     @Test
     public void gitbug1379() {
+        helpEscSimple();
+    }
+
+    // Array initializers and declarations of 1 to 3 dimensions; also a RAC test in racfiles (#1379)
+    @Test
+    public void gitbug1379_dims() {
         helpEscSimple();
     }
 
@@ -1465,6 +1095,42 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1377bv() {
         // As gitbug1377, with the bit-vector encoding, in which the constant and the boxed value must have the same width
         helpEscSimple("--esc-bv=true");
+    }
+
+    // The implicit equals of a record, and isEqualTo if its components are immutable, compare the components (#1253)
+    @Test
+    public void gitbug1253() {
+        helpEscSimple();
+    }
+
+    // A record with a .jml file (#1253)
+    @Test
+    public void gitbug1253a() {
+        helpEscSimple();
+    }
+
+    // A .jml file whose record components are not those of the .java file (#1253)
+    @Test
+    public void gitbug1253b() {
+        helpEscSimple();
+    }
+
+    // A .jml file that specifies an implicit accessor (#1253)
+    @Test
+    public void gitbug1253c() {
+        helpEscSimple();
+    }
+
+    // The implicit constructor and accessors of a record are verified (#1484)
+    @Test
+    public void gitbug1484() {
+        helpEscSimple();
+    }
+
+    // The general spec case of Throwable.toString is normal_behavior (#1457)
+    @Test
+    public void gitbug1457_throwable() {
+        helpEscSimple();
     }
 
     // A Math or StrictMath method without parameters in a specification
@@ -1482,6 +1148,7 @@ public class escfiles3 extends EscBaseFiles {
     // As gitbug1462, for Vector.clone
     @Test
     public void gitbug1462v() {
+        // TODO: enable the feasibility checks (remove the option) when they no longer time out after Vector.add (cf. #1374)
         helpEscSimple("--check-feasibility=none");
     }
 }

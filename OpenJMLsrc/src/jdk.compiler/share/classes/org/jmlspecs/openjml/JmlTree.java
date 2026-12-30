@@ -672,7 +672,9 @@ public class JmlTree {
         
         @Override
         public JmlLambda JmlLambda(List<JCVariableDecl> params, JCTree body, JCExpression jmlType) {
-            return new JmlLambda(params,body,jmlType);
+            JmlLambda p = new JmlLambda(params,body,jmlType);
+            p.pos = posForNewNode();
+            return p;
         }
 
         @Override

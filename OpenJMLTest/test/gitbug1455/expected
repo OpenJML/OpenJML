@@ -1,0 +1,101 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Proving methods in TestJava.A
+Starting proof of TestJava.A.one() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.A.one() with prover !!!! - no warnings
+Starting proof of TestJava.A.A() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.A.A() with prover !!!! - no warnings
+Starting proof of TestJava.A.A(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.A.A(int) with prover !!!! - no warnings
+Completed proving methods in TestJava.A
+Proving methods in TestJava.1
+Completed proving methods in TestJava.1
+Starting proof of TestJava.unqualifiedArgs(TestJava,TestJava) with prover !!!!
+test/gitbug1455/TestJava.java:25: verify: The prover cannot establish an assertion (Assert) in method unqualifiedArgs
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.unqualifiedArgs(TestJava,TestJava) with prover !!!! - with warnings
+Proving methods in TestJava.2
+Completed proving methods in TestJava.2
+Starting proof of TestJava.args(TestJava) with prover !!!!
+test/gitbug1455/TestJava.java:31: verify: The prover cannot establish an assertion (Assert) in method args
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.args(TestJava) with prover !!!! - with warnings
+Proving methods in TestJava.3
+Completed proving methods in TestJava.3
+Starting proof of TestJava.pre(TestJava) with prover !!!!
+test/gitbug1455/TestJava.java:34: verify: The prover cannot establish an assertion (Precondition: test/gitbug1455/TestJava.java:34:) in method pre
+        A a = p.new A(0) { }; // ERROR
+                ^
+test/gitbug1455/TestJava.java:34: verify: Associated declaration: test/gitbug1455/TestJava.java:34:
+        A a = p.new A(0) { }; // ERROR
+                         ^
+test/gitbug1455/TestJava.java:13: verify: Precondition conjunct is false: i > 0
+        //@ requires i > 0;
+                       ^
+Completed proof of TestJava.pre(TestJava) with prover !!!! - with warnings
+Proving methods in TestJava.4
+Starting proof of TestJava.4.one() with prover !!!!
+test/gitbug1455/TestJava.java:39: verify: The prover cannot establish an assertion (Postcondition: test/gitbug1455/TestJava.java:7:) in method one
+            public void one() { v = 1; } // ERROR - TestJava.this.v, not p.v
+                        ^
+test/gitbug1455/TestJava.java:7: verify: Associated declaration: test/gitbug1455/TestJava.java:39:
+        //@ ensures v == 1;
+            ^
+test/gitbug1455/TestJava.java:39: verify: The prover cannot establish an assertion (Assignable: test/gitbug1455/TestJava.java:6:) in method one: TestJava.this.v
+            public void one() { v = 1; } // ERROR - TestJava.this.v, not p.v
+                                  ^
+test/gitbug1455/TestJava.java:6: verify: Associated declaration: test/gitbug1455/TestJava.java:39:
+        //@ assignable v;
+            ^
+Completed proof of TestJava.4.one() with prover !!!! - with warnings
+Completed proving methods in TestJava.4
+Starting proof of TestJava.instance(TestJava) with prover !!!!
+test/gitbug1455/TestJava.java:45: verify: The prover cannot establish an assertion (Assert) in method instance
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.instance(TestJava) with prover !!!! - with warnings
+Proving methods in TestJava.5
+Completed proving methods in TestJava.5
+Starting proof of TestJava.nullQualifier(@Nullable TestJava) with prover !!!!
+test/gitbug1455/TestJava.java:48: verify: The prover cannot establish an assertion (PossiblyNullDeReference) in method nullQualifier
+        A a = p.new A() { }; // ERROR
+              ^
+Completed proof of TestJava.nullQualifier(@Nullable TestJava) with prover !!!! - with warnings
+Proving methods in TestJava.6
+Completed proving methods in TestJava.6
+Starting proof of TestJava.unqualified() with prover !!!!
+test/gitbug1455/TestJava.java:55: verify: The prover cannot establish an assertion (Assert) in method unqualified
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.unqualified() with prover !!!! - with warnings
+Proving methods in TestJava.7
+Completed proving methods in TestJava.7
+Starting proof of TestJava.unqualifiedPre() with prover !!!!
+test/gitbug1455/TestJava.java:58: verify: The prover cannot establish an assertion (Precondition: test/gitbug1455/TestJava.java:13:) in method unqualifiedPre
+        A a = new A(0) { }; // ERROR
+              ^
+test/gitbug1455/TestJava.java:13: verify: Associated declaration: test/gitbug1455/TestJava.java:58:
+        //@ requires i > 0;
+            ^
+test/gitbug1455/TestJava.java:13: verify: Precondition conjunct is false: i > 0
+        //@ requires i > 0;
+                       ^
+Completed proof of TestJava.unqualifiedPre() with prover !!!! - with warnings
+Starting proof of TestJava.named(TestJava) with prover !!!!
+test/gitbug1455/TestJava.java:65: verify: The prover cannot establish an assertion (Assert) in method named
+        //@ check false; // ERROR
+            ^
+Completed proof of TestJava.named(TestJava) with prover !!!! - with warnings
+Completed proving methods in TestJava
+16 verification failures
