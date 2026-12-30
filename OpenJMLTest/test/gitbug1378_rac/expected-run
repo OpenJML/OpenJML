@@ -1,0 +1,16 @@
+OUT:
+true false false
+A1 true
+test/gitbug1378_rac/TestJava.java:10: verify: JML postcondition is false
+        public int hashCode() { return k; }
+                   ^
+test/gitbug1378_rac/TestJava.java:9: verify: Associated declaration: test/gitbug1378_rac/TestJava.java:10:
+        //@   ensures \result == k + 1; // ERROR
+              ^
+1
+test/gitbug1378_rac/TestJava.java:21: verify: JML assertion is false
+        //@ check a.getClass() != b.getClass(); // ERROR
+            ^
+END
+
+ERR:

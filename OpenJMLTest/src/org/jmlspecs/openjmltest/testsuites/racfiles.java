@@ -1019,6 +1019,24 @@ public class racfiles extends RacBase {
         helpRac("test/racOldFalsePrecondition/TestJava.java", "test/racOldFalsePrecondition", "TestJava");
     }
 
+    // Object's methods called on a receiver whose static type is an interface (#1378)
+    @Test
+    public void gitbug1378_rac() {
+        helpRac("test/gitbug1378_rac/TestJava.java", "test/gitbug1378_rac", "TestJava");
+    }
+
+    // As gitbug1457, at runtime
+    @Test
+    public void gitbug1457_rac() {
+        helpRac("test/gitbug1457_rac/TestJava.java", "test/gitbug1457_rac", "TestJava");
+    }
+
+    // As gitbug1457_throwable, at runtime
+    @Test
+    public void gitbug1457_throwable_rac() {
+        helpRac("test/gitbug1457_throwable_rac/TestJava.java", "test/gitbug1457_throwable_rac", "TestJava");
+    }
+
     // An exception thrown while evaluating JML is reported and does not reach the program (#1429)
     @Test
     public void gitbug1429() {
@@ -1194,6 +1212,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1429loops/LoopFrames.java", "test/gitbug1429loops", "LoopFrames");
     }
 
+    // Inherited specifications that name the enclosing instance of a superclass declared in another class (#1454)
+    @Test
+    public void gitbug1454() {
+        helpRac("test/gitbug1454/TestJava.java", "test/gitbug1454", "TestJava");
+    }
+
     // For-each loops check each element read into a non-null variable (#1379)
     @Test
     public void gitbug1379_rac() {
@@ -1210,5 +1234,11 @@ public class racfiles extends RacBase {
     @Test
     public void gitbug1379_elements() {
         helpRac("test/gitbug1379_elements/Test.java", "test/gitbug1379_elements", "Test");
+    }
+
+    // Array initializers and declarations of 1 to 3 dimensions; also an ESC test in escfiles3 (#1379)
+    @Test
+    public void gitbug1379_dims() {
+        helpRac("test/gitbug1379_dims/TestJava.java", "test/gitbug1379_dims", "TestJava");
     }
 }

@@ -59,6 +59,8 @@ public class Test {
         aa = new String[2][1]; // NullElement
         System.out.println("two dimensions, partial");
         aa = new String[2][]; // NullElement
+        System.out.println("rows of an initializer");
+        aa = new String[][]{make("b"), make(null)}; // NullElement
         System.out.println("END " + count); // each argument is evaluated once
     }
 }
