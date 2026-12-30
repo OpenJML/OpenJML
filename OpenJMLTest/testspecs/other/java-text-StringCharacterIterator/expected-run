@@ -1,62 +1,62 @@
 OUT:
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:122: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:123: verify: JML assertion is false
         //@ check !(it.getBeginIndex() == 0 && it.getEndIndex() == 4 && it.getIndex() == 0);
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:127: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:128: verify: JML assertion is false
         //@ check !(it2.getBeginIndex() == 1 && it2.getEndIndex() == 3 && it2.getIndex() == 2);
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:132: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:133: verify: JML assertion is false
         //@ check !(it3.getIndex() == 4 && it3.current() == CharacterIterator.DONE);
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:138: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:139: verify: JML assertion is false
         //@ check !(c == 'x' && it.getIndex() == 0);
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:145: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:146: verify: JML assertion is false
         //@ check !(c == 'y' && it.getIndex() == 1);
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:153: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:154: verify: JML assertion is false
         //@ check !(c == 'z' && it.getIndex() == 2);
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:162: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:163: verify: JML assertion is false
         //@ check !(c == CharacterIterator.DONE && it.getIndex() == 3);
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:172: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:173: verify: JML assertion is false
         //@ check !(c == CharacterIterator.DONE && it.getIndex() == 3);
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:178: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:179: verify: JML assertion is false
         //@ check !(c == 'z' && it.getIndex() == 2);
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:185: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:186: verify: JML assertion is false
         //@ check !(c == 'z' && it.getIndex() == 2);
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:193: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:194: verify: JML assertion is false
         //@ check !(c == 'x');
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:202: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:203: verify: JML assertion is false
         //@ check !(c == CharacterIterator.DONE && it.getIndex() == 0);
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:208: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:209: verify: JML assertion is false
         //@ check c != CharacterIterator.DONE;
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:215: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:216: verify: JML assertion is false
         //@ check !(c == CharacterIterator.DONE && it.getIndex() == 0);
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:221: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:222: verify: JML assertion is false
         //@ check !(it.getBeginIndex() == 0 && it.getEndIndex() == 5 && it.getIndex() == 0);
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:227: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:228: verify: JML assertion is false
         //@ check !(it.current() == 'h');
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:232: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:233: verify: JML assertion is false
         //@ check !it.equals(it);
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:237: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:238: verify: JML assertion is false
         //@ check !(!it.equals("abc"));
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:262: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:263: verify: JML assertion is false
         //@ check it.getIndex() != 0;
             ^
-testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:275: verify: JML assertion is false
+testspecs/other/java-text-StringCharacterIterator/TestStringCharacterIterator.java:276: verify: JML assertion is false
         //@ check c.getIndex() == 1; // ERROR
             ^
 DONE
