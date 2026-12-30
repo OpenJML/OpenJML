@@ -1429,4 +1429,16 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1436() {
         helpEscSimple();
     }
+
+    // A narrowed constant is boxed as the target type, e.g. Short s = 42 (#1377)
+    @Test
+    public void gitbug1377() {
+        helpEscSimple();
+    }
+
+    @Test
+    public void gitbug1377bv() {
+        // As gitbug1377, with the bit-vector encoding, in which the constant and the boxed value must have the same width
+        helpEscSimple("--esc-bv=true");
+    }
 }
