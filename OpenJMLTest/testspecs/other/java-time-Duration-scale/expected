@@ -1,0 +1,50 @@
+Proving methods in TestDurationScale
+Starting proof of TestDurationScale.multiply() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDurationScale.multiply() with prover !!!! - no warnings
+Starting proof of TestDurationScale.divide() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDurationScale.divide() with prover !!!! - no warnings
+Starting proof of TestDurationScale.ratio() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDurationScale.ratio() with prover !!!! - no warnings
+Starting proof of TestDurationScale.symbolic(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDurationScale.symbolic(long) with prover !!!! - no warnings
+Starting proof of TestDurationScale.zeroDivisor(java.time.Duration) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDurationScale.zeroDivisor(java.time.Duration) with prover !!!! - no warnings
+Starting proof of TestDurationScale.overflow() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDurationScale.overflow() with prover !!!! - no warnings
+Starting proof of TestDurationScale.wrong_multiply() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Duration-scale/TestDurationScale.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_multiply
+        //@ check d.getSeconds() == 6;
+            ^
+Completed proof of TestDurationScale.wrong_multiply() with prover !!!! - with warnings
+Starting proof of TestDurationScale.wrong_divide() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Duration-scale/TestDurationScale.java:91: verify: The prover cannot establish an assertion (Assert) in method wrong_divide
+        //@ check d.getNano() == 999999997;
+            ^
+Completed proof of TestDurationScale.wrong_divide() with prover !!!! - with warnings
+Starting proof of TestDurationScale.wrong_ratio() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Duration-scale/TestDurationScale.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_ratio
+        //@ check n == -3;
+            ^
+Completed proof of TestDurationScale.wrong_ratio() with prover !!!! - with warnings
+Starting proof of TestDurationScale.wrong_divideByZero() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Duration-scale/TestDurationScale.java:100: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/time/Duration.jml:*:) in method wrong_divideByZero
+        Duration.ofSeconds(1).dividedBy(0);
+                                       ^
+$SPECS/java/time/Duration.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Duration-scale/TestDurationScale.java:100:
+    public Duration dividedBy(long divisor);
+                    ^
+$SPECS/java/time/Duration.jml:*: verify: Precondition conjunct is false: divisor != 0
+    //@   recommends divisor != 0 else ArithmeticException;
+                             ^
+$SPECS/java/time/Duration.jml:*: verify: Precondition conjunct is false: divisor == 0 || (\bigint)Long.MIN_VALUE * 1000000000 <= ((\bigint)getSeconds() * 1000000000 + getNano()) / divisor <= (\bigint)Long.MAX_VALUE * 1000000000 + 999999999
+    //@   requires divisor == 0 || (\bigint)Long.MIN_VALUE * 1000000000 <= ((\bigint)getSeconds() * 1000000000 + getNano()) / divisor <= (\bigint)Long.MAX_VALUE * 1000000000 + 999999999 else ArithmeticException;
+                                ^
+Completed proof of TestDurationScale.wrong_divideByZero() with prover !!!! - with warnings
+Completed proving methods in TestDurationScale
+7 verification failures

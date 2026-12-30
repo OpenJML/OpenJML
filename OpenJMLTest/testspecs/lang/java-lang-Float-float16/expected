@@ -1,0 +1,30 @@
+Proving methods in TestFloat16
+Starting proof of TestFloat16.special() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFloat16.special() with prover !!!! - no warnings
+Starting proof of TestFloat16.encode() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFloat16.encode() with prover !!!! - no warnings
+Starting proof of TestFloat16.symbolic(float) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFloat16.symbolic(float) with prover !!!! - no warnings
+Starting proof of TestFloat16.nonnegative(short) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFloat16.nonnegative(short) with prover !!!! - no warnings
+Starting proof of TestFloat16.wrong_infinity() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Float-float16/TestFloat16.java:48: verify: The prover cannot establish an assertion (Assert) in method wrong_infinity
+        //@ check Float.float16ToFloat((short)31744) == Float.MAX_VALUE;
+            ^
+Completed proof of TestFloat16.wrong_infinity() with prover !!!! - with warnings
+Starting proof of TestFloat16.wrong_overflow() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Float-float16/TestFloat16.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_overflow
+        //@ check Float.floatToFloat16(70000.0f) == Short.MAX_VALUE;
+            ^
+Completed proof of TestFloat16.wrong_overflow() with prover !!!! - with warnings
+Starting proof of TestFloat16.wrong_negative(float) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/lang/java-lang-Float-float16/TestFloat16.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_negative
+        //@ check Float.floatToFloat16(f) >= 0;
+            ^
+Completed proof of TestFloat16.wrong_negative(float) with prover !!!! - with warnings
+Completed proving methods in TestFloat16
+3 verification failures

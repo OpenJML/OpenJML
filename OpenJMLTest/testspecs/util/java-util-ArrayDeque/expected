@@ -1,0 +1,111 @@
+Proving methods in TestArrayDeque
+Starting proof of TestArrayDeque.stack() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayDeque.stack() with prover !!!! - no warnings
+Starting proof of TestArrayDeque.queue() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayDeque.queue() with prover !!!! - no warnings
+Starting proof of TestArrayDeque.ends() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayDeque.ends() with prover !!!! - no warnings
+Starting proof of TestArrayDeque.pollFirst() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayDeque.pollFirst() with prover !!!! - no warnings
+Starting proof of TestArrayDeque.pollLast() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayDeque.pollLast() with prover !!!! - no warnings
+Starting proof of TestArrayDeque.emptyNull() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayDeque.emptyNull() with prover !!!! - no warnings
+Starting proof of TestArrayDeque.emptyExceptions() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayDeque.emptyExceptions() with prover !!!! - no warnings
+Starting proof of TestArrayDeque.emptyExceptions2() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayDeque.emptyExceptions2() with prover !!!! - no warnings
+Starting proof of TestArrayDeque.symbolic(java.util.ArrayDeque<Integer>,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayDeque.symbolic(java.util.ArrayDeque<Integer>,Integer) with prover !!!! - no warnings
+Starting proof of TestArrayDeque.removeFirstOccurrence(Integer,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayDeque.removeFirstOccurrence(Integer,Integer) with prover !!!! - no warnings
+Starting proof of TestArrayDeque.removeLastOccurrence(Integer,Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayDeque.removeLastOccurrence(Integer,Integer) with prover !!!! - no warnings
+Starting proof of TestArrayDeque.removeAbsent(Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayDeque.removeAbsent(Integer) with prover !!!! - no warnings
+Starting proof of TestArrayDeque.clear() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayDeque.clear() with prover !!!! - no warnings
+Starting proof of TestArrayDeque.wrong_pushOrder() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:222: verify: The prover cannot establish an assertion (Assert) in method wrong_pushOrder
+        //@ check r == 1;
+            ^
+Completed proof of TestArrayDeque.wrong_pushOrder() with prover !!!! - with warnings
+Starting proof of TestArrayDeque.wrong_queueOrder() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:230: verify: The prover cannot establish an assertion (Assert) in method wrong_queueOrder
+        //@ check r == 2;
+            ^
+Completed proof of TestArrayDeque.wrong_queueOrder() with prover !!!! - with warnings
+Starting proof of TestArrayDeque.wrong_pollLast() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:238: verify: The prover cannot establish an assertion (Assert) in method wrong_pollLast
+        //@ check r == 1;
+            ^
+Completed proof of TestArrayDeque.wrong_pollLast() with prover !!!! - with warnings
+Starting proof of TestArrayDeque.wrong_peekRemoves() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:246: verify: The prover cannot establish an assertion (Assert) in method wrong_peekRemoves
+        //@ check a.size() == 1;
+            ^
+Completed proof of TestArrayDeque.wrong_peekRemoves() with prover !!!! - with warnings
+Starting proof of TestArrayDeque.wrong_pollEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:252: verify: The prover cannot establish an assertion (Assert) in method wrong_pollEmpty
+        //@ check r != null;
+            ^
+Completed proof of TestArrayDeque.wrong_pollEmpty() with prover !!!! - with warnings
+Starting proof of TestArrayDeque.wrong_popEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:257: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/ArrayDeque.jml:*:) in method wrong_popEmpty
+        a.pop();
+             ^
+$SPECS/java/util/ArrayDeque.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:257:
+    public /*@ nullable @*/ E pop();
+                              ^
+$SPECS/java/util/Deque.jml:*: verify: Precondition conjunct is false: !isEmpty()
+      @   recommends !isEmpty() else NoSuchElementException;
+                     ^
+Completed proof of TestArrayDeque.wrong_popEmpty() with prover !!!! - with warnings
+Starting proof of TestArrayDeque.wrong_elementEmpty() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:262: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/ArrayDeque.jml:*:) in method wrong_elementEmpty
+        a.element();
+                 ^
+$SPECS/java/util/ArrayDeque.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:262:
+    public /*@ spec_pure nullable @*/ E element();
+                                        ^
+$SPECS/java/util/Queue.jml:*: verify: Precondition conjunct is false: !isEmpty()
+      @   recommends !isEmpty() else NoSuchElementException;
+                     ^
+Completed proof of TestArrayDeque.wrong_elementEmpty() with prover !!!! - with warnings
+Starting proof of TestArrayDeque.wrong_removeOccurrence(Integer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:269: verify: The prover cannot establish an assertion (Assert) in method wrong_removeOccurrence
+        //@ check !b;
+            ^
+Completed proof of TestArrayDeque.wrong_removeOccurrence(Integer) with prover !!!! - with warnings
+Starting proof of TestArrayDeque.nullElement(@Nullable Integer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestArrayDeque.nullElement(@Nullable Integer) with prover !!!! - no warnings
+Starting proof of TestArrayDeque.wrong_pushNull(@Nullable Integer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:289: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/ArrayDeque.jml:*:) in method wrong_pushNull
+        a.push(e);
+              ^
+$SPECS/java/util/ArrayDeque.jml:*: verify: Associated declaration: $ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-ArrayDeque/TestArrayDeque.java:289:
+    public void push(/*@ nullable @*/ E e);
+                ^
+$SPECS/java/util/Deque.jml:*: verify: Precondition conjunct is false: e != null | containsNull
+      @   recommends e != null | containsNull else NullPointerException;
+                               ^
+$SPECS/java/util/ArrayDeque.jml:*: verify: Precondition conjunct is false: e != null | containsNull
+      @   requires e != null | containsNull;
+                             ^
+Completed proof of TestArrayDeque.wrong_pushNull(@Nullable Integer) with prover !!!! - with warnings
+Completed proving methods in TestArrayDeque
+16 verification failures

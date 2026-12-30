@@ -1,0 +1,38 @@
+OUT:
+duplicate
+duplicate in array
+null query
+duplicate before null
+null before duplicate
+testspecs/util/java-util-Set-of/TestSetOf.java:147: verify: JML signals condition is false
+    public static void wrong_duplicate() {
+                       ^
+testspecs/util/java-util-Set-of/TestSetOf.java:145: verify: Associated declaration: testspecs/util/java-util-Set-of/TestSetOf.java:147:
+    //@ public normal_behavior
+               ^
+testspecs/util/java-util-Set-of/TestSetOf.java:147: verify: JML unexpected exception for the signals_only clause: java.lang.IllegalArgumentException
+    public static void wrong_duplicate() {
+                       ^
+testspecs/util/java-util-Set-of/TestSetOf.java:147: verify: Associated declaration: testspecs/util/java-util-Set-of/TestSetOf.java:147:
+    public static void wrong_duplicate() {
+                       ^
+testspecs/util/java-util-Set-of/TestSetOf.java:25: verify: JML signals condition is false
+            wrong_duplicate();
+                           ^
+testspecs/util/java-util-Set-of/TestSetOf.java:145: verify: Associated declaration: testspecs/util/java-util-Set-of/TestSetOf.java:25:
+    //@ public normal_behavior
+               ^
+testspecs/util/java-util-Set-of/TestSetOf.java:25: verify: JML unexpected exception for the signals_only clause: java.lang.IllegalArgumentException
+            wrong_duplicate();
+                           ^
+testspecs/util/java-util-Set-of/TestSetOf.java:147: verify: Associated declaration: testspecs/util/java-util-Set-of/TestSetOf.java:25:
+    public static void wrong_duplicate() {
+                       ^
+CAUGHT IllegalArgumentException
+CAUGHT NullPointerException
+testspecs/util/java-util-Set-of/TestSetOf.java:157: verify: JML assertion is false
+        //@ check s.size() == 1;
+            ^
+DONE
+
+ERR:

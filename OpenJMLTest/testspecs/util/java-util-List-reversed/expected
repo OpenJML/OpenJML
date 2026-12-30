@@ -1,0 +1,52 @@
+Proving methods in TestListReversed
+Starting proof of TestListReversed.linkedOrder() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListReversed.linkedOrder() with prover !!!! - no warnings
+Starting proof of TestListReversed.linkedViewChange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListReversed.linkedViewChange() with prover !!!! - no warnings
+Starting proof of TestListReversed.arrayOrder() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListReversed.arrayOrder() with prover !!!! - no warnings
+Starting proof of TestListReversed.arrayViewChange() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListReversed.arrayViewChange() with prover !!!! - no warnings
+Starting proof of TestListReversed.linkedTwice() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListReversed.linkedTwice() with prover !!!! - no warnings
+Starting proof of TestListReversed.dequeOrder() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListReversed.dequeOrder() with prover !!!! - no warnings
+Starting proof of TestListReversed.unchanged() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListReversed.unchanged() with prover !!!! - no warnings
+Starting proof of TestListReversed.wrong_linkedChange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List-reversed/TestListReversed.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_linkedChange
+        //@ check a.size() == 1;
+            ^
+Completed proof of TestListReversed.wrong_linkedChange() with prover !!!! - with warnings
+Starting proof of TestListReversed.wrong_arrayChange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List-reversed/TestListReversed.java:104: verify: The prover cannot establish an assertion (Assert) in method wrong_arrayChange
+        //@ check a.size() == 1;
+            ^
+Completed proof of TestListReversed.wrong_arrayChange() with prover !!!! - with warnings
+Starting proof of TestListReversed.wrong_listChange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List-reversed/TestListReversed.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_listChange
+        //@ check r.size() == 1;
+            ^
+Completed proof of TestListReversed.wrong_listChange() with prover !!!! - with warnings
+Starting proof of TestListReversed.wrong_order() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List-reversed/TestListReversed.java:120: verify: The prover cannot establish an assertion (Assert) in method wrong_order
+        //@ check r.get(0) == a.get(0);
+            ^
+Completed proof of TestListReversed.wrong_order() with prover !!!! - with warnings
+Starting proof of TestListReversed.cloned() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestListReversed.cloned() with prover !!!! - no warnings
+Starting proof of TestListReversed.wrong_cloneChange() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/util/java-util-List-reversed/TestListReversed.java:139: verify: The prover cannot establish an assertion (Assert) in method wrong_cloneChange
+        //@ check a.size() == 1;
+            ^
+Completed proof of TestListReversed.wrong_cloneChange() with prover !!!! - with warnings
+Completed proving methods in TestListReversed
+5 verification failures

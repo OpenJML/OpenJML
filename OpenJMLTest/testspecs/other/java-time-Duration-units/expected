@@ -1,0 +1,45 @@
+Proving methods in TestDurationUnits
+Starting proof of TestDurationUnits.of() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDurationUnits.of() with prover !!!! - no warnings
+Starting proof of TestDurationUnits.plusUnit() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDurationUnits.plusUnit() with prover !!!! - no warnings
+Starting proof of TestDurationUnits.minusUnit() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDurationUnits.minusUnit() with prover !!!! - no warnings
+Starting proof of TestDurationUnits.symbolic(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDurationUnits.symbolic(long) with prover !!!! - no warnings
+Starting proof of TestDurationUnits.truncated() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDurationUnits.truncated() with prover !!!! - no warnings
+Starting proof of TestDurationUnits.units() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDurationUnits.units() with prover !!!! - no warnings
+Starting proof of TestDurationUnits.text() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDurationUnits.text() with prover !!!! - no warnings
+Starting proof of TestDurationUnits.estimated() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDurationUnits.estimated() with prover !!!! - no warnings
+Starting proof of TestDurationUnits.overflow() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDurationUnits.overflow() with prover !!!! - no warnings
+Starting proof of TestDurationUnits.wrong_of() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Duration-units/TestDurationUnits.java:96: verify: The prover cannot establish an assertion (Assert) in method wrong_of
+        //@ check d.getSeconds() == 180;
+            ^
+Completed proof of TestDurationUnits.wrong_of() with prover !!!! - with warnings
+Starting proof of TestDurationUnits.wrong_minus() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Duration-units/TestDurationUnits.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_minus
+        //@ check d.getSeconds() == 9;
+            ^
+Completed proof of TestDurationUnits.wrong_minus() with prover !!!! - with warnings
+Starting proof of TestDurationUnits.wrong_truncated() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-time-Duration-units/TestDurationUnits.java:106: verify: The prover cannot establish an assertion (Assert) in method wrong_truncated
+        //@ check d.getSeconds() == 3725;
+            ^
+Completed proof of TestDurationUnits.wrong_truncated() with prover !!!! - with warnings
+Completed proving methods in TestDurationUnits
+3 verification failures
