@@ -1,0 +1,9 @@
+package java.lang;
+
+// Declares random to be pure, unlike the library spec, so that a call of it is translated as a function
+public final class StrictMath {
+    //@ public normal_behavior
+    //@   ensures 0.0 <= \result < 1.0;
+    //@ pure
+    public static double random();
+}

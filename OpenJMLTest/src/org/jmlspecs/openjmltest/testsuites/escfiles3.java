@@ -1447,4 +1447,22 @@ public class escfiles3 extends EscBaseFiles {
         // As gitbug1377, with the bit-vector encoding, in which the constant and the boxed value must have the same width
         helpEscSimple("--esc-bv=true");
     }
+
+    // A Math or StrictMath method without parameters in a specification
+    @Test
+    public void gitbug1461() {
+        helpEscSimple("--specs-path=test/gitbug1461/specs:../../Specs/specs");
+    }
+
+    // The result of ArrayList.clone and LinkedList.clone satisfies the invariants of its class
+    @Test
+    public void gitbug1462() {
+        helpEscSimple();
+    }
+
+    // As gitbug1462, for Vector.clone
+    @Test
+    public void gitbug1462v() {
+        helpEscSimple("--check-feasibility=none");
+    }
 }
