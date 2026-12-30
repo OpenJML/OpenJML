@@ -1170,4 +1170,10 @@ public class racfiles extends RacBase {
     public void gitbug1379_elements() {
         helpRac("test/gitbug1379_elements/Test.java", "test/gitbug1379_elements", "Test");
     }
+
+    // \nonnullelements of arrays whose element type is parameterized (#1481)
+    @Test
+    public void gitbug1481() {
+        helpRac("test/gitbug1481/Test.java", "test/gitbug1481", "Test");
+    }
 }
