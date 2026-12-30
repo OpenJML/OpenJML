@@ -18,6 +18,9 @@ EmDashTest.java:3: error: unmappable character (0x94) for encoding ascii
     // A method ��� just returns zero
                   ^
 6 errors
+exit 1
 UTF-8
+exit 0
 DEFAULT
+exit 0
 DONE

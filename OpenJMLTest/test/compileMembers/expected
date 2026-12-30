@@ -1,3 +1,4 @@
+exit 0
 H.class
 Compiled from "H.java"
 public class p.H {
@@ -7,3 +8,4 @@ public class p.H {
   static int count();
   public void f();
 }
+exit 0

@@ -6,8 +6,8 @@ if [ -z "$OJBIN" ] ; then
 fi
 
 rm -rf *.class
-"$OJBIN/openjml-compile" Run.java
-"$OJBIN/openjml-run" Run --esc A.java
-"$OJBIN/openjml-run" Run --rac A.java
-"$OJBIN/openjml-java" A
+"$OJBIN/openjml-compile" Run.java || exit 1
+"$OJBIN/openjml-run" Run --esc A.java ; echo "exit $?"
+"$OJBIN/openjml-run" Run --rac A.java ; echo "exit $?"
+"$OJBIN/openjml-java" A ; echo "exit $?"
 exit 0

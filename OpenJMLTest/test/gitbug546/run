@@ -4,16 +4,15 @@ LOCAL=$(dirname "$BASH_SOURCE[0]" )
 . "$LOCAL/../setup-script"
 
 BINX="openjml -jmltesting --esc --progress -cp . Test.java"
-( \
-echo TEST-A; \
-$BINX ; \
-echo TEST-B; \
-$BINX --check-feasibility=precondition ;\
-echo TEST-C; \
-$BINX --check-feasibility=preconditionOnly ;\
-echo TEST-D; \
-$BINX --check-feasibility=exit  ; \
-echo TEST-X; \
+( echo TEST-A
+  showexit $BINX
+  echo TEST-B
+  showexit $BINX --check-feasibility=precondition
+  echo TEST-C
+  showexit $BINX --check-feasibility=preconditionOnly
+  echo TEST-D
+  showexit $BINX --check-feasibility=exit
+  echo TEST-X
 ) >& actual
 
 diff actual expected && rm -rf actual

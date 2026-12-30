@@ -14,3 +14,4 @@ A.java:6: error: reached end of file while parsing
   }
    ^
 5 errors
+exit 1

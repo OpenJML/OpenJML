@@ -3,12 +3,15 @@ Note: src/CollectionUtils.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: src/CollectionUtils.java uses unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
+exit 0
 FILE src/CompositeCollection.java
 Note: src/CompositeCollection.java uses unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
+exit 0
 FILE src/EmptyIterator.java
 Note: src/EmptyIterator.java uses unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
+exit 0
 FILE src/IteratorChain.java
 src/IteratorChain.java:235: error: strictly_pure methods may not call non-pure methods: lockChain()
         lockChain();
@@ -22,6 +25,8 @@ src/IteratorChain.java:236: error: strictly_pure methods may not call non-pure m
 Note: src/IteratorChain.java uses unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
 3 errors
+exit 1
 FILE src/UnmodifiableList.java
 Note: src/UnmodifiableList.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
+exit 0

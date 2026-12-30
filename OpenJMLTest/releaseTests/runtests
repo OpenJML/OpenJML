@@ -76,6 +76,12 @@ cd $LOCAL
 export RTH=$LOCAL/releaseTestHelper
 RES=0
 
+## Used just after a command: checks that its exit code is $1
+check_exit() {
+    local e=$?
+    [ $e = "$1" ] || { echo "exit $e (expected $1)"; RES=$(($RES+1)); }
+}
+
 ## Coverage (COV set; development build only): each test writes its own data, cov/release-<test>.exec.
 ## releaseTestHelper does that for its tests; cov_start <name> and cov_end mark the other steps, and give
 ## their plain 'java' runs the agent options (JVMARGS). EXE is kept, as setup-vars (via setup-coverage) resets it.
@@ -98,7 +104,7 @@ echo "openjml" `cat $LOCAL/../../version.txt` > ${LOCAL}/testJmlVersion/expected
 ${RTH} testJmlVersion "$JML -version" || RES=$(($RES+1))
 
 ## Checks the help message (when there are no arguments)
-${RTH} testJmlHelpSimp "$JML" || RES=$(($RES+1))
+${RTH} testJmlHelpSimp "$JML" 2 || RES=$(($RES+1))
 
 ## Checks the help message (when there is a -? option)
 ${RTH} testJmlHelp "$JML -?" || RES=$(($RES+1))
@@ -162,38 +168,47 @@ cov_start racRuns
 echo RAC-OK
 #echo java -classpath "rac${ZJ}${RT}" A
 java "${JVMARGS[@]}" -classpath "rac${ZJ}${RT}" A  > racactual  2> racstderr
+check_exit 0
 tr -d '\r' < racactual |  diff - ../releaseTests/testRac/expected-ok || { RES=$(($RES+1)); }
 diff racstderr ../releaseTests/testRac/expected-empty  || { RES=$(($RES+1)); }
 echo RAC-DEFAULT
 java "${JVMARGS[@]}" -classpath "rac${ZJ}${RT}" A 1 2  > racactual  2> racstderr
+check_exit 0
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' | diff - ../releaseTests/testRac/expected-simple || { RES=$(($RES+1)); }
 diff racstderr ../releaseTests/testRac/expected-empty  || { RES=$(($RES+1)); }
 echo RAC-STDOUT
 java "${JVMARGS[@]}" -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=stdout A 1 2 > racactual 2> racstderr
+check_exit 0
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' |  diff - ../releaseTests/testRac/expected-simple || { RES=$(($RES+1)); }
 diff racstderr ../releaseTests/testRac/expected-empty  || { RES=$(($RES+1)); }
 echo RAC-EXC
 java "${JVMARGS[@]}" -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=exception A 1 2 > racactual  2> racstderr
+check_exit 1
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' |  diff - ../releaseTests/testRac/expected-start || { RES=$(($RES+1)); }
 sed -e 'sx\\x/xg' < racstderr | diff - ../releaseTests/testRac/expected-exceptions  || { RES=$(($RES+1)); }
 echo RAC-JA
 java "${JVMARGS[@]}" -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=javaassert A 1 2 > racactual  2> racstderr
+check_exit 0
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' |  diff - ../releaseTests/testRac/expected-javaassert || { RES=$(($RES+1)); }
 diff racstderr ../releaseTests/testRac/expected-empty  || { RES=$(($RES+1)); }
 echo RAC-JA-ENABLED
 java "${JVMARGS[@]}" -ea -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=javaassert A 1 2 > racactual  2> racstderr
+check_exit 1
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' |  diff - ../releaseTests/testRac/expected-start || { RES=$(($RES+1)); }
 sed -e 'sx\\x/xg' < racstderr | diff - ../releaseTests/testRac/expected-javaassertenabled  || { RES=$(($RES+1)); }
 echo RAC-AE
 java "${JVMARGS[@]}" -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=assertionerror A 1 2 > racactual  2> racstderr
+check_exit 1
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' |  diff - ../releaseTests/testRac/expected-start || { RES=$(($RES+1)); }
 sed -e 'sx\\x/xg' < racstderr | diff -  ../releaseTests/testRac/expected-assertionerror  || { RES=$(($RES+1)); }
 echo RAC-ST
 java "${JVMARGS[@]}" -classpath "rac${ZJ}${RT}" -Dorg.jmlspecs.openjml.rac=showstack A 1 2 > racactual  2> racstderr
+check_exit 0
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' |  diff - ../releaseTests/testRac/expected-stack || { RES=$(($RES+1)); }
 diff racstderr ../releaseTests/testRac/expected-empty  || { RES=$(($RES+1)); }
 echo RAC-ST with openjml-java
 ${JV} -classpath "rac" -Dorg.jmlspecs.openjml.rac=showstack A 1 2 > racactual  2> racstderr
+check_exit 0
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' |  diff - ../releaseTests/testRac/expected-stack-openjml || { RES=$(($RES+1)); }
 diff racstderr ../releaseTests/testRac/expected-empty  || { RES=$(($RES+1)); }
 cov_end
@@ -202,6 +217,7 @@ ${RTH} testRac "$JML -rac --rac-show-source=source -d rac -classpath ./src/testR
 cov_start racSourceRun
 echo RAC-SIMPLE with source
 java "${JVMARGS[@]}" -classpath "rac${ZJ}${RT}" A 1 2  > racactual
+check_exit 0
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' | diff - ../releaseTests/testRac/expected-simple-source || { RES=$(($RES+1)); }
 cov_end
 
@@ -212,6 +228,7 @@ mkdir -p racmath
 ${RTH} testRac "$JML -rac --rac-show-source=line -d racmath -classpath ./src/testRacMath ./src/testRacMath/Counter.java" || { RES=$(($RES+1)); }
 cov_start racMathRun
 java "${JVMARGS[@]}" -classpath "racmath${ZJ}${RT}" Counter > racactual 2> racstderr
+check_exit 0
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' | diff - ../releaseTests/testRacMath/expected || { RES=$(($RES+1)); }
 diff racstderr ../releaseTests/testRac/expected-empty || { RES=$(($RES+1)); }
 cov_end
@@ -220,6 +237,7 @@ cov_end
 cov_start racAnnotationsRun
 echo RAC java with annotations
 java "${JVMARGS[@]}" -cp rac D > racactual
+check_exit 0
 tr -d '\r' < racactual | sed -e 'sx\\x/xg' | diff - ../releaseTests/testRac/expected-annotations || { RES=$(($RES+1)); }
 cov_end
 
@@ -285,11 +303,12 @@ ${RTH} testPath10 "$JML -jmltesting ./src/testPath/data/TestPath.java -classpath
 
 
 ## Checks an invalid file
-${RTH} testCheck1 "$JML -jmltesting --specs-path src ./src/A.java" || RES=$(($RES+1))
+${RTH} testCheck1 "$JML -jmltesting --specs-path src ./src/A.java" 1 || RES=$(($RES+1))
 
 cov_start testAPI
 echo Testing testAPI
 ../releaseTests/testAPI/run &> ../releaseTests/testAPI/actual
+check_exit 0
 if ! tr -d '\r' < ../releaseTests/testAPI/actual | diff - ../releaseTests/testAPI/expected ; then
     echo "testAPI FAILED"
     echo "=== testAPI actual output ==="

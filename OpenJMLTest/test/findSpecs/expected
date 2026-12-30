@@ -34,3 +34,4 @@ parser: Seeking specfile for name: a.b.H
 parser:     Found null
 parser: Parsed SimpleFileObject[$ROOT/OpenJML/OpenJMLTest/test/findSpecs/H.java] null  Classes: H
 3 errors
+exit 1

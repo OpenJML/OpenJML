@@ -42,6 +42,7 @@ client/p/C.java:35: verify: The prover cannot establish an assertion (Assert) in
         //@ check x.r3()[0] != null; // fails
             ^
 14 verification failures
+exit 6
 == annotations in A.jml, with A.java
 src/p/A.java:7: verify: The prover cannot establish an assertion (Postcondition: specs/p/A.jml:8:) in method m0
     public void m0(Object p) {}
@@ -86,7 +87,9 @@ client/p/C.java:35: verify: The prover cannot establish an assertion (Assert) in
         //@ check x.r3()[0] != null; // fails
             ^
 14 verification failures
+exit 6
 == annotations in A.jml, with A.class
+exit 0
 client/p/C.java:5: verify: The prover cannot establish an assertion (Assert) in method f0
     public void f0(A x) { //@ check x.f0 != null; // fails
                               ^
@@ -112,6 +115,7 @@ client/p/C.java:35: verify: The prover cannot establish an assertion (Assert) in
         //@ check x.r3()[0] != null; // fails
             ^
 8 verification failures
+exit 6
 == source annotations not repeated in the .jml
 rule1specs/q/B.jml:4: error: The nullness modifier nullable of the Java declaration must be repeated in the specification declaration
     public Object[] g1;                // not repeated: error
@@ -132,3 +136,4 @@ rule1src/q/B.java:7: error: Associated declaration: rule1specs/q/B.jml:6:
     public @Nullable Object k(@Nullable Object[] p) { return null; }
                                         ^
 6 errors
+exit 1

@@ -11,6 +11,8 @@ src/p/C.java:15: verify: The prover cannot establish an assertion (Assert) in me
         //@ assert x.r()[0] != null; // fails: elements nullable
             ^
 4 verification failures
+exit 6
+exit 0
 src/p/C.java:7: verify: The prover cannot establish an assertion (Assert) in method f
         //@ assert x.f[0] != null; // fails: elements nullable
             ^
@@ -18,3 +20,4 @@ src/p/C.java:15: verify: The prover cannot establish an assertion (Assert) in me
         //@ assert x.r()[0] != null; // fails: elements nullable
             ^
 2 verification failures
+exit 6

@@ -5,6 +5,6 @@ LOCAL=$(dirname "$BASH_SOURCE[0]" )
 
 rm -rf MainApp.class actual
 openjml-compile MainApp.java > actual || exit 1
-openjml-run MainApp >> actual
+showexit openjml-run MainApp >> actual
 diff actual expected && rm -rf actual
 exit $?

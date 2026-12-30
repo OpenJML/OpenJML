@@ -7,12 +7,15 @@ src/p/A.java:8: error: incompatible types: boolean cannot be converted to int
         //@ set g = true; // error: boolean to int
                     ^
 2 errors
+exit 1
 specs/p/B.jml:4: error: cannot find symbol
     //@ invariant z > 0; // error: z is not declared
                   ^
   symbol:   variable z
   location: class B
 1 error
+exit 1
 == -no-jml
+exit 0
 A.class
 B.class

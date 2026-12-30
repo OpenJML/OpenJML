@@ -1,4 +1,5 @@
 Test 1
+exit 0
 Test 2
 Test.java:5: error: not a statement
     //@zzz;// Bad syntax
@@ -7,6 +8,7 @@ Test.java:10: error: not a statement
     //@zzz;// Bad syntax
        ^
 2 errors
+exit 1
 Test 3
 Test.java:5: error: not a statement
     //@zzz;// Bad syntax
@@ -15,3 +17,4 @@ Test.java:10: error: not a statement
     //@zzz;// Bad syntax
        ^
 2 errors
+exit 1

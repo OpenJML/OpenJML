@@ -5,5 +5,5 @@ LOCAL=$(dirname "$BASH_SOURCE[0]" )
 
 ## A .jml method returning a method type variable was reported as mismatching the source ("T vs. T")
 rm -rf actual
-openjml --check G.java >& actual
+showexit openjml --check G.java >& actual
 expected_output expected | diff actual - && rm -rf actual

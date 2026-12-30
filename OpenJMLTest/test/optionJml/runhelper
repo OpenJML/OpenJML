@@ -1,26 +1,27 @@
 
 
 echo Test1a
-openjml A.java
+showexit openjml A.java
 echo Test1b
-openjml -java A.java && rm -rf A.class
+showexit openjml -java A.java
+rm -rf A.class
 echo Test1c
-openjml -jml A.java
+showexit openjml -jml A.java
 echo Test1d
-openjml -no-jml A.java
+showexit openjml -no-jml A.java
 
 echo Test2a
-openjml -jml --esc B.java
+showexit openjml -jml --esc B.java
 echo Test2b
-openjml -no-jml --esc B.java
+showexit openjml -no-jml --esc B.java
 
 echo Test3a
-openjml -java -verbose C.java
+showexit openjml -java -verbose C.java
 echo Test3b
-openjml --check -verbose C.java
+showexit openjml --check -verbose C.java
 
 echo Test4a
-openjml --check C.jml B.java
+showexit openjml --check C.jml B.java
 
 echo Test4b
-openjml --check D.jml B.java
+showexit openjml --check D.jml B.java

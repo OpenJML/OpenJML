@@ -9,7 +9,7 @@ OJA="openjml -cp . "
 ## (a copy of P5 below; it cannot run in-process, since it depends on the current directory)
 rm -rf actual; touch actual
 echo Test P5 uses ./P.jml for specs >> actual
-$OJA --esc pxsrc/P.java >> actual 2>&1
+showexit $OJA --esc pxsrc/P.java >> actual 2>&1
 expected_output expected-P5 | diff - actual && rm -rf actual
 exit $?
 

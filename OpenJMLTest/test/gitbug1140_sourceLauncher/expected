@@ -1,3 +1,5 @@
 warning: You are running the openjml executable using a pure java entry point; recommend running 'openjml' instead.
 hello [x]
+exit 0
 hello [x]
+exit 0
