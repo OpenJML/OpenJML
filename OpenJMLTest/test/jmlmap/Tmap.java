@@ -84,7 +84,7 @@
     }
     
     public static void errors5() { // FIXME - rac does not show the same error as ESC?
-        Object[] a = new Object[5];
+        /*@ nullable */ Object[] a = new Object[5];
         //@ ghost var s = \map.<Object,Integer>empty();
         try {
             Object o = new Object();

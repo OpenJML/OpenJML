@@ -1248,6 +1248,7 @@ public class racnew extends RacBase {
                     }
                 }
                 """
+                ,"/tt/TestJava.java:5: JML array has a null element where non-null elements are required"
                 ,"LABEL ELEM = true"
                 ,"LABEL ELEM = true"
                 ,"LABEL ELEM = true"
@@ -4133,7 +4134,7 @@ public class racnew extends RacBase {
                     Object oo = new Object();
                     int[] x = new int[1];
                     Object o = new Object[2];
-                    Object[] oa = new Object[2];
+                    /*@ nullable */ Object[] oa = new Object[2];
 
                     //@ assert  \\isarray(\\typeof(x));
                     //@ assert  \\isarray(\\type(int[]));
