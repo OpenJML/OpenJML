@@ -6,7 +6,6 @@ A.java:4: verify: The prover cannot establish an assertion (Assert) in method m
     //@ assert false;
         ^
 2 verification failures
-exit 6
 Test 2 uses B.java from srcp
 A.java:4: verify: The prover cannot establish an assertion (Assert) in method m
     //@ assert false;
@@ -15,14 +14,12 @@ srcp/B.java:4: verify: The prover cannot establish an assertion (Assert) in meth
     //@ assert false;
         ^
 2 verification failures
-exit 6
 Test 2a cannot find B.java
 A.java:1: error: cannot find symbol
 public class A extends B {
                        ^
   symbol: class B
 1 error
-exit 1
 Test 3 uses B.java from .
 srcx/A.java:4: verify: The prover cannot establish an assertion (Assert) in method mm
     //@ assert false;
@@ -31,7 +28,6 @@ srcx/A.java:4: verify: The prover cannot establish an assertion (Assert) in meth
     //@ assert false;
         ^
 2 verification failures
-exit 6
 Test 4 uses B.java from srcp
 srcx/A.java:4: verify: The prover cannot establish an assertion (Assert) in method mm
     //@ assert false;
@@ -40,11 +36,9 @@ srcp/B.java:4: verify: The prover cannot establish an assertion (Assert) in meth
     //@ assert false;
         ^
 2 verification failures
-exit 6
 Test 4a cannot find B.java
 srcx/A.java:1: error: cannot find symbol
 public class A extends B {
                        ^
   symbol: class B
 1 error
-exit 1

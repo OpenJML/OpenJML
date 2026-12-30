@@ -4,36 +4,36 @@ LOCAL=$(dirname "$BASH_SOURCE[0]" )
 . "$LOCAL/../setup-script"
 
 ( echo Test 1
-  showexit openjml --check D.java
+  expect_exit 0 openjml --check D.java
   echo Test 2
-  showexit openjml --check D.java
+  expect_exit 0 openjml --check D.java
   echo Test 3
-  showexit openjml --check -nowarn D.java
+  expect_exit 0 openjml --check -nowarn D.java
   echo Test 4
-  showexit openjml --check -Werror -nowarn D.java
+  expect_exit 0 openjml --check -Werror -nowarn D.java
   echo Test 5
-  showexit openjml --check -Werror D.java
+  expect_exit 1 openjml --check -Werror D.java
 ) >& actual
 
 ( echo Test 1
-  showexit openjml --check K.java
+  expect_exit 0 openjml --check K.java
   echo Test 2
-  showexit openjml --check K.java
+  expect_exit 0 openjml --check K.java
   echo Test 3
-  showexit openjml --check -nowarn K.java
+  expect_exit 0 openjml --check -nowarn K.java
   echo Test 4
-  showexit openjml --check -Werror -nowarn K.java
+  expect_exit 0 openjml --check -Werror -nowarn K.java
   echo Test 4a
-  showexit openjml --check -nowarn -Werror K.java
+  expect_exit 0 openjml --check -nowarn -Werror K.java
   echo Test 5
-  showexit openjml --check -Werror K.java
+  expect_exit 1 openjml --check -Werror K.java
 ) >> actual 2>&1
 
 ## Test that -Xlint works
 ( echo Test -Xlint
-  showexit openjml --check -Xlint:text-blocks t/TB.java
+  expect_exit 0 openjml --check -Xlint:text-blocks t/TB.java
   echo Test -Xlint off
-  showexit openjml --check t/TB.java
+  expect_exit 0 openjml --check t/TB.java
 ) >> actual 2>&1
 
 diff actual expected && rm -rf actual

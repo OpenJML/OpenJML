@@ -7,8 +7,8 @@ CP=".$CPSEP"commons-lang3-3.3.2.jar
 
 rm -rf actual
 echo COMPILING >> actual
-showexit "openjml" --rac Test.java -cp $CP >> actual 2>&1
+expect_exit 0 "openjml" --rac Test.java -cp $CP >> actual 2>&1
 echo RUNNING >> actual
-showexit "openjml-java" -cp $CP Test >> actual 2>&1
+expect_exit 1 "openjml-java" -cp $CP Test >> actual 2>&1
 
 diff actual expected && rm -rf actual Test.class

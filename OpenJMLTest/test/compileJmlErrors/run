@@ -5,10 +5,10 @@ LOCAL=$(dirname "$BASH_SOURCE[0]" )
 
 ## --compile reports JML errors, in the .java and in a .jml; with -no-jml the same files compile (#1082)
 rm -rf actual bin
-( showexit openjml --compile -d bin src/p/A.java
-  showexit openjml --compile --specs-path=specs -d bin src/p/B.java
+( expect_exit 1 openjml --compile -d bin src/p/A.java
+  expect_exit 1 openjml --compile --specs-path=specs -d bin src/p/B.java
   echo "== -no-jml"
-  showexit openjml --compile -no-jml --specs-path=specs -d bin src/p/A.java src/p/B.java
+  expect_exit 0 openjml --compile -no-jml --specs-path=specs -d bin src/p/A.java src/p/B.java
   ls bin/p
 ) >& actual
 expected_output expected | diff actual - && rm -rf actual bin

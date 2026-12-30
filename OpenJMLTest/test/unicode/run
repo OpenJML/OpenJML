@@ -7,11 +7,11 @@ LOCAL=$(dirname "$BASH_SOURCE[0]" )
 . "$LOCAL/../setup-script"
 
 ( echo ASCII
-  showexit openjml -encoding ascii *.java
+  expect_exit 1 openjml -encoding ascii *.java
   echo UTF-8
-  showexit openjml -encoding UTF-8 *.java
+  expect_exit 0 openjml -encoding UTF-8 *.java
   echo DEFAULT
-  showexit openjml *.java
+  expect_exit 0 openjml *.java
   echo DONE
 ) | tee actual | diff - expected
 

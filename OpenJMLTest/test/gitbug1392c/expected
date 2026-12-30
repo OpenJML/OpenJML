@@ -8,4 +8,3 @@ $SPECS/java/lang/Throwable.jml:63: warning: [serial] non-transient instance fiel
     private java.util.List<Throwable> suppressedExceptions;
                                       ^
 3 warnings
-exit 0

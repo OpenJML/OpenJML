@@ -4,17 +4,17 @@ LOCAL=$(dirname "$BASH_SOURCE[0]" )
 . "$LOCAL/../setup-script"
 
 ( echo TEST1
-  showexit openjml --rac --rac-compile-to-java-assert B.java
-  showexit openjml-java -ea B
+  expect_exit 0 openjml --rac --rac-compile-to-java-assert B.java
+  expect_exit 1 openjml-java -ea B
   echo TEST2
-  showexit openjml --rac --rac-compile-to-java-assert --rac-java-checks B.java
-  showexit openjml-java -ea B
+  expect_exit 0 openjml --rac --rac-compile-to-java-assert --rac-java-checks B.java
+  expect_exit 1 openjml-java -ea B
   echo TEST3
-  showexit openjml --rac --rac-java-checks B.java
-  showexit openjml-java B
+  expect_exit 0 openjml --rac --rac-java-checks B.java
+  expect_exit 1 openjml-java B
   echo TEST-A
-  showexit openjml --rac A.java
-  showexit openjml-java -Dorg.jmlspecs.openjml.rac=showstack A
+  expect_exit 0 openjml --rac A.java
+  expect_exit 0 openjml-java -Dorg.jmlspecs.openjml.rac=showstack A
   echo TEST-END
 ) >& actual
 diff actual expected && rm -rf actual *.class

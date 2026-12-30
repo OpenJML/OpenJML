@@ -5,8 +5,8 @@ LOCAL=$(dirname "$BASH_SOURCE[0]" )
 
 ## --compile is a Java-only compile: its class files are identical to those of --compile -no-jml (#1082)
 rm -rf actual bin1 bin2
-( showexit openjml --compile -d bin1 src/p/*.java
-  showexit openjml --compile -no-jml -d bin2 src/p/*.java
+( expect_exit 0 openjml --compile -d bin1 src/p/*.java
+  expect_exit 0 openjml --compile -no-jml -d bin2 src/p/*.java
   ls bin1/p && diff -r bin1 bin2 && echo identical
 ) >& actual
 expected_output expected | diff actual - && rm -rf actual bin1 bin2

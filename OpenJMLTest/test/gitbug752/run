@@ -4,12 +4,12 @@ LOCAL=$(dirname "$BASH_SOURCE[0]" )
 . "$LOCAL/../setup-script"
 
 ( echo PLAIN
-  showexit openjml --esc A.java --progress --method=z --no-show-summary
+  expect_exit 0 openjml --esc A.java --progress --method=z --no-show-summary
   echo USING PROPERTIES
-  showexit openjml --properties=z.properties --esc A.java --progress --method=z --no-show-summary
+  expect_exit 0 openjml --properties=z.properties --esc A.java --progress --method=z --no-show-summary
   echo USING ENV VAR
-  OPENJML_command=esc showexit openjml A.java --progress --method=z --no-show-summary
+  OPENJML_command=esc expect_exit 0 openjml A.java --progress --method=z --no-show-summary
   echo USING ENV VAR
-  OPENJML_show_skipped=false showexit openjml A.java --esc --progress --method=z --no-show-summary
+  OPENJML_show_skipped=false expect_exit 0 openjml A.java --esc --progress --method=z --no-show-summary
 ) 2>&1 > actual
 diff actual expected && rm -rf actual

@@ -14,10 +14,10 @@ del /q *.class 2>nul
 call "%OJBIN%\openjml-compile.bat" Run.java
 if errorlevel 1 exit /b 1
 call "%OJBIN%\openjml-run.bat" Run --esc A.java
-echo exit %ERRORLEVEL%
+if not %ERRORLEVEL%==6 echo exit %ERRORLEVEL% (expected 6)
 call "%OJBIN%\openjml-run.bat" Run --rac A.java
-echo exit %ERRORLEVEL%
+if not %ERRORLEVEL%==0 echo exit %ERRORLEVEL% (expected 0)
 call "%OJBIN%\openjml-java.bat" A
-echo exit %ERRORLEVEL%
+if not %ERRORLEVEL%==0 echo exit %ERRORLEVEL% (expected 0)
 
 exit /b 0

@@ -5,13 +5,13 @@ LOCAL=$(dirname "$BASH_SOURCE[0]" )
 
 BINX="openjml -jmltesting --esc --progress -cp . Test.java"
 ( echo TEST-A
-  showexit $BINX
+  expect_exit 0 $BINX
   echo TEST-B
-  showexit $BINX --check-feasibility=precondition
+  expect_exit 6 $BINX --check-feasibility=precondition
   echo TEST-C
-  showexit $BINX --check-feasibility=preconditionOnly
+  expect_exit 6 $BINX --check-feasibility=preconditionOnly
   echo TEST-D
-  showexit $BINX --check-feasibility=exit
+  expect_exit 6 $BINX --check-feasibility=exit
   echo TEST-X
 ) >& actual
 

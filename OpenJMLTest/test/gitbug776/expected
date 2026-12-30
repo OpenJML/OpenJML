@@ -1,25 +1,18 @@
 TEST1
-exit 0
 Exception in thread "main" java.lang.ArithmeticException: / by zero
 	at B.main(B.java:5)
-exit 1
 TEST2
-exit 0
 Exception in thread "main" java.lang.AssertionError: B.java:5: verify: JML Division by zero
     int j = 1/i;
              ^
 	at B.main(B.java:5)
-exit 1
 TEST3
-exit 0
 B.java:5: verify: JML Division by zero
     int j = 1/i;
              ^
 Exception in thread "main" java.lang.ArithmeticException: / by zero
 	at B.main(B.java:5)
-exit 1
 TEST-A
-exit 0
 org.jmlspecs.runtime.JmlAssertionError$Precondition: A.java:4: verify: JML precondition is false
     m(0);
      ^
@@ -36,5 +29,4 @@ org.jmlspecs.runtime.JmlAssertionError$Precondition: A.java:7: verify: JML preco
 	at java.base/org.jmlspecs.runtime.Utils.assertionFailureL(Utils.java:96)
 	at A.m(A.java:7)
 	at A.main(A.java:4)
-exit 0
 TEST-END

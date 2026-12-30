@@ -4,11 +4,11 @@ LOCAL=$(dirname "$BASH_SOURCE[0]" )
 . "$LOCAL/../setup-script"
 
 ( echo Test 1
-  showexit openjml --check --require-white-space Test.java
+  expect_exit 0 openjml --check --require-white-space Test.java
   echo Test 2
-  showexit openjml --check Test.java
+  expect_exit 1 openjml --check Test.java
   echo Test 3
-  showexit openjml --check --no-require-white-space Test.java
+  expect_exit 1 openjml --check --no-require-white-space Test.java
 ) >& actual
 
 diff expected actual && rm -rf actual

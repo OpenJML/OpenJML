@@ -3,4 +3,3 @@ Test P5 uses ./P.jml for specs
   //@ invariant 0; // ./P.jml
                 ^
 1 error
-exit 1

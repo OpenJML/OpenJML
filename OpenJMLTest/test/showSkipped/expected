@@ -1,5 +1,4 @@
 Test 0
-exit 0
 Test 1
 Proving methods in Test
 Starting proof of Test.Test() with prover !!!!
@@ -13,7 +12,6 @@ Completed proof of Test.y() with prover !!!! - no warnings
 Starting proof of Test.z() with prover !!!!
 Completed proof of Test.z() with prover !!!! - no warnings
 Completed proving methods in Test
-exit 0
 Test 2
 Proving methods in Test
 Skipping proof of Test.Test() (Skipping Test.Test because it does not match m,n,z)
@@ -24,7 +22,6 @@ Skipping proof of Test.q() (excluded by skipesc)
 Skipping proof of Test.y() (Skipping Test.y because it does not match m,n,z)
 Skipping proof of Test.z() (Skipping Test.z because it matches the exclusion z)
 Completed proving methods in Test
-exit 0
 Test 3
 Proving methods in Test
 Starting proof of Test.Test() with prover !!!!
@@ -36,4 +33,3 @@ Completed proof of Test.y() with prover !!!! - no warnings
 Starting proof of Test.z() with prover !!!!
 Completed proof of Test.z() with prover !!!! - no warnings
 Completed proving methods in Test
-exit 0

@@ -4,13 +4,13 @@ LOCAL=$(dirname "$BASH_SOURCE[0]" )
 . "$LOCAL/../setup-script"
 
 ( echo Test 0
-  showexit openjml -jmltesting --esc --normal Test.java
+  expect_exit 0 openjml -jmltesting --esc --normal Test.java
   echo Test 1
-  showexit openjml -jmltesting --esc --progress Test.java
+  expect_exit 0 openjml -jmltesting --esc --progress Test.java
   echo Test 2
-  showexit openjml -jmltesting --esc --progress --method=m,n,z --exclude=z --show-skipped Test.java
+  expect_exit 0 openjml -jmltesting --esc --progress --method=m,n,z --exclude=z --show-skipped Test.java
   echo Test 3
-  showexit openjml -jmltesting --esc --progress --no-show-skipped Test.java
+  expect_exit 0 openjml -jmltesting --esc --progress --no-show-skipped Test.java
 ) >& actual 
 
 diff expected actual && rm -rf actual

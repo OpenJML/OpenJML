@@ -10,7 +10,6 @@ QUIET	QUIET	missing-specs
 WARN	WARN	missing-specs-path
 WARN	WARN	strict-jml
 error: no source files
-exit 2
 Value	Default	Key
 WARN	WARN	deprecated
 WARN	WARN	implicit-everything
@@ -23,7 +22,6 @@ WARN	QUIET	missing-specs
 WARN	WARN	missing-specs-path
 WARN	WARN	strict-jml
 error: no source files
-exit 2
 Value	Default	Key
 WARN	WARN	deprecated
 WARN	WARN	implicit-everything
@@ -36,7 +34,6 @@ QUIET	QUIET	missing-specs
 WARN	WARN	missing-specs-path
 WARN	WARN	strict-jml
 error: no source files
-exit 2
 Value	Default	Key
 WARN	WARN	deprecated
 WARN	WARN	implicit-everything
@@ -49,7 +46,6 @@ QUIET	QUIET	missing-specs
 WARN	WARN	missing-specs-path
 WARN	WARN	strict-jml
 error: no source files
-exit 2
 Value	Default	Key
 WARN	WARN	deprecated
 WARN	WARN	implicit-everything
@@ -62,7 +58,6 @@ WARN	QUIET	missing-specs
 WARN	WARN	missing-specs-path
 WARN	WARN	strict-jml
 error: no source files
-exit 2
 Value	Default	Key
 QUIET	WARN	deprecated
 QUIET	WARN	implicit-everything
@@ -75,7 +70,6 @@ QUIET	QUIET	missing-specs
 QUIET	WARN	missing-specs-path
 QUIET	WARN	strict-jml
 error: no source files
-exit 2
 Value	Default	Key
 QUIET	WARN	deprecated
 QUIET	WARN	implicit-everything
@@ -88,15 +82,10 @@ QUIET	QUIET	missing-specs
 QUIET	WARN	missing-specs-path
 QUIET	WARN	strict-jml
 error: no source files
-exit 2
 warning: In --(no-)warn, 'zzz' is not a valid warning key; see --help=warn
 error: no source files
-exit 2
 warning: In --(no-)warn, ' ' is not a valid warning key; see --help=warn
 error: no source files
-exit 2
 error: no source files
-exit 2
 Help: --help=warn   Subcommands: none all list reset
 Implemented warning keys: [deprecated, implicit-everything, implicit-helper, jml-lint, literal-divide-by-zero, missing-measured-by, missing-semicolon, missing-specs, missing-specs-path, strict-jml]
-exit 0
