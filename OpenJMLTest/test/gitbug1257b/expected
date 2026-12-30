@@ -1,0 +1,37 @@
+Proving methods in TestJava
+Starting proof of TestJava.TestJava() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.TestJava() with prover !!!! - no warnings
+Starting proof of TestJava.nulls() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.nulls() with prover !!!! - no warnings
+Starting proof of TestJava.same(Object) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.same(Object) with prover !!!! - no warnings
+Starting proof of TestJava.wrong1(Object) with prover !!!!
+test/gitbug1257b/TestJava.java:10: verify: The prover cannot establish an assertion (Precondition: $SPECS/org/junit/Assert.jml:*:) in method wrong1
+    public static void wrong1(Object o) { assertEquals((Object)null, o); } // ERROR
+                                                      ^
+$SPECS/org/junit/Assert.jml:*: verify: Associated declaration: test/gitbug1257b/TestJava.java:10:
+    public static void assertEquals(Object exp, Object act);
+                       ^
+$SPECS/org/junit/Assert.jml:*: verify: Precondition conjunct is false: exp == null ==> act == null
+    //@   requires exp == null ==> act == null;
+                               ^
+Completed proof of TestJava.wrong1(Object) with prover !!!! - with warnings
+Starting proof of TestJava.wrong2(Object) with prover !!!!
+test/gitbug1257b/TestJava.java:11: verify: The prover cannot establish an assertion (Precondition: $SPECS/org/junit/Assert.jml:*:) in method wrong2
+    public static void wrong2(Object o) { assertEquals(o, (Object)null); } // ERROR
+                                                      ^
+$SPECS/org/junit/Assert.jml:*: verify: Associated declaration: test/gitbug1257b/TestJava.java:11:
+    public static void assertEquals(Object exp, Object act);
+                       ^
+$SPECS/org/junit/Assert.jml:*: verify: Precondition conjunct is false: exp == act || exp.isEqualTo(act)
+    //-RAC@   requires exp == act || exp.isEqualTo(act);
+                                  ^
+Completed proof of TestJava.wrong2(Object) with prover !!!! - with warnings
+Completed proving methods in TestJava
+6 verification failures
