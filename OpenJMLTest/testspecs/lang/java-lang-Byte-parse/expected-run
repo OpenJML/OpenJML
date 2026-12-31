@@ -1,5 +1,11 @@
 OUT:
-Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Byte.parseable
+testspecs/lang/java-lang-Byte-parse/TestByteParse.java:34: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Byte.parseable (not compiled with RAC)
+            Byte.parseByte("12");
+                          ^
+$SPECS/java/lang/Byte.jml:94: verify: Associated declaration: testspecs/lang/java-lang-Byte-parse/TestByteParse.java:34:
+      @      requires parseable(s, 10) else NumberFormatException;
+                               ^
+    (see the option --rac-missing-model-rep)
 testspecs/lang/java-lang-Byte-parse/TestByteParse.java:48: verify: JML assertion is false
         //@ check threw;
             ^
@@ -15,10 +21,21 @@ testspecs/lang/java-lang-Byte-parse/TestByteParse.java:108: verify: JML assertio
 testspecs/lang/java-lang-Byte-parse/TestByteParse.java:128: verify: JML assertion is false
         //@ check !threw;
             ^
+testspecs/lang/java-lang-Byte-parse/TestByteParse.java:134: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Byte.parseable (not compiled with RAC)
+            Byte.valueOf("x1");
+                        ^
+$SPECS/java/lang/Byte.jml:123: verify: Associated declaration: testspecs/lang/java-lang-Byte-parse/TestByteParse.java:134:
+      @   requires parseable(s, 10) else NumberFormatException;
+                            ^
 testspecs/lang/java-lang-Byte-parse/TestByteParse.java:148: verify: JML assertion is false
         //@ check !threw;
             ^
-Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Byte.decodeable
+testspecs/lang/java-lang-Byte-parse/TestByteParse.java:154: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Byte.decodeable (not compiled with RAC)
+            Byte.decode("#F");
+                       ^
+$SPECS/java/lang/Byte.jml:131: verify: Associated declaration: testspecs/lang/java-lang-Byte-parse/TestByteParse.java:154:
+      @   requires decodeable(nm) else NumberFormatException;
+                             ^
 testspecs/lang/java-lang-Byte-parse/TestByteParse.java:168: verify: JML assertion is false
         //@ check threw;
             ^
@@ -28,6 +45,12 @@ testspecs/lang/java-lang-Byte-parse/TestByteParse.java:188: verify: JML assertio
 testspecs/lang/java-lang-Byte-parse/TestByteParse.java:208: verify: JML assertion is false
         //@ check !threw;
             ^
+testspecs/lang/java-lang-Byte-parse/TestByteParse.java:212: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Byte.parseable (not compiled with RAC)
+        String s = Byte.toString((byte) -7);
+                                ^
+$SPECS/java/lang/Byte.jml:72: verify: Associated declaration: testspecs/lang/java-lang-Byte-parse/TestByteParse.java:212:
+      @    ensures \result != null && \result.length() >= 2 &&  (\result.charAt(0) == '-' & \result.charAt(1) != '0')
+           ^
 testspecs/lang/java-lang-Byte-parse/TestByteParse.java:218: verify: JML assertion is false
         //@ check Byte.parseByte(s) != -7;
             ^

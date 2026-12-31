@@ -17,7 +17,19 @@ testspecs/lang/java-lang-StrictMath/TestStrictMath.java:361: verify: JML asserti
 testspecs/lang/java-lang-StrictMath/TestStrictMath.java:367: verify: JML assertion is false
         //@ check StrictMath.pow(x, 3.0) >= 0;
             ^
-Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Double.identical
+testspecs/lang/java-lang-StrictMath/TestStrictMath.java:292: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Double.identical (not compiled with RAC)
+        double r = StrictMath.signum(a);
+                                    ^
+$SPECS/java/lang/StrictMath.jml:1186: verify: Associated declaration: testspecs/lang/java-lang-StrictMath/TestStrictMath.java:292:
+      @   ensures Double.identical(\result, Math.signum(d));
+          ^
+    (see the option --rac-missing-model-rep)
+testspecs/lang/java-lang-StrictMath/TestStrictMath.java:331: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Double.identical (not compiled with RAC)
+        double r = StrictMath.scalb(a, 2);
+                                   ^
+$SPECS/java/lang/StrictMath.jml:1211: verify: Associated declaration: testspecs/lang/java-lang-StrictMath/TestStrictMath.java:331:
+      @   ensures Double.identical(\result, Math.scalb(d, scaleFactor));
+          ^
 testspecs/lang/java-lang-StrictMath/TestStrictMath.java:373: verify: JML assertion is false
         //@ check StrictMath.floorMod(x, y) >= 0;
             ^

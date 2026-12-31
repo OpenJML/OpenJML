@@ -1,5 +1,11 @@
 OUT:
-Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Float.isPositiveZero
+testspecs/lang/java-lang-Math-floating/TestMathFloating.java:135: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Float.isPositiveZero (not compiled with RAC)
+        float r = Math.abs(a);
+                          ^
+$SPECS/java/lang/Math.jml:916: verify: Associated declaration: testspecs/lang/java-lang-Math-floating/TestMathFloating.java:135:
+      @   ensures isPositiveZero(\result);
+          ^
+    (see the option --rac-missing-model-rep)
 testspecs/lang/java-lang-Math-floating/TestMathFloating.java:193: verify: JML assertion is false
         //@ check Math.abs(a) >= 0;
             ^
