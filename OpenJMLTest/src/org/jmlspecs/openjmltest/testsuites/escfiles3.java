@@ -1276,4 +1276,11 @@ public class escfiles3 extends EscBaseFiles {
         expectedExit = 6;
         helpEscSimple();
     }
+
+    // A boxed boolean is Boolean.TRUE or Boolean.FALSE (#1554)
+    @Test
+    public void gitbug1554() {
+        expectedExit = 6;
+        helpEscSimple();
+    }
 }

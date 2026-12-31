@@ -17156,6 +17156,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		JCExpression e = treeutils.makeEquality(expr.pos, unboxedExpr, expr);
 		addAssume(expr, Label.IMPLICIT_ASSUME, alreadyConverted ? e : convertExpr(e));
 
+		if (unboxedExpr.type.hasTag(TypeTag.BOOLEAN)) {
+			// Boxing is by Boolean.valueOf, so the boxed value is Boolean.TRUE or Boolean.FALSE (#1554)
+			JCExpression t = M.at(expr).Select(treeutils.makeType(expr.pos, newtype), getField(newtype, names.fromString("TRUE")));
+			JCExpression f = M.at(expr).Select(treeutils.makeType(expr.pos, newtype), getField(newtype, names.fromString("FALSE")));
+			JCExpression value = treeutils.makeConditional(expr.pos, createUnboxingExpr(tmp), t, f);
+			addAssume(expr, Label.IMPLICIT_ASSUME, convertExpr(treeutils.makeEqObject(expr.pos, tmp, value)));
+		}
+
 		// assume the type conditions about the boxed value
 		addAssume(expr, Label.IMPLICIT_ASSUME, treeutils.makeDynamicTypeEquality(expr,
 				treeutils.makeIdent(expr.getPreferredPosition(), tmp.sym), newtype));
