@@ -1,0 +1,5 @@
+Proving methods in java.nio.channels.NonReadableChannelException
+Starting proof of java.nio.channels.NonReadableChannelException.NonReadableChannelException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.channels.NonReadableChannelException.NonReadableChannelException() with prover !!!! - no warnings
+Completed proving methods in java.nio.channels.NonReadableChannelException

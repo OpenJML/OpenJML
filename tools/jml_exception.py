@@ -43,7 +43,7 @@ others as hand work.
    E.g. java.rmi.NoSuchObjectException(s) extends RemoteException, which has already set the cause.
 Methods that cannot be verified against the JDK code get a FIXME comment with the reason in the .jml, and an --exclude in
 options-verify. In --exclude, an item is also a regular expression on the method's name, in which () matches nothing: so
-X.X() excludes every constructor of X, not only the one without parameters.
+X.X() excludes every constructor of X, not only the one without parameters (#1536).
 The client test of a custom spec is also partly by hand: check each getter, null arguments, and for 3 that an
 assignment to the field loses the old message (test/gitbug1244).
 """
