@@ -360,12 +360,12 @@ public class esc1 extends EscBase {
                   public TestJava() {}
                 }
                 """
-                ,"/tt/TestJava.java:19: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Iterator.jml:87:) in method m2bad", 16
-                ,"$SPECS/java/util/Iterator.jml:87: verify: Associated declaration: /tt/TestJava.java:19:", 7
-                ,"$SPECS/java/util/Iterator.jml:82: verify: Precondition conjunct is false: moreElements", 24
-                ,"/tt/TestJava.java:26: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Iterator.jml:87:) in method m3bad", 12
-                ,"$SPECS/java/util/Iterator.jml:87: verify: Associated declaration: /tt/TestJava.java:26:", 7
-                ,"$SPECS/java/util/Iterator.jml:82: verify: Precondition conjunct is false: moreElements", 24
+                ,"/tt/TestJava.java:19: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Iterator.jml:89:) in method m2bad", 16
+                ,"$SPECS/java/util/Iterator.jml:89: verify: Associated declaration: /tt/TestJava.java:19:", 7
+                ,"$SPECS/java/util/Iterator.jml:84: verify: Precondition conjunct is false: moreElements", 24
+                ,"/tt/TestJava.java:26: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/Iterator.jml:89:) in method m3bad", 12
+                ,"$SPECS/java/util/Iterator.jml:89: verify: Associated declaration: /tt/TestJava.java:26:", 7
+                ,"$SPECS/java/util/Iterator.jml:84: verify: Precondition conjunct is false: moreElements", 24
                 );
     }
 
@@ -508,7 +508,7 @@ public class esc1 extends EscBase {
                 """
                 ,"/tt/TestJava.java:13: verify: The prover cannot establish an assertion (Precondition: $SPECS/java/util/List.jml:123:) in method m2",36
                 ,"$SPECS/java/util/List.jml:123: verify: Associated declaration: /tt/TestJava.java:13:",13
-                ,"$SPECS/java/util/Collection.jml:150: verify: Precondition conjunct is false: containsNull | o != null",33
+                ,"$SPECS/java/util/Collection.jml:152: verify: Precondition conjunct is false: containsNull | o != null",33
                 ,"$SPECS/java/util/List.jml:112: verify: Precondition conjunct is false: containsNull | o != null",33
         );
     }

@@ -155,7 +155,7 @@ test/escTrace6/trace.java:39: 	Exception caught
 test/escTrace6/trace.java:39: 	PossiblyNullDeReference assertion: _JML__tmp`16 != null
 test/escTrace6/trace.java:39: 	PossiblyNullDeReference assertion: _JML__tmp`55 != null
 test/escTrace6/trace.java:31: 	ensures k == 2; 
-			VALUE: k	 === 0
+			VALUE: k	 === 3
 			VALUE: 2	 === 2
 			VALUE: k == 2	 === false
 test/escTrace6/trace.java:37: Invalid assertion (Postcondition)

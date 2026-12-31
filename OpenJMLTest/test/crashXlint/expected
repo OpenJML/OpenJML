@@ -4,19 +4,49 @@ Completed proof of DD.DD() with prover !!!! - no warnings
 Starting proof of DD.m(int) with prover !!!!
 Completed proof of DD.m(int) with prover !!!! - no warnings
 Completed proving methods in DD
+$SPECS/java/lang/Enum.jml:*: warning: [serial] serializable class Enum has no definition of serialVersionUID
+public abstract class Enum<E  extends Enum<E>> implements Constable, Comparable<E>, java.io.Serializable {
+                ^
 $SPECS/java/lang/Throwable.jml:*: warning: [serial] non-transient instance field of a serializable class declared with a non-serializable type
     private java.util.List<Throwable> suppressedExceptions;
                                       ^
-$SPECS/java/lang/Enum.jml:*: warning: [serial] serializable class Enum has no definition of serialVersionUID
-public abstract class Enum<E  extends Enum<E>> implements Comparable<E>, java.io.Serializable {
+$SPECS/java/util/Spliterator.jml:*: warning: [overloads] forEachRemaining(@org.jmlspecs.annotation.Nullable Consumer<? super Integer>) in OfInt is potentially ambiguous with forEachRemaining(@org.jmlspecs.annotation.Nullable IntConsumer) in OfInt
+  public static interface OfInt extends OfPrimitive<Integer, IntConsumer, OfInt> {
                 ^
+$SPECS/java/util/Spliterator.jml:*: warning: [overloads] tryAdvance(@org.jmlspecs.annotation.Nullable Consumer<? super Integer>) in OfInt is potentially ambiguous with tryAdvance(@org.jmlspecs.annotation.Nullable IntConsumer) in OfInt
+  public static interface OfInt extends OfPrimitive<Integer, IntConsumer, OfInt> {
+                ^
+$SPECS/java/util/Spliterator.jml:*: warning: [overloads] forEachRemaining(@org.jmlspecs.annotation.Nullable Consumer<? super Long>) in OfLong is potentially ambiguous with forEachRemaining(@org.jmlspecs.annotation.Nullable LongConsumer) in OfLong
+  public static interface OfLong extends OfPrimitive<Long, LongConsumer, OfLong> {
+                ^
+$SPECS/java/util/Spliterator.jml:*: warning: [overloads] tryAdvance(@org.jmlspecs.annotation.Nullable Consumer<? super Long>) in OfLong is potentially ambiguous with tryAdvance(@org.jmlspecs.annotation.Nullable LongConsumer) in OfLong
+  public static interface OfLong extends OfPrimitive<Long, LongConsumer, OfLong> {
+                ^
+$SPECS/java/util/Spliterator.jml:*: warning: [overloads] forEachRemaining(@org.jmlspecs.annotation.Nullable Consumer<? super Double>) in OfDouble is potentially ambiguous with forEachRemaining(@org.jmlspecs.annotation.Nullable DoubleConsumer) in OfDouble
+  public static interface OfDouble extends OfPrimitive<Double, DoubleConsumer, OfDouble> {
+                ^
+$SPECS/java/util/Spliterator.jml:*: warning: [overloads] tryAdvance(@org.jmlspecs.annotation.Nullable Consumer<? super Double>) in OfDouble is potentially ambiguous with tryAdvance(@org.jmlspecs.annotation.Nullable DoubleConsumer) in OfDouble
+  public static interface OfDouble extends OfPrimitive<Double, DoubleConsumer, OfDouble> {
+                ^
+$SPECS/java/util/PrimitiveIterator.jml:*: warning: [overloads] forEachRemaining(@org.jmlspecs.annotation.Nullable Consumer<? super Integer>) in OfInt is potentially ambiguous with forEachRemaining(@org.jmlspecs.annotation.Nullable IntConsumer) in OfInt
+  public static interface OfInt extends PrimitiveIterator<Integer, IntConsumer> {
+                ^
+$SPECS/java/util/PrimitiveIterator.jml:*: warning: [overloads] forEachRemaining(@org.jmlspecs.annotation.Nullable Consumer<? super Long>) in OfLong is potentially ambiguous with forEachRemaining(@org.jmlspecs.annotation.Nullable LongConsumer) in OfLong
+  public static interface OfLong extends PrimitiveIterator<Long, LongConsumer> {
+                ^
+$SPECS/java/util/PrimitiveIterator.jml:*: warning: [overloads] forEachRemaining(@org.jmlspecs.annotation.Nullable Consumer<? super Double>) in OfDouble is potentially ambiguous with forEachRemaining(@org.jmlspecs.annotation.Nullable DoubleConsumer) in OfDouble
+  public static interface OfDouble extends PrimitiveIterator<Double, DoubleConsumer> {
+                ^
+$SPECS/java/util/LongSummaryStatistics.jml:*: warning: [overloads] andThen(@org.jmlspecs.annotation.Nullable IntConsumer) in IntConsumer is potentially ambiguous with andThen(@org.jmlspecs.annotation.Nullable LongConsumer) in LongConsumer
+public class LongSummaryStatistics implements LongConsumer, IntConsumer {
+       ^
 Proving methods in DD
 Starting proof of DD.DD() with prover !!!!
 Completed proof of DD.DD() with prover !!!! - no warnings
 Starting proof of DD.m(int) with prover !!!!
 Completed proof of DD.m(int) with prover !!!! - no warnings
 Completed proving methods in DD
-2 warnings
+12 warnings
 Proving methods in DD
 Starting proof of DD.DD() with prover !!!!
 Completed proof of DD.DD() with prover !!!! - no warnings
