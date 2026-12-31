@@ -52,15 +52,14 @@ Completed proof of TestJava.3.m(String) with prover !!!! - with warnings
 Completed proving methods in TestJava.3
 Proving methods in TestJava.4
 Starting proof of TestJava.4.m(String) with prover !!!!
-test/gitbug1326_nonnull/TestJava.java:23: warning: To check a specific method of an anonymous class, you must also check any containing methods
+test/gitbug1326_nonnull/TestJava.java:23: verify: The prover cannot establish an assertion (PossiblyNullAssignment) in method m
     Supplier<Object> inLambda = () -> new Object() { void m(String p) { p = null;
-                                                          ^
-Completed proof of TestJava.4.m(String) with prover !!!! - SKIPPED
+                                                                          ^
+Completed proof of TestJava.4.m(String) with prover !!!! - with warnings
 Completed proving methods in TestJava.4
 Starting proof of TestJava.<clinit>() with prover !!!!
 Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.<clinit>() with prover !!!! - no warnings
 Completed proving methods in TestJava
-1 warning
-5 verification failures
+6 verification failures

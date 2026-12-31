@@ -33,6 +33,8 @@
 # org.openjml.option.show-not-implemented=false
 # org.openjml.option.show-skipped=true
 # org.openjml.option.show-summary=true
+# org.openjml.option.skipesc=false
+# org.openjml.option.skiprac=false
 # org.openjml.option.smt=
 # org.openjml.option.solver-seed=0
 # org.openjml.option.spec-math=bigint

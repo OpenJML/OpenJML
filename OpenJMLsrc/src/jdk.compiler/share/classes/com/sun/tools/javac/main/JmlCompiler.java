@@ -18,6 +18,7 @@ import org.jmlspecs.openjml.JmlAstPrinter;
 import org.jmlspecs.openjml.JmlJson;
 //import org.jmlspecs.openjml.JmlClearTypes;
 import org.jmlspecs.openjml.JmlOption;
+import org.jmlspecs.openjml.JmlOptions;
 import org.jmlspecs.openjml.JmlPretty;
 import org.jmlspecs.openjml.JmlSpecs;
 import org.jmlspecs.openjml.JmlTree;
@@ -726,7 +727,18 @@ public class JmlCompiler extends JavaCompiler {
      *  Left in, JML nodes reach javac's translators (crashing Lower for an enum, and TransTypes for a JML
      *  expression), a bodiless model method makes the class file invalid, and ghost initializers run. */
     protected Queue<Env<AttrContext>> removeJML(Queue<Env<AttrContext>> envs) {
-        var remover = new com.sun.tools.javac.tree.TreeScanner() {
+        var results = new java.util.LinkedList<Env<AttrContext>>();
+        for (var env: envs) {
+            if (env.tree instanceof JCClassDecl c && Utils.isJML(c.mods)) continue; // a top-level model class
+            removeJML(env.tree);
+            results.add(env);
+        }
+        return results;
+    }
+
+    /** Removes the JML clauses, statements and declarations within a Java declaration, in place */
+    public static void removeJML(JCTree tree) {
+        new com.sun.tools.javac.tree.TreeScanner() {
             boolean isJMLMember(JCTree d) {
                 // GHOST FIELDS ARE REMOVED TOO, although a ghost field without a JML-only initializer would compile
                 // and run harmlessly. Kept, it is an ordinary field in the class file, and using that class file
@@ -754,22 +766,26 @@ public class JmlCompiler extends JavaCompiler {
                 super.visitClassDef(tree);
             }
 
+            List<JCTree.JCStatement> javaOnly(List<JCTree.JCStatement> stats) {
+                return stats.stream()
+                        .filter(s -> !(s instanceof JmlTree.JmlAbstractStatement)
+                                && !(s instanceof JCTree.JCVariableDecl v && Utils.isJML(v.mods))
+                                && !(s instanceof JCClassDecl c && Utils.isJML(c.mods)))
+                        .collect(List.collector());
+            }
+
             @Override
             public void visitBlock(JCTree.JCBlock tree) {
-                tree.stats = tree.stats.stream()
-                        .filter(s -> !(s instanceof JmlTree.JmlAbstractStatement)
-                                && !(s instanceof JCTree.JCVariableDecl v && Utils.isJML(v.mods)))
-                        .collect(List.collector());
+                tree.stats = javaOnly(tree.stats);
                 super.visitBlock(tree);
             }
-        };
-        var results = new java.util.LinkedList<Env<AttrContext>>();
-        for (var env: envs) {
-            if (env.tree instanceof JCClassDecl c && Utils.isJML(c.mods)) continue; // a top-level model class
-            remover.scan(env.tree);
-            results.add(env);
-        }
-        return results;
+
+            @Override
+            public void visitCase(JCTree.JCCase tree) {
+                tree.stats = javaOnly(tree.stats);
+                super.visitCase(tree);
+            }
+        }.scan(tree);
     }
 
     
@@ -790,6 +806,7 @@ public class JmlCompiler extends JavaCompiler {
     protected Env<AttrContext> rac(Env<AttrContext> env) {
         if (debugCompiler) Utils.debugOut().println("Starting rac");
         JCTree tree = env.tree;
+        boolean skipped = false;
         PrintWriter noticeWriter = log.getWriter(WriterKind.NOTICE);
         //System.out.println("RACING " + env.tree.getClass() + " " + env.toplevel.sourcefile);
         
@@ -798,25 +815,27 @@ public class JmlCompiler extends JavaCompiler {
         
         if (tree instanceof JCClassDecl) {
             JmlTree.Maker M = JmlTree.Maker.instance(context);
-            JCClassDecl that = (JCClassDecl)tree;
+            JmlClassDecl that = (JmlClassDecl)tree;
             
-            if (((JmlAttr)attr).hasAnnotation(that.sym,Modifiers.SKIPRAC)) {
-                utils.progress(1,1,"Skipping RAC of " + that.name.toString() + " (SkipRac annotation)");
-                return env;
+            JmlOptions.instance(context).pushOptions(that);
+            skipped = JmlOption.SKIPRAC.isSet(context);
+            JmlOptions.instance(context).popOptions();
+            if (!skipped) {
+                // The class named here must match that in org.jmlspecs.runtime.Utils.isRACCompiled
+                Name n = names.fromString("org.jmlspecs.annotation.RACCompiled");
+                ClassSymbol sym = ClassReader.instance(context).enterClass(n); // FIXME use modToAnnotationSymbol
+                Attribute.Compound ac = new Attribute.Compound(sym.type, List.<Pair<Symbol.MethodSymbol,Attribute>>nil());
+                that.sym.appendAttributes(List.<Attribute.Compound>of(ac));
             }
-            
-            // The class named here must match that in org.jmlspecs.runtime.Utils.isRACCompiled
-            Name n = names.fromString("org.jmlspecs.annotation.RACCompiled");
-            ClassSymbol sym = ClassReader.instance(context).enterClass(n); // FIXME use modToAnnotationSymbol
-            Attribute.Compound ac = new Attribute.Compound(sym.type, List.<Pair<Symbol.MethodSymbol,Attribute>>nil());
-            that.sym.appendAttributes(List.<Attribute.Compound>of(ac));
         }
 
         // Note that if env.tree is a class, we translate just that class.  
         // We have to adjust the toplevel tree accordingly.  Presumably other
         // class declarations in the compilation unit will be translated on 
         // other calls.
-        utils.progress(0,Utils.PROGRESS,"RAC-Compiling " + utils.envString(env));
+        // The JML members of a skipped class are translated nevertheless (cf. JmlAssertionAdder.visitClassDef)
+        if (skipped) utils.progress(1,1,"Skipping RAC of " + ((JCClassDecl)tree).name + " (excluded by skiprac)");
+        else utils.progress(0,Utils.PROGRESS,"RAC-Compiling " + utils.envString(env));
         if (utils.jmlverbose >= Utils.JMLDEBUG) noticeWriter.println("rac " + utils.envString(env));
         
         if (env.tree instanceof JCClassDecl) {

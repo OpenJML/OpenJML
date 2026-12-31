@@ -1,0 +1,49 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Proving methods in Loc
+Skipping proof of Loc.Loc() (excluded by skipesc)
+Skipping proof of Loc.a() (excluded by skipesc)
+Completed proving methods in Loc
+Proving methods in Test.1
+Skipping proof of Test.1.b() (excluded by skipesc)
+Completed proving methods in Test.1
+Proving methods in Test.2
+Skipping proof of Test.2.c() (excluded by skipesc)
+Completed proving methods in Test.2
+Skipping proof of Test.skipped() (excluded by skipesc)
+Proving methods in Loc
+Starting proof of Loc.Loc() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Loc.Loc() with prover !!!! - no warnings
+Skipping proof of Loc.excluded() (Skipping Loc.excluded because it matches the exclusion excluded)
+Completed proving methods in Loc
+Proving methods in Test.3
+Skipping proof of Test.3.excluded() (Skipping Test.3.excluded because it matches the exclusion excluded)
+Completed proving methods in Test.3
+Starting proof of Test.options() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.options() with prover !!!! - no warnings
+Proving methods in Test.X
+Starting proof of Test.X.X() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.X.X() with prover !!!! - no warnings
+Proving methods in Test.X.1
+Proving methods in Test.X.1.1
+Skipping proof of Test.X.1.1.e() (excluded by skipesc)
+Completed proving methods in Test.X.1.1
+Skipping proof of Test.X.1.d() (excluded by skipesc)
+Starting proof of Test.X.1.checked() with prover !!!!
+test/gitbug1322_scope/Test.java:29: verify: The prover cannot establish an assertion (Assert) in method checked
+            void checked() { //@ assert false;
+                                 ^
+Completed proof of Test.X.1.checked() with prover !!!! - with warnings
+Completed proving methods in Test.X.1
+Completed proving methods in Test.X
+Completed proving methods in Test
+1 verification failure

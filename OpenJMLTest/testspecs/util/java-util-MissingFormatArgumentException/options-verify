@@ -1,1 +1,1 @@
---exclude=readObject,writeObject,readObjectNoData,readResolve,writeReplace,getMessage
+--exclude=readObject,writeObject,readObjectNoData,readResolve,writeReplace

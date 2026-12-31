@@ -8,7 +8,5 @@ Completed proof of java.lang.BootstrapMethodError.BootstrapMethodError(String) w
 Starting proof of java.lang.BootstrapMethodError.BootstrapMethodError(String,Throwable) with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of java.lang.BootstrapMethodError.BootstrapMethodError(String,Throwable) with prover !!!! - no warnings
-Starting proof of java.lang.BootstrapMethodError.BootstrapMethodError(Throwable) with prover !!!!
-Feasibility check - at implicit return : OK
-Completed proof of java.lang.BootstrapMethodError.BootstrapMethodError(Throwable) with prover !!!! - no warnings
+Skipping proof of java.lang.BootstrapMethodError.BootstrapMethodError(Throwable) (Skipping java.lang.BootstrapMethodError.BootstrapMethodError because it matches the exclusion java.lang.BootstrapMethodError.BootstrapMethodError(java.lang.Throwable))
 Completed proving methods in java.lang.BootstrapMethodError

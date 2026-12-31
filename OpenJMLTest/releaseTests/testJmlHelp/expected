@@ -93,6 +93,8 @@ JML options:
   --extensions               Extension packages and classes (comma-separated qualified names)
   --method                   Comma-separated list of method name patterns on which to run ESC
   --exclude                  Comma-separated list of method name patterns to exclude from ESC
+  --skipesc                  When on (off by default), methods are not verified; for use in @Options, equivalent to the modifier skipesc
+  --skiprac                  When on (off by default), methods are compiled without runtime checks; for use in @Options, equivalent to the modifier skiprac
   --prover                   The prover to use to check verification conditions
   --exec                     The prover executable to use
   --logic                    The SMT logic to use (default ALL)

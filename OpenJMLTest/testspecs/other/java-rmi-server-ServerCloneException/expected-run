@@ -1,0 +1,37 @@
+OUT:
+testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:64: verify: JML assertion is false
+        //@ check e0.detail != null;
+            ^
+testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:70: verify: JML assertion is false
+        //@ check !(msg != null && msg.equals("m"));
+            ^
+testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:75: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:83: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == null);
+            ^
+testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:93: verify: JML assertion is false
+        //@ check msg1 != null;
+            ^
+testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:99: verify: JML assertion is false
+        //@ check e0.detail != c;
+            ^
+testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:105: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:114: verify: JML assertion is false
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:124: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:135: verify: JML assertion is false
+        //@ check !(msg1 != null && msg1.equals("m"));
+            ^
+testspecs/other/java-rmi-server-ServerCloneException/TestServerCloneException.java:142: verify: JML assertion is false
+        //@ check e0.getCause() != c;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,20 @@
+OUT:
+No errors above; 5 below
+test/gitbug1361_rac/Test.java:14: verify: JML assertion is false
+        //@ check \nonnullelements(s.append((String)null));
+            ^
+test/gitbug1361_rac/Test.java:15: verify: JML assertion is false
+        //@ check \nonnullelements(a.put(\bigint.one, null));
+            ^
+test/gitbug1361_rac/Test.java:16: verify: JML assertion is false
+        //@ check \nonnullelements(t.add(null));
+            ^
+test/gitbug1361_rac/Test.java:17: verify: JML assertion is false
+        //@ check \nonnullelements(m.put(null, "v"));
+            ^
+test/gitbug1361_rac/Test.java:18: verify: JML assertion is false
+        //@ check \nonnullelements(m.put("n", null));
+            ^
+END
+
+ERR:
