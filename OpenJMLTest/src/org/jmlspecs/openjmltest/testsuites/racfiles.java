@@ -1308,6 +1308,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1464/TestJava.java", "test/gitbug1464", "TestJava");
     }
 
+    // \nonnullelements of the built-in types \seq, \array, \set and \map (#1361)
+    @Test
+    public void gitbug1361_rac() {
+        helpRac("test/gitbug1361_rac/Test.java", "test/gitbug1361_rac", "Test");
+    }
+
     // An anonymous class in a field initializer uses members of the enclosing instance by their simple names (#1344)
     @Test
     public void gitbug1344() {

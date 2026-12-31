@@ -41,10 +41,12 @@ import com.sun.tools.javac.comp.Env;
 import com.sun.tools.javac.comp.JmlAttr;
 import com.sun.tools.javac.comp.JmlEnter;
 import com.sun.tools.javac.comp.JmlResolve;
+import com.sun.tools.javac.file.JavacFileManager;
 import com.sun.tools.javac.jvm.ClassReader;
 import com.sun.tools.javac.parser.JmlScanner;
 import com.sun.tools.javac.parser.Tokens.Token;
 import com.sun.tools.javac.parser.Tokens.TokenKind;
+import com.sun.tools.javac.resources.CompilerProperties.Errors;
 import com.sun.tools.javac.tree.JCTree;
 import com.sun.tools.javac.tree.JCTree.JCClassDecl;
 import com.sun.tools.javac.tree.JCTree.JCCompilationUnit;
@@ -404,9 +406,44 @@ public class JmlCompiler extends JavaCompiler {
         return out;
     }
  
+    /** The files parsed so far by parse(JavaFileObject), both listed on the command line and read implicitly */
+    private final java.util.Set<JavaFileObject> parsedFiles = new java.util.HashSet<>();
+
+    @Override
+    public void newRound() {
+        super.newRound();
+        parsedFiles.clear();
+    }
+
+    /** Reads a file as readSource does, but without adding it to inputFiles: files read implicitly are parsed
+     *  here also, and inputFiles must hold just the listed files, which enterTrees adds (#1490).
+     *  Returns null, having reported an error, if the file cannot be read. */
+    private /*@ nullable */ CharSequence readContent(JavaFileObject filename) {
+        try {
+            return filename.getCharContent(false);
+        } catch (java.io.IOException e) {
+            log.error(Errors.ErrorReadingFile(filename, JavacFileManager.getMessage(e)));
+            return null;
+        }
+    }
+
+    /** Whether the class or compilation unit is from a file listed on the command line, or from the specification
+     *  file of one, rather than from a file read implicitly */
+    private boolean isListed(Env<AttrContext> env) {
+        var cu = env.toplevel;
+        if (cu instanceof JmlCompilationUnit jcu && jcu.sourceCU != null) cu = jcu.sourceCU;
+        return inputFiles.contains(cu.sourcefile);
+    }
+
+    /** Parses the file along with its specification file, as for a listed file */
+    @Override
+    protected JCCompilationUnit parseImplicit(JavaFileObject filename) {
+        return parse(filename);
+    }
+
     /** Parse the given file */
     public JCTree.JCCompilationUnit parse(JavaFileObject filename) {
-        if (inputFiles.contains(filename)) {
+        if (!parsedFiles.add(filename)) {
             utils.error(filename, -1, "jml.message",  // FIXME - use the no position name
                     "Parsing failed because there is an attempt to parse the file " + filename.getName() + " twice, likely indicating that the file does not actually declare the desired class");
             var tree = (JmlCompilationUnit)make.TopLevel(List.<JCTree>nil());
@@ -418,11 +455,11 @@ public class JmlCompiler extends JavaCompiler {
         JavaFileObject specFile = null;
         boolean jmlOption = JmlOption.JML.isSet(context);
         noJML = !jmlOption;
-        var charSeq = readSource(filename);
-        boolean sourceRead = charSeq != null; // false if the file could not be read (readSource reported the error)
+        var charSeq = readContent(filename);
+        boolean sourceRead = charSeq != null; // false if the file could not be read (readContent reported the error)
         try {
             if (debugParse) Utils.debugOut().println("parser: About to parse: " + filename + (noJML?" (ignoring JML)":""));
-            // charSeq is null if the file could not be read; readSource has then reported the error, and
+            // charSeq is null if the file could not be read; readContent has then reported the error, and
             // the source is parsed (by javac) as an empty compilation unit, without looking for a specs file
             if (sourceRead && filename.getKind() == JavaFileObject.Kind.SOURCE) {
                 // If the file is a source file and there is a specs file, we ignore any JML in the source file
@@ -438,7 +475,7 @@ public class JmlCompiler extends JavaCompiler {
             if (specFile != null && jmlOption) {
                 noJML = !jmlOption;
                 log.useSource(specFile);
-                charSeq = readSource(specFile);
+                charSeq = readContent(specFile);
                 specsRead = charSeq != null;
                 specCU = (JmlCompilationUnit)parse(specFile, charSeq);
                 if (specCU.endPositions != null) log.setEndPosTable(specFile, specCU.endPositions);
@@ -626,7 +663,10 @@ public class JmlCompiler extends JavaCompiler {
             JmlEsc esc = JmlEsc.instance(context);
         	try {
                 esc.initCounts();
-        	    for (Env<AttrContext> env: envs) esc(env); // Transforms and proves
+        	    for (Env<AttrContext> env: envs) {
+        	        // Only the classes of listed files are verified, whatever the value of -implicit (#1518)
+        	        if (isListed(env)) esc(env); // Transforms and proves
+        	    }
         	} catch (PropagatedException e) {
         		// cancellation or error in specifications parsed on demand - catch and continue // TODO: Review
         	} catch (org.jmlspecs.openjml.Main.JmlCanceledException e) {
