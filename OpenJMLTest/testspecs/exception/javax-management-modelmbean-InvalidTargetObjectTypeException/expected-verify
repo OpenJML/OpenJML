@@ -1,0 +1,14 @@
+Proving methods in javax.management.modelmbean.InvalidTargetObjectTypeException
+Starting proof of javax.management.modelmbean.InvalidTargetObjectTypeException.InvalidTargetObjectTypeException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.modelmbean.InvalidTargetObjectTypeException.InvalidTargetObjectTypeException() with prover !!!! - no warnings
+Starting proof of javax.management.modelmbean.InvalidTargetObjectTypeException.InvalidTargetObjectTypeException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.modelmbean.InvalidTargetObjectTypeException.InvalidTargetObjectTypeException(String) with prover !!!! - no warnings
+Starting proof of javax.management.modelmbean.InvalidTargetObjectTypeException.InvalidTargetObjectTypeException(Exception,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.modelmbean.InvalidTargetObjectTypeException.InvalidTargetObjectTypeException(Exception,String) with prover !!!! - no warnings
+Skipping proof of javax.management.modelmbean.InvalidTargetObjectTypeException.readObject(java.io.ObjectInputStream) (Skipping javax.management.modelmbean.InvalidTargetObjectTypeException.readObject because it matches the exclusion readObject)
+Skipping proof of javax.management.modelmbean.InvalidTargetObjectTypeException.writeObject(java.io.ObjectOutputStream) (Skipping javax.management.modelmbean.InvalidTargetObjectTypeException.writeObject because it matches the exclusion writeObject)
+Skipping proof of javax.management.modelmbean.InvalidTargetObjectTypeException.<clinit>() (Skipping javax.management.modelmbean.InvalidTargetObjectTypeException.<clinit> because it matches the exclusion javax.management.modelmbean.InvalidTargetObjectTypeException.<clinit>)
+Completed proving methods in javax.management.modelmbean.InvalidTargetObjectTypeException

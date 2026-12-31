@@ -1,0 +1,8 @@
+Proving methods in TestBadLocationException
+Starting proof of TestBadLocationException.construct_String_int(@Nullable String,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBadLocationException.construct_String_int(@Nullable String,int) with prover !!!! - no warnings
+Starting proof of TestBadLocationException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBadLocationException.constant() with prover !!!! - no warnings
+Completed proving methods in TestBadLocationException

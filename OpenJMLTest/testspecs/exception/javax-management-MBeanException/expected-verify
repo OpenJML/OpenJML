@@ -1,0 +1,14 @@
+Proving methods in javax.management.MBeanException
+Starting proof of javax.management.MBeanException.MBeanException(Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.MBeanException.MBeanException(Exception) with prover !!!! - no warnings
+Starting proof of javax.management.MBeanException.MBeanException(Exception,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.management.MBeanException.MBeanException(Exception,String) with prover !!!! - no warnings
+Starting proof of javax.management.MBeanException.getTargetException() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.management.MBeanException.getTargetException() with prover !!!! - no warnings
+Starting proof of javax.management.MBeanException.getCause() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.management.MBeanException.getCause() with prover !!!! - no warnings
+Completed proving methods in javax.management.MBeanException

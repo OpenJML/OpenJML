@@ -1,0 +1,43 @@
+Proving methods in TestXMLStreamException
+Proving methods in TestXMLStreamException.1
+Completed proving methods in TestXMLStreamException.1
+Proving methods in TestXMLStreamException.2
+Completed proving methods in TestXMLStreamException.2
+Proving methods in TestXMLStreamException.3
+Completed proving methods in TestXMLStreamException.3
+Proving methods in TestXMLStreamException.4
+Completed proving methods in TestXMLStreamException.4
+Proving methods in TestXMLStreamException.5
+Completed proving methods in TestXMLStreamException.5
+Proving methods in TestXMLStreamException.6
+Completed proving methods in TestXMLStreamException.6
+Proving methods in TestXMLStreamException.7
+Completed proving methods in TestXMLStreamException.7
+Starting proof of TestXMLStreamException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestXMLStreamException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestXMLStreamException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestXMLStreamException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestXMLStreamException.construct_Throwable(@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestXMLStreamException.construct_Throwable(@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestXMLStreamException.construct_String_Throwable(@Nullable String,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestXMLStreamException.construct_String_Throwable(@Nullable String,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestXMLStreamException.construct_String_Location_Throwable(@Nullable String,javax.xml.stream.Location,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestXMLStreamException.construct_String_Location_Throwable(@Nullable String,javax.xml.stream.Location,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestXMLStreamException.null_String_Location_Throwable(@Nullable String,javax.xml.stream.Location,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestXMLStreamException.null_String_Location_Throwable(@Nullable String,javax.xml.stream.Location,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestXMLStreamException.construct_String_Location(@Nullable String,javax.xml.stream.Location) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestXMLStreamException.construct_String_Location(@Nullable String,javax.xml.stream.Location) with prover !!!! - no warnings
+Starting proof of TestXMLStreamException.null_String_Location(@Nullable String,javax.xml.stream.Location) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestXMLStreamException.null_String_Location(@Nullable String,javax.xml.stream.Location) with prover !!!! - no warnings
+Starting proof of TestXMLStreamException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestXMLStreamException.constant() with prover !!!! - no warnings
+Completed proving methods in TestXMLStreamException

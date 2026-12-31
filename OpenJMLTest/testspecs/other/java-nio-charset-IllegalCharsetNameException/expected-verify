@@ -1,0 +1,8 @@
+Proving methods in java.nio.charset.IllegalCharsetNameException
+Starting proof of java.nio.charset.IllegalCharsetNameException.IllegalCharsetNameException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.charset.IllegalCharsetNameException.IllegalCharsetNameException(String) with prover !!!! - no warnings
+Starting proof of java.nio.charset.IllegalCharsetNameException.getCharsetName() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.charset.IllegalCharsetNameException.getCharsetName() with prover !!!! - no warnings
+Completed proving methods in java.nio.charset.IllegalCharsetNameException

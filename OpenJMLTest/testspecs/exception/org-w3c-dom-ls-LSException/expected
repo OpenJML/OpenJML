@@ -1,0 +1,8 @@
+Proving methods in TestLSException
+Starting proof of TestLSException.construct_short_String(short,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLSException.construct_short_String(short,@Nullable String) with prover !!!! - no warnings
+Starting proof of TestLSException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLSException.constant() with prover !!!! - no warnings
+Completed proving methods in TestLSException

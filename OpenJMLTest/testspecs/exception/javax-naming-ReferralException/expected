@@ -1,0 +1,31 @@
+Proving methods in TestReferralException
+Proving methods in TestReferralException.Sub
+Starting proof of TestReferralException.Sub.Sub(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReferralException.Sub.Sub(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestReferralException.Sub.Sub() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReferralException.Sub.Sub() with prover !!!! - no warnings
+Completed proving methods in TestReferralException.Sub
+Proving methods in TestReferralException.SubAll
+Starting proof of TestReferralException.SubAll.SubAll() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReferralException.SubAll.SubAll() with prover !!!! - no warnings
+Starting proof of TestReferralException.SubAll.getReferralInfo() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestReferralException.SubAll.getReferralInfo() with prover !!!! - no warnings
+Starting proof of TestReferralException.SubAll.getReferralContext() with prover !!!!
+Completed proof of TestReferralException.SubAll.getReferralContext() with prover !!!! - no warnings
+Starting proof of TestReferralException.SubAll.getReferralContext(java.util.Hashtable<?,?>) with prover !!!!
+Completed proof of TestReferralException.SubAll.getReferralContext(java.util.Hashtable<?,?>) with prover !!!! - no warnings
+Starting proof of TestReferralException.SubAll.skipReferral() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestReferralException.SubAll.skipReferral() with prover !!!! - no warnings
+Starting proof of TestReferralException.SubAll.retryReferral() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReferralException.SubAll.retryReferral() with prover !!!! - no warnings
+Completed proving methods in TestReferralException.SubAll
+Starting proof of TestReferralException.calls(javax.naming.ReferralException) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestReferralException.calls(javax.naming.ReferralException) with prover !!!! - no warnings
+Completed proving methods in TestReferralException

@@ -1,0 +1,8 @@
+Proving methods in TestServerException
+Starting proof of TestServerException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServerException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestServerException.construct_String_Exception(@Nullable String,@Nullable Exception) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestServerException.construct_String_Exception(@Nullable String,@Nullable Exception) with prover !!!! - no warnings
+Completed proving methods in TestServerException

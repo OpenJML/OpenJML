@@ -1,0 +1,8 @@
+Proving methods in javax.naming.PartialResultException
+Starting proof of javax.naming.PartialResultException.PartialResultException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.PartialResultException.PartialResultException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.PartialResultException.PartialResultException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.PartialResultException.PartialResultException() with prover !!!! - no warnings
+Completed proving methods in javax.naming.PartialResultException

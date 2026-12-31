@@ -1,0 +1,8 @@
+Proving methods in java.util.prefs.BackingStoreException
+Starting proof of java.util.prefs.BackingStoreException.BackingStoreException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.prefs.BackingStoreException.BackingStoreException(String) with prover !!!! - no warnings
+Starting proof of java.util.prefs.BackingStoreException.BackingStoreException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.util.prefs.BackingStoreException.BackingStoreException(Throwable) with prover !!!! - no warnings
+Completed proving methods in java.util.prefs.BackingStoreException

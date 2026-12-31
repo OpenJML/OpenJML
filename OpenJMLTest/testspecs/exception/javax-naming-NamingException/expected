@@ -1,0 +1,34 @@
+Proving methods in TestNamingException
+Starting proof of TestNamingException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNamingException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestNamingException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNamingException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestNamingException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNamingException.constant() with prover !!!! - no warnings
+Proving methods in TestNamingException.LdapNameMaker
+Starting proof of TestNamingException.LdapNameMaker.LdapNameMaker() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNamingException.LdapNameMaker.LdapNameMaker() with prover !!!! - no warnings
+Completed proving methods in TestNamingException.LdapNameMaker
+Starting proof of TestNamingException.names(javax.naming.Name) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNamingException.names(javax.naming.Name) with prover !!!! - no warnings
+Starting proof of TestNamingException.resolvedObj(Object) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNamingException.resolvedObj(Object) with prover !!!! - no warnings
+Starting proof of TestNamingException.rootCause(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNamingException.rootCause(Throwable) with prover !!!! - no warnings
+Starting proof of TestNamingException.explanation(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNamingException.explanation(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestNamingException.append(javax.naming.Name) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNamingException.append(javax.naming.Name) with prover !!!! - no warnings
+Starting proof of TestNamingException.strings() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestNamingException.strings() with prover !!!! - no warnings
+Completed proving methods in TestNamingException

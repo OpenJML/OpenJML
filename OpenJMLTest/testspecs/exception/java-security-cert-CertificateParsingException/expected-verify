@@ -1,0 +1,14 @@
+Proving methods in java.security.cert.CertificateParsingException
+Starting proof of java.security.cert.CertificateParsingException.CertificateParsingException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.cert.CertificateParsingException.CertificateParsingException() with prover !!!! - no warnings
+Starting proof of java.security.cert.CertificateParsingException.CertificateParsingException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.cert.CertificateParsingException.CertificateParsingException(String) with prover !!!! - no warnings
+Starting proof of java.security.cert.CertificateParsingException.CertificateParsingException(String,Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.cert.CertificateParsingException.CertificateParsingException(String,Throwable) with prover !!!! - no warnings
+Starting proof of java.security.cert.CertificateParsingException.CertificateParsingException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.security.cert.CertificateParsingException.CertificateParsingException(Throwable) with prover !!!! - no warnings
+Completed proving methods in java.security.cert.CertificateParsingException

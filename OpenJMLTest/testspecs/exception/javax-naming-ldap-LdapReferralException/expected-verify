@@ -1,0 +1,14 @@
+Proving methods in javax.naming.ldap.LdapReferralException
+Starting proof of javax.naming.ldap.LdapReferralException.LdapReferralException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.ldap.LdapReferralException.LdapReferralException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.ldap.LdapReferralException.LdapReferralException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.ldap.LdapReferralException.LdapReferralException() with prover !!!! - no warnings
+Starting proof of javax.naming.ldap.LdapReferralException.getReferralContext() with prover !!!!
+Completed proof of javax.naming.ldap.LdapReferralException.getReferralContext() with prover !!!! - no warnings
+Starting proof of javax.naming.ldap.LdapReferralException.getReferralContext(java.util.Hashtable<?,?>) with prover !!!!
+Completed proof of javax.naming.ldap.LdapReferralException.getReferralContext(java.util.Hashtable<?,?>) with prover !!!! - no warnings
+Starting proof of javax.naming.ldap.LdapReferralException.getReferralContext(java.util.Hashtable<?,?>,javax.naming.ldap.Control[]) with prover !!!!
+Completed proof of javax.naming.ldap.LdapReferralException.getReferralContext(java.util.Hashtable<?,?>,javax.naming.ldap.Control[]) with prover !!!! - no warnings
+Completed proving methods in javax.naming.ldap.LdapReferralException

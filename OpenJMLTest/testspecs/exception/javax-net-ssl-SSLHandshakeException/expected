@@ -1,0 +1,11 @@
+Proving methods in TestSSLHandshakeException
+Starting proof of TestSSLHandshakeException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSSLHandshakeException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestSSLHandshakeException.construct_String_Throwable(@Nullable String,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSSLHandshakeException.construct_String_Throwable(@Nullable String,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestSSLHandshakeException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSSLHandshakeException.constant() with prover !!!! - no warnings
+Completed proving methods in TestSSLHandshakeException

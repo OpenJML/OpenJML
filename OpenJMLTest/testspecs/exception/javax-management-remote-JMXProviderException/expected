@@ -1,0 +1,14 @@
+Proving methods in TestJMXProviderException
+Starting proof of TestJMXProviderException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJMXProviderException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestJMXProviderException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJMXProviderException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestJMXProviderException.construct_String_Throwable(@Nullable String,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJMXProviderException.construct_String_Throwable(@Nullable String,@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestJMXProviderException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestJMXProviderException.constant() with prover !!!! - no warnings
+Completed proving methods in TestJMXProviderException

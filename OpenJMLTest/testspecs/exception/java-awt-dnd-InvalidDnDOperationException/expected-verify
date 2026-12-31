@@ -1,0 +1,7 @@
+Proving methods in java.awt.dnd.InvalidDnDOperationException
+Skipping proof of java.awt.dnd.InvalidDnDOperationException.InvalidDnDOperationException() (Skipping java.awt.dnd.InvalidDnDOperationException.InvalidDnDOperationException because it matches the exclusion java.awt.dnd.InvalidDnDOperationException.InvalidDnDOperationException())
+Skipping proof of java.awt.dnd.InvalidDnDOperationException.InvalidDnDOperationException(String) (Skipping java.awt.dnd.InvalidDnDOperationException.InvalidDnDOperationException because it matches the exclusion pattern java.awt.dnd.InvalidDnDOperationException.InvalidDnDOperationException())
+Starting proof of java.awt.dnd.InvalidDnDOperationException.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.awt.dnd.InvalidDnDOperationException.<clinit>() with prover !!!! - no warnings
+Completed proving methods in java.awt.dnd.InvalidDnDOperationException

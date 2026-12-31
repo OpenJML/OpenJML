@@ -1,0 +1,8 @@
+Proving methods in java.lang.instrument.UnmodifiableClassException
+Starting proof of java.lang.instrument.UnmodifiableClassException.UnmodifiableClassException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.instrument.UnmodifiableClassException.UnmodifiableClassException() with prover !!!! - no warnings
+Starting proof of java.lang.instrument.UnmodifiableClassException.UnmodifiableClassException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.lang.instrument.UnmodifiableClassException.UnmodifiableClassException(String) with prover !!!! - no warnings
+Completed proving methods in java.lang.instrument.UnmodifiableClassException

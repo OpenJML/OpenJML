@@ -1,0 +1,25 @@
+Proving methods in javax.xml.xpath.XPathException
+Starting proof of javax.xml.xpath.XPathException.XPathException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.xpath.XPathException.XPathException(String) with prover !!!! - no warnings
+Starting proof of javax.xml.xpath.XPathException.XPathException(Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.xpath.XPathException.XPathException(Throwable) with prover !!!! - no warnings
+Starting proof of javax.xml.xpath.XPathException.getCause() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of javax.xml.xpath.XPathException.getCause() with prover !!!! - no warnings
+Skipping proof of javax.xml.xpath.XPathException.writeObject(java.io.ObjectOutputStream) (Skipping javax.xml.xpath.XPathException.writeObject because it matches the exclusion writeObject)
+Skipping proof of javax.xml.xpath.XPathException.readObject(java.io.ObjectInputStream) (Skipping javax.xml.xpath.XPathException.readObject because it matches the exclusion readObject)
+Starting proof of javax.xml.xpath.XPathException.printStackTrace(java.io.@NonNull PrintStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.xpath.XPathException.printStackTrace(java.io.@NonNull PrintStream) with prover !!!! - no warnings
+Starting proof of javax.xml.xpath.XPathException.printStackTrace() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.xpath.XPathException.printStackTrace() with prover !!!! - no warnings
+Starting proof of javax.xml.xpath.XPathException.printStackTrace(java.io.@NonNull PrintWriter) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.xpath.XPathException.printStackTrace(java.io.@NonNull PrintWriter) with prover !!!! - no warnings
+Starting proof of javax.xml.xpath.XPathException.<clinit>() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.xml.xpath.XPathException.<clinit>() with prover !!!! - no warnings
+Completed proving methods in javax.xml.xpath.XPathException

@@ -1,0 +1,8 @@
+Proving methods in javax.naming.NoInitialContextException
+Starting proof of javax.naming.NoInitialContextException.NoInitialContextException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.NoInitialContextException.NoInitialContextException() with prover !!!! - no warnings
+Starting proof of javax.naming.NoInitialContextException.NoInitialContextException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.NoInitialContextException.NoInitialContextException(String) with prover !!!! - no warnings
+Completed proving methods in javax.naming.NoInitialContextException

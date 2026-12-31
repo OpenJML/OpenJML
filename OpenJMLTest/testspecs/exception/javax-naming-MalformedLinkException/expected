@@ -1,0 +1,11 @@
+Proving methods in TestMalformedLinkException
+Starting proof of TestMalformedLinkException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMalformedLinkException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestMalformedLinkException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMalformedLinkException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestMalformedLinkException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMalformedLinkException.constant() with prover !!!! - no warnings
+Completed proving methods in TestMalformedLinkException

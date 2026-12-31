@@ -1,0 +1,11 @@
+Proving methods in TestPartialResultException
+Starting proof of TestPartialResultException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPartialResultException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestPartialResultException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPartialResultException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestPartialResultException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPartialResultException.constant() with prover !!!! - no warnings
+Completed proving methods in TestPartialResultException

@@ -1,0 +1,8 @@
+Proving methods in javax.security.auth.login.CredentialExpiredException
+Starting proof of javax.security.auth.login.CredentialExpiredException.CredentialExpiredException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.auth.login.CredentialExpiredException.CredentialExpiredException() with prover !!!! - no warnings
+Starting proof of javax.security.auth.login.CredentialExpiredException.CredentialExpiredException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.security.auth.login.CredentialExpiredException.CredentialExpiredException(String) with prover !!!! - no warnings
+Completed proving methods in javax.security.auth.login.CredentialExpiredException

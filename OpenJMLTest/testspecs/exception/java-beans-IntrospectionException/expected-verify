@@ -1,0 +1,5 @@
+Proving methods in java.beans.IntrospectionException
+Starting proof of java.beans.IntrospectionException.IntrospectionException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.beans.IntrospectionException.IntrospectionException(String) with prover !!!! - no warnings
+Completed proving methods in java.beans.IntrospectionException

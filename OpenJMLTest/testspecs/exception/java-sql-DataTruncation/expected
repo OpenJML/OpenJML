@@ -1,0 +1,8 @@
+Proving methods in TestDataTruncation
+Starting proof of TestDataTruncation.construct_int_boolean_boolean_int_int(int,boolean,boolean,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataTruncation.construct_int_boolean_boolean_int_int(int,boolean,boolean,int,int) with prover !!!! - no warnings
+Starting proof of TestDataTruncation.construct_int_boolean_boolean_int_int_Throwable(int,boolean,boolean,int,int,@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataTruncation.construct_int_boolean_boolean_int_int_Throwable(int,boolean,boolean,int,int,@Nullable Throwable) with prover !!!! - no warnings
+Completed proving methods in TestDataTruncation

@@ -12,8 +12,4 @@ test/nonnullFormalPosition/TestJava.java:5: verify: Precondition conjunct is fal
            ^
 Completed proof of TestJava.m() with prover !!!! - with warnings
 Completed proving methods in TestJava
-Proving methods in B
-Skipping proof of B.B() (Skipping B.B because it does not match m)
-Skipping proof of B.f(int,Integer) (Skipping B.f because it does not match m)
-Completed proving methods in B
 3 verification failures

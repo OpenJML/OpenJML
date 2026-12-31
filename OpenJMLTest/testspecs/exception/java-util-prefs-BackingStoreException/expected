@@ -1,0 +1,11 @@
+Proving methods in TestBackingStoreException
+Starting proof of TestBackingStoreException.construct_String(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBackingStoreException.construct_String(@Nullable String) with prover !!!! - no warnings
+Starting proof of TestBackingStoreException.construct_Throwable(@Nullable Throwable) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBackingStoreException.construct_Throwable(@Nullable Throwable) with prover !!!! - no warnings
+Starting proof of TestBackingStoreException.constant() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestBackingStoreException.constant() with prover !!!! - no warnings
+Completed proving methods in TestBackingStoreException

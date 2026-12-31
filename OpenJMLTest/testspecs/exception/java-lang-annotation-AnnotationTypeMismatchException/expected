@@ -1,0 +1,5 @@
+Proving methods in TestAnnotationTypeMismatchException
+Starting proof of TestAnnotationTypeMismatchException.construct_Method_String(reflect.@Nullable Method,@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAnnotationTypeMismatchException.construct_Method_String(reflect.@Nullable Method,@Nullable String) with prover !!!! - no warnings
+Completed proving methods in TestAnnotationTypeMismatchException

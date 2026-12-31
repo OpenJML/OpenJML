@@ -1,0 +1,2 @@
+# See the FIXME comments in the .jml; methods without one there are not public
+--exclude=readObject;writeObject;readObjectNoData;readResolve;writeReplace;javax.naming.LinkException.setLinkRemainingName(javax.naming.Name);javax.naming.LinkException.setLinkResolvedName(javax.naming.Name);javax.naming.LinkException.toString()

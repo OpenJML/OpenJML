@@ -1,0 +1,8 @@
+Proving methods in javax.naming.NamingSecurityException
+Starting proof of javax.naming.NamingSecurityException.NamingSecurityException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.NamingSecurityException.NamingSecurityException(String) with prover !!!! - no warnings
+Starting proof of javax.naming.NamingSecurityException.NamingSecurityException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.naming.NamingSecurityException.NamingSecurityException() with prover !!!! - no warnings
+Completed proving methods in javax.naming.NamingSecurityException

@@ -1,0 +1,8 @@
+Proving methods in javax.swing.tree.ExpandVetoException
+Starting proof of javax.swing.tree.ExpandVetoException.ExpandVetoException(javax.swing.event.TreeExpansionEvent) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.swing.tree.ExpandVetoException.ExpandVetoException(javax.swing.event.TreeExpansionEvent) with prover !!!! - no warnings
+Starting proof of javax.swing.tree.ExpandVetoException.ExpandVetoException(javax.swing.event.TreeExpansionEvent,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.swing.tree.ExpandVetoException.ExpandVetoException(javax.swing.event.TreeExpansionEvent,String) with prover !!!! - no warnings
+Completed proving methods in javax.swing.tree.ExpandVetoException

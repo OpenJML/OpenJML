@@ -1,0 +1,8 @@
+Proving methods in javax.sql.rowset.serial.SerialException
+Starting proof of javax.sql.rowset.serial.SerialException.SerialException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sql.rowset.serial.SerialException.SerialException() with prover !!!! - no warnings
+Starting proof of javax.sql.rowset.serial.SerialException.SerialException(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of javax.sql.rowset.serial.SerialException.SerialException(String) with prover !!!! - no warnings
+Completed proving methods in javax.sql.rowset.serial.SerialException
