@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-nio-file-FileVisitOption/TestFileVisitOption.java:36: verify: JML assertion is false
+        //@ check v.length != 1;
+            ^
+testspecs/other/java-nio-file-FileVisitOption/TestFileVisitOption.java:41: verify: JML assertion is false
+        //@ check v[0] != FileVisitOption.FOLLOW_LINKS;
+            ^
+testspecs/other/java-nio-file-FileVisitOption/TestFileVisitOption.java:45: verify: JML assertion is false
+        //@ check FileVisitOption.FOLLOW_LINKS.ordinal() != 0;
+            ^
+testspecs/other/java-nio-file-FileVisitOption/TestFileVisitOption.java:49: verify: JML assertion is false
+        //@ check FileVisitOption.FOLLOW_LINKS.ordinal() != 0;
+            ^
+testspecs/other/java-nio-file-FileVisitOption/TestFileVisitOption.java:54: verify: JML assertion is false
+        //@ check e == null;
+            ^
+DONE
+
+ERR:

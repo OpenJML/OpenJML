@@ -9,6 +9,8 @@ export REPO=`(cd ../../.. ; pwd)`   ## This checkout (usually named OpenJML)
 export ROOT=`(cd ../../../.. ; pwd)` ## The folder containing it, Specs, Solvers, etc.
 export SPECS=`(cd $ROOT/Specs/specs; pwd)`
 
+. ../../expect-exit
+
 ## Prints the named expected-output file with $ROOT/OpenJML (this checkout), $ROOT and $SPECS replaced,
 ## and '*' as a line number in $SPECS/.../X.jml:*: filled in from the same line of the file 'actual'
 ## (as OutputCompare.fillSpecsLines does)

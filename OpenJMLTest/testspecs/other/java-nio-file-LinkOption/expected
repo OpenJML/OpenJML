@@ -1,0 +1,45 @@
+Proving methods in TestLinkOption
+Starting proof of TestLinkOption.constants() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkOption.constants() with prover !!!! - no warnings
+Starting proof of TestLinkOption.ordinals() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkOption.ordinals() with prover !!!! - no warnings
+Starting proof of TestLinkOption.valueOf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkOption.valueOf() with prover !!!! - no warnings
+Starting proof of TestLinkOption.options() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestLinkOption.options() with prover !!!! - no warnings
+Starting proof of TestLinkOption.wrong_constants_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-LinkOption/TestLinkOption.java:44: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_1
+        //@ check v.length != 1;
+            ^
+Completed proof of TestLinkOption.wrong_constants_1() with prover !!!! - with warnings
+Starting proof of TestLinkOption.wrong_constants_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-LinkOption/TestLinkOption.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_2
+        //@ check v[0] != LinkOption.NOFOLLOW_LINKS;
+            ^
+Completed proof of TestLinkOption.wrong_constants_2() with prover !!!! - with warnings
+Starting proof of TestLinkOption.wrong_ordinals_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-LinkOption/TestLinkOption.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_ordinals_1
+        //@ check LinkOption.NOFOLLOW_LINKS.ordinal() != 0;
+            ^
+Completed proof of TestLinkOption.wrong_ordinals_1() with prover !!!! - with warnings
+Starting proof of TestLinkOption.wrong_ordinals_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-LinkOption/TestLinkOption.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_ordinals_2
+        //@ check LinkOption.NOFOLLOW_LINKS.ordinal() != 0;
+            ^
+Completed proof of TestLinkOption.wrong_ordinals_2() with prover !!!! - with warnings
+Starting proof of TestLinkOption.wrong_valueOf() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-LinkOption/TestLinkOption.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOf
+        //@ check e == null;
+            ^
+Completed proof of TestLinkOption.wrong_valueOf() with prover !!!! - with warnings
+Starting proof of TestLinkOption.wrong_options() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-LinkOption/TestLinkOption.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_options
+        //@ check o != c;
+            ^
+Completed proof of TestLinkOption.wrong_options() with prover !!!! - with warnings
+Completed proving methods in TestLinkOption
+6 verification failures

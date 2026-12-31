@@ -554,6 +554,16 @@ public class TestFileInputStream {
         wrong_closed_getFD(f);
         closed_getChannel(f);
         wrong_closed_getChannel(f);
+        openDescriptor(new FileDescriptor());
         System.out.println("END");
+    }
+
+    public static void openDescriptor(FileDescriptor d) throws IOException {
+        FileInputStream s = new FileInputStream(d);
+        //-RAC@ check s.isOpen;
+        boolean m = s.markSupported();
+        //@ check !m;
+        FileDescriptor e = s.getFD();
+        //@ check e == d;
     }
 }

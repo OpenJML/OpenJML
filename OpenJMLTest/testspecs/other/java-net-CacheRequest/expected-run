@@ -1,0 +1,13 @@
+OUT:
+testspecs/other/java-net-CacheRequest/TestCacheRequest.java:38: verify: JML assertion is false
+        //@ check !r.aborted;
+            ^
+testspecs/other/java-net-CacheRequest/TestCacheRequest.java:45: verify: JML assertion is false
+        //@ check o == null;
+            ^
+testspecs/other/java-net-CacheRequest/TestCacheRequest.java:56: verify: JML assertion is false
+        //@ check o == null;
+            ^
+DONE
+
+ERR:

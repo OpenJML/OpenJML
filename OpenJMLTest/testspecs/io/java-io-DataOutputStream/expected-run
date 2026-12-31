@@ -1,0 +1,46 @@
+OUT:
+testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:103: verify: JML assertion is false
+        //@ check d.size() != 0;
+            ^
+testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:109: verify: JML assertion is false
+        //@ check d.size() != 1;
+            ^
+testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:117: verify: JML assertion is false
+        //@ check d.size() != 3;
+            ^
+testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:127: verify: JML assertion is false
+        //@ check d.size() != 7;
+            ^
+testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:138: verify: JML assertion is false
+        //@ check d.size() != 11;
+            ^
+testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:150: verify: JML assertion is false
+        //@ check d.size() != 19;
+            ^
+testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:156: verify: JML assertion is false
+        //@ check d.size() != 4;
+            ^
+testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:163: verify: JML assertion is false
+        //@ check d.size() != 12;
+            ^
+testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:169: verify: JML assertion is false
+        //@ check d.size() != 2;
+            ^
+testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:176: verify: JML assertion is false
+        //@ check d.size() != 2;
+            ^
+testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:182: verify: JML assertion is false
+        //@ check d.size() != 3;
+            ^
+testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:189: verify: JML assertion is false
+        //@ check d.size() != 9;
+            ^
+testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:198: verify: JML assertion is false
+        //@ check !(14 <= n <= 20);
+            ^
+testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:205: verify: JML assertion is false
+        //@ check !(d.size() == 2 * s.length());
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,249 @@
+Proving methods in TestHttpCookie
+Starting proof of TestHttpCookie.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.construct() with prover !!!! - no warnings
+Starting proof of TestHttpCookie.setters(java.net.HttpCookie,String,boolean,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.setters(java.net.HttpCookie,String,boolean,long) with prover !!!! - no warnings
+Starting proof of TestHttpCookie.domain(java.net.HttpCookie) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.domain(java.net.HttpCookie) with prover !!!! - no warnings
+Starting proof of TestHttpCookie.nulls(java.net.HttpCookie) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.nulls(java.net.HttpCookie) with prover !!!! - no warnings
+Starting proof of TestHttpCookie.expired(java.net.HttpCookie) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.expired(java.net.HttpCookie) with prover !!!! - no warnings
+Starting proof of TestHttpCookie.badVersion(java.net.HttpCookie) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.badVersion(java.net.HttpCookie) with prover !!!! - no warnings
+Starting proof of TestHttpCookie.matches() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.matches() with prover !!!! - no warnings
+Starting proof of TestHttpCookie.equality(java.net.HttpCookie) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.equality(java.net.HttpCookie) with prover !!!! - no warnings
+Starting proof of TestHttpCookie.parse() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.parse() with prover !!!! - no warnings
+Starting proof of TestHttpCookie.wrong_construct_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:161: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+        //@ check c.getName() != "n";
+            ^
+Completed proof of TestHttpCookie.wrong_construct_1() with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_construct_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:166: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+        //@ check c.getValue() != "v";
+            ^
+Completed proof of TestHttpCookie.wrong_construct_2() with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_construct_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:171: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
+        //@ check c.getComment() != null;
+            ^
+Completed proof of TestHttpCookie.wrong_construct_3() with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_construct_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_4
+        //@ check c.getCommentURL() != null;
+            ^
+Completed proof of TestHttpCookie.wrong_construct_4() with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_construct_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:181: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_5
+        //@ check c.getDomain() != null;
+            ^
+Completed proof of TestHttpCookie.wrong_construct_5() with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_construct_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:186: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_6
+        //@ check c.getPath() != null;
+            ^
+Completed proof of TestHttpCookie.wrong_construct_6() with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_construct_7() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:191: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_7
+        //@ check c.getPortlist() != null;
+            ^
+Completed proof of TestHttpCookie.wrong_construct_7() with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_construct_8() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:196: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_8
+        //@ check c.getDiscard();
+            ^
+Completed proof of TestHttpCookie.wrong_construct_8() with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_construct_9() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:201: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_9
+        //@ check c.getSecure();
+            ^
+Completed proof of TestHttpCookie.wrong_construct_9() with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_construct_10() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:206: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_10
+        //@ check c.isHttpOnly();
+            ^
+Completed proof of TestHttpCookie.wrong_construct_10() with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_construct_11() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:211: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_11
+        //@ check c.getMaxAge() != -1;
+            ^
+Completed proof of TestHttpCookie.wrong_construct_11() with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_construct_12() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:216: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_12
+        //@ check c.getVersion() != 1;
+            ^
+Completed proof of TestHttpCookie.wrong_construct_12() with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_setters_1(java.net.HttpCookie,String,boolean,long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:221: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_1
+        //@ check c.getComment() != s;
+            ^
+Completed proof of TestHttpCookie.wrong_setters_1(java.net.HttpCookie,String,boolean,long) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_setters_2(java.net.HttpCookie,String,boolean,long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:227: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_2
+        //@ check c.getCommentURL() != s;
+            ^
+Completed proof of TestHttpCookie.wrong_setters_2(java.net.HttpCookie,String,boolean,long) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_setters_3(java.net.HttpCookie,String,boolean,long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:234: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_3
+        //@ check c.getPath() != s;
+            ^
+Completed proof of TestHttpCookie.wrong_setters_3(java.net.HttpCookie,String,boolean,long) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_setters_4(java.net.HttpCookie,String,boolean,long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:242: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_4
+        //@ check c.getPortlist() != s;
+            ^
+Completed proof of TestHttpCookie.wrong_setters_4(java.net.HttpCookie,String,boolean,long) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_setters_5(java.net.HttpCookie,String,boolean,long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:251: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_5
+        //@ check c.getValue() != s;
+            ^
+Completed proof of TestHttpCookie.wrong_setters_5(java.net.HttpCookie,String,boolean,long) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_setters_6(java.net.HttpCookie,String,boolean,long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:261: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_6
+        //@ check c.getDiscard() != b;
+            ^
+Completed proof of TestHttpCookie.wrong_setters_6(java.net.HttpCookie,String,boolean,long) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_setters_7(java.net.HttpCookie,String,boolean,long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:272: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_7
+        //@ check c.getSecure() != b;
+            ^
+Completed proof of TestHttpCookie.wrong_setters_7(java.net.HttpCookie,String,boolean,long) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_setters_8(java.net.HttpCookie,String,boolean,long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:284: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_8
+        //@ check c.isHttpOnly() != b;
+            ^
+Completed proof of TestHttpCookie.wrong_setters_8(java.net.HttpCookie,String,boolean,long) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_setters_9(java.net.HttpCookie,String,boolean,long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:297: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_9
+        //@ check c.getMaxAge() != n;
+            ^
+Completed proof of TestHttpCookie.wrong_setters_9(java.net.HttpCookie,String,boolean,long) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_setters_10(java.net.HttpCookie,String,boolean,long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:311: verify: The prover cannot establish an assertion (Assert) in method wrong_setters_10
+        //@ check c.getVersion() != 0;
+            ^
+Completed proof of TestHttpCookie.wrong_setters_10(java.net.HttpCookie,String,boolean,long) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_domain_1(java.net.HttpCookie) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:316: verify: The prover cannot establish an assertion (Assert) in method wrong_domain_1
+        //@ check c.getDomain() == null;
+            ^
+Completed proof of TestHttpCookie.wrong_domain_1(java.net.HttpCookie) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_domain_2(java.net.HttpCookie) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:322: verify: The prover cannot establish an assertion (Assert) in method wrong_domain_2
+        //@ check c.getDomain() != null;
+            ^
+Completed proof of TestHttpCookie.wrong_domain_2(java.net.HttpCookie) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_nulls_1(java.net.HttpCookie) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:327: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls_1
+        //@ check c.getValue() != null;
+            ^
+Completed proof of TestHttpCookie.wrong_nulls_1(java.net.HttpCookie) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_nulls_2(java.net.HttpCookie) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:333: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls_2
+        //@ check c.getPath() != null;
+            ^
+Completed proof of TestHttpCookie.wrong_nulls_2(java.net.HttpCookie) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_expired_1(java.net.HttpCookie) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:339: verify: The prover cannot establish an assertion (Assert) in method wrong_expired_1
+        //@ check !b;
+            ^
+Completed proof of TestHttpCookie.wrong_expired_1(java.net.HttpCookie) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_expired_2(java.net.HttpCookie) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:347: verify: The prover cannot establish an assertion (Assert) in method wrong_expired_2
+        //@ check d;
+            ^
+Completed proof of TestHttpCookie.wrong_expired_2(java.net.HttpCookie) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_badVersion(java.net.HttpCookie) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:353: verify: The prover cannot establish an assertion (Assert) in method wrong_badVersion
+        //@ check !thrown;
+            ^
+Completed proof of TestHttpCookie.wrong_badVersion(java.net.HttpCookie) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_matches_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:358: verify: The prover cannot establish an assertion (Assert) in method wrong_matches_1
+        //@ check b;
+            ^
+Completed proof of TestHttpCookie.wrong_matches_1() with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_matches_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:364: verify: The prover cannot establish an assertion (Assert) in method wrong_matches_2
+        //@ check c;
+            ^
+Completed proof of TestHttpCookie.wrong_matches_2() with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_equality_1(java.net.HttpCookie) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:369: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
+        //@ check b;
+            ^
+Completed proof of TestHttpCookie.wrong_equality_1(java.net.HttpCookie) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_equality_2(java.net.HttpCookie) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:375: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
+        //@ check !d;
+            ^
+Completed proof of TestHttpCookie.wrong_equality_2(java.net.HttpCookie) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_equality_3(java.net.HttpCookie) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:382: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
+        //@ check k == c;
+            ^
+Completed proof of TestHttpCookie.wrong_equality_3(java.net.HttpCookie) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_equality_4(java.net.HttpCookie) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:389: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_4
+        //@ check !(k instanceof HttpCookie);
+            ^
+Completed proof of TestHttpCookie.wrong_equality_4(java.net.HttpCookie) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_equality_5(java.net.HttpCookie) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:397: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_5
+        //@ check s == null;
+            ^
+Completed proof of TestHttpCookie.wrong_equality_5(java.net.HttpCookie) with prover !!!! - with warnings
+Starting proof of TestHttpCookie.wrong_parse() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpCookie/TestHttpCookie.java:402: verify: The prover cannot establish an assertion (Assert) in method wrong_parse
+        //@ check l == null;
+            ^
+Completed proof of TestHttpCookie.wrong_parse() with prover !!!! - with warnings
+Starting proof of TestHttpCookie.getSetValue(java.net.HttpCookie,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.getSetValue(java.net.HttpCookie,String,String) with prover !!!! - no warnings
+Starting proof of TestHttpCookie.getSetComment(java.net.HttpCookie,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.getSetComment(java.net.HttpCookie,String,String) with prover !!!! - no warnings
+Starting proof of TestHttpCookie.getSetCommentURL(java.net.HttpCookie,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.getSetCommentURL(java.net.HttpCookie,String,String) with prover !!!! - no warnings
+Starting proof of TestHttpCookie.getSetPortlist(java.net.HttpCookie,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.getSetPortlist(java.net.HttpCookie,String,String) with prover !!!! - no warnings
+Starting proof of TestHttpCookie.getSetPath(java.net.HttpCookie,String,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.getSetPath(java.net.HttpCookie,String,String) with prover !!!! - no warnings
+Starting proof of TestHttpCookie.getSetDiscard(java.net.HttpCookie,boolean,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.getSetDiscard(java.net.HttpCookie,boolean,boolean) with prover !!!! - no warnings
+Starting proof of TestHttpCookie.getSetSecure(java.net.HttpCookie,boolean,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.getSetSecure(java.net.HttpCookie,boolean,boolean) with prover !!!! - no warnings
+Starting proof of TestHttpCookie.getSetHttpOnly(java.net.HttpCookie,boolean,boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.getSetHttpOnly(java.net.HttpCookie,boolean,boolean) with prover !!!! - no warnings
+Starting proof of TestHttpCookie.getSetMaxAge(java.net.HttpCookie,long,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.getSetMaxAge(java.net.HttpCookie,long,long) with prover !!!! - no warnings
+Starting proof of TestHttpCookie.getSetVersion(java.net.HttpCookie,int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.getSetVersion(java.net.HttpCookie,int,int) with prover !!!! - no warnings
+Starting proof of TestHttpCookie.sameHash(java.net.HttpCookie) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpCookie.sameHash(java.net.HttpCookie) with prover !!!! - no warnings
+Completed proving methods in TestHttpCookie
+37 verification failures

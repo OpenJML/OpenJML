@@ -1,0 +1,19 @@
+Proving methods in TestPaths
+Starting proof of TestPaths.get(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPaths.get(String) with prover !!!! - no warnings
+Starting proof of TestPaths.getUri(java.net.URI) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPaths.getUri(java.net.URI) with prover !!!! - no warnings
+Starting proof of TestPaths.wrong_get(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Paths/TestPaths.java:26: verify: The prover cannot establish an assertion (Assert) in method wrong_get
+        //@ check p == null;
+            ^
+Completed proof of TestPaths.wrong_get(String) with prover !!!! - with warnings
+Starting proof of TestPaths.wrong_getUri(java.net.URI) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-Paths/TestPaths.java:31: verify: The prover cannot establish an assertion (Assert) in method wrong_getUri
+        //@ check p == null;
+            ^
+Completed proof of TestPaths.wrong_getUri(java.net.URI) with prover !!!! - with warnings
+Completed proving methods in TestPaths
+2 verification failures

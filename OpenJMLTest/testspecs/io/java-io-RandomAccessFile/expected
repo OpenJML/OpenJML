@@ -1,0 +1,178 @@
+Proving methods in TestRandomAccessFile
+Starting proof of TestRandomAccessFile.seek(java.io.RandomAccessFile) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomAccessFile.seek(java.io.RandomAccessFile) with prover !!!! - no warnings
+Starting proof of TestRandomAccessFile.write(java.io.RandomAccessFile) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomAccessFile.write(java.io.RandomAccessFile) with prover !!!! - no warnings
+Starting proof of TestRandomAccessFile.read(java.io.RandomAccessFile) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomAccessFile.read(java.io.RandomAccessFile) with prover !!!! - no warnings
+Starting proof of TestRandomAccessFile.truncate(java.io.RandomAccessFile) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomAccessFile.truncate(java.io.RandomAccessFile) with prover !!!! - no warnings
+Starting proof of TestRandomAccessFile.closed(java.io.RandomAccessFile) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomAccessFile.closed(java.io.RandomAccessFile) with prover !!!! - no warnings
+Starting proof of TestRandomAccessFile.badMode() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomAccessFile.badMode() with prover !!!! - no warnings
+Starting proof of TestRandomAccessFile.badRange(java.io.RandomAccessFile) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomAccessFile.badRange(java.io.RandomAccessFile) with prover !!!! - no warnings
+Starting proof of TestRandomAccessFile.wrong_seek_1(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:148: verify: The prover cannot establish an assertion (Assert) in method wrong_seek_1
+        //@ check n != 5;
+            ^
+Completed proof of TestRandomAccessFile.wrong_seek_1(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_seek_2(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:156: verify: The prover cannot establish an assertion (Assert) in method wrong_seek_2
+        //@ check n != 9;
+            ^
+Completed proof of TestRandomAccessFile.wrong_seek_2(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_seek_3(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:167: verify: The prover cannot establish an assertion (Assert) in method wrong_seek_3
+        //@ check n != k;
+            ^
+Completed proof of TestRandomAccessFile.wrong_seek_3(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_write(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:180: verify: The prover cannot establish an assertion (Assert) in method wrong_write
+        //@ check n != 27;
+            ^
+Completed proof of TestRandomAccessFile.wrong_write(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_read_1(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:191: verify: The prover cannot establish an assertion (Assert) in method wrong_read_1
+        //@ check n != 4;
+            ^
+Completed proof of TestRandomAccessFile.wrong_read_1(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_read_2(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:202: verify: The prover cannot establish an assertion (Assert) in method wrong_read_2
+        //@ check !(0 <= i <= 255);
+            ^
+Completed proof of TestRandomAccessFile.wrong_read_2(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_read_3(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:214: verify: The prover cannot establish an assertion (Assert) in method wrong_read_3
+        //@ check !(r <= 2);
+            ^
+Completed proof of TestRandomAccessFile.wrong_read_3(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_read_4(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:227: verify: The prover cannot establish an assertion (Assert) in method wrong_read_4
+        //@ check !(-1 <= r <= 255);
+            ^
+Completed proof of TestRandomAccessFile.wrong_read_4(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_read_5(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:242: verify: The prover cannot establish an assertion (Assert) in method wrong_read_5
+        //@ check !(l >= 0);
+            ^
+Completed proof of TestRandomAccessFile.wrong_read_5(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_truncate(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:249: verify: The prover cannot establish an assertion (Assert) in method wrong_truncate
+        //@ check n != 4;
+            ^
+Completed proof of TestRandomAccessFile.wrong_truncate(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_closed_1(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:257: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_1
+        //@ check !thrown;
+            ^
+Completed proof of TestRandomAccessFile.wrong_closed_1(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_closed_2(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:266: verify: The prover cannot establish an assertion (Assert) in method wrong_closed_2
+        //@ check !thrown;
+            ^
+Completed proof of TestRandomAccessFile.wrong_closed_2(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_badMode() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:272: verify: The prover cannot establish an assertion (Assert) in method wrong_badMode
+        //@ check !thrown;
+            ^
+Completed proof of TestRandomAccessFile.wrong_badMode() with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_badRange(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:278: verify: The prover cannot establish an assertion (Assert) in method wrong_badRange
+        //@ check !thrown;
+            ^
+Completed proof of TestRandomAccessFile.wrong_badRange(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.readValues(java.io.RandomAccessFile) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomAccessFile.readValues(java.io.RandomAccessFile) with prover !!!! - no warnings
+Starting proof of TestRandomAccessFile.readArrays(java.io.RandomAccessFile) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomAccessFile.readArrays(java.io.RandomAccessFile) with prover !!!! - no warnings
+Starting proof of TestRandomAccessFile.writeValues(java.io.RandomAccessFile) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomAccessFile.writeValues(java.io.RandomAccessFile) with prover !!!! - no warnings
+Starting proof of TestRandomAccessFile.writeStrings(java.io.RandomAccessFile,String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomAccessFile.writeStrings(java.io.RandomAccessFile,String) with prover !!!! - no warnings
+Starting proof of TestRandomAccessFile.channel(java.io.RandomAccessFile) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomAccessFile.channel(java.io.RandomAccessFile) with prover !!!! - no warnings
+Starting proof of TestRandomAccessFile.wrong_readValues_1(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:355: verify: The prover cannot establish an assertion (Assert) in method wrong_readValues_1
+        //@ check n != 4;
+            ^
+Completed proof of TestRandomAccessFile.wrong_readValues_1(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_readValues_2(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:367: verify: The prover cannot establish an assertion (Assert) in method wrong_readValues_2
+        //@ check n != 16;
+            ^
+Completed proof of TestRandomAccessFile.wrong_readValues_2(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_readValues_3(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:383: verify: The prover cannot establish an assertion (Assert) in method wrong_readValues_3
+        //@ check !(0 <= u & u <= 65535);
+            ^
+Completed proof of TestRandomAccessFile.wrong_readValues_3(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_readValues_4(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:400: verify: The prover cannot establish an assertion (Assert) in method wrong_readValues_4
+        //@ check n != 32;
+            ^
+Completed proof of TestRandomAccessFile.wrong_readValues_4(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_readArrays_1(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:407: verify: The prover cannot establish an assertion (Assert) in method wrong_readArrays_1
+        //@ check !(k <= 8);
+            ^
+Completed proof of TestRandomAccessFile.wrong_readArrays_1(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_readArrays_2(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:417: verify: The prover cannot establish an assertion (Assert) in method wrong_readArrays_2
+        //@ check n != 3;
+            ^
+Completed proof of TestRandomAccessFile.wrong_readArrays_2(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_readArrays_3(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:429: verify: The prover cannot establish an assertion (Assert) in method wrong_readArrays_3
+        //@ check !thrown;
+            ^
+Completed proof of TestRandomAccessFile.wrong_readArrays_3(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_readArrays_4(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:442: verify: The prover cannot establish an assertion (Assert) in method wrong_readArrays_4
+        //@ check s == null;
+            ^
+Completed proof of TestRandomAccessFile.wrong_readArrays_4(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_writeValues(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:451: verify: The prover cannot establish an assertion (Assert) in method wrong_writeValues
+        //@ check n != 7;
+            ^
+Completed proof of TestRandomAccessFile.wrong_writeValues(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_writeStrings_1(java.io.RandomAccessFile,String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:461: verify: The prover cannot establish an assertion (Assert) in method wrong_writeStrings_1
+        //@ check n != 3;
+            ^
+Completed proof of TestRandomAccessFile.wrong_writeStrings_1(java.io.RandomAccessFile,String) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_writeStrings_2(java.io.RandomAccessFile,String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:471: verify: The prover cannot establish an assertion (Assert) in method wrong_writeStrings_2
+        //@ check n != 9;
+            ^
+Completed proof of TestRandomAccessFile.wrong_writeStrings_2(java.io.RandomAccessFile,String) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_channel_1(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:476: verify: The prover cannot establish an assertion (Assert) in method wrong_channel_1
+        //@ check c == null;
+            ^
+Completed proof of TestRandomAccessFile.wrong_channel_1(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.wrong_channel_2(java.io.RandomAccessFile) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-RandomAccessFile/TestRandomAccessFile.java:482: verify: The prover cannot establish an assertion (Assert) in method wrong_channel_2
+        //@ check d == null;
+            ^
+Completed proof of TestRandomAccessFile.wrong_channel_2(java.io.RandomAccessFile) with prover !!!! - with warnings
+Starting proof of TestRandomAccessFile.lengthAndPointer(java.io.RandomAccessFile,long) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestRandomAccessFile.lengthAndPointer(java.io.RandomAccessFile,long) with prover !!!! - no warnings
+Completed proving methods in TestRandomAccessFile
+27 verification failures

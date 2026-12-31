@@ -1,0 +1,29 @@
+Proving methods in java.text.AttributedCharacterIterator
+Proving methods in java.text.AttributedCharacterIterator.Attribute
+Skipping proof of java.text.AttributedCharacterIterator.Attribute.Attribute(String) (Skipping java.text.AttributedCharacterIterator.Attribute.Attribute because it does not match .*AttributedCharacterIterator\.(getAllAttributeKeys|getAttribute|getAttributes|getRunLimit|getRunStart)\(.*)
+Skipping proof of java.text.AttributedCharacterIterator.Attribute.equals(@Nullable Object) (Skipping java.text.AttributedCharacterIterator.Attribute.equals because it does not match .*AttributedCharacterIterator\.(getAllAttributeKeys|getAttribute|getAttributes|getRunLimit|getRunStart)\(.*)
+Skipping proof of java.text.AttributedCharacterIterator.Attribute.hashCode() (Skipping java.text.AttributedCharacterIterator.Attribute.hashCode because it does not match .*AttributedCharacterIterator\.(getAllAttributeKeys|getAttribute|getAttributes|getRunLimit|getRunStart)\(.*)
+Skipping proof of java.text.AttributedCharacterIterator.Attribute.toString() (Skipping java.text.AttributedCharacterIterator.Attribute.toString because it does not match .*AttributedCharacterIterator\.(getAllAttributeKeys|getAttribute|getAttributes|getRunLimit|getRunStart)\(.*)
+Skipping proof of java.text.AttributedCharacterIterator.Attribute.getName() (Skipping java.text.AttributedCharacterIterator.Attribute.getName because it does not match .*AttributedCharacterIterator\.(getAllAttributeKeys|getAttribute|getAttributes|getRunLimit|getRunStart)\(.*)
+Skipping proof of java.text.AttributedCharacterIterator.Attribute.readResolve() (Skipping java.text.AttributedCharacterIterator.Attribute.readResolve because it matches the exclusion readResolve)
+Skipping proof of java.text.AttributedCharacterIterator.Attribute.<clinit>() (Skipping java.text.AttributedCharacterIterator.Attribute.<clinit> because it does not match .*AttributedCharacterIterator\.(getAllAttributeKeys|getAttribute|getAttributes|getRunLimit|getRunStart)\(.*)
+Completed proving methods in java.text.AttributedCharacterIterator.Attribute
+Starting proof of java.text.AttributedCharacterIterator.getRunStart() with prover !!!!
+Completed proof of java.text.AttributedCharacterIterator.getRunStart() with prover !!!! - no warnings
+Starting proof of java.text.AttributedCharacterIterator.getRunStart(java.text.AttributedCharacterIterator.Attribute) with prover !!!!
+Completed proof of java.text.AttributedCharacterIterator.getRunStart(java.text.AttributedCharacterIterator.Attribute) with prover !!!! - no warnings
+Starting proof of java.text.AttributedCharacterIterator.getRunStart(java.util.Set<? extends java.text.AttributedCharacterIterator.Attribute>) with prover !!!!
+Completed proof of java.text.AttributedCharacterIterator.getRunStart(java.util.Set<? extends java.text.AttributedCharacterIterator.Attribute>) with prover !!!! - no warnings
+Starting proof of java.text.AttributedCharacterIterator.getRunLimit() with prover !!!!
+Completed proof of java.text.AttributedCharacterIterator.getRunLimit() with prover !!!! - no warnings
+Starting proof of java.text.AttributedCharacterIterator.getRunLimit(java.text.AttributedCharacterIterator.Attribute) with prover !!!!
+Completed proof of java.text.AttributedCharacterIterator.getRunLimit(java.text.AttributedCharacterIterator.Attribute) with prover !!!! - no warnings
+Starting proof of java.text.AttributedCharacterIterator.getRunLimit(java.util.Set<? extends java.text.AttributedCharacterIterator.Attribute>) with prover !!!!
+Completed proof of java.text.AttributedCharacterIterator.getRunLimit(java.util.Set<? extends java.text.AttributedCharacterIterator.Attribute>) with prover !!!! - no warnings
+Starting proof of java.text.AttributedCharacterIterator.getAttributes() with prover !!!!
+Completed proof of java.text.AttributedCharacterIterator.getAttributes() with prover !!!! - no warnings
+Starting proof of java.text.AttributedCharacterIterator.getAttribute(java.text.AttributedCharacterIterator.Attribute) with prover !!!!
+Completed proof of java.text.AttributedCharacterIterator.getAttribute(java.text.AttributedCharacterIterator.Attribute) with prover !!!! - no warnings
+Starting proof of java.text.AttributedCharacterIterator.getAllAttributeKeys() with prover !!!!
+Completed proof of java.text.AttributedCharacterIterator.getAllAttributeKeys() with prover !!!! - no warnings
+Completed proving methods in java.text.AttributedCharacterIterator

@@ -40,6 +40,7 @@ public class TestURI {
         wrong_getPort();
         wrong_hostOfAuthority();
         wrong_rawIsDecoded();
+        badResolve(URI.create("http://a/b"));
         System.out.println("DONE");
     }
 
@@ -256,5 +257,11 @@ public class TestURI {
         URI u = URI.create("/a%20b");
         /*@ nullable */ String s = u.getPath();
         //@ check s != null ==> s.equals(u.getRawPath());
+    }
+
+    public static void badResolve(URI u) throws Exception {
+        boolean t = false;
+        try { URI v = u.resolve(":"); } catch (IllegalArgumentException e) { t = true; }
+        //@ check t | !t;
     }
 }

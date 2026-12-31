@@ -1007,6 +1007,12 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1256_rac/TestJava.java", "test/gitbug1256_rac", "TestJava");
     }
 
+    // The guard of a code case is independent of the other cases, also with a non-null parameter (#1487)
+    @Test
+    public void gitbug1487_rac() {
+        helpRac("test/gitbug1487_rac/TestJava.java", "test/gitbug1487_rac", "TestJava");
+    }
+
     // Object.hashCode's case for an exact Object is not checked for an overriding class (#1263)
     @Test
     public void gitbug1263_rac() {
@@ -1152,6 +1158,22 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1098_dispatch", "test/gitbug1098_dispatchFail", "A"); // the default
     }
 
+    @Test
+    public void gitbug1488_case() {
+        helpRac("test/gitbug1488_case", "test/gitbug1488_case", "A");
+    }
+
+    // Model fields declared only in library specs: reported for the user's clauses and for those of the library specs
+    @Test
+    public void gitbug1488_lib() {
+        helpRac("test/gitbug1488_lib", "test/gitbug1488_lib", "A");
+    }
+
+    @Test
+    public void gitbug1488_libSkip() {
+        helpRac("test/gitbug1488_lib", "test/gitbug1488_libSkip", "A", "--rac-missing-model-rep=skip");
+    }
+
     // A non-null field or method has no zero-equivalent value
     @Test
     public void gitbug1098_zero() {
@@ -1234,6 +1256,12 @@ public class racfiles extends RacBase {
     @Test
     public void gitbug1379_elements() {
         helpRac("test/gitbug1379_elements/Test.java", "test/gitbug1379_elements", "Test");
+    }
+
+    // \nonnullelements of arrays whose element type is parameterized (#1481)
+    @Test
+    public void gitbug1481() {
+        helpRac("test/gitbug1481/Test.java", "test/gitbug1481", "Test");
     }
 
     // Array initializers and declarations of 1 to 3 dimensions; also an ESC test in escfiles3 (#1379)

@@ -1,0 +1,87 @@
+Proving methods in TestHttpRetryException
+Starting proof of TestHttpRetryException.construct_String_int() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRetryException.construct_String_int() with prover !!!! - no warnings
+Starting proof of TestHttpRetryException.construct_String_int_String() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRetryException.construct_String_int_String() with prover !!!! - no warnings
+Starting proof of TestHttpRetryException.nulls() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestHttpRetryException.nulls() with prover !!!! - no warnings
+Starting proof of TestHttpRetryException.wrong_construct_String_int_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:64: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_int_1
+        //@ check e.responseCode() != 401;
+            ^
+Completed proof of TestHttpRetryException.wrong_construct_String_int_1() with prover !!!! - with warnings
+Starting proof of TestHttpRetryException.wrong_construct_String_int_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_int_2
+        //@ check e.getReason() != "m";
+            ^
+Completed proof of TestHttpRetryException.wrong_construct_String_int_2() with prover !!!! - with warnings
+Starting proof of TestHttpRetryException.wrong_construct_String_int_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_int_3
+        //@ check e.getLocation() != null;
+            ^
+Completed proof of TestHttpRetryException.wrong_construct_String_int_3() with prover !!!! - with warnings
+Starting proof of TestHttpRetryException.wrong_construct_String_int_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_int_4
+        //@ check e.getCause() != null;
+            ^
+Completed proof of TestHttpRetryException.wrong_construct_String_int_4() with prover !!!! - with warnings
+Starting proof of TestHttpRetryException.wrong_construct_String_int_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:85: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_int_5
+        //@ check !(msg.equals("m"));
+            ^
+Completed proof of TestHttpRetryException.wrong_construct_String_int_5() with prover !!!! - with warnings
+Starting proof of TestHttpRetryException.wrong_construct_String_int_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_int_6
+        //@ check thrown;
+            ^
+Completed proof of TestHttpRetryException.wrong_construct_String_int_6() with prover !!!! - with warnings
+Starting proof of TestHttpRetryException.wrong_construct_String_int_String_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:97: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_int_String_1
+        //@ check e.responseCode() != 301;
+            ^
+Completed proof of TestHttpRetryException.wrong_construct_String_int_String_1() with prover !!!! - with warnings
+Starting proof of TestHttpRetryException.wrong_construct_String_int_String_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_int_String_2
+        //@ check e.getReason() != "m";
+            ^
+Completed proof of TestHttpRetryException.wrong_construct_String_int_String_2() with prover !!!! - with warnings
+Starting proof of TestHttpRetryException.wrong_construct_String_int_String_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:107: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_int_String_3
+        //@ check e.getLocation() != "u";
+            ^
+Completed proof of TestHttpRetryException.wrong_construct_String_int_String_3() with prover !!!! - with warnings
+Starting proof of TestHttpRetryException.wrong_construct_String_int_String_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:112: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_int_String_4
+        //@ check e.getCause() != null;
+            ^
+Completed proof of TestHttpRetryException.wrong_construct_String_int_String_4() with prover !!!! - with warnings
+Starting proof of TestHttpRetryException.wrong_construct_String_int_String_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:118: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_int_String_5
+        //@ check !(msg.equals("m"));
+            ^
+Completed proof of TestHttpRetryException.wrong_construct_String_int_String_5() with prover !!!! - with warnings
+Starting proof of TestHttpRetryException.wrong_construct_String_int_String_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_int_String_6
+        //@ check thrown;
+            ^
+Completed proof of TestHttpRetryException.wrong_construct_String_int_String_6() with prover !!!! - with warnings
+Starting proof of TestHttpRetryException.wrong_nulls_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls_1
+        //@ check e.getReason() != null;
+            ^
+Completed proof of TestHttpRetryException.wrong_nulls_1() with prover !!!! - with warnings
+Starting proof of TestHttpRetryException.wrong_nulls_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls_2
+        //@ check e.getLocation() != null;
+            ^
+Completed proof of TestHttpRetryException.wrong_nulls_2() with prover !!!! - with warnings
+Starting proof of TestHttpRetryException.wrong_nulls_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-HttpRetryException/TestHttpRetryException.java:141: verify: The prover cannot establish an assertion (Assert) in method wrong_nulls_3
+        //@ check msg != null;
+            ^
+Completed proof of TestHttpRetryException.wrong_nulls_3() with prover !!!! - with warnings
+Completed proving methods in TestHttpRetryException
+15 verification failures

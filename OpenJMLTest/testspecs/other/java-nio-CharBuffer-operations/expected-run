@@ -1,0 +1,58 @@
+OUT:
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:139: verify: JML assertion is false
+        //@ check r != b;
+            ^
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:148: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 2 & b.limit() == 6);
+            ^
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:155: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 2 & b.limit() == 2);
+            ^
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:163: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 0 & b.limit() == 2);
+            ^
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:173: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 0 & b.limit() == 6);
+            ^
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:180: verify: JML assertion is false
+        //@ check b.limit() != n;
+            ^
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:187: verify: JML assertion is false
+        //@ check !(b.position() == (p > n ? n : p));
+            ^
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:195: verify: JML assertion is false
+        //@ check !(r == b & a[0] == 'a' & a[1] == 'h' & a[2] == 'i' & a[3] == 'd' & b.position() == 3);
+            ^
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:204: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 3 & a[2] == 'i' & a[3] == 'f' & a[4] == 'e');
+            ^
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:215: verify: JML assertion is false
+        //@ check !(r == b & b.position() == 3 & d[0] == 'i' & d[1] == 'f');
+            ^
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:223: verify: JML assertion is false
+        //@ check d[0] != x;
+            ^
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:231: verify: JML assertion is false
+        //@ check n != 0;
+            ^
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:239: verify: JML assertion is false
+        //@ check k != 2;
+            ^
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:246: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:253: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:260: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:267: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-CharBuffer-operations/TestCharBufferOperations.java:274: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

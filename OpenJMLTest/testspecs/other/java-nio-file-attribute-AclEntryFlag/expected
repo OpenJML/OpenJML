@@ -1,0 +1,47 @@
+Proving methods in TestAclEntryFlag
+Starting proof of TestAclEntryFlag.constants() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAclEntryFlag.constants() with prover !!!! - no warnings
+Starting proof of TestAclEntryFlag.ordinals() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAclEntryFlag.ordinals() with prover !!!! - no warnings
+Starting proof of TestAclEntryFlag.valueOf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAclEntryFlag.valueOf() with prover !!!! - no warnings
+Starting proof of TestAclEntryFlag.wrong_constants_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntryFlag/TestAclEntryFlag.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_1
+        //@ check v.length != 4;
+            ^
+Completed proof of TestAclEntryFlag.wrong_constants_1() with prover !!!! - with warnings
+Starting proof of TestAclEntryFlag.wrong_constants_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntryFlag/TestAclEntryFlag.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_2
+        //@ check v[0] != AclEntryFlag.FILE_INHERIT;
+            ^
+Completed proof of TestAclEntryFlag.wrong_constants_2() with prover !!!! - with warnings
+Starting proof of TestAclEntryFlag.wrong_constants_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntryFlag/TestAclEntryFlag.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_3
+        //@ check v[3] != AclEntryFlag.INHERIT_ONLY;
+            ^
+Completed proof of TestAclEntryFlag.wrong_constants_3() with prover !!!! - with warnings
+Starting proof of TestAclEntryFlag.wrong_constants_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntryFlag/TestAclEntryFlag.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_constants_4
+        //@ check AclEntryFlag.FILE_INHERIT == AclEntryFlag.INHERIT_ONLY;
+            ^
+Completed proof of TestAclEntryFlag.wrong_constants_4() with prover !!!! - with warnings
+Starting proof of TestAclEntryFlag.wrong_ordinals_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntryFlag/TestAclEntryFlag.java:59: verify: The prover cannot establish an assertion (Assert) in method wrong_ordinals_1
+        //@ check AclEntryFlag.FILE_INHERIT.ordinal() != 0;
+            ^
+Completed proof of TestAclEntryFlag.wrong_ordinals_1() with prover !!!! - with warnings
+Starting proof of TestAclEntryFlag.wrong_ordinals_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntryFlag/TestAclEntryFlag.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_ordinals_2
+        //@ check AclEntryFlag.INHERIT_ONLY.ordinal() != 3;
+            ^
+Completed proof of TestAclEntryFlag.wrong_ordinals_2() with prover !!!! - with warnings
+Starting proof of TestAclEntryFlag.wrong_valueOf() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AclEntryFlag/TestAclEntryFlag.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOf
+        //@ check e == null;
+            ^
+Completed proof of TestAclEntryFlag.wrong_valueOf() with prover !!!! - with warnings
+Completed proving methods in TestAclEntryFlag
+7 verification failures

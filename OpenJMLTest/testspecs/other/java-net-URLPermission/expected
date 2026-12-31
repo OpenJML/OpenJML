@@ -1,0 +1,11 @@
+Proving methods in TestURLPermission
+Starting proof of TestURLPermission.make() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLPermission.make() with prover !!!! - no warnings
+Starting proof of TestURLPermission.wrong_equal(java.net.URLPermission,java.net.URLPermission) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLPermission/TestURLPermission.java:23: verify: The prover cannot establish an assertion (Assert) in method wrong_equal
+        //@ check b;
+            ^
+Completed proof of TestURLPermission.wrong_equal(java.net.URLPermission,java.net.URLPermission) with prover !!!! - with warnings
+Completed proving methods in TestURLPermission
+1 verification failure

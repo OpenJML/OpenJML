@@ -1,0 +1,64 @@
+OUT:
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:91: verify: JML assertion is false
+        //@ check e.getFile() != "f";
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:96: verify: JML assertion is false
+        //@ check e.getOtherFile() != null;
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:101: verify: JML assertion is false
+        //@ check e.getReason() != null;
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:106: verify: JML assertion is false
+        //@ check e.getCause() != null;
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:112: verify: JML assertion is false
+        //@ check !(msg.equals("f"));
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:119: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:124: verify: JML assertion is false
+        //@ check e.getFile() != null;
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:130: verify: JML assertion is false
+        //@ check msg != null;
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:135: verify: JML assertion is false
+        //@ check e.getFile() != "f";
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:140: verify: JML assertion is false
+        //@ check e.getOtherFile() != "g";
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:145: verify: JML assertion is false
+        //@ check e.getReason() != "r";
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:150: verify: JML assertion is false
+        //@ check e.getCause() != null;
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:156: verify: JML assertion is false
+        //@ check msg == null;
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:163: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:168: verify: JML assertion is false
+        //@ check e.getFile() != null;
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:173: verify: JML assertion is false
+        //@ check e.getOtherFile() != null;
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:178: verify: JML assertion is false
+        //@ check e.getReason() != null;
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:184: verify: JML assertion is false
+        //@ check msg != null;
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:190: verify: JML assertion is false
+        //@ check !(msg.equals("r"));
+            ^
+testspecs/other/java-nio-file-NotLinkException/TestNotLinkException.java:195: verify: JML assertion is false
+        //@ check e.getFile() != "f";
+            ^
+DONE
+
+ERR:

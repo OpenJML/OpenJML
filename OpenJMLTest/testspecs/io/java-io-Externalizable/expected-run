@@ -1,0 +1,10 @@
+OUT:
+testspecs/io/java-io-Externalizable/TestExternalizable.java:43: verify: JML assertion is false
+        //@ check o == null;
+            ^
+testspecs/io/java-io-Externalizable/TestExternalizable.java:48: verify: JML assertion is false
+        //@ check i == null;
+            ^
+DONE
+
+ERR:

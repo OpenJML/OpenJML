@@ -1,0 +1,19 @@
+Proving methods in TestFileStoreAttributeView
+Proving methods in TestFileStoreAttributeView.View
+Starting proof of TestFileStoreAttributeView.View.View() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileStoreAttributeView.View.View() with prover !!!! - no warnings
+Starting proof of TestFileStoreAttributeView.View.name() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileStoreAttributeView.View.name() with prover !!!! - no warnings
+Completed proving methods in TestFileStoreAttributeView.View
+Starting proof of TestFileStoreAttributeView.name(java.nio.file.attribute.FileStoreAttributeView) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileStoreAttributeView.name(java.nio.file.attribute.FileStoreAttributeView) with prover !!!! - no warnings
+Starting proof of TestFileStoreAttributeView.wrong_name(java.nio.file.attribute.FileStoreAttributeView) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-FileStoreAttributeView/TestFileStoreAttributeView.java:24: verify: The prover cannot establish an assertion (Assert) in method wrong_name
+        //@ check !(s.length() > 0);
+            ^
+Completed proof of TestFileStoreAttributeView.wrong_name(java.nio.file.attribute.FileStoreAttributeView) with prover !!!! - with warnings
+Completed proving methods in TestFileStoreAttributeView
+1 verification failure

@@ -1,12 +1,33 @@
 OUT:
-Byte.parseByte: Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Byte.parseable
+Byte.parseByte: test/gitbug1353_rac/TestJava.java:35: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Byte.parseable (not compiled with RAC)
+        run("Byte.parseByte", () -> { Byte.parseByte("12"); });
+                                                    ^
+$SPECS/java/lang/Byte.jml:*: verify: Associated declaration: test/gitbug1353_rac/TestJava.java:35:
+      @      requires parseable(s, 10) else NumberFormatException;
+                               ^
+    (see the option --rac-missing-model-rep)
 no exception
 Byte.parseByte bad: NumberFormatException
-Byte.decode: Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Byte.decodeable
+Byte.decode: test/gitbug1353_rac/TestJava.java:37: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Byte.decodeable (not compiled with RAC)
+        run("Byte.decode", () -> { Byte.decode("0x12"); });
+                                              ^
+$SPECS/java/lang/Byte.jml:*: verify: Associated declaration: test/gitbug1353_rac/TestJava.java:37:
+      @   requires decodeable(nm) else NumberFormatException;
+                             ^
 no exception
-Short.parseShort: Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Short.parseable
+Short.parseShort: test/gitbug1353_rac/TestJava.java:38: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Short.parseable (not compiled with RAC)
+        run("Short.parseShort", () -> { Short.parseShort("12"); });
+                                                        ^
+$SPECS/java/lang/Short.jml:*: verify: Associated declaration: test/gitbug1353_rac/TestJava.java:38:
+      @      requires parseable(s,10) else NumberFormatException;
+                               ^
 no exception
-Short.decode bad: Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Short.decodeable
+Short.decode bad: test/gitbug1353_rac/TestJava.java:39: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Short.decodeable (not compiled with RAC)
+        run("Short.decode bad", () -> { Short.decode("x"); });
+                                                    ^
+$SPECS/java/lang/Short.jml:*: verify: Associated declaration: test/gitbug1353_rac/TestJava.java:39:
+      @   requires decodeable(nm) else NumberFormatException;
+                             ^
 NumberFormatException
 Integer.parseInt bad: NumberFormatException
 Long.parseLong bad: NumberFormatException
@@ -18,9 +39,20 @@ TreeSet.contains: ClassCastException
 Queue.element: NoSuchElementException
 Optional.get: NoSuchElementException
 Optional.orElseThrow: NoSuchElementException
-parse: Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Byte.parseable
+parse: test/gitbug1353_rac/TestJava.java:50: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Byte.parseable (not compiled with RAC)
+        run("parse", () -> { parse("12"); });
+                                  ^
+test/gitbug1353_rac/TestJava.java:18: verify: Associated declaration: test/gitbug1353_rac/TestJava.java:50:
+    //@ requires Byte.parseable(s);
+                               ^
 no exception
-positive: no exception
+positive: test/gitbug1353_rac/TestJava.java:51: verify: JML model field or method has no implementation; the specification case is skipped: java.lang.Byte.parseable (not compiled with RAC)
+        run("positive", () -> { positive(1, "12"); });
+                                        ^
+test/gitbug1353_rac/TestJava.java:26: verify: Associated declaration: test/gitbug1353_rac/TestJava.java:51:
+    //@ requires Byte.parseable(s);
+                               ^
+no exception
 wrong positive: test/gitbug1353_rac/TestJava.java:52: verify: JML precondition is false
         run("wrong positive", () -> { positive(-1, "12"); });
                                               ^

@@ -3,8 +3,8 @@
 export TESTNAME=$1
 export TESTLOC=../releaseTests
 export CMD="$2"
-## $3, if provided, is the expected exit code; if absent the exit code is not checked.
-EXPECTED_EXIT=${3:-}
+## $3 is the expected exit code (default 0)
+EXPECTED_EXIT=${3:-0}
 
 echo TESTING ${TESTNAME}
 
@@ -27,10 +27,10 @@ mv ${TESTLOC}/${TESTNAME}/actualx ${TESTLOC}/${TESTNAME}/actual
 fi
 
 (grep -v "Note:" ${TESTLOC}/${TESTNAME}/expected | tr '\\' '/' | diff ${TESTLOC}/${TESTNAME}/actual - ) \
-  && { [ -z "$EXPECTED_EXIT" ] || [ "${CMD_EXIT}" = "$EXPECTED_EXIT" ]; } \
+  && [ "${CMD_EXIT}" = "$EXPECTED_EXIT" ] \
   && echo ${TESTNAME} OK && LRES=0 && rm -f ${TESTLOC}/${TESTNAME}/actual
 
-[ -n "$EXPECTED_EXIT" ] && [ "${CMD_EXIT}" != "$EXPECTED_EXIT" ] && echo "${TESTNAME}: exit ${CMD_EXIT} (expected $EXPECTED_EXIT)"
+[ "${CMD_EXIT}" != "$EXPECTED_EXIT" ] && echo "${TESTNAME}: exit ${CMD_EXIT} (expected $EXPECTED_EXIT)"
 
 if [ $LRES = 0 ]; then cov_record releaseTests PASS; else cov_record releaseTests FAIL; fi
 exit $LRES

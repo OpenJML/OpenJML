@@ -1,0 +1,13 @@
+OUT:
+testspecs/io/java-io-PipedInputStream/TestPipedInputStream.java:71: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-PipedInputStream/TestPipedInputStream.java:101: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-PipedInputStream/TestPipedInputStream.java:107: verify: JML assertion is false
+        //@ check a == null;
+            ^
+DONE
+
+ERR:

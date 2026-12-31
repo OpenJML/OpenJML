@@ -1,0 +1,88 @@
+OUT:
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:187: verify: JML assertion is false
+        //@ check !(a == 'a');
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:193: verify: JML assertion is false
+        //@ check !(b == 'b');
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:199: verify: JML assertion is false
+        //@ check c != -1;
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:207: verify: JML assertion is false
+        //@ check c != data[1];
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:213: verify: JML assertion is false
+        //@ check !(a == 'b');
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:219: verify: JML assertion is false
+        //@ check !(b == 'c');
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:225: verify: JML assertion is false
+        //@ check c != -1;
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:232: verify: JML assertion is false
+        //@ check c != -1;
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:239: verify: JML assertion is false
+        //@ check n != 3;
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:246: verify: JML assertion is false
+        //@ check buf[0] != 0;
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:253: verify: JML assertion is false
+        //@ check !(buf[1] == 'a');
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:260: verify: JML assertion is false
+        //@ check !(buf[3] == 'c');
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:268: verify: JML assertion is false
+        //@ check m != -1;
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:277: verify: JML assertion is false
+        //@ check z != 0;
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:284: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:290: verify: JML assertion is false
+        //@ check !(n >= -1);
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:297: verify: JML assertion is false
+        //@ check k != n;
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:305: verify: JML assertion is false
+        //@ check !(rest == 3 - n);
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:314: verify: JML assertion is false
+        //@ check none != 0;
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:320: verify: JML assertion is false
+        //@ check !before;
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:328: verify: JML assertion is false
+        //@ check after;
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:334: verify: JML assertion is false
+        //@ check !s;
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:345: verify: JML assertion is false
+        //@ check !(c == 'b');
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:353: verify: JML assertion is false
+        //@ check !(c == 'b');
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:359: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:365: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:384: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/io/java-io-CharArrayReader/TestCharArrayReader.java:393: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

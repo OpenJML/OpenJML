@@ -1,0 +1,16 @@
+OUT:
+testspecs/other/java-nio-file-attribute-PosixFileAttributes/TestPosixFileAttributes.java:28: verify: JML assertion is false
+        //@ check o != f.owner();
+            ^
+testspecs/other/java-nio-file-attribute-PosixFileAttributes/TestPosixFileAttributes.java:34: verify: JML assertion is false
+        //@ check g != f.group();
+            ^
+testspecs/other/java-nio-file-attribute-PosixFileAttributes/TestPosixFileAttributes.java:41: verify: JML assertion is false
+        //@ check p == null;
+            ^
+testspecs/other/java-nio-file-attribute-PosixFileAttributes/TestPosixFileAttributes.java:48: verify: JML assertion is false
+        //@ check !(f.size() >= 0);
+            ^
+DONE
+
+ERR:

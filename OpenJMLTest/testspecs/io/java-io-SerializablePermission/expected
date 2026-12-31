@@ -1,0 +1,11 @@
+Proving methods in TestSerializablePermission
+Starting proof of TestSerializablePermission.construct() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestSerializablePermission.construct() with prover !!!! - no warnings
+Starting proof of TestSerializablePermission.wrong_construct() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-SerializablePermission/TestSerializablePermission.java:19: verify: The prover cannot establish an assertion (Assert) in method wrong_construct
+        //@ check p == q;
+            ^
+Completed proof of TestSerializablePermission.wrong_construct() with prover !!!! - with warnings
+Completed proving methods in TestSerializablePermission
+1 verification failure

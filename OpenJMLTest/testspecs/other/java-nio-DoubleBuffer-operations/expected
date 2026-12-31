@@ -1,0 +1,128 @@
+Proving methods in TestDoubleBufferOperations
+Starting proof of TestDoubleBufferOperations.markReset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBufferOperations.markReset() with prover !!!! - no warnings
+Starting proof of TestDoubleBufferOperations.limitClear() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBufferOperations.limitClear() with prover !!!! - no warnings
+Starting proof of TestDoubleBufferOperations.limitAny(java.nio.DoubleBuffer,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBufferOperations.limitAny(java.nio.DoubleBuffer,int) with prover !!!! - no warnings
+Starting proof of TestDoubleBufferOperations.wholeArrays() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBufferOperations.wholeArrays() with prover !!!! - no warnings
+Starting proof of TestDoubleBufferOperations.putGetAny(java.nio.DoubleBuffer,double,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBufferOperations.putGetAny(java.nio.DoubleBuffer,double,int) with prover !!!! - no warnings
+Starting proof of TestDoubleBufferOperations.arrayOffset() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBufferOperations.arrayOffset() with prover !!!! - no warnings
+Starting proof of TestDoubleBufferOperations.badPut() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBufferOperations.badPut() with prover !!!! - no warnings
+Starting proof of TestDoubleBufferOperations.badPutAt() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBufferOperations.badPutAt() with prover !!!! - no warnings
+Starting proof of TestDoubleBufferOperations.badGetAt() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBufferOperations.badGetAt() with prover !!!! - no warnings
+Starting proof of TestDoubleBufferOperations.noAccessibleArray() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBufferOperations.noAccessibleArray() with prover !!!! - no warnings
+Starting proof of TestDoubleBufferOperations.resetUnmarked() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDoubleBufferOperations.resetUnmarked() with prover !!!! - no warnings
+Starting proof of TestDoubleBufferOperations.wrong_markReset_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:140: verify: The prover cannot establish an assertion (Assert) in method wrong_markReset_1
+        //@ check r != b;
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_markReset_1() with prover !!!! - with warnings
+Starting proof of TestDoubleBufferOperations.wrong_markReset_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_markReset_2
+        //@ check !(r == b & b.position() == 2 & b.limit() == 6);
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_markReset_2() with prover !!!! - with warnings
+Starting proof of TestDoubleBufferOperations.wrong_limitClear_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:156: verify: The prover cannot establish an assertion (Assert) in method wrong_limitClear_1
+        //@ check !(r == b & b.position() == 2 & b.limit() == 2);
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_limitClear_1() with prover !!!! - with warnings
+Starting proof of TestDoubleBufferOperations.wrong_limitClear_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:164: verify: The prover cannot establish an assertion (Assert) in method wrong_limitClear_2
+        //@ check !(r == b & b.position() == 0 & b.limit() == 2);
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_limitClear_2() with prover !!!! - with warnings
+Starting proof of TestDoubleBufferOperations.wrong_limitClear_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:174: verify: The prover cannot establish an assertion (Assert) in method wrong_limitClear_3
+        //@ check !(r == b & b.position() == 0 & b.limit() == 6);
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_limitClear_3() with prover !!!! - with warnings
+Starting proof of TestDoubleBufferOperations.wrong_limitAny_1(java.nio.DoubleBuffer,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:181: verify: The prover cannot establish an assertion (Assert) in method wrong_limitAny_1
+        //@ check b.limit() != n;
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_limitAny_1(java.nio.DoubleBuffer,int) with prover !!!! - with warnings
+Starting proof of TestDoubleBufferOperations.wrong_limitAny_2(java.nio.DoubleBuffer,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:188: verify: The prover cannot establish an assertion (Assert) in method wrong_limitAny_2
+        //@ check !(b.position() == (p > n ? n : p));
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_limitAny_2(java.nio.DoubleBuffer,int) with prover !!!! - with warnings
+Starting proof of TestDoubleBufferOperations.wrong_wholeArrays_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:196: verify: The prover cannot establish an assertion (Assert) in method wrong_wholeArrays_1
+        //@ check !(r == b & a[0] == 1 & a[1] == 8 & a[2] == 9 & a[3] == 4 & b.position() == 3);
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_wholeArrays_1() with prover !!!! - with warnings
+Starting proof of TestDoubleBufferOperations.wrong_wholeArrays_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:205: verify: The prover cannot establish an assertion (Assert) in method wrong_wholeArrays_2
+        //@ check !(r == b & b.position() == 3 & a[2] == 9 & a[3] == 6 & a[4] == 5);
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_wholeArrays_2() with prover !!!! - with warnings
+Starting proof of TestDoubleBufferOperations.wrong_wholeArrays_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:216: verify: The prover cannot establish an assertion (Assert) in method wrong_wholeArrays_3
+        //@ check !(r == b & b.position() == 3 & d[0] == 9 & d[1] == 6);
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_wholeArrays_3() with prover !!!! - with warnings
+Starting proof of TestDoubleBufferOperations.wrong_putGetAny(java.nio.DoubleBuffer,double,int) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:225: verify: The prover cannot establish an assertion (Assert) in method wrong_putGetAny
+        //@ check d[0] != x;
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_putGetAny(java.nio.DoubleBuffer,double,int) with prover !!!! - with warnings
+Starting proof of TestDoubleBufferOperations.wrong_arrayOffset_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:233: verify: The prover cannot establish an assertion (Assert) in method wrong_arrayOffset_1
+        //@ check n != 0;
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_arrayOffset_1() with prover !!!! - with warnings
+Starting proof of TestDoubleBufferOperations.wrong_arrayOffset_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:241: verify: The prover cannot establish an assertion (Assert) in method wrong_arrayOffset_2
+        //@ check k != 2;
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_arrayOffset_2() with prover !!!! - with warnings
+Starting proof of TestDoubleBufferOperations.wrong_badPut() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:248: verify: The prover cannot establish an assertion (Assert) in method wrong_badPut
+        //@ check !thrown;
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_badPut() with prover !!!! - with warnings
+Starting proof of TestDoubleBufferOperations.wrong_badPutAt() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:255: verify: The prover cannot establish an assertion (Assert) in method wrong_badPutAt
+        //@ check !thrown;
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_badPutAt() with prover !!!! - with warnings
+Starting proof of TestDoubleBufferOperations.wrong_badGetAt() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:262: verify: The prover cannot establish an assertion (Assert) in method wrong_badGetAt
+        //@ check !thrown;
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_badGetAt() with prover !!!! - with warnings
+Starting proof of TestDoubleBufferOperations.wrong_noAccessibleArray() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:269: verify: The prover cannot establish an assertion (Assert) in method wrong_noAccessibleArray
+        //@ check !thrown;
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_noAccessibleArray() with prover !!!! - with warnings
+Starting proof of TestDoubleBufferOperations.wrong_resetUnmarked() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-DoubleBuffer-operations/TestDoubleBufferOperations.java:276: verify: The prover cannot establish an assertion (Assert) in method wrong_resetUnmarked
+        //@ check !thrown;
+            ^
+Completed proof of TestDoubleBufferOperations.wrong_resetUnmarked() with prover !!!! - with warnings
+Completed proving methods in TestDoubleBufferOperations
+18 verification failures

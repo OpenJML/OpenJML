@@ -1,0 +1,104 @@
+Proving methods in TestDataOutputStream
+Starting proof of TestDataOutputStream.start() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataOutputStream.start() with prover !!!! - no warnings
+Starting proof of TestDataOutputStream.sizes(int,long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataOutputStream.sizes(int,long) with prover !!!! - no warnings
+Starting proof of TestDataOutputStream.floats(float,double) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataOutputStream.floats(float,double) with prover !!!! - no warnings
+Starting proof of TestDataOutputStream.arrays() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataOutputStream.arrays() with prover !!!! - no warnings
+Starting proof of TestDataOutputStream.strings() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataOutputStream.strings() with prover !!!! - no warnings
+Starting proof of TestDataOutputStream.symbolicString(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataOutputStream.symbolicString(String) with prover !!!! - no warnings
+Starting proof of TestDataOutputStream.close() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDataOutputStream.close() with prover !!!! - no warnings
+Starting proof of TestDataOutputStream.wrong_start_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:98: verify: The prover cannot establish an assertion (Assert) in method wrong_start_1
+        //-RAC@ check !d.isOpen;
+                ^
+Completed proof of TestDataOutputStream.wrong_start_1() with prover !!!! - with warnings
+Starting proof of TestDataOutputStream.wrong_start_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:103: verify: The prover cannot establish an assertion (Assert) in method wrong_start_2
+        //@ check d.size() != 0;
+            ^
+Completed proof of TestDataOutputStream.wrong_start_2() with prover !!!! - with warnings
+Starting proof of TestDataOutputStream.wrong_sizes_1(int,long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:109: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes_1
+        //@ check d.size() != 1;
+            ^
+Completed proof of TestDataOutputStream.wrong_sizes_1(int,long) with prover !!!! - with warnings
+Starting proof of TestDataOutputStream.wrong_sizes_2(int,long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes_2
+        //@ check d.size() != 3;
+            ^
+Completed proof of TestDataOutputStream.wrong_sizes_2(int,long) with prover !!!! - with warnings
+Starting proof of TestDataOutputStream.wrong_sizes_3(int,long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:127: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes_3
+        //@ check d.size() != 7;
+            ^
+Completed proof of TestDataOutputStream.wrong_sizes_3(int,long) with prover !!!! - with warnings
+Starting proof of TestDataOutputStream.wrong_sizes_4(int,long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:138: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes_4
+        //@ check d.size() != 11;
+            ^
+Completed proof of TestDataOutputStream.wrong_sizes_4(int,long) with prover !!!! - with warnings
+Starting proof of TestDataOutputStream.wrong_sizes_5(int,long) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:150: verify: The prover cannot establish an assertion (Assert) in method wrong_sizes_5
+        //@ check d.size() != 19;
+            ^
+Completed proof of TestDataOutputStream.wrong_sizes_5(int,long) with prover !!!! - with warnings
+Starting proof of TestDataOutputStream.wrong_floats_1(float,double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:156: verify: The prover cannot establish an assertion (Assert) in method wrong_floats_1
+        //@ check d.size() != 4;
+            ^
+Completed proof of TestDataOutputStream.wrong_floats_1(float,double) with prover !!!! - with warnings
+Starting proof of TestDataOutputStream.wrong_floats_2(float,double) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:163: verify: The prover cannot establish an assertion (Assert) in method wrong_floats_2
+        //@ check d.size() != 12;
+            ^
+Completed proof of TestDataOutputStream.wrong_floats_2(float,double) with prover !!!! - with warnings
+Starting proof of TestDataOutputStream.wrong_arrays_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:169: verify: The prover cannot establish an assertion (Assert) in method wrong_arrays_1
+        //@ check d.size() != 2;
+            ^
+Completed proof of TestDataOutputStream.wrong_arrays_1() with prover !!!! - with warnings
+Starting proof of TestDataOutputStream.wrong_arrays_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:176: verify: The prover cannot establish an assertion (Assert) in method wrong_arrays_2
+        //@ check d.size() != 2;
+            ^
+Completed proof of TestDataOutputStream.wrong_arrays_2() with prover !!!! - with warnings
+Starting proof of TestDataOutputStream.wrong_strings_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:182: verify: The prover cannot establish an assertion (Assert) in method wrong_strings_1
+        //@ check d.size() != 3;
+            ^
+Completed proof of TestDataOutputStream.wrong_strings_1() with prover !!!! - with warnings
+Starting proof of TestDataOutputStream.wrong_strings_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:189: verify: The prover cannot establish an assertion (Assert) in method wrong_strings_2
+        //@ check d.size() != 9;
+            ^
+Completed proof of TestDataOutputStream.wrong_strings_2() with prover !!!! - with warnings
+Starting proof of TestDataOutputStream.wrong_strings_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:198: verify: The prover cannot establish an assertion (Assert) in method wrong_strings_3
+        //@ check !(14 <= n <= 20);
+            ^
+Completed proof of TestDataOutputStream.wrong_strings_3() with prover !!!! - with warnings
+Starting proof of TestDataOutputStream.wrong_symbolicString(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:205: verify: The prover cannot establish an assertion (Assert) in method wrong_symbolicString
+        //@ check !(d.size() == 2 * s.length());
+            ^
+Completed proof of TestDataOutputStream.wrong_symbolicString(String) with prover !!!! - with warnings
+Starting proof of TestDataOutputStream.wrong_close() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-DataOutputStream/TestDataOutputStream.java:212: verify: The prover cannot establish an assertion (Assert) in method wrong_close
+        //-RAC@ check d.isOpen;
+                ^
+Completed proof of TestDataOutputStream.wrong_close() with prover !!!! - with warnings
+Completed proving methods in TestDataOutputStream
+16 verification failures

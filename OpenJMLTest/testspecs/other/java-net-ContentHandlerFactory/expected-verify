@@ -1,0 +1,4 @@
+Proving methods in java.net.ContentHandlerFactory
+Starting proof of java.net.ContentHandlerFactory.createContentHandler(String) with prover !!!!
+Completed proof of java.net.ContentHandlerFactory.createContentHandler(String) with prover !!!! - no warnings
+Completed proving methods in java.net.ContentHandlerFactory

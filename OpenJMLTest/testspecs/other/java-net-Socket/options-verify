@@ -1,0 +1,3 @@
+# Selected: the methods that are proved. The others use unspecified library or JDK-internal code, or are not yet proved.
+--method=.*java\.net\.Socket\.(getChannel|impl|setImpl|setPerformancePreferences|socketImplFactory)\(.*
+--exclude=readObject;writeObject;readObjectNoData;readResolve;writeReplace;java\.net\.Socket\.SocketInputStream\.available\(.*;java\.net\.Socket\.SocketInputStream\.close\(.*;java\.net\.Socket\.SocketInputStream\.read\(.*;java\.net\.Socket\.SocketOutputStream\.close\(.*;java\.net\.Socket\.SocketOutputStream\.write\(.*

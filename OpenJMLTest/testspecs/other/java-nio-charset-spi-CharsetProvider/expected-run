@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-charset-spi-CharsetProvider/TestCharsetProvider.java:27: verify: JML assertion is false
+        //@ check i == null;
+            ^
+DONE
+
+ERR:

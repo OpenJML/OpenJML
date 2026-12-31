@@ -1,0 +1,70 @@
+OUT:
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:114: verify: JML assertion is false
+        //@ check d.getPositivePrefix() != s;
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:120: verify: JML assertion is false
+        //@ check d.getNegativePrefix() != s;
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:127: verify: JML assertion is false
+        //@ check d.getPositiveSuffix() != s;
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:135: verify: JML assertion is false
+        //@ check d.getNegativeSuffix() != s;
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:140: verify: JML assertion is false
+        //@ check d.getMultiplier() != 100;
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:146: verify: JML assertion is false
+        //@ check d.getGroupingSize() != 4;
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:153: verify: JML assertion is false
+        //@ check !d.isParseBigDecimal();
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:161: verify: JML assertion is false
+        //@ check !d.isDecimalSeparatorAlwaysShown();
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:170: verify: JML assertion is false
+        //@ check d.getMaximumFractionDigits() != 5;
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:180: verify: JML assertion is false
+        //@ check d.getRoundingMode() != RoundingMode.FLOOR;
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:186: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:191: verify: JML assertion is false
+        //@ check c != b;
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:197: verify: JML assertion is false
+        //@ check n == null;
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:205: verify: JML assertion is false
+        //@ check !(p != null & q != null);
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:215: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:220: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:226: verify: JML assertion is false
+        //@ check c;
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:259: verify: JML assertion is false
+        //@ check n != 3;
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:270: verify: JML assertion is false
+        //@ check !(n >= 3);
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:283: verify: JML assertion is false
+        //@ check n != 2;
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:291: verify: JML assertion is false
+        //@ check k != 0;
+            ^
+testspecs/other/java-text-DecimalFormat/TestDecimalFormat.java:310: verify: JML assertion is false
+        //@ check c == 'b';
+            ^
+DONE
+
+ERR:

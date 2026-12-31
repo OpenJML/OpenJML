@@ -1,0 +1,37 @@
+Proving methods in java.io.FileDescriptor
+Proving methods in java.io.FileDescriptor.1
+Skipping proof of java.io.FileDescriptor.1.set(java.io.FileDescriptor,int) (Skipping java.io.FileDescriptor.1.set because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Skipping proof of java.io.FileDescriptor.1.get(java.io.FileDescriptor) (Skipping java.io.FileDescriptor.1.get because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Skipping proof of java.io.FileDescriptor.1.setAppend(java.io.FileDescriptor,boolean) (Skipping java.io.FileDescriptor.1.setAppend because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Skipping proof of java.io.FileDescriptor.1.getAppend(java.io.FileDescriptor) (Skipping java.io.FileDescriptor.1.getAppend because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Skipping proof of java.io.FileDescriptor.1.close(java.io.FileDescriptor) (Skipping java.io.FileDescriptor.1.close because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Skipping proof of java.io.FileDescriptor.1.registerCleanup(java.io.FileDescriptor) (Skipping java.io.FileDescriptor.1.registerCleanup because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Skipping proof of java.io.FileDescriptor.1.registerCleanup(java.io.FileDescriptor,jdk.internal.ref.PhantomCleanable<java.io.FileDescriptor>) (Skipping java.io.FileDescriptor.1.registerCleanup because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Skipping proof of java.io.FileDescriptor.1.unregisterCleanup(java.io.FileDescriptor) (Skipping java.io.FileDescriptor.1.unregisterCleanup because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Skipping proof of java.io.FileDescriptor.1.setHandle(java.io.FileDescriptor,long) (Skipping java.io.FileDescriptor.1.setHandle because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Skipping proof of java.io.FileDescriptor.1.getHandle(java.io.FileDescriptor) (Skipping java.io.FileDescriptor.1.getHandle because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Completed proving methods in java.io.FileDescriptor.1
+Skipping proof of java.io.FileDescriptor.FileDescriptor() (Skipping java.io.FileDescriptor.FileDescriptor because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Skipping proof of java.io.FileDescriptor.FileDescriptor(int) (Skipping java.io.FileDescriptor.FileDescriptor because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Starting proof of java.io.FileDescriptor.valid() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.FileDescriptor.valid() with prover !!!! - no warnings
+Starting proof of java.io.FileDescriptor.sync() with prover !!!!
+Completed proof of java.io.FileDescriptor.sync() with prover !!!! - no warnings
+Starting proof of java.io.FileDescriptor.initIDs() with prover !!!!
+Completed proof of java.io.FileDescriptor.initIDs() with prover !!!! - no warnings
+Starting proof of java.io.FileDescriptor.getHandle(int) with prover !!!!
+Completed proof of java.io.FileDescriptor.getHandle(int) with prover !!!! - no warnings
+Starting proof of java.io.FileDescriptor.getAppend(int) with prover !!!!
+Completed proof of java.io.FileDescriptor.getAppend(int) with prover !!!! - no warnings
+Skipping proof of java.io.FileDescriptor.set(int) (Skipping java.io.FileDescriptor.set because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Skipping proof of java.io.FileDescriptor.setHandle(long) (Skipping java.io.FileDescriptor.setHandle because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Skipping proof of java.io.FileDescriptor.registerCleanup(jdk.internal.ref.PhantomCleanable<java.io.FileDescriptor>) (Skipping java.io.FileDescriptor.registerCleanup because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Skipping proof of java.io.FileDescriptor.unregisterCleanup() (Skipping java.io.FileDescriptor.unregisterCleanup because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Skipping proof of java.io.FileDescriptor.close() (Skipping java.io.FileDescriptor.close because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Starting proof of java.io.FileDescriptor.close0() with prover !!!!
+Completed proof of java.io.FileDescriptor.close0() with prover !!!! - no warnings
+Skipping proof of java.io.FileDescriptor.attach(java.io.Closeable) (Skipping java.io.FileDescriptor.attach because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Skipping proof of java.io.FileDescriptor.closeAll(java.io.Closeable) (Skipping java.io.FileDescriptor.closeAll because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Skipping proof of java.io.FileDescriptor.<clinit>() (Skipping java.io.FileDescriptor.<clinit> because it does not match .*FileDescriptor\.(close0|getAppend|getHandle|initIDs|sync|valid)\(.*)
+Completed proving methods in java.io.FileDescriptor

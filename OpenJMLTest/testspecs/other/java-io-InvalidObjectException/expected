@@ -1,0 +1,69 @@
+Proving methods in TestInvalidObjectException
+Starting proof of TestInvalidObjectException.construct_String() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidObjectException.construct_String() with prover !!!! - no warnings
+Starting proof of TestInvalidObjectException.construct_String_Throwable() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInvalidObjectException.construct_String_Throwable() with prover !!!! - no warnings
+Starting proof of TestInvalidObjectException.wrong_construct_String_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-InvalidObjectException/TestInvalidObjectException.java:63: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_1
+        //@ check !(msg0.equals("m"));
+            ^
+Completed proof of TestInvalidObjectException.wrong_construct_String_1() with prover !!!! - with warnings
+Starting proof of TestInvalidObjectException.wrong_construct_String_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-InvalidObjectException/TestInvalidObjectException.java:68: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_2
+        //@ check e0.getCause() != null;
+            ^
+Completed proof of TestInvalidObjectException.wrong_construct_String_2() with prover !!!! - with warnings
+Starting proof of TestInvalidObjectException.wrong_construct_String_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-InvalidObjectException/TestInvalidObjectException.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_3
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestInvalidObjectException.wrong_construct_String_3() with prover !!!! - with warnings
+Starting proof of TestInvalidObjectException.wrong_construct_String_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-InvalidObjectException/TestInvalidObjectException.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_4
+        //@ check msg1 != null;
+            ^
+Completed proof of TestInvalidObjectException.wrong_construct_String_4() with prover !!!! - with warnings
+Starting proof of TestInvalidObjectException.wrong_construct_String_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-InvalidObjectException/TestInvalidObjectException.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_5
+        //@ check e1.getCause() != null;
+            ^
+Completed proof of TestInvalidObjectException.wrong_construct_String_5() with prover !!!! - with warnings
+Starting proof of TestInvalidObjectException.wrong_construct_String_Throwable_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-InvalidObjectException/TestInvalidObjectException.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_1
+        //@ check !(msg0.equals("m"));
+            ^
+Completed proof of TestInvalidObjectException.wrong_construct_String_Throwable_1() with prover !!!! - with warnings
+Starting proof of TestInvalidObjectException.wrong_construct_String_Throwable_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-InvalidObjectException/TestInvalidObjectException.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_2
+        //@ check e0.getCause() != c;
+            ^
+Completed proof of TestInvalidObjectException.wrong_construct_String_Throwable_2() with prover !!!! - with warnings
+Starting proof of TestInvalidObjectException.wrong_construct_String_Throwable_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-InvalidObjectException/TestInvalidObjectException.java:117: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_3
+        //@ check !(thrown & e0.getCause() == c);
+            ^
+Completed proof of TestInvalidObjectException.wrong_construct_String_Throwable_3() with prover !!!! - with warnings
+Starting proof of TestInvalidObjectException.wrong_construct_String_Throwable_4() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-InvalidObjectException/TestInvalidObjectException.java:128: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_4
+        //@ check msg1 != null;
+            ^
+Completed proof of TestInvalidObjectException.wrong_construct_String_Throwable_4() with prover !!!! - with warnings
+Starting proof of TestInvalidObjectException.wrong_construct_String_Throwable_5() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-InvalidObjectException/TestInvalidObjectException.java:138: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_5
+        //@ check e1.getCause() != c;
+            ^
+Completed proof of TestInvalidObjectException.wrong_construct_String_Throwable_5() with prover !!!! - with warnings
+Starting proof of TestInvalidObjectException.wrong_construct_String_Throwable_6() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-InvalidObjectException/TestInvalidObjectException.java:149: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_6
+        //@ check !(msg2.equals("m"));
+            ^
+Completed proof of TestInvalidObjectException.wrong_construct_String_Throwable_6() with prover !!!! - with warnings
+Starting proof of TestInvalidObjectException.wrong_construct_String_Throwable_7() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-io-InvalidObjectException/TestInvalidObjectException.java:159: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_String_Throwable_7
+        //@ check e2.getCause() != null;
+            ^
+Completed proof of TestInvalidObjectException.wrong_construct_String_Throwable_7() with prover !!!! - with warnings
+Completed proving methods in TestInvalidObjectException
+12 verification failures

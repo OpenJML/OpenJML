@@ -1,0 +1,29 @@
+Proving methods in java.io.DataOutputStream
+Starting proof of java.io.DataOutputStream.DataOutputStream(java.io.OutputStream) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.DataOutputStream.DataOutputStream(java.io.OutputStream) with prover !!!! - no warnings
+Skipping proof of java.io.DataOutputStream.incCount(int) (Skipping java.io.DataOutputStream.incCount because it does not match .*DataOutputStream\.(DataOutputStream|added|flush|size)\(.*)
+Skipping proof of java.io.DataOutputStream.write(int) (Skipping java.io.DataOutputStream.write because it does not match .*DataOutputStream\.(DataOutputStream|added|flush|size)\(.*)
+Skipping proof of java.io.DataOutputStream.write(byte[],int,int) (Skipping java.io.DataOutputStream.write because it does not match .*DataOutputStream\.(DataOutputStream|added|flush|size)\(.*)
+Starting proof of java.io.DataOutputStream.flush() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.DataOutputStream.flush() with prover !!!! - no warnings
+Skipping proof of java.io.DataOutputStream.writeBoolean(boolean) (Skipping java.io.DataOutputStream.writeBoolean because it does not match .*DataOutputStream\.(DataOutputStream|added|flush|size)\(.*)
+Skipping proof of java.io.DataOutputStream.writeByte(int) (Skipping java.io.DataOutputStream.writeByte because it does not match .*DataOutputStream\.(DataOutputStream|added|flush|size)\(.*)
+Skipping proof of java.io.DataOutputStream.writeShort(int) (Skipping java.io.DataOutputStream.writeShort because it does not match .*DataOutputStream\.(DataOutputStream|added|flush|size)\(.*)
+Skipping proof of java.io.DataOutputStream.writeChar(int) (Skipping java.io.DataOutputStream.writeChar because it does not match .*DataOutputStream\.(DataOutputStream|added|flush|size)\(.*)
+Skipping proof of java.io.DataOutputStream.writeInt(int) (Skipping java.io.DataOutputStream.writeInt because it does not match .*DataOutputStream\.(DataOutputStream|added|flush|size)\(.*)
+Skipping proof of java.io.DataOutputStream.writeLong(long) (Skipping java.io.DataOutputStream.writeLong because it does not match .*DataOutputStream\.(DataOutputStream|added|flush|size)\(.*)
+Skipping proof of java.io.DataOutputStream.writeFloat(float) (Skipping java.io.DataOutputStream.writeFloat because it does not match .*DataOutputStream\.(DataOutputStream|added|flush|size)\(.*)
+Skipping proof of java.io.DataOutputStream.writeDouble(double) (Skipping java.io.DataOutputStream.writeDouble because it does not match .*DataOutputStream\.(DataOutputStream|added|flush|size)\(.*)
+Skipping proof of java.io.DataOutputStream.writeBytes(String) (Skipping java.io.DataOutputStream.writeBytes because it does not match .*DataOutputStream\.(DataOutputStream|added|flush|size)\(.*)
+Skipping proof of java.io.DataOutputStream.writeChars(String) (Skipping java.io.DataOutputStream.writeChars because it does not match .*DataOutputStream\.(DataOutputStream|added|flush|size)\(.*)
+Skipping proof of java.io.DataOutputStream.writeUTF(String) (Skipping java.io.DataOutputStream.writeUTF because it does not match .*DataOutputStream\.(DataOutputStream|added|flush|size)\(.*)
+Skipping proof of java.io.DataOutputStream.writeUTF(String,java.io.DataOutput) (Skipping java.io.DataOutputStream.writeUTF because it does not match .*DataOutputStream\.(DataOutputStream|added|flush|size)\(.*)
+Skipping proof of java.io.DataOutputStream.tooLongMsg(String,int) (Skipping java.io.DataOutputStream.tooLongMsg because it does not match .*DataOutputStream\.(DataOutputStream|added|flush|size)\(.*)
+Starting proof of java.io.DataOutputStream.size() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.DataOutputStream.size() with prover !!!! - no warnings
+Starting proof of java.io.DataOutputStream.added(int,\bigint) with prover !!!!
+Completed proof of java.io.DataOutputStream.added(int,\bigint) with prover !!!! - no warnings
+Completed proving methods in java.io.DataOutputStream

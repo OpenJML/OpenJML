@@ -1,0 +1,40 @@
+OUT:
+testspecs/other/java-nio-file-AtomicMoveNotSupportedException/TestAtomicMoveNotSupportedException.java:61: verify: JML assertion is false
+        //@ check e.getFile() != "f";
+            ^
+testspecs/other/java-nio-file-AtomicMoveNotSupportedException/TestAtomicMoveNotSupportedException.java:66: verify: JML assertion is false
+        //@ check e.getOtherFile() != "g";
+            ^
+testspecs/other/java-nio-file-AtomicMoveNotSupportedException/TestAtomicMoveNotSupportedException.java:71: verify: JML assertion is false
+        //@ check e.getReason() != "r";
+            ^
+testspecs/other/java-nio-file-AtomicMoveNotSupportedException/TestAtomicMoveNotSupportedException.java:76: verify: JML assertion is false
+        //@ check e.getCause() != null;
+            ^
+testspecs/other/java-nio-file-AtomicMoveNotSupportedException/TestAtomicMoveNotSupportedException.java:82: verify: JML assertion is false
+        //@ check msg == null;
+            ^
+testspecs/other/java-nio-file-AtomicMoveNotSupportedException/TestAtomicMoveNotSupportedException.java:89: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/other/java-nio-file-AtomicMoveNotSupportedException/TestAtomicMoveNotSupportedException.java:94: verify: JML assertion is false
+        //@ check e.getFile() != null;
+            ^
+testspecs/other/java-nio-file-AtomicMoveNotSupportedException/TestAtomicMoveNotSupportedException.java:99: verify: JML assertion is false
+        //@ check e.getOtherFile() != null;
+            ^
+testspecs/other/java-nio-file-AtomicMoveNotSupportedException/TestAtomicMoveNotSupportedException.java:104: verify: JML assertion is false
+        //@ check e.getReason() != null;
+            ^
+testspecs/other/java-nio-file-AtomicMoveNotSupportedException/TestAtomicMoveNotSupportedException.java:110: verify: JML assertion is false
+        //@ check msg != null;
+            ^
+testspecs/other/java-nio-file-AtomicMoveNotSupportedException/TestAtomicMoveNotSupportedException.java:116: verify: JML assertion is false
+        //@ check !(msg.equals("r"));
+            ^
+testspecs/other/java-nio-file-AtomicMoveNotSupportedException/TestAtomicMoveNotSupportedException.java:121: verify: JML assertion is false
+        //@ check e.getFile() != "f";
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,149 @@
+Proving methods in java.net.HttpCookie
+Skipping proof of java.net.HttpCookie.HttpCookie(String,@Nullable String) (Skipping java.net.HttpCookie.HttpCookie because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Skipping proof of java.net.HttpCookie.HttpCookie(String,String,String) (Skipping java.net.HttpCookie.HttpCookie because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Skipping proof of java.net.HttpCookie.HttpCookie(String,String,String,long) (Skipping java.net.HttpCookie.HttpCookie because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Skipping proof of java.net.HttpCookie.parse(String) (Skipping java.net.HttpCookie.parse because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Skipping proof of java.net.HttpCookie.parse(String,boolean) (Skipping java.net.HttpCookie.parse because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Skipping proof of java.net.HttpCookie.hasExpired() (Skipping java.net.HttpCookie.hasExpired because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Starting proof of java.net.HttpCookie.setComment(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpCookie.setComment(@Nullable String) with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.getComment() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpCookie.getComment() with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.setCommentURL(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpCookie.setCommentURL(@Nullable String) with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.getCommentURL() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpCookie.getCommentURL() with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.setDiscard(boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpCookie.setDiscard(boolean) with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.getDiscard() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpCookie.getDiscard() with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.setPortlist(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpCookie.setPortlist(@Nullable String) with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.getPortlist() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpCookie.getPortlist() with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.setDomain(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpCookie.setDomain(@Nullable String) with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.getDomain() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpCookie.getDomain() with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.setMaxAge(long) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpCookie.setMaxAge(long) with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.getMaxAge() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpCookie.getMaxAge() with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.setPath(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpCookie.setPath(@Nullable String) with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.getPath() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpCookie.getPath() with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.setSecure(boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpCookie.setSecure(boolean) with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.getSecure() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpCookie.getSecure() with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.getName() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpCookie.getName() with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.setValue(@Nullable String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpCookie.setValue(@Nullable String) with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.getValue() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpCookie.getValue() with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.getVersion() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpCookie.getVersion() with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.setVersion(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpCookie.setVersion(int) with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.isHttpOnly() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpCookie.isHttpOnly() with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.setHttpOnly(boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.HttpCookie.setHttpOnly(boolean) with prover !!!! - no warnings
+Skipping proof of java.net.HttpCookie.domainMatches(@Nullable String,@Nullable String) (Skipping java.net.HttpCookie.domainMatches because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Skipping proof of java.net.HttpCookie.toString() (Skipping java.net.HttpCookie.toString because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Skipping proof of java.net.HttpCookie.equals(@Nullable Object) (Skipping java.net.HttpCookie.equals because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Skipping proof of java.net.HttpCookie.hashCode() (Skipping java.net.HttpCookie.hashCode because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Skipping proof of java.net.HttpCookie.clone() (Skipping java.net.HttpCookie.clone because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Starting proof of java.net.HttpCookie.getCreationTime() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpCookie.getCreationTime() with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.isToken(String) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpCookie.isToken(String) with prover !!!! - no warnings
+Skipping proof of java.net.HttpCookie.parseInternal(String,boolean) (Skipping java.net.HttpCookie.parseInternal because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Proving methods in java.net.HttpCookie.CookieAttributeAssignor
+Skipping proof of java.net.HttpCookie.CookieAttributeAssignor.assign(java.net.HttpCookie,String,String) (Skipping java.net.HttpCookie.CookieAttributeAssignor.assign because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Completed proving methods in java.net.HttpCookie.CookieAttributeAssignor
+Proving methods in java.net.HttpCookie.1
+Skipping proof of java.net.HttpCookie.1.assign(java.net.HttpCookie,String,String) (Skipping java.net.HttpCookie.1.assign because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Completed proving methods in java.net.HttpCookie.1
+Proving methods in java.net.HttpCookie.2
+Skipping proof of java.net.HttpCookie.2.assign(java.net.HttpCookie,String,String) (Skipping java.net.HttpCookie.2.assign because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Completed proving methods in java.net.HttpCookie.2
+Proving methods in java.net.HttpCookie.3
+Skipping proof of java.net.HttpCookie.3.assign(java.net.HttpCookie,String,String) (Skipping java.net.HttpCookie.3.assign because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Completed proving methods in java.net.HttpCookie.3
+Proving methods in java.net.HttpCookie.4
+Skipping proof of java.net.HttpCookie.4.assign(java.net.HttpCookie,String,String) (Skipping java.net.HttpCookie.4.assign because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Completed proving methods in java.net.HttpCookie.4
+Proving methods in java.net.HttpCookie.5
+Skipping proof of java.net.HttpCookie.5.assign(java.net.HttpCookie,String,String) (Skipping java.net.HttpCookie.5.assign because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Completed proving methods in java.net.HttpCookie.5
+Proving methods in java.net.HttpCookie.6
+Skipping proof of java.net.HttpCookie.6.assign(java.net.HttpCookie,String,String) (Skipping java.net.HttpCookie.6.assign because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Completed proving methods in java.net.HttpCookie.6
+Proving methods in java.net.HttpCookie.7
+Skipping proof of java.net.HttpCookie.7.assign(java.net.HttpCookie,String,String) (Skipping java.net.HttpCookie.7.assign because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Completed proving methods in java.net.HttpCookie.7
+Proving methods in java.net.HttpCookie.8
+Skipping proof of java.net.HttpCookie.8.assign(java.net.HttpCookie,String,String) (Skipping java.net.HttpCookie.8.assign because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Completed proving methods in java.net.HttpCookie.8
+Proving methods in java.net.HttpCookie.9
+Skipping proof of java.net.HttpCookie.9.assign(java.net.HttpCookie,String,String) (Skipping java.net.HttpCookie.9.assign because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Completed proving methods in java.net.HttpCookie.9
+Proving methods in java.net.HttpCookie.10
+Skipping proof of java.net.HttpCookie.10.assign(java.net.HttpCookie,String,String) (Skipping java.net.HttpCookie.10.assign because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Completed proving methods in java.net.HttpCookie.10
+Proving methods in java.net.HttpCookie.11
+Skipping proof of java.net.HttpCookie.11.assign(java.net.HttpCookie,String,String) (Skipping java.net.HttpCookie.11.assign because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Completed proving methods in java.net.HttpCookie.11
+Skipping proof of java.net.HttpCookie.assignAttribute(java.net.HttpCookie,String,String) (Skipping java.net.HttpCookie.assignAttribute because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Proving methods in java.net.HttpCookie.12
+Skipping proof of java.net.HttpCookie.12.parse(String) (Skipping java.net.HttpCookie.12.parse because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Skipping proof of java.net.HttpCookie.12.header(java.net.HttpCookie) (Skipping java.net.HttpCookie.12.header because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Completed proving methods in java.net.HttpCookie.12
+Starting proof of java.net.HttpCookie.header() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpCookie.header() with prover !!!! - no warnings
+Starting proof of java.net.HttpCookie.toNetscapeHeaderString() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpCookie.toNetscapeHeaderString() with prover !!!! - no warnings
+Skipping proof of java.net.HttpCookie.toRFC2965HeaderString() (Skipping java.net.HttpCookie.toRFC2965HeaderString because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Skipping proof of java.net.HttpCookie.expiryDate2DeltaSeconds(String) (Skipping java.net.HttpCookie.expiryDate2DeltaSeconds because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Starting proof of java.net.HttpCookie.guessCookieVersion(String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.HttpCookie.guessCookieVersion(String) with prover !!!! - no warnings
+Skipping proof of java.net.HttpCookie.stripOffSurroundingQuote(String) (Skipping java.net.HttpCookie.stripOffSurroundingQuote because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Skipping proof of java.net.HttpCookie.equalsIgnoreCase(String,String) (Skipping java.net.HttpCookie.equalsIgnoreCase because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Skipping proof of java.net.HttpCookie.startsWithIgnoreCase(String,String) (Skipping java.net.HttpCookie.startsWithIgnoreCase because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Skipping proof of java.net.HttpCookie.splitMultiCookies(String) (Skipping java.net.HttpCookie.splitMultiCookies because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Starting proof of java.net.HttpCookie.validName(String) with prover !!!!
+Completed proof of java.net.HttpCookie.validName(String) with prover !!!! - no warnings
+Skipping proof of java.net.HttpCookie.<clinit>() (Skipping java.net.HttpCookie.<clinit> because it does not match .*java\.net\.HttpCookie\.(getComment|getCommentURL|getCreationTime|getDiscard|getDomain|getMaxAge|getName|getPath|getPortlist|getSecure|getValue|getVersion|guessCookieVersion|header|isHttpOnly|isToken|setComment|setCommentURL|setDiscard|setDomain|setHttpOnly|setMaxAge|setPath|setPortlist|setSecure|setValue|setVersion|toNetscapeHeaderString|validName)\(.*)
+Completed proving methods in java.net.HttpCookie

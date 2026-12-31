@@ -17,8 +17,10 @@ public class TestInvalidClassException {
         wrong_construct_all_10();
         wrong_construct_all_11();
         wrong_construct_all_12();
-        message();
-        wrong_message();
+        classNameMessage();
+        wrong_classNameMessage();
+        className("C", "r");
+        wrong_message(new InvalidClassException("r"));
         System.out.println("DONE");
     }
 
@@ -166,15 +168,26 @@ public class TestInvalidClassException {
         //@ check e5.getCause() != null;
     }
 
-    public static void message() {
+    public static void classNameMessage() {
         InvalidClassException e0 = new InvalidClassException("A", "r");
         String msg = e0.getMessage();
         //@ check msg.equals("A; r");
     }
 
-    public static void wrong_message() {
+    public static void wrong_classNameMessage() {
         InvalidClassException e0 = new InvalidClassException("A", "r");
         String msg = e0.getMessage();
         //@ check !msg.equals("A; r");
+    }
+
+    public static void className(String c, String r) {
+        InvalidClassException e = new InvalidClassException(c, r), f = new InvalidClassException(r);
+        //@ check e.classname == c & f.classname == null;
+        /*@ nullable */ String m = f.getMessage(), n = e.getMessage();
+    }
+
+    public static void wrong_message(InvalidClassException e) {
+        /*@ nullable */ String m = e.getMessage();
+        //@ check m == null;
     }
 }

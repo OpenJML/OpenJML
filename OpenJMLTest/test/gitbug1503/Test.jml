@@ -1,0 +1,57 @@
+// The clauses are on lines beyond the end of Test.java,
+// so a line number paired with the wrong file is evident.
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+public class Test {
+    //@ public invariant f >= 0;
+    //@ public constraint f >= \old(f);
+    //@ public initially f == 0;
+
+    public int f;
+
+    //@ public normal_behavior
+    //@   ensures true;
+    //@ pure
+    public Test();
+
+    //@ public normal_behavior
+    //@   old int k = i + 1;
+    //@   requires i > 0;
+    //@   assigns \nothing;
+    //@   ensures \result == k;
+    public int ens(int i);
+
+    //@ public exceptional_behavior
+    //@   requires i > 0;
+    //@   assigns \nothing;
+    //@   signals (RuntimeException e) i < 0;
+    public void sig(int i);
+
+    //@ public normal_behavior
+    //@   assigns f;
+    public void inv();
+
+    //@ public normal_behavior
+    //@   assigns f;
+    public void con();
+}

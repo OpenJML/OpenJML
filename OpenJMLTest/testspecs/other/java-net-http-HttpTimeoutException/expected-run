@@ -1,0 +1,19 @@
+OUT:
+testspecs/other/java-net-http-HttpTimeoutException/TestHttpTimeoutException.java:35: verify: JML assertion is false
+        //@ check !(msg0.equals("m"));
+            ^
+testspecs/other/java-net-http-HttpTimeoutException/TestHttpTimeoutException.java:40: verify: JML assertion is false
+        //@ check e0.getCause() != null;
+            ^
+testspecs/other/java-net-http-HttpTimeoutException/TestHttpTimeoutException.java:48: verify: JML assertion is false
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+testspecs/other/java-net-http-HttpTimeoutException/TestHttpTimeoutException.java:58: verify: JML assertion is false
+        //@ check msg1 != null;
+            ^
+testspecs/other/java-net-http-HttpTimeoutException/TestHttpTimeoutException.java:67: verify: JML assertion is false
+        //@ check e1.getCause() != null;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,40 @@
+OUT:
+testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:66: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:72: verify: JML assertion is false
+        //@ check !(k >= -1);
+            ^
+testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:79: verify: JML assertion is false
+        //@ check l == null;
+            ^
+testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:92: verify: JML assertion is false
+        //@ check t == null;
+            ^
+testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:99: verify: JML assertion is false
+        //@ check e == null;
+            ^
+testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:105: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:110: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:116: verify: JML assertion is false
+        //@ check !c;
+            ^
+testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:132: verify: JML assertion is false
+        //@ check a == null;
+            ^
+testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:138: verify: JML assertion is false
+        //@ check b == null;
+            ^
+testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:145: verify: JML assertion is false
+        //@ check c == null;
+            ^
+testspecs/other/java-net-NetworkInterface/TestNetworkInterface.java:153: verify: JML assertion is false
+        //@ check d == e;
+            ^
+DONE
+
+ERR:

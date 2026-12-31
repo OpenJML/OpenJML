@@ -9,44 +9,55 @@ Starting proof of TestFieldPosition.equality() with prover !!!!
 Feasibility check - at implicit return : OK
 Completed proof of TestFieldPosition.equality() with prover !!!! - no warnings
 Starting proof of TestFieldPosition.wrong_construct_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:52: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:55: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_1
         //@ check !(p.getField() == 3 && p.getFieldAttribute() == null);
             ^
 Completed proof of TestFieldPosition.wrong_construct_1() with prover !!!! - with warnings
 Starting proof of TestFieldPosition.wrong_construct_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:57: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:60: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_2
         //@ check !(p.getBeginIndex() == 0 && p.getEndIndex() == 0);
             ^
 Completed proof of TestFieldPosition.wrong_construct_2() with prover !!!! - with warnings
 Starting proof of TestFieldPosition.wrong_construct_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:65: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_3
         //@ check !(q.getField() == 5 && q.getFieldAttribute() == null);
             ^
 Completed proof of TestFieldPosition.wrong_construct_3() with prover !!!! - with warnings
 Starting proof of TestFieldPosition.wrong_setters() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:69: verify: The prover cannot establish an assertion (Assert) in method wrong_setters
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:72: verify: The prover cannot establish an assertion (Assert) in method wrong_setters
         //@ check !(p.getBeginIndex() == 4 && p.getEndIndex() == 9 && p.getField() == 1);
             ^
 Completed proof of TestFieldPosition.wrong_setters() with prover !!!! - with warnings
 Starting proof of TestFieldPosition.wrong_equality_1() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:76: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_1
         //@ check !e;
             ^
 Completed proof of TestFieldPosition.wrong_equality_1() with prover !!!! - with warnings
 Starting proof of TestFieldPosition.wrong_equality_2() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:83: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_2
         //@ check !(p.hashCode() == (2 << 24));
             ^
 Completed proof of TestFieldPosition.wrong_equality_2() with prover !!!! - with warnings
 Starting proof of TestFieldPosition.wrong_equality_3() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:92: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_3
         //@ check e;
             ^
 Completed proof of TestFieldPosition.wrong_equality_3() with prover !!!! - with warnings
 Starting proof of TestFieldPosition.wrong_equality_4() with prover !!!!
-$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:102: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_4
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:105: verify: The prover cannot establish an assertion (Assert) in method wrong_equality_4
         //@ check e;
             ^
 Completed proof of TestFieldPosition.wrong_equality_4() with prover !!!! - with warnings
+Starting proof of TestFieldPosition.getSetEndIndex(java.text.FieldPosition,int,int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldPosition.getSetEndIndex(java.text.FieldPosition,int,int) with prover !!!! - no warnings
+Starting proof of TestFieldPosition.ofAttribute(java.text.Format.Field) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFieldPosition.ofAttribute(java.text.Format.Field) with prover !!!! - no warnings
+Starting proof of TestFieldPosition.wrong_text(java.text.FieldPosition) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-text-FieldPosition/TestFieldPosition.java:135: verify: The prover cannot establish an assertion (Assert) in method wrong_text
+        //@ check s.length() != t.length();
+            ^
+Completed proof of TestFieldPosition.wrong_text(java.text.FieldPosition) with prover !!!! - with warnings
 Completed proving methods in TestFieldPosition
-8 verification failures
+9 verification failures

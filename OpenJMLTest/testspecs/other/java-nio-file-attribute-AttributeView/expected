@@ -1,0 +1,11 @@
+Proving methods in TestAttributeView
+Starting proof of TestAttributeView.name(java.nio.file.attribute.AttributeView) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestAttributeView.name(java.nio.file.attribute.AttributeView) with prover !!!! - no warnings
+Starting proof of TestAttributeView.wrong_name(java.nio.file.attribute.AttributeView) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-AttributeView/TestAttributeView.java:20: verify: The prover cannot establish an assertion (Assert) in method wrong_name
+        //@ check !(s.length() > 0);
+            ^
+Completed proof of TestAttributeView.wrong_name(java.nio.file.attribute.AttributeView) with prover !!!! - with warnings
+Completed proving methods in TestAttributeView
+1 verification failure

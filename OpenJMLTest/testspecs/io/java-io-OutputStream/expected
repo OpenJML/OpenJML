@@ -81,5 +81,17 @@ $ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OutputStream/TestOutputStream.jav
         //@ check thrown;
             ^
 Completed proof of TestOutputStream.wrong_closed_close() with prover !!!! - with warnings
+Proving methods in TestOutputStream.Sink
+Starting proof of TestOutputStream.Sink.Sink() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStream.Sink.Sink() with prover !!!! - no warnings
+Completed proving methods in TestOutputStream.Sink
+Starting proof of TestOutputStream.constructed() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStream.constructed() with prover !!!! - no warnings
+Starting proof of TestOutputStream.badRange(java.io.OutputStream,byte[],int,int) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestOutputStream.badRange(java.io.OutputStream,byte[],int,int) with prover !!!! - no warnings
 Completed proving methods in TestOutputStream
 11 verification failures

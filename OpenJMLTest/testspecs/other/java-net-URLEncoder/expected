@@ -1,0 +1,39 @@
+Proving methods in TestURLEncoder
+Starting proof of TestURLEncoder.empty() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLEncoder.empty() with prover !!!! - no warnings
+Starting proof of TestURLEncoder.text(String) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLEncoder.text(String) with prover !!!! - no warnings
+Starting proof of TestURLEncoder.wrong_empty_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLEncoder/TestURLEncoder.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_1
+        //@ check s.length() != 0;
+            ^
+Completed proof of TestURLEncoder.wrong_empty_1() with prover !!!! - with warnings
+Starting proof of TestURLEncoder.wrong_empty_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLEncoder/TestURLEncoder.java:40: verify: The prover cannot establish an assertion (Assert) in method wrong_empty_2
+        //@ check t.length() != 0;
+            ^
+Completed proof of TestURLEncoder.wrong_empty_2() with prover !!!! - with warnings
+Starting proof of TestURLEncoder.wrong_text_1(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLEncoder/TestURLEncoder.java:45: verify: The prover cannot establish an assertion (Assert) in method wrong_text_1
+        //@ check s == null;
+            ^
+Completed proof of TestURLEncoder.wrong_text_1(String) with prover !!!! - with warnings
+Starting proof of TestURLEncoder.wrong_text_2(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLEncoder/TestURLEncoder.java:51: verify: The prover cannot establish an assertion (Assert) in method wrong_text_2
+        //@ check t == null;
+            ^
+Completed proof of TestURLEncoder.wrong_text_2(String) with prover !!!! - with warnings
+Starting proof of TestURLEncoder.oldEncode() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestURLEncoder.oldEncode() with prover !!!! - no warnings
+Starting proof of TestURLEncoder.wrong_oldEncode(String) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLEncoder/TestURLEncoder.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_oldEncode
+        //@ check u.length() == 0;
+            ^
+Completed proof of TestURLEncoder.wrong_oldEncode(String) with prover !!!! - with warnings
+Completed proving methods in TestURLEncoder
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-URLEncoder/TestURLEncoder.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+5 verification failures

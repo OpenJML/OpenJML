@@ -174,36 +174,48 @@ public class Utils {
 
     /** Returns what to throw to end an evaluation after t has ended a part of it and has been reported */
     public static Error undefinedPart(Throwable t) {
+        if (isMissing(t)) t = new NoImplementation(t, false);
         return t instanceof Undefined u ? u : new Undefined(t.toString(), UNDEFINED_EXCEPTION, t);
     }
 
-    /** True if t says that a JML member is not in the class file, since the class was compiled without OpenJML. */
+    /** True if t says that a JML member is not in the class file, since the class was compiled without OpenJML.
+     * (AbstractMethodError: the member is abstract in a supertype that was compiled with OpenJML.) */
     private static boolean isMissing(Throwable t) {
-        return t instanceof NoSuchMethodError || t instanceof NoSuchFieldError;
+        return t instanceof NoSuchMethodError || t instanceof NoSuchFieldError || t instanceof AbstractMethodError;
     }
 
     /** The report for t; associated is a further line for it, or null */
     public static String undefinedMessage(Throwable t, String message, @Nullable String associated) {
-        if (t instanceof NoImplementation n) return withText(message, NO_IMPLEMENTATION + "; the clause is skipped: " + n.member) + (associated == null ? "" : associated) + optionHint();
         message = message + exceptionDescription(t);
         return associated == null ? message : message + associated;
     }
 
-    /** For JML that the program can continue without: reports t, unless that has been done. Does not return if execution
-     * must not continue (cf. isUndefined). If t says that a library model member has no executable code, that is
-     * reported, but not as a failure; the methods named ...Quiet do not report it. */
+    // For JML that the program can continue without: reports t, unless that has been done. These do not return if execution
+    // must not continue (cf. isUndefined). If t says that a model member has no implementation, there is only a warning
+    // of what is skipped: the clause, the specification case (...Case, for requires clauses), or nothing (...Quiet).
+
     public static void skipUndefined(Throwable t, String message, @Nullable String associated) {
-        if (isUndefined(t, message)) assertionFailureL(undefinedMessage(t, message, associated), UNDEFINED_EXCEPTION);
+        if (isUndefined(t, message, associated)) assertionFailureL(undefinedMessage(t, message, associated), UNDEFINED_EXCEPTION);
+    }
+
+    public static void skipUndefinedCase(Throwable t, String message, @Nullable String associated) {
+        if (isUndefinedCase(t, message, associated)) assertionFailureL(undefinedMessage(t, message, associated), UNDEFINED_EXCEPTION);
     }
 
     public static void skipUndefinedQuiet(Throwable t, String message, @Nullable String associated) {
-        if (isUndefinedQuiet(t, message)) assertionFailureL(undefinedMessage(t, message, associated), UNDEFINED_EXCEPTION);
+        if (isUndefinedQuiet(t, message, associated)) assertionFailureL(undefinedMessage(t, message, associated), UNDEFINED_EXCEPTION);
     }
 
-    /** For a part of an evaluation that cannot continue without it: as skipUndefined, and returns what to throw to end the
-     * whole evaluation */
+    // For a part of an evaluation that cannot continue without it: as skipUndefined..., and return what to throw to end the
+    // whole evaluation
+
     public static Error leaveUndefined(Throwable t, String message, @Nullable String associated) {
         skipUndefined(t, message, associated);
+        return undefinedPart(t);
+    }
+
+    public static Error leaveUndefinedCase(Throwable t, String message, @Nullable String associated) {
+        skipUndefinedCase(t, message, associated);
         return undefinedPart(t);
     }
 
@@ -218,30 +230,49 @@ public class Utils {
         if (!isMissing(t)) throw undefinedPart(t);
     }
 
-    /** Returns true if t is to be reported; false if that has been done, or if t says that a library model member has no
-     * executable code, which is reported here. Does not return if execution must not continue: if t
-     * is itself the report of an assertion failure, or an error of the virtual machine (continuing after a stack overflow
-     * at each level of a recursive specification might take exponential time). */
-    public static boolean isUndefined(Throwable t, String message) {
-        if (isUndefinedQuiet(t, message)) return true;
-        if (t instanceof Undefined) return false;
-        int k = message.indexOf(" verify: "); // after the location, if that is shown
-        String location = k < 0 ? null : message.substring(0, k);
-        if (t instanceof NoSuchFieldError e) reportNoSuchField(e, location);
-        else if (t instanceof NoSuchMethodError e) reportNoSuchMethod(e, null); // FIXME - the location of the call
-        return false;
+    // These return true if t is to be reported as a failure; false if it has been reported, or if t says that a model member
+    // has no implementation, for which the warning is given here. They do not return if execution must not continue: if t
+    // is itself the report of an assertion failure, or an error of the virtual machine (continuing after a stack overflow
+    // at each level of a recursive specification might take exponential time).
+
+    public static boolean isUndefined(Throwable t, String message, @Nullable String associated) {
+        return isUndefinedElseWarn(t, message, associated, "the clause is skipped");
     }
 
-    public static boolean isUndefinedQuiet(Throwable t, String message) {
+    public static boolean isUndefinedCase(Throwable t, String message, @Nullable String associated) {
+        return isUndefinedElseWarn(t, message, associated, "the specification case is skipped");
+    }
+
+    public static boolean isUndefinedQuiet(Throwable t, String message, @Nullable String associated) {
+        return isUndefinedElseWarn(t, message, associated, null);
+    }
+
+    private static boolean isUndefinedElseWarn(Throwable t, String message, @Nullable String associated, @Nullable String skipped) {
+        if (isMissing(t)) t = new NoImplementation(t, true);
         if (t instanceof NoImplementation n) {
-            boolean report = n.report;
+            if (n.report && skipped != null) warnNoImplementation(n, message, associated, skipped);
             n.report = false;
-            return report;
+            return false;
         }
         if (t instanceof Undefined) return false;
         if (isAssertionFailure(t)) throw (Error)t;
         if (t instanceof VirtualMachineError) throw evaluationError(t, message, true);
-        return !isMissing(t);
+        return true;
+    }
+
+    /** The missing members already reported, each with the location of the clause (#1050) */
+    private static final java.util.Set<String> reportedMissing = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** Warns, once for each clause and member, that something is not checked. It is not an assertion failure: it is not
+     *  counted and nothing is thrown, however failures are reported. */
+    private static void warnNoImplementation(NoImplementation n, String message, @Nullable String associated, String skipped) {
+        String clause = associated == null ? message : associated.stripLeading(); // begins with the location of the clause
+        int k = clause.indexOf(" verify: ");
+        if (!reportedMissing.add((k < 0 ? "" : clause.substring(0, k)) + "|" + n.member)) return;
+        message = withText(message, n.kind + "; " + skipped + ": " + n.member) + (associated == null ? "" : associated) + optionHint();
+        if (showStack) createException(message, UNDEFINED_EXCEPTION).printStackTrace(System.out);
+        else System.out.println(message);
+        System.out.flush();
     }
 
     /** For ghost code, after which execution cannot continue: reports t, if report is true and it has not been reported, and
@@ -250,7 +281,9 @@ public class Utils {
         if (isAssertionFailure(t)) return (Error)t;
         String label = UNDEFINED_EXCEPTION;
         Throwable cause = t;
-        if (t instanceof NoImplementation) {
+        if (isMissing(t)) {
+            message = withText(message, new NoImplementation(t, true).getMessage());
+        } else if (t instanceof NoImplementation) {
             message = withText(message, t.getMessage()) + optionHint();
         } else if (t instanceof Undefined u) {
             message = u.getMessage();
@@ -449,30 +482,6 @@ public class Utils {
     /** Just prints out a message */
     public static void report(String str) {
         System.out.println(str);
-    }
-    
-    /** The missing ghost/model fields and model methods already reported, so each is reported once per run (#1050) */
-    private static final java.util.Set<String> reportedMissing = java.util.concurrent.ConcurrentHashMap.newKeySet();
-
-    public static void reportNoSuchField(NoSuchFieldError t, @Nullable String location) {
-        reportMissing(t, location, "Skipping a specification clause because it contains an uncompiled ghost or model field: ");
-    }
-    
-    public static void reportNoSuchMethod(NoSuchMethodError t, @Nullable String location) {
-        reportMissing(t, location, "Skipping a specification clause because it contains an uncompiled model method: ");
-    }
-
-    /** Reports a clause skipped for a missing member, once per member and location; the stack only with showstack */
-    private static void reportMissing(Throwable t, @Nullable String location, String prefix) {
-        String full = t.getMessage();
-        if (!reportedMissing.add(full + "|" + location)) return;
-        String msg = full;
-        int k = msg.indexOf('(');
-        if (k >= 0) msg = msg.substring(0,k);
-        msg = prefix + msg;
-        if (location != null) msg = msg + " (" + location + ")";
-        if (showStack) t.printStackTrace(System.out);
-        report(msg);
     }
     
     /** Reports a byte value under the given key
@@ -883,24 +892,49 @@ public class Utils {
     }
     
     /** Thrown to end the evaluation of JML that uses a model field without a represents clause or a model method without a
-     *  body, in the class of the object or its supertypes (#1098) */
+     *  body, in the class of the object or its supertypes (#1098), or a member of a class not compiled with RAC (#1488) */
     private static class NoImplementation extends Undefined {
         private static final long serialVersionUID = 1L;
+        final String kind;
         final String member;
         boolean report; // whether it is still to be reported
-        NoImplementation(String member, boolean report) {
-            super(NO_IMPLEMENTATION + ": " + member, UNDEFINED_EXCEPTION, null);
+        private NoImplementation(String kind, String member, boolean report, @Nullable Throwable cause) {
+            super(kind + ": " + member, UNDEFINED_EXCEPTION, cause);
+            this.kind = kind;
             this.member = member;
             this.report = report;
+        }
+        NoImplementation(String member) {
+            this(NO_IMPLEMENTATION, member, true, null);
+        }
+        /** t: cf. isMissing */
+        NoImplementation(Throwable t, boolean report) {
+            this(t instanceof NoSuchFieldError ? "JML ghost field has no implementation" : NO_IMPLEMENTATION,
+                    missingMember(t) + " (not compiled with RAC)", report, t);
         }
     }
 
     private static final String NO_IMPLEMENTATION = "JML model field or method has no implementation";
 
-    /** The default implementation of a model field or method: the JML statement or clause that uses it is skipped, which is
-     *  reported if report is true. A ghost statement cannot be skipped: that ends the program. */
-    public static void noImplementation(String member, boolean report) {
-        throw new NoImplementation(member, report);
+    /** Must match Strings.modelFieldMethodPrefix */
+    private static final String MODEL_FIELD_METHOD_PREFIX = "`model$";
+
+    /** The member and its class, from the virtual machine's message, e.g. 'int p.A.m(int)', or, with the class elsewhere,
+     *  "Class p.A does not have member field 'int f'" or "... method 'abstract int m()' of interface p.A." */
+    private static String missingMember(Throwable t) {
+        String text = String.valueOf(t.getMessage());
+        var m = java.util.regex.Pattern.compile("'(?:[^'(]* )?([^'( ]+)(?:\\([^']*)?'").matcher(text);
+        if (!m.find()) return text;
+        String name = m.group(1);
+        var c = java.util.regex.Pattern.compile("^Class (\\S+) does not have|' of (?:interface|(?:abstract )?class) (\\S+?)\\.?$").matcher(text);
+        if (c.find()) name = (c.group(1) != null ? c.group(1) : c.group(2)) + "." + name;
+        return name.replace(MODEL_FIELD_METHOD_PREFIX, "");
+    }
+
+    /** The default implementation of a model field or method: the JML statement or clause that uses it is skipped; the class
+     *  that contains it determines whether that is reported. A ghost statement cannot be skipped: that ends the program. */
+    public static void noImplementation(String member) {
+        throw new NoImplementation(member);
     }
 
     private static final java.util.concurrent.atomic.AtomicBoolean optionHintGiven = new java.util.concurrent.atomic.AtomicBoolean();

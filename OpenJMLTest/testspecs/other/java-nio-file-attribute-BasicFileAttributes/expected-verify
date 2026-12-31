@@ -1,0 +1,20 @@
+Proving methods in java.nio.file.attribute.BasicFileAttributes
+Starting proof of java.nio.file.attribute.BasicFileAttributes.lastModifiedTime() with prover !!!!
+Completed proof of java.nio.file.attribute.BasicFileAttributes.lastModifiedTime() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.BasicFileAttributes.lastAccessTime() with prover !!!!
+Completed proof of java.nio.file.attribute.BasicFileAttributes.lastAccessTime() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.BasicFileAttributes.creationTime() with prover !!!!
+Completed proof of java.nio.file.attribute.BasicFileAttributes.creationTime() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.BasicFileAttributes.isRegularFile() with prover !!!!
+Completed proof of java.nio.file.attribute.BasicFileAttributes.isRegularFile() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.BasicFileAttributes.isDirectory() with prover !!!!
+Completed proof of java.nio.file.attribute.BasicFileAttributes.isDirectory() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.BasicFileAttributes.isSymbolicLink() with prover !!!!
+Completed proof of java.nio.file.attribute.BasicFileAttributes.isSymbolicLink() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.BasicFileAttributes.isOther() with prover !!!!
+Completed proof of java.nio.file.attribute.BasicFileAttributes.isOther() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.BasicFileAttributes.size() with prover !!!!
+Completed proof of java.nio.file.attribute.BasicFileAttributes.size() with prover !!!! - no warnings
+Starting proof of java.nio.file.attribute.BasicFileAttributes.fileKey() with prover !!!!
+Completed proof of java.nio.file.attribute.BasicFileAttributes.fileKey() with prover !!!! - no warnings
+Completed proving methods in java.nio.file.attribute.BasicFileAttributes

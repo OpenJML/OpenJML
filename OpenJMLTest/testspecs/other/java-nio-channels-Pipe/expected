@@ -1,0 +1,36 @@
+Proving methods in TestPipe
+Proving methods in TestPipe.MyPipe
+Starting proof of TestPipe.MyPipe.MyPipe() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPipe.MyPipe.MyPipe() with prover !!!! - no warnings
+Completed proving methods in TestPipe.MyPipe
+Proving methods in TestPipe.MySourceChannel
+Starting proof of TestPipe.MySourceChannel.MySourceChannel(java.nio.channels.spi.SelectorProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPipe.MySourceChannel.MySourceChannel(java.nio.channels.spi.SelectorProvider) with prover !!!! - no warnings
+Completed proving methods in TestPipe.MySourceChannel
+Proving methods in TestPipe.MySinkChannel
+Starting proof of TestPipe.MySinkChannel.MySinkChannel(java.nio.channels.spi.SelectorProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPipe.MySinkChannel.MySinkChannel(java.nio.channels.spi.SelectorProvider) with prover !!!! - no warnings
+Completed proving methods in TestPipe.MySinkChannel
+Starting proof of TestPipe.open() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPipe.open() with prover !!!! - no warnings
+Starting proof of TestPipe.wrong_open_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Pipe/TestPipe.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_open_1
+        //@ check !(s.isOpen() & k.isOpen());
+            ^
+Completed proof of TestPipe.wrong_open_1() with prover !!!! - with warnings
+Starting proof of TestPipe.wrong_open_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Pipe/TestPipe.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_open_2
+        //@ check !(a == SelectionKey.OP_READ & b == SelectionKey.OP_WRITE);
+            ^
+Completed proof of TestPipe.wrong_open_2() with prover !!!! - with warnings
+Starting proof of TestPipe.wrong_open_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-Pipe/TestPipe.java:70: verify: The prover cannot establish an assertion (Assert) in method wrong_open_3
+        //@ check s.isOpen();
+            ^
+Completed proof of TestPipe.wrong_open_3() with prover !!!! - with warnings
+Completed proving methods in TestPipe
+3 verification failures

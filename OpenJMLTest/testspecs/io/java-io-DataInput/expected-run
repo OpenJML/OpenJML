@@ -1,0 +1,22 @@
+OUT:
+testspecs/io/java-io-DataInput/TestDataInput.java:61: verify: JML assertion is false
+        //@ check !(0 <= n <= 2);
+            ^
+testspecs/io/java-io-DataInput/TestDataInput.java:70: verify: JML assertion is false
+        //@ check !(0 <= b <= 255);
+            ^
+testspecs/io/java-io-DataInput/TestDataInput.java:80: verify: JML assertion is false
+        //@ check !(0 <= s <= 65535);
+            ^
+testspecs/io/java-io-DataInput/TestDataInput.java:99: verify: JML assertion is false
+        //@ check u == null;
+            ^
+testspecs/io/java-io-DataInput/TestDataInput.java:107: verify: JML assertion is false
+        //@ check thrown;
+            ^
+testspecs/io/java-io-DataInput/TestDataInput.java:114: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

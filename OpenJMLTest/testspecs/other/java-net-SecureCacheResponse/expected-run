@@ -1,0 +1,13 @@
+OUT:
+testspecs/other/java-net-SecureCacheResponse/TestSecureCacheResponse.java:44: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-net-SecureCacheResponse/TestSecureCacheResponse.java:50: verify: JML assertion is false
+        //@ check c == null;
+            ^
+testspecs/other/java-net-SecureCacheResponse/TestSecureCacheResponse.java:57: verify: JML assertion is false
+        //@ check r == null;
+            ^
+DONE
+
+ERR:

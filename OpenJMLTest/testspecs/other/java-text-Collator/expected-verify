@@ -1,0 +1,35 @@
+Proving methods in java.text.Collator
+Starting proof of java.text.Collator.getInstance() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.Collator.getInstance() with prover !!!! - no warnings
+Skipping proof of java.text.Collator.getInstance(java.util.Locale) (Skipping java.text.Collator.getInstance because it does not match .*java\.text\.Collator\.(Collator|getCollationKey|getDecomposition|getStrength|hashCode|setDecomposition|setStrength)\(.*;.*java\.text\.Collator\.compare\((java\.lang\.)?String,(java\.lang\.)?String\);.*java\.text\.Collator\.equals\((java\.lang\.)?String,(java\.lang\.)?String\);.*java\.text\.Collator\.getInstance\(\))
+Starting proof of java.text.Collator.compare(String,String) with prover !!!!
+Completed proof of java.text.Collator.compare(String,String) with prover !!!! - no warnings
+Skipping proof of java.text.Collator.compare(@Nullable Object,@Nullable Object) (Skipping java.text.Collator.compare because it does not match .*java\.text\.Collator\.(Collator|getCollationKey|getDecomposition|getStrength|hashCode|setDecomposition|setStrength)\(.*;.*java\.text\.Collator\.compare\((java\.lang\.)?String,(java\.lang\.)?String\);.*java\.text\.Collator\.equals\((java\.lang\.)?String,(java\.lang\.)?String\);.*java\.text\.Collator\.getInstance\(\))
+Starting proof of java.text.Collator.getCollationKey(String) with prover !!!!
+Completed proof of java.text.Collator.getCollationKey(String) with prover !!!! - no warnings
+Starting proof of java.text.Collator.equals(String,String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.Collator.equals(String,String) with prover !!!! - no warnings
+Starting proof of java.text.Collator.getStrength() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.Collator.getStrength() with prover !!!! - no warnings
+Starting proof of java.text.Collator.setStrength(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.Collator.setStrength(int) with prover !!!! - no warnings
+Starting proof of java.text.Collator.getDecomposition() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.Collator.getDecomposition() with prover !!!! - no warnings
+Starting proof of java.text.Collator.setDecomposition(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.Collator.setDecomposition(int) with prover !!!! - no warnings
+Skipping proof of java.text.Collator.getAvailableLocales() (Skipping java.text.Collator.getAvailableLocales because it does not match .*java\.text\.Collator\.(Collator|getCollationKey|getDecomposition|getStrength|hashCode|setDecomposition|setStrength)\(.*;.*java\.text\.Collator\.compare\((java\.lang\.)?String,(java\.lang\.)?String\);.*java\.text\.Collator\.equals\((java\.lang\.)?String,(java\.lang\.)?String\);.*java\.text\.Collator\.getInstance\(\))
+Skipping proof of java.text.Collator.clone() (Skipping java.text.Collator.clone because it does not match .*java\.text\.Collator\.(Collator|getCollationKey|getDecomposition|getStrength|hashCode|setDecomposition|setStrength)\(.*;.*java\.text\.Collator\.compare\((java\.lang\.)?String,(java\.lang\.)?String\);.*java\.text\.Collator\.equals\((java\.lang\.)?String,(java\.lang\.)?String\);.*java\.text\.Collator\.getInstance\(\))
+Skipping proof of java.text.Collator.equals(@Nullable Object) (Skipping java.text.Collator.equals because it does not match .*java\.text\.Collator\.(Collator|getCollationKey|getDecomposition|getStrength|hashCode|setDecomposition|setStrength)\(.*;.*java\.text\.Collator\.compare\((java\.lang\.)?String,(java\.lang\.)?String\);.*java\.text\.Collator\.equals\((java\.lang\.)?String,(java\.lang\.)?String\);.*java\.text\.Collator\.getInstance\(\))
+Starting proof of java.text.Collator.hashCode() with prover !!!!
+Completed proof of java.text.Collator.hashCode() with prover !!!! - no warnings
+Starting proof of java.text.Collator.Collator() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.Collator.Collator() with prover !!!! - no warnings
+Skipping proof of java.text.Collator.<clinit>() (Skipping java.text.Collator.<clinit> because it does not match .*java\.text\.Collator\.(Collator|getCollationKey|getDecomposition|getStrength|hashCode|setDecomposition|setStrength)\(.*;.*java\.text\.Collator\.compare\((java\.lang\.)?String,(java\.lang\.)?String\);.*java\.text\.Collator\.equals\((java\.lang\.)?String,(java\.lang\.)?String\);.*java\.text\.Collator\.getInstance\(\))
+Completed proving methods in java.text.Collator

@@ -1,0 +1,37 @@
+Proving methods in TestResponseCache
+Proving methods in TestResponseCache.None
+Starting proof of TestResponseCache.None.None() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResponseCache.None.None() with prover !!!! - no warnings
+Starting proof of TestResponseCache.None.get(java.net.URI,String,java.util.Map<String,java.util.List<String>>) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestResponseCache.None.get(java.net.URI,String,java.util.Map<String,java.util.List<String>>) with prover !!!! - no warnings
+Starting proof of TestResponseCache.None.put(java.net.URI,java.net.URLConnection) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestResponseCache.None.put(java.net.URI,java.net.URLConnection) with prover !!!! - no warnings
+Completed proving methods in TestResponseCache.None
+Starting proof of TestResponseCache.setDefault() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResponseCache.setDefault() with prover !!!! - no warnings
+Starting proof of TestResponseCache.wrong_setDefault_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ResponseCache/TestResponseCache.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_setDefault_1
+        //@ check d != c;
+            ^
+Completed proof of TestResponseCache.wrong_setDefault_1() with prover !!!! - with warnings
+Starting proof of TestResponseCache.wrong_setDefault_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ResponseCache/TestResponseCache.java:50: verify: The prover cannot establish an assertion (Assert) in method wrong_setDefault_2
+        //@ check d != null;
+            ^
+Completed proof of TestResponseCache.wrong_setDefault_2() with prover !!!! - with warnings
+Starting proof of TestResponseCache.use(java.net.ResponseCache,java.net.URI,java.net.URLConnection) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestResponseCache.use(java.net.ResponseCache,java.net.URI,java.net.URLConnection) with prover !!!! - no warnings
+Starting proof of TestResponseCache.wrong_use(java.net.ResponseCache,java.net.URI,java.net.URLConnection) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ResponseCache/TestResponseCache.java:62: verify: The prover cannot establish an assertion (Assert) in method wrong_use
+        //@ check c == null;
+            ^
+Completed proof of TestResponseCache.wrong_use(java.net.ResponseCache,java.net.URI,java.net.URLConnection) with prover !!!! - with warnings
+Completed proving methods in TestResponseCache
+Note: $ROOT/OpenJML/OpenJMLTest/testspecs/other/java-net-ResponseCache/TestResponseCache.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 verification failures

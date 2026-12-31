@@ -1,0 +1,5 @@
+Proving methods in TestInterruptibleChannel
+Starting proof of TestInterruptibleChannel.close(java.nio.channels.InterruptibleChannel) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestInterruptibleChannel.close(java.nio.channels.InterruptibleChannel) with prover !!!! - no warnings
+Completed proving methods in TestInterruptibleChannel

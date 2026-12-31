@@ -339,6 +339,18 @@ public class escfiles3 extends EscBaseFiles {
         helpEscSimple();
     }
 
+    // The guard of a code case is independent of the other cases, also with a non-null parameter (#1487)
+    @Test
+    public void gitbug1487() {
+        helpEscSimple();
+    }
+
+    // toString, append, toString of a StringBuilder is consistent (#1489)
+    @Test
+    public void gitbug1489() {
+        helpEscSimple();
+    }
+
     // A constructor's writes to objects other than the one it constructs are frame-checked (#1236)
     @Test
     public void gitbug1236() {
@@ -1162,5 +1174,17 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1462v() {
         // TODO: enable the feasibility checks (remove the option) when they no longer time out after Vector.add (cf. #1374)
         helpEscSimple("--check-feasibility=none");
+    }
+
+    // Two calls that return a final generic class with different type arguments are not contradictory (#1494)
+    @Test
+    public void gitbug1494() {
+        helpEscSimple();
+    }
+
+    // Trace lines for clauses in a .jml file cite that file and the clause's line in it (#1503)
+    @Test
+    public void gitbug1503() {
+        helpEscSimple("--trace");
     }
 }

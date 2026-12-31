@@ -26,7 +26,7 @@ for d in $f ; do
        TEST=Test
        CP=.
        if [ -e config ]; then source config ; fi
-       "$ROOT/openjml-compile" $ARGS
+       "$ROOT/openjml-compile" $ARGS || { echo "Compilation failed"; let errs++; }
        "$ROOT/openjml-run" -cp $CP $TEST > actual 2>&1
        stat=$?
        if [ -e expected ]; then
@@ -45,3 +45,4 @@ for d in $f ; do
 done
 echo $total tests, $skips skipped, $errs failures
 find . -name actual
+[ $errs = 0 ]

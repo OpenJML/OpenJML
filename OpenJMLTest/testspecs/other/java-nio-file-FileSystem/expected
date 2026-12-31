@@ -1,0 +1,97 @@
+Proving methods in TestFileSystem
+Proving methods in TestFileSystem.MySystem
+Starting proof of TestFileSystem.MySystem.MySystem() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystem.MySystem.MySystem() with prover !!!! - no warnings
+Starting proof of TestFileSystem.MySystem.isOpen() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileSystem.MySystem.isOpen() with prover !!!! - no warnings
+Starting proof of TestFileSystem.MySystem.isReadOnly() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileSystem.MySystem.isReadOnly() with prover !!!! - no warnings
+Starting proof of TestFileSystem.MySystem.getSeparator() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileSystem.MySystem.getSeparator() with prover !!!! - no warnings
+Starting proof of TestFileSystem.MySystem.getRootDirectories() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileSystem.MySystem.getRootDirectories() with prover !!!! - no warnings
+Starting proof of TestFileSystem.MySystem.getFileStores() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileSystem.MySystem.getFileStores() with prover !!!! - no warnings
+Starting proof of TestFileSystem.MySystem.supportedFileAttributeViews() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileSystem.MySystem.supportedFileAttributeViews() with prover !!!! - no warnings
+Starting proof of TestFileSystem.MySystem.getPath(String,String...) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileSystem.MySystem.getPath(String,String...) with prover !!!! - no warnings
+Starting proof of TestFileSystem.MySystem.getPathMatcher(String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileSystem.MySystem.getPathMatcher(String) with prover !!!! - no warnings
+Starting proof of TestFileSystem.MySystem.getUserPrincipalLookupService() with prover !!!!
+Completed proof of TestFileSystem.MySystem.getUserPrincipalLookupService() with prover !!!! - no warnings
+Starting proof of TestFileSystem.MySystem.newWatchService() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileSystem.MySystem.newWatchService() with prover !!!! - no warnings
+Completed proving methods in TestFileSystem.MySystem
+Starting proof of TestFileSystem.query(java.nio.file.FileSystem) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystem.query(java.nio.file.FileSystem) with prover !!!! - no warnings
+Starting proof of TestFileSystem.make(java.nio.file.FileSystem) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystem.make(java.nio.file.FileSystem) with prover !!!! - no warnings
+Starting proof of TestFileSystem.wrong_query_1(java.nio.file.FileSystem) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_query_1
+        //@ check s != f.getSeparator();
+            ^
+Completed proof of TestFileSystem.wrong_query_1(java.nio.file.FileSystem) with prover !!!! - with warnings
+Starting proof of TestFileSystem.wrong_query_2(java.nio.file.FileSystem) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:73: verify: The prover cannot establish an assertion (Assert) in method wrong_query_2
+        //@ check o != f.isOpen();
+            ^
+Completed proof of TestFileSystem.wrong_query_2(java.nio.file.FileSystem) with prover !!!! - with warnings
+Starting proof of TestFileSystem.wrong_query_3(java.nio.file.FileSystem) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:80: verify: The prover cannot establish an assertion (Assert) in method wrong_query_3
+        //@ check p != f.provider();
+            ^
+Completed proof of TestFileSystem.wrong_query_3(java.nio.file.FileSystem) with prover !!!! - with warnings
+Starting proof of TestFileSystem.wrong_query_4(java.nio.file.FileSystem) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:90: verify: The prover cannot establish an assertion (Assert) in method wrong_query_4
+        //@ check !(d != null & i != null & v != null);
+            ^
+Completed proof of TestFileSystem.wrong_query_4(java.nio.file.FileSystem) with prover !!!! - with warnings
+Starting proof of TestFileSystem.wrong_make_1(java.nio.file.FileSystem) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:95: verify: The prover cannot establish an assertion (Assert) in method wrong_make_1
+        //@ check p == null;
+            ^
+Completed proof of TestFileSystem.wrong_make_1(java.nio.file.FileSystem) with prover !!!! - with warnings
+Starting proof of TestFileSystem.wrong_make_2(java.nio.file.FileSystem) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:101: verify: The prover cannot establish an assertion (Assert) in method wrong_make_2
+        //@ check m == null;
+            ^
+Completed proof of TestFileSystem.wrong_make_2(java.nio.file.FileSystem) with prover !!!! - with warnings
+Starting proof of TestFileSystem.wrong_make_3(java.nio.file.FileSystem) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:108: verify: The prover cannot establish an assertion (Assert) in method wrong_make_3
+        //@ check w == null;
+            ^
+Completed proof of TestFileSystem.wrong_make_3(java.nio.file.FileSystem) with prover !!!! - with warnings
+Starting proof of TestFileSystem.subclass() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystem.subclass() with prover !!!! - no warnings
+Starting proof of TestFileSystem.principals(java.nio.file.FileSystem) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystem.principals(java.nio.file.FileSystem) with prover !!!! - no warnings
+Starting proof of TestFileSystem.wrong_subclass() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:125: verify: The prover cannot establish an assertion (Assert) in method wrong_subclass
+        //@ check s != f.getSeparator();
+            ^
+Completed proof of TestFileSystem.wrong_subclass() with prover !!!! - with warnings
+Starting proof of TestFileSystem.wrong_principals(java.nio.file.FileSystem) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileSystem/TestFileSystem.java:130: verify: The prover cannot establish an assertion (Assert) in method wrong_principals
+        //@ check s == null;
+            ^
+Completed proof of TestFileSystem.wrong_principals(java.nio.file.FileSystem) with prover !!!! - with warnings
+Starting proof of TestFileSystem.close(java.nio.file.FileSystem) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileSystem.close(java.nio.file.FileSystem) with prover !!!! - no warnings
+Completed proving methods in TestFileSystem
+9 verification failures

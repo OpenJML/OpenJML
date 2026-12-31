@@ -1,0 +1,89 @@
+Proving methods in java.io.RandomAccessFile
+Skipping proof of java.io.RandomAccessFile.RandomAccessFile(String,String) (Skipping java.io.RandomAccessFile.RandomAccessFile because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.RandomAccessFile(java.io.File,String) (Skipping java.io.RandomAccessFile.RandomAccessFile because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.RandomAccessFile(java.io.File,String,boolean) (Skipping java.io.RandomAccessFile.RandomAccessFile because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Starting proof of java.io.RandomAccessFile.getFD() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.RandomAccessFile.getFD() with prover !!!! - no warnings
+Starting proof of java.io.RandomAccessFile.getChannel() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.RandomAccessFile.getChannel() with prover !!!! - no warnings
+Starting proof of java.io.RandomAccessFile.open0(String,int) with prover !!!!
+Completed proof of java.io.RandomAccessFile.open0(String,int) with prover !!!! - no warnings
+Skipping proof of java.io.RandomAccessFile.open(String,int) (Skipping java.io.RandomAccessFile.open because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.read() (Skipping java.io.RandomAccessFile.read because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Starting proof of java.io.RandomAccessFile.read0() with prover !!!!
+Completed proof of java.io.RandomAccessFile.read0() with prover !!!! - no warnings
+Skipping proof of java.io.RandomAccessFile.readBytes(byte[],int,int) (Skipping java.io.RandomAccessFile.readBytes because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Starting proof of java.io.RandomAccessFile.readBytes0(byte[],int,int) with prover !!!!
+Completed proof of java.io.RandomAccessFile.readBytes0(byte[],int,int) with prover !!!! - no warnings
+Skipping proof of java.io.RandomAccessFile.read(byte[],int,int) (Skipping java.io.RandomAccessFile.read because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.read(byte[]) (Skipping java.io.RandomAccessFile.read because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.readFully(byte[]) (Skipping java.io.RandomAccessFile.readFully because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.readFully(byte[],int,int) (Skipping java.io.RandomAccessFile.readFully because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.skipBytes(int) (Skipping java.io.RandomAccessFile.skipBytes because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.write(int) (Skipping java.io.RandomAccessFile.write because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Starting proof of java.io.RandomAccessFile.write0(int) with prover !!!!
+Completed proof of java.io.RandomAccessFile.write0(int) with prover !!!! - no warnings
+Skipping proof of java.io.RandomAccessFile.writeBytes(byte[],int,int) (Skipping java.io.RandomAccessFile.writeBytes because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Starting proof of java.io.RandomAccessFile.writeBytes0(byte[],int,int) with prover !!!!
+Completed proof of java.io.RandomAccessFile.writeBytes0(byte[],int,int) with prover !!!! - no warnings
+Skipping proof of java.io.RandomAccessFile.write(byte[]) (Skipping java.io.RandomAccessFile.write because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.write(byte[],int,int) (Skipping java.io.RandomAccessFile.write because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Starting proof of java.io.RandomAccessFile.getFilePointer() with prover !!!!
+Completed proof of java.io.RandomAccessFile.getFilePointer() with prover !!!! - no warnings
+Skipping proof of java.io.RandomAccessFile.seek(long) (Skipping java.io.RandomAccessFile.seek because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Starting proof of java.io.RandomAccessFile.seek0(long) with prover !!!!
+Completed proof of java.io.RandomAccessFile.seek0(long) with prover !!!! - no warnings
+Skipping proof of java.io.RandomAccessFile.length() (Skipping java.io.RandomAccessFile.length because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Starting proof of java.io.RandomAccessFile.length0() with prover !!!!
+Completed proof of java.io.RandomAccessFile.length0() with prover !!!! - no warnings
+Skipping proof of java.io.RandomAccessFile.setLength(long) (Skipping java.io.RandomAccessFile.setLength because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Starting proof of java.io.RandomAccessFile.setLength0(long) with prover !!!!
+Completed proof of java.io.RandomAccessFile.setLength0(long) with prover !!!! - no warnings
+Proving methods in java.io.RandomAccessFile.1
+Skipping proof of java.io.RandomAccessFile.1.close() (Skipping java.io.RandomAccessFile.1.close because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Completed proving methods in java.io.RandomAccessFile.1
+Skipping proof of java.io.RandomAccessFile.close() (Skipping java.io.RandomAccessFile.close because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Starting proof of java.io.RandomAccessFile.readBoolean() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.RandomAccessFile.readBoolean() with prover !!!! - no warnings
+Skipping proof of java.io.RandomAccessFile.readByte() (Skipping java.io.RandomAccessFile.readByte because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Starting proof of java.io.RandomAccessFile.readUnsignedByte() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.RandomAccessFile.readUnsignedByte() with prover !!!! - no warnings
+Skipping proof of java.io.RandomAccessFile.readShort() (Skipping java.io.RandomAccessFile.readShort because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.readUnsignedShort() (Skipping java.io.RandomAccessFile.readUnsignedShort because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Starting proof of java.io.RandomAccessFile.readChar() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.RandomAccessFile.readChar() with prover !!!! - no warnings
+Skipping proof of java.io.RandomAccessFile.readInt() (Skipping java.io.RandomAccessFile.readInt because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.readLong() (Skipping java.io.RandomAccessFile.readLong because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.readFloat() (Skipping java.io.RandomAccessFile.readFloat because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.readDouble() (Skipping java.io.RandomAccessFile.readDouble because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.readLine() (Skipping java.io.RandomAccessFile.readLine because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.readUTF() (Skipping java.io.RandomAccessFile.readUTF because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Starting proof of java.io.RandomAccessFile.writeBoolean(boolean) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.RandomAccessFile.writeBoolean(boolean) with prover !!!! - no warnings
+Starting proof of java.io.RandomAccessFile.writeByte(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.RandomAccessFile.writeByte(int) with prover !!!! - no warnings
+Skipping proof of java.io.RandomAccessFile.writeShort(int) (Skipping java.io.RandomAccessFile.writeShort because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Starting proof of java.io.RandomAccessFile.writeChar(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.RandomAccessFile.writeChar(int) with prover !!!! - no warnings
+Skipping proof of java.io.RandomAccessFile.writeInt(int) (Skipping java.io.RandomAccessFile.writeInt because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.writeLong(long) (Skipping java.io.RandomAccessFile.writeLong because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.writeFloat(float) (Skipping java.io.RandomAccessFile.writeFloat because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.writeDouble(double) (Skipping java.io.RandomAccessFile.writeDouble because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.writeBytes(String) (Skipping java.io.RandomAccessFile.writeBytes because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.writeChars(String) (Skipping java.io.RandomAccessFile.writeChars because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Skipping proof of java.io.RandomAccessFile.writeUTF(String) (Skipping java.io.RandomAccessFile.writeUTF because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Starting proof of java.io.RandomAccessFile.initIDs() with prover !!!!
+Completed proof of java.io.RandomAccessFile.initIDs() with prover !!!! - no warnings
+Proving methods in java.io.RandomAccessFile.2
+Skipping proof of java.io.RandomAccessFile.2.openAndDelete(java.io.File,String) (Skipping java.io.RandomAccessFile.2.openAndDelete because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Completed proving methods in java.io.RandomAccessFile.2
+Skipping proof of java.io.RandomAccessFile.<clinit>() (Skipping java.io.RandomAccessFile.<clinit> because it does not match .*java\.io\.RandomAccessFile\.(getChannel|getFD|getFilePointer|initIDs|length0|open0|read0|readBoolean|readBytes0|readChar|readUnsignedByte|seek0|setLength0|write0|writeBoolean|writeByte|writeBytes0|writeChar)\(.*)
+Completed proving methods in java.io.RandomAccessFile

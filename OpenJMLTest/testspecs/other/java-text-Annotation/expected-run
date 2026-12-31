@@ -1,0 +1,13 @@
+OUT:
+testspecs/other/java-text-Annotation/TestAnnotation.java:29: verify: JML assertion is false
+        //@ check a.getValue() != o;
+            ^
+testspecs/other/java-text-Annotation/TestAnnotation.java:35: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-text-Annotation/TestAnnotation.java:40: verify: JML assertion is false
+        //@ check a.getValue() != null;
+            ^
+DONE
+
+ERR:

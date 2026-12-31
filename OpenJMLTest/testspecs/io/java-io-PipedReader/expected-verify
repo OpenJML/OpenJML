@@ -1,0 +1,23 @@
+Proving methods in java.io.PipedReader
+Starting proof of java.io.PipedReader.PipedReader(java.io.PipedWriter) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.PipedReader.PipedReader(java.io.PipedWriter) with prover !!!! - no warnings
+Skipping proof of java.io.PipedReader.PipedReader(java.io.PipedWriter,int) (Skipping java.io.PipedReader.PipedReader because it does not match .*PipedReader\.(connect|initPipe|receivedLast)\(.*;.*PipedReader\.PipedReader\(java\.io\.PipedWriter\))
+Skipping proof of java.io.PipedReader.PipedReader() (Skipping java.io.PipedReader.PipedReader because it does not match .*PipedReader\.(connect|initPipe|receivedLast)\(.*;.*PipedReader\.PipedReader\(java\.io\.PipedWriter\))
+Skipping proof of java.io.PipedReader.PipedReader(int) (Skipping java.io.PipedReader.PipedReader because it does not match .*PipedReader\.(connect|initPipe|receivedLast)\(.*;.*PipedReader\.PipedReader\(java\.io\.PipedWriter\))
+Starting proof of java.io.PipedReader.initPipe(int) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.PipedReader.initPipe(int) with prover !!!! - no warnings
+Starting proof of java.io.PipedReader.connect(java.io.PipedWriter) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.PipedReader.connect(java.io.PipedWriter) with prover !!!! - no warnings
+Skipping proof of java.io.PipedReader.receive(int) (Skipping java.io.PipedReader.receive because it does not match .*PipedReader\.(connect|initPipe|receivedLast)\(.*;.*PipedReader\.PipedReader\(java\.io\.PipedWriter\))
+Skipping proof of java.io.PipedReader.receive(char[],int,int) (Skipping java.io.PipedReader.receive because it does not match .*PipedReader\.(connect|initPipe|receivedLast)\(.*;.*PipedReader\.PipedReader\(java\.io\.PipedWriter\))
+Starting proof of java.io.PipedReader.receivedLast() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.PipedReader.receivedLast() with prover !!!! - no warnings
+Skipping proof of java.io.PipedReader.read() (Skipping java.io.PipedReader.read because it does not match .*PipedReader\.(connect|initPipe|receivedLast)\(.*;.*PipedReader\.PipedReader\(java\.io\.PipedWriter\))
+Skipping proof of java.io.PipedReader.read(char[],int,int) (Skipping java.io.PipedReader.read because it does not match .*PipedReader\.(connect|initPipe|receivedLast)\(.*;.*PipedReader\.PipedReader\(java\.io\.PipedWriter\))
+Skipping proof of java.io.PipedReader.ready() (Skipping java.io.PipedReader.ready because it does not match .*PipedReader\.(connect|initPipe|receivedLast)\(.*;.*PipedReader\.PipedReader\(java\.io\.PipedWriter\))
+Skipping proof of java.io.PipedReader.close() (Skipping java.io.PipedReader.close because it does not match .*PipedReader\.(connect|initPipe|receivedLast)\(.*;.*PipedReader\.PipedReader\(java\.io\.PipedWriter\))
+Completed proving methods in java.io.PipedReader

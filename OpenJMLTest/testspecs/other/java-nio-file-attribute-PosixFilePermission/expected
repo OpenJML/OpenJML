@@ -1,0 +1,14 @@
+Proving methods in TestPosixFilePermission
+Starting proof of TestPosixFilePermission.constants() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPosixFilePermission.constants() with prover !!!! - no warnings
+Starting proof of TestPosixFilePermission.valueOf() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestPosixFilePermission.valueOf() with prover !!!! - no warnings
+Starting proof of TestPosixFilePermission.wrong_valueOf() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-attribute-PosixFilePermission/TestPosixFilePermission.java:29: verify: The prover cannot establish an assertion (Assert) in method wrong_valueOf
+        //@ check e == PosixFilePermission.OWNER_READ;
+            ^
+Completed proof of TestPosixFilePermission.wrong_valueOf() with prover !!!! - with warnings
+Completed proving methods in TestPosixFilePermission
+1 verification failure

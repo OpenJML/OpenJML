@@ -1,0 +1,19 @@
+Proving methods in TestObjectInputValidation
+Proving methods in TestObjectInputValidation.Valid
+Starting proof of TestObjectInputValidation.Valid.Valid() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputValidation.Valid.Valid() with prover !!!! - no warnings
+Starting proof of TestObjectInputValidation.Valid.validateObject() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputValidation.Valid.validateObject() with prover !!!! - no warnings
+Completed proving methods in TestObjectInputValidation.Valid
+Starting proof of TestObjectInputValidation.validate(java.io.ObjectInputValidation) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestObjectInputValidation.validate(java.io.ObjectInputValidation) with prover !!!! - no warnings
+Starting proof of TestObjectInputValidation.wrong_validate(java.io.ObjectInputValidation) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-ObjectInputValidation/TestObjectInputValidation.java:26: verify: The prover cannot establish an assertion (Assert) in method wrong_validate
+        //@ check v == null;
+            ^
+Completed proof of TestObjectInputValidation.wrong_validate(java.io.ObjectInputValidation) with prover !!!! - with warnings
+Completed proving methods in TestObjectInputValidation
+1 verification failure

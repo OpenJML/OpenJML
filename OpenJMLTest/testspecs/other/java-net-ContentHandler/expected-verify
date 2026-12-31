@@ -1,0 +1,8 @@
+Proving methods in java.net.ContentHandler
+Starting proof of java.net.ContentHandler.ContentHandler() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.ContentHandler.ContentHandler() with prover !!!! - no warnings
+Starting proof of java.net.ContentHandler.getContent(java.net.URLConnection) with prover !!!!
+Completed proof of java.net.ContentHandler.getContent(java.net.URLConnection) with prover !!!! - no warnings
+Skipping proof of java.net.ContentHandler.getContent(java.net.URLConnection,Class[]) (Skipping java.net.ContentHandler.getContent because it does not match .*ContentHandler\.(ContentHandler)\(.*;.*ContentHandler\.getContent\(java\.net\.URLConnection\))
+Completed proving methods in java.net.ContentHandler

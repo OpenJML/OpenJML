@@ -1,0 +1,22 @@
+OUT:
+testspecs/other/java-nio-file-FileSystems/TestFileSystems.java:49: verify: JML assertion is false
+        //@ check f != FileSystems.getDefault();
+            ^
+testspecs/other/java-nio-file-FileSystems/TestFileSystems.java:54: verify: JML assertion is false
+        //@ check f == null;
+            ^
+testspecs/other/java-nio-file-FileSystems/TestFileSystems.java:60: verify: JML assertion is false
+        //@ check failed;
+            ^
+testspecs/other/java-nio-file-FileSystems/TestFileSystems.java:83: verify: JML assertion is false
+        //@ check a == b;
+            ^
+testspecs/other/java-nio-file-FileSystems/TestFileSystems.java:89: verify: JML assertion is false
+        //@ check c == b;
+            ^
+testspecs/other/java-nio-file-FileSystems/TestFileSystems.java:96: verify: JML assertion is false
+        //@ check a == b;
+            ^
+DONE
+
+ERR:

@@ -1,0 +1,44 @@
+Proving methods in java.text.MessageFormat
+Skipping proof of java.text.MessageFormat.MessageFormat(String) (Skipping java.text.MessageFormat.MessageFormat because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.MessageFormat(String,java.util.@Nullable Locale) (Skipping java.text.MessageFormat.MessageFormat because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.setLocale(java.util.@Nullable Locale) (Skipping java.text.MessageFormat.setLocale because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Starting proof of java.text.MessageFormat.getLocale() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.MessageFormat.getLocale() with prover !!!! - no warnings
+Skipping proof of java.text.MessageFormat.applyPattern(String) (Skipping java.text.MessageFormat.applyPattern because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.toPattern() (Skipping java.text.MessageFormat.toPattern because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.setFormatsByArgumentIndex(java.text.@Nullable Format[]) (Skipping java.text.MessageFormat.setFormatsByArgumentIndex because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.setFormats(java.text.@Nullable Format[]) (Skipping java.text.MessageFormat.setFormats because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.setFormatByArgumentIndex(int,java.text.@Nullable Format) (Skipping java.text.MessageFormat.setFormatByArgumentIndex because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.setFormat(int,java.text.@Nullable Format) (Skipping java.text.MessageFormat.setFormat because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.getFormatsByArgumentIndex() (Skipping java.text.MessageFormat.getFormatsByArgumentIndex because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.getFormats() (Skipping java.text.MessageFormat.getFormats because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.format(@Nullable Object @Nullable [],StringBuffer,java.text.@Nullable FieldPosition) (Skipping java.text.MessageFormat.format because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.format(String,@Nullable Object@Nullable...) (Skipping java.text.MessageFormat.format because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.format(@Nullable Object,StringBuffer,java.text.FieldPosition) (Skipping java.text.MessageFormat.format because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.formatToCharacterIterator(Object) (Skipping java.text.MessageFormat.formatToCharacterIterator because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.parse(@Nullable String,java.text.ParsePosition) (Skipping java.text.MessageFormat.parse because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.parse(String) (Skipping java.text.MessageFormat.parse because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Starting proof of java.text.MessageFormat.parseObject(String,java.text.ParsePosition) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.text.MessageFormat.parseObject(String,java.text.ParsePosition) with prover !!!! - no warnings
+Skipping proof of java.text.MessageFormat.clone() (Skipping java.text.MessageFormat.clone because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.equals(@Nullable Object) (Skipping java.text.MessageFormat.equals because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.hashCode() (Skipping java.text.MessageFormat.hashCode because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Proving methods in java.text.MessageFormat.Field
+Skipping proof of java.text.MessageFormat.Field.Field(String) (Skipping java.text.MessageFormat.Field.Field because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.Field.readResolve() (Skipping java.text.MessageFormat.Field.readResolve because it matches the exclusion readResolve)
+Skipping proof of java.text.MessageFormat.Field.<clinit>() (Skipping java.text.MessageFormat.Field.<clinit> because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Completed proving methods in java.text.MessageFormat.Field
+Skipping proof of java.text.MessageFormat.subformat(Object[],StringBuffer,java.text.FieldPosition,java.util.List<java.text.AttributedCharacterIterator>) (Skipping java.text.MessageFormat.subformat because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Starting proof of java.text.MessageFormat.append(StringBuffer,java.text.CharacterIterator) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.MessageFormat.append(StringBuffer,java.text.CharacterIterator) with prover !!!! - no warnings
+Skipping proof of java.text.MessageFormat.makeFormat(int,int,StringBuilder[]) (Skipping java.text.MessageFormat.makeFormat because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Skipping proof of java.text.MessageFormat.findKeyword(String,String[]) (Skipping java.text.MessageFormat.findKeyword because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Starting proof of java.text.MessageFormat.copyAndFixQuotes(String,int,int,StringBuilder) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.text.MessageFormat.copyAndFixQuotes(String,int,int,StringBuilder) with prover !!!! - no warnings
+Skipping proof of java.text.MessageFormat.readObject(java.io.ObjectInputStream) (Skipping java.text.MessageFormat.readObject because it matches the exclusion readObject)
+Skipping proof of java.text.MessageFormat.<clinit>() (Skipping java.text.MessageFormat.<clinit> because it does not match .*MessageFormat\.(append|copyAndFixQuotes|getLocale|parseObject)\(.*)
+Completed proving methods in java.text.MessageFormat

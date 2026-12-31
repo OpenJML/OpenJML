@@ -1,0 +1,11 @@
+OUT:
+m 2
+test/gitbug1488_lib/A.java:27: verify: JML assertion is false
+        //@ check java.security.MessageDigest.SHA256_SIZE == 10; // false: the value of a constant is known
+            ^
+test/gitbug1488_lib/A.java:37: verify: JML model field or method has no implementation: java.lang.Integer.theInteger (not compiled with RAC)
+        //@ ghost int z = five.theInteger;
+                      ^
+Caught class org.jmlspecs.runtime.JmlAssertionError
+
+ERR:

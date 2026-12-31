@@ -1,0 +1,37 @@
+Proving methods in TestDirectoryIteratorException
+Starting proof of TestDirectoryIteratorException.construct_IOException() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDirectoryIteratorException.construct_IOException() with prover !!!! - no warnings
+Starting proof of TestDirectoryIteratorException.nullCause() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDirectoryIteratorException.nullCause() with prover !!!! - no warnings
+Starting proof of TestDirectoryIteratorException.unwrap() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestDirectoryIteratorException.unwrap() with prover !!!! - no warnings
+Starting proof of TestDirectoryIteratorException.wrong_construct_IOException_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-DirectoryIteratorException/TestDirectoryIteratorException.java:46: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_IOException_1
+        //@ check e.getCause() != c;
+            ^
+Completed proof of TestDirectoryIteratorException.wrong_construct_IOException_1() with prover !!!! - with warnings
+Starting proof of TestDirectoryIteratorException.wrong_construct_IOException_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-DirectoryIteratorException/TestDirectoryIteratorException.java:53: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_IOException_2
+        //@ check msg == null;
+            ^
+Completed proof of TestDirectoryIteratorException.wrong_construct_IOException_2() with prover !!!! - with warnings
+Starting proof of TestDirectoryIteratorException.wrong_construct_IOException_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-DirectoryIteratorException/TestDirectoryIteratorException.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_IOException_3
+        //@ check !thrown;
+            ^
+Completed proof of TestDirectoryIteratorException.wrong_construct_IOException_3() with prover !!!! - with warnings
+Starting proof of TestDirectoryIteratorException.wrong_nullCause() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-DirectoryIteratorException/TestDirectoryIteratorException.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_nullCause
+        //@ check !thrown;
+            ^
+Completed proof of TestDirectoryIteratorException.wrong_nullCause() with prover !!!! - with warnings
+Starting proof of TestDirectoryIteratorException.wrong_unwrap() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-DirectoryIteratorException/TestDirectoryIteratorException.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_unwrap
+        //@ check caught != c;
+            ^
+Completed proof of TestDirectoryIteratorException.wrong_unwrap() with prover !!!! - with warnings
+Completed proving methods in TestDirectoryIteratorException
+5 verification failures

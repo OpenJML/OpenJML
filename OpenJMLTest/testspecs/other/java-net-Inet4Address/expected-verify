@@ -1,0 +1,33 @@
+Proving methods in java.net.Inet4Address
+Skipping proof of java.net.Inet4Address.Inet4Address() (Skipping java.net.Inet4Address.Inet4Address because it does not match .*Inet4Address\.(addressValue|init|isLoopbackAddress|isMCGlobal|isMCNodeLocal)\(.*)
+Skipping proof of java.net.Inet4Address.Inet4Address(String,byte[]) (Skipping java.net.Inet4Address.Inet4Address because it does not match .*Inet4Address\.(addressValue|init|isLoopbackAddress|isMCGlobal|isMCNodeLocal)\(.*)
+Skipping proof of java.net.Inet4Address.Inet4Address(String,int) (Skipping java.net.Inet4Address.Inet4Address because it does not match .*Inet4Address\.(addressValue|init|isLoopbackAddress|isMCGlobal|isMCNodeLocal)\(.*)
+Skipping proof of java.net.Inet4Address.writeReplace() (Skipping java.net.Inet4Address.writeReplace because it matches the exclusion writeReplace)
+Skipping proof of java.net.Inet4Address.isMulticastAddress() (Skipping java.net.Inet4Address.isMulticastAddress because it does not match .*Inet4Address\.(addressValue|init|isLoopbackAddress|isMCGlobal|isMCNodeLocal)\(.*)
+Skipping proof of java.net.Inet4Address.isAnyLocalAddress() (Skipping java.net.Inet4Address.isAnyLocalAddress because it does not match .*Inet4Address\.(addressValue|init|isLoopbackAddress|isMCGlobal|isMCNodeLocal)\(.*)
+Starting proof of java.net.Inet4Address.isLoopbackAddress() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Inet4Address.isLoopbackAddress() with prover !!!! - no warnings
+Skipping proof of java.net.Inet4Address.isLinkLocalAddress() (Skipping java.net.Inet4Address.isLinkLocalAddress because it does not match .*Inet4Address\.(addressValue|init|isLoopbackAddress|isMCGlobal|isMCNodeLocal)\(.*)
+Skipping proof of java.net.Inet4Address.isSiteLocalAddress() (Skipping java.net.Inet4Address.isSiteLocalAddress because it does not match .*Inet4Address\.(addressValue|init|isLoopbackAddress|isMCGlobal|isMCNodeLocal)\(.*)
+Starting proof of java.net.Inet4Address.isMCGlobal() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Inet4Address.isMCGlobal() with prover !!!! - no warnings
+Starting proof of java.net.Inet4Address.isMCNodeLocal() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Inet4Address.isMCNodeLocal() with prover !!!! - no warnings
+Skipping proof of java.net.Inet4Address.isMCLinkLocal() (Skipping java.net.Inet4Address.isMCLinkLocal because it does not match .*Inet4Address\.(addressValue|init|isLoopbackAddress|isMCGlobal|isMCNodeLocal)\(.*)
+Skipping proof of java.net.Inet4Address.isMCSiteLocal() (Skipping java.net.Inet4Address.isMCSiteLocal because it does not match .*Inet4Address\.(addressValue|init|isLoopbackAddress|isMCGlobal|isMCNodeLocal)\(.*)
+Skipping proof of java.net.Inet4Address.isMCOrgLocal() (Skipping java.net.Inet4Address.isMCOrgLocal because it does not match .*Inet4Address\.(addressValue|init|isLoopbackAddress|isMCGlobal|isMCNodeLocal)\(.*)
+Skipping proof of java.net.Inet4Address.getAddress() (Skipping java.net.Inet4Address.getAddress because it does not match .*Inet4Address\.(addressValue|init|isLoopbackAddress|isMCGlobal|isMCNodeLocal)\(.*)
+Starting proof of java.net.Inet4Address.addressValue() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.Inet4Address.addressValue() with prover !!!! - no warnings
+Skipping proof of java.net.Inet4Address.getHostAddress() (Skipping java.net.Inet4Address.getHostAddress because it does not match .*Inet4Address\.(addressValue|init|isLoopbackAddress|isMCGlobal|isMCNodeLocal)\(.*)
+Skipping proof of java.net.Inet4Address.hashCode() (Skipping java.net.Inet4Address.hashCode because it does not match .*Inet4Address\.(addressValue|init|isLoopbackAddress|isMCGlobal|isMCNodeLocal)\(.*)
+Skipping proof of java.net.Inet4Address.equals(@Nullable Object) (Skipping java.net.Inet4Address.equals because it does not match .*Inet4Address\.(addressValue|init|isLoopbackAddress|isMCGlobal|isMCNodeLocal)\(.*)
+Skipping proof of java.net.Inet4Address.numericToTextFormat(byte[]) (Skipping java.net.Inet4Address.numericToTextFormat because it does not match .*Inet4Address\.(addressValue|init|isLoopbackAddress|isMCGlobal|isMCNodeLocal)\(.*)
+Starting proof of java.net.Inet4Address.init() with prover !!!!
+Completed proof of java.net.Inet4Address.init() with prover !!!! - no warnings
+Skipping proof of java.net.Inet4Address.<clinit>() (Skipping java.net.Inet4Address.<clinit> because it does not match .*Inet4Address\.(addressValue|init|isLoopbackAddress|isMCGlobal|isMCNodeLocal)\(.*)
+Completed proving methods in java.net.Inet4Address

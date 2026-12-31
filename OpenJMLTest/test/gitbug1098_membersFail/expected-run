@@ -22,7 +22,7 @@ test/gitbug1098_members/A.java:29: verify: JML assertion is false
         //@ check i.c == 0;
             ^
 Bad
-test/gitbug1098_members/A.java:26: verify: JML model field or method has no implementation; the clause is skipped: I.v
+test/gitbug1098_members/A.java:26: verify: JML model field or method has no implementation; the specification case is skipped: I.v
         old(i);
            ^
 test/gitbug1098_members/A.java:20: verify: Associated declaration: test/gitbug1098_members/A.java:26:

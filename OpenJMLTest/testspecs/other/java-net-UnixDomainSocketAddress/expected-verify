@@ -1,0 +1,22 @@
+Proving methods in java.net.UnixDomainSocketAddress
+Proving methods in java.net.UnixDomainSocketAddress.Ser
+Skipping proof of java.net.UnixDomainSocketAddress.Ser.Ser(String) (Skipping java.net.UnixDomainSocketAddress.Ser.Ser because it does not match .*java\.net\.UnixDomainSocketAddress\.(UnixDomainSocketAddress|getPath)\(.*;.*java\.net\.UnixDomainSocketAddress\.of\((java\.lang\.)?String\))
+Skipping proof of java.net.UnixDomainSocketAddress.Ser.readResolve() (Skipping java.net.UnixDomainSocketAddress.Ser.readResolve because it matches the exclusion readResolve)
+Completed proving methods in java.net.UnixDomainSocketAddress.Ser
+Skipping proof of java.net.UnixDomainSocketAddress.writeReplace() (Skipping java.net.UnixDomainSocketAddress.writeReplace because it matches the exclusion writeReplace)
+Skipping proof of java.net.UnixDomainSocketAddress.readObject(java.io.ObjectInputStream) (Skipping java.net.UnixDomainSocketAddress.readObject because it matches the exclusion readObject)
+Skipping proof of java.net.UnixDomainSocketAddress.readObjectNoData() (Skipping java.net.UnixDomainSocketAddress.readObjectNoData because it matches the exclusion readObjectNoData)
+Starting proof of java.net.UnixDomainSocketAddress.UnixDomainSocketAddress(java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.net.UnixDomainSocketAddress.UnixDomainSocketAddress(java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of java.net.UnixDomainSocketAddress.of(String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.UnixDomainSocketAddress.of(String) with prover !!!! - no warnings
+Skipping proof of java.net.UnixDomainSocketAddress.of(java.nio.file.Path) (Skipping java.net.UnixDomainSocketAddress.of because it does not match .*java\.net\.UnixDomainSocketAddress\.(UnixDomainSocketAddress|getPath)\(.*;.*java\.net\.UnixDomainSocketAddress\.of\((java\.lang\.)?String\))
+Starting proof of java.net.UnixDomainSocketAddress.getPath() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.UnixDomainSocketAddress.getPath() with prover !!!! - no warnings
+Skipping proof of java.net.UnixDomainSocketAddress.hashCode() (Skipping java.net.UnixDomainSocketAddress.hashCode because it does not match .*java\.net\.UnixDomainSocketAddress\.(UnixDomainSocketAddress|getPath)\(.*;.*java\.net\.UnixDomainSocketAddress\.of\((java\.lang\.)?String\))
+Skipping proof of java.net.UnixDomainSocketAddress.equals(@Nullable Object) (Skipping java.net.UnixDomainSocketAddress.equals because it does not match .*java\.net\.UnixDomainSocketAddress\.(UnixDomainSocketAddress|getPath)\(.*;.*java\.net\.UnixDomainSocketAddress\.of\((java\.lang\.)?String\))
+Skipping proof of java.net.UnixDomainSocketAddress.toString() (Skipping java.net.UnixDomainSocketAddress.toString because it does not match .*java\.net\.UnixDomainSocketAddress\.(UnixDomainSocketAddress|getPath)\(.*;.*java\.net\.UnixDomainSocketAddress\.of\((java\.lang\.)?String\))
+Completed proving methods in java.net.UnixDomainSocketAddress

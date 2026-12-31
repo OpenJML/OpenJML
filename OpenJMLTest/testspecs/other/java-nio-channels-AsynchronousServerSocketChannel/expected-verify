@@ -1,0 +1,23 @@
+Proving methods in java.nio.channels.AsynchronousServerSocketChannel
+Starting proof of java.nio.channels.AsynchronousServerSocketChannel.AsynchronousServerSocketChannel(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.channels.AsynchronousServerSocketChannel.AsynchronousServerSocketChannel(java.nio.channels.spi.AsynchronousChannelProvider) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousServerSocketChannel.provider() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.AsynchronousServerSocketChannel.provider() with prover !!!! - no warnings
+Skipping proof of java.nio.channels.AsynchronousServerSocketChannel.open(java.nio.channels.@Nullable AsynchronousChannelGroup) (Skipping java.nio.channels.AsynchronousServerSocketChannel.open because it does not match .*AsynchronousServerSocketChannel\.(AsynchronousServerSocketChannel|<A>accept|accept|bind|getLocalAddress|provider|<T>setOption)\(.*)
+Skipping proof of java.nio.channels.AsynchronousServerSocketChannel.open() (Skipping java.nio.channels.AsynchronousServerSocketChannel.open because it does not match .*AsynchronousServerSocketChannel\.(AsynchronousServerSocketChannel|<A>accept|accept|bind|getLocalAddress|provider|<T>setOption)\(.*)
+Starting proof of java.nio.channels.AsynchronousServerSocketChannel.bind(java.net.@Nullable SocketAddress) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.nio.channels.AsynchronousServerSocketChannel.bind(java.net.@Nullable SocketAddress) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousServerSocketChannel.bind(java.net.@Nullable SocketAddress,int) with prover !!!!
+Completed proof of java.nio.channels.AsynchronousServerSocketChannel.bind(java.net.@Nullable SocketAddress,int) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousServerSocketChannel.<T>setOption(java.net.SocketOption<T>,@Nullable T) with prover !!!!
+Completed proof of java.nio.channels.AsynchronousServerSocketChannel.<T>setOption(java.net.SocketOption<T>,@Nullable T) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousServerSocketChannel.<A>accept(@Nullable A,java.nio.channels.CompletionHandler<java.nio.channels.AsynchronousSocketChannel,? super A>) with prover !!!!
+Completed proof of java.nio.channels.AsynchronousServerSocketChannel.<A>accept(@Nullable A,java.nio.channels.CompletionHandler<java.nio.channels.AsynchronousSocketChannel,? super A>) with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousServerSocketChannel.accept() with prover !!!!
+Completed proof of java.nio.channels.AsynchronousServerSocketChannel.accept() with prover !!!! - no warnings
+Starting proof of java.nio.channels.AsynchronousServerSocketChannel.getLocalAddress() with prover !!!!
+Completed proof of java.nio.channels.AsynchronousServerSocketChannel.getLocalAddress() with prover !!!! - no warnings
+Completed proving methods in java.nio.channels.AsynchronousServerSocketChannel

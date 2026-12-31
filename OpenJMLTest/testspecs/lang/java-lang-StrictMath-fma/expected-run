@@ -1,6 +1,41 @@
 OUT:
-Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Double.identical
-Skipping a specification clause because it contains an uncompiled model method: 'boolean java.lang.Float.identical
+testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:59: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Double.identical (not compiled with RAC)
+        double r = StrictMath.clamp(v, min, max);
+                                   ^
+$SPECS/java/lang/StrictMath.jml:*: verify: Associated declaration: testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:59:
+      @   ensures Double.identical(\result, Math.clamp(value, min, max));
+          ^
+    (see the option --rac-missing-model-rep)
+testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:67: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Float.identical (not compiled with RAC)
+        float r = StrictMath.clamp(v, min, max);
+                                  ^
+$SPECS/java/lang/StrictMath.jml:*: verify: Associated declaration: testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:67:
+      @   ensures Float.identical(\result, Math.clamp(value, min, max));
+          ^
+testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:119: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Double.identical (not compiled with RAC)
+        double r = StrictMath.nextDown(d);
+                                      ^
+$SPECS/java/lang/StrictMath.jml:*: verify: Associated declaration: testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:119:
+      @   ensures Double.identical(\result, Math.nextDown(d));
+          ^
+testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:125: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Float.identical (not compiled with RAC)
+        float r = StrictMath.nextDown(f);
+                                     ^
+$SPECS/java/lang/StrictMath.jml:*: verify: Associated declaration: testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:125:
+      @   ensures Float.identical(\result, Math.nextDown(f));
+          ^
+testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:143: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Double.identical (not compiled with RAC)
+        double r = StrictMath.fma(Double.NaN, a, b);
+                                 ^
+$SPECS/java/lang/StrictMath.jml:*: verify: Associated declaration: testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:143:
+      @   ensures Double.identical(\result, Math.fma(a, b, c));
+          ^
+testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:150: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Float.identical (not compiled with RAC)
+        float r = StrictMath.fma(a, Float.NaN, b);
+                                ^
+$SPECS/java/lang/StrictMath.jml:*: verify: Associated declaration: testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:150:
+      @   ensures Float.identical(\result, Math.fma(a, b, c));
+          ^
 testspecs/lang/java-lang-StrictMath-fma/TestStrictMathFma.java:196: verify: JML assertion is false
         //@ check r == v;
             ^

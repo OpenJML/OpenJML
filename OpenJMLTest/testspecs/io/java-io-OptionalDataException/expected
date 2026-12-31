@@ -1,0 +1,11 @@
+Proving methods in TestOptionalDataException
+Starting proof of TestOptionalDataException.fields(java.io.OptionalDataException) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestOptionalDataException.fields(java.io.OptionalDataException) with prover !!!! - no warnings
+Starting proof of TestOptionalDataException.wrong_length(java.io.OptionalDataException) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/io/java-io-OptionalDataException/TestOptionalDataException.java:36: verify: The prover cannot establish an assertion (Assert) in method wrong_length
+        //@ check e.length == 0;
+            ^
+Completed proof of TestOptionalDataException.wrong_length(java.io.OptionalDataException) with prover !!!! - with warnings
+Completed proving methods in TestOptionalDataException
+1 verification failure

@@ -1,0 +1,31 @@
+OUT:
+testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:46: verify: JML assertion is false
+        //@ check !(d == c & !b);
+            ^
+testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:54: verify: JML assertion is false
+        //@ check !b;
+            ^
+testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:84: verify: JML assertion is false
+        //@ check k != c.blockingLock();
+            ^
+testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:90: verify: JML assertion is false
+        //@ check p != c.provider();
+            ^
+testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:97: verify: JML assertion is false
+        //@ check !(n > 0);
+            ^
+testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:103: verify: JML assertion is false
+        //@ check a != null;
+            ^
+testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:109: verify: JML assertion is false
+        //@ check k.channel() != c;
+            ^
+testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:115: verify: JML assertion is false
+        //@ check a != "a";
+            ^
+testspecs/other/java-nio-channels-SelectableChannel/TestSelectableChannel.java:121: verify: JML assertion is false
+        //@ check k.selector() != s;
+            ^
+DONE
+
+ERR:

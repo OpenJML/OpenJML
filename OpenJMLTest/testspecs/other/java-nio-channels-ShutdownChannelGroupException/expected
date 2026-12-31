@@ -1,0 +1,21 @@
+Proving methods in TestShutdownChannelGroupException
+Starting proof of TestShutdownChannelGroupException.construct_noargs() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestShutdownChannelGroupException.construct_noargs() with prover !!!! - no warnings
+Starting proof of TestShutdownChannelGroupException.wrong_construct_noargs_1() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-ShutdownChannelGroupException/TestShutdownChannelGroupException.java:29: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_1
+        //@ check msg0 != null;
+            ^
+Completed proof of TestShutdownChannelGroupException.wrong_construct_noargs_1() with prover !!!! - with warnings
+Starting proof of TestShutdownChannelGroupException.wrong_construct_noargs_2() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-ShutdownChannelGroupException/TestShutdownChannelGroupException.java:34: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_2
+        //@ check e0.getCause() != null;
+            ^
+Completed proof of TestShutdownChannelGroupException.wrong_construct_noargs_2() with prover !!!! - with warnings
+Starting proof of TestShutdownChannelGroupException.wrong_construct_noargs_3() with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-channels-ShutdownChannelGroupException/TestShutdownChannelGroupException.java:42: verify: The prover cannot establish an assertion (Assert) in method wrong_construct_noargs_3
+        //@ check !(!thrown & e0.getCause() == c2);
+            ^
+Completed proof of TestShutdownChannelGroupException.wrong_construct_noargs_3() with prover !!!! - with warnings
+Completed proving methods in TestShutdownChannelGroupException
+3 verification failures

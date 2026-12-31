@@ -1,0 +1,40 @@
+OUT:
+testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:52: verify: JML assertion is false
+        //@ check g != f;
+            ^
+testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:58: verify: JML assertion is false
+        //@ check h != null;
+            ^
+testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:101: verify: JML assertion is false
+        //@ check !(a >= -1);
+            ^
+testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:107: verify: JML assertion is false
+        //@ check !(d >= 1);
+            ^
+testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:113: verify: JML assertion is false
+        //@ check !(r >= 0);
+            ^
+testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:119: verify: JML assertion is false
+        //@ check !(s >= 0);
+            ^
+testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:124: verify: JML assertion is false
+        //@ check g == f;
+            ^
+testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:130: verify: JML assertion is false
+        //@ check h == f;
+            ^
+testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:137: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:142: verify: JML assertion is false
+        //@ check a.length != 3;
+            ^
+testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:148: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/io/java-io-ObjectInputFilter/TestObjectInputFilter.java:154: verify: JML assertion is false
+        //@ check o == null;
+            ^
+DONE
+
+ERR:

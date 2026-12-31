@@ -1,0 +1,7 @@
+OUT:
+testspecs/other/java-nio-file-attribute-DosFileAttributeView/TestDosFileAttributeView.java:42: verify: JML assertion is false
+        //@ check !(s.equals("dos"));
+            ^
+DONE
+
+ERR:

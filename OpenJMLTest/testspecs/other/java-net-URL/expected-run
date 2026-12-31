@@ -1,0 +1,58 @@
+OUT:
+testspecs/other/java-net-URL/TestURL.java:103: verify: JML assertion is false
+        //@ check u.getPort() != 80;
+            ^
+testspecs/other/java-net-URL/TestURL.java:109: verify: JML assertion is false
+        //@ check p != u.getProtocol();
+            ^
+testspecs/other/java-net-URL/TestURL.java:115: verify: JML assertion is false
+        //@ check f != u.getFile();
+            ^
+testspecs/other/java-net-URL/TestURL.java:122: verify: JML assertion is false
+        //@ check v.getPort() != -1;
+            ^
+testspecs/other/java-net-URL/TestURL.java:130: verify: JML assertion is false
+        //@ check !(d >= -1);
+            ^
+testspecs/other/java-net-URL/TestURL.java:135: verify: JML assertion is false
+        //@ check q != u.getQuery();
+            ^
+testspecs/other/java-net-URL/TestURL.java:140: verify: JML assertion is false
+        //@ check h != u.getHost();
+            ^
+testspecs/other/java-net-URL/TestURL.java:146: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-URL/TestURL.java:152: verify: JML assertion is false
+        //@ check j == null;
+            ^
+testspecs/other/java-net-URL/TestURL.java:159: verify: JML assertion is false
+        //@ check !(s != null & t != null);
+            ^
+testspecs/other/java-net-URL/TestURL.java:164: verify: JML assertion is false
+        //@ check b;
+            ^
+testspecs/other/java-net-URL/TestURL.java:170: verify: JML assertion is false
+        //@ check c;
+            ^
+testspecs/other/java-net-URL/TestURL.java:177: verify: JML assertion is false
+        //@ check !d;
+            ^
+testspecs/other/java-net-URL/TestURL.java:183: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-net-URL/TestURL.java:212: verify: JML assertion is false
+        //@ check c == null;
+            ^
+testspecs/other/java-net-URL/TestURL.java:218: verify: JML assertion is false
+        //@ check s == null;
+            ^
+testspecs/other/java-net-URL/TestURL.java:224: verify: JML assertion is false
+        //@ check u == null;
+            ^
+testspecs/other/java-net-URL/TestURL.java:229: verify: JML assertion is false
+        //@ check u == null;
+            ^
+DONE
+
+ERR:

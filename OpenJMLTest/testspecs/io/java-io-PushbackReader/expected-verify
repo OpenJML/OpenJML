@@ -1,0 +1,29 @@
+Proving methods in java.io.PushbackReader
+Skipping proof of java.io.PushbackReader.PushbackReader(java.io.Reader,int) (Skipping java.io.PushbackReader.PushbackReader because it does not match .*PushbackReader\.(ensureOpen|mark|markSupported|ready|reset)\(.*;.*PushbackReader\.read\(\);.*PushbackReader\.unread\(char\[\]\))
+Skipping proof of java.io.PushbackReader.PushbackReader(java.io.Reader) (Skipping java.io.PushbackReader.PushbackReader because it does not match .*PushbackReader\.(ensureOpen|mark|markSupported|ready|reset)\(.*;.*PushbackReader\.read\(\);.*PushbackReader\.unread\(char\[\]\))
+Starting proof of java.io.PushbackReader.ensureOpen() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.PushbackReader.ensureOpen() with prover !!!! - no warnings
+Starting proof of java.io.PushbackReader.read() with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at return statement : OK
+Completed proof of java.io.PushbackReader.read() with prover !!!! - no warnings
+Skipping proof of java.io.PushbackReader.read(char[],int,int) (Skipping java.io.PushbackReader.read because it does not match .*PushbackReader\.(ensureOpen|mark|markSupported|ready|reset)\(.*;.*PushbackReader\.read\(\);.*PushbackReader\.unread\(char\[\]\))
+Skipping proof of java.io.PushbackReader.unread(int) (Skipping java.io.PushbackReader.unread because it does not match .*PushbackReader\.(ensureOpen|mark|markSupported|ready|reset)\(.*;.*PushbackReader\.read\(\);.*PushbackReader\.unread\(char\[\]\))
+Skipping proof of java.io.PushbackReader.unread(char[],int,int) (Skipping java.io.PushbackReader.unread because it does not match .*PushbackReader\.(ensureOpen|mark|markSupported|ready|reset)\(.*;.*PushbackReader\.read\(\);.*PushbackReader\.unread\(char\[\]\))
+Starting proof of java.io.PushbackReader.unread(char[]) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.io.PushbackReader.unread(char[]) with prover !!!! - no warnings
+Starting proof of java.io.PushbackReader.ready() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.PushbackReader.ready() with prover !!!! - no warnings
+Starting proof of java.io.PushbackReader.mark(int) with prover !!!!
+Completed proof of java.io.PushbackReader.mark(int) with prover !!!! - no warnings
+Starting proof of java.io.PushbackReader.reset() with prover !!!!
+Completed proof of java.io.PushbackReader.reset() with prover !!!! - no warnings
+Starting proof of java.io.PushbackReader.markSupported() with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.io.PushbackReader.markSupported() with prover !!!! - no warnings
+Skipping proof of java.io.PushbackReader.close() (Skipping java.io.PushbackReader.close because it does not match .*PushbackReader\.(ensureOpen|mark|markSupported|ready|reset)\(.*;.*PushbackReader\.read\(\);.*PushbackReader\.unread\(char\[\]\))
+Skipping proof of java.io.PushbackReader.skip(long) (Skipping java.io.PushbackReader.skip because it does not match .*PushbackReader\.(ensureOpen|mark|markSupported|ready|reset)\(.*;.*PushbackReader\.read\(\);.*PushbackReader\.unread\(char\[\]\))
+Completed proving methods in java.io.PushbackReader

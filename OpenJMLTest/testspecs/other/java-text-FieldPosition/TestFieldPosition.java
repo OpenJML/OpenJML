@@ -16,6 +16,9 @@ public class TestFieldPosition {
         wrong_equality_2();
         wrong_equality_3();
         wrong_equality_4();
+        getSetEndIndex(new FieldPosition(1), 1, 2);
+        ofAttribute(java.text.NumberFormat.Field.INTEGER);
+        wrong_text(new FieldPosition(1));
         System.out.println("DONE");
     }
 
@@ -100,5 +103,35 @@ public class TestFieldPosition {
         e = p.equals(q);
         e = p.equals("x");
         //@ check e;
+    }
+
+    public static void getSetEndIndex(FieldPosition x, int a, int b) {
+        int p = x.getEndIndex();
+        x.setEndIndex(a);
+        int q = x.getEndIndex();
+        x.setEndIndex(b);
+        int r = x.getEndIndex();
+        x.setEndIndex(q);
+        int s = x.getEndIndex();
+        //@ check q == a & r == b & s == a;
+    }
+
+    public static void ofAttribute(java.text.Format.Field a) {
+        FieldPosition p = new FieldPosition(a);
+        int f = p.getField(), b = p.getBeginIndex();
+        /*@ nullable */ java.text.Format.Field c = p.getFieldAttribute();
+        //@ check f == -1 & b == 0 & c == a;
+        String s = p.toString();
+        p.setBeginIndex(3);
+        String t = p.toString();
+        int d = p.getBeginIndex();
+        //@ check d == 3;
+    }
+
+    public static void wrong_text(FieldPosition p) {
+        String s = p.toString();
+        p.setBeginIndex(3);
+        String t = p.toString();
+        //@ check s.length() != t.length();
     }
 }

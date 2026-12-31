@@ -1,0 +1,10 @@
+OUT:
+testspecs/other/java-nio-file-attribute-AclFileAttributeView/TestAclFileAttributeView.java:35: verify: JML assertion is false
+        //@ check !(s.equals("acl"));
+            ^
+testspecs/other/java-nio-file-attribute-AclFileAttributeView/TestAclFileAttributeView.java:41: verify: JML assertion is false
+        //@ check !b;
+            ^
+DONE
+
+ERR:

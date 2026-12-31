@@ -1,0 +1,45 @@
+Proving methods in TestMappedByteBuffer
+Starting proof of TestMappedByteBuffer.put(java.nio.MappedByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMappedByteBuffer.put(java.nio.MappedByteBuffer) with prover !!!! - no warnings
+Starting proof of TestMappedByteBuffer.wrong_put_1(java.nio.MappedByteBuffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-MappedByteBuffer/TestMappedByteBuffer.java:41: verify: The prover cannot establish an assertion (Assert) in method wrong_put_1
+        //@ check f != m;
+            ^
+Completed proof of TestMappedByteBuffer.wrong_put_1(java.nio.MappedByteBuffer) with prover !!!! - with warnings
+Starting proof of TestMappedByteBuffer.wrong_put_2(java.nio.MappedByteBuffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-MappedByteBuffer/TestMappedByteBuffer.java:49: verify: The prover cannot establish an assertion (Assert) in method wrong_put_2
+        //@ check b != 5;
+            ^
+Completed proof of TestMappedByteBuffer.wrong_put_2(java.nio.MappedByteBuffer) with prover !!!! - with warnings
+Starting proof of TestMappedByteBuffer.loadForce(java.nio.MappedByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMappedByteBuffer.loadForce(java.nio.MappedByteBuffer) with prover !!!! - no warnings
+Starting proof of TestMappedByteBuffer.badForce(java.nio.MappedByteBuffer) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestMappedByteBuffer.badForce(java.nio.MappedByteBuffer) with prover !!!! - no warnings
+Starting proof of TestMappedByteBuffer.wrong_loadForce_1(java.nio.MappedByteBuffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-MappedByteBuffer/TestMappedByteBuffer.java:71: verify: The prover cannot establish an assertion (Assert) in method wrong_loadForce_1
+        //@ check r != m;
+            ^
+Completed proof of TestMappedByteBuffer.wrong_loadForce_1(java.nio.MappedByteBuffer) with prover !!!! - with warnings
+Starting proof of TestMappedByteBuffer.wrong_loadForce_2(java.nio.MappedByteBuffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-MappedByteBuffer/TestMappedByteBuffer.java:79: verify: The prover cannot establish an assertion (Assert) in method wrong_loadForce_2
+        //@ check r != m;
+            ^
+Completed proof of TestMappedByteBuffer.wrong_loadForce_2(java.nio.MappedByteBuffer) with prover !!!! - with warnings
+Starting proof of TestMappedByteBuffer.wrong_badForce(java.nio.MappedByteBuffer) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-MappedByteBuffer/TestMappedByteBuffer.java:86: verify: The prover cannot establish an assertion (Assert) in method wrong_badForce
+        //@ check !thrown;
+            ^
+Completed proof of TestMappedByteBuffer.wrong_badForce(java.nio.MappedByteBuffer) with prover !!!! - with warnings
+Starting proof of TestMappedByteBuffer.positions(java.nio.MappedByteBuffer) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestMappedByteBuffer.positions(java.nio.MappedByteBuffer) with prover !!!! - no warnings
+Starting proof of TestMappedByteBuffer.copies(java.nio.MappedByteBuffer) with prover !!!!
+Feasibility check - at return statement : OK
+Feasibility check - at implicit return : OK
+Completed proof of TestMappedByteBuffer.copies(java.nio.MappedByteBuffer) with prover !!!! - no warnings
+Completed proving methods in TestMappedByteBuffer
+5 verification failures

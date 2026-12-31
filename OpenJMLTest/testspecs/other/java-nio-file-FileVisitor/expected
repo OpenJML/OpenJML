@@ -1,0 +1,43 @@
+Proving methods in TestFileVisitor
+Proving methods in TestFileVisitor.Sub
+Starting proof of TestFileVisitor.Sub.Sub() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileVisitor.Sub.Sub() with prover !!!! - no warnings
+Starting proof of TestFileVisitor.Sub.visitFile(java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileVisitor.Sub.visitFile(java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - no warnings
+Starting proof of TestFileVisitor.Sub.preVisitDirectory(java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileVisitor.Sub.preVisitDirectory(java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - no warnings
+Starting proof of TestFileVisitor.Sub.visitFileFailed(java.nio.file.Path,java.io.IOException) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileVisitor.Sub.visitFileFailed(java.nio.file.Path,java.io.IOException) with prover !!!! - no warnings
+Starting proof of TestFileVisitor.Sub.postVisitDirectory(java.nio.file.Path,java.io.@Nullable IOException) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileVisitor.Sub.postVisitDirectory(java.nio.file.Path,java.io.@Nullable IOException) with prover !!!! - no warnings
+Completed proving methods in TestFileVisitor.Sub
+Starting proof of TestFileVisitor.visit(java.nio.file.FileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileVisitor.visit(java.nio.file.FileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - no warnings
+Starting proof of TestFileVisitor.wrong_visit_1(java.nio.file.FileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileVisitor/TestFileVisitor.java:61: verify: The prover cannot establish an assertion (Assert) in method wrong_visit_1
+        //@ check r == null;
+            ^
+Completed proof of TestFileVisitor.wrong_visit_1(java.nio.file.FileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - with warnings
+Starting proof of TestFileVisitor.wrong_visit_2(java.nio.file.FileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileVisitor/TestFileVisitor.java:67: verify: The prover cannot establish an assertion (Assert) in method wrong_visit_2
+        //@ check r == null;
+            ^
+Completed proof of TestFileVisitor.wrong_visit_2(java.nio.file.FileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - with warnings
+Starting proof of TestFileVisitor.wrong_visit_3(java.nio.file.FileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileVisitor/TestFileVisitor.java:74: verify: The prover cannot establish an assertion (Assert) in method wrong_visit_3
+        //@ check r == null;
+            ^
+Completed proof of TestFileVisitor.wrong_visit_3(java.nio.file.FileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - with warnings
+Starting proof of TestFileVisitor.wrong_visit_4(java.nio.file.FileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-FileVisitor/TestFileVisitor.java:82: verify: The prover cannot establish an assertion (Assert) in method wrong_visit_4
+        //@ check r == null;
+            ^
+Completed proof of TestFileVisitor.wrong_visit_4(java.nio.file.FileVisitor<java.nio.file.Path>,java.nio.file.Path,java.nio.file.attribute.BasicFileAttributes) with prover !!!! - with warnings
+Completed proving methods in TestFileVisitor
+4 verification failures

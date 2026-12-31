@@ -1,0 +1,60 @@
+OUT:
+test/gitbug1488_lib/A.java:17: verify: JML model field or method has no implementation; the clause is skipped: java.security.spec.X509EncodedKeySpec._bytes (not compiled with RAC)
+        X509EncodedKeySpec k = new X509EncodedKeySpec(new byte[]{1,2});
+                               ^
+$SPECS/java/security/spec/X509EncodedKeySpec.jml:*: verify: Associated declaration: test/gitbug1488_lib/A.java:17:
+    //@   ensures _bytes.length == bytes.length;
+          ^
+    (see the option --rac-missing-model-rep)
+test/gitbug1488_lib/A.java:17: verify: JML model field or method has no implementation; the clause is skipped: java.security.spec.X509EncodedKeySpec._bytes (not compiled with RAC)
+        X509EncodedKeySpec k = new X509EncodedKeySpec(new byte[]{1,2});
+                               ^
+$SPECS/java/security/spec/X509EncodedKeySpec.jml:*: verify: Associated declaration: test/gitbug1488_lib/A.java:17:
+    //@   ensures java.util.Arrays.equalArrays(_bytes,bytes);
+          ^
+test/gitbug1488_lib/A.java:18: verify: JML model field or method has no implementation; the clause is skipped: java.security.spec.X509EncodedKeySpec._bytes (not compiled with RAC)
+        //@ check k._bytes.length == 7;
+            ^
+test/gitbug1488_lib/A.java:19: verify: JML model field or method has no implementation; the clause is skipped: java.security.spec.X509EncodedKeySpec._bytes (not compiled with RAC)
+        //@ assert k._bytes != null && false;
+            ^
+test/gitbug1488_lib/A.java:20: verify: JML model field or method has no implementation; the specification case is skipped: java.security.spec.X509EncodedKeySpec._bytes (not compiled with RAC)
+        m(k);
+         ^
+test/gitbug1488_lib/A.java:9: verify: Associated declaration: test/gitbug1488_lib/A.java:20:
+    //@ requires k._bytes.length == 4;
+                                 ^
+test/gitbug1488_lib/A.java:11: verify: JML model field or method has no implementation; the clause is skipped: java.security.spec.X509EncodedKeySpec._bytes (not compiled with RAC)
+    static void m(X509EncodedKeySpec k) { System.out.println("m " + k.getEncoded().length); }
+                                                                                ^
+$SPECS/java/security/spec/EncodedKeySpec.jml:*: verify: Associated declaration: test/gitbug1488_lib/A.java:11:
+    //@   ensures java.util.Arrays.equalArrays(\result,_bytes);
+          ^
+m 2
+test/gitbug1488_lib/A.java:14: verify: JML model field or method has no implementation; the clause is skipped: java.security.spec.X509EncodedKeySpec._bytes (not compiled with RAC)
+    static void old(X509EncodedKeySpec k) {}
+                ^
+test/gitbug1488_lib/A.java:13: verify: Associated declaration: test/gitbug1488_lib/A.java:14:
+    //@ ensures \old(k._bytes.length) == 6;
+        ^
+test/gitbug1488_lib/A.java:5: verify: JML model field or method has no implementation; the clause is skipped: java.security.spec.X509EncodedKeySpec._bytes (not compiled with RAC)
+public class A {
+       ^
+test/gitbug1488_lib/A.java:7: verify: Associated declaration: test/gitbug1488_lib/A.java:5:
+    //@ public invariant key._bytes.length == 3;
+               ^
+test/gitbug1488_lib/A.java:23: verify: JML model field or method has no implementation; the clause is skipped: java.security.spec.X509EncodedKeySpec._bytes (not compiled with RAC)
+        //@ loop_invariant k._bytes.length == 8;
+            ^
+test/gitbug1488_lib/A.java:26: verify: JML model field or method has no implementation; the clause is skipped: java.lang.Integer.theInteger (not compiled with RAC)
+        //@ check five.theInteger == 9;
+            ^
+test/gitbug1488_lib/A.java:27: verify: JML assertion is false
+        //@ check java.security.MessageDigest.SHA256_SIZE == 10; // false: the value of a constant is known
+            ^
+test/gitbug1488_lib/A.java:37: verify: JML model field or method has no implementation: java.lang.Integer.theInteger (not compiled with RAC)
+        //@ ghost int z = five.theInteger;
+                      ^
+Caught class org.jmlspecs.runtime.JmlAssertionError
+
+ERR:

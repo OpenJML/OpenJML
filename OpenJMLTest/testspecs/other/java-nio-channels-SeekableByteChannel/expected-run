@@ -1,0 +1,28 @@
+OUT:
+testspecs/other/java-nio-channels-SeekableByteChannel/TestSeekableByteChannel.java:67: verify: JML assertion is false
+        //@ check !(0 <= n <= 3 & b.position() == n);
+            ^
+testspecs/other/java-nio-channels-SeekableByteChannel/TestSeekableByteChannel.java:75: verify: JML assertion is false
+        //@ check !(n == -1 ==> b.position() == 0 & p == 2);
+            ^
+testspecs/other/java-nio-channels-SeekableByteChannel/TestSeekableByteChannel.java:83: verify: JML assertion is false
+        //@ check !(n > 0 ==> b.position() == n & p == 2 + n);
+            ^
+testspecs/other/java-nio-channels-SeekableByteChannel/TestSeekableByteChannel.java:89: verify: JML assertion is false
+        //@ check p != 5;
+            ^
+testspecs/other/java-nio-channels-SeekableByteChannel/TestSeekableByteChannel.java:97: verify: JML assertion is false
+        //@ check p != 3;
+            ^
+testspecs/other/java-nio-channels-SeekableByteChannel/TestSeekableByteChannel.java:106: verify: JML assertion is false
+        //@ check !(n >= 0);
+            ^
+testspecs/other/java-nio-channels-SeekableByteChannel/TestSeekableByteChannel.java:112: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+testspecs/other/java-nio-channels-SeekableByteChannel/TestSeekableByteChannel.java:120: verify: JML assertion is false
+        //@ check !thrown;
+            ^
+DONE
+
+ERR:

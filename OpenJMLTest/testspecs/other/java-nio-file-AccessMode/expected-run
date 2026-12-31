@@ -1,0 +1,25 @@
+OUT:
+testspecs/other/java-nio-file-AccessMode/TestAccessMode.java:40: verify: JML assertion is false
+        //@ check v.length != 3;
+            ^
+testspecs/other/java-nio-file-AccessMode/TestAccessMode.java:45: verify: JML assertion is false
+        //@ check v[0] != AccessMode.READ;
+            ^
+testspecs/other/java-nio-file-AccessMode/TestAccessMode.java:50: verify: JML assertion is false
+        //@ check v[2] != AccessMode.EXECUTE;
+            ^
+testspecs/other/java-nio-file-AccessMode/TestAccessMode.java:55: verify: JML assertion is false
+        //@ check AccessMode.READ == AccessMode.EXECUTE;
+            ^
+testspecs/other/java-nio-file-AccessMode/TestAccessMode.java:59: verify: JML assertion is false
+        //@ check AccessMode.READ.ordinal() != 0;
+            ^
+testspecs/other/java-nio-file-AccessMode/TestAccessMode.java:63: verify: JML assertion is false
+        //@ check AccessMode.EXECUTE.ordinal() != 2;
+            ^
+testspecs/other/java-nio-file-AccessMode/TestAccessMode.java:68: verify: JML assertion is false
+        //@ check e == null;
+            ^
+DONE
+
+ERR:

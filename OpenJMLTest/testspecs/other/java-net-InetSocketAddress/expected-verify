@@ -1,0 +1,36 @@
+Proving methods in java.net.InetSocketAddress
+Proving methods in java.net.InetSocketAddress.InetSocketAddressHolder
+Skipping proof of java.net.InetSocketAddress.InetSocketAddressHolder.InetSocketAddressHolder(String,java.net.InetAddress,int) (Skipping java.net.InetSocketAddress.InetSocketAddressHolder.InetSocketAddressHolder because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.InetSocketAddressHolder.getPort() (Skipping java.net.InetSocketAddress.InetSocketAddressHolder.getPort because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.InetSocketAddressHolder.getAddress() (Skipping java.net.InetSocketAddress.InetSocketAddressHolder.getAddress because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.InetSocketAddressHolder.getHostName() (Skipping java.net.InetSocketAddress.InetSocketAddressHolder.getHostName because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.InetSocketAddressHolder.getHostString() (Skipping java.net.InetSocketAddress.InetSocketAddressHolder.getHostString because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.InetSocketAddressHolder.isUnresolved() (Skipping java.net.InetSocketAddress.InetSocketAddressHolder.isUnresolved because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.InetSocketAddressHolder.toString() (Skipping java.net.InetSocketAddress.InetSocketAddressHolder.toString because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.InetSocketAddressHolder.equals(Object) (Skipping java.net.InetSocketAddress.InetSocketAddressHolder.equals because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.InetSocketAddressHolder.hashCode() (Skipping java.net.InetSocketAddress.InetSocketAddressHolder.hashCode because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Completed proving methods in java.net.InetSocketAddress.InetSocketAddressHolder
+Starting proof of java.net.InetSocketAddress.checkPort(int) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.InetSocketAddress.checkPort(int) with prover !!!! - no warnings
+Starting proof of java.net.InetSocketAddress.checkHost(String) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of java.net.InetSocketAddress.checkHost(String) with prover !!!! - no warnings
+Skipping proof of java.net.InetSocketAddress.InetSocketAddress(int) (Skipping java.net.InetSocketAddress.InetSocketAddress because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.InetSocketAddress(java.net.@Nullable InetAddress,int) (Skipping java.net.InetSocketAddress.InetSocketAddress because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.InetSocketAddress(@Nullable String,int) (Skipping java.net.InetSocketAddress.InetSocketAddress because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.InetSocketAddress(int,String) (Skipping java.net.InetSocketAddress.InetSocketAddress because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.createUnresolved(@Nullable String,int) (Skipping java.net.InetSocketAddress.createUnresolved because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.writeObject(java.io.ObjectOutputStream) (Skipping java.net.InetSocketAddress.writeObject because it matches the exclusion writeObject)
+Skipping proof of java.net.InetSocketAddress.readObject(java.io.ObjectInputStream) (Skipping java.net.InetSocketAddress.readObject because it matches the exclusion readObject)
+Skipping proof of java.net.InetSocketAddress.readObjectNoData() (Skipping java.net.InetSocketAddress.readObjectNoData because it matches the exclusion readObjectNoData)
+Skipping proof of java.net.InetSocketAddress.getPort() (Skipping java.net.InetSocketAddress.getPort because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.getAddress() (Skipping java.net.InetSocketAddress.getAddress because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.getHostName() (Skipping java.net.InetSocketAddress.getHostName because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.getHostString() (Skipping java.net.InetSocketAddress.getHostString because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.isUnresolved() (Skipping java.net.InetSocketAddress.isUnresolved because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.toString() (Skipping java.net.InetSocketAddress.toString because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.equals(@Nullable Object) (Skipping java.net.InetSocketAddress.equals because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.hashCode() (Skipping java.net.InetSocketAddress.hashCode because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Skipping proof of java.net.InetSocketAddress.<clinit>() (Skipping java.net.InetSocketAddress.<clinit> because it does not match .*InetSocketAddress\.(checkHost|checkPort)\(.*)
+Completed proving methods in java.net.InetSocketAddress

@@ -1,0 +1,7 @@
+Proving methods in java.nio.file.Paths
+Starting proof of java.nio.file.Paths.Paths() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of java.nio.file.Paths.Paths() with prover !!!! - no warnings
+Skipping proof of java.nio.file.Paths.get(String,String...) (Skipping java.nio.file.Paths.get because it does not match .*Paths\.(Paths)\(.*)
+Skipping proof of java.nio.file.Paths.get(java.net.URI) (Skipping java.nio.file.Paths.get because it does not match .*Paths\.(Paths)\(.*)
+Completed proving methods in java.nio.file.Paths

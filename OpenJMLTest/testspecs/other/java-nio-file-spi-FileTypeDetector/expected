@@ -1,0 +1,19 @@
+Proving methods in TestFileTypeDetector
+Proving methods in TestFileTypeDetector.None
+Starting proof of TestFileTypeDetector.None.None() with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileTypeDetector.None.None() with prover !!!! - no warnings
+Starting proof of TestFileTypeDetector.None.probeContentType(java.nio.file.Path) with prover !!!!
+Feasibility check - at return statement : OK
+Completed proof of TestFileTypeDetector.None.probeContentType(java.nio.file.Path) with prover !!!! - no warnings
+Completed proving methods in TestFileTypeDetector.None
+Starting proof of TestFileTypeDetector.probe(java.nio.file.spi.FileTypeDetector,java.nio.file.Path) with prover !!!!
+Feasibility check - at implicit return : OK
+Completed proof of TestFileTypeDetector.probe(java.nio.file.spi.FileTypeDetector,java.nio.file.Path) with prover !!!! - no warnings
+Starting proof of TestFileTypeDetector.wrong_probe(java.nio.file.spi.FileTypeDetector,java.nio.file.Path) with prover !!!!
+$ROOT/OpenJML/OpenJMLTest/testspecs/other/java-nio-file-spi-FileTypeDetector/TestFileTypeDetector.java:24: verify: The prover cannot establish an assertion (Assert) in method wrong_probe
+        //@ check d == null;
+            ^
+Completed proof of TestFileTypeDetector.wrong_probe(java.nio.file.spi.FileTypeDetector,java.nio.file.Path) with prover !!!! - with warnings
+Completed proving methods in TestFileTypeDetector
+1 verification failure

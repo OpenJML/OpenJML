@@ -384,6 +384,27 @@ public class TestReader {
         wrong_closed_markNegative();
         closed_markSupported();
         wrong_closed_markSupported();
+        constructed(new Object());
         System.out.println("END");
+    }
+
+    static class Empty extends Reader {
+        //-RAC@ public normal_behavior
+        //-RAC@   ensures isOpen;
+        //@ pure
+        public Empty() { super(); }
+        //-RAC@ public normal_behavior
+        //-RAC@   ensures isOpen;
+        //@ pure
+        public Empty(Object lock) { super(lock); }
+        @org.jmlspecs.annotation.SkipEsc
+        public int read(char[] b, int off, int len) { return -1; }
+        @org.jmlspecs.annotation.SkipEsc
+        public void close() { }
+    }
+
+    public static void constructed(Object k) throws IOException {
+        Empty s = new Empty(), t = new Empty(k);
+        //-RAC@ check s.isOpen & t.isOpen;
     }
 }
