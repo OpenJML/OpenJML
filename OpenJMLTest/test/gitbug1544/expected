@@ -1,0 +1,58 @@
+Proving methods in Test
+Starting proof of Test.Test() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.Test() with prover !!!! - no warnings
+Proving methods in Test.T
+Starting proof of Test.T.T() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.T.T() with prover !!!! - no warnings
+Completed proving methods in Test.T
+Proving methods in Test.U
+Starting proof of Test.U.U() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.U.U() with prover !!!! - no warnings
+Starting proof of Test.U.none() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.U.none() with prover !!!! - no warnings
+Completed proving methods in Test.U
+Proving methods in Test.V
+Starting proof of Test.V.V() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.V.V() with prover !!!! - no warnings
+Starting proof of Test.V.none() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.V.none() with prover !!!! - no warnings
+Completed proving methods in Test.V
+Proving methods in Test.W
+Starting proof of Test.W.W() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.W.W() with prover !!!! - no warnings
+Completed proving methods in Test.W
+Proving methods in Test.I
+Completed proving methods in Test.I
+Proving methods in Test.J
+Completed proving methods in Test.J
+Starting proof of Test.none() with prover !!!!
+test/gitbug1544/Test.java:14: verify: The prover cannot establish an assertion (PossiblyNullReturn: test/gitbug1544/Test.java:14:) in method none
+    static Object none() { return null; } // ERROR
+           ^
+test/gitbug1544/Test.java:14: verify: Associated declaration: test/gitbug1544/Test.java:14:
+    static Object none() { return null; } // ERROR
+                  ^
+test/gitbug1544/Test.java:14: verify: Associated method exit
+    static Object none() { return null; } // ERROR
+                           ^
+Completed proof of Test.none() with prover !!!! - with warnings
+Starting proof of Test.name(int) with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of Test.name(int) with prover !!!! - no warnings
+Completed proving methods in Test
+3 verification failures

@@ -11685,6 +11685,10 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 		if (!translatingJML)
 			checkThatMethodIsCallable(that, treeutils.getSym(that.meth));
 
+		if (esc && isPolymorphicInstance(methsym)) {
+		    result = eresult = convertPolymorphicCall(that, (MethodSymbol)methsym.baseSymbol());
+		    return;
+		}
 		if (methsym.isVarArgs()) {
 		    // If the method is varargs, we collect the argument list into an array of the varargs element type.
 		    // We do this here so that (1) we don't have to have special cases in applyHelper
@@ -12604,6 +12608,27 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 
     int cpreindex3 = 0;
 
+    /** Whether the symbol is the instance, for one call, of a signature-polymorphic method (JLS 15.12.3) */
+    private boolean isPolymorphicInstance(Symbol m) {
+        return m.baseSymbol() != m && (m.baseSymbol().flags() & Flags.SIGNATURE_POLYMORPHIC) != 0;
+    }
+
+    /** ESC: converts a call of a signature-polymorphic method as a call of the declared method, whose specs refer to
+     *  the array of arguments; a primitive result is the unboxed value of the declared Object result (#1543) */
+    private JCExpression convertPolymorphicCall(JCMethodInvocation that, MethodSymbol declared) {
+        JCExpression meth = that.meth instanceof JCFieldAccess fa ? M.at(fa).Select(fa.selected, declared) : M.at(that.meth).Ident(declared);
+        meth.type = declared.type;
+        boolean unbox = that.type.isPrimitive() && !declared.getReturnType().isPrimitive();
+        JCMethodInvocation call = M.at(that).Apply(that.typeargs, meth, that.args);
+        call.varargsElement = syms.objectType;
+        call.setType(unbox ? types.boxedClass(that.type).type : that.type);
+        JCExpression converted = convertExpr(call);
+        if (!unbox) return converted;
+        JCIdent boxed = newTemp(converted);
+        addAssume(that, Label.IMPLICIT_ASSUME, treeutils.makeNotNull(that, boxed));
+        return newTemp(createUnboxingExpr(boxed));
+    }
+
     /** Helper method to do the work of visitApply and visitNewObject */
     protected void applyHelper(JCExpression that) {
         MethodSymbol savedCallee = locksetCallee;
@@ -12725,7 +12750,7 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 			JCExpression newThisExpr = null; // The translated receiver
 			List<JCExpression> untrArgs; // The untranslated arguments
 			boolean qualifiedAnonymous = false; // p.new A() {...}: trArgs begins with p, a formal of the anonymous class's constructor only
-			List<JCExpression> trArgs; // The untranslated arguments
+			List<JCExpression> trArgs; // The translated arguments
 			List<JCExpression> typeargs;
 			// The un/translated type arguments
 			/* @ nullable */ JCExpression meth = null;
@@ -12910,6 +12935,14 @@ public class JmlAssertionAdder extends JmlTreeScanner {
 				mExpr.setType(that.type);
 				mExpr.varargsElement = null; // We have combined the arargs elements into an array
 				trExpr = mExpr; // rewritten expression - for RAC
+				if (rac && isPolymorphicInstance(fa.sym)) {
+					// The call built above keeps its arguments, whose types matter; the checks and specs are those of the
+					// declared method, whose parameter is the array of arguments (#1543)
+					JCNewArray array = M.at(that.pos).NewArray(treeutils.makeType(that.pos, syms.objectType), List.<JCExpression>nil(), trArgs);
+					array.type = types.makeArrayType(syms.objectType);
+					trArgs = List.<JCExpression>of(newTemp(array));
+					meth = M.at(meth.pos).Select(fa.selected, calleeMethodSym).setType(calleeMethodSym.type);
+				}
 				enclosingMethod = calleeMethodSym;
 				enclosingClass = (ClassSymbol)calleeMethodSym.owner;
 

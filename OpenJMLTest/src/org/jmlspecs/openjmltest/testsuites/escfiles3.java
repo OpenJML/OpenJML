@@ -1241,4 +1241,16 @@ public class escfiles3 extends EscBaseFiles {
     public void gitbug1534() {
         helpEscSimple("--check-feasibility=return");
     }
+
+    // Calls of signature-polymorphic methods; also a RAC test in racfiles (#1543)
+    @Test
+    public void gitbug1543() {
+        helpEscSimple();
+    }
+
+    // JML modifiers after 'sealed' and 'non-sealed' (#1544)
+    @Test
+    public void gitbug1544() {
+        helpEscSimple();
+    }
 }

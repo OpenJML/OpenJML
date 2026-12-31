@@ -1293,4 +1293,10 @@ public class racfiles extends RacBase {
     public void gitbug1464() {
         helpRac("test/gitbug1464/TestJava.java", "test/gitbug1464", "TestJava");
     }
+
+    // Calls of signature-polymorphic methods; also an ESC test in escfiles3 (#1543)
+    @Test
+    public void gitbug1543() {
+        helpRac("test/gitbug1543/TestJava.java", "test/gitbug1543", "TestJava");
+    }
 }
