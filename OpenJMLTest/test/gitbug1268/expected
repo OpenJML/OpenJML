@@ -30,9 +30,10 @@ Feasibility check - at program exit : OK
 Completed proof of TestJava.1.m() with prover !!!! - no warnings
 Completed proving methods in TestJava.1
 Starting proof of TestJava.anon() with prover !!!!
-Feasibility check - end of preconditions : OK
-Feasibility check - at program exit : OK
-Completed proof of TestJava.anon() with prover !!!! - no warnings
+test/gitbug1268/TestJava.java:24: verify: The prover cannot establish an assertion (NullField) in method anon
+            List<String> f;
+                         ^
+Completed proof of TestJava.anon() with prover !!!! - with warnings
 Proving methods in Loc
 Starting proof of Loc.Loc() with prover !!!!
 Feasibility check - end of preconditions : OK
@@ -55,5 +56,10 @@ Feasibility check - end of preconditions : OK
 Feasibility check - at program exit : OK
 Completed proof of TestJava.iter() with prover !!!! - no warnings
 Proving methods in TestJava.3
+Starting proof of TestJava.3.() with prover !!!!
+Feasibility check - end of preconditions : OK
+Feasibility check - at program exit : OK
+Completed proof of TestJava.3.() with prover !!!! - no warnings
 Completed proving methods in TestJava.3
 Completed proving methods in TestJava
+1 verification failure

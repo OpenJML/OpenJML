@@ -1282,6 +1282,24 @@ public class racfiles extends RacBase {
         helpRac("test/gitbug1459_specs/TestJava.java", "test/gitbug1459_specs", "TestJava");
     }
 
+    // skiprac and @SkipRac on each kind of method and class
+    @Test
+    public void skipRac() {
+        helpRac("test/skipRac/Test.java", "test/skipRac", "Test");
+    }
+
+    // skiprac in @Options, turned off again in inner scopes
+    @Test
+    public void skipOptions() {
+        helpRac("test/skipOptions/Test.java", "test/skipOptions", "Test");
+    }
+
+    // skiprac in a .jml file
+    @Test
+    public void skipJml() {
+        helpRac("test/skipJml/Test.java", "test/skipJml", "Test", "--specs-path=test/skipJml:../../Specs/specs");
+    }
+
     // The variable of a signals clause of a method in another class, at a call and inherited by an override (#1464)
     @Test
     public void gitbug1464() {

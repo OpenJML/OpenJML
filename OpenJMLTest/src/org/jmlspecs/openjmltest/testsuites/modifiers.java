@@ -717,6 +717,47 @@ public class modifiers extends TCBase {
         );
     }
 
+    // skipesc and skiprac are allowed on every class and on every method except that skiprac is not allowed on model
+    // methods and nested model classes, which exist only for RAC
+    @Test public void testSkip() {
+        helpTCText("A.java",
+                """
+                import org.jmlspecs.annotation.*;
+                /*@ skipesc skiprac */ public class A {
+                    /*@ skipesc skiprac */ static class N {}
+                    @SkipEsc @SkipRac interface I {
+                        /*@ skipesc skiprac */ default void d() {}
+                        /*@ skipesc skiprac */ void a();
+                    }
+                    /*@ skipesc skiprac */ enum E { A }
+                    /*@ skipesc skiprac */ record R(int i) {}
+                    /*@ skipesc skiprac */ A() {}
+                    @SkipEsc @SkipRac void m() { /*@ skipesc skiprac */ class L {} }
+                    //@ skipesc model void mm() {}
+                    //@ skipesc model static class M {}
+                }
+                @SkipEsc @SkipRac interface J {}
+                """
+        );
+    }
+
+    @Test public void testSkip2() {
+        helpTCText("A.java",
+                """
+                public class A {
+                    //@ skiprac model void mm() {}
+                    //@ skiprac model static class M {}
+                    /*@ skipesc */ int f;
+                    /*@ skiprac */ int g;
+                }
+                """
+                ,"/A.java:2: error: This JML modifier is not allowed for a model method declaration",9
+                ,"/A.java:3: error: This JML modifier is not allowed for a nested model type declaration",9
+                ,"/A.java:4: error: This JML modifier is not allowed for a field declaration",9
+                ,"/A.java:5: error: This JML modifier is not allowed for a field declaration",9
+        );
+    }
+
     @Test public void testTopLevelInterface() {
         helpTCText("A.java","/*@pure nullable_by_default*/ public interface A{ }"
         );
